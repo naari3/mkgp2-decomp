@@ -13,10 +13,7 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
+#include "game/SoundMgr_SE.h"
 
 
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -76,7 +73,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
                 ItemHit_Dispatch(self, 0, 0, sub->target);
             }
             pos = self->position;
-            SoundMgr_PlaySE_Positional(0xCB, &pos, 0);
+            SoundMgr_PlaySE_Positional(0xCB, pos, 0);
             self->step++;
             self->subStep = 0;
         }
@@ -121,7 +118,6 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
@@ -250,7 +246,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
                 se = self->position;
-                SoundMgr_PlaySE_Positional(0xCB, &se, 0);
+                SoundMgr_PlaySE_Positional(0xCB, se, 0);
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;

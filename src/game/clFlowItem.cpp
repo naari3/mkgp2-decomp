@@ -189,8 +189,8 @@ static inline void SelectChoice(RefillChoice *choice, int slot, const int *resou
     choice->groups[1]->Reload(slot + 0x4e);
     int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
         GridItem(g_itemGridIds, choice->column, choice->row)), 0);
-    SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], resources[slot], resource);
-    SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, resource);
+    choice->groups[1]->SetAnimParamCached(resources[slot], resource);
+    choice->groups[1]->SetAnimParamCached(0x13b9, resource);
     choice->slots[slot][0] = choice->column;
     choice->slots[slot][1] = choice->row;
     choice->count = slot + 1;
@@ -291,10 +291,10 @@ static inline void PresentationScale(Sprite *sprite, float scale) {
 }
 static inline void PresentationParams(ItemGridState *self) {
     if (self->groups[2]) {
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x1424, self->resources[0]);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x1423, self->resources[1]);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x1425, self->resources[2]);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x192b, 0x192c);
+        self->groups[2]->SetAnimParamCached(0x1424, self->resources[0]);
+        self->groups[2]->SetAnimParamCached(0x1423, self->resources[1]);
+        self->groups[2]->SetAnimParamCached(0x1425, self->resources[2]);
+        self->groups[2]->SetAnimParamCached(0x192b, 0x192c);
     }
 }
 static inline void SetTextAlpha(ItemGridState *self, int alpha) {
@@ -368,7 +368,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
     resource = (short)Item_GetIconSprite(
         PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItem(self)), 0);
     if (!self->done) resource = 0x1422;
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], self->resource, resource);
+    self->groups[1]->SetAnimParamCached(self->resource, resource);
     SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
     self->resource = resource;
     return 1;
@@ -550,7 +550,7 @@ void RefillChoice::Update() {
             horizontal = 1;
             groups[1]->Reload(0x51);
             SpriteAnim_SetFlag(groups[1]->sprite, 1);
-            SpriteAnimParamBlock_SetAnimParamCached(groups[1], 0x17e4, count + 0x17e4);
+            groups[1]->SetAnimParamCached(0x17e4, count + 0x17e4);
             resource = 0x13b9;
             selected = 0;
         }
@@ -591,9 +591,9 @@ void RefillChoice::Update() {
                 TexMgr_SetTexture(text[1], Item_GetLocalizedAsset(descriptor, 0));
                 TexMgr_SetTexture(text[2], Item_GetLocalizedAsset(descriptor, 1));
                 TexMgr_SetTexture(text[3], Item_GetLocalizedAsset(descriptor, 2));
-                SpriteAnimParamBlock_SetAnimParamCached(groups[0], 0x1ecf, 0x1ecd);
-                SpriteAnimParamBlock_SetAnimParamCached(groups[0], 0x1ed1, 0x1ecd);
-                SpriteAnimParamBlock_SetAnimParamCached(groups[0], 0x1ed3, 0x1ecd);
+                groups[0]->SetAnimParamCached(0x1ecf, 0x1ecd);
+                groups[0]->SetAnimParamCached(0x1ed1, 0x1ecd);
+                groups[0]->SetAnimParamCached(0x1ed3, 0x1ecd);
             }
             if (phase >= 45) phase = 45;
             float fade = (phase - 40.0f) / 5.0f;
@@ -662,7 +662,7 @@ void RefillChoice::MoveCursor(int step) {
         int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
             ChoiceItem(this)), 0);
         if (!done) resource = 0x1422;
-        SpriteAnimParamBlock_SetAnimParamCached(groups[1], this->resource, resource);
+        groups[1]->SetAnimParamCached(this->resource, resource);
         SpriteAnim_SetFlag(groups[1]->sprite, 1);
         this->resource = resource;
     }
@@ -820,20 +820,20 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
     self->groups[6]->sprite->layer = 6;
     PresentationScale(self->groups[2]->sprite, 0.8f);
     PresentationScale(self->groups[6]->sprite, 0.6f);
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[3], 0x13b9, self->resources[0]);
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[4], 0x13b9, self->resources[1]);
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[5], 0x13b9, self->resources[2]);
+    self->groups[3]->SetAnimParamCached(0x13b9, self->resources[0]);
+    self->groups[4]->SetAnimParamCached(0x13b9, self->resources[1]);
+    self->groups[5]->SetAnimParamCached(0x13b9, self->resources[2]);
     SpriteAnimSample pos;
     PlayerData *player = &g_playerData;
     for (int i = 0; i < 3; i++) {
         int group = i + 3;
         self->groups[group]->sprite->alpha = 0.0f;
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x13b9, self->resources[i]);
+        self->groups[group]->SetAnimParamCached(0x13b9, self->resources[i]);
         int item = PlayerData_ResolveUnlockedIdByIndex(player, self->itemIndices[i]);
         int field = Item_GetOverlayIcon(item);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1e1d, field < 0 ? -1 : field + 0x1e1d);
+        self->groups[group]->SetAnimParamCached(0x1e1d, field < 0 ? -1 : field + 0x1e1d);
         field = Item_GetTier(item);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x17a4, field < 0 ? -1 : field + 0x17a3);
+        self->groups[group]->SetAnimParamCached(0x17a4, field < 0 ? -1 : field + 0x17a3);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecd, &pos);
         TexMgr_SetPos(self->texts[i][0], pos.x, pos.y);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecf, &pos);
@@ -846,9 +846,9 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         TexMgr_SetTexture(self->texts[i][1], Item_GetLocalizedAsset(item, 0));
         TexMgr_SetTexture(self->texts[i][2], Item_GetLocalizedAsset(item, 1));
         TexMgr_SetTexture(self->texts[i][3], Item_GetLocalizedAsset(item, 2));
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1ecf, 0x1ecd);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1ed1, 0x1ecd);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1ed3, 0x1ecd);
+        self->groups[group]->SetAnimParamCached(0x1ecf, 0x1ecd);
+        self->groups[group]->SetAnimParamCached(0x1ed1, 0x1ecd);
+        self->groups[group]->SetAnimParamCached(0x1ed3, 0x1ecd);
         self->texts[i][0]->color = 0xffffff00;
         self->texts[i][1]->color = 0xffffff00;
         self->texts[i][2]->color = 0xffffff00;
@@ -1011,7 +1011,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                 SelectChoice(self->iconArray, self->slotIndex, choiceResources);
                 int item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
                     self->slots[self->slotIndex].item), 0);
-                SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
+                self->groups[self->slotIndex + 3]->SetAnimParamCached(0x13b9, item);
                 Sprite *sprite = GroupSprite(self->groups[self->slotIndex + 3]);
                 sprite->x = choiceX[i];
                 sprite->y = choiceY[row];
@@ -1019,7 +1019,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                 int resource = 0x1424;
                 if (self->slotIndex == 1) resource = 0x1423;
                 if (self->slotIndex == 2) resource = 0x1425;
-                SpriteAnimParamBlock_SetAnimParamCached(self->groups[6], resource, item);
+                self->groups[6]->SetAnimParamCached(resource, item);
                 ++self->slotIndex;
                 if (self->slotIndex > 2) UiSE_Decide();
                 UiSE_KeyPress();
@@ -1071,7 +1071,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     choice->groups[3]->sprite->layer = 6;
     choice->groups[0]->sprite->layer = 6;
     if (PlayerData_HasItem(&g_playerData, 63, 0) == 1) {
-        SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, 0x13be);
+        choice->groups[1]->SetAnimParamCached(0x13b9, 0x13be);
         choice->resource = 0x13be;
     }
     choice->groups[0]->sprite->alpha = 0.0f;
@@ -1094,11 +1094,11 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     SpriteGroup_CreateOrInit(&self->groups[4], &sItemSelectGroup4Id, 0, (-640.0f), (-480.0f));
     SpriteGroup_CreateOrInit(&self->groups[5], &sItemSelectGroup5Id, 0, (-640.0f), (-480.0f));
     int character = CharacterOrder(g_characterId) * 3;
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x17bc, character + 0x17bc);
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x17bd, character + 0x17bd);
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x17be, character + 0x17be);
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[4], 0x17e4, 0x17e5);
-    SpriteAnimParamBlock_SetAnimParamCached(self->groups[5], 0x17e4, 0x17e6);
+    self->groups[2]->SetAnimParamCached(0x17bc, character + 0x17bc);
+    self->groups[2]->SetAnimParamCached(0x17bd, character + 0x17bd);
+    self->groups[2]->SetAnimParamCached(0x17be, character + 0x17be);
+    self->groups[4]->SetAnimParamCached(0x17e4, 0x17e5);
+    self->groups[5]->SetAnimParamCached(0x17e4, 0x17e6);
     GroupSprite(self->groups[1])->layer = 5;
     GroupSprite(self->groups[2])->layer = 5;
     GroupSprite(self->groups[3])->layer = 5;
@@ -1121,14 +1121,14 @@ extern "C" void ItemSelect_FillRemainingSlots(ItemSelectState *self) {
         const RefillChoice *choice = self->iconArray;
         int row, item;
         int column = RecordRefill(self, playerData, choice, row, item);
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
+        self->groups[self->slotIndex + 3]->SetAnimParamCached(0x13b9, item);
         SetRefillPosition(((SpriteAnimHandle *)self->groups[self->slotIndex + 3])->sprite,
             choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + column], 0);
         int oldResource = 0x1424;
         if (self->slotIndex == 1) oldResource = 0x1423;
         if (self->slotIndex == 2) oldResource = 0x1425;
-        SpriteAnimParamBlock_SetAnimParamCached(self->groups[6], oldResource, item);
+        self->groups[6]->SetAnimParamCached(oldResource, item);
         ++self->slotIndex;
     }
 }

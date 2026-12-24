@@ -148,12 +148,7 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
-static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, (float *)&pos, ch); }
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
+#include "game/SoundMgr_SE.h"
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 {

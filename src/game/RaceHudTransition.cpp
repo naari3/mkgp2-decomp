@@ -46,13 +46,13 @@ int clResult::Update() {
     }
     scene->Update();
     CardSession_Step();
-    CreditHud_Update(display);
+    display->Update();
     return -2;
 }
 void clResult::Draw() {
     if (scene) {
         if (!scene->done) scene->Draw();
-        CreditHud_Draw(display);
+        display->Draw();
         SpriteHandle_DrawSingleLayer(7);
     }
 }

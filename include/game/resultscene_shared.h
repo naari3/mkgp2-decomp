@@ -672,7 +672,7 @@ static inline void KartSet_Draw(ResultKartSet *k) {
         SetCourseScene3D(k->cam);
         if (k->cam->Ready()) {
             int i;
-            LObjList_ApplyForCObj(k->model);
+            k->model->ApplyForCObj();
             k->cam->DebugFlush();
             for (i = 0; i < 13; i++) {
                 ResultKartSlot *kt = k->karts[i];

@@ -18,6 +18,8 @@
 typedef float Mtx44[4][4];
 
 #include "game/DrawEffectSpawn.h"
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
+#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 extern void Effect_SeC2_PositionalUpdate(struct DrawEffect *);
@@ -231,14 +233,11 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kpos;
     Vec root;
-    Vec pos0;
     float groundY;
-    Vec pos;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        pos0 = self->position;
-        ItemObject_GetGroundTypeAt(&pos0, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -270,8 +269,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
         if (self->mode != 5) {
             self->velocity.y += (-0.1f);
         }
-        pos = self->position;
-        if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y = self->position.y + (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }
@@ -299,12 +297,11 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
+#include "game/SoundMgr_SE.h"
 
 extern const Vec g_bossGaragaHeldOffset;
 extern const Vec g_bossGaragaHeldRotation;
@@ -314,10 +311,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     Vec n;
     Vec a;
     Vec b;
-    Vec g;
-    Vec apPos;
-    Vec apVel;
-    Vec se;
     float range;
     float speedCap;
 
@@ -371,8 +364,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            g = self->position;
-            ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -412,9 +404,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
-            apVel = self->velocity;
-            apPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
@@ -444,8 +434,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                se = self->position;
-                SoundMgr_PlaySE_Positional(0xCB, &se, 0);
+                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;

@@ -7,6 +7,7 @@
 
 
 #include "game/Terrain.h"
+#include "game/MathInline.h"
 extern float Vec3_Magnitude(Vec3 *v);
 extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
@@ -27,21 +28,6 @@ static inline int PathCursor_Wrap(PathCursor *path, int delta)
     return index;
 }
 
-static inline float PathCursor_sqrtf(float x)
-{
-    volatile float y;
-
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
-
 static inline float PathCursor_CursorDistance(PathCursor *path, float x, float y, float z)
 {
     Waypoint *p;
@@ -56,7 +42,7 @@ static inline float PathCursor_CursorDistance(PathCursor *path, float x, float y
     dx = p->x - x;
     dy = p->y - y;
     dz = p->z - z;
-    return PathCursor_sqrtf(dx * dx + dy * dy + dz * dz);
+    return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
 static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float x, float y, float z)
@@ -73,7 +59,7 @@ static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float 
     dx = p->x - x;
     dy = p->y - y;
     dz = p->z - z;
-    return PathCursor_sqrtf(dx * dx + dy * dy + dz * dz);
+    return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
 /* Data of this unit that other units use (tools/data_header.py, from the

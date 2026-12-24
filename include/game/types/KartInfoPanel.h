@@ -7,7 +7,8 @@
  * three white description lines placed at the sprite's text nodes.
  *
  * All its methods are in game/KartInfoPanel.cpp: KartInfoPanel::Draw,
- * KartInfoPanel::SetAlpha / SetPos, ItemInfoPanel_SetItem (shows an item),
+ * KartInfoPanel::SetAlpha / SetPos, SetItem (shows an item; the symbol is
+ * ItemInfoPanel_SetItem),
  * KartInfoPanel::SetLayer / SetLayerAndSprite and the constructor
  * (KartInfoPanel_Construct).
  *
@@ -63,6 +64,7 @@ typedef struct KartInfoPanel {
     void Draw();
     void SetAlpha(float v);
     void SetPos(float x, float y);
+    void SetItem(int item, unsigned char loadText);
     void SetLayer(int v);
     void SetLayerAndSprite(int v);
 #endif

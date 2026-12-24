@@ -21,12 +21,7 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, void *, int flag);
-static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
+#include "game/SoundMgr_SE.h"
 
 #include "game/MathInline.h"
 

@@ -976,9 +976,9 @@ int clGameBattle::Update()
         }
         g_carObjects[i]->FrameUpdate(h);
         if (i == g_vsMyPcb) {
-            ItemBox_ProcessPickup(g_itemSelects[i], g_carObjects[i], 0, h, 1, steer);
+            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 1, steer);
         } else {
-            ItemBox_ProcessPickup(g_itemSelects[i], g_carObjects[i], 0, h, 0, steer);
+            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 0, steer);
         }
         if (g_isCommHost == 1) {
             slot->rouletteResult = ((ItemSelectView *)g_itemSelects[i])->result;

@@ -37,12 +37,12 @@ struct TeamIcon {
             isMe = 1;
         }
         anim = new SpriteAnimHandle(0xC9);
-        SpriteAnimParamBlock_SetAnimParamCached(anim, 0x1567, s + 0x1567);
+        anim->SetAnimParamCached(0x1567, s + 0x1567);
         SpriteAnim_SetFlag(anim->sprite, 1);
         if (isMe == 1) {
-            SpriteAnimParamBlock_SetAnimParamCached(anim, 0x156D, s + 0x1571);
+            anim->SetAnimParamCached(0x156D, s + 0x1571);
         } else {
-            SpriteAnimParamBlock_SetAnimParamCached(anim, 0x156D, s + 0x156D);
+            anim->SetAnimParamCached(0x156D, s + 0x156D);
         }
     }
     ~TeamIcon() {

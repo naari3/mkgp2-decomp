@@ -65,7 +65,6 @@ float Profiler_DrawBar(int, int, int);
 #include "game/Profiler.h"
 int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();
-void MemoryHeap_GetStats(void *, int *, int *, int *);
 #include "game/OSAlloc_Game.h"
 extern PlayerData g_playerData;
 void DebugOverlay_DumpPcbState();
@@ -240,7 +239,6 @@ struct InputManager *GetInputManager(void);
 unsigned char BootConfigFlag_Get();
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
-void CreditHud_Draw(CreditHud *);
 #include "game/SpriteHandle.h"
 }
 #include "game/types/clInputInterface.h"
@@ -315,7 +313,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             if (g_pcbLinkError) DrawLinkErrorOverlay();
             else CardTaskWelcome_DrawStatus(REG_ARGS1(0)); /* the callee ignores its parameter */
             hud->Update();
-            CreditHud_Draw(hud);
+            hud->Draw();
             for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);
             SprSlot_ClearAll();
             SpriteHandlePool_GC();

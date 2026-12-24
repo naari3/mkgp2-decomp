@@ -10,6 +10,8 @@ struct clCGameKP : clCGame {
     virtual ~clCGameKP();
     virtual int Update();
     virtual void Draw();
+    void DrawRace();
+    void InitFields();
     InputCmd *cmd;              /* 0x08 */
     KartDriver *driver;         /* 0x0C */
     TornadoEffect *tornado;     /* 0x10 */

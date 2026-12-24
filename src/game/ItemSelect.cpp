@@ -143,10 +143,10 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
 }
 
 
-void ItemSelect_DrawUIHelperIfActive(ItemSelect *self)
+void ItemSelect::DrawUIHelperIfActive()
 {
-    if (self->hud != 0) {
-        self->hud->Draw();
+    if (this->hud != 0) {
+        this->hud->Draw();
     }
 }
 
@@ -200,44 +200,44 @@ static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot
     return 1;
 }
 
-void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, unsigned int buttons, int frame, float value) {
+void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int buttons, int frame, float value) {
     KartDriver *kart = car->GetDriver();
-    if (self->queuedItem >= 0 && !IsBusy(self, car)) {
-        GiveItem(self, car, self->queuedItem);
-        self->queuedItem = -1;
+    if (this->queuedItem >= 0 && !::IsBusy(this, car)) {
+        GiveItem(this, car, this->queuedItem);
+        this->queuedItem = -1;
     }
-    if (self->cooldown > 0) {
-        self->cooldown--;
-        if (!(self->cooldown & 1)) self->visible = 1;
-        else self->visible = 0;
-        if (self->cooldown <= 0) {
-            self->cooldown = 0;
-            if (self->playSE == 1) ClearLights();
-        } else if (self->playSE != 0) {
-            if (self->visible == 1) SetLights();
+    if (this->cooldown > 0) {
+        this->cooldown--;
+        if (!(this->cooldown & 1)) this->visible = 1;
+        else this->visible = 0;
+        if (this->cooldown <= 0) {
+            this->cooldown = 0;
+            if (this->playSE == 1) ClearLights();
+        } else if (this->playSE != 0) {
+            if (this->visible == 1) SetLights();
             else ClearLights();
         }
     }
-    if (self->hud) self->hud->Update(frame);
-    if (self->timer > 0) {
+    if (this->hud) this->hud->Update(frame);
+    if (this->timer > 0) {
         if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
-            if (self->timer > 1 && self->spinning && Input_IsItemButtonPressed(buttons)) {
-                self->lastSlot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
-                self->result = self->lastSlot;
-                self->timer = 1;
-                self->spinning = 0;
+            if (this->timer > 1 && this->spinning && Input_IsItemButtonPressed(buttons)) {
+                this->lastSlot = (this->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
+                this->result = this->lastSlot;
+                this->timer = 1;
+                this->spinning = 0;
             }
-        } else if (self->result >= 0) {
-            self->lastSlot = self->result;
-            self->timer = 1;
-            self->spinning = 0;
+        } else if (this->result >= 0) {
+            this->lastSlot = this->result;
+            this->timer = 1;
+            this->spinning = 0;
         }
-        if (--self->timer == 0) {
+        if (--this->timer == 0) {
             int item;
             int count;
-            self->slot = self->lastSlot;
-            if (self->state == -2) {
-                switch (self->slots[self->slot].itemId) {
+            this->slot = this->lastSlot;
+            if (this->state == -2) {
+                switch (this->slots[this->slot].itemId) {
                 case ITEM_TRIPLE_SHELL:
                 case ITEM_TRIPLE_BANANA:
                 case ITEM_TRIPLE_KINOKO:
@@ -254,19 +254,19 @@ void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, unsig
                     count = 3; break;
                 default: count = 1; break;
                 }
-                self->state = count;
+                this->state = count;
             }
-            if (KartMovement_EquipItem(kart, self->slots[self->slot].itemId) == 1) {
-                self->cooldown = 0;
-                if (self->playSE == 1) ClearLights();
-                self->visible = 1;
-                if (self->playSE == 1) SetLights();
+            if (KartMovement_EquipItem(kart, this->slots[this->slot].itemId) == 1) {
+                this->cooldown = 0;
+                if (this->playSE == 1) ClearLights();
+                this->visible = 1;
+                if (this->playSE == 1) SetLights();
                 car->PlaySE09();
-            } else self->timer = 1;
-            if (self->hud) {
-                self->hud->OnItemDecided();
-                item = self->slots[self->slot].itemId;
-                count = self->state;
+            } else this->timer = 1;
+            if (this->hud) {
+                this->hud->OnItemDecided();
+                item = this->slots[this->slot].itemId;
+                count = this->state;
                 switch (item) {
                 case ITEM_TRIPLE_SHELL: item = g_multiItemByCount[0][count - 1]; break;
                 case ITEM_TRIPLE_BANANA: item = g_multiItemByCount[1][count - 1]; break;
@@ -282,18 +282,18 @@ void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, unsig
                 case ITEM_TRIPLE_TATUMAKI: item = g_multiItemByCount[11][count - 1]; break;
                 case ITEM_TRIPLE_KURO_KOURA: item = g_multiItemByCount[12][count - 1]; break;
                 }
-                self->hud->SetItem(item, 0);
+                this->hud->SetItem(item, 0);
             }
-            if (self->playSE && self->active) {
+            if (this->playSE && this->active) {
                 SoundMgr_Stop(0x4d);
                 SoundMgr_PlaySE(0x4e);
-                self->active = 0;
+                this->active = 0;
             }
-            self->spinning = 0;
+            this->spinning = 0;
         } else {
-            int slot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
-            if (self->hud) {
-                int item = self->slots[slot].itemId;
+            int slot = (this->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
+            if (this->hud) {
+                int item = this->slots[slot].itemId;
                 switch (item) {
                 case ITEM_TRIPLE_SHELL: item = g_multiItemByCount[0][2]; break;
                 case ITEM_TRIPLE_BANANA: item = g_multiItemByCount[1][2]; break;
@@ -309,18 +309,18 @@ void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, unsig
                 case ITEM_TRIPLE_TATUMAKI: item = g_multiItemByCount[11][2]; break;
                 case ITEM_TRIPLE_KURO_KOURA: item = g_multiItemByCount[12][2]; break;
                 }
-                self->hud->SetItem(item, 0);
+                this->hud->SetItem(item, 0);
             }
         }
     } else {
-        self->result = -1;
-        if (car->IsJumping() != 1 && self->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
-            if (UseItem(self, car, self->slot, value) == 1) {
-                self->state--;
-                if (self->state <= 0) {
-                    self->slot = -1;
-                    if (self->hud) self->hud->SetItem(-1, 0);
-                } else self->timer = 1;
+        this->result = -1;
+        if (car->IsJumping() != 1 && this->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
+            if (UseItem(this, car, this->slot, value) == 1) {
+                this->state--;
+                if (this->state <= 0) {
+                    this->slot = -1;
+                    if (this->hud) this->hud->SetItem(-1, 0);
+                } else this->timer = 1;
             }
         }
     }

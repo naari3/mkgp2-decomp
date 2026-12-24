@@ -156,13 +156,13 @@ void clCSPartsConquer::Update() {
             state = 3;
             t = 0.0f;
             SpriteGroup_CreateOrInit(&anims[2], &sResultSceneMarkerId, 0, pos.x, pos.y);
-            SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EA2, s_cupParam[slot][frameOff]);
-            SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EAA, s_cupParam[slot][frameOn]);
+            anims[2]->SetAnimParamCached(0x1EA2, s_cupParam[slot][frameOff]);
+            anims[2]->SetAnimParamCached(0x1EAA, s_cupParam[slot][frameOn]);
         }
         break;
     case 3:
         if (!SpriteAnim_IsPlaying(anims[2]->sprite)) {
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[slot][frameOff], s_cupParam[slot][frameOn]);
+            anims[1]->SetAnimParamCached(s_cupParam[slot][frameOff], s_cupParam[slot][frameOn]);
             t = 0.0f;
             state = 4;
             SpriteAnimHandle_Flush(anims[2]);
@@ -282,7 +282,7 @@ clCSPartsConquer::clCSPartsConquer() {
     SpriteGroup_CreateOrInit(&anims[1], &sResultSceneBottomId, 0, 320.0f, 384.0f);
     SpriteGroup_CreateOrInit(&anims[3], &sResultSceneTopFxId, 1, 320.0f, 85.0f);
     SpriteGroup_CreateOrInit(&anims[4], &sResultSceneBottomFxId, 1, 320.0f, 384.0f);
-    SpriteAnimParamBlock_SetAnimParamCached(anims[0], 0x1529, s_cupAnim[slot]);
+    anims[0]->SetAnimParamCached(0x1529, s_cupAnim[slot]);
     anims[3]->sprite->alpha = 0.0f;
     anims[4]->sprite->alpha = 0.0f;
     {
@@ -291,7 +291,7 @@ clCSPartsConquer::clCSPartsConquer() {
     }
     for (i = 0; i < 8; i++) {
         if (cleared[i] == 1) {
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[i][0], s_cupParam[i][frameOn]);
+            anims[1]->SetAnimParamCached(s_cupParam[i][0], s_cupParam[i][frameOn]);
         }
     }
     tm.font = 1;

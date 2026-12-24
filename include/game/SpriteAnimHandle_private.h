@@ -54,6 +54,7 @@ struct SpriteAnimHandle {
     }
 #ifdef __cplusplus
     void SetKey(int key, int param);
+    void SetAnimParamCached(int oldParam, int newParam);
     void Reload(int arg);
 #endif
 };

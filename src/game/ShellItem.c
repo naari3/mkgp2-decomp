@@ -27,6 +27,8 @@
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
 #include "game/KartItem.h"
 extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, (float *)&b); }
+#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
@@ -37,10 +39,7 @@ extern struct ItemObject *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
 extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, struct KartDriver *target);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
+#include "game/SoundMgr_SE.h"
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float k1, float k2, float k3);
 extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
@@ -126,8 +125,6 @@ static void ShellItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
-    Vec hitVel;
-    Vec sePos;
 
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
@@ -136,8 +133,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:
-        hitVel = sub->anchor;
-        Vec3_AddNormalizedXZ(self, &sub->vel.x, (float *)&hitVel);
+        Vec3_AddNormalizedXZ(self, &sub->vel.x, sub->anchor);
         if (sub->timers[0] == 0) {
             self->step = 2;
             self->subStep = 0;
@@ -149,8 +145,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
             if (sub->u00.directHit != 0) {
                 ItemHit_Dispatch(self, 0, &self->position.x, sub->target);
             }
-            sePos = self->position;
-            SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
+            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             sub->anchor.y = 2.0f;
             sub->anchor.x *= 0.2f;
             sub->anchor.z *= 0.2f;
@@ -248,7 +243,6 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     Vec posCopy;
     Vec localPos;
     Vec localVel;
-    Vec sePos;
     int collision;
     float speedCap;
     float scaleF;
@@ -419,8 +413,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
-                sePos = self->position;
-                SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
+                SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
                 self->state = ITEM_STATE_REACT;
                 self->step = ITEM_STEP_SETUP;
                 self->mode = 4;

@@ -664,7 +664,7 @@ void clFlowChara::Draw() {
         if(stats[1]) SpriteAnim_Draw(stats[1]);
         if(stats[2]) SpriteAnim_Draw(stats[2]);
         if(owner && owner->Ready()) {
-            LObjList_ApplyForCObj(lightList); owner->DebugFlush();
+            lightList->ApplyForCObj(); owner->DebugFlush();
             if(alternateNormals[selection]) Object_RenderJObjTree(alternateNormals[selection],7);
             if(models[selection]) models[selection]->Draw();
             if(normals[selection]) Object_RenderJObjTree(normals[selection],7);

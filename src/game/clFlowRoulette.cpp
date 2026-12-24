@@ -186,9 +186,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     SpriteGroup_CreateOrInit(&groups[2], &sRouletteSlotRightId, 0, 524.0f, 160.0f);
     SpriteGroup_CreateOrInit(&groups[3], &sRouletteBottomId, 0, 320.0f, 360.0f);
     for (i = 0; i < 3; ++i) {
-        SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ECF, 0x1ECD);
-        SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ED1, 0x1ECD);
-        SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ED3, 0x1ECD);
+        groups[i]->SetAnimParamCached(0x1ECF, 0x1ECD);
+        groups[i]->SetAnimParamCached(0x1ED1, 0x1ECD);
+        groups[i]->SetAnimParamCached(0x1ED3, 0x1ECD);
         for (int j = 0; j < 4; ++j) {
             textures[i][j]->color = 0xFFFFFF00;
             TexMgr_ApplyAlign(textures[i][j]);
@@ -499,7 +499,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     TexMgr_SetPos(this->textures[slot][3], pos.x, pos.y);
 
     Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);
-    SpriteAnimParamBlock_SetAnimParamCached(this->groups[slot], 0x1ECF, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(this->groups[slot], 0x1ED1, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(this->groups[slot], 0x1ED3, 0x1ECD);
+    this->groups[slot]->SetAnimParamCached(0x1ECF, 0x1ECD);
+    this->groups[slot]->SetAnimParamCached(0x1ED1, 0x1ECD);
+    this->groups[slot]->SetAnimParamCached(0x1ED3, 0x1ECD);
 }
