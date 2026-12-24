@@ -230,7 +230,7 @@ void ItemHitRegistry_Reset(void) {
 #include "game/types/Vec.h"
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
-extern void DrawEffect_Free(struct DrawEffect *e);
+#include "game/DrawEffectPool.h"
 struct VfxSlot;
 extern void VfxSlot_BindResource(struct VfxSlot *slot, int res);
 extern void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, int enabled);
@@ -1995,7 +1995,6 @@ extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
 extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
 extern int JointByName_GetWorldPosition(Vec *out, struct SpriteSlot *slot, const char *name);
-extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }
 
 static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
