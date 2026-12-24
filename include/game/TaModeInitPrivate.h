@@ -144,7 +144,7 @@ void SetPlayerCarObject(struct clCarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 struct KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 float RaceScene_GetPerspFovyForCup(void);
-unsigned char *GetKartSlotKartVariant(int slot);
+struct KartDriver *GetKartSlotKartVariant(int slot);
 
 void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);

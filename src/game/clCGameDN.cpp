@@ -74,20 +74,15 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void ProcessSystemTick(const char *msg);
-struct RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
-int GetKartStartSlot(int);
-int GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/car.h"
 void KartMovement_EquipItem(KartDriver *driver, int item);
-void SetPlayerCarObject(struct clCarObject *car);
 struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
-void SetCourseScene3D(clCamera *scene);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 }
@@ -100,8 +95,6 @@ int MiniGame_GetTimerValue(void);
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
 extern "C" {
-int GetDisplayBufferIndex(void);
-float GetCourseStartYaw(void);
 }
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
@@ -196,10 +189,8 @@ extern "C" {
 extern class clShadow *g_raceCamera;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-void SetPlayerCarObject(struct clCarObject *car);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
-struct RaceContextSlot *GetRaceContextPtr(void);
 void SpriteHandle_ResetAll(void);
 }
 
@@ -633,7 +624,6 @@ extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern const float g_jumpDistanceHudPos[14];
-struct RaceContextSlot *GetRaceContextPtr(void);
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
@@ -940,7 +930,6 @@ extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
 float KartMovement_GetVelocityMagnitude(KartDriver *driver);
 float *KartMovement_GetVelocityPtr(KartDriver *driver);

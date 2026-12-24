@@ -22,7 +22,7 @@ extern const float g_attractFadeFrames;
 extern const Vec demoZero1, demoZero2;
 extern Vec g_playDemoEye, g_playDemoInterest;
 int BattleRoulette_TickAndGetCounter();
-struct RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 struct KartDriver;
 float CalcSoundDirection(struct KartDriver *, struct PathManager *, float *, int);
 int KartMovement_GetCurrentItemId(struct KartDriver *);
@@ -43,7 +43,6 @@ void Jyugemu_ReverseFlag_Tick(void *);
 int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int, int, float, float);
 int RaceResult_InsertSortedRank(int, int, float, float);
-void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 #include "game/CObjLineBuffer.h"
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void KartMovement_ResetOnGoal(struct KartDriver *);

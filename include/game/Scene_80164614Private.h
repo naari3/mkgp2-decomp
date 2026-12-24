@@ -47,7 +47,7 @@ void ReplayRandCursor_Reset(REG_ARGS1(void *)); /* the callee ignores its parame
 void srand(unsigned int);
 void Rand_SetSeedDebug(int);
 unsigned char RandSeedDebug_SetEnable(unsigned char);
-void SetTimerModeEnabled(int);
+#include "game/clGame.h"
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
 void *AllocArray(unsigned long);
@@ -61,8 +61,6 @@ void DVDLoad_RecordOpStart(unsigned int);
 void OSFreeToHeap(int, void *);
 void DVDClose(DVDFile163 *);
 void RaceSlot_ResetAll();
-int VSMode_SeedRandomItemSequence(int, int, int);
-int RaceSlot_InitSlot(int, int, int, int, int);
 void HSD_FObjForceLinearInterp(int);
 void SetLocalPcbRole(int);
 void ItemUse_ResetAllKartUseSlots();
@@ -70,10 +68,7 @@ void RaceScene_ClearPlayerSlotPointers();
 #include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
 HSD_LObj *HSD_LObjLoadDesc(void *);
-void *GetCourseBgmEntry(void);
 void CoinSystem_Init(int, int);
-int GetKartStartSlot(int);
-int GetStartPosition(int idx, float *x, float *y, float *z);
 float GetCourseStartYaw();
 struct KartDriver;
 void KartItem_SetPlayerName(struct KartDriver *, PlayerData *);

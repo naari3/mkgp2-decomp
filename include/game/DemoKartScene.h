@@ -41,7 +41,7 @@ typedef float Mtx[3][4];
 #include "game/types/KartDriver.h"
 #include "game/types/TornadoEffect.h"
 
-extern "C" int GetDisplayBufferIndex(void);
+#include "game/clGame.h"
 
 /* The demo's kart: a KartDriver built at the display buffer in use. */
 struct DemoDriver : KartDriver {
@@ -96,20 +96,17 @@ void ItemObjectManager_Update(void);
 void ItemObjectManager_Render(void);
 void ItemObjectManager_Reset(void);
 void CourseObjectManager_Init(void);
-void ProcessSystemTick(const char *msg);
 unsigned char clNormal3D_SetAnimLoop(clNormal3D *n, float x, struct clNormal3D *a, float y, float z, float w);
 void clNormal3D_Exec(clNormal3D *n);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void Object_DtorWithGXSync(clNormal3D *n, int del);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
-void SetCourseScene3D(clCamera *scene);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
 void SceneDrawList_Reset(void);
 void TransparentDraw_RemoveByOwner(int handle);
 void TransparentDraw_SortAndDispatch(void);
 #include "game/BootDispatcher.h"
-void SetPlayerCarObject(struct clCarObject *car);
 void clDrawMan_Buckets_Reset(DrawMan *dm);
 void clDrawMan_EndFrame_NoOp(DrawMan *dm);
 void clDrawMan_Buckets_Dispatch(DrawMan *dm);

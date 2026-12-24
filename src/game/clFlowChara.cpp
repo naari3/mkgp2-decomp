@@ -154,7 +154,7 @@ extern void SetKartVariant(int v);
 /* 0x801C4EA8: the clFlowChara constructor. */
 extern "C" {
 
-extern void SetSyncTarget(int);
+#include "game/clGame.h"
 extern void SetCourseParams(int, int, int, int);
 extern void PreloadResource(int);
 extern int GetCoinMilage(PlayerData *playerData);

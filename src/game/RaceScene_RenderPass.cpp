@@ -180,31 +180,20 @@ extern int g_humanPlayerCount;
 extern PathManager *g_raceRankingPathObject;
 
 void SetSyncTarget(int target);
-void ItemUse_ResetAllKartUseSlots(void);
+#include "game/clGame.h"
 void RaceScene_ClearPlayerSlotPointers(void);
-void ProcessSystemTick(const char *msg);
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 #include "game/clLineManager.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
-void *GetCourseBgmEntry(void);
-int GetDisplayBufferIndex(void);
 int GetKartStartSlot(int displayIdx);
-int GetStartPosition(int idx, float *x, float *y, float *z);
-float GetCourseStartYaw(void);
-int GetKartSlotCharId(int slot);
 #include "game/car.h"
-void SetPlayerCarObject(struct clCarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 KartModelFiles *GetKartModelNameEntry(int charId, int variant);
-float RaceScene_GetPerspFovyForCup(void);
-struct KartDriver *GetKartSlotKartVariant(int slot);
 #include "game/ItemSelect.h"
-void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -234,7 +223,6 @@ void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-unsigned char IsRaceStarted(void);
 float CalcSoundDirection(struct KartDriver *render, PathManager *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
@@ -254,9 +242,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HitMessageOverlay_FrameUpdate(void);
-void RaceResult_StoreLatest(int charId, int pos, float best, float total);
-int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
-void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 
 
 #include "game/CObjLineBuffer.h"
@@ -267,7 +252,6 @@ void PlayStats_OnRace1stPlace_Stub(void);
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void IsTimerModeEnabled(void);
 void Jyugemu_ReverseFlag_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
