@@ -129,7 +129,7 @@ extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void SoundChannels_ClearAll(void);
 #include "game/clGameMain.h"
-HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"

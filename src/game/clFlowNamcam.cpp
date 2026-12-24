@@ -51,10 +51,7 @@ void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
 #include "game/PCBCheck.h"
 void ResetIOPorts(void);
 #include "game/BootDispatcher.h"
-int NamCam_GetImageHandle(void *out, int);
-void NamCam_LoadImage(void *handle, void *tex, void *out);
-void NamCam_End(void);
-void NamCam_Init(void);
+#include "game/NamCam.h"
 void SetSyncTarget(int);
 #include "game/PlayerData.h"
 int rand(void);

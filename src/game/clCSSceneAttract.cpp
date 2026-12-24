@@ -131,8 +131,7 @@ extern unsigned char ServiceValue_Get(void);
 int CreditMgr_GetCreditCount(int slot);
 void GXDrawDone(void);
 unsigned char GetVBlankFlag(void);
-void NamCam_End(void);
-void NamCam_Init(void);
+#include "game/NamCam.h"
 void OperationClock_Commit(void);
 void RumbleUpdate(void);
 extern void SetSyncTarget(int target);
@@ -157,8 +156,6 @@ extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
 extern const char *g_attractKindNames[];
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
-extern int NamCam_GetImageHandle(void *out, int arg);
-extern void NamCam_LoadImage(void *handle, void *buf, void *out);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/TextRenderer_Draw.h"
 extern void JObj_Hide();

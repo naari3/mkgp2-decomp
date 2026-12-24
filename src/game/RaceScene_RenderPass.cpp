@@ -160,7 +160,7 @@ extern HudManager *g_raceHud;
 void SoundChannels_ClearAll(void);
 #include "game/DrawEffectPoolFns.h"
 #include "game/clLineManager.h"
-HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/RaceContext.h"
 #include "game/car.h"
 #include "game/ItemSelect.h"

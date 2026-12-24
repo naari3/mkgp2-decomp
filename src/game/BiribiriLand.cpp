@@ -559,7 +559,7 @@ clCGamePC::~clCGamePC()
 extern "C" {
 void SoundChannels_ClearAll(void);
 #include "game/clGameMain.h"
-struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
 extern const char *g_biribiriObjFiles[];
