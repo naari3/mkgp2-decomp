@@ -543,7 +543,7 @@ boundaries.
 | sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
 | sdata2_806D8B00 | clItemboxCheck | FindWithinRadiusXZ's text changes with literals |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
-| sdata2_806D9E20 | clFlowGpPlease | literal order |
+| sdata2_806D9E20 | clFlowGpPlease | literal order (255 before 640/480 in clFilterNode::Draw; thread_tips. Also tried 12-24: a function-local `static const float` 255 is weak, sits at the front and the literal is still pooled at the end) |
 | sdata2_806DA428 | clEnemyRunInterface | a header alias shared with another unit, and a dynamic initializer reads lbl_806DA548 |
 | sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
 | sdata2_806DAEC0 | clCpop | same: it already owns the range after it (0x806DAED8) |
