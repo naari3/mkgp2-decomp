@@ -7329,6 +7329,16 @@ Fast check: compile the file without the stand-in and print the object's
 .sdata2 as floats beside the target's (ten lines of Python over the ELF
 section); the values that moved name the helper.
 
+In a unit built with `-inline deferred,noauto` an ordinary helper is not
+expanded (its calls stay `bl`). `#pragma push` / `#pragma auto_inline on`
+around the helper's definition alone makes its callers expand it, and the
+helper keeps its own turn at its place in the file (lane 2, 12-24:
+CardCreate_Page's CardRwStatus_Draw, the status line ten card pages print,
+and csSceneCoinMilage's CoinMilage_FadeIn replaced two uncalled stand-ins
+that only held their literals; `inline` instead numbers the literals in
+each caller, and both units fail without noauto). The pragma is marked
+fakematch (pragma); it is still better than a function nothing calls.
+
 ## A stand-in that prints the whole pool: remove it, compile, read the few strings that move (12-24, fable thread)
 
 clMiyazaki.cpp had an uncalled `PrintPool` that named all 86 strings of the
