@@ -537,8 +537,10 @@ boundaries.
 | sdata2_806D4E48 | Tachometer.c | literal order: RenderDigits' constants come before UpdateDisplaySpeed's in the target, the reverse when compiled (tried 12-24). Compiled as C++ (`-lang=c++`, extern "C") every function still matches and the order is the same; with `-inline deferred` too. Untested: a dead function in front that read the six constants |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | the unit already owns the start of its pool (0x806D51A0); own_pool does not extend an owned range, and the rest is in two files |
 | sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
-| sdata2_806D7048, 7130, 7300 | clCGameDK, clCGameKP, clCGameMR | each unit already owns the first 8 bytes of its pool; own_pool does not extend an owned range |
-| sdata2_806D7320, 7380 | BiribiriLand, RivalRun | same: they already own the first 8 bytes |
+| sdata2_806D7130 | clCGameKP | lbl_806D7270 is declared as something else than a float (`OWN_POOL_EXTEND=1` widens an owned range since 12-24; clCGameDK took its pool that way) |
+| sdata2_806D7300 | clCGameMR | literal order (tried with `OWN_POOL_EXTEND=1`) |
+| sdata2_806D7320 | BiribiriLand | literal order (tried with `OWN_POOL_EXTEND=1`) |
+| sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
 | sdata2_806D8B00 | clItemboxCheck | FindWithinRadiusXZ's text changes with literals |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
 | sdata2_806D9E20 | clFlowGpPlease | literal order |

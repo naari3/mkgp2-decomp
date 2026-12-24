@@ -4710,6 +4710,7 @@
     "@704": "sdata_806CF750_data_8048EEE8"
   },
   "src/game/clCGameDK.cpp": {
+    "#preserve_comment": "1",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "s_iconPos": "NkIconPositions",
     "__dl__FPv": "MemoryManager_TimedFree",
