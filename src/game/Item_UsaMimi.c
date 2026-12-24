@@ -87,6 +87,8 @@ extern void CarrotItemEffect_Update(void);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -102,7 +104,6 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Vec root;
     Vec hand;
     Vec pos;
-    Vec dir;
     int i;
     ItemObject *carrot;
     DrawEffect *e;
@@ -150,8 +151,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     }
-    dir = sub->anchor;
-    Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+    Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->vel);
     Item_DecayVelocityScalar(self, 2.0f);
 }

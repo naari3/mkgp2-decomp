@@ -18,6 +18,8 @@
 typedef float Mtx44[4][4];
 
 #include "game/DrawEffectSpawn.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern void Effect_SeC2_PositionalUpdate(struct DrawEffect *);
 extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *e, Mtx44 m, float speed);
 
@@ -87,7 +89,6 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     Vec t4;
     Vec b;
     Vec a;
-    Vec p;
     float w;
 
     switch (self->step) {
@@ -199,8 +200,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
             Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
             Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-            p = self->position;
-            Mtx44_Translate(m, m, &p);
+            Mtx44_Translate(m, m, self->position);
             if (self->sprite.animated != 0) {
                 Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, sub->u18.animSpeed);
             } else {

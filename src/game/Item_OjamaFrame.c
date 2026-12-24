@@ -288,6 +288,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -298,7 +300,6 @@ void Item_Tick_OjamaFrame(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
-    Vec tp;
     Vec *cam;
     float pitch;
     float yaw;
@@ -397,8 +398,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     Matrix4_PreMultiplyRotZ(self->rotation.z, m.m, m.m);
     Matrix4_PreMultiplyRotX(pitch, m.m, m.m);
     Matrix4_PreMultiplyRotY(yaw, m.m, m.m);
-    tp = self->position;
-    Mtx44_Translate(m.m, m.m, &tp);
+    Mtx44_Translate(m.m, m.m, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m.m);
     if (sub->fx != 0) {
         Vec3_Copy(&sub->fx->pos, &self->position);

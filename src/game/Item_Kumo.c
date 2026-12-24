@@ -436,6 +436,8 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 }
 
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
@@ -483,8 +485,6 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 {
     Vec g;
-    Vec apPos;
-    Vec apVel;
     float range;
     float speedCap;
     int hit;
@@ -598,9 +598,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
-            apVel = self->velocity;
-            apPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;

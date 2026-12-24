@@ -1634,6 +1634,9 @@ No renames. MukadeItem.c (the port has a patch for it) lost the local
 `Vec normal` in the wall bounce of its thrown state: the call is now
 `Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2)` through the
 file-local `Item_BounceOffWall_ByValue` inline added after the includes.
+Item_HigeMissile.c (patched by the port) lost `Vec localPos; Vec localVel;`
+in the same way: `Item_ComputeYawRelativeApproach(&self->velocity,
+ItemTracker_GetTargetKart(self), self->position, self->velocity)`.
 The same edit in Item_PrincessBird.c, Item_UsaMimi.c,
 Item_ItemFuuinMisile.c, Item_PetitMonster.c and Item_BossGaraga.c, and in
 GabyouTriple.c `Mtx44_Translate` takes `self->position` by value.

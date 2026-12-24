@@ -20,6 +20,8 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/SoundMgr_SE.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
@@ -100,8 +102,6 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec posCopy;
-    Vec localPos;
-    Vec localVel;
     float range;
     float speedCap;
     int collision;
@@ -152,10 +152,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        localVel = self->velocity;
-        localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;

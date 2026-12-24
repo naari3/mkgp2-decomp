@@ -7006,6 +7006,17 @@ adjacent, is the home.
   (`bounce`), PowItem.c, Item_OjamaFrame.c, Item_KannsyakuDama.c; those
   are real locals or need the other temporaries of the function found
   first. /tmp scan: a Vec local with one assignment and one `&x` use.
+- The same test run over every by-value helper the repository already has
+  (scratch tool: per unit and function, add the helper, turn each `&copy`
+  into the copied expression, compare the object): 21 more cases in 19
+  units were temporaries (Item_ComputeYawRelativeApproach x8 units,
+  Mtx44_Translate x7, Vec3_AddNormalizedXZ x4, ItemObject_GetGroundTypeAt
+  in Item_Explosion.c, VfxSlot_SetPositionFromVec in VfxLaugh.c); 66
+  differ and 35 did not compile (a prototype in the file that disagrees
+  with the helper, mostly SoundMgr_PlaySE_Positional and
+  ItemObject_GetGroundTypeAt). The helper has to cover every call of the
+  function in the file, so one call with a real local makes the whole
+  function "differs"; those want a per-call try.
 - Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
   `extern "C"` after two type fixes (the `(void *)` cast on
   `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in
