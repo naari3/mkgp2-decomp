@@ -1635,6 +1635,16 @@ Static inlines only, no symbol changes. voice/RaceVoice.cpp:
 are `SpriteVoice_Select`; `SelectEvent` is `Goal_SelectFirst`;
 `StopStream` is `StopCurrentVoice`. Item.c: `Timer_Tick` is
 `DrawEffect_TickTimer`. kartmove/KartMovement.cpp: `VecSet` is `SetV3`.
+Second pass (same-text inlines, same parameters): DrawEffectKartFx.c
+`SetPosition` is `VfxSlot_SetPositionFromVec_ByValue`; GabyouItem.cpp
+`DecayLifetime` is `TickDecayLifetime`; Item.c
+`ItemCollision_GetContactKart` is `ItemHit_GetContactKart`; KartItem.cpp
+`HSD_JObjMtxIsDirty_p8` is `HSD_JObjMtxIsDirty`; PcbConn.cpp
+`TCPConn_SendMask` is `TCPConn_SelectMask`; StrPcbDevice.cpp
+`StrPcb_HasErrorInt` is `HasErr`; clFlow.cpp `SetPosition` is
+`SpriteObj_SetPos`; KartMovement.cpp `MatrixIdentity` is `Identity`;
+RaceVoice.cpp `AdvanceGoalLine` is `RaceVoice_AdvanceGoalLine` and
+`Goal_EntryParticipant` is `MidRaceParticipant`.
 EnmyFaceEffect.cpp: `RotMtxVec` is `RotMtx`. DrawEffectKartFx.c:
 `AdvanceTimers` and `Timers` are `DrawEffect_TickTimers`. The port
 patches of RaceVoice.cpp, DrawEffectKartFx.c, GabyouItemHeld.cpp,

@@ -1511,12 +1511,6 @@ extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D9728;
 extern const double lbl_806D96F0;
 }
 
-static inline void MatrixIdentity(Matrix44 *a) {
-    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) a->m[i][j] = 0.0f;
-    a->m[0][0] = a->m[1][1] = a->m[2][2] = a->m[3][3] = 1.0f;
-}
-
-
 static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {
     float tmp[16];
     float *out;
@@ -1579,9 +1573,9 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     pos.Set(x, 0.0f, z);
     prev.Set(pos.x, pos.y, pos.z);
     yaw = angle;
-    MatrixIdentity(&orientation);
+    Identity(&orientation);
     Matrix44 rotation;
-    MatrixIdentity(&rotation);
+    Identity(&rotation);
     float radians = (float)(0.017453292519943295 * yaw);
     float c = (float)cos(radians);
     float sn = (float)sin(radians);
@@ -1590,7 +1584,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     MatrixMultiply(&rotation, &rotation, &orientation);
     orientation = rotation;
     for (int i = 0; i < 16; i++) ((float *)&previous)[i] = ((float *)&orientation)[i];
-    MatrixIdentity(&matrixD8);
+    Identity(&matrixD8);
     heading.Set(0.0f, 0.0f, 0.0f);
     velocityDelta.Set(0.0f, 0.0f, 0.0f);
     desiredVelocity.Set(0.0f, 0.0f, 0.0f);
@@ -1601,7 +1595,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; wheelSpin = 0.0f; driveWheelSpin = 0.0f;
     v1ec.Set(0.0f, 0.0f, 0.0f);
     impulse.Set(0.0f, 0.0f, 0.0f);
-    MatrixIdentity(&matrix204);
+    Identity(&matrix204);
     hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; field24c = 1.0f; field250 = 0.0f;
     field1c0 = 0.0f; landed = 0;
     groundNormal.Set(0.0f, 1.0f, 0.0f);

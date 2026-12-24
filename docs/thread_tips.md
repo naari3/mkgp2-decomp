@@ -7009,6 +7009,13 @@ unit alone, keep it when every section hash is the same":
   KartMovement.cpp `VecSet` into `SetV3`. NOT foldable although the text
   is the same: RaceVoice.cpp `TickCharacter` (declares `voice` first) and
   `RaceVoice_Character` as a forwarder.
+  A second pass over pairs with the same text AND the same parameter
+  list folded eleven more (list in docs/notes/function_renames.md). Not
+  foldable: CarBodyDamage `*Mtx_Identity`, TransitionEffect `*Camera`,
+  clFlowCourse `FlowSetSpritePosition` / `FlowCourseCup`. Left for the
+  lane that owns them: the pairs in ThinkBoxCreate, clCGameDN, clEzMenu,
+  clMnYesNoWindow (0x801D0000 and up; all fold with the same object) and
+  the per-function `_ByValue__*` copies of DrawEffectSpriteFx.c.
 - EnmyFaceEffect.cpp `RotMtxVec(v, rot)` was `RotMtx(rot, v.x, v.y, v.z)`
   written out: the three reads in z, y, x order are the arguments being
   evaluated last to first.

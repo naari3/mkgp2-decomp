@@ -250,14 +250,6 @@ extern "C" {
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
-static inline bool DecayLifetime(ItemObject *item, float decay)
-{
-    item->sprite.alpha -= decay;
-    if (item->sprite.alpha < 0.0f)
-        return true;
-    return false;
-}
-
 void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialKartPosition;
@@ -285,7 +277,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (context->timers[0] == 0) {
-        if (DecayLifetime(item, 0.05f)) {
+        if (TickDecayLifetime(item, 0.05f)) {
             MarkFinished(item);
             return;
         }

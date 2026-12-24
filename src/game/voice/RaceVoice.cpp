@@ -2755,9 +2755,6 @@ void RaceVoice_TickFinalLapCall(void) {
 
 extern unsigned char g_voiceFirstLapCallDone;
 extern int g_voiceFirstLapCount;
-static inline void AdvanceGoalLine(float **line) {
-*line += (g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4;
-}
 static inline float *GetGoalLine(void) {
     return &g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4];
 }
@@ -3023,9 +3020,6 @@ extern unsigned char g_voiceGoalTriggered;
 extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_goalTriggerPlayerIndex, g_goalFanfarePlayerId;
 RaceEntry *g_voiceRankEntries[8];
-static inline int Goal_EntryParticipant(RaceEntry *entry) {
-    return entry->kart->participantIndex;
-}
 static inline void Goal_RoundOffset(int *offset, int reverse) {
 *offset = g_longRoundFlag * 8 + reverse * 4;
 }
@@ -3165,7 +3159,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
         }
     }
     default: {
-        int diff = g_raceRankingPathObject->CompareKartProgress(Goal_EntryParticipant(g_voiceRankEntries[0]), Goal_EntryParticipant(&g_raceEntryArray[g_taMinLapPlayerIndex]));
+        int diff = g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(g_voiceRankEntries[0]), MidRaceParticipant(&g_raceEntryArray[g_taMinLapPlayerIndex]));
         if (diff < 3) {
             VoiceQueue_Push(0x20D, -1, 0, 1);
             VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);

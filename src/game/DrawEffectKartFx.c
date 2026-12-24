@@ -806,11 +806,6 @@ void KartFx_BoostExhaustRayTick(DrawEffect *);
 
 int Rand_RangeIntMax(int);
 
-static inline void SetPosition(void *slot, Vec pos)
-{
-    VfxSlot_SetPositionFromVec(slot, &pos);
-}
-
 #include "game/LUT_Trig.h"
 
 extern double atan2(double, double);
@@ -1573,7 +1568,7 @@ void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self)
     self->vel.y -= 0.09f;
     Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &origin, &self->offset);
-    SetPosition(&self->slot, self->pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {

@@ -1157,11 +1157,6 @@ extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, 
 int CreditMgr_GetCoinsPerCredit(int);
 }
 
-static inline void SetPosition(Sprite *sprite, float x, float y) {
-    sprite->x = x;
-    sprite->y = y;
-}
-
 extern "C" void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
     if (player == -1 && g_flowCoinSprite == 0) return;
@@ -1178,7 +1173,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(0x1D64);
         g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);
         g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(0x1D66);
-        SetPosition(g_flowCoinSprite, 560.0f, 453.0f);
+        SpriteObj_SetPos(g_flowCoinSprite, 560.0f, 453.0f);
         g_flowCoinSprite->SetFlag(1);
         g_flowCoinSprite->layer = 7;
         if (cost != -1) {

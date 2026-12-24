@@ -2382,25 +2382,6 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     return 0;
 }
 
-static inline KartDriver *ItemCollision_GetContactKart(ItemObject *self)
-{
-    ItemWorkCommon *w;
-    int slot;
-
-    if (self == 0) {
-        return 0;
-    }
-    w = &self->common;
-    if (w->contactState == 0) {
-        return 0;
-    }
-    slot = w->contactSlot;
-    if (slot == -1) {
-        return 0;
-    }
-    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
-}
-
 static inline unsigned char ItemCollision_HasFlag(ItemEffectBus *st, unsigned long long mask)
 {
     unsigned char r;
@@ -2493,7 +2474,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     if (!ItemCollision_IsContactActive(self)) {
         return 0;
     }
-    kart = ItemCollision_GetContactKart(self);
+    kart = ItemHit_GetContactKart(self);
     if (kart == 0) {
         return 5;
     }
