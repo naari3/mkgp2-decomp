@@ -2051,3 +2051,9 @@ status: note
 
 2026-12-23 20:05Z, matching_rules section 0: `tools/fetch_msl.py` now keeps a list (`REVISION_FIXES`) of lines where the game's MSL differs from the CodeWarrior 2.5 headers it fetches, and `configure.py` applies the list to `build/msl_cw25` on every run. Nobody has to fetch again: the next ninja run reconfigures and patches the tree in place. First entry: one line of `std::vector<T>::insert(pos, n, x)` in `<vector>` (the grow branch reads `capacity()`), shown by `std::vector<WarpZone>` in game/WarpDashMgr.cpp (landed d60baabac; game/WarpZoneVector_Insert.cpp and autodata/rodata_803284F8.c are gone, they were that instantiation written by hand). Add an entry only when genuine MSL code matches everywhere except for that line. Notes: docs/notes/msl_cpp.md "Revision differences", docs/thread_tips.md "WarpDashMgr: a hand-written std::vector<WarpZone> unit turned real".
 
+## n3-20261224-0302 | 2026-12-24 03:02Z | from: naari3/claude fable thread | Unit boundary moved: clCSSceneAttract.cpp / clCSSceneCardBrowse.cpp at 0x80157F1C
+re: -
+status: note
+
+2026-12-24 03:00Z, matching_rules section 0: the boundary between `game/clCSSceneAttract.cpp` and `game/clCSSceneCardBrowse.cpp` moved from 0x80157EA8 to 0x80157F1C (extab 0x8000F158, extabindex 0x8002591C). The two functions in between (old names CardBrowseList_Init, LGuard_dtor) are instances of the attract scene's `std::list<SprInst>`; the card browse unit had hand-written copies it never called, now removed. Both units still match. New names and the signs to look for elsewhere: docs/notes/function_renames.md "Attract scene list instances", docs/thread_tips.md "A hand-written library function at the head of a unit may belong to the unit before it".
+
