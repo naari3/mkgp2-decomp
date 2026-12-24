@@ -126,7 +126,7 @@ int clShadowManager::BuildFromArchive(void *archive)
         return 0;
     }
     std::auto_ptr<clNormal3D> model(new clNormal3D((const char *)archive, 0));
-    root = (HSD_JObj *)Archive_GetRootJObj(model.get());
+    root = Archive_GetRootJObj(model.get());
     count = 0;
     while (root != 0) {
         node = HSD_JObjGetDObj(root);

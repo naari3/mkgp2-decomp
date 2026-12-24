@@ -2364,7 +2364,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
             camera.y = 0.0f;
             camera.z = -view[2][2];
             Vec3_Normalize(&camera, &camera);
-            float dot = Vec3_Dot((Vec3 *)&camera, (Vec3 *)&forward);
+            float dot = Vec3_Dot(&camera, &forward);
             if (dot > 0.25f) dot = 0.25f;
             if (dot < (-0.25f)) dot = (-0.25f);
             clMslDisp *overlay = obj->mslDisp;
@@ -2711,7 +2711,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->mslDisp=new clMslDisp();
         HUD28 *h28=(HUD28 *)this->fAllDisp;
         if (h28) { h28->x=390.0f; h28->y=350.0f; }
-        clMslDisp *h16=(clMslDisp *)this->mslDisp;
+        clMslDisp *h16=this->mslDisp;
         if (h16) { h16->x=310.0f; h16->y=180.0f; }
     } else { this->fAllDisp=0; this->mslDisp=0; }
     this->tireFX=new KartTireFX(characterId,mode,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);

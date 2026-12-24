@@ -31,7 +31,7 @@ static inline HSD_PObj *GetJointPObj(HSD_JObj *j) {
 }
 static inline Vec3f *GetPosition(HSD_JObj *j) {
     if (!j) __assert("jobj.h",0x3E4,"jobj");
-    return (Vec3f *)&j->translate;
+    return &j->translate;
 }
 
 extern "C" {

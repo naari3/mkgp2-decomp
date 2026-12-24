@@ -706,7 +706,7 @@ void clCGameRB::Draw() {
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
-        ((HudManager *)hud)->DrawAll();
+        hud->DrawAll();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7F);
     }
@@ -775,7 +775,7 @@ int clCGameRB::Update()
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     {
     bool flag;
-    clInputInterface *input = (clInputInterface *)InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_raceEnded != 1) {
         float accelerator;
         float brake;

@@ -32,7 +32,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBShootingStar\n");
     model = 0; billboard = 0; count = 0; matrices = 0; particles = 0;
     delay = 0; randomIndex = 0; variationIndex = 0;
-    HSD_JObj *joint = (HSD_JObj *)ResolveJointByName(root, "RB_road_rb_star_joint");
+    HSD_JObj *joint = ResolveJointByName(root, "RB_road_rb_star_joint");
     count = 0;
     HSD_JObj *j;
     for (j = child(joint); j; j = next(j)) count++;

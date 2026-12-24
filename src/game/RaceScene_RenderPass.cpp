@@ -708,14 +708,14 @@ int clGameSingle::Update()
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(g_carObjects[0]->GetDriver(), &a, &b) == 1) {
             this->jyugemuReverse->SetState(1);
-            RaceVoice_TickOvertakeTimer(((KartDriver *)g_carObjects[0]->GetDriver())->raceSlot);
+            RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
             this->jyugemuReverse->SetState(0);
-            RaceVoice_ResetOvertakeCountdown(((KartDriver *)g_carObjects[0]->GetDriver())->raceSlot);
+            RaceVoice_ResetOvertakeCountdown(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
@@ -767,7 +767,7 @@ int clGameSingle::Update()
     this->hud->SetLapScale(g_currentLapTime);
     this->hud->SetBestLapTime(g_bestLapTime);
     this->hud->SetRacePosition(g_finalRacePosition);
-    this->hud->SetCoinCount(((KartDriver *)g_carObjects[0]->GetDriver())->coins);
+    this->hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
     TransitionEffect_Tick(Transition());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
@@ -785,7 +785,7 @@ int clGameSingle::Update()
             g_carObjects[0]->OnFallOff();
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
             g_itemSelects[0]->Reset(0);
-            g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
+            g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(g_playerKartSlot), g_finalRacePosition, g_bestLapTime,
                                    g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_playerKartSlot),

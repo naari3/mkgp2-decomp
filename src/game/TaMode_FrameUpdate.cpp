@@ -296,7 +296,7 @@ clGameTimeAttack::clGameTimeAttack() {
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
             KartMovement_EquipItem(g_taGhostCar->GetDriver(), 0x17);
-            ItemEffectBus_OrMask(((KartDriver *)g_taGhostCar->GetDriver())->itemBus, 0x8000000000ULL);
+            ItemEffectBus_OrMask(g_taGhostCar->GetDriver()->itemBus, 0x8000000000ULL);
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
@@ -400,11 +400,11 @@ clGameTimeAttack::~clGameTimeAttack()
     Tachometer_Destroy();
     delete hud;
     delete scene;
-    delete (LakituStart *)lakitu;
+    delete lakitu;
     delete jyugemuFlag;
     delete jyugemuReverse;
     delete lapBanner;
-    delete (PathManager *)g_taPathManager;
+    delete g_taPathManager;
     delete g_carObjects[0];
     if (camera != 0) {
         delete camera;
@@ -631,7 +631,7 @@ int clGameTimeAttack::Update()
             if (g_finalLapCoinJumpEnabled == 1) CoinJumpFlasher_Toggle(g_carObjects[0]);
             (g_carObjects[0])->OnFallOff();
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
-            g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
+            g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(&g_playerData, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
             Jyugemu_Flag_SetKartDriver(jyugemuFlag, (g_carObjects[0])->GetDriver());

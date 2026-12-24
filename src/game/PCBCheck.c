@@ -570,7 +570,7 @@ static inline u8 PeersReady(int role)
     u8 ready = 1;
     if (role != 0) {
         unsigned int scene = g_currentSceneState;
-        PcbLinkSlot* peer = (PcbLinkSlot *)g_pcbLinkSlots;
+        PcbLinkSlot* peer = g_pcbLinkSlots;
         for (i = 0; i < 4; ++i, ++peer)
             if (peer->hdr.bytes.head.role == role &&
                 PCB_HDR_SCENE(peer->hdr.word) != scene) ready = 0;
@@ -583,7 +583,7 @@ static inline void PeersReady2(int role, u8 *ready)
     int i;
     if (role != 0) {
         unsigned int scene = g_currentSceneState;
-        PcbLinkSlot* peer = (PcbLinkSlot *)g_pcbLinkSlots;
+        PcbLinkSlot* peer = g_pcbLinkSlots;
         for (i = 0; i < 4; ++i, ++peer)
             if (peer->hdr.bytes.head.role == role &&
                 PCB_HDR_SCENE(peer->hdr.word) != scene) *ready = 0;

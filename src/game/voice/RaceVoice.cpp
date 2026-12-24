@@ -3420,14 +3420,14 @@ short Voice_LookupCharacterLine(int course, int kart, short variant) {
     short result = 0x43;
 
     if (variant == 0) {
-        base = (short *)g_charRaceStartVoiceTable;
-        perKart = (short *)g_charRaceStartModeVoices;
+        base = g_charRaceStartVoiceTable;
+        perKart = g_charRaceStartModeVoices;
     } else if (variant == 1) {
-        base = (short *)g_characterVoices;
-        perKart = (short *)g_characterModeVoices;
+        base = g_characterVoices;
+        perKart = g_characterModeVoices;
     } else {
-        base = (short *)g_charGoalVoices;
-        perKart = (short *)g_charGoalModeVoices;
+        base = g_charGoalVoices;
+        perKart = g_charGoalModeVoices;
     }
     if (course > -1 && course < 13) {
         if (g_gameMode == GAMEMODE_VS) {
@@ -3607,8 +3607,8 @@ int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b) {
     if (b == 0) {
         return 0;
     }
-    g_raceEntryArray[a->raceSlot].rival = (KartDriver *)(b);
-    g_raceEntryArray[b->raceSlot].rival = (KartDriver *)(a);
+    g_raceEntryArray[a->raceSlot].rival = b;
+    g_raceEntryArray[b->raceSlot].rival = a;
     return 1;
 }
 
@@ -3831,7 +3831,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
     voice = RemapItemVoice(item);
     g_raceEntryArray[target->raceSlot].state = 3;
     g_raceEntryArray[kart->raceSlot].state = 2;
-    g_raceEntryArray[kart->raceSlot].driver = (KartDriver *)target;
+    g_raceEntryArray[kart->raceSlot].driver = target;
     if (g_gameMode == GAMEMODE_VS && !SyncSlot_GetHostSend()) return 1;
     if (g_goalFanfareTriggered) return 1;
     if ((int)g_bgmStateId == 7 && g_itemCallAttacker == kart->raceSlot && g_itemCallTarget == target->raceSlot) {
@@ -5044,7 +5044,7 @@ int VoiceSystem_Init(void) {
     if (cup == 6 && g_longRoundFlag == 1)
         g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup6Long);
     for (i = 0; i < 8; i++) {
-        RaceEntry *entry = (RaceEntry *)g_raceEntryArray + i;
+        RaceEntry *entry = g_raceEntryArray + i;
         entry->id = -1;
         entry->character = -1;
         entry->rank = 0;
