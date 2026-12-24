@@ -58,6 +58,18 @@ struct ItemColor;
 extern ItemColor *ItemClass_GetColor(int);
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
+/* The browse list's hand-written view (count + sentinel node). */
+struct ListNode {
+    ListNode *prev;
+    ListNode *next;
+    void *data;
+};
+struct DoublyLinkedList {
+    int count;
+    ListNode *last;
+    ListNode *first;
+    ListNode *End() { return (ListNode *)&last; }
+};
 void CardBrowseList_Init(DoublyLinkedList *l);
 DataBuf *LGuard_dtor(DataBuf *self, short flag);
 

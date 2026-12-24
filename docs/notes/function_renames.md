@@ -1559,6 +1559,36 @@ The panel's lists are std::vector in every unit, so the view names go:
 `CHOICEPANEL_SPRITE_LIST` / `CHOICEPANEL_TEXT_LIST` are gone
 (include/game/types/ChoicePanel.h names the vectors itself).
 
+## Task manager template instances (12-24)
+
+The menus' task list is the real `clYTaskManager<clMnTaskInterface>` in
+every unit (`FlowSceneList` is a typedef of it, include/game/types/
+FlowSceneList.h), so the instances carry their own names and the C-style
+calls are member calls (`list->Add(task, 0)`, `list->Find(id)`,
+`list->KillAll()`, `list->Count()` for the old `entries.count`):
+
+| old | new |
+| --- | --- |
+| `MnTaskManager_Add` | `Add__35clYTaskManager<17clMnTaskInterface>FP17clMnTaskInterfacei` |
+| `MnTaskManager_Find` | `Find__35clYTaskManager<17clMnTaskInterface>Fi` |
+| `MnTaskManager_KillAll` | `KillAll__35clYTaskManager<17clMnTaskInterface>Fv` |
+| `clYTaskManager_Dtor` | `__dt__35clYTaskManager<17clMnTaskInterface>Fv` |
+| `FlowSceneList_vtable_804E533C` | `__vt__35clYTaskManager<17clMnTaskInterface>` |
+| `__dt__Q23std25auto_ptr<13FlowSceneList>Fv` | `__dt__Q23std47auto_ptr<35clYTaskManager<17clMnTaskInterface>>Fv` |
+| `TaskList_Add` | `Add__34clYTaskManager<16clCTaskInterface>FP16clCTaskInterfacei` |
+| `TaskListBase_KillAll` | `KillAll__34clYTaskManager<16clCTaskInterface>Fv` |
+| `FlowSceneList_Find` | `Find__34clYTaskManager<16clCTaskInterface>Fi` |
+| `FlowSceneList_Contains` | `Contains__34clYTaskManager<16clCTaskInterface>Fi` |
+| `__dt__12TaskListBaseFv` | `__dt__34clYTaskManager<16clCTaskInterface>Fv` |
+| `clTimeupDisp_data_804ECAC0` | `__vt__34clYTaskManager<16clCTaskInterface>` |
+
+Gone: the hand-written `struct FlowSceneList` with its `ListNode` /
+`ListIter` / `DoublyLinkedList` (the card browser keeps a local copy of the
+last two for its own list), the C prototypes `MnTaskManager_Find/Add/
+KillAll`, `include/game/types/clMnTaskManagerY.h` (merged into
+`clMnTaskManager.h`), and the switches `CLYTASKMANAGER_MEMBERS`,
+`CLCTASKMANAGER_MEMBERS`, `FLOWSCENE_NO_TASKMANAGER`.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

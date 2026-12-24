@@ -4,7 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct FlowSceneList;
+#include "game/types/FlowSceneList.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,7 +12,7 @@ extern "C" {
 
 int MsgPopup_GetCurrent(void);
 void MsgPopup_Open(int id);
-void clMnTaskManager_Kill(struct FlowSceneList *, int);
+void clMnTaskManager_Kill(FlowSceneList *, int);
 
 #ifdef __cplusplus
 }

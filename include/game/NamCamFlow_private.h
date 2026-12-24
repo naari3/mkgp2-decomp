@@ -3,7 +3,6 @@
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #define FLOWSCENE_NO_COUNTERS /* game/NamCamCounters.h below */
-#define FLOWSCENE_NO_TASKMANAGER /* clMnTaskManager below */
 #include "game/FlowScene.h"
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
@@ -94,7 +93,7 @@ struct NamCamScaleHolder {
 #include "game/NamCamCountTask.h"
 /* The scene list the camera scene owns (its destructor is defined here, in
  * NamCamFlow_mntask.inc). */
-#include "game/types/clMnTaskManagerY.h"
+#include "game/types/clMnTaskManager.h"
 
 struct NamCamListHolder {
     clMnTaskManager *p;

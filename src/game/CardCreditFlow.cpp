@@ -268,7 +268,7 @@ void clMnCardRenew::Update() {
         if(this->choice) ChoicePanel_Close(this->choice); this->state=12; break;
     case 12: {
         unsigned char done=0;
-        if(this->list->entries.count<=0) done=1;
+        if(this->list->Count()<=0) done=1;
         if(this->choice) {
             if(this->choice->Closed()==1 && done==1) done=1; else done=0;
         }

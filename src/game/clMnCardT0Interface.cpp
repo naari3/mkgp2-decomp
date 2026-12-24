@@ -14,7 +14,7 @@ extern "C" {
 
 
 clMnCardT0Interface::~clMnCardT0Interface() {
-    MnTaskManager_KillAll(list.get());
+    list->KillAll();
 }
 
 clMnCardT0Interface::clMnCardT0Interface(int id)

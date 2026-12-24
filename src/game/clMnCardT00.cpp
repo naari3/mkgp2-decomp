@@ -93,7 +93,7 @@ void clMnCardT00::CleanCard() {
             break;
         case 6:
         case 7:
-            MnTaskManager_KillAll(this->list.get());
+            this->list->KillAll();
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
@@ -159,7 +159,7 @@ void clMnCardT00::PrintCard() {
             break;
         case 6:
         case 7:
-            MnTaskManager_KillAll(this->list.get());
+            this->list->KillAll();
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
@@ -202,7 +202,7 @@ void clMnCardT00::PrintCard() {
             break;
         case 6:
         case 7:
-            MnTaskManager_KillAll(this->list.get());
+            this->list->KillAll();
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
@@ -281,7 +281,7 @@ void clMnCardT00::Update() {
                 this->state = 7;
                 break;
             case 6: case 7:
-                MnTaskManager_KillAll(this->list.get());
+                this->list->KillAll();
                 MsgPopup_Finish();
                 YesNo_Finish();
                 this->state = -1;
@@ -319,7 +319,7 @@ void clMnCardT00::Update() {
                 }
                 break;
             case 6: case 7:
-                MnTaskManager_KillAll(this->list.get());
+                this->list->KillAll();
                 MsgPopup_Finish();
                 YesNo_Finish();
                 this->state = -1;
@@ -356,7 +356,7 @@ void clMnCardT00::Update() {
     case 8: PrintCard(); break;
     case 9: YesNo_Close(); this->state = 10; break;
     case 10:
-        if (this->list->entries.count <= 0 && !YesNo_IsOpen()) { this->finishState = 1; this->state = -1; }
+        if (this->list->Count() <= 0 && !YesNo_IsOpen()) { this->finishState = 1; this->state = -1; }
         break;
     }
     if (this->state >= 2 && this->timer > 0 && !this->reading) this->timer--;

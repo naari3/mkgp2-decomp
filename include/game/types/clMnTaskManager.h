@@ -1,24 +1,19 @@
 #ifndef GAME_TYPES_CLMNTASKMANAGER_H
 #define GAME_TYPES_CLMNTASKMANAGER_H
 
-/* clMnTaskManager (RTTI): the menus' task list, a FlowSceneList child.
- * CLMNTASKMANAGER_EXTERNAL_VTABLE: the units that see the key function
- * first (the vtable is emitted elsewhere). */
+/* clMnTaskManager: a clYTaskManager of menu tasks. Its key function and
+ * table are in game/clMnPopup.cpp; the destructor is generated in
+ * game/NamCamFlow.cpp. */
 #include "game/types/FlowSceneList.h"
 
-struct clMnTaskManager : FlowSceneList {
+class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
+public:
     clMnTaskManager() {}
-#ifdef CLMNTASKMANAGER_EXTERNAL_VTABLE
-    virtual void _key2();
-#endif
     virtual void Update();
     virtual void Draw();
-#ifndef CLMNTASKMANAGER_EXTERNAL_VTABLE
-    virtual void _key2();
-#endif
+    virtual ~clMnTaskManager();
     void Sort();
     void Kill(unsigned int id);
-    ListIter Remove(ListIter it) { return entries.Erase(it); }
 };
 
 #endif /* GAME_TYPES_CLMNTASKMANAGER_H */

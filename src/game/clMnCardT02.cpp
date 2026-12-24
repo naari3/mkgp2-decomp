@@ -355,7 +355,7 @@ void clMnCardT02::Update() {
         this->state = 11;
         break;
     case 11:
-        if (list->entries.count <= 0 && !YesNo_IsOpen()) {
+        if (list->Count() <= 0 && !YesNo_IsOpen()) {
             this->finishState = 1;
             this->state = -1;
         }

@@ -19,7 +19,6 @@
  * dropped by the linker (clFloatCntSchedule.cpp's are kept).
  */
 
-#define CLCTASKMANAGER_MEMBERS /* this unit generates Add and KillAll */
 /* clTimeupInterface leaves Finish/Update/Draw pure: its table holds null
  * slots, so the interfaces are declared with pure slots here. */
 #define CLYTASK_EMIT_VTABLES

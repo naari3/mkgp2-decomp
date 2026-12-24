@@ -65,7 +65,7 @@ void clRsContinueTask::Update() {
         ItemDisplay_GetOrCreate()->Hide();
         break;
     case 8:
-        if (this->list->entries.count <= 0) {
+        if (this->list->Count() <= 0) {
             if (detail->Closed() == 1) {
                 this->finishState = 1;
                 this->state = -1;
