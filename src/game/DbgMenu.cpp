@@ -577,7 +577,7 @@ public:
         clHidaka_test11 *p = this;
         p->s[0] = new Sprite(0x138, 1, 0);
         p->s[0]->layer = 0;
-        SpriteAnim_SeekEnd(p->s[0]);
+        p->s[0]->SeekEnd();
     }
 };
 
@@ -1720,8 +1720,8 @@ unsigned char clHidaka_test09::Update()
     SprSlot_ClearAll();
     for (i = 0; i < 4; i++) {
         if (self->s[i] != 0) {
-            Sprite_AdvanceAnim(self->s[i], 0.0165f);
-            SpriteAnim_Draw(self->s[i]);
+            self->s[i]->AdvanceAnim(0.0165f);
+            self->s[i]->Draw();
         }
     }
     return 0;
@@ -1785,8 +1785,8 @@ unsigned char clHidaka_test11::Update()
         }
     }
     SprSlot_ClearAll();
-    Sprite_AdvanceAnim(self->s[0], 0.0165f);
-    SpriteAnim_Draw(self->s[0]);
+    self->s[0]->AdvanceAnim(0.0165f);
+    self->s[0]->Draw();
     return 0;
 }
 

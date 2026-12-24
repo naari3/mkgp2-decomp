@@ -12,8 +12,7 @@ typedef float Mtx[3][4];
 
 extern "C" {
 extern int g_gameMode;
-unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);
-int FaceEffect_GetNameRes(int, int, int);
+#include "game/FaceEffect.h"
 }
 
 struct clEFace3D {

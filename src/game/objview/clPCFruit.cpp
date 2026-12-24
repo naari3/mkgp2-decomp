@@ -25,26 +25,7 @@ static inline HSD_JObj *JObjGetNext(HSD_JObj *jobj) {
     return jobj->next;
 }
 
-static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
-    if (!jobj) {
-        __assert("jobj.h", 0x3e4, "jobj");
-    }
-    t->x = jobj->translate.x;
-    t->y = jobj->translate.y;
-    t->z = jobj->translate.z;
-}
-
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    unsigned char result;
-    if (!jobj) {
-        __assert("jobj.h", 0x25d, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) {
-        result = 1;
-    }
-    return result;
-}
+#include "game/JObjInline.h"
 
 static inline void JObjAddRotationZ(HSD_JObj *jobj, float z) {
     if (!jobj) {
@@ -52,7 +33,7 @@ static inline void JObjAddRotationZ(HSD_JObj *jobj, float z) {
     }
     jobj->rotate.y += z;
     if (!(jobj->flags & 0x2000000)) {
-        if (jobj != 0 && !JObjMtxIsDirty(jobj)) {
+        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
     }
@@ -87,7 +68,7 @@ void clPCFruit::Draw() {
         return;
     }
     for (jobj = JObjGetChild(joint); jobj != 0; jobj = JObjGetNext(jobj)) {
-        JObjGetTranslation(jobj, &v);
+        HSD_JObjGetTranslation(jobj, &v);
         if (Cull_SphereVisible(&v, 200.0f)) {
             model->RenderJObjEx(jobj, 7);
         }

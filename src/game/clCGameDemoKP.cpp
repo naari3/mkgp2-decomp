@@ -59,26 +59,6 @@ static inline void DemoJObjSetupMatrix(HSD_JObj *jobj) {
     }
 }
 
-static inline float (*DemoJObjGetMtxPtr(HSD_JObj *jobj))[4] {
-    if (!jobj) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    DemoJObjSetupMatrix(jobj);
-    return jobj->mtx;
-}
-
-static inline void DemoJObjSetTranslate(HSD_JObj *jobj, const Vec *t) {
-    if (!jobj) {
-        __assert("jobj.h", 0x3A9, "jobj");
-    }
-    jobj->translate.x = t->x;
-    jobj->translate.y = t->y;
-    jobj->translate.z = t->z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DemoJObjSetMtxDirty(jobj);
-    }
-}
-
 clCGameDemoKP::clCGameDemoKP() {
     first = 1;
     time = 0.0f;
@@ -223,14 +203,14 @@ int clCGameDemoKP::Update() {
         if (time > 80.0f) {
             HSD_JObjSetFlagsAll(effectJoints[2], JOBJ_HIDDEN);
         } else {
-            float (*m)[4] = DemoJObjGetMtxPtr(joint);
+            float (*m)[4] = HSD_JObjGetMtxPtr(joint);
             Vec pos;
             pos.x = m[0][3];
             pos.y = m[1][3];
             pos.z = m[2][3];
             pos.y += -265.0f;
             pos.z += -28.0f;
-            DemoJObjSetTranslate(effectJoints[2], &pos);
+            HSD_JObjSetTranslate(effectJoints[2], &pos);
             if (time >= 70.0f) {
                 float k = Saturate_Double((time - 70.0f) / 10.0f, 0.0f, 1.0f);
                 HSD_JObjSetScaleX(effectJoints[2], 0.8f * k + 1.0f);
@@ -266,7 +246,7 @@ int clCGameDemoKP::Update() {
     prev.z = matrix[2][3];
     float angle = 0.0f;
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    PSMTXConcat(DemoJObjGetMtxPtr(anchor), matrix, matrix);
+    PSMTXConcat(HSD_JObjGetMtxPtr(anchor), matrix, matrix);
     Vec cur;
     cur.x = matrix[0][3];
     cur.y = matrix[1][3];

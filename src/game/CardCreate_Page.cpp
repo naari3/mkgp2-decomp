@@ -2895,8 +2895,8 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int arg)
                 FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
                     (float)self->data->namCamOffsetX, (float)self->data->namCamOffsetY);
                 SprSlot_ClearAll();
-                Sprite_AdvanceAnim(g_testModeSprite, 0.0165f);
-                SpriteAnim_Draw(g_testModeSprite);
+                g_testModeSprite->AdvanceAnim(0.0165f);
+                g_testModeSprite->Draw();
                 SpriteHandle_DrawAllLayersThunk1();
                 SpriteHandlePool_GC();
             }

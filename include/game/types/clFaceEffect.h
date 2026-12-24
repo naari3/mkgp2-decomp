@@ -46,14 +46,14 @@ public:
 
     void UpdateSprites(unsigned char draw, float px, float py) {
         ItemEffectBus *st = kart->itemBus;
-        if (!SpriteAnim_IsPlaying(sprL)) {
+        if (!sprL->IsPlaying()) {
             animOn = 0;
         }
         unsigned long long b = st->mask;
         b |= st->snapshot;
         if (b & 0x10000) {
-            Sprite_SetAnimTime(sprL, 0.0f);
-            Sprite_SetAnimTime(sprR, 0.0f);
+            sprL->SetAnimTime(0.0f);
+            sprR->SetAnimTime(0.0f);
             animOn = 1;
         }
         if (draw == 1) {

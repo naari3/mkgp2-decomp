@@ -38,14 +38,10 @@ void DebugPrintf(const char *fmt, ...);
 }
 
 /* jobj.h inlines */
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *j) {
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    unsigned char ret = 0;
-    if (!(j->flags & 0x800000) && (j->flags & 0x40)) ret = 1;
-    return ret;
-}
+#include "game/JObjInline.h"
+
 static inline void JObjSetMtxDirty(HSD_JObj *j) {
-    if (j && !JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
+    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
 static inline void JObjSetTranslate(HSD_JObj *j, const Vec3f *p) {
     if (!j) __assert("jobj.h", 0x3a9, "jobj");
@@ -53,13 +49,6 @@ static inline void JObjSetTranslate(HSD_JObj *j, const Vec3f *p) {
     j->translate.x = p->x; j->translate.y = p->y; j->translate.z = p->z;
     if (!(j->flags & 0x2000000)) JObjSetMtxDirty(j);
 }
-static inline void JObjSetRotationY(HSD_JObj *j, float y) {
-    if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    j->rotate.y = y;
-    if (!(j->flags & 0x2000000)) JObjSetMtxDirty(j);
-}
-
 /* One ostrich: its run from start to end. */
 struct OstrichDesc {
     const char *joint;
@@ -180,7 +169,7 @@ void clDKOstrich::Draw() {
             HSD_JObjReqAnimAll(birds[i].joint, birds[i].frame);
             HSD_JObjAnimAll(birds[i].joint);
             JObjSetTranslate(birds[i].joint, &birds[i].pos);
-            JObjSetRotationY(birds[i].joint, birds[i].rot);
+            HSD_JObjSetRotationY(birds[i].joint, birds[i].rot);
             model->RenderJObjEx(birds[i].joint, 7);
         }
     }

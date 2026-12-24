@@ -248,49 +248,14 @@ void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
 #include "sysdolphin/baselib/jobj.h"
 }
-static inline unsigned char MatrixIsDirty(HSD_JObj *j) {
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    unsigned char result = 0;
-    if (!(j->flags & 0x800000) && (j->flags & 0x40)) result = 1;
-    return result;
-}
+#include "game/JObjInline.h"
+
 static inline void SetupMatrix(HSD_JObj *j) {
     if (!j) return;
-    if (MatrixIsDirty(j)) HSD_JObjSetupMatrixSub(j);
-}
-static inline float (*GetMatrix(HSD_JObj *j))[4] {
-    if (!j) __assert("jobj.h", 0x47c, "jobj");
-    SetupMatrix(j);
-    return j->mtx;
+    if (HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
 }
 static inline void Dirty(HSD_JObj *j) {
-    if (j && !MatrixIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
-}
-static inline void SetPosition(HSD_JObj *j, const Vec3f *v) {
-    if (!j) __assert("jobj.h", 0x3a9, "jobj");
-    j->translate = *v;
-    if (!(j->flags & 0x2000000)) Dirty(j);
-}
-static inline void SetScaleX(HSD_JObj *j, float f) {
-    if (!j) __assert("jobj.h", 0x325, "jobj");
-    ((float *)j)[0x2c/4] = f;
-    if (!(j->flags & 0x2000000)) Dirty(j);
-}
-static inline void SetScaleY(HSD_JObj *j, float f) {
-    if (!j) __assert("jobj.h", 0x333, "jobj");
-    ((float *)j)[0x30/4] = f;
-    if (!(j->flags & 0x2000000)) Dirty(j);
-}
-static inline void SetScaleZ(HSD_JObj *j, float f) {
-    if (!j) __assert("jobj.h", 0x341, "jobj");
-    ((float *)j)[0x34/4] = f;
-    if (!(j->flags & 0x2000000)) Dirty(j);
-}
-static inline void SetRotationZ(HSD_JObj *j, float f) {
-    if (!j) __assert("jobj.h", 0x2cc, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2cd, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    j->rotate.z = f;
-    if (!(j->flags & 0x2000000)) Dirty(j);
+    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
 void MapEffectFA::Draw() {
     if (this->state == 0) return;
@@ -301,7 +266,7 @@ void MapEffectFA::Draw() {
     g_mapEffectFASharedModel->SetAnimFrame(this->phase);
     clNormal3D_Exec(g_mapEffectFASharedModel);
     Object_RenderJObjTree(g_mapEffectFASharedModel, 7);
-    float (*matrix)[4] = GetMatrix(g_mapEffectFASharedJoint);
+    float (*matrix)[4] = HSD_JObjGetMtxPtr(g_mapEffectFASharedJoint);
     Vec3f position;
     position.x = matrix[0][3];
     position.y = matrix[1][3];
@@ -313,11 +278,11 @@ void MapEffectFA::Draw() {
             float partAlpha = 255.0f * p->x;
             int alpha = partAlpha * alphaFactor;
             float scale = this->radius * p->scale;
-            SetPosition(p->joint, &position);
-            SetScaleX(p->joint, scale);
-            SetScaleY(p->joint, scale);
-            SetScaleZ(p->joint, scale);
-            SetRotationZ(p->joint, p->y);
+            HSD_JObjSetTranslate(p->joint, &position);
+            HSD_JObjSetScaleX(p->joint, scale);
+            HSD_JObjSetScaleY(p->joint, scale);
+            HSD_JObjSetScaleZ(p->joint, scale);
+            HSD_JObjSetRotationZ(p->joint, p->y);
             JObjTree_SetAdjustColorAlpha(p->joint, alpha);
             HSD_JObjDispAll(p->joint, 0, 7, 0);
         }

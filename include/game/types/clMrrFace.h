@@ -38,10 +38,7 @@ int Item_GetResourceId(int);
 extern "C" {
 PathEntry *PathManager_GetEntrySubStruct(PathManager *, int);
 int GetDisplayBufferIndex();
-unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
-unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);
-int FaceEffect_GetNameRes(int, int, int);
-unsigned char FaceEffect_IsEmblemId__Fi(int);
+#include "game/FaceEffect.h"
 }
 inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :
     render(render_), layer(layer_), active(0),

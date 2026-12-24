@@ -1628,6 +1628,29 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Inlines replacing written-out blocks, second batch (12-24 22:10Z, fable thread)
+
+No function was renamed or moved. include/game/CupTileState_private.h is
+removed (clFlowCup.cpp includes the three headers it pulled in).
+include/game/JObjInline.h gained `HSD_JObjGetMtxPtr`. KartPreview.cpp
+uses game/JObjInline.h instead of its own `KP_GetTranslate`,
+`KP_MtxIsDirty`, `KP_SetMtxDirty`, `KP_SetTranslate`,
+`HSD_JObjMtxIsDirty`, `HSD_JObjSetupMatrix` and `HSD_JObjGetMtxPtr`.
+Item_BikuuriBall.c: new inline `BikuuriBall_Burst`.
+SpriteSlot.c: the static inline `update_matrix__JointByName` is removed
+(game/JObjInline.h).
+Fifteen units replaced file-local jobj helpers (static inlines only, no
+symbol changes) by the HSD names of game/JObjInline.h: DebrisBurst.cpp,
+clKPSekizou.cpp, clKPCandle.cpp, miyazakishare/DListUtil.c,
+mapeffect/MapEffectFA.cpp, PodiumPose.cpp, clCGameDK.cpp,
+clCGameDemoKP.cpp, clCGameKP.cpp, clDKFallSound.cpp,
+mapeffect/clDKOstrich.cpp, objview/clPCFruit.cpp, objview/clPCGrass.cpp,
+objview/clRBShootingStar.cpp, objview/clWCYukinko.cpp. None of them is
+patched by the port.
+sprite/Sprite.cpp (patched by the port: the hunks still apply) lost the
+static inline `PreloadParams`, CoinSystem.c the static inline
+`CoinCleanup`; the callers use the real functions.
+
 ## Inlines replacing written-out blocks (12-24 21:40Z, fable thread)
 
 No function was renamed or moved. New inline `DrawEffect_TickTimers` in
@@ -2866,3 +2889,9 @@ callers stay void *.
 
 
 2026-12-24 (lane 3): data: DNLensflare_rodata_803D08A8 -> g_dnLensflareHideArea ({xMax, zMax, xMin, zMin}: clDNLensflare::Draw draws the flares only when the player kart is outside it). Type: TableEntry_8049BC30 -> EnemyItemReaction (include/game/types/EnemyItemReaction.h, the row type of g_enemyItemTable).
+
+2026-12-24 (lane 2): 17 Sprite functions are members (types/Sprite.h, defined in game/sprite/Sprite.cpp); the symbols keep their C names through tools/extab_user_renames.json: SpriteAnim_GetName = Sprite::GetName, SpriteAnim_IsPlaying = ::IsPlaying, SpriteAnim_IsPlaying2 = ::IsRunning (same body), SpriteAnim_GetLength, SpriteAnim_GetTime, SpriteAnim_SeekEnd, Sprite_SetAnimTime = ::SetAnimTime(float), SpriteAnim_IsLooping, SpriteAnim_SetFlag = ::SetFlag(int), SpriteAnim_Sample = ::Sample(int, SpriteAnimSample *), SpriteAnim_Draw = ::Draw, Sprite_AdvanceAnim = ::AdvanceAnim(float), SpriteAnim_FindParam = ::FindParam(short), Sprite_SetupAnim = ::SetupAnim(int, unsigned char, short *), SpriteAnim_Release, SpriteAnim_Preload, SpriteAnim_Load = ::Load(int, unsigned char, short *). 46 units and 7 headers call the members; clFlowKart_Init.c (C), clCSSceneAttract and ChoicePanelInline.h keep the C names. Sprite_SetAnimParam was already a member.
+
+2026-12-24 (lane 2): 17 RankLog.cpp functions are clRankLog members (types/clRankLog.h); RankLog_InitStartRace is `initStartRace` (the game's own debug string says "clRanklog::initStartRace"), RankLog_Reset `Reset` ("clRanklog::Reset"), the others drop their prefix: TitleStats_ResetRaceStagingState, _CaptureRoundContext, _IncTotalRaces, _MarkAllCoursesClearedIfDistance, _OnItemBoxHit, _IncCurrentRaceScore, _IncPerfectCount, RankLog_OnPlayerVictory, _OnOpponentDefeated, _OnHit, _OnMatchEnd, _OnPlayerDefeated, _UpdateTechnicalFlag, _SetRaceResult, TitleTracker_ResetPerRound. The symbols keep the C names. Callers that call the members: KartChoiceFinish, RaceScene_RenderPass, TaMode_FrameUpdate, clCSSceneNextRace, clCSSceneNextRaceBT, clCSSceneNextRaceGP, clGameBattle, clGameMain. car.cpp (its calls come before its own teSingleton variant), C units and ContinueScene keep the C names; get_title_result, get_title_name(_global), race_result_handler, TitleStats_AccumDistanceCounter and RankLog_OnRoundComplete stay free functions.
+
+2026-12-24 (lane 3): no renames; definitions retyped to the callers' view (same code): GetCourseShortIdByCupAndMirror, Course_GetPreviewAnimId return short; FaceEffect_GetRes, FaceEffect_GetSlotRes, YesNo_IsOpen return unsigned char; Fraction_GetDigit(int, int) returns int.

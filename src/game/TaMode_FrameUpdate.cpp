@@ -195,6 +195,8 @@ void CoinSystem_Shutdown(void);
 void SceneDrawList_Reset(void);
 void clRom_PurgeAll(void);
 #include "game/MemoryManager_Alloc.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 }
 
 static inline int HsdRef_Dec(HsdRefObj *o)
@@ -488,7 +490,7 @@ int clGameTimeAttack::Update()
                 if (!(g_carObjects[0])->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
                         clRankLog *stats = TitleStats();
-                        if (stats) RankLog_OnPlayerVictory(stats, GetDisplayBufferIndex(), 0);
+                        if (stats) stats->OnPlayerVictory(GetDisplayBufferIndex(), 0);
                         (g_carObjects[0])->ApplyBoost(5, 3.0f);
                         --g_taBoostItemsLeft;
                         if (g_taSound) {
@@ -648,8 +650,8 @@ int clGameTimeAttack::Update()
             } else if (g_ccClass == CCCLASS_100 && rank < 3) (&g_playerData)->IncStreak();
             clRankLog *stats = TitleStats();
             if (stats) {
-                RankLog_SetRaceResult(stats, GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
-                TitleStats_CaptureRoundContext(stats, rank, g_totalRaceTime);
+                stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
+                stats->CaptureRoundContext(rank, g_totalRaceTime);
                 TitleStats_FinalizeRace_PlayCountThenTitle(stats);
             }
             hud->ShowFinish();
@@ -665,7 +667,7 @@ int clGameTimeAttack::Update()
                 LapBannerScene_TriggerBannerAnim(lapBanner);
             } else WeatherSystem_OnLap();
             clRankLog *stats = TitleStats();
-            if (stats) TitleTracker_ResetPerRound(stats, GetDisplayBufferIndex(), g_currentLap - 1);
+            if (stats) stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             g_lapChangePending = 0;
         }
     } else if (finishFrames != 0) {

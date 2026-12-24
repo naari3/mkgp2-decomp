@@ -24,7 +24,7 @@ void ItemDisplay::Stop() {
     state = 0;
     pendingItemId = -1;
     if (sprite != 0) {
-        SpriteAnim_Release(sprite);
+        sprite->Release();
     }
 }
 
@@ -33,7 +33,7 @@ void ItemDisplay::Hide() {
         return;
     }
     state = 3;
-    Sprite_SetupAnim(sprite, 0xC7, 1, 0);
+    sprite->SetupAnim(0xC7, 1, 0);
     Sprite_SetAnimParam(sprite, 0x1AD4, currentItemId);
 }
 
@@ -46,9 +46,9 @@ void ItemDisplay::Start(int item) {
     if (sprite == 0) {
         sprite = new Sprite(0xC8, 0, 0);
         Sprite_SetAnimParam(sprite, 0x1AD4, item);
-        SpriteAnim_Preload(sprite);
+        sprite->Preload();
     } else {
-        Sprite_SetupAnim(sprite, 0xC8, 1, 0);
+        sprite->SetupAnim(0xC8, 1, 0);
         Sprite_SetAnimParam(sprite, 0x1AD4, item);
     }
     currentItemId = item;
@@ -59,7 +59,7 @@ void ItemDisplay::Start(int item) {
 
 void ItemDisplay::Draw() {
     if (sprite != 0) {
-        SpriteAnim_Draw(sprite);
+        sprite->Draw();
     }
 }
 
@@ -68,8 +68,8 @@ void ItemDisplay::Update() {
     case 0:
         break;
     case 1:
-        if (!SpriteAnim_IsPlaying(sprite)) {
-            Sprite_SetupAnim(sprite, 0x1DD, 1, 0);
+        if (!sprite->IsPlaying()) {
+            sprite->SetupAnim(0x1DD, 1, 0);
             Sprite_SetAnimParam(sprite, 0x1AD4, currentItemId);
             state = 2;
         }
@@ -80,19 +80,19 @@ void ItemDisplay::Update() {
         }
         break;
     case 3:
-        if (!SpriteAnim_IsPlaying(sprite)) {
+        if (!sprite->IsPlaying()) {
             state = 0;
             int item = pendingItemId;
             if (item >= 0) {
                 Start(item);
             } else {
-                SpriteAnim_Release(sprite);
+                sprite->Release();
             }
         }
         break;
     }
     if (sprite != 0) {
-        Sprite_AdvanceAnim(sprite, 0.0165f);
+        sprite->AdvanceAnim(0.0165f);
     }
 }
 

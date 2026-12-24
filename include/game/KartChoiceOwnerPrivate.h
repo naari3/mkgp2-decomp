@@ -35,10 +35,7 @@ unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 unsigned char Sci2Card_IsCardInReader();
 #include "game/clGame.h"
-unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
-unsigned char FaceEffect_IsEmblemId__Fi(int);
-int FaceEffect_GetEmblemRes(int);
-int FaceEffect_GetNameRes(int, int, int);
+#include "game/FaceEffect.h"
 int KartSlot_GetHitFaceVariant(KartDriver *);
 void KartChoiceOwner_UpdateChoice(clFRnkDisp *);
 void ChoiceChild_Draw(clFaceRank *);

@@ -365,14 +365,16 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
 }
 #pragma pop
 
-const char *SpriteAnim_GetName(SpriteAnim *s) {
+extern "C++" const char * Sprite::GetName() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return "No-Flash";
     }
     return s->name;
 }
 
-unsigned char SpriteAnim_IsPlaying(SpriteAnim *s) {
+extern "C++" unsigned char Sprite::IsPlaying() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -382,21 +384,24 @@ unsigned char SpriteAnim_IsPlaying(SpriteAnim *s) {
     return 1;
 }
 
-float SpriteAnim_GetLength(SpriteAnim *s) {
+extern "C++" float Sprite::GetLength() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0.0f;
     }
     return s->data->length;
 }
 
-float SpriteAnim_GetTime(SpriteAnim *s) {
+extern "C++" float Sprite::GetTime() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0.0f;
     }
     return s->time;
 }
 
-int SpriteAnim_SeekEnd(SpriteAnim *s) {
+extern "C++" int Sprite::SeekEnd() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -404,7 +409,8 @@ int SpriteAnim_SeekEnd(SpriteAnim *s) {
     return 1;
 }
 
-int Sprite_SetAnimTime(SpriteAnim *s, float t) {
+extern "C++" int Sprite::SetAnimTime(float t) {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -415,14 +421,16 @@ int Sprite_SetAnimTime(SpriteAnim *s, float t) {
     return 1;
 }
 
-unsigned char SpriteAnim_IsLooping(SpriteAnim *s) {
+extern "C++" unsigned char Sprite::IsLooping() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
     return s->loop;
 }
 
-int SpriteAnim_SetFlag(SpriteAnim *s, int flag) {
+extern "C++" int Sprite::SetFlag(int flag) {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -430,7 +438,8 @@ int SpriteAnim_SetFlag(SpriteAnim *s, int flag) {
     return 1;
 }
 
-unsigned char SpriteAnim_Sample(SpriteAnim *s, int wanted, SpriteAnimSample *out) {
+extern "C++" unsigned char Sprite::Sample(int wanted, SpriteAnimSample *out) {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -457,7 +466,8 @@ static inline void SpriteAnim_Scale(float *matrix, float sx, float sy) {
     SpriteAnim_Concat(matrix, matrix, scale);
 }
 
-int SpriteAnim_Draw(SpriteAnim *s) {
+extern "C++" int Sprite::Draw() {
+    SpriteAnim *s = this;
     float matrix[6];
     float transform[6];
     float x;
@@ -476,7 +486,8 @@ int SpriteAnim_Draw(SpriteAnim *s) {
     return 1;
 }
 
-unsigned char SpriteAnim_IsPlaying2(SpriteAnim *s) {
+extern "C++" unsigned char Sprite::IsRunning() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -486,7 +497,8 @@ unsigned char SpriteAnim_IsPlaying2(SpriteAnim *s) {
     return 1;
 }
 
-unsigned char Sprite_AdvanceAnim(SpriteAnim *s, float dt) {
+extern "C++" unsigned char Sprite::AdvanceAnim(float dt) {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -505,7 +517,8 @@ unsigned char Sprite_AdvanceAnim(SpriteAnim *s, float dt) {
     return 1;
 }
 
-short *SpriteAnim_FindParam(SpriteAnim *s, short key) {
+extern "C++" short * Sprite::FindParam(short key) {
+    SpriteAnim *s = this;
     int i;
     SpriteAnimData *d = s->data;
     if (d == 0) {
@@ -552,7 +565,8 @@ static inline int Remap_(int id) {
     return id;
 }
 
-void Sprite_SetupAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
+extern "C++" void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
+    SpriteAnim *s = this;
     if (s->data != 0) {
         SpriteAnimData_Free(s->data);
         s->data = 0;
@@ -570,7 +584,8 @@ void Sprite_SetupAnim(SpriteAnim *s, int id, unsigned char preload, short *param
     }
 }
 
-int SpriteAnim_Release(SpriteAnim *s) {
+extern "C++" int Sprite::Release() {
+    SpriteAnim *s = this;
     if (s->data == 0) {
         return 0;
     }
@@ -580,7 +595,8 @@ int SpriteAnim_Release(SpriteAnim *s) {
     return 1;
 }
 
-int SpriteAnim_Preload(SpriteAnim *s) {
+extern "C++" int Sprite::Preload() {
+    SpriteAnim *s = this;
     SpriteAnimData *d = s->data;
     if (d != 0) {
         return 0;
@@ -588,7 +604,8 @@ int SpriteAnim_Preload(SpriteAnim *s) {
     return SpriteAnimData_Preload(d);
 }
 
-unsigned char SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params) {
+extern "C++" unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
+    SpriteAnim *s = this;
     if (s->data != 0) {
         return 0;
     }
@@ -679,7 +696,7 @@ extern "C++" Sprite::~Sprite() {
 extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha) {
     name = 0;
     data = 0;
-    if (SpriteAnim_Load(this, anim, 1, 0)) {
+    if (Load(anim, 1, 0)) {
         this->x = x;
         this->y = y;
         this->scaleX = scaleX;
@@ -696,7 +713,7 @@ extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, 
 extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
     name = 0;
     data = 0;
-    if (SpriteAnim_Load(this, anim, 1, 0)) {
+    if (Load(anim, 1, 0)) {
         this->x = x;
         this->y = y;
         scaleX = 1.0f;
@@ -713,7 +730,7 @@ extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
 extern "C++" Sprite::Sprite(int anim, unsigned char preload, short *params) {
     name = 0;
     data = 0;
-    if (SpriteAnim_Load(this, anim, preload, params)) {
+    if (Load(anim, preload, params)) {
         x = 0.0f;
         y = 0.0f;
         scaleX = 1.0f;
@@ -970,31 +987,6 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
 
 extern SpriteAnimData *DVDFile_LoadSync(const char *name);
 
-static inline void PreloadParams(SpriteAnimData *d) {
-    int i;
-    if (d == 0) return;
-    for (i = 0; d->params[i] != -1; i++) {
-        int n = g_spriteSystemInited;
-        unsigned char isNew = 1;
-        if (n != -1) {
-            int j;
-            for (j = 0; j < n; j++) {
-                if (g_spritePreloadIds[j] == d->params[i]) {
-                    isNew = 0;
-                    break;
-                }
-            }
-        }
-        if (isNew) {
-            if (n != -1) {
-                g_spritePreloadIds[n] = d->params[i];
-                g_spriteSystemInited++;
-            }
-            PreloadResource(d->params[i]);
-        }
-    }
-}
-
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
     SpriteAnimData *d;
     if (g_spriteAnimDataRefCount == 0) {
@@ -1006,7 +998,7 @@ SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, sho
     if (name == 0) return 0;
     d = DVDFile_LoadSync(name);
     SprFile_Relocate(d, params);
-    if (preload) PreloadParams(d);
+    if (preload) SpriteAnimData_Preload(d);
     return d;
 }
 

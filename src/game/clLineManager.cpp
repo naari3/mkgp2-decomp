@@ -6,7 +6,8 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *memcpy(void *, const void *, unsigned long);
 #include "game/Debug.h"
-int Path_CountWaypointsAndSnapGround(void *);
+struct Waypoint;
+int Path_CountWaypointsAndSnapGround(Waypoint *list);
 #include "game/DVDLoad.h"
 }
 #include "game/types/teSingleton.h"
@@ -155,6 +156,6 @@ void clLineManager::SetupLines() {
     values = (int *)AllocArray(count * sizeof(int));
     for (int i = 0; i < count; ++i) {
         base[i] = (unsigned long)base + base[i];
-        values[i] = Path_CountWaypointsAndSnapGround((void *)base[i]);
+        values[i] = Path_CountWaypointsAndSnapGround((Waypoint *)base[i]);
     }
 }

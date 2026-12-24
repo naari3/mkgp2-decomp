@@ -70,10 +70,10 @@ int clFlowEntryBT::Step() {
 
 void clFlowEntryBT::Draw() {
     if (icon != 0) {
-        SpriteAnim_Draw(icon);
+        icon->Draw();
     }
     if (sync < 6.0f && fade != 0) {
-        SpriteAnim_Draw(fade);
+        fade->Draw();
     }
     if (dialog != 0) {
         ChoicePanel_Draw(dialog);
@@ -100,11 +100,11 @@ int clFlowEntryBT::Update() {
     {
         float s = sync;
         if (s < 6.0f && fade != 0) {
-            Sprite_SetAnimTime(fade, 6.0f - s);
+            fade->SetAnimTime(6.0f - s);
         }
     }
     if (icon != 0) {
-        Sprite_AdvanceAnim(icon, 0.0165f);
+        icon->AdvanceAnim(0.0165f);
     }
     if (state == -1) {
         Step();

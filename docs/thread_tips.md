@@ -6984,6 +6984,62 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## More written-out blocks, and one that is not an inline (12-24 22:10Z, fable thread)
+
+- Item_BikuuriBall.c: the five burst blocks of the tick are one inline,
+  `BikuuriBall_Burst(self, sub)`. The byte store through
+  `*(unsigned char *)&o->common.aliased` still has to stay inside it.
+- KartPreview.cpp: the four tire blocks that read `src->translate` into
+  three floats behind a "jobj.h" 0x3e4 assert are
+  `HSD_JObjGetTranslation(src, &v); HSD_JObjSetTranslate(tire, &v);`.
+  The file's own `KP_*` and `HSD_JObj*` copies are gone; it includes
+  game/JObjInline.h, which gained `HSD_JObjGetMtxPtr` (setup, then
+  `jobj->mtx`; the 0x47C assert is the one inside `HSD_JObjSetupMatrix`,
+  a second one in the getter makes .text 24 bytes longer).
+- SpriteSlot.c: the three JointByName getters wrote the same getter out
+  (assert 0x47C, then the 0x25D assert and the dirty test); they call
+  `HSD_JObjGetMtxPtr` from game/JObjInline.h and the file's own
+  `update_matrix__JointByName` is gone.
+- Fifteen more units dropped their own copies of the jobj.h inlines for
+  game/JObjInline.h (DebrisBurst, clKPSekizou, clKPCandle, DListUtil,
+  MapEffectFA, PodiumPose, clCGameDK, clCGameDemoKP, clCGameKP,
+  clDKFallSound, clDKOstrich, clPCFruit, clPCGrass, clRBShootingStar,
+  clWCYukinko). Method: remove ONE local helper at a time, rename its
+  calls to the HSD name picked by the helper's first assert line (0x25d
+  is tried as MtxIsDirty, SetMtxDirty and SetupMatrix; 0x47c as
+  SetupMatrix and GetMtxPtr), keep the step when the object is the same.
+  Helpers that stayed local have another shape (a second-pointer assert,
+  a whole-vector copy, a returned pointer): clKPTrap, LensFlare,
+  mapobject, mapeffect, clRBSatellite, KartTireFX, clFlowChara and the
+  rest of PodiumPose, clPCFruit, clDKOstrich, MapEffectFA.
+  After such a step the unit's @N keys are stale and the build stops in
+  postprocess ("symbols not found"): run tools/fix_at_keys.py first.
+- An inline that repeats a real function of the same file word for word
+  is the real function inlined: sprite/Sprite.cpp `PreloadParams` was
+  `SpriteAnimData_Preload` (its result unused), CoinSystem.c
+  `CoinCleanup` was `CoinSystem_Shutdown`. It only works when the real
+  function is defined BEFORE the caller: CoinMilage.cpp `FindMilestone`,
+  PCBCheck.c `PcbSync_CountJoined` and RaceVoice.cpp `SpriteVoice_Push`
+  have their real twin later in the file, and with a prototype in front
+  the call is not inlined (.text 92, 132 and 16160 bytes shorter). Those
+  keep the twin until the definition order is known.
+- KartItem.cpp cannot include game/JObjInline.h yet: the header chain
+  declares `JObj_IsForwardDotBelowThreshold` returning unsigned char
+  (include/game/KartItem.h) while the definition returns int.
+- clFlowCourse.cpp `SetRowState` / `AdvanceRow`: the nine row blocks are
+  NOT one inline. Every form tried (flag for the alternate y, x and y
+  passed in, member pointer, placement left to the caller) grows .text by
+  600 bytes or more and adds an extab entry: the helper is too large to
+  be inlined at each site and gets emitted. Left written out.
+- KartItem.cpp `RenderObj_ItemStateMachine`: the three steering blocks
+  (`turnBank` 5, 10, 15) are NOT one inline either: the helper is emitted
+  as a function of its own (.text 1176 bytes shorter, one more extab
+  entry). Blocks that hold `ScopedTimer` objects were written out, or
+  came from a macro.
+- The round tile views of include/game/CupTileState_private.h had no
+  user and one of them re-declared `g_roundTilePos` with another type;
+  the header is removed.
+
 ## Written-out copies of an existing inline (12-24 21:40Z, fable thread)
 
 - `DrawEffect_TickTimers(timers)` in include/game/DrawEffectAccess.h is the

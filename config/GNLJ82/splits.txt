@@ -120,7 +120,7 @@ game/Terrain.c:
 	.text       start:0x80035268 end:0x80036988
 	.sdata      start:0x806CED58 end:0x806CED60
 
-game/StrPcb_988.c:
+game/TerrainStepperDtor.c:
 	extab       start:0x80005C90 end:0x80005C98
 	extabindex  start:0x8001F8D4 end:0x8001F8E0
 	.text       start:0x80036988 end:0x800369C4
@@ -131,7 +131,7 @@ game/QuadFrame.cpp:
 	.text       start:0x800369C4 end:0x80036E40
 	.sdata2     start:0x806D23B0 end:0x806D23D8
 
-game/StrPcb.c:
+game/Vec3cDtor.c:
 	extab       start:0x80005CA8 end:0x80005CB0
 	extabindex  start:0x8001F8F8 end:0x8001F904
 	.text       start:0x80036E40 end:0x80036E7C

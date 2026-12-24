@@ -65,19 +65,7 @@ extern HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void Mtx_TransposeToMtx44(float *dst, const Mtx src);
 
-static inline void update_matrix__JointByName(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char dirty;
-
-    flags = jobj->flags;
-    dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    if (dirty) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-}
+#include "game/JObjInline.h"
 
 void JointByName_GetLocalMatrix4x3(Mtx dst, SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
@@ -86,16 +74,7 @@ void JointByName_GetLocalMatrix4x3(Mtx dst, SpriteSlot *holder, const char *name
     if (holder != 0) {
         jobj = ResolveJointByName(holder->object, name);
         if (jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x47C, "jobj");
-            }
-            if (jobj != 0) {
-                if (jobj == 0) {
-                    __assert("jobj.h", 0x25D, "jobj");
-                }
-                update_matrix__JointByName(jobj);
-            }
-            mtx = jobj->mtx;
+            mtx = HSD_JObjGetMtxPtr(jobj);
             if (mtx != 0) {
                 PSMTXCopy(mtx, dst);
             }
@@ -110,16 +89,7 @@ void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, con
     if (holder != 0) {
         jobj = ResolveJointByName(holder->object, name);
         if (jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x47C, "jobj");
-            }
-            if (jobj != 0) {
-                if (jobj == 0) {
-                    __assert("jobj.h", 0x25D, "jobj");
-                }
-                update_matrix__JointByName(jobj);
-            }
-            mtx = jobj->mtx;
+            mtx = HSD_JObjGetMtxPtr(jobj);
             if (mtx != 0) {
                 Mtx_TransposeToMtx44(*dst, mtx);
             }
@@ -143,16 +113,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
     if (jobj == 0) {
         return 0;
     }
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        update_matrix__JointByName(jobj);
-    }
-    mtx = jobj->mtx;
+    mtx = HSD_JObjGetMtxPtr(jobj);
     if (mtx == 0) {
         return 0;
     }

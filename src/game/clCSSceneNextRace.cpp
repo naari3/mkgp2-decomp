@@ -10,6 +10,8 @@
  * is why the label strings follow "clCSPartsYNWindow" in `.rodata` and the
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 #include "game/MenuInput.h"
 #include "game/CupRoundTable.h"
 #include "game/Rumble.h"
@@ -29,7 +31,6 @@ class clRankLog;
 extern clRankLog *g_rankLog;
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
-void TitleStats_ResetRaceStagingState(clRankLog *);
 void RankLog_OnRoundComplete(clRankLog *);
 }
 
@@ -114,7 +115,7 @@ finish:
             g_continueChosen = 1;
             clRankLog *t = SINGLETON_INSTANCE(g_rankLog);
             if (t) {
-                TitleStats_ResetRaceStagingState(t);
+                t->ResetRaceStagingState();
                 RankLog_OnRoundComplete(t);
             }
         } else {

@@ -52,6 +52,13 @@ static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
     }
 }
 
+/* The joint's matrix, brought up to date first. */
+static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
+{
+    HSD_JObjSetupMatrix(jobj);
+    return jobj->mtx;
+}
+
 static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj)
 {
     if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {

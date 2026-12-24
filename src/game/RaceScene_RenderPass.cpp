@@ -220,6 +220,8 @@ void HitMessageOverlay_Destroy(void);
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 }
 
 static inline struct clDrawManager *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
@@ -812,7 +814,7 @@ int clGameSingle::Update()
             g_raceEndExitTimer++;
             stats = TitleStats();
             if (stats != 0) {
-                RankLog_SetRaceResult(stats, GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
+                stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
             }
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
@@ -823,7 +825,7 @@ int clGameSingle::Update()
             }
             clRankLog *stats = TitleStats();
             if (stats != 0) {
-                TitleTracker_ResetPerRound(stats, GetDisplayBufferIndex(), g_currentLap - 1);
+                stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             }
             g_lapChangePending = 0;
         }

@@ -369,7 +369,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
         PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItem(self)), 0);
     if (!self->done) resource = 0x1422;
     self->groups[1]->SetAnimParamCached(self->resource, resource);
-    SpriteAnim_SetFlag(self->groups[1]->sprite, 1);
+    self->groups[1]->sprite->SetFlag(1);
     self->resource = resource;
     return 1;
 }
@@ -423,7 +423,7 @@ inline void RefillChoice::Draw() {
         int i;
         for (i = 0; i < 4; i++) {
             if (groups[i]) {
-                SpriteAnim_Draw(GroupSprite(groups[i]));
+                (GroupSprite(groups[i]))->Draw();
             }
         }
         void *ctx = TextRenderer_GetInstance();
@@ -443,7 +443,7 @@ static inline void ItemGrid_Draw(ItemGridState *grid) {
     for (i = 0; i < 7; i++) {
         if (grid->groups[i]) {
             if (GroupSprite(grid->groups[i])->alpha > 0.0f) {
-                SpriteAnim_Draw(GroupSprite(grid->groups[i]));
+                (GroupSprite(grid->groups[i]))->Draw();
             }
         }
     }
@@ -462,7 +462,7 @@ static inline void ItemSelect_Draw(ItemSelectState *sel) {
 
     for (i = 0; i < 9; i++) {
         if (sel->groups[i]) {
-            SpriteAnim_Draw(GroupSprite(sel->groups[i]));
+            (GroupSprite(sel->groups[i]))->Draw();
         }
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), sel->auxBuffer, 5);
@@ -549,7 +549,7 @@ void RefillChoice::Update() {
         if (++timer == 15) {
             horizontal = 1;
             groups[1]->Reload(0x51);
-            SpriteAnim_SetFlag(groups[1]->sprite, 1);
+            groups[1]->sprite->SetFlag(1);
             groups[1]->SetAnimParamCached(0x17e4, count + 0x17e4);
             resource = 0x13b9;
             selected = 0;
@@ -573,16 +573,16 @@ void RefillChoice::Update() {
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
                 SpriteAnimHandle *group;
-                SpriteAnim_Sample(groups[0]->sprite, 0x1ecd, (SpriteAnimSample *)(&pos));
+                groups[0]->sprite->Sample(0x1ecd, (SpriteAnimSample *)(&pos));
                 text[0]->SetPos(pos.x, pos.y);
                 group = groups[0];
-                SpriteAnim_Sample(group->sprite, 0x1ecf, (SpriteAnimSample *)(&pos));
+                group->sprite->Sample(0x1ecf, (SpriteAnimSample *)(&pos));
                 text[1]->SetPos(pos.x, pos.y);
                 group = groups[0];
-                SpriteAnim_Sample(group->sprite, 0x1ed1, (SpriteAnimSample *)(&pos));
+                group->sprite->Sample(0x1ed1, (SpriteAnimSample *)(&pos));
                 text[2]->SetPos(pos.x, pos.y);
                 group = groups[0];
-                SpriteAnim_Sample(group->sprite, 0x1ed3, (SpriteAnimSample *)(&pos));
+                group->sprite->Sample(0x1ed3, (SpriteAnimSample *)(&pos));
                 text[3]->SetPos(pos.x, pos.y);
                 int row = this->row;
                 int column = this->column;
@@ -631,7 +631,7 @@ void RefillChoice::Update() {
             float x = xs[column];
             sprite->x = x;
             sprite->y = y;
-            Sprite_AdvanceAnim(cursor->groups[0]->sprite, 0.0165f);
+            cursor->groups[0]->sprite->AdvanceAnim(0.0165f);
         }
     }
 }
@@ -663,7 +663,7 @@ void RefillChoice::MoveCursor(int step) {
             ChoiceItem(this)), 0);
         if (!done) resource = 0x1422;
         groups[1]->SetAnimParamCached(this->resource, resource);
-        SpriteAnim_SetFlag(groups[1]->sprite, 1);
+        groups[1]->sprite->SetFlag(1);
         this->resource = resource;
     }
 }
@@ -798,7 +798,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
     }
     self->timer++;
     for (int i = 0; i < 7; i++) {
-        if (self->groups[i]) Sprite_AdvanceAnim(self->groups[i]->sprite, 0.0165f);
+        if (self->groups[i]) self->groups[i]->sprite->AdvanceAnim(0.0165f);
     }
     SpriteHandle_RecomputeCull(self->handle);
 }
@@ -834,13 +834,13 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         self->groups[group]->SetAnimParamCached(0x1e1d, field < 0 ? -1 : field + 0x1e1d);
         field = Item_GetTier(item);
         self->groups[group]->SetAnimParamCached(0x17a4, field < 0 ? -1 : field + 0x17a3);
-        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecd, &pos);
+        self->groups[group]->sprite->Sample(0x1ecd, &pos);
         self->texts[i][0]->SetPos(pos.x, pos.y);
-        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecf, &pos);
+        self->groups[group]->sprite->Sample(0x1ecf, &pos);
         self->texts[i][1]->SetPos(pos.x, pos.y);
-        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed1, &pos);
+        self->groups[group]->sprite->Sample(0x1ed1, &pos);
         self->texts[i][2]->SetPos(pos.x, pos.y);
-        SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed3, &pos);
+        self->groups[group]->sprite->Sample(0x1ed3, &pos);
         self->texts[i][3]->SetPos(pos.x, pos.y);
         self->texts[i][0]->SetTexture(Item_GetLocalizedName(item));
         self->texts[i][1]->SetTexture(Item_GetLocalizedAsset(item, 0));
@@ -1046,7 +1046,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     /* the sprite-advance loops were written out here: separate counters
        declared last (k, m, q) give the target's saved-register order */
     for (k = 0; k < 9; ++k) {
-        if (self->groups[k]) Sprite_AdvanceAnim(GroupSprite(self->groups[k]), 0.0165f);
+        if (self->groups[k]) (GroupSprite(self->groups[k]))->AdvanceAnim(0.0165f);
     }
     for (m = 0; m < 66; ++m)
         SpriteHandle_RecomputeCull(self->itemSprites[m]);
@@ -1357,7 +1357,7 @@ int clFlowItem::Update() {
     this->frameCounter = this->frameCounter + 1;
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
-            Sprite_AdvanceAnim(GroupSprite(this->bgSpr[i]), 0.0165f);
+            (GroupSprite(this->bgSpr[i]))->AdvanceAnim(0.0165f);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -1386,7 +1386,7 @@ void clFlowItem::Draw() {
 
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
-            SpriteAnim_Draw(GroupSprite(this->bgSpr[i]));
+            (GroupSprite(this->bgSpr[i]))->Draw();
         }
     }
     ItemSelect_Draw(this->itemSelection);

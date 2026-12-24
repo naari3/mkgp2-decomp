@@ -63,43 +63,7 @@ static const char sDebrisModel[0x18] = "KP_challenge_ashi.dat";
 static const char sDebrisGroupJoint[0x1C] = "KP_castle_hontai%02d_joint";
 static const char sDebrisItemJoint[0x24] = "KP_castle_hahen_%02d_%02d_joint";
 
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *out) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    out->x = jobj->translate.x;
-    out->y = jobj->translate.y;
-    out->z = jobj->translate.z;
-}
-
-static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char clean;
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    flags = jobj->flags;
-    clean = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        clean = 1;
-    }
-    if (!clean) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
-
-static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3f *t) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3A9, "jobj");
-    }
-    jobj->translate.x = t->x;
-    jobj->translate.y = t->y;
-    jobj->translate.z = t->z;
-    if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        HSD_JObjSetMtxDirty(jobj);
-    }
-}
+#include "game/JObjInline.h"
 
 static inline float DebrisBurst_Rand(CastleDebris *self) {
     if (++self->randIdx >= 64) {
