@@ -8691,7 +8691,7 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
 - ClSound stays C: as C++ eight functions with an early `return 1;` before an inline slot search (ClSound_Stop, _FadeOut, ...) set up the stack frame before the test instead of after it.
 - `#pragma cplusplus off` regions in .cpp units: KartMovement.cpp (8) and clFlow.cpp (6) compile to the same bytes as C++ inside `extern "C" { }`. clRBBubble.cpp's one region does not (clRBBubble::Update changes), so it stays.
 - A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
-- Stay C: Item_MameBlock and DListUtil.
+- Stay C: Item_MameBlock and DListUtil. KartAudioChannel (lane 2, 12-24): as C++ the copies of the kKartAudioZeroPos Vec3 come out as float loads where the target has lwz/stw (SoundObj_PlaySE_Direct and others), besides the const data turning local, so its constructor and destructor stay C functions.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
 
 ## Own declarations left beside an owner header, and why (lane 1, 12-23)
