@@ -7474,6 +7474,8 @@
     "@378": "@eti_80029ABC"
   },
   "src/game/clPlaneHitManager.cpp": {
+    "Raycast__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec": "SpecialFaceMesh_Raycast",
+    "RaycastSegment__17SpecialFaceNativeFPC13FaceRayBoundsPC14FaceRaySegmentP3VecP3Vec": "SpecialFace_RaycastSegment",
     "ms_instance__32teSingleton<17clPlaneHitManager>": "g_specialFaceMesh",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
     "__ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc": "SharedPtr_Init",

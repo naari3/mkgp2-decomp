@@ -2771,3 +2771,5 @@ callers stay void *.
 
 
 2026-12-24 (lane 2): clObjCollChecker.cpp: the three box/sphere tests that take the checker are members, linked under their C names (json): CollisionTest_CalcPenetration -> CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject (also keyed in car.cpp and clEnemyRunInterface.cpp, which call `g_objCollChecker->CalcPenetration(...)`), Col_SphereBox -> SphereBox__..., CollisionTest_TestPair -> TestPair__... CollisionMgr_Render stays a C function: callers declare it with a `void *` argument the definition lacks.
+
+2026-12-24 (lane 2): clPlaneHitManager.cpp: SpecialFaceMesh_Raycast -> Raycast__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec and SpecialFace_RaycastSegment -> RaycastSegment__17SpecialFaceNativeFPC13FaceRayBoundsPC14FaceRaySegmentP3VecP3Vec are members under their C names (json). SpecialFaceMesh_RaycastThunk, the C wrapper the other units call, calls the member; it, SpecialFaceMesh_AddFace and clPlaneHitManager_Create stay C.

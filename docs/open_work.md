@@ -414,7 +414,7 @@ headers list them).
 | PlayerData (PlayerData*.cpp, CoinMilage.cpp) | about 12 | stay: see thread_tips "Free functions left as they are" (GetStreak, HasReachedRound) |
 | clNormal3D (clNormal3D.cpp) | 20 Object_* / JObj_* | lane 1, 12-23: C regions call them |
 | clEnemyThink, clEnemyRunInterface | 24 AI_*, 11 | lane 1 (thread_tips) |
-| clPlaneHitManager (clPlaneHitManager.cpp) | SpecialFaceMesh_Raycast (+ AddFace, RaycastThunk) | lane 2, next |
+| clPlaneHitManager (clPlaneHitManager.cpp) | SpecialFaceMesh_Raycast, SpecialFace_RaycastSegment (+ AddFace, RaycastThunk, _Create) | done 12-24 (lane 2): Raycast and SpecialFaceNative::RaycastSegment are members; RaycastThunk is the C wrapper that calls the member, so it and AddFace / _Create stay C (their callers, clRom, clKPTrap, CarBodyDamage and Terrain.c, are built without the MSL C++ headers the class needs) |
 | TextManager (TextRenderer_Draw.cpp) | 7 TexMgr_Set* | lane 2, after that; the class already has members |
 | clMapAnimManager (MapAnim.cpp) | 6 TaskBucket_* / MapAnim_* | open |
 | StrPcb (StrPcbDevice.cpp) | 30 StrPcb_* in an `extern "C"` block | open; only the ctor and dtor are members |
