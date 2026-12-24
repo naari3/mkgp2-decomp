@@ -725,17 +725,15 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
     }
 }
 
-/* fakematch (pragma): opt_loop_invariants off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * Without it (12-23) every `by - 52.0f`, `15.0f + by` and the like is moved
- * out of the loop into saved registers f20..f31 (1200 bytes for 1144); the
- * target keeps only 60.0, 120.0 and the conversion constant there and
- * computes the row offsets again for each column. */
-#pragma push
-#pragma opt_loop_invariants off
+/* The column's position is worked out inside the loop: `by` is assigned
+ * there, so the compiler moves `238.0f + y` and `80.0f + x` in front of the
+ * loop but not the row offsets taken from `by` (`by - 52.0f`, `15.0f + by`),
+ * which the target computes again for each column. With both sums written
+ * in front of the loop every offset is moved out as well (1200 bytes for
+ * 1144); that form was held by `#pragma opt_loop_invariants off` until
+ * 12-24. */
 void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float alpha)
 {
-    float bx;
     float by;
     float px;
     float dy;
@@ -753,10 +751,9 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         Draw2D_TextF1Alpha(layer, 366.0f + x, rowY, alpha, "5/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "ページ");
     }
-    bx = 80.0f + x;
-    by = 238.0f + y;
     for (i = 0; i < 4; i++) {
-        px = 60.0f + (120.0f * (float)i + bx);
+        px = 60.0f + (120.0f * (float)i + (80.0f + x));
+        by = 238.0f + y;
         DrawSpriteScaled(layer, 0x7db, px, by, 0.85f, alpha);
         if (this->time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, 0x7dc, 0);
@@ -788,7 +785,6 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         }
     }
 }
-#pragma pop
 
 void clCSSceneCardBrowse::UpdatePage(int mode) {
     switch (mode) {

@@ -6849,6 +6849,28 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## Offsets not moved out of a loop: the base is assigned inside it (12-24)
+
+clCSSceneCardBrowse::DrawTimeAttackData was held by `#pragma
+opt_loop_invariants off`: with `bx = 80.0f + x; by = 238.0f + y;` in front
+of the column loop the compiler moves every `by - 52.0f`, `15.0f + by` out
+into saved float registers, and the target does not. The target does have
+the two sums in front of the loop, though. Both are true when the sums are
+written inside the loop:
+
+    for (i = 0; i < 4; i++) {
+        px = 60.0f + (120.0f * (float)i + (80.0f + x));
+        by = 238.0f + y;
+        ...                      /* by - 52.0f stays in the loop */
+
+`238.0f + y` is invariant and is moved out; `by` itself is assigned in the
+loop, so nothing computed from it is. One round only: what was moved is not
+looked at again. Signs in the target: a sum of a parameter and a constant
+in front of a loop, its uses plus or minus constants recomputed in every
+pass, and the parameter's saved register reused for something else inside
+the loop (x and y are dead there). The order of the two statements sets
+the registers (px first: 0 lines; by first: 21 lines, x and y move).
+
 ## Two constants compared in registers: loops that run once (12-24)
 
 RainScreen::Draw was held by `#pragma opt_propagation off` because the
