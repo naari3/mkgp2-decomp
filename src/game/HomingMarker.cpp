@@ -275,13 +275,10 @@ float WrapFloat(float, float, float);
 extern const float kColorCyan[4], kColorWhite[4], kColorRed[4];
 
 static inline float Clamp(float v) { return ClampFloat(v, 0.0f, 1.0f); }
-static inline void PulsePhase(float sample, float &out) {
-    if (sample >= 5.0f) out = 1.0f - (sample - 5.0f) / 5.0f;
-    else out = sample / 5.0f;
-}
 static inline float Pulse(float v) {
     v = WrapFloat(v, 0.0f, 10.0f);
-    PulsePhase(v, v);
+    if (v >= 5.0f) v = 1.0f - (v - 5.0f) / 5.0f;
+    else v = v / 5.0f;
     return v;
 }
 void SharedRef::Update() {
@@ -313,9 +310,9 @@ void SharedRef::Update() {
     }
     case 2: {
         if (this->t < 15.0f) {
-            float sample = WrapFloat(this->t, 0.0f, 10.0f);
-            float t;
-            PulsePhase(sample, t);
+            float t = WrapFloat(this->t, 0.0f, 10.0f);
+            if (t >= 5.0f) t = 1.0f - (t - 5.0f) / 5.0f;
+            else t = t / 5.0f;
             subs[0].Set(32.0f, 0.0f, kColorCyan, t);
             subs[1].Set(42.0f, 0.0f, kColorCyan, t);
             subs[2].on = 0;

@@ -1,3 +1,4 @@
+#include "game/types/Vec3f.h"
 #include "game/MathInline.h"
 #include "game/C7Mtx44Inline.h"
 #include "game/types/Vec3.h"

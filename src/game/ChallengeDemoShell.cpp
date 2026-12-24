@@ -15,7 +15,7 @@ int sprintf(char *s, const char *format, ...);
 void KartMovement_EquipItem(KartDriver *driver, int item);
 unsigned char RenderObj_UseItem(KartDriver *driver, unsigned char a, unsigned char b);
 struct DrawEffect;
-struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
+#include "game/DrawEffectPool.h"
 }
 
 #include "game/types/clCGameDemoDK.h"

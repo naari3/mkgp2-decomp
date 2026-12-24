@@ -18,24 +18,11 @@ ShadowAreaEntry::ShadowAreaEntry() : valid(0)
 {
 }
 
-static inline float ShadowArea_Sqrt(float x)
-{
-    volatile float result;
-
-    if (x > 0.0f) {
-        double g = __frsqrte(x);
-        g = 0.5 * g * (3.0 - x * (g * g));
-        g = 0.5 * g * (3.0 - x * (g * g));
-        g = 0.5 * g * (3.0 - x * (g * g));
-        result = (float)(x * g);
-        return result;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 inline void Vec3f::Normalize()
 {
-    float len = ShadowArea_Sqrt(Dot(*this));
+    float len = MathInline_sqrtf(Dot(*this));
     if (len <= 0.0f) {
         z = 0.0f;
         y = 0.0f;

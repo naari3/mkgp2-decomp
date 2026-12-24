@@ -25,6 +25,7 @@
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
+#include "game/types/Vec3f.h"
 #include "game/MathInline.h"
 #include "game/C7ItemCtorPrivate.h"
 
@@ -341,20 +342,8 @@ extern double sin(double);
 extern double cos(double);
 }
 struct C7Quat { float x,y,z,w; ~C7Quat() {} };
-static inline float PositiveRoot(float squared) {
-    double guess = __frsqrte(squared);
-    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
-    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
-    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
-    volatile float result = (float)(squared * guess);
-    return result;
-}
-static inline void Root(float &squared) {
-    if (squared > 0.0f) squared = PositiveRoot(squared);
-}
 static inline void Normalize(Vec3c* v) {
-    float length=v->z*v->z+(v->x*v->x+v->y*v->y);
-    Root(length);
+    float length=MathInline_sqrtf(v->z*v->z+(v->x*v->x+v->y*v->y));
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
     else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
@@ -369,14 +358,9 @@ static inline void NormalizeCopy(Vec3c* v, const Vec3c* src) {
     float z=src->z;
     float y=src->y;
     *v=*src;
-    float length=LengthSquared(src->x,y,z);
-    Root(length);
+    float length=MathInline_sqrtf(LengthSquared(src->x,y,z));
     if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
     else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
-}
-static inline float RowRoot(float squared) {
-    if (squared > 0.0f) return PositiveRoot(squared);
-    return squared;
 }
 static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     float z = row[2];
@@ -384,7 +368,7 @@ static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     v->x = row[0];
     v->y = y;
     v->z = z;
-    float length = RowRoot(LengthSquared(row[0], y, z));
+    float length = MathInline_sqrtf(LengthSquared(row[0], y, z));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -699,25 +683,15 @@ static inline float ArmLengthSquared(float x, float y, float z) {
 static inline void ArmNormalizeCopy(Vec3c* v, const Vec3c* src) {
     float squared=ArmLengthSquared(src->x,src->y,src->z);
     *v=*src;
-    float length=Root(squared);
+    float length=MathInline_sqrtf(squared);
     if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
     else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
 }
 
 // Axis normalization uses zero consistently for the degenerate-vector checks.
-static inline float ArmAxisRoot(float x) {
-    volatile float y;
-    if(x>0.0f) {
-        double guess=__frsqrte(x);
-        guess=0.5*guess*(3.0-x*(guess*guess));
-        guess=0.5*guess*(3.0-x*(guess*guess));
-        guess=0.5*guess*(3.0-x*(guess*guess));
-        y=(float)(x*guess); return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 static inline void ArmAxisNormalize(Vec3c* v) {
-    float length=ArmAxisRoot(v->z*v->z+(v->x*v->x+v->y*v->y));
+    float length=MathInline_sqrtf(v->z*v->z+(v->x*v->x+v->y*v->y));
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
     else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }

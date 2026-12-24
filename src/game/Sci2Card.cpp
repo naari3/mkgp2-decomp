@@ -1,7 +1,16 @@
 /*
  * Sci2Card: Triforce SCI2 (RS232C port #2) card reader link,
- * 0x8007660C..0x8007723C (Sci2Card_Tick, the link state machine, is the
- * last function; it was a unit of its own before).
+ * 0x8007660C..0x80077E24: the constructor, the packet builder, the
+ * singleton, Tick (the link state machine; a unit of its own before), then
+ * the command senders and the reply tests. The senders and tests were six
+ * C units after this one (Sci2Card_SendCmds, card_send_track_data,
+ * Sci2Card_GetResponsePayload, Sci2Card_ForceFail, card_eject,
+ * Sci2Card_Status) that took the record as their first argument and wrote
+ * the inline StartCommand out by hand. Their method names are guesses from
+ * the C names, which tools/extab_user_renames.json gives back to the
+ * symbols. The file is built -use_lmw_stmw on (SendCmdRegister and
+ * SendTrackData save five or more registers with stmw; the other functions
+ * save four or fewer and get single stores either way).
  */
 
 extern "C" {
@@ -9,6 +18,7 @@ void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *ptr);
 void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
+unsigned int strlen(const char *s);
 void DebugPrintf(const char *fmt, ...);
 int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
                 unsigned short txSize, void *port);
@@ -65,9 +75,8 @@ Sci2Card::Sci2Card()
  * Frame: type, length, sub-command, three zero bytes, payload, ETX (3),
  * then an XOR checksum over the length byte through the ETX.
  */
-extern "C" unsigned char Sci2Card_BuildPacket(void *card, unsigned char *buf, int *outLen,
-                                              unsigned char frameType, unsigned char subCmd,
-                                              unsigned char *data, int dataLen)
+unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
+                                    unsigned char subCmd, unsigned char *data, int dataLen)
 {
     unsigned char *p;
     unsigned char *q;
@@ -148,7 +157,7 @@ extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #endif
-extern "C" void Sci2Card_Tick(Sci2Card *card)
+void Sci2Card::Tick()
 {
     unsigned char *data;
     unsigned char *p;
@@ -165,74 +174,74 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
     int r;
     int i;
 
-    const int state = card->m_state;
+    const int state = m_state;
     if (state == 0 || state == 5) {
         return;
     }
-    if (card->m_retry < 0) {
+    if (m_retry < 0) {
         return;
     }
     switch (state) {
     case 1:
-        if (card->m_sendDelay-- > 0) {
+        if (m_sendDelay-- > 0) {
             return;
         }
-        card->ClearRx();
+        ClearRx();
         {
             unsigned char *p = 0;
             int size = 0;
-            card->ResolveTxBuffer(p, size);
-            card->SendRawRef(size, p);
+            ResolveTxBuffer(p, size);
+            SendRawRef(size, p);
         }
-        card->SetState(2);
+        SetState(2);
         break;
     case 2:
-        if (card->RecvByteCount(&c, counts.ack) == 0) {
+        if (RecvByteCount(&c, counts.ack) == 0) {
             if (c == 6) {
-                card->SetState(3);
+                SetState(3);
             } else {
-                card->SetState(1);
-                card->m_retry--;
+                SetState(1);
+                m_retry--;
             }
         } else {
-            if (card->m_replyTimeout-- > 0) {
+            if (m_replyTimeout-- > 0) {
                 return;
             }
-            card->Retry(1);
+            Retry(1);
         }
         break;
     case 3:
-        if (card->m_sendDelay-- > 0) {
+        if (m_sendDelay-- > 0) {
             return;
         }
-        card->ClearRx();
+        ClearRx();
         command.enq = 5;
         data = &command.enq;
         len = 1;
-        card->ResolveTxBuffer(data, len);
+        ResolveTxBuffer(data, len);
         p = data;
-        card->SendRawRef(len, p);
-        card->SetState(4);
+        SendRawRef(len, p);
+        SetState(4);
         break;
     case 4:
-        r = card->ReceiveRef(i, counts.available, command.available);
+        r = ReceiveRef(i, counts.available, command.available);
         if (r == 2) {
-            if (!(card->m_status[1] == 0x30 && card->m_status[2] == 0x33)) {
-                card->SetState(0);
+            if (!(m_status[1] == 0x30 && m_status[2] == 0x33)) {
+                SetState(0);
             }
         } else if (r == 1) {
-            if (card->m_replyTimeout-- > 0) {
+            if (m_replyTimeout-- > 0) {
                 return;
             }
-            card->Retry(3);
+            Retry(3);
         } else if (r == 3) {
-            card->ClearRx();
-            card->Retry(3);
+            ClearRx();
+            Retry(3);
         } else if (r == 0) {
-            if (card->m_replyTimeout-- > 0) {
+            if (m_replyTimeout-- > 0) {
                 return;
             }
-            card->Retry(3);
+            Retry(3);
         }
         break;
     }
@@ -240,3 +249,336 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
 #ifdef __MWERKS__
 #pragma pop
 #endif
+
+/* The command senders. Each builds its frame into m_txBuf and queues it for
+ * Tick (StartCommand); they refuse while a command is still running. */
+unsigned char Sci2Card::SendCmdPing()
+{
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x40, 0, 0) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::SendCmdPrint(int len, const void *text)
+{
+    unsigned char *buf;
+
+    if (m_state != 0) {
+        return 0;
+    }
+    if (len < 1 || len > 150) {
+        return 0;
+    }
+    buf = (unsigned char *)AllocArray(0x49);
+    memset(buf, 0, 0x49);
+    buf[0] = len;
+    memcpy(buf + 1, text, 0x48);
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x7A, buf, 0x49) == 1) {
+        StartCommand();
+        MemoryManager_Free(buf);
+        return 1;
+    }
+    MemoryManager_Free(buf);
+    return 0;
+}
+
+unsigned char Sci2Card::SendCmdReset()
+{
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0xA0, 0, 0) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::SendCmdLedSet(int last, int first)
+{
+    unsigned char data[2];
+
+    if (m_state != 0) {
+        return 0;
+    }
+    if (first < 1 || first > 23) {
+        return 0;
+    }
+    if (last < 1 || last > 23) {
+        return 0;
+    }
+    if (first > last) {
+        return 0;
+    }
+    data[0] = first;
+    data[1] = last;
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x7D, data, 2) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::SendCmdRegister(const char *name, unsigned char kind, unsigned char flagA,
+                                        unsigned char flagB)
+{
+    int len;
+    unsigned char *buf;
+    unsigned char ok;
+
+    if (m_state != 0) {
+        return 0;
+    }
+    len = strlen(name) + 3;
+    if (len > 0xF6) {
+        return 0;
+    }
+    buf = (unsigned char *)AllocArray(len + 1);
+    memset(buf, 0, len + 1);
+    if (flagA == 1) {
+        buf[0] = '0';
+    } else {
+        buf[0] = '1';
+    }
+    if (flagB == 1) {
+        buf[1] = '0';
+    } else {
+        buf[1] = '1';
+    }
+    buf[2] = kind;
+    memcpy(buf + 3, name, strlen(name));
+    ok = BuildPacket(m_txBuf, &m_txLen, 2, 0x7C, buf, len);
+    MemoryManager_Free(buf);
+    if (ok == 1) {
+        StartCommand();
+    }
+    return ok;
+}
+
+/* A magnetic-track write (0x53): a 0x48-byte "00"/"01"-prefixed track
+ * image. */
+int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
+{
+    unsigned char *pkt;
+
+    if (m_state != 0) {
+        return 0;
+    }
+    if (len <= 0 || len > 0x45) {
+        return 0;
+    }
+    if (data == 0) {
+        return 0;
+    }
+    pkt = (unsigned char *)AllocArray(0x48);
+    memset(pkt, 0, 0x48);
+    pkt[0] = '0';
+    if (track == 1) {
+        pkt[1] = '0';
+    } else {
+        pkt[1] = '1';
+    }
+    pkt[2] = '0';
+    memcpy(pkt + 3, data, len);
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x53, pkt, 0x48) == 1) {
+        StartCommand();
+        MemoryManager_Free(pkt);
+        return 1;
+    }
+    MemoryManager_Free(pkt);
+    return 0;
+}
+
+void Sci2Card::GetResponsePayload(void *payload)
+{
+    memcpy(payload, m_rxBuf + 6, 0x45);
+}
+
+/* Fail the link on purpose: queue nothing and park in state 3, as if the
+ * frame were sent and the reader had to be asked again. */
+unsigned char Sci2Card::ForceFailState()
+{
+    if (m_state != 0) {
+        return 0;
+    }
+    StartCommand();
+    m_state = 3;
+    return 1;
+}
+
+unsigned char Sci2Card::SendCmdOptions(unsigned char a, unsigned char b)
+{
+    unsigned char data[3];
+
+    if (m_state != 0) {
+        return 0;
+    }
+    data[0] = (a == 1) ? '0' : '2';
+    if (b == 1) {
+        data[1] = '0';
+    } else {
+        data[1] = '1';
+    }
+    data[2] = '0';
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x33, data, 3) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::SendCmdCleaning()
+{
+    if (m_state != 0) {
+        return 0;
+    }
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0xB0, 0, 0) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned int Sci2Card::Eject()
+{
+    if (m_state != 0) {
+        return 0;
+    }
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x80, 0, 0) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::SendCmdSpace()
+{
+    if (m_state != 0) {
+        return 0;
+    }
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x20, 0, 0) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::SendCmdRetry(unsigned char flag)
+{
+    unsigned char data;
+
+    if (m_state != 0) {
+        return 0;
+    }
+    data = '0';
+    if (flag == 1) {
+        data = '1';
+    }
+    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x10, &data, 1) == 1) {
+        StartCommand();
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::GetResponseStatus(unsigned char *status1, unsigned char *status2,
+                                          unsigned char *status3)
+{
+    if (status1 == 0) {
+        return 0;
+    }
+    *status1 = m_status[0];
+    *status2 = m_status[1];
+    *status3 = m_status[2];
+    return 1;
+}
+
+/* The reply's three status bytes are ASCII digits and letters. The tests
+ * compare them with integer values (written as hex here): with character
+ * literals C++ compares signed (`cmpwi`) where the target has `cmplwi`. */
+unsigned char Sci2Card::IsStatus3Zero()
+{
+    return m_status[2] == 0x30;
+}
+
+unsigned char Sci2Card::IsStatus1Zero()
+{
+    return m_status[0] == 0x30;
+}
+
+unsigned char Sci2Card::IsStatus1OneTwoThree()
+{
+    if (m_status[0] == 0x31 || m_status[0] == 0x32 || m_status[0] == 0x33) {
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::IsStatus3Five()
+{
+    return m_status[2] == 0x35;
+}
+
+unsigned char Sci2Card::IsStatus2A()
+{
+    return m_status[1] == 0x41;
+}
+
+unsigned char Sci2Card::IsStatus2Five()
+{
+    return m_status[1] == 0x35;
+}
+
+unsigned char Sci2Card::IsStatus2Three()
+{
+    return m_status[1] == 0x33;
+}
+
+unsigned char Sci2Card::IsStatus2One()
+{
+    return m_status[1] == 0x31;
+}
+
+unsigned char Sci2Card::IsStatus2Two()
+{
+    return m_status[1] == 0x32;
+}
+
+unsigned char Sci2Card::IsRetryExhausted()
+{
+    return m_retry < 0;
+}
+
+unsigned char Sci2Card::IsStatusOk02()
+{
+    if (m_status[1] == 0x30 && m_status[2] == 0x32) {
+        return 1;
+    }
+    return 0;
+}
+
+unsigned char Sci2Card::IsStatusOkNonTerm()
+{
+    if (m_retry < 0) {
+        return 0;
+    }
+    if (m_status[1] == 0x30 && m_status[2] != 0x32 && m_status[2] != 0x35) {
+        return 1;
+    }
+    return 0;
+}
+
+void Sci2Card::ResetRetryCount()
+{
+    m_retry = 8;
+}
+
+unsigned char Sci2Card::IsIdleOrExhausted()
+{
+    if (m_retry < 0) {
+        return 1;
+    }
+    if (m_state != 5 && m_state != 0) {
+        return 0;
+    }
+    return 1;
+}

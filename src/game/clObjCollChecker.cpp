@@ -12,18 +12,7 @@ float Col_SphereBox(clObjCollChecker *self, CollisionObject *a, CollisionObject 
 void CollisionMgr_Render(void);
 }
 
-static inline float Col_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 static inline void Col_Normalize(Vec *v) {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
@@ -94,7 +83,7 @@ static inline void Col_Support(CollisionObject *o, Vec *dir, Vec *out) {
 }
 
 float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
-    float dist = Col_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
     Vec3_Subtract(&b->pos, &a->pos, &dir);
@@ -106,7 +95,7 @@ float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, 
     Col_Support(b, &dir, &sup);
     float sum = ra + Vec3_Magnitude(&sup);
     sum = sum * sum;
-    float d = Col_sqrtf(sum) - dist;
+    float d = MathInline_sqrtf(sum) - dist;
     if (d < 0.0f) {
         d = -1.0f;
     }
@@ -114,7 +103,7 @@ float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, 
 }
 
 float Col_SphereBox(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
-    float dist = Col_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
     Vec3_Subtract(&a->pos, &b->pos, &dir);
@@ -163,7 +152,7 @@ static inline void Col_GetSupport(CollisionObject *o, Vec *dir, Vec *out) {
 static inline float Col_SphereSphere(CollisionObject *a, CollisionObject *b) {
     float dsq = PSVECSquareDistance(&a->pos, &b->pos);
     float rs = a->radius + b->radius;
-    float d = Col_sqrtf(rs * rs) - Col_sqrtf(dsq);
+    float d = MathInline_sqrtf(rs * rs) - MathInline_sqrtf(dsq);
     if (d < 0.0f) {
         return -1.0f;
     }

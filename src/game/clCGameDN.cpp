@@ -630,18 +630,7 @@ void KartMovement_ResetOnTimeout(KartDriver *driver);
 #include "game/CObjLineBuffer.h"
 }
 
-static inline float JD_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 static inline clScreenEffect *getTransition() {
     return SINGLETON_INSTANCE(g_screenEffect);
@@ -654,7 +643,7 @@ static inline float Wave(const JDCamera *c) {
 /* fakematch (register allocation): the two squares of the intro camera's
  * horizontal length go through this two-parameter inline; that puts x * x
  * in f1 and z * z in f2 as in the target.
- * natural: JD_sqrtf(d.x * d.x + d.z * d.z).
+ * natural: MathInline_sqrtf(d.x * d.x + d.z * d.z).
  * Measured 12-24: nothing is fused either way (two fmuls and an fadds in
  * both). The plain expression, the squares in locals, a one-parameter
  * square helper and a length helper taking the vector by reference or by
@@ -676,7 +665,7 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         CObj_GetInterest(cam->cobj, &eye);
         CObj_GetEyePosition(cam->cobj, &at);
         Vec3_Subtract(&eye, &at, &d);
-        len = JD_sqrtf(JD_mul(d.x, d.x) + JD_mul(d.z, d.z));
+        len = MathInline_sqrtf(JD_mul(d.x, d.x) + JD_mul(d.z, d.z));
         r = 1.4f * len;
         pos.x = r * LUT_Cosine(1.570796f) + eye.x;
         pos.z = r * LUT_Sine(1.570796f) + eye.z;
@@ -1224,7 +1213,7 @@ void clCGameDN::UpdateGameplay() {
 }
 
 static inline float DistXZ(const Vec3 *a, const Vec3 *b) {
-    return JD_sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
+    return MathInline_sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
 /* Expanded in both places of UpdateGameplay that call it; the

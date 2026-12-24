@@ -26,21 +26,7 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, void *, int flag);
 
-static inline float Item_sqrtf(float x)
-{
-    static const double _half = 0.5;
-    static const double _three = 3.0;
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = _half * guess * (_three - x * (guess * guess));
-        guess = _half * guess * (_three - x * (guess * guess));
-        guess = _half * guess * (_three - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 static inline void PlaySE(ItemObject *self)
 {
@@ -145,8 +131,8 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
         self->step++;
     case 1:
         sub->u14.t += 0.1f;
-        l1 = Item_sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
-        l2 = Item_sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
+        l1 = MathInline_sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
+        l2 = MathInline_sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
         s = l2 * sub->u14.t + l1 * (1.0f - sub->u14.t);
         sub->anchor.x = s * (sub->anchor.x / l1);
         sub->anchor.z = s * (sub->anchor.z / l1);

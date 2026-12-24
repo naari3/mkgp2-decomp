@@ -65,7 +65,7 @@ extern double sin(double x);
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
-extern void DrawEffect_Free(struct DrawEffect *effect);
+#include "game/DrawEffectPool.h"
 extern void EffectVfx7F_PulseFan_Tick(struct DrawEffect *);
 extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *time);
