@@ -1953,8 +1953,8 @@
     "@255": "@eti_800227CC",
     "@271": "@etb_8000A148",
     "@272": "@eti_800227D8",
-    "@273": "lbl_80328BE0",
-    "@274": "lbl_80328BF4"
+    "@277": "lbl_80328BE0",
+    "@278": "lbl_80328BF4"
   },
   "src/game/ShadowAreaMgr.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
