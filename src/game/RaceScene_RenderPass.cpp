@@ -798,7 +798,7 @@ int clGameSingle::Update()
                 g_playerData.SetMissGp();
             }
             this->hud->ShowFinish();
-            CObj_SetMode(this->scene, 1);
+            this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(this->jyugemuFlag, g_carObjects[0]->GetDriver());
                 WeatherSystem_OnFinish(1);

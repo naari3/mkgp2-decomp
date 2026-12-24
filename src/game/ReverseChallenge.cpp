@@ -484,10 +484,10 @@ int clCGameWC::Update()
             SetCoinCount(coins);
             if (x42) {
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
-                CObj_SetMode(scene, 1);
+                scene->SetMode(1);
             } else {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
-                CObj_SetMode(scene, 1);
+                scene->SetMode(1);
             }
             SaveResult(coins, x42);
             g_raceEnded = 1;

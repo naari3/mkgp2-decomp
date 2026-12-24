@@ -648,7 +648,7 @@ int clCGameYI::Update() {
                 }
                 SaveResult(awards, won);
                 icons->exiting = 1;
-                CObj_SetMode(scene, 1);
+                scene->SetMode(1);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) return TransitionToResult();
             ++resultFrames;

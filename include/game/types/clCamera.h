@@ -19,6 +19,7 @@ struct clCamera {
     int LinePath_Step(float *matrix, float height, float y, float z);
     int SetWorldMatrix(const void *matrix);
     int LoadIntoGX(const void *value);
+    int SetMode(unsigned char value);
     int ApplyViewport(const void *value);
     int SetupProjection(float fov, float aspect);
     void GetCameraPos(float *fov, float *aspect);

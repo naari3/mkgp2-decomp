@@ -728,11 +728,11 @@ int clCGameMR::Update()
             if (this->goalReached != 0) {
                 KartMovement_ResetOnGoal(this->car->GetDriver());
                 this->hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
-                CObj_SetMode(this->scene, 1);
+                this->scene->SetMode(1);
                 SoundMgr_Play(0xd6);
             } else {
                 this->hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                CObj_SetMode(this->scene, 1);
+                this->scene->SetMode(1);
             }
             SaveResult(this->coins, this->goalReached);
             g_raceEnded = 1;

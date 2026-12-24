@@ -1000,6 +1000,7 @@
     "@241": "@eti_80020DE0"
   },
   "src/game/BiribiriLand.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "@583": "@etb_8000CE64",
     "@584": "@eti_80024B6C",
     "@678": "@etb_8000CE6C",
@@ -2151,6 +2152,7 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "RefreshFinishPositions__11PathManagerFv": "PathManager_RefreshFinishPositions",
     "CompareKartProgress__11PathManagerFii": "Race_CompareKartProgress",
     "SetRaceResult__9clRankLogFiii": "RankLog_SetRaceResult",
@@ -4008,6 +4010,7 @@
     "@404": "lbl_803C384C"
   },
   "src/game/clCGameDN.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4979,6 +4982,7 @@
     "@704": "sdata_806CF750_data_8048EEE8"
   },
   "src/game/clCGameDK.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "#preserve_comment": "1",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "s_iconPos": "NkIconPositions",
@@ -5007,6 +5011,7 @@
     "@1386": "lbl_803566F4"
   },
   "src/game/clCGameKP.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "DrawRace__9clCGameKPFv": "clCGameKP_DrawRace",
     "InitFields__9clCGameKPFv": "CGameCoin_InitFields",
     "#preserve_comment": "1",
@@ -5053,6 +5058,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
@@ -8310,6 +8316,7 @@
     "@2472": "@eti_8002ABFC"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "OnPlayerVictory__9clRankLogFii": "RankLog_OnPlayerVictory",
     "SetRaceResult__9clRankLogFiii": "RankLog_SetRaceResult",
     "CaptureRoundContext__9clRankLogFif": "TitleStats_CaptureRoundContext",
@@ -9312,6 +9319,7 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "RefreshFinishPositions__11PathManagerFv": "PathManager_RefreshFinishPositions",
     "SetRaceResult__9clRankLogFiii": "RankLog_SetRaceResult",
     "ResetPerRound__9clRankLogFii": "TitleTracker_ResetPerRound",
@@ -9349,6 +9357,7 @@
     "@1235": "RaceScene_string_8032196C"
   },
   "src/game/ReverseChallenge.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -9654,6 +9663,7 @@
     "@82": "@eti_80025CAC"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive",
     "ProcessPickup__10ItemSelectFP11clCarObjectiUiif": "ItemBox_ProcessPickup",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
@@ -11797,6 +11807,7 @@
     "@647": "@eti_80028238"
   },
   "src/game/CoinChallenge.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -12100,6 +12111,9 @@
     "@111": "@eti_800219C8"
   },
   "src/game/RaceDigitListErase.cpp": {},
+  "src/game/CObjLineBuffer.cpp": {
+    "SetMode__8clCameraFUc": "CObj_SetMode"
+  },
   "src/game/CreditHud.cpp": {
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",

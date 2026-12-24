@@ -424,10 +424,10 @@ int clCGamePC::Update()
             SetCoinCount(coins);
             if (this->success) {
                 this->hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
-                CObj_SetMode(this->scene, 1);
+                this->scene->SetMode(1);
             } else {
                 this->hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
-                CObj_SetMode(this->scene, 1);
+                this->scene->SetMode(1);
             }
             SaveResult(coins, this->success);
             g_raceEnded = 1;

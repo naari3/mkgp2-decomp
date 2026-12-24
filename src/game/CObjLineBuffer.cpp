@@ -23,14 +23,18 @@ unsigned char IsDisplayModeEnabled(int mode)
     return mode == g_enabledDisplayMode;
 }
 
-int CObj_SetMode(struct clCamera *self, unsigned char value)
+} /* extern "C" */
+
+/* The symbol keeps the name CObj_SetMode (tools/extab_user_renames.json),
+ * which C units could still call. */
+int clCamera::SetMode(unsigned char value)
 {
+    clCamera *self = this;
     self->mode = value;
     return 1;
 }
 
-void *CObj_GetLineBufferPtr(struct clCamera *self)
+extern "C" void *CObj_GetLineBufferPtr(struct clCamera *self)
 {
     return self->projection;
 }
-} /* extern "C" */
