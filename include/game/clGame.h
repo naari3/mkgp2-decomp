@@ -31,7 +31,7 @@ struct KartDriver *GetKartSlotKartVariant(int slot);
 int GetKartStartSlot(int);
 struct clCarObject *GetPlayerCarObject(void);
 struct RaceContextSlot *GetRaceContextPtr(void);
-void GetStartPosition(int idx, float *x, float *y, float *z);
+int GetStartPosition(int idx, float *x, float *y, float *z);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char IsRaceStarted(void);
 int IsTimerModeEnabled(void);

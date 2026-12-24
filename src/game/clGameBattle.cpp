@@ -51,7 +51,7 @@ extern "C" {
 void ItemUse_ResetAllKartUseSlots();
 void ProcessSystemTick(const char *name);
 void RaceSlot_ResetAll();
-void SetSyncTarget(int);
+#include "game/clGame.h"
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_gameMode;
 extern int g_spawnedKartCount;
@@ -190,19 +190,16 @@ HSD_LObj *HSD_LObjLoadDesc(void *);
 #include "game/BootDispatcher.h"
 void SoundChannels_ClearAll();
 void CourseObjectManager_Init();
-struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void* GetCourseBgmEntry();
 #include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(clRankLog *);
-void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
 int GetKartSlotCharId(int);
 #include "game/car.h"
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
-void SetPlayerCarObject(struct clCarObject *car);
 KartModelFiles *GetKartModelNameEntry(int, int);
 float RaceScene_GetPerspFovyForCup();
 void CommBroadcast_SetKartRankNibble(int, int);
@@ -647,7 +644,6 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int GetCoinMilage(PlayerData *playerData);
-struct clCarObject *GetPlayerCarObject(void);
 #include "game/ISESlot.h"
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
@@ -671,13 +667,11 @@ signed char AIItemSlot_GetItemUse(int slot);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 float CalcSoundDirection(struct KartDriver *render, PathManager *path, float *steer, int pathSlot);
-unsigned char IsRaceStarted(void);
 #include "game/ItemSelect.h"
 
 float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
-int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(PathManager *path);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
@@ -698,9 +692,6 @@ CommRingEntry *RingBuffer_GetEntryHead(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 
-void RaceResult_StoreLatest(int charId, int pos, float best, float total);
-int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
-void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 #include "game/CObjLineBuffer.h"
 }
 
