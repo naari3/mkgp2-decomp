@@ -329,7 +329,7 @@ extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
 extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(struct clNormal3D *obj);

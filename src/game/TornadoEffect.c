@@ -98,7 +98,7 @@ extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
 extern void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
 extern void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
 extern float Object_GetJObjRotationY(struct clNormal3D *obj);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int idx);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 extern void Object_SetJObjRotationY(struct clNormal3D *obj, float ry);
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)

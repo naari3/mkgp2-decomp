@@ -31,7 +31,7 @@ HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 #include "sysdolphin/baselib/jobj.h"
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(const Mtx, const Mtx, Mtx);
-void Object_SetColorAlphaOnly(clNormal3D *, float, int);
+void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
 int clNormal3D_Exec(struct clNormal3D *self);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);

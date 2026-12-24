@@ -9,7 +9,7 @@ extern "C" {
 
 extern void Object_SetJObjRotationX(struct clNormal3D *obj, float v);
 extern void Object_SetJObjRotationZ(struct clNormal3D *obj, float v);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int idx);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 extern void Object_SetJObjPositionXYZ(struct clNormal3D *obj, float x, float y, float z);
 extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
