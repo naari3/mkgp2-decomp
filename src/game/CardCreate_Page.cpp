@@ -1665,13 +1665,6 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
 }
 
 
-/* fakematch (permuter): propagation off and the accelerator reading kept in
- * `phase`. natural: a separate local with propagation on; that reorders the
- * register use of the three pedal readings. */
-#pragma push
-#pragma opt_propagation off
-
-#pragma pop
 
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
@@ -2516,9 +2509,12 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int arg)
     }
     return 1;
 }
+/* fakematch (permuter): propagation off and the accelerator reading kept in
+ * `phase`. natural: a separate local with propagation on; that reorders the
+ * register use of the three pedal readings. */
 #pragma push
 #pragma opt_propagation off
-
+/* docs/thread_tips.md, "Register-allocation marks": forms tried. */
 
 extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 {

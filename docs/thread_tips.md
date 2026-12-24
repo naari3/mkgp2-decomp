@@ -6849,6 +6849,34 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## A value in "the wrong" saved register: where its local is declared (12-24)
+
+`opt_lifetimes off` marks usually stand for this. Symptom: without the
+pragma one value lands in a different saved register and every instruction
+is otherwise right; the fakematch source reuses an unrelated variable for it
+(`px = ... + y`) so that, with lifetimes off, it keeps that variable's
+register.
+
+The register of a value that is born late does not depend on which
+registers are free at that point. It depends on where its local is
+**declared** among the other locals. Measured in `ItemPanel_Draw`
+(clMrrDisp2.cpp), floats `x, y, scale` (f31 f30 f29), `px, py, size`
+(f28 f27 f26), and a last pair computed at the very end:
+
+| the y local is declared | it gets |
+| --- | --- |
+| right after `scale`, or before `px` | f30 (y's, which dies there) |
+| between `px` and `py` | f28 (target) |
+| between `py` and `size` | f27 |
+| after `size`, or at the point of use | f26 |
+| not at all (expression as argument) | f30 |
+
+So try the declaration position before anything else: declare the locals
+in one list near the top and move the late one through the list. Here
+`float itemX, px, itemY, py, size;` matches with no pragma and no reused
+variable. An expression temporary and a reassigned earlier variable never
+reach the lower registers, which is why the reuse looked necessary.
+
 ## A pointer read twice with nothing stored between: two inline accessors (12-24)
 
 clEnemyThink::Collide was held by `#pragma opt_common_subs off`. All the
@@ -9000,6 +9028,20 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   r29/r30. Where the target reuses the dead local's register (Start's 0x28
   T02 branch, both Advance calls), a fresh uncast local
   `FlowSceneList *list = self->seq.get();` takes that register.
+- CardCreate_Page.cpp SwitchTest_Page, `opt_propagation off` mark (lane 2,
+  12-24, after the fable thread's note): without the pragma, 34 lines off.
+  Dropping `ac` and dividing `phase` in place (`phase = phase / 64;`, the
+  prints use phase) gets 28, with every register right: what is left is
+  the three `/ 64` (srawi/addze), which the target computes right after the
+  clamps and ours computes inside `if (self->text != 0)` at each first use.
+  No better: a separate `ac` local (38), `/=` (42), the clamp in a `?:`
+  (60), fresh block locals (32), steer divided at its subtraction (36), the
+  divisions in a `do {} while (0)` (28), an early `goto` past the text
+  block (36).
+- car.cpp ItemEffectTable::TickStatus (lane 2, 12-24): the `void *fx`
+  local typed `TornadoEffect *` swaps fx and the bus (r30/r31); with
+  `fx = (TornadoEffect *)this->owner->tornado.get();`, a cast to its own
+  type as in clMnCardT0, it matches.
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
@@ -9168,15 +9210,46 @@ per function, objdump labels a multi-section object wrongly):
   ApplyBoost (45) is generated much later. An inline helper with
   ApplyBoost's body, defined before the include and called by Handle,
   GenericHandler and ApplyBoost, gives both handlers the target's calls.
-- Blocker: MainUpdate. Its fakematch (CmuMainBody under `always_inline`)
-  expands every inline function in reach, so ItemEffectTable::Apply and
-  TickLanes go into MainUpdate (the target calls them). With
+- Blocker (before 04:00Z): MainUpdate. Its old fakematch (CmuMainBody under
+  `always_inline`) expanded every inline function in reach, so
+  ItemEffectTable::Apply and TickLanes went into MainUpdate (the target
+  calls them). With
   `inline_max_size` in place of `always_inline` CmuMainBody is expanded at
   20000 and up, and Apply with it. So the order can only move after
   MainUpdate is written naturally, which is also what the three
   hand-written extab entries (ApplyImpact, Tick, MainUpdate: their Vec3c /
   CmuQuat locals) wait for. Until then the extab_order and data order
   tables and the pool stay as they are.
+- MainUpdate without `always_inline` (12-24 04:00Z, on main): MainUpdate is
+  an ordinary member function again; it expands two inline helpers,
+  CmuStateBody (the guard update and the switch on its result, locals
+  declared id, sl2, ev, obj, state, guard) and CmuUpright (the `case 0`
+  block, locals t, b, a2; axis, colY, up; the old CmuRotateByAxis with
+  the row pointer by value), under `#pragma inline_max_size(2000)` (1600
+  is too small; the mark stays for that knob). How the order was found,
+  from the colouring trace (`python3 tools/mwtrace.py UNIT FN --only
+  COLOR,VREG`; mwt.py in /mnt/project-files/lane1/car_genorder/ compiles
+  a copy outside the tree): a node takes the lowest register already in
+  use that none of its neighbours holds, nodes are coloured from the
+  highest vreg down, and an inline function's locals become temporaries in
+  reverse declaration order, above all named locals. The target colours
+  bus, slot, guard, obj, ev, sl2, id, row, so ev and sl2 must come after
+  obj (r27 already in use) and before id (r26 not yet): id, sl2, ev and
+  obj are locals of one inline function. With smaller helpers (guard
+  update and guard clear only) everything but ev/sl2 matched.
+- The new MainUpdate with the reworked file (Apply inline in car_items.inc,
+  /mnt/project-files/lane1/car_genorder/): the order up to MainUpdate is the
+  target's, but CmuStateBody is no longer expanded. The inline trace
+  (MWCC_TRACE_INLINE, inlt.py in the same folder) gives the reason:
+  ItemEffectTable::Apply is a 0x20-byte wrapper, but its estimate counts
+  SelectAndDispatch and everything below it, 1975 (515 against 512 in
+  ApplyIncomingItem, so it is generated behind it, as in the target);
+  CmuStateBody calls it, so its estimate is 3749. Any limit that expands
+  CmuStateBody also expands Apply (checked at 4000, 8000, 20000), and
+  defining CmuStateBody before Apply's body changes nothing (the estimate is
+  taken when the call is checked). So in the original either the code that
+  calls Apply is not in one inline function with id, sl2, ev and obj, or
+  Apply is not an inline function visible there. Open.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 

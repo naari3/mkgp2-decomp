@@ -921,7 +921,16 @@ void ItemWnd::Open() {
     }
 }
 /* fakematch (pragma): opt_propagation off opt_lifetimes off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * Measured 12-24 without the pragmas: 27 lines, all in the two fade cases.
+ * The target starts both colours from one constant (`li r4, -0x100;
+ * mr r5, r4`) and puts the alpha byte into each with its own rlwimi.
+ * Writing the label as `(labelColor & 0xFFFFFF00u) | (unsigned char)a`
+ * gives the two rlwimi (15 lines left; the same expression as the text
+ * colour is merged into one). What is left is the copy: the constant is
+ * always propagated into a second li, whether the start is a chained
+ * assignment, two statements, initializers, PackColor(0xFF, 0xFF, 0xFF, 0)
+ * or set inside a one-pass loop; a signed or long label is worse (65). */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void ItemWnd::ShowItem() {

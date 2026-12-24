@@ -1335,7 +1335,14 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
     unsigned char usePrimary;
     int round;
     /* fakematch (regalloc): MWCC keeps one float-table byte offset across the calls.
- * natural: index both Read_U32 and the speed scale table with kart. */
+ * natural: index both Read_U32 and the speed scale table with kart.
+ * Measured 12-24: the natural form has every instruction of the target and
+ * shares `kart << 2` between the two tables by itself; the shared offset is
+ * then in r24 where the target has r26 (3 lines). A compiler-made value is
+ * numbered after every declared local; the target's register is that of a
+ * local declared here, between `round` and `cup` (docs/thread_tips.md, "A
+ * value in the wrong saved register"). The start phase through an inline
+ * helper like SetInitialSpeed gives 10 lines. */
     unsigned int scaleOffset;
     int cup;
     void *param;

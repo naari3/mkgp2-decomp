@@ -2069,11 +2069,11 @@ int KartDriver::Render(int mode) {
 } /* extern "C" */
 
 extern "C"{
-int KartDriver_Render_p26(void *driver, int mode, int context);
+int KartDriver_Render_p26(KartDriver *driver, int mode, int context);
 }
 #define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
-extern "C" void KartDriver_RenderTimed(void *driver, int mode, int context) {
+extern "C" void KartDriver_RenderTimed(KartDriver *driver, int mode, int context) {
     ScopedTimer timer(23);
     KartDriver_Render_p26(driver, mode, context);
 }
@@ -2084,7 +2084,7 @@ void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
-void ObjectTree_BlendOrCopy_Timed(void *, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
+void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
 void clNormal3D_Exec(clNormal3D *);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
@@ -2490,10 +2490,10 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
 
 
 extern "C"{
-int RenderObj_ItemStateMachine_p28(void *obj, int arg, float a, float b);
+int RenderObj_ItemStateMachine_p28(KartDriver *obj, int arg, float a, float b);
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-extern "C" int RenderObj_ItemStateMachine_Timed(void *obj, int arg, float a, float b) {
+extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int arg, float a, float b) {
     ScopedTimer timer(22);
     return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 }

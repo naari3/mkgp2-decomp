@@ -96,7 +96,15 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
 
 /* fakematch (pragma): opt_common_subs off only around this function; the target
  * does not come out without it. natural: the same code without the pragma.
- * Retried 12-23 with the auto_ptr members: still one register off throughout. */
+ * Retried 12-23 with the auto_ptr members: still one register off throughout.
+ * Measured 12-24: every instruction is right and only saved registers differ.
+ * The target has this r30, sprite cursor r29, counter r28 and the hidden
+ * delete flag r27; without the pragma the flag comes first (r30), as it
+ * does in the sibling classes that match naturally (clRecDisp, r29 over
+ * this r28). 26 lines as written; 22 with one counter for both loops; 19
+ * with the body, or just the two loops, in inline helpers (the counter then
+ * has r28, the flag is still first). A written cursor, while and do loops
+ * and a local for the cup index change nothing or make it worse. */
 #pragma push
 #pragma opt_common_subs off
 clCrsDisp::~clCrsDisp() {

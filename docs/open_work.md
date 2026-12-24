@@ -69,8 +69,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   "clCSSceneAttract with real std::list"), KartMovement (extab order; a trial without the size knob has text and
   extab order right and only PhysicsStep 8 words off,
   `docs/wip/kartmovement_header_trial/README.md`),
-  car.cpp (data and extab order: one consistent generation order, blocked by
-  MainUpdate's always_inline fakematch, thread_tips "car.cpp generation
+  car.cpp (data and extab order: one consistent generation order; MainUpdate
+  has no always_inline any more, but its inline CmuStateBody and an inline
+  ItemEffectTable::Apply do not go together, thread_tips "car.cpp generation
   order: one list, no contradiction"; the text order needs no table since
   12-23 night: -sym on and four files of its own, thread_tips "car.cpp
   under -sym on"; since 12-23 the unit is car.cpp
@@ -517,7 +518,7 @@ Not in the count: auto_ONKARTHIT_block.h still declares CarObject_HandleObstacle
 
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
 
-55 files, 13,682 bytes ("Data in its own unit" on Pages: 99.4 %). Each one
+55 files, 13,682 bytes; less clCGameDK's 128 bytes since 12-24 03:40Z ("Data in its own unit" on Pages: 99.4 %). Each one
 belongs to the units that read it (users from the built objects' undefined
 symbols; the full table with object counts is
 `docs/notes/autodata_users.md`). Nothing here can
@@ -534,10 +535,12 @@ boundaries.
 | sdata2_806D2380 | Terrain.c | the `const volatile float &` sentinel read needs an object, not a literal |
 | sdata2_806D26E0 | car.cpp | generation order: the item-effect handlers' constants open the target's pool (thread_tips "car.cpp data order"); the four non-float entries are a local `static const int` and three constants no code reads |
 | sdata2_806D4E48 | Tachometer.c | literal order: RenderDigits' constants come before UpdateDisplaySpeed's in the target, the reverse when compiled (tried 12-24). Compiled as C++ (`-lang=c++`, extern "C") every function still matches and the order is the same; with `-inline deferred` too. Untested: a dead function in front that read the six constants |
-| sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | the unit already owns the start of its pool (0x806D51A0); own_pool does not extend an owned range, and the rest is in two files |
+| sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4 |
 | sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
-| sdata2_806D7048, 7130, 7300 | clCGameDK, clCGameKP, clCGameMR | each unit already owns the first 8 bytes of its pool; own_pool does not extend an owned range |
-| sdata2_806D7320, 7380 | BiribiriLand, RivalRun | same: they already own the first 8 bytes |
+| sdata2_806D7130 | clCGameKP | lbl_806D7270 is declared as something else than a float (`OWN_POOL_EXTEND=1` widens an owned range since 12-24; clCGameDK took its pool that way) |
+| sdata2_806D7300 | clCGameMR | literal order (tried with `OWN_POOL_EXTEND=1`) |
+| sdata2_806D7320 | BiribiriLand | literal order (tried with `OWN_POOL_EXTEND=1`) |
+| sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
 | sdata2_806D8B00 | clItemboxCheck | FindWithinRadiusXZ's text changes with literals |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
 | sdata2_806D9E20 | clFlowGpPlease | literal order |
@@ -576,10 +579,12 @@ table).
   when those units are merged into their file.
 - Debug menu: data_8041C7E0, rodata_8032CB38, rodata_8032D098 (DbgMenu;
   the tables reference each other, docs/wip/DbgMenu_PreloadResourceTree_r1a.cpp).
-- Continue screen: data_804EEF78, rodata_803EFEA0, rodata_803F0824,
-  rodata_803F08B4, sdata_806D0970 (ContinueScene, ContinueSceneTick,
-  SceneRoleRender; the objects reference each other across .data/.sdata, and
-  ContinueScene's own pool fails above).
+- Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
+  sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
+  ContinueSceneTick). The hand-built type info of RsContinue00 (names,
+  base lists, RTTI records; data_804EEF78 and the rest of sdata_806D0970) is
+  emitted by SceneRoleRender.cpp since 12-24 (RODATA_ALIGN4_TUS in
+  configure.py). What is left waits for ContinueScene's own pool (above).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast

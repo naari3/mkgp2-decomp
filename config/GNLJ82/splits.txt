@@ -1983,10 +1983,7 @@ game/clCGameDK.cpp:
 	.data       start:0x8048E318 end:0x8048E380
 	.bss        start:0x80677C58 end:0x80677C70
 	.sdata      start:0x806CF548 end:0x806CF570
-	.sdata2     start:0x806D7040 end:0x806D7048
-
-game/autodata/sdata2_806D7048.c:
-	.sdata2     start:0x806D7048 end:0x806D70C8
+	.sdata2     start:0x806D7040 end:0x806D70C8
 
 game/KartPreviewObj.cpp:
 	extab       start:0x8000C690 end:0x8000C728
@@ -4164,21 +4161,18 @@ game/autodata/sdata2_806DBFE0.c:
 	.sdata2     start:0x806DBFE0 end:0x806DC038
 
 game/autodata/sdata_806D0970.c:
-	.sdata      start:0x806D0970 end:0x806D0990
-
-game/autodata/data_804EEF78.c:
-	.data       start:0x804EEF78 end:0x804EEF98
+	.sdata      start:0x806D0970 end:0x806D0978
 
 game/autodata/rodata_803EFEA0.c:
-	.rodata     start:0x803EFEA0 end:0x803F0800
+	.rodata     start:0x803EFEA0 end:0x803F07C4
 
 game/SceneRoleRender.cpp:
 	extab       start:0x8001E570 end:0x8001E614
 	extabindex  start:0x8002B610 end:0x8002B658
 	.text       start:0x8024CFE8 end:0x8024D36C
-	.rodata     start:0x803F0800 end:0x803F0824
-	.data       start:0x804EEF98 end:0x804EEFBC
-	.sdata      start:0x806D0990 end:0x806D09A0
+	.rodata     start:0x803F07C4 end:0x803F0824
+	.data       start:0x804EEF78 end:0x804EEFBC
+	.sdata      start:0x806D0978 end:0x806D09A0
 
 game/autodata/rodata_803F0824.c:
 	.rodata     start:0x803F0824 end:0x803F0860

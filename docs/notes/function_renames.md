@@ -2093,3 +2093,16 @@ KartEffectFadeTransit_IsActive -> IsActive__21KartEffectFadeTransitFv.
 The hand-written __ct__/__dt__21KartEffectFadeTransit definitions are now
 the real constructor and destructor (same symbols). The dropped
 KartEffectFadeTransit_Reset is KartEffectFadeTransit::Reset (not linked).
+
+## RsContinue00 type info moved to SceneRoleRender.cpp (12-24, lane 3)
+
+Data objects now defined by SceneRoleRender.cpp (were in autodata):
+lbl_806D0978 -> RsContinue00_RTTI_clYTaskInterface,
+clRsContinue00_Update_data_806D0980 -> RsContinue00_RTTI_clMnTaskInterface,
+clRsContinue00_Update_data_806D0988 -> RsContinue00_RTTI_clMnCardT0Interface,
+clRsContinue00_Update_data_804EEF78 -> RsContinue00_bases_clMnTaskInterface,
+clRsContinue00_Update_data_804EEF84 -> RsContinue00_bases_clMnCardT0Interface,
+lbl_803F07C4 -> RsContinue00_name_clMnCardT0Interface,
+lbl_803F07D8 -> RsContinue00_name_clYTaskInterface,
+lbl_803F07EC -> RsContinue00_name_clMnTaskInterface.
+src/game/autodata/data_804EEF78.c is removed.

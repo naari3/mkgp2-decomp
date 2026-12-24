@@ -1794,6 +1794,40 @@ def _inject_sdata2_align4_tus() -> None:
     build_ninja.write_text(text, encoding="utf-8")
 
 
+# TUs whose .rodata starts on a 4-mod-8 address in the target (MWCC emits it
+# 8-aligned): pin it to 4, keeping .comment. SceneRoleRender's .rodata starts
+# with the RTTI type names at 0x803F07C4.
+RODATA_ALIGN4_TUS = [
+    "game/SceneRoleRender",
+]
+
+
+def _inject_rodata_align4_tus() -> None:
+    build_ninja = Path("build.ninja")
+    text = build_ninja.read_text(encoding="utf-8")
+    sep = "\\" if sys.platform == "win32" else "/"
+    hook = " && $python tools/postprocess_sdata2.py $out $out"
+    for base_rule in ("mwcc_sjis", "mwcc_sjis_extab"):
+        new_rule = base_rule + "_roalign4"
+        users = []
+        for tu in RODATA_ALIGN4_TUS:
+            obj = ("build/GNLJ82/src/" + tu + ".o").replace("/", sep)
+            target = "build " + obj + ": " + base_rule + " "
+            if target in text:
+                users.append(target)
+        if not users:
+            continue
+        start = text.index("rule " + base_rule + "\n")
+        end = text.index("\nrule ", start + 1)
+        rule = text[start:end].replace("rule " + base_rule + "\n", "rule " + new_rule + "\n", 1)
+        assert hook in rule
+        rule = rule.replace(hook, hook + " && $python tools/postprocess_data_align4_keep_comment.py $out .rodata", 1)
+        for target in users:
+            text = text.replace(target, target.replace(": " + base_rule + " ", ": " + new_rule + " "), 1)
+        text = text[:start] + rule + "\n" + text[start:]
+    build_ninja.write_text(text, encoding="utf-8")
+
+
 # TUs whose extab table starts on a 4-mod-8 address in the target: MWCC gives
 # the table symbol 8-byte alignment in .comment, which makes MWLD pad 4 bytes
 # before it and shifts every later extab entry. Pin the extab section and its
@@ -1867,6 +1901,7 @@ if args.mode == "configure":
     _inject_data_align4_tus()
     _inject_data_align4_weak_tus()
     _inject_sdata2_align4_tus()
+    _inject_rodata_align4_tus()
     _inject_extab_align4_tus()
     _inject_autodata()
 elif args.mode == "progress":
