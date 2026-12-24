@@ -1779,12 +1779,12 @@
     "extabindex_TaruItem_Dispatch_25": "@eti_80023DD4",
     "extab_TaruItem_Tick_HeldAndHoming_25": "@etb_8000B5CC",
     "extabindex_TaruItem_Tick_HeldAndHoming_25": "@eti_80023DC8",
-    "@84": "@etb_8000B5C4",
-    "@85": "@eti_80023DBC",
-    "@228": "@etb_8000B5CC",
-    "@229": "@eti_80023DC8",
-    "@281": "@etb_8000B5D4",
-    "@282": "@eti_80023DD4"
+    "@90": "@etb_8000B5C4",
+    "@91": "@eti_80023DBC",
+    "@234": "@etb_8000B5CC",
+    "@235": "@eti_80023DC8",
+    "@288": "@etb_8000B5D4",
+    "@289": "@eti_80023DD4"
   },
   "src/game/ItemObject_OnchiSpeaker.c": {
     "extab_OnchiSpeaker_State2_Active": "@etb_8000B624",
@@ -12311,13 +12311,13 @@
     "@123": "@eti_80021DDC"
   },
   "src/game/Item_Kamen.c": {
-    "@135": "@etb_8000BA9C",
-    "@136": "@eti_80024500",
-    "@174": "@etb_8000BAA4",
-    "@175": "@eti_8002450C",
-    "@247": "@etb_8000BAAC",
-    "@248": "@eti_80024518",
-    "@68": "sTargetOffset"
+    "@141": "@etb_8000BA9C",
+    "@142": "@eti_80024500",
+    "@204": "@etb_8000BAA4",
+    "@205": "@eti_8002450C",
+    "@277": "@etb_8000BAAC",
+    "@278": "@eti_80024518",
+    "@73": "sTargetOffset"
   },
   "src/sysdolphin/baselib/displayfunc.c": {
     "@670": "zOne"
@@ -12600,10 +12600,10 @@
   "src/game/ItemObject_Teresa.c": {
     "@109": "@etb_8000B54C",
     "@110": "@eti_80023D08",
-    "@187": "@etb_8000B554",
-    "@188": "@eti_80023D14",
-    "@264": "@etb_8000B55C",
-    "@265": "@eti_80023D20"
+    "@202": "@etb_8000B554",
+    "@203": "@eti_80023D14",
+    "@279": "@etb_8000B55C",
+    "@280": "@eti_80023D20"
   },
   "src/game/PlayerData.cpp": {
     "@738": "@etb_800152F4",
@@ -12810,10 +12810,10 @@
   "src/game/ItemObject_ChainShellPair.c": {
     "@68": "@etb_8000B56C",
     "@69": "@eti_80023D38",
-    "@199": "@etb_8000B574",
-    "@200": "@eti_80023D44",
-    "@362": "@etb_8000B57C",
-    "@363": "@eti_80023D50"
+    "@237": "@etb_8000B574",
+    "@238": "@eti_80023D44",
+    "@407": "@etb_8000B57C",
+    "@408": "@eti_80023D50"
   },
   "src/game/Item_BossGaraga.c": {
     "@124": "@etb_8000B8A4",
@@ -12860,18 +12860,18 @@
     "@338": "@eti_800243C8"
   },
   "src/game/Item_TibikkoGusuri.c": {
-    "@69": "@etb_8000BABC",
-    "@70": "@eti_80024530",
-    "@118": "@etb_8000BAC4",
-    "@119": "@eti_8002453C",
-    "@196": "@etb_8000BACC",
-    "@197": "@eti_80024548"
+    "@75": "@etb_8000BABC",
+    "@76": "@eti_80024530",
+    "@127": "@etb_8000BAC4",
+    "@128": "@eti_8002453C",
+    "@206": "@etb_8000BACC",
+    "@207": "@eti_80024548"
   },
   "src/game/Item_Tick_Killer2Shot.c": {
-    "@81": "@etb_8000B8C4",
-    "@82": "@eti_8002423C",
-    "@149": "@etb_8000B8CC",
-    "@150": "@eti_80024248"
+    "@87": "@etb_8000B8C4",
+    "@88": "@eti_8002423C",
+    "@155": "@etb_8000B8CC",
+    "@156": "@eti_80024248"
   },
   "src/game/Item_Tick_Triple.c": {
     "@43": "@etb_8000B97C",
@@ -13002,10 +13002,10 @@
     "@458": "@eti_80024128"
   },
   "src/game/Item_NazoNoTamago.c": {
-    "@117": "@etb_8000B93C",
-    "@118": "@eti_800242F0",
-    "@208": "@etb_8000B944",
-    "@209": "@eti_800242FC"
+    "@140": "@etb_8000B93C",
+    "@141": "@eti_800242F0",
+    "@231": "@etb_8000B944",
+    "@232": "@eti_800242FC"
   },
   "src/game/Item_SealMissile.c": {
     "@201": "@etb_8000B7DC",
