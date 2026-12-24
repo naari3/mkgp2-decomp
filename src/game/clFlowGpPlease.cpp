@@ -30,7 +30,7 @@ void CardReward_RollRandomItem();
 void CardReward_Pick(int, int);
 
 
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 }
 
 #include "game/FlowGpPleaseNodes.h"

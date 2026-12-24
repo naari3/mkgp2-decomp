@@ -36,7 +36,7 @@ int ReleaseResource(int id);
 int Item_GetResourceId(int);
 }
 extern "C" {
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 #include "game/FaceEffect.h"
 }
 inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :
