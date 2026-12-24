@@ -191,3 +191,29 @@ order table written as includes.
 If form 1 is acceptable with an extab order entry, it already removes the
 unit-wide `-pragma "inline_max_size(100000)"` and the size tricks on Cross
 and the curve functions; the mark on ProjectOntoGround stays as on main.
+
+12-24, tried on top of the above: Length and Normalize as static members of a
+class template first named in PhysicsStep (`KmVec<0>::Length`). The members
+are instantiated before PhysicsStep is expanded and get the same estimates
+(130 and 157), so they are candidates exactly like the plain inline
+functions; a template does not delay the body.
+
+What the compiler source says can keep an inline function with a known body
+from being expanded (CInline.c, `CInline_InlineFunctionCheck`,
+`CInline_CanInline`, `CInline_InlineFunctionExpression`), for whoever goes on:
+
+- the estimate is over the limit. The estimate includes the inline functions
+  the callee itself calls, down to the remaining depth, and counts
+  expressions before dead code is removed, so a body can cost more than the
+  code it leaves;
+- the result is a class with a destructor, a parameter is such a class by
+  value, or there is `...` (never expandable);
+- it is virtual and the call is not qualified (`A::f()`);
+- it has control flow (anything but expression statements and one final
+  `return`) and the call sits in a conditionally evaluated part of an
+  expression, or is the seventeenth such call in one statement, or the
+  function returns early and the call is in an `if`/`return`/`switch`
+  expression.
+
+None of these fits all thirteen calls of Length by itself; the first one
+with a larger body than the code shows is the only one not tested.
