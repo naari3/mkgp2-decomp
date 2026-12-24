@@ -8,6 +8,7 @@
  * for whatever the original generated last). Tried instead: the weak
  * clSceneInterface table (its destructor is generated behind
  * clCSSceneEnding_Create, not last). */
+#include <vector>
 #define STRIPPED_HEADER_FUNCTION resultscene_StrippedHeaderFunction
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"

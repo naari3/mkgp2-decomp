@@ -6739,6 +6739,27 @@ literals. Writing them as literals (26 labels, values from the image:
   `extern "C" { }` by some unit: wrap the include in `extern "C++" { }`
   (MWCC does not mind either way; the host compiler does).
 
+## ChoicePanel: every unit sees the two lists as std::vector (12-24)
+
+- `ChoicePanel::sprites` / `labels` are `std::vector<Sprite *>` /
+  `std::vector<TextManager *>` in include/game/types/ChoicePanel.h itself
+  (it includes `<vector>`). Gone: the `CHOICEPANEL_SPRITE_LIST` /
+  `CHOICEPANEL_TEXT_LIST` macros, `ChoicePanelList`, and in
+  resultscene_shared.h `ResultBuf` / `ResultBufMid` / `ResultBuf1` /
+  `ResultBuf2`, `PtrVector_ConstructFill`, `g_resultBufFill` and three
+  unused `PtrVec*` structs. `CHOICEPANEL_PART` is still a macro.
+- The units that used a view (resultscene.cpp, clMnCardT0.cpp,
+  ContinueSceneDraw.cpp, ContinueSceneTick.cpp) never build or destroy a
+  panel, so no code changed; resultscene.cpp became an MslObject for the
+  include. Only the `@N` keys moved (`fix_at_keys.py --place HEAD`, then
+  `extab_renumber.py --write`).
+- The two vector destructors still carry the old symbol names
+  `__dt__10ResultBuf1Fv` / `__dt__10ResultBuf2Fv` (symbols.txt and the
+  mappings in tools/extab_user_renames.json). Renaming them is a symbols
+  change of its own.
+- A quick way to find who still uses a default view: point the default at an
+  undeclared name and run `ninja -k 0`; the failing units are the users.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

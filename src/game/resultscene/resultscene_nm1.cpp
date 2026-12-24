@@ -1,10 +1,8 @@
 #include <vector>
-/* The choice panel's two lists are std::vector here, the unit that holds the
- * panel's functions (game/resultscene_gettitle_panel.h). */
+/* This unit holds the choice panel's functions
+ * (game/resultscene_gettitle_panel.h). */
 struct Sprite;
 struct TextManager;
-#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
-#define CHOICEPANEL_TEXT_LIST std::vector<TextManager *>
 #define CLSCENEINTERFACE_WEAK_TABLE
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
@@ -282,8 +280,7 @@ void clCSPartsGetTitle::Update() {
 }
 
 /* The sprite groups of the three title-result animations. In .sdata they
- * follow the null pointer std::vector's fill constructor takes by default
- * (g_resultBufFill for the units that see the lists through ResultBuf), and
+ * follow the null pointer std::vector's fill constructor takes by default, and
  * the compiler makes that one where it reads Update(), the first function
  * that is not inline and builds a ChoicePanel. ASSUMED: that they are
  * defined here; nothing else is known to put them behind it. */
