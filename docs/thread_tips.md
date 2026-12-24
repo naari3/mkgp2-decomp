@@ -3709,6 +3709,14 @@ Left, with what was found:
   `clStream_fade_rodata_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
+- 12-24 lane 2 pass (below 0x801D0000 and the card units): try each name with
+  `str2lit`, then `at_label_remap.py apply --write`, then a build; without the
+  apply step a trial usually fails, because the new literal shifts the `@N` keys. A
+  build that matches can still leave `"@N": "lbl_X"` data keys one off: run
+  `data_key_check.py --write UNIT` and rebuild until it says fixable 0
+  (clMnCardT01 needed two rounds). First check that the name is read by code
+  at all (`grep -cw NAME FILE` above 1): a name used only at its definition
+  stays an object.
 
 ## clNormal3D PrepareRotations pointer call, retried (2026-12-22)
 
