@@ -10,7 +10,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
 | rodata_8039C600 | 1 | 1 |  |
 | rodata_803BFEF8 | 1 | 0 | clCardErrCheck 1 |
-| rodata_803BFF40 | 2 | 0 | clMnCardT00 2, clMnCardT01 2, clMnCardT0 1 |
 | rodata_803F1048 | 2 | 2 |  |
 | rodata_803F1C9C | 3 | 0 | Runtime.PPCEABI.H/MWRTTI_bad_cast 3 |
 | sdata2_806D2380 | 9 | 0 | Terrain 9 |

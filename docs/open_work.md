@@ -330,10 +330,10 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 
 | # | Units (text order, adjacent) | Evidence | State |
 |---|---|---|---|
-| 1 | CardSetupFlowDraw.cpp + CardPrintFlow.cpp | `__sinit_CardPrintFlow_cpp`; contiguous text/extab; clRsCardT1 split across both; shared .sdata2 | lane 3 got it to three open points (section "Card units" below); lane 2 next |
-| 2 | clMnCardT0 + clMnCardT00 + clMnCardT01 (0x801F9F04..0x801FC614) | autodata rodata_803BFF40 read by all three | lane 2 |
+| 1 | CardSetupFlowDraw.cpp + CardPrintFlow.cpp | `__sinit_CardPrintFlow_cpp`; contiguous text/extab; clRsCardT1 split across both; shared .sdata2 | lane 3 got it to three open points; lane 2 12-24 13:45Z solved the float order, (2) weak list extab and (3) RTTI names left (section "Card units" below) |
+| 2 | clMnCardT0 + clMnCardT00 + clMnCardT01 (0x801F9F04..0x801FC614) | autodata rodata_803BFF40 read by all three | lane 2 12-24: not one file. Each class has its own file name and its own -inline / exceptions flags, and the table is not theirs: it starts 8-aligned after clCardErrCheck's .rodata, so it opens the .rodata of the next unit in text order, UISeHelpers.c, which now defines g_cardMenuTimeouts and g_cardMenuRetryTimeouts (autodata file removed) |
 | 3 | clFlowEntry + clFlowCard (0x801BA1A4..0x801C1F88) | autodata sdata2_806D9960 read by both (9 + 73 objects) | lane 2; clFlowCard is parked (open order puzzles) |
-| 4 | Sci2Card_PollAndAdvanceState .. Sci2Card_PrintReceipt (20 units, 0x80091FD4..0x80094D80) + Sci2Card_BuildRetryReceiptLine | none of the 20 has data; all read the card state that Sci2Card_BuildRetryReceiptLine defines (.sbss 0x806D1210.., .sdata 0x806CF0D0..) | lane 2 |
+| 4 | Sci2Card_PollAndAdvanceState .. Sci2Card_PrintReceipt (20 units, 0x80091FD4..0x80094D80) + Sci2Card_BuildRetryReceiptLine | none of the 20 has data; all read the card state that Sci2Card_BuildRetryReceiptLine defines (.sbss 0x806D1210.., .sdata 0x806CF0D0..) | lane 2, tried 12-24 13:50Z with `join_units.py --cpp` (4 copies of Sci2Card_SetFailCode duplicate Sci2CardReceipt.h, removed): 17 of the 20 units keep their code; three do not: CardSave_Tick needs CardSave_Tick_CaptureAndStart to return int (C units saw no prototype) while its definition returns unsigned char; CardSave_Tick_CaptureAndStart's snapshot copy fakematch (its own CardPlayerSnapshot / CardBackupSnapshot views of g_playerData / g_backupData) cannot keep its view types next to PlayerData and gets a different copy when reached through a cast; CardRegister_Session_Tick swaps r30/r31 in the inlined Receipt_PollState once it is C++. WaitResetComplete's `Backup_PublishShadowCopy_Inline(&g_backupData)` has to lose the argument in C++ (same code). No shared data: the evidence stays weak; not landed |
 | 5 | CardPrinterChecker_States .. CardPrinterChecker_Draw (6 units, 0x8008F074..0x8008FA2C) | StartCleaning reads States' state constants; three of the six have no data; the state constants are C++ pointers to members, so the file was probably C++ | lane 2, tried 12-24 with tools/join_units.py (States' `-str reuse,readonly` is `-rostr`): every function keeps its size, but .text grows by 0x40 (the static CardPrinterChecker_DrawTitle, 0x70, is still emitted) and extab by 0x20 (the extab keys of the joined units were not moved yet); not landed |
 | 6 | CardSaveData_Parser + Items + CardData_InitDefaults (0x8008FA2C..0x80090FF0) | Items reads Parser's .rodata tables (g_cardSlotItems, g_ownedItemAliasRows) and has no data | lane 2 (weak: the tables are global) |
 | 7 | PlayerData_FromLegacyCard + PlayerDataCard + PlayerData_AllCupsCleared3rd + PlayerData | one .sdata2 run for all four (section "Card units") | blocked: AllCupsCleared3rd is GC/1.2.5n |
@@ -341,7 +341,7 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 | 9 | Item units 0x800E8818..0x8010BEE0 (34) | tu_audit M1: 25 .rodata objects (sHeldOffset ...) | fable thread; probably header tables, not one file |
 | 10 | Item_PumpShot, Item_SuperStar, Item_Tick_EiyoDrink, HeartCompoundItem, Item_Tick_MameDrink, ResourceTable_GetFlagsByte | autodata sdata_806CF3C0 | fable thread |
 
-Done on 12-24 without a merge (the data's owner was clear): sdata_806CF0D0
+Done on 12-24 without a merge (the data's owner was clear): rodata_803BFF40 to UISeHelpers.c, sdata_806CF0D0
 to Sci2Card_BuildRetryReceiptLine.c, data_803FE8D8 to
 CardPrinterChecker_States.c.
 
@@ -390,6 +390,27 @@ used to force an order.
   the merged file the 1.0f more likely belongs to one of
   CardSetupFlowDraw.cpp's helpers written without `inline`
   (docs/thread_tips.md, "Literals out of order inside one function").
+  Lane 2, 12-24 13:45Z, on main after the ShowFullSize change (not landed):
+  the two files joined in that order with CardSetupFlowDraw's flags compile
+  after one duplicate `extern PrintErrorCaption g_printErrorCaptions[]` is
+  dropped, and every `@N` key of both json blocks maps to the merged
+  numbering by the extab owner or the bytes recorded in the
+  tools/at_label_remap.py snapshots (the old keys of CardPrintFlow.cpp's
+  DrawError, CheckErrors and ~clRsCardT1 become `@1491/1492`, `@1587/1588`,
+  `@1623/1624`). Point (1) is gone and .text matches. Still open:
+  (2) the separate CardSetupFlowDraw.o emits the same `erase` / `insert`
+  extab entries (same bytes, `20080000`, `28180000`) and mwldeppc drops them,
+  but from the merged object it keeps them (`@1723`, `@1956`, 0x10 bytes
+  after 0x8001E26C), with the mangled names and also after renaming them to
+  SpriteHandle.cpp's DoublyLinkedList_EraseRange / PushBefore; the weak
+  KillAll, Add and vector_deleter entries next to them are dropped. (3) With
+  the `extern:` keys left out it links, but the compiler's own "clRsCard",
+  "clSceneInterface" names and their .sdata/.data records stay (+0x20 in
+  .rodata/.data). The hand-written names cannot simply give way to the
+  compiler's: the target has "clSceneInterface" before the two
+  `clRsCardT1::run` strings, while the compiler emits it after "clRsCard"
+  at the end of the unit, so the original emitted clSceneInterface's RTTI
+  earlier (a dynamic_cast or vtable of it before clRsCardT1::Update).
 - **The caption strings at the head of sdata2_806D9988.c (clFlowCard) and
   sdata2_806DBFE0.c (ContinueScene)** are the same six (" ", "%d00円",
   "作る", "する", "しない", "Please"), each at its pool's start: a header of

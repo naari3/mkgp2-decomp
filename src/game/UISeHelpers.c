@@ -5,6 +5,17 @@
  * wrappers used by the menu and result scenes, one unit.
  */
 
+/* .rodata 0x803BFF40..0x803BFF68: the card menus' countdowns in frames, by
+ * menu (clMnCardT0 reads [0], clMnCardT01 [1]; the retry timeouts are read
+ * by clMnCardT00 [0] and clMnCardT01 [1]). The table starts this unit's
+ * .rodata (8-aligned after clCardErrCheck's). */
+const int g_cardMenuTimeouts[5] = {
+    1200, 1200, 600, 600, 1200
+};
+const int g_cardMenuRetryTimeouts[5] = {
+    1200, 1200, 1200, 600, 1200
+};
+
 
 void UI_PlaySeToggle(int flag) {
     if (flag == 0) {

@@ -3424,13 +3424,11 @@ game/clCardErrCheck.cpp:
 	.sdata      start:0x806D01B0 end:0x806D01B8
 	.sdata2     start:0x806DA840 end:0x806DA848
 
-game/autodata/rodata_803BFF40.c:
-	.rodata     start:0x803BFF40 end:0x803BFF68
-
 game/UISeHelpers.c:
 	extab       start:0x80017CD4 end:0x80017D3C
 	extabindex  start:0x8002939C end:0x80029438
 	.text       start:0x801FE150 end:0x801FE3BC
+	.rodata     start:0x803BFF40 end:0x803BFF68
 
 game/clMnSetting.cpp:
 	extab       start:0x80017D3C end:0x80017D98
