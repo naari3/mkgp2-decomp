@@ -64,24 +64,12 @@ typedef struct CupNames {
     short second;
 } CupNames;
 
-typedef struct CourseSel {
-    char pad0[0xCC];
-    short *nameA;
-    short *nameB;
-    int course;
-    char padD8[0xC];
-    unsigned char dirty;
-    float fadeE8;
-    float fadeEC;
-    float fadeF0;
-} CourseSel;
 
 #ifdef __MWERKS__
 extern CupNames g_cupMapIds[8];
 #else /* this namespace sees g_cupMapIds with another type: a view of the same object */
 static CupNames *const g_cupMapIds = (CupNames *)course_data::g_cupMapIds;
 #endif
-void ResCtrl_Clear(void *ctrl);
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 
 }
@@ -168,11 +156,7 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-#ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
-#else /* this namespace declares ResCtrl_Clear with other types: a view of the same object */
-static inline void ResCtrl_Clear(ResCtrl * a0) { ((void (*)(ResCtrl *))&course_sel::ResCtrl_Clear)(a0); }
-#endif
 short GetCourseShortIdByCupAndMirror(int, int);
 struct InputManager;
 struct InputManager *GetInputManager(void);
@@ -274,11 +258,7 @@ unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
 void PreloadResource(int);
 void SetSyncTarget(int);
-#ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
-#else /* declared above as ResCtrl_Clear(void *): a view of the same function */
-static inline void ResCtrl_Clear(ResCtrl *a0) { ((void (*)(ResCtrl *))&course_sel::ResCtrl_Clear)(a0); }
-#endif
 short GetCourseShortIdByCupAndMirror(int, int);
 }
 
@@ -1018,13 +998,13 @@ int clFlowCourse::AdvanceRow(int index) {
 
 namespace course_sel {
 extern "C" {
-void CourseSel_SetCourse(CourseSel *sel, int index) {
+void CourseSel_SetCourse(clFlowCourse *self, int index) {
     int cup = index / 2;
     int cupId;
 
-    *sel->nameA = g_cupMapIds[cup].first;
-    *sel->nameB = g_cupMapIds[cup].second;
-    ResCtrl_Clear(&sel->course);
+    *self->mapIdA = g_cupMapIds[cup].first;
+    *self->mapIdB = g_cupMapIds[cup].second;
+    ResCtrl_Clear(&self->preview);
     switch (cup) {
     case 0:
         cupId = CUP_YI;
@@ -1054,11 +1034,8 @@ void CourseSel_SetCourse(CourseSel *sel, int index) {
         cupId = CUP_MR;
         break;
     }
-    sel->course = GetCourseShortIdByCupAndMirror(cupId, index % 2);
-    sel->dirty = 1;
-    sel->fadeE8 = (265.0f);
-    sel->fadeEC = (388.0f);
-    sel->fadeF0 = (1.0f);
+    self->preview.resId = GetCourseShortIdByCupAndMirror(cupId, index % 2);
+    self->preview.Show((265.0f), (388.0f), (1.0f));
 }
 
 /* fakematch (stand-in): the unit's float pool opens with these nine values
