@@ -2932,3 +2932,4 @@ callers stay void *.
 
 
 2026-12-24 (lane 3): header include/game/anon_8021BC44Types.h -> include/game/clCSSceneAccoladeTA_types.h, and anon_80224ECC_private.h -> clCSSceneGetRace_private.h (the units they belong to).
+2026-12-24 (lane 1): one prototype form for GetTextureByIdAndLang (10 files), clNormal3D_SetAnimLoop (`int (clNormal3D *, float, clNormal3D *source, float, float, float)`, 22 files incl. clNormal3D.h; the old third parameter `int`), GetDisplayBufferIndex (8; KartChoiceFinish's `signed char` and clEnemyFace.h's one-argument view are needed). Object_SetJObjPositionVec's definition takes `Vec *` (was `float *`); clNormal3D.h keeps `void *` because TransitionEffect sees dolphin's anonymous Vec.
