@@ -128,7 +128,6 @@ extern unsigned char Sci2Card_GetReceiptTestFlag(void);
 extern unsigned char ServiceEnable_Get(void);
 extern void ServiceMode_UpdateScheduleGate(void);
 extern unsigned char ServiceValue_Get(void);
-void SpriteHandle_DrawSingleLayer(int layer);
 int CreditMgr_GetCreditCount(int slot);
 void GXDrawDone(void);
 unsigned char GetVBlankFlag(void);
@@ -161,8 +160,6 @@ void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e,
 extern int NamCam_GetImageHandle(void *out, int arg);
 extern void NamCam_LoadImage(void *handle, void *buf, void *out);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
-void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
-extern void ResCtrl_Clear(struct ResCtrl *c);
 #include "game/TextRenderer_Draw.h"
 extern void JObj_Hide();
 void clNormal3D_Exec(clNormal3D *o);

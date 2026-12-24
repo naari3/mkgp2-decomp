@@ -21,7 +21,7 @@ C_REGION_BEGIN
 C_REGION_END
 
 extern "C" {
-extern unsigned char PreloadResource(int resId);
+#include "game/SpriteHandle.h"
 }
 
 /* The first user of the task interfaces in link order: it emits their weak
