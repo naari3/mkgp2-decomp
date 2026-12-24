@@ -848,7 +848,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 declares a clGame.c name by hand; 49 files now take clGame.h, after
 ProcessSystemTick, GetStartPosition, RaceSlot_InitSlot,
 GetKartModelNameEntry and g_playerRenderObj were made to agree with
-clGame.c. The rest keep their own lines because the header and the file
+clGame.c. `data_header.py use` then moved 55 files' own `extern` lines for clGame.c data to clGame.h (12-24 13:35Z; data_header survey 59 names / 18 owners before, 35 / 14 after). The rest keep their own lines because the header and the file
 disagree, and the caller's type is what produces its code:
 
 | Name | clGame.h / clGame.c | Files that differ |
