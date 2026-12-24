@@ -17,10 +17,8 @@ C_REGION_END
 #include "game/clsound/ClSound.h"
 
 typedef float Mtx[3][4];
-struct SpritePos {
-    float x, y;
-    float rest[9];
-};
+#include "game/sprite/Sprite.h"
+#include "game/types/SpriteAnimSample.h"
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 
@@ -31,12 +29,9 @@ extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
-extern void SpriteAnim_Draw(void *p);
 }
 
 extern "C" {
-extern unsigned char SpriteAnim_IsPlaying(void *spr);
-extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
 
 extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
 extern int g_ccClass;
@@ -71,7 +66,6 @@ static const int s_cupParam[8][3] = {
 extern "C" {
 extern void SpriteAnimHandle_Flush(void *p);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
-extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 }
 
 #include "game/types/FxData.h"
@@ -119,7 +113,7 @@ void clCSPartsConquer::Draw() {
 }
 
 void clCSPartsConquer::Update() {
-    SpritePos pos;
+    SpriteAnimSample pos;
     float u;
     float s;
     float sc;
@@ -155,7 +149,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 2:
-        SpriteAnim_Sample(anims[1]->spr, s_cupParam[slot][frameOff], &pos);
+        SpriteAnim_Sample(anims[1]->spr, (short)s_cupParam[slot][frameOff], &pos);
         r = t / 30.0f;
         sc = (1.0f - r) * s_cupScale[slot];
         trophy->SetScreenPos(Lerp(320.0f, pos.x, r), Lerp(300.0f, pos.y, r));
@@ -294,8 +288,8 @@ clCSPartsConquer::clCSPartsConquer() {
     anims[3]->spr->alpha = 0.0f;
     anims[4]->spr->alpha = 0.0f;
     {
-        SpritePos pos;
-        SpriteAnim_Sample(anims[1]->spr, s_cupParam[slot][frameOff], &pos);
+        SpriteAnimSample pos;
+        SpriteAnim_Sample(anims[1]->spr, (short)s_cupParam[slot][frameOff], &pos);
     }
     for (i = 0; i < 8; i++) {
         if (cleared[i] == 1) {
