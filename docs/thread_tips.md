@@ -6897,6 +6897,25 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## A const local is not replaced by the value it copies (12-24)
+
+`T *p = obj.get();` (an inline accessor's result) leaves no trace of `p`:
+the optimizer uses the accessor's temporary, which is numbered after every
+local of the function and so is coloured before them (it takes the higher
+saved register). `T *const p = obj.get();` keeps `p` as the value, with a
+local's low number. clMnCardT0::Start: five `FlowSceneList *const seq =
+self->seq.get();` give list r29 / mode r30 as in the image; the plain
+local, `self->seq->Add(...)`, a reference and a split declaration all give
+r30 / r29. A cast of the accessor's result to its own type did the same
+and was the hand form there. Try `const` on the local before any cast,
+`volatile` or pragma when a register pair is swapped between a local and a
+value fetched through an inline.
+
+Scheduler ranks seen in traces (pre-RA tiebreak, lower first): MR 0, STW 1,
+ADDI / OR 2, LWZ 3, LI 4. A plain copy `a = b` between two locals is
+therefore issued before address computations and constants of the same
+block whatever the statement order (clRipple's MorphNode cursor mark).
+
 ## Saved registers handed out by cost: count the merged copies (12-24)
 
 This is the rule behind several "only this pragma gives the register order"
