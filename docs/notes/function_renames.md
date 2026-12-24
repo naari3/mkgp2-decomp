@@ -2399,3 +2399,4 @@ callers stay void *.
 2026-12-24 (lane 1): MiniGame.c declares RoundCupIsCompleted and PlayerData_RecordCupClear with PlayerData *.
 2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taPathManager is ::PathManager * on both compilers (host-view wrapper gone) and CalcSoundDirection takes ::PathManager *; clGameBattle.cpp declares CalcSoundDirection with PathManager *.
 2026-12-24 (lane 1): TaMode_FrameUpdate: g_carObjects and g_taGhostCar are ::clCarObject * in the tafu and tadtor namespaces on both compilers (a global class clCarObject; before namespace tafu); their host-view wrappers are gone.
+2026-12-24 (lane 1): TaMode_FrameUpdate: g_weatherSystem is ::WeatherSystem * in tafu and tadtor (casts at the delete and the Update call dropped); host-view wrappers gone.

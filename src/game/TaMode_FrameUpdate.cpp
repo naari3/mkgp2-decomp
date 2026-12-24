@@ -31,6 +31,7 @@ extern "C" {
 class clRankLog;
 class clCarObject;
 struct PathManager;
+struct WeatherSystem;
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/Scene3D.h"
@@ -155,11 +156,7 @@ namespace tadtor {
 
 extern "C" {
 extern char __vt__11clGameWorld[];
-#ifdef __MWERKS__
 extern struct WeatherSystem *g_weatherSystem;
-#else /* this namespace sees g_weatherSystem with another type: a view of the same object */
-static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
-#endif
 extern clCarObject *g_carObjects[];
 #ifdef __MWERKS__
 extern void *g_itemSelects[];
@@ -400,7 +397,7 @@ clGameTimeAttack::~clGameTimeAttack()
     using namespace tadtor;
 
     if (tadtor::g_weatherSystem != 0) {
-        delete (WeatherSystem *)tadtor::g_weatherSystem;
+        delete tadtor::g_weatherSystem;
         tadtor::g_weatherSystem = 0;
     }
     ::SetActiveCamera(0, 0);
@@ -694,7 +691,7 @@ int clGameTimeAttack::Update()
     }
     hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxMgr());
-    if (tafu::g_weatherSystem) ((WeatherSystem *)tafu::g_weatherSystem)->Update();
+    if (tafu::g_weatherSystem) tafu::g_weatherSystem->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;
 }

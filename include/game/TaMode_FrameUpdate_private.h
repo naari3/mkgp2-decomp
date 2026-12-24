@@ -35,11 +35,7 @@ extern void *g_playerRenderObj;
 extern int g_cupId;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
-#ifdef __MWERKS__
-extern void *g_weatherSystem;
-#else /* this namespace sees g_weatherSystem with another type: a view of the same object */
-static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
-#endif
+extern ::WeatherSystem *g_weatherSystem;
 extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
