@@ -1180,7 +1180,7 @@ void PCBComm_SetEntryPressed(void) {
 extern PlayerData g_playerData;
 
 /* The caller supplies an extra mode argument; the observed callee ignores it. */
-extern void* card_pack(void* source, void* destination, int mode);
+#include "game/PlayerDataCard.h"
 
 int PCBComm_PackAndTriggerCardSnapshot(void)
 {
