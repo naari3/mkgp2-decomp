@@ -2490,10 +2490,10 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
 
 
 extern "C"{
-int RenderObj_ItemStateMachine_p28(void *obj, int arg, float a, float b);
+int RenderObj_ItemStateMachine_p28(KartDriver *obj, int arg, float a, float b);
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-extern "C" int RenderObj_ItemStateMachine_Timed(void *obj, int arg, float a, float b) {
+extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int arg, float a, float b) {
     ScopedTimer timer(22);
     return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 }

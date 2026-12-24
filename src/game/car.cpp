@@ -271,7 +271,7 @@ extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 extern void RankLog_OnHit(void *, int);
 extern void RankLog_OnMatchEnd(void *, int, void *, void *);
 extern void RankLog_OnPlayerDefeated(void *, int);
-extern void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
+extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, void *arg, float steering, float spin);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
 extern void SetAnimSpin(KartDriver *);
