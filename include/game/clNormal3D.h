@@ -23,7 +23,7 @@ void Object_ClearAnimBinding(struct clNormal3D *);
 void Object_DriveAnimMatrix(struct clNormal3D *obj);
 void Object_DtorWithGXSync(void *, int);
 void Object_GetJObjPositionVec(struct clNormal3D *obj, void *pos);
-int Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
 void Object_SetColorRGBA(struct clNormal3D *obj, int, float r, float g, float b, float a);
 void Object_StartAnim(struct clNormal3D *, float, float, float);
@@ -34,7 +34,7 @@ void Object_SetJObjRotationY(struct clNormal3D *, float);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
-void clNormal3D_Exec(struct clNormal3D *);
+int clNormal3D_Exec(struct clNormal3D *self);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 
 #ifdef __cplusplus

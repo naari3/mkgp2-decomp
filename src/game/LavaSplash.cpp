@@ -40,7 +40,7 @@ HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXScale(Mtx, float, float, float);
 void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
-void Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing

@@ -10,7 +10,7 @@ void Vec3_Normalize(const Vec3f *, Vec3f *);
 #include "game/PCBCheck.h"
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 void JObj_Show(clNormal3D *, HSD_JObj *, int);
-void clNormal3D_Exec(clNormal3D *);
+int clNormal3D_Exec(struct clNormal3D *self);
 void Object_DriveAnimMatrix(clNormal3D *);
 /* Tuning of the start sequence: the frame Lakitu lets go, the frame the
  * animation ends, his offset from the start position and his heading. */
@@ -27,7 +27,7 @@ const char *g_lakituCountdownJointNames[6] = {
     "jugem_start_blue_1_joint", "jugem_start_blue_2_joint", "jugem_start_blue_3_joint"
 };
 }
-extern "C" void Object_RenderJObjTree(clNormal3D *, int mask);
+extern "C" int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 extern "C" void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
     self->holdFrames = frames;

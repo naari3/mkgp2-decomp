@@ -6991,7 +6991,7 @@ adjacent, is the home.
   stood in every caller (Item_ComputeYawRelativeApproach in 30 files,
   ItemObject_GetGroundTypeAt 26, Item_BounceOffWall 25, ...). Eleven of
   them are now `include/game/byvalue/X.h`: the prototype as the owner
-  header has it, the helper, the macro. 65 units include them and give
+  header has it, the helper, the macro. 60 units include them and give
   the same object; the helper's parameter names and a `void *` first
   parameter do not matter.
 - One header per function, not one for all: a unit often calls one of

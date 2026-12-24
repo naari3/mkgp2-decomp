@@ -928,7 +928,6 @@ unsigned char clFlowCup::TickSlot(int index) {
  * open. Under -inline deferred it is generated last, so it comes first in
  * .text. */
 extern PlayerData g_playerData;
-extern "C" int SetCourseParams(int,int,int,int);
 #include "game/PlayerDataCard.h"
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
 typedef enum {

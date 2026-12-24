@@ -501,11 +501,11 @@ static inline int TargetScore(void)
     int n;
 
     if (g_gameMode == GAMEMODE_GP) {
-        t = LookupTarget((TargetCup *)g_targetCups);
+        t = LookupTarget(g_targetCups);
     } else if (g_gameMode == GAMEMODE_TA) {
-        t = LookupTarget((TargetCup *)sBattleTargets);
+        t = LookupTarget(sBattleTargets);
     } else if (g_gameMode == GAMEMODE_VS) {
-        t = LookupTarget((TargetCup *)sTimeAttackTargets);
+        t = LookupTarget(sTimeAttackTargets);
     } else {
         t = 0;
     }
@@ -1175,7 +1175,7 @@ void RankLog_UpdatePerFrame(void)
     }
     zones = ZoneTable_Get();
     if (zones != 0) {
-        int idx = zones->FindContaining((Vec3 *)&pos);
+        int idx = zones->FindContaining(&pos);
         if (idx >= 0) {
             if (speed < 0.5f * maxSpeed) {
                 g_hazardZonesTouched |= 1 << idx;

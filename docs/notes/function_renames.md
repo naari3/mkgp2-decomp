@@ -1630,7 +1630,7 @@ and its `game/types/DataBuf.h` include went with them.
 
 ## By-value helpers moved to include/game/byvalue/ (12-24 23:05Z, fable thread)
 
-No function was renamed or moved. 65 units under src/game lost their own
+No function was renamed or moved. 60 units under src/game lost their own
 `X_ByValue` helper lines for eleven functions and include
 `game/byvalue/X.h` instead (same helper name, same macro). Of the units
 the port patches, DrawEffectCoinFx.c, DrawEffectKartFx.c,
@@ -2943,3 +2943,5 @@ callers stay void *.
 
 2026-12-24 (lane 3): header include/game/anon_8021BC44Types.h -> include/game/clCSSceneAccoladeTA_types.h, and anon_80224ECC_private.h -> clCSSceneGetRace_private.h (the units they belong to).
 2026-12-24 (lane 1): one prototype form for GetTextureByIdAndLang (10 files), clNormal3D_SetAnimLoop (`int (clNormal3D *, float, clNormal3D *source, float, float, float)`, 22 files incl. clNormal3D.h; the old third parameter `int`), GetDisplayBufferIndex (8; KartChoiceFinish's `signed char` and clEnemyFace.h's one-argument view are needed). Object_SetJObjPositionVec's definition takes `Vec *` (was `float *`); clNormal3D.h keeps `void *` because TransitionEffect sees dolphin's anonymous Vec.
+
+2026-12-24 (lane 1): one prototype form, the definition's: Object_RenderJObjTree (`int`, 39 files), clNormal3D_Exec (`int`, 23), Object_SetColorAlphaOnly (`(clNormal3D *, float, void *model)`, 14; clNormal3D.h, clWCBlossom and Cave16ACtor keep `int`, which a caller needs).

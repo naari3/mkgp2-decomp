@@ -13,8 +13,8 @@ extern "C" {
 void __assert(char *, int, char *);
 #include "game/Cull_SphereInFrustum.h"
 void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
-void Object_RenderJObjTree(struct clNormal3D *, int);
-void clNormal3D_Exec(struct clNormal3D *);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+int clNormal3D_Exec(struct clNormal3D *self);
 void DebugPrintf(const char *, ...);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, int);

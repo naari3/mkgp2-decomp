@@ -687,19 +687,11 @@ int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
 void SpriteHandle_DrawAllLayers(void);
-void SpriteHandle_RecomputeCull(int h);
-void SpriteLayer_SetResource(int h, int id);
 void SpriteHandle_DrawLayerMask(unsigned int mask);
-void SpriteHandle_DrawSingleLayer(int type);
 int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c);
 void ResEntry_ReleaseAll(void);
-int ReleaseResource(int id);
-unsigned char PreloadResource(int id);
-void SpriteHandlePool_GC(void);
-void SpriteHandle_ResetAll(void);
 void SpriteHandle_InitSystem(void);
 int SpriteResId_Resolve(int x);
-void ResCtrl_Clear(ResCtrl *r);
 ResCtrl *ResCtrl_Init(ResCtrl *r);
 
 

@@ -449,8 +449,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #endif
 extern void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub);
 extern void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 
 void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
 {

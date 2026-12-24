@@ -30,7 +30,7 @@ void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
 void *HSD_MObjGetTObj(void *mobj);
 void DCFlushRange(void *p, unsigned int n);
-void Object_RenderJObjTree(clNormal3D *model, int mask);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
 void DebugPrintf(const char *fmt, ...);
@@ -113,7 +113,7 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     int i, bytes, attr;
     Reset();
     node = HSD_JObjGetDObj(joint);
-    handle = node ? (HSD_PObj *)node->pobj : 0;
+    handle = node ? node->pobj : 0;
     if (!handle) goto fail;
     original = handle->verts;
     for (i = 0; (attr = original[i].attr) != 255; i++) {

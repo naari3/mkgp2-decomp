@@ -224,7 +224,7 @@ extern "C" void ItemModelSet_Destroy(void)
 #include "game/types/ObjEntry.h"
 extern "C" {
 const void *ItemRes_GetDatPathByKey(int);
-void Object_SetColorAlphaOnly(clNormal3D *, float, int);
+void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 }
 #include "game/types/ItemModelSet.h"

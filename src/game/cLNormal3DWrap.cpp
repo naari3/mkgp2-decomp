@@ -37,7 +37,7 @@ void JObj_SetRotationQuat(struct clNormal3D *obj, float x, float y, float z);
 void Object_SetColorRGBA(struct clNormal3D *obj, int arg, float r, float g, float b, float a);
 void HSD_TObjSetUVMtx(float (*m)[4]);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 }
 
 class ModelHandle {

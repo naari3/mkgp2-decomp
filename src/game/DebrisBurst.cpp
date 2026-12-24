@@ -39,7 +39,7 @@ struct DebrisSpawn {
 
 extern "C" {
 void __assert(char *, int, char *);
-void Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjSetFlags(HSD_JObj *, int);

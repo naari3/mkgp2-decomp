@@ -115,8 +115,6 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_BounceOffWall.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 
 
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)

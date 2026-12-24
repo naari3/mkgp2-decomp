@@ -24,7 +24,7 @@ static inline CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
 }
 
 void *CollisionFile_FixupPointers(void *data) {
-    CollisionFileHeader *file = (CollisionFileHeader *)data;
+    CollisionFileHeader *file = data;
     unsigned int base = (unsigned int)(size_t)data;
     unsigned int i;
     unsigned int triangles, walls;

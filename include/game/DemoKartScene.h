@@ -91,8 +91,8 @@ void SoundChannels_ClearAll(void);
 #include "game/ItemObjectManager.h"
 void CourseObjectManager_Init(void);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-void clNormal3D_Exec(clNormal3D *n);
-void Object_RenderJObjTree(clNormal3D *n, int mask);
+int clNormal3D_Exec(struct clNormal3D *self);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void Object_DtorWithGXSync(clNormal3D *n, int del);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);

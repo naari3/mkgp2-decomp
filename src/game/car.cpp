@@ -1031,7 +1031,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             if ((this->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
                 SoundObj_PlaySE_Direct(this->audio.p, 0x58);
                 SoundObj_PlaySE(this->audio.p, 0x11);
-                RaceVoice_SetRivalPair((struct KartDriver *)this->driver.p, (struct KartDriver *)victim);
+                RaceVoice_SetRivalPair(this->driver.p, victim);
                 if (this->kartHitCooldown <= 0) {
                     clRankLog *rank;
 
@@ -1227,7 +1227,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         blocked = 1;
     }
     if (itemIdArg < 0) {
-        id = ((ItemObject *)itemObj)->kind;
+        id = itemObj->kind;
     } else {
         id = itemIdArg;
     }
@@ -3574,7 +3574,7 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17
         return 1;
     }
     found2 = 0;
-    p = (short *)CarObject_HandleItemEffect_data_803F75D0;
+    p = CarObject_HandleItemEffect_data_803F75D0;
     for (j = 0; j < 13; j++) {
         if (itemId == *p) {
             found2 = 1;

@@ -41,7 +41,7 @@ void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
-void Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);
 #include "game/clGame.h"
 void PSMTXMultVec(void *, Vec3f *, Vec3f *);

@@ -247,8 +247,6 @@ void Item_Tick_SwarmCloud(ItemObject *self)
 }
 
 extern void Effect_Explosion_Compound_Update(struct DrawEffect *);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 
 void Item_Tick_Explosion(ItemObject *self)
 {

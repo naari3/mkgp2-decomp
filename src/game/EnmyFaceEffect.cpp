@@ -966,7 +966,7 @@ void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
 unsigned char Resource_LoadTexUV(int,float *,float *);
 void clNormal3D_Exec(struct clNormal3D *); void Object_DriveAnimMatrix(void *);
-void Object_RenderJObjTree(struct clNormal3D *,int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 }
 
 static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {

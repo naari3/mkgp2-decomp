@@ -9,10 +9,10 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
-void Object_SetColorAlphaOnly(clNormal3D *, float, int);
+void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
-void clNormal3D_Exec(clNormal3D *);
-void Object_RenderJObjTree(clNormal3D *, int);
+int clNormal3D_Exec(struct clNormal3D *self);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "game/Cull_SphereInFrustum.h"
 double tan(double);
 }

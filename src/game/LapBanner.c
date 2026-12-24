@@ -41,14 +41,14 @@ extern void __assert(char *, int, char *);
 struct clNormal3D;
 extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
-extern void Object_RenderJObjTree(struct clNormal3D *, int);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 struct HSD_JObj;
 extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern double atan2(double, double);
-extern void clNormal3D_Exec(struct clNormal3D *);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 extern void Object_DriveAnimMatrix(struct clNormal3D *);
 extern void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
@@ -90,7 +90,7 @@ static inline void set_mtx_dirty(HSD_JObj *jobj) {
 }
 
 static inline void set_position_x(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3B8, "jobj");
@@ -100,7 +100,7 @@ static inline void set_position_x(struct clNormal3D *obj, float v) {
 }
 
 static inline void set_position_y(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3C6, "jobj");
@@ -110,7 +110,7 @@ static inline void set_position_y(struct clNormal3D *obj, float v) {
 }
 
 static inline void set_position_z(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3D4, "jobj");
@@ -120,7 +120,7 @@ static inline void set_position_z(struct clNormal3D *obj, float v) {
 }
 
 static inline void set_rotation_y(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x2B8, "jobj");
@@ -169,7 +169,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     }
     clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
     Vec3 pos = { 0.8f, 0.8f, 0.8f };
-    HSD_JObjSetScale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
+    HSD_JObjSetScale(Archive_GetRootJObj(obj), &pos);
     driver = (KartDriver *)drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
 }
 #pragma cplusplus reset
@@ -205,7 +205,7 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
 
     advance_timer(self);
 
-    mtx = (float *)KartDriver_GetKartRootMtx(self->driver);
+    mtx = KartDriver_GetKartRootMtx(self->driver);
 
     set_position_x(self->obj, mtx[3]);
     set_position_y(self->obj, 28.0f + mtx[7]);

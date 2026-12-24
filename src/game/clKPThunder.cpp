@@ -88,8 +88,8 @@ unsigned char Cull_SphereVisible(float *, float);
 void Object_SetJObjRotationX(clNormal3D *, float);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjRotationZ(clNormal3D *, float);
-void Object_RenderJObjTree(clNormal3D *, int);
-void Object_SetColorAlphaOnly(clNormal3D *, float, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 }
 static inline HSD_JObj *Child(HSD_JObj *j) {
     if (j == 0) {

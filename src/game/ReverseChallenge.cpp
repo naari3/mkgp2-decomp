@@ -422,7 +422,7 @@ int clCGameWC::Update()
         cur.x = m[0][3];
         cur.y = m[1][3];
         cur.z = m[2][3];
-        Vec3_Subtract(&cur, &(*(Vec3 *)&x34), &delta);
+        Vec3_Subtract(&cur, &x34, &delta);
         (*(Vec3 *)&x34).x = cur.x;
         (*(Vec3 *)&x34).y = cur.y;
         (*(Vec3 *)&x34).z = cur.z;
@@ -545,7 +545,7 @@ clCGameWC::~clCGameWC()
         delete lakitu;
         delete goalCam;
         SetPlayerCarObject(0);
-        delete (RCCarVirtual *)car;
+        delete car;
         g_raceCamera = 0;
         RCCameraRelease(shadow);
         if (lights)

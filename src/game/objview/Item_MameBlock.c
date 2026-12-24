@@ -16,7 +16,6 @@ struct KartDriver;
 #include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
-extern void *KartDriver_GetJointByIdx(void *, int);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 #ifdef __MWERKS__
 extern void Vec3_Lerp(Vec *, Vec, Vec, float);
@@ -251,7 +250,6 @@ extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, fl
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec a0, void *a1, int a2, float a3, float a4, float a5) { return FindNearestDriverWithinConeAndRadius(&a0, a1, a2, a3, a4, a5); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
-extern void ItemTracker_ReleaseLock(ItemObject *);
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"

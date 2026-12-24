@@ -510,7 +510,7 @@ clGameBattle::~clGameBattle() {
         delete g_vsPathManager;
         ProcessSystemTick("cdisp camera jugemu center free!");
         for (int i=0; i<4; ++i) {
-            if (g_carObjects[i]) delete (DeleteCar162 *)g_carObjects[i];
+            if (g_carObjects[i]) delete g_carObjects[i];
             g_carObjects[i] = 0;
         }
         if (this->camera) delete this->camera;
@@ -947,7 +947,7 @@ int clGameBattle::Update()
             started = IsRaceStarted();
             h = held[i];
             if (!g_isCommHost) {
-                ((ItemSelectView *)g_itemSelects[i])->result = slot->rouletteResult;
+                g_itemSelects[i]->result = slot->rouletteResult;
             }
         }
 
@@ -975,7 +975,7 @@ int clGameBattle::Update()
             g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 0, steer);
         }
         if (g_isCommHost == 1) {
-            slot->rouletteResult = ((ItemSelectView *)g_itemSelects[i])->result;
+            slot->rouletteResult = g_itemSelects[i]->result;
         }
         if (send != 0 && ((VsSyncBits *)send)->phase < 4 && g_carObjects[i]->GetDriver()->lap == 1) {
             ((VsSyncBits *)send)->phase = 4;
@@ -1189,7 +1189,7 @@ int clGameBattle::Update()
         /* host: publish each kart's next roulette value */
         for (int i = 0; i < 4; i++) {
             if (g_carObjects[i] != 0) {
-                unsigned short next = ((ItemSelectView *)g_itemSelects[i])->slot + 1;
+                unsigned short next = g_itemSelects[i]->slot + 1;
                 RingBuffer_GetKartSlot(i)->rouletteSlot = next;
             }
         }

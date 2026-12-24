@@ -16,7 +16,7 @@ void Object_SetJObjPositionVec(struct clNormal3D *, Vec3 *);
 void Object_SetJObjRotationX(struct clNormal3D *, float);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);
-void Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 double atan2(double, double);
 }
 

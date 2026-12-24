@@ -266,8 +266,6 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 }
 
 #include "game/ItemAlias.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 {
