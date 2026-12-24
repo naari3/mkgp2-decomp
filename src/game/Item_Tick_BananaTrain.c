@@ -12,9 +12,10 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 typedef float Mtx44[4][4];
 
 #include "game/MathLib.h"
-extern void Item_DecayVelocityScalar(void *, float k);
-extern int ItemCollision_Check(void *self);
-extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
+struct ItemObject;
+extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
+extern int ItemCollision_Check(struct ItemObject *self);
+extern int Item_AdvanceFallingDrop(struct ItemObject *self, float f, void *a, float *out);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
@@ -33,7 +34,7 @@ static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, fl
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
-extern void SpriteSlot_Container_Free(void *self);
+extern void SpriteSlot_Container_Free(struct ItemObject *self);
 
 #define ITEM(sub, i) ((sub)->items[i])
 #define WORK(o) ((ItemWorkCommon *)(o)->work)

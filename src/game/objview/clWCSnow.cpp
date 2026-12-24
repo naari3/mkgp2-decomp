@@ -1,5 +1,6 @@
 // clWCSnow: compiler-emitted RTTI and virtual table, deferred function order.
 #include "game/miyazakishare/DListUtil.h"
+#include "game/Scene3D.h"
 #include "game/objview/part_render_private.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/size_t.h"
@@ -8,8 +9,6 @@ void operator delete(void *) throw();
 #include "game/types/ZoneVolume.h"
 #include "game/types/clWCSnow.h"
 extern "C" {
-void CObj_GetEyePosition(void *, Vec3f *);
-void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 extern float g_randTable64[];
@@ -118,7 +117,7 @@ void clWCSnow::Update() {
     int i;
     SnowParticle *p;
     unsigned char wasEnabled;
-    void *scene;
+    clCamera *scene;
     float motion = 0.0f;
     wasEnabled = o->enabled;
     scene = GetCourseScene3D();
@@ -191,9 +190,9 @@ void clWCSnow::Update() {
 void clWCSnow::Draw() {
     clWCSnow *o = this;
     SnowParticle *p;
-    void *scene;
+    clCamera *scene;
     int i;
-    Mtx *view;
+    float (*view)[4];
     float width;
     float height;
     scene = GetCourseScene3D();
@@ -215,9 +214,9 @@ void clWCSnow::Draw() {
                 pos.x = p->x * (-x - x) + x;
                 pos.y = p->y * (-y - y) + y;
                 pos.z = p->depth;
-                PSMTXMultVec(*view, &pos, &pos);
+                PSMTXMultVec(view, &pos, &pos);
                 PSMTXScale(m, 0.1f, 0.1f, 0.1f);
-                PSMTXConcat(m, *view, m);
+                PSMTXConcat(m, view, m);
                 float z, py, px;
                 px = pos.x; py = pos.y; z = pos.z;
                 m[0][3] = px; m[1][3] = py; m[2][3] = z;

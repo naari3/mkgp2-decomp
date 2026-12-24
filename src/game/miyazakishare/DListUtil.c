@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/Scene3D.h"
 C_REGION_BEGIN
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
@@ -569,7 +570,6 @@ void AdjustColorMObj_InitClass(void);
 MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
-extern void Scene3D_GetCameraPos(void *scene, float *fov, float *aspect);
 extern double tan(double);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int attr, int type);
@@ -2013,7 +2013,7 @@ void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r,
     }
 }
 
-void DebugDraw_ScreenFill(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth) {
+void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];
     float fov;
     float aspect;

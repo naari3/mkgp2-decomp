@@ -607,6 +607,14 @@ inline void FrameBackup::CaptureCalibration(const unsigned short *bits) {
     this->word3C = bits[6];
 }
 
+/* fakematch (pragma): common subexpression elimination is off for this one
+ * function. The target forms the record's address once for the two
+ * calibration stores and the BackupWriteSlot1 argument, in r4, and forms
+ * it again after the call for the inlined copy. natural: no pragma.
+ * Tried 12-24 without it (all about 132 lines, one instruction short):
+ * the plain body (the address is kept in r31 across the call and the copy
+ * reads through it); the calibration through a `FrameBackup *` local that
+ * is also the call's argument; the write in an inline of its own. */
 #pragma push
 #pragma opt_common_subs off
 void FrameUpdate(void)

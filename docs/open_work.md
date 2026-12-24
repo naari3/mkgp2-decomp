@@ -570,7 +570,6 @@ boundaries.
 | sdata2_806D8B00 | clItemboxCheck | FindWithinRadiusXZ's text changes with literals: only the 0.0 and pos->z swap f29 and f30 (the hoisted constant gets a vreg above every named local, the target's `py` sits between pz and px). Tried 12-24: four statement orders, four declaration orders, no `py`/`lim` temporaries, `const float py`, initialised declarations, file-scope `static const float` (folded into literals); all give the same swap |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
 | sdata2_806D9E20 | clFlowGpPlease | literal order (255 before 640/480 in clFilterNode::Draw; thread_tips. Also tried 12-24: a function-local `static const float` 255 is weak, sits at the front and the literal is still pooled at the end) |
-| sdata2_806DA428 | clEnemyRunInterface | a header alias shared with another unit, and a dynamic initializer reads lbl_806DA548 |
 | sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
 | sdata2_806DAEC0 | clCpop | literal order. `OWN_POOL_EXTEND=1` also takes a run that ends where the owned part starts (12-24 04:10Z); the target run is 0, 16, 24, 0.5, 1.0 and an unread 0.0, and the owned part then has 1.0 and 0.0 again, so the target's pool holds both constants twice. Compiled with literals, each comes once (0, 16, 24, 0.5, 1.0, 0.95, ...) |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
@@ -690,6 +689,16 @@ is.
   and the SpriteHandle/clNormal3D re-declarations are below 0x801D0000 or
   shared with lane 2's files; lane 2's tools/helpers/redecl_void_params.py
   lists them.
+- SteerMgr::ApplyItemHit(int, char *other) reads the item's velocity at
+  other + 0xB8. As ApplyItemHit(int, ItemObject *) with other->velocity the
+  code is the same, but clEnemyHitPosture.cpp then has to include
+  types/ItemObject.h, which adds objects to the TU and moves its @N extab
+  labels so that the old keys cannot be mapped (remap.sh: MISSING); the
+  mangled name would also change (symbols.txt). Needs ItemObject's
+  velocity reachable without that header, or the keys rebuilt by hand.
+- ThinkBoxCreate's start-phase speed setters read
+  EnemyParam_GetKartSpeedScales() at the byte offset kart * 4, shared with
+  the Read_U32 index; `[kart]` for both changes the code.
 
 ## Not remaining work
 

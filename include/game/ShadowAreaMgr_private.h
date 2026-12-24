@@ -73,7 +73,7 @@ extern "C" {
 #endif
 extern void MemoryManager_TimedFree(void *);
 extern void *Archive_GetRootJObj(struct clNormal3D *);
-extern u8 DList_GetPObjWorldQuads(void *, void *, void *);
+extern u8 DList_GetPObjWorldQuads(struct HSD_JObj *, void *, void *);
 extern void Object_DtorWithGXSync(void *, int);
 
 

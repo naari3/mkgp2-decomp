@@ -1,4 +1,5 @@
 #include "game/types/size_t.h"
+#include "game/Scene3D.h"
 
 /* clDrawManager: the singleton that collects draw callbacks into depth
  * buckets and runs them back to front. 0x80079B24..0x8007ADC0. */
@@ -11,7 +12,6 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/StrPcbDevice.h"
 #include "game/clGame.h"
-void CObj_UnprojectPoint(struct clCamera *, float, float, float, float *, float *, float *);
 }
 
 #include "game/types/clDrawManager.h"

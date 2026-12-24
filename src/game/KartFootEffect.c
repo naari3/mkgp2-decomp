@@ -18,10 +18,7 @@ static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 extern CameraView g_drawEffectCamera;
-extern void VfxSlot_BindResourceEx(void *,unsigned int,int);
-extern void VfxSlot_SetPositionFromVec(void *,const Vec *);
-extern void VfxSlot_SetRotationZ(float, void *);
-extern void VfxSlot_SetScaleUniform(float, void *);
+#include "game/VfxSlot.h"
 extern void DrawEffect_Free(void *);
 #define BANK (self->flags[0])
 #define ROLE (self->flags[1])

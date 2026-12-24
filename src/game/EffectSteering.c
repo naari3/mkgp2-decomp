@@ -152,7 +152,6 @@ using namespace nsEffectSteering;
 inline float EffectSteering::Speed() { return owner->steerInput; }
 
 extern "C" {
-float StrPcb_GetIntensityScale(struct StrPcb *pcb);
 int abs(int v);
 
 }

@@ -658,7 +658,7 @@ extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 struct KartDriver;
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, struct KartDriver *kart);
+extern void ItemHit_Dispatch(struct ItemObject *self, int kind, void *pos, struct KartDriver *kart);
 extern float Vec3_ToYaw(void *v);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, struct KartDriver *target, Vec pos, Vec v);

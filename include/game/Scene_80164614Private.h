@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_80164614_PRIVATE_H
 #define GAME_SCENE_80164614_PRIVATE_H
 #include "game/types/PlayerData.h"
+#include "game/Scene3D.h"
 #include "game/Scene_80163EF4Private.h"
 struct HSD_LObj;
 #include "game/types/CourseEnvironment.h"
@@ -79,10 +80,7 @@ void KartItem_SetPlayerName(struct KartDriver *, PlayerData *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 const char **GetKartModelNameEntry(int, int);
-void Scene3D_GetCameraPos(clCamera *, float *, float *);
-void Scene3D_SetupProjection(clCamera *, float, float);
 float RaceScene_GetPerspFovyForCup();
-void CObj_UpdatePerspParam(clCamera *, float);
 void LakituStart_SetCountdownHoldFrames(void *, int);
 
 void CourseBgm_Load();

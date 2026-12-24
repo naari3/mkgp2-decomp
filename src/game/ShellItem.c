@@ -32,7 +32,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-extern void SpriteSlot_Container_Free(void *self);
+extern void SpriteSlot_Container_Free(struct ItemObject *self);
 extern void *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
@@ -43,21 +43,21 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, struct KartDri
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float k1, float k2, float k3);
-extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
+extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern void Item_BounceOffWall(float k1, float k2, void *self, float *normal, int se, int flag);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
-extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
+extern void Item_BounceOffWall(float k1, float k2, struct ItemObject *self, float *normal, int se, int flag);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, struct ItemObject *self, float *anchor);
+extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_OrbitAnchorKart(void *, float *, int, float, float);
+extern int Item_OrbitAnchorKart(struct ItemObject *, float *, int, float, float);
 static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self, float *offset, int timer) { return Item_OrbitAnchorKart(self, offset, timer, k1, k2); }
 #define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
 #endif

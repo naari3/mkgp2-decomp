@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
@@ -1987,7 +1988,6 @@ void *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 extern struct clCamera *GetCourseScene3D(void);
-extern void CObj_GetEyePosition(struct clCamera *scene, Vec *out);
 extern void Object_GetJObjPositionVec(clNormal3D *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"

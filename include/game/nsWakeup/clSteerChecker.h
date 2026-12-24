@@ -16,7 +16,7 @@ CardTextLine g_steerCheckerLines[5][2] = {
 }
 extern "C" void CardTaskWelcome_DrawStatus(WelcomeObject *) {
     CardDrawWelcome(0x80);
-    void *pcb = StrPcb_GetInstance();
+    StrPcb *pcb = StrPcb_GetInstance();
     if (!StrPcb_GetCommErrorFlag(pcb)) {
         CardDrawWelcome(0xC0);
         const char *error = StrPcb_GetErrorCodeString(pcb);
@@ -42,7 +42,7 @@ struct clSteerChecker : clInterface {
     }
     int StepCommCheck() {
         WelcomeObject *self=this;
-        void *pcb = StrPcb_GetInstance();
+        StrPcb *pcb = StrPcb_GetInstance();
         StrPcb_GetErrorCodeString(pcb);
         if (StrPcb_HasError(pcb) == 1 || StrPcb_GetCommErrorFlag(pcb) == 1) {
             self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return 3;
@@ -93,7 +93,7 @@ inline void nsWakeup::clSteerChecker::Draw() {
     case 2:
         CardDrawWelcome(0x80);
         {
-            void *pcb = StrPcb_GetInstance();
+            StrPcb *pcb = StrPcb_GetInstance();
             if (!StrPcb_GetCommErrorFlag(pcb)) {
                 CardDrawWelcome(0xC0);
                 const char *error = StrPcb_GetErrorCodeString(pcb);

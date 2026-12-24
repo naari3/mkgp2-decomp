@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLMNSYSTEM_H
 
 #include "game/clsound/ClSound.h"
+#include "game/StrPcbDevice.h"
 /*
  * 0x8020C974..0x8020D1C0: card mode root scene. Runs the card attract /
  * entry / menu tasks in turn and writes the chosen race settings back to the
@@ -42,9 +43,6 @@ void SpriteHandle_ResetAll(void);
 void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);
 void SetLocalPcbRole(int role);
-void *StrPcb_GetInstance(void);
-void StrPcb_ForceRun_Neutral(void *pcb);
-void StrPcb_ResetCommands_Neutral(void *pcb, int mode);
 void Frame_PostDrawOverlay(void);
 void Frame_UpdatePerFrameState(void);
 void DemoFlow_ResetTwoFlags(void);

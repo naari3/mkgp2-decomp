@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLEZMENU_H
 #define GAME_TYPES_CLEZMENU_H
 #include "game/types/pmf.h"
+#include "game/StrPcbDevice.h"
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
 
@@ -62,9 +63,6 @@ void DebugHook_EzMenuDone(clEzMenu *);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int);
 void TPLHolder_dtor(void *, int);
-void *StrPcb_GetInstance();
-void StrPcb_RunAndWaitIdle(void *);
-void StrPcb_ResetCommands_Neutral(void *, int);
 void GX_EndDraw(int);
 void GX_BeginDraw();
 }

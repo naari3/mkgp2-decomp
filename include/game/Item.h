@@ -36,7 +36,7 @@ void Item_PrepareHitRebound(struct ItemObject *self, Vec *rebound, Vec *oldPosit
 float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 void Item_PropagateHitToDriversInRadius(struct ItemObject *self, struct KartDriver *kart);
-void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
+void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, const void *offset, const void *euler, int mode, float scale);
 void Item_RenderFlyingFromKart(struct ItemObject *self, void *obj, int a, float x, float y, float z);
 void Item_RenderHandheldByCharacter(struct ItemObject *self, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);

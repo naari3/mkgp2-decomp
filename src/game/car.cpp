@@ -206,7 +206,7 @@ extern unsigned char lbl_806D27DC[8];
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
-extern float *CObj_GetViewMatrix_Cached(struct clCamera *scene);
+#include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void CoinSystem_RemoveCoins(KartDriver *, int);
@@ -286,12 +286,6 @@ extern void ShadowBillboard_StepSimple(clPlayCamera *, void *, int);
 extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
 extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
 extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
-extern void StrPcb_SetForceLevel(struct StrPcb *pcb, int v);
-extern void StrPcb_SetDamperLevel(struct StrPcb *pcb, int v);
-extern void StrPcb_SetVibrationLevel(struct StrPcb *pcb, int v);
-extern void StrPcb_SetPositionOffset(struct StrPcb *pcb, int v);
-extern void StrPcb_StartShake(struct StrPcb *pcb, int a, int b, float f);
-extern void StrPcb_StartPulse(struct StrPcb *pcb, float t, int mode);
 extern void Tachometer_SetCoinCount(int count);
 extern void Tachometer_UpdateDisplaySpeed(float current, float max);
 extern void TitleStats_IncCurrentRaceScore(clRankLog *, int, int);
@@ -1812,7 +1806,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         KartMovement *mv2;
         int i;
 
-        vm = CObj_GetViewMatrix_Cached(GetCourseScene3D());
+        vm = CObj_GetViewMatrix_Cached(GetCourseScene3D())[0];
         mv2 = this->movement.p;
         TickVecSet(s.vel, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
         for (i = 0; i < 16; i++) {
@@ -3193,19 +3187,19 @@ void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartIt
 
 void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 KartItem_SetStrPcbVibrationLevel */
     if (isPlayer) {
-        StrPcb_SetVibrationLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
+        StrPcb_SetVibrationLevel(StrPcb_GetInstance(), (unsigned char)(lbl_806D27E8 * value));
     }
 }
 
 void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 KartItem_SetStrPcbDamperLevel */
     if (isPlayer) {
-        StrPcb_SetDamperLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
+        StrPcb_SetDamperLevel(StrPcb_GetInstance(), (unsigned char)(lbl_806D27E8 * value));
     }
 }
 
 void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 KartItem_SetStrPcbForceLevel */
     if (isPlayer) {
-        StrPcb_SetForceLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
+        StrPcb_SetForceLevel(StrPcb_GetInstance(), (unsigned char)(lbl_806D27E8 * value));
     }
 }
 

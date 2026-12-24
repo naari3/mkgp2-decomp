@@ -3278,9 +3278,6 @@ game/ThinkBoxCreate.cpp:
 	.sbss       start:0x806D1920 end:0x806D1930
 	.sdata2     start:0x806DA3E0 end:0x806DA428
 
-game/autodata/sdata2_806DA428.c:
-	.sdata2     start:0x806DA428 end:0x806DA550
-
 game/clEnemyRunInterface.cpp:
 	extab       start:0x80016BDC end:0x80016E94
 	extabindex  start:0x80028AA8 end:0x80028BD4
@@ -3290,6 +3287,7 @@ game/clEnemyRunInterface.cpp:
 	.data       start:0x804E4BE0 end:0x804E4C28
 	.sdata      start:0x806CFFD8 end:0x806CFFF0
 	.sbss       start:0x806D1930 end:0x806D1960
+	.sdata2     start:0x806DA428 end:0x806DA54C
 
 game/clEzMenu.cpp:
 	extab       start:0x80016E94 end:0x80016FB4

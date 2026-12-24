@@ -4,6 +4,7 @@
  */
 
 #include "game/types/RumbleState.h"
+#include "game/StrPcbDevice.h"
 #include "game/types/clButtonLamp.h"
 #include "game/Rumble.h"
 
@@ -51,9 +52,6 @@ void SetRumbleOutput(unsigned int ch, bool on) {
 }
 
 extern "C" {
-void *StrPcb_GetInstance();
-void StrPcb_SetStatusBits(void *, unsigned char, int);
-void StrPcb_ClearStatusBits(void *, unsigned char);
 void MemoryManager_TimedFree(void *);
 }
 static inline void RumbleApply(RumbleState *r) {

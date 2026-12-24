@@ -43,7 +43,7 @@ int MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
 
 /* Debug. */
-void DebugDraw_ScreenFill(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
+void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
 #ifdef __cplusplus
 }

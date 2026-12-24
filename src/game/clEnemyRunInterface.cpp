@@ -67,16 +67,6 @@ const PhysicsPlainVec g_enemyRunGroundCorners[4] = {
 };
 }
 
-/* The collision header exposes the shared zero 0x806DA42C as mutable. The
- * movement and spin-out code read it through a const declaration (one load
- * reused for several stores). */
-namespace constView {
-#ifdef __MWERKS__
-extern "C" const float lbl_806DA42C;
-#else
-static const float &lbl_806DA42C = ::lbl_806DA42C;
-#endif
-}
 
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through
@@ -97,14 +87,16 @@ extern "C" {
 }
 
 extern "C" {
-extern const float lbl_806DA530, lbl_806DA534, lbl_806DA538, lbl_806DA53C, lbl_806DA540, lbl_806DA544, lbl_806DA548;
-float g_enemySpeedDeltaLimit = lbl_806DA530;
-float g_enemyAvoidAngle = lbl_806DA534;
-float g_enemyAvoidSteer = lbl_806DA538;
-float g_enemySlipMaxSpeed = lbl_806DA53C;
-float g_enemyImpactLimit = lbl_806DA540;
-float g_enemyPushLimit = lbl_806DA544;
-float g_enemyType2SteerGain = lbl_806DA548;
+/* A call keeps these seven initialised at startup (__sinit) instead of
+ * constant data, and their values in the unit's float pool. */
+static inline float Tuned(float v) { return v; }
+float g_enemySpeedDeltaLimit = Tuned(1000000.0f);
+float g_enemyAvoidAngle = Tuned(1.0471976f);
+float g_enemyAvoidSteer = Tuned(0.27925268f);
+float g_enemySlipMaxSpeed = Tuned(1600000.0f);
+float g_enemyImpactLimit = Tuned(333.33337f);
+float g_enemyPushLimit = Tuned(833.3334f);
+float g_enemyType2SteerGain = Tuned(0.08726646f);
 }
 
 /* 0x801F0BD4 */
@@ -151,13 +143,13 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     ground.y=position.y;
     ground.z=position.z;
     float height;
-    if(Terrain_GetGroundHeightWithPenetration(&ground,&height,0,0,lbl_806DA480)) position.y=height;
+    if(Terrain_GetGroundHeightWithPenetration(&ground,&height,0,0,3.0f)) position.y=height;
     previous.x=position.x;
     previous.y=position.y;
     previous.z=position.z;
     angularVelocity=0.0f;
     speed=0.0f;
-    matrixYaw=lbl_806DA470*GetCourseStartYaw();
+    matrixYaw=0.017453292f*GetCourseStartYaw();
     yaw=matrixYaw;
     roll=0.0f;
     world.identity();
@@ -208,13 +200,12 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* Native reconstruction. */
 
 extern "C" {
-extern float lbl_806DA448, lbl_806DA44C;
 extern int g_roundIndex, g_cupId;
 }
 /* The world matrix reset: zero and one are loaded once and stored. */
 static inline void smoothingReset(EnemyRunMatrix &matrix) {
-    float zero=lbl_806DA42C;
-    float one=lbl_806DA450;
+    float zero=0.0f;
+    float one=1.0f;
     for (int i=0;i<16;i++) matrix.m[i]=zero;
     matrix.m[0]=matrix.m[5]=matrix.m[10]=matrix.m[15]=one;
 }
@@ -240,17 +231,7 @@ static inline void smoothingMultiply(EnemyRunMatrix &a, const EnemyRunMatrix &b)
     }
     for(int k=0;k<16;k++) a.m[k]=out.m[k];
 }
-static inline float smoothingSqrt(float v) {
-    if(v>lbl_806DA42C) {
-        double e=__frsqrte(v);
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        volatile float result=v*e;
-        return result;
-    }
-    return v;
-}
+static void TravelForward(clEnemyRunInterface *self);
 extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
     if(!self->path.get()) return;
     if(!IsRaceStarted()) return;
@@ -264,18 +245,7 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
         KartPhysics_GroundedMovement(self);
         KartPhysics_ApplyMovementForce(self);
     } else {
-        float divided=self->speed/lbl_806DA44C;
-        divided/=lbl_806DA44C;
-        float speed=divided/lbl_806DA44C;
-        if(speed<1.0f) speed=1.0f;
-        float length=smoothingSqrt(speed*speed+self->velocity.y*self->velocity.y);
-        float delta=length-speed;
-        if(lbl_806DA42C<speed) {
-            speed-=delta;
-            if(speed<lbl_806DA42C) speed=lbl_806DA42C;
-        }
-        self->position.x+=speed*LUT_Cosine(self->yaw);
-        self->position.z+=speed*LUT_Sine(self->yaw);
+        TravelForward(self);
     }
     KartPhysics_ApplyCollisionForce(self);
     smoothingReset(self->world);
@@ -295,7 +265,7 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
     int round=g_roundIndex;
     int cup=g_cupId;
     KartTuningEntry *tuning=GetKartTuningEntry(GetEnemyParam(),cup,round,self->kartId);
-    float step=lbl_806DA444*(lbl_806DA448*tuning->accelRate);
+    float step=10.0f*(1000.0f*tuning->accelRate);
     float minDelta=targetMin-self->minimumSpeed;
     if(step<minDelta) self->minimumSpeed+=step;
     else if(minDelta < -step) self->minimumSpeed-=step;
@@ -317,7 +287,6 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
 extern "C" {
 extern AIPairRecord g_aiPairRecords[8];
 extern void *g_courseData;
-extern const float lbl_806DA4FC;
 extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
 float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(int kart);
@@ -348,7 +317,6 @@ void Vec3_Copy(PhysicsPlainVec *, const PhysicsPlainVec *);
 float EnemyParam_GetSlipScalePercent();
 }
 
-#define lbl_806DA42C constView::lbl_806DA42C
 
 static inline void groundedSqrt(float &v) {
     if (v > 0.0f) {
@@ -365,74 +333,21 @@ static inline void groundedAngle(float &a) {
     while (a < -3.1415927f) a+=6.2831855f;
 }
 static inline float groundedTargetSpeed(float angle, float maximum, float minimum) {
-    return (maximum-minimum)/lbl_806DA4FC*(lbl_806DA4FC-angle)+minimum;
+    float range=(maximum-minimum)/45.0f;
+    return range*(45.0f-angle)+minimum;
 }
 /* The singleton accessor keeps its null fallback in the target. */
 static inline void *courseData() {
     return SINGLETON_INSTANCE(g_courseData);
 }
 
-#ifdef __MWERKS__
-// fakematch (register allocation): share the waypoint stride separately from
-// the component addresses. Natural code: read path[index].x, .y and .z.
-// What the trace shows (12-24): the image wants the product index * 16 in a
-// register numbered below the three words that initialise `start`, and the
-// pointer path + product in a temporary numbered above them; then the pointer
-// is coloured first (r10), the words after it (r9, r10, r11) and the product
-// last (r12). Every plain form numbers them the other way round (9 lines:
-// product r10, second word r12): a reference or pointer to path[index], in
-// this inline or at the call. Taking the pointer before `start` is declared
-// gives the product r12 but the pointer r11 (10 lines). path[index].x three
-// times through an inline parameter shares product + 4 and reads with lfsx.
-static inline float groundedWaypointComponent(const float *first, unsigned int byteOffset) {
-    unsigned long address = reinterpret_cast<unsigned long>(first) + byteOffset;
-    return *reinterpret_cast<const float *>(address);
-}
-#endif
-
-static inline void groundedSetWaypoint(PhysicsPlainVec &start, const GroundedWaypoint *path, int index) {
-#ifdef __MWERKS__
-    unsigned int byteOffset = static_cast<unsigned int>(index) * sizeof(GroundedWaypoint);
-    start.set(groundedWaypointComponent(&path->x, byteOffset),
-              groundedWaypointComponent(&path->y, byteOffset),
-              groundedWaypointComponent(&path->z, byteOffset));
-#else
-    const GroundedWaypoint &point = path[index];
-    start.set(point.x, point.y, point.z);
-#endif
-}
-
-static inline float groundedTravelSqrt(float v) {
-    if (v > 0.0f) {
-        double e=__frsqrte(v);
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        e=0.5*e*(3.0-v*(e*e));
-        volatile float result=v*e;
-        return result;
-    }
-    return v;
-}
-static inline void groundedTravel(clEnemyRunInterface *self) {
-    float speed=self->speed/60.0f/60.0f/60.0f;
-    if (speed<1.0f) speed=1.0f;
-    float length=groundedTravelSqrt(speed*speed+self->velocity.y*self->velocity.y);
-    float delta=length-speed;
-    if (0.0f<speed) {
-        speed-=delta;
-        if (speed<0.0f) speed=0.0f;
-    }
-    self->position.x+=speed*LUT_Cosine(self->yaw);
-    self->position.z+=speed*LUT_Sine(self->yaw);
-}
-
-#pragma push
-#pragma opt_common_subs off
 extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     /* fakematch: keeping these steering and distance locals in the outer scope
-     * gives them distinct registers across the optional rival adjustment. */
+     * gives them distinct registers across the optional rival adjustment.
+     * 12-24: declared at their first use instead, heading costs 65 lines,
+     * distance 52 and savedStep 42; oldTurn is fine in its block. */
     float heading, distance;
-    float oldTurn, savedStep;
+    float savedStep;
     if (self->cooldown>0) --self->cooldown;
     if (!self->active) return;
 
@@ -501,7 +416,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 int count=CourseData_ResolveByKey(courseData(),path);
                 int index=self->path->GetWaypointIndex()%count;
                 PhysicsPlainVec start = {0.0f, 0.0f, 0.0f};
-                groundedSetWaypoint(start, path, index);
+                start.set(path[index].x, path[index].y, path[index].z);
                 index=(index+1)%count;
                 PhysicsPlainVec end = {0.0f, 0.0f, 0.0f};
                 end.set(path[index].x,path[index].y,path[index].z);
@@ -560,7 +475,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     float bend=(float)atan2(ahead->x-self->position.x,ahead->z-self->position.z)-yaw;
     groundedAngle(bend);
     float angle=(float)__fabs(57.29578f*bend);
-    if (lbl_806DA4FC<=angle) angle=lbl_806DA4FC;
+    if (45.0f<=angle) angle=45.0f;
     float target=groundedTargetSpeed(angle,self->maximumSpeed,self->minimumSpeed);
     float delta=target-self->speed;
     float limit=g_enemySpeedDeltaLimit;
@@ -703,9 +618,8 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     if (1.0f<distanceFactor) distanceFactor=1.0f;
     float turn=0.1f*(speedFactor*(normalized*distanceFactor));
     savedStep = self->turnStep;
-    if (savedStep != lbl_806DA42C) {
-        oldTurn = self->angularVelocity;
-
+    if (savedStep) {
+        float oldTurn = self->angularVelocity;
         float retainedTurn=0.017453292f*oldTurn;
         turn -= retainedTurn;
         turn /= savedStep;
@@ -715,6 +629,9 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
         turn-=fraction;
         if (0.5f<=fraction) turn+=1.0f;
         else if (fraction<=-0.5f) turn-=1.0f;
+        /* Read again: with one read the product above is reused here, and
+         * the target multiplies a second time. */
+        oldTurn = self->angularVelocity;
         retainedTurn=0.017453292f*oldTurn;
         turn *= savedStep;
         turn+=retainedTurn;
@@ -744,21 +661,17 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     if (self->roll<-30.0f) self->roll=-30.0f;
     float slipYaw=0.017453292f*self->roll;
     self->matrixYaw=self->yaw+slipYaw;
-    groundedTravel(self);
+    TravelForward(self);
 }
-#pragma pop
 
 
 #undef Vec3_Lerp
-#undef lbl_806DA42C
 
 
 /* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
 extern "C" {
 extern struct PathManager *g_pathSystem;
 extern AIPairRecord g_aiPairRecords[8];
-extern const float lbl_806DA4E0,lbl_806DA4E8,lbl_806DA4EC,lbl_806DA4F0;
-extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
 extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
 PathEntry *PathManager_GetEntrySubStruct(void *, int);
 int Waypoint_FindNearest(void *, int, float,float,float,float);
@@ -1204,7 +1117,7 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
     unsigned char wasAirborne = self->spinning;
     float airborneHeight = position->y;
     if (wasAirborne) {
-        self->vectorB4.y -= lbl_806DA4A8;
+        self->vectorB4.y -= 0.40833333f;
         airborneHeight += self->vectorA8.y + self->vectorB4.y;
     }
     if (self->collisionTimer > 0) --self->collisionTimer;
@@ -1214,8 +1127,8 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
     CopyGroundMatrix(original, *orientation);
     ApplyYaw(original, yaw);
     SetGroundTranslation(original, position->x, position->y, position->z);
-    float penetration = lbl_806DA444 * self->scale;
-    float fallbackPenetration = lbl_806DA428 * self->scale;
+    float penetration = 10.0f * self->scale;
+    float fallbackPenetration = 100.0f * self->scale;
     for (int corner = 0; corner < 4; ++corner) {
         float height = 0.0f;
         const PhysicsPlainVec *src = &g_enemyRunGroundCorners[corner];
@@ -1269,7 +1182,7 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
         self->fallingVelocity = 0.0f;
     } else {
         float clearance = 0.1f;
-        self->fallingVelocity += lbl_806DA4AC;
+        self->fallingVelocity += -0.12f;
         position->y += self->fallingVelocity;
         if (position->y - clearance < groundHeight) {
             self->fallingVelocity = (groundHeight - self->previous.y) - clearance;
@@ -1328,7 +1241,7 @@ struct WallCollisionMatrix {
     void identity() {
         for (int i = 0; i < 4; ++i)
             for (int j = 0; j < 4; ++j) m[i][j] = 0.0f;
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = lbl_806DA450;
+        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
     }
     WallCollisionMatrix &operator*=(const WallCollisionMatrix &b) {
         WallCollisionMatrix result;
@@ -1367,9 +1280,9 @@ static inline void CollisionLength(float &squared)
 {
     if (squared > 0.0f) {
         double estimate = __frsqrte(squared);
-        estimate = lbl_806DA458 * estimate * (lbl_806DA460 - squared * (estimate * estimate));
-        estimate = lbl_806DA458 * estimate * (lbl_806DA460 - squared * (estimate * estimate));
-        estimate = lbl_806DA458 * estimate * (lbl_806DA460 - squared * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - squared * (estimate * estimate));
         volatile float rounded = squared * estimate;
         squared = rounded;
     }
@@ -1416,9 +1329,9 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
                 float length = zz + (xx + yy);
                 CollisionLength(length);
                 float force = length;
-                if (lbl_806DA49C < length) force = lbl_806DA49C;
-                if (corner < 2) force *= lbl_806DA4A0;
-                else force *= lbl_806DA4A4;
+                if (2.9f < length) force = 2.9f;
+                if (corner < 2) force *= 0.5f;
+                else force *= 0.3f;
                 PhysicsCollisionVec push;
                 SetScaledWallVector(push, normal.x, normal.y, normal.z, force);
                 self->collision.x += push.x;
@@ -1506,15 +1419,15 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                 Mtx4x4_TransposeTo4x3(matrix, rotationMatrix);
                 HSD_MtxGetRotation(rotationMatrix, rotation);
                 Vec angles = {0.0f, 0.0f, 0.0f};
-                angles.x = lbl_806DA470 * rotation[0];
-                angles.y = lbl_806DA470 * rotation[1];
-                angles.z = lbl_806DA470 * rotation[2];
+                angles.x = 0.017453292f * rotation[0];
+                angles.y = 0.017453292f * rotation[1];
+                angles.z = 0.017453292f * rotation[2];
                 Vec position = {0.0f, 0.0f, 0.0f};
                 position.x = matrix[12];
                 position.y = matrix[13];
                 position.z = matrix[14];
                 CollisionObject shape(-1, 0);
-                shape.SetBox(&position, &angles, lbl_806DA474, lbl_806DA478, lbl_806DA444);
+                shape.SetBox(&position, &angles, 8.0f, 15.0f, 10.0f);
                 if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, self->collidedObject)) {
                     hit = 1;
                     PhysicsPlainVec previous;
@@ -1554,9 +1467,9 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     PhysicsCollisionVec movement;
     TornadoEffect_SpawnHitEffect(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!self->wallHit) {
-        direction.x *= lbl_806DA47C;
-        direction.y *= lbl_806DA47C;
-        direction.z *= lbl_806DA47C;
+        direction.x *= -1.6f;
+        direction.y *= -1.6f;
+        direction.z *= -1.6f;
         self->collision.x += direction.x;
         self->collision.y += direction.y;
         self->collision.z += direction.z;
@@ -1577,7 +1490,6 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 
 /* 0x801ECB04..0x801ECB88 (was fn_801ECB04.c) */
 extern "C" {
-extern const float lbl_806DA46C;
 
 
 void clEnemyRunInterface::StartSpin() {
@@ -1591,10 +1503,10 @@ void clEnemyRunInterface::StartSpin() {
         if (!busy) {
             this->spinning = 1;
             SetAnimSpin(this->owner);
-            this->vectorA8.y = lbl_806DA46C;
-            this->vectorB4.x = constView::lbl_806DA42C;
-            this->vectorB4.y = constView::lbl_806DA42C;
-            this->vectorB4.z = constView::lbl_806DA42C;
+            this->vectorA8.y = 2.5f;
+            this->vectorB4.x = 0.0f;
+            this->vectorB4.y = 0.0f;
+            this->vectorB4.z = 0.0f;
         }
     }
 }
@@ -1604,19 +1516,18 @@ void clEnemyRunInterface::StartSpin() {
 
 /* 0x801ECAFC */
 float clEnemyRunInterface::CalcSteering(float) {
-    return lbl_806DA42C;
+    return 0.0f;
 }
 /* 0x801ECA14..0x801ECAFC (was fn_801ECA14.c) */
 extern "C" {
 /* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
  * top of the file and the local vector initialisers. */
-extern const float lbl_806DA468;
 
 void PhysicsState_RenewLine(clEnemyRunInterface *self) {
     PathFollower *path = self->path.get();
     Waypoint *point;
-    path->SetWaypointIndex(path->FindNearestWaypoint(self->position.x, self->position.y, self->position.z, lbl_806DA468) + 2);
+    path->SetWaypointIndex(path->FindNearestWaypoint(self->position.x, self->position.y, self->position.z, 100000.0f) + 2);
     DebugPrintf("*************************************\n");
     DebugPrintf("renewal line %d\n", self->path->GetWaypointIndex());
     DebugPrintf("%f %f %f\n", self->position.x, self->position.y, self->position.z);
@@ -1628,19 +1539,48 @@ void PhysicsState_RenewLine(clEnemyRunInterface *self) {
 
 }
 
+static inline float TravelSqrt(float v) {
+    if (v > 0.0f) {
+        double e=__frsqrte(v);
+        e=0.5*e*(3.0-v*(e*e));
+        e=0.5*e*(3.0-v*(e*e));
+        e=0.5*e*(3.0-v*(e*e));
+        volatile float result=v*e;
+        return result;
+    }
+    return v;
+}
+
+/* The step along the heading, shared by the grounded movement and the
+ * airborne branch of KartPhysics_UpdateSmoothing. A plain static: the
+ * deferred inliner expands it into both, but it is compiled here, between
+ * PhysicsState_RenewLine and PickRunChance, which is where the target's
+ * float pool has its 1.0f, 0.5 and 3.0. */
+static void TravelForward(clEnemyRunInterface *self) {
+    float speed=self->speed/60.0f/60.0f/60.0f;
+    if (speed<1.0f) speed=1.0f;
+    float length=TravelSqrt(speed*speed+self->velocity.y*self->velocity.y);
+    float delta=length-speed;
+    if (0.0f<speed) {
+        speed-=delta;
+        if (speed<0.0f) speed=0.0f;
+    }
+    self->position.x+=speed*LUT_Cosine(self->yaw);
+    self->position.z+=speed*LUT_Sine(self->yaw);
+}
+
 /* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
 extern "C" {
 extern int EnemyRunChance_Pick(int);
 extern int EnemyRunChance_GetFrames(int);
 extern float EnemyRunChance_GetRate(int);
-extern float lbl_806DA44C;
 void clEnemyRunInterface::PickRunChance() {
     float value;
     int id = EnemyRunChance_Pick(this->kartId);
     if (id != -1) {
         this->runChanceFrames = EnemyRunChance_GetFrames(id);
         value = EnemyRunChance_GetRate(id);
-        this->runChanceRate = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
+        this->runChanceRate = ((value / 60.0f) / 60.0f) / 60.0f;
     }
 }
 
@@ -1670,16 +1610,15 @@ extern "C" {
  * toward the requested a/b by the kart's tuned accel rate. */
 extern int g_roundIndex;
 extern int g_cupId;
-extern float lbl_806DA448;
 
 static inline float AccelRate(KartTuningEntry *entry) {
-    return lbl_806DA448 * entry->accelRate;
+    return 1000.0f * entry->accelRate;
 }
 
 void clEnemyRunInterface::AccelInterpolate(float a, float b) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float step = lbl_806DA444 * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, this->kartId));
+    float step = 10.0f * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, this->kartId));
     float d = a - this->minimumSpeed;
     if (step < d) this->minimumSpeed += step;
     else if (d < -step) this->minimumSpeed -= step;

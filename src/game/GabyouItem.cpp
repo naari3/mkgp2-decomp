@@ -24,7 +24,7 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 struct KartDriver;
 int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 float KartFxParam_GetConst1p5(void *);
-void Item_DecayVelocityScalar(void *, float);
+void Item_DecayVelocityScalar(struct ItemObject *, float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 extern const GabyouReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 
@@ -59,7 +59,7 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 void Item_AccelClampVelocity(ItemObject *,float,float);
 void Item_HomingScanAndSteer(ItemObject *,float *,int);
-void Item_DecayVelocityScalar(void *, float);
+void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
@@ -123,7 +123,7 @@ extern "C" {
 void SpriteSlot_InitNonLoop(void *, int);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-void Item_DecayVelocityScalar(void *, float);
+void Item_DecayVelocityScalar(struct ItemObject *, float);
 void ItemObject_DecrementCategoryBudget(ItemObject *);
 #ifdef __MWERKS__
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
@@ -258,7 +258,7 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
 
 /* Fall recovery state. Layouts describe only fields observed in this function. */
 extern "C" {
-void Item_DecayVelocityScalar(void *, float);
+void Item_DecayVelocityScalar(struct ItemObject *, float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
 static inline bool DecayLifetime(ItemObject *item, float decay)

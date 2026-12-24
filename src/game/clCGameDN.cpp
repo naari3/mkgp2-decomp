@@ -1,4 +1,5 @@
 #include "game/SceneFog.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -83,8 +84,6 @@ const char **GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
-void Scene3D_GetCameraPos(clCamera *scene, float *a, float *b);
-void Scene3D_SetupProjection(clCamera *scene, float a, float b);
 void SetCourseScene3D(clCamera *scene);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
@@ -632,9 +631,6 @@ extern WeatherSystem *g_weatherSystem;
 extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
 
-int CObj_GetInterest(clCamera *, Vec3 *);
-int CObj_GetEyePosition(clCamera *, Vec3 *);
-int CObj_LoadIntoGX(clCamera *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
 unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
@@ -653,8 +649,8 @@ unsigned char IsRaceStarted();
 int MiniGame_GetTargetDistance();
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 
-void KartMovement_ResetOnGoal(void *);
-void KartMovement_ResetOnTimeout(void *);
+void KartMovement_ResetOnGoal(KartDriver *driver);
+void KartMovement_ResetOnTimeout(KartDriver *driver);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 #include "game/CObjLineBuffer.h"
 int NokoNokoChallenge_TransitionToResult(void *);

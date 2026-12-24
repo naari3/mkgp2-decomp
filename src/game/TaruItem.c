@@ -17,17 +17,17 @@
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */
 
-extern void Item_AccelClampVelocity(void *, float accel, float maxv);
-extern void Item_DecayVelocityScalar(void *, float k);
-extern int Item_CheckWallCollision(void *, void *, int mode);
+extern void Item_AccelClampVelocity(struct ItemObject *, float accel, float maxv);
+extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
+extern int Item_CheckWallCollision(struct ItemObject *, void *, int mode);
 #ifdef __MWERKS__
-extern void Item_BounceOffWall(float restitution, float c, void *, Vec normal, int a, int b);
+extern void Item_BounceOffWall(float restitution, float c, struct ItemObject *, Vec normal, int a, int b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Item_BounceOffWall_ByValue(float restitution, float c, ItemObject *self, Vec normal, int a, int b) { Item_BounceOffWall(restitution, c, self, &normal, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(void *, float gravity, int *landed, float *groundY);
+extern int Item_AdvanceFallingDrop(struct ItemObject *, float gravity, int *landed, float *groundY);
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -185,7 +185,7 @@ extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *,
 static inline void Item_ComputeYawRelativeApproach_ByValue(float *vel, void *target, Vec pos, Vec curVel) { Item_ComputeYawRelativeApproach(vel, target, &pos, &curVel); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
+extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int flag, float scale);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

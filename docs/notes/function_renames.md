@@ -1608,6 +1608,20 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clEnemyRunInterface owns its float pool (12-24, fable thread)
+
+- `src/game/autodata/sdata2_806DA428.c` is gone: clEnemyRunInterface.cpp
+  writes the constants 0x806DA428..0x806DA54C as literals. The labels
+  `lbl_806DA428` .. `lbl_806DA548` no longer exist as source names (the
+  declarations in PhysicsCollisionPrivate.h, PhysicsGroundPrivate.h and
+  RivalAvoidanceUnlockPrivate.h were removed with them).
+- `groundedTravel` / `groundedTravelSqrt` / `smoothingSqrt` (static
+  inlines) became one `static void TravelForward(clEnemyRunInterface *)`
+  with `TravelSqrt`, called from KartPhysics_GroundedMovement and
+  KartPhysics_UpdateSmoothing. `groundedSetWaypoint` and
+  `groundedWaypointComponent` are gone (the read is written at the call).
+- KartPhysics_GroundedMovement no longer has `#pragma opt_common_subs off`.
+
 ## Card check pages: SlideIn and SlideOut take no argument (12-24, fable thread)
 
 `clFlowCCInterface::SlideIn(int)` and `SlideOut(int)` and their overrides in
@@ -2135,3 +2149,19 @@ The kart functions in include/game/KartItem.h take struct KartDriver * (13 of th
 __ct__8SteerMgrFP10KartDriverP13TornadoEffect (was __ct__8SteerMgrFP10KartDriverPv). The
 functions in include/game/ItemEffectBus.h and include/game/TornadoEffect.h take
 struct ItemEffectBus * and struct TornadoEffect * instead of void *.
+2026-12-24 (lane 1): include/game/Scene3D.h declares Scene3D.c's camera functions as defined
+(struct clCamera *, int results); about 40 local redeclarations now include it. All are C
+linkage, so no symbol changes. CObj_GetProjMatrix_Cached / CObj_GetViewMatrix_Cached return
+float (*)[4] (the HSD matrix) instead of float *; clCamera_DebugDraw takes the clCamera *
+its callers pass; ChallengeGoalCamera_Update and DebugDraw_ScreenFill take struct clCamera *.
+Left with their own declarations: ShadowBillboard.c (passes its LineCam view),
+clCSSceneAttract.cpp (RaceCam view), DrawEffectSpriteFx.c (reads g_courseScene3D, still
+void * in clGame.c), and CObj_LinePath_Step (only ShadowBillboard calls it).
+2026-12-24 (lane 1): include/game/StrPcbDevice.h declares all of StrPcbDevice.cpp's functions
+as defined; the local redeclarations in 17 files include it (C linkage, no symbol changes).
+Three definitions now take what their callers' prototypes said, which the target's call
+sites need (byte-identical in StrPcbDevice.cpp): StrPcb_SetPositionTarget takes a short
+(callers sign-extend), StrPcb_HasError returns unsigned char (callers mask the result),
+StrPcb_DrainInputBuffer takes the (unread) StrPcb *. clButtonLamp's lamp masks are
+unsigned char (the u8 parameters of the status-bit setters). clCGameKP.cpp keeps its own
+declarations: it passes the CoinStrPcb view.

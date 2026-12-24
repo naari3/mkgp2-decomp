@@ -1,6 +1,7 @@
 #ifndef SERVICE_BUTTON_PRIVATE_H
 #define SERVICE_BUTTON_PRIVATE_H
 #include "game/types/size_t.h"
+#include "game/StrPcbDevice.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clTestMode.h"
 class ServiceOwned { public: virtual ~ServiceOwned(); };
@@ -15,8 +16,9 @@ extern ServiceOwned *g_clGameInstance;
 extern unsigned int *g_bootTimer;
 extern ServiceVI HSD_VIData;
 extern ServiceColor g_frameClearColor;
-void *Sci2Card_Singleton_Get();
-unsigned char Sci2Card_IsIdleOrExhausted(void *);
+struct Sci2Card *Sci2Card_Singleton_Get(void);
+struct Sci2Card;
+unsigned char Sci2Card_IsIdleOrExhausted(struct Sci2Card *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *,int);
 void AcLib_DisableCoinInput();
@@ -27,10 +29,9 @@ void OverlayText(int,int,int,char *,...);
 void GXDrawDone(); void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
 void VIWaitForRetrace(); void GXInvalidateTexAll();
-void Sci2Card_Tick(void *); void AcLib_Update();
+void Sci2Card_Tick(struct Sci2Card *); void AcLib_Update();
 unsigned int OSGetTick();
-void *StrPcb_GetInstance();
-void StrPcb_OutputTick(void *); void ClSound_Update(); void FrameUpdate();
+void ClSound_Update(); void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 void PcbComm_Shutdown(); void FreeMediaBuffers();
 void Sci2Card_Shutdown();

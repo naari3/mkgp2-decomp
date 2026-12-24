@@ -90,13 +90,13 @@ static inline void updateParticle(StarSparkle *q) {
     else q->alpha = q->maxAlpha - q->maxAlpha * ((q->age - 10.0f) / 30.0f);
     if ((q->age += 1.0f) > 40.0f) q->age = -1.0f;
 }
-static inline void initializeMatrix(clRBShootingStar *o, void *scene, int index) {
+static inline void initializeMatrix(clRBShootingStar *o, clCamera *scene, int index) {
     HSD_JObj *joint;
     o->matrices[index].age = 0.0f;
     joint = o->matrices[index].joint;
     setup(joint);
     PSMTXScale(o->matrices[index].matrix, 1.0f + variation(o), 1.0f, 1.0f);
-    PSMTXConcat(o->matrices[index].matrix, *CObj_GetProjMatrix_Cached(scene), o->matrices[index].matrix);
+    PSMTXConcat(o->matrices[index].matrix, CObj_GetProjMatrix_Cached(scene), o->matrices[index].matrix);
     o->matrices[index].matrix[0][3] = joint->mtx[0][3];
     o->matrices[index].matrix[1][3] = joint->mtx[1][3];
     o->matrices[index].matrix[2][3] = joint->mtx[2][3];
@@ -140,7 +140,7 @@ void clRBShootingStar::Update() {
     int index;
     int matrixIndex;
     unsigned int matrixOffset;
-    void *scene;
+    clCamera *scene;
     if (o->count == 0) return;
     if (o->delay > 0) o->delay--;
     else {
@@ -161,7 +161,7 @@ void clRBShootingStar::Draw() {
     int i;
     ShootingStar *p;
     StarSparkle *q;
-    Mtx *view;
+    float (*view)[4];
     Vec3f pos;
     if (o->count == 0) return;
     view = CObj_GetProjMatrix_Cached(GetCourseScene3D());
@@ -189,7 +189,7 @@ void clRBShootingStar::Draw() {
          * temp of the shared counter (q r30, i r29). */
         if (!(o->particles[i].age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
-            PSMTXConcat(m, *view, m);
+            PSMTXConcat(m, view, m);
             m[0][3] = q->pos.x;
             m[1][3] = q->pos.y;
             m[2][3] = q->pos.z;

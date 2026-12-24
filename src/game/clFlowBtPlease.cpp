@@ -11,6 +11,7 @@
  * for the weak tables the original emitted after clPlayerPlate's table.
  */
 #include <list>
+#include "game/Scene3D.h"
 #include "game/sprite/Sprite.h"
 /* The target passes the value as a const short here (it changes register
  * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
@@ -34,8 +35,6 @@ extern clRankLog *g_rankLog;
 unsigned char IsSyncReached();
 #include "game/clFlow.h"
 void SyncSlot_ApplyCourseChoice();
-void CObj_LoadIntoGX(void *, const float *);
-void CObj_ApplyViewport(void *, const float *);
 #include "game/CourseUiTables.h"
 const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);

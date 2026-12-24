@@ -11,6 +11,7 @@
  * emits the class names, RTTI, base list and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/Scene3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Vec3f.h"
@@ -28,9 +29,7 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 struct KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(struct KartDriver *);
-void *GetCourseScene3D();
-void CObj_GetEyePosition(void *, Vec3f *);
-float *CObj_GetViewMatrix_Cached(void *);
+struct clCamera *GetCourseScene3D(void);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void DebugPrintf(const char *fmt, ...);
@@ -154,14 +153,14 @@ void clDKOstrich::Update() {
             break;
         case 2:
             if (!hit) {
-                void *cam = GetCourseScene3D();
+                clCamera *cam = GetCourseScene3D();
                 if (cam) {
                     Vec3f p, dir;
                     CObj_GetEyePosition(cam, &p);
                     Vec3_Subtract(&d->start, &p, &p);
-                    dir.x = CObj_GetViewMatrix_Cached(cam)[2];
-                    dir.y = CObj_GetViewMatrix_Cached(cam)[6];
-                    dir.z = CObj_GetViewMatrix_Cached(cam)[10];
+                    dir.x = CObj_GetViewMatrix_Cached(cam)[0][2];
+                    dir.y = CObj_GetViewMatrix_Cached(cam)[1][2];
+                    dir.z = CObj_GetViewMatrix_Cached(cam)[2][2];
                     if (Vec3_Dot(&p, &dir) < 0.0f) {
                         birds[i].pos = d->start;
                         birds[i].rot = d->rot;

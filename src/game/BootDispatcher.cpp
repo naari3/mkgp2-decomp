@@ -7,6 +7,7 @@
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
  * and BackupBuffer_InitAsTexture.c. */
 #include "game/clstream/ClStream.h"
+#include "game/StrPcbDevice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include <dolphin/gx/GXEnum.h>
@@ -47,16 +48,11 @@ void PlayStats_LoadOrInitForBoot();
 void RaceContext_EnsureSingleton();
 void Sci2Card_FlagReceiptTestEnable();
 void InputMgr_Init();
-void StrPcb_EnsureInstance();
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"
-struct StrPcb *StrPcb_GetInstance();
-void StrPcb_SetIntensityMode(struct StrPcb *, int);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 #include "game/TextRenderer_Draw.h"
-void StrPcb_BeginEffect(struct StrPcb *, int);
-void StrPcb_DrainInputBuffer(struct StrPcb *);
 void SpriteHandle_InitSystem();
 
 
@@ -73,7 +69,6 @@ void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
 struct Sci2Card *Sci2Card_Singleton_Get();
 void Sci2Card_Tick(struct Sci2Card *);
-void StrPcb_OutputTick(struct StrPcb *);
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
@@ -85,7 +80,6 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/TCPConn.h"
 void Sci2Card_Shutdown();
 void InputMgr_Shutdown();
-void StrPcb_Shutdown();
 void PlayStats_ShutdownStub();
 void Backup_Shutdown();
 void AcLib_Shutdown();
@@ -474,7 +468,6 @@ extern "C" void Game_Shutdown(void)
 #pragma cplusplus off
 #include "game/types/c_region.h"
 #include "game/SpriteHandle.h"
-#include "game/StrPcbDevice.h"
 C_REGION_BEGIN
 static inline int BootOptionDisabled(unsigned char option) {
     return option == 0;

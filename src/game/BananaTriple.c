@@ -64,7 +64,7 @@ extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, int, float);
 extern void SpriteSlot_SetScale(struct SpriteSlot *, float);
-void Item_DecayVelocityScalar(void *, float);
+void Item_DecayVelocityScalar(struct ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 #include "game/BananaTripleDispatchPrivate.h"
 
@@ -247,7 +247,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemHitRegistry.h"
-extern void ItemObject_DecrementCategoryBudget(void *self);
+extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *groundY);
