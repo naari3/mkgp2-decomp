@@ -768,7 +768,16 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
 
 /* fakematch (permuter): sharing the caller's index keeps it in r29 while
  * the saved output pointer is initialized before the child cursor.
- * natural: a loop-local index with &ends[1] computed in Chain_UpdateEnds. */
+ * natural: a loop-local index with &ends[1] computed in Chain_UpdateEnds.
+ * Tried 12-24: the loop written in EffectItemChainIndicator_Tick with that
+ * function's own `i` (which every other loop there uses) gives the target
+ * except for two swapped instructions in front of the loop: the child cursor
+ * (mr r31, r28) comes before the address of ends[1] (addi r30, r1, 0x9c),
+ * the target has them the other way round. `&ec[1]`, `ec + 1` and a wrapper
+ * computing it make no difference; a `Vec *right` local of the function,
+ * wherever it is declared, costs one instruction and renumbers the
+ * function; a helper with its own index or one helper call per child
+ * renumbers it as well. */
 static inline void Chain_UpdateChildren(DrawEffectLinks *c, const Vec *pos, float matrix[4][4],
                                         Vec ends[2], int *index)
 {

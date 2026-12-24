@@ -1175,7 +1175,18 @@ static inline void ProjectOntoGround(Vec3c &delta, MovementInit *k,
 
     /* fakematch (permuter): MWCC takes a second normal-Z sample for the dot
      * product and assigns the product before it loads the copy's X component.
-     * natural: copy the normal and scale it by -Dot(delta, normal). */
+     * natural: copy the normal and scale it by -Dot(delta, normal).
+     * Measured 12-24: written in PhysicsStep as `Vec3c delta(pos); Sub(delta,
+     * supportPoint); Vec3c projected(normal.x, normal.y, normal.z);
+     * ProjectScale(projected, -Dot(delta, normal)); ProjectAdd(projected,
+     * pos); Copy(supportPoint, projected);` the function has every
+     * instruction of the target in the target's order, the second read of
+     * the normal included; 8 lines differ, all float register numbers (the
+     * copy's X in f4 and the Z product in f3 where the target has f3 and
+     * f4; the negated dot in f3 where the target takes f9). The dot or its
+     * negation in a named local after the copy changes nothing, before the
+     * copy it is 3 instructions shorter; Z multiplied first in the dot and
+     * inline accessors for the three vectors change nothing. */
     float zProduct;
     Vec3c projected((zProduct = delta.z * *(const volatile float *)&k->supportNormal.z,
                        k->supportNormal.x), normalY, normalZ);

@@ -155,7 +155,17 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
     /* fakematch (permuter): one cursor keeps all three position arrays on
      * the same base register. Reversing the second V addition gives both
      * texture stages the same rounded result in f0.
-     * natural: index vx/vy/vz and submit the same two coordinates twice. */
+     * natural: index vx/vy/vz and submit the same two coordinates twice.
+     * Tried 12-24: the indexed loop (`s->vx[i]`, `uv[i][0]` over a
+     * `const float (*)[2]` view of the table) already gives the target's
+     * instructions in the target's order, one cursor per table included;
+     * only float register numbers differ. Closest: `float tv = v +
+     * uv[i][1]; float tu = u + uv[i][0];` after the colour, both passed
+     * twice: 10 lines, the U offset in f0 and the summed V in f3 where the
+     * target has f3 and f0. Named offsets, the operands the other way
+     * round, the sums ahead of the position, a second pair of sums and a
+     * two-step loop over the stages do not move them; the two V sums of
+     * this form with indexing instead of the cursor give 14 lines. */
     const char *vertex = reinterpret_cast<const char *>(s);
     for (int i = 0; i < 4; ++i) {
         float uOffset = uv[0];

@@ -283,7 +283,7 @@ game/ItemUseStats.c:
 	.text       start:0x80045EB8 end:0x800461F0
 	.data       start:0x803F5C24 end:0x803F5CE4
 
-game/PathCursor.c:
+game/PathCursor.cpp:
 	extab       start:0x800066B0 end:0x800066E0
 	extabindex  start:0x8001FFDC end:0x80020024
 	.text       start:0x800461F0 end:0x80046960
@@ -349,7 +349,7 @@ game/CarBodyDamage.cpp:
 game/autodata/data_803F776C.c:
 	.data       start:0x803F776C end:0x803F7780
 
-game/KartEffectFadeTransit.c:
+game/KartEffectFadeTransit.cpp:
 	extab       start:0x8000754C end:0x80007564
 	extabindex  start:0x800206E4 end:0x80020708
 	.text       start:0x80056150 end:0x80056388

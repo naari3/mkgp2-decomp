@@ -69,7 +69,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   "clCSSceneAttract with real std::list"), KartMovement (extab order; a trial without the size knob has text and
   extab order right and only PhysicsStep 8 words off,
   `docs/wip/kartmovement_header_trial/README.md`),
-  car.cpp (data and extab order; the text order needs no table since
+  car.cpp (data and extab order: one consistent generation order, blocked by
+  MainUpdate's always_inline fakematch, thread_tips "car.cpp generation
+  order: one list, no contradiction"; the text order needs no table since
   12-23 night: -sym on and four files of its own, thread_tips "car.cpp
   under -sym on"; since 12-23 the unit is car.cpp
   again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
@@ -620,8 +622,19 @@ is.
   - compiler aggregate copies a source still spells (zero Vec3 in Scene3D.c
     and car.cpp) and the amcoin/clEzMenu objects that already have readable
     aliases (`#define Coin ...`, the PMF tables in clEzMenu's data order).
-  The rest (continue screen and debug menu tables in autodata, PCB flag
-  bytes, the THP perf counters, the 99-entry popup text copies) are next.
+  - the continue screen's .sdata/.data pairs in autodata (lbl_806D0978,
+    clRsContinue00_Update_data_806D0980/0988 and the base lists 804EEF78/84)
+    are hand-built type_info of clYTaskInterface, clMnTaskInterface and
+    clMnCardT0Interface. Their real names are `__RTTI__16clYTaskInterface`
+    and so on, local in every unit; here two autodata files refer to each
+    other, so a local name cannot link until the objects move into their
+    unit (ContinueScene, "Data left in src/game/autodata");
+  - PCB broadcast flag bytes (PCBComm_BuildBroadcastSlot_bss_806D12A0/12C4,
+    clGame_bss_806D12AE): copied into the slot header's flag fields, never
+    tested, so what they flag is not known; the THP decoder's timing array
+    (THPDec_bss_806A4A40, read only by the THP_PERF macros); the 99-entry
+    popup text copies (lbl_803F0470/0618, lbl_803C5F40/60E8: weak copies of
+    ChoicePanel's tables, fable thread).
 
 ## Not remaining work
 

@@ -1272,13 +1272,13 @@ extern "C" int clNormal3D_SetAnimLoop(clNormal3D *self, float frame,
 
 #include "game/clRom.h"
 extern "C" void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
-extern "C" void *HSD_JObjFindByJoint(void *symbol, void *root, void *jobj);
+extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
-extern "C" void *ResolveJointByName(clNormal3D *owner, char *name) {
-    void *jobj;
+extern "C" HSD_JObj *ResolveJointByName(clNormal3D *owner, const char *name) {
+    HSD_JObj *jobj;
     AnimRows *model;
     void *archive;
-    void *result;
+    HSD_JObj *result;
 
     if (owner->root == 0) {
         return 0;

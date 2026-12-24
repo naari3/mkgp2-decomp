@@ -281,7 +281,15 @@ void clEnemyParam_Release();
 /* fakematch (permuter): propagation off, the 0 held in a local and both
  * loops stepped by byte offset. natural: indexed loops over Read_U32 and
  * g_aiPairRecords with propagation on; that swaps the registers of the 0 and
- * -1 constants in the unrolled record reset. */
+ * -1 constants in the unrolled record reset.
+ * Tried 12-24 with propagation on: the indexed loops give the target's code
+ * for both loops, controller loop included; what is left is exactly that
+ * swap (`li r4, -1; li r3, 0` for the target's `li r4, 0; li r3, -1`, 36
+ * lines of stores follow). It does not depend on the first loop's zero, on
+ * NULL for the pointers, on an inline around either loop, on a setter
+ * taking (-1, 0) as arguments, or on the loop's shape (shared index,
+ * unsigned, a pointer stepped beside the index). The constructor's copy of
+ * the same reset (ResetRecord above) matches as written. */
 static inline void ResetRecordSlot(AIPairRecord *p)
 {
     KartDriver *empty = 0;

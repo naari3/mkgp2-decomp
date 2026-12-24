@@ -6849,6 +6849,79 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## A pointer read twice with nothing stored between: two inline accessors (12-24)
+
+clEnemyThink::Collide was held by `#pragma opt_common_subs off`. All the
+pragma bought was one instruction: the target reads `driver->itemBus`
+again for the store that follows two flag tests, with the driver pointer
+itself still shared (`lwz r5, 0x304(r7)`). No store or call lies between
+the two reads, so the natural `drv->itemBus` twice (or `driver.p->itemBus`
+twice) shares the bus pointer too. What gives the target is the bus reached
+through two inline functions, both times:
+
+    static inline KartDriver *ThinkDriver(clEnemyThink *t) { return (KartDriver *)t->driver.p; }
+    static inline ItemEffectBus *DriverItemBus(KartDriver *k) { return k->itemBus; }
+    ... DriverItemBus(ThinkDriver(self))->mask ...
+    DriverItemBus(ThinkDriver(self))->nextTarget = other;
+
+One accessor is not enough (either one alone, or one doing both reads,
+shares everything). Same "one round" behaviour as the loop note below: the
+inner calls' results are merged, the outer reads were different expressions
+when the compiler looked. Sign: a second-level pointer (`a->b->c`) whose
+middle link is loaded again while the first link stays in its register, and
+no store, call or volatile between. Worth trying on marks that keep a value
+"live" or read it "a second time" through a volatile.
+
+## Offsets not moved out of a loop: the base is assigned inside it (12-24)
+
+clCSSceneCardBrowse::DrawTimeAttackData was held by `#pragma
+opt_loop_invariants off`: with `bx = 80.0f + x; by = 238.0f + y;` in front
+of the column loop the compiler moves every `by - 52.0f`, `15.0f + by` out
+into saved float registers, and the target does not. The target does have
+the two sums in front of the loop, though. Both are true when the sums are
+written inside the loop:
+
+    for (i = 0; i < 4; i++) {
+        px = 60.0f + (120.0f * (float)i + (80.0f + x));
+        by = 238.0f + y;
+        ...                      /* by - 52.0f stays in the loop */
+
+`238.0f + y` is invariant and is moved out; `by` itself is assigned in the
+loop, so nothing computed from it is. One round only: what was moved is not
+looked at again. Signs in the target: a sum of a parameter and a constant
+in front of a loop, its uses plus or minus constants recomputed in every
+pass, and the parameter's saved register reused for something else inside
+the loop (x and y are dead there). The order of the two statements sets
+the registers (px first: 0 lines; by first: 21 lines, x and y move).
+
+## Two constants compared in registers: loops that run once (12-24)
+
+RainScreen::Draw was held by `#pragma opt_propagation off` because the
+target loads two zeros and compares them (`li r0,0 ... li r4,0; cmpw r4,r0;
+bne`). Those are two loop counters. The class has `dobjs[1]`, and the
+source loops over the layers twice:
+
+    for (int i = 0; i < 1; i++) {
+        if (dobjs[i] != 0) {
+            for (int j = 0; j < 1; j++) {
+                if (j == i) HSD_DObjClearFlags(dobjs[j], 1);
+                else HSD_DObjSetFlags(dobjs[j], 1);
+            }
+            ... position, scale, render ...
+        }
+    }
+
+The loops are removed (one pass each), but the counters are not constants
+to the propagator, so `j == i` stays a register compare. Signs: an array of
+one element (or a count the constructor compares with `i < 1`), a compare
+of two freshly loaded equal constants, a null test that skips more than the
+statement it seems to guard. The order of the operands matters (`i == j`
+swaps the compare), and so does writing the test in place: through an inline
+taking `j != i` the function is one instruction longer.
+
+The other "pragma" marks that say "the target does not come out without it"
+are worth reading for the same thing before trying statement orders.
+
 ## One local reassigned, read through a reference: "all but the last copy differ" (12-24)
 
 FlowPanel::SetPos and ::Open place three texts and three icons from
@@ -8686,12 +8759,12 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
 
 ## C units built with -Cpp_exceptions on, moved to .cpp (lane 3, 12-23)
 
-- Done: WeatherSystem, ClStream, RaceVoice (its trailing zero data block reversed), ShadowTree, NokoNoko, BananaField, HomingTarget_Draw, SceneFog, TaPassword, DebugOverlay_KartPhysics, Backup_Region, BBox_HideAll. Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
+- Done: WeatherSystem, ClStream, RaceVoice (its trailing zero data block reversed), ShadowTree, NokoNoko, BananaField, HomingTarget_Draw, SceneFog, TaPassword, DebugOverlay_KartPhysics, Backup_Region, BBox_HideAll, PathCursor (lane 2, 12-24: its InitFromPath/Free/ResetToPath are now the real constructor, destructor and member), KartEffectFadeTransit (lane 2, 12-24: methods, ctor, dtor; it needed `extab_padding=b""` in configure.py, else the json `__dl__FPv` key is never applied and the link fails on `operator delete`). Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
 - What C allowed and C++ does not: `void *` from OSAllocFromHeap assigned to a typed pointer (cast it); a char array exactly filled by a string literal (`char a[32] = "..32 chars.."`, write it as a char list); file-scope `const` data is internal in C++ (`extern const` keeps it global); zero data is emitted in definition order in C++ and in reverse in C (swap the definitions).
 - ClSound stays C: as C++ eight functions with an early `return 1;` before an inline slot search (ClSound_Stop, _FadeOut, ...) set up the stack frame before the test instead of after it.
 - `#pragma cplusplus off` regions in .cpp units: KartMovement.cpp (8) and clFlow.cpp (6) compile to the same bytes as C++ inside `extern "C" { }`. clRBBubble.cpp's one region does not (clRBBubble::Update changes), so it stays.
 - A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
-- Stay C: Item_MameBlock and DListUtil.
+- Stay C: Item_MameBlock and DListUtil. KartAudioChannel (lane 2, 12-24): as C++ the copies of the kKartAudioZeroPos Vec3 come out as float loads where the target has lwz/stw (SoundObj_PlaySE_Direct and others), besides the const data turning local, so its constructor and destructor stay C functions.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
 
 ## Own declarations left beside an owner header, and why (lane 1, 12-23)
@@ -9047,6 +9120,63 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
   0xAC0 against 0xAC8, the frsp go missing).
 - 4686 Projectile: `Vec3c v(mv->velocity)` with one length gives about 30
   lines; the target keeps two velocity copies and rounds the loaded values.
+
+## car.cpp generation order: one list, no contradiction (12-24 03:00Z, lane 1)
+
+Checked for the coordinator: do the target's extab order, the order in which
+the pool first holds each function's constants, and the string order give
+one generation order? They do, and it is not `-inline deferred` (that
+generates a unit's functions last-defined first: a raw compile of car.cpp
+with it gives `112 73 72 ... 1 0`). In target text indices (car.cpp = 0..57
+plus the helpers 74..79, then 58..73, then the other files) the target's
+extab order is
+
+    0 1 2 3 4 5 58 6 7 8 59 60 61 62 63 69 70 71 72 73 9 10 ... 19 20
+    80 82 64 65 93 21 22 23 24 81 25 98..111 26 27 30 39..57 66 67 68 112
+    94 95 96 85
+
+(58 ItemSecondaryLane::Handle, 59..63 ItemEffectTable::Apply,
+SelectAndDispatch, GenericHandler, OnHit, ItemEffect_Dispatch, 64/65
+TickLanes/TickStatus, 66..68 the three OnApply functions, 69..73
+ItemStateBlock). Every jump is the known rule: an inline function that is
+referenced but not expanded is generated right after its first user. The
+pool's first constants (62, -1, 0.1, then the handlers') and the strings
+fit the same list.
+
+What a raw compile of a reworked car.cpp showed (files and scripts:
+/mnt/project-files/lane1/car_genorder/, based on main cd436e5c8; `ord2.py
+car.o` prints ours against the target, `calls.py car.o NAME...` the calls
+per function, objdump labels a multi-section object wrongly):
+
+- Lines ~3446-4680 (the HIE_* helpers, Handle, ItemEffectTable, OnApply,
+  ItemStateBlock) as `inline` functions in one file, car_items.inc,
+  included before UseItem; UseItem and the OnHit_Sub3/OnHit_Test/Collide
+  block moved behind the include. The generation order then matches the
+  target from 0 to 19, and 58..63, 69..73 are one .text behind car.cpp's.
+- The OnApply functions: the table (sItemEffectDescs, which must stay
+  `static const` in its old place; `extern const` with an initializer puts
+  it in .data) references them before their definition, so they are
+  generated where they are defined. Defined in the same file, entered a
+  second time after OnFallOff (`#define CAR_ITEMS_PART2` and the include
+  again), they come out as 57 66 67 68 112 in the same .text as 58..63: a
+  file entered twice keeps one section. Defined inline before the table
+  they come out reversed (68 67 66) after the next definition.
+- TickLanes/TickStatus defined the same way right after MainUpdate give
+  `80 82 93 64 65` (target `80 82 64 65 93`): Quat_Dtor, still pending from
+  MainUpdate, is generated when the next definition starts.
+- Handle and GenericHandler expand ApplyBoost in the target although
+  ApplyBoost (45) is generated much later. An inline helper with
+  ApplyBoost's body, defined before the include and called by Handle,
+  GenericHandler and ApplyBoost, gives both handlers the target's calls.
+- Blocker: MainUpdate. Its fakematch (CmuMainBody under `always_inline`)
+  expands every inline function in reach, so ItemEffectTable::Apply and
+  TickLanes go into MainUpdate (the target calls them). With
+  `inline_max_size` in place of `always_inline` CmuMainBody is expanded at
+  20000 and up, and Apply with it. So the order can only move after
+  MainUpdate is written naturally, which is also what the three
+  hand-written extab entries (ApplyImpact, Tick, MainUpdate: their Vec3c /
+  CmuQuat locals) wait for. Until then the extab_order and data order
+  tables and the pool stay as they are.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 
