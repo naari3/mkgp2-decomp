@@ -2463,3 +2463,4 @@ callers stay void *.
 2026-12-24 (lane 1): PCBCheck.c declares PCBCheck_StateSet(TCPListenState *) as defined; g_pcbListener (PcbListener, derived from TCPListenState) converts implicitly.
 2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taGhostFrameCount and g_taIdleSinceHi / Lo are unsigned long (as TaModeInitPrivate.h) on both compilers; their host-view wrappers are gone.
 2026-12-24 (lane 1): TaGhostFrame is a global struct (defined in TaMode_FrameUpdate.cpp ahead of namespace tafu, out of TaMode_FrameUpdate_private.h); g_taGhostCursor is struct TaGhostFrame * in TaModeInitPrivate.h and tafu, its host-view wrapper is gone.
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taGhostFrame is int (as TaModeInitPrivate.h), host-view wrapper gone; the comparison with the unsigned long count converts it either way.

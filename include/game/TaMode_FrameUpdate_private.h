@@ -98,11 +98,7 @@ extern ::clCarObject *g_taGhostCar;
 extern ::clShadow *g_raceCamera;
 extern ::TaGhostFrame *g_taGhostCursor;
 extern unsigned long g_taGhostFrameCount;
-#ifdef __MWERKS__
-extern unsigned int g_taGhostFrame;
-#else /* this namespace sees it with another type: a view of the same object */
-static unsigned int &g_taGhostFrame = *(unsigned int *)&::g_taGhostFrame;
-#endif
+extern int g_taGhostFrame;
 extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
