@@ -9871,9 +9871,15 @@ destructor is generated, i.e. clTaskInterface's class action. Moving
 clCSPartsNamcam's constructor out of the class to the end of the file
 (`inline`, still expanded under deferred) changes nothing. The helper rule
 does not apply here: the unit is `-inline deferred,noauto`, so no ordinary
-function is expanded. Not tried: what makes a class action run after a
-given round (CParser_GlobalCleanup), e.g. clTaskInterface's class
-completed later in the file than its first use.
+function is expanded. Raw compiles (rawcmp-style, generation order
+against the target): with `case 3` of clCSSceneAttract(int, void *) not
+creating a clCSPartsNamcam the destructor lands where the image has it
+(and Namcam's four members move up instead), so the expanded Namcam
+constructor is what pulls it in. No change from: dropping
+`clTaskInterface() {}`, ~clTaskInterface declared in the class and defined
+`inline` at the end of the file or right after the Explain constructor.
+Not tried: what makes a class action run after a given round
+(CParser_GlobalCleanup).
 
 ## NamCamFlow: the Y-before-X label position (12-23, lane 1)
 
