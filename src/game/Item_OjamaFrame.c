@@ -142,7 +142,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
-extern void *ItemObject_AllocFromPool(void (*fn)(void));
+extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

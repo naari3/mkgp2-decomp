@@ -15,6 +15,7 @@
  * (docs/notes/rtti_classes.md, "the test-mode scene").
  */
 #include "game/misc3d/Draw2D.h"
+#include "game/KartPreview.h"
 #include "game/GameIds.h"
 #include "game/TestMenuPage.h"
 #include "game/types/PlayerData.h"
@@ -25,8 +26,6 @@ void operator delete(void *) throw();
 extern "C" {
 void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
-void PreviewModel_InitLists(void);
-void PreviewModel_FreeLists(void);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
 extern PlayerData g_playerData;
@@ -36,7 +35,6 @@ extern clRankLog *g_rankLog;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
 unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
-void PreviewModel_RenderAll(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(clRankLog *, int, unsigned char, int, int);
 char *Chara_GetName(int, int);
@@ -53,7 +51,6 @@ char *Item_GetLocalizedVariantText(int, int);
 }
 struct clCSModel;
 extern "C" {
-void PreviewModel_Queue(clCSModel *, int);
 }
 
 #include "game/speed_curves.h"

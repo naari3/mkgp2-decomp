@@ -14,8 +14,9 @@ C_REGION_END
 /* TOP-END */
 
 extern "C" {
-void **GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
 extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *c, int timer);

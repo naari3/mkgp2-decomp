@@ -18,8 +18,9 @@ extern "C" {
 
 extern void DeadCounter_SetIfPositive(int);
 #include "game/Profiler.h"
-extern InputObject **GetInputManager(void);
-extern InputObject *InputMgr_GetPlayer(InputObject **mgr, unsigned int playerIdx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputObject *InputMgr_GetPlayer(struct InputManager *mgr, unsigned int playerIdx);
 #include "game/ObjectBase.h"
 #include "game/MemoryManager_Alloc.h"
 

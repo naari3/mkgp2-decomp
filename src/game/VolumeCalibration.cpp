@@ -14,8 +14,9 @@
 
 extern "C" {
 #include "game/Profiler.h"
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 #include "game/Backup.h"
 
 #include "game/types/BackupData.h"

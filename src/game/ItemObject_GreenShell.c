@@ -37,7 +37,7 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, V
 #endif
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void *ItemObject_AllocGabyou(void);
+extern struct ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);

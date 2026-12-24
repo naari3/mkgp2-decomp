@@ -1,4 +1,6 @@
 #include "game/types/WeatherSystem.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/clItemBoxManager.h"
 #include "game/WarpZoneQuery.h"
 #include "game/RaceContext.h"
 #include "game/LakituStart.h"
@@ -12,7 +14,6 @@
 #include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern VObj *g_itemBoxManager;
 extern "C" {
 #include "game/HudPartMask.h"
 /* Exact asm_fn implementation for the remaining RivalRun unit members. */
@@ -667,7 +668,6 @@ extern void DrawEffect_TickAndCull();
 extern void TransitionEffect_RenderPass(void *, int);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
-extern void clItemBoxManager_Draw(void *);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -722,8 +722,9 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/ChallengeGoalCamera.h"
-extern void *GetInputManager(void);
-extern void *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern void *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
@@ -740,7 +741,6 @@ extern void VfxSlotMgr_Update(RRVec3 *, RRVec3 *);
 static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-extern void clItemBoxManager_Update(void *);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
@@ -1103,42 +1103,35 @@ static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
     return best;
 }
 
-/* These two zero/150 loads and RIRival's zero stay reads of the pool
- * labels: as literals MWCC schedules the loads earlier, so the pool stays
- * in autodata (sdata2_806D7380.c). */
+/* RIRival's constructor still reads the pool's zero through its label (see
+ * the mark there), so the pool stays in autodata (sdata2_806D7380.c). */
 extern const float lbl_806D738C;
-extern unsigned int lbl_806D73A0;
 
 static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RRVec3 *pos, RRVec3 *relp) {
-    float px;
-    float zero;
-    float pz;
-    float one;
-
-    px = pos->x;
-    zero = lbl_806D738C;
-    pz = pos->z;
-    one = *(const float *)&lbl_806D73A0;
+    /* The position and the two constants are read inside the loop: the
+     * compiler moves all four in front of it, in the target's order (x,
+     * 0.0f, z, 150.0f). Locals for them in front of the loop come out as
+     * x, z and then the constants, in other registers. */
     for (;;) {
         float dot;
         pf->target.x = pts[pf->seg].x;
-        pf->target.y = zero;
+        pf->target.y = 0.0f;
         pf->target.z = pts[pf->seg].z;
         if (pf->seg == last) {
             RRVec3 *c = &pts[pf->seg];
             pf->dir.x = c[0].x - c[-1].x;
-            pf->dir.y = zero;
+            pf->dir.y = 0.0f;
             pf->dir.z = c[0].z - c[-1].z;
         } else {
             RRVec3 *c = &pts[pf->seg];
             pf->dir.x = c[1].x - c[0].x;
-            pf->dir.y = zero;
+            pf->dir.y = 0.0f;
             pf->dir.z = c[1].z - c[0].z;
         }
         Vec3_Normalize(&pf->dir, &pf->dir);
-        relp->x = pf->target.x - px;
-        relp->y = zero;
-        relp->z = pf->target.z - pz;
+        relp->x = pf->target.x - pos->x;
+        relp->y = 0.0f;
+        relp->z = pf->target.z - pos->z;
         dot = Vec3_Dot(relp, &pf->dir);
         if (pf->seg == last) {
             if (dot < pf->endDist) {
@@ -1148,7 +1141,7 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
             }
             return;
         }
-        if (dot < one) {
+        if (dot < 150.0f) {
             pf->seg++;
         } else {
             return;
@@ -1599,7 +1592,6 @@ extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadItemResources.h"
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void SoundChannels_ClearAll();
-#include "game/clItemBoxManager.h"
 extern void TransitionEffect_GetOrCreate();
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1662,7 +1654,7 @@ clCGameRB::clCGameRB() {
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
@@ -1762,7 +1754,13 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * with the speed read ahead of it the speed load leads (6 lines),
          * and with the speed read after it the load waits behind the store
          * (5 lines). Wanted: a form that reads the hold value, then the
-         * speed, then stores, without the volatile read. */
+         * speed, then stores, without the volatile read.
+         * 12-24, the zero: as a literal (`speed > 0.0f`, or `zero = 0.0f`)
+         * its load is issued before the hold store and the compare before
+         * the reload of `info` (4 lines); the target has both after. With
+         * the literal and no volatile, plain statements give hold, zero,
+         * store, ..., speed, compare; an inline taking (hold, boost) or
+         * (boost, hold) loads the speed first. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;

@@ -34,7 +34,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806D7320 | 21 | 0 | BiribiriLand 21 |
 | sdata2_806D7380 | 22 | 0 | RivalRun 22 |
 | sdata2_806D8798 | 50 | 0 | resultscene/resultscene_nm1 50, BattleContinueScene 26, CardCreditFlow 26, clCSSceneAccoladeTA 26, clCSSceneNextRaceBT 26, clFlowCard 26 |
-| sdata2_806D8B00 | 2 | 0 | mapeffect/clItemboxCheck 2 |
 | sdata2_806D96D0 | 57 | 0 | kartmove/KartMovement 57 |
 | sdata2_806D9960 | 82 | 0 | clFlowCard 73, clFlowEntry 9 |
 | sdata2_806D9E20 | 23 | 0 | clFlowGpPlease 23 |

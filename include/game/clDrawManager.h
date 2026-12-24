@@ -5,15 +5,17 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
+struct clDrawManager;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void DrawManager_GetOrCreate(void);
-void clDrawMan_Buckets_Dispatch(void *dm);
-void clDrawMan_Buckets_Reset(void *dm);
-void clDrawMan_EndFrame_NoOp(void *dm);
-void clDrawMan_SetMaxClipZ(void*, float);
+void clDrawMan_Buckets_Dispatch(struct clDrawManager *self);
+void clDrawMan_Buckets_Reset(struct clDrawManager *self);
+void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);
+void clDrawMan_SetMaxClipZ(struct clDrawManager *self, float z);
 
 #ifdef __cplusplus
 }

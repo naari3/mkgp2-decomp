@@ -2,9 +2,12 @@
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
 #include "game/voice/RaceVoice.h"
+#include "game/clEnemyParam.h"
 #include "game/LakituStart.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
+#include "game/clItemBoxManager.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/Scene3D.h"
 #include "game/types/PlayerData.h"
@@ -124,7 +127,6 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void SetActiveCamera(int index, clShadow *cam);
 struct RaceContextSlot *GetRaceContextPtr(void);
 void *GetCourseBgmEntry(void);
-void SoundDriver_GetOrCreate(void *entry);
 void CoinSystem_Init(int a, int b);
 int GetDisplayBufferIndex(void);
 int GetKartStartSlot(int displayIdx);
@@ -147,9 +149,6 @@ void PreloadEffectResources(int set);
 void PreloadItemResources(int item);
 int Item_GetResourceId(int item);
 void PreloadResource(int id);
-void *GetEnemyParam(void);
-void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
-int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
 void Tachometer_Init(void);

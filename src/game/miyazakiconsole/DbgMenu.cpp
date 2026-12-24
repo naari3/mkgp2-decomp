@@ -21,8 +21,9 @@ int g_dbgMenuX;
 int g_dbgMenuY;
 char *strncat(char *, const char *, unsigned long);
 void DbgConsole_Printf(int, int, const char *, ...);
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 
 }
 

@@ -1,6 +1,7 @@
 #ifndef GAME_CLMRRFACE_H
 #define GAME_CLMRRFACE_H
 #include "game/FlowScene.h"
+#include "game/clEnemyParam.h"
 #include "game/GameIds.h"
 
 #include "game/types/clFaceEffect.h"
@@ -34,8 +35,6 @@ void Tween_Set(clCounterInterface *, int, float, float);
 float Tween_GetValue(clCounterInterface *);
 void ReleaseResource(int);
 int Item_GetResourceId(int);
-void *GetEnemyParam();
-int *AI_GetItemList(void *, int, int, int, int);
 }
 extern "C" {
 PathEntry *PathManager_GetEntrySubStruct(PathManager *, int);

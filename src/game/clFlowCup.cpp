@@ -118,8 +118,9 @@ extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int
 
 
 /* === clFlowCup::Update === */
-extern void *GetInputManager(void);
-extern void *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern void *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern void SetCourseParams(int course, int a, int b, int c);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 

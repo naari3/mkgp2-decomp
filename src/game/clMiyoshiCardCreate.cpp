@@ -98,8 +98,9 @@ struct MiyoshiInput {
 };
 extern "C" {
 unsigned char CardSave_Tick();
-void *GetInputManager();
-MiyoshiInput *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+MiyoshiInput *InputMgr_GetPlayer(struct InputManager *, int);
 
 int WrapInRange(int, int, int);
 void card_rw_kick_state_machine();

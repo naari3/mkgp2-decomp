@@ -4,8 +4,9 @@
 #include "game/types/clInputInterface.h"
 extern "C" {
 extern const int g_mnProceedButtons;
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 void MsgPopup_Close();
 int MsgPopup_GetCurrent();
 }

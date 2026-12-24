@@ -1,22 +1,19 @@
-/* ---- InputMgr_GetPlayer.c ---- */
-extern "C" {
-struct InputObject;
-
-struct InputObject *InputMgr_GetPlayer(struct InputObject **mgr, unsigned int playerIdx) {
-    if (playerIdx >= 1) {
-        return 0;
-    }
-    return mgr[playerIdx];
-}
-
-/* ---- InputObj_TickAndDispatch.cpp ---- */
-#pragma push
-} /* extern "C" */
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *);
 #include "game/types/InputManager.h"
 
+/* ---- InputMgr_GetPlayer.c ---- */
+/* The manager holds one player input; any other index has none. */
+extern "C" clInputJAMMA *InputMgr_GetPlayer(InputManager *mgr, unsigned int playerIdx) {
+    if (playerIdx >= 1) {
+        return 0;
+    }
+    return (&mgr->input)[playerIdx];
+}
+
+/* ---- InputObj_TickAndDispatch.cpp ---- */
+#pragma push
 void InputManager::TickAndDispatch() {
     clInputJAMMA::Tick();
     input->Read();

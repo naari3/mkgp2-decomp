@@ -12,6 +12,7 @@
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
  */
 #include "game/SceneFog.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -285,7 +286,6 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 #include "game/types/clDrawManager.h"
-extern VObj *g_itemBoxManager;
 #include "game/types/clScreenEffect.h"
 extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
 extern unsigned char g_coinChallengeBonusPending[8];
@@ -308,8 +308,9 @@ void HSD_StateInvalidate(int);
 /* Update */
 struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
-void *GetInputManager();
-InputPlayer *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 #include "game/ChallengeGoalCamera.h"
@@ -460,6 +461,14 @@ static inline void* PresentOrNull(void* p) {
     if (!p) p = 0;
     return p;
 }
+static inline clDrawManager *PresentOrNull(clDrawManager *p) {
+    if (!p) p = 0;
+    return p;
+}
+static inline clItemBoxManager *PresentOrNull(clItemBoxManager *p) {
+    if (!p) p = 0;
+    return p;
+}
 
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
@@ -470,7 +479,7 @@ clCGameYI::clCGameYI() {
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
     SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; SoundDriver_GetOrCreate(0);
+    RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; clItemBoxManager_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabled=0;
     {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}

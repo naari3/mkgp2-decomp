@@ -16,8 +16,9 @@ extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
 extern InputState *g_pInputState;
 extern signed char g_flowHintFade,g_flowHintVariant;
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void*,int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *,int);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();

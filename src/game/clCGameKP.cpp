@@ -62,12 +62,13 @@ extern void HSD_StateInvalidate(int);
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 int GetDisplayBufferIndex(void);
-extern void *GetInputManager(void);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
 extern struct RaceContextSlot *GetRaceContextPtr(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 #include "game/cmd.h"
-extern class clInputInterface *InputMgr_GetPlayer(void *, int);
+extern class clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 #include "game/SpriteGroupCreate.h"
 extern unsigned char IsRaceStarted(void);
@@ -1034,7 +1035,7 @@ clCGameKP::clCGameKP() {
     cmd = new InputCmd(0x3C);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
     driver->effectsEnabled = 1;

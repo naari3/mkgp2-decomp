@@ -27,8 +27,9 @@ extern BackupData g_backupData;
 int g_entryBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);

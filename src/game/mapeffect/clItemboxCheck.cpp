@@ -6,7 +6,6 @@
 #include "game/mapeffect/clItemboxCheck.h"
 
 extern "C" {
-extern const float lbl_806D8B00, lbl_806D8B04;
 extern float PSVECSquareMag(const Vec *);
 extern void DebugPrintf(const char *, ...);
 extern void *AllocArray(int);
@@ -23,21 +22,18 @@ inline clItemboxCheck::~clItemboxCheck() {
 
 clItemboxCheck *g_itemboxCheck;
 
-int clItemboxCheck::FindWithinRadiusXZ(Vec *pos) {
+/* The position is read inside the loop: through a pointer to const the
+ * compiler moves the two reads and the two constants in front of it. */
+int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
     clItemboxCheck *l = this;
     int i;
-    float lim, pz, py, px;
     Vec d;
     if (l->count == 0) return -1;
-    px = pos->x;
-    py = lbl_806D8B00;
-    pz = pos->z;
-    lim = lbl_806D8B04;
     for (i = 0; i < l->count; i++) {
-        d.x = px - l->pts[i].x;
-        d.y = py;
-        d.z = pz - l->pts[i].z;
-        if (PSVECSquareMag(&d) < lim) return i;
+        d.x = pos->x - l->pts[i].x;
+        d.y = 0.0f;
+        d.z = pos->z - l->pts[i].z;
+        if (PSVECSquareMag(&d) < 250000.0f) return i;
     }
     return -1;
 }
@@ -57,14 +53,14 @@ clItemboxCheck::clItemboxCheck(const ItemBoxSpawnEntry *spawn) {
         for (j = 0; j < n; ++j) {
             float dx = points[j].x-cur->x;
             float dz = points[j].z-cur->z;
-            delta.y = lbl_806D8B00;
+            delta.y = 0.0f;
             delta.x = dx;
             delta.z = dz;
-            if (PSVECSquareMag(&delta) < lbl_806D8B04) break;
+            if (PSVECSquareMag(&delta) < 250000.0f) break;
         }
         if (j >= n) {
             points[n].x = cur->x;
-            points[n].y = lbl_806D8B00;
+            points[n].y = 0.0f;
             points[n].z = cur->z;
             if (++n >= 20) break;
         }

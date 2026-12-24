@@ -982,8 +982,9 @@ C_REGION_END
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
 }
 static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
 {

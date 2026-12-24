@@ -25,8 +25,9 @@ void UiSE_CountdownTick(int);
 extern const int g_mnProceedButtons;
 extern const int g_cardMenuRetryTimeouts[];
 extern PlayerData g_playerData;
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 #include "game/Sci2CardRW.h"
 void MsgPopup_Close(void);
 void CardRegister_KickoffArm(void);

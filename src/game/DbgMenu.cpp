@@ -3,6 +3,7 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include <dolphin/gx/GXEnum.h>
+#include "game/KartPreview.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
@@ -129,8 +130,9 @@ typedef struct ScaleVec {
 } ScaleVec;
 
 extern "C" {
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
 extern void Frame_SetClearColor(int r, int g, int b, int a);
 extern void DrawManager_GetOrCreate(void);
@@ -143,11 +145,7 @@ extern void TEXBindPaletteEntry_CI(void *pal, void *rgb, void *ci, int color, in
 extern void TEXBindPaletteEntry_RGB(void *pal, void *rgb, int i);
 extern void CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
-extern void PreviewModel_InitLists(void);
-extern void PreviewModel_FreeLists(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
-extern void PreviewModel_Queue(clCSModel *p, int a);
-extern void PreviewModel_RenderLayer(int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
@@ -290,7 +288,7 @@ extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
-extern void SoundDriver_GetOrCreate(void *table);
+extern void clItemBoxManager_GetOrCreate(void *table);
 extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
@@ -1275,7 +1273,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         Vec3_Copy(&self->c, &self->target);
         Vec3_Copy(&self->a, &self->pos);
         Vec3_Copy(&self->b, &self->pos);
-        SoundDriver_GetOrCreate(GetCourseBgmEntry());
+        clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
         self->inited = 1;
     }
     if (self->next) {

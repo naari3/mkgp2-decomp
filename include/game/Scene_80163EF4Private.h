@@ -1,4 +1,5 @@
 #include "game/types/reg_args.h"
+#include "game/clItemBoxManager.h"
 #include "game/LapBanner.h"
 #include "game/RaceContext.h"
 #ifndef GAME_SCENE_80163EF4_PRIVATE_H
@@ -47,7 +48,6 @@ void CObj_SetMode(clCamera *, int);
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void KartMovement_ResetOnGoal(struct KartDriver *);
 void KartMovement_ResetOnTimeout(struct KartDriver *);
-void clItemBoxManager_Update(void *);
 void CoinSystem_TimedUpdate();
 float Saturate_Double(float, float, float);
 }

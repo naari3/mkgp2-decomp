@@ -1,6 +1,7 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/WeatherSystem.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/LakituStart.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
@@ -11,7 +12,6 @@
 #include "game/types/VObj.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern VObj *g_itemBoxManager;
 extern "C" {
 #include "game/HudPartMask.h"
 #include "game/types/size_t.h"
@@ -176,8 +176,9 @@ typedef float BiribiriMtx[3][4];
 
 extern "C" {
 #include "game/ChallengeGoalCamera.h"
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 #include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(struct KartDriver *obj);
 void KartMovement_ResetOnGoal(struct KartDriver *obj);
@@ -672,7 +673,7 @@ clCGamePC::clCGamePC() {
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = (clCarObject *)new BLPlayerCar(&pos, g_characterId);
     car->SetPosition(&pos);

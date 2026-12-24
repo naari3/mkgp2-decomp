@@ -23,23 +23,9 @@ void clItemBoxManager_LoadAssets(void);
 }
 #include "game/types/ScopedTimer.h"
 
-class clItemBoxManager;
 /* One instance, registered by the constructor (g_itemBoxManager). */
 #include "game/singleton.h"
-#include "game/types/teSingleton.h"
-
-/* The item boxes of a course and the karts that can pick them up. */
-class clItemBoxManager : public teSingleton<clItemBoxManager> {
-public:
-    clItemBoxManager(void *table);
-    virtual ~clItemBoxManager();
-    std::list<clItemBoxResponder *> responders;
-    std::list<clItemBox *> boxes;
-    unsigned char active;
-
-    void Draw_Inner();
-    void Update_Inner();
-};
+#include "game/types/clItemBoxManager.h"
 
 
 #include "game/types/Vec3c.h"
