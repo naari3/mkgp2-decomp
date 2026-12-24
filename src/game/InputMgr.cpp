@@ -1,3 +1,4 @@
+#include "game/InputMgr.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *);

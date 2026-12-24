@@ -7,6 +7,7 @@
  * `new clMenuInput` (both destructors declared only, so it emits no weak
  * tables; its rename block maps the two vtables and ms_instance to their
  * symbols.txt names); other units still store the two tables by hand. */
+#include "game/clMenuInput.h"
 #include "game/types/size_t.h"
 
 void *operator new(size_t);

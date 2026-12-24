@@ -6,6 +6,7 @@
  * points at it while alive.
  */
 
+#include "game/RoundResult.h"
 #include "game/types/size_t.h"
 extern "C" {
 unsigned char g_roundResultBuffer[0x24]; /* the one RoundResult */

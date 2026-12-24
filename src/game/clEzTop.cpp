@@ -20,6 +20,7 @@
  * docs/notes/rtti_classes.md, "clEzTop".
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
+#include "game/clEzTop.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clJobRunner.h"

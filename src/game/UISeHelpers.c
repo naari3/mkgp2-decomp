@@ -1,3 +1,4 @@
+#include "game/UISeHelpers.h"
 #include "game/clsound/ClSound.h"
 #include "game/BootDispatcher.h"
 /*

@@ -15,6 +15,7 @@
  * file's in that order (generation: Show, FrameUpdate, Destroy,
  * ~clFloatCounter, Init, ~clCounterInterface).
  */
+#include "game/HitMessageOverlay.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"
 #include "game/types/LineTable.h"

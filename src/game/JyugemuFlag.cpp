@@ -1,6 +1,7 @@
 /* Lakitu's start flag. Built with -inline deferred, which emits the
  * functions in reverse source order (target: SetKartDriver, Render, Tick,
  * destructor, constructor). */
+#include "game/JyugemuFlag.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/clNormal3D.h"
 
