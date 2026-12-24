@@ -185,7 +185,7 @@ void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
 
 int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
     float *mtx;
-    void *cobj;
+    struct clCamera *cobj;
     Vec3 at;
     Vec3 eye;
     Vec3 dir;
