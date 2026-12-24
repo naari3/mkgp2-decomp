@@ -1545,6 +1545,20 @@ TaskList_Add is `Add`, FlowSceneList_Contains `Contains`, FlowSceneList_Find
 tools/extab_user_renames.json). HUDInitView, HUDList, HUDListBase and
 HUDListOwner are removed.
 
+## ChoicePanel list destructors (12-24)
+
+The panel's lists are std::vector in every unit, so the view names go:
+
+| old | new |
+| --- | --- |
+| `__dt__10ResultBuf1Fv` | `TextManagerVector_Dtor` (`std::vector<TextManager *>::~vector`) |
+| `__dt__10ResultBuf2Fv` | `SpriteVector_Dtor` (`std::vector<Sprite *>::~vector`) |
+
+`ResultBuf`, `ResultBufMid`, `ResultBuf1`, `ResultBuf2`, `ChoicePanelList`,
+`PtrVector_ConstructFill` and `g_resultBufFill` no longer exist;
+`CHOICEPANEL_SPRITE_LIST` / `CHOICEPANEL_TEXT_LIST` are gone
+(include/game/types/ChoicePanel.h names the vectors itself).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

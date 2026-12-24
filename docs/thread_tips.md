@@ -6753,10 +6753,10 @@ literals. Writing them as literals (26 labels, values from the image:
   panel, so no code changed; resultscene.cpp became an MslObject for the
   include. Only the `@N` keys moved (`fix_at_keys.py --place HEAD`, then
   `extab_renumber.py --write`).
-- The two vector destructors still carry the old symbol names
-  `__dt__10ResultBuf1Fv` / `__dt__10ResultBuf2Fv` (symbols.txt and the
-  mappings in tools/extab_user_renames.json). Renaming them is a symbols
-  change of its own.
+- The two vector destructors are `TextManagerVector_Dtor` and
+  `SpriteVector_Dtor` in symbols.txt (before 12-24 `__dt__10ResultBuf1Fv` /
+  `__dt__10ResultBuf2Fv`); tools/extab_user_renames.json maps the real
+  names to them.
 - A quick way to find who still uses a default view: point the default at an
   undeclared name and run `ninja -k 0`; the failing units are the users.
 
