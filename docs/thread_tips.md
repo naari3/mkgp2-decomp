@@ -6849,6 +6849,34 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## A value in "the wrong" saved register: where its local is declared (12-24)
+
+`opt_lifetimes off` marks usually stand for this. Symptom: without the
+pragma one value lands in a different saved register and every instruction
+is otherwise right; the fakematch source reuses an unrelated variable for it
+(`px = ... + y`) so that, with lifetimes off, it keeps that variable's
+register.
+
+The register of a value that is born late does not depend on which
+registers are free at that point. It depends on where its local is
+**declared** among the other locals. Measured in `ItemPanel_Draw`
+(clMrrDisp2.cpp), floats `x, y, scale` (f31 f30 f29), `px, py, size`
+(f28 f27 f26), and a last pair computed at the very end:
+
+| the y local is declared | it gets |
+| --- | --- |
+| right after `scale`, or before `px` | f30 (y's, which dies there) |
+| between `px` and `py` | f28 (target) |
+| between `py` and `size` | f27 |
+| after `size`, or at the point of use | f26 |
+| not at all (expression as argument) | f30 |
+
+So try the declaration position before anything else: declare the locals
+in one list near the top and move the late one through the list. Here
+`float itemX, px, itemY, py, size;` matches with no pragma and no reused
+variable. An expression temporary and a reassigned earlier variable never
+reach the lower registers, which is why the reuse looked necessary.
+
 ## A pointer read twice with nothing stored between: two inline accessors (12-24)
 
 clEnemyThink::Collide was held by `#pragma opt_common_subs off`. All the
