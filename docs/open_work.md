@@ -546,7 +546,7 @@ boundaries.
 | sdata2_806D9E20 | clFlowGpPlease | literal order (255 before 640/480 in clFilterNode::Draw; thread_tips. Also tried 12-24: a function-local `static const float` 255 is weak, sits at the front and the literal is still pooled at the end) |
 | sdata2_806DA428 | clEnemyRunInterface | a header alias shared with another unit, and a dynamic initializer reads lbl_806DA548 |
 | sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
-| sdata2_806DAEC0 | clCpop | same: it already owns the range after it (0x806DAED8) |
+| sdata2_806DAEC0 | clCpop | literal order. `OWN_POOL_EXTEND=1` also takes a run that ends where the owned part starts (12-24 04:10Z); the target run is 0, 16, 24, 0.5, 1.0 and an unread 0.0, and the owned part then has 1.0 and 0.0 again, so the target's pool holds both constants twice. Compiled with literals, each comes once (0, 16, 24, 0.5, 1.0, 0.95, ...) |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
 | sdata2_806DBF80 | CardPrintFlow | named g_nameKeys*Ptr objects in the run |
