@@ -65,8 +65,8 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
     return 0;
 }
 
-void JObj_Show(void *character, void *joint, unsigned int flags);
-void JObj_Hide(void *character, void *joint, unsigned int flags);
+void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
+void JObj_Hide(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
 
 
 /* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's

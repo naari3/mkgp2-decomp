@@ -240,16 +240,16 @@ void JObj_SetScale(void *object, HSD_JObj *jobj, float x, float y, float z) {
  * emit via #pragma exceptions on / reset.
  */
 
-extern void HSD_JObjClearFlagsAll(void *jobj, unsigned int flags);
-extern void HSD_JObjSetFlagsAll(void *jobj, unsigned int flags);
+extern void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
+extern void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 
-void JObj_Show(void *unused, void *jobj, unsigned int flags) {
+void JObj_Show(clNormal3D *unused, HSD_JObj *jobj, unsigned int flags) {
     if (jobj != 0) {
         HSD_JObjClearFlagsAll(jobj, flags);
     }
 }
 
-void JObj_Hide(void *unused, void *jobj, unsigned int flags) {
+void JObj_Hide(clNormal3D *unused, HSD_JObj *jobj, unsigned int flags) {
     if (jobj != 0) {
         HSD_JObjSetFlagsAll(jobj, flags);
     }
