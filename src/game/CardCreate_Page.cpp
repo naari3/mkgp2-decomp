@@ -1760,7 +1760,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 extern "C"{
 extern void DisplayContext_Flush(void *ctx);
 extern void ReleaseResource(int resId);
-extern void DisplayContext_Dtor(void *ctx, int flag);
+extern void DisplayContext_Dtor(struct DisplayContext *ctx, int flag);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
@@ -1845,7 +1845,7 @@ clTestMode::clTestMode(int pageId_)
 }
 clTestMode::~clTestMode()
 {
-    void *ctx;
+    DisplayContext *ctx;
     Sprite_Destroy(g_testModeSprite, 1);
     g_testModeSprite = 0;
     SpriteSystem_End(0);
