@@ -309,23 +309,21 @@ extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
 }
 
 extern "C++" void clCSPartsTARanking::Start() {
-    RankPanel *self = this;
-    self->state = 1;
-    self->timer = 0.0f;
+    this->state = 1;
+    this->timer = 0.0f;
 }
 
 extern "C++" void clCSPartsTARanking::Close() {
-    RankPanel *self = this;
-    self->state = 3;
-    self->timer = 0.0f;
+    this->state = 3;
+    this->timer = 0.0f;
     PanelItem *e;
-    e = self->vec.at(0x17d);
+    e = this->vec.at(0x17d);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.125f, 0.0f, 1.0f);
-    e = self->vec.at(0x17e);
+    e = this->vec.at(0x17e);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    e = self->vec.at(0x17f);
+    e = this->vec.at(0x17f);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    Cursor *c = self->cursor.get();
+    Cursor *c = this->cursor.get();
     if (c->on && c->state != 1) {
         c->state = 1;
         c->timer = 0;
@@ -333,25 +331,24 @@ extern "C++" void clCSPartsTARanking::Close() {
 }
 
 extern "C++" void clCSPartsTARanking::Update() {
-    RankPanel *self = this;
-    if (self->state != 0 && self->visible) {
+    if (this->state != 0 && this->visible) {
         int row = IsCardValid() == 1 ? 0 : 1;
-        switch (self->state) {
+        switch (this->state) {
         case 1:
             for (int i = 0; i < 10; i++) {
-                if ((int)self->timer == i * 2) {
+                if ((int)this->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        (self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][0], self->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
+                        (this->vec.at(off + k))->tracks[3].Set(this->xs[k] + kTaRankingSlideX[row][0], this->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
                     }
                     break;
                 }
             }
-            if (self->timer >= 45.0f) {
-                self->timer = 0.0f;
-                self->state = 2;
+            if (this->timer >= 45.0f) {
+                this->timer = 0.0f;
+                this->state = 2;
                 if (g_reverseRoundFlag == 1) {
-                    Cursor *c = self->cursor.get();
+                    Cursor *c = this->cursor.get();
                     if (c->on != 1 || c->state != 0) {
                         c->on = 1;
                         c->state = 0;
@@ -363,26 +360,26 @@ extern "C++" void clCSPartsTARanking::Update() {
         case 3:
             SetRumbleOutput(0, 0);
             for (int i = 0; i < 10; i++) {
-                if ((int)self->timer == i * 2) {
+                if ((int)this->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        (self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][1], self->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
+                        (this->vec.at(off + k))->tracks[3].Set(this->xs[k] + kTaRankingSlideX[row][1], this->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
                     }
                     break;
                 }
             }
-            if (self->timer >= 35.0f) {
-                self->timer = 0.0f;
-                self->state = 0;
-                self->done = 1;
+            if (this->timer >= 35.0f) {
+                this->timer = 0.0f;
+                this->state = 0;
+                this->done = 1;
             }
             break;
         }
-        self->timer += 1.0f;
-        for (PanelItem **it = self->vec.begin(); it != self->vec.end(); it++) {
+        this->timer += 1.0f;
+        for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
             PanelItem_Tick(*it);
         }
-        Cursor *c = self->cursor.get();
+        Cursor *c = this->cursor.get();
         if (c->on) {
             if (c->timer <= 8) {
                 float a;
@@ -403,13 +400,12 @@ extern "C++" void clCSPartsTARanking::Update() {
 }
 
 extern "C++" void clCSPartsTARanking::Draw() {
-    RankPanel *self = this;
-    if (self->state != 0 && self->visible) {
-        for (PanelItem **it = self->vec.begin(); it != self->vec.end(); it++) {
+    if (this->state != 0 && this->visible) {
+        for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
             DrawItem(*it);
         }
-        if (self->cursor->on) {
-            SpriteAnim_Draw(self->cursor->sprite);
+        if (this->cursor->on) {
+            SpriteAnim_Draw(this->cursor->sprite);
         }
     }
 }

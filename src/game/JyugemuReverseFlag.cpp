@@ -26,8 +26,6 @@ double atan2(double, double);
 #include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 #include "game/JObjInline.h"
-/* Add the animated vertical displacement to the kart-relative height. */
-static inline float FlagHeight(float y, float bob) { return y + bob; }
 
 void JyugemuReverseFlag::SetEnable(unsigned char enable) {
     g_jyugemuReverseFlagEnabled = enable;
@@ -79,7 +77,7 @@ int JyugemuReverseFlag::Tick() {
     bob = 40.0f * (float)sin(this->phase);
     matrix = KartDriver_GetKartRootMtx(this->driver);
     HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), matrix[0][3]);
-    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), FlagHeight(28.0f + matrix[1][3], bob));
+    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), 28.0f + matrix[1][3] + bob);
     HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), matrix[2][3]);
     camera = GetCourseScene3D();
     if (camera) {

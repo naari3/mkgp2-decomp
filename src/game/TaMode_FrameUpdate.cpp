@@ -496,7 +496,7 @@ int clGameTimeAttack::Update()
         started = 1;
     }
     (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
-    CarObject_FrameUpdate(g_carObjects[0], 0);
+    g_carObjects[0]->FrameUpdate(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000)
         CoinJumpFlasher_Toggle(g_carObjects[0]);
     CoinSystem_TimedUpdate();
@@ -534,7 +534,7 @@ int clGameTimeAttack::Update()
                 else ItemEffectBus_OrMask(bus, 0x8000000000ULL);
             }
             (g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
-            CarObject_FrameUpdate(g_taGhostCar, 0);
+            g_taGhostCar->FrameUpdate(0);
             KartDriver *render = (g_taGhostCar)->GetDriver();
             render->coins += coins;
         }

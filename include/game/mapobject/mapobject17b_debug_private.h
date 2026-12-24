@@ -55,8 +55,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char MiyazakiConsole_AddPathNode();
-void HSD_CObjSetEyePosition(void *, const Vec3f *);
-void HSD_CObjSetInterest(void *, const Vec3f *);
+#include "sysdolphin/baselib/cobj.h"
 }
 
 static inline void MapDebugRemoveNode(clPathNode *node) {

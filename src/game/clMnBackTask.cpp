@@ -177,36 +177,34 @@ void clMnBackTask::Finish() {
 }
 
 void clMnBackTask::Update() {
-    clMnBackTask *self = this;
     int cc = g_ccClass;
-    if (self->ccClass != cc) {
+    if (this->ccClass != cc) {
         if (cc != 0) {
-            Tween_Set(self->fade.get(), 0xA, 0.0f, 1.0f);
+            Tween_Set(this->fade.get(), 0xA, 0.0f, 1.0f);
         } else {
-            Tween_Set(self->fade.get(), 0xA, 1.0f, 0.0f);
+            Tween_Set(this->fade.get(), 0xA, 1.0f, 0.0f);
         }
-        self->ccClass = cc;
+        this->ccClass = cc;
     }
     {
-        clNormal3D *m = self->model1.get();
-        SetModelAlpha(m, Tween_GetValue(self->fade.get()));
+        clNormal3D *m = this->model1.get();
+        SetModelAlpha(m, Tween_GetValue(this->fade.get()));
     }
-    clNormal3D_Exec(self->model0.get());
-    clNormal3D_Exec(self->model1.get());
-    Object_DriveAnimMatrix(self->model0.get());
-    Object_DriveAnimMatrix(self->model1.get());
-    self->fade->Step();
+    clNormal3D_Exec(this->model0.get());
+    clNormal3D_Exec(this->model1.get());
+    Object_DriveAnimMatrix(this->model0.get());
+    Object_DriveAnimMatrix(this->model1.get());
+    this->fade->Step();
 }
 
 void clMnBackTask::Draw() {
-    clMnBackTask *self = this;
     HSD_StateInvalidate(-1);
-    if (self->scene.p->Ready()) {
-        LObjList_ApplyForCObj(self->lobj.p);
-        self->scene.p->DebugFlush();
-        Object_RenderJObjTree(self->model0.get(), 7);
-        Object_RenderJObjTree(self->model1.get(), 7);
-        self->scene.p->Render();
+    if (this->scene.p->Ready()) {
+        LObjList_ApplyForCObj(this->lobj.p);
+        this->scene.p->DebugFlush();
+        Object_RenderJObjTree(this->model0.get(), 7);
+        Object_RenderJObjTree(this->model1.get(), 7);
+        this->scene.p->Render();
     }
 }
 
@@ -216,46 +214,45 @@ clMnHandleFont::~clMnHandleFont() {
 }
 
 void clMnHandleFont::Draw() {
-    clMnHandleFont *self = this;
     ResCtrl ctrl;
-    float s = self->mul * Tween_GetValue(self->scale.get());
-    int col = self->fade->Value() | ~0xFF;
+    float s = this->mul * Tween_GetValue(this->scale.get());
+    int col = this->fade->Value() | ~0xFF;
     ResCtrl_Clear(&ctrl);
     ctrl.resId = 0x8A2;
     {
-        float px = 60.0f * s + self->x;
-        float py = -4.0f * s + self->y;
+        float px = 60.0f * s + this->x;
+        float py = -4.0f * s + this->y;
         ctrl.Show(px, py, 1.0f);
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, self->layer);
-    self->counter++;
-    if (self->counter >= 60) {
-        self->counter = 0;
+    SpriteHandle_DrawOnce(&ctrl, this->layer);
+    this->counter++;
+    if (this->counter >= 60) {
+        this->counter = 0;
     }
-    self->fade->Step();
-    self->scale->Step();
-    switch (self->counter) {
+    this->fade->Step();
+    this->scale->Step();
+    switch (this->counter) {
     case 0:
-        Tween_Set(self->scale.get(), 0xA, 0.8f, 0.7f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.8f, 0.7f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     case 10:
-        Tween_Set(self->scale.get(), 0x10, 0.7f, 1.2f);
-        self->fade->Set(0xCC, 0xFF, 0x10);
+        Tween_Set(this->scale.get(), 0x10, 0.7f, 1.2f);
+        this->fade->Set(0xCC, 0xFF, 0x10);
         break;
     case 26:
-        Tween_Set(self->scale.get(), 0xE, 1.2f, 0.7f);
-        self->fade->Set(0xFF, 0xCC, 0xE);
+        Tween_Set(this->scale.get(), 0xE, 1.2f, 0.7f);
+        this->fade->Set(0xFF, 0xCC, 0xE);
         break;
     case 40:
-        Tween_Set(self->scale.get(), 0xA, 0.7f, 0.8f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.7f, 0.8f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     case 50:
-        Tween_Set(self->scale.get(), 0xA, 0.8f, 0.8f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.8f, 0.8f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     }
 }
@@ -290,62 +287,59 @@ extern "C" void clMnHandleTask_Close(clMnHandleTask *self) {
 }
 
 void clMnHandleTask::Update() {
-    clMnHandleTask *self = this;
     int i;
     const CountdownResStep *e = kHandleAnimSteps;
     int res = 0;
     for (i = 0; i < 13; i++, e++) {
-        if (self->counter < e->threshold) {
+        if (this->counter < e->threshold) {
             break;
         }
         res = e->resId;
     }
     ResCtrl ctrl;
-    float s = Tween_GetValue(self->scale.get());
+    float s = Tween_GetValue(this->scale.get());
     ctrl.resId = res;
-    ctrl.Show(self->x, self->y, 1.0f);
+    ctrl.Show(this->x, this->y, 1.0f);
     ctrl.SetScale(s);
-    SpriteHandle_DrawOnce(&ctrl, self->layer);
-    self->part->SetPos(self->x, self->y);
-    self->part->mul = s;
-    self->part->Draw();
-    self->scale->Step();
-    if (self->scale->Done()) {
-        switch (self->state) {
+    SpriteHandle_DrawOnce(&ctrl, this->layer);
+    this->part->SetPos(this->x, this->y);
+    this->part->mul = s;
+    this->part->Draw();
+    this->scale->Step();
+    if (this->scale->Done()) {
+        switch (this->state) {
         case 0:
-            self->state = 1;
+            this->state = 1;
             break;
         case 1:
             break;
         case 2:
-            self->finishState = 1;
-            self->state = 3;
+            this->finishState = 1;
+            this->state = 3;
             break;
         }
     }
-    self->counter++;
-    if (self->counter >= 60) {
-        self->counter = 0;
+    this->counter++;
+    if (this->counter >= 60) {
+        this->counter = 0;
     }
-    self->list->Update();
+    this->list->Update();
 }
 
 void clMnHandleTask::Draw() {
-    clMnHandleTask *self = this;
-    self->list->Draw();
+    this->list->Draw();
 }
 
 clMnPedalFontRight::~clMnPedalFontRight() {
 }
 
 void clMnPedalFontRight::Draw() {
-    clMnPedalFontRight *self = this;
-    int type = self->type;
+    int type = this->type;
     ResCtrl ctrl;
-    float s = self->mul * Tween_GetValue(self->scale.get());
+    float s = this->mul * Tween_GetValue(this->scale.get());
     float offX;
     float offY;
-    int col = self->fade->Value() | ~0xFF;
+    int col = this->fade->Value() | ~0xFF;
     offY = -4.0f * s;
     offX = 0.0f;
     int res = 0x88D;
@@ -369,69 +363,69 @@ void clMnPedalFontRight::Draw() {
     }
     ResCtrl_Clear(&ctrl);
     ctrl.resId = res;
-    ctrl.Show(self->x + offX, self->y + offY, 1.0f);
+    ctrl.Show(this->x + offX, this->y + offY, 1.0f);
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, self->layer);
-    self->counter++;
-    if (self->counter >= 120) {
-        self->counter = 0;
+    SpriteHandle_DrawOnce(&ctrl, this->layer);
+    this->counter++;
+    if (this->counter >= 120) {
+        this->counter = 0;
     }
     bool repeat = 0;
     if (type == 0 || type == 1 || type == 2) {
         repeat = 1;
     }
-    self->fade->Step();
-    self->scale->Step();
-    switch (self->counter) {
+    this->fade->Step();
+    this->scale->Step();
+    switch (this->counter) {
     case 0x0:
-        Tween_Set(self->scale.get(), 0xA, 0.8f, 0.7f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.8f, 0.7f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     case 0xA:
-        Tween_Set(self->scale.get(), 0x10, 0.7f, 1.2f);
-        self->fade->Set(0xCC, 0xFF, 0x10);
+        Tween_Set(this->scale.get(), 0x10, 0.7f, 1.2f);
+        this->fade->Set(0xCC, 0xFF, 0x10);
         break;
     case 0x1A:
-        Tween_Set(self->scale.get(), 0xE, 1.2f, 0.7f);
-        self->fade->Set(0xFF, 0xCC, 0xE);
+        Tween_Set(this->scale.get(), 0xE, 1.2f, 0.7f);
+        this->fade->Set(0xFF, 0xCC, 0xE);
         break;
     case 0x28:
-        Tween_Set(self->scale.get(), 0xA, 0.7f, 0.8f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.7f, 0.8f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x32:
-        Tween_Set(self->scale.get(), 0xA, 0.8f, 0.8f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.8f, 0.8f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x3C:
         if (repeat) {
-            Tween_Set(self->scale.get(), 0xA, 0.8f, 0.7f);
-            self->fade->Set(0xCC, 0xCC, 0xA);
+            Tween_Set(this->scale.get(), 0xA, 0.8f, 0.7f);
+            this->fade->Set(0xCC, 0xCC, 0xA);
         }
         break;
     case 0x46:
         if (repeat) {
-            Tween_Set(self->scale.get(), 0x10, 0.7f, 1.2f);
-            self->fade->Set(0xCC, 0xFF, 0x10);
+            Tween_Set(this->scale.get(), 0x10, 0.7f, 1.2f);
+            this->fade->Set(0xCC, 0xFF, 0x10);
         }
         break;
     case 0x56:
         if (repeat) {
-            Tween_Set(self->scale.get(), 0xE, 1.2f, 0.7f);
-            self->fade->Set(0xFF, 0xCC, 0xE);
+            Tween_Set(this->scale.get(), 0xE, 1.2f, 0.7f);
+            this->fade->Set(0xFF, 0xCC, 0xE);
         }
         break;
     case 0x64:
         if (repeat) {
-            Tween_Set(self->scale.get(), 0xA, 0.7f, 0.8f);
-            self->fade->Set(0xCC, 0xCC, 0xA);
+            Tween_Set(this->scale.get(), 0xA, 0.7f, 0.8f);
+            this->fade->Set(0xCC, 0xCC, 0xA);
         }
         break;
     case 0x6E:
         if (repeat) {
-            Tween_Set(self->scale.get(), 0xA, 0.8f, 0.8f);
-            self->fade->Set(0xCC, 0xCC, 0xA);
+            Tween_Set(this->scale.get(), 0xA, 0.8f, 0.8f);
+            this->fade->Set(0xCC, 0xCC, 0xA);
         }
         break;
     }
@@ -441,18 +435,17 @@ clMnPedalFontLeft::~clMnPedalFontLeft() {
 }
 
 void clMnPedalFontLeft::Draw() {
-    clMnPedalFontLeft *self = this;
     int type;
     bool visible = 0;
-    type = self->type;
+    type = this->type;
     if (type == 3 || type == 4 || type == 5) {
         visible = 1;
     }
     ResCtrl ctrl;
-    float s = self->mul * Tween_GetValue(self->scale.get());
+    float s = this->mul * Tween_GetValue(this->scale.get());
     float offX;
     float offY;
-    int col = self->fade->Value() | ~0xFF;
+    int col = this->fade->Value() | ~0xFF;
     offY = -4.0f * s;
     offX = 0.0f;
     int res = 0x88C;
@@ -477,37 +470,37 @@ void clMnPedalFontLeft::Draw() {
     if (visible) {
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
-        ctrl.Show(self->x + offX, self->y + offY, 1.0f);
+        ctrl.Show(this->x + offX, this->y + offY, 1.0f);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, this->layer);
     }
-    self->counter++;
-    if (self->counter >= 120) {
-        self->counter = 0;
+    this->counter++;
+    if (this->counter >= 120) {
+        this->counter = 0;
     }
-    self->fade->Step();
-    self->scale->Step();
-    switch (self->counter) {
+    this->fade->Step();
+    this->scale->Step();
+    switch (this->counter) {
     case 0x3C:
-        Tween_Set(self->scale.get(), 0xA, 0.8f, 0.7f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.8f, 0.7f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x46:
-        Tween_Set(self->scale.get(), 0x10, 0.7f, 1.2f);
-        self->fade->Set(0xCC, 0xFF, 0x10);
+        Tween_Set(this->scale.get(), 0x10, 0.7f, 1.2f);
+        this->fade->Set(0xCC, 0xFF, 0x10);
         break;
     case 0x56:
-        Tween_Set(self->scale.get(), 0xE, 1.2f, 0.7f);
-        self->fade->Set(0xFF, 0xCC, 0xE);
+        Tween_Set(this->scale.get(), 0xE, 1.2f, 0.7f);
+        this->fade->Set(0xFF, 0xCC, 0xE);
         break;
     case 0x64:
-        Tween_Set(self->scale.get(), 0xA, 0.7f, 0.8f);
-        self->fade->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(this->scale.get(), 0xA, 0.7f, 0.8f);
+        this->fade->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x6E:
-        Tween_Set(self->scale.get(), 0x46, 0.8f, 0.8f);
-        self->fade->Set(0xCC, 0xCC, 0x46);
+        Tween_Set(this->scale.get(), 0x46, 0.8f, 0.8f);
+        this->fade->Set(0xCC, 0xCC, 0x46);
         break;
     }
 }
@@ -585,13 +578,12 @@ extern "C" void clMnPedalSprTask_Close(clMnPedalSprTask *self) {
 }
 
 void clMnPedalSprTask::Update() {
-    clMnPedalSprTask *self = this;
     int count;
     int type;
     int res;
     res = 0x883;
-    type = self->type;
-    count = self->counter;
+    type = this->type;
+    count = this->counter;
     int i;
     switch (type) {
     case 0:
@@ -611,64 +603,64 @@ void clMnPedalSprTask::Update() {
     }
     {
         ResCtrl ctrl;
-        float s = Tween_GetValue(self->scale.get());
+        float s = Tween_GetValue(this->scale.get());
         int col;
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
-        ctrl.Show(self->x, self->y, 1.0f);
+        ctrl.Show(this->x, this->y, 1.0f);
         ctrl.SetScale(s);
-        SpriteHandle_DrawOnce(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, this->layer);
         switch (count) {
         case 0x12:
-            self->resId = 0x88B;
-            self->fade->Set(0, 0xFF, 0xC);
+            this->resId = 0x88B;
+            this->fade->Set(0, 0xFF, 0xC);
             break;
         case 0x4E:
-            self->resId = 0x88A;
-            self->fade->Set(0, 0xFF, 0xC);
+            this->resId = 0x88A;
+            this->fade->Set(0, 0xFF, 0xC);
             break;
         }
-        col = self->fade->Value() | ~0xFF;
+        col = this->fade->Value() | ~0xFF;
         ResCtrl_Clear(&ctrl);
-        ctrl.resId = self->resId;
-        ctrl.Show(self->x, self->y, 1.0f);
+        ctrl.resId = this->resId;
+        ctrl.Show(this->x, this->y, 1.0f);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, self->layer);
-        self->partA->SetPos(self->x, self->y);
-        self->partB->SetPos(self->x, self->y);
-        self->partA->mul = s;
-        self->partB->mul = s;
-        self->partA->Draw();
-        self->partB->Draw();
-        self->fade->Step();
-        if (self->fade->Done() && self->fade->Value() == 0xFF) {
-            self->fade->Set(0xFF, 0, 0xE);
+        SpriteHandle_DrawOnce(&ctrl, this->layer);
+        this->partA->SetPos(this->x, this->y);
+        this->partB->SetPos(this->x, this->y);
+        this->partA->mul = s;
+        this->partB->mul = s;
+        this->partA->Draw();
+        this->partB->Draw();
+        this->fade->Step();
+        if (this->fade->Done() && this->fade->Value() == 0xFF) {
+            this->fade->Set(0xFF, 0, 0xE);
         }
-        self->scale->Step();
-        if (self->scale->Done()) {
-            switch (self->state) {
+        this->scale->Step();
+        if (this->scale->Done()) {
+            switch (this->state) {
             case 0:
-                self->state = 1;
+                this->state = 1;
                 break;
             case 1:
                 break;
             case 2:
-                self->finishState = 1;
-                self->state = 3;
+                this->finishState = 1;
+                this->state = 3;
                 break;
             }
         }
     }
     {
         int limit = 60;
-        self->counter++;
-        int c = self->counter;
+        this->counter++;
+        int c = this->counter;
         if (type == 3 || type == 4 || type == 5) {
             limit = 120;
         }
         if (c >= limit) {
-            self->counter = 0;
+            this->counter = 0;
         }
     }
 }
@@ -684,40 +676,39 @@ void clMnTimeNumSpr::Finish() {
 }
 
 void clMnTimeNumSpr::Update() {
-    clMnTimeNumSpr *self = this;
     ResCtrl ctrl;
-    float s = Tween_GetValue(self->scale.get());
-    int col = (self->fade->Value() & 0xFF) | ~0xFF;
+    float s = Tween_GetValue(this->scale.get());
+    int col = (this->fade->Value() & 0xFF) | ~0xFF;
     int d;
-    d = Fraction_GetDigit(self->seconds, 1);
+    d = Fraction_GetDigit(this->seconds, 1);
     ResCtrl_Clear(&ctrl);
     ctrl.resId = kCountdownDigitResIds[d];
     {
-        float px = kCountdownDigitOffsets[0][0] * s + self->x;
-        float py = kCountdownDigitOffsets[0][1] * s + self->y;
+        float px = kCountdownDigitOffsets[0][0] * s + this->x;
+        float py = kCountdownDigitOffsets[0][1] * s + this->y;
         ctrl.Show(px, py, 1.0f);
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, self->layer);
-    d = Fraction_GetDigit(self->seconds, 0);
+    SpriteHandle_DrawOnce(&ctrl, this->layer);
+    d = Fraction_GetDigit(this->seconds, 0);
     ResCtrl_Clear(&ctrl);
     ctrl.resId = kCountdownDigitResIds[d];
     {
-        float px = kCountdownDigitOffsets[1][0] * s + self->x;
-        float py = kCountdownDigitOffsets[1][1] * s + self->y;
+        float px = kCountdownDigitOffsets[1][0] * s + this->x;
+        float py = kCountdownDigitOffsets[1][1] * s + this->y;
         ctrl.Show(px, py, 1.0f);
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, self->layer);
-    self->scale->Step();
-    self->fade->Step();
-    if (self->scale->Done()) {
-        if (1.2f == Tween_GetValue(self->scale.get())) {
-            Tween_Set(self->scale.get(), 0x1E, 1.2f, 1.0f);
+    SpriteHandle_DrawOnce(&ctrl, this->layer);
+    this->scale->Step();
+    this->fade->Step();
+    if (this->scale->Done()) {
+        if (1.2f == Tween_GetValue(this->scale.get())) {
+            Tween_Set(this->scale.get(), 0x1E, 1.2f, 1.0f);
         } else {
-            self->finishState = 1;
+            this->finishState = 1;
         }
     }
 }
@@ -739,47 +730,46 @@ void clMnTimeLightsSpr::Finish() {
 }
 
 void clMnTimeLightsSpr::Update() {
-    clMnTimeLightsSpr *self = this;
     ResCtrl c[2];
-    float s = Tween_GetValue(self->scale.get());
-    int col = self->fade->Value() | ~0xFF;
-    c[0].resId = kCountdownLightResIds[self->index];
-    c[1].resId = kCountdownLightResIds[self->index];
+    float s = Tween_GetValue(this->scale.get());
+    int col = this->fade->Value() | ~0xFF;
+    c[0].resId = kCountdownLightResIds[this->index];
+    c[1].resId = kCountdownLightResIds[this->index];
     c[1].mode = 3;
     c[0].SetScale(s);
     c[1].SetScale(s);
-    float px = s * kCountdownLightOffsets[self->index][0] + self->x;
-    float py = s * kCountdownLightOffsets[self->index][1] + self->y;
+    float px = s * kCountdownLightOffsets[this->index][0] + this->x;
+    float py = s * kCountdownLightOffsets[this->index][1] + this->y;
     c[0].Show(px, py, 1.0f);
     c[1].Show(px, py, 1.0f);
-    switch (self->active) {
+    switch (this->active) {
     case 1:
         c[1].SetColor(col);
-        self->scale->Step();
-        self->fade->Step();
-        if (self->scale->Done()) {
+        this->scale->Step();
+        this->fade->Step();
+        if (this->scale->Done()) {
             c[0].SetScale(1.0f);
             c[1].SetScale(1.0f);
             c[1].SetColor(0xFFFFFF00);
-            self->fade->Set(0xFF, 0, 0x30);
-            self->active = 2;
+            this->fade->Set(0xFF, 0, 0x30);
+            this->active = 2;
         }
-        SpriteHandle_DrawOnce(&c[0], self->layer);
-        SpriteHandle_DrawOnce(&c[1], self->layer);
+        SpriteHandle_DrawOnce(&c[0], this->layer);
+        SpriteHandle_DrawOnce(&c[1], this->layer);
         break;
     case 2:
         c[0].SetColor(col);
-        self->fade->Step();
-        if (self->fade->Done()) {
+        this->fade->Step();
+        if (this->fade->Done()) {
             c[0].SetColor(0xFFFFFF00);
-            self->active = 3;
+            this->active = 3;
         }
-        SpriteHandle_DrawOnce(&c[0], self->layer);
+        SpriteHandle_DrawOnce(&c[0], this->layer);
         break;
     case 3:
-        self->active = 0;
-        Tween_Set(self->scale.get(), 1, 1.0f, 1.0f);
-        self->fade->Set(0, 0, 1);
+        this->active = 0;
+        Tween_Set(this->scale.get(), 1, 1.0f, 1.0f);
+        this->fade->Set(0, 0, 1);
         break;
     }
 }
@@ -837,16 +827,15 @@ extern "C" void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer) {
 }
 
 void clMnTimeSprTask::Update() {
-    clMnTimeSprTask *self = this;
     ResCtrl ctrl;
-    if (self->timer > 0) {
+    if (this->timer > 0) {
         int frac;
         ctrl.resId = 0x869;
-        ctrl.Show(self->x, self->y, 1.0f);
-        SpriteHandle_DrawOnce(&ctrl, self->layer);
-        frac = self->timer % 60;
+        ctrl.Show(this->x, this->y, 1.0f);
+        SpriteHandle_DrawOnce(&ctrl, this->layer);
+        frac = this->timer % 60;
         if (frac % 4 == 0) {
-            clMnTaskInterface *t = self->list->Find(frac / 4);
+            clMnTaskInterface *t = this->list->Find(frac / 4);
             if (t) {
                 clMnTimeLightsSpr *dot = CastCountdownDot(t);
                 dot->active = 1;
@@ -856,26 +845,25 @@ void clMnTimeSprTask::Update() {
         }
         if (frac == 0) {
             FlowSceneList *list;
-            int secs = self->timer / 60;
+            int secs = this->timer / 60;
             int id = secs + 10000;
-            if (self->list->Find(id) == 0) {
-                list = self->list.get();
-                int layer = self->layer;
+            if (this->list->Find(id) == 0) {
+                list = this->list.get();
+                int layer = this->layer;
                 list->Add((clMnTaskInterface *)new clMnTimeNumSpr(id, layer, secs), 0);
-                clMnTaskInterface *t = self->list->Find(id);
+                clMnTaskInterface *t = this->list->Find(id);
                 if (t) {
-                    CastCountdownDigit(t)->SetPos(self->x, self->y);
+                    CastCountdownDigit(t)->SetPos(this->x, this->y);
                 }
             }
         }
     }
-    if (self->finishState >= 2) {
-        self->list->KillAll();
+    if (this->finishState >= 2) {
+        this->list->KillAll();
     }
-    self->list->Update();
+    this->list->Update();
 }
 
 void clMnTimeSprTask::Draw() {
-    clMnTimeSprTask *self = this;
-    self->list->Draw();
+    this->list->Draw();
 }

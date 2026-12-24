@@ -107,7 +107,6 @@ extern unsigned char *SyncSlot_GetRecv(void);
 
 }
 clFlowClass::~clFlowClass() {
-    clFlowClass *self = this;
         EndScreenFade(1);
         if (input()) {
             InputState *in = input();
@@ -124,10 +123,10 @@ clFlowClass::~clFlowClass() {
         ReleaseResource(0x1666);
         ReleaseResource(0x1B12);
         ReleaseResource(0x1B13);
-        Sprite_Destroy(self->sprites[2], 1);
-        Sprite_Destroy(self->sprites[1], 1);
-        Sprite_Destroy(self->sprites[0], 1);
-        Sprite_Destroy(self->indicator, 1);
+        Sprite_Destroy(this->sprites[2], 1);
+        Sprite_Destroy(this->sprites[1], 1);
+        Sprite_Destroy(this->sprites[0], 1);
+        Sprite_Destroy(this->indicator, 1);
         SpriteSystem_ReleaseResources();
         if (g_gameMode == GAMEMODE_VS) {
             g_ccClass = (SyncSlot_GetRecv()[1] >> 1) & 3;
@@ -135,44 +134,43 @@ clFlowClass::~clFlowClass() {
 }
 
 int clFlowClass::Update() {
-    clFlowClass *self = this;
     RumbleUpdate();
-    if (self->advance) { ++self->state; self->advance=0; }
-    self->elapsed += 1.0f;
-    switch (self->state) {
+    if (this->advance) { ++this->state; this->advance=0; }
+    this->elapsed += 1.0f;
+    switch (this->state) {
     case STATE_INTRO: {
-        if (!self->sprites[1] && self->elapsed > 3.0f) {
-            self->sprites[1] = new Sprite(4,1,0);
-            if (g_gameMode == GAMEMODE_VS) self->sprites[1]->SetPos(320.0f,230.0f);
-            else self->sprites[1]->SetPos(320.0f,204.0f);
+        if (!this->sprites[1] && this->elapsed > 3.0f) {
+            this->sprites[1] = new Sprite(4,1,0);
+            if (g_gameMode == GAMEMODE_VS) this->sprites[1]->SetPos(320.0f,230.0f);
+            else this->sprites[1]->SetPos(320.0f,204.0f);
         }
-        if (!self->sprites[2] && self->elapsed > 5.0f) {
-            self->sprites[2] = new Sprite(9,1,0);
-            if (g_gameMode == GAMEMODE_VS) self->sprites[2]->SetPos(491.0f,230.0f);
-            else self->sprites[2]->SetPos(491.0f,204.0f);
+        if (!this->sprites[2] && this->elapsed > 5.0f) {
+            this->sprites[2] = new Sprite(9,1,0);
+            if (g_gameMode == GAMEMODE_VS) this->sprites[2]->SetPos(491.0f,230.0f);
+            else this->sprites[2]->SetPos(491.0f,204.0f);
         }
-        if (g_gameMode != GAMEMODE_VS && !self->indicatorStarted && self->elapsed > 10.0f) {
-            self->indicatorStarted=1;
-            self->indicator = new Sprite(0x14, 1, 314.0f, 360.0f);
+        if (g_gameMode != GAMEMODE_VS && !this->indicatorStarted && this->elapsed > 10.0f) {
+            this->indicatorStarted=1;
+            this->indicator = new Sprite(0x14, 1, 314.0f, 360.0f);
         }
         for (int i=0;i<3;++i) {
             AnimIds anims = {{ 333, 2, 332 }};
-            if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],0.0165f)) {
-                Sprite_SetupAnim(self->sprites[i],anims.values[i],1,0);
-                SpriteAnim_SetFlag(self->sprites[i],1);
-                --self->count;
+            if (this->sprites[i] && !Sprite_AdvanceAnim(this->sprites[i],0.0165f)) {
+                Sprite_SetupAnim(this->sprites[i],anims.values[i],1,0);
+                SpriteAnim_SetFlag(this->sprites[i],1);
+                --this->count;
             }
         }
-        if (self->extra && !Sprite_AdvanceAnim(self->extra,0.0165f)) {
-            Sprite_SetupAnim(self->extra,0x46,1,0); SpriteAnim_SetFlag(self->extra,1); --self->count;
+        if (this->extra && !Sprite_AdvanceAnim(this->extra,0.0165f)) {
+            Sprite_SetupAnim(this->extra,0x46,1,0); SpriteAnim_SetFlag(this->extra,1); --this->count;
         }
-        if (self->count==0 && self->elapsed > 15.0f) {
+        if (this->count==0 && this->elapsed > 15.0f) {
             g_flowHintFade=1; g_flowHintVariant=0;
-            FlowTimer_Set(self->timeLeft);
-            self->left = new Sprite(0x9C, 1, 233.0f, 240.0f);
-            self->right = new Sprite(0x9C, 1, 405.0f, 240.0f);
+            FlowTimer_Set(this->timeLeft);
+            this->left = new Sprite(0x9C, 1, 233.0f, 240.0f);
+            this->right = new Sprite(0x9C, 1, 405.0f, 240.0f);
             SetRumbleOutput(0,1); if (g_gameMode != GAMEMODE_VS) SetRumbleOutput(1,1);
-            self->advance=1;
+            this->advance=1;
         }
         break;
     }
@@ -181,115 +179,115 @@ int clFlowClass::Update() {
         if (g_gameMode != GAMEMODE_VS) {
             if (player->GetHeld(0x400)) {
                 SetRumbleMode(1,1,1);
-                if (!self->mode) {
-                    self->sprites[1]->SetPos(208.0f,204.0f);
-                    self->sprites[2]->SetPos(431.0f,204.0f);
-                    g_gameMode=GAMEMODE_TA; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); self->mode=1;
-                    if (self->selection==0) {
-                        Sprite_SetupAnim(self->sprites[0],0x14D,1,0); SpriteAnim_SetFlag(self->sprites[0],1);
-                        Sprite_SetupAnim(self->sprites[1],2,1,0); SpriteAnim_SetFlag(self->sprites[1],1);
-                        PlaySelectChangeSE(); self->selection=1;
+                if (!this->mode) {
+                    this->sprites[1]->SetPos(208.0f,204.0f);
+                    this->sprites[2]->SetPos(431.0f,204.0f);
+                    g_gameMode=GAMEMODE_TA; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); this->mode=1;
+                    if (this->selection==0) {
+                        Sprite_SetupAnim(this->sprites[0],0x14D,1,0); SpriteAnim_SetFlag(this->sprites[0],1);
+                        Sprite_SetupAnim(this->sprites[1],2,1,0); SpriteAnim_SetFlag(this->sprites[1],1);
+                        PlaySelectChangeSE(); this->selection=1;
                     }
                 }
-            } else if (self->mode==1) {
-                self->sprites[0]->SetPos(148.0f,204.0f);
-                self->sprites[1]->SetPos(320.0f,204.0f);
-                self->sprites[2]->SetPos(491.0f,204.0f);
-                g_gameMode=GAMEMODE_GP; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); self->mode=0;
+            } else if (this->mode==1) {
+                this->sprites[0]->SetPos(148.0f,204.0f);
+                this->sprites[1]->SetPos(320.0f,204.0f);
+                this->sprites[2]->SetPos(491.0f,204.0f);
+                g_gameMode=GAMEMODE_GP; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); this->mode=0;
             }
         }
         if (input()) {
-            int old = self->selection;
+            int old = this->selection;
             InputState *in = input();
-            self->selection += in->dir;
-            if (self->mode) {
-                if (self->selection>2) self->selection=2;
-                if (self->selection<1) self->selection=1;
+            this->selection += in->dir;
+            if (this->mode) {
+                if (this->selection>2) this->selection=2;
+                if (this->selection<1) this->selection=1;
             } else {
-                if (self->selection>2) self->selection=2;
-                if (self->selection<0) self->selection=0;
+                if (this->selection>2) this->selection=2;
+                if (this->selection<0) this->selection=0;
             }
-            if (self->selection==2) self->selectedSpecial=1; else self->selectedSpecial=0;
-            if (old != self->selection) {
+            if (this->selection==2) this->selectedSpecial=1; else this->selectedSpecial=0;
+            if (old != this->selection) {
                 AnimIds leave = {{ 333, 331, 332 }};
                 AnimIds enter = {{ 12, 2, 7 }};
-                Sprite_SetupAnim(self->sprites[old],leave.values[old],1,0); SpriteAnim_SetFlag(self->sprites[old],1);
-                Sprite_SetupAnim(self->sprites[self->selection],enter.values[self->selection],1,0); SpriteAnim_SetFlag(self->sprites[self->selection],1);
+                Sprite_SetupAnim(this->sprites[old],leave.values[old],1,0); SpriteAnim_SetFlag(this->sprites[old],1);
+                Sprite_SetupAnim(this->sprites[this->selection],enter.values[this->selection],1,0); SpriteAnim_SetFlag(this->sprites[this->selection],1);
                 PlaySelectChangeSE();
             }
         }
-        if (!self->mode) {
-            self->left->SetPos(233.0f,240.0f);
-            if (self->selection==0) {
-                if (self->left) self->left->SetScale(1.0f,1.0f);
-                if (self->right) self->right->SetScale(0.0f,1.0f);
-            } else if (self->selection==1) {
-                if (self->left) self->left->SetScale((-1.0f),1.0f);
-                if (self->right) self->right->SetScale(1.0f,1.0f);
-            } else if (self->selection==2) {
-                if (self->left) self->left->SetScale(0.0f,1.0f);
-                if (self->right) self->right->SetScale((-1.0f),1.0f);
+        if (!this->mode) {
+            this->left->SetPos(233.0f,240.0f);
+            if (this->selection==0) {
+                if (this->left) this->left->SetScale(1.0f,1.0f);
+                if (this->right) this->right->SetScale(0.0f,1.0f);
+            } else if (this->selection==1) {
+                if (this->left) this->left->SetScale((-1.0f),1.0f);
+                if (this->right) this->right->SetScale(1.0f,1.0f);
+            } else if (this->selection==2) {
+                if (this->left) this->left->SetScale(0.0f,1.0f);
+                if (this->right) this->right->SetScale((-1.0f),1.0f);
             }
         } else {
-            self->left->SetPos(320.0f,240.0f);
-            self->right->SetScale(0.0f,0.0f);
-            if (self->selection==1) { if (self->left) self->left->SetScale(1.0f,1.0f); }
-            else if (self->selection==2) { if (self->left) self->left->SetScale((-1.0f),1.0f); }
+            this->left->SetPos(320.0f,240.0f);
+            this->right->SetScale(0.0f,0.0f);
+            if (this->selection==1) { if (this->left) this->left->SetScale(1.0f,1.0f); }
+            else if (this->selection==2) { if (this->left) this->left->SetScale((-1.0f),1.0f); }
         }
-        if (self->left) Sprite_AdvanceAnim(self->left,0.0165f);
-        if (self->right) Sprite_AdvanceAnim(self->right,0.0165f);
-        for (int i=0;i<3;++i) if (self->sprites[i]) Sprite_AdvanceAnim(self->sprites[i],0.0165f);
-        if (self->indicator) Sprite_AdvanceAnim(self->indicator,0.0165f);
-        if (self->extra) Sprite_AdvanceAnim(self->extra,0.0165f);
-        if (self->TickConfirm() != -1) {
-            Sprite_Destroy(self->left,1); Sprite_Destroy(self->right,1);
-            self->left=0; self->right=0; self->advance=1;
+        if (this->left) Sprite_AdvanceAnim(this->left,0.0165f);
+        if (this->right) Sprite_AdvanceAnim(this->right,0.0165f);
+        for (int i=0;i<3;++i) if (this->sprites[i]) Sprite_AdvanceAnim(this->sprites[i],0.0165f);
+        if (this->indicator) Sprite_AdvanceAnim(this->indicator,0.0165f);
+        if (this->extra) Sprite_AdvanceAnim(this->extra,0.0165f);
+        if (this->TickConfirm() != -1) {
+            Sprite_Destroy(this->left,1); Sprite_Destroy(this->right,1);
+            this->left=0; this->right=0; this->advance=1;
         }
         break;
     }
     case STATE_CLEAR_OTHERS:
         for (int i=0;i<3;++i) {
-            if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],0.0165f) && i != self->selection) {
-                Sprite_Destroy(self->sprites[i],1); self->sprites[i]=0; --self->count;
+            if (this->sprites[i] && !Sprite_AdvanceAnim(this->sprites[i],0.0165f) && i != this->selection) {
+                Sprite_Destroy(this->sprites[i],1); this->sprites[i]=0; --this->count;
             }
         }
-        if (self->extra && !Sprite_AdvanceAnim(self->extra,0.0165f)) { Sprite_Destroy(self->extra,1); self->extra=0; --self->count; }
-        if (self->count==0) self->advance=1;
+        if (this->extra && !Sprite_AdvanceAnim(this->extra,0.0165f)) { Sprite_Destroy(this->extra,1); this->extra=0; --this->count; }
+        if (this->count==0) this->advance=1;
         break;
     case STATE_CONFIRM: {
         AnimIds anims = {{ 11, 1, 6 }};
-        Sprite_SetupAnim(self->sprites[self->selection],anims.values[self->selection],1,0);
-        Sprite_AdvanceAnim(self->sprites[self->selection],0.0165f);
-        FlowGuide_Close(); SetRumbleOutput(0,0); SetRumbleOutput(1,0); self->advance=1;
+        Sprite_SetupAnim(this->sprites[this->selection],anims.values[this->selection],1,0);
+        Sprite_AdvanceAnim(this->sprites[this->selection],0.0165f);
+        FlowGuide_Close(); SetRumbleOutput(0,0); SetRumbleOutput(1,0); this->advance=1;
         break;
     }
     case STATE_EXIT:
-        if (!Sprite_AdvanceAnim(self->sprites[self->selection],0.0165f) && !FlowGuide_IsActive()) return self->result;
+        if (!Sprite_AdvanceAnim(this->sprites[this->selection],0.0165f) && !FlowGuide_IsActive()) return this->result;
         break;
     case STATE_VS_SYNC:
         for (int i=0;i<3;++i) {
-            if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],0.0165f)) {
+            if (this->sprites[i] && !Sprite_AdvanceAnim(this->sprites[i],0.0165f)) {
                 AnimIds anims = {{ 12, 2, 7 }};
-                Sprite_SetupAnim(self->sprites[i],anims.values[i],1,0); SpriteAnim_SetFlag(self->sprites[i],1);
-                SetSyncTarget(12); self->fading=1; StartScreenFade(0.0f);
+                Sprite_SetupAnim(this->sprites[i],anims.values[i],1,0); SpriteAnim_SetFlag(this->sprites[i],1);
+                SetSyncTarget(12); this->fading=1; StartScreenFade(0.0f);
             }
         }
-        if (self->extra) Sprite_AdvanceAnim(self->extra,0.0165f);
+        if (this->extra) Sprite_AdvanceAnim(this->extra,0.0165f);
         if (g_currentSceneState==12) {
             SetSyncTarget(12);
-            if (IsSyncReached()) { g_ccClass=(SyncSlot_GetRecv()[1] >> 1) & 3; self->result=FLOW_CHARA; }
-            if (self->result != 12) {
-                Sprite_Destroy(self->extra,1); self->extra=0;
-                self->selection=g_ccClass; self->advance=1; self->ticks=0; self->fading=0;
+            if (IsSyncReached()) { g_ccClass=(SyncSlot_GetRecv()[1] >> 1) & 3; this->result=FLOW_CHARA; }
+            if (this->result != 12) {
+                Sprite_Destroy(this->extra,1); this->extra=0;
+                this->selection=g_ccClass; this->advance=1; this->ticks=0; this->fading=0;
                 EndScreenFade(0);
                 for (int i=0;i<3;++i) {
                     AnimIds chosen = {{ 13, 3, 8 }};
                     AnimIds other = {{ 10, 0, 5 }};
-                    if (self->sprites[i]) {
-                        if (i==self->selection) {
-                            Sprite_SetupAnim(self->sprites[i],chosen.values[i],1,0);
-                            self->startX=self->sprites[i]->x; self->startY=self->sprites[i]->y;
-                        } else Sprite_SetupAnim(self->sprites[i],other.values[i],1,0);
+                    if (this->sprites[i]) {
+                        if (i==this->selection) {
+                            Sprite_SetupAnim(this->sprites[i],chosen.values[i],1,0);
+                            this->startX=this->sprites[i]->x; this->startY=this->sprites[i]->y;
+                        } else Sprite_SetupAnim(this->sprites[i],other.values[i],1,0);
                     }
                 }
             }
@@ -297,76 +295,75 @@ int clFlowClass::Update() {
         break;
     case STATE_VS_SHOW_PICK:
         for (int i=0;i<3;++i) {
-            if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],0.0165f)) {
-                if (i==self->selection) {
+            if (this->sprites[i] && !Sprite_AdvanceAnim(this->sprites[i],0.0165f)) {
+                if (i==this->selection) {
                     AnimIds anims = {{ 12, 2, 7 }};
-                    Sprite_SetupAnim(self->sprites[i],anims.values[i],1,0); SpriteAnim_SetFlag(self->sprites[i],1);
-                } else { Sprite_Destroy(self->sprites[i],1); self->sprites[i]=0; }
+                    Sprite_SetupAnim(this->sprites[i],anims.values[i],1,0); SpriteAnim_SetFlag(this->sprites[i],1);
+                } else { Sprite_Destroy(this->sprites[i],1); this->sprites[i]=0; }
             }
         }
-        ++self->ticks;
-        if (self->ticks>=20 && self->ticks<=39) {
-            self->sprites[self->selection]->x = interpolate(self->startX,320.0f,self->ticks-20,20.0f);
-            self->sprites[self->selection]->y = interpolate(self->startY,230.0f,self->ticks-20,20.0f);
+        ++this->ticks;
+        if (this->ticks>=20 && this->ticks<=39) {
+            this->sprites[this->selection]->x = interpolate(this->startX,320.0f,this->ticks-20,20.0f);
+            this->sprites[this->selection]->y = interpolate(this->startY,230.0f,this->ticks-20,20.0f);
         }
-        if (self->ticks>110) {
+        if (this->ticks>110) {
             AnimIds anims = {{ 11, 1, 6 }};
-            Sprite_SetupAnim(self->sprites[self->selection],anims.values[self->selection],1,0);
-            self->advance=1; self->count=1; FlowGuide_Close();
+            Sprite_SetupAnim(this->sprites[this->selection],anims.values[this->selection],1,0);
+            this->advance=1; this->count=1; FlowGuide_Close();
         }
         break;
     case STATE_VS_EXIT:
-        if (self->sprites[self->selection] && !Sprite_AdvanceAnim(self->sprites[self->selection],0.0165f)) {
-            Sprite_Destroy(self->sprites[self->selection],1); self->sprites[self->selection]=0; --self->count;
+        if (this->sprites[this->selection] && !Sprite_AdvanceAnim(this->sprites[this->selection],0.0165f)) {
+            Sprite_Destroy(this->sprites[this->selection],1); this->sprites[this->selection]=0; --this->count;
         }
-        if (self->count==0) return self->result;
+        if (this->count==0) return this->result;
         break;
     }
     return -1;
 }
 
 void clFlowClass::Draw() {
-    clFlowClass *self = this;
-    if (self->extra != 0) {
-        SpriteAnim_Draw(self->extra);
+    if (this->extra != 0) {
+        SpriteAnim_Draw(this->extra);
     }
-    if (self->indicatorStarted != 0) {
+    if (this->indicatorStarted != 0) {
         SprSlot_Create(0x166F, 5, 0, 0, 0);
         SprSlot_SetPos(320.0f, 378.0f);
         SprSlot_Commit();
-        if (self->indicator != 0) {
-            SpriteAnim_Draw(self->indicator);
+        if (this->indicator != 0) {
+            SpriteAnim_Draw(this->indicator);
         }
     }
-    if (self->mode) {
-        if (self->selection != 1 && self->sprites[1] != 0) {
-            SpriteAnim_Draw(self->sprites[1]);
+    if (this->mode) {
+        if (this->selection != 1 && this->sprites[1] != 0) {
+            SpriteAnim_Draw(this->sprites[1]);
         }
-        if (self->selection != 2 && self->sprites[2] != 0) {
-            SpriteAnim_Draw(self->sprites[2]);
+        if (this->selection != 2 && this->sprites[2] != 0) {
+            SpriteAnim_Draw(this->sprites[2]);
         }
     } else {
-        if (self->selection != 0 && self->sprites[0] != 0) {
-            SpriteAnim_Draw(self->sprites[0]);
+        if (this->selection != 0 && this->sprites[0] != 0) {
+            SpriteAnim_Draw(this->sprites[0]);
         }
-        if (self->selection != 1 && self->sprites[1] != 0) {
-            SpriteAnim_Draw(self->sprites[1]);
+        if (this->selection != 1 && this->sprites[1] != 0) {
+            SpriteAnim_Draw(this->sprites[1]);
         }
-        if (self->selection != 2 && self->sprites[2] != 0) {
-            SpriteAnim_Draw(self->sprites[2]);
+        if (this->selection != 2 && this->sprites[2] != 0) {
+            SpriteAnim_Draw(this->sprites[2]);
         }
     }
-    if (self->sprites[self->selection] != 0) {
-        SpriteAnim_Draw(self->sprites[self->selection]);
+    if (this->sprites[this->selection] != 0) {
+        SpriteAnim_Draw(this->sprites[this->selection]);
     }
-    if (self->left != 0) {
-        SpriteAnim_Draw(self->left);
+    if (this->left != 0) {
+        SpriteAnim_Draw(this->left);
     }
-    if (self->right != 0) {
-        SpriteAnim_Draw(self->right);
+    if (this->right != 0) {
+        SpriteAnim_Draw(this->right);
     }
-    if (self->extra != 0) {
-        SetPos(self->extra, 320.0f, 374.0f);
+    if (this->extra != 0) {
+        SetPos(this->extra, 320.0f, 374.0f);
     }
 }
 

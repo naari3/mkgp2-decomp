@@ -114,73 +114,72 @@ extern "C" clMnCardT01 *clMnCardT01_Create(int arg) {
 
 void clMnCardT01::Finish() { delete this; }
 void clMnCardT01::Select() {
-    clMnCardT01 *self = this;
     InputState *input;
     unsigned char creditOnly;
     input = GetInput();
-    int result = self->detail->Choice();
+    int result = this->detail->Choice();
     bool ready = result == 0;
-    int old = self->cursor;
-    self->cursor += input->dir;
-    int selection = self->cursor;
-    if (selection < 0) self->cursor = 0;
-    if (selection > 1) self->cursor = 1;
+    int old = this->cursor;
+    this->cursor += input->dir;
+    int selection = this->cursor;
+    if (selection < 0) this->cursor = 0;
+    if (selection > 1) this->cursor = 1;
     int coins = CreditMgr_GetCoinCount(0, -1);
-    if (self->coins != coins) self->timer = g_cardMenuRetryTimeouts[1] + 1;
-    self->coins = coins;
+    if (this->coins != coins) this->timer = g_cardMenuRetryTimeouts[1] + 1;
+    this->coins = coins;
     creditOnly = IsCreditOnly();
-    if (creditOnly && self->creditOnly != creditOnly && !self->creditOnlyShown && self->cursor > 0) {
-        self->fader->Set(0, 15, 15);
-        self->creditOnlyShown = 1;
-        self->state = 3;
-        self->kind = 2;
+    if (creditOnly && this->creditOnly != creditOnly && !this->creditOnlyShown && this->cursor > 0) {
+        this->fader->Set(0, 15, 15);
+        this->creditOnlyShown = 1;
+        this->state = 3;
+        this->kind = 2;
     }
     if (input->held == 1) {
-        if (self->cursor == 0) {
+        if (this->cursor == 0) {
             if (creditOnly) {
                 if (CreditMgr_GetCreditCount(2) <= 0) goto purchase;
             } else {
-                CoinCounter_Show(self->counter);
-                self->state = 5;
+                CoinCounter_Show(this->counter);
+                this->state = 5;
                 if (!creditOnly && !ready) {
-                    if (self->retries < 1) {
-                        self->retries++;
-                        self->timer = g_cardMenuRetryTimeouts[1] + 1;
+                    if (this->retries < 1) {
+                        this->retries++;
+                        this->timer = g_cardMenuRetryTimeouts[1] + 1;
                     }
-                    ChoicePanel_Choose(self->detail, 0, 0);
+                    ChoicePanel_Choose(this->detail, 0, 0);
                 }
             }
         } else {
-            self->state = 7;
-            ChoicePanel_Close(self->detail);
+            this->state = 7;
+            ChoicePanel_Close(this->detail);
         }
     }
-    if (self->timer > 0) self->timer--;
-    clTimerDisp_SetTime(ItemMsg_Get(), self->timer / 60.0f);
-    UiSE_CountdownTick(self->timer);
-    if (old != self->cursor) UiSE_SelectChange();
-    if (self->timer <= 0) {
-        if (self->cursor == 0) {
-            self->fader->Set(0, 15, 15);
-            self->state = 4;
-            self->kind = 7;
-            ChoicePanel_Close(self->detail);
-        } else { UiSE_Decide2(); self->state = 7; ChoicePanel_Close(self->detail); }
+    if (this->timer > 0) this->timer--;
+    clTimerDisp_SetTime(ItemMsg_Get(), this->timer / 60.0f);
+    UiSE_CountdownTick(this->timer);
+    if (old != this->cursor) UiSE_SelectChange();
+    if (this->timer <= 0) {
+        if (this->cursor == 0) {
+            this->fader->Set(0, 15, 15);
+            this->state = 4;
+            this->kind = 7;
+            ChoicePanel_Close(this->detail);
+        } else { UiSE_Decide2(); this->state = 7; ChoicePanel_Close(this->detail); }
     }
-    self->creditOnly = creditOnly;
+    this->creditOnly = creditOnly;
     return;
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
     clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
-    self->prompt.p->FadeOut();
-    ChoicePanel_Close(self->detail);
+    this->prompt.p->FadeOut();
+    ChoicePanel_Close(this->detail);
     UiSE_Decide2();
-    self->state = 6;
-    self->subState = 1;
+    this->state = 6;
+    this->subState = 1;
     card_save_trigger(0);
-    if (*(int *)self->window.get()) self->window->Close();
-    if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(self->window.get(), 1);
-    else clFlowKart_SetupTextLayout(self->window.get(), 0);
+    if (*(int *)this->window.get()) this->window->Close();
+    if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(this->window.get(), 1);
+    else clFlowKart_SetupTextLayout(this->window.get(), 0);
 }
 
 void clMnCardT01::FadeOut() {
@@ -195,35 +194,34 @@ void clMnCardT01::FadeIn() {
 }
 
 void clMnCardT01::Update() {
-    clMnCardT01 *self = this;
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
-    if (input->held == 1) self->lightTimer = 10;
-    if (self->lightTimer > 0) {
-        self->lightTimer--;
+    if (input->held == 1) this->lightTimer = 10;
+    if (this->lightTimer > 0) {
+        this->lightTimer--;
         clButtonLamp *m = PcbLink_GetInstance();
         m->mode[0] = 4;
     } else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
-    switch (self->state) {
+    switch (this->state) {
     case -1: break;
     case 0:
-        self->detail = new ChoicePanel(0, 0, 4);
-        self->detail->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
-        self->fader->Set(0, 30, 30);
-        self->state = 1;
+        this->detail = new ChoicePanel(0, 0, 4);
+        this->detail->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
+        this->fader->Set(0, 30, 30);
+        this->state = 1;
         break;
     case 1: {
-        clIntCounter *f = (clIntCounter *)self->fader.get();
+        clIntCounter *f = (clIntCounter *)this->fader.get();
         BuyFadeTick(f);
-        if (((clIntCounter *)self->fader.get())->Done()) {
+        if (((clIntCounter *)this->fader.get())->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
-            if (self->coins != coins) self->timer = g_cardMenuRetryTimeouts[1] + 1;
-            self->coins = coins;
+            if (this->coins != coins) this->timer = g_cardMenuRetryTimeouts[1] + 1;
+            this->coins = coins;
             unsigned char credit;
             if (CreditMgr_GetPlayState(0) == 3) credit = 1;
             else if (CreditMgr_GetCreditCount(2) == 0) credit = 1;
             else credit = 0;
-            self->creditOnly = credit;
-            self->state = 2;
+            this->creditOnly = credit;
+            this->state = 2;
         }
         break;
     }
@@ -232,51 +230,51 @@ void clMnCardT01::Update() {
     case 4: FadeIn(); break;
     case 6: {
         InputState *input = SINGLETON_INSTANCE(g_pInputState);
-        switch (self->subState) {
+        switch (this->subState) {
         case 1:
             if (CardSave_Tick()) {
                 switch (CardErr_CheckSaveAlt(Sci2Card_GetPrintErrorCode())) {
                 case 0:
-                    self->subState = 2;
-                    self->fader->Set(0, g_mnFadeFrames, (short)g_mnFadeFrames);
+                    this->subState = 2;
+                    this->fader->Set(0, g_mnFadeFrames, (short)g_mnFadeFrames);
                     CreditMgr_TryConfirmPlay(2);
                     break;
-                case 6: case 7: self->window->Close(); self->state = -1; break;
+                case 6: case 7: this->window->Close(); this->state = -1; break;
                 }
             }
             break;
         case 2: {
-            StepSaveFade(self, input);
+            StepSaveFade(this, input);
             break;
         }
         case 3:
-            if (MsgPopup_GetCurrent() == -1) { self->window->Close(); self->state = 7; }
+            if (MsgPopup_GetCurrent() == -1) { this->window->Close(); this->state = 7; }
             break;
         }
         break;
     }
     case 5:
-        if (*((unsigned char *)self->counter + 8) == 1) self->state = 2;
+        if (*((unsigned char *)this->counter + 8) == 1) this->state = 2;
         break;
     case 7:
-        self->prompt.p->FadeOut();
+        this->prompt.p->FadeOut();
         clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
-        if (self->detail->state == 6) self->state = 8;
+        if (this->detail->state == 6) this->state = 8;
         break;
-    case 8: self->finishState = 1; self->state = -1; break;
+    case 8: this->finishState = 1; this->state = -1; break;
     }
-    if (self->state >= 1 && self->state < 6) {
-        TextRenderer_Draw(TextRenderer_GetInstance(), self->texts, 4);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &self->texts[1], 4);
-        TextRenderer_Draw(TextRenderer_GetInstance(), &self->texts[2], 4);
+    if (this->state >= 1 && this->state < 6) {
+        TextRenderer_Draw(TextRenderer_GetInstance(), this->texts, 4);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &this->texts[1], 4);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &this->texts[2], 4);
     }
-    if (self->detail) {
-        if (self->state == 5) ChoicePanel_Update(self->detail, 0, 0);
-        else ChoicePanel_Update(self->detail, SINGLETON_INSTANCE(g_pInputState)->dir, 0);
+    if (this->detail) {
+        if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
+        else ChoicePanel_Update(this->detail, SINGLETON_INSTANCE(g_pInputState)->dir, 0);
     }
-    CoinCounter_Draw(self->counter);
-    UpdateKart(self->window.get());
-    SpritePairOwner_Tick(self->prompt.p);
+    CoinCounter_Draw(this->counter);
+    UpdateKart(this->window.get());
+    SpritePairOwner_Tick(this->prompt.p);
 }
 
 extern "C" { void CoinCounter_Update(void *); }

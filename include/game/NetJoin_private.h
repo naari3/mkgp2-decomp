@@ -60,7 +60,7 @@ void PlayStats_IncPlayCount(void);
 
 
 void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
-const char *GetTextureByIdAndLang(unsigned int id, int lang);
+#include "game/GetTextureByIdAndLang.h"
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void UiSE_CountdownTick(int t);

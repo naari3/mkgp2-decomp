@@ -10,14 +10,12 @@ void clMslDisp::Draw() {
 }
 
 void clMslDisp::Update() {
-    /* Reading the fields through a copy of this keeps the target's register use. */
-    clMslDisp *self = this;
     ResCtrl c;
-    if (self->flag) {
+    if (flag) {
         c.resId=0x1CB6;
-        float x=self->x;
-        float y=self->y;
-        c.Show(x,y,1.0f);
+        float px=x;
+        float py=y;
+        c.Show(px,py,1.0f);
         c.blendMode=1;
         c.blendSrc=1;
         c.blendDst=1;

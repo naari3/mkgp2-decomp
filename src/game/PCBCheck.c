@@ -1872,12 +1872,6 @@ static inline void CopySyncHeader(Sync *sync, const PcbLinkSlot *slots, int inde
     sync->roles[index] = slots[index].hdr.bytes.head.role;
 }
 
-static inline void CopyHostSnapshot(u8 *snapshots, int next) {
-    u8 *src = snapshots;
-    u8 *dst = src;
-    src += next * 0x1C;
-    memcpy(dst, src, 0x1C);
-}
 #undef g_in
 #undef g_out
 #undef g_pcbSyncTable
@@ -1986,7 +1980,8 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
     }
     PCBCheck_RecvLinkData(receive);
     if (update && g_isCommHost == 1) {
-        for (int n = 0; n < 1; n++) CopyHostSnapshot(g_snaps[0], n + 1);
+        /* The newer snapshot moves down one place (two are kept). */
+        for (int n = 0; n < 1; n++) memcpy(g_snaps[n], g_snaps[n + 1], sizeof(g_snaps[n]));
     }
     return 1;
 }

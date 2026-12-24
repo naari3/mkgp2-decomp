@@ -195,284 +195,266 @@ static inline void SetOption(clEzMenu *self) {
 void clEzMenu::DrawNone() {}
 
 void clEzMenu::TickFinish() {
-    clEzMenu *self = this;
-    if (!self->done) { DebugHook_EzMenuDone(self); DebugHook_Flush(); }
-    self->done = 1;
+    if (!this->done) { DebugHook_EzMenuDone(this); DebugHook_Flush(); }
+    this->done = 1;
 }
 
 /* The grey is written out in each call; a local holding the packed colour
  * changes which saved register the loop offset gets. */
 void clEzMenu::TickLevelFadeOut() {
-    clEzMenu *self = this;
-    unsigned int v = self->fade->Value();
-    for (int i = 26; i < 32; ++i) self->sprites[i].SetColor(MenuRGBA(v, v, v, 255));
-    for (int i = 32; i < 35; ++i) self->sprites[i].SetColor(MenuRGBA(v, v, v, 255));
-    self->fade->Step();
-    if (self->fade->Done()) {
-        for (int i = 26; i < 32; ++i) self->sprites[i].SetColor(255);
-        for (int i = 32; i < 35; ++i) self->sprites[i].SetColor(255);
-        self->state = 13;
+    unsigned int v = this->fade->Value();
+    for (int i = 26; i < 32; ++i) this->sprites[i].SetColor(MenuRGBA(v, v, v, 255));
+    for (int i = 32; i < 35; ++i) this->sprites[i].SetColor(MenuRGBA(v, v, v, 255));
+    this->fade->Step();
+    if (this->fade->Done()) {
+        for (int i = 26; i < 32; ++i) this->sprites[i].SetColor(255);
+        for (int i = 32; i < 35; ++i) this->sprites[i].SetColor(255);
+        this->state = 13;
     }
 }
 
 void clEzMenu::DrawLevel() {
-    clEzMenu *self = this;
-    DrawRange(self, 26, 32, (-1.0f));
-    DrawRange(self, 32, 35, (-1.0f));
+    DrawRange(this, 26, 32, (-1.0f));
+    DrawRange(this, 32, 35, (-1.0f));
 }
 
 void clEzMenu::TickLevel() {
-    clEzMenu *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     float v = input->GetSteering();
-    if (v >= (-1.0f) && v <= (-0.6666f)) self->level = 0;
-    else if (v > (-0.6666f) && v <= (-0.3333f)) self->level = 1;
-    else if (v > (-0.3333f) && v <= 0.0f) self->level = 2;
-    else if (v > 0.0f && v <= 0.3333f) self->level = 3;
-    else if (v > 0.3333f && v <= 0.6666f) self->level = 4;
-    else if (v > 0.6666f && v <= 1.0f) self->level = 5;
-    self->sprites[32].SetRect(&menuLevelLabel[self->level], 0, 0);
-    self->sprites[33].SetPos((Vec2f *)&menuLevelGauge[self->level], 1.0f);
-    self->sprites[34].SetRect(&menuLevelIcon[self->level], 0, 0);
+    if (v >= (-1.0f) && v <= (-0.6666f)) this->level = 0;
+    else if (v > (-0.6666f) && v <= (-0.3333f)) this->level = 1;
+    else if (v > (-0.3333f) && v <= 0.0f) this->level = 2;
+    else if (v > 0.0f && v <= 0.3333f) this->level = 3;
+    else if (v > 0.3333f && v <= 0.6666f) this->level = 4;
+    else if (v > 0.6666f && v <= 1.0f) this->level = 5;
+    this->sprites[32].SetRect(&menuLevelLabel[this->level], 0, 0);
+    this->sprites[33].SetPos((Vec2f *)&menuLevelGauge[this->level], 1.0f);
+    this->sprites[34].SetRect(&menuLevelIcon[this->level], 0, 0);
     if (input->IsPressed(2) == 1) {
-        self->fade->Set(0, 255, 22);
-        SetColorRange(self, 6, 12, 0xFFFFFF00);
-        SetColorRange(self, 19, 26, 0xFFFFFF00);
-        self->state = 10;
+        this->fade->Set(0, 255, 22);
+        SetColorRange(this, 6, 12, 0xFFFFFF00);
+        SetColorRange(this, 19, 26, 0xFFFFFF00);
+        this->state = 10;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
-        self->fade->Set(255, 0, 22);
-        self->state = 12;
+        this->fade->Set(255, 0, 22);
+        this->state = 12;
     }
 }
 
 void clEzMenu::DrawOptionAndLevel() {
-    clEzMenu *self = this;
-    DrawRange(self, 6, 12, (-1.0f));
-    DrawRange(self, 19, 26, (-1.0f));
-    DrawRange(self, 26, 32, (-1.0f));
-    DrawRange(self, 32, 35, (-1.0f));
+    DrawRange(this, 6, 12, (-1.0f));
+    DrawRange(this, 19, 26, (-1.0f));
+    DrawRange(this, 26, 32, (-1.0f));
+    DrawRange(this, 32, 35, (-1.0f));
 }
 
 void clEzMenu::TickLevelToOption() {
-    clEzMenu *self = this;
     unsigned int c;
     unsigned int c2;
     int offset;
     int i;
     unsigned char v;
-    v = self->fade->Value();
+    v = this->fade->Value();
     c = 0xFFFFFF00 | v;
     i = 6;
     offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
+    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
     i = 19;
     offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
+    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
     c2 = 0xFFFFFF00 | (unsigned char)(255 - v);
     i = 26;
     offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
+    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
     i = 32;
     offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
-    self->fade->Step();
-    if (self->fade->Done()) {
+    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
+    this->fade->Step();
+    if (this->fade->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
+        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
         i = 19;
         offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
+        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
         i = 26;
         offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
+        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
         i = 32;
         offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
-        self->state = 8;
+        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
+        this->state = 8;
     }
 }
 
 void clEzMenu::TickOptionToLevel() {
-    clEzMenu *self = this;
     unsigned int c;
     unsigned int c2;
     int offset;
     int i;
     unsigned char v;
-    v = self->fade->Value();
+    v = this->fade->Value();
     c = 0xFFFFFF00 | (unsigned char)(255 - v);
     i = 6;
     offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
+    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
     i = 19;
     offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
+    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
     c2 = 0xFFFFFF00 | v;
     i = 26;
     offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
+    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
     i = 32;
     offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
-    self->fade->Step();
-    if (self->fade->Done()) {
+    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
+    this->fade->Step();
+    if (this->fade->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
+        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
         i = 19;
         offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
+        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
         i = 26;
         offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
+        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
         i = 32;
         offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
-        self->state = 11;
+        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
+        this->state = 11;
     }
 }
 
 void clEzMenu::DrawOption() {
-    clEzMenu *self = this;
-    DrawRange(self, 6, 12, (-1.0f));
-    DrawRange(self, 19, 26, (-1.0f));
+    DrawRange(this, 6, 12, (-1.0f));
+    DrawRange(this, 19, 26, (-1.0f));
 }
 
 void clEzMenu::TickOption() {
-    clEzMenu *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (input->IsPressed(INPUT_STEER_MINUS) == 1) self->option = 0;
-    else if (input->IsPressed(INPUT_STEER_PLUS) == 1) self->option = 1;
-    SetOption(self);
+    if (input->IsPressed(INPUT_STEER_MINUS) == 1) this->option = 0;
+    else if (input->IsPressed(INPUT_STEER_PLUS) == 1) this->option = 1;
+    SetOption(this);
     if (input->IsPressed(2) == 1) {
-        self->fade->Set(0, 255, 22);
-        SetColorRange(self, 12, 19, 0xFFFFFF00);
-        self->state = 7;
+        this->fade->Set(0, 255, 22);
+        SetColorRange(this, 12, 19, 0xFFFFFF00);
+        this->state = 7;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
-        self->fade->Set(0, 255, 22);
-        SetColorRange(self, 26, 32, 0xFFFFFF00);
-        SetColorRange(self, 32, 35, 0xFFFFFF00);
-        self->state = 9;
+        this->fade->Set(0, 255, 22);
+        SetColorRange(this, 26, 32, 0xFFFFFF00);
+        SetColorRange(this, 32, 35, 0xFFFFFF00);
+        this->state = 9;
     }
 }
 
 void clEzMenu::DrawSelectAndOption() {
-    clEzMenu *self = this;
-    DrawRange(self, 6, 12, (-1.0f));
-    DrawRange(self, 19, 26, (-1.0f));
-    DrawRange(self, 12, 19, (-1.0f));
+    DrawRange(this, 6, 12, (-1.0f));
+    DrawRange(this, 19, 26, (-1.0f));
+    DrawRange(this, 12, 19, (-1.0f));
 }
 
 void clEzMenu::TickOptionToSelect() {
-    clEzMenu *self = this;
-    unsigned char v = self->fade->Value();
+    unsigned char v = this->fade->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, v);
-    SetColorRange(self, 12, 19, c);
-    SetAlphaRange(self, 19, 26, (unsigned char)(255 - v));
-    self->fade->Step();
-    if (self->fade->Done()) {
-        SetColorRange(self, 12, 26, 0xFFFFFFFF);
-        self->state = 5;
+    SetColorRange(this, 12, 19, c);
+    SetAlphaRange(this, 19, 26, (unsigned char)(255 - v));
+    this->fade->Step();
+    if (this->fade->Done()) {
+        SetColorRange(this, 12, 26, 0xFFFFFFFF);
+        this->state = 5;
     }
 }
 
 void clEzMenu::TickSelectToOption() {
-    clEzMenu *self = this;
-    unsigned char v = self->fade->Value();
+    unsigned char v = this->fade->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
-    SetColorRange(self, 12, 19, c);
-    SetAlphaRange(self, 19, 26, v);
-    self->fade->Step();
-    if (self->fade->Done()) {
-        SetColorRange(self, 12, 26, 0xFFFFFFFF);
-        self->state = 8;
+    SetColorRange(this, 12, 19, c);
+    SetAlphaRange(this, 19, 26, v);
+    this->fade->Step();
+    if (this->fade->Done()) {
+        SetColorRange(this, 12, 26, 0xFFFFFFFF);
+        this->state = 8;
     }
 }
 
 void clEzMenu::DrawSelect() {
-    clEzMenu *self = this;
-    DrawRange(self, 6, 12, (-1.0f));
-    DrawRange(self, 12, 19, (-1.0f));
+    DrawRange(this, 6, 12, (-1.0f));
+    DrawRange(this, 12, 19, (-1.0f));
 }
 
 void clEzMenu::TickSelect() {
-    clEzMenu *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (input->IsPressed(INPUT_STEER_MINUS) == 1) self->selection = 0;
-    else if (input->IsPressed(INPUT_STEER_PLUS) == 1) self->selection = 1;
-    self->sprites[18].SetCenter((Vec2f *)&menuSelectRects[self->selection], 1.0f);
+    if (input->IsPressed(INPUT_STEER_MINUS) == 1) this->selection = 0;
+    else if (input->IsPressed(INPUT_STEER_PLUS) == 1) this->selection = 1;
+    this->sprites[18].SetCenter((Vec2f *)&menuSelectRects[this->selection], 1.0f);
     if (input->IsPressed(2) == 1) {
-        self->fade->Set(255, 0, 22);
-        SetColorRange(self, 0, 6, 0xFFFFFF00);
-        self->state = 3;
+        this->fade->Set(255, 0, 22);
+        SetColorRange(this, 0, 6, 0xFFFFFF00);
+        this->state = 3;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
-        self->fade->Set(0, 255, 22);
-        SetColorRange(self, 19, 26, 0xFFFFFF00);
-        SetOption(self);
-        self->state = 6;
+        this->fade->Set(0, 255, 22);
+        SetColorRange(this, 19, 26, 0xFFFFFF00);
+        SetOption(this);
+        this->state = 6;
     }
 }
 
 void clEzMenu::TickSelectFadeIn() {
-    clEzMenu *self = this;
     unsigned int c;
     int offset;
     int i;
-    unsigned int v = self->fade->Value();
+    unsigned int v = this->fade->Value();
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 6;
     offset = 0x378;
-    for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
-    self->fade->Step();
-    if (self->fade->Done()) {
+    for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
+    this->fade->Step();
+    if (this->fade->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
+        for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
-        self->state = 5;
+        this->state = 5;
         DebugHook_SetPhase(2);
     }
 }
 
 void clEzMenu::DrawTitleAndSelect() {
-    clEzMenu *self = this;
-    DrawRange(self, 6, 12, (-1.0f));
-    DrawRange(self, 12, 19, (-1.0f));
-    DrawRange(self, 0, 6, (-1.0f));
+    DrawRange(this, 6, 12, (-1.0f));
+    DrawRange(this, 12, 19, (-1.0f));
+    DrawRange(this, 0, 6, (-1.0f));
 }
 
 void clEzMenu::TickSelectToTitle() {
-    clEzMenu *self = this;
-    unsigned char v = self->fade->Value();
+    unsigned char v = this->fade->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
-    SetColorRange(self, 0, 6, c);
-    SetAlphaRange(self, 12, 19, v);
-    self->fade->Step();
-    if (self->fade->Done()) {
-        SetColorRange(self, 0, 6, 0xFFFFFFFF);
-        SetColorRange(self, 12, 19, 0xFFFFFF00);
-        self->state = 1;
+    SetColorRange(this, 0, 6, c);
+    SetAlphaRange(this, 12, 19, v);
+    this->fade->Step();
+    if (this->fade->Done()) {
+        SetColorRange(this, 0, 6, 0xFFFFFFFF);
+        SetColorRange(this, 12, 19, 0xFFFFFF00);
+        this->state = 1;
     }
 }
 
 void clEzMenu::TickTitleToSelect() {
-    clEzMenu *self = this;
-    unsigned char v = self->fade->Value();
+    unsigned char v = this->fade->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, v);
-    SetColorRange(self, 0, 6, c);
-    SetAlphaRange(self, 12, 19, (unsigned char)(255 - v));
-    self->fade->Step();
-    if (self->fade->Done()) {
-        SetColorRange(self, 0, 6, 0xFFFFFF00);
-        SetColorRange(self, 12, 19, 0xFFFFFFFF);
+    SetColorRange(this, 0, 6, c);
+    SetAlphaRange(this, 12, 19, (unsigned char)(255 - v));
+    this->fade->Step();
+    if (this->fade->Done()) {
+        SetColorRange(this, 0, 6, 0xFFFFFF00);
+        SetColorRange(this, 12, 19, 0xFFFFFFFF);
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
-        self->state = 5;
+        this->state = 5;
         DebugHook_SetPhase(2);
     }
 }
@@ -487,46 +469,41 @@ static inline void DrawFirstSprites(clEzMenu *self) {
 }
 
 void clEzMenu::DrawTitle() {
-    clEzMenu *self = this;
-    DrawFirstSprites(self);
+    DrawFirstSprites(this);
 }
 
 void clEzMenu::TickTitleWait() {
-    clEzMenu *self = this;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
-        self->fade->Set(255, 0, 22);
-        self->sprites[18].SetCenter((Vec2f *)&menuSelectRects[self->selection], 1.0f);
-        self->state = 2;
+        this->fade->Set(255, 0, 22);
+        this->sprites[18].SetCenter((Vec2f *)&menuSelectRects[this->selection], 1.0f);
+        this->state = 2;
     }
 }
 
 void clEzMenu::TickTitleFadeIn() {
-    clEzMenu *self = this;
     unsigned int c;
     int offset;
     int i;
-    unsigned int v = self->fade->Value();
+    unsigned int v = this->fade->Value();
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 0;
     offset = 0x0;
-    for (; i < 6; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
-    self->fade->Step();
-    if (self->fade->Done()) {
-        SetColorRange(self, 0, 6, 0xFFFFFFFF);
-        self->state = 1;
+    for (; i < 6; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
+    this->fade->Step();
+    if (this->fade->Done()) {
+        SetColorRange(this, 0, 6, 0xFFFFFFFF);
+        this->state = 1;
     }
 }
 
 void clEzMenu::Draw() {
-    clEzMenu *self = this;
     GX_EndDraw(0);
-    PMF_CALL(self, clEzMenu_data_804E51A0[self->state % 14])();
+    PMF_CALL(this, clEzMenu_data_804E51A0[this->state % 14])();
     GX_BeginDraw();
 }
 
 void clEzMenu::Update() {
-    clEzMenu *self = this;
-    PMF_CALL(self, clEzMenu_data_804E5050[self->state % 14])();
+    PMF_CALL(this, clEzMenu_data_804E5050[this->state % 14])();
 }
 
 clEzMenu::~clEzMenu() {

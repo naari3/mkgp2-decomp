@@ -502,9 +502,7 @@ struct WarpDashMgr *manager;
 float pitch;
 float speed;
 float inverseLength;
-if (item == 0) {
-goto null_item;
-}
+if (item != 0) {
 manager = WarpDashMgr_GetInstance(0);
 if (WarpZone_FindContaining(manager, item->position.x, item->position.y,
 item->position.z) != -1) {
@@ -544,7 +542,9 @@ Vec3_Scale(inverseLength * speed, &item->velocity, &nextPosition);
 return 1;
 }
 return 0;
-null_item:
+}
+/* No item: the target returns what it was given (r3 untouched), as a
+ * function that ends without a return statement does. */
 return (int)item;
 }
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY)
@@ -553,9 +553,7 @@ Vec groundPosition;
 float groundY;
 struct WarpDashMgr *manager;
 float minimumY;
-if (item == 0) {
-goto null_item;
-}
+if (item != 0) {
 manager = WarpDashMgr_GetInstance(0);
 if (WarpZone_FindContaining(manager, item->position.x, item->position.y,
 item->position.z) != -1) {
@@ -584,7 +582,9 @@ if (outGroundY != 0) {
 return 1;
 }
 return 0;
-null_item:
+}
+/* No item: the target returns what it was given (r3 untouched), as a
+ * function that ends without a return statement does. */
 return (int)item;
 }
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height)

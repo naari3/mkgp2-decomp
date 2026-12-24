@@ -585,11 +585,10 @@ void AI_SetMatrixYaw(clEnemyThink *self, float v) {
 
 /* 0x801E68B4: an item hits this kart */
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
-    clEnemyThink *self = this;
-    ItemEffectBus *bus = self->driver.p->itemBus;
+    ItemEffectBus *bus = this->driver.p->itemBus;
     int item = itemObj->kind;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) return 0;
-    if (self->cooldown > 0) return 0;
+    if (this->cooldown > 0) return 0;
     if (item <= 0 || item >= 0x115) return 0;
     float y = itemObj->velocity.y;
     float x = itemObj->velocity.x;
@@ -616,20 +615,20 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         ItemVariants variants = *(const ItemVariants *)kEnemyItemVariants;
         item = variants.items[ItemObject_GetWorkByte(itemObj, 0)];
     }
-    self->cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
+    this->cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
     switch (EnemyItemTable_GetReaction(EnemyItemTable_Get(), item)) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
-        TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, item, 1);
-        self->run.p->SetItemHitMode(1);
+        TornadoEffect_ApplyItemVisual_Compact(this->tornado.p, item, 1);
+        this->run.p->SetItemHitMode(1);
         return 1;
     case 2:
-        ((clEnemyItemDegu *)self->item.p)->Cancel();
+        ((clEnemyItemDegu *)this->item.p)->Cancel();
         break;
     }
-    self->steering.p->ApplyItemHit(item, (char *)itemObj);
-    self->aux.p->QueueItemReaction(item);
-    KartItemAudio_PlaySEByItemId(self->audio.p, item);
+    this->steering.p->ApplyItemHit(item, (char *)itemObj);
+    this->aux.p->QueueItemReaction(item);
+    KartItemAudio_PlaySEByItemId(this->audio.p, item);
     return 1;
 }
 
@@ -645,27 +644,26 @@ static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->item
 
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;
-    clEnemyThink *self = this;
     ItemEffectBus *status;
     float *m;
     float dx, dy, dz;
     float distance, strength;
     if (!other) return 0;
     status = other->itemBus;
-    if (HasFlag(DriverItemBus(ThinkDriver(self))->mask, 0x80) == 1) return 0;
+    if (HasFlag(DriverItemBus(ThinkDriver(this))->mask, 0x80) == 1) return 0;
     if (HasFlag(status->mask, 0x80) == 1) return 0;
-    DriverItemBus(ThinkDriver(self))->nextTarget = other;
+    DriverItemBus(ThinkDriver(this))->nextTarget = other;
     m = KartDriver_GetKartRootMtx(other);
-    dx = m[3] - self->position.x;
-    dy = m[7] - self->position.y;
-    dz = m[11] - self->position.z;
+    dx = m[3] - this->position.x;
+    dy = m[7] - this->position.y;
+    dz = m[11] - this->position.z;
     distance = Length(dx * dx + dy * dy + dz * dz);
     dx /= distance; dy /= distance; dz /= distance;
     dx *= -1.0f; dy *= -1.0f; dz *= -1.0f;
     strength = 0.5f * (16.0f - distance);
     dx *= strength; dy *= strength; dz *= strength;
-    self->position.x += dx; self->position.y += dy; self->position.z += dz;
-    if (((status->mask & 0x20000000) != 0)) self->steering.p->ForcePosture(2);
+    this->position.x += dx; this->position.y += dy; this->position.z += dz;
+    if (((status->mask & 0x20000000) != 0)) this->steering.p->ForcePosture(2);
     return 1;
 }
 

@@ -1137,15 +1137,14 @@ static inline void UpdateRecords(int &i, AIPairRecord *base, Vec3 *position, flo
 static inline float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
 }
 void clEnemyThinkBoxVSsvr::Update() {
-    clEnemyThinkBoxVSsvr *self = this;
     KartDriver *player;
     Vec3 position;
     AIPairRecord *base;
     AIPairRecord *record;
     int i;
     base = (AIPairRecord *)g_aiStartPhaseFrames;
-    ++self->frame;
-    if ((int)base < self->frame) self->frame = (int)base;
+    ++this->frame;
+    if ((int)base < this->frame) this->frame = (int)base;
     if (GetPlayerCarObject())
         player = (GetPlayerCarObject())->GetDriver();
     else

@@ -128,63 +128,62 @@ clCSPartsAppearGhost::~clCSPartsAppearGhost() {
 }
 
 void clCSResultTA::Update() {
-    clCSResultTA *self = this;
     int i;
     float a;
     float t;
     float x;
-    switch (self->state) {
+    switch (this->state) {
     case 0:
-        clCSResultTA_DrawRank(self, 1.0f);
-        if (145.0f == self->timer) {
+        clCSResultTA_DrawRank(this, 1.0f);
+        if (145.0f == this->timer) {
             StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-            self->box->FadeIn();
+            this->box->FadeIn();
         }
-        if ((self->timer += 1.0f) >= 450.0f || (self->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
-            self->box->FadeOut();
-            self->timer = 0.0f;
-            self->finishState = 1;
-            self->state = 5;
+        if ((this->timer += 1.0f) >= 450.0f || (this->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
+            this->box->FadeOut();
+            this->timer = 0.0f;
+            this->finishState = 1;
+            this->state = 5;
         }
         break;
     case 1:
-        a = 1.0f - self->timer / 30.0f;
-        clCSResultTA_DrawRank(self, a);
-        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
-        if ((self->timer += 1.0f) >= 30.0f) {
-            self->timer = 0.0f;
-            if (self->ghostAppeared == 1) {
-                self->state = 2;
-            } else if (self->noRecord == 0) {
-                self->state = 3;
+        a = 1.0f - this->timer / 30.0f;
+        clCSResultTA_DrawRank(this, a);
+        DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
+        if ((this->timer += 1.0f) >= 30.0f) {
+            this->timer = 0.0f;
+            if (this->ghostAppeared == 1) {
+                this->state = 2;
+            } else if (this->noRecord == 0) {
+                this->state = 3;
             } else {
-                self->state = 5;
+                this->state = 5;
             }
         }
         break;
     case 2:
-        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        if (self->ghostMsg == 0) {
+        DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        if (this->ghostMsg == 0) {
             clCSPartsAppearGhost *m = new clCSPartsAppearGhost;
-            self->ghostMsg = m;
+            this->ghostMsg = m;
             if (m != 0) {
-                self->ghostMsg->SetLayer(self->layer);
+                this->ghostMsg->SetLayer(this->layer);
             }
         } else {
-            self->ghostMsg->Update();
-            if (self->ghostMsg->finished) {
-                delete self->ghostMsg;
-                self->ghostMsg = 0;
-                self->timer = 0.0f;
-                if (self->rank >= 0 && self->rank < 10) {
-                    if (self->noRecord == 0) {
-                        self->state = 3;
+            this->ghostMsg->Update();
+            if (this->ghostMsg->finished) {
+                delete this->ghostMsg;
+                this->ghostMsg = 0;
+                this->timer = 0.0f;
+                if (this->rank >= 0 && this->rank < 10) {
+                    if (this->noRecord == 0) {
+                        this->state = 3;
                     } else {
-                        self->state = 5;
+                        this->state = 5;
                     }
                 } else {
-                    self->finishState = 1;
-                    self->state = 6;
+                    this->finishState = 1;
+                    this->state = 6;
                 }
             }
         }
@@ -192,9 +191,9 @@ void clCSResultTA::Update() {
     case 3: {
         TaEntry *e;
         clRankLog *p;
-        self->timer += 1.0f;
-        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        t = self->timer;
+        this->timer += 1.0f;
+        DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        t = this->timer;
         x = 284.0f;
         if (t < 10.0f) {
             x += 640.0f;
@@ -203,10 +202,10 @@ void clCSResultTA::Update() {
         } else if (t < 30.0f) {
             x += -20.0f + 21.0f * (t - 25.0f) / 5.0f;
         }
-        Draw2D_Sprite(self->layer, x, 60.0f, 0x8AE, 0);
-        self->f6C = 0;
-        e = TaRecord_GetEntry_Current(self->rank);
-        wcscpy(e, self->name);
+        Draw2D_Sprite(this->layer, x, 60.0f, 0x8AE, 0);
+        this->f6C = 0;
+        e = TaRecord_GetEntry_Current(this->rank);
+        wcscpy(e, this->name);
         p = StrTitle_GetInstance();
         if (p != 0) {
             int ra;
@@ -216,14 +215,14 @@ void clCSResultTA::Update() {
                 e->titleCount = rb;
             }
         }
-        self->state = 4;
-        self->timer = 0.0f;
+        this->state = 4;
+        this->timer = 0.0f;
         break;
     }
     case 4:
-        self->timer += 1.0f;
-        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        t = self->timer;
+        this->timer += 1.0f;
+        DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        t = this->timer;
         if (t < 7.0f) {
             x = 50.0f * (t / 7.0f) + 284.0f;
         } else if (t < 13.0f) {
@@ -235,32 +234,32 @@ void clCSResultTA::Update() {
         } else {
             x = -356.0f;
         }
-        Draw2D_Sprite(self->layer, x, 60.0f, 0x8AE, 0);
-        if (self->timer > 20.0f) {
-            self->state = 5;
-            self->timer = 0.0f;
+        Draw2D_Sprite(this->layer, x, 60.0f, 0x8AE, 0);
+        if (this->timer > 20.0f) {
+            this->state = 5;
+            this->timer = 0.0f;
         }
         break;
     case 5:
-        if (0.0f == self->timer) {
+        if (0.0f == this->timer) {
             ReleaseResource(0x8AE);
         }
-        DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        if ((self->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
-            self->finishState = 1;
-            self->timer = 0.0f;
-            self->state = 6;
+        DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
+        if ((this->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
+            this->finishState = 1;
+            this->timer = 0.0f;
+            this->state = 6;
         }
         break;
     }
-    SpritePairOwner_Tick(self->box);
-    if (self->text != 0) {
-        if (self->text->CanUpdate()) {
-            self->text->Update();
+    SpritePairOwner_Tick(this->box);
+    if (this->text != 0) {
+        if (this->text->CanUpdate()) {
+            this->text->Update();
         }
     }
-    if (self->ghostMsg != 0) {
-        self->ghostMsg->Draw();
+    if (this->ghostMsg != 0) {
+        this->ghostMsg->Draw();
     }
     RumbleUpdate();
 }

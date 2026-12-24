@@ -656,11 +656,10 @@ void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
  * to 0 behind an init guard, and the word stands before the guard, which is
  * the layout of a scalar with a non-constant initialiser (an object with a
  * constructor puts the guard first). Nothing reads the word. */
-static inline int BootRefresh_InitialCount(void) { return 0; }
 
 extern "C" void BootStateStruct_RefreshIfDue(void)
 {
-    static int count = BootRefresh_InitialCount();
+    static int count = 0;
     if (BootState_IsDue() == 1) {
         BootTimer *timer;
         AcLib_Update();
