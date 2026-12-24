@@ -210,7 +210,7 @@ extern unsigned char lbl_806D27DC[8];
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
-extern float *CObj_GetViewMatrix_Cached(void *scene);
+extern float *CObj_GetViewMatrix_Cached(struct clCamera *scene);
 #include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void CoinSystem_RemoveCoins(KartDriver *, int);
@@ -231,7 +231,7 @@ extern void EffectSteering_InitForVibrate_Sub(EffectSteering *, float, float);
 extern void EffectSteering_InitForViscosity(EffectSteering *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, float, float);
 extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
-extern void *GetCourseScene3D(void);
+extern struct clCamera *GetCourseScene3D(void);
 extern void *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
