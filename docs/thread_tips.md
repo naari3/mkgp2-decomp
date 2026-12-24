@@ -6984,6 +6984,18 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Unmarked gotos looked at (12-24 18:00Z, fable thread)
+
+60 `goto` lines in the fable lane's units have no mark near them. Read by
+kind, none is a matching shape on its face: `goto fail` / `goto close`
+clean-up chains (DVDLoad.c 14, objview/clRipple.cpp 13, objview/clSea.cpp
+10, CollisionFile.cpp), a jump out of a search loop (csAnim.cpp), and
+shared exits of menu state functions (`goto confirmed` in ContinueScene and
+BattleContinueScene, `goto finish` in clCSSceneNextRace, `goto purchase` in
+clMnCardT01, `goto steer` in Item.c). They stay as they are and get no
+mark. The four that were shapes (a null check written as a jump to the
+return) went on 12-24 17:31Z.
+
 ## `Tuned(float)` was degrees to radians (12-24 17:45Z, fable thread)
 
 clEnemyHitPosture.cpp kept fifteen `extern const float` tuning values that
