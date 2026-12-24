@@ -6969,6 +6969,18 @@ adjacent, is the home.
   run fix_at_keys and extab_renumber.
 - Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
   words but no seventh class name in .rodata).
+- Open: when the linker zero-fills a dropped weak table and when it
+  removes it. Zero-filled in our build: clFlowBtPlease (four tables, the
+  last one the unit's last .data object), clKPChara (last object),
+  clEzTop, clNoDisp. Removed in our build: KartAlertPanel's two counter
+  tables with their base list (last objects; the target has nothing
+  there either) and NamCamFlow.cpp's three counter tables, where the
+  target has nine zero words and the FAKEMATCH array stands in. Tried on
+  NamCamFlow 12-24 14:12Z: the counters' destructors declared inline and
+  never defined (no weak destructor in the object, tables still weak):
+  the tables were removed all the same and .data came out 0x20 short. So
+  it is not the bodies, not the table size (3 words are zero-filled in
+  clNoDisp) and not the position alone.
 
 
 src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item
