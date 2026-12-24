@@ -9728,3 +9728,24 @@ Left as it is: `void *db` in clCSPartsRanking::Update (clCSSceneAttract.cpp).
 With a `clRankLog *` local the target's copy after the null check
 (`lwz r0` / `li r0,0` / `mr r30,r0`) goes away; the void * conversion is what
 makes that copy, so get_title_name and TaDrawTitle keep a void * there.
+
+## void * redeclarations of typed functions (lane 2, 12-24)
+
+`tools/helpers/redecl_void_params.py` lists every local or header
+declaration whose parameter is `void *` while the function's own definition
+takes `T *` (1227 at the start of 12-24, 705 after lane 2's first passes).
+`tools/helpers/header_param_trial.py` tries the header rows one function at
+a time against all includers. What stops a row:
+- the caller passes a member of a view struct (`unsigned char target[4]`,
+  `char slot[20]`, `Vec3f` where the definition has `Vec`): type the member
+  first, or leave the row;
+- C units: two headers that declare the same function must agree, or the C
+  compiler calls it a redeclaration;
+- host_check compiles C as C++: the `#ifndef __MWERKS__` `_ByValue` wrappers
+  pass their own `void *` parameter and need the same type;
+- a header included inside `namespace tafu` (TaMode_FrameUpdate_private.h):
+  `struct X;` there declares `tafu::X`, so use `::X`.
+`tools/owner_header.py use HEADER FILE --loose` replaces local copies by the
+owner header where they agree. In BombItem_Active.c and ItemObject_GreenShell.c
+including Item.h moved .sdata2 (main.dol grew by 0x60) though every unit
+compiled, so those two keep their own copies for now.
