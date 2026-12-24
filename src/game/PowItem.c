@@ -55,7 +55,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
 /* --- extern decls: callees used only by TickActive --- */
 extern float AngleStepForward_OrSnap(float current, float target, float step);
 struct DrawEffect;
-extern void DrawEffect_Free(struct DrawEffect *effect);
+#include "game/DrawEffectPool.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
 extern float FAbs_FloatAsDouble(float x);

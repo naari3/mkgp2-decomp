@@ -5,7 +5,11 @@
 #include "game/types/DrawEffect.h"
 
 extern DrawEffect g_drawEffectSlots[0x200];
+#ifdef __MWERKS__
 extern void *memset(void *, int, unsigned long);
+#else
+extern void *memset(void *, int, __SIZE_TYPE__);
+#endif
 
 static inline int DrawEffect_AllocSlot(void)
 {
@@ -38,5 +42,20 @@ static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
     e->callback = callback;
     return e;
 }
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void DrawEffect_SetFlagsByte(DrawEffect *self, unsigned char variant);
+void DrawEffect_Free(DrawEffect *self);
+DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx);
+DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
+DrawEffect *DrawEffect_SpawnByType(unsigned char type);
+DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
+void DrawEffect_TickAndCull(void);
+void VfxSlotMgr_Shutdown(void);
+#ifdef __cplusplus
+}
+#endif
 
 #endif

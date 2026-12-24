@@ -274,7 +274,7 @@ typedef struct Mtx34 { float m[3][4]; } Mtx34;
 extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
 struct DrawEffect;
-extern void DrawEffect_Free(struct DrawEffect *e);
+#include "game/DrawEffectPool.h"
 
 void Item_Tick_HigeMissile(ItemObject *self)
 {
