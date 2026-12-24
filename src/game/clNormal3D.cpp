@@ -645,14 +645,14 @@ float clNormal3D::GetAnimFrame() {
  * everything ObjectTree_BlendOrCopy_Timed needs is declared in front of it
  * and the copy lands behind _Timed (0x8003267C), as in the target. */
 
-extern void ObjectTree_BlendQuatLerp(void *object, HSD_JObj *src, HSD_JObj *dst,
+extern void ObjectTree_BlendQuatLerp(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst,
                                      HSD_JObj *blend, float weight);
 /* Timed blend/copy and the inlined HSD JObj matrix-dirty guard.
  * Automatic EH references the canonical cross-TU ScopedTimer destructor;
  * the compiler's weak destructor copy is discarded by the linker. */
 extern "C" {
-void ObjectTree_BlendOrCopy_Timed(void *object, HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend);
-void ObjectTree_BlendOrCopy(void *object, HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, float weight);
+void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend);
+void ObjectTree_BlendOrCopy(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, float weight);
 }
 
 
@@ -664,7 +664,7 @@ static inline void JObj_RequestMatrixDirty(HSD_JObj *jobj)
         }
     }
 }
-extern "C" inline void Object_CopyFieldsRotPosScale(void *object, HSD_JObj *src, HSD_JObj *dst)
+extern "C" inline void Object_CopyFieldsRotPosScale(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst)
 {
     dst->translate.x = src->translate.x;
     dst->translate.y = src->translate.y;
@@ -678,7 +678,7 @@ extern "C" inline void Object_CopyFieldsRotPosScale(void *object, HSD_JObj *src,
     dst->scale.z = src->scale.z;
 }
 
-extern "C" void ObjectTree_BlendOrCopy(void *object, HSD_JObj *src, HSD_JObj *dst,
+extern "C" void ObjectTree_BlendOrCopy(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst,
                             HSD_JObj *blend, float weight)
 {
     HSD_JObj *s;
@@ -708,7 +708,7 @@ extern "C" void ObjectTree_BlendOrCopy(void *object, HSD_JObj *src, HSD_JObj *ds
     }
 }
 
-extern "C" void ObjectTree_BlendOrCopy_Timed(void *object, HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend)
+extern "C" void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend)
 {
     ScopedTimer timer(9);
     ObjectTree_BlendOrCopy(object, source, destination, blend, weight);
@@ -729,7 +729,7 @@ extern void PSQUATSubtract(const Quat *p, const Quat *q, Quat *r);
 extern float PSQUATDotProduct(const Quat *p, const Quat *q);
 extern void C_QUATLerp(const Quat *p, const Quat *q, Quat *r, float t);
 
-void ObjectTree_BlendQuatLerp(void *object, HSD_JObj *src, HSD_JObj *dst,
+void ObjectTree_BlendQuatLerp(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst,
                               HSD_JObj *blend, float weight)
 {
     Quat q0;
