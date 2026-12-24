@@ -164,6 +164,13 @@ defined in that state are kept back and generated last in, first out), and
 by-value class parameters or results (a class with a destructor makes a
 function not expandable at all).
 
+Also tried around PhysicsStep in layout 2, with the helpers: `inline_bottom_up
+off` (everything inline is expanded, 2298 instructions),
+`inline_max_total_size(100000)` (limit 512, the library functions go in,
+2323), `inline_depth(1)` (limit 128, 1218). The trial patch's configure.py
+hunk no longer applies since 12-24; apply with `--exclude=configure.py` and
+change the unit's flags by hand.
+
 Numbers for whoever goes on: PhysicsStep calls Length 13 times and Normalize
 10 times, and each call of a candidate counts toward the total, which is why
 the limit collapses as soon as they are candidates. Generation on demand
