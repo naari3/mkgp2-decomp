@@ -14,8 +14,8 @@ struct BombWork {
     /* 0x05C */ unsigned char pad_05C[0x20];
     /* 0x07C */ int approach;
     /* 0x080 */ unsigned char pad_080[0x18];
-    /* 0x098 */ void *driver;
-    /* 0x09C */ void *target;
+    /* 0x098 */ struct KartDriver *driver;
+    /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;
     /* 0x0A1 */ unsigned char pad_0A1[0x3];
 };
