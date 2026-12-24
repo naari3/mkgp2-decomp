@@ -9048,6 +9048,63 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
 - 4686 Projectile: `Vec3c v(mv->velocity)` with one length gives about 30
   lines; the target keeps two velocity copies and rounds the loaded values.
 
+## car.cpp generation order: one list, no contradiction (12-24 03:00Z, lane 1)
+
+Checked for the coordinator: do the target's extab order, the order in which
+the pool first holds each function's constants, and the string order give
+one generation order? They do, and it is not `-inline deferred` (that
+generates a unit's functions last-defined first: a raw compile of car.cpp
+with it gives `112 73 72 ... 1 0`). In target text indices (car.cpp = 0..57
+plus the helpers 74..79, then 58..73, then the other files) the target's
+extab order is
+
+    0 1 2 3 4 5 58 6 7 8 59 60 61 62 63 69 70 71 72 73 9 10 ... 19 20
+    80 82 64 65 93 21 22 23 24 81 25 98..111 26 27 30 39..57 66 67 68 112
+    94 95 96 85
+
+(58 ItemSecondaryLane::Handle, 59..63 ItemEffectTable::Apply,
+SelectAndDispatch, GenericHandler, OnHit, ItemEffect_Dispatch, 64/65
+TickLanes/TickStatus, 66..68 the three OnApply functions, 69..73
+ItemStateBlock). Every jump is the known rule: an inline function that is
+referenced but not expanded is generated right after its first user. The
+pool's first constants (62, -1, 0.1, then the handlers') and the strings
+fit the same list.
+
+What a raw compile of a reworked car.cpp showed (files and scripts:
+/mnt/project-files/lane1/car_genorder/, based on main cd436e5c8; `ord2.py
+car.o` prints ours against the target, `calls.py car.o NAME...` the calls
+per function, objdump labels a multi-section object wrongly):
+
+- Lines ~3446-4680 (the HIE_* helpers, Handle, ItemEffectTable, OnApply,
+  ItemStateBlock) as `inline` functions in one file, car_items.inc,
+  included before UseItem; UseItem and the OnHit_Sub3/OnHit_Test/Collide
+  block moved behind the include. The generation order then matches the
+  target from 0 to 19, and 58..63, 69..73 are one .text behind car.cpp's.
+- The OnApply functions: the table (sItemEffectDescs, which must stay
+  `static const` in its old place; `extern const` with an initializer puts
+  it in .data) references them before their definition, so they are
+  generated where they are defined. Defined in the same file, entered a
+  second time after OnFallOff (`#define CAR_ITEMS_PART2` and the include
+  again), they come out as 57 66 67 68 112 in the same .text as 58..63: a
+  file entered twice keeps one section. Defined inline before the table
+  they come out reversed (68 67 66) after the next definition.
+- TickLanes/TickStatus defined the same way right after MainUpdate give
+  `80 82 93 64 65` (target `80 82 64 65 93`): Quat_Dtor, still pending from
+  MainUpdate, is generated when the next definition starts.
+- Handle and GenericHandler expand ApplyBoost in the target although
+  ApplyBoost (45) is generated much later. An inline helper with
+  ApplyBoost's body, defined before the include and called by Handle,
+  GenericHandler and ApplyBoost, gives both handlers the target's calls.
+- Blocker: MainUpdate. Its fakematch (CmuMainBody under `always_inline`)
+  expands every inline function in reach, so ItemEffectTable::Apply and
+  TickLanes go into MainUpdate (the target calls them). With
+  `inline_max_size` in place of `always_inline` CmuMainBody is expanded at
+  20000 and up, and Apply with it. So the order can only move after
+  MainUpdate is written naturally, which is also what the three
+  hand-written extab entries (ApplyImpact, Tick, MainUpdate: their Vec3c /
+  CmuQuat locals) wait for. Until then the extab_order and data order
+  tables and the pool stay as they are.
+
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 
 - `StrPcbDevice.h` and `clGame.h` (`GetCourseScene3D` now returns
