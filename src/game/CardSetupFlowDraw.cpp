@@ -16,6 +16,16 @@ extern "C" const char g_nameKeysKatakanaDakuten[0x78] = "　　　　　ガギ�
 extern "C" const char g_nameKeysKatakanaHandakuten[0x78] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
 extern "C" const char g_nameKeysUpper[0x78] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
 extern "C" const char g_nameKeysLower[0x78] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+/* The pages by address. CardPrintFlow.cpp copies these eight pointers at
+ * start-up, so it saw declarations only; they are this file's .sdata2. */
+extern const char *const g_nameKeysHiraganaPtr = g_nameKeysHiragana;
+extern const char *const g_nameKeysHiraganaDakutenPtr = g_nameKeysHiraganaDakuten;
+extern const char *const g_nameKeysHiraganaHandakutenPtr = g_nameKeysHiraganaHandakuten;
+extern const char *const g_nameKeysKatakanaPtr = g_nameKeysKatakana;
+extern const char *const g_nameKeysKatakanaDakutenPtr = g_nameKeysKatakanaDakuten;
+extern const char *const g_nameKeysKatakanaHandakutenPtr = g_nameKeysKatakanaHandakuten;
+extern const char *const g_nameKeysUpperPtr = g_nameKeysUpper;
+extern const char *const g_nameKeysLowerPtr = g_nameKeysLower;
 
 /* Hand-built RTTI for the menu tasks this flow dynamic_casts: names here,
  * {name, base list} pairs in .sdata, and base lists in .data as {type,

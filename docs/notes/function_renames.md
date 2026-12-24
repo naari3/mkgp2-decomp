@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The keyboard page pointers are defined in CardSetupFlowDraw.cpp (12-24, fable thread)
+
+No symbol changes. g_nameKeysHiraganaPtr .. g_nameKeysLowerPtr (eight
+`const char *const`, 0x806DBF80..0x806DBFA0) moved from
+`src/game/autodata/sdata2_806DBF80.c` into `src/game/CardSetupFlowDraw.cpp`,
+behind the tables they point at; the rest of the autodata file is
+`sdata2_806DBFA0.c`.
+
 ## CoinInputConst.cpp, and lbl_806D7270 is g_kpPedalThreshold (12-24, fable thread)
 
 - New unit `src/game/CoinInputConst.cpp` (data only, .sdata2

@@ -4123,9 +4123,6 @@ game/clRnkDisp.cpp:
 	.sdata      start:0x806D08E0 end:0x806D08F0
 	.sdata2     start:0x806DBF58 end:0x806DBF80
 
-game/autodata/sdata2_806DBF80.c:
-	.sdata2     start:0x806DBF80 end:0x806DBFC8
-
 game/CardSetupFlowDraw.cpp:
 	extab       start:0x8001DD64 end:0x8001E1D4
 	extabindex  start:0x8002B46C end:0x8002B508
@@ -4133,6 +4130,10 @@ game/CardSetupFlowDraw.cpp:
 	.rodata     start:0x803EF950 end:0x803EFE3C
 	.data       start:0x804EED20 end:0x804EEE84
 	.sdata      start:0x806D08F0 end:0x806D0940
+	.sdata2     start:0x806DBF80 end:0x806DBFA0
+
+game/autodata/sdata2_806DBFA0.c:
+	.sdata2     start:0x806DBFA0 end:0x806DBFC8
 
 game/CardPrintFlow.cpp:
 	extab       start:0x8001E1D4 end:0x8001E26C

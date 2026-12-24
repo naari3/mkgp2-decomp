@@ -6952,6 +6952,13 @@ is 8-aligned on both sides. With the three gone
 `OWN_POOL_PADOK=1 OWN_POOL_EXTEND=1 tools/own_pool.py game/clCGameKP.cpp`
 passed (the rename entry needs `"#preserve_comment": "1"` for the pad in
 front of the double).
+The same reading for pointers: CardPrintFlow.cpp copies eight `const
+char *const` at start-up (a static initialiser, so it did not see their
+values); they are defined in CardSetupFlowDraw.cpp, which also defines the
+tables they point at. `tools/own_pool_manual.py` compares wrongly when the
+unit has weak sqrtf statics and relocated pool entries (the relocations
+are not shifted with `OWN_POOL_DROP_WEAK=1`): edit splits.txt and the
+autodata file by hand there and let the clean build judge.
 In C a function's float literals are numbered before its int to float
 conversion constants (per function, in source order of the functions);
 DisplayContext.c's pool has the two conversion constants first, so a
