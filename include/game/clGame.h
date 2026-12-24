@@ -44,7 +44,7 @@ int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 float RaceScene_GetPerspFovyForCup(void);
 int RaceSlot_GetDriverId(int);
-void RaceSlot_InitSlot(int, int, int, int, int);
+int RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 struct RankSlot *RankSlot_GetByIndex(int i);
