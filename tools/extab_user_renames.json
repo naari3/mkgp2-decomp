@@ -7735,10 +7735,10 @@
     "@67": "@eti_800290F0"
   },
   "src/game/ItemSelectAllowed.c": {
-    "@124": "lbl_803DC504",
-    "@125": "lbl_803DC518",
-    "@126": "@etb_8001CAAC",
-    "@127": "@eti_8002AD70"
+    "@128": "lbl_803DC504",
+    "@129": "lbl_803DC518",
+    "@130": "@etb_8001CAAC",
+    "@131": "@eti_8002AD70"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
     "#preserve_comment": "1",
