@@ -54,14 +54,14 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
-        sub->u14.f = 0.0f;
-        sub->u18.f = self->scale;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:
         break;
     }
-    code = Item_AdvanceTetherToJoint13(sub->u18.f, 0.087266445f, 0.087266445f, self, &sub->u14.f);
+    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether);
     if (code != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;

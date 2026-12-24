@@ -126,7 +126,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
             item->sprite.castShadow = 0;
             state->u14.t = 0.0f;
-            state->u18.f = 0.0f;
+            state->u18.angle = 0.0f;
             state->timers[0] = 1800;
             state->timers[1] = 10;
             state->timers[2] = 0;
@@ -168,11 +168,11 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
         if (1.0f < state->u14.t) {
             state->u14.t = 1.0f;
         }
-        state->u18.f = BuildOrientationFromYaw(0.034906577f + state->u18.f);
+        state->u18.angle = BuildOrientationFromYaw(0.034906577f + state->u18.angle);
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(state->target));
         Mtx44_GetTranslation_ColMajor(&root, m);
         local = g_onchiSpeakerKartOffset;
-        Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->u18.f));
+        Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->u18.angle));
         Mtx44_TransformVec3(&local, m, local);
         yaw = Vec3_HorizontalYawTo(&item->position, &root);
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);

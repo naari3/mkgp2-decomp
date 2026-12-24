@@ -104,7 +104,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        sub->u14.f = 0.0f;
+        sub->u14.angle = 0.0f;
         sub->timers[0] = 600;
         sub->timers[1] = 3;
         sub->timers[2] = 60;
@@ -131,11 +131,11 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
     }
-    sub->u14.f = BuildOrientationFromYaw(0.087266445f + sub->u14.f);
-    v.x = 10.0f * (float)cos(sub->u14.f);
-    t = sin(2.0f * sub->u14.f);
+    sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
+    v.x = 10.0f * (float)cos(sub->u14.angle);
+    t = sin(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;
-    v.z = 10.0f * (float)sin(sub->u14.f);
+    v.z = 10.0f * (float)sin(sub->u14.angle);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
     Mtx44_TransformVec3(&self->position, m, v);
     Item_DecayVelocityScalar(self, 2.0f);
