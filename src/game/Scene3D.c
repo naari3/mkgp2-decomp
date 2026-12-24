@@ -376,6 +376,8 @@ clCamera::~clCamera() {
     }
 }
 // Fakematch: an uncalled diagnostic preserves the RTTI name's place in the pool.
+// Without it (12-24, lane 3) the compiler emits the type-info name itself, but
+// last in .rodata (behind "LINE_END"), not at 0x802E96C4.
 void clCamera::PrintTypeName() { DebugPrintf("clCamera"); }
 extern "C" const char g_cobjErrorRule[] = "************************************** \n";
 extern "C" const char g_cobjNotPerspectiveMsg[] = "CObj ProjectionType is not PERSPECTIVE \n";

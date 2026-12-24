@@ -87,7 +87,18 @@ struct MorphNode {
         sz=sizes;
         /* fakematch (permuter): OR has the same scheduling rank as the
          * two stack addresses. Identical operands encode a register move.
-         * natural: cur=n; */
+         * natural: cur=n;
+         * Measured 12-24 (mwtrace SPICK): before register allocation the
+         * block holds the two addresses, the copy and `li i,0`, none
+         * depending on another; the scheduler's opcode rank is 0 for MR,
+         * 2 for ADDI and OR, 4 for LI, so a real copy always goes first
+         * (3 lines) in any statement order, in the for-init too. Indexing
+         * everything (handles[i], sizes[i], n->original[i]) gives the same
+         * instructions with the cursors made by the compiler, but numbered
+         * sizes, node, handles (20 lines); walking h and sz and indexing
+         * only the node gives the target's registers and again the copy
+         * first (5 lines, with the cursor's step placed last). The loop as
+         * an inline member taking the two arrays is 19 instructions longer. */
         cur=(MorphNode *)((uintptr_t)n | (uintptr_t)(void *)n);
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
             cur->original[0]=(*h)->verts;

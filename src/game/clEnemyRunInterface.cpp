@@ -375,6 +375,15 @@ static inline void *courseData() {
 #ifdef __MWERKS__
 // fakematch (register allocation): share the waypoint stride separately from
 // the component addresses. Natural code: read path[index].x, .y and .z.
+// What the trace shows (12-24): the image wants the product index * 16 in a
+// register numbered below the three words that initialise `start`, and the
+// pointer path + product in a temporary numbered above them; then the pointer
+// is coloured first (r10), the words after it (r9, r10, r11) and the product
+// last (r12). Every plain form numbers them the other way round (9 lines:
+// product r10, second word r12): a reference or pointer to path[index], in
+// this inline or at the call. Taking the pointer before `start` is declared
+// gives the product r12 but the pointer r11 (10 lines). path[index].x three
+// times through an inline parameter shares product + 4 and reads with lfsx.
 static inline float groundedWaypointComponent(const float *first, unsigned int byteOffset) {
     unsigned long address = reinterpret_cast<unsigned long>(first) + byteOffset;
     return *reinterpret_cast<const float *>(address);

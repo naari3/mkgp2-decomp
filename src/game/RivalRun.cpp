@@ -1756,7 +1756,16 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * load and store, then reads the zero constant for the comparison.
          * natural: copy the two timers and test course speed against zero.
          * Retried 2026-12-04 under GC/2.6: the natural form loads the speed
-         * after the hold store, as before. */
+         * after the hold store, as before.
+         * Measured 12-24 (mwtrace SNODE/SPICK): the hold load and the speed
+         * load are both critical with the same height, so the one that
+         * comes first in the block is issued first; the target has the hold
+         * load first and its store after the speed load. A local for the
+         * hold value, const or not, is folded into the store statement, so
+         * with the speed read ahead of it the speed load leads (6 lines),
+         * and with the speed read after it the load waits behind the store
+         * (5 lines). Wanted: a form that reads the hold value, then the
+         * speed, then stores, without the volatile read. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;

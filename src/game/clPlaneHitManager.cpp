@@ -254,7 +254,10 @@ extern "C" unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *self,
         maxZ = startZ;
     }
     /* fakematch: the X bound uses a separate temporary across the comparison.
-     * natural: read the first endpoint's X coordinate directly. */
+     * natural: read the first endpoint's X coordinate directly.
+     * 12-24 (lane 3): without the cast the bounds' scratch FPRs are
+     * renumbered (f1/f2/f0 for f2/f0/f1, 86 lines); declaring firstX at any
+     * of six places in the float lists gives the same 86. */
     firstX = (double)ray.endpoints[0].x;
     float maxX = ray.endpoints[1].x;
     if (firstX < maxX) minX = firstX;

@@ -762,7 +762,17 @@ extern "C" int MsgPopup_GetCurrent(void) {
  * The two queued helpers call Find directly (not through TaskFind):
  * through the inline the result is copied (`mr. r0,r3` instead of
  * `cmplwi r3,0`) in this function. opt_propagation is honoured per
- * function under -inline deferred (peephole is not, see MsgPopup_GetCurrent). */
+ * function under -inline deferred (peephole is not, see MsgPopup_GetCurrent).
+ * 12-24 (lane 1, colouring trace; counts are lines beyond the 29 SDA lines a
+ * matching build shows in a .o diff): the natural form (queue by name, flag
+ * in the open helper, with or without the pragma) is 14: pending r5 and the
+ * flag r4, swapped. The helper's flag is an inline local, so it gets a
+ * higher vreg than the CSE temp of the pending load and is coloured first;
+ * only a flag declared in the caller (lowest vregs) is coloured after it.
+ * Flag in the caller, queue by name, no pragma: 12 (pending right, the
+ * queue base r5 and the flag r6 swapped). The tree's form without the
+ * pragma: 45. Not the spill-cost case of thread_tips (every cost is 0;
+ * 58 nodes with 14 merged copies against 41 and 6). */
 #pragma push
 #pragma opt_propagation off
 extern "C" void clMnPopupManager_Update(void) {
