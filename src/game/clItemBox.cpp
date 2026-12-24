@@ -38,13 +38,13 @@ GXChannel *g_itemBoxChannelB;
 GXChannel *g_itemBoxChannelA;
 GXChannel *g_itemBoxDebrisChannel;
 clNormal3D *g_itemBoxModel;
-void *g_itemBoxJointB;
-void *g_itemBoxJointA;
+HSD_JObj *g_itemBoxJointB;
+HSD_JObj *g_itemBoxJointA;
 clNormal3D *g_itemBoxDebrisModel;
-void *g_itemBoxDebrisJoint;
+HSD_JObj *g_itemBoxDebrisJoint;
 
-void HSD_JObjSetFlags(void *jobj, int flags);
-void *HSD_JObjGetDObj(void *jobj);
+void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 
 void clItemBoxManager_UnbindCurrent(void);
 void clItemBoxManager_Bind(int index);
@@ -85,9 +85,9 @@ void clItemBoxManager_LoadAssets(void)
         JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, "item_box_item_box_null_joint"), JOBJ_HIDDEN);
         g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, "item_box_hahen_null1_joint");
     }
-    g_itemBoxChannelB = new GXChannel((HSD_JObj *)g_itemBoxJointB, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
-    g_itemBoxChannelA = new GXChannel((HSD_JObj *)g_itemBoxJointA, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxJointA), 1, 0);
-    g_itemBoxDebrisChannel = new GXChannel((HSD_JObj *)g_itemBoxDebrisJoint, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
+    g_itemBoxChannelB = new GXChannel(g_itemBoxJointB, HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
+    g_itemBoxChannelA = new GXChannel(g_itemBoxJointA, HSD_JObjGetDObj(g_itemBoxJointA), 1, 0);
+    g_itemBoxDebrisChannel = new GXChannel(g_itemBoxDebrisJoint, HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
 }
 
 void clItemBoxManager_TeardownAssets(void)

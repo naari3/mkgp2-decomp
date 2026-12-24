@@ -422,9 +422,9 @@ extern "C" void clMrrDisp2_Load(void) {
     }
 }
 
-extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
+void clMrrDisp2::SetPath(PathManager *path) {
     if (path) {
-        self->path = path;
+        this->path = path;
         KartDriver *kart;
         for (int i = 0; i < 8; ++i) {
             PathEntry *entry = PathManager_GetEntrySubStruct(path, i);
@@ -433,9 +433,9 @@ extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
             if (!kart) continue;
             int slot = kart->slot;
             if (slot == GetDisplayBufferIndex()) continue;
-            self->karts[i] = kart;
+            this->karts[i] = kart;
             if (kart->chara > -1 && kart->chara < 13) {
-                self->markers[i] = new clMrrFace(kart, self->layer);
+                this->markers[i] = new clMrrFace(kart, this->layer);
             }
         }
     }
@@ -465,7 +465,7 @@ void clMrrDisp2::UpdateFaces() {
         position.x = matrix[12];
         position.y = matrix[13];
         position.z = matrix[14];
-        RivalPath *path = this->path;
+        PathManager *path = this->path;
         int total = Path_GetTotalCount(path);
         int nearest = Waypoint_FindNearest(path, 0, position.x, position.y, position.z, 800.0f);
         float playerDistance = CalcCenter(nearest, &position);
@@ -558,9 +558,9 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
     float c = AngleCos(angle);
     return (float)atan2(x*c-z*s, x*s+z*c);
 }
-static inline RivalPath *PathOf(clMrrDisp2 *self) { return self->path; }
+static inline PathManager *PathOf(clMrrDisp2 *self) { return self->path; }
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
-    RivalPath *path = PathOf(this);
+    PathManager *path = PathOf(this);
     int total = Path_GetTotalCount(path);
     /* `long`: the advanced index becomes its own temp numbered above `position`
        (regalloc_patterns 95); with `int` it stays the parameter and r28/r29 swap. */

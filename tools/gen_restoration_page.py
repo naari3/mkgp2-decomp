@@ -23,7 +23,11 @@ SERIES = [
     ('data', 'Initialised data defined by its own unit', lambda r: _ratio(r, 'data_in_tu', 'data_total'), '%', 'up',
      'bytes of .rodata / .data / .sdata / .sdata2'),
     ('fnames', 'Functions with a name', lambda r: _ratio(r, 'fn_named', 'fn_total'), '%', 'up', 'symbols.txt'),
-    ('dnames', 'Data symbols with a name', lambda r: _ratio(r, 'dsym_named', 'dsym_total'), '%', 'up', 'symbols.txt'),
+    ('dnames', 'Data symbols with a name (of those that need one)', lambda r: _need_ratio(r), '%', 'up',
+     'symbols.txt; since 2026-12-24 out of named + unnamed ones a source uses by name. String literals, '
+     '.sdata2 / float constants and other literal or pool entries no source names are left out (unnamed '
+     'in the original too; extab / extabindex were never counted). Before 12-24 the ratio was over every '
+     'data symbol (25.6 % on 12-23)'),
     ('dleft', 'Unnamed data a source still uses by name', lambda r: r.get('dsym_unnamed_in_src'), '', 'down',
      'lbl_... objects that a source declares or uses; unnamed ones no source names are literals (@N in the original too)'),
     ('offsets', 'Accesses by byte offset', lambda r: r.get('offset_accesses'), '', 'down',
@@ -46,6 +50,15 @@ SERIES = [
 
 def _ratio(r, a, b):
     return 100.0 * r[a] / r[b] if r.get(b) and a in r else None
+
+
+def _need_ratio(r):
+    # From 2026-12-24 on: named / (named + unnamed a source uses by name).
+    # Older rows lack dsym_made_*: they keep the old ratio over every symbol.
+    if 'dsym_made_strings' in r and 'dsym_unnamed_in_src' in r and r.get('dsym_named') is not None:
+        need = r['dsym_named'] + r['dsym_unnamed_in_src']
+        return 100.0 * r['dsym_named'] / need if need else None
+    return _ratio(r, 'dsym_named', 'dsym_total')
 
 
 def _ratio_left(r, a, b):
@@ -118,8 +131,17 @@ def tiles(s):
     if 'fn_total' in s:
         out.append(tile('Functions named', '%.1f%%' % (100.0 * s['fn_named'] / s['fn_total']),
                         '%s of %s' % (fmt(s['fn_named']), fmt(s['fn_total'])), (s['fn_named'], s['fn_total'])))
-        out.append(tile('Data symbols named', '%.1f%%' % (100.0 * s['dsym_named'] / s['dsym_total']),
-                        '%s of %s' % (fmt(s['dsym_named']), fmt(s['dsym_total'])), (s['dsym_named'], s['dsym_total'])))
+        if 'dsym_made_strings' in s and 'dsym_unnamed_in_src' in s:
+            need = s['dsym_named'] + s['dsym_unnamed_in_src']
+            out.append(tile('Data symbols named', '%.1f%%' % (100.0 * s['dsym_named'] / need),
+                            '%s of the %s that need a name (counted this way since 2026-12-24); left out as '
+                            'unnamed in the original too: %s string literals, %s float / .sdata2 constants, '
+                            '%s other literal or pool entries (extab / extabindex never counted)'
+                            % (fmt(s['dsym_named']), fmt(need), fmt(s['dsym_made_strings']),
+                               fmt(s['dsym_made_consts']), fmt(s['dsym_made_other'])), (s['dsym_named'], need)))
+        else:
+            out.append(tile('Data symbols named', '%.1f%%' % (100.0 * s['dsym_named'] / s['dsym_total']),
+                            '%s of %s' % (fmt(s['dsym_named']), fmt(s['dsym_total'])), (s['dsym_named'], s['dsym_total'])))
     if 'dsym_unnamed_in_src' in s:
         out.append(tile('Unnamed data used by name', fmt(s['dsym_unnamed_in_src']),
                         'lbl_... objects a source writes; the other unnamed ones are literals'))

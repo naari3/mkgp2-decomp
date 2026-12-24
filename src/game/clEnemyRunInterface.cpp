@@ -1481,14 +1481,16 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                 float rotation[4];
                 Mtx4x4_TransposeTo4x3(matrix, rotationMatrix);
                 HSD_MtxGetRotation(rotationMatrix, rotation);
-                PhysicsPlainVec angles = {0.0f, 0.0f, 0.0f};
-                angles.set(lbl_806DA470 * rotation[0], lbl_806DA470 * rotation[1], lbl_806DA470 * rotation[2]);
-                PhysicsPlainVec position = {0.0f, 0.0f, 0.0f};
+                Vec angles = {0.0f, 0.0f, 0.0f};
+                angles.x = lbl_806DA470 * rotation[0];
+                angles.y = lbl_806DA470 * rotation[1];
+                angles.z = lbl_806DA470 * rotation[2];
+                Vec position = {0.0f, 0.0f, 0.0f};
                 position.x = matrix[12];
                 position.y = matrix[13];
                 position.z = matrix[14];
                 CollisionObject shape(-1, 0);
-                CollisionObject_SetBox(&shape, &position, &angles, lbl_806DA474, lbl_806DA478, lbl_806DA444);
+                shape.SetBox(&position, &angles, lbl_806DA474, lbl_806DA478, lbl_806DA444);
                 if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, self->collidedObject)) {
                     hit = 1;
                     PhysicsPlainVec previous;

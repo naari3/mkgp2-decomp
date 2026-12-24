@@ -333,7 +333,6 @@ extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
 extern void KartMovement_PitchUpAndLift(void *, float, float, float);
-extern void CollisionObject_SetBox(CollisionObject *obj, const Vec *center, const Vec *half, float f1, float f2, float f3);
 extern void __ct__15CollisionObjectFii(void *, int, int);
 extern char *strcpy(char *, const char *);
 extern double cos(double x);

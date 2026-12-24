@@ -295,6 +295,10 @@ void AccoladeTA_NameEntryLiterals() {
     DebugPrintf("name_entry.hpp");
 }
 
+static inline int IsAsciiKeyboard() {
+    return isJapanese() == 0 ? 1 : 0;
+}
+
 void clCSSceneAccoladeTA::Update() {
     if (done) {
         return;
@@ -395,15 +399,15 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case 7:
-        entry = new NameEntry(isJapanese() == 0);
+        entry = new NameEntry(IsAsciiKeyboard());
         ItemDisplay_GetOrCreate()->Start(0x1AD8);
         state = 8;
         break;
     case 8:
-        NameEntry_Update(entry);
-        if (entry->Done() == 1) {
+        entry->Update();
+        if (entry->IsDone() == 1) {
             unsigned short buf[5];
-            wcsncpy(buf, entry->name, 5);
+            wcsncpy(buf, entry->name.c + 1, 5);
             unsigned short *p = buf;
             StripNameSpaces(p);
             name.c[0] = *p;
@@ -612,7 +616,7 @@ void clCSSceneAccoladeTA::Draw() {
             coin->Draw();
         }
         if (entry != 0) {
-            NameEntry_Draw(entry);
+            entry->Draw();
         }
         if (state >= 10 && state <= 12) {
             record->Draw();

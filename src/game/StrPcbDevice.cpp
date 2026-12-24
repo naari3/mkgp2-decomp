@@ -1,3 +1,4 @@
+#include "game/StrPcbLifetimePrivate.h"
 extern "C" {
 #include "game/StrPcb.h"
 #include "game/types/BackupData.h"
@@ -19,17 +20,17 @@ extern void *memmove(void *dst, const void *src, unsigned long n);
 #define OS_BUS_CLOCK (*(unsigned int *)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToMicroseconds(ticks) (((ticks) * 8) / (OS_TIMER_CLOCK / 125000))
-static inline void StrPcb_SetCommError(StrPcbCmd *pcb)
+static inline void StrPcb_SetCommError(StrPcb *pcb)
 {
     pcb->stickyError = 1;
     pcb->linkState = 4;
 }
-static inline void StrPcb_SetVibrationLevelInline(StrPcbCmd *pcb, u8 value)
+static inline void StrPcb_SetVibrationLevelInline(StrPcb *pcb, u8 value)
 {
     pcb->dirty = 1;
     pcb->vibrationLevel = value;
 }
-static inline void StrPcb_SendPacket(StrPcbCmd *pcb, u8 *data, int len)
+static inline void StrPcb_SendPacket(StrPcb *pcb, u8 *data, int len)
 {
     int i;
 
@@ -40,11 +41,11 @@ static inline void StrPcb_SendPacket(StrPcbCmd *pcb, u8 *data, int len)
         }
     }
 }
-static inline u8 StrPcb_IsIdle(StrPcbCmd *pcb)
+static inline u8 StrPcb_IsIdle(StrPcb *pcb)
 {
     return pcb->linkState == 0;
 }
-static inline u8 StrPcb_IsRunning(StrPcbCmd *pcb)
+static inline u8 StrPcb_IsRunning(StrPcb *pcb)
 {
     return pcb->linkState == 1;
 }
@@ -60,7 +61,7 @@ static inline u8 StrPcb_ResponseTimedOut(void)
  * Absorbs the former StrPcb_Error.c (its raw asm float stores are now
  * plain C with const sdata2 externs).
  */
-static inline u8 HasErr(StrPcbCmd *pcb)
+static inline u8 HasErr(StrPcb *pcb)
 {
     if ((int)pcb->errorCode[0] == 'E') {
         if ((int)pcb->errorCode[1] != '0' || (int)pcb->errorCode[2] != '0') {
@@ -79,7 +80,6 @@ extern void Jvs_SendMainBoardId(void);
 /* The class part: constructor, destructor and accessors, written as C++. */
 
 } /* extern "C" */
-#include "game/StrPcbLifetimePrivate.h"
 /* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530):
  * StrPcb_Init addresses them all from one base register, which MWCC only
  * does for data defined in the same TU. */
@@ -140,63 +140,63 @@ extern "C" {
 int Saturate_Int(int v, int lo, int hi);
 float Saturate_Double(float v, float lo, float hi);
 
-void StrPcb_StateTick(StrPcbCmd *pcb);
+void StrPcb_StateTick(StrPcb *pcb);
 
-u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp);
+u8 StrPcb_ParseResponse(StrPcb *pcb, const u8 *resp);
 
-void StrPcb_InputTick(StrPcbCmd *pcb);
+void StrPcb_InputTick(StrPcb *pcb);
 
-void StrPcb_OutputTick(StrPcbCmd *pcb);
+void StrPcb_OutputTick(StrPcb *pcb);
 
-int StrPcb_TimerTick(StrPcbCmd *pcb);
+int StrPcb_TimerTick(StrPcb *pcb);
 
-void StrPcb_BeginTimedNeutral(StrPcbCmd *pcb);
+void StrPcb_BeginTimedNeutral(StrPcb *pcb);
 
-int StrPcb_HasError(StrPcbCmd *pcb);
+int StrPcb_HasError(StrPcb *pcb);
 
-u8 StrPcb_GetCommErrorFlag(StrPcbCmd *pcb);
+u8 StrPcb_GetCommErrorFlag(StrPcb *pcb);
 
-char *StrPcb_GetErrorCodeString(StrPcbCmd *pcb);
+char *StrPcb_GetErrorCodeString(StrPcb *pcb);
 
-void StrPcb_ResetCommands_Zero(StrPcbCmd *pcb, u8 resetValues);
+void StrPcb_ResetCommands_Zero(StrPcb *pcb, u8 resetValues);
 
-void StrPcb_ResetCommands_Neutral(StrPcbCmd *pcb, u8 resetValues);
+void StrPcb_ResetCommands_Neutral(StrPcb *pcb, u8 resetValues);
 
-int StrPcb_WaitForState1(StrPcbCmd *pcb);
+int StrPcb_WaitForState1(StrPcb *pcb);
 
-int StrPcb_RunAndWaitIdle(StrPcbCmd *pcb);
+int StrPcb_RunAndWaitIdle(StrPcb *pcb);
 
-void StrPcb_ResetCommands_NeutralDefault(StrPcbCmd *pcb);
+void StrPcb_ResetCommands_NeutralDefault(StrPcb *pcb);
 
-void StrPcb_ForceRun_Neutral(StrPcbCmd *pcb);
+void StrPcb_ForceRun_Neutral(StrPcb *pcb);
 
-void StrPcb_ClearStatusBits(StrPcbCmd *pcb, u8 bits);
+void StrPcb_ClearStatusBits(StrPcb *pcb, u8 bits);
 
-void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force);
+void StrPcb_SetStatusBits(StrPcb *pcb, u8 bits, u8 force);
 
-void StrPcb_StartPulse(StrPcbCmd *pcb, float time, int mode);
+void StrPcb_StartPulse(StrPcb *pcb, float time, int mode);
 
-void StrPcb_StartShake(StrPcbCmd *pcb, int shakeFrames, int shakePeriod, float time);
+void StrPcb_StartShake(StrPcb *pcb, int shakeFrames, int shakePeriod, float time);
 
-void StrPcb_SetVibrationLevel(StrPcbCmd *pcb, u8 value);
+void StrPcb_SetVibrationLevel(StrPcb *pcb, u8 value);
 
-void StrPcb_SetDamperLevel(StrPcbCmd *pcb, u8 value);
+void StrPcb_SetDamperLevel(StrPcb *pcb, u8 value);
 
-void StrPcb_SetForceLevel(StrPcbCmd *pcb, u8 value);
+void StrPcb_SetForceLevel(StrPcb *pcb, u8 value);
 
-void StrPcb_SetPositionOffset(StrPcbCmd *pcb, int value);
+void StrPcb_SetPositionOffset(StrPcb *pcb, int value);
 
-int StrPcb_GetReceivedPosData(StrPcbCmd *pcb);
+int StrPcb_GetReceivedPosData(StrPcb *pcb);
 
-void StrPcb_SetPositionTarget(StrPcbCmd *pcb, int target);
+void StrPcb_SetPositionTarget(StrPcb *pcb, int target);
 
-u8 StrPcb_IsInErrorState(StrPcbCmd *pcb);
+u8 StrPcb_IsInErrorState(StrPcb *pcb);
 
-float StrPcb_GetIntensityScale(StrPcbCmd *pcb);
+float StrPcb_GetIntensityScale(StrPcb *pcb);
 
-void StrPcb_SetIntensityMode(StrPcbCmd *pcb, int mode);
+void StrPcb_SetIntensityMode(StrPcb *pcb, int mode);
 
-void StrPcb_BeginEffect(StrPcbCmd *pcb, int effect);
+void StrPcb_BeginEffect(StrPcb *pcb, int effect);
 
 void StrPcb_DrainInputBuffer(void);
 
@@ -206,7 +206,7 @@ void StrPcb_DrainInputBuffer(void);
  * StrPcb_StateTick, StrPcb_ParseResponse, StrPcb_InputTick,
  * StrPcb_OutputTick, StrPcb_TimerTick.
  */
-void StrPcb_StateTick(StrPcbCmd *pcb)
+void StrPcb_StateTick(StrPcb *pcb)
 {
     StrPcbChanStatus status;
     void *chan;
@@ -247,7 +247,7 @@ void StrPcb_StateTick(StrPcbCmd *pcb)
     }
 }
 
-u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
+u8 StrPcb_ParseResponse(StrPcb *pcb, const u8 *resp)
 {
     char badCMsg[0x100];
     char errorMsg[0x100];
@@ -352,7 +352,7 @@ u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
  * get from `#pragma auto_inline off`. */
 #define STRPCB_ASSERT(cond) ((void)0)
 
-void StrPcb_InputTick(StrPcbCmd *pcb)
+void StrPcb_InputTick(StrPcb *pcb)
 {
     int count;
 
@@ -396,7 +396,7 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
     }
 }
 
-void StrPcb_OutputTick(StrPcbCmd *pcb)
+void StrPcb_OutputTick(StrPcb *pcb)
 {
     int delta;
 
@@ -463,7 +463,7 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
     }
 }
 
-int StrPcb_TimerTick(StrPcbCmd *pcb)
+int StrPcb_TimerTick(StrPcb *pcb)
 {
     if (pcb->intensityMode == 0) {
         return 1;
@@ -492,7 +492,7 @@ int StrPcb_TimerTick(StrPcbCmd *pcb)
     return 0;
 }
 
-void StrPcb_BeginTimedNeutral(StrPcbCmd *pcb)
+void StrPcb_BeginTimedNeutral(StrPcb *pcb)
 {
     if (pcb->intensityMode != 0) {
         pcb->neutralDone = 0;
@@ -501,7 +501,7 @@ void StrPcb_BeginTimedNeutral(StrPcbCmd *pcb)
     }
 }
 
-int StrPcb_HasError(StrPcbCmd *pcb)
+int StrPcb_HasError(StrPcb *pcb)
 {
     if ((char)pcb->errorCode[0] == 'E') {
         if ((char)pcb->errorCode[1] != '0' || (char)pcb->errorCode[2] != '0') {
@@ -511,12 +511,12 @@ int StrPcb_HasError(StrPcbCmd *pcb)
     return pcb->stickyError;
 }
 
-u8 StrPcb_GetCommErrorFlag(StrPcbCmd *pcb)
+u8 StrPcb_GetCommErrorFlag(StrPcb *pcb)
 {
     return pcb->commError;
 }
 
-char *StrPcb_GetErrorCodeString(StrPcbCmd *pcb)
+char *StrPcb_GetErrorCodeString(StrPcb *pcb)
 {
     char *code = (char *)pcb->errorCode;
     if (pcb->stickyError == 0) {
@@ -528,7 +528,7 @@ char *StrPcb_GetErrorCodeString(StrPcbCmd *pcb)
     return "E20";
 }
 
-void StrPcb_ResetCommands_Zero(StrPcbCmd *pcb, u8 resetValues)
+void StrPcb_ResetCommands_Zero(StrPcb *pcb, u8 resetValues)
 {
     pcb->dirty = 1;
     pcb->forceLevel = 0;
@@ -546,7 +546,7 @@ void StrPcb_ResetCommands_Zero(StrPcbCmd *pcb, u8 resetValues)
     StrPcb_ClearTransient(pcb);
 }
 
-void StrPcb_ResetCommands_Neutral(StrPcbCmd *pcb, u8 resetValues)
+void StrPcb_ResetCommands_Neutral(StrPcb *pcb, u8 resetValues)
 {
     StrPcb_SetNeutralCommands(pcb);
     if (resetValues == 1) {
@@ -565,7 +565,7 @@ void StrPcb_ResetCommands_Neutral(StrPcbCmd *pcb, u8 resetValues)
  */
 /* Built with GC/1.3 (as StrPcb_WaitForState1): the error-code bytes are
  * compared as int (target cmpwi), so the TU keeps its own inline. */
-int StrPcb_WaitForState1(StrPcbCmd *pcb)
+int StrPcb_WaitForState1(StrPcb *pcb)
 {
     int timeout;
 
@@ -595,7 +595,7 @@ int StrPcb_WaitForState1(StrPcbCmd *pcb)
     return 1;
 }
 
-int StrPcb_RunAndWaitIdle(StrPcbCmd *pcb)
+int StrPcb_RunAndWaitIdle(StrPcb *pcb)
 {
     int timeout;
 
@@ -622,22 +622,22 @@ int StrPcb_RunAndWaitIdle(StrPcbCmd *pcb)
     return 1;
 }
 
-void StrPcb_ResetCommands_NeutralDefault(StrPcbCmd *pcb)
+void StrPcb_ResetCommands_NeutralDefault(StrPcb *pcb)
 {
     StrPcb_ResetNeutralDefault(pcb);
 }
 
-void StrPcb_ForceRun_Neutral(StrPcbCmd *pcb)
+void StrPcb_ForceRun_Neutral(StrPcb *pcb)
 {
     StrPcb_ForceRun(pcb);
 }
 
-void StrPcb_ClearStatusBits(StrPcbCmd *pcb, u8 bits)
+void StrPcb_ClearStatusBits(StrPcb *pcb, u8 bits)
 {
     pcb->status &= ~bits;
 }
 
-void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force)
+void StrPcb_SetStatusBits(StrPcb *pcb, u8 bits, u8 force)
 {
     if (!force && (bits & 4) && g_backupData.itemButtonBlue == 0) {
         bits &= ~4;
@@ -654,14 +654,14 @@ void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force)
  * Absorbs the former single-function TUs StrPcb_SetTimer3c40.c,
  * StrPcb_SetTimer3034_38.c and StrPcb_BeginEffect.c.
  */
-void StrPcb_StartPulse(StrPcbCmd *pcb, float time, int mode)
+void StrPcb_StartPulse(StrPcb *pcb, float time, int mode)
 {
     float scale = 127.0f;
     pcb->pulseLevel = scale * time;
     pcb->pulseFrames = mode;
 }
 
-void StrPcb_StartShake(StrPcbCmd *pcb, int shakeFrames,
+void StrPcb_StartShake(StrPcb *pcb, int shakeFrames,
                             int shakePeriod, float time)
 {
     float scale = 127.0f;
@@ -670,59 +670,59 @@ void StrPcb_StartShake(StrPcbCmd *pcb, int shakeFrames,
     pcb->shakePeriod = shakePeriod;
 }
 
-void StrPcb_SetVibrationLevel(StrPcbCmd *pcb, u8 value)
+void StrPcb_SetVibrationLevel(StrPcb *pcb, u8 value)
 {
     pcb->dirty = 1;
     pcb->vibrationLevel = value;
 }
 
-void StrPcb_SetDamperLevel(StrPcbCmd *pcb, u8 value)
+void StrPcb_SetDamperLevel(StrPcb *pcb, u8 value)
 {
     pcb->dirty = 1;
     pcb->damperLevel = value;
 }
 
-void StrPcb_SetForceLevel(StrPcbCmd *pcb, u8 value)
+void StrPcb_SetForceLevel(StrPcb *pcb, u8 value)
 {
     pcb->dirty = 1;
     pcb->forceLevel = value;
 }
 
-void StrPcb_SetPositionOffset(StrPcbCmd *pcb, int value)
+void StrPcb_SetPositionOffset(StrPcb *pcb, int value)
 {
     pcb->dirty = 1;
     pcb->positionOffset = value;
 }
 
-int StrPcb_GetReceivedPosData(StrPcbCmd *pcb)
+int StrPcb_GetReceivedPosData(StrPcb *pcb)
 {
     return pcb->receivedPosData;
 }
 
-void StrPcb_SetPositionTarget(StrPcbCmd *pcb, int target)
+void StrPcb_SetPositionTarget(StrPcb *pcb, int target)
 {
     pcb->dirty = 1;
     pcb->positionTarget = target & 0x3FF;
 }
 
-u8 StrPcb_IsInErrorState(StrPcbCmd *pcb)
+u8 StrPcb_IsInErrorState(StrPcb *pcb)
 {
     return pcb->effectState == 4;
 }
 
-float StrPcb_GetIntensityScale(StrPcbCmd *pcb)
+float StrPcb_GetIntensityScale(StrPcb *pcb)
 {
     return pcb->intensityScale;
 }
 
-void StrPcb_SetIntensityMode(StrPcbCmd *pcb, int mode)
+void StrPcb_SetIntensityMode(StrPcb *pcb, int mode)
 {
     int m = Clamp_Int(mode, 0, 2);
     pcb->intensityMode = m;
     pcb->intensityScale = g_strPcbIntensityScales[m];
 }
 
-void StrPcb_BeginEffect(StrPcbCmd *pcb, int effect)
+void StrPcb_BeginEffect(StrPcb *pcb, int effect)
 {
     pcb->effectId = g_strPcbEffectIds[effect];
     pcb->effectState = 1;

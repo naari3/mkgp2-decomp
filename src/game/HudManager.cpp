@@ -291,7 +291,6 @@ void HudManager::HideAll() {
 /* HUD parts are created lazily; the course and mirror displays then get the
  * path. */
 
-extern "C" void clMrrDisp2_SetPath(void *, void *);
 
 void HudManager::RegisterOverlay(int kind, unsigned char flag)
 {
@@ -313,7 +312,7 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag)
     case 11:
         break;
     case 12:
-        clMrrDisp2_SetPath(AsMrrDisp2(this->parts[kind]), display);
+        AsMrrDisp2(this->parts[kind])->SetPath(display);
         break;
     }
 }

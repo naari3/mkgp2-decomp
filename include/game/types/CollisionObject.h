@@ -21,6 +21,8 @@ struct CollisionObject {
     Vec pos;
     CollisionObject(int type, int ownerId);
     ~CollisionObject();
+    void SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz);
+    void SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, float hy, float hz);
 };
 
 #endif

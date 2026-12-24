@@ -8517,8 +8517,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   views), Wall/KartCollisionCheck (in namespaces with their own helpers),
   EnemyRun_GetWaypointIndex (a second copy of GetWaypointIndex).
   ThinkBoxCreate's AIKart is still a copy of clEnemyThink.
-- clMrrDisp2_SetPath: HudManager passes a PathManager * where clMrrDisp2
-  keeps a RivalPath stand-in.
+- clMrrDisp2_SetPath: now a member (12-24, lane 1); RivalPath was the
+  PathManager.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
   RankLog's call expects signed char (extsb in the caller).
 - PlayerData_HasReachedRound: the same split. The body returns int (no
@@ -8541,9 +8541,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   that name.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
-- CollisionObject_SetBox/SetPosAndBounds: the callers pass three different
-  vector types (Vec3 in car.cpp, PhysicsPlainVec in clEnemyRunInterface,
-  Vec in clEnemyThink) where the definition takes const Vec *.
+- CollisionObject_SetBox/SetPosAndBounds: now members (12-24, lane 1); all
+  three callers pass Vec.
 - ChallengeGoalCamera_Update: it takes float (*)[4], and its eight callers
   pass KartDriver_GetKartRootMtx, which units declare as float *, const
   float * or float (*)[4]. Typing that function once comes first.
