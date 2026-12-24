@@ -2184,3 +2184,10 @@ include/game/JointByName.h (SpriteSlot.h includes it); 15 files include it inste
 own declarations. Kept: BombItem_Active.c (declares the struct-return form) and Item.c (its own
 SpriteSlot). SpriteSlot.matrix is float[12] although it is a 3x4 matrix (115 uses), so two
 callers cast it to float (*)[4].
+2026-12-24 (lane 1): KartItemRender.h: the four KartItem_* render functions take the
+TornadoEffect * they are defined with. TornadoEffect redeclarations left: clCSSceneAttract.cpp
+passes its TornadoFx view; car.cpp's TornadoEffect_ComposeRenderMatrix (TEMtx is local to
+TornadoEffect.c); TornadoEffect.h's KartBody_SetWarpTransitFlag / SetFullTireStrength /
+SetTerrainTypes keep int parameters (the definitions take unsigned char / unsigned int; the
+callers' codegen follows the header) and its Tick / ApplyItemVisual_Primary arities differ
+from the definitions (open since November, see the mkgp2-pc notes).
