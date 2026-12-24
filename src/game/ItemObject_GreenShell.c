@@ -22,8 +22,8 @@ struct Vec;
 extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float speed, float pitch);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BendVelocityByGroundProbe(void *, Vec *, float, float, float);
-static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
+extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, float);
+static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 #ifdef __MWERKS__
@@ -31,8 +31,8 @@ struct KartDriver;
 extern void KartDriver_TransformWorldToLocalY0(struct Vec *dst, Vec src, struct KartDriver *kart);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, struct KartDriver *);
-static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
+extern void KartDriver_TransformWorldToLocalY0(struct Vec *, Vec *, struct KartDriver *);
+static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 struct SpriteSlot;
@@ -54,8 +54,8 @@ extern int ItemCollision_Check(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
@@ -94,7 +94,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 }
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Effect_SparkSprayCompound_Update(unsigned char *self);
@@ -108,12 +108,12 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern void Vec3_AddNormalizedXZ(ItemObject *self, struct Vec *a, Vec b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_AddNormalizedXZ(ItemObject *, void *, Vec *);
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+extern void Vec3_AddNormalizedXZ(ItemObject *, struct Vec *, Vec *);
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, struct Vec *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *e, Vec pos, float scale, float alpha);

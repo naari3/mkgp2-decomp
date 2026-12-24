@@ -19,7 +19,7 @@ struct KartDriver;
 struct Vec;
 extern void Item_ComputeBiasedTargetPos(struct Vec *dst, Vec *pos, struct KartDriver *target);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
-extern void Vec3_OrthoProjectThenScaleByLen(void *dst, Vec *v, Vec *n);
+extern void Vec3_OrthoProjectThenScaleByLen(struct Vec *dst, Vec *v, Vec *n);
 extern void SpriteSlot_Container_Free(struct ItemObject *);
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {

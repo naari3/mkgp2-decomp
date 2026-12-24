@@ -27,7 +27,7 @@ typedef float Mtx44[4][4];
 
 
 
-extern void Mtx44_GetTranslation_RowMajor(void *, void *);
+extern void Mtx44_GetTranslation_RowMajor(struct Vec *, void *);
 extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern void Vec3_Copy(void *, void *);
@@ -114,7 +114,7 @@ extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
 struct Vec;
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
-extern void Vec2_RotateY(void *dst, void *src, float a);
+extern void Vec2_RotateY(struct Vec *dst, struct Vec *src, float a);
 
 void GabyouTripleParent_Update(ItemObject *self)
 {

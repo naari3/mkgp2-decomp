@@ -28,11 +28,11 @@ static const JointNames sCenterJoints = { { "item_center_aka_joint", "item_cente
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);
+extern void Mtx44_TransformVec3(struct Vec *out, float m[4][4], Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float m[4][4], Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
+extern void Mtx44_TransformVec3(struct Vec *, float m[4][4], Vec *);
+static inline void Mtx44_TransformVec3_ByValue(struct Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 struct SpriteSlot;
@@ -46,12 +46,12 @@ extern void Vec3_Lerp(void *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern float Vec3_HorizontalYawTo(void *a, void *b);
-extern float Vec3_PitchTo(void *a, void *b);
+extern float Vec3_HorizontalYawTo(struct Vec *a, struct Vec *b);
+extern float Vec3_PitchTo(struct Vec *a, struct Vec *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
-extern float Vec3_DistanceSqrt(void *a, void *b);
+extern float Vec3_DistanceSqrt(struct Vec *a, struct Vec *b);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float FAbs_FloatAsDouble(float x);
 #include "game/ItemObjectManager.h"
@@ -93,7 +93,7 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *offset, unsigned int timer, float a, float b);
 
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 {
@@ -665,8 +665,8 @@ extern float Vec3_ToYaw(void *v);
 extern void Item_ComputeYawRelativeApproach(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
@@ -877,7 +877,7 @@ extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
