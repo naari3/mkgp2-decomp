@@ -40,12 +40,12 @@ struct PhysicsCollisionHit {
 extern "C" {
 extern const PhysicsPlainVec g_enemyRunGroundCorners[4];
 extern void *Read_U32[];
-extern void *g_objCollChecker;
+extern struct clObjCollChecker *g_objCollChecker;
 void *KartController_GetRenderObj(void *);
 PhysicsCollisionCar *GetPlayerCarBySlot(int);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);
-float CollisionTest_CalcPenetration(void *, CollisionObject *, void *);
+#include "game/clObjCollChecker.h"
 void Vec3_Subtract(const void *, const void *, void *);
 void Vec3_Normalize(const void *, void *);
 float Vec3_Distance(const void *, const void *);

@@ -5,8 +5,8 @@
 
 extern "C" {
 
-float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObject *b);
-float Col_SphereBox(void *self, CollisionObject *a, CollisionObject *b);
+float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, CollisionObject *b);
+float Col_SphereBox(clObjCollChecker *self, CollisionObject *a, CollisionObject *b);
 void CollisionMgr_Render(void);
 }
 
@@ -91,7 +91,7 @@ static inline void Col_Support(CollisionObject *o, Vec *dir, Vec *out) {
     }
 }
 
-float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObject *b) {
+float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
     float dist = Col_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
@@ -111,7 +111,7 @@ float CollisionTest_CalcPenetration(void *self, CollisionObject *a, CollisionObj
     return d;
 }
 
-float Col_SphereBox(void *self, CollisionObject *a, CollisionObject *b) {
+float Col_SphereBox(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
     float dist = Col_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
@@ -181,7 +181,7 @@ static inline float Col_SphereSphere(CollisionObject *a, CollisionObject *b) {
         (o)->other = oth;                               \
     } while (0)
 
-void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b) {
+void CollisionTest_TestPair(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
     if (a == 0 || b == 0) {
         return;
     }
