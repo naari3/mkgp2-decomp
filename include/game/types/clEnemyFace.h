@@ -76,8 +76,7 @@ const float *KartDriver_GetKartRootMtx(KartDriver *k);
 #include "game/SpriteHandle.h"
 PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int idx);
 int GetDisplayBufferIndex(KartDriver *k);
-unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course);
-int FaceEffect_GetNameRes(int kind, int course, int z);
+#include "game/FaceEffect.h"
 }
 
 

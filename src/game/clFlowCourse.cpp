@@ -257,7 +257,7 @@ void DebugPrintf(const char *, ...);
 unsigned char PreloadResource(int);
 #include "game/clGame.h"
 void ResCtrl_Clear(ResCtrl *);
-short GetCourseShortIdByCupAndMirror(int, int);
+#include "game/CourseUiTables.h"
 }
 
 static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {

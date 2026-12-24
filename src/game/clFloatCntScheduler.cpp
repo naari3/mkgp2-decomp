@@ -54,7 +54,7 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
     return r;
 }
 
-extern "C" unsigned int Fraction_GetDigit(unsigned int value, int pos) {
+extern "C" int Fraction_GetDigit(int value, int pos) {
     unsigned int digit = 0;
     if ((pos & ~3) == 0) {
         unsigned int p = 10;

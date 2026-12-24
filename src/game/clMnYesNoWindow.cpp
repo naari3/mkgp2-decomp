@@ -281,7 +281,7 @@ int g_yesNoLayer;
 void YesNo_ShowButtonText(bool show);
 void clMnYesNoManager_Draw(void);
 void clMnYesNoManager_Update(void);
-int YesNo_IsOpen(void);
+unsigned char YesNo_IsOpen(void);
 int YesNo_Finish(void);
 int YesNo_Close(void);
 int YesNo_Open(int kind, unsigned char defYes);
@@ -389,7 +389,7 @@ int YesNo_Finish(void) {
     return 0;
 }
 
-int YesNo_IsOpen(void) {
+unsigned char YesNo_IsOpen(void) {
     return g_yesNoTasks->Find(0) != 0;
 }
 

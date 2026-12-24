@@ -38,7 +38,7 @@ unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror)
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
 #include "game/clGame.h"
 extern PlayerData g_playerData;
-short GetCourseShortIdByCupAndMirror(int cup, int mirror);
+#include "game/CourseUiTables.h"
 #include "game/MemoryManager_Alloc.h"
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
