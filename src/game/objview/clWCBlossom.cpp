@@ -175,7 +175,8 @@ extern "C" {
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 extern void PSMTXScale(Mtx m, float x, float y, float z);
-extern void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
+struct clNormal3D;
+extern void Object_SetColorAlphaOnly(struct clNormal3D *model, float alpha, int idx);
 }
 
 void clWCBlossom::Draw() {

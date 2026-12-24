@@ -25,17 +25,17 @@ void PSMTXIdentity(float m[3][4]);
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
 
-HSD_JObj *ResolveJointByName(void *obj, const char *name);
+HSD_JObj *ResolveJointByName(struct clNormal3D *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);
 void Object_BindMatrixSource(void *obj, void *src, int arg);
-void Object_DriveAnimMatrix(void *obj);
-void Object_ClearAnimBinding(void *obj);
-void Object_SetJObjPositionVec(void *obj, float *v);
-void JObj_SetRotationQuat(void *obj, float x, float y, float z);
-void Object_SetColorRGBA(void *obj, int arg, float r, float g, float b, float a);
+void Object_DriveAnimMatrix(struct clNormal3D *obj);
+void Object_ClearAnimBinding(struct clNormal3D *obj);
+void Object_SetJObjPositionVec(struct clNormal3D *obj, float *v);
+void JObj_SetRotationQuat(struct clNormal3D *obj, float x, float y, float z);
+void Object_SetColorRGBA(struct clNormal3D *obj, int arg, float r, float g, float b, float a);
 void HSD_TObjSetUVMtx(float (*m)[4]);
-void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
-void Object_RenderJObjTree(void *obj, int mask);
+void clNormal3D_SetAnimLoop(struct clNormal3D *obj, float a, int arg, float b, float c, float d);
+void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
 }
 
 class ModelHandle {

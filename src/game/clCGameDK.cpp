@@ -76,9 +76,9 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void KartMovement_EquipItem(struct KartDriver *obj, int item);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
-void *Archive_GetRootJObj(void *o);
+void *Archive_GetRootJObj(struct clNormal3D *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
-void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
+void Object_SetJObjScaleXYZ(struct clNormal3D *o, float x, float y, float z);
 
 #include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
@@ -99,11 +99,11 @@ extern unsigned int ResCtrl_Init[];
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameDKCoin[];
 extern void __dt__15clCGameCoinBaseFv();
-struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
-void Object_RenderJObjTree(void *o, int mask);
-void Object_SetColorAlphaOnly(void *o, float a, int idx);
-void Object_SetJObjPositionVec(void *o, struct Vec *v);
-void Object_SetJObjRotationY(void *o, float r);
+struct HSD_JObj *Object_GetFirstChildJObj(struct clNormal3D *o, struct HSD_JObj *target);
+void Object_RenderJObjTree(struct clNormal3D *o, int mask);
+void Object_SetColorAlphaOnly(struct clNormal3D *o, float a, int idx);
+void Object_SetJObjPositionVec(struct clNormal3D *o, struct Vec *v);
+void Object_SetJObjRotationY(struct clNormal3D *o, float r);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *out, int a, int b, float c);
 extern float g_randTable64[];
 extern float g_randTable48[];
