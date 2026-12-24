@@ -7,7 +7,7 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 void *Alloc(unsigned long);
 void MemoryManager_TimedFree(void *);
-HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
+#include "game/clNormal3D.h"
 HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);

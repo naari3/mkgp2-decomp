@@ -17,11 +17,6 @@ struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-extern void Matrix4_Identity(float [4][4]);
-extern void Mtx44_Scale_Uniform(float, float [4][4], float [4][4]);
-extern void Matrix4_PreMultiplyRotX(float, float [4][4], float [4][4]);
-extern void Matrix4_PreMultiplyRotY(float, float [4][4], float [4][4]);
-extern void Matrix4_PreMultiplyRotZ(float, float [4][4], float [4][4]);
 static inline void Mtx44_Translate_ByValue(float a0[4][4], float a1[4][4], Vec a2) { Mtx44_Translate(a0, a1, &a2); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 extern void DbgScene_CopyMatrix3x4Transpose(void *, float [4][4]);

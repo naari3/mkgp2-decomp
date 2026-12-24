@@ -33,8 +33,7 @@ float *KartDriver_GetKartRootMtx(struct KartDriver *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void DebugPrintf(const char *fmt, ...);
-void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
-HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
+#include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
 

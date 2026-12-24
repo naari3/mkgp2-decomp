@@ -23,6 +23,6 @@ extern float Vec3_Magnitude(const Vec *);
 extern float Vec3_Dot(const Vec *, const Vec *);
 extern void Vec3_Normalize(const Vec *, Vec *);
 #include "game/Terrain.h"
-extern void Object_DriveAnimMatrix(struct clNormal3D *);
+#include "game/clNormal3D.h"
 
 #endif

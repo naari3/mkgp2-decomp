@@ -1017,7 +1017,15 @@
   },
   "src/game/DemoVfx.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@45": "@etb_80010628",
+    "@46": "@eti_8002633C",
+    "@112": "@etb_80010640",
+    "@113": "@eti_80026348",
+    "@123": "@etb_80010648",
+    "@124": "@eti_80026354",
+    "@147": "@etb_80010650",
+    "@148": "@eti_80026360"
   },
   "src/game/DebrisBurst.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync"

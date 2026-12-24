@@ -70,7 +70,7 @@ float HSD_CObjGetNear(void *cobj);
 float HSD_CObjGetFar(void *cobj);
 struct clCamera;
 clCamera *GetCourseScene3D(void);
-void clNormal3D_SetAnimLoop(clNormal3D *m, float t, int anim, float a, float b, float c);
+#include "game/clNormal3D.h"
 void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSprite *obj, float x, float y, float z, float bias);
 unsigned char IsRaceStarted(void);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);

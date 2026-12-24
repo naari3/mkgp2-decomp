@@ -24,8 +24,7 @@ struct HSD_JObj;
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
-HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
-HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
+#include "game/clNormal3D.h"
 void JObjTree_GetBounds(HSD_JObj *jobj, Vec3 *min, Vec3 *max);
 void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 float Vec3_Magnitude(Vec3 *v);
