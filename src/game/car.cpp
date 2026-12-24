@@ -3391,7 +3391,14 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  OnFallOff__11clCarObje
  * The natural code is one inline with a single declaration order, called
  * from all three case groups; that gives 172 register-only diff lines.
  * See docs/regalloc_patterns.md (wrapper level puts the inline's `self`
- * temps ahead of every body local). */
+ * temps ahead of every body local).
+ * Colouring trace 12-24 (tools/mwtrace.py, thread_tips "Reading the
+ * colouring trace"): with one inline the three copies' temporaries get the
+ * same numbers and the same registers as with the three (r44..r67 colour
+ * identically); only which local sits on which number differs, and that
+ * number comes from the declaration order alone. So the target's three
+ * expansions had three declaration orders: three functions in the
+ * original, not one called three times. */
 static inline int HIE_CancelBodyA(clCarObject *self) {
     int itemId;
     ItemLaneCursor *cursor;
