@@ -1,3 +1,4 @@
+#include "game/types/clYTaskManager.h"
 extern "C" {
 #include "game/HudPartMask.h"
 #include "game/types/clCarObject.h"
