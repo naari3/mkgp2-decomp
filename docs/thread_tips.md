@@ -10293,10 +10293,8 @@ info for a name that a header already uses for another class.
 block names it). Every unit now declares it as `clRankLog *` and the
 title-tracker functions of RankLog.cpp take a `clRankLog *`; the old names
 RankLog, TitleDB and GMPlayerRecord for the same object are gone. C files
-use `struct clRankLog`. TaMode_FrameUpdate.cpp includes its private header
-inside `namespace tafu`, so the forward declaration sits in the .cpp before
-the namespace; a `class clRankLog;` inside the header would make a second
-type, `tafu::clRankLog`.
+use `struct clRankLog`. (TaMode_FrameUpdate.cpp no longer has the `tafu` /
+`tadtor` namespaces of its three merged units since 12-24 13:40Z.)
 
 Left as it is: `void *db` in clCSPartsRanking::Update (clCSSceneAttract.cpp).
 With a `clRankLog *` local the target's copy after the null check
@@ -10317,8 +10315,6 @@ a time against all includers. What stops a row:
   compiler calls it a redeclaration;
 - host_check compiles C as C++: the `#ifndef __MWERKS__` `_ByValue` wrappers
   pass their own `void *` parameter and need the same type;
-- a header included inside `namespace tafu` (TaMode_FrameUpdate_private.h):
-  `struct X;` there declares `tafu::X`, so use `::X`.
 `tools/owner_header.py use HEADER FILE --loose` replaces local copies by the
 owner header where they agree. In BombItem_Active.c and ItemObject_GreenShell.c
 including Item.h moved .sdata2 (main.dol grew by 0x60) though every unit
