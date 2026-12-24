@@ -1279,7 +1279,7 @@ static void ReportLoadErrors(int line) {
 
 /* clEFacePoly::Trigger (0x8022BF2C): start the item reaction on the face
  * polygon and reset both models. Last in the source, first in the text. */
-extern "C" void clNormal3D_SetAnimLoop(struct clNormal3D *model, float a, int b, float c, float d, float e);
+extern "C" int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 
 void clEFacePoly::Trigger(int item) {
     effect->Start(item);
