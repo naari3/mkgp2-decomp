@@ -36,7 +36,6 @@ void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 
 float g_biribiriGlowYOffset = -20.0f;
-extern const float lbl_806D7320;
 
 typedef struct BiribiriObstacleDesc {
     Vec a;
@@ -96,7 +95,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         int model = g_biribiriObstacles[i].model;
         float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {
-            yaw += lbl_806D7320;
+            yaw += 3.141592f;
         }
         Object_SetJObjPositionVec(obs->model[model], &obs->obstacles[i].a);
         Object_SetJObjRotationY(obs->model[model], yaw);
@@ -126,46 +125,12 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
     }
 }
 
-#pragma exceptions on
-void clCGamePC::Draw()
-{
-    clCGamePC *self = this;
-
-    if (self->visible == 0) {
-        return;
-    }
-    if (self->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
-        TransparentDraw_SortAndDispatch();
-        self->scene->DebugFlush();
-        SceneFog_Apply();
-        self->car->Render(0);
-        Object_RenderJObjIfWithinRange(self->lakitu);
-        self->environment->RenderObjects_Timed();
-        self->environment->RenderSubsystemPass2_Timed();
-        BiribiriDrawObstacles(self->obstacles);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        self->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-        self->scene->Render();
-    }
-    self->hud->DrawMasked(g_hudPartMask16);
-    ((HudManager *)self->hud)->DrawAll();
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
-    HSD_StateInvalidate(0x7f);
-}
 extern "C" {
-
 
 /* === BiribiriLand_Update === */
 extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 } /* extern "C" */
 #include "game/types/clInputInterface.h"
-
 
 typedef struct BiribiriCoinRank {
     int time;
@@ -209,15 +174,6 @@ extern WeatherSystem *g_weatherSystem;
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
-extern const float lbl_806D7324;
-extern const float lbl_806D7328;
-extern const float lbl_806D732C;
-extern const float lbl_806D7330;
-extern const float lbl_806D7334;
-extern const float lbl_806D7338;
-extern const float lbl_806D733C;
-extern const float lbl_806D7340;
-extern const float lbl_806D7344;
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
 }
@@ -232,7 +188,7 @@ static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec
             float dot;
             Vec3_Subtract(pos, &obs->obstacles[i].a, &d);
             dot = Vec3_Dot(&d, &obs->obstacles[i].direction);
-            if (dot < lbl_806D7338 && dot > lbl_806D733C && pos->y < obs->obstacles[i].center.y) {
+            if (dot < 10.0f && dot > (-10.0f) && pos->y < obs->obstacles[i].center.y) {
                 obs->obstacles[i].hit = 1;
                 SoundMgr_PlaySE(0x90);
                 return 1;
@@ -268,9 +224,122 @@ static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos)
     Vec d;
 
     Vec3_Subtract(pos, &goal->a, &d);
-    return Vec3_Dot(&d, &goal->normal) > lbl_806D7330;
+    return Vec3_Dot(&d, &goal->normal) > 0.0f;
 }
 
+extern "C" {
+
+/* BiribiriLand_UpdateObstacles (0x80134A8C): the obstacles' own update, an
+ * inline function like their Draw, hit test and destroy helpers above and
+ * below. It is too large to be expanded, so its one copy is emitted behind
+ * its first user, clCGamePC::Update, while its two local initialisers are
+ * written here, where it is parsed: ahead of the class names in .rodata. */
+float PSVECSquareMag(Vec *v);
+
+inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
+{
+    Vec nearest = {0.0f, 0.0f, 0.0f};
+    Vec camera = {0.0f, 0.0f, 0.0f};
+    Vec d;
+    float best = (-1.0f);
+    float dist;
+    unsigned int i;
+
+    if (GetCourseScene3D() != 0) {
+        CObj_GetEyePosition(GetCourseScene3D(), &camera);
+    }
+    for (i = 0; i < 9; i++) {
+        float lift;
+        obs->obstacles[i].phase += 1.0f;
+        if (obs->obstacles[i].phase >= 120.0f) {
+            obs->obstacles[i].phase = 0.0f;
+        }
+        lift = 0.0f;
+        if (g_biribiriObstacles[i].glow) {
+            lift = 5.0f * LUT_Sin12Bit(3.0f * obs->obstacles[i].phase) + 5.0f;
+        }
+        obs->obstacles[i].a.x = g_biribiriObstacles[i].a.x;
+        obs->obstacles[i].a.y = g_biribiriObstacles[i].a.y;
+        obs->obstacles[i].a.z = g_biribiriObstacles[i].a.z;
+        obs->obstacles[i].b.x = g_biribiriObstacles[i].b.x;
+        obs->obstacles[i].b.y = g_biribiriObstacles[i].b.y;
+        obs->obstacles[i].b.z = g_biribiriObstacles[i].b.z;
+        obs->obstacles[i].a.y += lift;
+        obs->obstacles[i].b.y += lift;
+        obs->obstacles[i].center.x = 0.5f * (obs->obstacles[i].a.x + obs->obstacles[i].b.x);
+        obs->obstacles[i].center.y = 0.5f * (obs->obstacles[i].a.y + obs->obstacles[i].b.y) + 5.8f;
+        obs->obstacles[i].center.z = 0.5f * (obs->obstacles[i].a.z + obs->obstacles[i].b.z);
+        if (obs->obstacles[i].hit == 0) {
+            if (best < 0.0f) {
+                nearest.x = obs->obstacles[i].center.x;
+                nearest.y = obs->obstacles[i].center.y;
+                nearest.z = obs->obstacles[i].center.z;
+                Vec3_Subtract(&nearest, &camera, &d);
+                best = PSVECSquareMag(&d);
+            } else {
+                Vec3_Subtract(&obs->obstacles[i].center, &camera, &d);
+                dist = PSVECSquareMag(&d);
+                if (dist < best) {
+                    best = dist;
+                    nearest.x = obs->obstacles[i].center.x;
+                    nearest.y = obs->obstacles[i].center.y;
+                    nearest.z = obs->obstacles[i].center.z;
+                }
+            }
+        }
+    }
+    clNormal3D_Exec(obs->model[6]);
+    if (dist >= 0.0f) {
+        if (!SoundMgr_IsActive(0x91)) {
+            SoundMgr_PlaySE(0x91);
+        }
+        SoundMgr_SetPos(0x91, &nearest);
+    } else if (SoundMgr_IsActive(0x91)) {
+        SoundMgr_Stop(0x91);
+    }
+}
+
+} /* extern "C" */
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): never called. dynamic_cast builds the type
+ * records while it is parsed, so the class names land here in .rodata, in
+ * front of the Lakitu archive name, as in the target
+ * (docs/notes/rtti_classes.md, clCGameDK precedent). It stands ahead of
+ * Draw, the first function generated: "clCGame", the one name short enough
+ * for .sdata2, is the first object of the unit's pool (0x806D7318), ahead
+ * of Draw's 0x806D7320. */
+static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_cast<clCGamePC *>(p); }
+#pragma exceptions on
+void clCGamePC::Draw()
+{
+    clCGamePC *self = this;
+
+    if (self->visible == 0) {
+        return;
+    }
+    if (self->scene->Ready() == 1) {
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        TransparentDraw_SortAndDispatch();
+        self->scene->DebugFlush();
+        SceneFog_Apply();
+        self->car->Render(0);
+        Object_RenderJObjIfWithinRange(self->lakitu);
+        self->environment->RenderObjects_Timed();
+        self->environment->RenderSubsystemPass2_Timed();
+        BiribiriDrawObstacles(self->obstacles);
+        ItemObjectManager_Render();
+        DrawEffect_TickAndCull();
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        self->environment->RenderSubsystemPass4_Timed();
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+        self->scene->Render();
+    }
+    self->hud->DrawMasked(g_hudPartMask16);
+    ((HudManager *)self->hud)->DrawAll();
+    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
+    HSD_StateInvalidate(0x7f);
+}
 int clCGamePC::Update()
 {
     clCGamePC *self = this;
@@ -287,18 +356,18 @@ int clCGamePC::Update()
         if (g_autoAccelerate == 0) {
             accelerator = input->GetAccelerator();
         } else {
-            accelerator = lbl_806D7324;
+            accelerator = 0.8f;
         }
         brake = input->GetBrake();
-        if (NokoNokoChallenge_HandleBrakeInput(self, accelerator < lbl_806D732C && brake < lbl_806D732C && IsRaceStarted()) == 1) {
-            accelerator = lbl_806D7328;
+        if (NokoNokoChallenge_HandleBrakeInput(self, accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) == 1) {
+            accelerator = 1.0f;
         }
         self->car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(self->car, 0);
         self->car->UpdateCamera(self->scene, 0);
     } else {
-        self->car->ApplyInput(lbl_806D7330, lbl_806D7330, lbl_806D7330, 1);
-        self->car->SetSpeedScale(lbl_806D7334);
+        self->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        self->car->SetSpeedScale(0.5f);
         CarObject_FrameUpdate(self->car, 0);
         ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(self->car->GetDriver()));
     }
@@ -343,7 +412,7 @@ int clCGamePC::Update()
         }
     }
     self->hud->SetSpeed(g_raceTimeRemaining);
-    self->hud->SetSpeedPercent(lbl_806D7344 * self->car->GetSpeedRatio());
+    self->hud->SetSpeedPercent(100.0f * self->car->GetSpeedRatio());
     self->hud->SetKartSpeed(self->car->GetCurrentSpeed());
     self->hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
@@ -386,89 +455,7 @@ int clCGamePC::Update()
 }
 extern "C" {
 
-
-/* === BiribiriLand_UpdateObstacles === */
-float PSVECSquareMag(Vec *v);
-extern const float lbl_806D7350;
-extern const float lbl_806D7354;
-extern const float lbl_806D7358;
-extern const float lbl_806D735C;
-extern const float lbl_806D7360;
-
-void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
-{
-    Vec nearest = {0.0f, 0.0f, 0.0f};
-    Vec camera = {0.0f, 0.0f, 0.0f};
-    Vec d;
-    float best = lbl_806D7350;
-    float dist;
-    unsigned int i;
-
-    if (GetCourseScene3D() != 0) {
-        CObj_GetEyePosition(GetCourseScene3D(), &camera);
-    }
-    for (i = 0; i < 9; i++) {
-        float lift;
-        obs->obstacles[i].phase += lbl_806D7328;
-        if (obs->obstacles[i].phase >= lbl_806D7354) {
-            obs->obstacles[i].phase = lbl_806D7330;
-        }
-        lift = lbl_806D7330;
-        if (g_biribiriObstacles[i].glow) {
-            lift = 5.0f * LUT_Sin12Bit(lbl_806D735C * obs->obstacles[i].phase) + 5.0f;
-        }
-        obs->obstacles[i].a.x = g_biribiriObstacles[i].a.x;
-        obs->obstacles[i].a.y = g_biribiriObstacles[i].a.y;
-        obs->obstacles[i].a.z = g_biribiriObstacles[i].a.z;
-        obs->obstacles[i].b.x = g_biribiriObstacles[i].b.x;
-        obs->obstacles[i].b.y = g_biribiriObstacles[i].b.y;
-        obs->obstacles[i].b.z = g_biribiriObstacles[i].b.z;
-        obs->obstacles[i].a.y += lift;
-        obs->obstacles[i].b.y += lift;
-        obs->obstacles[i].center.x = lbl_806D7334 * (obs->obstacles[i].a.x + obs->obstacles[i].b.x);
-        obs->obstacles[i].center.y = lbl_806D7334 * (obs->obstacles[i].a.y + obs->obstacles[i].b.y) + lbl_806D7360;
-        obs->obstacles[i].center.z = lbl_806D7334 * (obs->obstacles[i].a.z + obs->obstacles[i].b.z);
-        if (obs->obstacles[i].hit == 0) {
-            if (best < lbl_806D7330) {
-                nearest.x = obs->obstacles[i].center.x;
-                nearest.y = obs->obstacles[i].center.y;
-                nearest.z = obs->obstacles[i].center.z;
-                Vec3_Subtract(&nearest, &camera, &d);
-                best = PSVECSquareMag(&d);
-            } else {
-                Vec3_Subtract(&obs->obstacles[i].center, &camera, &d);
-                dist = PSVECSquareMag(&d);
-                if (dist < best) {
-                    best = dist;
-                    nearest.x = obs->obstacles[i].center.x;
-                    nearest.y = obs->obstacles[i].center.y;
-                    nearest.z = obs->obstacles[i].center.z;
-                }
-            }
-        }
-    }
-    clNormal3D_Exec(obs->model[6]);
-    if (dist >= lbl_806D7330) {
-        if (!SoundMgr_IsActive(0x91)) {
-            SoundMgr_PlaySE(0x91);
-        }
-        SoundMgr_SetPos(0x91, &nearest);
-    } else if (SoundMgr_IsActive(0x91)) {
-        SoundMgr_Stop(0x91);
-    }
-}
-
-
-} /* extern "C" */
-/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): never called. dynamic_cast builds the type
- * records while it is parsed, so the class names land here in .rodata, in
- * front of the Lakitu archive name, as in the target
- * (docs/notes/rtti_classes.md, clCGameDK precedent). */
-static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_cast<clCGamePC *>(p); }
-extern "C" {
-
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
-
 
 /* === extracted from auto_BiribiriLand_Destroy_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -575,7 +562,6 @@ clCGamePC::~clCGamePC()
     }
 }
 
-
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
 
 extern "C" {
@@ -634,7 +620,6 @@ struct BLObstacles {
         }
     }
 };
-
 
 clCGamePC::clCGamePC() {
     Vec pos;

@@ -6911,6 +6911,30 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## Reading the source order from where the objects of two sections sit (12-24, fable thread)
+
+BiribiriLand.cpp (not `-inline deferred`: functions are generated as they
+are parsed). Its pool has the RTTI name "clCGame" first (8 bytes, so
+.sdata2), ahead of the constant Draw reads, while .rodata has
+BiribiriLand_UpdateObstacles' two `Vec x = {0, 0, 0}` initialisers ahead of
+the longer class names, and the code order is Draw, Update,
+UpdateObstacles. Each kind of object is written at a different moment:
+
+- a local aggregate initialiser when its function is parsed;
+- the type records and class names when a `dynamic_cast` is parsed (or when
+  the first function that needs the table is generated);
+- a float literal when the function that reads it is generated;
+- the code of an inline function that is too large to expand right behind
+  its first user (docs/thread_tips.md, the 512 estimate).
+
+So the source had UpdateObstacles first (parsed, not generated: an inline
+function, as the obstacles' other helpers are), then the dynamic_cast, then
+Draw and Update, and UpdateObstacles' copy came out behind Update. Written
+that way the unit owns its whole pool 0x806D7318..0x806D7378 and
+sdata2_806D7320.c is gone. When the order of one section cannot be had by
+moving functions, put the objects of every section of the unit on one time
+line with the rules above before concluding that a function is missing.
+
 ## A pool constant no function order explains (12-24, fable thread)
 
 Measured on small files with a unit's flags (the method: compile a ten-line
