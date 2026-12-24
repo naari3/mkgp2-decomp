@@ -36,7 +36,7 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806D9960 | 82 | 0 | clFlowCard 73, clFlowEntry 9 |
 | sdata2_806D9E20 | 23 | 0 | clFlowGpPlease 23 |
 | sdata2_806DA080 | 21 | 0 | PlayerData 18, PlayerDataCard 13 |
-| sdata2_806DA260 | 9 | 0 | DisplayContext 7, clButtonLamp 2 |
+| sdata2_806DA268 | 7 | 0 | DisplayContext 7 |
 | sdata2_806DA570 | 32 | 0 | NamCamFlow 32 |
 | sdata2_806DA7E0 | 18 | 0 | clMnCardT01 18 |
 | sdata2_806DACA8 | 11 | 0 | clFlowEntryBT 11 |

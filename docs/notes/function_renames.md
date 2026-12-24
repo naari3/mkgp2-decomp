@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The lamp status bits are defined in clAdjustment.cpp (12-24, fable thread)
+
+No symbol changes. g_lamp0StatusBit and g_lamp1StatusBit moved from
+`src/game/autodata/sdata2_806DA260.c` to `extern "C" const unsigned char`
+definitions in `src/game/clAdjustment.cpp`; the rest of that autodata file
+is `sdata2_806DA268.c` (DisplayContext.c's constants). DisplayContext.c
+gained prototypes for C_MTXOrtho, GXSetViewport and PSMTXScale.
+
 ## The menu constants at 0x806DA848 are defined in clMnSetting.cpp (12-24, fable thread)
 
 No symbol changes. `src/game/autodata/sdata2_806DA848.c` is gone; its eleven

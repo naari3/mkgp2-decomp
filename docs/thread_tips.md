@@ -6928,6 +6928,25 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Integer constants read from .sdata2 are another file's objects (12-24, fable thread)
+
+Measured with clButtonLamp.cpp's flags: an integer or char constant the
+file itself defines never gives the target's `lbz r0, sym@sda21`. Defined
+ahead of the use (plain, `static`, a class member, an array read with a
+constant index, also through an inline that takes the index) the value is
+folded into the instruction; declared `extern const` and defined behind the
+use, the object goes to .sdata, not .sdata2 (floats and doubles do land in
+.sdata2 that way, Sci2Card.cpp). `extern const unsigned char name = 4;`
+with no earlier declaration is a .sdata2 object. So the reader saw only a
+declaration and another file defines the constant: for the lamp bits
+clAdjustment.cpp (the lamp test screen), whose .text is the only one linked
+between the pool's neighbours besides the reader's. The two bytes are padded
+to 8 on both sides, which already said "an object file of its own".
+In C a function's float literals are numbered before its int to float
+conversion constants (per function, in source order of the functions);
+DisplayContext.c's pool has the two conversion constants first, so a
+function ahead of its first one made them (docs/open_work.md).
+
 ## A pool numbered in two passes, and four more measurements (12-24, fable thread)
 
 Measured with NamCamFlow's flags (`-inline deferred,auto -rostr`), small

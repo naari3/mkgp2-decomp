@@ -577,9 +577,17 @@ constants: resultscene_nm1, BattleContinueScene, CardCreditFlow, AccoladeTA,
 NextRaceBT, clFlowCard; waits for ChoicePanelInline.h literals, fable
 thread), sdata2_806D9960 (clFlowCard + clFlowEntry; clFlowCard's keyboard
 pointers are not floats, clFlowEntry's order fails), sdata2_806DA080
-(PlayerData + PlayerDataCard, lane 2's card section), sdata2_806DA260
-(DisplayContext + clButtonLamp: lamp status bits are ints, DisplayContext's
-pool compiles longer),
+(PlayerData + PlayerDataCard, lane 2's card section), sdata2_806DA268
+(DisplayContext.c alone since 12-24; the lamp status bits in front of it are
+defined in clAdjustment.cpp now. With prototypes for C_MTXOrtho,
+GXSetViewport and PSMTXScale, added 12-24, the literals compile as floats and
+the pool has the target's seven values, but as 0.0, signed conversion,
+unsigned conversion, 480, ... where the target has unsigned conversion, signed
+conversion, 0.0, 480, .... In C a function's float literals are numbered
+first and its conversion constants after them (measured), and
+TextRenderer_DrawEntry, the first function, converts signed first, so the two
+conversion constants were made by a function ahead of it that is not in the
+image; integer zeros for the three LOD arguments change nothing),
 sdata2_806DBFE0 (BattleContinueScene + ContinueScene; ContinueScene's .data
 changes with literals), sdata2_806D5850 (ItemModelTables + the debug menu
 table).
