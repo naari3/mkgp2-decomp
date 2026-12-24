@@ -339,7 +339,6 @@ extern "C" {
 void SpritePairOwner_Tick(void *);
 int GetDisplayBufferIndex();
 extern PlayerData g_playerData;
-static inline PlayerCharacterView *GetPlayerCharacter() { return (PlayerCharacterView *)&g_playerData; }
 static inline void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }
@@ -349,7 +348,7 @@ static inline void EnterRace(int seed) {
     g_autoAccelerate = 0;
     InitPlayerSlot(seed, g_characterId);
     g_rendererGateFlag = 1;
-    GetPlayerCharacter()->SetCharacter(g_characterId);
+    ((PlayerCharacterView *)&g_playerData)->SetCharacter(g_characterId);
     FlowCoinDisplay_Show(-1);
 }
 static inline void UpdateFade(clFlowTaPlease *self) {

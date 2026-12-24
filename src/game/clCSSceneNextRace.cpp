@@ -33,7 +33,6 @@ void TitleStats_ResetRaceStagingState(clRankLog *);
 void RankLog_OnRoundComplete(clRankLog *);
 }
 
-static inline clRankLog *TitleTracker() { return SINGLETON_INSTANCE(g_rankLog); }
 
 #define LABEL(p, slot, text, y) p->DrawText(slot, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 #define COUNT_LABEL(p, text, y) p->DrawText(0, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
@@ -113,7 +112,7 @@ finish:
     if (s->GetCursor() == 0) {
         if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
             g_continueChosen = 1;
-            clRankLog *t = TitleTracker();
+            clRankLog *t = SINGLETON_INSTANCE(g_rankLog);
             if (t) {
                 TitleStats_ResetRaceStagingState(t);
                 RankLog_OnRoundComplete(t);
