@@ -6,6 +6,7 @@
     python3 -I tools/own_pool.py --all [--skip REGEX] [--max N]
     python3 -I tools/own_pool.py game/clFlow.cpp --lo 0x806D9880   # pool opens below the first named literal
     OWN_POOL_EXTEND=1 python3 -I tools/own_pool.py game/clCGameDK.cpp  # the unit owns the pool's start already
+                                                    # (or the run ends where its owned part starts)
 
 A unit qualifies when the pool objects its target code reads (SDA21
 relocations of build/GNLJ82/obj/<unit>.o) are read by no other unit and form
@@ -129,6 +130,7 @@ def all_addrs():
 
 
 EXTEND = {}
+EXTEND_HI = {}
 
 
 def load():
@@ -178,6 +180,9 @@ def load():
         for u, rs in byu.items():
             if u in own and len(rs) == 1 and own[u][1] == rs[0][1]:
                 cands[u] = rs[0]; EXTEND[u] = own[u][0]
+            # or the run ends where the owned part starts (clCpop)
+            elif u in own and len(rs) == 1 and rs[0][2] == own[u][0]:
+                cands[u] = rs[0]; EXTEND_HI[u] = own[u][1]
     return cands, name2addr, sizes
 
 
@@ -694,7 +699,7 @@ def convert(unit, run, name2addr, rd, renames, sizes):
         err, mapping = remap_keys(unit, old, obj, lo, hi, keys)
     if not err:
         ren2 = {mapping.get(k, k): v for k, v in keys.items() if mapping.get(k, k) is not None}
-        err = check(unit, obj, EXTEND.get(unit, lo), hi, name2addr, rd, ren2)
+        err = check(unit, obj, EXTEND.get(unit, lo), EXTEND_HI.get(unit, hi), name2addr, rd, ren2)
         if err == 'PAD8': err, pad8 = None, True
     maps2 = {}
     for u2 in others:
@@ -706,7 +711,7 @@ def convert(unit, run, name2addr, rd, renames, sizes):
     if not err:
         err = carve(lo, hi, af, arange, name2addr, pad8)
         if not err:
-            add_split(unit, EXTEND.get(unit, lo), hi)
+            add_split(unit, EXTEND.get(unit, lo), EXTEND_HI.get(unit, hi))
             write_keys(unit, mapping)
             for u2, m2 in maps2.items(): write_keys(u2, m2)
             drop_extern_renames(unit, lo, hi)

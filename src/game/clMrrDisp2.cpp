@@ -331,14 +331,11 @@ extern "C" void ItemPanel_DrawCaution(clMrrFace *owner, float x, float y, float 
     }
 }
 
-/* fakematch (pragma): opt_lifetimes off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
-#pragma push
-#pragma opt_lifetimes off
 extern "C" void ItemPanel_Draw(clMrrFace *self) {
     unsigned char saved=self->active;
     unsigned char visible=saved;
     float x=self->x, y=self->y, scale=self->scale;
+    float itemX, px, itemY, py, size;
     if (PanelSuppressed(self->render)==1) { self->active=0; visible=0; }
     ResCtrl rc;
     int layer=self->layer;
@@ -362,9 +359,8 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
         extra.SetScaleXY(0.7111111f*scale,0.7155963f*scale);
         if (visible) SpriteHandle_DrawOnce(&extra,self->layer);
     }
-    float px=g_itemPanelFacePartOffsets[4]*self->scale+x;
-    float py=g_itemPanelFacePartOffsets[5]*self->scale+y;
-    float size;
+    px=g_itemPanelFacePartOffsets[4]*self->scale+x;
+    py=g_itemPanelFacePartOffsets[5]*self->scale+y;
     if (self->alias<0) size=self->scale;
     else if (self->flip==0) {
         size=0.7111111f*self->scale;
@@ -382,12 +378,11 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     if (self->mark) {
         DrawPanelMark(self,self->active,mx,my,scale);
     }
-    x=g_itemPanelFacePartOffsets[8]*scale+x;
-    px=g_itemPanelFacePartOffsets[9]*scale+y;
-    DrawPanelItem(self,x,px,scale);
+    itemX=g_itemPanelFacePartOffsets[8]*scale+x;
+    itemY=g_itemPanelFacePartOffsets[9]*scale+y;
+    DrawPanelItem(self,itemX,itemY,scale);
     if (PanelSuppressed(self->render)==1) self->active=saved;
 }
-#pragma pop
 
 clMrrDisp2::~clMrrDisp2() {
     for (int i=7; i>=0; --i) {

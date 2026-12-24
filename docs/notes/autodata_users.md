@@ -9,7 +9,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | data_8041C7E0 | 7 | 1 | DbgMenu 6 |
 | data_80491200 | 1 | 1 |  |
 | data_8049B550 | 1 | 1 |  |
-| data_804EEF78 | 2 | 0 | ContinueScene 2, autodata/sdata_806D0970 2 |
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
 | rodata_8032CB38 | 15 | 0 | autodata/data_8041C7E0 13, DbgMenu 2 |
 | rodata_8032D098 | 16 | 0 | DbgMenu 16 |
@@ -17,7 +16,7 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | rodata_8039C600 | 1 | 1 |  |
 | rodata_803BFEF8 | 1 | 0 | clCardErrCheck 1 |
 | rodata_803BFF40 | 2 | 0 | clMnCardT00 2, clMnCardT01 2, clMnCardT0 1 |
-| rodata_803EFEA0 | 23 | 17 | autodata/sdata_806D0970 5, ContinueScene 4, ContinueSceneTick 1 |
+| rodata_803EFEA0 | 20 | 17 | ContinueScene 4, ContinueSceneTick 1 (3 RTTI names moved to SceneRoleRender 12-24) |
 | rodata_803F0824 | 2 | 1 | ContinueScene 1 |
 | rodata_803F08B4 | 1 | 0 | ContinueScene 1 |
 | rodata_803F1048 | 2 | 2 |  |
@@ -57,5 +56,5 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata_806CF2F8 | 11 | 0 | DrawEffectSpriteFx 6, DrawEffectCoinFx 2, DbgMenu 2, autodata/data_8041C7E0 1 |
 | sdata_806CF3C0 | 35 | 0 | Item_PumpShot 9, Item_SuperStar 6, Item_Tick_EiyoDrink 6, HeartCompoundItem 5, Item_Tick_MameDrink 5, ResourceTable_GetFlagsByte 2 |
 | sdata_806CFEF0 | 12 | 0 | clEnemyParam 10, PathRule 1, AI_GetHitCooldown 1 |
-| sdata_806D0970 | 4 | 0 | ContinueScene 4, SceneRoleRender 3, autodata/data_804EEF78 2, ContinueSceneTick 1 |
+| sdata_806D0970 | 1 | 0 | ContinueScene, ContinueSceneTick (type info moved to SceneRoleRender 12-24) |
 | sdata_806D09C8 | 1 | 0 | KartChoiceFinish 1, PlayerData 1 |

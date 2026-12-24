@@ -539,14 +539,14 @@ boundaries.
 | sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
 | sdata2_806D7130 | clCGameKP | lbl_806D7270 is declared as something else than a float (`OWN_POOL_EXTEND=1` widens an owned range since 12-24; clCGameDK took its pool that way) |
 | sdata2_806D7300 | clCGameMR | literal order (tried with `OWN_POOL_EXTEND=1`) |
-| sdata2_806D7320 | BiribiriLand | literal order (tried with `OWN_POOL_EXTEND=1`) |
+| sdata2_806D7320 | BiribiriLand | literal order, one object: with every label a literal (`OWN_POOL_EXTEND=1`) the floats come in the target's order, but the RTTI name "clCGame" (0x806D7318, the unit's owned part) lands after Update's and BiribiriLand_UpdateObstacles' constants instead of first. The RTTI data is written right before the destructor (the first function that references the vtable, generated after UpdateObstacles), apparently when that reference is met, not by the class action (`tools/inltrace.py game/BiribiriLand 'CLASSACT\|DATA\|SRCFN'`); declaring Draw first in the class changes nothing. In the target something before Draw references the vtable or the RTTI. In the target object only `.rela.sdata` (+0xC, the name pointer of `__RTTI__7clCGame`) reads 0x806D7318; no code does. Moving the `clCGamePC_CheckType` stand-in (dynamic_cast) in front of Draw puts "clCGame" in front of Update's constants, but the class-name strings then move in .rodata too and UpdateObstacles reads its table 24 bytes off (12-24 04:10Z) |
 | sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
-| sdata2_806D8B00 | clItemboxCheck | FindWithinRadiusXZ's text changes with literals |
+| sdata2_806D8B00 | clItemboxCheck | FindWithinRadiusXZ's text changes with literals: only the 0.0 and pos->z swap f29 and f30 (the hoisted constant gets a vreg above every named local, the target's `py` sits between pz and px). Tried 12-24: four statement orders, four declaration orders, no `py`/`lim` temporaries, `const float py`, initialised declarations, file-scope `static const float` (folded into literals); all give the same swap |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
-| sdata2_806D9E20 | clFlowGpPlease | literal order |
+| sdata2_806D9E20 | clFlowGpPlease | literal order (255 before 640/480 in clFilterNode::Draw; thread_tips. Also tried 12-24: a function-local `static const float` 255 is weak, sits at the front and the literal is still pooled at the end) |
 | sdata2_806DA428 | clEnemyRunInterface | a header alias shared with another unit, and a dynamic initializer reads lbl_806DA548 |
 | sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
-| sdata2_806DAEC0 | clCpop | same: it already owns the range after it (0x806DAED8) |
+| sdata2_806DAEC0 | clCpop | literal order. `OWN_POOL_EXTEND=1` also takes a run that ends where the owned part starts (12-24 04:10Z); the target run is 0, 16, 24, 0.5, 1.0 and an unread 0.0, and the owned part then has 1.0 and 0.0 again, so the target's pool holds both constants twice. Compiled with literals, each comes once (0, 16, 24, 0.5, 1.0, 0.95, ...) |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
 | sdata2_806DBF80 | CardPrintFlow | named g_nameKeys*Ptr objects in the run |
@@ -579,10 +579,12 @@ table).
   when those units are merged into their file.
 - Debug menu: data_8041C7E0, rodata_8032CB38, rodata_8032D098 (DbgMenu;
   the tables reference each other, docs/wip/DbgMenu_PreloadResourceTree_r1a.cpp).
-- Continue screen: data_804EEF78, rodata_803EFEA0, rodata_803F0824,
-  rodata_803F08B4, sdata_806D0970 (ContinueScene, ContinueSceneTick,
-  SceneRoleRender; the objects reference each other across .data/.sdata, and
-  ContinueScene's own pool fails above).
+- Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
+  sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
+  ContinueSceneTick). The hand-built type info of RsContinue00 (names,
+  base lists, RTTI records; data_804EEF78 and the rest of sdata_806D0970) is
+  emitted by SceneRoleRender.cpp since 12-24 (RODATA_ALIGN4_TUS in
+  configure.py). What is left waits for ContinueScene's own pool (above).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast

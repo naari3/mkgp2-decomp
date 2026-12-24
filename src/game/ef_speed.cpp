@@ -113,8 +113,8 @@ extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o) {
     if (o->active) o->active->Reset();
     o->active = 0;
     o->mode = 0;
-    void *render = o->kart->GetDriver();
-    ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
+    KartDriver *render = o->kart->GetDriver();
+    ItemEffectBus_ClearMask(render->itemBus, 0ULL);
 }
 
 

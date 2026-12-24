@@ -6849,6 +6849,34 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## A value in "the wrong" saved register: where its local is declared (12-24)
+
+`opt_lifetimes off` marks usually stand for this. Symptom: without the
+pragma one value lands in a different saved register and every instruction
+is otherwise right; the fakematch source reuses an unrelated variable for it
+(`px = ... + y`) so that, with lifetimes off, it keeps that variable's
+register.
+
+The register of a value that is born late does not depend on which
+registers are free at that point. It depends on where its local is
+**declared** among the other locals. Measured in `ItemPanel_Draw`
+(clMrrDisp2.cpp), floats `x, y, scale` (f31 f30 f29), `px, py, size`
+(f28 f27 f26), and a last pair computed at the very end:
+
+| the y local is declared | it gets |
+| --- | --- |
+| right after `scale`, or before `px` | f30 (y's, which dies there) |
+| between `px` and `py` | f28 (target) |
+| between `py` and `size` | f27 |
+| after `size`, or at the point of use | f26 |
+| not at all (expression as argument) | f30 |
+
+So try the declaration position before anything else: declare the locals
+in one list near the top and move the late one through the list. Here
+`float itemX, px, itemY, py, size;` matches with no pragma and no reused
+variable. An expression temporary and a reassigned earlier variable never
+reach the lower registers, which is why the reuse looked necessary.
+
 ## A pointer read twice with nothing stored between: two inline accessors (12-24)
 
 clEnemyThink::Collide was held by `#pragma opt_common_subs off`. All the
@@ -9013,7 +9041,8 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
 - car.cpp ItemEffectTable::TickStatus (lane 2, 12-24): the `void *fx`
   local typed `TornadoEffect *` swaps fx and the bus (r30/r31); with
   `fx = (TornadoEffect *)this->owner->tornado.get();`, a cast to its own
-  type as in clMnCardT0, it matches.
+  type as in clMnCardT0, it matches. Both casts are marked fakematch
+  (docs/matching_rules.md section 3: casts only for register allocation).
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
@@ -9253,3 +9282,78 @@ per function, objdump labels a multi-section object wrongly):
   `addi r3,self,16` (the target folds 0x10 into the load offset);
   `&self->entries[k]` and `self->entries + k` give the addi+lwzx form the
   file's comment warns about. GetEntrySubStruct takes the class.
+
+## Reading the colouring trace: a recipe for register-only diffs (12-24 04:30Z, lane 1)
+
+For a function whose diff is only register numbers. Collected from
+MainUpdate (car.cpp), the KartMovement PhysicsStep block, clItemboxCheck
+and the older notes above ("mwcc-debugger", "PCBComm_Process").
+
+1. Trace: `python3 -I tools/mwtrace.py UNIT FN --only COLOR,VREG,PCODE`
+   (FN is the link name). To trace a variant without touching the tree,
+   copy the source elsewhere and call `mwtrace.command(UNIT)`, swap the
+   source argument and `-o`, and run with `MWCC_TRACE=<file>
+   MWCC_TRACE_FN=<FN>` (lane 1's wrappers: mwt.py in
+   /mnt/project-files/lane1/car_genorder/; a whole trial tree for
+   KartMovement works the same way with `cwd` set to the copy).
+2. Map target registers to vregs: `PCODE pre` lines are the code before
+   allocation (f32+/r32+ virtual), `PCODE post` the same code with machine
+   registers. Line them up with the target asm by offsets and opcodes and
+   write down, for each vreg that differs, ours and the target's register.
+3. Read `COLOR` lines top to bottom: that is the colouring order (highest
+   vreg first; high-degree nodes are pushed first). Each node takes the
+   lowest register none of its already coloured neighbours (`nb=`) holds:
+   volatile registers first, otherwise a fresh non-volatile from r31/f31
+   down. The first differing node in this order is the cause; every later
+   difference usually follows from it. Check by hand: with the first node
+   fixed, recompute the next ones from their `nb=` lists.
+4. Where the numbers come from:
+   - named locals of the function: lowest numbers, in reverse declaration
+     order;
+   - arguments and locals of an expanded inline function: `@N` temporaries
+     above every named local, also in reverse declaration order;
+   - everything else (loads, products, CSE and hoisted constants): fresh
+     numbers above those, in the order the code is generated.
+   So a value can move up only by being created later, and a fresh value
+   can never sit below a named one. Declaration order matters only between
+   names of the same kind.
+5. Seen so far:
+   - MainUpdate: ev and sl2 had to colour between obj and id, so id, sl2,
+     ev and obj had to be locals of one inline function (CmuStateBody).
+   - KartMovement PhysicsStep (trial without the size knob): the only real
+     difference is the order of two fresh values, the projected copy's x
+     load (f700) and the dot's z product (f703). 703 is coloured first and
+     takes f3, 700 then f4; the negated dot (@ temporary f104) finds f3
+     free. With 700 above 703, 700 gets f3, 703 f4, and f104 gets f9 by
+     itself, as in the target (its neighbours then hold f0..f8, f11, f12).
+     In `Vec3c projected(n.x, n.y, n.z)` the y and z arguments are named
+     temporaries (f106, f105) and x is a fresh load made at its use.
+   - clItemboxCheck FindWithinRadiusXZ with literals: the hoisted 0.0 gets
+     a fresh number above the named `pz`, so no statement or declaration
+     order can put it between pz and px (eight forms gave the same swap).
+   - ItemAliasSprite::Draw (mark at its DrawPrimarySprites): the target
+     keeps the receiver in r31, coloured before every named local, so it is
+     a temporary above them (the mark's loop variable `last`), not `this`
+     (argument r32, coloured last, r29). An inline returning its argument
+     (`self = DrawPrimarySprite(this)`) or the whole body in an inline taking
+     `self` is copy-propagated back to `this` (94 lines).
+   - clDNStartDino SetEmberPosition (mark at the volatile velocity): in the
+     target vx, vy, vz survive as temporaries numbered below sx, sy, sz, so
+     the scale registers are coloured first (f3, f2, f1) and the velocity
+     loads after them (f4, f3, f2). Read plainly they are copy-propagated
+     into fresh loads, coloured first (26 lines). Not fixed by a multiply
+     helper taking the velocity as an argument (either order) or by passing
+     the three components as arguments of SetEmberPosition (the loads are
+     then hoisted, 32). Copying ember->vel into a local Vec3f member by
+     member at the top keeps the three as surviving values and gives every
+     register of the target, but the three loads then come before the
+     position stores (16 lines); the same member copies placed where the
+     target loads them are propagated again (26). The target's loads sit
+     right after the previous position store with nothing between load and
+     use, so what keeps them named there is still open.
+6. Levers that change numbering, in the order to try: declaration order
+   within one kind; moving a value into or out of an inline helper (named
+   temporary versus fresh); creating a value later in the code (statement
+   order, argument order: by-value arguments that are inline calls are
+   evaluated last argument first); a named block local declared right
+   after the local it must follow (PCBComm_Process).
