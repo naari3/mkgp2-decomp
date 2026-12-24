@@ -5,7 +5,7 @@ lbl_802E94FC	.rodata	0x10	0	0	src/game/BootDispatcher.cpp
 CObj_GlobalProjPushFrame_rodata_802E96B8	.rodata	0xc	2	0	src/game/Scene3D.c
 Terrain_WallEdgeTest_rodata_802E9828	.rodata	0x10	1	0	src/game/Terrain.c src/game/autodata/rodata_802E9828.c
 CourseEnvironment_rodata_802EB440	.rodata	0x90	3	0	src/game/CourseEnvironment_tables.inc
-CarObject_HandleItemEffect_rodata_802ED94C	.rodata	0x98	1	0	src/game/car.cpp
+sHandledEffectItems	.rodata	0x98	1	0	src/game/car.cpp
 KartItem_PerFrameStep_rodata_802ED9F4	.rodata	0xc	1	0	src/game/car.cpp
 CardSaveData_Parser_rodata_80315378	.rodata	0x3fc	1	0	include/game/CardChecksumPoolPrivate.h
 CardSaveData_Parser_rodata_8031587C	.rodata	0xb0	1	0	include/game/CardChecksumPoolPrivate.h
@@ -70,8 +70,8 @@ PlayerData_GrantItem_rodata_8039CCCC	.rodata	0x18	1	0	src/game/PlayerData.cpp
 lbl_8039E9A0	.rodata	0xc	0	0	src/game/clFlowKart_Init.c
 AI_CalcLapSpeedBonus_rodata_8039FD90	.rodata	0x438	0	0	include/game/AI_CalcLapSpeedBonus_pool.h
 clMnSelYes_DrawCredits_rodata_803C25A8	.rodata	0xa8	1	0	src/game/clMnYesNoWindow.cpp
-clCrsDisp_rodata_803C4BF8	.rodata	0x18	2	0	include/game/types/clCrsDisp.h src/game/clCrsDisp.cpp
-clCSPartsContPlayerBT_Update_rodata_803C53C0	.rodata	0x10	1	0	src/game/clCSPartsContPlayerBT.cpp
+g_crsDispPosByMode	.rodata	0x18	2	0	include/game/types/clCrsDisp.h src/game/clCrsDisp.cpp
+g_contPlayerIconKeyByState	.rodata	0x10	1	0	src/game/clCSPartsContPlayerBT.cpp
 lbl_803C57FC	.rodata	0x264	0	0	src/game/clCSSceneAccoladeTA_rodata.inc
 clCSSceneAccoladeTA_rodata_803C5A60	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
 clCSSceneAccoladeTA_rodata_803C5AD8	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
@@ -99,10 +99,10 @@ lbl_803C60E8	.rodata	0x22c	3	0	src/game/clCSSceneAccoladeTA_rodata.inc
 lbl_803DB4B8	.rodata	0xe0	0	0	src/game/FaceEffect.cpp
 lbl_803DB630	.rodata	0xa0	0	0	src/game/FAllDisp.cpp
 ItemSelectState_rodata_803DC0C0	.rodata	0xb4	0	0	include/game/ItemSelectRefillPrivate.h src/game/clFlowItem.cpp
-ItemLocalizedName_rodata_803DE9AC	.rodata	0x524	2	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
-ItemAliasLocalizedVariant_rodata_803DFF74	.rodata	0xed0	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
-ItemLocalizedName_rodata_803E2914	.rodata	0x4f4	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
-ItemAliasLocalizedVariant_rodata_803E3868	.rodata	0xed0	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+g_itemNameTextJp	.rodata	0x524	2	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+g_itemDescTextJp	.rodata	0xed0	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+g_itemNameTextEn	.rodata	0x4f4	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+g_itemDescTextEn	.rodata	0xed0	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
 JointTracks_rodata_803E5D38	.rodata	0xc	0	0	src/game/MapAnim.cpp
 lbl_803EEC38	.rodata	0x40	0	0	src/game/MapAnim.cpp
 lbl_803EEC78	.rodata	0x34	0	0	src/game/MapAnim.cpp
@@ -151,8 +151,8 @@ CarObject_HandleItemEffect_data_803F75D0	.data	0x1c	1	0	src/game/car.cpp
 lbl_803F776C	.data	0x14	0	0	src/game/autodata/data_803F776C.c
 clMenuInput_data_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
 clMenuInput_vtable_803FDF40	.data	0x10	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
-CardTaskChecks_data_803FE480	.data	0x140	1	0	include/game/nsWakeup/clSteerChecker.h include/game/types/nsWakeup.h
-CardTaskWaitInput_DrawByButtons_data_803FE5FC	.data	0xc0	1	0	include/game/nsWakeup/clButtonChecker.h include/game/types/nsWakeup.h
+g_steerCheckerLines	.data	0x140	1	0	include/game/nsWakeup/clSteerChecker.h include/game/types/nsWakeup.h
+g_buttonCheckerLines	.data	0xc0	1	0	include/game/nsWakeup/clButtonChecker.h include/game/types/nsWakeup.h
 clGame_data_8040E204	.data	0x24c	0	0	src/game/clGame.c
 sdata_806CEFE0_data_8040F0A4	.data	0xc	1	0	src/game/autodata/sdata_806CF198.c
 HitMessageOverlay_data_80419DD4	.data	0xc	0	0	include/game/HitMessageOverlay.h
@@ -194,8 +194,8 @@ YesNoButtonR_RTTI_806D02C8	.sdata	0x8	0	0	src/game/clMnYesNoWindow.cpp
 lbl_806D0978	.sdata	0x8	2	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
 clRsContinue00_Update_data_806D0980	.sdata	0x8	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
 clRsContinue00_Update_data_806D0988	.sdata	0x8	0	0	src/game/autodata/sdata_806D0970.c
-HSD_CObjSetCurrent_data_806D0D48	.sdata	0x4	1	0	src/sysdolphin/baselib/cobj_private.h
-HSD_CObjSetCurrent_data_806D0D4C	.sdata	0x4	1	0	src/sysdolphin/baselib/cobj_private.h
+ref_width	.sdata	0x4	1	0	src/sysdolphin/baselib/cobj_private.h
+ref_height	.sdata	0x4	1	0	src/sysdolphin/baselib/cobj_private.h
 NamCam_GetImageHandle_bss_806D1074	.sbss	0x4	0	1	src/game/NamCam.c
 TornadoEffect_bss_806D10A8	.sbss	0x4	0	4	src/game/TornadoEffect.c
 PCBComm_BuildBroadcastSlot_bss_806D12A0	.sbss	0x1	1	0	src/game/PCBCheck.c src/game/clGame.c

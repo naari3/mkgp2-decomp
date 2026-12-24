@@ -417,7 +417,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 ### M56. 6 TUs 80218F5C..80219FF4 (score 12.0)
 - **note: 5 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/anon_80218F40_nm1.cpp, game/anon_80218F40_setpath.cpp, game/anon_80218F40_exact2.cpp, game/anon_80218F40_nm2.cpp, game/anon_80218F40_exact3.cpp**
 - TUs: `game/anon_80218F40_nm1.cpp` (Matching), `game/anon_80218F40_nm1_tail.cpp` (NonMatching), `game/anon_80218F40_setpath.cpp` (Matching), `game/anon_80218F40_exact2.cpp` (Matching), `game/anon_80218F40_nm2.cpp` (Matching), `game/anon_80218F40_exact3.cpp` (Matching)
-- evidence: 4 shared objects {".rodata": 1, ".sdata2": 3}, e.g. `clCrsDisp_rodata_803C4BF8`, `lbl_806DAF40`, `lbl_806DAF44`, `lbl_806DAF48`
+- evidence: 4 shared objects {".rodata": 1, ".sdata2": 3}, e.g. `g_crsDispPosByMode`, `lbl_806DAF40`, `lbl_806DAF44`, `lbl_806DAF48`
 - not yet matching: 1: UpdateMarkers__9clCrsDispFv [reg] 99.95%; touching the shared data: 1
   - smallest merge for `UpdateMarkers__9clCrsDispFv [reg] 99.95%`: 6 TUs `game/anon_80218F40_nm1.cpp` .. `game/anon_80218F40_exact3.cpp` (5 Matching)
 

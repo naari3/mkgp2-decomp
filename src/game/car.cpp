@@ -975,7 +975,7 @@ static const ItemCatEntry16 sBossGrabItems[1] = {
     {107, 60, -1, -1},
 };
 /* The items CarObject::HandleItemEffect takes on (321 and 322 have no names yet). */
-static const int CarObject_HandleItemEffect_rodata_802ED94C[38] = {
+static const int sHandledEffectItems[38] = {
     ITEM_DASH_KINOKO, ITEM_STAR, ITEM_PRINCESS_DRINK, ITEM_SHELL_BODY, ITEM_WARIO_CAR, ITEM_TAMAGO_BODY, ITEM_MIRACLE_KINOKO, ITEM_STAR_BANANA,
     ITEM_POWER_ESA, ITEM_MONSTER_SHIELD, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU, ITEM_NINNIKU, ITEM_MELON,
     ITEM_GENKI_KINOKO, ITEM_OISII_BANANA, ITEM_REIKONKA, ITEM_FAIRY, ITEM_MONSTER_ESA, ITEM_KYODAIKA_KINOKO, 321, ITEM_NURUNURU_KINOKO,
@@ -3617,7 +3617,7 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17
 
     found = 0;
     for (i = 0; i < 38; i++) {
-        if (itemId == (int)CarObject_HandleItemEffect_rodata_802ED94C[i]) {
+        if (itemId == (int)sHandledEffectItems[i]) {
             found = 1;
             break;
         }
