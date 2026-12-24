@@ -35,10 +35,10 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, void *groundY);
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, int mode);
 #else

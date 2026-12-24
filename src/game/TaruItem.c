@@ -27,7 +27,7 @@ extern void Item_BounceOffWall(float restitution, float c, struct ItemObject *, 
 static inline void Item_BounceOffWall_ByValue(float restitution, float c, ItemObject *self, Vec normal, int a, int b) { Item_BounceOffWall(restitution, c, self, &normal, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(struct ItemObject *, float gravity, int *landed, float *groundY);
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else

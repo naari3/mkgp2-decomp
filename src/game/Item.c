@@ -478,7 +478,7 @@ return 0;
 }
 
 /* ==== game/ItemMotion.c (0x800d957c) ==== */
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int mode);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
 float gravity)

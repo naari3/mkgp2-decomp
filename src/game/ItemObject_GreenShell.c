@@ -57,7 +57,7 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float a, float b, float c);
@@ -76,7 +76,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 }
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
@@ -91,7 +91,7 @@ extern void Vec3_AddNormalizedXZ(ItemObject *, struct Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, struct Vec *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *e, Vec pos, float scale, float alpha);

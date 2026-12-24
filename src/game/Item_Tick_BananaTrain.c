@@ -15,7 +15,7 @@ typedef float Mtx44[4][4];
 struct ItemObject;
 extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
 extern int ItemCollision_Check(struct ItemObject *self);
-extern int Item_AdvanceFallingDrop(struct ItemObject *self, float f, void *a, float *out);
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"

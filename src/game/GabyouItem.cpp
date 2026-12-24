@@ -73,7 +73,7 @@ struct Vec;
 int Item_CheckWallCollision(ItemObject *,Vec *,struct Vec *);
 int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
 double sin(double);
-int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
+int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, kind); }
@@ -115,7 +115,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 extern "C" {
 void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
+int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 void ItemObject_DecrementCategoryBudget(ItemObject *);
 #ifdef __MWERKS__

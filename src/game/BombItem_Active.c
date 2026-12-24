@@ -38,7 +38,7 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float x, float y, ItemObject *self, Vec n, int a, int b) { Item_BounceOffWall(x, y, self, &n, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, int *hit);
@@ -54,7 +54,7 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 #ifdef __MWERKS__
 extern Vec JointByName_GetWorldPosition(void *, const char *);
 #else

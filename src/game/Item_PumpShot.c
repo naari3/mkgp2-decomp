@@ -33,7 +33,7 @@ extern int Item_CheckWallCollision(ItemObject *self, struct Vec *out, struct Vec
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
 #include "game/clGame.h"
 
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
@@ -269,7 +269,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/SpriteSlot.h"
 extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 void Item_Tick_PumpShot(ItemObject *self)
 {

@@ -70,7 +70,7 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *offset, unsigned int timer, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 {
@@ -644,7 +644,7 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
@@ -846,7 +846,7 @@ extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *offset, unsigned int timer, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);

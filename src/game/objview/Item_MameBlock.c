@@ -40,7 +40,7 @@ extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
 extern int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
-extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *height, void *normal) { return ItemObject_GetGroundTypeAt(&pos, height, normal); }
@@ -256,7 +256,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec a0, void *
 extern void ItemTracker_ReleaseLock(ItemObject *);
 extern int Item_CheckWallCollision(ItemObject *, Vec *, int);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 

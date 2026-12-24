@@ -158,7 +158,7 @@ extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 #include "game/SoundMgr_SE.h"
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #include "game/ItemHitRegistry.h"

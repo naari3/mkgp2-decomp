@@ -246,7 +246,7 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemHitRegistry.h"
 extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *groundY);
 #ifdef __MWERKS__
 struct Vec;
@@ -258,7 +258,7 @@ static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec p
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);

@@ -27,7 +27,7 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
  * unit used to get from `#pragma auto_inline off`. */
 #define OJAMAFRAME_ASSERT(cond) ((void)0)
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -141,7 +141,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }

@@ -24,7 +24,7 @@
 #include "game/clGame.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
-extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 #include "game/KartItem.h"
 extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, (float *)&b); }
@@ -49,8 +49,8 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern void Item_BounceOffWall(float k1, float k2, struct ItemObject *self, float *normal, int se, int flag);
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, (float *)&n, se, flag); }
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern int Item_AdvanceProjectileSimple(float k1, float k2, struct ItemObject *self, float *anchor);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
@@ -187,7 +187,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         pos = self->position;
-        ItemObject_GetGroundTypeAt((float *)&pos, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&pos, &sub->u14.groundY, 0);
         if ((int)(unsigned char)self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -214,7 +214,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         ShellItem_Fall(&self->velocity.y, -0.1f);
     }
     pos2 = self->position;
-    if (ItemObject_GetGroundTypeAt((float *)&pos2, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
         self->position.y = self->position.y + (groundY - sub->u14.groundY);
         sub->u14.groundY = groundY;
     }
@@ -314,7 +314,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 1;
             self->sprite.castShadow = 1;
             posCopy = self->position;
-            ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;

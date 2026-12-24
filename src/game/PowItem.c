@@ -15,7 +15,7 @@
 #include "game/SpriteSlot.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
-extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 #include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(float *out, float *mtx);
 extern void Vec3_Subtract_DestFirst(float *dst, float *a, float *b);
@@ -66,7 +66,7 @@ extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 struct Vec;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-extern void Item_BounceOffWall(float f1, float f2, struct ItemObject *self, Vec *normal, int a, int b);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
 extern void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int mode);
@@ -177,7 +177,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         posCopy = self->position;
-        ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
         if ((int)(unsigned char)self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -223,7 +223,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             PowItem_Fall(&self->velocity.y, -0.1f);
         }
         probePos = self->position;
-        if (ItemObject_GetGroundTypeAt((float *)&probePos, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(&probePos, &groundY, 0) != 0) {
             self->position.y = self->position.y + (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }
@@ -509,7 +509,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         Vec3_Add_DestFirst((float *)&sum, &self->position.x, &self->velocity.x);
         probe = sum;
-        if (ItemObject_GetGroundTypeAt((float *)&probe, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(&probe, &groundY, 0) != 0) {
         switch (self->subStep) {
         case 1:
             if (sum.y < 1.2f * self->scale + groundY) {

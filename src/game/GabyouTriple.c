@@ -48,7 +48,7 @@ extern int ItemCollision_Check(struct ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(Vec *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
-extern void Item_BounceOffWall(float f1, float f2, struct ItemObject *self, Vec *normal, int a, int b);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
 extern float Item_ProbeLateralGroundPitch(Vec *pos, float yaw, float a, float b);
 extern float AngleStepForward_OrSnap(float current, float target, float step);

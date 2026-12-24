@@ -18,7 +18,7 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 extern double sin(double);
 extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 extern const float g_mukadeHeadHeights[];
-extern signed char ItemObject_GetGroundTypeAt();
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
