@@ -28,6 +28,8 @@ typedef struct ItemSelect {
     void Reset(unsigned char newValue);
     unsigned char IsBusy(KartDriver *kart);
     void RollSlot();
+    void DrawUIHelperIfActive();
+    void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, int frame, float value);
 #endif
 } ItemSelect;
 

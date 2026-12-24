@@ -144,21 +144,21 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
+static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, (float *)&pos, ch); }
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     Vec posCopy;
-    Vec localPos;
-    Vec localVel;
-    Vec sePos3;
-    Vec sePos4;
-    Vec wallVec;
-    Vec sePos7;
     float range;
     void *o;
     float speedCap;
@@ -219,13 +219,9 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        localVel = self->velocity;
-        localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        sePos3 = self->position;
-        SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos3, 0);
+        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
@@ -244,8 +240,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
-            sePos4 = self->position;
-            SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos4, 0);
+            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
@@ -259,10 +254,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        wallVec = wallResult;
-        Item_BounceOffWall(0.2f, 2.0f, self, &wallVec, 0, 0);
-        sePos7 = self->position;
-        SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos7, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
+        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;

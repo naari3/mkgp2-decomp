@@ -407,7 +407,6 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
-void DistanceSwitchList_Update(SwitchList *);
 #include "sysdolphin/baselib/jobj.h"
 void PSMTXCopy(void *, void *);
 void Occluder_FreeAll();
@@ -468,7 +467,7 @@ void CourseEnvironment::RenderObjects() {
     for (i = 0; i < 8; ++i) {
         if (this->renderers[i]) this->renderers[i]->Cull();
     }
-    if (this->objectManager) DistanceSwitchList_Update(this->objectManager);
+    if (this->objectManager) this->objectManager->Update();
     if (this->joint48) HSD_JObjSetFlags(this->joint48, JOBJ_HIDDEN);
     if (this->models[0]) {
         if (this->joint28 && this->joint2C) {

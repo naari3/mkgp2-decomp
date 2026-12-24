@@ -17,17 +17,17 @@
 #include "game/DrawEffectSpawn.h"
 
 #include "game/ItemObjectManager.h"
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
+#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec g;
 
     switch (self->step) {
     case 0:
-        g = self->position;
-        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case 1:
@@ -116,7 +116,6 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
-    Vec posCopy;
     float range;
     float speedCap;
     int collision;
@@ -127,8 +126,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
         self->sprite.castShadow = 1;
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;

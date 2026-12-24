@@ -11,8 +11,7 @@
  * solved"). */
 #include "game/types/BBox.h"
 extern "C" {
-extern unsigned char Cull_SphereInFrustum(Vec3 *, float);
-extern unsigned char Cull_SphereVisible(Vec3 *, float);
+#include "game/Cull_SphereInFrustum.h"
 }
 #define BBOX_ASSERT(cond) ((void)0)
 

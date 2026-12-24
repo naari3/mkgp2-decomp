@@ -199,7 +199,7 @@ void DemoRace::Draw() {
             this->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
-            if (g_currentLap < g_totalLaps + 1) ItemSelect_DrawUIHelperIfActive(g_itemSelects[0]);
+            if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawUIHelperIfActive();
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
@@ -246,7 +246,7 @@ unsigned char DemoRace::Tick() {
     }
     g_carObjects[0]->ApplyInput(steer, pedal, brake, IsRaceStarted());
     g_carObjects[0]->FrameUpdate(0);
-    ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, buttons, 0, brake);
+    g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
     RankingMgr_UpdatePositions(this->ai);
     if ((unsigned char)IsRaceStarted() == 1) {
         Checkpoint163 *a = Path_LookupCheckpointOffset(this->paths, 0, 0);

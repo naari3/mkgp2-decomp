@@ -10,7 +10,6 @@ struct SpriteAnimHandle;
 extern "C" {
 #endif
 
-void SpriteAnimParamBlock_SetAnimParamCached(struct SpriteAnimHandle *block, int oldParam, int newParam);
 void SpriteAnimHandle_Flush(struct SpriteAnimHandle *self);
 
 #ifdef __cplusplus

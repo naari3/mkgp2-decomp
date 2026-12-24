@@ -67,9 +67,10 @@ unsigned int clRom_GetActiveCount(void)
     return g_romActiveCountPeak;
 }
 
-void *Archive_GetCurrent(clRom *self) {
-    return self->archive;
 }
+
+void *clRom::GetCurrent() {
+    return archive;
 }
 
 clRom::~clRom() {

@@ -1758,7 +1758,7 @@ extern const char *lbl_803FFDF0_p19[10];
 
 
 extern char g_itemGetReceiptText[64];
-extern int ItemAlias_DestToSource(int, unsigned char *);
+#include "game/ItemAlias.h"
 
 
 static inline int Receipt_ItemClass(int item) {

@@ -47,6 +47,8 @@ struct KartDriver;
 extern void ItemHit_Dispatch(ItemObject *, int, int, struct KartDriver *);
 #include "game/ShellPile.h"
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
@@ -85,7 +87,6 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
 {
     Vec sound;
     Vec base;
-    Vec velocity;
     Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->target));
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -103,8 +104,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
         item->state = ITEM_STATE_DONE;
         item->step = ITEM_STEP_SETUP;
     } else {
-        velocity = state->anchor;
-        Vec3_AddNormalizedXZ(item, &state->vel, &velocity);
+        Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
         Item_DecayVelocityScalar(item, 5.0f);
         item->rotation.x = BuildOrientationFromYaw(0.26179934f + item->rotation.x);

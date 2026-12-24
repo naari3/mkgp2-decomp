@@ -81,7 +81,7 @@ void KartInfoPanel::SetPos(float x, float y) {
 
 extern "C" {
 
-void ItemInfoPanel_SetItem(KartInfoPanel *self, int item, unsigned char loadText)
+void KartInfoPanel::SetItem(int item, unsigned char loadText)
 {
     short v;
     int a;
@@ -90,24 +90,24 @@ void ItemInfoPanel_SetItem(KartInfoPanel *self, int item, unsigned char loadText
     v = Item_GetTier(item);
     if (v >= 0) {
         a = v + 0x17A3;
-        Sprite_SetAnimParam(self->sprite.p, self->params[0], a);
-        self->params[0] = a;
+        Sprite_SetAnimParam(this->sprite.p, this->params[0], a);
+        this->params[0] = a;
     }
     v = Item_GetOverlayIcon(item);
     if (v >= 0) {
         a = v + 0x1E1D;
-        Sprite_SetAnimParam(self->sprite.p, self->params[1], a);
-        self->params[1] = a;
+        Sprite_SetAnimParam(this->sprite.p, this->params[1], a);
+        this->params[1] = a;
     }
     if (Item_GetIconSprite(item, 0) >= 0) {
         a = (short)Item_GetIconSprite(item, 0);
-        Sprite_SetAnimParam(self->sprite.p, self->params[2], a);
-        self->params[2] = a;
+        Sprite_SetAnimParam(this->sprite.p, this->params[2], a);
+        this->params[2] = a;
     }
     if (loadText) {
-        self->name.text = Item_GetLocalizedName(item);
+        this->name.text = Item_GetLocalizedName(item);
         for (i = 0; i < 3; i++) {
-            self->subs[i].text = Item_GetLocalizedAsset(item, i);
+            this->subs[i].text = Item_GetLocalizedAsset(item, i);
         }
     }
 }

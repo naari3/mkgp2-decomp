@@ -609,8 +609,7 @@ void *g_savedMObjDefaultClass;
 extern "C" const char lbl_80376FC4[];
 extern "C" const char AdjustColorMObj_InitClass_rodata_80376FD8[];
 extern "C" int hsdObjIsDescendantOf(void *obj, void *info);
-extern "C" void *HSD_MObjGetDefaultClass(void);
-extern "C" void HSD_MObjSetDefaultClass(void *info);
+#include "sysdolphin/baselib/mobj.h"
 extern "C" void hsdInitClassInfo(MObjClassView *, MObjClassView *, const char *, const char *, unsigned int, unsigned int);
 extern "C" void *HSD_TExpCnst(void *val, int comp, int ctype, void **list);
 extern "C" void *HSD_TExpTev(void **list);
@@ -664,7 +663,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list
 #pragma cplusplus on
 extern "C" void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern "C" void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
-extern "C" HSD_TObj *HSD_MObjGetTObj(void *mobj);
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
 C_REGION_BEGIN

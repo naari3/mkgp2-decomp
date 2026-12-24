@@ -29,7 +29,7 @@ void JObjTree_GetBounds(HSD_JObj *jobj, Vec3 *min, Vec3 *max);
 void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 float Vec3_Magnitude(Vec3 *v);
 void HSD_JObjClearFlags(HSD_JObj *jobj, unsigned int flags);
-unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
+#include "game/Cull_SphereInFrustum.h"
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 #include "game/clGame.h"
 float (*KartDriver_GetKartRootMtx(struct KartDriver *kart))[4];

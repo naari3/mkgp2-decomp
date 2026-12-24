@@ -693,7 +693,7 @@ int clGameSingle::Update()
     }
     g_carObjects[0]->ApplyInput(accel, steer, brake, started);
     g_carObjects[0]->FrameUpdate(held);
-    ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, held, 1, steer);
+    g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, steer);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CoinJumpFlasher_Toggle(g_carObjects[0]);
     }
@@ -899,7 +899,7 @@ void clGameSingle::Draw()
         }
         this->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
         if (g_currentLap < g_totalLaps + 1) {
-            ItemSelect_DrawUIHelperIfActive(g_itemSelects[0]);
+            g_itemSelects[0]->DrawUIHelperIfActive();
         }
         this->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                    g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);

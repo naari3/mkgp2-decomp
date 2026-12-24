@@ -45,7 +45,6 @@ extern "C" {
 #include "game/CreditMgr.h"
 extern unsigned char g_flowTitleActive;
 #include "game/clFlow.h"
-int CreditMgr_GetCreditCount(int arg);
 void SetSyncTarget(int target);
 /* Returns the attract-mode clAttract (ZoneList_Attract.cpp), a clJobRunner. */
 clJobRunner *clAttract_Create(void);

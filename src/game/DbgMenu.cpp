@@ -327,9 +327,6 @@ extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
 extern void clItemBoxManager_GetOrCreate(void *table);
-extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
-extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
-extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
 }
 
 
@@ -389,6 +386,9 @@ public:
     virtual unsigned char Update();
     virtual void Draw();
     virtual ~clHidaka_test02();
+    void PollInput();
+    void SelectStage();
+    void UpdateCamera();
     int state;
     int inited;
     unsigned char quit;
@@ -1057,19 +1057,19 @@ clHidaka_test01::~clHidaka_test01()
 unsigned char clHidaka_test02::Update()
 {
     clHidaka_test02 *self = this;
-    DbgScene03_TplTest_PollInput(self);
+    self->PollInput();
     switch (self->state) {
     case 0:
-        DbgScene03_TplTest_SelectStage(self);
+        self->SelectStage();
         break;
     case 1:
-        DbgScene03_TplTest_UpdateCamera(self);
+        self->UpdateCamera();
         break;
     }
     return 0;
 }
 
-extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
+void clHidaka_test02::PollInput()
 {
     InputPlayer *pad;
     float x;
@@ -1084,21 +1084,21 @@ extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
     float vn;
     float vp;
 
-    self->quit = 0;
-    self->next = 0;
-    self->save = 0;
-    self->inc = 0;
-    self->dec = 0;
-    self->b11 = 0;
-    self->b12 = 0;
-    self->b13 = 0;
-    self->b14 = 0;
-    self->yawP = 0.0f;
-    self->yawN = 0.0f;
-    self->pitchP = 0.0f;
-    self->pitchN = 0.0f;
-    self->zoomP = 0.0f;
-    self->zoomN = 0.0f;
+    this->quit = 0;
+    this->next = 0;
+    this->save = 0;
+    this->inc = 0;
+    this->dec = 0;
+    this->b11 = 0;
+    this->b12 = 0;
+    this->b13 = 0;
+    this->b14 = 0;
+    this->yawP = 0.0f;
+    this->yawN = 0.0f;
+    this->pitchP = 0.0f;
+    this->pitchN = 0.0f;
+    this->zoomP = 0.0f;
+    this->zoomN = 0.0f;
     pad = Pad0();
     x = ((InputAxes *)pad)->StickX();
     y = ((InputAxes *)pad)->StickY();
@@ -1137,86 +1137,86 @@ extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
     }
     if (useZ) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            self->b13 = 1;
+            this->b13 = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            self->b14 = 1;
+            this->b14 = 1;
         }
-        self->zoomP = vn;
-        self->zoomN = vp;
+        this->zoomP = vn;
+        this->zoomN = vp;
     } else if (useY) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            self->b11 = 1;
+            this->b11 = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            self->b12 = 1;
+            this->b12 = 1;
         }
-        self->pitchP = vn;
-        self->pitchN = vp;
+        this->pitchP = vn;
+        this->pitchN = vp;
     } else {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            self->inc = 1;
+            this->inc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            self->dec = 1;
+            this->dec = 1;
         }
-        self->yawP = vn;
-        self->yawN = vp;
+        this->yawP = vn;
+        this->yawN = vp;
     }
     if (pad->IsPressed(0x2000) == 1) {
         if (pad->IsHeld(INPUT_ACCEL) == 1 && pad->IsHeld(INPUT_BRAKE) == 1) {
-            self->save = 1;
+            this->save = 1;
         } else {
-            self->next = 1;
+            this->next = 1;
         }
     }
     if (pad->IsPressed(0x400) == 1) {
-        self->quit = 1;
+        this->quit = 1;
     }
 }
 
-extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
+void clHidaka_test02::SelectStage()
 {
     int row;
 
-    if (self->next) {
-        self->sel = (self->sel + 1) % 4;
+    if (this->next) {
+        this->sel = (this->sel + 1) % 4;
     }
-    if (self->inc) {
-        switch (self->sel) {
+    if (this->inc) {
+        switch (this->sel) {
         case 0:
-            self->cup = (self->cup + 8) % 9;
+            this->cup = (this->cup + 8) % 9;
             break;
         case 1:
-            self->lr = (self->lr + 1) % 2;
+            this->lr = (this->lr + 1) % 2;
             break;
         case 2:
-            self->rev = (self->rev + 1) % 2;
+            this->rev = (this->rev + 1) % 2;
             break;
         case 3:
-            self->variant = (self->variant + 3) % 4;
+            this->variant = (this->variant + 3) % 4;
             break;
         }
-    } else if (self->dec) {
-        switch (self->sel) {
+    } else if (this->dec) {
+        switch (this->sel) {
         case 0:
-            self->cup = (self->cup + 10) % 9;
+            this->cup = (this->cup + 10) % 9;
             break;
         case 1:
-            self->lr = (self->lr + 3) % 2;
+            this->lr = (this->lr + 3) % 2;
             break;
         case 2:
-            self->rev = (self->rev + 3) % 2;
+            this->rev = (this->rev + 3) % 2;
             break;
         case 3:
-            self->variant = (self->variant + 5) % 4;
+            this->variant = (this->variant + 5) % 4;
             break;
         }
     }
     row = 0;
     OverlayText(2, 0, row++, "[select]");
-    OverlayText(2, 0, self->sel + 1, ">>");
-    switch (self->cup) {
+    OverlayText(2, 0, this->sel + 1, ">>");
+    switch (this->cup) {
     case 0:
         OverlayText(2, 2, row++, "stage:TEST");
         break;
@@ -1245,7 +1245,7 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
         OverlayText(2, 2, row++, "stage:DN_STADIUM");
         break;
     }
-    switch (self->lr) {
+    switch (this->lr) {
     case 0:
         OverlayText(2, 2, row++, "type:SHORT");
         break;
@@ -1253,7 +1253,7 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
         OverlayText(2, 2, row++, "type:LONG");
         break;
     }
-    switch (self->rev) {
+    switch (this->rev) {
     case 0:
         OverlayText(2, 2, row++, "direction:STRAIGHT");
         break;
@@ -1261,7 +1261,7 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
         OverlayText(2, 2, row++, "direction:REVERSE");
         break;
     }
-    switch (self->variant) {
+    switch (this->variant) {
     case 0:
         OverlayText(2, 2, row, "timezone:DAYTIME");
         break;
@@ -1275,115 +1275,115 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
         OverlayText(2, 2, row, "timezone:MIDNIGHT");
         break;
     }
-    if (self->quit) {
-        self->state = 1;
-        self->inited = 0;
+    if (this->quit) {
+        this->state = 1;
+        this->inited = 0;
     }
 }
 
-extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
+void clHidaka_test02::UpdateCamera()
 {
     int row;
 
-    if (self->inited == 0) {
-        g_cupId = self->cup;
-        g_longRoundFlag = self->lr;
-        SetReverseRoundFlag(self->rev);
-        g_courseVariantIdx = self->variant;
-        self->env = new CourseEnvironment;
-        self->scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
-        GetStartPosition(0, &self->pos.x, &self->pos.y, &self->pos.z);
-        self->pos.y += 20.0f;
-        self->yaw = 0.017453289f * GetCourseStartYaw();
-        self->pitch = 0.0f;
-        self->dist = 100.0f;
-        OrbitOffset(&self->target, self, self->dist);
-        Vec3_Add_DestFirst(&self->target, &self->pos, &self->target);
-        self->obj = new clNormal3D(g_itemDescriptorTable[14].model, 1);
-        self->mode = 0;
-        Vec3_Copy(&self->c, &self->target);
-        Vec3_Copy(&self->a, &self->pos);
-        Vec3_Copy(&self->b, &self->pos);
+    if (this->inited == 0) {
+        g_cupId = this->cup;
+        g_longRoundFlag = this->lr;
+        SetReverseRoundFlag(this->rev);
+        g_courseVariantIdx = this->variant;
+        this->env = new CourseEnvironment;
+        this->scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
+        GetStartPosition(0, &this->pos.x, &this->pos.y, &this->pos.z);
+        this->pos.y += 20.0f;
+        this->yaw = 0.017453289f * GetCourseStartYaw();
+        this->pitch = 0.0f;
+        this->dist = 100.0f;
+        OrbitOffset(&this->target, this, this->dist);
+        Vec3_Add_DestFirst(&this->target, &this->pos, &this->target);
+        this->obj = new clNormal3D(g_itemDescriptorTable[14].model, 1);
+        this->mode = 0;
+        Vec3_Copy(&this->c, &this->target);
+        Vec3_Copy(&this->a, &this->pos);
+        Vec3_Copy(&this->b, &this->pos);
         clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
-        self->inited = 1;
+        this->inited = 1;
     }
-    if (self->next) {
-        self->mode = (self->mode + 1) % 4;
-        if (self->mode == 2) {
-            Vec3_Copy(&self->pos, &self->a);
+    if (this->next) {
+        this->mode = (this->mode + 1) % 4;
+        if (this->mode == 2) {
+            Vec3_Copy(&this->pos, &this->a);
         }
-        if (self->mode == 3) {
-            Vec3_Copy(&self->pos, &self->b);
+        if (this->mode == 3) {
+            Vec3_Copy(&this->pos, &this->b);
         }
-        self->yaw = Vec3_HorizontalYawTo(&self->pos, &self->target);
-        self->pitch = Vec3_PitchTo(&self->pos, &self->target);
-        self->dist = Vec3_DistanceSqrt(&self->pos, &self->target);
+        this->yaw = Vec3_HorizontalYawTo(&this->pos, &this->target);
+        this->pitch = Vec3_PitchTo(&this->pos, &this->target);
+        this->dist = Vec3_DistanceSqrt(&this->pos, &this->target);
     }
-    switch (self->mode) {
+    switch (this->mode) {
     case 0: {
-        int changed = TurnYawPitch(self);
-        if (0.1f < self->zoomP || 0.1f < self->zoomN) {
+        int changed = TurnYawPitch(this);
+        if (0.1f < this->zoomP || 0.1f < this->zoomN) {
             Vec3 v;
-            OrbitOffset(&v, self, 3.0f * self->zoomP);
-            Vec3_Add_DestFirst(&self->pos, &self->pos, &v);
-            OrbitOffset(&v, self, (-3.0f) * self->zoomN);
-            Vec3_Add_DestFirst(&self->pos, &self->pos, &v);
+            OrbitOffset(&v, this, 3.0f * this->zoomP);
+            Vec3_Add_DestFirst(&this->pos, &this->pos, &v);
+            OrbitOffset(&v, this, (-3.0f) * this->zoomN);
+            Vec3_Add_DestFirst(&this->pos, &this->pos, &v);
             changed = 1;
         }
         if (changed) {
             Vec3 v;
-            OrbitOffset(&v, self, self->dist);
-            Vec3_Add_DestFirst(&self->target, &self->pos, &v);
-            Vec3_Copy(&self->c, &self->target);
-            Vec3_Copy(&self->a, &self->pos);
-            Vec3_Copy(&self->b, &self->pos);
+            OrbitOffset(&v, this, this->dist);
+            Vec3_Add_DestFirst(&this->target, &this->pos, &v);
+            Vec3_Copy(&this->c, &this->target);
+            Vec3_Copy(&this->a, &this->pos);
+            Vec3_Copy(&this->b, &this->pos);
         }
         break;
     }
     case 1: {
-        int changed = Zoom(self, TurnYawPitch(self));
+        int changed = Zoom(this, TurnYawPitch(this));
         if (changed) {
             Vec3 v;
-            OrbitOffset(&v, self, self->dist);
-            Vec3_Add_DestFirst(&self->target, &self->pos, &v);
-            Vec3_Copy(&self->c, &self->target);
+            OrbitOffset(&v, this, this->dist);
+            Vec3_Add_DestFirst(&this->target, &this->pos, &v);
+            Vec3_Copy(&this->c, &this->target);
         }
         break;
     }
     case 2:
     case 3: {
-        int changed = Zoom(self, TurnYawPitch(self));
+        int changed = Zoom(this, TurnYawPitch(this));
         if (changed) {
             Vec3 v;
-            OrbitOffset(&v, self, self->dist);
-            Vec3_Subtract_DestFirst(&self->pos, &self->target, &v);
-            if (self->mode == 2) {
-                Vec3_Copy(&self->a, &self->pos);
+            OrbitOffset(&v, this, this->dist);
+            Vec3_Subtract_DestFirst(&this->pos, &this->target, &v);
+            if (this->mode == 2) {
+                Vec3_Copy(&this->a, &this->pos);
             } else {
-                Vec3_Copy(&self->b, &self->pos);
+                Vec3_Copy(&this->b, &this->pos);
             }
         }
         break;
     }
     case 4: {
-        LerpPos(self, self->b, self->a);
-        self->t += 0.008333334f;
-        if (1.0f < self->t) {
-            self->mode = self->savedMode;
-            Vec3_Copy(&self->pos, &self->saved);
+        LerpPos(this, this->b, this->a);
+        this->t += 0.008333334f;
+        if (1.0f < this->t) {
+            this->mode = this->savedMode;
+            Vec3_Copy(&this->pos, &this->saved);
         }
         break;
     }
     }
-    if (self->mode != 4 && self->save) {
-        self->savedMode = self->mode;
-        Vec3_Copy(&self->saved, &self->pos);
-        self->mode = 4;
-        self->t = 0.0f;
+    if (this->mode != 4 && this->save) {
+        this->savedMode = this->mode;
+        Vec3_Copy(&this->saved, &this->pos);
+        this->mode = 4;
+        this->t = 0.0f;
     }
     row = 0;
     OverlayText(2, 0, row++, "[viewer]");
-    switch (self->mode) {
+    switch (this->mode) {
     case 0:
         OverlayText(2, 0, row++, "move all");
         break;
@@ -1401,28 +1401,28 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         break;
     }
     row++;
-    OverlayText(2, 0, row++, "target:%f, %f, %f", self->c.x, self->c.y, self->c.z);
-    OverlayText(2, 0, row++, " start:%f, %f, %f", self->a.x, self->a.y, self->a.z);
-    OverlayText(2, 0, row, "   end:%f, %f, %f", self->b.x, self->b.y, self->b.z);
+    OverlayText(2, 0, row++, "target:%f, %f, %f", this->c.x, this->c.y, this->c.z);
+    OverlayText(2, 0, row++, " start:%f, %f, %f", this->a.x, this->a.y, this->a.z);
+    OverlayText(2, 0, row, "   end:%f, %f, %f", this->b.x, this->b.y, this->b.z);
     if (Pad0()->IsPressed(0x800)) {
-        DebugPrintf("\t%f, %f, %f, %f\n\n", self->c.x, self->c.z, self->a.x, self->a.z);
+        DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
     }
-    CObj_LoadIntoGX(self->scene, &self->pos);
-    CObj_ApplyViewport(self->scene, &self->target);
-    SetCourseScene3D(self->scene);
+    CObj_LoadIntoGX(this->scene, &this->pos);
+    CObj_ApplyViewport(this->scene, &this->target);
+    SetCourseScene3D(this->scene);
     clItemBoxManager_Update(ItemBoxMan());
-    self->env->UpdateAndCullZones_Timed();
-    if (self->quit) {
+    this->env->UpdateAndCullZones_Timed();
+    if (this->quit) {
         delete g_itemBoxManager;
         g_itemBoxManager = 0;
-        delete self->env;
-        self->env = 0;
-        delete self->scene;
-        self->scene = 0;
-        Object_DtorWithGXSync(self->obj, 1);
-        self->obj = 0;
-        self->state = 0;
-        self->inited = 0;
+        delete this->env;
+        this->env = 0;
+        delete this->scene;
+        this->scene = 0;
+        Object_DtorWithGXSync(this->obj, 1);
+        this->obj = 0;
+        this->state = 0;
+        this->inited = 0;
     }
 }
 

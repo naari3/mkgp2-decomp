@@ -25,14 +25,14 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, void *, int flag);
+static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
 
 #include "game/MathInline.h"
 
 static inline void PlaySE(ItemObject *self)
 {
-    Vec sePos;
-    sePos = self->position;
-    SoundMgr_PlaySE_Positional(0x87, &sePos, 0);
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
 }
 
 static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
@@ -200,6 +200,10 @@ extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 extern double sin(double);
@@ -208,12 +212,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     Vec posCopy;
-    Vec sePos2;
-    Vec localPos;
-    Vec localVel;
-    Vec sePos4;
-    Vec wallVec;
-    Vec sePos7;
     float range;
     float speedCap;
 
@@ -257,8 +255,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.x *= 0.2f;
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
-        sePos2 = self->position;
-        SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
+        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 1;
@@ -266,10 +263,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        localVel = self->velocity;
-        localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
@@ -289,8 +283,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
-            sePos4 = self->position;
-            SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos4, 0);
+            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
@@ -304,10 +297,8 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        wallVec = wallResult;
-        Item_BounceOffWall(0.2f, 2.0f, self, &wallVec, 0, 0);
-        sePos7 = self->position;
-        SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos7, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
+        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;

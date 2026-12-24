@@ -221,8 +221,8 @@ void clCSPartsChallenge::Update() {
             SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
             SoundMgr_Play(0x1A);
             int idx = cup - 1;
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9C, g_resultCupModelRes[idx][0]);
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9D, g_resultCupModelRes[idx][1]);
+            anims[1]->SetAnimParamCached(0xA9C, g_resultCupModelRes[idx][0]);
+            anims[1]->SetAnimParamCached(0xA9D, g_resultCupModelRes[idx][1]);
         }
         break;
     case 4:

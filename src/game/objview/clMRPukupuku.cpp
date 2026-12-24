@@ -10,7 +10,7 @@ extern "C" {
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *, int);
-unsigned char Cull_SphereVisible(Vec3 *, float);
+#include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
 void Object_SetJObjPositionVec(struct clNormal3D *, Vec3 *);
 void Object_SetJObjRotationX(struct clNormal3D *, float);

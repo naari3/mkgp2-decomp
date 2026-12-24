@@ -11,7 +11,7 @@
 
 extern "C" {
 void __assert(char *, int, char *);
-unsigned char Cull_SphereVisible(Vec3f *, float);
+#include "game/Cull_SphereInFrustum.h"
 void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 void clNormal3D_Exec(struct clNormal3D *);

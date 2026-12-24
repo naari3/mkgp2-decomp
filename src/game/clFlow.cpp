@@ -146,7 +146,6 @@ void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
-void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
 int SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
 int GetDisplayBufferIndex();
 void SetKartVariant(int); void SetTableVariant(int);

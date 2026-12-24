@@ -79,7 +79,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     SpriteGroup_CreateOrInit(&anims[0], g_titleResultGroup0Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, (-26.0f), 45.0f);
-    SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1ad4, 0x1ad9);
+    anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
     anims[1]->sprite->alpha = 0.0f;
     SpriteAnim_SetFlag(anims[1]->sprite, 1);
     texts[0] = new TextManager;
@@ -157,7 +157,7 @@ void clCSPartsGetTitle::Update() {
         }
         if (s->timer >= 15.0f) {
             s->anims[2]->Reload(0x1dd);
-            SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
+            s->anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
             s->anims[0]->Reload(0x1c1);
             s->anims[1]->sprite->alpha = 1.0f;
             s->texts[0]->color = 0xFFFFFFFF;
@@ -178,7 +178,7 @@ void clCSPartsGetTitle::Update() {
                 SpriteHandle_SetCornerAlpha(s->sprite, 0);
                 SpriteHandle_SetActiveFlag(s->sprite, 1);
                 s->anims[2]->Reload(0xc7);
-                SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
+                s->anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
                 s->prompt = new SpritePairOwner(0x74, 0x4a, 0x1874, 0x1875, 5);
                 s->prompt->SetFrontPos(346.0f, 454.0f);
                 s->prompt->SetFrontHandlePos(400.0f, 450.0f);
@@ -211,7 +211,7 @@ void clCSPartsGetTitle::Update() {
         }
         if (15.0f == s->timer) {
             s->anims[2]->Reload(0xc8);
-            SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ada);
+            s->anims[2]->SetAnimParamCached(0x1ad4, 0x1ada);
         }
         if (s->timer >= 20.0f) {
             int v = (int)(255.0f * ((s->timer - 20.0f) / 10.0f));
@@ -222,7 +222,7 @@ void clCSPartsGetTitle::Update() {
             s->state = 6;
             s->timer = 0.0f;
             s->anims[2]->Reload(0x1dd);
-            SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ada);
+            s->anims[2]->SetAnimParamCached(0x1ad4, 0x1ada);
             s->detail = new ChoicePanel(0, 1, 0);
             RSDetail_SetPos(s->detail, 213.0f, 320.0f, 426.0f, 320.0f);
             s->scale = 10.0f;
