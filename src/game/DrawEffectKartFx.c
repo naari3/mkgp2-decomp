@@ -2697,7 +2697,6 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
  * One TU: both functions address the shared parameter pool (.rodata
  * 0x80329E20..) through one section anchor (regalloc_patterns 13). */
 
-const Vec g_kartTrailOffset = { 0.0f, 0.0f, 0.0f };
 
 void EffectVfx10_KartTrail_Tick(DrawEffect *self)
 {
@@ -2705,7 +2704,6 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     float m[4][4];
     float t[4][4];
     Vec slide;
-    Vec off;
     KartFxState *payload;
 
     payload = (KartFxState *)&self->children[0]->target;
@@ -2777,7 +2775,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
 
     self->scale = 1.5f * self->param[2];
     if (self->slot.visible) {
-        off = g_kartTrailOffset;
+        Vec off = { 0.0f, 0.0f, 0.0f };
         off.z = -8.0f * self->param[2];
         Matrix4_Copy(m, root);
         Matrix4_Identity(t);
