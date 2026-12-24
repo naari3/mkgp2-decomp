@@ -130,7 +130,7 @@ struct HSD_JObj;
 extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
 extern void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-extern void Object_SetJObjPositionVec(struct clNormal3D *obj, Vec *pos);
+extern void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void Object_SetJObjRotationY(struct clNormal3D *obj, float v);
 extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 

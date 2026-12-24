@@ -27,7 +27,7 @@ int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
 void Object_SetColorRGBA(struct clNormal3D *obj, int, float r, float g, float b, float a);
 void Object_StartAnim(struct clNormal3D *, float, float, float);
-void Object_SetJObjPositionVec(struct clNormal3D *obj, void *pos);
+void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjRotationX(struct clNormal3D *obj, float v);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
