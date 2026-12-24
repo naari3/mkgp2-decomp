@@ -32,4 +32,15 @@ void RaceScene_ClearPlayerSlotPointers(void);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct clObjCollChecker;
+extern struct clObjCollChecker *g_objCollChecker;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLGAMEMAIN_H */

@@ -334,7 +334,7 @@ extern unsigned long strlen(const char *);
 extern unsigned int g_gameMode;
 extern unsigned char g_lakituDropStarted;
 #include "game/clObjCollChecker.h"
-extern struct clObjCollChecker *g_objCollChecker;
+#include "game/clGameMain.h"
 extern unsigned int g_ezTopUseMenuSystem;
 extern class clShadowManager *g_shadowAreaMgr;
 extern clRankLog *g_rankLog;
