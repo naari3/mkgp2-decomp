@@ -341,20 +341,9 @@ extern double sin(double);
 extern double cos(double);
 }
 struct C7Quat { float x,y,z,w; ~C7Quat() {} };
-static inline float PositiveRoot(float squared) {
-    double guess = __frsqrte(squared);
-    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
-    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
-    guess = 0.5 * guess * (3.0 - squared * (guess * guess));
-    volatile float result = (float)(squared * guess);
-    return result;
-}
-static inline void Root(float &squared) {
-    if (squared > 0.0f) squared = PositiveRoot(squared);
-}
 static inline void Normalize(Vec3c* v) {
     float length=v->z*v->z+(v->x*v->x+v->y*v->y);
-    Root(length);
+    length = MathInline_sqrtf(length);
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
     else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
@@ -370,13 +359,9 @@ static inline void NormalizeCopy(Vec3c* v, const Vec3c* src) {
     float y=src->y;
     *v=*src;
     float length=LengthSquared(src->x,y,z);
-    Root(length);
+    length = MathInline_sqrtf(length);
     if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
     else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
-}
-static inline float RowRoot(float squared) {
-    if (squared > 0.0f) return PositiveRoot(squared);
-    return squared;
 }
 static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     float z = row[2];
@@ -384,7 +369,7 @@ static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     v->x = row[0];
     v->y = y;
     v->z = z;
-    float length = RowRoot(LengthSquared(row[0], y, z));
+    float length = MathInline_sqrtf(LengthSquared(row[0], y, z));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -699,7 +684,7 @@ static inline float ArmLengthSquared(float x, float y, float z) {
 static inline void ArmNormalizeCopy(Vec3c* v, const Vec3c* src) {
     float squared=ArmLengthSquared(src->x,src->y,src->z);
     *v=*src;
-    float length=Root(squared);
+    float length=MathInline_sqrtf(squared);
     if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
     else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
 }

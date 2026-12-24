@@ -7008,6 +7008,14 @@ The same `Tuned` is in clEnemyThink.cpp and clEnemyRunInterface.cpp (lane
   calls by `MathInline_sqrtf` gives the same object in Scene3D.c,
   QuadFrame.cpp, clObjCollChecker.cpp, CarBodyDamage.cpp (ArmAxisRoot),
   clMrrDisp2.cpp, Item_Kamen.c, clCGameDN.cpp and KartMovement.cpp.
+- CarBodyDamage.cpp had three more shapes of the same root: PositiveRoot
+  (no test, a volatile result) under `Root(float &)` and `RowRoot`, and a
+  `Root` in ItemEffectImpactArmPrivate.h. All of them as MathInline_sqrtf
+  (`length = MathInline_sqrtf(length);`) give the same object; replacing
+  only some of them does not (registers differ), so swap them together.
+- Header copies left: PathCursor.h (PathCursor's own, many users) and the
+  KART_SPEED_ROOT macro of kartmove/speed_private.h (labels for the
+  doubles, KartMovement is parked).
 - Not done: Terrain.c (its copy names the 0.5 and 3.0 doubles by label,
   the shared one differs), ShadowAreaMgr.cpp (MathInline.h includes
   game/types/Vec3f.h, whose `typedef Vec3 Vec3f` collides there), Item.c
