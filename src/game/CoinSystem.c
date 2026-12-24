@@ -668,7 +668,7 @@ unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
 void HSD_JObjSetFlags(void *, unsigned int);
 void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
-unsigned char Terrain_GetGroundHeight(float *, float *, float *, unsigned int *);
+#include "game/Terrain.h"
 }
 static inline void CoinCleanup()
 {
@@ -707,7 +707,7 @@ static inline void CoinFill(CoinSpawn *table, int mode)
             ((Coin *)((unsigned char *)g_coinRows + offset))->timer = 0.0f;
             ((Coin *)((unsigned char *)g_coinRows + offset))->scale = 0.0f;
             if ((cursor->flags & 1) && Terrain_GetGroundHeight(
-                &((Coin *)((unsigned char *)g_coinRows + offset))->pos.x, &height, 0, 0)) {
+                &((Coin *)((unsigned char *)g_coinRows + offset))->pos, &height, 0, 0)) {
                 ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = height;
             }
             for (k = 0; k < 5; k++) {
