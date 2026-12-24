@@ -74,7 +74,14 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **slot, const int *ids, int flag,
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *h, int oldParam, int newParam);
 }
 
-#include "game/FlowCardCheckUnlock_private.h"
+#include "game/FlowCardCheckInterface.h"
+
+inline clFlowCCInterface::~clFlowCCInterface() {}
+
+struct SpritePairOwner;
+#include "game/types/clFlowProcess.h"
+
+#include "game/types/clFlowCardCheck.h"
 
 
 extern "C" const Vec2 g_cardCheckTitlePos;
