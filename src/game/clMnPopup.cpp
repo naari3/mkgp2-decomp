@@ -48,11 +48,11 @@ static inline bool CanUpdate(clMnTaskInterface *t) {
 }
 
 static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
-    return (clMnTaskInterface *)((FlowSceneList *)list)->Find(id);
+    return list->Find(id);
 }
 
 static inline void TaskInsert(clMnTaskManager *list, clMnTaskInterface *task, int mode) {
-    ((FlowSceneList *)list)->Add((clMnTaskInterface *)task, mode);
+    list->Add(task, mode);
 }
 
 /* Message popup window. */
@@ -550,8 +550,8 @@ static inline int CloseMsgPopupQueued() {
     if (g_popupTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *f = ((FlowSceneList *)g_popupTasks)->Find(0);
-    clMnTaskInterface *t = (clMnTaskInterface *)f;
+    clMnTaskInterface *f = g_popupTasks->Find(0);
+    clMnTaskInterface *t = f;
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
         if (p->state < 4) {
@@ -587,8 +587,8 @@ static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
             int layer = g_popupLayer;
             TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
         }
-        clMnTaskInterface *f = ((FlowSceneList *)g_popupTasks)->Find(0);
-        clMnTaskInterface *t = (clMnTaskInterface *)f;
+        clMnTaskInterface *f = g_popupTasks->Find(0);
+        clMnTaskInterface *t = f;
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
             p->x = 320.0f;

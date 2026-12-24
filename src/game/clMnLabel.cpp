@@ -44,7 +44,7 @@ static void HoldZero(clFloatCounter *c) {
 }
 
 static inline clMnLabel *CastMnLabel(clMnTaskInterface *task) {
-    return dynamic_cast<clMnLabel *>((clMnTaskInterface *)task);
+    return dynamic_cast<clMnLabel *>(task);
 }
 
 static inline void SetScaleXY(ResCtrl &c, float sx, float sy) {
@@ -198,6 +198,6 @@ extern "C" int clMnLabel_Add(int cur) {
         return 0;
     }
     int layer = g_labelLayer;
-    g_labelTasks->Add((clMnTaskInterface *)new clMnLabel(cur, layer, 0), 2);
+    g_labelTasks->Add(new clMnLabel(cur, layer, 0), 2);
     return 1;
 }

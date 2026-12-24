@@ -109,7 +109,7 @@ inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
     hitPenalty = 0.0f;
     selectedKart = -1;
     for (int i = 0; i < 8; ++i) {
-        KartDriver *driver = (KartDriver *)g_aiPairRecords[i].driver;
+        KartDriver *driver = g_aiPairRecords[i].driver;
         if (driver && driver->slot >= 0 && driver->slot <= 3) {
             selectedKart = i;
             break;
@@ -471,7 +471,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
     for (i = 0; i < 8; ++i) {
         p = &g_aiPairRecords[i];
         if (p && p->driver) {
-            driver = (KartDriver *)p->driver;
+            driver = p->driver;
             float *mtx = KartDriver_GetKartRootMtx(driver);
             float z, y, x;
             x = mtx[3];
@@ -799,7 +799,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         AIPairRecord *base;
         min += bonus;
         max += bonus;
-        rank = ((KartDriver *)record->driver)->rank;
+        rank = record->driver->rank;
         if (rank > 0) {
             AIPairRecord *other = 0;
             distance = 1;
@@ -807,7 +807,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
             base = g_aiPairRecords;
             while (i < 8) {
                 other = &base[i];
-                driver = (KartDriver *)other->driver;
+                driver = other->driver;
                 if (driver && (candidateRank = driver->rank, targetRank = rank - distance, targetRank == candidateRank)) {
                     if (driver->slot < 0 || driver->slot > 3) break;
                     if (candidateRank == 0) {
@@ -827,7 +827,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
             if (record->avoidState == 0) {
                 if (!other)
                     record->avoidTimer = -1;
-                else if (!HasFlags(((KartDriver *)other->driver)->itemBus, ~(unsigned long long)0)) {
+                else if (!HasFlags(other->driver->itemBus, ~(unsigned long long)0)) {
                     int separation = abs(record->waypoint - other->waypoint);
                     if (separation < this->followDistance) {
                         bonus = FollowBonusNear(this, record, other);
@@ -1083,7 +1083,7 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *
                 to.x = nx;
                 to.y = ny;
                 to.z = nz;
-                distance = PSVECSquareDistance((Vec *)&to, (Vec *)&from);
+                distance = PSVECSquareDistance(&to, &from);
                 if (distance < record->distanceSquared) {
                     record->distanceSquared = distance;
                     record->nearestKart = i;
@@ -1317,7 +1317,7 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
         bonus = PairLapBonus(ctrl, kart, rank, lap);
         min += bonus;
         max += bonus;
-        AI_DecideAndUseItem_PairTracking((clEnemyThinkBoxInterface *)self, kart);
+        AI_DecideAndUseItem_PairTracking(self, kart);
         bonus = record->speedBonus;
         min += bonus;
         max += bonus;
@@ -1428,7 +1428,7 @@ static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, con
             p->x = px;
             p->y = py;
             p->z = pz;
-            d = PSVECSquareDistance((const Vec *)p, (const Vec *)pos);
+            d = PSVECSquareDistance(p, pos);
             if (d < record->distanceSquared) {
                 record->distanceSquared = d;
                 record->nearestKart = j;

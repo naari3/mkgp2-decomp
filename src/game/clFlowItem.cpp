@@ -1122,7 +1122,7 @@ extern "C" void ItemSelect_FillRemainingSlots(ItemSelectState *self) {
         int row, item;
         int column = RecordRefill(self, playerData, choice, row, item);
         self->groups[self->slotIndex + 3]->SetAnimParamCached(0x13b9, item);
-        SetRefillPosition(((SpriteAnimHandle *)self->groups[self->slotIndex + 3])->sprite,
+        SetRefillPosition(self->groups[self->slotIndex + 3]->sprite,
             choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + column], 0);
         int oldResource = 0x1424;
