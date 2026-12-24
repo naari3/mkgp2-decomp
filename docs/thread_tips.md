@@ -7052,6 +7052,15 @@ adjacent, is the home.
   its own locals instead of reference parameters: 2 lines. The loop
   written into Update: 116. A find-free-particle inline that returns the
   pointer is worse than the one with a reference result (64 against 51).
+- **After removing a helper, a local or a literal, the unit's `@N` keys are
+  stale even though main.dol still matches.** Three tools, in this order,
+  on the changed units: `python3 -I tools/fix_at_keys.py UNIT...`, then
+  `python3 -I tools/data_key_check.py --write UNIT...` (rebuild, repeat
+  until `fixable 0`; baseline `misplaced 7`), then `python3 -I
+  tools/extab_renumber.py --write UNIT...`, and a clean build. This batch
+  left 20 units stale (12 of them only in their extab keys, which
+  data_key_check does not show); clCSOrgKartModel from the batch before
+  was stale on main for one landing.
 - **Still to look at with the same lens:** helpers that take scalar
   references used as loop counters or results (`grep -rnE "^static inline
   [A-Za-z_0-9 \*]+\([^)]*(int|float|short|char|long) *&[a-z]" src/game`,
