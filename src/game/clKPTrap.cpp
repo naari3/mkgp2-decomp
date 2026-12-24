@@ -44,10 +44,8 @@ extern int g_totalLaps;
 extern void *g_specialFaceMesh;
 KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
-unsigned char Contains__10ZoneVolumeFP3Vec(void *, Vec3f *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
 void Object_DtorWithGXSync(void *, int);
-void __dt__10ZoneVolumeFv(void *, int);
 void MemoryManager_Free(void *);
 }
 static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {
@@ -174,7 +172,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].faceCount = 0;
             }
             if (entries[i].trigger) {
-                __dt__10ZoneVolumeFv(entries[i].trigger, 1);
+                delete entries[i].trigger;
                 entries[i].trigger = 0;
             }
             if (entries[i].sub) {
@@ -202,7 +200,7 @@ void clKPTrap::Update() {
                     p.x = KartDriver_GetKartRootMtx(kart)[3];
                     p.y = KartDriver_GetKartRootMtx(kart)[7];
                     p.z = KartDriver_GetKartRootMtx(kart)[11];
-                    if (Contains__10ZoneVolumeFP3Vec(e->trigger, &p)) {
+                    if (e->trigger->Contains(&p)) {
                         e->state = 1;
                         e->sub->active = 1;
                         break;

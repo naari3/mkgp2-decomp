@@ -55,7 +55,6 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
 }
 
 extern "C" {
-extern unsigned char IsIdle__15clEnemyItemDeguFv(int);
 #include "game/KartAudioChannel.h"
 
 }
@@ -709,7 +708,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
 /* 0x801E6594 */
 extern "C" {
 unsigned char AI_IsItemIdle(clEnemyThink *self) {
-    return IsIdle__15clEnemyItemDeguFv((int)self->item.p);
+    return ((clEnemyItemDegu *)self->item.p)->IsIdle();
 }
 }
 
