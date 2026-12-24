@@ -7009,18 +7009,30 @@ adjacent, is the home.
   run fix_at_keys and extab_renumber.
 - Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
   words but no seventh class name in .rodata).
-- Open: when the linker zero-fills a dropped weak table and when it
-  removes it. Zero-filled in our build: clFlowBtPlease (four tables, the
-  last one the unit's last .data object), clKPChara (last object),
-  clEzTop, clNoDisp. Removed in our build: KartAlertPanel's two counter
-  tables with their base list (last objects; the target has nothing
-  there either) and NamCamFlow.cpp's three counter tables, where the
-  target has nine zero words and the FAKEMATCH array stands in. Tried on
-  NamCamFlow 12-24 14:12Z: the counters' destructors declared inline and
-  never defined (no weak destructor in the object, tables still weak):
-  the tables were removed all the same and .data came out 0x20 short. So
-  it is not the bodies, not the table size (3 words are zero-filled in
-  clNoDisp) and not the position alone.
+- When the linker zero-fills a dropped weak table and when it removes it
+  (12-24 14:35Z): it depends on the object, not on the table. An object
+  whose code addresses .data through the section anchor has a local
+  symbol `...data.0` (`readelf -s unit.o | grep '\.\.\.data'`); the
+  linker then leaves that object's .data as it is, and a dropped weak
+  duplicate becomes zero words in place. Without the anchor the linker
+  takes unreferenced objects out and closes the gaps. Checked on seven
+  units: clFlowBtPlease, clKPChara, clEzTop have the anchor and keep zero
+  words; KartAlertPanel, clMnYesNoWindow, HitMessageOverlay and NamCamFlow
+  have none and lose the tables. The compiler uses the anchor when a
+  table or object is already written at the time the function that
+  refers to it is generated (the -inline deferred class action before the
+  constructor, TaMode_FrameUpdate.cpp's header comment).
+- NamCamFlow.cpp's nine zero words (FAKEMATCH array) read with this: the
+  target's .data there is 0x114 bytes, exactly the three zero tables, the
+  two arrays, and the tables and base lists the unit keeps, in one run.
+  The original object therefore had the anchor and nothing else in .data:
+  no clEzNamCamDebug table, no clSceneInterface copy, no base lists for
+  the counters, and the three counter tables written ahead of
+  g_namCamTexCoords. Our object has 0x190 bytes and no anchor, and the
+  linker removes the difference. Tried 12-24 14:12Z: the counters'
+  destructors declared inline and never defined; the tables were removed
+  all the same. Next to try: what makes the counter tables come out
+  before the first array, and which function reaches .data by anchor.
 
 
 src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item
