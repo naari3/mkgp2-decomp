@@ -13,7 +13,7 @@ C_REGION_BEGIN
  * LapBannerScene @ 0x800882B8..0x80088700 (.text)
  *
  * Final-lap banner scene object:
- *   +0x0  void *obj        (scene object; owns the banner archive/JObj tree)
+ *   +0x0  clNormal3D *obj  (the banner model; owns the banner archive/JObj tree)
  *   +0x4  void *driver     (KartDriver the banner follows)
  *   +0x8  u8    active
  *   +0xC  float timer      (frames since trigger)
@@ -38,16 +38,17 @@ typedef FinalLapBanner LapBannerScene;
 
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-extern void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
+struct clNormal3D;
+extern void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
 extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
-extern void Object_RenderJObjTree(void *, int);
-extern void *Archive_GetRootJObj(void *);
+extern void Object_RenderJObjTree(struct clNormal3D *, int);
+extern void *Archive_GetRootJObj(struct clNormal3D *);
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern double atan2(double, double);
-extern void clNormal3D_Exec(void *);
-extern void Object_DriveAnimMatrix(void *);
+extern void clNormal3D_Exec(struct clNormal3D *);
+extern void Object_DriveAnimMatrix(struct clNormal3D *);
 extern void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
 
@@ -87,7 +88,7 @@ static inline void set_mtx_dirty(HSD_JObj *jobj) {
     }
 }
 
-static inline void set_position_x(void *obj, float v) {
+static inline void set_position_x(struct clNormal3D *obj, float v) {
     HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -97,7 +98,7 @@ static inline void set_position_x(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-static inline void set_position_y(void *obj, float v) {
+static inline void set_position_y(struct clNormal3D *obj, float v) {
     HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -107,7 +108,7 @@ static inline void set_position_y(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-static inline void set_position_z(void *obj, float v) {
+static inline void set_position_z(struct clNormal3D *obj, float v) {
     HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -117,7 +118,7 @@ static inline void set_position_z(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-static inline void set_rotation_y(void *obj, float v) {
+static inline void set_rotation_y(struct clNormal3D *obj, float v) {
     HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
@@ -225,7 +226,7 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
 }
 
 int LapBannerScene_RenderIfActive(LapBannerScene *self) {
-    void *obj = self->obj;
+    struct clNormal3D *obj = self->obj;
 
     if (obj == 0) {
         return 0;
