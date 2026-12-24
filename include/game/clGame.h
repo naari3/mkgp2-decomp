@@ -19,7 +19,7 @@ extern "C" {
 struct CharacterDataEntry *GetCharacterDataEntry(int id);
 const char *GetCollisionFilename(void);
 void *GetCourseBgmEntry(void);
-void *GetCourseScene3D(void);
+struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int);
