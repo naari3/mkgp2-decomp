@@ -1573,7 +1573,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
         rival->Update(0.0f);
-        ChallengeGoalCamera_Update(goalCam, scene, kartMtx);
+        ChallengeGoalCamera_Update(goalCam, scene, kartMtx[0]);
     }
 
     Fog_UpdateFromCourseScene3D();

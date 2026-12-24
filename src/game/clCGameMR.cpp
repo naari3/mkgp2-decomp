@@ -93,7 +93,7 @@ struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
-extern float (*KartDriver_GetKartRootMtx(struct KartDriver *drv))[4];
+#include "game/KartItem.h"
 extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
 extern void KartMovement_ResetOnTimeout(struct KartDriver *drv);
 extern void KartReaction_Rear(struct KartDriver *drv);
@@ -638,7 +638,7 @@ int clCGameMR::Update()
     this->lakitu->UpdateCountdown();
     this->environment->UpdateAndCullZones_Timed();
 
-    mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
+    mtx = (float (*)[4])KartDriver_GetKartRootMtx(this->car->GetDriver());
     pos.x = mtx[0][3];
     pos.y = mtx[1][3];
     pos.z = mtx[2][3];
@@ -665,7 +665,7 @@ int clCGameMR::Update()
         float kx;
         float kz;
 
-        mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
+        mtx = (float (*)[4])KartDriver_GetKartRootMtx(this->car->GetDriver());
         kx = mtx[0][3];
         kz = mtx[2][3];
         pos.x = this->suikaBall->pos.x;

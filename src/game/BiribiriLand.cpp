@@ -133,7 +133,6 @@ extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 #include "game/types/clInputInterface.h"
 
 
-typedef float BiribiriMtx[3][4];
 
 extern "C" {
 #include "game/ChallengeGoalCamera.h"
@@ -141,7 +140,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
-BiribiriMtx *KartDriver_GetKartRootMtx(struct KartDriver *obj);
+#include "game/KartItem.h"
 void KartMovement_ResetOnGoal(struct KartDriver *obj);
 void KartMovement_ResetOnTimeout(struct KartDriver *obj);
 void KartReaction_Rear(struct KartDriver *obj);
@@ -367,10 +366,10 @@ int clCGamePC::Update()
     BiribiriLand_UpdateObstacles(this->obstacles);
     if (this->finished == 0) {
         Vec pos;
-        BiribiriMtx *mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
-        pos.x = (*mtx)[0][3];
-        pos.y = (*mtx)[1][3];
-        pos.z = (*mtx)[2][3];
+        float *mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
+        pos.x = mtx[3];
+        pos.y = mtx[7];
+        pos.z = mtx[11];
         if (BiribiriCheckObstacleHit(this->obstacles, &pos)) {
             ItemObject info;
             KartReaction_Rear(this->car->GetDriver());

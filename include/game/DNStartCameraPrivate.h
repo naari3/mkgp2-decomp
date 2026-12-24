@@ -42,7 +42,7 @@ void clNormal3D_Exec(clNormal3D *m);
 void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void PSMTXScale(Mtx m, float x, float y, float z);
-const float *KartDriver_GetKartRootMtx(KartDriver *k);
+#include "game/KartItem.h"
 double atan2(double y, double x);
 int sprintf(char *buf, const char *fmt, ...);
 int rand(void);

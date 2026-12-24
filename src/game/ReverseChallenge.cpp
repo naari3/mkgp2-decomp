@@ -127,7 +127,7 @@ extern "C" {
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-extern float (*KartDriver_GetKartRootMtx(struct KartDriver *obj))[4];
+#include "game/KartItem.h"
 extern void KartMovement_ResetOnGoal(struct KartDriver *obj);
 extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);
 #include "game/MathLib.h"
@@ -418,7 +418,7 @@ int clCGameWC::Update()
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     {
-        float (*m)[4] = KartDriver_GetKartRootMtx(car->GetDriver());
+        float (*m)[4] = (float (*)[4])KartDriver_GetKartRootMtx(car->GetDriver());
         cur.x = m[0][3];
         cur.y = m[1][3];
         cur.z = m[2][3];

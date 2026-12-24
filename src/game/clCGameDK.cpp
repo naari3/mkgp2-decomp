@@ -196,7 +196,7 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
+float *KartDriver_GetKartRootMtx(struct KartDriver *);
 #include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);
 void RenderObj_UseItem(struct KartDriver *, int, int);
@@ -498,7 +498,7 @@ int clCGameDK::Update()
 {
     clInputInterface *input;
     float accel, brake;
-    float (*mtx)[4];
+    float *mtx;
     Vec pos;
     Vec hit;
     Vec dir;
@@ -543,9 +543,9 @@ int clCGameDK::Update()
     water->Update();
 
     mtx = KartDriver_GetKartRootMtx(car->GetDriver());
-    pos.x = mtx[0][3];
-    pos.y = mtx[1][3];
-    pos.z = mtx[2][3];
+    pos.x = mtx[3];
+    pos.y = mtx[7];
+    pos.z = mtx[11];
     Vec3c vel;
     Vec target;
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
@@ -577,23 +577,23 @@ int clCGameDK::Update()
             g_raceEnded = 1;
         } else {
             mtx = KartDriver_GetKartRootMtx(car->GetDriver());
-            pos.x = mtx[0][3];
-            pos.y = mtx[1][3];
-            pos.z = mtx[2][3];
+            pos.x = mtx[3];
+            pos.y = mtx[7];
+            pos.z = mtx[11];
             if (NokoNoko_FindNearest(&pos, &target)) {
                 Vec3_Subtract(&target, &pos, &target);
                 Vec3_Normalize(&target, &target);
-                pos.x = mtx[0][2];
-                pos.y = mtx[1][2];
-                pos.z = mtx[2][2];
+                pos.x = mtx[2];
+                pos.y = mtx[6];
+                pos.z = mtx[10];
                 Vec3_Normalize(&pos, &pos);
                 float dot = Vec3_Dot(&target, &pos);
                 if (dot > 0.5f) {
                     NkGetRender(this)->stageLength = 0.0f;
                 } else if (dot > -0.4f) {
-                    pos.x = mtx[0][0];
-                    pos.y = mtx[1][0];
-                    pos.z = mtx[2][0];
+                    pos.x = mtx[0];
+                    pos.y = mtx[4];
+                    pos.z = mtx[8];
                     Vec3_Normalize(&pos, &pos);
                     if (Vec3_Dot(&target, &pos) > 0.0f) {
                         NkGetRender(this)->stageLength = 1.0f;

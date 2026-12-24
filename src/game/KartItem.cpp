@@ -1641,11 +1641,11 @@ float (*KartDriver_GetJointByIdx_p8(KartDriver *driver, int idx))[4] {
     return 0;
 }
 
-void *KartDriver_GetKartRootMtx(KartDriver *self) {
+float *KartDriver_GetKartRootMtx(KartDriver *self) {
     if (self->model == 0 || self->driver == 0) {
         return 0;
     }
-    return self->model->GetJObjLocalMatrix();
+    return self->model->GetJObjLocalMatrix()[0];
 }
 
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);

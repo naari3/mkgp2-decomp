@@ -28,7 +28,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 extern void VfxSlot_SetScaleUniform(float scale, struct VfxSlot *slot);
-extern void *KartDriver_GetKartRootMtx(struct KartDriver *driver);
+#include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
