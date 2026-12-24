@@ -338,7 +338,6 @@ clFlowTaPlease::~clFlowTaPlease() {
 extern "C" {
 void SpritePairOwner_Tick(void *);
 int GetDisplayBufferIndex();
-extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 static inline PlayerCharacterView *GetPlayerCharacter() { return (PlayerCharacterView *)&g_playerData; }
 static inline void InitPlayerSlot(int seed, int character) {

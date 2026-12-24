@@ -468,7 +468,6 @@ extern "C" {
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
-extern void VfxSlotMgr_Shutdown();
 
 /* --- extern decls: sda21-referenced data --- */
 

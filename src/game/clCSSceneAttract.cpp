@@ -119,7 +119,7 @@ void *SceneCache_AcquireModel(class SprScene *set, int id);
 void *SceneCache_AcquireACamera(class SprScene *set, int id);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
-extern int g_kartStartSlot;
+#include "game/clGame.h"
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
 extern unsigned char IsCardValid(void);
@@ -136,9 +136,7 @@ unsigned char GetVBlankFlag(void);
 void NamCam_End(void);
 void NamCam_Init(void);
 void OperationClock_Commit(void);
-void RaceFlow_ResetState_FullColdInit(void);
 void RumbleUpdate(void);
-int SetCourseParams(int course, int a, int b, int c);
 extern void SetSyncTarget(int target);
 #include "game/texPalette.h"
 class clRankLog;
@@ -146,8 +144,6 @@ void TitleTracker_OnAttract_Stub(clRankLog *db);
 unsigned char VBlankValue_Get(void);
 void Frame_SetClearColor(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
-extern int g_cupId;
-extern int g_currentSceneState;
 extern clRankLog *g_rankLog;
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
@@ -157,10 +153,7 @@ void DestroyRumbleController(void);
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
-void SetLocalPcbRole(int role);
 extern bool g_noCreditAtTitle;
-extern unsigned char g_playConfirmed;
-extern unsigned char g_gameOverReturned;
 extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
@@ -179,7 +172,6 @@ extern void JObj_Hide();
 void clNormal3D_Exec(clNormal3D *o);
 void KartDriver_Dtor(void *p, int flag);
 void VisualEffectHolder_Dtor(void *p, int flag);
-extern struct KartDriver *g_playerRenderObj;
 void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
 void Object_DtorWithGXSync(void *o, int flag);
@@ -228,8 +220,6 @@ struct clRom;
 extern clRom *FileLoader_Open(const char *path);
 extern void *GetCourseDataPtr();
 extern void *HSD_LObjLoadDesc(void *desc);
-extern unsigned int g_courseVariantIdx;
-extern unsigned int g_longRoundFlag;
 extern void C_MTXLookAt(float m[3][4], const struct Vec *eye, const struct Vec *up, const struct Vec *target);
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXBegin(int prim, int fmt, unsigned short n);
@@ -598,12 +588,9 @@ int CreditMgr_GetCreditCount(int);
 void CreditMgr_SetActiveSlot(int);
 void SetLocalPcbRole(int);
 void SetResourceLoadingFlag(int);
-void SetSyncTarget(int);
 void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
-extern unsigned char g_playConfirmed;
-extern int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
 
 }
@@ -1182,7 +1169,6 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
 
 #include "game/types/clShadow.h"
 #include "game/BootDispatcher.h"
-extern clShadow *g_raceCamera;
 
 class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:

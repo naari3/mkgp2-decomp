@@ -6,7 +6,8 @@ records, the type names) in the order their class actions come off a stack,
 which for some original TUs is the reverse of what the target shows (e.g.
 game/clEzMenu.cpp: clEzMenu's base list and table come before
 clIntCounter's in the target, after them in every arrangement our compilers
-give; docs/notes/rtti_classes.md, "clIntCounter"). This tool only moves whole
+give; docs/thread_tips.md, "The order of class tables at the end of a
+unit"). This tool only moves whole
 objects inside one section; the bytes of each object are the compiler's.
 Approved by the user 2026-12-01 together with tools/reorder_text.py's sibling
 rule (docs/matching_rules.md §0).

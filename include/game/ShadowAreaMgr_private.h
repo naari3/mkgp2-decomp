@@ -73,8 +73,7 @@ extern "C" {
 #endif
 extern void MemoryManager_TimedFree(void *);
 struct HSD_JObj;
-extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
-extern void Object_DtorWithGXSync(void *, int);
+#include "game/clNormal3D.h"
 
 
 #ifdef __cplusplus

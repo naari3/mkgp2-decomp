@@ -1581,7 +1581,6 @@ extern "C" {
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
 extern void CourseObjectManager_Init();
-extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
@@ -1596,7 +1595,6 @@ extern unsigned int g_totalLaps;
 
 /* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 } /* extern "C" */
-void *operator new(size_t size);
 
 #include "game/types/CourseEnvironment.h"
 static inline int RIGetCC() { return (int)g_ccClass; }

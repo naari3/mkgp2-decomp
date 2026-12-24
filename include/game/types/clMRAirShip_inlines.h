@@ -9,7 +9,7 @@
 
 /* This file's inline joint setters pool their assertion strings locally. */
 extern "C" {
-HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
+#include "game/clNormal3D.h"
 void DebugPrintf(const char *, ...);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 double atan2(double, double);

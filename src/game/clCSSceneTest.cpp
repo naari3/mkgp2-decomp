@@ -32,7 +32,9 @@ extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
 class clRankLog;
 extern clRankLog *g_rankLog;
-void TaRecord_InsertResult(void *, int, int, int, int, float);
+/* Backup.cpp takes the four entries as unsigned char; with that prototype
+ * this call would truncate g_characterId, which the target does not. */
+void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *, int);
 void SetCourseParams(unsigned int, int, int, int);
 void HSD_StateInvalidate(int state);
@@ -71,7 +73,6 @@ extern "C" {
 #include "game/types/clCSPartsYNWindow.h"
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/types/clCSPartsTARanking.h"
-extern "C" void *AllocArray(unsigned long n);
 
 #include "game/types/clCSModel.h"
 #include "game/SpriteHandle.h"
@@ -509,7 +510,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         panel = new clCSResultGP(0, 0);
         break;
     case 1:
-        TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, 0.0f);
+        TaRecord_InsertResult(g_playerData.name, 0, 0, 0, g_characterId, 0.0f);
         panel = new clCSResultTA(0, 0);
         break;
     case 2:

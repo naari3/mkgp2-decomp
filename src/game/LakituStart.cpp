@@ -3,8 +3,8 @@
 #include "game/Scene3D.h"
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
+#include "game/clGame.h"
 extern "C" {
-struct clCamera *GetCourseScene3D();
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 #include "game/PCBCheck.h"
@@ -26,7 +26,6 @@ const char *g_lakituCountdownJointNames[6] = {
     "jugem_start_red_1_joint", "jugem_start_red_2_joint", "jugem_start_red_3_joint",
     "jugem_start_blue_1_joint", "jugem_start_blue_2_joint", "jugem_start_blue_3_joint"
 };
-extern unsigned char g_lakituStartAnimDone;
 }
 extern "C" void Object_RenderJObjTree(clNormal3D *, int mask);
 

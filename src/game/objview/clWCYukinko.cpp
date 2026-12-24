@@ -61,7 +61,6 @@ static const Obj987Position sLongPositions[4] = {
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 
 extern "C" {
-extern int g_longRoundFlag, g_courseVariantIdx;
 void Object_SetJObjPositionVec(clNormal3D *, const Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 }

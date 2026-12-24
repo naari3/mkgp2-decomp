@@ -11,7 +11,5 @@ extern void JObj_EvalIfDirty(HSD_JObj *);
 extern void *JObj_EvalIfDirtyAndGetMtxPtr(HSD_JObj *);
 extern void PSMTXMultVec(ChainMtx, Vec *, Vec *);
 extern void Object_BindMatrixSource(void *, ChainMtx, int);
-extern void Object_DriveAnimMatrix(struct clNormal3D *);
-extern int Object_RenderJObjTree(struct clNormal3D *, int);
-extern HSD_JObj *Object_GetFirstChildJObj(struct clNormal3D *, HSD_JObj *);
+#include "game/clNormal3D.h"
 #endif

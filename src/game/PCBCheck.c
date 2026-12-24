@@ -553,7 +553,6 @@ typedef struct CommStorage {
     PcbSyncSnapshot output[2];
 } CommStorage;
 
-extern int g_localPcbRole, g_currentSceneState;
 /* Clear until the first packet is taken: the sequence number starts
  * counting from the second one. */
 /* 1: the next built packet takes the next sequence number. */

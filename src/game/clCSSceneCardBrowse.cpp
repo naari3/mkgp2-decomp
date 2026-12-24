@@ -50,12 +50,10 @@ void UiSE_SelectChange(void);
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *obj, int t);
 void UiSE_CursorMove(void);
 const char *GetTextureByIdAndLang(int id, int lang);
-extern int Item_GetIconSprite(int, int);
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
 extern ItemColor *ItemClass_GetColor(int);
-extern const char *Item_GetLocalizedVariantText(int, int);
 
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);

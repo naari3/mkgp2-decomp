@@ -101,7 +101,6 @@ int g_koopaFireballCooldown;
 #include "game/clRom.h"
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
-struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"
 void SoundChannels_ClearAll(void);

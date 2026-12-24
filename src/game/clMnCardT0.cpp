@@ -46,7 +46,6 @@ struct InputManager *GetInputManager(void);
 void MsgPopup_Close();
 
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int); void clMnLabel_Select(int);
-clMnSetting *clMnSetting_GetInstance();
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
 void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();

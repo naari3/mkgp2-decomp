@@ -1161,7 +1161,6 @@ void RaceVoice_TickItemAttackCall(void) {
 /* ==== game/sprite/fn_801A4F38.c (0x801a4f38) ==== */
 
 
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_taMinLapPlayerIndex;
 static inline int RaceVoice_Push(short id, short priority, unsigned char flag, unsigned char flush) {
     if (id == -1) {
@@ -3282,7 +3281,6 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
 
 /* ==== game/fn_801AF850.c (0x801af850) ==== */
 
-extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
 
 static inline short SelectStartVoice(int character, int id) {
     short *normal = g_charRaceStartVoiceTable;
@@ -3370,8 +3368,6 @@ void RaceVoice_PushCourseIntro(void) {
 }
 
 /* ==== game/VoiceIntro_PushForRaceMode.c (0x801b03f0) ==== */
-extern int g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex;
-extern int g_gameMode, g_humanPlayerCount, g_kartStartSlot;
 
 void VoiceIntro_PushForRaceMode(void) {
     int cup = g_cupId;
@@ -3477,7 +3473,6 @@ void VoiceIntro_PushForRaceMode(void) {
 
 /* ==== game/VoiceIntro_PushRaceStart.c (0x801b0af4) ==== */
 
-extern int g_cupId, g_longRoundFlag;
 extern PcbSyncSnapshot *SyncSlot_GetHostSend(void);
 extern void VoiceIntro_PushForRaceMode(void);
 extern void RaceVoice_PushCourseIntro(void);
@@ -4749,7 +4744,7 @@ extern unsigned char g_voiceRaceStartLatched, g_voiceSystemInitDone;
 extern unsigned char g_voiceQueueMuted, g_bgmStateId, g_goalFanfareTriggered, g_goalFanfareSubState;
 extern int g_lastPlayerCurrentCheckpoint, g_lastPlayerIndexCrossingCheckpoint;
 extern int g_voiceLapTimerScalar, g_currentVoiceSubId, g_goalTriggerCheckpoint;
-extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_ccClass;
+extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex;
 extern int g_currentTAVoiceId, g_currentVoiceStreamHandle, g_countdownVoiceId;
 extern int g_currentVoiceDispatchId, g_voiceStreamVolume;
 extern OSTime g_voiceTickTime, g_bgmStateTime, g_goalFanfareStartTime;

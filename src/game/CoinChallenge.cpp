@@ -300,7 +300,6 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 #include "game/car.h"
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
-void DrawEffect_TickAndCull();
 #include "game/TransitionEffect.h"
 void SpriteHandle_DrawSingleLayer(int);
 void HSD_StateInvalidate(int);
