@@ -260,7 +260,7 @@ extern const GXColorB lbl_806DCF38;
 struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int Chara_GetIconId(int chr);
-const char *get_title_name(void *db, int title, int variant, int chr, int a);
+const char *get_title_name(clRankLog *db, int title, int variant, int chr, int a);
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
 extern void NamCamTexture_Restore(void *p);
@@ -614,7 +614,7 @@ void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
-void CoinSystem_Init(const void *tbl, int n);
+int CoinSystem_Init(struct CoinSpawn *table, int mode);
 void clItemBoxManager_GetOrCreate(const void *tbl);
 extern unsigned int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
@@ -1253,7 +1253,7 @@ static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
 
 static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     if (db != 0) {
-        const char *name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
+        const char *name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
                 Draw2D_TextF1Scaled(0, x, y, 0.9f, 1.0f, name);
@@ -2442,7 +2442,7 @@ inline void clCSPartsRanking::Update() {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + 0x778, 0);
     }
     if (db != 0) {
-        name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
+        name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
                 Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.9f, 1.0f, name);
@@ -4023,7 +4023,7 @@ clCSPartsExplain::clCSPartsExplain()
     lobjs = 0;
     scene = 0;
     clItemBoxManager_GetOrCreate(kDemoCoinTable);
-    CoinSystem_Init(kDemoCoinTable, 2);
+    CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
