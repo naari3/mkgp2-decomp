@@ -108,7 +108,7 @@ CupName g_cupNames[9] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-extern unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 #include "game/PCBCheck.h"
 extern unsigned char PreloadResource(int);
 #include "game/clGame.h"

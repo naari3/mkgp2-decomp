@@ -19,7 +19,7 @@ extern int g_roundIndex;
 extern RewardItemList g_rewardItemLists[2];
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
 unsigned char PlayerData_LoadFromCard(PlayerData *pd, void *src, int a);
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 int Rand15(void);
 int WrapInRange(int v, int lo, int hi);
 

@@ -63,7 +63,7 @@ void DebugHook_EzMenuDone(clEzMenu *);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int);
 void TPLHolder_dtor(void *, int);
-void GX_EndDraw(int);
+#include "game/G2DLoad.h"
 void GX_BeginDraw();
 }
 #endif

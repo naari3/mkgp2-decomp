@@ -136,7 +136,7 @@ void PlayStats_AccumulatePlayTime(int);
 
 void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
-void CardSession_Start(int);
+#include "game/CardSession.h"
 void CardSession_RequestEject();
 void card_force_backup_now();
 unsigned char PreloadResource(int);
