@@ -38,7 +38,6 @@ static inline int ExcludePairs(PlayerData *p, int n) {
 }
 
 
-#pragma push
 #include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
 /* Shared player-card constant pool, 0x8039C718..0x8039D8C0. */
@@ -76,7 +75,6 @@ extern const float PlayerData_GrantItem_rodata_8039C718[255] = {
     83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f,
     83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f,
 };
-#pragma pop
 SHARED_STATIC const int g_grantItemPoolNormal[61] = {
     ITEM_TARAI, ITEM_TERESA, ITEM_HARISENBON, ITEM_KAKUKAKU_TIYA,
     ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE, ITEM_JIGEN_BAKUDAN_SMALL, ITEM_MIDORI_KOURA,
@@ -328,20 +326,15 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 
 
 
-#pragma push
 #include "game/PlayerDataProgressPrivate.h"
 extern int g_pendingEnding;
-#pragma pop
 
-#pragma push
 #include "game/PlayerDataProgressPrivate.h"
-#pragma pop
 
 #include "game/PlayerDataProgressPrivate.h"
 
 #include "game/types/text_word.h"
 
-#pragma push
 #include "game/PlayerDataProgressPrivate.h"
 extern PlayerData g_playerData;
 #include "game/clGame.h"
@@ -384,7 +377,6 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     }
     return all;
 }
-#pragma pop
 
 #include "game/PlayerDataProgressPrivate.h"
 /* Same test as RankReached above without the unsigned index of the class
@@ -406,7 +398,6 @@ static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
     return all;
 }
 
-#pragma push
 #include "game/types/UnlockRemap.h"
 
 static inline int HeldRemap(unsigned char *self, const UnlockRemap *r, int id) {
@@ -438,9 +429,7 @@ static inline int ResolveHeld(unsigned char *self, int idx) {
 }
 
 extern int ItemAlias_DestToSource(int, signed char *);
-#pragma pop
 
-#pragma push
 #include "game/CoinMilestone.h"
 /* The default player names (.data 0x8049B608); their strings come right
  * before PlayerData_Construct's pool slot. */
@@ -500,13 +489,10 @@ static inline void GrantMilageItem(int character) {
     DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);
 }
 
-#pragma pop
 
-#pragma push
 #include "game/types/PlayerData.h"
 extern void *memset(void *, int, unsigned long);
 
-#pragma pop
 
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */

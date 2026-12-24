@@ -66,7 +66,6 @@ static inline int *GetDemoItemList() {
 
 #include "game/types/reg_args.h"
 
-static inline void CapTime(float limit, float &value) { if (value > limit) value = limit; }
 
 /* The scene and loader share one original file; definitions follow target order. */
 #include "game/types/clCSScenePlayDemo.h"
@@ -283,7 +282,7 @@ unsigned char DemoRace::Tick() {
             g_raceTimeRemaining -= (1.0f / 60.0f);
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
-                CapTime(60.0f, this->time);
+                if (this->time > 60.0f) this->time = 60.0f;
             }
         }
     }
@@ -309,7 +308,7 @@ unsigned char DemoRace::Tick() {
             }
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-            CapTime(60.0f, this->time);
+            if (this->time > 60.0f) this->time = 60.0f;
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 WeatherSystem_OnFinalLap();

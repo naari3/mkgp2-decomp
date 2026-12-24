@@ -805,7 +805,6 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
 }
 
 /* ==== card write and print state machines (0x80096034..0x8009755C) ==== */
-#pragma push
 } /* extern "C" */
 extern "C" {
 #include "game/types/BackupData.h"
@@ -1085,7 +1084,6 @@ unsigned char card_rw_state_machine(void)
     return 0;
 }
 }
-#pragma pop
 extern "C" {
 
 /* ==== game/CardReadCommand.c (0x8009755c) ==== */

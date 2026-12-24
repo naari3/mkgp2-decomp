@@ -33,15 +33,11 @@ typedef struct CamHolder {
 unsigned int g_orthoCamRefCount;
 CamView *g_orthoCamView;
 
-extern float HSD_CObjGetNear(void *cobj);
+#include "sysdolphin/baselib/cobj.h"
 extern double atan(double);
 extern double tan(double);
 extern void HSD_CObjSetFrustum(void *cobj, float a, float b, float c, float d);
-extern void HSD_CObjGetPerspective(void *cobj, float *a, float *b);
-extern void *HSD_CObjLoadDesc(void *desc);
-extern void HSD_CObjEndCurrent(void);
 extern void HSD_LObjSetupInit(void *cobj);
-extern void HSD_CObjSetCurrent(void *cobj);
 #include "game/MemoryManager_Alloc.h"
 
 float CamView::GetFov() {

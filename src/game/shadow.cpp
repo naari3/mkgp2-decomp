@@ -57,8 +57,7 @@ typedef struct SRViewingRect {
     float top, bottom, left, right;
     int bits;
 } SRViewingRect;
-void HSD_CObjSetInterest(HSD_CObj *cobj, Vec *interest);
-void HSD_CObjGetEyePosition(HSD_CObj *cobj, Vec *out);
+#include "sysdolphin/baselib/cobj.h"
 void HSD_CObjGetUpVector(HSD_CObj *cobj, Vec *out);
 void HSD_StartRender(int pass);
 void HSD_EndRender(void);

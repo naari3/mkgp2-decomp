@@ -25,7 +25,7 @@ const unsigned int kConfettiColors[6] = {
 
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInitDirect(int a, int b);
-extern void *HSD_CObjGetCurrent(void);
+#include "sysdolphin/baselib/cobj.h"
 extern void HSD_CObjGetViewingMtx(void *cam, Mtx m);
 extern void GXSetCurrentMtx(int id);
 extern void GXLoadPosMtxImm(Mtx m, int id);

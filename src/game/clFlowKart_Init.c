@@ -88,7 +88,6 @@ void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,sh
 void MemoryManager_TimedFree(void*); int ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
-static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }
 static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
 static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }
 struct FKParams { int v[5]; };
@@ -194,7 +193,7 @@ clFlowKart::clFlowKart() {
     FlowTimer_Set((-1.0f));
     FlowGuide_Open(0x1ae2);
     texture = new TextManager;
-    TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(g_characterKartTextureIndex, g_characterId) + 0x95, -1));
+    TexMgr_SetTexture(texture, GetTextureByIdAndLang(g_characterKartTextureIndex[g_characterId] + 0x95, -1));
     TexMgr_SetPos(texture, 80.0f, 347.0f);
     texture->advance = !isJapanese() ? (-2.0f) : (-2.5f);
     resource.resId = 0x1d5c;

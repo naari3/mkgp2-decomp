@@ -53,76 +53,74 @@ static inline void SetScaleXY(ResCtrl &c, float sx, float sy) {
 }
 
 void clMnLabel::Draw() {
-    clMnLabel *self = this;
-    self->list->Draw();
+    this->list->Draw();
 }
 
 void clMnLabel::Update() {
-    clMnLabel *self = this;
     ResCtrl ctrl;
     int col = -1;
-    if (self->cur == 0) {
+    if (this->cur == 0) {
         col = -0x100;
     }
-    if (self->prev != self->cur) {
-        int res = kMnLabelResIds[self->prev];
-        float px = 284.0f + Tween_GetValue(self->slideOut.get());
-        float s = Tween_GetValue(self->scale.get());
+    if (this->prev != this->cur) {
+        int res = kMnLabelResIds[this->prev];
+        float px = 284.0f + Tween_GetValue(this->slideOut.get());
+        float s = Tween_GetValue(this->scale.get());
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(px, 60.0f, 1.0f);
         SetScaleXY(ctrl, s, 1.0f);
-        if (self->prev == 0) {
+        if (this->prev == 0) {
             ctrl.SetColor(-0x100);
         } else {
             ctrl.SetColor(-1);
         }
-        SpriteHandle_DrawOnce(&ctrl, self->layer);
-        res = kMnLabelResIds[self->cur];
+        SpriteHandle_DrawOnce(&ctrl, this->layer);
+        res = kMnLabelResIds[this->cur];
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
-        ctrl.Show(284.0f + Tween_GetValue(self->slideIn.get()), 60.0f, 1.0f);
+        ctrl.Show(284.0f + Tween_GetValue(this->slideIn.get()), 60.0f, 1.0f);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, this->layer);
     } else {
-        int res = kMnLabelResIds[self->cur];
+        int res = kMnLabelResIds[this->cur];
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(284.0f, 60.0f, 1.0f);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, self->layer);
+        SpriteHandle_DrawOnce(&ctrl, this->layer);
     }
-    self->slideOut->Step();
-    self->slideIn->Step();
-    self->scale->Step();
-    if (self->slideOut->Done()) {
-        float v = Tween_GetValue(self->slideOut.get());
+    this->slideOut->Step();
+    this->slideIn->Step();
+    this->scale->Step();
+    if (this->slideOut->Done()) {
+        float v = Tween_GetValue(this->slideOut.get());
         if (50.0f == v) {
-            Tween_Set(self->slideOut.get(), 6, 50.0f, (-117.0f));
-            Tween_Set(self->scale.get(), 6, 0.94f, 1.0f);
+            Tween_Set(this->slideOut.get(), 6, 50.0f, (-117.0f));
+            Tween_Set(this->scale.get(), 6, 0.94f, 1.0f);
         } else if ((-117.0f) == v) {
-            Tween_Set(self->slideOut.get(), 4, (-117.0f), (-309.0f));
-            HoldOne(self->scale.get());
+            Tween_Set(this->slideOut.get(), 4, (-117.0f), (-309.0f));
+            HoldOne(this->scale.get());
         } else if ((-309.0f) == v) {
-            Tween_Set(self->slideOut.get(), 3, (-309.0f), (-640.0f));
+            Tween_Set(this->slideOut.get(), 3, (-309.0f), (-640.0f));
         } else if ((-640.0f) == v) {
-            Tween_Set(self->slideOut.get(), 0xA, (-640.0f), (-641.0f));
+            Tween_Set(this->slideOut.get(), 0xA, (-640.0f), (-641.0f));
         } else if ((-641.0f) == v) {
-            HoldZero(self->slideOut.get());
+            HoldZero(this->slideOut.get());
         }
     }
-    if (self->slideIn->Done()) {
-        float v = Tween_GetValue(self->slideIn.get());
+    if (this->slideIn->Done()) {
+        float v = Tween_GetValue(this->slideIn.get());
         if (640.0f == v) {
-            Tween_Set(self->slideIn.get(), 0xF, 640.0f, (-20.0f));
+            Tween_Set(this->slideIn.get(), 0xF, 640.0f, (-20.0f));
         } else if ((-20.0f) == v) {
-            Tween_Set(self->slideIn.get(), 5, (-2.0f), 0.1f);
+            Tween_Set(this->slideIn.get(), 5, (-2.0f), 0.1f);
         } else if (0.1f == v) {
-            HoldZero(self->slideIn.get());
-            self->prev = self->cur;
+            HoldZero(this->slideIn.get());
+            this->prev = this->cur;
         }
     }
-    self->list->Update();
+    this->list->Update();
 }
 
 /* Dim the background over a second; plain static, generated before the

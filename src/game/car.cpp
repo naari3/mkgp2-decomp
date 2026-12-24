@@ -4712,6 +4712,6 @@ C_REGION_BEGIN
 C_REGION_END
 
 /* MWCC instantiates templates (std::vector<bool>, std::length_error) at the
- * end of the unit with the pragmas in force there: C++ and exceptions on. */
+ * end of the unit with the pragmas in force there: C++ on, and exceptions on
+ * (the `exceptions reset` above already restores the command line's `on`). */
 #pragma cplusplus on
-#pragma exceptions on

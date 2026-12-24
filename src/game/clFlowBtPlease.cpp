@@ -250,66 +250,64 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
  * (-sym on), after FadeTrack's constructor (0x801D3354, 0x801D3364). */
 
 inline void nsFlowBtPlease::clPlayerPlate::Draw() {
-    clPlayerPlate *self = this;
-    SpriteAnim_Draw(self->back.p);
+    SpriteAnim_Draw(this->back.p);
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     void *draw = TextRenderer_GetInstance();
-    TextRenderer_Draw(draw, &self->text0, 7);
-    TextRenderer_Draw(draw, &self->text2, 7);
-    TextRenderer_Draw(draw, &self->text1, 7);
-    SetCourseScene3D(self->scene);
-    if (self->scene->Ready()) {
-        LObjList_ApplyForCObj(self->lights);
-        self->scene->DebugFlush();
-        KartDriver_RenderTimed(self->driver.p, 0, 1);
-        self->scene->Render();
+    TextRenderer_Draw(draw, &this->text0, 7);
+    TextRenderer_Draw(draw, &this->text2, 7);
+    TextRenderer_Draw(draw, &this->text1, 7);
+    SetCourseScene3D(this->scene);
+    if (this->scene->Ready()) {
+        LObjList_ApplyForCObj(this->lights);
+        this->scene->DebugFlush();
+        KartDriver_RenderTimed(this->driver.p, 0, 1);
+        this->scene->Render();
         SetCourseScene3D(0);
     }
     ResCtrl ctrl;
-    ctrl.resId = self->resource;
-    ctrl.Show(self->labelPos[3][0] + self->tracks[3].value,
-              self->y + self->labelPos[3][1], 1.0f);
-    if (self->alternate == 0) ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
+    ctrl.resId = this->resource;
+    ctrl.Show(this->labelPos[3][0] + this->tracks[3].value,
+              this->y + this->labelPos[3][1], 1.0f);
+    if (this->alternate == 0) ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
     SpriteHandle_DrawOnce(&ctrl, 6);
-    if (self->labelB >= 0) {
+    if (this->labelB >= 0) {
         ResCtrl_Clear(&ctrl);
-        ctrl.resId = self->labelB;
-        ctrl.Show(self->labelPos[3][0] + self->tracks[3].value,
-                  self->y + self->labelPos[3][1], 1.0f);
+        ctrl.resId = this->labelB;
+        ctrl.Show(this->labelPos[3][0] + this->tracks[3].value,
+                  this->y + this->labelPos[3][1], 1.0f);
         ctrl.SetScaleXY(0.6888889f, 0.6972477f);
         SpriteHandle_DrawOnce(&ctrl, 6);
     }
-    if (self->labelA >= 0) {
+    if (this->labelA >= 0) {
         ResCtrl_Clear(&ctrl);
-        ctrl.resId = self->labelA;
+        ctrl.resId = this->labelA;
         float offset = 0.0f;
-        if (self->labelVariant == 0) offset = 6.8888893f;
-        ctrl.Show(self->labelPos[3][0] + self->tracks[3].value,
-                  (self->y + self->labelPos[3][1]) - offset, 1.0f);
+        if (this->labelVariant == 0) offset = 6.8888893f;
+        ctrl.Show(this->labelPos[3][0] + this->tracks[3].value,
+                  (this->y + this->labelPos[3][1]) - offset, 1.0f);
         ctrl.SetScale(0.6888889f);
         SpriteHandle_DrawOnce(&ctrl, 6);
     }
-    SpriteAnim_Draw(self->front.p);
-    if (self->hideMark != 1) SpriteAnim_Draw(self->mark.p);
+    SpriteAnim_Draw(this->front.p);
+    if (this->hideMark != 1) SpriteAnim_Draw(this->mark.p);
 }
 
 inline void nsFlowBtPlease::clPlayerPlate::Update() {
-    clPlayerPlate *self = this;
-    float x = self->tracks[3].value;
-    self->back.p->SetPos(x, self->y);
-    self->front.p->SetPos(x, self->y);
-    self->mark.p->SetPos(72.0f + x, self->y - 38.0f);
-    TexMgr_SetPos(&self->text0, x + self->labelPos[0][0], self->y + self->labelPos[0][1]);
-    TexMgr_SetPos(&self->text2, x + self->labelPos[1][0], self->y + self->labelPos[1][1]);
-    TexMgr_SetPos(&self->text1, x + self->labelPos[2][0], self->y + self->labelPos[2][1]);
-    TexMgr_ApplyAlign(&self->text0);
-    TexMgr_ApplyAlign(&self->text2);
-    TexMgr_ApplyAlign(&self->text1);
-    Sprite_AdvanceAnim(self->back.p, 0.0165f);
-    Sprite_AdvanceAnim(self->front.p, 0.0165f);
-    Sprite_AdvanceAnim(self->mark.p, 0.0165f);
-    UpdateRankingTransform(self);
+    float x = this->tracks[3].value;
+    this->back.p->SetPos(x, this->y);
+    this->front.p->SetPos(x, this->y);
+    this->mark.p->SetPos(72.0f + x, this->y - 38.0f);
+    TexMgr_SetPos(&this->text0, x + this->labelPos[0][0], this->y + this->labelPos[0][1]);
+    TexMgr_SetPos(&this->text2, x + this->labelPos[1][0], this->y + this->labelPos[1][1]);
+    TexMgr_SetPos(&this->text1, x + this->labelPos[2][0], this->y + this->labelPos[2][1]);
+    TexMgr_ApplyAlign(&this->text0);
+    TexMgr_ApplyAlign(&this->text2);
+    TexMgr_ApplyAlign(&this->text1);
+    Sprite_AdvanceAnim(this->back.p, 0.0165f);
+    Sprite_AdvanceAnim(this->front.p, 0.0165f);
+    Sprite_AdvanceAnim(this->mark.p, 0.0165f);
+    UpdateRankingTransform(this);
 }
 
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
@@ -499,22 +497,21 @@ clFlowBtPlease::~clFlowBtPlease() {
 }
 
 int clFlowBtPlease::Update() {
-    clFlowBtPlease *self = this;
     int i;
     for (i = 0; i < 4; ++i) {
         PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
         if ((int)slot->hdr.bytes.head.role == g_localPcbRole &&
             (PCB_HDR_SCENE(slot->hdr.word) == 0x27 || PCB_HDR_SCENE(slot->hdr.word) == 0x28)) {
-            if (self->players[i]) self->players[i]->hideMark = 1;
+            if (this->players[i]) this->players[i]->hideMark = 1;
         }
     }
-    RankingFlowIter it = self->list.begin();
-    TickNodes(it, self->list.end());
-    if (self->phase == 0) {
-        if (self->delay-- > 0) return -1;
-        return WaitSync(self);
+    RankingFlowIter it = this->list.begin();
+    TickNodes(it, this->list.end());
+    if (this->phase == 0) {
+        if (this->delay-- > 0) return -1;
+        return WaitSync(this);
     } else {
-        return WaitSync(self);
+        return WaitSync(this);
     }
 }
 

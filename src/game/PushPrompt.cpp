@@ -77,95 +77,94 @@ void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, floa
 
 void clCSPartsMsgWindow::Update()
 {
-    clCSPartsMsgWindow *self = this;
     float k;
 
-    if (self->state == 3) {
+    if (this->state == 3) {
         return;
     }
-    self->t += 1.0f;
-    switch (self->state) {
+    this->t += 1.0f;
+    switch (this->state) {
     case 0:
-        if (self->t < 10.0f) {
-            k = 0.1f * self->t;
-            self->px2 = 20.0f * k;
-            self->py2 = 20.0f * k;
-            self->px = 0.0f;
-            self->py = 0.0f;
-            self->sx2 = LERP(1.1f, 2.0f, k);
-            self->sy2 = LERP(0.35f, 0.63f, k);
-            self->sx = LERP(0.4f, 1.1f, k);
-            self->sy = LERP(0.4f, 1.1f, k);
+        if (this->t < 10.0f) {
+            k = 0.1f * this->t;
+            this->px2 = 20.0f * k;
+            this->py2 = 20.0f * k;
+            this->px = 0.0f;
+            this->py = 0.0f;
+            this->sx2 = LERP(1.1f, 2.0f, k);
+            this->sy2 = LERP(0.35f, 0.63f, k);
+            this->sx = LERP(0.4f, 1.1f, k);
+            this->sy = LERP(0.4f, 1.1f, k);
         } else {
-            k = 0.2f * (self->t - 10.0f);
-            self->px2 = 20.0f - 20.0f * k;
-            self->py2 = 20.0f - 20.0f * k;
-            self->px = 0.0f;
-            self->py = 0.0f;
-            self->sx2 = LERP(2.0f, 1.8f, k);
-            self->sy2 = LERP(0.63f, 0.57f, k);
-            self->sx = LERP(1.1f, 1.0f, k);
-            self->sy = LERP(1.1f, 1.0f, k);
+            k = 0.2f * (this->t - 10.0f);
+            this->px2 = 20.0f - 20.0f * k;
+            this->py2 = 20.0f - 20.0f * k;
+            this->px = 0.0f;
+            this->py = 0.0f;
+            this->sx2 = LERP(2.0f, 1.8f, k);
+            this->sy2 = LERP(0.63f, 0.57f, k);
+            this->sx = LERP(1.1f, 1.0f, k);
+            this->sy = LERP(1.1f, 1.0f, k);
         }
-        self->fade = 1.0f;
-        if (self->t >= 15.0f) {
-            self->state = 1;
-            self->t = 0.0f;
-            self->prompts->ShowPedalAlt();
+        this->fade = 1.0f;
+        if (this->t >= 15.0f) {
+            this->state = 1;
+            this->t = 0.0f;
+            this->prompts->ShowPedalAlt();
         }
         break;
     case 1:
-        self->px = 0.0f;
-        self->py = 0.0f;
-        self->px2 = 0.0f;
-        self->py2 = 0.0f;
-        self->sx2 = 1.8f;
-        self->sy2 = 0.57f;
-        self->sx = 1.0f;
-        self->sy = 1.0f;
-        self->fade = 1.0f;
-        if (self->t >= 180.0f || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
+        this->px = 0.0f;
+        this->py = 0.0f;
+        this->px2 = 0.0f;
+        this->py2 = 0.0f;
+        this->sx2 = 1.8f;
+        this->sy2 = 0.57f;
+        this->sx = 1.0f;
+        this->sy = 1.0f;
+        this->fade = 1.0f;
+        if (this->t >= 180.0f || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
             InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
-            self->state = 2;
-            self->t = 0.0f;
-            self->prompts->ClosePedal();
+            this->state = 2;
+            this->t = 0.0f;
+            this->prompts->ClosePedal();
             SetRumbleMode(0, 1, 1);
         }
         break;
     case 2:
-        if (self->t < 5.0f) {
-            k = 0.2f * self->t;
-            self->px2 = 20.0f * k;
-            self->py2 = 20.0f * k;
-            self->px = 0.0f;
-            self->py = 0.0f;
-            self->sx2 = LERP(1.8f, 2.0f, k);
-            self->sy2 = LERP(0.57f, 0.63f, k);
-            self->sx = LERP(1.0f, 1.1f, k);
-            self->sy = LERP(1.0f, 1.1f, k);
+        if (this->t < 5.0f) {
+            k = 0.2f * this->t;
+            this->px2 = 20.0f * k;
+            this->py2 = 20.0f * k;
+            this->px = 0.0f;
+            this->py = 0.0f;
+            this->sx2 = LERP(1.8f, 2.0f, k);
+            this->sy2 = LERP(0.57f, 0.63f, k);
+            this->sx = LERP(1.0f, 1.1f, k);
+            this->sy = LERP(1.0f, 1.1f, k);
         } else {
-            k = 0.1f * (self->t - 5.0f);
-            self->px2 = 20.0f - 20.0f * k;
-            self->py2 = 20.0f - 20.0f * k;
-            self->px = 0.0f;
-            self->py = 0.0f;
-            self->sx2 = LERP(2.0f, 0.0f, k);
-            self->sy2 = LERP(0.63f, 0.0f, k);
-            self->sx = LERP(1.1f, 0.0f, k);
-            self->sy = LERP(1.1f, 0.0f, k);
+            k = 0.1f * (this->t - 5.0f);
+            this->px2 = 20.0f - 20.0f * k;
+            this->py2 = 20.0f - 20.0f * k;
+            this->px = 0.0f;
+            this->py = 0.0f;
+            this->sx2 = LERP(2.0f, 0.0f, k);
+            this->sy2 = LERP(0.63f, 0.0f, k);
+            this->sx = LERP(1.1f, 0.0f, k);
+            this->sy = LERP(1.1f, 0.0f, k);
         }
-        self->fade = 1.0f - (1.0f / 15.0f) * self->t;
-        if (self->t >= 15.0f) {
-            self->state = 3;
-            self->t = 0.0f;
-            self->finished = 1;
+        this->fade = 1.0f - (1.0f / 15.0f) * this->t;
+        if (this->t >= 15.0f) {
+            this->state = 3;
+            this->t = 0.0f;
+            this->finished = 1;
         }
         break;
     }
-    self->px += 320.0f;
-    self->py += 262.0f;
-    self->px2 += 320.0f;
-    self->py2 += 262.0f;
+    this->px += 320.0f;
+    this->py += 262.0f;
+    this->px2 += 320.0f;
+    this->py2 += 262.0f;
 }
 
 void clCSPartsMsgWindow::Draw() {

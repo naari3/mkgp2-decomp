@@ -372,7 +372,6 @@ void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
 clMnTaskInterface *clRsContinueTaskBT_Create(int);
 }
-static inline clRankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
 {
@@ -415,7 +414,7 @@ void clRsContinue00::Update() {
         if (list->Count() <= 0) {
             done = 1;
             ItemDisplay_GetOrCreate()->Hide();
-            clRankLog *log = RoleRankLog();
+            clRankLog *log = SINGLETON_INSTANCE(g_rankLog);
             if (log) {
                 if (g_continueChosen == 1) {
                     TitleStats_ResetRaceStagingState(log);

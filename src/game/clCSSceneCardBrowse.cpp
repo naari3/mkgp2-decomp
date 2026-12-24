@@ -161,7 +161,6 @@ static inline unsigned int Item_NameSprite(int n)
 
 /* ---- formerly OptionMenuDraw.cpp ---- */
 struct OptionDrawPoint { float x, y; };
-static inline clRankLog *GetRankLog() { return g_rankLog == 0 ? 0 : g_rankLog; }
 
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
@@ -356,7 +355,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     nameX=388.0f+x;
     Draw2D_WTextF1Alpha(layer,nameX,152.0f+y,alpha,this->player->name);
     Draw2D_TextF0Alpha(layer,imageX,188.0f+y,alpha,GetTextureByIdAndLang(0x45,-1));
-    clRankLog *global=GetRankLog();
+    clRankLog *global=g_rankLog == 0 ? 0 : g_rankLog;
     title="";
     if (global) title=get_title_name_global(global);
     if (isJapanese()==1)

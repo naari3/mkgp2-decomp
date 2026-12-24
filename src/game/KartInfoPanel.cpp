@@ -25,7 +25,6 @@ struct SpritePtr {
 const KartInfoEntry g_kartInfoPanelEntries[] = {
     { 415, { 6052, 7709, 5049 }, 7885, { 7887, 7889, 7891 } },
 };
-static inline unsigned int FKColor(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { return (r<<24)|(g<<16)|(b<<8)|a; }
 static inline void FKDrawText(KartInfoPanel *self,KartInfoLabel *part,unsigned char r,unsigned char g,unsigned char b) {
     float y=self->y+part->y;
     float x=self->x+part->x;
@@ -35,7 +34,7 @@ static inline void FKDrawText(KartInfoPanel *self,KartInfoLabel *part,unsigned c
     TexMgr_SetPos(&t,x,y);
     unsigned char a=(int)(255.0f*self->alpha);
     t.advance=(-1.0f);
-    t.color=FKColor(r,g,b,a);
+    t.color=(r<<24)|(g<<16)|(b<<8)|a;
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
 static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
