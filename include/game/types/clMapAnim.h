@@ -7,7 +7,7 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 void *Alloc(unsigned long);
 void MemoryManager_TimedFree(void *);
-HSD_JObj *ResolveJointByName(void *, const char *);
+HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
@@ -119,7 +119,7 @@ struct TrackGroup {
     const char *const *animated;
 };
 extern "C" {
-void MapAnim_AddInstances(clMapAnimManager *, const ChildBinding *, int, void *);
-int MapAnim_LoadGroup(clMapAnimManager *, const char *, int, void *, const TrackGroup *);
+void MapAnim_AddInstances(clMapAnimManager *, const ChildBinding *, int, struct clNormal3D *);
+int MapAnim_LoadGroup(clMapAnimManager *, const char *, int, struct clNormal3D *, const TrackGroup *);
 }
 #endif

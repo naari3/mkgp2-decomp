@@ -427,7 +427,7 @@ CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(void *, int);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 int strcmp(const char *, const char *);
-void MapAnim_LoadCupGroup(clMapAnimManager *, const char *, int, void *);
+void MapAnim_LoadCupGroup(clMapAnimManager *, const char *, int, clNormal3D *);
 #include "game/Terrain.h"
 void clPlaneHitManager_Create(void *, int);
 void Collision_RegisterSpecialFaces();
