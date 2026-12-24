@@ -6984,6 +6984,31 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A by-value struct argument frees the declaration position in a C unit (12-24 19:05Z, fable thread)
+
+- GabyouTriple.c: the named constant `sTrailEnd` plus two locals
+  (`Vec trail; Vec pos;`) became `Vec trail = { 0.0f, 4.0f, 0.0f };` at
+  the top of the `if (sub->fx != 0)` block once the position copy that
+  sat between them was a by-value argument
+  (`Mtx44_Translate(m44, m44, self->position)` through a
+  `Mtx44_Translate_ByValue` inline, the same pattern as
+  `Item_BounceOffWall_ByValue`). The temporary of a by-value argument
+  takes its stack slot after the declared locals, so the declared `pos`
+  was a stand-in for it. Look for a local that is only assigned from a
+  member and passed by address once.
+- Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
+  `extern "C"` after two type fixes (the `(void *)` cast on
+  `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in
+  `Item_ComputeYawRelativeApproach_ByValue`), and all functions but
+  Item_Tick_WaraiBukuro keep their code; in that one `scale = sScaleInit`
+  turns from a float copy (`lfs/stfs`) into a word copy, so it has to be
+  `Vec scale = { 1.0f, 1.0f, 1.0f };` at the use. With both `sScaleInit`
+  and `sHomeOffset` as local initialisers the code is right, but the two
+  images move from .rodata+0x3FC (before the joint name strings) to
+  +0x4B8, after every named constant of the file, and .rodata grows by 2
+  bytes. The file also carries the data of the item units that follow it,
+  so the image order waits for those units to be joined to it.
+
 ## Zero constants copied through a cast were local aggregate initialisers (12-24 18:35Z, fable thread)
 
 SuikaBallObj.cpp had four named `const` objects of zeros in .rodata
