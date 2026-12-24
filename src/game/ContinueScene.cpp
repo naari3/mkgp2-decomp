@@ -41,7 +41,7 @@ const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d0
 }
 
 extern "C" {
-extern const int g_countdownFrames;
+#include "game/clMnSetting.h"
 extern const int g_continueTimerStart = g_countdownFrames;
 }
 

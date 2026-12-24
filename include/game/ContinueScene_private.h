@@ -29,7 +29,7 @@ struct ItemDisplay;
 class clRankLog;
 
 extern "C" {
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 extern const int g_continueTimerStart;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;

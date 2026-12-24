@@ -126,7 +126,7 @@ RaceParams kRaceParamsTable[8][3][2] = {
     },
 };
 
-extern int *HSD_RandSeedPtr;
+#include "sysdolphin/baselib/random.h"
 unsigned char g_rendererActivated;
 PathManager *g_pathManager;
 int g_raceEndExitTimer;
