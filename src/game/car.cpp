@@ -2035,6 +2035,10 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
 C_REGION_END
 #pragma cplusplus on
 static inline void PfsVecSet(Vec3c *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+/* The source is a const pointer parameter: as a plain pointer (or with the
+ * members read directly) the three loads are forwarded from v_vb's stores
+ * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
+static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) { PfsVecSet(d, s->x, s->y, s->z); }
 static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) { float x = a->y * b->z - a->z * b->y; float y = a->z * b->x - a->x * b->z; float z = a->x * b->y - a->y * b->x; PfsVecSet(o, x, y, z); }
 static inline void PfsVecNormalize(Vec3c *v) {
     float len = KartItem_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
@@ -2231,11 +2235,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
                 PfsVecSet(&v_na, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
                 PfsVecNormalize(&v_na);
-                /* fakematch (hand): v_vb read through a float pointer, so the
-                 * three loads are not forwarded across the stores into v_nb
-                 * and keep the parameter registers of PfsVecSet.
-                 * natural: v_nb = v_vb through the class's own copy. */
-                PfsVecSet(&v_nb, ((float *)&v_vb)[0], ((float *)&v_vb)[1], ((float *)&v_vb)[2]);
+                PfsVecCopy(&v_nb, &v_vb);
                 v_nb.y = 0.0f;
                 PfsVecNormalize(&v_nb);
                 PfsVecCross(&v_na, &v_nb, &v_na);
