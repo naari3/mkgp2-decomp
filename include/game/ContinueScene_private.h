@@ -51,7 +51,6 @@ bool CreditMgr_TryConfirmPlay(int slot);
 
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
-void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 
 
 void UiSE_CountdownTick(int t);

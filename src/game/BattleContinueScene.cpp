@@ -238,7 +238,7 @@ void clRsContinueTaskBT::Select() {
     noCred = IsNoCredit();
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
-    clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
+    ItemMsg_Get()->SetTime(timeLeft);
     if (timeLeft > 0.5f && noCred && noCredit != noCred && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
@@ -355,7 +355,7 @@ void clRsContinueTaskBT::Update() {
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);
-        clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
+        ItemMsg_Get()->SetTime(timeLeft);
         if (waiter->CountFlagged() == 0 && waiting == 0) {
             waiting = 1;
             unused38 = 0;

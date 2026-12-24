@@ -21,7 +21,6 @@ extern InputState *g_pInputState;
 #include "game/UISeHelpers.h"
 extern const char *g_noCardWarningText[][3];
 #include "game/BootDispatcher.h"
-void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void CreditHud_SetActiveSlot(int mode);
 
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);

@@ -27,7 +27,6 @@ void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CoinCounter*); void Coi
 #include "game/MemoryManager_Alloc.h"
 void SpritePairOwner_Tick(SpritePairOwner*);
 void SpritePairOwner_Reset(SpritePairOwner*);
-void clTimerDisp_SetTime(clTimerDisp*,float);
 void card_save_trigger(int); unsigned char CardSave_Tick(); int CardErr_CheckSave(int); int CardRW_GetSubState();
 int CardErr_CheckEject(int);
 #include "game/Sci2CardRW.h"

@@ -94,7 +94,7 @@ clMnCardT01::clMnCardT01(int arg)
 }
 
 clMnCardT01::~clMnCardT01() {
-    clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
+    ItemMsg_Get()->SetTime(-1.0f);
     if (detail) {
         delete detail;
     }
@@ -155,7 +155,7 @@ void clMnCardT01::Select() {
         }
     }
     if (this->timer > 0) this->timer--;
-    clTimerDisp_SetTime(ItemMsg_Get(), this->timer / 60.0f);
+    ItemMsg_Get()->SetTime(this->timer / 60.0f);
     UiSE_CountdownTick(this->timer);
     if (old != this->cursor) UiSE_SelectChange();
     if (this->timer <= 0) {
@@ -170,7 +170,7 @@ void clMnCardT01::Select() {
     return;
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
-    clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
+    ItemMsg_Get()->SetTime(-1.0f);
     this->prompt.p->FadeOut();
     ChoicePanel_Close(this->detail);
     UiSE_Decide2();
@@ -258,7 +258,7 @@ void clMnCardT01::Update() {
         break;
     case 7:
         this->prompt.p->FadeOut();
-        clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
+        ItemMsg_Get()->SetTime(-1.0f);
         if (this->detail->state == 6) this->state = 8;
         break;
     case 8: this->finishState = 1; this->state = -1; break;

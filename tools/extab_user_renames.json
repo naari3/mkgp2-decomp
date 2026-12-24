@@ -5181,8 +5181,6 @@
     "@567": "@eti_8002AA64"
   },
   "src/game/TimerDisp.cpp": {
-    "Draw__11clTimerDispFv": "clTimerDisp_Draw",
-    "SetTime__11clTimerDispFf": "clTimerDisp_SetTime",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",

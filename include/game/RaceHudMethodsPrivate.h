@@ -12,7 +12,6 @@ extern "C" {
 #include "game/types/FlashFx.h"
 extern void *__vt__17clResultInterface[], *__vt__16clSceneInterface[];
 
-void clTimerDisp_Draw(clTimerDisp *);
 void SpriteHandle_DrawSingleLayer(int); void PreviewModel_RenderLayer(int);
 void CGameCoin_ProcessInput(InputState *);
 void SpriteHandle_TeardownHook(); void FlashFx_Destroy();
