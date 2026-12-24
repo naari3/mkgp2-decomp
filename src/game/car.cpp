@@ -1178,7 +1178,7 @@ public:
 #define SCOPEDTIMER_DIVISOR lbl_806D27C8
 #include "game/types/ScopedTimer.h"
 inline unsigned char clCarObject::autoRunMode(int pathId) const {
-    return pathId == -1 && kartSlot == 4 && (int)g_gameMode == 1;
+    return pathId == -1 && kartSlot == 4 && g_gameMode == GAMEMODE_TA;
 }
 /* The payload reads its three values from the owner. Declaration order (act, sp, st) sets the
  * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
@@ -2354,7 +2354,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_Update
     }
     this->movement->wallDamping = 0.7f;
     bonus = Saturate_Double(lbl_806D2784 * (float)this->coinCount, lbl_806D26EC, lbl_806D2788);
-    if ((int)g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         KartMovement_UpdateBoostVisualBlend(this->driver.get(), this->movement.get(), &outA, &outB, &this->boostBlend);
         bonus += outA;
     }
@@ -2987,7 +2987,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         new clCollPlayer();
     }
     g_carObjectCount++;
-    if ((int)g_gameMode != 1) {
+    if (g_gameMode != GAMEMODE_TA) {
         clCarObject *me = this;
         clCollPlayer *l = gCarList == 0 ? (clCollPlayer *)0 : gCarList;
         l->list.push_back(me);
@@ -3006,7 +3006,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
             Tachometer_SetCoinCount(coinCount);
         }
     }
-    if ((int)g_gameMode != 1) {
+    if (g_gameMode != GAMEMODE_TA) {
         (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->frame = 0;
     }
     g_playerCarObject = this;

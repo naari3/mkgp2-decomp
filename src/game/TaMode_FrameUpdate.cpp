@@ -6,6 +6,7 @@
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
 #include "game/types/KartModelFiles.h"
+#include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/TaModeInitPrivate.h"
 #include "game/types/LakituStart.h"
@@ -233,7 +234,7 @@ clGameTimeAttack::clGameTimeAttack() {
     float startX, startY;
     HSD_RandSeedPtr = &g_taRandSeed;
     *HSD_RandSeedPtr = g_frameCounter;
-    g_gameMode = 1;
+    g_gameMode = GAMEMODE_TA;
     SetSyncTarget(0x2a);
     g_isCommHost = 0;
     ItemUse_ResetAllKartUseSlots();
@@ -279,12 +280,12 @@ clGameTimeAttack::clGameTimeAttack() {
     int cup = g_cupId - 1;
     int round = g_longRoundFlag;
     int index = round + cup * 4 + g_reverseRoundFlag * 2;
-    if (g_ccClass == 2) {
+    if (g_ccClass == CCCLASS_150) {
         if ((&g_playerData.completed[1][0][0])[index] == 1) g_taGhostEnabled = 1;
         else g_taGhostEnabled = 0;
     }
     g_taGhostFrame = 0;
-    if (g_ccClass == 2 && g_taGhostEnabled) {
+    if (g_ccClass == CCCLASS_150 && g_taGhostEnabled) {
         const TaGhostSource &ghost = !g_reverseRoundFlag
             ? *(const TaGhostSource *)&tafu::taNormalRecords[cup][g_longRoundFlag]
             : *(const TaGhostSource *)&tafu::taReverseRecords[cup][g_longRoundFlag];
@@ -365,14 +366,14 @@ clGameTimeAttack::clGameTimeAttack() {
     SetResourceLoadingFlag(1);
     g_raceFrameCounterLo2digits = 0;
     switch (g_cupId) {
-    case 1: PreloadEffectResources(1); break;
-    case 2: PreloadEffectResources(2); break;
-    case 3: PreloadEffectResources(3); break;
-    case 4: PreloadEffectResources(4); break;
-    case 5: PreloadEffectResources(5); break;
-    case 6: PreloadEffectResources(6); break;
-    case 7: PreloadEffectResources(7); break;
-    case 8: PreloadEffectResources(8); break;
+    case CUP_MR: PreloadEffectResources(1); break;
+    case CUP_DK: PreloadEffectResources(2); break;
+    case CUP_WC: PreloadEffectResources(3); break;
+    case CUP_PC: PreloadEffectResources(4); break;
+    case CUP_KP: PreloadEffectResources(5); break;
+    case CUP_RB: PreloadEffectResources(6); break;
+    case CUP_YI: PreloadEffectResources(7); break;
+    case CUP_DN: PreloadEffectResources(8); break;
     }
     PreloadEffectResources(9);
     PreloadEffectResources(10);
@@ -471,7 +472,7 @@ int clGameTimeAttack::Update()
         unsigned long long now = tafu::OSGetTime();
         accel = QuantizeInput(pad->GetAccelerator());
         brake = QuantizeInput(pad->GetBrake());
-        if (tafu::g_ccClass != 2) {
+        if (tafu::g_ccClass != CCCLASS_150) {
             if (!IsRaceStarted()) {
                 tafu::g_taIdleSinceLo = (unsigned int)now;
                 tafu::g_taIdleSinceHi = (unsigned int)(now >> 32);
@@ -641,7 +642,7 @@ int clGameTimeAttack::Update()
             tafu::g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(&tafu::g_playerData, tafu::g_playerData.title, tafu::g_playerData.titleParam, tafu::g_playerData.titleName, tafu::GetKartSlotCharId(tafu::g_taKartSlot), tafu::g_totalRaceTime);
             Jyugemu_Flag_SetKartDriver(jyugemuFlag, (tafu::g_carObjects[0])->GetDriver());
-            if (tafu::g_ccClass == 2) {
+            if (tafu::g_ccClass == CCCLASS_150) {
                 if (tafu::g_taGhostEnabled) {
                     if (tafu::g_finalRacePosition == 0) tafu::g_playerData.MarkCourseVisited();
                 } else {
@@ -653,7 +654,7 @@ int clGameTimeAttack::Update()
                         PlayStats_IncTaBestRecord();
                     }
                 }
-            } else if (tafu::g_ccClass == 1 && rank < 3) (&tafu::g_playerData)->IncStreak();
+            } else if (tafu::g_ccClass == CCCLASS_100 && rank < 3) (&tafu::g_playerData)->IncStreak();
             clRankLog *stats = TitleStats();
             if (stats) {
                 RankLog_SetRaceResult(stats, tafu::GetDisplayBufferIndex(), tafu::g_finalRacePosition, (int)tafu::g_raceTimeRemaining);

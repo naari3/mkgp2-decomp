@@ -1,3 +1,4 @@
+#include "game/GameIds.h"
 /* The title checks of RankLog.cpp (TaTitle_CheckAllCoursesRecorded ..
  * DetermineNameId), included by it inside its extern "C" block. */
 int DetermineNameId(int score, int chara)
@@ -59,7 +60,7 @@ int DetermineNameId(int score, int chara)
         }
     }
     if (score >= 0) {
-        return g_gameMode == 1 ? 1 : 0;
+        return g_gameMode == GAMEMODE_TA ? 1 : 0;
     }
     return 0;
 }
@@ -167,10 +168,10 @@ unsigned char TitleCheck_TotalPlaysMilestone(void)
 
 unsigned char TitleCheck_NewClearedCountStep(void)
 {
-    if (g_ccClass == 0) {
+    if (g_ccClass == CCCLASS_50) {
         return 0;
     }
-    if (g_ccClass == 1) {
+    if (g_ccClass == CCCLASS_100) {
         int cur = PlayerData_GetStreak(&g_playerData);
 
         if (cur != PlayerData_GetStreak(&g_playerDataAtRaceStart) && (signed char)cur > 0 && cur <= 16) {
@@ -233,7 +234,7 @@ unsigned char CheckTitle_OriginalKartCoinMilage(void)
     if (g_kartVariant != 2) {
         return 0;
     }
-    if (g_characterId < 0 || g_characterId >= 13) {
+    if (g_characterId < 0 || g_characterId >= CHARA_COUNT) {
         return 0;
     }
     if (milage >= g_originalKartCoinMilage[g_characterId][0] && milage <= g_originalKartCoinMilage[g_characterId][1]) {
@@ -294,11 +295,11 @@ unsigned char TitleCheck_HazardPasses(void)
 {
     unsigned char hit = 0;
 
-    if (g_cupId == 5) {
+    if (g_cupId == CUP_KP) {
         if (g_hazardPassCount >= 6) {
             hit = 1;
         }
-    } else if (g_cupId == 6) {
+    } else if (g_cupId == CUP_RB) {
         if (g_hazardPassCount >= 4) {
             hit = 1;
         }
@@ -425,7 +426,7 @@ unsigned char TitleCheck_WinAfterNonWin(void)
 
 unsigned char CheckTitle_EnhancedKartTA(void)
 {
-    if (g_kartVariant == 3 && g_gameMode == 2 && g_raceResult == 0 &&
+    if (g_kartVariant == 3 && g_gameMode == GAMEMODE_VS && g_raceResult == 0 &&
         g_totalScore >= g_scoreThreshold + 5) {
         SetTitle(0x57, 0);
         return 1;
@@ -551,7 +552,7 @@ unsigned char TitleCheck_FirstPlayToday_TA(void)
 unsigned char TitleCheck_FirstResult(void)
 {
     if (g_playerDataAtRaceStart.wins + g_playerDataAtRaceStart.losses == 0 && g_playerData.wins + g_playerData.losses > 0) {
-        SetTitle((g_ccClass == 2 ? 1 : 0) + 0x6E, 0);
+        SetTitle((g_ccClass == CCCLASS_150 ? 1 : 0) + 0x6E, 0);
         return 1;
     }
     return 0;
@@ -561,11 +562,11 @@ unsigned char TitleCheck_MidpointMilestone(void)
 {
     unsigned char hit = 0;
 
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         if (g_roundIndex == 2 || g_roundIndex == 6) {
             hit = 1;
         }
-    } else if (g_gameMode == 2) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         if (g_roundCount > 0) {
             hit = 1;
         }
@@ -580,7 +581,7 @@ unsigned char TitleCheck_MidpointMilestone(void)
 
 unsigned char TitleCheck_CupCleared(void)
 {
-    if (g_gameMode == 1) {
+    if (g_gameMode == GAMEMODE_TA) {
         return 0;
     }
     if (g_raceResult == 0) {
