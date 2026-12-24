@@ -395,6 +395,32 @@ row; tell the board or the thread before taking another lane's row.
 | 10 | MiniGame.c (4 NokoNokoChallenge_* on clCGame), clGame.c (SetCourseScene3D, SetPlayerCarObject), clFlowKart_Init.c (SetupDrivers) | already built as C++ (`-lang=c++`); free functions that take a class | lane 1. clGame.c's SetCourseScene3D / SetPlayerCarObject stay: setters of clGame.c globals, called with 0 too. Done 12-24: clFlowKart::SetupDrivers; clCGame::HandleBrakeInput(bool), SaveResult, CalcResultText, TransitionToResult (MiniGame.c's C region is C++ now; `afterFinal = g_roundIndex > 3 ? 1 : 0` keeps the C code, and the callers' brake flags are bool) |
 | - | DisplayContext.c (5 functions incl. _Init/_Dtor) | no mangled names, built without exceptions; a C-style object | lane 1, done 12-24: the unit is C++ (`#pragma cplusplus on`, the drawing functions in `extern "C"`), DisplayContext_Init / _Dtor are DisplayContext's constructor and destructor (renamed through extab_user_renames.json; configure.py gives the unit `extab_padding=b""` so the renames run). The GX calls had no prototypes in C; they are declared with int parameters as the C calls passed them. |
 
+The same scan over the .cpp units (lane 2, 12-24 19:40Z): about 40 files
+define functions under a C name whose first argument is a class. Our names
+are not the original's, and a member compiles to the same code as such a
+function, so the codegen rarely decides. One test does: when a C++ caller
+needs a prototype that differs from the definition (an `int` where the
+definition takes `unsigned char`, a missing argument) to match, the
+original cannot have been mangled, so the function had C linkage and was
+no member (the `#ifndef <UNIT>_OWNER` "callers' view" lines in the owner
+headers list them).
+
+| Class (unit) | Functions | State |
+|---|---|---|
+| clObjCollChecker (clObjCollChecker.cpp) | CollisionTest_CalcPenetration, Col_SphereBox, CollisionTest_TestPair | done 12-24 (lane 2): members. CollisionMgr_Render stays C (callers pass an argument the definition lacks) |
+| clRankLog (RankLog.cpp) | 22 RankLog_* / TitleStats_* / TitleTracker_* | stay: TitleStats_AccumDistanceCounter, get_title_name and RankLog_OnRoundComplete need the callers' own prototypes |
+| PathManager (PathManager.cpp) | 6 Path_* / PathManager_* | stay: Path_LookupCheckpointOffset and PathManager_UpdateAll need the callers' prototypes |
+| clCamera (CObjLineBuffer.cpp) | CObj_SetMode, CObj_GetLineBufferPtr | stay: CObj_GetLineBufferPtr needs the callers' prototype |
+| PlayerData (PlayerData*.cpp, CoinMilage.cpp) | about 12 | stay: see thread_tips "Free functions left as they are" (GetStreak, HasReachedRound) |
+| clNormal3D (clNormal3D.cpp) | 20 Object_* / JObj_* | lane 1, 12-23: C regions call them |
+| clEnemyThink, clEnemyRunInterface | 24 AI_*, 11 | lane 1 (thread_tips) |
+| clPlaneHitManager (clPlaneHitManager.cpp) | SpecialFaceMesh_Raycast (+ AddFace, RaycastThunk) | lane 2, next |
+| TextManager (TextRenderer_Draw.cpp) | 7 TexMgr_Set* | lane 2, after that; the class already has members |
+| clMapAnimManager (MapAnim.cpp) | 6 TaskBucket_* / MapAnim_* | open |
+| StrPcb (StrPcbDevice.cpp) | 30 StrPcb_* in an `extern "C"` block | open; only the ctor and dtor are members |
+| KartDriver (KartItem.cpp 50, RaceVoice.cpp 10, KartVariantBindings, clEnemyFace) | item handlers, voice cues | weak: the class's own methods are in car.cpp, these sit in other units |
+| others (SpriteHandle ResCtrl, CarBodyDamage C7ItemOwners, clCSSceneAttract SceneCache_*, DbgMenu, ThinkBoxCreate, single functions) | 1 to 4 each | thread_tips reasons for most; clCSSceneAttract is avoided |
+
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
 
 Tried on 12-23 evening; none landed. No stand-in functions or pragmas were
