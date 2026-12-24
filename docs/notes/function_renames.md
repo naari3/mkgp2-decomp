@@ -1630,7 +1630,7 @@ and its `game/types/DataBuf.h` include went with them.
 
 ## By-value helpers shared by both compilers (12-24 21:15Z, fable thread)
 
-No renames. In 31 units the `#ifdef __MWERKS__` / `#else` pairs around a
+No renames. In 30 units the `#ifdef __MWERKS__` / `#else` pairs around a
 by-value callee were reduced to the `#else` branch (pointer prototype,
 `Xxx_ByValue` inline, `#define`), which is what the port already
 compiled; nothing changes for the host build. The list of units is in
