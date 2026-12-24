@@ -188,14 +188,10 @@ extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern int Object_BindMatrixSource(clNormal3D *obj, Mtx m, HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(clNormal3D *obj);
-#ifdef __MWERKS__
-extern void ItemObject_WritePositionTo(struct ItemObject *obj, Vec3 v);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void ItemObject_WritePositionTo(struct ItemObject *, Vec3 *);
 static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
-#endif
 extern void ItemObject_SetDirection(struct ItemObject *obj, Vec3 v); /* by value, as ItemTracker.c defines it */
 extern void ItemObject_SetOwner(struct ItemObject *obj, int a, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(struct ItemObject *obj, KartDriver *kart);

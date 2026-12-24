@@ -138,14 +138,16 @@ int MJObj_InitMember_RGBA(void *obj)
     return 0;
 }
 
-#define CLAMP_U8(dst, v)      \
-    if ((v) > 0xff) {         \
-        (dst) = 0xff;         \
-    } else if ((v) < 0) {     \
-        (dst) = 0;            \
-    } else {                  \
-        (dst) = (v);          \
+static inline void ClampU8(unsigned char *dst, int v)
+{
+    if (v > 0xff) {
+        *dst = 0xff;
+    } else if (v < 0) {
+        *dst = 0;
+    } else {
+        *dst = v;
     }
+}
 
 /* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
@@ -153,8 +155,8 @@ void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
     if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
         __assert("model.c", 0x31, "hsdIsDerivedFrom(mjobj, &mJObj)");
     }
-    CLAMP_U8(self->rgba[0], r);
-    CLAMP_U8(self->rgba[1], g);
-    CLAMP_U8(self->rgba[2], b);
-    CLAMP_U8(self->rgba[3], a);
+    ClampU8(&self->rgba[0], r);
+    ClampU8(&self->rgba[1], g);
+    ClampU8(&self->rgba[2], b);
+    ClampU8(&self->rgba[3], a);
 }

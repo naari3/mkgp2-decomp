@@ -6984,6 +6984,83 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## By-value helpers no longer differ per compiler (12-24 21:15Z, fable thread)
+
+- Many item and effect units declared a by-value callee twice: under
+  `#ifdef __MWERKS__` a direct prototype with `Vec` parameters, and in
+  the `#else` branch (the PC port's) the real pointer prototype plus a
+  `Xxx_ByValue` inline and a `#define`. The inline alone gives the same
+  object under MWCC in 47 of 128 such blocks, so those blocks now keep
+  only the inline, for both compilers. In DrawEffectSpriteFx.c the same
+  for 8 of 11 block-scope prototype macros.
+- 67 blocks differ (two by-value arguments in one call take their slots
+  in the other order through an inline, e.g. SpriteSlot_SetTransform's
+  pos and rot) and 14 do not compile without the direct prototype; both
+  kinds keep the `#ifdef`.
+- Units and block counts: BananaTriple.c (3), BiribiriLand.cpp (1), BombItem.c (2),
+  BombItem_Active.c (3), BoomerangItem.c (1), CoinChallenge.cpp (1),
+  DrawEffectPool.cpp (1), GabyouItem.cpp (2), GabyouItemHeld.cpp (1),
+  GabyouItemUpdate.cpp (3), GabyouTriple.c (1), HandOverItem.c (1),
+  ItemObject_Dossun.c (1), ItemObject_Enraku.c (1),
+  ItemObject_GreenShell.c (3), ItemObject_KuppaShell.c (2),
+  ItemObject_OnchiSpeaker.c (1), Item_FireBall.c (1),
+  Item_SealMissile.c (5), KartItem.cpp (1), RaceScene_RenderPass.cpp
+  (1), ReverseChallenge.cpp (1), TaruItem.c (2), ThinkBoxCreate.cpp
+  (1), clCGameDK.cpp (1), clCGameDN.cpp (1), clCGameMR.cpp (1),
+  clGameBattle.cpp (1), nokonoko/NokoNoko.cpp (1),
+  objview/Item_MameBlock.c (2).
+- After such a batch run tools/fix_at_keys.py twice: clCGameDK.cpp was
+  left with five extab keys on .sdata2 objects after the first pass
+  (extab_renumber reported RISKY) and was repaired by the second.
+
+## One zero constant copied at many sites is one inline's local (12-24 21:10Z, fable thread)
+
+- KartAudioChannel.c had `const Vec3 kKartAudioZeroPos`, copied into a
+  local at eight places (three statement macros and four written-out
+  blocks), each followed by the same three member stores and
+  `SoundMgr_SetPos`. A local aggregate initialiser has one image per
+  function, so eight initialisers would give eight images; one image
+  shared by eight sites is one inline function expanded eight times:
+  `KartAudio_Play(self, se)` (play, then the positional copy with
+  `Vec3 pos = { 0.0f, 0.0f, 0.0f };`). The out-of-line
+  SoundObj_PlaySE_Direct is that inline's body. The three macros, the
+  named constant and the `SoundSource` view of the matrix at those sites
+  are gone.
+- Arguments are evaluated before the inline's tests: the id has to be
+  combined inside (`se | ((self->channel & 0xF) << 27)`), not passed in
+  ready-made (the `or` then comes before the muted test).
+- Stack slots tell the nesting depth. Locals of first-level inlines come
+  first, in call order; a local of an inline inside an inline comes after
+  all of them, wherever its call stands in the text. SoundVolumePan_Update:
+  three plays (0x38, 0x2C, 0x20), the skid follow block (0x14) and last
+  the play inside KAC_PlaySkid, although it is called before the follow
+  block. So the follow block is an inline too (`KartAudio_FollowSource`,
+  its own image kVolumePanZeroPos), and a block written in the function
+  itself would have taken the highest slot.
+- A json rename key for such an image (`"@8": "kKartAudioZeroPos"`) is
+  counted as misplaced by data_key_check (main.elf keeps the @N name), so
+  none was added; the name stays in symbols.txt.
+
+## Statement macros that were inline functions (12-24 21:05Z, fable thread)
+
+- A `do { ... } while (0)` macro that names a member or takes plain
+  values compiles to the same object as a static inline taking the
+  member's address or the values: PlayStats.c `PLAYSTATS_INC(field)` (69
+  uses) is `PlayStats_Count(&g_playStats.field)` /
+  `PlayStats_Count6(...)`, DrawEffectKartFx.c `RELEASE(m, v)` is
+  `KartFx_Release(&fx->m, v)`, RaceVoice.cpp `PUSH_ONE_OF_3/2` are
+  `PushOneOf3/2(a, b, c, channel)`, model.c `CLAMP_U8(dst, v)` is
+  `ClampU8(&dst, v)` (returning the value instead differs),
+  GabyouItem.cpp `SET_REASON(n)` is `Gabyou_React(item, n)`, and
+  KartTireFX.cpp's `HSD_JObjSetMtxDirty` macro plus its one-line inline
+  wrapper are the plain inline of that name.
+- Not every one: clMnBackTask.cpp `LOOKUP_BANNER_RES()` uses the
+  caller's own `i`; as an inline it only matches when `i` is passed in
+  by reference, which is no better than the macro, so it stays.
+- The section hashes of the object are equal, but main.dol differs until
+  the unit's @N keys are refreshed (tools/fix_at_keys.py): an inline
+  function shifts the anonymous numbering where a macro does not.
+
 ## A pointer local keeps a float in memory where `&x` does not (12-24 20:28Z, fable thread)
 
 - EffectSteering.c, clActionDelay::Step: the target stores 0.0f to the

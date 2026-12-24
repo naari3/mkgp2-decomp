@@ -64,7 +64,7 @@ inline CardEntry::CardEntry(unsigned char items)
         FlowTimer_Set(timeLeft);
     } else {
         ItemDisplay_GetOrCreate()->Start(0x1AD6);
-        clTimerDisp_SetTime(GetFader(), timeLeft);
+        GetFader()->SetTime(timeLeft);
     }
     SetInput(1);
     const float *pScale = &g_cardEntryCaptionScale[isJapanese()];
@@ -258,7 +258,7 @@ extern "C" inline void CardEntry_Update(CardEntry *self) {
     if (self->withItems == 0) {
         FlowTimer_Set(self->timeLeft);
     } else {
-        clTimerDisp_SetTime(GetFader(), self->timeLeft);
+        GetFader()->SetTime(self->timeLeft);
         ItemDisplay_GetOrCreate()->Update();
     }
     for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
@@ -272,7 +272,7 @@ inline CardEntry::~CardEntry() {
         FlowTimer_Set(lbl_806D9AB0);
     } else {
         ItemDisplay_GetOrCreate()->Hide();
-        clTimerDisp_SetTime(GetFader(), lbl_806D9AB0);
+        GetFader()->SetTime(lbl_806D9AB0);
     }
     SetInput(0);
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
@@ -295,7 +295,7 @@ extern "C" inline void CardEntry_Draw(CardEntry *self) {
             (*it)->Render();
         }
         if (self->withItems == 1) {
-            clTimerDisp_Draw(GetFader());
+            GetFader()->Draw();
             ItemDisplay_GetOrCreate()->Draw();
         }
     }

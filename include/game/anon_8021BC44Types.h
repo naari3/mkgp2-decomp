@@ -221,7 +221,6 @@ void TextRow_SetAlpha(TextRow *row, int alpha);
 void TextRow_Layout(TextRow *row);
 void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
 void TextRow_Draw(TextRow *row);
-void clTimerDisp_SetTime(clTimerDisp *w, float t);
 void SpritePairOwner_Tick(SpritePairOwner *p);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void *GetTextureByIdAndLang(int id, int lang);

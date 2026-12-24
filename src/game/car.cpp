@@ -284,8 +284,7 @@ extern void ShadowBillboard_StepSimple(clPlayCamera *, void *, int);
 extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
 extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
 extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
-extern void Tachometer_SetCoinCount(int count);
-extern void Tachometer_UpdateDisplaySpeed(float current, float max);
+#include "game/Tachometer.h"
 extern void TitleStats_IncCurrentRaceScore(clRankLog *, int, int);
 extern void TitleStats_IncPerfectCount(clRankLog *stats, int score, signed char flag);
 extern void TitleStats_IncTotalRaces(clRankLog *stats, int score);

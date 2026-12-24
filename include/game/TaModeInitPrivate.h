@@ -124,7 +124,7 @@ int Item_GetResourceId(int item);
 unsigned char PreloadResource(int id);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
-void Tachometer_Init(void);
+#include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
@@ -144,7 +144,7 @@ extern HSD_LObj *g_taShadowLight;
 extern unsigned long g_taGhostFrameCount;
 extern ItemSelectChildSprite *g_taSound;
 extern float g_taFinishTime;
-extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
+extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 void RaceSlot_ResetAll();
 unsigned char GetVBlankFlag();
 void *DVDFile_LoadSync(const char *);

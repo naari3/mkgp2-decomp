@@ -1032,7 +1032,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
         break;
     }
     case 6:
-        clTimerDisp_SetTime(GetTimerDisp(), (-1.0f));
+        GetTimerDisp()->SetTime(-1.0f);
         if (self->resultCode == 90) self->doneFlag = 1;
         break;
     }
@@ -1340,7 +1340,7 @@ int clFlowItem::Update() {
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
         this->fadeAlpha = (-1.0f);
-        clTimerDisp_SetTime(GetTimerDisp(), (-1.0f));
+        GetTimerDisp()->SetTime(-1.0f);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     (int)(255.0f * ((float)this->frameCounter / 40.0f)));
         if (this->frameCounter >= 0x28) {
@@ -1372,7 +1372,7 @@ int clFlowItem::Update() {
         if (this->fadeAlpha < 0.0f) {
             this->fadeAlpha = (-1.0f);
         }
-        clTimerDisp_SetTime(GetTimerDisp(), this->fadeAlpha);
+        GetTimerDisp()->SetTime(this->fadeAlpha);
     }
     ItemDisplay_GetOrCreate()->Update();
     return this->nextSceneId;
@@ -1394,5 +1394,5 @@ void clFlowItem::Draw() {
         ItemGrid_Draw(this->itemGrid);
     }
     ItemDisplay_GetOrCreate()->Draw();
-    clTimerDisp_Draw(GetTimerDisp());
+    GetTimerDisp()->Draw();
 }

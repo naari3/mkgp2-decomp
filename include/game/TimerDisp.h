@@ -1,19 +1,9 @@
 #ifndef GAME_TIMERDISP_H
 #define GAME_TIMERDISP_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void clTimerDisp_Draw(clTimerDisp *f);
-void clTimerDisp_SetTime(clTimerDisp *, float);
-
-#ifdef __cplusplus
-}
-#endif
+/* TimerDisp.cpp defines class clTimerDisp (the countdown digits shown on
+ * the card and continue screens); its members are declared in
+ * game/types/clTimerDisp.h. */
+#include "game/types/clTimerDisp.h"
 
 #endif /* GAME_TIMERDISP_H */

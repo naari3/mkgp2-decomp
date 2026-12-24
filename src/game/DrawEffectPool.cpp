@@ -170,14 +170,10 @@ struct EulerAngles { float x,y,z; };
 struct Camera { Matrix view,inverse; MgrVec position,target; };
 extern "C" {
 void Vec3_ToYawPitch(const MgrVec*,float*,float*);
-#ifdef __MWERKS__
-void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec,EulerAngles);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec*,EulerAngles*);
 static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles e) { Mtx44_FromEulerXYZTrans(m,&v,&e); }
 #define Mtx44_FromEulerXYZTrans Mtx44_FromEulerXYZTrans_ByValue
-#endif
 extern Camera g_drawEffectCamera;
 DrawEffect g_drawEffectSlots[0x200];
 }

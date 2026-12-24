@@ -170,7 +170,7 @@ typedef struct HSD_DObj HSD_DObj;
 
 extern "C" {
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-extern unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
+#include "game/Cull_SphereInFrustum.h"
 extern void PSMTXScale(Mtx m, float x, float y, float z);
 struct clNormal3D;
 extern void Object_SetColorAlphaOnly(struct clNormal3D *model, float alpha, int idx);

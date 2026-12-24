@@ -182,7 +182,7 @@ void TitleTracker_OnRaceStart_Stub(clRankLog *);
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
 void CommBroadcast_SetKartRankNibble(int, int);
-void Tachometer_Init();
+#include "game/Tachometer.h"
 void HitMessageOverlay_Init();
 
 
@@ -474,7 +474,6 @@ void ItemShowcase_dtor(void *, int);
 
 #include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
-void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 
 }
@@ -642,17 +641,12 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(struct PathManager *path, int a, int b);
-#ifdef __MWERKS__
-void VfxSlotMgr_Update(VsVec a, VsVec b);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(VsVec *, VsVec *);
 static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Update(&a, &b); }
 #undef VfxSlotMgr_Update
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
 CommRingEntry *RingBuffer_GetEntryHead(void);
-void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 
 #include "game/CObjLineBuffer.h"

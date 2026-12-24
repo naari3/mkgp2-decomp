@@ -246,11 +246,11 @@ DrawEffectKartFx, ItemObjectManager, ItemHitRegistry, SpriteHandle,
 clCGameDemoKP, clCGameKP, clCGameDK, clCGameMR, BiribiriLand, RivalRun,
 Cull_SphereInFrustum, CoinSystem, OrthoCam, RenderTargetSingleton,
 KartPreview. Left there, with the reason:
-- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: the file is several
-  former units in namespaces whose headers declare the same globals with
-  different types; and g_taIdleSinceHi/Lo sit on an 8-byte boundary after
-  the 1-byte g_taAutoAccel, so they are probably one OSTime (`long long`)
-  whose halves the code reads separately.
+- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: done 12-24 21:00Z
+  (lane 3) once the namespaces were gone: the unit defines all 17 in
+  address order, and g_taIdleSinceHi/Lo are one `unsigned long long
+  g_taIdleSince` (OSTime). With whole-value stores the code matches when
+  the pedal branch clears g_taAutoAccel before it stores the time.
 - g_spriteProfileTimes (.bss 0x80657208): only SpriteHandle reads it, but
   with it inside SpriteHandle.cpp the code addresses the unit's .bss from
   0x20 further on, so the target's section starts after it.
@@ -317,7 +317,7 @@ Left there, with the reason:
   one object the variables come out packed, so DbgConsole (the start
   of the unit's text, "---- DbgConsole.cpp ----" in the file) was probably
   a TU of its own with an 8-byte .sbss.
-- clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): deferred with the unit.
+- clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): the .bss is the unit's own since 12-24 (lane 2): it is the compiler's 0x1C-byte zero KeyGroup that `std::vector<KeyGroup> groups(5)` copies from (@552, 8-aligned, padded to 0x20), so splits gives clFlowCard .bss 0x806792B8..0x806792D8 and the json's `extern:` rename is gone. The 8 bytes 0x806792B0..0x806792B8 before it stay an auto pad (clFlowEntry.cpp, the unit between clFlow and clFlowCard, has no .bss).
 
 Lane 1, 12-23 evening: g_drawEffectSlots is one 0x39800-byte array (0x200
 entries of 0x1CC) owned by DrawEffectPool.cpp; symbols.txt had cut it at
@@ -430,6 +430,7 @@ headers list them).
 | clRom (clRom.cpp) | Archive_GetCurrent | done 12-24 (lane 2): member GetCurrent; Scene3D.c and clMiyazaki.cpp keep the C name |
 | clHidaka_test02 (DbgMenu.cpp) | 3 DbgScene03_TplTest_* | done 12-24 (lane 2): members |
 | C7ItemOwners (ItemStateGuard.cpp, CarBodyDamage.cpp) | ItemStateGuard_IsActive, _PruneIfDeadAndReport; 4 ItemEffect* in CarBodyDamage | done 12-24 (lane 2) for the two guards, and ItemStateGuard.cpp is the start of CarBodyDamage.cpp (the class's file, in address order, matched as one unit); the four effects wait for car.cpp's float * / void * views to go |
+| clTimerDisp (TimerDisp.cpp) | clTimerDisp_Draw, clTimerDisp_SetTime | done 12-24 (lane 1): the definitions were already members under C names (json); the 18 calls in 11 files call the members now |
 | others (SpriteHandle ResCtrl, CarBodyDamage C7ItemOwners, clCSSceneAttract SceneCache_*, DbgMenu, ThinkBoxCreate, single functions) | 1 to 4 each | thread_tips reasons for most; clCSSceneAttract is avoided |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
@@ -520,6 +521,15 @@ used to force an order.
   clFlowCard's floats 640, 480, 320, 240, 1.0, -2, 270, 300, "E%d" are the
   error panel's in the order DrawError uses them, the order the
   CardPrintFlow merge above produces but its target does not.
+  Measured 12-24 20:45Z (lane 2): with the whole pool moved into
+  clFlowCard.cpp as named objects in address order, the unit compiles but
+  twelve values (1.0, 0.0, 0.5, -1, 20, 255, 0.25, 1/60, 0.05, 0.025, pi and
+  the int-to-float constant) are also the compiler's own literals, so they
+  have to be literals; and the unit then also emits std::sqrtf's weak
+  _half / _three statics at the pool's start and nine unnamed literals
+  after the named objects. The 8 keyboard pointers and the three caption
+  arrays sit between 8-aligned doubles, so own_pool.py cannot start the
+  run behind them either.
 - **PlayerDataCard's .sdata2 strings**: they are this pool's tail, so they
   come with the merge above; as their own unit the order cannot match.
 - **clMnCardT01 (.sdata2 0x806DA7E4..0x806DA830)**: with the labels as
@@ -984,7 +994,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 
 ## Units that do not include their own header yet (lane 1, 12-24 16:10Z)
 
-Since 12-24 afternoon 64 game units include `include/game/<Unit>.h` themselves (the eight owners above, 35 that needed nothing, 21 where a caller view that the code needs is hidden from the owner by `#ifndef <UNIT>_OWNER`, with the definition's signature in the comment). A unit compiled against its own header cannot drift from it. Not done, with the reason the include fails: Terrain.c (its header's `Vec` tag clashes with the unit's), TornadoEffect.c (the header and the unit both define struct TornadoEffect), StrPcb.c (a header type is used before it is declared), Tachometer.c, ChallengeGoalCamera.cpp, Cull_SphereInFrustum.cpp, clFloatCntScheduler.cpp (clCounterInterface not declared in the header), TimerDisp.cpp (a `throw ()` declaration); and the single-function units whose only declaration is a caller view (Mtx4x4_TransposeTo4x3, DbgScene_CopyMatrix3x4Transpose, Mtx_TransposeToMtx44, ChallengeDemo_Create, SpriteGroupCreate, acLib), where hiding it would check nothing. Item, card, DrawEffect and 0x80140000..0x801D0000 units were not tried (other lanes). Tool: `python3 -I tools/helpers/self_include.py src/game/Unit.cpp` (one unit at a time; it builds and checks the SHA-1 itself).
+Since 12-24 afternoon 64 game units include `include/game/<Unit>.h` themselves (the eight owners above, 35 that needed nothing, 21 where a caller view that the code needs is hidden from the owner by `#ifndef <UNIT>_OWNER`, with the definition's signature in the comment). A unit compiled against its own header cannot drift from it. Tachometer.c and Cull_SphereInFrustum.cpp joined 12-24 20:40Z (the headers now give the definitions' types; clCamera::projection is `float[18]`, the frustum Cull_BeginFrame takes; clCGameDemoYI, clKPThunder and DrawEffectPool keep their own views, which pass a local LineBuffer, a `float[3]` and a `Vec *`), and TimerDisp.h has no C declarations left (the callers call clTimerDisp::Draw / SetTime as members, so the header only includes the class). Not done, with the reason: Terrain.c (its header's `Vec` tag clashes with the unit's), TornadoEffect.c (the header and the unit both define struct TornadoEffect), StrPcb.c (misnamed: the unit holds only Vec3c_Dtor, game/StrPcb.h belongs to the StrPcb controller in StrPcbDevice.c; a rename of the unit would settle it), ChallengeGoalCamera.cpp (its one declaration takes `void *` because the callers pass KartDriver_GetKartRootMtx results, which eleven files declare with five different return types: `void *`, `float *`, `const float *`, `Mtx *`, `float (*)[4]`; one declaration of that function comes first), clFloatCntScheduler.cpp (Tween_Set is Tween::Set called through a C view with the frame count first, which fixes the argument load order, see types/tween_set_order.h; Tween_GetValue is clFloatCounter::Value under a C name, and its ~100 callers hold clCounterInterface pointers); and the single-function units whose only declaration is a caller view (Mtx4x4_TransposeTo4x3, DbgScene_CopyMatrix3x4Transpose, Mtx_TransposeToMtx44, ChallengeDemo_Create, SpriteGroupCreate, acLib), where hiding it would check nothing. Item, card, DrawEffect and 0x80140000..0x801D0000 units were not tried (other lanes). Tool: `python3 -I tools/helpers/self_include.py src/game/Unit.cpp` (one unit at a time; it builds and checks the SHA-1 itself).
 
 ## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 

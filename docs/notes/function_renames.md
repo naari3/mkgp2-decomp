@@ -1628,6 +1628,31 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## By-value helpers shared by both compilers (12-24 21:15Z, fable thread)
+
+No renames. In 30 units the `#ifdef __MWERKS__` / `#else` pairs around a
+by-value callee were reduced to the `#else` branch (pointer prototype,
+`Xxx_ByValue` inline, `#define`), which is what the port already
+compiled; nothing changes for the host build. The list of units is in
+docs/thread_tips.md under the same date. DrawEffectKartFx.c,
+GabyouItem.cpp and others with port patches are among them: the removed
+lines are the `#ifdef __MWERKS__`, the direct prototype, `#else` and
+`#endif` around each block.
+
+## Statement macros became inline functions (12-24 21:05Z, fable thread)
+
+No function or data renames. DrawEffectKartFx.c and voice/RaceVoice.cpp
+(both patched by the port): the macro `RELEASE(m, v)` is the inline
+`KartFx_Release(&fx->m, v)`, and `PUSH_ONE_OF_3(...)` / `PUSH_ONE_OF_2(...)`
+are the inlines `PushOneOf3(...)` / `PushOneOf2(...)` with the same
+arguments. PlayStats.c: `PLAYSTATS_INC(field)` is
+`PlayStats_Count(&g_playStats.field)`, `PLAYSTATS_INC6` is `PlayStats_Count6`.
+GabyouItem.cpp (patched by the port): `SET_REASON(n)` is the inline
+`Gabyou_React(item, n)`. KartAudioChannel.c: the macros `KAC_PLAY_POSITIONAL`,
+`KIA_PLAY_POSITIONAL` and `KIA_PLAY_VOICE` are the inlines `KartAudio_Play(self, se)`
+and `KartAudio_PlayVoice(self, ofs)`; the object `kKartAudioZeroPos` is no longer
+defined in the source (it is the image of the inline's local initialiser).
+
 ## Seven item units call SoundMgr_PlaySE_Positional by value (12-24 20:05Z, fable thread)
 
 No renames. Item_UsaMimi.c, ShellItem.c, Item_OjamaFrame.c, Item_Kamen.c,
@@ -2811,3 +2836,11 @@ callers stay void *.
 2026-12-24 (lane 2): ItemStateGuard.cpp is joined into the start of CarBodyDamage.cpp (C7ItemOwners::PruneIfDeadAndReport / IsActive, 0x80052F20..0x80052FB0, right before the old start of that file, which has the class; the file is in address order). Splits, configure and json follow; CarBodyDamage's @N keys renumbered.
 
 2026-12-24 (lane 2): no renames. g_pathSystem is declared in include/game/ThinkBoxCreate.h (clEnemyThink, clEnemyRunInterface take it), g_flowCardFader in the new include/game/clFlowItem.h (RaceHudTransition, CardSetupFlowDraw, BattleContinueScene, clFlowCard and six private headers take it; ContinueScene_private.h keeps its own line).
+
+2026-12-24 (lane 1): TimerDisp.cpp: clTimerDisp_Draw -> Draw__11clTimerDispFv, clTimerDisp_SetTime -> SetTime__11clTimerDispFf (json renames removed). Every caller now calls the members (`msg->Draw()`, `ItemMsg_Get()->SetTime(t)`): clFlowItem, clCSSceneNextRaceBT, CardCreditFlow, RaceHudDraw, clMnCardT01, resultscene_nm1, BattleContinueScene, ContinueScene, and the headers CoinContinueInline.h, flowcard/card_entry.hpp, flowcard/name_entry.hpp. The C declarations are gone from TimerDisp.h (it now includes types/clTimerDisp.h), clMnCardT01.h, resultscene_shared.h, CardCreditFlowPrivate.h, ContinueScene_private.h, RaceHudMethodsPrivate.h, NetJoin_private.h, anon_8021BC44Types.h. No mkgp2-pc patch names them.
+
+2026-12-24 (lane 1): Tachometer.h gives the int returns the unit defines and adds Tachometer_SetCoinCount / Tachometer_UpdateDisplaySpeed; car.cpp, clGameBattle.cpp, TaMode_FrameUpdate.cpp, TaModeInitPrivate.h and TaMode_FrameUpdate_private.h include it instead of their own declarations (car.cpp's said `void`).
+
+2026-12-24 (lane 1): Cull_SphereInFrustum.h declares the definitions' own types (Vec3f *, Cull_BeginFrame(float (*)[4], float *)) and the unit includes it; clCamera::projection is `float projection[18]` (was `unsigned char[0x48]`), Scene3D.c passes the view matrix as `float (*)[4]`; clWCBlossom.cpp includes the header instead of its own declaration.
+
+2026-12-24 (lane 3): data: g_taIdleSinceHi + g_taIdleSinceLo (.sbss 0x806D13C0/0x806D13C4) -> g_taIdleSince (one unsigned long long OSTime at 0x806D13C0); TaMode_FrameUpdate.cpp now defines its .sbss 0x806D1388..0x806D13D0.

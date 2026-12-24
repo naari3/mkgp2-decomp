@@ -163,15 +163,29 @@ extern "C" {
 extern char __vt__11clGameWorld[];
 extern struct WeatherSystem *g_weatherSystem;
 extern clCarObject *g_carObjects[];
-extern struct PathManager *g_taPathManager;
-extern clCarObject *g_taGhostCar;
-extern void *g_taGhostFileData;
-extern ItemSelectChildSprite *g_taSound;
+/* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
+TaGhostFrame *g_taGhostCursor;
+unsigned long g_taGhostFrameCount;
+void *g_taGhostFileData;
+int g_taGhostFrame;
+clCarObject *g_taGhostCar;
+int g_taGhostHandle;
+unsigned char g_taGhostEnabled;
+unsigned char g_taFirstFrameDone;
+struct PathManager *g_taPathManager;
+int g_taKartSlot;
+int g_taBoostItemsLeft;
+int g_taItemUseCooldown;
+ItemSelectChildSprite *g_taSound;
+unsigned char g_taAutoAccel;
+unsigned long long g_taIdleSince;
+HSD_LObj *g_taShadowLight;
+int g_taRandSeed;
 extern Deletable *g_courseData;
 extern class clShadow *g_raceCamera;
 
 void ItemShowcase_dtor(void *p, int flag);
-void Tachometer_Destroy(void);
+#include "game/Tachometer.h"
 void HitMessageOverlay_Destroy(void);
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
@@ -362,8 +376,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK effect load");
     g_taAutoAccel = 0;
     long long timestamp = OSGetTime();
-    g_taIdleSinceHi = (unsigned long)(timestamp >> 32);
-    g_taIdleSinceLo = (unsigned long)timestamp;
+    g_taIdleSince = timestamp;
     SetSyncTarget(0x2c);
     PlayStats_IncTaPlay();
     DebugPrintf("---RACE ----------------------------------------\n");
@@ -454,19 +467,17 @@ int clGameTimeAttack::Update()
         brake = QuantizeInput(pad->GetBrake());
         if (g_ccClass != CCCLASS_150) {
             if (!IsRaceStarted()) {
-                g_taIdleSinceLo = (unsigned int)now;
-                g_taIdleSinceHi = (unsigned int)(now >> 32);
+                g_taIdleSince = now;
             } else if (accel < 0.1f && brake < 0.1f) {
                 if (!g_taAutoAccel) {
-                    long long prev = ((long long)g_taIdleSinceHi << 32) | g_taIdleSinceLo;
+                    long long prev = g_taIdleSince;
                     long long ms = (long long)(now - prev) / ((*(unsigned int *)0x800000f8 / 4) / 1000);
                     if ((float)ms / 1000.0f >= 4.0f) g_taAutoAccel = 1;
                 }
                 if (g_taAutoAccel) accel = 1.0f;
             } else {
-                g_taIdleSinceLo = (unsigned int)now;
                 g_taAutoAccel = 0;
-                g_taIdleSinceHi = (unsigned int)(now >> 32);
+                g_taIdleSince = now;
             }
         }
         steer = QuantizeInput(pad->GetSteering());

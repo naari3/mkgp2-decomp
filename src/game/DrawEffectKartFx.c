@@ -147,13 +147,13 @@ Vec g_itemStatusScales[11] = {
     { 0.9f, 0.9f, 0.9f }
 };
 
-#define RELEASE(m, v)                                  \
-    do {                                               \
-        if (fx->m != 0) {                              \
-            fx->m->finished = (v);                     \
-        }                                              \
-        fx->m = 0;                                     \
-    } while (0)
+static inline void KartFx_Release(DrawEffect **effect, int finished)
+{
+    if (*effect != 0) {
+        (*effect)->finished = finished;
+    }
+    *effect = 0;
+}
 
 typedef struct TrailPair {
     DrawEffect *a;
@@ -5401,23 +5401,23 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
         return;
     }
     fx = (KartFxState *)&self->target;
-    RELEASE(horn, 1);
-    RELEASE(drift, 1);
-    RELEASE(streak, 1);
-    RELEASE(spark, 1);
-    RELEASE(wheel, 1);
-    RELEASE(fire, 1);
-    RELEASE(status, 1);
-    RELEASE(matrix, 1);
-    RELEASE(trail, 1);
-    RELEASE(coinJump, 1);
-    RELEASE(effect88, 1);
-    RELEASE(burnoutA, 1);
-    RELEASE(burnoutB, 1);
+    KartFx_Release(&fx->horn, 1);
+    KartFx_Release(&fx->drift, 1);
+    KartFx_Release(&fx->streak, 1);
+    KartFx_Release(&fx->spark, 1);
+    KartFx_Release(&fx->wheel, 1);
+    KartFx_Release(&fx->fire, 1);
+    KartFx_Release(&fx->status, 1);
+    KartFx_Release(&fx->matrix, 1);
+    KartFx_Release(&fx->trail, 1);
+    KartFx_Release(&fx->coinJump, 1);
+    KartFx_Release(&fx->effect88, 1);
+    KartFx_Release(&fx->burnoutA, 1);
+    KartFx_Release(&fx->burnoutB, 1);
     ReleaseTrailGroup((KartFxState *)((unsigned char *)fx + 4));
-    RELEASE(flamePair, 1);
-    RELEASE(starAura, 1);
-    RELEASE(chargeTrail, 1);
+    KartFx_Release(&fx->flamePair, 1);
+    KartFx_Release(&fx->starAura, 1);
+    KartFx_Release(&fx->chargeTrail, 1);
     DrawEffect_Free(self);
 }
 

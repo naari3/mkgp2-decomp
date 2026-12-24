@@ -62,7 +62,6 @@ void PlayStats_IncPlayCount(void);
 void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
 #include "game/GetTextureByIdAndLang.h"
 void SpritePairOwner_Reset(SpritePairOwner *p);
-void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(clRankLog *log);

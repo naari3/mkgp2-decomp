@@ -49,7 +49,7 @@ void clResultInterface::Draw() {
         if (this->child && !this->child->done) this->child->Draw();
         ItemDisplay_GetOrCreate()->Draw();
         clTimerDisp *msg=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
-        clTimerDisp_Draw(msg);
+        msg->Draw();
         DrawScenes();
         for(int i=0;i<=7;++i) { SpriteHandle_DrawSingleLayer(i); PreviewModel_RenderLayer(i); }
     }

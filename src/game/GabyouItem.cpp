@@ -65,27 +65,19 @@ int ItemCollision_Check(ItemObject *);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#ifdef __MWERKS__
-void Item_ComputeYawRelativeApproach(Vec *,struct KartDriver *,Vec,Vec);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 struct Vec;
 int Item_CheckWallCollision(ItemObject *,Vec *,struct Vec *);
 int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
 double sin(double);
 int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
-#ifdef __MWERKS__
-void DrawEffect_ItemHitOriented_Spawn(Vec,Vec,int);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
-#endif
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else
@@ -337,7 +329,12 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-#define SET_REASON(n) do { item->state=ITEM_STATE_REACT; item->step=ITEM_STEP_SETUP; item->mode=(n); } while(0)
+static inline void Gabyou_React(ItemObject *item, int mode)
+{
+    item->state = ITEM_STATE_REACT;
+    item->step = ITEM_STEP_SETUP;
+    item->mode = mode;
+}
 #define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
 {
@@ -429,11 +426,11 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             PARTICLES(0,0.0f)
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
-            if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {SET_REASON(0); return;}
+            if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {Gabyou_React(item, 0); return;}
             item->velocity.y=2.0f;
             item->velocity.x*=0.2f;
             item->velocity.z*=0.2f;
-            SET_REASON(1);
+            Gabyou_React(item, 1);
             return;
         }
         case 2:
@@ -445,7 +442,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             item->velocity.y=2.0f;
             item->velocity.x*=0.2f;
             item->velocity.z*=0.2f;
-            SET_REASON(1);
+            Gabyou_React(item, 1);
             return;
         case 3:
             RaceVoice_OnItemResult3(context->driver,ItemTracker_GetTargetKart(item));
@@ -460,7 +457,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             context->target=ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState=0;
-            SET_REASON(3);
+            Gabyou_React(item, 3);
             return;
         case 5: ItemTracker_SetTrackPhase(item,1); break;
         }
@@ -476,11 +473,11 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 item->velocity.y=2.0f;
                 item->velocity.x*=0.1f;
                 item->velocity.z*=0.1f;
-                SET_REASON(4);
+                Gabyou_React(item, 4);
                 return;
             }
             for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
-            SET_REASON(6);
+            Gabyou_React(item, 6);
             return;
         }
         if(Item_CheckWallCollision(item,&wall,0)) {
@@ -492,7 +489,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
                 angle=context->u14.groundY;
                 PARTICLES(2,angle)
-                SET_REASON(7);
+                Gabyou_React(item, 7);
                 return;
             }
         }
@@ -546,13 +543,13 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                     ItemTracker_ReleaseLock(item);
                     item->hitState=0;
                     GetSpawnPosition(&item->velocity,0.0f,0.0f,0.0f);
-                    SET_REASON(8);
+                    Gabyou_React(item, 8);
                     return;
                 }
                 break;
             }
         }
-        if(!alive) {ItemTracker_ReleaseLock(item); item->hitState=0; SET_REASON(9);}
+        if(!alive) {ItemTracker_ReleaseLock(item); item->hitState=0; Gabyou_React(item, 9);}
         break;
     }
 }

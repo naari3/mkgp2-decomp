@@ -48,7 +48,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void WeatherSystem_OnFinish(int flag);
-void Tachometer_RenderDigits(void);
+#include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
@@ -92,7 +92,7 @@ extern unsigned long g_taGhostFrameCount;
 extern int g_taGhostFrame;
 extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
-extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
+extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
 int KartMovement_GetCurrentItemId(KartDriver *);

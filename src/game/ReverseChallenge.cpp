@@ -136,14 +136,10 @@ extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);
 #include "game/CoinMilage.h"
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);
-#ifdef __MWERKS__
-extern void VfxSlotMgr_Update(Vec3 proj, Vec3 scissor);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
 #include "game/DrawEffectPool.h"
 
 extern float g_raceTimeRemaining;
