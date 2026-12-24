@@ -26,7 +26,7 @@ struct Obj987Position { Vec3f pos; float yaw; };
 #include "game/types/clWCYukinko.h"
 typedef clWCYukinko Owner;
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXScale(Mtx, float, float, float);
@@ -46,7 +46,6 @@ extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern void __assert(char *, int, char *);
-extern float g_randTable48[], g_randTable64[];
 }
 // Original shared pool: short/long placements, origin, type names and resources.
 static const Obj987Position sShortPositions[2] = {

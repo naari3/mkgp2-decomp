@@ -61,7 +61,6 @@ extern "C" {
 #include "game/clGame.h"
 extern InputState* g_pInputState;
 extern PlayerData g_playerData;
-extern signed char g_flowHintFade, g_flowHintVariant;
 unsigned char PreloadResource(int);
 void PSMTXScale(float*, float, float, float);
 void PSMTXTrans(float*, float, float, float);
@@ -87,7 +86,7 @@ void SpriteHandle_DrawOnce(void*,int);
 
 void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,short);
 
-void MemoryManager_TimedFree(void*); void ReleaseResource(int);
+void MemoryManager_TimedFree(void*); int ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }

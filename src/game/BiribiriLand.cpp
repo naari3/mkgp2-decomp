@@ -171,7 +171,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void *memset(void *p, int c, unsigned long n);
 
-extern WeatherSystem *g_weatherSystem;
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;

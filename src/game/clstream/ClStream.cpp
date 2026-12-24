@@ -1,5 +1,5 @@
 extern "C" {
-extern void *__OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 extern void OSFreeToHeap(void *heap, void *ptr);
 extern void *OSAllocFromHeap(void *heap, unsigned long size);
 

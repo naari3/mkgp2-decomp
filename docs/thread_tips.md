@@ -3709,6 +3709,14 @@ Left, with what was found:
   `clStream_fade_rodata_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
+- 12-24 lane 2 pass (below 0x801D0000 and the card units): try each name with
+  `str2lit`, then `at_label_remap.py apply --write`, then a build; without the
+  apply step a trial usually fails, because the new literal shifts the `@N` keys. A
+  build that matches can still leave `"@N": "lbl_X"` data keys one off: run
+  `data_key_check.py --write UNIT` and rebuild until it says fixable 0
+  (clMnCardT01 needed two rounds). First check that the name is read by code
+  at all (`grep -cw NAME FILE` above 1): a name used only at its definition
+  stays an object.
 
 ## clNormal3D PrepareRotations pointer call, retried (2026-12-22)
 
@@ -6927,6 +6935,76 @@ the block is that unit's .sdata2 and the autodata file is gone. For any
 other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
+
+## A stand-in that prints the whole pool: remove it, compile, read the few strings that move (12-24, fable thread)
+
+clMiyazaki.cpp had an uncalled `PrintPool` that named all 86 strings of the
+unit in pool order. Without it the unit's .rodata was already right up to
+four strings, and each of the four named its own cause:
+
+- two menu titles ("Stream player", "FX player : %s") came out where the
+  menu callback is generated, the target has them between the strings of
+  two later handlers. A string is numbered where its function is generated,
+  also when every call of that function is inlined: the titles belong to
+  static functions defined next to those handlers (CreateNumberMenu takes
+  no argument, OpenFxPlayer holds the effect list's code). The callback's
+  code did not change, except that locals moved into the helper keep their
+  order of declaration (id before menu, or two registers swap).
+- two type names at the very end ("clMenuInput", "clSceneInterface") with
+  no table in the unit: weak tables the linker dropped (it keeps another
+  unit's copy), whose names stay because .rodata is one block. The unit
+  uses the headers' inline destructors (no CLMENUINPUT_DTOR_DEFINED /
+  TESINGLETON_DTOR_SPECIALIZED) and the scene interface without a key
+  function (CLSCENEINTERFACE_WEAK_TABLE).
+
+clMnYesNoWindow.cpp, same day: without `PrintPoolStrings` only three type
+names were missing ("clFloatCounter", "clCounterInterface", "clIntCounter");
+`#define CLCOUNTERS_INLINE_DTORS` ahead of the includes (the unit
+constructs the counters, so with inline destructors it emits their weak
+tables) gave the whole .rodata.
+
+clLineManager.cpp, the model of these stand-ins (`PrintLines`, a guessed
+body): its two strings are SetupLines's. SetupLines was declared `inline`,
+so its strings were numbered inside the constructor. As an ordinary member
+defined last it is generated first (strings at the front of the pool), every
+call is still inlined by `-inline auto`, and the linker drops the copy
+nobody calls. An uncalled function with the same strings as an inline one
+in the same file is this case: drop the `inline`.
+
+Method, ten minutes: copy the source without the stand-in, compile it
+(/tmp scratch), compare the two objects' .rodata string by string. Strings
+that only moved point at a helper defined elsewhere in the file; strings
+that are missing and stand 4-aligned at the end are type names of weak
+tables. `tools/fix_at_keys.py --rank HEAD~1 <src>` afterwards, the
+numbering of every literal shifts.
+
+## A type-info name ahead of the unit's strings means -inline deferred, source reversed (12-24, fable thread)
+
+Scene3D.c matched without `-inline deferred`, functions in .text order, and
+needed an uncalled `clCamera::PrintTypeName() { DebugPrintf("clCamera"); }`
+to put the class name at 0x802E96C4, ahead of the strings of the first
+functions (the compiler by itself wrote the name last). The original is the
+same file under `-inline deferred` with its functions in the reverse order
+(constructor first, CObj_UpdatePerspParam last):
+
+- at the end of a deferred file the table of the class queued last is
+  written first, and its type-info name with it, so the name lands right
+  behind the parse-time objects (here the zero vector) and ahead of every
+  function's strings;
+- the functions are then generated last-defined first, which gives the
+  .text order and the string order of the target at once.
+
+Checks that cost a minute before reordering anything: compile the file as it
+is with `-inline deferred` added and the stand-in removed
+(/tmp-style scratch, see tools/own_pool.py's compile helper). If every
+function keeps its size, .rodata is [objects][class name][strings in exact
+reverse function order] and .text is the mirror image, the reversed source
+will match. The unit then needed `"#preserve_comment": "1"` (its pool has
+doubles and the block has a `global:` rename).
+
+Other units with an uncalled function that only places strings ("Uncalled
+function that only places strings or literals" in docs/open_work.md's mark
+table) are the candidates for the same reading.
 
 ## C units with joint names in .rodata were built with read-only strings (12-24, fable thread)
 

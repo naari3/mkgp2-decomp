@@ -16,7 +16,7 @@ extern unsigned char g_isCommHost, g_playDemoActive, g_lapChangePending;
 extern float g_raceTimeRemaining, g_lapBonusTimeDelta, g_currentLapTime;
 extern float g_bestLapTime, g_totalRaceTime;
 float *GetFinishLineSegment(void);
-int GetDisplayBufferIndex(void);
+#include "game/clGame.h"
 int PathManager_HasPathLoaded(PathCursor *path);
 int Path_GetTotalCount(PathCursor *path);
 int Waypoint_FindBestAhead(void *, int, int, int, float, float, float, float *);
@@ -30,7 +30,5 @@ void KartMovement_ResetOnGoal(KartDriver *);
 void KartMovement_ResetOnTimeout(KartDriver *);
 #include "game/ISESlot.h"
 void KartItem_SetGoalReached(KartDriver *, int);
-int IsTimerModeEnabled(void);
-unsigned char IsRaceStarted(void);
 void KartMovement_SetRemainingLaps(KartDriver *, int);
 #endif

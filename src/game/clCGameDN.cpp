@@ -1,3 +1,4 @@
+#include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
@@ -62,7 +63,6 @@ extern class clShadow *g_raceCamera;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 extern int g_reverseRoundFlag;
-extern struct WeatherSystem *g_weatherSystem;
 extern int g_pcbSlotMode;
 
 #include "game/clDrawManager.h"
@@ -73,20 +73,15 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void ProcessSystemTick(int arg);
-struct RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
-int GetKartStartSlot(int);
-void GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/car.h"
 void KartMovement_EquipItem(KartDriver *driver, int item);
-void SetPlayerCarObject(struct clCarObject *car);
-const char **GetKartModelNameEntry(int chara, int arg);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
-void SetCourseScene3D(clCamera *scene);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 }
@@ -99,8 +94,6 @@ int MiniGame_GetTimerValue(void);
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
 extern "C" {
-int GetDisplayBufferIndex(void);
-float GetCourseStartYaw(void);
 }
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
@@ -195,10 +188,8 @@ extern "C" {
 extern class clShadow *g_raceCamera;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-void SetPlayerCarObject(struct clCarObject *car);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
-struct RaceContextSlot *GetRaceContextPtr(void);
 void SpriteHandle_ResetAll(void);
 }
 
@@ -341,7 +332,7 @@ clCGameDN::clCGameDN() {
     SetPlayerCarObject(car);
     g_playerRenderObj = car->GetDriver();
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*car->GetMovement());
     introCam = new JDCamera(scene);
@@ -551,7 +542,6 @@ extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/SpriteGroupCreate.h"
 float Cosf_LUT_Wrap(float x);
-extern const float g_randTable64[64];
 }
 
 static inline void TickSlot(GridSlot *s, float rise) {
@@ -630,9 +620,7 @@ void LandingGrid::Update() {
 extern "C" {
 extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
-extern WeatherSystem *g_weatherSystem;
 extern const float g_jumpDistanceHudPos[14];
-struct RaceContextSlot *GetRaceContextPtr(void);
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
@@ -939,7 +927,6 @@ extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
 float KartMovement_GetVelocityMagnitude(KartDriver *driver);
 float *KartMovement_GetVelocityPtr(KartDriver *driver);

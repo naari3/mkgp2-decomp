@@ -7,7 +7,7 @@
 #include "game/FlowKartPosition_private.h"
 extern "C" {
 void *memcpy(void *,const void *,unsigned long);
-void ResCtrl_Clear(ResCtrl *);
+#include "game/SpriteHandle.h"
 void UiSE_PanelOpen();
 }
 static inline void FKShowIcon(ResCtrl *r, const FKPosition &p) { r->Show(p.x,p.y,1.0f); }

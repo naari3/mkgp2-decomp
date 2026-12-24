@@ -164,7 +164,7 @@ void UiSE_TimeVoice(int);
 void UiSE_NamCamDone();
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
-void ReleaseResource(int);
+int ReleaseResource(int);
 void CardName_ReleaseTexture();
 void *AllocArray(unsigned long);
 void NamCam_Init();

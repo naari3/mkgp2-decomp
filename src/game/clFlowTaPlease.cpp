@@ -9,7 +9,7 @@
 extern "C" {
 extern C8Input *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
-void SetSyncTarget(int);
+#include "game/clGame.h"
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int,int);
 
@@ -32,7 +32,7 @@ inline C8SpriteBox::C8SpriteBox() {
 #include "game/clFlow.h"
 #include "game/types/SpriteAnimSample.h"
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *, int);
+#include "game/SpriteHandle.h"
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
 }
@@ -338,10 +338,7 @@ clFlowTaPlease::~clFlowTaPlease() {
 
 extern "C" {
 void SpritePairOwner_Tick(void *);
-int VSMode_SeedRandomItemSequence(int, int, int);
-void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
-void RaceSlot_InitSlot(int, int, int, int, int);
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;

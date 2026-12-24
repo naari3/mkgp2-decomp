@@ -5,7 +5,7 @@ C_REGION_BEGIN
  * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
  * its destroy-local actions. */
 
-extern void PreloadResource(int id);
+extern unsigned char PreloadResource(int id);
 #include "game/clGame.h"
 extern int g_tachometer_ccOffset;
 #include "game/types/BackupData.h"

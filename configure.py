@@ -551,7 +551,7 @@ config.libs = [
             MslObject(Matching, "game/STLContainer.cpp", extab_padding=b"\x02\x55", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/KartFootEffect.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/SceneDrawList.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/BombItem_Active.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/BombItem_Active.c", extab_padding=b"\x00\x00", extra_cflags=["-rostr"]),
             MslObject(Matching, "game/BtMode_RenderFrame.cpp", extab_padding=b"\x00\x00", extra_cflags=[*cflags_msl_cpp]),
             Object(Matching, "game/Backup.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/SoundMgr_SE.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -872,7 +872,7 @@ config.libs = [
             Object(Matching, "game/acLib.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             # group6-end
             Object(Matching, "game/SuikaBallObj.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/Scene3D.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr"]),
+            Object(Matching, "game/Scene3D.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/LUT_Trig.c", extra_cflags=["-Cpp_exceptions on"]),
             MslObject(Matching, "game/ItemSelectChildSprite.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/clLineManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),

@@ -29,8 +29,8 @@ void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXTrans(Mtx m, float x, float y, float z);
 void PSMTXRotRad(Mtx m, char axis, float rad);
 #include "game/LUT_Trig.h"
-void PreloadResource(int id);
-void ReleaseResource(int id);
+unsigned char PreloadResource(int id);
+int ReleaseResource(int id);
 #include "game/texPalette.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/EnemyItemTable.h"

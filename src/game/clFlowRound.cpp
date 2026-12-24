@@ -33,10 +33,10 @@ void operator delete(void *p);
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
-void PreloadResource(int id);
+unsigned char PreloadResource(int id);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
-void SetSyncTarget(int);
+#include "game/clGame.h"
 extern int g_ccClass;
 extern int g_cupId;
 extern int g_roundIndex;
@@ -44,7 +44,7 @@ extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 void SpriteHandle_DrawOnce(void *obj, int layer);
 void MemoryManager_TimedFree(void *);
-void ReleaseResource(int);
+int ReleaseResource(int);
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
@@ -141,8 +141,6 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char IsItemSelectAllowed(void);
 void SetCourseParams(int cup, int longRound, int variant, int reverse);
-extern signed char g_flowHintFade;
-extern signed char g_flowHintVariant;
 }
 
 static inline void SetPos(Sprite *spr, float x, float y) {

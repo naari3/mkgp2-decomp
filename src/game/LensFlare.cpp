@@ -43,7 +43,7 @@ void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 void PSMTXMultVec(void *, Vec3f *, Vec3f *);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);

@@ -14,7 +14,7 @@ extern "C" void SetLocalPcbRole(int);
 extern "C" void SetSyncTarget(int);
 extern "C" void SetTimerModeEnabled(int);
 extern int g_gameMode;
-extern unsigned char g_noCreditAtTitle;
+#include "game/CreditMgr.h"
 extern signed char g_playConfirmed;
 
 #include "game/types/clFlowTitle.h"

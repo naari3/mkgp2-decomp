@@ -15,11 +15,10 @@
 extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
 extern InputState *g_pInputState;
-extern signed char g_flowHintFade,g_flowHintVariant;
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-void SetSyncTarget(int);
+#include "game/clGame.h"
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
 }
@@ -33,7 +32,7 @@ static inline void SetPos(Sprite *s, float x, float y) { s->x=x; s->y=y; }
 extern "C" {
 extern InputState *g_pInputState;
 extern int g_gameMode;
-void PreloadResource(int id);
+#include "game/SpriteHandle.h"
 void SetSyncTarget(int target);
 }
 
@@ -108,7 +107,6 @@ extern int g_gameMode;
 
 extern unsigned char *SyncSlot_GetRecv(void);
 
-extern void ReleaseResource(int id);
 
 }
 clFlowClass::~clFlowClass() {
@@ -379,7 +377,6 @@ void clFlowClass::Draw() {
 #include "game/FlowScene.h"
 extern "C" {
 extern int g_ccClass, g_gameMode;
-extern signed char g_flowHintFade;
 void SpriteHandle_Destroy(int);
 int clFlowClass::TickConfirm() {
     AnimIds selected = {{13, 3, 8}};

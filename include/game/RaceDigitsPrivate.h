@@ -12,7 +12,7 @@ extern float g_recDigitOffsets[3][10][2];
 extern DigitPosition g_recDigitPanelPositions[2][10];
 #include "game/types/DigitMap.h"
 extern const DigitMap g_raceDigitMap;
-void PreloadResource(int);
+unsigned char PreloadResource(int);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
 void SpriteHandle_SetActiveFlag(int, int);
@@ -20,7 +20,7 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteLayer_SetResource(int, int);
 void SpriteHandle_SetPos(int, float, float);
 void SpriteHandle_SetScale(int, float, float);
-void ResCtrl_Clear(ResCtrl *);
+#include "game/SpriteHandle.h"
 unsigned char IsRaceStarted();
 int RecTime_GetDigit(int, float);
 }

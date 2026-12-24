@@ -31,19 +31,14 @@ extern int g_countdownPhase;
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_longRoundFlag;
-void PreloadResource(int res);
-void ReleaseResource(int res);
+unsigned char PreloadResource(int res);
+int ReleaseResource(int res);
 void SpriteHandle_GetResourceSize(int res, float *w, float *h);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_RecomputeCull(int sprite);
+#include "game/SpriteHandle.h"
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char a);
 void SpriteLayer_SetResource(int sprite, int res);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void SpriteHandle_SetRot(int sprite, float s);
-int GetDisplayBufferIndex(void);
+#include "game/clGame.h"
 PathEntry *PathManager_GetEntrySubStruct(PathManager *pm, int i);
 float *KartDriver_GetKartRootMtx(KartDriver *kart);
 }

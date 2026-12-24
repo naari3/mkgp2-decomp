@@ -1608,6 +1608,45 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clMiyazaki.cpp without PrintPool (12-24, fable thread)
+
+- `clMiyazaki::PrintPool` (uncalled, marked) is gone.
+- `CreateNumberMenu(const char *)` is `CreateNumberMenu()`; the title is
+  inside it.
+- New static `OpenFxPlayer(unsigned int sub)` (ASSUMED name) holds the code
+  of clMiyazaki_MenuCallback's "effect bank chosen" case.
+- The unit no longer defines CLMENUINPUT_DTOR_DEFINED and
+  TESINGLETON_DTOR_SPECIALIZED and defines CLSCENEINTERFACE_WEAK_TABLE: it
+  emits weak copies of clMenuInput's and clSceneInterface's destructors and
+  tables (dropped at link).
+
+## clMnYesNoWindow.cpp without PrintPoolStrings (12-24, fable thread)
+
+- `clMnYesNoWindow::PrintPoolStrings` (uncalled, marked) is gone, also from
+  include/game/types/clMnYesNo.h.
+- The unit defines CLCOUNTERS_INLINE_DTORS: clFloatCounter, clIntCounter
+  and clCounterInterface have inline destructors here and the unit emits
+  weak copies of their tables and destructors (dropped at link).
+
+## clLineManager.cpp without PrintLines (12-24, fable thread)
+
+- `clLineManager::PrintLines` (uncalled, guessed body) is gone.
+- `clLineManager::SetupLines` is an ordinary member (was `inline`): the
+  object has a `SetupLines__13clLineManagerFv` that the linker drops.
+
+## Scene3D.c is in source order reversed; FlowDispatcher.cpp writes its texts (12-24, fable thread)
+
+- src/game/Scene3D.c: same functions, same names, defined in the reverse
+  order (the unit is built `-inline deferred`). Gone: the uncalled
+  `clCamera::PrintTypeName` (also from include/game/types/clCamera.h),
+  g_cobjErrorRule, g_cobjNotPerspectiveMsg, g_lineDumpHeader,
+  g_lineDumpPoint, g_lineDumpEnd (string literals now), cameraOrigin and
+  CObj_GlobalProjPushFrame_rodata_802E96B8 (one static `s_cameraOrigin`).
+- src/game/FlowDispatcher.cpp: kFlowDebugText (a 380-byte block read by
+  offset) is gone; the texts are string literals and "application\n" is the
+  static `s_applicationLabel`. The inline copy of the speed curve table is
+  `#include "game/speed_curves.h"`.
+
 ## The item units own their tables and joint names (12-24, fable thread)
 
 - `src/game/autodata/rodata_8032D9C8.c` is gone. New header
@@ -2481,3 +2520,9 @@ callers stay void *.
 2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taGhostFrame is int (as TaModeInitPrivate.h), host-view wrapper gone; the comparison with the unsigned long count converts it either way.
 2026-12-24 (lane 1): clGame.h declares g_raceCamera as struct clShadow * (as clGame.c defines it). clCGameMR::AddBallToCamera takes clShadow * (no cast inside); with the void * parameter the typed global costs the ctor a register swap (r26 vs r23).
 2026-12-24 (lane 1): clGame.h declares GetStartPosition and RaceSlot_InitSlot returning int (as defined); clGameBattle.cpp takes ten clGame.c functions from clGame.h (owner_header.py use).
+2026-12-24 (lane 1): 26 more files (mapeffect, RaceVoice, clFlowRound/Entry/Class, clMnSystem.h, clCrsDisp.h, RaceHud_support.h, PathManager_UpdateAllPrivate.h and others) take clGame.c functions from clGame.h instead of declaring them by hand (owner_header.py use). Files left and why: docs/open_work.md.
+2026-12-24 (lane 1): every declaration of ProcessSystemTick is (const char *msg) (callers pass a message or 0), GetStartPosition is int (int, float *, float *, float *) (callers that said (int, float *, int, float *) pass 0 for y), RaceSlot_InitSlot and RaceSlot_SetItemSlotByte return int, g_playerRenderObj is KartDriver * in the private headers; clFlow, clFlowGpPlease, clFlowTaPlease and clCGameDemoYI then take clGame.h.
+2026-12-24 (lane 1): g_kartModelFileNames is KartModelFiles [3][13] and GetKartModelNameEntry returns KartModelFiles * (was void *); every declaration says so, and callers that read *GetKartModelNameEntry(...) read ->full.
+2026-12-24 (lane 1): RaceScene_RenderPass, clCGameDN, clFlowChara, DemoKartScene.h, Scene_80163EF4Private.h, Scene_80164614Private.h and clCSPlayDemoDeleteView.h take clGame.h; IsTimerModeEnabled is int in RaceScene_RenderPass.
+2026-12-24 (lane 1): PreloadResource returns unsigned char and ReleaseResource int, as SpriteHandle.cpp defines them; SpriteHandle.h and every hand-written declaration (40 files) say so.
+2026-12-24 (lane 1): 18 files (clCSSceneAttract, clFlowClass, clTitleDisp2.h, clCrsDisp.h, anon_8021BC44Types.h, the clMnSystem headers and others) take SpriteHandle.cpp functions from SpriteHandle.h (owner_header.py use).

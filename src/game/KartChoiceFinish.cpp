@@ -22,7 +22,7 @@ void ResEntry_ReleaseAll();
 #include "game/clRom.h"
 #include "game/StrPcbDevice.h"
 void SetSyncTarget(int);
-void ProcessSystemTick(int);
+void ProcessSystemTick(const char *msg);
 void PlayStats_EndPlaySession();
 signed char GetDisplayBufferIndex();
 void *GetDisplayContext(int);

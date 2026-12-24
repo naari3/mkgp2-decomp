@@ -19,7 +19,7 @@ void operator delete(void *);
 #include "game/types/GXChannel.h"
 
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 double tan(double);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
@@ -28,8 +28,6 @@ void PSMTXConcat(Mtx, float *, Mtx);
 void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_TimedFree(void *);
-extern float g_randTable64[64];
-extern float g_randTable48[48];
 HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 }

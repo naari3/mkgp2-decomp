@@ -10,7 +10,7 @@
 extern "C" {
 #include "game/clFloatCntScheduler.h"
 #include "game/ItemTables.h"
-void ReleaseResource(int);
+int ReleaseResource(int);
 extern int g_gameMode, g_cupId;
 }
 

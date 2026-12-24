@@ -27,7 +27,7 @@ extern int g_finalRacePosition;
 extern unsigned char g_finalLapBannerShown;
 extern int g_raceResultCode;
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern void *g_playerRenderObj;
+extern struct KartDriver *g_playerRenderObj;
 extern int g_cupId;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;

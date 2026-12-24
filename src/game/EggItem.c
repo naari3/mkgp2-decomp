@@ -37,7 +37,8 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, float *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern void ShellPile_Spawn(struct ItemObject *self, void *sub);
+struct ItemWorkCommon;
+extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 

@@ -23,8 +23,7 @@ extern const YesNoPos lbl_806DAAF8;
 
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-void PreloadResource(int id);
-void ReleaseResource(int id);
+#include "game/SpriteHandle.h"
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 }
@@ -214,7 +213,6 @@ struct clMnCdAllow : clMnTaskInterface {
 };
 
 struct clMnYesNoWindow : clMnTaskInterface {
-    void PrintPoolStrings();
     std::auto_ptr<FlowSceneList> list;
     int layer;
     int kind;

@@ -211,15 +211,9 @@ extern int g_roundIndex;
 int isJapanese(void);
 void DebugPrintf(const char *fmt, ...);
 void HSD_StateInvalidate(int state);
-void SpriteHandle_DrawAllLayersThunk2(void);
+#include "game/SpriteHandle.h"
 void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteLayer_SetResource(int sprite, int id);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
-void SpriteHandle_RecomputeCull(int sprite);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 short Course_GetPreviewAnimId(int cup, int round, int idx);

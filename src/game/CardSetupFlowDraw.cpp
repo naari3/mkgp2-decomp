@@ -139,7 +139,7 @@ void CardSession_AbortForService();
 void CardSession_Start(int);
 void CardSession_RequestEject();
 void card_force_backup_now();
-void PreloadResource(int);
+unsigned char PreloadResource(int);
 }
 extern "C" {
 

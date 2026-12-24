@@ -1,3 +1,4 @@
+#include "game/types/KartModelFiles.h"
 #include "game/types/EffectHandle.h"
 #include "game/Scene3D.h"
 #include "game/ClRomTable_PurgeAll.h"
@@ -94,8 +95,6 @@ extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
 extern float Saturate_Double(float, float, float);
 extern int g_characterId;
-extern float g_randTable64[];
-extern float g_randTable48[];
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float g_koopaFlameScaleMin;
@@ -114,11 +113,11 @@ extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 void CourseObjectManager_Init(void);
-const char **GetKartModelNameEntry(int chara, int arg);
-void GetStartPosition(int idx, float *x, float *y, float *z);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
+int GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"
-void ProcessSystemTick(int arg);
+void ProcessSystemTick(const char *msg);
 void SoundChannels_ClearAll(void);
 #include "game/clItemBoxManager.h"
 void StrPcb_ForceRun_Neutral(void *pcb);
@@ -1007,7 +1006,7 @@ clCGameKP::clCGameKP() {
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
     rival = new KartPreview(g_characterId, kartMtx);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     hud = new HudManager(0);

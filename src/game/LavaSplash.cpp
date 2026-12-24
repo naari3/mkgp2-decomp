@@ -23,7 +23,7 @@ typedef float Mtx[3][4];
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 extern "C" {
-extern float g_randTable64[64];
+#include "game/miyazakishare/DListUtil.h"
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double sin(double);
 double cos(double);
@@ -43,7 +43,7 @@ void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 }
 
-/* Uncalled pool owner, as clLineManager::PrintLines (fakematch). */
+/* Uncalled pool owner (fakematch): two dropped classes, see docs/notes/open_work_history.md. */
 void clLavaSplash::UnusedResources() {
     DebugPrintf("KP_yougan_yuka.dat");
     DebugPrintf("KP_yougan_taki.dat");

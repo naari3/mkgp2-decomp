@@ -54,4 +54,18 @@ void EndScreenFade(unsigned char reset);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern unsigned char g_continueAfterGpClear;
+extern unsigned char g_continueAsBattleGuest;
+extern unsigned char g_continueChosen;
+extern signed char g_flowHintFade;
+extern signed char g_flowHintVariant;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLFLOW_H */

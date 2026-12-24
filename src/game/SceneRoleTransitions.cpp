@@ -5,7 +5,7 @@
 #include "game/SpriteHandle.h"
 extern "C" {
 #include "game/types/FlashFx.h"
-extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterGpClear;
+#include "game/clFlow.h"
 extern PlayerData g_playerData;
 void card_force_backup_now();
 void CardSession_AbortForService();

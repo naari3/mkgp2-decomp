@@ -183,7 +183,7 @@ extern int g_gameMode;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void SetTimerModeEnabled(int enable);
-void SetLocalPcbRole(int role);
+#include "game/clGame.h"
 }
 
 /* Update calls this and does not inline it: the unit is built with

@@ -22,7 +22,7 @@ extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
 extern const float g_kartChoicePos[2][2];
 extern int g_gameMode, g_countdownPhase;
-void PreloadResource(int);
+unsigned char PreloadResource(int);
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
@@ -34,7 +34,7 @@ void SpriteHandle_SetScale(int, float, float);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 unsigned char Sci2Card_IsCardInReader();
-struct clCarObject *GetPlayerCarObject(void);
+#include "game/clGame.h"
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
 unsigned char FaceEffect_IsEmblemId__Fi(int);
 int FaceEffect_GetEmblemRes(int);

@@ -74,7 +74,7 @@ void clNormal3D_SetAnimLoop(clNormal3D *m, float t, int anim, float a, float b, 
 void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSprite *obj, float x, float y, float z, float bias);
 unsigned char IsRaceStarted(void);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
-void PreloadResource(int id);
+#include "game/SpriteHandle.h"
 PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int idx);
 int GetDisplayBufferIndex(KartDriver *k);
 unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course);

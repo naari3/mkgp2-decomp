@@ -23,7 +23,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void AcLib_DisableCoinInput();
-void SetSyncTarget(int);
+#include "game/clGame.h"
 void Timer_Decrement();
 void PCBComm_Process(int,int);
 void OverlayText(int,int,int,char *,...);

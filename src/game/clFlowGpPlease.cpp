@@ -27,7 +27,7 @@ extern const float lbl_806D9E40, lbl_806D9E44, lbl_806D9E48, lbl_806D9E4C;
 extern const float lbl_806D9E50, lbl_806D9E54, lbl_806D9E58, lbl_806D9E5C;
 extern const float lbl_806D9E60, lbl_806D9E64, lbl_806D9E68;
 extern const float lbl_806D9E78, lbl_806D9E7C, lbl_806D9E80;
-void SetSyncTarget(int);
+#include "game/clGame.h"
 int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
 void Sprite_AdvanceAnim(Sprite *, float);
@@ -44,11 +44,7 @@ void ItemInfoPanel_SetItem(struct KartInfoPanel *self, int item, unsigned char l
 
 
 
-int VSMode_SeedRandomItemSequence(int, int, int);
-void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
-void RaceSlot_InitSlot(int, int, int, int, int);
-void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 }
 
 #include "game/FlowGpPleaseNodes.h"

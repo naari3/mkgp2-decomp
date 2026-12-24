@@ -17,11 +17,15 @@
 
 #include "game/miyazakiconsole/console_update_private.h"
 #include "game/types/clJobRunner.h"
+/* No key function, as in the original: the weak table's type name
+ * ("clSceneInterface") is the last string of this unit. */
+#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
-/* The menu input singleton is only constructed here: its destructors and
- * tables are clMenuInput.cpp's (no weak copies in this unit). */
-#define CLMENUINPUT_DTOR_DEFINED
-#define TESINGLETON_DTOR_SPECIALIZED
+/* The menu input singleton is constructed and deleted here with the
+ * header's inline destructors, so the unit carries weak copies of them and
+ * of the tables; the linker keeps clMenuInput.cpp's, and only the type
+ * names stay behind at the end of this unit's .rodata
+ * ("teSingleton<clMenuInput>", "clMenuInput"). */
 #include "game/types/clMenuInput.h"
 
 /* The console's initialised small data (.sdata 0x806CFB70..0x806CFB88), in
@@ -73,7 +77,6 @@ struct clMiyazaki : clJobRunner {
     virtual int Update();
     virtual void Draw();
     virtual ~clMiyazaki();
-    void PrintPool(const char *format);
 };
 namespace create_view {
 struct ConsoleDisplay {
@@ -247,8 +250,9 @@ static void OpenCharacterConsole(unsigned int sub,Menu *&m);
 /* The three sub-menu builders are inline helpers with their own Menu*
  * locals: as caller locals (one shared `menu`) the allocator numbered them
  * below the loop temps and swapped r29/r30/r31 (regfix diag, 11-09). */
-static void CreateNumberMenu(const char *name);
+static void CreateNumberMenu();
 static void AddFxIdItem(Menu *menu,char *title,unsigned int id);
+static void OpenFxPlayer(unsigned int sub);
 static inline void CreateBankMenu(const char *name) {
     Menu *m=DbgMenu_OpenPopup(name,1);
     if (m!=0) {
@@ -327,7 +331,6 @@ static const FxIdRange fxBankIdRanges[9] = {
 }
 namespace view8 {
 extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,unsigned int sub) {
-    unsigned int id;
     Menu *menu;
     switch(msg) {
     case 0:
@@ -343,7 +346,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
                 break;
             }
             case 2: {
-                CreateNumberMenu("Stream player");
+                CreateNumberMenu();
                 break;
             }
             case 3: {
@@ -370,21 +373,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
         switch(cursor) {
         case 0:
             if (sub<9) {
-                char title[48];
-                g_miyazakiFxBank=sub;
-                g_miyazakiFxCount=0;
-                sprintf(title,"FX player : %s",g_miyazakiSoundBankNames[sub]);
-                menu=DbgMenu_Push(title);
-                DbgMenu_SetCallback(menu,(void *)MiyazakiConsole_FxPlayerMenu);
-                if (menu!=0) {
-                    for (id=view7::fxBankIdRanges[g_miyazakiFxBank].first;id<=view7::fxBankIdRanges[g_miyazakiFxBank].last;id++) {
-                        AddFxIdItem(menu,title,id);
-                        g_miyazakiFxCount++;
-                    }
-                }
-                g_miyazakiSoundVolume=0x7f;
-                g_miyazakiSoundPitch=0x2000;
-                g_miyazakiSoundParamLine=0;
+                OpenFxPlayer(sub);
             }
             break;
         case 1:
@@ -544,6 +533,28 @@ static void AddFxIdItem(Menu *menu,char *title,unsigned int id) {
     sprintf(title,"ID:%03d",id);
     DbgMenu_AddItem(menu,title);
 }
+/* Opens the effect list of one bank. Its title format sits in the pool
+ * between the voice player's strings and the menu callback's, so the code
+ * is a function of its own here (ASSUMED name), inlined into the callback. */
+static void OpenFxPlayer(unsigned int sub) {
+    unsigned int id;
+    Menu *menu;
+    char title[48];
+    g_miyazakiFxBank=sub;
+    g_miyazakiFxCount=0;
+    sprintf(title,"FX player : %s",g_miyazakiSoundBankNames[sub]);
+    menu=DbgMenu_Push(title);
+    DbgMenu_SetCallback(menu,(void *)MiyazakiConsole_FxPlayerMenu);
+    if (menu!=0) {
+        for (id=view7::fxBankIdRanges[g_miyazakiFxBank].first;id<=view7::fxBankIdRanges[g_miyazakiFxBank].last;id++) {
+            AddFxIdItem(menu,title,id);
+            g_miyazakiFxCount++;
+        }
+    }
+    g_miyazakiSoundVolume=0x7f;
+    g_miyazakiSoundPitch=0x2000;
+    g_miyazakiSoundParamLine=0;
+}
 }
 namespace view7 {
 extern "C++" int MiyazakiConsole_FxPlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
@@ -690,10 +701,10 @@ extern "C++" int MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi(int msg, void *
 }
 
 namespace view8 {
-/* Defined next to the number menu's handler: its string sits in the pool
+/* Defined next to the number menu's handler: its strings sit in the pool
  * between the handler's and the voice player's. */
-static void CreateNumberMenu(const char *name) {
-    Menu *m=DbgMenu_Push(name);
+static void CreateNumberMenu() {
+    Menu *m=DbgMenu_Push("Stream player");
     DbgMenu_SetCallback(m,(void *)MiyazakiConsole_OnNumberMenu);
     char text[16];
     for (int i=0;i<21;i++) {
@@ -1575,94 +1586,3 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
 
 }
 
-extern "C" void OSReport(const char *, ...);
-// fakematch: uncalled diagnostic member preserves the original pooled labels,
-// as clLineManager::PrintLines; its code and exception entry are dead-stripped.
-void clMiyazaki::PrintPool(const char *format) {
-    OSReport(format, "Ending Select");
-    OSReport(format, "Type Select");
-    OSReport(format, "Stage Select");
-    OSReport(format, "Parts Select");
-    OSReport(format, "Result GP");
-    OSReport(format, "Result TA");
-    OSReport(format, "Result Challenge");
-    OSReport(format, "SpriteTest");
-    OSReport(format, "TitleTest");
-    OSReport(format, "GetItemTest");
-    OSReport(format, "NextChallenge");
-    OSReport(format, "YNWindow");
-    OSReport(format, "MsgWindow");
-    OSReport(format, "TARanking");
-    OSReport(format, "ModeSelect");
-    OSReport(format, "TimeZone Select");
-    OSReport(format, "MIDNIGHT");
-    OSReport(format, "Dir Select");
-    OSReport(format, "Straight");
-    OSReport(format, "Select State");
-    OSReport(format, "Success Cups:1");
-    OSReport(format, "Success Cups:2");
-    OSReport(format, "Success Cups:3");
-    OSReport(format, "Success Cups:4");
-    OSReport(format, "Success Cups:5");
-    OSReport(format, "Success Cups:6");
-    OSReport(format, "Accolade");
-    OSReport(format, "CardBrowse");
-    OSReport(format, "PlayDemo");
-    OSReport(format, "GetTitle");
-    OSReport(format, "NextRace");
-    OSReport(format, "CourceAdj");
-    OSReport(format, "BattleWait");
-    OSReport(format, "PartsTest");
-    OSReport(format, "Symbol Select");
-    OSReport(format, "AllSymbol");
-    OSReport(format, "scene_data");
-    OSReport(format, "Filter Select");
-    OSReport(format, "ModelViewer");
-    OSReport(format, " START  : Switch Mode");
-    OSReport(format, "  X     : Draw Symbol Select");
-    OSReport(format, "  Y     : FileList Filter Select");
-    OSReport(format, "  R     : Load Model ");
-    OSReport(format, "  B     : Exit ModelViewer");
-    OSReport(format, "  %4.4f %4.4f");
-    OSReport(format, "  Y     : Animetion Enable/Disable");
-    OSReport(format, "  AX/Y  : Move");
-    OSReport(format, "  L/R   : Zoom");
-    OSReport(format, "//=================================================\n");
-    OSReport(format, "static const stAreaData Area[] = {\n");
-    OSReport(format, "    { %ff, %ff, %ff },\n");
-    OSReport(format, "    AREA_FLAG_EXACT, 0.0f, 0.0f\n");
-    OSReport(format, "%s SymbolList\n");
-    OSReport(format, "Accel  : Play");
-    OSReport(format, "Stream player");
-    OSReport(format, "+--------------------+");
-    OSReport(format, "|                    |");
-    OSReport(format, " Volume:%d");
-    OSReport(format, " Pitch :%d");
-    OSReport(format, "Handle : Change Parameter");
-    OSReport(format, "Voice player : MARIO");
-    OSReport(format, "Voice player : LUIGI");
-    OSReport(format, "Voice player : WARIO");
-    OSReport(format, "Voice player : PEACH");
-    OSReport(format, "Voice player : KOOPA");
-    OSReport(format, "Voice player : KINOPIO");
-    OSReport(format, "Voice player : DONKEY");
-    OSReport(format, "Voice player : YOSHI");
-    OSReport(format, "Voice player : PACMAN");
-    OSReport(format, "Voice player : MSPACMAN");
-    OSReport(format, "Voice player : MONSTER");
-    OSReport(format, "Voice player : WALUIGI");
-    OSReport(format, "Voice player : MAMETCH");
-    OSReport(format, "LAUGHING");
-    OSReport(format, "FX player : %s");
-    OSReport(format, "Chara Select");
-    OSReport(format, "MSPACMAN");
-    OSReport(format, "Camera Type");
-    OSReport(format, "Main Menu");
-    OSReport(format, "SoundTest:FX");
-    OSReport(format, "SoundTest:Voice");
-    OSReport(format, "SoundTest:Stream");
-    OSReport(format, "ConsoleTest");
-    OSReport(format, "teSingleton<clMenuInput>");
-    OSReport(format, "clMenuInput");
-    OSReport(format, "clSceneInterface");
-}

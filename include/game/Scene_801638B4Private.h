@@ -39,7 +39,7 @@ void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
-struct RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 void CoinSystem_Shutdown();
 void CourseBgm_Free();
 void HSD_FObjForceLinearInterp(int);

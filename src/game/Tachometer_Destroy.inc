@@ -6,7 +6,7 @@
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void SpriteHandle_Destroy(unsigned int);
-extern void ReleaseResource(unsigned int);
+extern int ReleaseResource(unsigned int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_tachometer_isInitialized;
