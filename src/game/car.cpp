@@ -2054,7 +2054,9 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
      * (lwz r5 / lwz r0, stw 0x14 / stw 0x10; docs/regalloc_patterns.md
      * section 131). natural: unknown; plain locals take r29, struct members
      * go through r0. 12-24 (lane 1): plain locals or enum-typed locals
-     * (the opaque-enum view) both give 420 diff lines. */
+     * (the opaque-enum view) both give 420 diff lines; an inline getter
+     * that writes both through out-pointers (const or not) also 420, an
+     * array or a two-member struct local 466. */
     unsigned int modeA;         /* sp+0x14: mov->mode2c4 snapshot */
     unsigned int modeB;         /* sp+0x10: mov->mode2c8 snapshot */
     unsigned int *pmA = &modeA;
