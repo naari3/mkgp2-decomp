@@ -185,7 +185,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-extern void Object_BindMatrixSource(void *obj, Mtx m, int flag);
+extern int Object_BindMatrixSource(clNormal3D *obj, Mtx m, HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(clNormal3D *obj);
 #ifdef __MWERKS__
 extern void ItemObject_WritePositionTo(struct ItemObject *obj, Vec3 v);
