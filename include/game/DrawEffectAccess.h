@@ -13,11 +13,11 @@ extern DrawEffect *DrawEffect_SpawnDirect(void *callback);  /* void (*)(DrawEffe
 extern void DrawEffect_Free(void *e);
 extern void VfxSlot_BindResource(void *slot, int res);
 extern void VfxSlot_BindResourceEx(void *slot, unsigned int res, int flags);
-extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int enabled);
+extern void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, int enabled);
 extern void VfxSlot_SetPositionFromVec(void *slot, const Vec *pos);
 extern void VfxSlot_SetRotationZ(float angle, void *slot);
-extern void VfxSlot_SetRotationXYZFromVec(void *slot, const Vec *rot);
-extern void VfxSlot_SetRotationXYZ(void *slot, float x, float y, float z);
+extern void VfxSlot_SetRotationXYZFromVec(struct VfxSlot *slot, const Vec *rot);
+extern void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float z);
 extern float BuildOrientationFromYaw(float yaw);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Matrix4_Identity(float m[4][4]);
