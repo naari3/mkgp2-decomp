@@ -1731,7 +1731,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
-extern int ReleaseResource(int resId);
+extern int ReleaseResource(int id);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);

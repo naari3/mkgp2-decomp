@@ -28,7 +28,7 @@ typedef float Mtx[3][4];
 extern "C" {
 #include "game/clGame.h"
 extern unsigned char PreloadResource(int resId);
-extern int ReleaseResource(int resId);
+extern int ReleaseResource(int id);
 extern void SpriteHandle_Destroy(int h);
 }
 

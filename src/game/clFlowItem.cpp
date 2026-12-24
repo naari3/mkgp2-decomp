@@ -107,7 +107,7 @@ void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(unsigned int);
 void SpriteHandle_SetPos(int, float, float);
-int ReleaseResource(int);
+int ReleaseResource(int id);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 #include "game/BootDispatcher.h"
 void UiSE_Decide();

@@ -32,7 +32,7 @@ int Waypoint_FindNearest(PathManager *, int, float, float, float, float);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *, int, float, float);
 float Tween_GetValue(clCounterInterface *);
-int ReleaseResource(int);
+int ReleaseResource(int id);
 int Item_GetResourceId(int);
 }
 extern "C" {
