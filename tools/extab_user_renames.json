@@ -4726,6 +4726,8 @@
     "@5944": "@eti_80025910"
   },
   "src/game/clDNBress.cpp": {
+    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
+    "SeekMapAnims__16clMapAnimManagerFii": "TaskBucket_SeekMapAnims",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4979,7 +4981,7 @@
   "src/game/clDNStartDino.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "Load__16clMapAnimManagerFPCciP10clNormal3DPCv": "MapAnim_LoadGroup",
+    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@812": "@etb_8001BD48",
     "@813": "@eti_8002A7DC",
@@ -6562,6 +6564,12 @@
     "@350": "@eti_80026FD8"
   },
   "src/game/MapAnim.cpp": {
+    "LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D": "MapAnim_LoadCupGroup",
+    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
+    "AddInstances__16clMapAnimManagerFPC12ChildBindingiP10clNormal3D": "MapAnim_AddInstances",
+    "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
+    "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
+    "SeekMapAnims__16clMapAnimManagerFii": "TaskBucket_SeekMapAnims",
     "__nwa__FUl": "AllocArray",
     "__dt__Q23std60vector<P13clMapAnimBase,Q23std27allocator<P13clMapAnimBase>>Fv": "TaskBucket_Dtor",
     "__ct__Q23std60vector<P13clMapAnimBase,Q23std27allocator<P13clMapAnimBase>>Fv": "TaskBucket_Init",
@@ -10859,6 +10867,9 @@
     "@349": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
+    "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
+    "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
+    "LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D": "MapAnim_LoadCupGroup",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
