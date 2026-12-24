@@ -4401,6 +4401,17 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   unused global function doing `dynamic_cast<clMnTaskManager *>` on a
   `clYTaskManager<clMnTaskInterface> *`, defined right before
   clMnPopupManager_Load or at the end of the file (no change: 0x216C).
+  Fable's key-function lead, same day: with Draw declared before Update in
+  clMnTaskManager (so Draw is the key function; the vtable slots come from
+  the base and do not move, and with the data_order entry the DOL is still
+  identical) the names do move behind the free()/load() strings, as in the
+  target, but come out template first, then clMnTaskManager, and without
+  the extra 4 zero bytes. Reading: under deferred, load() (defined after
+  Draw) is generated first and its inlined `new clMnTaskManager` writes the
+  weak template table (and its name) before Draw writes clMnTaskManager's.
+  The target's order (clMnTaskManager, then the template as its base) wants
+  the key function generated before load(), i.e. defined after it, which
+  none of the unit's clMnTaskManager members is. Header left as it was.
 
 - Lead for the `auto_inline off` pragmas, not followed up yet (12-22):
   in a unit that is not deferred, a callee can only be expanded when it is
