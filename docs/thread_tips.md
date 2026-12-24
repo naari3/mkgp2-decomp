@@ -7038,6 +7038,21 @@ Followed the same day:
   GabyouItemHeld.cpp (HeldRadii). Tool: /tmp/w/try/unwrap.py. It leaves a
   wrapper alone when the variable is used whole (passed, assigned,
   `sizeof`) or the struct is used outside local declarations (30 such).
+- An image of zeros that is copied and then filled member by member is
+  an array with non-constant initialisers: `float dims[4] = { FAbs(a),
+  FAbs(b), ... };` makes the compiler copy a zero image first and store
+  the values after. DrawEffectSpriteFx.c KartShellRibbonDraw has five
+  such copies in a row (`*(RibbonPts *)pts = sRibbonPts;` ...
+  sRibbonDims and sRibbonCtr are the zero rows), which reads as `Vec
+  pts[8] = {...}; int signs[8][2] = {...}; float dims[4] = {...}; float
+  ctr[4] = {...}; int uvIdx[4][2] = {...};` after the first statements of
+  the block. Not done: the unit is compiled as C (`-lang=c`), where a
+  declaration cannot follow a statement; `#pragma cplusplus on` around the
+  function did not change that, and the whole file as C++ fails on its
+  linkage declarations (line 455) before it gets there. For whoever makes
+  the unit C++. misc3d/Draw2D.cpp's `Digits init = {0}; int *digits =
+  init.d;` (eight functions) is not a plain `int digits[7] = {0};`
+  (same size, other code).
 - clDNBress.cpp `*(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;`
   is a copy into an existing object, not looked at.
 tools/data_key_check.py prints `UNRES src/game/Item_Kamen.c @68
