@@ -6919,9 +6919,12 @@ file with the unit's command line and dump .sdata2):
 - A literal gets its place in .sdata2 when the instruction that loads it is
   selected: function by function in generation order (reverse source order
   under `-inline deferred`), and inside a function in evaluation order.
-  Arguments of an inline call are evaluated right to left; a local that
-  holds a literal and is propagated is numbered at its use; a `const` local
-  likewise; int to float conversion constants come where the conversion is.
+  Scalar arguments come left to right. Struct arguments (by value, or
+  temporaries bound to references) come right to left when the callee is a
+  constructor or takes them by value, and left to right for a free inline
+  function taking references. A local that holds a literal and is
+  propagated is numbered at its use; a `const` local likewise; int to
+  float conversion constants come where the conversion is.
 - An `inline` function contributes nothing until a user is generated. A
   `static` or global function that nothing references is still generated:
   its literals stay in the pool and the linker removes its code. A weak
