@@ -932,7 +932,13 @@ static void SetButtonPrompt(clMnSelYes *l, unsigned char v) {
 clMnYesNoWindow::~clMnYesNoWindow() {}
 
 /* fakematch (pragma): YesNo_Open calls this, the deferred inliner would inline it.
- * natural: no pragma; the joined unit then inlines the call (YesNo_Open 0x94 bytes). */
+ * natural: no pragma; the joined unit then inlines the call (YesNo_Open 0x94 bytes).
+ * Tried 12-24: with the constructor declared `inline` (too large to
+ * expand) this function is no longer expanded in YesNo_Open and no pragma
+ * is needed, but the constructor is then written right behind this
+ * function, ahead of the destructor and SetButtonPrompt, and its literals
+ * move ahead of SetButtonPrompt's. Under -inline deferred,noauto the unit
+ * is 0x438 bytes short (other expansions are lost). */
 #pragma push
 #pragma auto_inline off
 extern "C" clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id) {
