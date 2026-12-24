@@ -12,14 +12,8 @@
 #include "game/ItemHitRegistry.h"
 extern double sin(double);
 extern double cos(double);
-extern int SoundMgr_CountActiveSEInstances(int se);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 #include "game/ItemAlias.h"
+#include "game/SoundMgr_SE.h"
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
@@ -40,8 +34,6 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallN;
     Vec wallPos;
-    Vec sePos;
-    Vec sePos2;
     int landed;
     float d;
     Vec dir;
@@ -94,12 +86,10 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     if (sub->seCh < 0) {
         sub->seCh = SoundMgr_CountActiveSEInstances(0xD2);
         if (sub->seCh >= 0) {
-            sePos = self->position;
-            SoundMgr_PlaySE_Positional(0xD2, &sePos, sub->seCh);
+            SoundMgr_PlaySE_Positional(0xD2, self->position, sub->seCh);
         }
     } else {
-        sePos2 = self->position;
-        SoundMgr_PlaySE_WithChannel(0xD2, &sePos2, sub->seCh);
+        SoundMgr_PlaySE_WithChannel(0xD2, self->position, sub->seCh);
     }
     collision = ItemCollision_Check(self);
     switch (collision) {

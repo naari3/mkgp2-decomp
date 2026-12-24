@@ -2050,7 +2050,10 @@ void clCSSceneCoinMilage::StateNext() {
 
 /* FAKEMATCH: never called, the linker drops it. The pool opens with 0.0,
  * 1.0 and 1/30 ahead of every literal of the scene, so something generated
- * first used them (a fade start the original dropped); this stands in. */
+ * first used them (a fade start the original dropped); this stands in.
+ * 12-24: called from Update's fade start instead (the same three values),
+ * it is not expanded there, the unit being -inline deferred,noauto, so it
+ * is not that helper. */
 void CoinMilage_FadeInUnlinked(FadeTrack *track)
 {
     track->Set(0.0f, 1.0f, 0.033333335f);

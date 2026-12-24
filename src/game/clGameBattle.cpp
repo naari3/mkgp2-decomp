@@ -48,9 +48,6 @@ static VsVec s_vsScissor;
 /* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
 #include "game/Debug.h"
-void ItemUse_ResetAllKartUseSlots();
-void ProcessSystemTick(const char *name);
-void RaceSlot_ResetAll();
 #include "game/clGame.h"
 /* This file's link state, .sdata 0x806CF140..0x806CF150. */
 int g_vsMyPcb = -1;
@@ -84,7 +81,6 @@ clGameBattle::clGameBattle()
 
 /* ==== VSMode_Init ==== */
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
-void* operator new(size_t);
 
 #include "game/types/clShadow.h"
 #include "game/types/PathManager.h"
@@ -153,14 +149,12 @@ extern "C" {
 extern BackupData g_backupData;
 extern class clCarObject *g_carObjects[4];
 extern int g_carPathIds[];
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
-extern int g_itemChoiceMode, g_battleLoadDone;
+extern int g_battleLoadDone;
 extern unsigned char g_vsRandSeed[4];
-extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap, g_kartStartSlot;
+extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
-extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
-extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
+extern int g_raceFrameCounterLo2digits;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
@@ -182,24 +176,16 @@ HSD_LObj *HSD_LObjLoadDesc(void *);
 void SoundChannels_ClearAll();
 void CourseObjectManager_Init();
 #include "game/RaceContext.h"
-void* GetCourseBgmEntry();
 #include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(clRankLog *);
-int GetStartPosition(int, float*, float*, float*);
-float GetCourseStartYaw();
-int GetKartSlotCharId(int);
 #include "game/car.h"
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
-KartModelFiles *GetKartModelNameEntry(int, int);
-float RaceScene_GetPerspFovyForCup();
 void CommBroadcast_SetKartRankNibble(int, int);
 void Tachometer_Init();
 void HitMessageOverlay_Init();
-int IsTimerModeEnabled();
 
 
-void SetCourseScene3D(clCamera*);
 #include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -481,7 +467,7 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
-extern int g_currentSceneState, g_battleLoadDone;
+extern int g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 
 void ItemShowcase_dtor(void *, int);
@@ -635,7 +621,6 @@ unsigned char CommBroadcast_ScanForMySyncMatch(void);
 void race_result_handler(clRankLog *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(PathManager *path);
 int CountPeersWithRole(int role);
-int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void AIItemSlot_SetPosition(int slot, void *pos);
 void AIItemSlot_SetGrantedItem(int slot, int v);

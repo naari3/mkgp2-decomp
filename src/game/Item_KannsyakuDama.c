@@ -265,11 +265,8 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 #include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
 extern void Effect_KartAttach_Res59_Update(struct DrawEffect *);
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
@@ -279,8 +276,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
-    Vec se0;
-    Vec se4;
     DrawEffect *e;
     int cb;
 
@@ -299,8 +294,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (cb = (signed char)self->mode) {
         case 0:
-            se0 = self->position;
-            SoundMgr_PlaySE_Positional(0x94, &se0, 0);
+            SoundMgr_PlaySE_Positional(0x94, self->position, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
@@ -317,8 +311,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             Item_KannsyakuDama_TetherToKart(self, sub);
             break;
         case 4:
-            se4 = self->position;
-            SoundMgr_PlaySE_Positional(0x94, &se4, 0);
+            SoundMgr_PlaySE_Positional(0x94, self->position, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);

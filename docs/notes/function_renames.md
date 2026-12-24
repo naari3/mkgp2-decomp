@@ -1628,6 +1628,17 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## NamCamFlow's zero array removed; clEzMenu gets a weak clSceneInterface table (12-24, fable thread)
+
+- `NamCamFlow_droppedWeakTables` (.data 0x804E529C, 0x24 bytes) no longer
+  exists. NamCamFlow.cpp's .data starts at 0x804E52C0;
+  `g_namCamTexCoords` and `g_namCamQuadPos` are
+  `__attribute__((aligned(32)))`.
+- clEzMenu.cpp defines CLSCENEINTERFACE_WEAK_TABLE before its includes,
+  so `clSceneInterface` there has the pure virtuals Destroy/Update/Draw
+  (include/game/types/clSceneInterface.h); its .data ends at 0x804E52B4.
+- No function was renamed or moved.
+
 ## KartItemRender.cpp's image is 32-aligned (12-24, fable thread)
 
 - src/game/autodata/data_803F776C.c and lbl_803F776C are gone; nothing
@@ -2665,3 +2676,5 @@ callers stay void *.
 2026-12-24 (lane 1): IsRaceStarted and Input_IsItemButtonPressed (clGame.c) are defined returning `unsigned char`, as clGame.h and every caller declare them (no rename).
 
 2026-12-24 (lane 1): clGame.c includes clGame.h (with `#define CLGAME_OWNER`, which hides the REG_ARGS view of SetRaceResultLatestPtr). To agree with the definitions: ProcessSystemTick is defined `(const char *msg)`, SetTimerModeEnabled is declared `int` (clEzTop, clFlowEntry, clFlow too). Types: include/game/types/CharacterEntry.h and CharacterDataEntry.h are gone; every user takes types/CharacterData.h, now the full 0x2C row of g_characterDataTable (clGame.c's CharacterDataRow is gone too): name, driver_model (was file/body), bone_model (anim/hand), bone_b_model (other/effect), lod_model, mirror_model, anims (motion/parts/handleFiles), winAnimEnd (endFrame42), goalPose (goalAnim/flag20), placedAnimEnd (endFrame43), pose (timeoutAnim/x28). The *_handle_dat tables are `const char *[49]`. GetCharacterDataEntry returns `struct CharacterData *`.
+
+2026-12-24 (lane 1): 13 files that include clGame.h drop clGame.c data names from their multi-name `extern int a, b;` lines (data_header.py only reads one-name lines). No renames; RaceVoice.cpp, clGameBattle.cpp, clFlow.cpp and others lose those lines (context for port patches only).

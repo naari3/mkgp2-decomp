@@ -349,7 +349,7 @@ extern PlayerData g_playerData;
 #ifdef __MWERKS__
 #define SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(arg0_, arg1_, arg2_) { extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch); SoundMgr_PlaySE_WithChannel(arg0_, arg1_, arg2_); }
 #else
-static inline void SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
+static inline void SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, pos, ch); }
 #endif
 extern float Rand_RangeFloatMax(float max);
 extern double sin(double);

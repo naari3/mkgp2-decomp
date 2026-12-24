@@ -4,20 +4,9 @@
 #include "game/types/CameraView.h"
 #include "game/types/PeriodTable.h"
 
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 
-extern signed char SoundMgr_CountActiveSEInstances(int se);
 
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 
-#ifdef __MWERKS__
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
-static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
-#endif
 
 
 
@@ -52,11 +41,8 @@ double atan2(double, double);
 
 
 
-extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int a);
 
-extern void SoundMgr_PlaySE_WithChannel(int sound, Vec position, int channel);
 
-void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
 
 double sin(double);
@@ -113,6 +99,7 @@ extern double atan2(double, double);
 /* The item a flash tracks. */
 #include "game/VfxSlot.h"
 #include "game/ItemObjectManager.h"
+#include "game/SoundMgr_SE.h"
 
 
 

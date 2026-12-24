@@ -19,17 +19,13 @@ extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, i
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
+#include "game/SoundMgr_SE.h"
 
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
 {
     int i;
     DrawEffect *e;
-    Vec snd;
 
     for (i = 0; i < 3; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
@@ -47,8 +43,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
             e->flags[3] = 1;
         }
     }
-    snd = self->position;
-    SoundMgr_PlaySE_Positional(0x87, &snd, 0);
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;
     self->step = 0;
@@ -278,7 +273,6 @@ typedef struct Mtx34 { float m[3][4]; } Mtx34;
 
 extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 struct DrawEffect;
 extern void DrawEffect_Free(struct DrawEffect *e);
 

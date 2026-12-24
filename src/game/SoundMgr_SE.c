@@ -22,15 +22,16 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
 /* ---- SoundMgr_PlaySE_WithChannel.c ---- */
 /* Play an SE id, tagging it with a channel number in bits 27..30. Ids 0 and
  * 0xBF are "no sound". */
-extern void SoundMgr_SetPos(unsigned int id, int pos);
+#include "game/types/Vec.h"
+extern void SoundMgr_SetPos(unsigned int id, const Vec *pos);
 
-void SoundMgr_PlaySE_WithChannel(unsigned int id, int pos, int channel)
+void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
 {
     if (id != 0 && id != 0xbf) {
         if (channel > 0) {
             id |= (channel & 0xf) << 27;
         }
-        SoundMgr_SetPos(id, pos);
+        SoundMgr_SetPos(id, &pos);
     }
 }
 
@@ -119,6 +120,12 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
 void SoundMgr_PlaySE_Positional_ByAddress(u32 se, const Vec *pos, int ch)
 {
     SoundMgr_PlaySE_Positional(se, *pos, ch);
+}
+
+/* The same for SoundMgr_PlaySE_WithChannel. */
+void SoundMgr_PlaySE_WithChannel_ByAddress(u32 id, const Vec *pos, int ch)
+{
+    SoundMgr_PlaySE_WithChannel(id, *pos, ch);
 }
 #endif
 

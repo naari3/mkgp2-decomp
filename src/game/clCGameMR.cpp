@@ -125,15 +125,12 @@ Vec3 g_suikaCamInterest;
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-extern void VfxSlotMgr_Shutdown();
-void __dt__7clCGameFv(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void SoundChannels_ClearAll(void);
 #include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
-int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);

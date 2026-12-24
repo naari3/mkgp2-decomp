@@ -8,7 +8,6 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void MsgPopup_Close();
-int MsgPopup_GetCurrent();
 }
 extern "C" {
 unsigned char g_cardT02PopupAlt;
@@ -24,7 +23,6 @@ int CardErr_CheckEject(int);
 void MsgPopup_Finish();
 void YesNo_Finish();
 int CardRW_GetSubState();
-unsigned char YesNo_GetPromptActive();
 int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
 int CreditMgr_GetPlayState(int);
@@ -35,7 +33,6 @@ void UiSE_SelectChange();
 void clMnSetting_Destroy();
 struct clMnSetting *clMnSetting_GetInstance();
 void UiSE_CountdownTick(int);
-void YesNo_SetPromptActive(int);
 void YesNo_Close();
 unsigned char YesNo_IsOpen();
 }
