@@ -313,7 +313,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
  * cloud effect follows the item's "enraku_smoke" joint. */
 
 extern const char g_enrakuEffectJointName[];
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);

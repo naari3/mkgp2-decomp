@@ -274,7 +274,7 @@ extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 extern void RankLog_OnHit(clRankLog *, int);
 extern void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);
 extern void RankLog_OnPlayerDefeated(clRankLog *, int);
-extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, void *arg, float steering, float spin);
+extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int buttons, float steering, float spin);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
 extern void SetAnimSpin(KartDriver *);
@@ -722,8 +722,7 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 
 /* --- forward decls --- */
-struct CarObject;
-void CarObject_FrameUpdate(struct CarObject *self, void *arg);
+void CarObject_FrameUpdate(struct clCarObject *self, unsigned int buttons);
 #ifdef __MWERKS__
 }
 #endif
@@ -951,7 +950,7 @@ extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
 extern "C" void Tick__11clCarObjectFv(); /* clCarObject::Tick */
-extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
+extern "C" void MainUpdate__11clCarObjectFUi(); /* clCarObject::MainUpdate */
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
@@ -968,7 +967,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
     (void *)&Tick__11clCarObjectFv, 0x00000874, (void *)&extab_KartItem_Tick
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_MainUpdate = {
-    (void *)&MainUpdate__11clCarObjectFPv, 0x00000AC8, (void *)&extab_CarObject_MainUpdate
+    (void *)&MainUpdate__11clCarObjectFUi, 0x00000AC8, (void *)&extab_CarObject_MainUpdate
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -2045,7 +2044,7 @@ static inline void PfsVecNormalize(Vec3c *v) {
         v->z *= inv;
     }
 }
-void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_PerFrameStep */
+void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44  KartItem_PerFrameStep */
     float mtxPrev[16];          /* sp+0xa0 */
     float mtxC[16];             /* sp+0x60 */
     Vec3 v_scaled;
@@ -2331,7 +2330,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     if (this->isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }
-    RenderObj_ItemStateMachine_Timed(this->driver.p, arg, -this->shownSteering, 0.0f);
+    RenderObj_ItemStateMachine_Timed(this->driver.p, buttons, -this->shownSteering, 0.0f);
     HSD_FObjForceLinearInterp(1);
     this->fade.p->Tick();
 }
@@ -2737,7 +2736,7 @@ static inline void CmuStateBody(clCarObject *self, ItemEffectBus *bus) {
  * its compiler entry because exceptions are on again there. */
 #pragma push
 #pragma inline_max_size(2000)
-void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
+void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
 #pragma exceptions off
     ItemEffectBus *bus;
     ItemSecondaryLane *slot;
@@ -2797,7 +2796,7 @@ void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_Ma
             }
         }
     }
-    this->PerFrameStep(arg);
+    this->PerFrameStep(buttons);
     this->Tick();
     InputMgr_GetPlayer(GetInputManager(), 0);
     {
@@ -2811,12 +2810,12 @@ void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_Ma
 #pragma pop
 C_REGION_BEGIN
 
-void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x114 */
+void CarObject_FrameUpdate(clCarObject *self, unsigned int buttons) { /* 0x8004DECC size:0x114 */
 #pragma exceptions reset
     ScopedTimer timer(0x28);
     clRankLog *t;
 
-    ((struct clCarObject *)self)->MainUpdate(arg);
+    self->MainUpdate(buttons);
     t = g_rankLog;
     if (t != g_rankLog) {
     } else if (t == 0) {
@@ -2828,7 +2827,7 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
     if (self->isPlayer == 1) {
         KartMovement *mov;
         float maxSpd;
-        mov = self->movement;
+        mov = self->movement.p;
         maxSpd = mov->CalcMaxSpeed(1);
         Tachometer_UpdateDisplaySpeed(mov->CalcCurrentSpeed(1), maxSpd);
         Tachometer_SetCoinCount(self->coinCount);

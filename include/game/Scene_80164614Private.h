@@ -9,7 +9,6 @@
 #include "game/Scene_80163EF4Private.h"
 struct HSD_LObj;
 #include "game/types/CourseEnvironment.h"
-#include "game/types/CarObject.h"
 #include "game/types/PathManager.h"
 #include "game/types/clCamera.h"
 #include "game/types/LakituStart.h"

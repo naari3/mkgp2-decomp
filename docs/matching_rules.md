@@ -24,6 +24,15 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-24 10:10Z: three small blocks of named constants in .sdata2 have a
+  defining unit now, and their autodata files are gone or shorter: the menu
+  settings at 0x806DA848 (`game/clMnSetting.cpp`), the lamp status bits at
+  0x806DA260 (`game/clAdjustment.cpp`), and the coin challenge's button bits
+  and pedal threshold at 0x806D7268, which are the new data-only unit
+  `game/CoinInputConst.cpp` between clCGameKP.cpp and clCGameMR.cpp (ASSUMED
+  file). Integer constants a function loads from .sdata2 are always another
+  file's objects (`docs/thread_tips.md` "Integer constants read from
+  .sdata2"). clCGameKP.cpp owns the rest of its pool.
 - 2026-12-24 09:15Z: `game/TextRow.cpp` is a unit again (0x802170F0..
   0x802174F4, extab 0x8001A53C, extabindex 0x8002A0B0, .sdata2 0x806DAEC0),
   cut from the front of `game/clCpop.cpp`, which now starts at 0x802174F4.

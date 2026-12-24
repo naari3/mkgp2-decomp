@@ -22,7 +22,6 @@
  *
  * -sym on: the four weak C7Owner destructors are the .text of
  * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions. */
-#include "game/types/CarObject.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"

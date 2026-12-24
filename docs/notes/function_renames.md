@@ -1608,6 +1608,41 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The keyboard page pointers are defined in CardSetupFlowDraw.cpp (12-24, fable thread)
+
+No symbol changes. g_nameKeysHiraganaPtr .. g_nameKeysLowerPtr (eight
+`const char *const`, 0x806DBF80..0x806DBFA0) moved from
+`src/game/autodata/sdata2_806DBF80.c` into `src/game/CardSetupFlowDraw.cpp`,
+behind the tables they point at; the rest of the autodata file is
+`sdata2_806DBFA0.c`.
+
+## CoinInputConst.cpp, and lbl_806D7270 is g_kpPedalThreshold (12-24, fable thread)
+
+- New unit `src/game/CoinInputConst.cpp` (data only, .sdata2
+  0x806D7268..0x806D7278): defines g_kpHeldButtonBit, g_kpAccelButtonBit and
+  g_kpPedalThreshold. A port's build has to list it.
+- `lbl_806D7270` -> `g_kpPedalThreshold`, now a `const float` (was read as
+  `*(float *)&lbl_806D7270`, an `unsigned int`).
+- `src/game/autodata/sdata2_806D7130.c` is gone: clCGameKP.cpp and
+  types/CoinInput.h write their constants as literals.
+
+## The lamp status bits are defined in clAdjustment.cpp (12-24, fable thread)
+
+No symbol changes. g_lamp0StatusBit and g_lamp1StatusBit moved from
+`src/game/autodata/sdata2_806DA260.c` to `extern "C" const unsigned char`
+definitions in `src/game/clAdjustment.cpp`; the rest of that autodata file
+is `sdata2_806DA268.c` (DisplayContext.c's constants). DisplayContext.c
+gained prototypes for C_MTXOrtho, GXSetViewport and PSMTXScale.
+
+## The menu constants at 0x806DA848 are defined in clMnSetting.cpp (12-24, fable thread)
+
+No symbol changes. `src/game/autodata/sdata2_806DA848.c` is gone; its eleven
+objects (g_mnFadeFrames, lbl_806DA84C..lbl_806DA858, g_countdownFrames,
+g_mnProceedButtons, g_handlePromptX/Y, g_pedalPromptX/Y) are now
+`extern const` definitions at the top of `src/game/clMnSetting.cpp`, with the
+same names, types and values. A port that listed the autodata file in its
+build drops it; the users' `extern` declarations are unchanged.
+
 ## clCGameMR: GoalSegment gets a six-float constructor (12-24, fable thread)
 
 No symbol changes (everything is inline). `src/game/clCGameMR.cpp`:
@@ -2331,3 +2366,8 @@ callers stay void *.
 2026-12-24 (lane 1): CObjLineBuffer.h takes `struct clCamera *` (CObj_SetMode's value is unsigned char, as defined); two private copies replaced by the include. Not done: the NokoNokoChallenge_* functions (MiniGame.h): each challenge unit declares them with its own parameter and return types (bool/int/unsigned char brake, four coin-table return types), so including MiniGame.h fails with illegal function overloading until those views are unified.
 2026-12-24 (lane 1): ItemBox_ProcessPickup's fourth parameter is `unsigned int buttons` (was `void *input`, only ever cast to int); ItemSelect.h declares it and ItemSelect_DrawUIHelperIfActive with ItemSelect / clCarObject pointers, ItemSelect.cpp includes it, and three void * copies are gone.
 2026-12-24 (lane 1): TornadoEffect.h declares KartBody_SetWarpTransitFlag(struct TornadoEffect *, unsigned char) as defined.
+2026-12-24 (lane 1): the DK, DN and MR challenge scenes build their kart with `new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), cc, 0, 1, pathId, 0, 0)`; types/PlayerCar.h (struct PlayerCar : CarObject) is gone and those units' rename key is `__ct__11clCarObjectFiifffiiUciUcUc` -> CarObject_Init. BiribiriLand and ReverseChallenge keep BLPlayerCar / RCPlayerCar on the CarObject view: their targets load g_characterId before calling GetDisplayBufferIndex (a helper parameter), which the direct new-expression does not do (26 lines in clCGamePC's constructor).
+2026-12-24 (lane 1): the kart's per-frame argument is the button mask: CarObject_FrameUpdate(struct clCarObject *self, unsigned int buttons) (car.h; was (CarObject *, void *) in car.cpp and (void *, int) for callers), clCarObject::MainUpdate(unsigned int) and PerFrameStep(unsigned int), passed on to RenderObj_ItemStateMachine_Timed's int. Mangled names: MainUpdate__11clCarObjectFPv -> MainUpdate__11clCarObjectFUi, PerFrameStep__11clCarObjectFPv -> PerFrameStep__11clCarObjectFUi (symbols.txt, extab_order.json, car.cpp's hand-written extab table).
+2026-12-24 (lane 1): NokoNoko.h takes Vec pointers; clCGameDK's NkVec view is Vec. The two functions keep an unsigned char return in the header although NokoNoko.cpp defines them returning int: the caller's target masks the result (int there drops 8 bytes from clCGameDK::Update, unsigned char in the definition changes NokoNoko.cpp).
+
+2026-12-24 (lane 2): SpriteSlot_InitLoop / SpriteSlot_InitNonLoop take the SpriteSlot * (the SpriteSlotInit view is gone); SpriteSlot byte 0x001 is mode (0 = InitLoop, 1 = InitNonLoop).

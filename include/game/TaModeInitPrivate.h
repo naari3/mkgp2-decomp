@@ -8,6 +8,7 @@
 #include "game/LapBanner.h"
 #include "game/ISESlot.h"
 #include "game/CObjLineBuffer.h"
+#include "game/car.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
@@ -28,8 +29,8 @@ void operator delete(void *);
 #include "game/types/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
+#include "game/types/Vec3.h"
 
-#include "game/types/CarObject.h"
 
 #include "game/types/PathManager.h"
 

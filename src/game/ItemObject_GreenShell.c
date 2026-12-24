@@ -96,7 +96,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 extern void Effect_SpinBurst_Update(struct DrawEffect *);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);

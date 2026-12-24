@@ -1573,7 +1573,7 @@ JointByName_GetMatrix4x4Transposed(dst, &item->sprite, base + 0x678);
 /* ==== game/ItemObject_AllocGabyou.c (0x800dc418) ==== */
 extern ItemObject *ItemObject_AllocFromPool(void (*update)(void));
 extern void ItemObject_NullTick(void);
-extern void SpriteSlot_InitNonLoop(void *slot, int model);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int model);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float t);
 ItemObject *ItemObject_AllocGabyou(void)

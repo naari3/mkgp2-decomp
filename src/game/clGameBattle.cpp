@@ -12,9 +12,7 @@
  * Draw is RaceScene_RenderFrame (src/game/RaceScene_RenderFrame.cpp, lower
  * address, still a separate unit).
  *
- * Every part uses the real symbol names (no `_pN` aliases left); the frame
- * update reads the karts and item roulettes through CarObject and
- * ItemSelectView layouts. */
+ * Every part uses the real symbol names (no `_pN` aliases left). */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/LakituStart.h"
@@ -92,7 +90,6 @@ clGameBattle::clGameBattle()
 void* operator new(size_t);
 
 #include "game/types/clShadow.h"
-#include "game/types/CarObject.h"
 #include "game/types/PathManager.h"
 #include "game/types/clCamera.h"
 #include "game/types/JyugemuFlag.h"
@@ -598,7 +595,6 @@ extern unsigned char g_vsIdleAutoSteer[4];
 #include "game/types/ItemSelectView.h"
 #include "game/types/KartDriver.h"
 #include "game/KartMovement.h"
-#include "game/types/CarObject.h"
 #include "game/types/clInputInterface.h"
 #include "game/RankLog.h"
 #include "game/HitMessageOverlay.h"

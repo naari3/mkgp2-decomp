@@ -12,8 +12,8 @@ struct Vec;
 extern "C" {
 #endif
 
-void SpriteSlot_InitLoop(void *slot, int id);
-void SpriteSlot_InitNonLoop(void *slot, int animId);
+void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);

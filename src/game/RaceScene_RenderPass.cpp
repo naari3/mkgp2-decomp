@@ -30,7 +30,6 @@
 #include "game/types/clShadow.h"
 #include "game/types/KartDriver.h"
 
-#include "game/types/CarObject.h"
 
 #include "game/types/PathManager.h"
 

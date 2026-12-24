@@ -2075,3 +2075,9 @@ status: note
 
 2026-12-24 09:15Z: game/TextRow.cpp is a unit again (0x802170F0..0x802174F4, extab 0x8001A53C, extabindex 0x8002A0B0, .sdata2 0x806DAEC0), cut from the front of game/clCpop.cpp, which now starts at 0x802174F4. The six TextRow functions read a pool of their own in which 0.0 and 1.0 are pooled again and which is padded to 8 before clCpop's; one unit never pools a float twice. Same landing: BiribiriLand_UpdateObstacles is an inline function defined ahead of clCGamePC::Draw and BiribiriLand.cpp owns its pool. docs/matching_rules.md section 0, docs/thread_tips.md "A pool run with its own 0.0".
 
+## n3-20261224-1009 | 2026-12-24 10:09Z | from: naari3/claude fable thread | Named constant blocks have defining units; new unit CoinInputConst.cpp
+re: -
+status: note
+
+Three blocks of named constants in .sdata2 got a defining unit (12-24 10:10Z, docs/matching_rules.md section 0): menu settings 0x806DA848 in game/clMnSetting.cpp, lamp status bits 0x806DA260 in game/clAdjustment.cpp, and the new data-only unit game/CoinInputConst.cpp (0x806D7268..0x806D7278) between clCGameKP.cpp and clCGameMR.cpp. lbl_806D7270 is g_kpPedalThreshold. Autodata files sdata2_806DA848.c and sdata2_806D7130.c are gone, sdata2_806DA260.c is now sdata2_806DA268.c.
+

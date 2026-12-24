@@ -390,7 +390,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-extern void SpriteSlot_InitLoop(void *slot, int id);
+extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }

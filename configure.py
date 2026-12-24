@@ -961,6 +961,7 @@ config.libs = [
             Object(Matching, "game/CoinSystem.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-rostr"]),
             MslObject(Matching, "game/clCGameDK.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCGameKP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on", *cflags_msl_cpp]),
+            Object(Matching, "game/CoinInputConst.cpp", extra_cflags=["-Cpp_exceptions on"]),
             MslObject(Matching, "game/clCGameMR.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr", "-i include/libc", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/Item_NezumiBakudan.c", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/Item_NiseMarioCoin.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),

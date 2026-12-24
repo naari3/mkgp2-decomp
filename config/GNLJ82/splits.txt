@@ -2001,10 +2001,10 @@ game/clCGameKP.cpp:
 	.data       start:0x8048E380 end:0x8048E3D8
 	.sdata      start:0x806CF570 end:0x806CF5C8
 	.sbss       start:0x806D1510 end:0x806D1518
-	.sdata2     start:0x806D7128 end:0x806D7130
+	.sdata2     start:0x806D7128 end:0x806D7268
 
-game/autodata/sdata2_806D7130.c:
-	.sdata2     start:0x806D7130 end:0x806D7278
+game/CoinInputConst.cpp:
+	.sdata2     start:0x806D7268 end:0x806D7278
 
 game/clCGameMR.cpp:
 	extab       start:0x8000CBA0 end:0x8000CE64
@@ -3134,9 +3134,6 @@ game/LampTester.cpp:
 	.text       start:0x801DAA84 end:0x801DAB20
 	.sdata2     start:0x806DA250 end:0x806DA260
 
-game/autodata/sdata2_806DA260.c:
-	.sdata2     start:0x806DA260 end:0x806DA290
-
 game/clAdjustment.cpp:
 	extab       start:0x8001568C end:0x8001569C
 	extabindex  start:0x8002825C end:0x80028274
@@ -3144,6 +3141,10 @@ game/clAdjustment.cpp:
 	.rodata     start:0x8039FCD0 end:0x8039FCF0
 	.data       start:0x8049BC20 end:0x8049BC30
 	.sdata      start:0x806CFEE8 end:0x806CFEF0
+	.sdata2     start:0x806DA260 end:0x806DA268
+
+game/autodata/sdata2_806DA268.c:
+	.sdata2     start:0x806DA268 end:0x806DA290
 
 game/autodata/sdata_806CFEF0.c:
 	.sdata      start:0x806CFEF0 end:0x806CFF20
@@ -3447,9 +3448,6 @@ game/clCardErrCheck.cpp:
 	.sdata      start:0x806D01B0 end:0x806D01B8
 	.sdata2     start:0x806DA840 end:0x806DA848
 
-game/autodata/sdata2_806DA848.c:
-	.sdata2     start:0x806DA848 end:0x806DA878
-
 game/autodata/rodata_803BFF40.c:
 	.rodata     start:0x803BFF40 end:0x803BFF68
 
@@ -3466,6 +3464,7 @@ game/clMnSetting.cpp:
 	.data       start:0x804EC1A0 end:0x804EC1C8
 	.sdata      start:0x806D01B8 end:0x806D01C8
 	.sbss       start:0x806D19D8 end:0x806D19E0
+	.sdata2     start:0x806DA848 end:0x806DA878
 
 game/clFloatCntSchedule.cpp:
 	extab       start:0x80017D98 end:0x80017E48
@@ -4124,9 +4123,6 @@ game/clRnkDisp.cpp:
 	.sdata      start:0x806D08E0 end:0x806D08F0
 	.sdata2     start:0x806DBF58 end:0x806DBF80
 
-game/autodata/sdata2_806DBF80.c:
-	.sdata2     start:0x806DBF80 end:0x806DBFC8
-
 game/CardSetupFlowDraw.cpp:
 	extab       start:0x8001DD64 end:0x8001E1D4
 	extabindex  start:0x8002B46C end:0x8002B508
@@ -4134,6 +4130,10 @@ game/CardSetupFlowDraw.cpp:
 	.rodata     start:0x803EF950 end:0x803EFE3C
 	.data       start:0x804EED20 end:0x804EEE84
 	.sdata      start:0x806D08F0 end:0x806D0940
+	.sdata2     start:0x806DBF80 end:0x806DBFA0
+
+game/autodata/sdata2_806DBFA0.c:
+	.sdata2     start:0x806DBFA0 end:0x806DBFC8
 
 game/CardPrintFlow.cpp:
 	extab       start:0x8001E1D4 end:0x8001E26C

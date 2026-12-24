@@ -1753,7 +1753,7 @@ CoinParticleManager_Destroy/CoinParticle_Update/CoinParticle_Draw), and the
 scene classes under their real names (`clCamera`, `clACamera` with an inline
 dtor; were CoinScene3D/CoinAnimScene3D). The unit took all of `data_8048E380.c`,
 `sdata_806CF570.c` (tuning floats + 5 RTTI records) and `.sdata2` 806D7128
-("clCGame"; the tail is `sdata2_806D7130.c`, behind the unit). Flags
+("clCGame"; the rest of the pool, to 0x806D7268, is the unit's too since 12-24). Flags
 `-RTTI on -rostr`, non-deferred (as before).
 
 - Target order: `.data` KP base lists, KP vtable, KPCoin base list, KPCoin
