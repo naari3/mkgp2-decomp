@@ -126,16 +126,16 @@ extern const char lbl_806DC934[5];
 #define BSWAP16(v) ((((v) & 0xFFu) << 8) | (((v) & 0xFF00u) >> 8))
 #define BSWAP32(v) ((((v) & 0xFFu) << 24) | (((v) & 0xFF00u) << 8) | (((v) & 0xFF0000u) >> 8) | ((v) >> 24))
 
+/* One entry of the transfer trace ring. The sequence number goes in through
+ * the index and the rest through a pointer to the entry: with this one form
+ * every expansion in amnet.c comes out (the packet paths, the device probe
+ * and the device reset), where an all-index or an all-pointer body each
+ * matches only some of them. */
 static inline void TraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
     NetTrace* t;
-    u32 n = g_amNetTraceSeq++;
-    /* fakematch (hand): natural code is `t = &g_amNetTrace[n & 7];`. The integer
-     * accumulate form computes the scaled index into t's register and the table
-     * address into a scratch (`add r8, r3, r8` instead of `add r8, r8, r3`). */
-    u32 i = (n & 7) * sizeof(NetTrace);
-    i += (u32)g_amNetTrace;
-    t = (NetTrace*)i;
-    t->seq = n;
+    u32 i = g_amNetTraceSeq & 7;
+    g_amNetTrace[i].seq = g_amNetTraceSeq++;
+    t = &g_amNetTrace[i];
     t->op = op;
     t->dir = dir;
     t->buf = buf;
@@ -189,17 +189,6 @@ static inline void DevSend(void* buf, u32 addr, u8 id) {
         DCInvalidateRange(buf, 0x20);
         TraceAdd('W', '2', buf, -1, -1);
     }
-}
-
-static inline void DevClear(u32 addr, NetDev* dev) {
-    u8 raw[0x40];
-    void* buf = ALIGN32(raw);
-    u8 id = dev->id;
-    memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
-        TraceAdd('C', 'L', buf, addr, 0x20);
-    }
-    DevSend(buf, addr, id);
 }
 
 static inline void DevPoke(u32 addr, u32 val) {

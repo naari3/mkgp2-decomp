@@ -449,7 +449,11 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             /* fakematch: natural code is `sub->child = 0;` with
              * `for (j = 0; ...)` below; the chained store makes the zero
              * share j's register, as in the target. Retried 2026-12-04 under
-             * GC/2.6: the natural form still loads the zero into r0. */
+             * GC/2.6: the natural form still loads the zero into r0.
+             * Measured 12-24: `sub->child = 0;` with `j = 0;` right before or
+             * after it costs only that extra `li r0,0` (the store then uses
+             * r0, not j's r26); with `for (j = 0; ...)` below and `int j` at
+             * each of the 28 declaration positions it is 61 lines or more. */
             sub->child = (ItemObject *)(long)(j = 0);
             if (self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->hitImpulse.x);

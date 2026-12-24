@@ -289,7 +289,12 @@ void clEnemyParam_Release();
  * NULL for the pointers, on an inline around either loop, on a setter
  * taking (-1, 0) as arguments, or on the loop's shape (shared index,
  * unsigned, a pointer stepped beside the index). The constructor's copy of
- * the same reset (ResetRecord above) matches as written. */
+ * the same reset (ResetRecord above) matches as written. Tried 12-24
+ * (lane 3): writing driver before kartId gives the target's registers, and
+ * then only the driver store sits one slot early in each of the four
+ * unrolled records (8 lines); a `KartDriver *empty` local, a chained
+ * `= 0`, a default argument for the -1, a reference parameter or the
+ * constructor's ResetRecord give the swap back. */
 static inline void ResetRecordSlot(AIPairRecord *p)
 {
     KartDriver *empty = 0;

@@ -194,7 +194,20 @@ typedef struct Sci2Card {
      * Receive. The counters and pointers go through references to Tick's
      * locals, which gives the target's register choice in Tick; the natural
      * members above give it everywhere except in case 3 and the receive
-     * loop. */
+     * loop.
+     * Why the references work (12-24, `tools/mwtrace.py game/Sci2Card
+     * Sci2Card_Tick --only COALESCE`): in case 3 the target keeps the copy
+     * `p = data` (`mr r30, r3` after the null test), and the coalescer
+     * leaves a copy alone only when both sides are locals of the function
+     * being compiled ("named"); the parameters and locals of an expanded
+     * inline are temporaries and are merged. So in the original these
+     * values were Tick's own locals. Case 3 also matches with the send
+     * written out in Tick (`if (data == 0) { data = m_txBuf; len =
+     * m_txLen; } p = data; while (len > 0) ...`) in place of
+     * ResolveTxBuffer and SendRawRef, which reads like a macro expansion
+     * (a null test on the address of a local). Not changed: SendBuffer(0, 0)
+     * in case 1 costs 7 lines and RecvByte(&c) in case 2 moves the stack
+     * slots (11 lines). */
     inline void ResolveTxBuffer(unsigned char *&data, int &len)
     {
         if (data == 0) {
