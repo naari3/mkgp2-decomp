@@ -613,8 +613,21 @@ void clMnSelYes::DrawLabel() {
     SpriteHandle_DrawOnce(&c, lay);
 }
 
+/* Uncalled pool-order member, as clLineManager::PrintLines (layout fakematch).
+ * The two clMnYesNoManager messages and the inline helpers' RTTI names sit
+ * behind the coin messages of clMnSelYes::DrawCredits in .rodata, so what
+ * wrote them stood in front of DrawCredits (-inline deferred generates
+ * the later function first). */
+void clMnYesNoWindow::PrintPoolStrings() {
+    DebugPrintf("clMnYesNoManager::free()\n");
+    DebugPrintf("clMnYesNoManager::load()\n");
+    DebugPrintf("clFloatCounter");
+    DebugPrintf("clCounterInterface");
+    DebugPrintf("clIntCounter");
+    DebugPrintf("clYTaskManager<clMnTaskInterface>");
+}
+
 void clMnSelYes::DrawCredits() {
-    const char *pool = (const char *)clMnSelYes_DrawCredits_rodata_803C25A8;
     int lay = layer;
     float oy;
     float f = -Tween_GetValue(fade.get());
@@ -662,19 +675,19 @@ void clMnSelYes::DrawCredits() {
             if (!isJapanese()) {
                 if (g_backupData.coin == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
-                        TexMgr_SetTexture(&texts[0], pool + 0x148, credits);
+                        TexMgr_SetTexture(&texts[0], "　コインを%d枚", credits);
                     } else {
-                        TexMgr_SetTexture(&texts[0], pool + 0x158, credits);
+                        TexMgr_SetTexture(&texts[0], "　コインをあと%d枚", credits);
                     }
                 } else if (CreditMgr_GetCoinCount(0, -1) == 0) {
-                    TexMgr_SetTexture(&texts[0], pool + 0x16C, credits);
+                    TexMgr_SetTexture(&texts[0], "　%d00円", credits);
                 } else {
-                    TexMgr_SetTexture(&texts[0], pool + 0x178, credits);
+                    TexMgr_SetTexture(&texts[0], "　あと%d00円", credits);
                 }
-                TexMgr_SetTexture(&texts[1], pool + 0x188);
+                TexMgr_SetTexture(&texts[1], "　 入れてください");
             } else {
-                TexMgr_SetTexture(&texts[0], pool + 0x19C);
-                TexMgr_SetTexture(&texts[1], pool + 0x1AC, credits);
+                TexMgr_SetTexture(&texts[0], "　Please insert");
+                TexMgr_SetTexture(&texts[1], "　 %d coin(s)", credits);
             }
         } else {
             TexMgr_SetTexture(&texts[0], text0);
@@ -973,20 +986,3 @@ void clMnYesNoWindow::Draw() {
     list->Draw();
 }
 
-/* Uncalled pool-order member, as clLineManager::PrintLines (layout fakematch).
- * These are the original selector formats and inline helper RTTI names. */
-void clMnYesNoWindow::PrintPoolStrings() {
-    DebugPrintf("　コインを%d枚");
-    DebugPrintf("　コインをあと%d枚");
-    DebugPrintf("　%d00円");
-    DebugPrintf("　あと%d00円");
-    DebugPrintf("　 入れてください");
-    DebugPrintf("　Please insert");
-    DebugPrintf("　 %d coin(s)");
-    DebugPrintf("clMnYesNoManager::free()\n");
-    DebugPrintf("clMnYesNoManager::load()\n");
-    DebugPrintf("clFloatCounter");
-    DebugPrintf("clCounterInterface");
-    DebugPrintf("clIntCounter");
-    DebugPrintf("clYTaskManager<clMnTaskInterface>");
-}
