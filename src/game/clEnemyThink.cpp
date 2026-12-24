@@ -154,7 +154,6 @@ extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
 extern void TornadoEffect_SubmitRender(void *item);
 
 }
-struct KCVec { float x,y,z; };
 struct KCMatrix {
     float m[4][4];
     KCMatrix() {
@@ -201,7 +200,6 @@ void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(clEnemyR
 KCMatrix *PhysicsState_GetOrientMatrixPtr(void *);
 AIPosition *PhysicsState_GetPositionPtr(void *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
-void CollisionObject_SetPosAndBounds(void *, const void *, const void *, float, float, float);
 void TornadoEffect_SetTireStrengthAndRate(void *,float,float),TornadoEffect_SetTerrainTypes(void *,int,int);
 unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *,int *,float);
 void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetModelMatrix(void *,const void *),TornadoEffect_Tick(void *,int);
@@ -311,25 +309,25 @@ extern "C" {
 #include "game/speed_curves.h"
 #include "game/ItemEffectBus.h"
 #include "game/types/clNormal3D.h"
-static const KCVec sKartBounds = {9.6f, 9.6f, 12.0f};
-static const KCVec sKartCorners[4] = {
+static const Vec sKartBounds = {9.6f, 9.6f, 12.0f};
+static const Vec sKartCorners[4] = {
     {7.2000003f, 0.0f, 9.6f},
     {-7.2000003f, 0.0f, 9.6f},
     {7.2000003f, 0.0f, -9.6f},
     {-7.2000003f, 0.0f, -9.6f},
 };
-static const KCVec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
-static const KCVec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
+static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
+static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 extern const int kEnemyItemVariants[3] = {73,43,62};
 }
 
 #pragma inline_max_size(10000)
-static inline void TransformOffset(const KCMatrix *matrix, KCVec *offset) {
+static inline void TransformOffset(const KCMatrix *matrix, Vec *offset) {
     float mtx[12];
     Mtx4x4_TransposeTo4x3(matrix,mtx);
     PSMTXMultVec(mtx,offset,offset);
 }
-static inline void TransformRearPoint(const KCVec &point, const KCMatrix &matrix,
+static inline void TransformRearPoint(const Vec &point, const KCMatrix &matrix,
                                       float &x, float &y, float &z) {
 #ifdef __MWERKS__
     /* fakematch: expand one complete contact before the next. Each expansion
@@ -350,8 +348,8 @@ static inline void TransformRearPoint(const KCVec &point, const KCMatrix &matrix
     }
 }
 
-static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color);
-static void HalfStep(clEnemyThink *self, KCVec &velocity);
+static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color);
+static void HalfStep(clEnemyThink *self, Vec &velocity);
 extern "C" void KartController_Update(clEnemyThink *self) {
     if (!self->path) return;
     self->previous.x=self->position.x;
@@ -437,7 +435,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     }
     scaled.multiply<const float *>(mat, scaled.m[0]);
     mat=scaled;
-    KCVec rotation,bounds,center,velocity;
+    Vec rotation,bounds,center,velocity;
     HalfStep(self,velocity);
     PSMTXMultVec(KartDriver_GetKartRootMtx(self->driver.p),&sKartCentreOffset,&center);
     PSVECAdd(&center,&velocity,&center);
@@ -447,17 +445,17 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     float heading=self->run.p->GetHeading();
     rotation.x=((clNormal3D *)KartDriver_GetJObjRootIfReady(self->driver.p))->GetJObjRotationX();
     rotation.y=heading; rotation.z=z;
-    CollisionObject_SetPosAndBounds(self->extra.p, &center, &rotation, bounds.x, bounds.y, bounds.z);
+    self->extra.p->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
     self->run.p->SetCollidedObject(self->extra.p);
     Mtx4x4_TransposeTo4x3(&mat,self->matrix);
     float speed=self->run.p->GetSpeed();
     float angular=self->run.p->GetAngularVelocity();
     RenderObj_ItemStateMachine_Timed(self->driver.p,0,angular,speed);
-    KCVec offset,normal,right,left;
+    Vec offset,normal,right,left;
     float ground;
     int color;
     void *tornado=UpdateTerrainColors(self,mat,left,right,normal,ground,color);
-    const KCVec *offsetData=&sKartAttachOffset;
+    const Vec *offsetData=&sKartAttachOffset;
     offset.x=offsetData->x; offset.y=offsetData->y; offset.z=offsetData->z;
     TransformOffset(&mat,&offset);
     TornadoEffect_SetMatrixRow0_5c(tornado,offset.x,offset.y,offset.z);
@@ -902,13 +900,13 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color) {
+static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color) {
     void *tornado=self->tornado.p;
     TornadoEffect_SetTireStrengthAndRate(tornado,0.0f,1.0f);
     int c0,c1; // Inline locals permit the shared zero to coalesce.
     c0=0; c1=0;
-    const KCVec *coords=sKartCorners;
-    const KCVec &a=coords[3], &b=coords[2];
+    const Vec *coords=sKartCorners;
+    const Vec &a=coords[3], &b=coords[2];
 
     float leftXWorld, leftYWorld, leftZWorld;
     float rightXWorld, rightYWorld, rightZWorld;
@@ -934,7 +932,7 @@ static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec 
     return tornado;
 }
 
-static void HalfStep(clEnemyThink *self, KCVec &velocity) {
+static void HalfStep(clEnemyThink *self, Vec &velocity) {
     float half=0.5f;
     float dx=self->position.x-self->previous.x;
     velocity.x=dx*half;

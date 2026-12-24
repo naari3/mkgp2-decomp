@@ -42,7 +42,7 @@ void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSw
             centerA.x = mt[12];
             centerA.y = mt[13];
             centerA.z = mt[14];
-            CollisionObject_SetBox(&objA, &centerA, &halfA, 8.0f, lbl_806D27B0, lbl_806D2714);
+            objA.SetBox(&centerA, &halfA, 8.0f, lbl_806D27B0, lbl_806D2714);
             while (nb != sent) {
                 if (i != j && !done[j]) {
                     CollisionObject objB(-1, 0);
@@ -59,7 +59,7 @@ void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSw
                     centerB.x = mt[12];
                     centerB.y = mt[13];
                     centerB.z = mt[14];
-                    CollisionObject_SetBox(&objB, &centerB, &halfB, 8.0f, lbl_806D27B0, lbl_806D2714);
+                    objB.SetBox(&centerB, &halfB, 8.0f, lbl_806D27B0, lbl_806D2714);
                     if (g_objCollChecker && CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
                         (*na)->Collide((*nb)->driver.p);
                         (*nb)->Collide((*na)->driver.p);

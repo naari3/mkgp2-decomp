@@ -8541,9 +8541,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   that name.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
-- CollisionObject_SetBox/SetPosAndBounds: the callers pass three different
-  vector types (Vec3 in car.cpp, PhysicsPlainVec in clEnemyRunInterface,
-  Vec in clEnemyThink) where the definition takes const Vec *.
+- CollisionObject_SetBox/SetPosAndBounds: now members (12-24, lane 1); all
+  three callers pass Vec.
 - ChallengeGoalCamera_Update: it takes float (*)[4], and its eight callers
   pass KartDriver_GetKartRootMtx, which units declare as float *, const
   float * or float (*)[4]. Typing that function once comes first.
