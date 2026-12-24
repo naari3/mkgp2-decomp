@@ -8872,3 +8872,30 @@ Still declared (tools/data_order.json). Two readings checked:
   constants) and one "car.cpp" string. MWCC pools equal constants per
   unit, so a second unit would most likely repeat 0.0f or 1.0f. (Not
   checked: where a split inside the text run would fall.)
+
+## car.cpp marks: forms tried (12-24 01:00Z, lane 1)
+
+Counts are normalized fdiff lines for the one function; a clean build of the
+marked HEAD form gives 10 (relocation noise only), so 10 means matched.
+
+- 1787 ApplyImpact (`d` reload): replacing the `pd = &mtx[-3]` block with an
+  inline `DotAI(q, pd)` whose products are named locals (t0 = q0*d0, t1, sum,
+  t2, return t2 + sum) reproduces the reload and the whole schedule: 50 lines,
+  register colouring only. Other forms: one pw expression 30 lines but fused
+  fmadds and no reload; named q/d temps 81; a mtxd helper 60/89; dot3 through
+  a pointer 104. A 20-minute cperm on the DotAI form stayed at score 24.
+- 2142 PerFrameStep (mode snapshots): any form without the pointer (an inline
+  `CarGetTerrain(mv, &a, &b)`, `unsigned mode[2]` in either index order, two
+  one-element arrays) keeps the values in registers, the frame shrinks by
+  0x10 and every slot moves: 434-480 lines.
+- 2322 PerFrameStep (v_vb copy): member-wise copy written z, y, x gives 14
+  lines; the only difference left is that the target stores x (sp+0x24)
+  before z (sp+0x2c). Load order and named float locals change nothing; all
+  36 load/store orders give 14, 22 or 26. `v_nb = v_vb`, PfsVecSet on the
+  members, a reference or a pointer give 22; a Vec3c constructor 309.
+- 2602 CmuVecCross: a double-argument inline in between
+  (`CmuVecCrossD(o, a, b->x, b->y, b->z)` with `(float)` casts inside) brings
+  the frsp in naturally: 72 lines (32 words); plain member reads 76 (size
+  0xAC0 against 0xAC8, the frsp go missing).
+- 4686 Projectile: `Vec3c v(mv->velocity)` with one length gives about 30
+  lines; the target keeps two velocity copies and rounds the loaded values.
