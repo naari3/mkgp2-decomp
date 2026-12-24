@@ -2237,3 +2237,4 @@ WarpDashMgr_GetInstance (unsigned char id) and WarpZone_FindContaining / CalcExi
 FindContainingOBB as defined (struct WarpDashMgr *), for C callers that cannot include the C++
 WarpDashMgr.h; WarpDashMgr.cpp, Item.c, RivalRun.cpp and car.cpp use it. clEnemyThink.cpp
 (postponed type) keeps its void * copies.
+2026-12-24 (lane 2): SpriteSlot.object is a struct clNormal3D * (the slot model).
