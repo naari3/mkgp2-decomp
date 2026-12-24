@@ -128,7 +128,7 @@ extern "C" {
 #include "game/CourseEnvironment.h"
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 extern float (*KartDriver_GetKartRootMtx(struct KartDriver *obj))[4];
 extern void KartMovement_ResetOnGoal(struct KartDriver *obj);
 extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);

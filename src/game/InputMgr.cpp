@@ -5,7 +5,7 @@ void operator delete(void *);
 
 /* ---- InputMgr_GetPlayer.c ---- */
 /* The manager holds one player input; any other index has none. */
-extern "C" clInputJAMMA *InputMgr_GetPlayer(InputManager *mgr, unsigned int playerIdx) {
+extern "C" clInputInterface *InputMgr_GetPlayer(InputManager *mgr, unsigned int playerIdx) {
     if (playerIdx >= 1) {
         return 0;
     }

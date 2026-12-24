@@ -41,7 +41,7 @@ extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
 struct InputManager *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 void ReleaseResource(int id);

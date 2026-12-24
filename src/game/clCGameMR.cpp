@@ -91,7 +91,7 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 #include "game/Debug.h"
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 #include "game/RaceContext.h"
 extern float (*KartDriver_GetKartRootMtx(struct KartDriver *drv))[4];
 extern void KartMovement_ResetOnGoal(struct KartDriver *drv);

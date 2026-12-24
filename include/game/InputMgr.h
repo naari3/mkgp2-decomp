@@ -1,0 +1,20 @@
+#ifndef GAME_INPUTMGR_H
+#define GAME_INPUTMGR_H
+
+/* InputMgr.cpp: the input manager's per-player accessor. The manager holds
+ * one clInputJAMMA; callers use it through its interface. */
+struct InputManager;
+#ifdef __cplusplus
+class clInputInterface;
+extern "C" {
+#else
+typedef struct clInputInterface clInputInterface;
+#endif
+
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, unsigned int playerIdx);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* GAME_INPUTMGR_H */

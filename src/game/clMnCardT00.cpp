@@ -27,7 +27,7 @@ extern const int g_cardMenuRetryTimeouts[];
 extern PlayerData g_playerData;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
 void MsgPopup_Close(void);
 void CardRegister_KickoffArm(void);

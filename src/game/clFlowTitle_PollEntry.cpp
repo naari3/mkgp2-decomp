@@ -5,7 +5,7 @@ typedef clInputInterface InputPlayer;
 extern "C" unsigned char CreditMgr_TryConfirmPlay(int);
 struct InputManager;
 extern "C" struct InputManager *GetInputManager(void);
-extern "C" InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 extern "C" float PcbSyncTable_GetMyValue(void);
 extern "C" unsigned char PcbSync_AnyJoinedPcbHasReadyFlagBit1(void);
 extern "C" int PcbSync_AnyPeerAtState5(void);

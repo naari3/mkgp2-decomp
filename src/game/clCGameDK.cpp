@@ -199,7 +199,7 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 #include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);

@@ -204,7 +204,7 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 
 }
 

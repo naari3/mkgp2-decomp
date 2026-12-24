@@ -64,7 +64,7 @@ extern struct RaceContextSlot *GetRaceContextPtr(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 #include "game/cmd.h"
-extern class clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 #include "game/SpriteGroupCreate.h"
 extern unsigned char IsRaceStarted(void);

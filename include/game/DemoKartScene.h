@@ -76,7 +76,7 @@ extern void *g_playerRenderObj;
 void __assert(char *file, int line, char *expr);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 void PSMTXIdentity(Mtx m);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);

@@ -298,7 +298,7 @@ void CreditHud_Draw(CreditHud *);
 #include "game/SpriteHandle.h"
 }
 #include "game/types/clInputInterface.h"
-extern "C" clInputInterface *InputMgr_GetPlayer(struct InputManager *, unsigned int);
+#include "game/InputMgr.h"
 #include "game/types/ScopedTimer.h"
 extern "C" void MainGameLoop(FlowDispatcher *self)
 {

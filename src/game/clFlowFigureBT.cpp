@@ -24,7 +24,7 @@ int g_figureBTPeerCountFrames[5] = {
 };
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
 #include "game/PlayStats.h"
 }

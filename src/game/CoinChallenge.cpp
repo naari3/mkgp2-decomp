@@ -310,7 +310,7 @@ struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 unsigned char IsRaceStarted();
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"

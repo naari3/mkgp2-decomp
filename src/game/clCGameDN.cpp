@@ -938,7 +938,7 @@ extern unsigned char g_autoAccelerate;
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
 float KartMovement_GetVelocityMagnitude(KartDriver *driver);

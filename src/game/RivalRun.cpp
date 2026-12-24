@@ -724,7 +724,7 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern void *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 #include "game/MiniGame.h"
 extern void PathManager_UpdateAll(void *);
 #include "game/CoinMilage.h"

@@ -39,7 +39,7 @@ extern PlayerData g_playerData;
 extern InputState *g_pInputState;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 int ItemUnlock_Get(int group, int slot);
 const char *Item_GetLocalizedName(int item);
 const char *Item_GetLocalizedVariantText(int item, int kind);

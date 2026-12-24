@@ -49,7 +49,7 @@ extern unsigned char g_ezTopUseMenuSystem;
 void SetSyncTarget(int target);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);

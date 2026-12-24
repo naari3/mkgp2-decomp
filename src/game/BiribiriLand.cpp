@@ -139,7 +139,7 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 #include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(struct KartDriver *obj);
 void KartMovement_ResetOnGoal(struct KartDriver *obj);

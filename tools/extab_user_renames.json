@@ -1937,7 +1937,13 @@
   },
   "src/game/VSModeIntro.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@39": "@etb_80009C9C",
+    "@40": "@eti_800223A0",
+    "@55": "@etb_80009CA4",
+    "@56": "@eti_800223AC",
+    "@61": "@etb_80009CAC",
+    "@62": "@eti_800223B8"
   },
   "src/game/HitMessageOverlay.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -12459,5 +12465,9 @@
     "@88": "@eti_800282BC",
     "@100": "@etb_800156E4",
     "@101": "@eti_800282C8"
+  },
+  "src/game/clFlowTitle_PollEntry.cpp": {
+    "@35": "@etb_80012BFC",
+    "@36": "@eti_80027854"
   }
 }

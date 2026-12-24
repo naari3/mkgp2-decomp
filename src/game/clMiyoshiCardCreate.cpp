@@ -86,20 +86,12 @@ static inline void Miyoshi_EnsureContext() {
         g_displayContext = new DisplayContext;
     }
 }
-struct MiyoshiInput {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual unsigned char IsTriggered(int mask);
-};
+#include "game/types/clInputInterface.h"
 extern "C" {
 unsigned char CardSave_Tick();
 struct InputManager;
 struct InputManager *GetInputManager(void);
-MiyoshiInput *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 
 int WrapInRange(int, int, int);
 void card_rw_kick_state_machine();
@@ -118,9 +110,9 @@ clMiyoshi::~clMiyoshi() {
     }
 }
 int clMiyoshi::Update() {
-    MiyoshiInput *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    unsigned char decide = input->IsTriggered(1);
-    unsigned char next = input->IsTriggered(0x80);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    unsigned char decide = input->IsPressed(1);
+    unsigned char next = input->IsPressed(0x80);
     MiyoshiState *state = g_miyoshiState;
 
     if (state->status == 0) {

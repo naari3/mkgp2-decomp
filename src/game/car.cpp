@@ -233,7 +233,7 @@ extern struct InputManager *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 #include "game/cmd.h"
-extern void InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 extern void InterpolationStep(SpeedInitOwner *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);

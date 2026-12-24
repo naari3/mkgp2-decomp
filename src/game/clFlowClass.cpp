@@ -18,7 +18,7 @@ extern InputState *g_pInputState;
 extern signed char g_flowHintFade,g_flowHintVariant;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *,int);
+#include "game/InputMgr.h"
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();

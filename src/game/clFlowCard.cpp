@@ -339,7 +339,7 @@ extern "C" {
 extern int g_gameMode;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-void *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 }
 
 

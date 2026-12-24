@@ -984,7 +984,7 @@ typedef clInputInterface InputPlayer;
 extern "C"{
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 }
 static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
