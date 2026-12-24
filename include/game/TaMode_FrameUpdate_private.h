@@ -15,8 +15,7 @@ struct TaGhostFrame {
 extern "C" {
 extern int g_sceneTransitionTimer;
 extern clRankLog *g_rankLog; /* the includer declares clRankLog outside namespace tafu */
-extern void *g_screenEffect;
-extern void *g_itemBoxManager;
+extern struct clScreenEffect *g_screenEffect;
 extern unsigned char g_raceEnded;
 extern int g_ccClass;
 #ifdef __MWERKS__
@@ -48,8 +47,9 @@ static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
 extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);
@@ -72,7 +72,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
-void TransitionEffect_Tick(void *fx);
+#include "game/TransitionEffect.h"
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
 void CObj_SetMode(void *scene, int v);
@@ -82,7 +82,6 @@ void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
-void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
 }
 
@@ -91,14 +90,14 @@ static inline clRankLog *TitleStats(void)
     return SINGLETON_INSTANCE(g_rankLog);
 }
 
-static inline void *Transition(void)
+static inline struct clScreenEffect *Transition(void)
 {
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 
-static inline void *ItemBoxMgr(void)
+static inline ::clItemBoxManager *ItemBoxMgr(void)
 {
-    return SINGLETON_INSTANCE(g_itemBoxManager);
+    return SINGLETON_INSTANCE(::g_itemBoxManager);
 }
 
 static inline float QuantizeInput(float v)

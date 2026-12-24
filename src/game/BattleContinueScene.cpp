@@ -68,8 +68,9 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/ContinueScene.h"
 void CourseBanner_Update(CourseBanner *b);
 float PcbSyncTable_LookupValueByState(int state);
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 }
 
 static inline clTimerDisp *ItemMsg_Get() {

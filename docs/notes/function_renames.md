@@ -1608,6 +1608,20 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## TextRow.cpp is cut from clCpop.cpp (12-24, fable thread)
+
+No name changes. `TextRow::TextRow`, `TextRow::~TextRow`, `TextRow_Draw`,
+`TextRow_AddText`, `TextRow_Layout` and `TextRow_SetAlpha` (0x802170F0..
+0x802174F4) moved from `src/game/clCpop.cpp` to the new
+`src/game/TextRow.cpp`, with the five small inline helpers only they used
+(SetText, SetPos, SetAlign, PackColor, Advance) and the inline
+`TextManager::~TextManager`. The unit has clCpop.cpp's flags. Its float
+constants are literals; `src/game/autodata/sdata2_806DAEC0.c` is removed.
+BiribiriLand.cpp in the same landing: `BiribiriLand_UpdateObstacles` is now
+`inline` and defined ahead of `clCGamePC::Draw` (same name, same code), the
+unit's labels are literals and `src/game/autodata/sdata2_806D7320.c` is
+removed.
+
 ## clItemboxCheck::FindWithinRadiusXZ takes a pointer to const (12-24, fable thread)
 
 - `FindWithinRadiusXZ__14clItemboxCheckFP3Vec` ->
@@ -2248,3 +2262,42 @@ FindContainingOBB as defined (struct WarpDashMgr *), for C callers that cannot i
 WarpDashMgr.h; WarpDashMgr.cpp, Item.c, RivalRun.cpp and car.cpp use it. clEnemyThink.cpp
 (postponed type) keeps its void * copies.
 2026-12-24 (lane 2): SpriteSlot.object is a struct clNormal3D * (the slot model).
+2026-12-24 (lane 1): clDrawManager.h: the four clDrawMan_* bucket functions take the
+clDrawManager * they are defined with (DrawManager is clDrawManager's typedef). The DrawMan()
+inlines of RaceScene_RenderFrame / BtMode_RenderFrame / RaceScene_RenderPass return
+clDrawManager *, and CoinChallenge.cpp has a clDrawManager overload of PresentOrNull.
+clCSSceneAttract.cpp keeps its VObj declarations.
+2026-12-24 (lane 1): KartPreview.h: PreviewModel_Queue takes struct clCSModel * and
+PreviewModel_InitLists returns int, as defined; five files include it instead of their own
+copies. clCSSceneCardBrowse.cpp keeps its own: it queues a clCSKartModel, which derives from
+clCSModelInterface, not clCSModel. clCSSceneAttract.cpp keeps its void * copy.
+2026-12-24 (lane 1): TaModeInitPrivate.h, Scene_80164614Private.h and types/clMrrFace.h use
+clEnemyParam.h for GetEnemyParam / AI_GetItemList / clEnemyParam_FillItemListIds instead of
+void * copies.
+2026-12-24 (lane 1): LObjList.h: LObjList_ApplyForCObj takes struct LObjList * and returns int
+as defined; resultscene_shared.h, PodiumPose.cpp and clFlowChara.cpp include it.
+2026-12-24 (lane 1): class clItemBoxManager moved from clItemBoxManager.cpp to
+include/game/types/clItemBoxManager.h (with `extern "C" clItemBoxManager *g_itemBoxManager`,
+teSingleton's renamed ms_instance). RivalRun, clCGameDK, BiribiriLand, RaceScene_RenderPass,
+RaceScene_RenderFrame and the Scene_801638B4 / Scene_80163C68 private headers take
+g_itemBoxManager from it instead of VObj / Deletable / DeleteObject162 / void * views;
+clCSScenePlayDemo.cpp deletes it without the cast (its @N keys renumbered). Still on views:
+clCSSceneAttract.cpp, DbgMenu.cpp, TaMode_FrameUpdate(_private). clItemBoxManager.h's
+Draw/Update keep void * because its includers' SoundDriver_GetOrCreate (another name of
+clItemBoxManager_GetOrCreate) declarations disagree (int, void *, const void *).
+2026-12-24 (lane 1): SoundDriver_GetOrCreate (0x8005FC48) is clItemBoxManager_GetOrCreate again:
+symbols.txt names it so and the extab_user_renames.json entry that renamed the compiled
+name is gone. clItemBoxManager.h declares it (struct clItemBoxManager *, void *table) and
+Draw/Update as defined; every caller uses the new name. The ItemBoxMgr / BoxManager /
+GetItemBoxMan / PresentOrNull helpers return clItemBoxManager *, TaMode_FrameUpdate's
+namespaces use the global g_itemBoxManager, Scene_80164614Private.h's GetCourseBgmEntry
+returns void * like clGame.h. DbgMenu.cpp and clCSSceneAttract.cpp keep their own
+declarations (DbgModel / VObj views) under the new name.
+mkgp2-pc: callers of SoundDriver_GetOrCreate in port patches need the new name.
+
+2026-12-24 (lane 2): InputMgr_GetPlayer takes the InputManager * (was InputObject ** / void *) and returns its clInputJAMMA *; GetInputManager is declared returning struct InputManager * everywhere. clMiyazaki json key: InputMgr_GetPlayer__6view10FP12InputManageri.
+2026-12-24 (lane 3): TransitionEffectView (TransitionEffectPrivate.h) is gone; the transition
+functions in include/game/TransitionEffect.h take and return struct clScreenEffect *, and
+clScreenEffect::Create returns clScreenEffect *. The Transition()/getTransition() helpers
+and the g_screenEffect declarations in Scene_801638B4Private.h, Scene_80163C68Private.h
+and TaMode_FrameUpdate_private.h use clScreenEffect *.

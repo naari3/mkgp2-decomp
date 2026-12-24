@@ -92,7 +92,7 @@ void BootPCBCheck_Display();
 unsigned char BootPCBCheck_Poll();
 #include "game/PCBCheck.h"
 int BootNotice_CheckEnterCondition();
-void DisplayContext_Flush(void *);
+#include "game/DisplayContext.h"
 extern void (*g_dvdLoadCallback)();
 
 extern BackupData g_backupData;

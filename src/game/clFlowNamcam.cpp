@@ -39,8 +39,9 @@ typedef unsigned short u16;
 
 extern "C" {
 
-void *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 void GX_BeginDraw(void);
 void GXTexModeSync(void);
 int GetDisplayBufferIndex(void);

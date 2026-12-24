@@ -19,8 +19,8 @@ struct EnrakuWork {
     /* 0x07C */ int approach;
     /* 0x080 */ unsigned char pad_080[0x14];
     /* 0x094 */ void *owner;
-    /* 0x098 */ void *driver;
-    /* 0x09C */ void *target;
+    /* 0x098 */ struct KartDriver *driver;
+    /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;
     /* 0x0A1 */ unsigned char pad_0A1[0x4F];
     /* 0x0F0 */ unsigned char shellColor;

@@ -2,10 +2,11 @@
 #define GAME_PATHMANAGER_UPDATEALL_PRIVATE_H
 /* The path manager's per-kart entries (types/PathEntry.h) and the karts
  * they track (types/KartDriver.h), as UpdateAll uses them. */
+#include "game/types/PathCursor.h"
 #include "game/types/PathEntry.h"
 #include "game/types/KartDriver.h"
 typedef struct UpdateManager {
-    char cursor[0x10];
+    PathCursor cursor;
     PathEntry entries[8];
     int bonusLap;
 } UpdateManager;
@@ -16,8 +17,8 @@ extern float g_raceTimeRemaining, g_lapBonusTimeDelta, g_currentLapTime;
 extern float g_bestLapTime, g_totalRaceTime;
 float *GetFinishLineSegment(void);
 int GetDisplayBufferIndex(void);
-int PathManager_HasPathLoaded(void *);
-int Path_GetTotalCount(void *);
+int PathManager_HasPathLoaded(PathCursor *path);
+int Path_GetTotalCount(PathCursor *path);
 int Waypoint_FindBestAhead(void *, int, int, int, float, float, float, float *);
 signed char CommBroadcast_GetKartLap(int);
 void CommBroadcast_SetKartLap(int, signed char);

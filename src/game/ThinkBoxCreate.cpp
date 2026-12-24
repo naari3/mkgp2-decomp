@@ -9,6 +9,7 @@
  * think box classes below; the sizes follow from ThinkBox_Create's new
  * (GrandPrix 0x30, the others 0x14).
  */
+#include "game/types/PathManager.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartItem.h"
@@ -66,7 +67,7 @@ typedef int s32;
 s32 EnemyParam_GetStartPhaseSeconds();
 int g_pseudoRandomCounter;
 void *g_aiCollisionMgr;
-void *g_pathSystem;
+struct PathManager *g_pathSystem;
 int g_aiStartPhaseFrames;
 #include "game/ThinkBoxSinit.h"
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
@@ -88,7 +89,7 @@ AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 struct clEnemyThink *Read_U32[8];
 #include "game/clGame.h"
-int Path_GetTotalCount(void *);
+int Path_GetTotalCount(struct PathCursor *path);
 void AIItemSlot_ResetAll();
 #include "game/MemoryManager_Alloc.h"
 }
@@ -101,7 +102,7 @@ inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
         if (GetKartSlotCharId(i) == 6) ++characterCount;
 }
 inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
-    followDistance = Path_GetTotalCount(g_pathSystem) / 10;
+    followDistance = Path_GetTotalCount(&g_pathSystem->cursor) / 10;
     useBoost = 0;
     useBrake = 0;
     boostTimer = 0;
@@ -134,7 +135,8 @@ void operator delete(void *) throw();
 #include "game/types/clEnemyThink.h"
 extern "C"{
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
-extern void *g_pathSystem, *g_aiCollisionMgr;
+extern struct PathManager *g_pathSystem;
+extern void *g_aiCollisionMgr;
 struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
 void *PathFollower_EnsureGlobalAlloc();
 void PathFollower_EnsureAuxAlloc();
@@ -445,8 +447,8 @@ struct AIFramePosition : Vec {
     ~AIFramePosition() {}
 };
 extern "C"{
-int Waypoint_FindNearest(void *, int, float, float, float, float);
-int Path_GetTotalCount(void *);
+int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
+int Path_GetTotalCount(struct PathCursor *path);
 struct GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
 struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
 float clEnemyParam4Player_GetLeadGap(struct clEnemyParam4Player *);
@@ -478,7 +480,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
             y = mtx[7];
             z = mtx[11];
             p->rankDifference = driver->rank - player->rank;
-            p->waypoint = Waypoint_FindNearest(g_pathSystem, 0, x, y, z, 400.0f);
+            p->waypoint = Waypoint_FindNearest(&g_pathSystem->cursor, 0, x, y, z, 400.0f);
             p->nearestKart = -1;
             p->nearestDriver = 0;
             p->distanceSquared = 1000000.0f;
@@ -522,7 +524,7 @@ static inline void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPa
 }
 static inline void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *rival,
     AIPairRecord *record, int &playerProgress, int &rivalProgress) {
-    int count = Path_GetTotalCount(g_pathSystem);
+    int count = Path_GetTotalCount(&g_pathSystem->cursor);
     int playerLap = player->lap;
     int total = g_totalLaps;
     int rivalLap = rival->lap;
@@ -547,7 +549,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
     FrameUpdatePairs(pairIndex, player, px, py, pz);
     int waypoint;
     if (this->selectedKart < 0)
-        waypoint = Waypoint_FindNearest(g_pathSystem, 0, px, py, pz, 400.0f);
+        waypoint = Waypoint_FindNearest(&g_pathSystem->cursor, 0, px, py, pz, 400.0f);
     else
         waypoint = g_aiPairRecords[this->selectedKart].waypoint;
     {
@@ -1055,7 +1057,7 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
 extern "C" {
 extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
-extern int Waypoint_FindNearest(void *, int, float, float, float, float);
+extern int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 extern int GroupBonusRule_Find(void);
 extern float GroupBonusRule_GetRadius(int);
 extern int GroupBonusRule_GetMinCount(int);
@@ -1070,7 +1072,7 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *
         x = m[3];
         y = m[7];
         z = m[11];
-        record->waypoint = Waypoint_FindNearest(g_pathSystem, 0, x, y, z, 400.0f);
+        record->waypoint = Waypoint_FindNearest(&g_pathSystem->cursor, 0, x, y, z, 400.0f);
         record->nearestKart = -1;
         record->nearestDriver = 0;
         record->distanceSquared = 1000000.0f;
@@ -1469,7 +1471,7 @@ void clEnemyThinkBoxVScli::Update() {
             float x = m[3];
             float y = m[7];
             float z = m[11];
-            record->waypoint = Waypoint_FindNearest(g_pathSystem, 0, x, y, z, 400.0f);
+            record->waypoint = Waypoint_FindNearest(&g_pathSystem->cursor, 0, x, y, z, 400.0f);
             pos.x = x;
             pos.y = y;
             pos.z = z;

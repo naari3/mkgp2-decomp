@@ -19,7 +19,8 @@ void HSD_StateInvalidate(int);
 #include "game/Scene_8015B790_private.h"
 
 extern "C" {
-void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void); clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;
 float g_courseAdjFov;

@@ -50,11 +50,12 @@ void KartPreview::Draw() {
 
 
 extern "C" {
-void *Archive_GetRootJObj(struct clNormal3D *obj);
+struct HSD_JObj;
+struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
 struct HSD_JObj;
 void JObj_Hide(struct clNormal3D *obj, struct HSD_JObj *part, int flag);
 void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *part, int flag);
-void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, void *a, void *b, float t, void *c);
+void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, struct HSD_JObj *a, struct HSD_JObj *b, float t, struct HSD_JObj *c);
 void Object_StartAnim(struct clNormal3D *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
 void clNormal3D_Exec(struct clNormal3D *obj);

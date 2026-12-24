@@ -1,9 +1,10 @@
 /*
  * The card prompts of the challenge result (clCpopSuccess, clCpopFail,
- * clCpopFail1) and the text sprite row they draw (TextRow), 0x802170F0..
- * 0x80218B5C. Built with -inline deferred and -sym on: the functions are
- * generated in the reverse of this order, and those defined in the .inc
- * files get .text sections of their own after the main file's functions.
+ * clCpopFail1), 0x802174F4..0x80218B5C. The text sprite row they draw is
+ * TextRow.cpp, the unit in front. Built with -inline deferred and -sym on:
+ * the functions are generated in the reverse of this order, and those
+ * defined in the .inc files get .text sections of their own after the main
+ * file's functions.
  */
 #define GAME_FLOWFADERI_CTOR_OUT_OF_LINE
 #include "game/CoinMilestone.h"
@@ -18,73 +19,7 @@
 #include "game/types/clFloatCntScheduler.h"
 #include "game/types/clCpop.h"
 
-/* ---- TextRow_Layout.cpp ---- */
-
-/* ---- text sprite row ---- */
-
-
-extern "C" {
-/* The TextRow part reads its own pool (.sdata2 0x806DAEC0..0x806DAED8,
- * padded to 8, with its own 0.0 and 1.0): it looks like a unit of its own,
- * so its constants stay in autodata while the rest of the file pools its
- * literals from 0x806DAED8. */
-extern const float lbl_806DAEC0;
-extern const float lbl_806DAEC4;
-extern const float lbl_806DAEC8;
-extern const float lbl_806DAECC;
-extern const float lbl_806DAED0;
-}
-
-/* FlowScene.h declares these on TextManager; same object. */
-static inline void SetText(TextManager *t, const char *s) {
-    TexMgr_SetTexture((TextManager *)t, s);
-}
-static inline void SetPos(TextManager *t, float x, float y) {
-    TexMgr_SetPos((TextManager *)t, x, y);
-}
-static inline void SetAlign(TextManager *t, int mode) {
-    TexMgr_SetAlign((TextManager *)t, mode);
-}
-
-
-static inline unsigned int PackColor(int r, int g, int b, int a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
-}
-
-
-static inline float Advance(TextManager *t, float gap) {
-    float delta = gap - t->cursorX;
-    return delta + t->advance;
-}
-
-
-/* ---- TextRow_AddText.cpp ---- */
-
-/* ---- text sprite row ---- */
-
-
-/* FlowScene.h declares these on TextManager; same object. */
-
-
-
-
-/* ---- TextRow_Draw.cpp ---- */
-
-/* ---- text sprite row ---- */
-
-
-/* FlowScene.h declares these on TextManager; same object. */
-
-
-
-
-/* ---- clCpop.cpp ---- */
 /* Deferred generation: out-of-line definitions follow reverse target order. */
-/* ---- text sprite row ---- */
-
-
-
-
 
 /* ---- "insert card" prompt ---- */
 
@@ -366,96 +301,5 @@ void clCpopSuccess::Update() {
 void clCpopSuccess::Draw() {
 }
 
-TextRow::TextRow() {
-    layer = 6;
-    align = 0;
-    font = 1;
-    alpha = 0xFF;
-    dirty = 0;
-    x = y = lbl_806DAEC0;
-    sx = sy = lbl_806DAED0;
-}
 
 #include "src/game/clCpop_successfinish.inc"
-
-
-/* FlowScene.h declares the destructor out of line; here it is inlined. */
-inline TextManager::~TextManager() {}
-
-TextRow::~TextRow() {
-    for (std::vector<TextManager *>::iterator it = sprites.begin(); it != sprites.end(); it++) {
-        delete *it;
-    }
-}
-
-
-
-/* Text sprite row (TextRow_Layout, _AddText, _Draw come first in the target;
-   deferred generation emits them in reverse, so they go last here). */
-
-extern "C" void TextRow_Draw(TextRow *row) {
-    void *list = TextRenderer_GetInstance();
-    for (std::vector<TextManager *>::iterator it = row->sprites.begin(); it != row->sprites.end(); it++) {
-        TextRenderer_Draw(list, *it, row->layer);
-    }
-}
-
-extern "C" void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
-    row->dirty = 1;
-    TextManager *t = new TextManager;
-    SetText(t, text);
-    t->color = PackColor(r, g, b, row->alpha);
-    SetPos(t, row->x, row->y);
-    TexMgr_SetScale(t, row->sx, row->sy);
-    t->font = row->font;
-    SetAlign(t, row->align);
-    t->advance = spacing;
-    row->sprites.push_back(t);
-}
-
-extern "C" void TextRow_Layout(TextRow *row) {
-    float gap;
-    float width = lbl_806DAEC0;
-    float x = row->x;
-    std::vector<TextManager *>::iterator it;
-    if (row->font == 0) {
-        gap = lbl_806DAEC4;
-    } else {
-        gap = lbl_806DAEC8;
-    }
-    row->dirty = 0;
-    for (it = row->sprites.begin(); it != row->sprites.end(); it++) {
-        (*it)->font = row->font;
-        SetAlign(*it, 2);
-        TexMgr_ApplyAlign(*it);
-        width += (*it)->cursorX;
-    }
-    if (row->align == 1) {
-        x -= lbl_806DAECC * width;
-    } else if (row->align == 2) {
-        x -= width;
-    }
-    for (it = row->sprites.begin(); it != row->sprites.end(); it++) {
-        SetAlign(*it, 0);
-        SetPos(*it, x, row->y);
-        x += Advance(*it, gap);
-        TexMgr_ApplyAlign(*it);
-    }
-}
-
-static inline unsigned int PackColorB(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
-}
-
-extern "C" void TextRow_SetAlpha(TextRow *row, unsigned char alpha) {
-    TextManager *sprite;
-    row->alpha = alpha;
-    for (std::vector<TextManager *>::iterator it = row->sprites.begin(); it != row->sprites.end(); it++) {
-        unsigned char a;
-        unsigned int color;
-        sprite = *it;
-        a = row->alpha;
-        color = sprite->color;
-        sprite->color = PackColorB(color >> 24, color >> 16, color >> 8, a);
-    }
-}

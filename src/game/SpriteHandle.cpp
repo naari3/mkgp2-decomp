@@ -30,7 +30,7 @@ extern int ResourceTable_GetSlotIndex(int id);
 extern int ResourceTable_GetGroupKey(int id);
 extern void ResourceTable_GetOffsetXY(int id, float *x, float *y);
 extern int ResourceTable_GetChainNextId(int id);
-extern TEXDescriptor *TEXGetPaletteEntry(void *palette, unsigned int index);
+#include "game/texPalette.h"
 extern void GXLoadTlut(GXTlutObj *obj, unsigned int name);
 extern void GXLoadTexObj(GXTexObj *obj, int map);
 
@@ -145,8 +145,6 @@ extern void GXInitTexObjLOD(GXTexObj *obj, unsigned int minFilt, unsigned int ma
 
 #include "game/types/ResourceSlot.h"
 
-extern void TEXReleasePalette(TEXPalette **palette);
-extern void TEXLoadPalette_Retry(TEXPalette **palette, const char *path);
 extern TEXPalette *DisplayBuffer_GetByIndex(int index);
 #include "game/MemoryManager_Alloc.h"
 

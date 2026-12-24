@@ -25,10 +25,10 @@ extern void *__vt__14clScreenEffect[];
 void *operator new(size_t);
 
 #include "game/types/clScreenEffect.h"
-inline TransitionEffectView *clScreenEffect::Create()
+inline clScreenEffect *clScreenEffect::Create()
 {
     if (SINGLETON_INSTANCE(ms_instance) == 0) new clScreenEffect;
-    return (TransitionEffectView *)SINGLETON_INSTANCE(ms_instance);
+    return SINGLETON_INSTANCE(ms_instance);
 }
 
 
@@ -158,12 +158,12 @@ static inline void RestoreScreenChannel()
     GXSetChanCtrl(GX_COLOR0A0, GX_ENABLE, GX_SRC_VTX, GX_SRC_VTX,
                   GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
 }
-extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle);
+extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle);
 
 extern "C" {
 void HSD_StateInvalidate(unsigned long);
 }
-extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *);
+extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *);
 
 static inline void ScreenFlatMaterial(GXBlendFactor dst)
 {
@@ -245,28 +245,28 @@ static inline void ScreenFlashSetup()
 
 
 
-extern "C" int CameraEffect_Apply(TransitionEffectView *self, float duration, int mode)
+extern "C" int CameraEffect_Apply(clScreenEffect *self, float duration, int mode)
 {
     switch (mode) {
     case 0: break;
     case 1: {
-        TransitionFade *p = self->fade;
+        TransitionFade *p = self->fade.p;
         p->delay = duration;
         p->remaining = 1.0f;
         break;
     }
     case 2: {
-        TransitionIris *p = self->iris;
+        TransitionIris *p = self->iris.p;
         p->closing = 0;
         p->remaining = 1.0f;
         p->step = 1.0f / (60.0f * duration);
         break;
     }
-    case 3: self->flash->remaining = duration; break;
-    case 4: *self->shake = duration; break;
+    case 3: self->flash.p->remaining = duration; break;
+    case 4: self->shake.p->remaining = duration; break;
     case 5: return 0;
     case 6: {
-        TransitionRoulette *p = self->roulette;
+        TransitionRouletteInit *p = self->roulette.p;
         if (p->remaining > 0.0f) {
             p->remaining = duration;
         } else {
@@ -286,14 +286,14 @@ extern "C" int CameraEffect_Apply(TransitionEffectView *self, float duration, in
     return 1;
 }
 
-extern "C" int ShadowBillboard_SetEffectParams(TransitionEffectView *self, int mode,
+extern "C" int ShadowBillboard_SetEffectParams(clScreenEffect *self, int mode,
                                                float x, float y, float w, float h)
 {
     switch (mode) {
     case 0: break;
     case 1: case 2: case 3: case 4: case 6: return 0;
     case 5: {
-        TransitionQuad *p = self->quad;
+        TransitionQuad *p = self->quad.p;
         p->r = x;
         p->g = y;
         p->b = w;
@@ -308,7 +308,7 @@ extern "C" int ShadowBillboard_SetEffectParams(TransitionEffectView *self, int m
     return 1;
 }
 
-extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle)
+extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle)
 {
     MtxPtr matrix = CObj_GetProjMatrix_Cached(GetCourseScene3D());
     Vec position;
@@ -363,7 +363,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     RestoreScreenChannel();
 }
 
-extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self)
+extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *self)
 {
     if (self->remaining <= 0.0f) return;
     TransitionEffect_DrawCarRouletteAndQuad(self, self->fade, self->speed);
@@ -414,7 +414,7 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     RestoreScreenChannel();
 }
 
-extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass)
+extern "C" void TransitionEffect_RenderPass(clScreenEffect *self, int pass)
 {
     unsigned int fadeAlpha;
     unsigned int r, g, b, a;
@@ -431,14 +431,14 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     ScopedTimer timer(0x2C);
     if (self->mode != pass) return;
     if (self->mode != 3) {
-        NamCamTexture_ctor(self->rest + 3);
+        NamCamTexture_ctor(&self->renderState);
         OverlayView_Setup(0);
     }
     switch (pass) {
     case 0: break;
     case 1: {
         TransitionFade *payload;
-        payload = self->fade;
+        payload = self->fade.p;
         if (payload->delay <= 0.0f && payload->remaining <= 0.0f) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
@@ -481,7 +481,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     }
     case 2: {
         TransitionIris *payload;
-        payload = self->iris;
+        payload = self->iris.p;
         if (payload->remaining <= 0.0f && payload->closing == 1) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
@@ -509,7 +509,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     }
     case 3: {
         TransitionFlash *payload;
-        payload = self->flash;
+        payload = self->flash.p;
         if (!payload->active) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
@@ -526,7 +526,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         break;
     }
     case 4: {
-        if (*self->shake <= 0.0f) break;
+        if (self->shake.p->remaining <= 0.0f) break;
         GXSetZMode(GX_DISABLE, GX_NEVER, GX_DISABLE);
         GXSetZCompLoc(GX_FALSE);
         GXSetCullMode(GX_CULL_BACK);
@@ -542,7 +542,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     }
     case 5: {
         TransitionQuad *payload;
-        payload = self->quad;
+        payload = self->quad.p;
         if (!payload->active) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
@@ -559,25 +559,25 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         RestoreScreenChannel();
         break;
     }
-    case 6: TransitionEffect_DrawCarRouletteOverlay(self->roulette); break;
+    case 6: TransitionEffect_DrawCarRouletteOverlay(self->roulette.p); break;
     }
     if (self->mode != 3) {
         HSD_StateInvalidate(-1);
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
-        NamCamTexture_Restore(self->rest + 3);
+        NamCamTexture_Restore(&self->renderState);
     }
 }
 
-extern "C" TransitionEffectView *TransitionEffect_GetOrCreate()
+extern "C" clScreenEffect *TransitionEffect_GetOrCreate()
 {
     return clScreenEffect::Create();
 }
 
-extern "C" void TransitionEffect_Tick(TransitionEffectView *self)
+extern "C" void TransitionEffect_Tick(clScreenEffect *self)
 {
     ScopedTimer timer(0x2B);
     unsigned char fadeActive;
-    TransitionFade *fade = self->fade;
+    TransitionFade *fade = self->fade.p;
     if (fade->delay <= 0.0f && fade->remaining <= 0.0f) {
         fadeActive = 0;
     } else {
@@ -589,7 +589,7 @@ extern "C" void TransitionEffect_Tick(TransitionEffectView *self)
         }
         fadeActive = 1;
     }
-    TransitionIris *iris = self->iris;
+    TransitionIris *iris = self->iris.p;
     unsigned char irisActive;
     if (iris->remaining <= 0.0f) irisActive = 0;
     else {
@@ -607,7 +607,7 @@ extern "C" void TransitionEffect_Tick(TransitionEffectView *self)
         }
         irisActive = 1;
     }
-    TransitionFlash *flash = self->flash;
+    TransitionFlash *flash = self->flash.p;
     unsigned int flashActive;
     flash->remaining -= 0.016666668f;
     if (flash->remaining <= 0.0f) {
@@ -622,12 +622,12 @@ extern "C" void TransitionEffect_Tick(TransitionEffectView *self)
         flash->alpha = alpha;
         flash->active = flashActive = 1;
     }
-    float *shake = self->shake;
+    float *shake = &self->shake.p->remaining;
     unsigned char shakeActive;
     if (*shake <= 0.0f) shakeActive = 0;
     else { *shake -= 0.016666668f; shakeActive = 1; }
-    TransitionRoulette *roulette = self->roulette;
-    unsigned char quadActive = self->quad->active;
+    TransitionRouletteInit *roulette = self->roulette.p;
+    unsigned char quadActive = self->quad.p->active;
     unsigned char rouletteActive;
     if (roulette->remaining <= 0.0f) rouletteActive = 0;
     else {

@@ -19,7 +19,8 @@ int sprintf(char *s, const char *format, ...);
 unsigned int OSGetTick(void);
 #include "game/Profiler.h"
 #include "game/clRom.h"
-void *GetInputManager(void);
+struct InputManager;
+struct InputManager *GetInputManager(void);
 }
 
 /* ---- job runner singleton ---- */
@@ -33,7 +34,7 @@ extern "C" JobRunner g_jobRunnerStorage;
 
 #include "game/types/InputPlayer.h"
 
-extern "C" InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+extern "C" InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 
 #include "game/types/clResultType00.h"
 

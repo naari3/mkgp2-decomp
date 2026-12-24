@@ -119,7 +119,8 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
      * the other way: x before K, and the grid reload before z (4 lines,
      * size equal). Row before col gives 28. A text permuter seeded with
      * that form (12 minutes, 3 workers) found nothing better that is still
-     * correct code. */
+     * correct code. The sentinel as the literal -1e+05f instead of the extern
+     * gives the same two pairs (measured 12-24). */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;

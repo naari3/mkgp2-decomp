@@ -404,9 +404,9 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     PSVECAdd(&center,&velocity,&center);
     bounds=sKartBounds;
     PSVECScale(&bounds,&bounds,self->fa4);
-    float z=((clNormal3D *)KartDriver_GetJObjRootIfReady(self->driver.p))->GetJObjRotationZ();
+    float z=KartDriver_GetJObjRootIfReady(self->driver.p)->GetJObjRotationZ();
     float heading=self->run.p->GetHeading();
-    rotation.x=((clNormal3D *)KartDriver_GetJObjRootIfReady(self->driver.p))->GetJObjRotationX();
+    rotation.x=KartDriver_GetJObjRootIfReady(self->driver.p)->GetJObjRotationX();
     rotation.y=heading; rotation.z=z;
     self->extra.p->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
     self->run.p->SetCollidedObject(self->extra.p);

@@ -1271,7 +1271,9 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
      * in f4, f3, f2 and each product in its scale's register. The
      * declaration order of the other locals (192 orders, also with separate
      * locals for the products) changes nothing; one expression per
-     * component gives 22. */
+     * component gives 22. `half` as the literal 0.5f instead of the extern
+     * (fable's literal view) makes it worse, with or without the direct reads
+     * (12-24). */
     const volatile Vec3f &velocity = ember->vel;
     vx = velocity.x;
     px = position->x;

@@ -16,7 +16,7 @@
 
 extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 #include "game/ItemAlias.h"
-extern void * DrawEffect_SpawnDirect(void *);
+extern struct DrawEffect *DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
 

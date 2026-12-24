@@ -3,6 +3,7 @@
  * the other karts before the local one. */
 
 #include "game/SceneFog.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clCamera.h"
 #include "game/types/clGameBattle.h"
@@ -20,7 +21,6 @@ extern int g_vsMyPcb;
 extern int g_totalLaps;
 extern int g_currentLap;
 #include "game/types/clDrawManager.h"
-extern void *g_itemBoxManager;
 #include "game/types/clScreenEffect.h"
 
 #include "game/clDrawManager.h"
@@ -44,7 +44,7 @@ void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 }
 
-static inline void *DrawMan(void)
+static inline struct clDrawManager *DrawMan(void)
 {
     if (g_drawManager == 0) {
         return 0;
@@ -52,7 +52,7 @@ static inline void *DrawMan(void)
     return g_drawManager;
 }
 
-static inline void *ItemBoxMgr(void)
+static inline clItemBoxManager *ItemBoxMgr(void)
 {
     if (g_itemBoxManager == 0) {
         return 0;
@@ -60,7 +60,7 @@ static inline void *ItemBoxMgr(void)
     return g_itemBoxManager;
 }
 
-static inline void *Transition(void)
+static inline struct clScreenEffect *Transition(void)
 {
     if (g_screenEffect == 0) {
         return 0;

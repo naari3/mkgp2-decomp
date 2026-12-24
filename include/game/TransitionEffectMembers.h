@@ -13,8 +13,8 @@ extern "C++" { /* includers wrap this header in extern "C" */
  * inside this header's section (between the RenderState and Owner
  * destructors), so the owner template stays here. */
 template <class T> struct TransitionModelOwnerT {
-    void *object;
-    TransitionModelOwnerT() : object(new T) {}
+    struct clNormal3D *object;
+    TransitionModelOwnerT() : object((struct clNormal3D *)new T) {}
     ~TransitionModelOwnerT() throw() { Object_DtorWithGXSync(object, 1); }
 };
 

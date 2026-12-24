@@ -136,8 +136,9 @@ static inline void DrawSprite(void *spr) {
 }
 #include "game/types/CupCourseEntry.h"
 extern "C" {
-void *GetInputManager(void);
-void InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+void InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 unsigned char IsItemSelectAllowed(void);
 void SetCourseParams(int cup, int longRound, int variant, int reverse);
 extern signed char g_flowHintFade;

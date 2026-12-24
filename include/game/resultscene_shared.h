@@ -2,6 +2,7 @@
 #define GAME_RESULTSCENE_SHARED_H
 
 #include "game/types/ConfettiField.h"
+#include "game/LObjList.h"
 #include "game/SpriteAnimParamBlock.h"
 #include "game/Scene3D.h"
 #include "game/misc3d/Backup_Region.h"
@@ -201,8 +202,9 @@ struct clCSPartsGetTitle : clCTaskInterface {
 typedef clInputInterface InputPlayer;
 
 extern "C" {
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 
 }
 
@@ -315,7 +317,6 @@ struct ResultFlakes {
 extern "C" {
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(clCamera *s);
-extern void LObjList_ApplyForCObj(void *l);
 extern void KartDriver_RenderTimed(struct KartDriver *d, int a, int b);
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {

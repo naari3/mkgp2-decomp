@@ -1,4 +1,5 @@
 #include "game/SceneFog.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
@@ -189,7 +190,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 
 extern "C" {
 extern class clShadow *g_raceCamera;
-extern VObj *g_itemBoxManager;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 void SetPlayerCarObject(struct clCarObject *car);
@@ -319,7 +319,7 @@ clCGameDN::clCGameDN() {
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = (clCarObject *)new PlayerCar(&pos.x, &pos.z, GetChara(), GetCC(), 7);
@@ -669,7 +669,7 @@ static inline float JD_sqrtf(float x) {
     return x;
 }
 
-static inline void *getTransition() {
+static inline clScreenEffect *getTransition() {
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 
@@ -854,7 +854,6 @@ struct TransitionEffect;
 struct ItemBoxManager;
 
 extern "C" {
-extern VObj *g_itemBoxManager;
 #include "game/TransparentDraw.h"
 #include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
@@ -869,7 +868,7 @@ static inline clScreenEffect *GetTransition() {
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 
-static inline VObj *GetItemBoxMan() {
+static inline clItemBoxManager *GetItemBoxMan() {
     return SINGLETON_INSTANCE(g_itemBoxManager);
 }
 
@@ -937,8 +936,9 @@ void clCGameDN::Draw() {
 extern "C" {
 extern unsigned char g_autoAccelerate;
 extern const XZ lbl_806DCF60, lbl_806DCF68;
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);

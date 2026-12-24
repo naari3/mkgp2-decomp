@@ -1,5 +1,6 @@
 
 #include "game/SceneFog.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -76,7 +77,7 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void KartMovement_EquipItem(struct KartDriver *obj, int item);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
-void *Archive_GetRootJObj(struct clNormal3D *o);
+struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Object_SetJObjScaleXYZ(struct clNormal3D *o, float x, float y, float z);
 
@@ -86,7 +87,6 @@ void HSD_StateInvalidate(int mask);
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/MemoryManager_Alloc.h"
@@ -200,8 +200,9 @@ struct IconSet {
 extern "C" {
 Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 #include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);
@@ -421,7 +422,7 @@ clCGameDK::clCGameDK() {
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, 0, &z);
     car = (clCarObject *)new PlayerCar(&x, &z, GetChara(), 0, 1);
     {

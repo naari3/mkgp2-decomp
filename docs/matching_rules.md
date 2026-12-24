@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-24 09:15Z: `game/TextRow.cpp` is a unit again (0x802170F0..
+  0x802174F4, extab 0x8001A53C, extabindex 0x8002A0B0, .sdata2 0x806DAEC0),
+  cut from the front of `game/clCpop.cpp`, which now starts at 0x802174F4.
+  The six TextRow functions read a pool of their own in which 0.0 and 1.0
+  are pooled again and which is padded to 8 before clCpop's: one unit never
+  pools a float twice. `docs/thread_tips.md` "A pool run with its own 0.0".
 - 2026-12-24 03:00Z: the boundary between `game/clCSSceneAttract.cpp` and
   `game/clCSSceneCardBrowse.cpp` moved from 0x80157EA8 to 0x80157F1C (extab
   0x8000F158, extabindex 0x8002591C). The two functions in between are

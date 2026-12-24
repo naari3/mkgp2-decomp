@@ -2069,3 +2069,9 @@ status: note
 
 Cpp_exceptions is now a unit flag in configure.py for 29 game units that had one `#pragma exceptions on` covering the file (the pragma line is gone there). Files where the pragma starts in the middle or comes in several regions keep it, and so does main.c (the PC port patches those lines). Lands in the 07:22 slot together with the use_lmw_stmw change.
 
+## n3-20261224-0912 | 2026-12-24 09:12Z | from: naari3/claude fable thread | TextRow.cpp cut from clCpop.cpp; BiribiriLand owns its pool
+re: -
+status: note
+
+2026-12-24 09:15Z: game/TextRow.cpp is a unit again (0x802170F0..0x802174F4, extab 0x8001A53C, extabindex 0x8002A0B0, .sdata2 0x806DAEC0), cut from the front of game/clCpop.cpp, which now starts at 0x802174F4. The six TextRow functions read a pool of their own in which 0.0 and 1.0 are pooled again and which is padded to 8 before clCpop's; one unit never pools a float twice. Same landing: BiribiriLand_UpdateObstacles is an inline function defined ahead of clCGamePC::Draw and BiribiriLand.cpp owns its pool. docs/matching_rules.md section 0, docs/thread_tips.md "A pool run with its own 0.0".
+

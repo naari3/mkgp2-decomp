@@ -479,8 +479,8 @@ struct DrawEffect;
 extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(void *, Vec *, float, float);
-static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(void *a0, Vec a1, float a2, float a3) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(a0, &a1, a2, a3); }
+extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec *, float, float);
+static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(struct DrawEffect *a0, Vec a1, float a2, float a3) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(a0, &a1, a2, a3); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif
 extern void SpriteSlot_InitNonLoop(void *, int);

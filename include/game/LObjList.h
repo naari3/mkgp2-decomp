@@ -6,11 +6,13 @@
 
 struct SceneModel;
 
+struct LObjList;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void LObjList_ApplyForCObj(void *);
+int LObjList_ApplyForCObj(struct LObjList *self);
 
 #ifdef __cplusplus
 }

@@ -148,8 +148,8 @@ namespace view10 {
 extern "C++" {
 void DbgConsole_Clear();
 void CGameCoin_ProcessInput(InputState *);
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 extern unsigned char g_dbgMenuActive;
 void clMnLabelManager_Free();
 void clMnLabelManager_Update();

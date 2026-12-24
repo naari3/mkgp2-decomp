@@ -2,6 +2,7 @@
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
 #include "game/misc3d/Backup_Region.h"
+#include "game/KartPreview.h"
 #include "game/StrPcbDevice.h"
 
 #include "game/miyazakishare/DListUtil.h"
@@ -38,8 +39,9 @@ void MemoryManager_TimedFree(void *p);
 void PreloadResource(int id);
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
-void *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 void ReleaseResource(int id);
@@ -64,7 +66,6 @@ void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);
 extern float g_totalRaceTime;
-void PreviewModel_Queue(void *model, int a);
 void clCSResultGP_Load(void);
 
 }

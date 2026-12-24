@@ -1,6 +1,8 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/SceneFog.h"
+#include "game/clItemBoxManager.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/LakituStart.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
@@ -191,7 +193,6 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void *GetCourseBgmEntry(void);
-void SoundDriver_GetOrCreate(void *entry);
 int GetDisplayBufferIndex(void);
 int GetKartStartSlot(int displayIdx);
 void GetStartPosition(int slot, float *x, int flag, float *y);
@@ -221,7 +222,6 @@ extern int g_currentSceneState;
 class clRankLog;
 extern clRankLog *g_rankLog;
 #include "game/types/clScreenEffect.h"
-extern Deletable *g_itemBoxManager;
 Vec g_raceCamEye;
 Vec g_raceCamInterest;
 extern unsigned char g_rendererGateFlag;
@@ -232,8 +232,9 @@ extern unsigned char g_nonFirstFinishFlag;
 int rand(void);
 #include "game/PathManager.h"
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
@@ -261,7 +262,6 @@ void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 
 #include "game/CObjLineBuffer.h"
 void PlayStats_OnRace1stPlace_Stub(void);
-void clItemBoxManager_Update(void *mgr);
 #include "game/CoinSystem.h"
 
 #include "game/types/clDrawManager.h"
@@ -272,7 +272,6 @@ void IsTimerModeEnabled(void);
 void Jyugemu_ReverseFlag_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
-void clItemBoxManager_Draw(void *mgr);
 void HSD_StateInvalidate(int mask);
 
 extern Deletable *g_courseData;
@@ -285,11 +284,11 @@ void CourseBgm_Free(void);
 #include "game/MemoryManager_Alloc.h"
 }
 
-static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
+static inline struct clDrawManager *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
 
-static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
+static inline clItemBoxManager *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
 
-static inline void *Transition() { return SINGLETON_INSTANCE(g_screenEffect); }
+static inline struct clScreenEffect *Transition() { return SINGLETON_INSTANCE(g_screenEffect); }
 
 static inline clRankLog *TitleStats(void)
 {
@@ -402,7 +401,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
     ProcessSystemTick("OK shadow!");
     RankingTable_Init(GetRaceContextPtr());
-    SoundDriver_GetOrCreate(GetCourseBgmEntry());
+    clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     heap = HeapStats_DumpForTag("itembox", heap);
     CoinSystem_Init(0, 2);
     heap = HeapStats_DumpForTag("coin", heap);

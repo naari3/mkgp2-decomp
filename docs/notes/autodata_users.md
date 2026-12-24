@@ -23,7 +23,7 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | rodata_803F1C9C | 3 | 0 | Runtime.PPCEABI.H/MWRTTI_bad_cast 3 |
 | sdata2_806D2380 | 9 | 0 | Terrain 9 |
 | sdata2_806D26E0 | 61 | 0 | car 61 |
-| sdata2_806D4E48 | 13 | 0 | Tachometer 13 |
+| sdata2_806D4E48 | 6 | 0 | Tachometer 6 |
 | sdata2_806D51BC | 73 | 0 | DrawEffectKartFx 73 |
 | sdata2_806D52E0 | 56 | 0 | DrawEffectKartFx 56 |
 | sdata2_806D5850 | 4 | 0 | ItemModelTables 3, autodata/data_8041C7E0 1 |
@@ -31,7 +31,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806D7048 | 28 | 0 | clCGameDK 28 |
 | sdata2_806D7130 | 77 | 0 | clCGameKP 77 |
 | sdata2_806D7300 | 6 | 0 | clCGameMR 6 |
-| sdata2_806D7320 | 21 | 0 | BiribiriLand 21 |
 | sdata2_806D7380 | 22 | 0 | RivalRun 22 |
 | sdata2_806D8798 | 50 | 0 | resultscene/resultscene_nm1 50, BattleContinueScene 26, CardCreditFlow 26, clCSSceneAccoladeTA 26, clCSSceneNextRaceBT 26, clFlowCard 26 |
 | sdata2_806D96D0 | 57 | 0 | kartmove/KartMovement 57 |
@@ -43,7 +42,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806DA7E0 | 18 | 0 | clMnCardT01 18 |
 | sdata2_806DA848 | 11 | 0 | NamCamFlow 4, MnPromptPair 4, ResultFx 2, CardPrintFlow 1, clMnCardFadeLength 1, clMnCardRenewFadeLength 1 |
 | sdata2_806DACA8 | 11 | 0 | clFlowEntryBT 11 |
-| sdata2_806DAEC0 | 5 | 0 | clCpop 5 |
 | sdata2_806DB018 | 82 | 0 | clCSSceneAccoladeTA 82 |
 | sdata2_806DB500 | 32 | 0 | clDNStartDino 32 |
 | sdata2_806DBE08 | 15 | 0 | CardCreditFlow 15 |

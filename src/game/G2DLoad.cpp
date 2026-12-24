@@ -65,7 +65,7 @@ void HSD_StateInvalidate(unsigned int);
 
 #include "game/types/TPLHolder.h"
 #include "game/types/TEXDescriptor.h"
-extern "C" TEXDescriptor *TEXGetPaletteEntry(void *, unsigned int);
+#include "game/texPalette.h"
 
 /* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
 /* Vertex descriptions and attribute formats: position and colour, position

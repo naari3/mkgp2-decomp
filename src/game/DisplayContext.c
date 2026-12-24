@@ -29,7 +29,7 @@ static inline void EmitTextVertex(short x, short y, unsigned char color, short s
     *(volatile short *)0xCC008000 = t;
 }
 
-void TextRenderer_DrawEntry(DebugDisplayContext *self, DebugTextEntry *entry)
+void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
 {
     DebugTexObj texture;
     void *image;
@@ -97,7 +97,7 @@ void TextRenderer_DrawEntry(DebugDisplayContext *self, DebugTextEntry *entry)
     }
 }
 
-void DisplayContext_Flush(DebugDisplayContext *self)
+void DisplayContext_Flush(DisplayContext *self)
 {
     Mtx texture;
     Mtx position;
@@ -141,8 +141,8 @@ void DisplayContext_Flush(DebugDisplayContext *self)
         GXSetVtxAttrFmtv(0, sDebugVtxFmt);
         GXSetArray(11, (void *)sDebugColors, 2);
         count = self->count;
-        for (i = 0, offset = 0; i < count; offset += sizeof(DebugTextEntry), i++) {
-            TextRenderer_DrawEntry(self, (DebugTextEntry *)((char *)self->entries + offset));
+        for (i = 0, offset = 0; i < count; offset += sizeof(TextEntry), i++) {
+            TextRenderer_DrawEntry(self, (TextEntry *)((char *)self->entries + offset));
         }
         GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
         GXSetScissor(self->scissor[0], self->scissor[1], self->scissor[2], self->scissor[3]);
@@ -154,21 +154,13 @@ void DisplayContext_Flush(DebugDisplayContext *self)
     }
 }
 
-typedef struct TextEntry {
-    int x;
-    int y;
-    unsigned char color;
-    char pad09[3];
-    float scale;
-    char text[0x74];
-} TextEntry;
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 extern char *strncpy(char *, const char *, unsigned long);
 
-void DrawText(DisplayContext *ctx, int x, int y, unsigned char color, float scale, const char *fmt, ...) {
+void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
     char buf[0x74];
     va_list args;
     int enabled;
@@ -199,9 +191,9 @@ DisplayContext *DisplayContext_Dtor(DisplayContext *self, short flag) {
             OSFreeToHeap(__OSCurrHeap, self->entries);
             self->entries = 0;
         }
-        if (self->fifo != 0) {
-            OSFreeToHeap(__OSCurrHeap, self->fifo);
-            self->fifo = 0;
+        if (self->font != 0) {
+            OSFreeToHeap(__OSCurrHeap, self->font);
+            self->font = 0;
         }
         if (flag > 0) {
             MemoryManager_TimedFree(self);
@@ -217,25 +209,25 @@ extern void *OSAllocFromHeap(void *heap, unsigned long size);
 extern int OSInitFont(void *fifo);
 
 DisplayContext *DisplayContext_Init(DisplayContext *self) {
-    self->fifo = 0;
-    self->f4 = 0;
-    self->f8 = 0;
-    self->alpha = 0xFF;
-    self->f10 = lbl_806DA288;
-    memset(self->f14, 0, 0x74);
+    self->font = 0;
+    self->current.x = 0;
+    self->current.y = 0;
+    self->current.color = 0xFF;
+    self->current.scale = lbl_806DA288;
+    memset(self->current.text, 0, 0x74);
     self->count = 0;
-    if (self->fifo == 0) {
+    if (self->font == 0) {
         if (OSGetFontEncode() == 1) {
-            self->fifo = OSAllocFromHeap(__OSCurrHeap, 0x120F00);
+            self->font = OSAllocFromHeap(__OSCurrHeap, 0x120F00);
         } else {
-            self->fifo = OSAllocFromHeap(__OSCurrHeap, 0x20120);
+            self->font = OSAllocFromHeap(__OSCurrHeap, 0x20120);
         }
-        if (OSInitFont(self->fifo) == 0) {
-            OSFreeToHeap(__OSCurrHeap, self->fifo);
-            self->fifo = 0;
+        if (OSInitFont(self->font) == 0) {
+            OSFreeToHeap(__OSCurrHeap, self->font);
+            self->font = 0;
         }
     }
-    memset(&self->f4, 0, 0x84);
+    memset(&self->current, 0, 0x84);
     self->entries = OSAllocFromHeap(__OSCurrHeap, 0x4200);
     return self;
 }

@@ -1,4 +1,5 @@
 #include "game/types/reg_args.h"
+#include "game/clItemBoxManager.h"
 #include "game/LapBanner.h"
 #include "game/RaceContext.h"
 #ifndef GAME_SCENE_80163EF4_PRIVATE_H
@@ -29,14 +30,14 @@ unsigned char IsRaceStarted();
 void CarObject_FrameUpdate(void *, int);
 void ItemBox_ProcessPickup(void *, void *, int, int, int, float);
 void RankingMgr_UpdatePositions(void *);
-Checkpoint163 *Path_LookupCheckpointOffset(void *, int, int);
+Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *, Vec *, Vec *);
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
 void PathManager_UpdateAll(void *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
-void TransitionEffect_Tick(void *);
+#include "game/TransitionEffect.h"
 void CoinJumpFlasher_SetArmed(void *, int);
 
 int GetKartSlotCharId(int);
@@ -47,7 +48,6 @@ void CObj_SetMode(clCamera *, int);
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void KartMovement_ResetOnGoal(struct KartDriver *);
 void KartMovement_ResetOnTimeout(struct KartDriver *);
-void clItemBoxManager_Update(void *);
 void CoinSystem_TimedUpdate();
 float Saturate_Double(float, float, float);
 }

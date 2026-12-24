@@ -6,6 +6,7 @@
  */
 
 #include "game/GameIds.h"
+#include "game/KartPreview.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
@@ -27,8 +28,9 @@ const char *GetTextureByIdAndLang(int id, int lang);
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 extern int g_cupId;
-void *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
 int rand(void);
@@ -37,7 +39,6 @@ extern void CardName_ReleaseTexture();
 int GetCoinCount(void);
 extern "C" void DebugPrintf(const char *, ...);
 extern unsigned long strlen(const char *);
-void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
 
 }

@@ -13,8 +13,7 @@ void operator delete(void *p) throw();
 
 typedef float Mtx[3][4];
 
-#include "game/types/TPLDescriptor.h"
-#include "game/types/TPLPalette.h"
+#include "game/texPalette.h"
 #include "game/types/WGPipe.h"
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
@@ -33,7 +32,7 @@ typedef float Mtx[3][4];
 
 extern "C" {
 extern void *g_tireSpriteTextures[2];
-extern TPLPalette *g_tireSpritePalettes[2];
+extern TEXPalette *g_tireSpritePalettes[2];
 extern void *g_tireSpriteTluts[2];
 
 extern void *g_drawManager;
@@ -42,11 +41,6 @@ extern int g_gameMode;
 extern KartDriver *g_playerRenderObj;
 void DebugPrintf(const char *fmt, ...);
 const char *ResourceTable_GetFilePathPtr(int id);
-void TEXLoadPalette_Retry(TPLPalette **out, const char *path);
-void TEXReleasePalette(TPLPalette **pal);
-TPLDescriptor *TEXGetPaletteEntry(TPLPalette *pal, unsigned int idx);
-void TEXBindPaletteEntry_CI(TPLPalette *pal, void *texObjs, void *tluts, int a, unsigned int idx);
-void TEXBindPaletteEntry_RGB(TPLPalette *pal, void *texObjs, unsigned int idx);
 void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *p);
 void GXSetCullMode(int mode);

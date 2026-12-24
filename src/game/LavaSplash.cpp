@@ -31,7 +31,7 @@ void Object_DtorWithGXSync(void *, int);
 void MemoryManager_TimedFree(void *);
 void DebugPrintf(const char *, ...);
 int sprintf(char *, const char *, ...);
-void *ResolveJointByName(struct clNormal3D *, char *);
+struct HSD_JObj *ResolveJointByName(struct clNormal3D *, char *);
 HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);

@@ -139,8 +139,7 @@ void RaceFlow_ResetState_FullColdInit(void);
 void RumbleUpdate(void);
 void SetCourseParams(int course, int a, int b, int c);
 extern void SetSyncTarget(int target);
-void TEXBindPaletteEntry_RGB(void *pal, void *out, int idx);
-void TEXLoadPalette_Retry(void **out, char *name);
+#include "game/texPalette.h"
 class clRankLog;
 void TitleTracker_OnAttract_Stub(clRankLog *db);
 unsigned char VBlankValue_Get(void);
@@ -282,7 +281,6 @@ struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int Chara_GetIconId(int chr);
 const char *get_title_name(void *db, int title, int variant, int chr, int a);
-void TEXReleasePalette(void **pal);
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
 extern void NamCamTexture_Restore(void *p);
@@ -642,7 +640,7 @@ void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
 void CoinSystem_Init(const void *tbl, int n);
-void SoundDriver_GetOrCreate(const void *tbl);
+void clItemBoxManager_GetOrCreate(const void *tbl);
 extern unsigned int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
 
@@ -1002,7 +1000,7 @@ public:
     float t;
     unsigned char alpha;
     char padD[3];
-    void *palette;
+    TEXPalette *palette;
     char texObj[0x20];
     NamCamTexture tex;
 };
@@ -1029,7 +1027,7 @@ public:
     float t;
     unsigned char alpha;
     char padD[3];
-    void *palette;
+    TEXPalette *palette;
     char texObj[0x20];
     NamCamTexture tex;
 };
@@ -4056,7 +4054,7 @@ clCSPartsExplain::clCSPartsExplain()
     cam = 0;
     lobjs = 0;
     scene = 0;
-    SoundDriver_GetOrCreate(kDemoCoinTable);
+    clItemBoxManager_GetOrCreate(kDemoCoinTable);
     CoinSystem_Init(kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();

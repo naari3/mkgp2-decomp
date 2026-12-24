@@ -16,6 +16,7 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/clItemBoxManager.h"
 #include "game/LakituStart.h"
 #include "game/GameIds.h"
 #include "game/ItemTables.h"
@@ -195,7 +196,6 @@ void CourseObjectManager_Init();
 struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void* GetCourseBgmEntry();
-void SoundDriver_GetOrCreate(void*);
 #include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(clRankLog *);
 void RaceSlot_InitSlot(int, int, int, int, int);
@@ -251,7 +251,7 @@ void VSMode_Init(void* self_)
     CourseObjectManager_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     RankingTable_Init(GetRaceContextPtr());
-    SoundDriver_GetOrCreate(GetCourseBgmEntry());
+    clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     CoinSystem_Init(0, 2);
 
     PcbLinkSlot* table = g_pcbLinkSlots;
@@ -494,6 +494,7 @@ void VSMode_Init(void* self_)
 
 /* ==== clGameBattle::~clGameBattle ==== */
 #include "game/Scene_801638B4Private.h"
+#include "game/types/clScreenEffect.h"
 extern "C" {
 extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, g_battleLoadDone;
@@ -646,8 +647,9 @@ void PcbSlot_ResetScratchAreas(void);
 void CommBroadcast_ClearTable(void);
 void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 int GetCoinMilage(PlayerData *playerData);
 struct clCarObject *GetPlayerCarObject(void);
 #include "game/ISESlot.h"
@@ -676,7 +678,7 @@ float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, in
 unsigned char IsRaceStarted(void);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
 
-float *Path_LookupCheckpointOffset(void *path, int slot, int which);
+float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
@@ -686,7 +688,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-int Race_CompareKartProgress(void *path, int a, int b);
+int Race_CompareKartProgress(struct PathManager *path, int a, int b);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(VsVec a, VsVec b);
 #else
@@ -704,7 +706,6 @@ void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 #include "game/CObjLineBuffer.h"
-void clItemBoxManager_Update(void *mgr);
 }
 
 static inline clRankLog *VsTitleStats(void)

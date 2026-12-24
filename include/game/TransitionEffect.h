@@ -4,16 +4,18 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+/* The screen transitions (clScreenEffect, game/types/clScreenEffect.h). */
+struct clScreenEffect;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void CameraEffect_Apply(void *, float, int);
-int ShadowBillboard_SetEffectParams(void *, int, float, float, float, float);
-void TransitionEffect_GetOrCreate(void);
-void TransitionEffect_RenderPass(void *te, int pass);
-void TransitionEffect_Tick(void *);
+int CameraEffect_Apply(struct clScreenEffect *self, float duration, int mode);
+int ShadowBillboard_SetEffectParams(struct clScreenEffect *self, int mode, float, float, float, float);
+struct clScreenEffect *TransitionEffect_GetOrCreate(void);
+void TransitionEffect_RenderPass(struct clScreenEffect *self, int pass);
+void TransitionEffect_Tick(struct clScreenEffect *self);
 
 #ifdef __cplusplus
 }

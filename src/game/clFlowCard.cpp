@@ -337,8 +337,9 @@ struct CoinWait {
 
 extern "C" {
 extern int g_gameMode;
-void *GetInputManager(void);
-void *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+void *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 }
 
 

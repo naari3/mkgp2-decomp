@@ -49,8 +49,9 @@ extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);
 extern void SpriteHandle_RecomputeCull(int h);
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float g_pedalPromptX, g_pedalPromptY;

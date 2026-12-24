@@ -3,6 +3,7 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include <dolphin/gx/GXEnum.h>
+#include "game/KartPreview.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
@@ -38,7 +39,7 @@ public:
 
 typedef struct SceneObj {
     void *vt;
-    void *obj;
+    struct clNormal3D *obj;
 } SceneObj;
 
 
@@ -64,10 +65,6 @@ typedef struct PaletteSet {
     void NextColor();
 } PaletteSet;
 
-typedef struct PaletteEntry {
-    int pad_0;
-    void *ci;
-} PaletteEntry;
 
 typedef struct ResNode {
     signed char type;
@@ -129,25 +126,19 @@ typedef struct ScaleVec {
 } ScaleVec;
 
 extern "C" {
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
 extern void Frame_SetClearColor(int r, int g, int b, int a);
 extern void DrawManager_GetOrCreate(void);
 extern void DMAChannelManager_Init(void);
 extern void SoundChannels_ClearAll(void);
 extern void CourseObjectManager_Init(void);
-extern void TEXLoadPalette_Retry(PaletteSet *set, char *name);
-extern PaletteEntry *TEXGetPaletteEntry(void *pal, int i);
-extern void TEXBindPaletteEntry_CI(void *pal, void *rgb, void *ci, int color, int i);
-extern void TEXBindPaletteEntry_RGB(void *pal, void *rgb, int i);
+#include "game/texPalette.h"
 extern void CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
-extern void PreviewModel_InitLists(void);
-extern void PreviewModel_FreeLists(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
-extern void PreviewModel_Queue(clCSModel *p, int a);
-extern void PreviewModel_RenderLayer(int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
@@ -232,15 +223,7 @@ extern void *__vt__15clHidaka_test04[];
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
-typedef struct TexHeader {
-    unsigned short height;
-    unsigned short width;
-} TexHeader;
-
-typedef struct TexPalEntry {
-    TexHeader *tex;
-    void *ci;
-} TexPalEntry;
+#include "game/types/TEXHeader.h"
 
 extern "C" {
 extern void GXSetBlendMode(int a, int b, int c, int d);
@@ -290,7 +273,7 @@ extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
-extern void SoundDriver_GetOrCreate(void *table);
+extern void clItemBoxManager_GetOrCreate(void *table);
 extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
@@ -428,7 +411,7 @@ inline void PaletteSet::NextColor(void)
 }
 
 #define LOAD_PALETTE_SET(set, name)                                                           \
-    TEXLoadPalette_Retry(&set, name);                                                         \
+    TEXLoadPalette_Retry(&set.pal, name);                                                         \
     if (set.pal != 0) {                                                                       \
         int i, rgbOffset, ciOffset;                                                           \
         set.count = set.pal->numDescriptors;                                                  \
@@ -436,7 +419,7 @@ inline void PaletteSet::NextColor(void)
         set.ci = (unsigned char *)AllocArray(set.count * 0xC);                              \
         for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count;                               \
              ciOffset += 0xC, rgbOffset += 0x20, i++) {                                       \
-            if (TEXGetPaletteEntry(set.pal, i)->ci != 0) {                                    \
+            if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                    \
                 set.NextColor();                                                              \
                 TEXBindPaletteEntry_CI(set.pal, set.rgb + rgbOffset, set.ci + ciOffset,       \
                                        set.color, i);                                         \
@@ -501,7 +484,7 @@ public:
     virtual unsigned char Update();
     virtual void Draw();
     virtual ~clHidaka_test07();
-    void *obj;
+    clNormal3D *obj;
 public:
     clHidaka_test07() {
         clHidaka_test07 *p = this;
@@ -833,7 +816,7 @@ int g_dbgSceneCount = 14;
 // Deferred ordinary definitions, in reverse target order.
 extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
 {
-    TexPalEntry *e;
+    TEXDescriptor *e;
     float x;
     float y;
     float w;
@@ -853,8 +836,8 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    e = (TexPalEntry *)TEXGetPaletteEntry(set->pal, idx);
-    if (e->ci != 0) {
+    e = TEXGetPaletteEntry(set->pal, idx);
+    if (e->clut != 0) {
         int k;
         for (k = 0; k < 16; k++) {
             if (set->color == g_dbgPaletteColors[k]) {
@@ -1275,7 +1258,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         Vec3_Copy(&self->c, &self->target);
         Vec3_Copy(&self->a, &self->pos);
         Vec3_Copy(&self->b, &self->pos);
-        SoundDriver_GetOrCreate(GetCourseBgmEntry());
+        clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
         self->inited = 1;
     }
     if (self->next) {
@@ -1451,8 +1434,8 @@ void clHidaka_test03::Draw()
 {
     float pos[4][2];
     float uv[4][2];
-    TexPalEntry *e0;
-    TexPalEntry *e1;
+    TEXDescriptor *e0;
+    TEXDescriptor *e1;
     float hw;
     float hh;
     int i;
@@ -1499,14 +1482,14 @@ void clHidaka_test03::Draw()
     GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
     set = &g_dbgAkabeiPalette;
-    e0 = (TexPalEntry *)TEXGetPaletteEntry(set->pal, 0);
-    e1 = (TexPalEntry *)TEXGetPaletteEntry(g_dbgAkabeiPalette.pal, 1);
+    e0 = TEXGetPaletteEntry(set->pal, 0);
+    e1 = TEXGetPaletteEntry(g_dbgAkabeiPalette.pal, 1);
     GXLoadTexObj(g_dbgAkabeiPalette.rgb, GX_TEXMAP0);
-    if (e0->ci != 0) {
+    if (e0->clut != 0) {
         GXLoadTlut(set->ci, 0);
     }
     GXLoadTexObj(set->rgb + 0x20, GX_TEXMAP1);
-    if (e1->ci != 0) {
+    if (e1->clut != 0) {
         GXLoadTlut(set->ci + 0xC, 1);
     }
     hw = e0->tex->width / 2.0f;

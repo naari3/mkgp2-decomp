@@ -6911,6 +6911,47 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A pool run with its own 0.0 is another unit (12-24, fable thread)
+
+One object file pools each float value once. clCpop.cpp's pool was owned
+from 0x806DAED8, and the run in front of it (0, 16, 24, 0.5, 1.0 and four
+zero bytes) was read only by the six TextRow functions at the head of the
+unit's .text, while the owned part has 1.0 and 0.0 again. Two copies of a
+value and a pad to 8 in between are two objects: TextRow.cpp is a unit of
+its own, and written with literals its pool is exactly the run (the pad is
+the next object's 8-byte alignment). The pieces had been merged on
+12-04 because their pool "group" touched clCpop's. Before giving a blocked
+pool up as "literal order", check whether a value of the run comes again
+in the owned part, and whether the readers of the run are a block of
+functions at one end of the unit. A new unit needs its own block in
+tools/extab_user_renames.json (the operator new/delete and MSL renames of
+the unit it came from, and its extab keys) and `extab_padding=b""` on its
+configure.py line, or the renames are not applied and the link fails.
+
+## Reading the source order from where the objects of two sections sit (12-24, fable thread)
+
+BiribiriLand.cpp (not `-inline deferred`: functions are generated as they
+are parsed). Its pool has the RTTI name "clCGame" first (8 bytes, so
+.sdata2), ahead of the constant Draw reads, while .rodata has
+BiribiriLand_UpdateObstacles' two `Vec x = {0, 0, 0}` initialisers ahead of
+the longer class names, and the code order is Draw, Update,
+UpdateObstacles. Each kind of object is written at a different moment:
+
+- a local aggregate initialiser when its function is parsed;
+- the type records and class names when a `dynamic_cast` is parsed (or when
+  the first function that needs the table is generated);
+- a float literal when the function that reads it is generated;
+- the code of an inline function that is too large to expand right behind
+  its first user (docs/thread_tips.md, the 512 estimate).
+
+So the source had UpdateObstacles first (parsed, not generated: an inline
+function, as the obstacles' other helpers are), then the dynamic_cast, then
+Draw and Update, and UpdateObstacles' copy came out behind Update. Written
+that way the unit owns its whole pool 0x806D7318..0x806D7378 and
+sdata2_806D7320.c is gone. When the order of one section cannot be had by
+moving functions, put the objects of every section of the unit on one time
+line with the rules above before concluding that a function is missing.
+
 ## A pool constant no function order explains (12-24, fable thread)
 
 Measured on small files with a unit's flags (the method: compile a ten-line
@@ -6931,10 +6972,29 @@ file with the unit's command line and dump .sdata2):
   inline virtual that another unit's copy replaces behaves the same, but it
   comes with the class's table and leaves the class name in the unit's
   strings.
+- A local aggregate initialiser of 8 bytes or less (`int j[2] = {2, 3}`,
+  `float a[2] = {...}`) is an object of its own in .sdata2, written when
+  the function is parsed, so ahead of every literal; a literal of the same
+  value does not share it.
+- With `-sym on` each source file gets a .text section of its own in the
+  object: the main file's first, then each included file's in the order of
+  inclusion, whatever the order of generation. Literals and exception
+  tables still follow the order of generation. So a function defined in a
+  file included at the top is generated first and placed behind the main
+  file's functions (C units too; checked on Tachometer.c). Check the
+  exception table order before using this: it must agree.
+- In C a file-scope `const float k = 0.5f;` is an object in .sdata2 at the
+  place of its definition (ahead of the literals of the functions behind
+  it), but a use that can see the value reads a fresh literal instead, so
+  the pool gets the value twice. A const aggregate is not folded, but only
+  its first member is read with a direct load; the others go through
+  `li rN, sym@sda21`.
 - So when a unit's pool has a constant ahead of the place its only user
   would put it (Tachometer: RenderDigits' six constants ahead of
   UpdateDisplaySpeed's; clFlowGpPlease: 255 ahead of 640 and 480 in
-  clFilterNode::Draw), and no order of the functions in the image gives it,
+  clFilterNode::Draw; DrawEffectKartFx: eight constants ahead of those of
+  the last function of the file), and no order of the functions in the
+  image gives it,
   a function that is not in the image was generated there. Look first for a
   weak copy that fits (clSpriteNode::Draw multiplies by 255.0f and is
   generated right ahead of clFilterNode::Draw: pool exact, code unchanged,

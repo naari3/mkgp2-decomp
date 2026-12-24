@@ -70,7 +70,8 @@ unsigned int g_pcbCreditChanged;
 unsigned char g_pcbCommUnusedFlag;     /* only cleared, by PCBComm_Init */
 unsigned char *g_localDisplayContext;
 PcbListener *g_pcbListener;
-void *g_bootPcbCheckDisplay;
+#include "game/DisplayContext.h"
+DisplayContext *g_bootPcbCheckDisplay;
 int g_bootPcbCheckFrames;              /* boot check countdown, 3600 frames */
 float g_pcbSyncPhaseTimers[2];         /* seconds left: [0] phase 1 (15 s), [1] phase 5 (20 s) */
 long long g_pcbSyncPhaseStartTime;     /* OSGetTime when phase 5 began counting */
@@ -87,8 +88,9 @@ extern int g_pcbSlotMode;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern int g_consecutiveWinsTier;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
-extern BroadcastInput** GetInputManager(void);
-extern BroadcastInput* InputMgr_GetPlayer(BroadcastInput**, unsigned int);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern BroadcastInput* InputMgr_GetPlayer(struct InputManager *, unsigned int);
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 #include "game/clGame.h"
 extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
@@ -370,10 +372,10 @@ unsigned char g_pcbHostSnapshots[2][0x1C];
 C_REGION_BEGIN
 extern unsigned char g_isCommHost;
 extern void* memcpy(void*, const void*, unsigned long);
-extern int TCPConn_PollRecvComplete(void*);
-extern unsigned short TCPConn_PeekRxMessage(void*, unsigned short*, unsigned char**);
-extern unsigned char TCPConn_ConsumeRxMessage(void*);
-extern int TCPConn_PollRecv(void*);
+extern int TCPConn_PollRecvComplete(TCPConn*);
+extern unsigned short TCPConn_PeekRxMessage(TCPConn*, unsigned short*, unsigned char**);
+extern unsigned char TCPConn_ConsumeRxMessage(TCPConn*);
+extern int TCPConn_PollRecv(TCPConn*);
 
 static inline void PCBCheck_NextPeer(PcbLinkSlot** slot,
                                      unsigned char** output,
@@ -485,10 +487,10 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
 extern int g_currentSceneState;
 extern int g_localPcbRole;
 extern void PCBComm_BuildBroadcastSlot(void);
-extern int PcbConn_TryReceiveAck(void *connection);
-extern int TCPConn_EnqueueMessage(void *connection, unsigned short type,
+extern int PcbConn_TryReceiveAck(TCPConn *connection);
+extern int TCPConn_EnqueueMessage(TCPConn *connection, unsigned short type,
                                  unsigned short length, const void *data);
-extern int TCPConn_PollSend(void *connection);
+extern int TCPConn_PollSend(TCPConn *connection);
 
 static inline unsigned char *Payload(unsigned char *packet, unsigned long headerSize)
 {
@@ -509,7 +511,7 @@ int PCBComm_SendToAllPeers(void)
     scene = g_currentSceneState;
     peer = g_pcbLinkSlots;
     for (i = 0; i < 4; i++, peer++) {
-        void *connection = peer->primary;
+        TCPConn *connection = peer->primary;
         if (connection == 0) continue;
         if (scene != 6 && scene != 7 && scene != 8 &&
             scene != 48 && scene != 49 && scene != 50) {
@@ -1027,8 +1029,6 @@ struct BootInput {
 extern "C" {
 
 
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-void DisplayContext_Flush(void *ctx);
 }
 
 extern "C" int BootPCBCheck_Display(void)
@@ -1168,7 +1168,6 @@ C_REGION_END
  * it (operator delete = MemoryManager_TimedFree) if the constructor throws. */
 #include "game/types/size_t.h"
 void *operator new(size_t size);
-#include "game/types/DisplayContext.h"
 
 extern "C" int BootPCBCheck_Init(void) {
     if (g_bootPcbCheckDisplay != 0) {
@@ -1177,7 +1176,7 @@ extern "C" int BootPCBCheck_Init(void) {
     if (g_displayContext == 0) {
         g_displayContext = (unsigned int)new DisplayContext;
     }
-    g_bootPcbCheckDisplay = (void *)g_displayContext;
+    g_bootPcbCheckDisplay = (DisplayContext *)g_displayContext;
     if (g_displayContext == 0) {
         return 0;
     }

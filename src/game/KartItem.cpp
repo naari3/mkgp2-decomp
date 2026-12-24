@@ -1977,8 +1977,8 @@ int KartDriver_SetTiresVisible(KartDriver *self, int value) {
     return 1;
 }
 
-void *KartDriver_GetJObjRootIfReady(KartDriver *self) {
-    void *root = self->model;
+clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
+    clNormal3D *root = self->model;
     if (root == 0 || self->driver == 0) {
         return 0;
     }

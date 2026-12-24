@@ -92,8 +92,9 @@ extern void __assert(const char *file, int line, const char *cond);
 extern const Vec3 g_suikaBallFenceEdges[4][2];
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 #include "game/RaceContext.h"
 extern float (*KartDriver_GetKartRootMtx(struct KartDriver *drv))[4];
 extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
@@ -508,7 +509,7 @@ clCGameMR::clCGameMR() {
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = (clCarObject *)new PlayerCar(&pos.x, &pos.z, GetChara(), 0, 0);
     car->SetPosition(&pos);

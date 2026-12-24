@@ -9,29 +9,5 @@ struct TransitionIris {
 };
 struct TransitionFlash { float remaining; unsigned char active; float r, g, b, alpha; };
 struct TransitionQuad { unsigned char active; float r, g, b, alpha; };
-struct TransitionOverlayObject {
-    void *object;
-    ~TransitionOverlayObject() throw();
-};
-struct TransitionRoulette {
-    TransitionOverlayObject holder;
-    float remaining, speed, fade;
-    int phase;
-    float elapsed;
-    unsigned char active;
-};
-struct TransitionEffectView {
-    void **vtable;
-    TransitionFade *fade;
-    TransitionIris *iris;
-    float *shake;
-    TransitionFlash *flash;
-    TransitionQuad *quad;
-    TransitionRoulette *roulette;
-    int mode;
-    float duration;
-    unsigned char active;
-    unsigned char rest[0x4F];
-};
 
 #endif

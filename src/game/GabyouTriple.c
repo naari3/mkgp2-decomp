@@ -63,7 +63,7 @@ extern float AngleStepTowards_Shortest(float current, float target, float step);
 extern double atan(double x);
 extern double sin(double x);
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
-extern void *DrawEffect_SpawnDirect(void *factory);
+extern struct DrawEffect *DrawEffect_SpawnDirect(void *factory);
 struct DrawEffect;
 extern void DrawEffect_Free(struct DrawEffect *effect);
 extern void EffectVfx7F_PulseFan_Tick(void);
