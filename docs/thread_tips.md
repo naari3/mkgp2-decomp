@@ -6984,6 +6984,21 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## `(float)(double)x` was covering for a temporary (12-24 18:15Z, fable thread)
+
+- clGameBattle::Update: `float t = host ? g_raceTimeRemaining - step :
+  head->timeRemaining; g_raceTimeRemaining = t; if ((float)(double)t <=
+  0.0f)` had the cast to get the target's `frsp` before the compare. The
+  target is `g_raceTimeRemaining -= 0.016666668f;` / `g_raceTimeRemaining
+  = RingBuffer_GetEntryHead()->timeRemaining;` and `if
+  (g_raceTimeRemaining <= 0.0f)`: a global read back after its store is
+  rounded again.
+- Scene3D.c (mode 1): `float tx = (float)(double)x; ... vector.x = tx +
+  matrix[3];` is `vector.x += matrix[3];` after the `vector.x = x;` above
+  it.
+So an `frsp` on a value that is already single usually means the source
+read a stored float back, not a cast.
+
 ## Locals that only hold a literal (12-24 18:10Z, fable thread)
 
 `float zero = 0.0f;`, `float one = 1.0f;`, `float limit = 1.0f;`, `float

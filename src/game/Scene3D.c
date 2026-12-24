@@ -235,12 +235,9 @@ int CObj_LinePath_Step(struct clCamera *self, float *matrix,
     vector.y = y;
     vector.z = z;
     if (self->mode == 1) {
-        float tx = (float)(double)x;
-        float ty = (float)(double)y;
-        float tz = (float)(double)z;
-        vector.x = tx + matrix[3];
-        vector.y = ty + matrix[7];
-        vector.z = tz + matrix[11];
+        vector.x += matrix[3];
+        vector.y += matrix[7];
+        vector.z += matrix[11];
     } else C_MTXMultVec(matrix, &vector, &vector);
     CObj_LoadIntoGX(self, &vector);
 
