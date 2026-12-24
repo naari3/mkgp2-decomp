@@ -5,47 +5,47 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char clCSSceneAccoladeTA_rodata_803C5A60[];
-extern char clCSSceneAccoladeTA_rodata_803C5AD8[];
-extern char clCSSceneAccoladeTA_rodata_803C5B50[];
-extern char clCSSceneAccoladeTA_rodata_803C5BC8[];
-extern char clCSSceneAccoladeTA_rodata_803C5C40[];
-extern char clCSSceneAccoladeTA_rodata_803C5CB8[];
-extern char clCSSceneAccoladeTA_rodata_803C5D30[];
-extern char clCSSceneAccoladeTA_rodata_803C5DA8[];
+extern char g_accoladeKeysHiragana[];
+extern char g_accoladeKeysHiraganaDakuten[];
+extern char g_accoladeKeysHiraganaHandakuten[];
+extern char g_accoladeKeysKatakana[];
+extern char g_accoladeKeysKatakanaDakuten[];
+extern char g_accoladeKeysKatakanaHandakuten[];
+extern char g_accoladeKeysUpper[];
+extern char g_accoladeKeysLower[];
 
 
 /* decl: unsigned int */
 void *const lbl_806DB018[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5A60
+    (void *)&g_accoladeKeysHiragana
 };
 /* decl: unsigned int */
 void *const lbl_806DB01C[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5AD8
+    (void *)&g_accoladeKeysHiraganaDakuten
 };
 /* decl: unsigned int */
 void *const lbl_806DB020[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5B50
+    (void *)&g_accoladeKeysHiraganaHandakuten
 };
 /* decl: unsigned int */
 void *const lbl_806DB024[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5BC8
+    (void *)&g_accoladeKeysKatakana
 };
 /* decl: unsigned int */
 void *const lbl_806DB028[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5C40
+    (void *)&g_accoladeKeysKatakanaDakuten
 };
 /* decl: unsigned int */
 void *const lbl_806DB02C[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5CB8
+    (void *)&g_accoladeKeysKatakanaHandakuten
 };
 /* decl: unsigned int */
 void *const lbl_806DB030[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5D30
+    (void *)&g_accoladeKeysUpper
 };
 /* decl: unsigned int */
 void *const lbl_806DB034[1] = {
-    (void *)&clCSSceneAccoladeTA_rodata_803C5DA8
+    (void *)&g_accoladeKeysLower
 };
 /* decl: float */
 const char lbl_806DB038[] = " ";

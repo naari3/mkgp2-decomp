@@ -73,14 +73,14 @@ clMnSelYes_DrawCredits_rodata_803C25A8	.rodata	0xa8	1	0	src/game/clMnYesNoWindow
 g_crsDispPosByMode	.rodata	0x18	2	0	include/game/types/clCrsDisp.h src/game/clCrsDisp.cpp
 g_contPlayerIconKeyByState	.rodata	0x10	1	0	src/game/clCSPartsContPlayerBT.cpp
 lbl_803C57FC	.rodata	0x264	0	0	src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5A60	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5AD8	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5B50	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5BC8	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5C40	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5CB8	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5D30	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
-clCSSceneAccoladeTA_rodata_803C5DA8	.rodata	0xe8	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysHiragana	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysHiraganaDakuten	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysHiraganaHandakuten	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysKatakana	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysKatakanaDakuten	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysKatakanaHandakuten	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysUpper	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+g_accoladeKeysLower	.rodata	0xe8	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
 clCSSceneAccoladeTA_rodata_803C5E90	.rodata	0xc	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
 clCSSceneAccoladeTA_rodata_803C5E9C	.rodata	0x10	3	0	src/game/clCSSceneAccoladeTA_rodata.inc
 clCSSceneAccoladeTA_rodata_803C5EAC	.rodata	0x10	1	0	src/game/clCSSceneAccoladeTA_rodata.inc

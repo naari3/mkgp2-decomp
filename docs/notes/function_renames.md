@@ -2062,3 +2062,8 @@ returned by those functions).
 - clCSPartsContPlayerBT_Update_rodata_803C53C0 -> g_contPlayerIconKeyByState.
 - cobj.c: HSD_CObjSetCurrent_data_806D0D48/4C -> ref_width/ref_height (the
   names cobj.c already defines; cobj_private.h's aliases are gone).
+- clCSSceneAccoladeTA's copies of the name-entry keyboard pages (its .rodata
+  0x803C5A60..): -> g_accoladeKeysHiragana, ...HiraganaDakuten,
+  ...HiraganaHandakuten, ...Katakana, ...KatakanaDakuten,
+  ...KatakanaHandakuten, ...Upper, ...Lower (the same text as clFlowCard's
+  g_flowCardKeys*).
