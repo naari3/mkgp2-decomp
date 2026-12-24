@@ -26,7 +26,7 @@
 #endif
 #include "game/types/ResCtrl.h"
 #include "game/types/clMenuNode.h"
-extern "C" void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
+extern "C" unsigned char SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 
 namespace nsMenuUtil {
 

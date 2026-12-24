@@ -2,6 +2,8 @@
 #include <dolphin/gx/GXEnum.h>
 #include "game/types/c_region.h"
 #include "game/clItemBoxManager.h"
+#define SPRITEHANDLE_OWNER
+#include "game/SpriteHandle.h"
 extern "C" {
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
@@ -47,7 +49,7 @@ static inline ResourceSlot *FindSlot(int group)
     return 0;
 }
 
-int Resource_LoadTexUV(int id, float *uv, float *uv2)
+unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
 {
     float sx, sy;
     float w, h;
@@ -1142,12 +1144,12 @@ extern "C" void SpriteHandle_DrawAllLayersThunk2(void) {
     SpriteHandle_DrawAllLayers();
 }
 
-extern "C" int SpriteHandle_CreateDefault(int a, int b) {
-    return SpriteHandle_CreateEx((ResCtrl *)a, b, 1);
+extern "C" int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer) {
+    return SpriteHandle_CreateEx(ctrl, layer, 1);
 }
 
-extern "C" unsigned char SpriteHandle_DrawOnce(int a, int b) {
-    return SpriteHandle_CreateEx((ResCtrl *)a, b, 0) != 0;
+extern "C" unsigned char SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer) {
+    return SpriteHandle_CreateEx(ctrl, layer, 0) != 0;
 }
 
 inline SpriteNode *SpriteList::Alloc() {

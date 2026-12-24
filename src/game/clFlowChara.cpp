@@ -184,7 +184,7 @@ extern "C" {
 
 void SpriteHandle_DrawAllLayersThunk2();
 void Object_RenderJObjTree(struct clNormal3D *,int);
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); void SpriteHandle_DrawOnce(void*,int);
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); unsigned char SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
