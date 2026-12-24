@@ -859,6 +859,16 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 
 ## Objects still to name (lane 3, 12-24)
 
+Recount at 0x801D0000 and up, outside the card and PlayerData units (lane 3,
+12-24 21:30Z): `fn_` 16, all comments that name a former file; `lbl_` 428,
+nearly all `.sdata2` pool constants (they become literals with their pool,
+`own_pool.py`, not names); 63 other address names, of which clMnPopup's
+msgString_ texts and the hand-built RTTI objects stay for the reasons below.
+Named now: g_dnLensflareHideArea, the row type EnemyItemReaction
+(g_enemyItemTable), clCSSceneGetRace_private.h (was anon_80224ECC); lane 1
+named g_enemyKartHitRadius and keeps clEnemyHitPosture_bss_806D18D8..1900
+(no reader). No `param_N` or Ghidra locals are left in these units.
+
 The 261 initialised and zero-data objects a source still spells by an
 address name (01:30Z): 36 clMnPopup tables are named by their text
 (docs/notes/function_renames.md), 11 were compiler-made (6 switch jump

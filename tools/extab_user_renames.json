@@ -7896,7 +7896,19 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
     "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "@20": "@etb_8001B7B8",
+    "@21": "@eti_8002A5C0",
+    "@64": "@etb_8001B7C0",
+    "@65": "@eti_8002A5CC",
+    "@86": "@etb_8001B7C8",
+    "@87": "@eti_8002A5D8",
+    "@115": "@etb_8001B7D0",
+    "@116": "@eti_8002A5E4",
+    "@133": "@etb_8001B820",
+    "@134": "@eti_8002A5F0",
+    "@141": "@etb_8001B828",
+    "@142": "@eti_8002A5FC"
   },
   "src/game/clCSSceneAccolade.cpp": {
     "SetPos__11TextManagerFff": "TexMgr_SetPos",

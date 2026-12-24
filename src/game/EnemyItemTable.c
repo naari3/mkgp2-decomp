@@ -1,9 +1,9 @@
 /* ---- EnemyItemTable.c ---- */
-#include "game/types/TableEntry_8049BC30.h"
+#include "game/types/EnemyItemReaction.h"
 #include "game/EnemyItemTable.h"
 
 /* What a hit by each item does to an enemy kart. */
-TableEntry_8049BC30 g_enemyItemTable[159] = {
+EnemyItemReaction g_enemyItemTable[159] = {
     { 0, 0, 60, 1.0f, 0, 0, 0, 0 },
     { 6, 180, 120, 0.2f, 0, 0, 0, 0 },
     { 6, 180, 120, 0.2f, 0, 0, 0, 0 },
