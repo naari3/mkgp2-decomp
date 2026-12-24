@@ -111,7 +111,6 @@ extern double atan2(double, double);
 
 
 /* The item a flash tracks. */
-#include "game/types/HitItem.h"
 #include "game/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 
@@ -795,7 +794,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         case DRAWEFFECT_STATE_RUN:
             break;
         }
-        if (Item_AdvanceTrackedHomingState(self->target, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
+        if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
             self->param[0] -= 0.05f;
             if (self->param[0] < 0.0f) {
                 self->slot.visible = 0;

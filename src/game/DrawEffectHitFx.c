@@ -28,11 +28,10 @@ double sin(double);
 
 
 /* The item a flash tracks. */
-#include "game/types/HitItem.h"
+#include "game/types/ItemObject.h"
 #include "game/Item.h"
 #include "game/VfxSlot.h"
 
-#define HIT_ITEM(e) ((HitItem *)(e)->target)
 
 
 /* Target-observed field view; live Ghidra types were unavailable. */
@@ -489,8 +488,8 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         effect->param[3] = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
         effect->timers[0] = 30;
         if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-        if (HIT_ITEM(effect)) {
-            Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &HIT_ITEM(effect)->position);
+        if (effect->item) {
+            Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &effect->item->position);
             Rand_RangeFloat((-5.0f), 5.0f);
             Rand_RangeFloat((-5.0f), 5.0f);
             Rand_RangeFloat((-5.0f), 5.0f);
@@ -521,9 +520,9 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
         Vec3_Copy(&effect->offset, &translation);
     }
-    if (HIT_ITEM(effect)) {
-        if (Item_AdvanceTrackedHomingState(HIT_ITEM(effect), &effect->offset, effect->param[4]) == 1) effect->timers[0] = 0;
-        Vec3_Add_DestFirst(&effect->pos, &HIT_ITEM(effect)->position, &effect->offset);
+    if (effect->item) {
+        if (Item_AdvanceTrackedHomingState(effect->item, &effect->offset, effect->param[4]) == 1) effect->timers[0] = 0;
+        Vec3_Add_DestFirst(&effect->pos, &effect->item->position, &effect->offset);
     }
     effect->scale = effect->param[0] * effect->param[1];
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);

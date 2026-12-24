@@ -23,7 +23,7 @@ void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
 int Item_AdvanceFallingDrop(struct ItemObject *self, float clearance, int *landed, float *outGroundY);
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, struct ItemObject *self, float *height);
 int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *tether);
-int Item_AdvanceTrackedHomingState(void *item, Vec *velocity, float step);
+int Item_AdvanceTrackedHomingState(struct ItemObject *item, Vec *velocity, float step);
 void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float speed, float pitch);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, struct ItemObject *self, const Vec *normal, int sound, int effect);
 int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, Vec *outHitPosition);
