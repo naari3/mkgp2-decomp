@@ -1,6 +1,7 @@
 /* clWCYukinko: deferred definitions follow reverse target address order.
  * The compiler owns the class vtable, base list, RTTI and type names. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
@@ -25,8 +26,7 @@ struct Obj987Position { Vec3f pos; float yaw; };
 #include "game/types/clWCYukinko.h"
 typedef clWCYukinko Owner;
 extern "C" {
-void *GetCourseScene3D(void);
-Mtx *CObj_GetProjMatrix_Cached(void *);
+struct clCamera *GetCourseScene3D(void);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXScale(Mtx, float, float, float);
@@ -42,7 +42,6 @@ void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
-extern void CObj_GetEyePosition(void *, Vec3f *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
@@ -233,7 +232,7 @@ void clWCYukinko::Update() {
     }
 }
 
-static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
+static inline void DrawParticles(Owner *o, float (*view)[4], int& i) {
     YukinkoParticle *p;
         GXChannel ch(Archive_GetRootJObj(o->model), HSD_JObjGetDObj(Archive_GetRootJObj(o->model)), 0x40000000, 1);
         Mtx m;
@@ -241,7 +240,7 @@ static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
             p = &o->particles[i];
             if ((-1.0f) != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
                 PSMTXScale(m, p->scale, p->scale, p->scale);
-                PSMTXConcat(m, *view, m);
+                PSMTXConcat(m, view, m);
                 m[0][3] = p->pos.x;
                 m[1][3] = p->pos.y;
                 m[2][3] = p->pos.z;
@@ -254,7 +253,7 @@ static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
 void clWCYukinko::Draw() {
     Owner *o = this;
     int i;
-    Mtx *view;
+    float (*view)[4];
     YukinkoEntry *items;
     Vec3f pos;
     Vec3f projected;

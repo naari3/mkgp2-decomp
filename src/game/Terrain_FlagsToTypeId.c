@@ -137,7 +137,6 @@ float Terrain_GetSlipFactor(unsigned int flags)
 }
 
 /* ---- Terrain_FlagsToDebugString.c ---- */
-#pragma push
 /* Terrain_FlagsToDebugString (0x800A5384): debug name for a terrain flag
  * word ("ROAD_ISIDATAMI_..."). In cup 2 a bit-0x80 surface reads as 0x40
  * and the slip bits are remapped. */
@@ -191,4 +190,3 @@ char *Terrain_FlagsToDebugString(unsigned int flags)
     if (f & 0x800000) strcat(buf, "_SLIP2");
     return buf;
 }
-#pragma pop

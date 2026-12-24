@@ -12,7 +12,7 @@ struct clCardPrinterChecker : clInterface {
     }
     int StepStart() {
         PrintObject *self=this;
-        void *card = Sci2Card_Singleton_Get();
+        Sci2Card *card = Sci2Card_Singleton_Get();
         if (!Sci2Card_IsIdleOrExhausted(card)) return 1;
         if (Sci2Card_IsStatusOkNonTerm(card)==1) {
             DebugPrintf(g_printerFontTransferMsg);
@@ -145,7 +145,7 @@ inline void nsWakeup::clCardPrinterChecker::Init() {
 
     if (!ServiceEnable_Get()) { self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepNoCardPrinter); }
     else {
-        void *card=Sci2Card_Singleton_Get();
+        Sci2Card *card=Sci2Card_Singleton_Get();
         DebugPrintf("init card printer\n"); DebugPrintf("get status\n");
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepStart);
         Sci2Card_SendCmdRetry(card,0);

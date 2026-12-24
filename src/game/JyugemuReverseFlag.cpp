@@ -56,7 +56,7 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
 int JyugemuReverseFlag::Tick() {
     float bob;
     float (*matrix)[4];
-    void *camera;
+    clCamera *camera;
     Vec3 target, eye, direction;
     if (!this->model) return 0;
     if (!this->driver) return 0;

@@ -19,8 +19,6 @@ extern "C" int ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard) {
 }
 
 /* No exception table entry in the binary for this one. */
-#pragma push
 extern "C" unsigned char ItemStateGuard_IsActive(C7ItemOwners *guard) {
     return guard->active != 0;
 }
-#pragma pop

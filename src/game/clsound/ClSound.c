@@ -1,5 +1,6 @@
 /* ---- ClSound.c ---- */
 #include "game/clstream/ClStream.h"
+#include "game/Scene3D.h"
 #include "game/types/ClStreamSlot.h"
 #include "game/types/SoundEvent.h"
 #include "game/clsound_spatial_private.h"
@@ -1457,12 +1458,10 @@ unsigned char ClSound_GetBgmVolume(void) {
     return 90;
 }
 
-extern void *GetCourseScene3D(void);
-extern float *CObj_GetViewMatrix_Cached(void *cobj);
-extern void CObj_GetEyePosition(void *cobj, ClSoundVec *pos);
+extern struct clCamera *GetCourseScene3D(void);
 void Fog_UpdateFromCourseScene3D(void) {
     if (GetCourseScene3D()) {
-        float *m = CObj_GetViewMatrix_Cached(GetCourseScene3D());
+        float *m = CObj_GetViewMatrix_Cached(GetCourseScene3D())[0];
         s_listenerRight.x = m[0];
         s_listenerRight.y = m[4];
         s_listenerRight.z = m[8];

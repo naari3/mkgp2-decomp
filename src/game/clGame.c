@@ -4479,7 +4479,22 @@ clGame::clGame() {
     slot = 0;
 
     /* fakematch (permuter): CW stores the first driver through the pool anchor.
-     * natural: initialize the seven CPU slots together. */
+     * natural: initialize the seven CPU slots together.
+     * 12-24: the loop is unrolled completely either way. The target
+     * stores slot 0's driverId through the pool anchor (`stw r23, 0(r30)`)
+     * and everything else through two copies of it (r6, and r25 for
+     * unused0C), so the anchor lives one store longer and the constants
+     * start at r22. The plain `for (slot = 0; slot < 7; ++slot)` stores
+     * that driverId through r6 as well, the anchor's register is reused
+     * for a constant and one saved register fewer is used (73 lines, all
+     * register numbers). SetDefaultCourseParams' eight-slot loop, which
+     * does not read its index, does get `stw r7, 0(r30)` from the plain
+     * form. Also tried: slot 0 written entirely with `[0]` before the loop
+     * from 1 (5 lines: its other fields go through r25); `[0].driverId`
+     * or `->driverId` before the loop from 0 (one store too many); the
+     * character id as a second counter or as the index with `[id - 1]`
+     * (73 lines or longer); a walking pointer (three instructions
+     * longer). */
     g_raceKartSlots[0].driverId = 6;
     g_raceKartSlots[slot].charId = 1;
     g_raceKartSlots[slot].unused08 = 1;

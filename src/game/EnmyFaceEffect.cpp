@@ -14,6 +14,7 @@
  */
 
 #include "game/types/size_t.h"
+#include "game/Scene3D.h"
 #include "libc/stddef.h"
 #include "game/types/clCamera.h"
 void *operator new(size_t size);
@@ -982,8 +983,6 @@ void GXSetNumTexGens(int); void GXSetTexCoordGen2(int,int,int,int,int,int);
 void GXSetCurrentMtx(int); void GXLoadPosMtxImm(FaceMtx,int);
 void GXBegin(int,int,int); void HSD_StateInvalidate(int);
 clCamera *GetCourseScene3D(); void HSD_CObjGetViewingMtx(void *,FaceMtx);
-float (*CObj_GetProjMatrix_Cached(void *))[4];
-void CObj_GetEyePosition(void *,FaceDrawVec *);
 void PSMTXScale(FaceMtx,float,float,float); void PSMTXTrans(FaceMtx,float,float,float);
 void PSMTXCopy(const float (*)[4],FaceMtx);
 void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);

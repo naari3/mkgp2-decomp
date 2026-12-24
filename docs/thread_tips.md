@@ -6911,6 +6911,34 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## Per-function setting pragmas that are really the unit's flag (12-24)
+
+`#pragma push / use_lmw_stmw on / pop` around single functions was a
+leftover of merging pieces built with different flags. In all 28 game units
+that had it the whole file matches with `-use_lmw_stmw on` on the unit in
+configure.py (functions that save few registers do not use stmw either
+way), so the pragmas are gone; one function in ItemObject_Tick.c really
+needs it off. The same holds for `#pragma exceptions on` where one pragma
+covered the file (32 units); it does not where the pragma starts in the
+middle of the file and functions ahead of it differ (BananaTriple,
+BiribiriLand, CardPrinterChecker_States, MnPromptPair, RivalRun,
+ShadowBillboard, ItemAliasSprite).
+
+How to test one unit without a full build: write a copy with the pragma
+lines removed and the setting as the first line, compile both with the
+unit's command, and compare the two disassemblies with the `.file` line
+left out. Equal text means the flag is equivalent; then move it to
+configure.py and confirm with a clean build. Before touching a file the PC
+port patches (`build/mkgp2-pc/port/patches/<path>.patch`), run
+`git apply --check` on the patch: main.c's patch has the pragma line as
+context, so that pragma stays.
+
+When comparing functions of a candidate by name, a function whose symbol is
+renamed by tools/extab_user_renames.json (NameEntry::Draw is
+`NameEntry_Draw` in the target) is not found under its compiled name;
+compare it as `Draw__9NameEntryFv` against `NameEntry_Draw`, or a real
+difference goes unseen.
+
 ## A compare written the way the compiler folds it hides the natural form (12-24)
 
 __OSInitAudioSystem had `if ((u32)(x) + 0x7FAC0000U != 0x4348) {}` with an
@@ -9700,3 +9728,24 @@ Left as it is: `void *db` in clCSPartsRanking::Update (clCSSceneAttract.cpp).
 With a `clRankLog *` local the target's copy after the null check
 (`lwz r0` / `li r0,0` / `mr r30,r0`) goes away; the void * conversion is what
 makes that copy, so get_title_name and TaDrawTitle keep a void * there.
+
+## void * redeclarations of typed functions (lane 2, 12-24)
+
+`tools/helpers/redecl_void_params.py` lists every local or header
+declaration whose parameter is `void *` while the function's own definition
+takes `T *` (1227 at the start of 12-24, 705 after lane 2's first passes).
+`tools/helpers/header_param_trial.py` tries the header rows one function at
+a time against all includers. What stops a row:
+- the caller passes a member of a view struct (`unsigned char target[4]`,
+  `char slot[20]`, `Vec3f` where the definition has `Vec`): type the member
+  first, or leave the row;
+- C units: two headers that declare the same function must agree, or the C
+  compiler calls it a redeclaration;
+- host_check compiles C as C++: the `#ifndef __MWERKS__` `_ByValue` wrappers
+  pass their own `void *` parameter and need the same type;
+- a header included inside `namespace tafu` (TaMode_FrameUpdate_private.h):
+  `struct X;` there declares `tafu::X`, so use `::X`.
+`tools/owner_header.py use HEADER FILE --loose` replaces local copies by the
+owner header where they agree. In BombItem_Active.c and ItemObject_GreenShell.c
+including Item.h moved .sdata2 (main.dol grew by 0x60) though every unit
+compiled, so those two keep their own copies for now.

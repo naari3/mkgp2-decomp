@@ -30,11 +30,9 @@ extern unsigned char g_lakituStartAnimDone;
 }
 extern "C" void Object_RenderJObjTree(clNormal3D *, int mask);
 
-#pragma push
 extern "C" void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
     self->holdFrames = frames;
 }
-#pragma pop
 
 /* 0x8003D304: draw Lakitu while the countdown animation is still running. */
 extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)

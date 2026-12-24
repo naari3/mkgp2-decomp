@@ -1,12 +1,12 @@
 /* ---- ZoneVisibilityUpdate.cpp ---- */
 #include "game/mapobject/mapobject.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 
 #include "game/types/ZoneVolume.h"
 #include "game/types/ZoneVisibility.h"
 extern "C" {
-void *GetCourseScene3D();
-void CObj_GetEyePosition(void *, Vec3f *);
+struct clCamera *GetCourseScene3D(void);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 
@@ -15,7 +15,7 @@ void ZoneVisibility::Update() {
     unsigned int mask;
     Zone *zone;
     if (!this->zones) return;
-    void *scene = GetCourseScene3D();
+    clCamera *scene = GetCourseScene3D();
     if (!scene) return;
     CObj_GetEyePosition(scene, &pos);
     this->cur = -1;

@@ -1,4 +1,5 @@
 #include "game/types/EffectHandle.h"
+#include "game/Scene3D.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clNormal3D.h"
 #include "game/ItemObjectManager.h"
@@ -36,10 +37,9 @@ struct CoinVObj {
 #include "game/types/GXChannel.h"
 
 extern "C" {
-extern float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
-extern void *GetCourseScene3D(void);
+extern struct clCamera *GetCourseScene3D(void);
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/KartItemRender.h"
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
@@ -58,10 +58,6 @@ extern float g_koopaFlameInnerAlpha;
 extern const float lbl_806D7140;
 extern const float lbl_806D7150;
 extern void HSD_StateInvalidate(int);
-extern void CObj_GetInterest(void *, void *);
-extern void CObj_ApplyViewport(void *, void *);
-extern void CObj_LoadIntoGX(void *, void *);
-extern void CObj_GetEyePosition(void *, void *);
 #include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"

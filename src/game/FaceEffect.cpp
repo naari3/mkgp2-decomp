@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/pcb_link.h"
@@ -24,7 +25,6 @@ void PSMTXIdentity(Mtx m);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
 #include "game/LUT_Trig.h"
-Mtx *CObj_GetProjMatrix_Cached(void *scene);
 }
 
 #include "game/types/PlayerData.h"
@@ -621,7 +621,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             Vec3 v = {0.0f, 0.0f, -3.0f};
             v.x = penX;
             v.y = penY;
-            PSMTXMultVec(*CObj_GetProjMatrix_Cached(GetCourseScene3D()), &v, &v);
+            PSMTXMultVec(CObj_GetProjMatrix_Cached(GetCourseScene3D()), &v, &v);
             s[0][3] = v.x;
             s[1][3] = v.y;
             s[2][3] = v.z;

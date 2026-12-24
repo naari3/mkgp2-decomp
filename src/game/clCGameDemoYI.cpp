@@ -6,6 +6,7 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/Scene3D.h"
 #include "game/Terrain.h"
 #include "game/types/clCGameDemo.h"
 /* The model file, the camera path joint and the coin joint prefix. */
@@ -25,7 +26,6 @@ struct LineBuffer {
 extern "C" {
 int sprintf(char *s, const char *format, ...);
 LineBuffer *CObj_GetLineBufferPtr(clCamera *scene);
-void *CObj_GetViewMatrix_Cached(clCamera *scene);
 void Cull_BeginFrame(void *view, LineBuffer *buf);
 void CoinRows_DrawTimed(void);
 void CoinSystem_TimedUpdate(void);

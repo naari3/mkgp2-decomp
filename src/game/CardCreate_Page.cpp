@@ -1,4 +1,5 @@
 #include "game/clstream/ClStream.h"
+#include "game/StrPcbDevice.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/bitfields.h"
 /* 13 TUs merged by tools/merge_tus.py, .text 0x800668fc..0x8006b32c; CardRW_ErrorDisplay
@@ -1562,8 +1563,6 @@ void NamCam_Init(void);
 void NamCam_End(void);
 int NamCam_GetImageHandle(void *out, int arg);
 void NamCam_LoadImage(void *handle, void *buf, void *out);
-struct StrPcb *StrPcb_GetInstance(void);
-unsigned char StrPcb_IsInErrorState(struct StrPcb *pcb);
 void SpriteHandle_DrawAllLayersThunk1(void);
 }
 class CameraImage {
@@ -1641,8 +1640,6 @@ C_REGION_END
 #pragma cplusplus on
 extern "C"{
 
-void StrPcb_SetStatusBits(struct StrPcb *pcb, int bits, int on);
-void StrPcb_ClearStatusBits(struct StrPcb *pcb, int bits);
 }
 
 
@@ -1669,10 +1666,6 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
 extern "C"{
 
-void StrPcb_BeginTimedNeutral(struct StrPcb *pcb);
-int StrPcb_TimerTick(struct StrPcb *pcb);
-int StrPcb_GetReceivedPosData(struct StrPcb *pcb);
-void StrPcb_SetPositionTarget(struct StrPcb *pcb, short pos);
 }
 #include "game/types/clInputJAMMA.h"
 
@@ -1758,7 +1751,6 @@ extern void Frame_SetClearColor(int, int, int, int);
 extern int isJapanese(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 extern void PreloadResource(int resId);
-extern void StrPcb_ResetCommands_NeutralDefault(struct StrPcb *self);
 
 extern BackupData g_backupData;
 extern unsigned char g_testModeActive;

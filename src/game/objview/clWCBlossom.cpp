@@ -1,6 +1,7 @@
 /* clWCBlossom: deferred generation, definitions in reverse address order.
  * The compiler emits the vtable, base list, RTTI records and class names. */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/Scene3D.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
@@ -71,8 +72,7 @@ clWCBlossom::~clWCBlossom() {
 }
 
 extern "C" {
-void *GetCourseScene3D();
-void CObj_GetEyePosition(void *, Vec3f *);
+struct clCamera *GetCourseScene3D(void);
 float PSVECSquareMag(const Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
@@ -107,7 +107,7 @@ static inline float PhaseRandom(clWCBlossom *self, float scale, float base) {
 
 void clWCBlossom::Update() {
     clWCBlossom *self = this;
-    void *scene = GetCourseScene3D();
+    clCamera *scene = GetCourseScene3D();
     if (scene == 0) return;
     Vec3f camera;
     Vec3f delta;

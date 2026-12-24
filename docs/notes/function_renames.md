@@ -2135,3 +2135,19 @@ The kart functions in include/game/KartItem.h take struct KartDriver * (13 of th
 __ct__8SteerMgrFP10KartDriverP13TornadoEffect (was __ct__8SteerMgrFP10KartDriverPv). The
 functions in include/game/ItemEffectBus.h and include/game/TornadoEffect.h take
 struct ItemEffectBus * and struct TornadoEffect * instead of void *.
+2026-12-24 (lane 1): include/game/Scene3D.h declares Scene3D.c's camera functions as defined
+(struct clCamera *, int results); about 40 local redeclarations now include it. All are C
+linkage, so no symbol changes. CObj_GetProjMatrix_Cached / CObj_GetViewMatrix_Cached return
+float (*)[4] (the HSD matrix) instead of float *; clCamera_DebugDraw takes the clCamera *
+its callers pass; ChallengeGoalCamera_Update and DebugDraw_ScreenFill take struct clCamera *.
+Left with their own declarations: ShadowBillboard.c (passes its LineCam view),
+clCSSceneAttract.cpp (RaceCam view), DrawEffectSpriteFx.c (reads g_courseScene3D, still
+void * in clGame.c), and CObj_LinePath_Step (only ShadowBillboard calls it).
+2026-12-24 (lane 1): include/game/StrPcbDevice.h declares all of StrPcbDevice.cpp's functions
+as defined; the local redeclarations in 17 files include it (C linkage, no symbol changes).
+Three definitions now take what their callers' prototypes said, which the target's call
+sites need (byte-identical in StrPcbDevice.cpp): StrPcb_SetPositionTarget takes a short
+(callers sign-extend), StrPcb_HasError returns unsigned char (callers mask the result),
+StrPcb_DrainInputBuffer takes the (unread) StrPcb *. clButtonLamp's lamp masks are
+unsigned char (the u8 parameters of the status-bit setters). clCGameKP.cpp keeps its own
+declarations: it passes the CoinStrPcb view.

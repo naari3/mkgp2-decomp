@@ -386,8 +386,6 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
 }
 
 /* ---- RaceContextSlot_Dtor.c ---- */
-#pragma push
 
 extern "C++" RaceContextSlot::~RaceContextSlot() {}
-#pragma pop
 } /* extern "C" */

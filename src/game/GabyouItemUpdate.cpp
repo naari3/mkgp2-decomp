@@ -24,7 +24,7 @@ void Item_InitLaunchFromKart(float, float, ItemObject *, const Vec *);
 int ItemHitRegistry_AddEntry(ItemObject *);
 unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
 void Item_HomingScanAndSteer(ItemObject *, float *, int);
-void Item_DecayVelocityScalar(void *, float);
+void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
 #ifdef __MWERKS__
@@ -70,7 +70,7 @@ extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-void ItemObject_DecrementCategoryBudget(void *);
+void ItemObject_DecrementCategoryBudget(struct ItemObject *);
 
 }
 /* Observed Gabyou item fields; no unobserved layout is asserted. */

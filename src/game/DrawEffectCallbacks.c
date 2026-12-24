@@ -6,6 +6,7 @@
 extern CameraView g_drawEffectCamera;
 
 
+struct ItemObject;
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
 

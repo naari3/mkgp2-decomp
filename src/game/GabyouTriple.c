@@ -34,20 +34,21 @@ extern void Vec3_Copy(void *, void *);
 extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 extern float Vec3_ToYaw(const Vec *v);
 extern void GetSpawnPosition(Vec *v, float x, float y, float z);
-extern void Item_DecayVelocityScalar(void *item, float scalar);
+struct ItemObject;
+extern void Item_DecayVelocityScalar(struct ItemObject *item, float scalar);
 extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *object);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
-extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
-extern int ItemCollision_Check(void *self);
+extern void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int mode);
+extern int ItemCollision_Check(struct ItemObject *self);
 #include "game/ItemAlias.h"
 extern void Item_ComputeYawRelativeApproach(Vec *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
-extern void ItemHit_Dispatch(void *self, int a, Vec *pos, int b);
-extern int Item_CheckWallCollision(void *self, Vec *outNormal, int mode);
-extern void Item_BounceOffWall(float f1, float f2, void *self, Vec *normal, int a, int b);
+extern void ItemHit_Dispatch(struct ItemObject *self, int a, Vec *pos, int b);
+extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
+extern void Item_BounceOffWall(float f1, float f2, struct ItemObject *self, Vec *normal, int a, int b);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
 extern float Item_ProbeLateralGroundPitch(Vec *pos, float yaw, float a, float b);
 extern float AngleStepForward_OrSnap(float current, float target, float step);
@@ -65,13 +66,13 @@ extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
 extern void *DrawEffect_SpawnDirect(void *factory);
 extern void DrawEffect_Free(void *effect);
 extern void EffectVfx7F_PulseFan_Tick(void);
-extern void ItemObject_DecrementCategoryBudget(void *self);
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, void *self, float *time);
+extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *time);
 #ifdef __MWERKS__
-extern int Item_OrbitAnchorKart(void *self, Vec *anchor, float a, float b, int timer);
+extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *anchor, float a, float b, int timer);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_OrbitAnchorKart(void *, Vec *, int, float, float);
+extern int Item_OrbitAnchorKart(struct ItemObject *, Vec *, int, float, float);
 static inline int Item_OrbitAnchorKart_Reordered(void *self, Vec *anchor, float a, float b, int timer) { return Item_OrbitAnchorKart(self, anchor, timer, a, b); }
 #define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
 #endif

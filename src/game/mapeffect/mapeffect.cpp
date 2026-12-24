@@ -16,6 +16,7 @@
 
 
 #include "game/SceneFog.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
@@ -46,8 +47,7 @@ void SoundMgr_SetVolume(int id, int vol);
 void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
-void *GetCourseScene3D(void);
-void CObj_GetEyePosition(void *cobj, struct Vec *pos);
+struct clCamera *GetCourseScene3D(void);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 extern const float g_randTable64[];
 extern const float g_randTable48[];

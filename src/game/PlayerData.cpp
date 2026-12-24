@@ -316,7 +316,6 @@ static inline int Resolve(PlayerData *p, int idx) {
     return id;
 }
 
-#pragma push
 /* The same lookup as Resolve above, reading the extra flags as bytes of
  * the card record. */
 static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int id) {
@@ -325,12 +324,9 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
     }
     return -1;
 }
-#pragma pop
 
 
-#pragma push
 
-#pragma pop
 
 #pragma push
 #include "game/PlayerDataProgressPrivate.h"

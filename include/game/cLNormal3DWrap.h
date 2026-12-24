@@ -11,10 +11,11 @@ struct Vec;
 extern "C" {
 #endif
 
-void cLNormal3DWrap_Slot_GetOrLoadJointTransform(void *slot, struct Vec *out);
-void cLNormal3DWrap_Slot_Render(void *model);
-void cLNormal3DWrap_Slot_SetMatrixSource(void *slot, struct Mtx34 *m);
-void cLNormal3DWrap_Slot_SetRotationQuat(void *model, float x, float y, float z, float w);
+struct cLNormal3DWrap_Slot;
+void cLNormal3DWrap_Slot_GetOrLoadJointTransform(struct cLNormal3DWrap_Slot *slot, struct Vec *out);
+void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *model);
+void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, struct Mtx34 *m);
+void cLNormal3DWrap_Slot_SetRotationQuat(struct cLNormal3DWrap_Slot *model, float x, float y, float z, float w);
 
 #ifdef __cplusplus
 }

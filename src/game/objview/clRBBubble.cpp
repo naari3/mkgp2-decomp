@@ -12,6 +12,7 @@
  * and vtable.
  */
 #include "game/types/clMapEffectParts.h"
+#include "game/Scene3D.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
@@ -57,8 +58,7 @@ unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);
-void *GetCourseScene3D(void);
-void CObj_GetEyePosition(void *, Vec3 *);
+struct clCamera *GetCourseScene3D(void);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 void __assert(char *, int, char *);
@@ -173,7 +173,7 @@ static inline void CopyPos(Vec3 *pos, HSD_JObj *joint) {
 }
 void clRBBubble::Update() {
     clRBBubble *o = this;
-    void *camera;
+    clCamera *camera;
     Vec3 eye, pos, delta, nearest;
     float zero, best, dist, r;
     int i;

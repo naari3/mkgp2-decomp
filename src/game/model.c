@@ -63,7 +63,6 @@ void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
     }
 }
 
-#pragma push
 void clModelM_Construct(ModelDesc *desc, void **outModel, void **outJObj) {
     void *jobj;
     void *heap;
@@ -85,7 +84,6 @@ void clModelM_Construct(ModelDesc *desc, void **outModel, void **outJObj) {
     *outJObj = jobj;
     *outModel = model;
 }
-#pragma pop
 
 void MObj1_ClassInit(void) {
     hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, "my class library", "model mobj 1", 0x54, 0x24);
@@ -151,7 +149,6 @@ int MJObj_InitMember_RGBA(void *obj)
     }
 
 /* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
-#pragma push
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
 {
     if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
@@ -162,4 +159,3 @@ void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
     CLAMP_U8(self->rgba[2], b);
     CLAMP_U8(self->rgba[3], a);
 }
-#pragma pop

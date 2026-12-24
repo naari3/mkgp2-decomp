@@ -16,7 +16,6 @@ int ShadowTree_GetJObjCount(void) {
 
 /* ---- ShadowCaster.cpp ---- */
 #pragma push
-#pragma exceptions on
 } /* extern "C" */
 /*
  * 0x801746A8..0x80174D94: a shadow caster bound to a model's joint tree.
@@ -280,7 +279,6 @@ extern "C" {
 
 /* ---- ShadowTree.c ---- */
 #pragma push
-#pragma exceptions on
 /* ---- ShadowTreeFree.c ---- */
 #include "game/ShadowTree_private.h"
 static inline void FreeJoint(HSD_JObj *j) {
