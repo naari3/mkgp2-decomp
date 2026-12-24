@@ -10577,6 +10577,35 @@ Still declared (tools/data_order.json). Two readings checked:
   needs the same fix as the extab_order entry. car.cpp's 29 extern
   declarations of pool labels that no code read are gone.
 
+## car.cpp and the enemy-run units, 12-24 17:50Z (lane 1)
+
+- CarObject_FrameUpdate is clCarObject::FrameUpdate now (no change to the
+  object). CarObject_GetDrift as a member (`GetDrift(float *__restrict)`,
+  `this` copied into a `__restrict` local, or read into locals first)
+  gives the target's three instructions only with both restricts, but the
+  unit's `@N` numbering moves (data_key_check: 22 misplaced, car.cpp's
+  rodata strings and the 0x803F75EC table out of place) and main.dol
+  changes, so it stays a free function. KartItem_GetMaxSpeedWithBonus:
+  see its comment (as a member the loop gets other registers).
+- ApplyImpact's hand-written table: its one range is 0x148..0x160, the
+  return address of `bl EffectState_HasContent` only, with one action,
+  Vec3c_Dtor on sp+0x2C, which is `d` (d at 0x2C..0x34, mtx at 0x38). The
+  two StrPcb calls a few instructions later (returns at 0x19C and 0x1A8)
+  have no range although `d` is still read after them. So either the
+  original's Vec3c at 0x2C is a temporary whose full expression ends
+  right after EffectState_HasContent, or the StrPcb functions were
+  declared `throw()` there. Not tried yet.
+- clEnemyRunInterface apply_push (mark at the pointer copy): writing the
+  copy as three member stores followed by `float rawX = push.x, ...` grows
+  the frame by 0x10 (142 lines against 8 for the marked form). The marks
+  of clEnemyRunInterface and clEnemyThink were read together for a shared
+  cause: the two Vec copy marks (apply_push z,y,x / y,x,z; the corner
+  offset x,z,y) and the three row-pointer marks of clEnemyThink (279, 355,
+  383, 886: `for (i = 0; i < 1; ++i)` loops and an OR copy that keep an
+  address in its own register) have no single type or inline method in
+  common that we found; the row ones all come from KCMatrix's
+  `multiply<const float *&>` taking the row pointer by reference.
+
 ## car.cpp marks: forms tried (12-24 01:00Z, lane 1)
 
 Counts are normalized fdiff lines for the one function; a clean build of the
