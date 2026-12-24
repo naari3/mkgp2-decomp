@@ -6984,6 +6984,22 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## `Tuned(float)` was degrees to radians (12-24 17:45Z, fable thread)
+
+clEnemyHitPosture.cpp kept fifteen `extern const float` tuning values that
+the unit's `__sinit` stores at run time, written as `Tuned(0.7853982f)`
+with `static inline float Tuned(float v) { return v; }`. Every one is a
+round number of degrees: 45, 360, 720, 360, 360, 1440, 720, 15, 0.8, 8,
+0.8, 20, 40, 0, 5. `static inline float DegToRad(float deg) { return deg *
+0.017453292f; }` with those arguments gives the same object: the call is
+what forces run-time initialisation, the product is folded after inlining.
+`deg * (3.1415927f / 180.0f)` and `(float)(deg * 3.141592653589793 /
+180.0)` are the same too; `deg * 3.1415927f / 180.0f`, `deg / 180.0f *
+3.1415927f` and the two with pi first round differently (.sdata2 differs).
+The same `Tuned` is in clEnemyThink.cpp and clEnemyRunInterface.cpp (lane
+1's units now): /tmp-free recipe = convert each literal with
+`v * 180 / pi`, round to two places, compare the object.
+
 ## Local sqrtf copies and a reference-result helper (12-24 17:40Z, fable thread)
 
 - Eight units defined the MSL sqrtf inline (`__frsqrte`, three Newton
