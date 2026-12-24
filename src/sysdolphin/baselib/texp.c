@@ -928,7 +928,12 @@ extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
 
-static inline u32 TEUndef(u8 v, u32 def)
+/* The parameter is a u32, so `r = v` is a plain copy. The optimizer leaves
+ * a same-type copy of an inline's parameter for the register allocator to
+ * merge, and those merged copies are what the colouring of TExp2TevDesc
+ * depends on (with a u8 parameter the copy is a conversion and is folded
+ * away; docs/thread_tips.md, 12-24). */
+static inline u32 TEUndef(u32 v, u32 def)
 {
     u32 r = v;
     if (r == HSD_TE_UNDEF) {
@@ -937,22 +942,6 @@ static inline u32 TEUndef(u8 v, u32 def)
     return r;
 }
 
-/* fakematch (pragma): opt_propagation off around this function only; without
- * it the target does not come out (tried 12-23). natural: no pragma.
- * Measured 12-24 with tools/mwtrace.py: the instructions are the same either
- * way (256), only the five saved registers move. With the pragma the
- * function has 35 more temporaries (the copies inside TEUndef stay), the
- * colouring computes spill costs and takes the saved registers by cost
- * (desc 105, texp 69, the dst table 11, init_aprev 7, init_cprev 7 =
- * r31..r27, the target). Without it every cost is 0 and they are taken in
- * creation order (table, init_aprev, init_cprev, desc, texp). So the
- * original had enough separate temporaries for the costs to be computed.
- * Forms of TEUndef that do not get there: a macro or a `?:` (281
- * instructions), u32/int parameters, a pointer parameter, an enum-typed
- * result or local (101 to 118 lines, costs still 0); `opt_propagation off`
- * for the whole file breaks eight other functions. */
-#pragma push
-#pragma opt_propagation off
 void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
                          int* init_cprev, int* init_aprev)
 {
@@ -1063,7 +1052,6 @@ void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
     }
     desc->desc.u.tevconf.mode = GX_TC_LINEAR;
 }
-#pragma pop
 
 static GXTevKColorID tevk_ids[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
 static GXTevRegID tevreg_ids[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };

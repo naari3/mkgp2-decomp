@@ -6897,6 +6897,48 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## Saved registers handed out by cost: count the merged copies (12-24)
+
+This is the rule behind several "only this pragma gives the register order"
+marks (texp TExp2TevDesc, the result scene's panel layout, probably the
+`optimization_level` and `opt_lifetimes` ones).
+
+docs/mwcc_internals.md, colouring: simplify pushes every node whose
+remaining degree is below the number of free registers; if nodes are left
+over it computes spill costs and pushes the cheapest (cost / degree) first.
+Nodes are coloured in reverse push order. Two facts make this visible:
+
+- A node's remaining degree never drops for a neighbour that is a machine
+  register (11 or 12 of them: r0, r3..r12, sometimes r1) or a COALESCED
+  node (a copy the allocator merged; such nodes are never pushed). So a
+  long-lived value (this, a parameter, a pointer kept across the function)
+  is "stuck" as soon as machine neighbours + merged-copy neighbours reach
+  the register count: 28 when r31 is not free, else 29. In practice: 17
+  merged copies in the function.
+- Not stuck: the long-lived values are coloured highest number first, cost
+  is never computed (`cost=0` in the trace). Stuck: they are coloured most
+  expensive first (most uses), so `this` or the busiest pointer takes r31.
+
+`python3 -I tools/helpers/coalesced_degree.py UNIT FN SRC|- VREG...` prints,
+for each long-lived value, its machine neighbours (below 32) plus its
+coalesced neighbours (flags bit 4 in `mwtrace.py --only IGNODE`). texp with the pragma: 11 +
+17 = 28, cost order; natural: 11 + 0. Result scene Update: hand form 12 +
+18 = 30, natural SetRect form 12 + 16 = 28, one merged copy short.
+
+What makes a merged copy without changing one instruction:
+- `x = f();` kept in a temporary and passed on later (`mr r3, rX` merged
+  away): one per call result that is not consumed at once;
+- in an expanded inline, a same-type copy of a parameter: `u32 r = v;`
+  with `u32 v` stays a copy for the allocator; with `u8 v` it is a
+  conversion and the optimizer folds it. TEUndef with a u32 parameter gives
+  TExp2TevDesc 17 copies and the target's registers with no pragma;
+- `opt_propagation off` keeps every such copy, which is why that pragma
+  "works" in these places.
+
+So for a mark of this kind: get the count for the pragma build and the
+natural build, and look for the helper whose parameter type or local would
+supply the missing copies.
+
 ## A copy the target keeps (`mr rSaved, rVolatile`): both sides are the function's own locals (12-24)
 
 `tools/mwtrace.py UNIT FN --only COALESCE` prints every register copy and
