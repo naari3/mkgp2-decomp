@@ -1628,7 +1628,14 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
-## TaMode_FrameUpdate.cpp and RoundResult.cpp define their small data (12-24, fable thread)
+## clFlowBtPlease.cpp writes its own weak tables (12-24, fable thread)
+
+- src/game/autodata/data_8049B550.c and rodata_8039C600.c are gone, and
+  lbl_8039C600 with them; clFlowBtPlease.cpp's .data now ends at
+  0x8049B5C8 and its .rodata at 0x8039C658. No function changed.
+- include/game/types/clMenuNode.h: new switch MENUNODE_WEAK_TABLE
+  (Update and Draw declared inline), set by clFlowBtPlease.cpp only.
+
 
 - src/game/autodata/sdata_806CF198.c is gone: g_taGhostItemUses and
   g_taFinishTime are defined in src/game/TaMode_FrameUpdate.cpp, and the

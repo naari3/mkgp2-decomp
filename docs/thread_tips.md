@@ -6936,7 +6936,31 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
-## Initialised small data in autodata: one reader per object means the reader owns it now (12-24, fable thread)
+## Zero words behind a unit's tables are weak tables the linker emptied (12-24, fable thread)
+
+- clFlowBtPlease.cpp had 0x78 bytes behind its .data (three base lists,
+  each followed by five zero words, then six zero words) and three class
+  names behind its .rodata, kept as two force_active autodata files.
+- A class whose virtual functions are all declared `inline` has no key
+  function, so every unit that builds one writes a weak table, a base
+  list, a record and the name. For every copy but the first the linker
+  zero-fills the table where it stands, keeps the base list and the name,
+  and drops the record when it is among the last objects of .sdata. Our
+  mwld does all of that too (it was believed to remove the tables).
+- The bodies need not be visible: an `inline virtual` declared and never
+  defined in the unit still makes the table weak. Whether the bodies were
+  seen shows in the float pool: clFilterNode::Draw's 640, 480 and 255 are
+  not in clFlowBtPlease's pool, so that file never saw the body.
+- Five zero words with no base list in front are a class with no base:
+  here nsMenuUtil::clMenuNode with Update and Draw inline
+  (MENUNODE_WEAK_TABLE). A zero word after it is the section's padding.
+- Trying it costs one scratch compile: the object's .data and .rodata
+  grow by exactly the leftover's size and nothing else moves
+  (compare section sizes of the two objects, then run the full build).
+- Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
+  words but no seventh class name in .rodata) and data_80491200
+  (clKPChara.cpp, six zero words).
+
 
 src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item
 units, each object read by one unit and the objects of a unit contiguous

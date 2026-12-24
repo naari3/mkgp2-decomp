@@ -3013,16 +3013,10 @@ game/clFlowBtPlease.cpp:
 	extab       start:0x80014EB4 end:0x80015204
 	extabindex  start:0x80027FD4 end:0x80028034
 	.text       start:0x801D1800 end:0x801D3480
-	.rodata     start:0x8039BF88 end:0x8039C600
-	.data       start:0x8049B4A8 end:0x8049B550
+	.rodata     start:0x8039BF88 end:0x8039C658
+	.data       start:0x8049B4A8 end:0x8049B5C8
 	.sdata      start:0x806CFE78 end:0x806CFE98
 	.sdata2     start:0x806D9F70 end:0x806DA020
-
-game/autodata/data_8049B550.c:
-	.data       start:0x8049B550 end:0x8049B5C8
-
-game/autodata/rodata_8039C600.c:
-	.rodata     start:0x8039C600 end:0x8039C658
 
 game/clFlashViewer.cpp:
 	extab       start:0x80015204 end:0x80015260

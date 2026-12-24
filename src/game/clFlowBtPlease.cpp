@@ -6,9 +6,13 @@
  * `-inline deferred`, definitions in reverse address order. The rows are
  * a std::list<nsMenuUtil::clMenuNode *> (MSL headers), walked by the same
  * TickNodes / DrawNodes loops as clFlowGpPlease.cpp.
- * The row classes nsMenuUtil::clStringNode / clSpriteNode / clFilterNode are
- * keyed elsewhere here; see docs/notes/rtti_classes.md ("clFlowBtPlease")
- * for the weak tables the original emitted after clPlayerPlate's table.
+ * The row classes nsMenuUtil::clStringNode / clSpriteNode / clFilterNode
+ * and their base clMenuNode have only inline virtuals here, so the unit
+ * writes weak tables for them after clPlayerPlate's table; the linker
+ * keeps the earlier units' copies and zero-fills these
+ * (docs/notes/rtti_classes.md, "clFlowBtPlease"). The bodies of the
+ * rows' destructors and Draw are not defined in this file: their
+ * literals are not in its pool.
  */
 #include <list>
 #include "game/Scene3D.h"
@@ -53,9 +57,11 @@ void KartDriver_RenderTimed(KartDriver *, int, int);
 #include "game/types/LObjList.h"
 
 #define MENUNODE_SPRITE Sprite
+#define MENUNODE_WEAK_TABLE
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
-#define NSMENUUTIL_FILTERNODE_EXTERN
+#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
+#define NSMENUUTIL_STRINGNODE_INLINE
 #define MENUNODE_ZERO 0.0f
 #define MENUNODE_ONE 1.0f
 #include "game/types/nsMenuUtilNodes.h"
