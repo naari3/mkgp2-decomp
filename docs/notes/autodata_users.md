@@ -32,7 +32,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806DB018 | 82 | 0 | clCSSceneAccoladeTA 82 |
 | sdata2_806DB500 | 32 | 0 | clDNStartDino 32 |
 | sdata2_806DBE08 | 15 | 0 | CardCreditFlow 15 |
-| sdata2_806DBFA0 | 9 | 0 | CardPrintFlow 9 |
 | sdata_806CF0D0 | 10 | 0 | Sci2Card_BuildRetryReceiptLine 9, card_save_trigger 5, CardRegister_Session_Tick 5, Sci2Card_PollAndAdvanceState 5, CardSave_Tick_CaptureAndStart 3, CardSave_Tick_PollCleaningResult 2 |
 | sdata_806CF198 | 4 | 0 | TaMode_FrameUpdate 4 |
 | sdata_806CF2F8 | 11 | 0 | DrawEffectSpriteFx 6, DrawEffectCoinFx 2, DbgMenu 3 |

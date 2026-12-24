@@ -360,6 +360,13 @@ used to force an order.
   tools/extab_user_renames.json; (3) the `extern:` keys for the RTTI names
   (`@1619`, `@1621` in the merged numbering) make mwldeppc fail with an
   internal error at ELF_linker.c line 1993.
+  For (1), 12-24 13:15Z (fable thread): an ordinary (not `inline`)
+  function in front of DrawError that holds the 1.0f gives the target
+  order; CardPrintFlow.cpp as its own unit now has such a helper
+  (`ShowFullSize`, ASSUMED) and owns .sdata2 0x806DBFA0..0x806DBFC8. In
+  the merged file the 1.0f more likely belongs to one of
+  CardSetupFlowDraw.cpp's helpers written without `inline`
+  (docs/thread_tips.md, "Literals out of order inside one function").
 - **The caption strings at the head of sdata2_806D9988.c (clFlowCard) and
   sdata2_806DBFE0.c (ContinueScene)** are the same six (" ", "%d00円",
   "作る", "する", "しない", "Please"), each at its pool's start: a header of
@@ -389,7 +396,9 @@ used to force an order.
   the pointers point to: one more sign that CardSetupFlowDraw and
   CardPrintFlow are one file (thread_tips, "CardSetupFlowDraw (+
   CardPrintFlow)"); CardSetupFlowDraw reads no float, so the 1.0 is not
-  explained by the merge alone.
+  explained by the merge alone. Done 12-24 13:15Z for the floats: the
+  unit owns 0x806DBFA0..0x806DBFC8 (an ordinary helper in front of
+  DrawError holds the 1.0).
 - **CardCreditFlow**: the compiled pool is 0x58 bytes against a 0x2C run;
   the extra literals come from inlines whose copies the linker drops.
 - **CardTaskManager_RenderOverlay strings**: "Device Check" and
@@ -612,7 +621,6 @@ boundaries.
 | sdata2_806DA570 | NamCamFlow | the pool was numbered in two passes, and the first belongs to code that is not in the image. Measured 12-24 (fable thread): the `(int)lbl` reads no longer block it (four `float` locals with the literal values keep the run-time conversion and give the same code), and `OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/NamCamFlow.cpp` writes every label as a literal (the unit's object also reads 0x806DA84C..0x806DA85C, so the run has to be named). The compiled pool then follows the functions from the last to the first, as `-inline deferred` does: capture rectangle, 640, 480, 320, 240, 1.0, 0.0, 160, 0.25, 1.1, ... The target has, behind the two position pairs: 640, 480, 320, 240, 1.0 (read by Update), 160 (DrawPrompt), 144 (DrawLabels), 0.0, the int conversion constant (only NamCamImage::Draw, the unit's first function), 0.75 (DrawLabels, which reads it before 144), the string and 1.25 (constructor); then a second pass in the same last-to-first order with what is left: capture rectangle (Update), 0.25, 1.1, 108, 180, 532 (TickCountdown), 0.85, 1.5 (clEzNamCamCount::Update), 16, 12, 305, 140, 0.8, 1.0667, 120 (NamCamImage::Draw). Strings, named `const float`, function-local `static const float` and the conversion constant are all numbered when code is generated (measured), and literal arguments of inline setters are numbered with their caller, so the first pass is functions generated ahead of clEzNamCam2::Update: defined behind it in the file and removed by the linker (my reading: an earlier version of the screen, clEzNamCam2 being the second). Only guessed stand-ins would reproduce it; not written |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
-| sdata2_806DBFA0 | CardPrintFlow | order of literals. The eight keyboard page pointers in front (0x806DBF80..0x806DBFA0) are defined in CardSetupFlowDraw.cpp since 12-24 (CardPrintFlow.cpp copies them at start-up, so they are another file's objects). What is left compiles as 640, 480, 320, 240, 1.0, -2, 270, 300, "E%d", which is also the order clRsCardT1::DrawError, the first function, loads them in; the target has 1.0 in front of 640, so 1.0 was numbered before DrawError was generated. Not found what does it (fable thread, 12-24) |
 
 **.sdata2 pools read by several units**: sdata2_806D8798 (ChoicePanel's
 constants: resultscene_nm1, BattleContinueScene, CardCreditFlow, AccoladeTA,

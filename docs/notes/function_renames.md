@@ -1628,6 +1628,14 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## CardPrintFlow.cpp owns its float pool (12-24, fable thread)
+
+- lbl_806DBFA0..lbl_806DBFC0 are literals in src/game/CardPrintFlow.cpp
+  (the unit is built `-rostr`, "E%d" is its string);
+  src/game/autodata/sdata2_806DBFA0.c is gone.
+- New `void ShowFullSize(ResCtrl &, float, float)` in front of
+  clRsCardT1::DrawError (ASSUMED name); the linker drops its copy.
+
 ## clFlowGpPlease.cpp owns its float pool (12-24, fable thread)
 
 - lbl_806D9E20..lbl_806D9E80 are literals in src/game/clFlowGpPlease.cpp,

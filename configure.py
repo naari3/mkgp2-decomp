@@ -578,7 +578,7 @@ config.libs = [
             Object(Matching, "game/Scene_Draw.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clCSPartsWindowArrow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             MslObject(Matching, "game/CardSetupFlowDraw.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on", "-i src/game", *cflags_msl_cpp]),
-            MslObject(Matching, "game/CardPrintFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-i src/game", *cflags_msl_cpp]),
+            MslObject(Matching, "game/CardPrintFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-i src/game", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/SceneRoleTransitions.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", *cflags_msl_cpp]),
             Object(Matching, "game/CreditHud.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/HomingTarget_Draw.cpp", extra_cflags=["-Cpp_exceptions on"]),

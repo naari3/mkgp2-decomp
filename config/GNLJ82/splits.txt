@@ -4124,15 +4124,13 @@ game/CardSetupFlowDraw.cpp:
 	.sdata      start:0x806D08F0 end:0x806D0940
 	.sdata2     start:0x806DBF80 end:0x806DBFA0
 
-game/autodata/sdata2_806DBFA0.c:
-	.sdata2     start:0x806DBFA0 end:0x806DBFC8
-
 game/CardPrintFlow.cpp:
 	extab       start:0x8001E1D4 end:0x8001E26C
 	extabindex  start:0x8002B508 end:0x8002B52C
 	.text       start:0x8024B77C end:0x8024BE64
 	.ctors      start:0x802E8964 end:0x802E8968
 	.sbss       start:0x806D1AA0 end:0x806D1AB8
+	.sdata2     start:0x806DBFA0 end:0x806DBFC8
 
 game/SceneRoleTransitions.cpp:
 	extab       start:0x8001E26C end:0x8001E570

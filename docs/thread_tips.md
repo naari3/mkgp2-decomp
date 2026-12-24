@@ -6976,6 +6976,13 @@ with Draw's code unchanged, and tools/own_pool.py then took the whole pool
 (OWN_POOL_PADOK=1 plus `"#preserve_comment": "1"`). Before trying forms of
 the function itself, try this.
 
+CardPrintFlow.cpp is the same in a unit without `-inline deferred`
+(functions are generated in source order there, so the helper stands in
+front): the target has 1.0 ahead of DrawError's 640, 480, 320, 240, and
+`void ShowFullSize(ResCtrl &, float x, float y)` defined before DrawError
+gives it. A `static inline` helper in the same place does not (measured:
+640, 480, 320, 240, 1.0).
+
 Fast check: compile the file without the stand-in and print the object's
 .sdata2 as floats beside the target's (ten lines of Python over the ELF
 section); the values that moved name the helper.
