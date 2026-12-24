@@ -2431,3 +2431,4 @@ callers stay void *.
 2026-12-24 (lane 1): clCSSceneAttract.cpp: the clNormal3D functions (ResolveJointByName, clNormal3D_SetAnimLoop, clNormal3D_Exec, Object_RenderJObjTree) are declared with clNormal3D * as clNormal3D.h; the two scene members and the SceneCache_AcquireNormal locals are clNormal3D *.
 2026-12-24 (lane 1): clCSSceneAttract.cpp declares CObj_GetInterest / CObj_GetEyePosition as Scene3D.h (clCamera *, int return); the RaceCam view objs[] is cast at the calls.
 2026-12-24 (lane 1): clCSSceneAttract.cpp: SetCourseScene3D declared with clCamera * (RaceCam view cast at the calls); lists[] and the two lobjs members are LObjList * and LObjList_ApplyForCObj takes it (casts at the deletes dropped).
+2026-12-24 (lane 1): clCSSceneAttract.cpp: SceneCache_AcquireNormal / AcquireModel / AcquireACamera take (SprScene *set, int id) in place of (void *, int).

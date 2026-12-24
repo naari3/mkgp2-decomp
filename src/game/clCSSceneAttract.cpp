@@ -113,9 +113,9 @@ extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
 void clNormal3D_SetAnimLoop(clNormal3D *o, float x, int a, float y, float z, float w);
 void SpriteHandle_ResetAll(void);
-void *SceneCache_AcquireNormal(void *spr, int phase);
-void *SceneCache_AcquireModel(void *spr, int phase);
-void *SceneCache_AcquireACamera(void *spr, int phase);
+void *SceneCache_AcquireNormal(class SprScene *set, int id);
+void *SceneCache_AcquireModel(class SprScene *set, int id);
+void *SceneCache_AcquireACamera(class SprScene *set, int id);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
@@ -1367,9 +1367,9 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
     this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
 
 extern "C" void *clCSPartsExplain_Create(void);
-extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
-extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
-extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
+extern "C" void *SceneCache_AcquireNormal(SprScene *set, int id);
+extern "C" void *SceneCache_AcquireModel(SprScene *set, int id);
+extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
 extern "C" void *clCSPartsSales_Create(int a);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
@@ -3939,11 +3939,11 @@ extern "C" void *clCSPartsSales_Create(int a) {
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
 }
-extern "C" inline void *SceneCache_AcquireACamera(void *p0, int p1) {
-    return SceneCache_Acquire((SprScene *)p0, p1, 2);
+extern "C" inline void *SceneCache_AcquireACamera(SprScene *set, int id) {
+    return SceneCache_Acquire(set, id, 2);
 }
-extern "C" inline void *SceneCache_AcquireModel(void *p0, int p1) {
-    return SceneCache_Acquire((SprScene *)p0, p1, 3);
+extern "C" inline void *SceneCache_AcquireModel(SprScene *set, int id) {
+    return SceneCache_Acquire(set, id, 3);
 }
 extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type)
 {
@@ -4002,8 +4002,8 @@ extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsig
     set->scenes.push_back(entry);
     return entry.obj;
 }
-extern "C" inline void *SceneCache_AcquireNormal(void *p0, int p1) {
-    return SceneCache_Acquire((SprScene *)p0, p1, 0);
+extern "C" inline void *SceneCache_AcquireNormal(SprScene *set, int id) {
+    return SceneCache_Acquire(set, id, 0);
 }
 clCSPartsExplain::clCSPartsExplain()
 {
