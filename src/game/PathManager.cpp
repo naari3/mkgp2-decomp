@@ -191,7 +191,7 @@ void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
  * (same pattern as AI_GetYaw.c, GetCourseSectionType.c).
  */
 
-extern int KartItem_GetOrAssignId(void *kartItem);
+extern int KartItem_GetOrAssignId(struct KartDriver *kart);
 
 void PathManager_RefreshFinishPositions(PathManager *self) {
     int playerIdx;
