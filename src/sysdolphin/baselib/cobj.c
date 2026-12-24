@@ -608,7 +608,17 @@ extern inline f32 cobj_get_up_x(Vec3* up)
 }
 
 /* fakematch (pragma): optimization_level 3 around this function only; without
- * it the target does not come out (tried 12-23). natural: no pragma. */
+ * it the target does not come out (tried 12-23). natural: no pragma.
+ * 12-24 (lane 1, colouring trace): without the pragma the only difference is
+ * the order of the three saved registers (56 lines): cobj r31, the string
+ * base r30, up r29 against the target's up r31, cobj r30, base r29. With
+ * the pragma up has 30 neighbours, cobj 34 and the base 30, so all three
+ * are coloured ahead of the rest; without it cobj has 32 but up and the
+ * base only 28 each, one short, so they go by vreg number (base first).
+ * One more value live across up's range would do it. Tried without
+ * effect: v.x for cobj_get_up_x, the result of vec_normalize_check in a
+ * local, a Vec3 pointer to v, `== NULL` tests, melee's `up = &v` (same 56);
+ * the copy of v outside the if gives 58. */
 #pragma push
 #pragma optimization_level 3
 void HSD_CObjSetUpVector(HSD_CObj* cobj, Vec3* up)
