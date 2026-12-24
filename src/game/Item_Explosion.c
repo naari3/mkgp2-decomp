@@ -13,10 +13,7 @@
 #include "game/DrawEffectSpawn.h"
 extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(struct DrawEffect *);
 #include "game/ItemHitRegistry.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
+#include "game/SoundMgr_SE.h"
 extern double sin(double);
 #include "game/ItemAlias.h"
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
@@ -42,7 +39,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
             Vec3_Copy(&e->pos, &self->position);
         }
         se = self->position;
-        SoundMgr_PlaySE_Positional(0xC4, &se, 0);
+        SoundMgr_PlaySE_Positional(0xC4, se, 0);
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:
@@ -114,7 +111,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetKartRootMtx(w->driver));
         }
         se = self->position;
-        SoundMgr_PlaySE_Positional(0xBC, &se, 0);
+        SoundMgr_PlaySE_Positional(0xBC, se, 0);
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:
@@ -253,7 +250,6 @@ void Item_Tick_SwarmCloud(ItemObject *self)
 extern void Effect_Explosion_Compound_Update(struct DrawEffect *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 
 void Item_Tick_Explosion(ItemObject *self)
 {
@@ -288,7 +284,7 @@ void Item_Tick_Explosion(ItemObject *self)
             }
         }
         pos = self->position;
-        SoundMgr_PlaySE_Positional(0x60, &pos, 0);
+        SoundMgr_PlaySE_Positional(0x60, pos, 0);
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:

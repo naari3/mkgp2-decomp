@@ -7039,10 +7039,13 @@ adjacent, is the home.
   (`SoundMgr_PlaySE_Positional_ByAddress` under `#ifndef __MWERKS__`).
   Once the copy is gone, the local prototype, the shim and the helper
   all go and the header is enough: done in UsaMimi, ShellItem,
-  OjamaFrame, Kamen, StarItem, ChainShellPair and BossGaraga. The other
-  shim users (Kumo, PumpShot, TaruItem, ItemObject_Tick, GunyaGummi,
-  PrincessBird, ItemFuuinMisile, Explosion, PetitMonster, BikuriHako,
-  MukadeItem, PowItem) still pass an address somewhere.
+  OjamaFrame, Kamen, StarItem, ChainShellPair, BossGaraga,
+  ItemFuuinMisile, PetitMonster, Explosion and MukadeItem (in the last
+  four `&local` simply became `local`: a local passed by value straight
+  to the real prototype gives the same code as its address). Differs
+  with the header: GunyaGummi, PrincessBird, PumpShot, BikuriHako,
+  Item.c, Teresa, PowItem. Not compiled yet (another local prototype
+  clashes with the header): Kumo, TaruItem, ItemObject_Tick, Unibo.
 - Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
   `extern "C"` after two type fixes (the `(void *)` cast on
   `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in

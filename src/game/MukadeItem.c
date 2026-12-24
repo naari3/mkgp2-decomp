@@ -14,10 +14,7 @@
 #include "game/KartItem.h"
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional();
+#include "game/SoundMgr_SE.h"
 extern double sin(double);
 extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 extern const float g_mukadeHeadHeights[];
@@ -115,7 +112,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
                 ItemHit_Dispatch(item, 0, &item->position, state->target);
                 {
                     Vec pos = item->position;
-                    SoundMgr_PlaySE_Positional(0x85, &pos, 0);
+                    SoundMgr_PlaySE_Positional(0x85, pos, 0);
                 }
                 {
                     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
@@ -132,7 +129,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
                 if (effect == 3) RaceVoice_OnItemResult3(state->driver, state->target);
                 {
                     Vec pos = item->position;
-                    SoundMgr_PlaySE_Positional(0x85, &pos, 0);
+                    SoundMgr_PlaySE_Positional(0x85, pos, 0);
                 }
                 break;
             case 4:
@@ -309,7 +306,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             item->hitState = 0;
             if (item->hitSource == 1) {
                 Vec pos = item->position;
-                SoundMgr_PlaySE_Positional(0x86, &pos, 0);
+                SoundMgr_PlaySE_Positional(0x86, pos, 0);
                 Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
                 item->velocity.y = 2.0f;
                 item->velocity.x *= 0.1f;
