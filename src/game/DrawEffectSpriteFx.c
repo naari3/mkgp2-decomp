@@ -575,9 +575,7 @@ void DebrisArray_DrawCb(DrawEffect *self);
 C_REGION_END
 #pragma cplusplus on
 extern "C" void DebrisArray_Update(DrawEffect *self);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {

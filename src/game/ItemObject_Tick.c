@@ -1834,8 +1834,6 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
 }
 
 /* ---- ItemObject_Tick_AwaitInitThenFree.c ---- */
-#pragma push
-#pragma use_lmw_stmw off
 /* A placeholder item: it waits for the launch request, then frees itself. */
 
 void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)
@@ -1851,4 +1849,3 @@ void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)
         break;
     }
 }
-#pragma pop
