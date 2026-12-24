@@ -38,6 +38,12 @@ struct clMnCardT0 : clMnTaskInterface {
 };
 
 #include "game/types/clInputInterface.h"
+/* FAKEMATCH (register allocation): StepSeq stands in for the task list
+ * (seq is clYTaskManager<clMnTaskInterface>; extab_user_renames.json maps
+ * Add__7StepSeqFPvi to the real Add). Calling the real Add makes Start swap
+ * mode and the temporary (r29/r30), and Start and Advance also reuse a dead
+ * local to hold the list ("mode = (int)self->seq.get()", "p = self->seq.get()").
+ * Tried: the real type in every call (fable thread, 12-24). */
 struct StepSeq { void Add(void *, int); };
 extern "C" {
 extern const int g_mnProceedButtons;
@@ -92,7 +98,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         StepSeq *seq = (StepSeq *)self->seq.get();
         seq->Add(clMnCardT00_Create(2), 0x28);
     } else if (Sci2Card_GetUnpackStatusCode() == 5) {
-        /* Reusing the dead mode slot reproduces the original register choice. */
+        /* FAKEMATCH: reusing the dead mode slot gives the original register choice. */
         mode = (int)self->seq.get();
         ((StepSeq *)mode)->Add(new clMnCardT02(0, 4), 0x28);
     } else {

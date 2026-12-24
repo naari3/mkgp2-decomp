@@ -8851,6 +8851,11 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   levels per site, and the real `ItemEffectLane` array (`&tbl->lanes[i]`
   150, `cursor = tbl->lanes; cursor++` 116). Per-site wrapper depth matters
   most (body called directly at any site: 146..238).
+- clMnCardT0.cpp Start/Advance (marked 12-24 from the fable thread's
+  report): the StepSeq stand-in for the task list and the reuse of a dead
+  local (`mode`, `p`) to hold `seq.get()`. With the real
+  clYTaskManager<clMnTaskInterface>::Add, Start swaps mode and the
+  temporary (r29/r30).
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
