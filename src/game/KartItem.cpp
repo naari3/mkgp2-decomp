@@ -1038,7 +1038,6 @@ static const char sWaluigiSuspensionJoint[32] = "waluigi_cart_Suspension_joint";
 static const char sMonsterKartPropellerJoint[32] = "monster_cart_propeller_joint";
 static const char sMonsterKartWingJoint[24] = "monster_cart_wing_joint";
 static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
-static const char sPeachPonytailJoint[28] = "chara_peach_pony_null_joint";
 /* [32]: four more zero bytes end the unit's .rodata (0x802EAEFC); kept here so the
  * section keeps its size */
 
@@ -2636,7 +2635,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
         self->barJoint = 0;
     self->bouncePhase = 0.0f;
     if (self->chara == CHARA_PEACH) {
-        self->ponytailJoint = ResolveJointByName(self->driver, sPeachPonytailJoint);
+        self->ponytailJoint = ResolveJointByName(self->driver, "chara_peach_pony_null_joint");
         self->ponytail = new clNormal3D("peach_pony.dat", 0);
         clNormal3D_SetAnimLoop(self->ponytail, 0.0f, 0, 1.0f, 0.0f, 30.0f);
     } else {
@@ -2789,7 +2788,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     } else this->barJoint=0;
     this->bouncePhase=0.0f;
     if (this->chara==CHARA_PEACH) {
-        this->ponytailJoint=ResolveJointByName(this->driver,sPeachPonytailJoint);
+        this->ponytailJoint=ResolveJointByName(this->driver,"chara_peach_pony_null_joint");
         this->ponytail=new clNormal3D("peach_pony.dat",0);
         clNormal3D_SetAnimLoop(this->ponytail,0.0f,0,1.0f,0.0f,30.0f);
     } else { this->ponytailJoint=0; this->ponytail=0; }
