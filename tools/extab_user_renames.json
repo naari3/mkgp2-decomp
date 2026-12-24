@@ -10638,7 +10638,13 @@
     "@3151": "@etb_80006688",
     "@3152": "@eti_8001FFA0",
     "@3157": "@etb_80006690",
-    "@3158": "@eti_8001FFAC"
+    "@3158": "@eti_8001FFAC",
+    "@3166": "@etb_80006698",
+    "@3167": "@eti_8001FFB8",
+    "@3262": "@etb_800066A0",
+    "@3263": "@eti_8001FFC4",
+    "@3287": "@etb_800066A8",
+    "@3288": "@eti_8001FFD0"
   },
   "src/game/Item.c": {
     "GabyouItem_BuildOrUpdateAttachTransform_p8": "GabyouItem_BuildOrUpdateAttachTransform",
