@@ -819,7 +819,12 @@ static inline DListQuad *QuadAtOffset__DList_WorldQuads(DListQuad *out, int offs
     return (DListQuad *)((unsigned char *)out + offset);
 }
 static inline void ShiftWindow__DList_WorldQuads(Vec *older, Vec *newer, Vec *head, unsigned char *p) {
-    /* fakematch: the pointer-sized conversion lets MWCC fold the load into the stack frame. */
+    /* fakematch: the pointer-sized conversion lets MWCC fold the load into the stack frame.
+     * 12-24 (lane 1): plain `head->x = head[1].x;` differs in one word:
+     * the address is CSE'd with `older` (&pos[1], kept in r25), so the
+     * read is `lfs f5,0(r25)` where the target reads 20(r1). The same with
+     * a float local, `head[0].x =`, or `Vec *const next = head + 1`;
+     * `older->x` or `newer[-1].x` give 12 lines, `*head = *older` 30. */
 #ifdef __MWERKS__
     head->x = *(float *)(size_t)&head[1];
 #else
