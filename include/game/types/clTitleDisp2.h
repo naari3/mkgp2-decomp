@@ -39,8 +39,8 @@ void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 float Tween_GetValue(clCounterInterface *fader);
-void PreloadResource(int id);
-void ReleaseResource(int id);
+unsigned char PreloadResource(int id);
+int ReleaseResource(int id);
 void DebugPrintf(const char *fmt, ...);
 }
 

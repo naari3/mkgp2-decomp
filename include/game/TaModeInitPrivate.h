@@ -152,7 +152,7 @@ void PreloadEffectResources(int set);
 
 void PreloadItemResources(int item);
 int Item_GetResourceId(int item);
-void PreloadResource(int id);
+unsigned char PreloadResource(int id);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
 void Tachometer_Init(void);

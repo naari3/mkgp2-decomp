@@ -152,7 +152,7 @@ extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
 void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
-void ReleaseResource(int id);
+int ReleaseResource(int id);
 void DestroyRumbleController(void);
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;

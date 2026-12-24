@@ -22,7 +22,7 @@ extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
 extern const float g_kartChoicePos[2][2];
 extern int g_gameMode, g_countdownPhase;
-void PreloadResource(int);
+unsigned char PreloadResource(int);
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);

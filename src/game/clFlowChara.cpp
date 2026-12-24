@@ -156,7 +156,7 @@ extern "C" {
 
 #include "game/clGame.h"
 extern void SetCourseParams(int, int, int, int);
-extern void PreloadResource(int);
+extern unsigned char PreloadResource(int);
 extern int GetCoinMilage(PlayerData *playerData);
 extern unsigned char IsCardValid(void);
 extern void TexMgr_Apply(void *self);
@@ -249,7 +249,7 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 extern "C" {
 extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
-extern void ReleaseResource(int id);
+extern int ReleaseResource(int id);
 
 
 }

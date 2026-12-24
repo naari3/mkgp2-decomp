@@ -25,7 +25,7 @@ void SpriteLayer_SetResource(void *sprite, int id);
 void SpriteHandle_SetPos(void *sprite, float x, float y);
 void SpriteHandle_SetScale(void *sprite, float sx, float sy);
 int ItemAlias_DestToSource(int item, int *out);
-void ReleaseResource(int id);
+int ReleaseResource(int id);
 }
 
 struct clRubBack {

@@ -32,7 +32,7 @@ inline C8SpriteBox::C8SpriteBox() {
 #include "game/clFlow.h"
 #include "game/types/SpriteAnimSample.h"
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *, int);
+#include "game/SpriteHandle.h"
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
 }

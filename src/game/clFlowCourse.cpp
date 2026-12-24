@@ -256,7 +256,7 @@ extern int g_syncCupId;
 void SetReverseRoundFlag(int);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
-void PreloadResource(int);
+unsigned char PreloadResource(int);
 void SetSyncTarget(int);
 void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);

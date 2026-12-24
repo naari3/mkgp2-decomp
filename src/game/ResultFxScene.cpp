@@ -24,7 +24,7 @@ typedef float Mtx[3][4];
 
 extern "C" {
 extern int g_cupId;
-extern void ReleaseResource(int resId);
+extern int ReleaseResource(int resId);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
 }

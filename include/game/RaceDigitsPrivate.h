@@ -12,7 +12,7 @@ extern float g_recDigitOffsets[3][10][2];
 extern DigitPosition g_recDigitPanelPositions[2][10];
 #include "game/types/DigitMap.h"
 extern const DigitMap g_raceDigitMap;
-void PreloadResource(int);
+unsigned char PreloadResource(int);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
 void SpriteHandle_SetActiveFlag(int, int);

@@ -42,7 +42,7 @@ struct CupName {
 extern "C" {
 extern CupName g_cupNames[];
 extern int g_roundIndex;
-void ReleaseResource(int);
+int ReleaseResource(int);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -112,7 +112,7 @@ CupName g_cupNames[9] = {
 
 extern unsigned char IsCardValid(void);
 extern void PCBComm_PackAndTriggerCardSnapshot(void);
-extern void PreloadResource(int);
+extern unsigned char PreloadResource(int);
 extern void SetSyncTarget(int);
 extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int idx, int n);
 
