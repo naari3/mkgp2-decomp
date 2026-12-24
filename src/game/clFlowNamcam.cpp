@@ -58,7 +58,7 @@ void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);
 void NamCam_Init(void);
 void SetSyncTarget(int);
-int GetCoinMilage(void *playerData);
+int GetCoinMilage(PlayerData *playerData);
 int rand(void);
 u8 IsCardValid(void);
 void *AllocArray(int);
