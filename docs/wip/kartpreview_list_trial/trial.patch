@@ -1,0 +1,357 @@
+diff --git a/configure.py b/configure.py
+index 3c094bedb..9bca88790 100644
+--- a/configure.py
++++ b/configure.py
+@@ -895,7 +895,7 @@ config.libs = [
+         "objects": [
+             Object(Matching, "game/csAnim.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
+             Object(Matching, "game/csAnim_Reset.cpp"),
+-            Object(Matching, "game/KartPreview.cpp", extab_padding=b"\x00\x00", extra_cflags=["-sym on", "-inline deferred", "-RTTI on", "-rostr", "-use_lmw_stmw on"]),
++            MslObject(Matching, "game/KartPreview.cpp", extab_padding=b"\x00\x00", extra_cflags=["-sym on", "-inline deferred", "-RTTI on", "-rostr", "-use_lmw_stmw on", *cflags_msl_cpp]),
+             Object(Matching, "game/clCSPartsPedal.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
+             Object(Matching, "game/RenderTargetSingleton.cpp", extab_padding=b"\x00\x00"),
+             Object(Matching, "game/CourseTables.c", extab_padding=b"\x00\x00", extra_cflags=["-rostr"]),
+diff --git a/src/game/KartPreview.cpp b/src/game/KartPreview.cpp
+index dbf7b7002..fdae9106b 100644
+--- a/src/game/KartPreview.cpp
++++ b/src/game/KartPreview.cpp
+@@ -44,80 +44,21 @@ void *operator new(size_t size);
+ void operator delete(void *p);
+ 
+ #include "game/types/clCSModel.h"
++#include <list>
+ 
+ extern "C" {
+-extern void DoublyLinkedList_EraseRange();
+-
+ void PreviewModel_RenderLayer(int layer);
+ void PreviewModel_RenderAll(void);
+ }
+ 
+-struct ListNodeBase {
+-    ListNodeBase *prev;
+-    ListNodeBase *next;
+-};
+-
+-struct ListNode : ListNodeBase {
+-    clCSModel *data;
+-};
+-
+-struct ListBase {
+-    struct iterator {
+-        ListNodeBase *node;
+-        iterator(ListNodeBase *n) : node(n) {}
+-        iterator(const iterator &o) : node(o.node) {}
+-        clCSModel *&operator*() const { return ((ListNode *)node)->data; }
+-        iterator &operator++() {
+-            node = node->next;
+-            return *this;
+-        }
+-        bool operator!=(const iterator &o) const { return node != o.node; }
+-    };
+-    unsigned long count;
+-    ListNodeBase end_;
+-    ListBase();
+-    ~ListBase() { clear(); }
+-    iterator begin() { return iterator(end_.next); }
+-    iterator end() { return iterator(&end_); }
+-    bool empty() const { return count == 0; }
+-    iterator erase(iterator first, iterator last);
+-    iterator insert(iterator pos, clCSModel *const &value);
+-    void clear() { erase(begin(), end()); }
+-    void push_back(clCSModel *const &value) { insert(end(), value); }
+-};
+-
+-struct ListMid : ListBase {
+-    ~ListMid() {}
+-};
+-
+-struct PreviewList : ListMid {
+-    PreviewList();
+-    ~PreviewList();
+-};
+-
+-struct CBase {
+-    ListNodeBase *node;
+-    CBase(ListNodeBase *n) : node(n) {}
+-    CBase &operator++() {
+-        node = node->next;
+-        return *this;
+-    }
+-};
+-
+-struct CIter : CBase {
+-    CIter(const ListBase::iterator &o) : CBase(o.node) {}
+-    clCSModel *operator*() const { return ((ListNode *)node)->data; }
+-    bool operator!=(const ListBase::iterator &o) const { return node != o.node; }
+-};
++/* A preview layer: the models queued for it. */
++typedef std::list<clCSModel *> ModelList;
++typedef ModelList PreviewList;
+ 
+ struct PreviewLists {
+     PreviewList lists[8];
+-    PreviewLists() {
+-        for (int i = 0; i < 8; i++) {
+-            lists[i].clear();
+-        }
+-    }
+-    ~PreviewLists() {}
++    PreviewLists();
++    ~PreviewLists();
+     void clearAll() {
+         for (int i = 0; i < 8; i++) {
+             lists[i].clear();
+@@ -129,14 +70,18 @@ extern "C" { PreviewLists *g_previewLists; }
+ 
+ extern "C" int PreviewModel_InitLists(void);
+ 
+-static inline void RenderRange(CIter first, const ListBase::iterator &last) {
++static inline void RenderRange(ModelList::const_iterator first, const ModelList::iterator &last) {
+     for (; first != last; ++first) {
+         (*first)->Draw();
+     }
+ }
+ 
+-static inline void EraseFrom(ListBase &l, ListNodeBase *e) {
+-    l.erase(ListBase::iterator(e->next), ListBase::iterator(e));
++static inline void RenderOne(ModelList &l) {
++    if (!l.empty()) {
++        ModelList::iterator e = l.end();
++        RenderRange(++ModelList::iterator(e), e);
++        l.erase(++ModelList::iterator(e), e);
++    }
+ }
+ 
+ static inline void RenderAll(PreviewLists *p) {
+@@ -187,19 +132,17 @@ extern "C" void PreviewModel_RenderAll(void) {
+ 
+ extern "C" void PreviewModel_RenderLayer(int layer) {
+     if (g_previewLists && layer >= 0 && layer < 8) {
+-        PreviewList &l = g_previewLists->lists[layer];
+-        if (!l.empty()) {
+-            ListNodeBase *e = &l.end_;
+-            CIter b = ListBase::iterator(e->next);
+-            RenderRange(b, ListBase::iterator(e));
+-            EraseFrom(l, e);
+-        }
++        RenderOne(g_previewLists->lists[layer]);
+     }
+ }
+ 
+-#include "game/PreviewListCtor.h"
++extern "C++" PreviewLists::PreviewLists() {
++    for (int i = 0; i < 8; i++) {
++        lists[i].clear();
++    }
++}
+ 
+-extern "C++" PreviewList::~PreviewList() {}
++extern "C++" PreviewLists::~PreviewLists() {}
+ 
+ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
+     OrthoCam_Acquire();
+diff --git a/tools/extab_user_renames.json b/tools/extab_user_renames.json
+index 03812d0bc..99e16dd07 100644
+--- a/tools/extab_user_renames.json
++++ b/tools/extab_user_renames.json
+@@ -2631,109 +2631,99 @@
+     "@408": "@eti_80024CF8"
+   },
+   "src/game/KartPreview.cpp": {
++    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
++    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
++    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
++    "__dt__Q23std48list<P9clCSModel,Q23std22allocator<P9clCSModel>>Fv": "__dt__11PreviewListFv",
++    "__ct__Q23std48list<P9clCSModel,Q23std22allocator<P9clCSModel>>Fv": "__ct__11PreviewListFv",
+     "__RTTI__18clCSModelInterface": "global:lbl_806CF650",
+-    "__dt__12PreviewModelFv": "__dt__9clCSModelFv",
+     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+-    "__ct__8ListBaseFv": "DoublyLinkedList_Init",
+-    "erase__8ListBaseFQ28ListBase8iteratorQ28ListBase8iterator": "DoublyLinkedList_EraseRange",
+-    "insert__8ListBaseFQ28ListBase8iteratorRCP12PreviewModel": "DoublyLinkedList_PushBefore",
+-    "__nw__FUl": "Alloc",
+-    "__dl__FPv": "MemoryManager_TimedFree",
+-    "extab_dtor_8013DCBC": "@etb_8000D538",
+-    "extab_fn_8013D800": "@etb_8000D590",
+-    "extab_fn_8013D940": "@etb_8000D5D4",
+-    "extab_fn_8013DA00": "@etb_8000D5DC",
+-    "extabindex_fn_8013D800": "@eti_80024EC0",
+-    "extabindex_fn_8013D940": "@eti_80024ED8",
+-    "extabindex_fn_8013DA00": "@eti_80024EE4",
+-    "extabindex_dtor_8013DCBC": "@eti_80024F20",
+-    "__ct__16PreviewModelCtorFPvUc": "__ct__9clCSModelFPvUc",
+-    "__dt__14PreviewBaseOOLFv": "__dt__18clCSModelInterfaceFv",
++    "__nw__FUl": "Alloc",
++    "__dl__FPv": "MemoryManager_TimedFree",
+     "__dt__18clCSModelInterfaceFv": "global:__dt__18clCSModelInterfaceFv",
+-    "insert__8ListBaseFQ28ListBase8iteratorRCP9clCSModel": "DoublyLinkedList_PushBefore",
+-    "@382": "@etb_8000D400",
+-    "@383": "@eti_80024DC4",
+-    "@390": "@etb_8000D408",
+-    "@391": "@eti_80024DD0",
+-    "@396": "@etb_8000D410",
+-    "@397": "@eti_80024DDC",
+-    "@402": "@etb_8000D418",
+-    "@403": "@eti_80024DE8",
+-    "@410": "@etb_8000D420",
+-    "@411": "@eti_80024DF4",
+-    "@434": "@etb_8000D428",
+-    "@435": "@eti_80024E00",
+-    "@448": "@etb_8000D430",
+-    "@449": "@eti_80024E0C",
+-    "@451": "@etb_8000D438",
+-    "@452": "@eti_80024E18",
+-    "@456": "@etb_8000D440",
+-    "@457": "@eti_80024E24",
+-    "@477": "@etb_8000D448",
+-    "@478": "@eti_80024E30",
+-    "@603": "@etb_8000D450",
+-    "@604": "@eti_80024E3C",
+-    "@607": "@etb_8000D538",
+-    "@608": "@eti_80024F20",
+-    "@611": "@etb_8000D540",
+-    "@612": "@eti_80024E48",
+-    "@614": "@etb_8000D548",
+-    "@615": "@eti_80024E54",
+-    "@619": "@etb_8000D550",
+-    "@620": "@eti_80024E60",
+-    "@624": "@etb_8000D558",
+-    "@625": "@eti_80024E6C",
+-    "@629": "@etb_8000D560",
+-    "@630": "@eti_80024E78",
+-    "@634": "@etb_8000D568",
+-    "@635": "@eti_80024E84",
+-    "@640": "@etb_8000D570",
+-    "@641": "@eti_80024E90",
+-    "@646": "@etb_8000D578",
+-    "@647": "@eti_80024E9C",
+-    "@651": "@etb_8000D580",
+-    "@652": "@eti_80024EA8",
+-    "@659": "@etb_8000D588",
+-    "@660": "@eti_80024EB4",
+-    "@665": "@etb_8000D590",
+-    "@666": "@eti_80024EC0",
+-    "@680": "@etb_8000D5C4",
+-    "@681": "@eti_80024ECC",
+-    "@685": "@etb_8000D5CC",
+-    "@686": "@eti_80024F2C",
+-    "@734": "@etb_8000D5D4",
+-    "@735": "@eti_80024ED8",
+-    "@777": "@etb_8000D5DC",
+-    "@778": "@eti_80024EE4",
+-    "@788": "@etb_8000D5E4",
+-    "@789": "@eti_80024EF0",
+-    "@806": "@etb_8000D5EC",
+-    "@807": "@eti_80024EFC",
+-    "@814": "@etb_8000D5F4",
+-    "@815": "@eti_80024F08",
+-    "@834": "@etb_8000D5FC",
+-    "@835": "@eti_80024F14",
+-    "@582": "lbl_80360248",
+-    "@583": "lbl_80360260",
+-    "@584": "lbl_80360278",
+-    "@585": "lbl_80360290",
+-    "@586": "lbl_803602A8",
+-    "@587": "lbl_803602C0",
+-    "@588": "lbl_803602D8",
+-    "@589": "lbl_803602F0",
+-    "@590": "lbl_80360308",
+-    "@591": "lbl_80360320",
+-    "@592": "lbl_80360338",
+-    "@593": "lbl_80360350",
+-    "@594": "lbl_80360368",
+-    "@595": "lbl_80360380",
+-    "@596": "lbl_80360398",
+-    "@597": "lbl_803603B0",
+-    "@598": "lbl_803603C8",
+-    "@599": "lbl_803603E0",
+-    "@600": "lbl_803603F8",
+-    "@601": "lbl_80360410",
+-    "@602": "lbl_80360428"
++    "@769": "@etb_8000D400",
++    "@770": "@eti_80024DC4",
++    "@777": "@etb_8000D408",
++    "@778": "@eti_80024DD0",
++    "@783": "@etb_8000D410",
++    "@784": "@eti_80024DDC",
++    "@789": "@etb_8000D418",
++    "@790": "@eti_80024DE8",
++    "@797": "@etb_8000D420",
++    "@798": "@eti_80024DF4",
++    "@821": "@etb_8000D428",
++    "@822": "@eti_80024E00",
++    "@835": "@etb_8000D430",
++    "@836": "@eti_80024E0C",
++    "@838": "@etb_8000D438",
++    "@839": "@eti_80024E18",
++    "@843": "@etb_8000D440",
++    "@844": "@eti_80024E24",
++    "@864": "@etb_8000D448",
++    "@865": "@eti_80024E30",
++    "@990": "@etb_8000D450",
++    "@991": "@eti_80024E3C",
++    "@994": "@etb_8000D538",
++    "@995": "@eti_80024F20",
++    "@998": "@etb_8000D540",
++    "@999": "@eti_80024E48",
++    "@1001": "@etb_8000D548",
++    "@1002": "@eti_80024E54",
++    "@1006": "@etb_8000D550",
++    "@1007": "@eti_80024E60",
++    "@1011": "@etb_8000D558",
++    "@1012": "@eti_80024E6C",
++    "@1016": "@etb_8000D560",
++    "@1017": "@eti_80024E78",
++    "@1021": "@etb_8000D568",
++    "@1022": "@eti_80024E84",
++    "@1027": "@etb_8000D570",
++    "@1028": "@eti_80024E90",
++    "@1033": "@etb_8000D578",
++    "@1034": "@eti_80024E9C",
++    "@1038": "@etb_8000D580",
++    "@1039": "@eti_80024EA8",
++    "@1046": "@etb_8000D588",
++    "@1047": "@eti_80024EB4",
++    "@1052": "@etb_8000D590",
++    "@1053": "@eti_80024EC0",
++    "@1073": "@etb_8000D5C4",
++    "@1074": "@eti_80024ECC",
++    "@1095": "@etb_8000D5CC",
++    "@1096": "@eti_80024F2C",
++    "@1208": "@etb_8000D5D4",
++    "@1209": "@eti_80024ED8",
++    "@1273": "@etb_8000D5DC",
++    "@1274": "@eti_80024EE4",
++    "@1287": "@etb_8000D5E4",
++    "@1288": "@eti_80024EF0",
++    "@1308": "@etb_8000D5EC",
++    "@1309": "@eti_80024EFC",
++    "@1316": "@etb_8000D5F4",
++    "@1317": "@eti_80024F08",
++    "@1339": "@etb_8000D5FC",
++    "@1340": "@eti_80024F14",
++    "@969": "lbl_80360248",
++    "@970": "lbl_80360260",
++    "@971": "lbl_80360278",
++    "@972": "lbl_80360290",
++    "@973": "lbl_803602A8",
++    "@974": "lbl_803602C0",
++    "@975": "lbl_803602D8",
++    "@976": "lbl_803602F0",
++    "@977": "lbl_80360308",
++    "@978": "lbl_80360320",
++    "@979": "lbl_80360338",
++    "@980": "lbl_80360350",
++    "@981": "lbl_80360368",
++    "@982": "lbl_80360380",
++    "@983": "lbl_80360398",
++    "@984": "lbl_803603B0",
++    "@985": "lbl_803603C8",
++    "@986": "lbl_803603E0",
++    "@987": "lbl_803603F8",
++    "@988": "lbl_80360410",
++    "@989": "lbl_80360428"
+   },
+   "src/game/ZoneList.cpp": {
+     "__nw__FUl": "Alloc",
