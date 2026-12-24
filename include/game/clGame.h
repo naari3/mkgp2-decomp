@@ -7,7 +7,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct KartModelFiles;
-struct CharacterDataEntry;
+struct CharacterData;
 struct KartDriver;
 struct RaceContextSlot;
 struct RankSlot;
@@ -18,7 +18,7 @@ struct clCamera;
 extern "C" {
 #endif
 
-struct CharacterDataEntry *GetCharacterDataEntry(int id);
+struct CharacterData *GetCharacterDataEntry(int id);
 const char *GetCollisionFilename(void);
 void *GetCourseBgmEntry(void);
 struct clCamera *GetCourseScene3D(void);
@@ -55,10 +55,12 @@ void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *car);
+#ifndef CLGAME_OWNER /* clGame.c defines it with the parameter it reads */
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
+#endif
 void SetReverseRoundFlag(int on);
 void SetSyncTarget(int);
-void SetTimerModeEnabled(int);
+int SetTimerModeEnabled(int enable);
 int VSMode_SeedRandomItemSequence(int, int, int);
 
 #ifdef __cplusplus
