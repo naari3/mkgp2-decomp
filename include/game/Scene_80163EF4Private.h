@@ -30,7 +30,7 @@ unsigned char IsRaceStarted();
 void CarObject_FrameUpdate(void *, int);
 void ItemBox_ProcessPickup(void *, void *, int, int, int, float);
 void RankingMgr_UpdatePositions(void *);
-Checkpoint163 *Path_LookupCheckpointOffset(void *, int, int);
+Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *, Vec *, Vec *);
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);

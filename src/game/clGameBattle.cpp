@@ -678,7 +678,7 @@ float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, in
 unsigned char IsRaceStarted(void);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
 
-float *Path_LookupCheckpointOffset(void *path, int slot, int which);
+float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
@@ -688,7 +688,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-int Race_CompareKartProgress(void *path, int a, int b);
+int Race_CompareKartProgress(struct PathManager *path, int a, int b);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(VsVec a, VsVec b);
 #else
