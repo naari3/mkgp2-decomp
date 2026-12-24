@@ -26,11 +26,7 @@ void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 #include "game/OrthoCam.h"
-void *PreviewLight_Get(void);
-void PreviewLight_Apply(void *l);
-void PreviewLight_Deactivate(void *l);
-void PreviewLight_Release(void);
-void PreviewLight_Acquire(void);
+#include "game/PreviewLight.h"
 void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_SetColorAlphaOnly(clNormal3D *obj, float a, int mode);
 void Object_SetColorRGBA(clNormal3D *obj, int mode, float r, float g, float b, float a);
