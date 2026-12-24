@@ -211,8 +211,7 @@ void CObj_GetInterest(void *cam, void *out);
 void CObj_GetEyePosition(void *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
 void HSD_JObjSetupMatrixSub(void *jobj);
-void ItemEffectBus_SnapshotAndFullReset(void *bus);
-void ItemEffectBus_TickTornadoCooldown(void *bus);
+#include "game/ItemEffectBus.h"
 void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
 float Mtx44_GetPitchOfPosZ_Padded(void *m);
@@ -276,8 +275,6 @@ extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
 extern void NamCamTexture_Restore(void *p);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
-void ItemEffectBus_ApplyItemEventClear(void *bus, int item);
-void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
 void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
