@@ -6976,6 +6976,13 @@ file with the unit's command line and dump .sdata2):
   `float a[2] = {...}`) is an object of its own in .sdata2, written when
   the function is parsed, so ahead of every literal; a literal of the same
   value does not share it.
+- With `-sym on` each source file gets a .text section of its own in the
+  object: the main file's first, then each included file's in the order of
+  inclusion, whatever the order of generation. Literals and exception
+  tables still follow the order of generation. So a function defined in a
+  file included at the top is generated first and placed behind the main
+  file's functions (C units too; checked on Tachometer.c). Check the
+  exception table order before using this: it must agree.
 - So when a unit's pool has a constant ahead of the place its only user
   would put it (Tachometer: RenderDigits' six constants ahead of
   UpdateDisplaySpeed's; clFlowGpPlease: 255 ahead of 640 and 480 in
