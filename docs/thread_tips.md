@@ -9195,6 +9195,19 @@ per function, objdump labels a multi-section object wrongly):
   obj (r27 already in use) and before id (r26 not yet): id, sl2, ev and
   obj are locals of one inline function. With smaller helpers (guard
   update and guard clear only) everything but ev/sl2 matched.
+- The new MainUpdate with the reworked file (Apply inline in car_items.inc,
+  /mnt/project-files/lane1/car_genorder/): the order up to MainUpdate is the
+  target's, but CmuStateBody is no longer expanded. The inline trace
+  (MWCC_TRACE_INLINE, inlt.py in the same folder) gives the reason:
+  ItemEffectTable::Apply is a 0x20-byte wrapper, but its estimate counts
+  SelectAndDispatch and everything below it, 1975 (515 against 512 in
+  ApplyIncomingItem, so it is generated behind it, as in the target);
+  CmuStateBody calls it, so its estimate is 3749. Any limit that expands
+  CmuStateBody also expands Apply (checked at 4000, 8000, 20000), and
+  defining CmuStateBody before Apply's body changes nothing (the estimate is
+  taken when the call is checked). So in the original either the code that
+  calls Apply is not in one inline function with id, sl2, ev and obj, or
+  Apply is not an inline function visible there. Open.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 
