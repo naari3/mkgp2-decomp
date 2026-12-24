@@ -6989,7 +6989,7 @@ adjacent, is the home.
 `float zero = 0.0f;`, `float one = 1.0f;`, `float limit = 1.0f;`, `float
 minimum = 0.0f;`, `float k = 1000.0f;` and the like, never assigned again,
 were left over from matching by hand. Writing the literal at each use
-gives the same object in 37 of 49 cases tried: CarBodyDamage.cpp (8),
+gives the same object in 46 of 60 cases tried (45 applied): CarBodyDamage.cpp (8),
 DrawEffectKartFx.c (9), KartItem.cpp (6), GabyouItem.cpp (3),
 clMrrDisp2.cpp (2), LapBanner.c (3), ReverseChallenge.cpp (2), and one
 each in EffectSteering.c (2 names), G2DLoad.cpp, Scene3D.c,
