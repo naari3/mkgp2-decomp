@@ -107,7 +107,6 @@ void PreloadItemResources(int id);
 struct HSD_JObj *ResolveJointByName(clNormal3D *root, const char *name);
 void SetResourceLoadingFlag(int on);
 extern void SoundChannels_ClearAll();
-void TexMgr_SetTexture(struct TextManager *t, const char *fmt, ...);
 #include "game/TornadoEffect.h"
 #include "game/KartItemRender.h"
 extern void __construct_array();
@@ -164,10 +163,7 @@ extern void NamCam_LoadImage(void *handle, void *buf, void *out);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
-void TextRenderer_Draw(void *a, struct TextManager *b, int c);
 #include "game/TextRenderer_Draw.h"
-void TexMgr_SetScale(struct TextManager *t, float sx, float sy);
-void TexMgr_SetPos(struct TextManager *t, float x, float y);
 extern void JObj_Hide();
 void clNormal3D_Exec(clNormal3D *o);
 void KartDriver_Dtor(void *p, int flag);

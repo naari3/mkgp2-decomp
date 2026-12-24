@@ -32,8 +32,7 @@ struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char*);
 
 
 const char *GetTextureByIdAndLang(int, int);
-void TexMgr_SetTexture(struct TextManager *, const char *, ...);
-void TexMgr_SetPos(struct TextManager*, float, float);
+#include "game/TextRenderer_Draw.h"
 int isJapanese();
 }
 /* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
@@ -157,7 +156,6 @@ extern int SetCourseParams(int, int, int, int);
 extern unsigned char PreloadResource(int);
 #include "game/PlayerData.h"
 #include "game/SpriteGroupCreate.h"
-extern void TexMgr_Apply(void *self);
 }
 
 #include "game/types/InputState.h"
