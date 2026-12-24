@@ -15,6 +15,8 @@
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
@@ -99,8 +101,6 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
-    Vec apPos;
-    Vec apVel;
     int landed;
     int hit;
 
@@ -184,9 +184,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             if (hit == 3 && self->subStep == 1) {
                 sub->homing = 0;
-                apVel = self->velocity;
-                apPos = self->position;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 ItemTracker_SetTrackPhase(self, 0);
                 sub->timers[1] = 5;
