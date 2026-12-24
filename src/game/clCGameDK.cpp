@@ -28,9 +28,7 @@
 #include "game/types/ShotSet.h"
 
 
-/* The kart object's vtable as the destructor uses it (slot 0x0C deletes);
- * CarObject itself is declared without virtuals so that the PlayerCar
- * constructor helper does not emit a vtable. */
+/* The kart object's vtable as the destructor uses it (slot 0x0C deletes). */
 struct VObjSub {
     virtual void Update();
     virtual ~VObjSub();
@@ -308,9 +306,9 @@ static inline int NkShouldHoldBrake(float accel, float brake) {
 
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
-#include "game/types/CarObject.h"
+
 static inline int GetChara() { return g_characterId; }
-#include "game/types/PlayerCar.h"
+
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
@@ -424,7 +422,7 @@ clCGameDK::clCGameDK() {
     g_pcbSlotMode = 0;
     clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, 0, &z);
-    car = (clCarObject *)new PlayerCar(&x, &z, GetChara(), 0, 1);
+    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
     {
         KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
