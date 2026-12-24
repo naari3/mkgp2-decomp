@@ -7464,7 +7464,15 @@
   },
   "src/game/misc3d/RainScreen.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@26": "@etb_80011F20",
+    "@27": "@eti_80026F30",
+    "@48": "@etb_80011F28",
+    "@49": "@eti_80026F3C",
+    "@59": "@etb_80011F30",
+    "@60": "@eti_80026F48",
+    "@100": "@etb_80011F38",
+    "@101": "@eti_80026F54"
   },
   "src/game/objview/clRipple.cpp": {
     "__nw__FUl": "Alloc",

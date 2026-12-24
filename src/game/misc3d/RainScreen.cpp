@@ -18,37 +18,25 @@ extern void Object_SetJObjPositionXYZ(void *, float, float, float);
 extern void Object_SetJObjScaleXYZ(void *, float, float, float);
 extern void Object_RenderJObjTree(void *, int);
 
-static inline void SetHidden(void *dobj, int hidden) {
-    if (dobj != 0) {
-        if (hidden == 0) HSD_DObjClearFlags(dobj, 1);
-        else HSD_DObjSetFlags(dobj, 1);
-    }
-}
-
-/* fakematch (pragma): opt_propagation off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * The target really compares two zeros it has loaded into registers
- * (`li r0,0 ... li r4,0; cmpw r4,r0; bne`) and leaves Draw altogether when
- * the display object is null. Tried 12-23: the unit's SetHidden inline with
- * a literal 0 folds the test away (136 bytes for 164). */
-#pragma opt_propagation off
-/* Draw: draws the visible rain overlay at its place and size. */
+/* Draw: draws the rain overlay at its place and size, one pass per drop
+ * layer with only that layer shown. There is one layer (dobjs[1]), so both
+ * loops run once; the target still compares the two loop counters
+ * (`li r4,0; cmpw r4,r0`) and skips the pass when the layer is missing. */
 void RainScreen::Draw() {
     if (this->model != 0 && this->visible != 0) {
-        struct HSD_DObj *dobj = this->dobjs[0];
-        int hidden = 0;
-        if (dobj == 0) return;
-        {
-            int z = 0;
-            if (z == hidden) HSD_DObjClearFlags(dobj, 1);
-            else HSD_DObjSetFlags(dobj, 1);
+        for (int i = 0; i < 1; i++) {
+            if (this->dobjs[i] != 0) {
+                for (int j = 0; j < 1; j++) {
+                    if (j == i) HSD_DObjClearFlags(this->dobjs[j], 1);
+                    else HSD_DObjSetFlags(this->dobjs[j], 1);
+                }
+                Object_SetJObjPositionXYZ(this->model, this->pos.x, this->pos.y, this->pos.z);
+                Object_SetJObjScaleXYZ(this->model, this->scale, this->scale, this->scale);
+                Object_RenderJObjTree(this->model, 7);
+            }
         }
-        Object_SetJObjPositionXYZ(this->model, this->pos.x, this->pos.y, this->pos.z);
-        Object_SetJObjScaleXYZ(this->model, this->scale, this->scale, this->scale);
-        Object_RenderJObjTree(this->model, 7);
     }
 }
-#pragma opt_propagation reset
 
 
 #include "game/types/CameraFrustum.h"

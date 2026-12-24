@@ -6849,6 +6849,34 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## Two constants compared in registers: loops that run once (12-24)
+
+RainScreen::Draw was held by `#pragma opt_propagation off` because the
+target loads two zeros and compares them (`li r0,0 ... li r4,0; cmpw r4,r0;
+bne`). Those are two loop counters. The class has `dobjs[1]`, and the
+source loops over the layers twice:
+
+    for (int i = 0; i < 1; i++) {
+        if (dobjs[i] != 0) {
+            for (int j = 0; j < 1; j++) {
+                if (j == i) HSD_DObjClearFlags(dobjs[j], 1);
+                else HSD_DObjSetFlags(dobjs[j], 1);
+            }
+            ... position, scale, render ...
+        }
+    }
+
+The loops are removed (one pass each), but the counters are not constants
+to the propagator, so `j == i` stays a register compare. Signs: an array of
+one element (or a count the constructor compares with `i < 1`), a compare
+of two freshly loaded equal constants, a null test that skips more than the
+statement it seems to guard. The order of the operands matters (`i == j`
+swaps the compare), and so does writing the test in place: through an inline
+taking `j != i` the compare becomes `cmpwi r0, 0`.
+
+The other "pragma" marks that say "the target does not come out without it"
+are worth reading for the same thing before trying statement orders.
+
 ## One local reassigned, read through a reference: "all but the last copy differ" (12-24)
 
 FlowPanel::SetPos and ::Open place three texts and three icons from
