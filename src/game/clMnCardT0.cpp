@@ -115,17 +115,18 @@ inline void clMnCardT0::Close() {
 
 void clMnCardT0::Advance() { clMnCardT0 *self = this;
 
-    void *p = self->seq->Find(2);
-    if (p) self->result = dynamic_cast<clMnCardT00 *>((clMnTaskInterface *)p)->cursor;
+    int mode;
+    clMnTaskInterface *p = self->seq->Find(2);
+    if (p) self->result = dynamic_cast<clMnCardT00 *>(p)->cursor;
     int n = 0;
-    if (p) n = dynamic_cast<clMnCardT00 *>((clMnTaskInterface *)p)->timer;
+    if (p) n = dynamic_cast<clMnCardT00 *>(p)->timer;
     clMnTaskInterface *o = self->seq->Find(8);
     if (o) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(o), n);
     if (!p) {
-        p = (void *)clMnSetting_GetInstance()->mode;
+        mode = clMnSetting_GetInstance()->mode;
         if (self->result == 0) {
             if (Sci2Card_GetUnpackStatusCode() == 5) {
-                if ((int)p == 2) self->state = 8;
+                if (mode == 2) self->state = 8;
                 else {
                     FlowSceneList *list = self->seq.get();
                     list->Add(new clMnCardT02(0, 4), 0);
@@ -133,7 +134,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
                     self->state = 5;
                 }
             } else self->state = 8;
-        } else if ((int)p == 2) self->state = 8;
+        } else if (mode == 2) self->state = 8;
         else if (Sci2Card_GetReceiptTestFlag()) {
             self->fade->Set(0, 0x78, 0x78);
             MsgPopup_Open(10);
