@@ -16,7 +16,7 @@ C_REGION_END
 extern "C" {
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
 extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *c, int timer);

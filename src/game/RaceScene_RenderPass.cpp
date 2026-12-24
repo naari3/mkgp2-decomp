@@ -233,7 +233,7 @@ int rand(void);
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);

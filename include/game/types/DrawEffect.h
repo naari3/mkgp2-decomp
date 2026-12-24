@@ -6,6 +6,8 @@
 
 struct KartDriver;
 struct AnimState;
+struct ItemObject;
+struct DebrisResponder;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
  * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
@@ -37,6 +39,8 @@ struct DrawEffect {
     /* 0x0CA */ unsigned char pad_0CA[0x2];
     /* 0x0CC */ union {
         unsigned char *target;  /* object the effect follows */
+        struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
+        struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
         struct AnimState *animations[2];
     };
     /* 0x0D4 */ unsigned char pad_0D4[0x8];

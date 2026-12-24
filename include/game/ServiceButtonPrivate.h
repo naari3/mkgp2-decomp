@@ -21,7 +21,7 @@ struct Sci2Card;
 unsigned char Sci2Card_IsIdleOrExhausted(struct Sci2Card *);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *,int);
+#include "game/InputMgr.h"
 void AcLib_DisableCoinInput();
 void SetSyncTarget(int);
 void Timer_Decrement();

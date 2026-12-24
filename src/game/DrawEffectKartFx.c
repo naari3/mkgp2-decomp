@@ -4662,9 +4662,9 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
         Vec3_Add_DestFirst(&pos, &pos, &d);
         size = KartCharacterParam_GetFxSizeFactor(self->driver);
         if (self->slot.visible) {
-            Effect_TwoChildRotate_FromPhase150(self->child, pos, size, 1.0f);
+            Effect_TwoChildRotate_FromPhase150(self->children[0], pos, size, 1.0f);
         } else {
-            Effect_TwoChildRotate_FromPhase150(self->child, pos, size, 0.0f);
+            Effect_TwoChildRotate_FromPhase150(self->children[0], pos, size, 0.0f);
         }
         Vec3_Copy(&self->pos, &pos);
     }
@@ -5409,9 +5409,9 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
         self->slot.visible = 1;
     }
     if (self->slot.visible) {
-        CoinJumpFx_UpdateParticleGrid(self->child, self->pos, self->scale, self->slot.alpha);
+        CoinJumpFx_UpdateParticleGrid(self->children[0], self->pos, self->scale, self->slot.alpha);
     } else {
-        CoinJumpFx_UpdateParticleGrid(self->child, self->pos, self->scale, 0.0f);
+        CoinJumpFx_UpdateParticleGrid(self->children[0], self->pos, self->scale, 0.0f);
     }
 }
 

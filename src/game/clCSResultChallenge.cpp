@@ -30,7 +30,7 @@ const char *GetTextureByIdAndLang(int id, int lang);
 extern int g_cupId;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
 int rand(void);

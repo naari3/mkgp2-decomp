@@ -6,7 +6,7 @@ extern "C" {
 extern const int g_mnProceedButtons;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 void MsgPopup_Close();
 int MsgPopup_GetCurrent();
 }

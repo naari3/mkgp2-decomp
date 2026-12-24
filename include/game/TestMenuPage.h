@@ -15,7 +15,7 @@ extern "C" {
 extern char lbl_8030E598[];
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 #include "game/DisplayContext.h"
 }
 

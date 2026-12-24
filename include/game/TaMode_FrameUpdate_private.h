@@ -18,11 +18,7 @@ extern clRankLog *g_rankLog; /* the includer declares clRankLog outside namespac
 extern struct clScreenEffect *g_screenEffect;
 extern unsigned char g_raceEnded;
 extern int g_ccClass;
-#ifdef __MWERKS__
-extern class clCarObject *g_carObjects[];
-#else /* this namespace sees g_carObjects with another type: a view of the same object */
-static class clCarObject * *const g_carObjects = (class clCarObject * *)::g_carObjects;
-#endif
+extern ::clCarObject *g_carObjects[];
 extern PlayerData g_playerData;
 extern unsigned char g_rendererGateFlag;
 extern float g_raceTimeRemaining;
@@ -39,20 +35,16 @@ extern void *g_playerRenderObj;
 extern int g_cupId;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
-#ifdef __MWERKS__
-extern void *g_weatherSystem;
-#else /* this namespace sees g_weatherSystem with another type: a view of the same object */
-static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
-#endif
+extern ::WeatherSystem *g_weatherSystem;
 extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
-float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);
+float CalcSoundDirection(::KartDriver *render, ::PathManager *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
@@ -105,18 +97,9 @@ extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
 extern ::ItemSelectChildSprite *g_taSound;
-#ifdef __MWERKS__
-extern void *g_taPathManager;
-extern class clCarObject *g_taGhostCar;
-#else /* this namespace sees them with another type: views of the same objects */
-static void * &g_taPathManager = *(void * *)&::g_taPathManager;
-static class clCarObject * &g_taGhostCar = *(class clCarObject * *)&::g_taGhostCar;
-#endif
-#ifdef __MWERKS__
-extern void *g_raceCamera;
-#else /* this namespace sees g_raceCamera with another type: a view of the same object */
-static void * &g_raceCamera = *(void * *)&::g_raceCamera;
-#endif
+extern ::PathManager *g_taPathManager;
+extern ::clCarObject *g_taGhostCar;
+extern ::clShadow *g_raceCamera;
 #ifdef __MWERKS__
 extern TaGhostFrame *g_taGhostCursor;
 #else /* this namespace sees g_taGhostCursor with another type: a view of the same object */
@@ -146,7 +129,6 @@ void RankLog_OnPlayerVictory(clRankLog *, int, int);
 TaBookend *TaMode_GetDemoCameraBookend(void);
 void Vec3_Subtract(const Vec *, const Vec *, Vec *);
 void Vec3_Normalize(const Vec *, Vec *);
-void SceneRender_SetViewportRect(void *, float, float, float, float, float, float);
 int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
 
 void PlayStats_IncTaBestRecord(void);

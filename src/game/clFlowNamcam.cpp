@@ -41,7 +41,7 @@ extern "C" {
 
 struct InputManager;
 struct InputManager *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 void GX_BeginDraw(void);
 void GXTexModeSync(void);
 int GetDisplayBufferIndex(void);
@@ -58,7 +58,7 @@ void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);
 void NamCam_Init(void);
 void SetSyncTarget(int);
-int GetCoinMilage(void *playerData);
+int GetCoinMilage(PlayerData *playerData);
 int rand(void);
 u8 IsCardValid(void);
 void *AllocArray(int);

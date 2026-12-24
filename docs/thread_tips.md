@@ -6928,6 +6928,15 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Short strings that only a table points at: write them in the table (12-24, fable thread)
+
+`tools/own_pool.py` looks for pool entries that code reads, so a `-rostr`
+unit whose table initialisers point at strings of up to 7 characters
+("no code reads it") is refused. Write the strings into the initialisers
+by hand and run `tools/own_pool_manual.py game/<unit> LO HI`: the short
+strings land in .sdata2 in the order the table names them first
+(ItemClassTable.c, 34 names; ItemModelTables.c, 3).
+
 ## Integer constants read from .sdata2 are another file's objects (12-24, fable thread)
 
 Measured with clButtonLamp.cpp's flags: an integer or char constant the
@@ -6955,10 +6964,9 @@ front of the double).
 The same reading for pointers: CardPrintFlow.cpp copies eight `const
 char *const` at start-up (a static initialiser, so it did not see their
 values); they are defined in CardSetupFlowDraw.cpp, which also defines the
-tables they point at. `tools/own_pool_manual.py` compares wrongly when the
-unit has weak sqrtf statics and relocated pool entries (the relocations
-are not shifted with `OWN_POOL_DROP_WEAK=1`): edit splits.txt and the
-autodata file by hand there and let the clean build judge.
+tables they point at. (`tools/own_pool_manual.py` with
+`OWN_POOL_DROP_WEAK=1` compared the relocated words at the wrong place
+then; fixed the same day.)
 In C a function's float literals are numbered before its int to float
 conversion constants (per function, in source order of the functions);
 DisplayContext.c's pool has the two conversion constants first, so a

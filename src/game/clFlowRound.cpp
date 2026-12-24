@@ -138,7 +138,7 @@ static inline void DrawSprite(void *spr) {
 extern "C" {
 struct InputManager;
 struct InputManager *GetInputManager(void);
-void InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 unsigned char IsItemSelectAllowed(void);
 void SetCourseParams(int cup, int longRound, int variant, int reverse);
 extern signed char g_flowHintFade;

@@ -53,7 +53,7 @@ extern bool g_miyazakiViewerDrawNormals;
 extern unsigned char g_miyazakiViewerMenuShown, g_dbgMenuActive;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 unsigned char MiyazakiConsole_AddPathNode();
 void HSD_CObjSetEyePosition(void *, const Vec3f *);
 void HSD_CObjSetInterest(void *, const Vec3f *);

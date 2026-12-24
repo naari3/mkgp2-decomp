@@ -29,6 +29,10 @@ extern "C" {
 
 }
 class clRankLog;
+class clCarObject;
+struct PathManager;
+struct WeatherSystem;
+class clShadow;
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/Scene3D.h"
@@ -153,31 +157,15 @@ namespace tadtor {
 
 extern "C" {
 extern char __vt__11clGameWorld[];
-#ifdef __MWERKS__
 extern struct WeatherSystem *g_weatherSystem;
-#else /* this namespace sees g_weatherSystem with another type: a view of the same object */
-static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
-#endif
-#ifdef __MWERKS__
 extern clCarObject *g_carObjects[];
-#else /* this namespace sees g_carObjects with another type: a view of the same object */
-static clCarObject * *const g_carObjects = (clCarObject * *)::g_carObjects;
-#endif
 #ifdef __MWERKS__
 extern void *g_itemSelects[];
 #else /* this namespace sees g_itemSelects with another type: a view of the same object */
 static void * *const g_itemSelects = (void * *)::g_itemSelects;
 #endif
-#ifdef __MWERKS__
 extern struct PathManager *g_taPathManager;
-#else /* this namespace sees g_taPathManager with another type: a view of the same object */
-static void * &g_taPathManager = *(void * *)&::g_taPathManager;
-#endif
-#ifdef __MWERKS__
 extern clCarObject *g_taGhostCar;
-#else /* this namespace sees g_taGhostCar with another type: a view of the same object */
-static clCarObject * &g_taGhostCar = *(clCarObject * *)&::g_taGhostCar;
-#endif
 extern void *g_taGhostFileData;
 extern ::ItemSelectChildSprite *g_taSound;
 #ifdef __MWERKS__
@@ -191,17 +179,8 @@ extern Deletable *g_screenEffect;
 static Deletable * &g_screenEffect = *(Deletable * *)&tafu::g_screenEffect;
 #endif
 extern Deletable *g_courseData;
-#ifdef __MWERKS__
 extern class clShadow *g_raceCamera;
-#else /* this namespace sees g_raceCamera with another type: a view of the same object */
-static void * &g_raceCamera = *(void * *)&::g_raceCamera;
-#endif
 
-#ifdef __MWERKS__
-void SetActiveCamera(void *cam, int flag);
-#else /* this namespace declares SetActiveCamera with other types: a view of the same object */
-static inline void SetActiveCamera(void * a0, int a1) { ((void (*)(void *, int))&::SetActiveCamera)(a0, a1); }
-#endif
 void ItemShowcase_dtor(void *p, int flag);
 void ProcessSystemTick(const char *msg);
 void Tachometer_Destroy(void);
@@ -415,10 +394,10 @@ clGameTimeAttack::~clGameTimeAttack()
     using namespace tadtor;
 
     if (tadtor::g_weatherSystem != 0) {
-        delete (WeatherSystem *)tadtor::g_weatherSystem;
+        delete tadtor::g_weatherSystem;
         tadtor::g_weatherSystem = 0;
     }
-    tadtor::SetActiveCamera(0, 0);
+    ::SetActiveCamera(0, 0);
     delete tadtor::g_taGhostCar;
     MemoryManager_Free(tadtor::g_taGhostFileData);
     tadtor::g_taGhostCar = 0;
@@ -487,7 +466,7 @@ int clGameTimeAttack::Update()
     float accel = 0.0f;
     float steer, brake;
     signed char coins;
-    void *camera;
+    clShadow *camera;
     signed char started;
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (tafu::g_taSound) tafu::g_taSound->Update(__ptmf_test(taMemberFunction) != 0);
@@ -614,7 +593,7 @@ int clGameTimeAttack::Update()
             CObj_ApplyViewport(scene, &book->target);
         }
         camera = tafu::g_raceCamera;
-        SceneRender_SetViewportRect(camera,
+        camera->SetViewport(
             (tafu::g_carObjects[0])->GetTransformMatrix()[12],
             (tafu::g_carObjects[0])->GetTransformMatrix()[13],
             (tafu::g_carObjects[0])->GetTransformMatrix()[14],
@@ -709,7 +688,7 @@ int clGameTimeAttack::Update()
     }
     hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxMgr());
-    if (tafu::g_weatherSystem) ((WeatherSystem *)tafu::g_weatherSystem)->Update();
+    if (tafu::g_weatherSystem) tafu::g_weatherSystem->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;
 }

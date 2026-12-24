@@ -724,12 +724,8 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern void *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
-extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
-extern int *NokoNokoChallenge_GetCoinDivisor(void);
-extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
-extern void NokoNokoChallenge_SaveResult(void *, int, int);
-extern int NokoNokoChallenge_TransitionToResult(void *self);
+#include "game/InputMgr.h"
+#include "game/MiniGame.h"
 extern void PathManager_UpdateAll(void *);
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
@@ -779,7 +775,7 @@ int clCGameRB::Update()
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     {
-    unsigned char flag;
+    int flag;
     clInputInterface *input = (clInputInterface *)InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_raceEnded != 1) {
         float accelerator;
@@ -842,7 +838,7 @@ int clCGameRB::Update()
     if (finished) {
         if (resultFrames == 0) {
             if (won) {
-                SetCoinCount(*NokoNokoChallenge_GetCoinDivisor());
+                SetCoinCount(NokoNokoChallenge_GetCoinDivisor()->divisor);
                 hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), 15);
                 WeatherSystem_OnFinish(1);
             } else {
@@ -1469,7 +1465,7 @@ extern void ClRomTable_PurgeAll();
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/MemoryManager_Alloc.h"
-extern void Path_ResetCursorForKart(void *, int);
+extern void Path_ResetCursorForKart(PathManager *, int);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
@@ -1586,7 +1582,6 @@ extern "C" {
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
 extern void CourseObjectManager_Init();
-extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -1635,7 +1630,7 @@ clCGameRB::clCGameRB() {
     finished = 0;
     won = 0;
     resultFrames = 0;
-    course = MiniGame_GetCourseData();
+    course = (void *)MiniGame_GetCourseData();
     DrawManager_GetOrCreate();
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();

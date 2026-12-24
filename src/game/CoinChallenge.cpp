@@ -310,9 +310,9 @@ struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 unsigned char IsRaceStarted();
-unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *, int);
+#include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
@@ -328,10 +328,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_RecomputeCull(void *);
 #include "game/CoinMilage.h"
-int NokoNokoChallenge_CalcResultText(void *, int, int);
-void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
 #include "game/CObjLineBuffer.h"
-int NokoNokoChallenge_TransitionToResult(void *);
 
 /* destructor */
 #include "game/BootDispatcher.h"
@@ -356,7 +353,7 @@ struct CICar;
 const char** GetKartModelNameEntry(int,int);
 void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
-const float* MiniGame_GetCourseData(); int* NokoNokoChallenge_GetCoinDivisor();
+
 void CourseObjects_Activate();
 }
 
@@ -500,7 +497,7 @@ clCGameYI::clCGameYI() {
     CoinIcons* display=icons;
     SpriteLayer_SetResource(display->icons[5],0x14BA);
     SpriteLayer_SetResource(display->icons[4],0x1ECD);
-    awards=0; divisor=*NokoNokoChallenge_GetCoinDivisor();
+    awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
     int highRound=(g_roundIndex>=4) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound],1);
     CourseObjects_Activate();

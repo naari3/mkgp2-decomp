@@ -4,12 +4,16 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+struct clLineManager;
+struct Waypoint;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
+struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int idx);
+int CourseData_ResolveByKey(struct clLineManager *courseData, const struct Waypoint *path);
 
 #ifdef __cplusplus
 }

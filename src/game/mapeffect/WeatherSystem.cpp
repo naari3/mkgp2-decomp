@@ -14,17 +14,17 @@
 #include "game/types/WeatherSystem.h"
 #include "game/GameIds.h"
 
-typedef struct Vec16B { float x,y,z; } Vec16B;
+#include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 extern "C" {
 extern KartDriver *GetKartSlotKartVariant(int);
 extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void PSMTXCopy(const float *, float *);
-extern void Vec3_Subtract(const Vec16B *, const Vec16B *, Vec16B *);
-extern float PSVECSquareMag(const Vec16B *);
-extern float Vec3_Magnitude(const Vec16B *);
-extern void Vec3_Normalize(const Vec16B *, Vec16B *);
-extern float Vec3_Dot(const Vec16B *, const Vec16B *);
+extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
+extern float PSVECSquareMag(const Vec *);
+extern float Vec3_Magnitude(const Vec *);
+extern void Vec3_Normalize(const Vec *, Vec *);
+extern float Vec3_Dot(const Vec *, const Vec *);
 extern float Saturate_Double(float, float, float);
 extern void clStream_setVolume(int, unsigned char);
 extern unsigned char ClSound_PlayBgmStream(int, int);
@@ -372,7 +372,7 @@ void WeatherSystem::Command(unsigned int cmd, int arg) {
     }
 }
 
-static inline void KartPosition(KartDriver *k, Vec16B *p) {
+static inline void KartPosition(KartDriver *k, Vec *p) {
     p->x=KartDriver_GetKartRootMtx(k)[3];
     p->y=KartDriver_GetKartRootMtx(k)[7];
     p->z=KartDriver_GetKartRootMtx(k)[11];
@@ -392,7 +392,7 @@ void WeatherSystem::Update() {
         float old=this->duck;
         if (!this->muted) {
             if (this->player >= 0) {
-                Vec16B p, q, delta;
+                Vec p, q, delta;
                 int i;
                 int nearest=-1;
                 float dist;

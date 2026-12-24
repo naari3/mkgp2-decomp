@@ -5,33 +5,29 @@
  * MWCC puts the names of up to 8 bytes in .sdata2, the longer ones in
  * .rodata ahead of the table. */
 
-typedef struct SceneDef {
-    void (*create)(void);
-    const char *name;
-    unsigned int flags;
-} SceneDef;
+#include "game/types/FlowEntry.h"
 
 #include "game/ChallengeDemo_Create.h"
-extern void DbgScene00_SpriteViewer_Ctor(void);
-extern void GameMode_CharacterSelect_Ctor(void);
-extern void GameMode_DispatchSceneInit(void);
-extern void GameMode_StageSelect_Ctor(void);
-extern void GameMode_Title_Ctor(void);
-extern void MiniGame_CreateByCourseid(void);
-extern void OpenFullServiceMenu(void);
-extern void VSModeIntro_Ctor(void);
-extern void VolumeCalibration_Ctor(void);
-extern void YamanaScene_Create(void);
-extern void clEzTop_Create(void);
-extern void clFlashViewer_Create(void);
-extern void clLiveTest_Create(void);
-extern void clMiyazaki_Create(void);
-extern void clMiyoshiCardCreate_Ctor(void);
-extern void clResult_Create(void);
-extern void clSpriteViewer_Create(void);
-extern void clYokome_Create(void);
+extern struct FlowObject *DbgScene00_SpriteViewer_Ctor(void);
+extern struct FlowObject *GameMode_CharacterSelect_Ctor(void);
+extern struct FlowObject *GameMode_DispatchSceneInit(void);
+extern struct FlowObject *GameMode_StageSelect_Ctor(void);
+extern struct FlowObject *GameMode_Title_Ctor(void);
+extern struct FlowObject *MiniGame_CreateByCourseid(void);
+extern struct FlowObject *OpenFullServiceMenu(void);
+extern struct FlowObject *VSModeIntro_Ctor(void);
+extern struct FlowObject *VolumeCalibration_Ctor(void);
+extern struct FlowObject *YamanaScene_Create(void);
+extern struct FlowObject *clEzTop_Create(void);
+extern struct FlowObject *clFlashViewer_Create(void);
+extern struct FlowObject *clLiveTest_Create(void);
+extern struct FlowObject *clMiyazaki_Create(void);
+extern struct FlowObject *clMiyoshiCardCreate_Ctor(void);
+extern struct FlowObject *clResult_Create(void);
+extern struct FlowObject *clSpriteViewer_Create(void);
+extern struct FlowObject *clYokome_Create(void);
 
-const SceneDef g_sceneDefs[21] = {
+const FlowEntry g_sceneDefs[21] = {
     { GameMode_Title_Ctor, "Title", 0x10000 },
     { GameMode_StageSelect_Ctor, "ModeSelect", 0x10000 },
     { clEzTop_Create, "Game", 0x1000000 },

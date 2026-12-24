@@ -145,7 +145,7 @@ extern int g_gameMode;
 extern PlayerData g_playerData;
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern void InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 extern void SetKartVariant(int v);
 }
 
@@ -156,7 +156,7 @@ extern "C" {
 extern void SetSyncTarget(int);
 extern void SetCourseParams(int, int, int, int);
 extern void PreloadResource(int);
-extern int GetCoinMilage(void *playerData);
+extern int GetCoinMilage(PlayerData *playerData);
 extern unsigned char IsCardValid(void);
 extern void TexMgr_Apply(void *self);
 }

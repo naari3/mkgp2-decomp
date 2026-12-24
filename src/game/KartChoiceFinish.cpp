@@ -13,7 +13,7 @@ class clRankLog;
 extern clRankLog *g_rankLog;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 void SpriteHandle_DrawAllLayersThunk2();
 void SetKartVariant(int);
 void CardSession_Reset();

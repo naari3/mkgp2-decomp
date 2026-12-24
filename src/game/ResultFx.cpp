@@ -51,7 +51,7 @@ extern void SpriteHandle_SetActiveFlag(int h, int f);
 extern void SpriteHandle_RecomputeCull(int h);
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float g_pedalPromptX, g_pedalPromptY;

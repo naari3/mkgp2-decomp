@@ -10,6 +10,8 @@ int Path_CountWaypointsAndSnapGround(void *);
 #include "game/DVDLoad.h"
 }
 #include "game/types/teSingleton.h"
+#include "game/types/PathCursor.h"
+#include "game/clLineManager.h"
 class clLineManager : public teSingleton<clLineManager> {
 public:
     void *keys;
@@ -60,20 +62,20 @@ extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
     return CourseData_Current();
 }
 
-extern "C" void *CourseData_GetPath(clLineManager *p, int idx) {
+extern "C" Waypoint *CourseData_GetPath(clLineManager *p, int idx) {
     if (idx < 0 || idx >= 6) return 0;
-    return ((void **)p->keys)[idx];
+    return ((Waypoint **)p->keys)[idx];
 }
 
 extern "C" void *CourseData_GetDefaultPathKey(clLineManager *p) {
     return ((void **)p->keys)[6];
 }
 
-extern "C" int CourseData_ResolveByKey(clLineManager *p, unsigned int key) {
-    unsigned int *keys = (unsigned int *)p->keys;
+extern "C" int CourseData_ResolveByKey(clLineManager *p, const Waypoint *path) {
+    Waypoint **keys = (Waypoint **)p->keys;
     int i = 0;
     while (*keys != 0) {
-        if (*keys == key) {
+        if (*keys == path) {
             return p->values[i];
         }
         keys++;

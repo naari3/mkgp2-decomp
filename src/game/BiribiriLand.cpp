@@ -132,10 +132,6 @@ extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 } /* extern "C" */
 #include "game/types/clInputInterface.h"
 
-typedef struct BiribiriCoinRank {
-    int time;
-    int coins;
-} BiribiriCoinRank;
 
 typedef float BiribiriMtx[3][4];
 
@@ -143,18 +139,23 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 #include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(struct KartDriver *obj);
 void KartMovement_ResetOnGoal(struct KartDriver *obj);
 void KartMovement_ResetOnTimeout(struct KartDriver *obj);
 void KartReaction_Rear(struct KartDriver *obj);
 int MiniGame_GetTimerValue(void);
-int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
-BiribiriCoinRank **NokoNokoChallenge_GetCoinDivisor(void);
-unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, bool brake);
-void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
-int NokoNokoChallenge_TransitionToResult(void *self);
+#include "game/types/CoinTable.h"
+/* MiniGame.c's challenge helpers, as MiniGame.h declares them, except that
+ * the brake flag is a bool here: this unit passes its condition directly
+ * (no mask before the call), the others pass an int. */
+struct clCGame;
+int NokoNokoChallenge_CalcResultText(struct clCGame *self, unsigned char goal, int text);
+CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
+unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, bool brake);
+void NokoNokoChallenge_SaveResult(struct clCGame *self, int coins, unsigned int won);
+int NokoNokoChallenge_TransitionToResult(struct clCGame *self);
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);
@@ -422,12 +423,12 @@ int clCGamePC::Update()
             int coins;
             time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
             coins = 0;
-            BiribiriCoinRank **ranks = NokoNokoChallenge_GetCoinDivisor();
+            CoinTable *ranks = NokoNokoChallenge_GetCoinDivisor();
             if (ranks != 0 && self->success == 1) {
                 int i;
-                for (i = 0; (*ranks)[i].coins > 0; i++) {
-                    if (time <= (*ranks)[i].time) {
-                        coins = (*ranks)[i].coins;
+                for (i = 0; ranks->steps[i].coins > 0; i++) {
+                    if (time <= ranks->steps[i].threshold) {
+                        coins = ranks->steps[i].coins;
                         break;
                     }
                 }

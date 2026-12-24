@@ -50,7 +50,7 @@ const int lbl_8039E9A0[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 }
-static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
+static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 
 #include "game/types/clFlowProcess.h"
 #include "game/types/InputState.h"
@@ -74,7 +74,7 @@ unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
 int GetCoinMilage(PlayerData *);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-void InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 
 
@@ -91,7 +91,7 @@ void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }
-static inline void copy_position(FKVec* destination, const FKVec* source) { *destination = *source; }
+static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
 static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }
 struct FKParams { int v[5]; };
 
@@ -153,7 +153,7 @@ short g_kartSelectCharaSprites[14] = {
 static void SetupDrivers(clFlowKart *self, int character);
 
 clFlowKart::clFlowKart() {
-    FKVec vector;
+    Vec vector;
     float z, zero, initialScale;
     int character;
     SetSyncTarget(15);

@@ -39,7 +39,7 @@ extern PlayerData g_playerData;
 extern InputState *g_pInputState;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 int ItemUnlock_Get(int group, int slot);
 const char *Item_GetLocalizedName(int item);
 const char *Item_GetLocalizedVariantText(int item, int kind);
@@ -92,7 +92,7 @@ void ResCtrl_Clear(ResCtrl *ctrl);
 void SpritePairOwner_Reset(SpritePairOwner *ind);
 void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
 void TexMgr_SetScale(TextManager *text, float sx, float sy);
-int GetCoinMilage(void *pd);
+int GetCoinMilage(PlayerData *pd);
 class clRankLog;
 const char *get_title_name_global(clRankLog *mgr);
 extern clRankLog *g_rankLog;

@@ -5,7 +5,6 @@
 
 struct Vec;
 struct Vec3c;
-struct DebrisVec;
 
 typedef struct DebrisBurst DebrisBurst;
 struct DebrisBurst {
@@ -21,7 +20,7 @@ struct DebrisBurst {
         }
     }
     void Burst(const struct Vec *pos, float dx, float dy, float dz);
-    void Start(const Vec3c &pos, const DebrisVec &direction);
+    void Start(const Vec3c &pos, const struct Vec &direction);
 #endif
 };
 

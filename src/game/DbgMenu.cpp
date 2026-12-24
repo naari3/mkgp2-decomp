@@ -2,6 +2,7 @@
  * clHidaka and clHidaka_test01..13 own compiler-emitted vtables and RTTI.
  * The unconverted test00 scene keeps its existing external table. */
 
+#include "game/AnimState.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/KartPreview.h"
 #include "game/sprite/Sprite.h"
@@ -128,7 +129,7 @@ typedef struct ScaleVec {
 extern "C" {
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
 extern void Frame_SetClearColor(int r, int g, int b, int a);
 extern void DrawManager_GetOrCreate(void);
@@ -209,8 +210,6 @@ extern void GXSetCurrentMtx(int id);
 extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
 extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int a);
-extern void AnimState_Reset(void *anim, void *src);
-extern unsigned char AnimState_Step(void *anim);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern unsigned char g_dbgParticleResTree[];
 extern Particle g_dbgParticles[500];
@@ -285,7 +284,6 @@ extern "C" {
 extern int g_sprMng2TestResStopCount;
 extern int g_sprMng2TestResStops[];
 extern void *g_dbgLoadedTlut[16];
-extern void AnimState_New(void *anim, void *src);
 }
 
 static inline void SceneBase_Init(void *p)
@@ -652,7 +650,7 @@ static inline void Particle_Reset(Particle *e, void *anim)
     e->id = -1;
     e->type = 0;
     e->done = 0;
-    AnimState_Reset(e->anim, anim);
+    AnimState_Reset((struct AnimState *)e->anim, anim);
 }
 
 static inline int Particle_Spawn(void *anim)
@@ -697,7 +695,7 @@ static inline void Particle_UpdatePool(void)
         char *state = &g_dbgParticleUsed[i];
         Particle *e = &g_dbgParticles[i];
         if (*state) {
-            e->done = AnimState_Step(e->anim);
+            e->done = AnimState_Step((struct AnimState *)e->anim);
             if (e->handle == 0 && e->id != -1) {
                 ResCtrl r;
                 ResCtrl_Clear(&r);
@@ -869,7 +867,7 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
 
 Particle::Particle()
 {
-    AnimState_New(anim, 0);
+    AnimState_New((struct AnimState *)anim, 0);
     Particle_Reset(this, 0);
     handle = 0;
 }

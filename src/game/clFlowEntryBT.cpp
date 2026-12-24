@@ -29,7 +29,7 @@ int g_entryBTPeerAnimIds[5] = {
 };
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);

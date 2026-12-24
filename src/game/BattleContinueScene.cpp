@@ -70,7 +70,7 @@ void CourseBanner_Update(CourseBanner *b);
 float PcbSyncTable_LookupValueByState(int state);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 }
 
 static inline clTimerDisp *ItemMsg_Get() {

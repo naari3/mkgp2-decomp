@@ -1,3 +1,5 @@
+#define CLMAPEFFECT_OWNER
+#include "game/types/clMapEffect.h"
 #pragma cplusplus off
 #include "game/types/c_region.h"
 #include "game/Scene3D.h"
@@ -40,7 +42,7 @@ void ObjectChain_Unused(float *out) {
 void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, void *obj, float hi, float lo) {
     {
         ChainMtx *mtx;
-        ChainVec pos;
+        Vec pos;
         if (!node) __assert("jobj.h", 0x47c, "jobj");
         if (node && HSD_JObjMtxIsDirty(node)) HSD_JObjSetupMatrixSub(node);
         mtx = (ChainMtx *)((char *)node + 0x44);
@@ -62,7 +64,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
         if (node) {
             {
                 ChainMtx *mtx;
-                ChainVec pos;
+                Vec pos;
                 if (!node) __assert("jobj.h", 0x47c, "jobj");
                 if (node && JObj_NeedsEval(node)) HSD_JObjSetupMatrixSub(node);
                 mtx = (ChainMtx *)((char *)node + 0x44);
@@ -84,7 +86,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                 if (node) {
                     {
                         ChainMtx *mtx;
-                        ChainVec pos;
+                        Vec pos;
                         if (!node) __assert("jobj.h", 0x47c, "jobj");
                         JObj_EvalIfDirty(node);
                         mtx = (ChainMtx *)((char *)node + 0x44);
@@ -106,7 +108,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                         if (node) {
                             {
                                 ChainMtx *mtx;
-                                ChainVec pos;
+                                Vec pos;
                                 mtx = (ChainMtx *)JObj_EvalIfDirtyAndGetMtxPtr(node);
                                 if (hi >= 0.0f) {
                                     pos.x = (*mtx)[0][3] - cam->eye.x;
@@ -429,7 +431,7 @@ void MapAnim_LoadCupGroup(clMapAnimManager *, const char *, int, void *);
 #include "game/Terrain.h"
 void clPlaneHitManager_Create(void *, int);
 void Collision_RegisterSpecialFaces();
-void *clMapEffect_CreateForCup(clNormal3D *, void *);
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int arg);
 void Occluder_CollectFromJObj(HSD_JObj *);
 struct HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 unsigned long long OSGetTime();
@@ -460,11 +462,11 @@ static inline RoundDirection GetRoundDirection() {
 extern "C" {
 void CourseEnvironment::RenderSubsystemPass4_Timed() {
     ScopedTimer timer(0x21);
-    if (this->subsystem) this->subsystem->Render(4);
+    if (this->subsystem) this->subsystem->Draw(4);
 }
 void CourseEnvironment::RenderSubsystemPass2_Timed() {
     ScopedTimer timer(0x21);
-    if (this->subsystem) this->subsystem->Render(2);
+    if (this->subsystem) this->subsystem->Draw(2);
 }
 
 void CourseEnvironment::RenderObjects() {
@@ -477,11 +479,11 @@ void CourseEnvironment::RenderObjects() {
     if (this->models[0]) {
         if (this->joint28 && this->joint2C) {
             this->models[0]->RenderJObjEx(this->joint28, 7);
-            if (this->subsystem) this->subsystem->Render(1);
+            if (this->subsystem) this->subsystem->Draw(1);
             this->models[0]->RenderJObjEx(this->joint2C, 7);
         } else {
             Object_RenderJObjTree(this->models[0], 7);
-            if (this->subsystem) this->subsystem->Render(1);
+            if (this->subsystem) this->subsystem->Draw(1);
         }
     }
     if (this->joint48) {
@@ -789,7 +791,7 @@ int CourseEnvironment::Load(int course) {
     this->effects = new clModelMgr(this->models[0]);
     if (this->effects) this->effects->zones = this->zoneVisibility;
     ProcessSystemTick(0);
-    this->subsystem = (CourseSubsystem *)clMapEffect_CreateForCup(this->models[0], this->zoneVisibility);
+    this->subsystem = clMapEffect_CreateForCup(this->models[0], (int)this->zoneVisibility);
     ProcessSystemTick(0);
     this->objectManager = new SwitchList(this->models[0]);
     if (this->models[0]) {
@@ -847,7 +849,7 @@ CourseEnvironment::~CourseEnvironment() {
     if (this->effects) delete this->effects;
     this->effects = 0;
     ProcessSystemTick(0);
-    if (this->subsystem) { if (this->subsystem) this->subsystem->Destroy(1); }
+    if (this->subsystem) { delete this->subsystem; }
     this->subsystem = 0;
     if (this->objectManager) delete this->objectManager;
     this->objectManager = 0;

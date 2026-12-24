@@ -7,7 +7,7 @@
 extern "C" {
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 void OverlayText(int, int, int, const char *, ...);
 void SpriteHandle_DrawAllLayersThunk1();
 }

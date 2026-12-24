@@ -71,12 +71,12 @@ extern "C" {
 extern DrawMan *g_drawManager;
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone;
-extern void *g_raceCamera;
+extern class clShadow *g_raceCamera;
 extern void *g_playerRenderObj;
 void __assert(char *file, int line, char *expr);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 void PSMTXIdentity(Mtx m);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
@@ -108,7 +108,7 @@ int SceneDrawList_RegisterArchive(void *archive, int layer);
 void SceneDrawList_Reset(void);
 void TransparentDraw_RemoveByOwner(int handle);
 void TransparentDraw_SortAndDispatch(void);
-void SetActiveCamera(int a, int b);
+#include "game/BootDispatcher.h"
 void SetPlayerCarObject(struct clCarObject *car);
 void clDrawMan_Buckets_Reset(DrawMan *dm);
 void clDrawMan_EndFrame_NoOp(DrawMan *dm);

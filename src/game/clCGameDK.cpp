@@ -199,7 +199,7 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 #include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);
@@ -401,7 +401,7 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
 clCGameDK::clCGameDK() {
     float x, z;
     float camA, camB;
-    float *course;
+    const float *course;
     float speed;
 
     DrawManager_GetOrCreate();
@@ -657,13 +657,13 @@ int clCGameDK::Update()
         } else {
             if (x3C == 0) {
                 int coins = 0;
-                int *divisor = NokoNokoChallenge_GetCoinDivisor();
+                CoinTable *divisor = NokoNokoChallenge_GetCoinDivisor();
                 if (divisor != 0) {
                     coins = NokoNoko_CountDefeated();
                     if (coins > count) {
                         coins = count;
                     }
-                    coins /= *divisor;
+                    coins /= divisor->divisor;
                     SetCoinCount(coins);
                 }
                 if (x36 != 0) {

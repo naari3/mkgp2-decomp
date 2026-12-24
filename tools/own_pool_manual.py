@@ -32,11 +32,7 @@ def main():
     want = op.dol_reader()(lo, hi - lo)
     # a pointer in the pool (a constant initializer holding function
     # addresses) is zero in the object and filled by its relocation
-    got = bytearray(got)
-    for off, _info, _add in e.relocs('.sdata2'):
-        if off + 4 <= len(got) and off + 4 <= len(want):
-            got[off:off + 4] = want[off:off + 4]
-    got = bytes(got)
+    weak = []
     if os.environ.get('OWN_POOL_DROP_WEAK'):
         # weak objects (an inlined MSL function's local statics, such as
         # std::sqrtf's _half and _three) are kept once by the linker, in
@@ -48,7 +44,6 @@ def main():
         # contains one of the words: this unit is their first definition, so
         # the target keeps them here (a std::deque's default_bufsize_s)
         keep = [k for k in os.environ.get('OWN_POOL_KEEP_WEAK', '').split(',') if k]
-        weak = []
         for line in out.split('\n'):
             f = line.split()
             if len(f) >= 6 and f[1] == 'w' and f[2] == 'O' and f[3] == '.sdata2' \
@@ -56,6 +51,15 @@ def main():
                 weak.append((int(f[0], 16), int(f[4], 16)))
         for off, size in sorted(weak, reverse=True):
             got = got[:off] + got[off + size:]
+    # the relocated words are compared at the place they have once the weak
+    # objects in front of them are gone
+    got = bytearray(got)
+    for off, _info, _add in e.relocs('.sdata2'):
+        if any(w <= off < w + z for w, z in weak): continue
+        off -= sum(z for w, z in weak if w < off)
+        if off + 4 <= len(got) and off + 4 <= len(want):
+            got[off:off + 4] = want[off:off + 4]
+    got = bytes(got)
     pad = len(want) - len(got)
     if not (0 <= pad < 8) or got != want[:len(got)] or any(want[len(got):]):
         sys.exit('.sdata2 of the unit is not the target run:\n got  %s\n want %s' % (got.hex(), want.hex()))

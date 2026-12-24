@@ -2,17 +2,7 @@
 #include "game/clFlow.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
-struct BroadcastInput {
-    virtual ~BroadcastInput();
-    virtual void Update();
-    virtual float Steering();
-    virtual float DefaultFloat();
-    virtual float Accelerator();
-    virtual float Brake();
-    virtual int IsPressed(unsigned int);
-    virtual int IsHeld(unsigned int);
-    virtual unsigned int PressedMasked(unsigned int);
-};
+#include "game/types/clInputInterface.h"
 struct HeaderByte {
     BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char host:1, unsigned char flag2:1, unsigned char low:2)
 };
@@ -90,7 +80,7 @@ extern int g_consecutiveWinsTier;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern BroadcastInput* InputMgr_GetPlayer(struct InputManager *, unsigned int);
+#include "game/InputMgr.h"
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 #include "game/clGame.h"
 extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
@@ -103,7 +93,7 @@ static inline float QuantizeBroadcastInput(float value)
 void PCBComm_BuildBroadcastSlot(void)
 {
     BroadcastSlot* slot = &g_pcbBroadcastSlot;
-    BroadcastInput* input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int card = 1;
     int confirmed = 1;
     if (g_playerData.camera == 0) card = 0;
@@ -146,10 +136,10 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->titles[1] = g_playerData.titleParam;
     slot->titles[2] = g_playerData.titleName;
     for (int i = 0; i < 6; ++i) slot->name[i] = g_playerData.name[i];
-    slot->steering = QuantizeBroadcastInput(input->Steering());
-    slot->accelerator = QuantizeBroadcastInput(input->Accelerator());
-    slot->brake = QuantizeBroadcastInput(input->Brake());
-    slot->buttons = input->PressedMasked(0xE7FF);
+    slot->steering = QuantizeBroadcastInput(input->GetSteering());
+    slot->accelerator = QuantizeBroadcastInput(input->GetAccelerator());
+    slot->brake = QuantizeBroadcastInput(input->GetBrake());
+    slot->buttons = input->GetPressed(0xE7FF);
     unsigned char count = 0;
     int read = g_ringReadIdx;
     int write = g_ringWriteIdx;

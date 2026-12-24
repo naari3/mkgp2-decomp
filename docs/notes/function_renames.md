@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## Item class and model names are string literals of their tables (12-24, fable thread)
+
+The 34 labels lbl_806D5978..lbl_806D5A78 (ItemClassTable.c) and
+lbl_806D5850, lbl_806D5858, lbl_806D5860 (ItemModelTables.c) no longer
+exist as source names: the tables hold "test", "harisen", ..., "no_bone",
+"bb.dat", "rub.dat" directly. `sdata2_806D5978.c` is gone and
+`sdata2_806D5850.c` is `sdata2_806D5868.c` (one string).
+
 ## The keyboard page pointers are defined in CardSetupFlowDraw.cpp (12-24, fable thread)
 
 No symbol changes. g_nameKeysHiraganaPtr .. g_nameKeysLowerPtr (eight
@@ -2377,3 +2385,21 @@ callers stay void *.
 2026-12-24 (lane 1): ThinkBoxCreate.h declares RankingMgr_UpdatePositions(struct AISystem *self) as defined; Scene_80163EF4Private.h includes it.
 2026-12-24 (lane 1): Banana (types/Banana.h) holds its position as Vec pos; BananaField.cpp includes Terrain.h.
 2026-12-24 (lane 1): CollisionTest_CalcPenetration, Col_SphereBox and CollisionTest_TestPair take struct clObjCollChecker *self (unused; was void *); clObjCollChecker.h declares CollisionTest_CalcPenetration, car.cpp and PhysicsCollisionPrivate.h include it, and PhysicsCollisionPrivate.h's g_objCollChecker is clObjCollChecker *.
+2026-12-24 (lane 3): DebrisResponder's constructor takes two Vec by value (the DebrisVec copy of Vec goes): `__ct__15DebrisResponderF9DebrisVec9DebrisVec` is now `__ct__15DebrisResponderF3Vec3Vec` (0x8005E46C, symbols.txt). DebrisArray_Update / DrawCb / DrawForward take the DrawEffect they are spawned as (DrawEffect.responder at 0xCC); types/DebrisArray.h and DebrisVec.h are gone.
+2026-12-24 (lane 1): the frame hooks are clCallback objects: BootDispatcher_private.h's `struct BootHook { virtual void unused(); virtual void Tick(); }` is gone, g_frameHooks holds clCallback * and BootDispatcher calls Exec() (the same vtable slot 0x0C). SetActiveCamera is `struct clCallback *SetActiveCamera(int idx, struct clCallback *hook)` in BootDispatcher.h; TaModeInitPrivate.h, DemoKartScene.h and TaMode_FrameUpdate.cpp use it (clShadow derives from clCallback). clCSSceneAttract keeps its own line.
+2026-12-24 (lane 1): clCSSceneAttract's TornadoFx view is TornadoEffect (types/TornadoEffect.h); its rename key __ct__9TornadoFxFiPvffiif is gone from extab_user_renames.json, and the TornadoEffect_* / KartItem_* render calls come from TornadoEffect.h and KartItemRender.h.
+2026-12-24 (lane 1): clCSSceneAttract's VfxVec is Vec; it takes the MathLib functions from MathLib.h.
+2026-12-24 (lane 1): vector aliases replaced by Vec (types/Vec.h): Vec16B (WeatherSystem.cpp), MorphVec (clRipple.cpp), GVec (clCGameMR.cpp), FKVec (types/clFlowKart.h, clFlowKart_Init.c), SRVec3 (types/clShadow.h, shadow.cpp), ResultVec (resultscene_shared.h), ChainVec (ObjectChainRenderPrivate.h, CourseEnvironment.cpp). Left: ClSoundVec (ClSound.h pulling types/Vec.h clashes with the dolphin Vec typedef in one unit), PhysicsPlainVec / PhysicsCollisionVec (member functions), TBRVec3 / DebrisVec / PBVec3 (lane 2/3 views).
+2026-12-24 (lane 1): DbgMenu.cpp takes AnimState_New / AnimState_Reset / AnimState_Step from AnimState.h (casts of Particle::anim to struct AnimState *); the local void * / unsigned char declarations are gone.
+2026-12-24 (lane 1): GetCoinMilage is declared with PlayerData * in clFlowNamcam.cpp, clFlowChara.cpp and FlowCardCheckPages_private.h; clCSSceneTest.cpp declares PlayerData_AllCupsCleared3rd(PlayerData *, int).
+2026-12-24 (lane 1): RivalRun.cpp declares Path_ResetCursorForKart(PathManager *, int); clGameBattle.cpp declares PathManager_RefreshFinishPositions(PathManager *).
+2026-12-24 (lane 1): car.cpp declares ItemObject_GetWorkByte as defined (unsigned char, struct ItemObject *); its two callers cast the void * itemObj.
+2026-12-24 (lane 1): clCSSceneAttract.cpp declares CoinSystem_Init(struct CoinSpawn *, int) returning int and get_title_name(clRankLog *, ...); the void * db local stays (measured in its comment) and is cast at the two calls.
+2026-12-24 (lane 1): LensFlare.cpp takes CObj_GetLineBufferPtr from CObjLineBuffer.h.
+2026-12-24 (lane 1): MiniGame.c declares RoundCupIsCompleted and PlayerData_RecordCupClear with PlayerData *.
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taPathManager is ::PathManager * on both compilers (host-view wrapper gone) and CalcSoundDirection takes ::PathManager *; clGameBattle.cpp declares CalcSoundDirection with PathManager *.
+2026-12-24 (lane 1): TaMode_FrameUpdate: g_carObjects and g_taGhostCar are ::clCarObject * in the tafu and tadtor namespaces on both compilers (a global class clCarObject; before namespace tafu); their host-view wrappers are gone.
+2026-12-24 (lane 1): TaMode_FrameUpdate: g_weatherSystem is ::WeatherSystem * in tafu and tadtor (casts at the delete and the Update call dropped); host-view wrappers gone.
+2026-12-24 (lane 1): TaMode_FrameUpdate: g_raceCamera is ::clShadow * in tafu and tadtor; host-view wrappers gone.
+2026-12-24 (lane 1): ChallengeGoalCamera.cpp calls g_raceCamera->SetViewport (clShadow *, types/clShadow.h) in place of SceneRender_SetViewportRect(void *, ...); its extab_user_renames section maps SetViewport__8clShadowFffffff to SceneRender_SetViewportRect. DemoKartScene.h declares g_raceCamera as class clShadow *.
+2026-12-24 (lane 1): TaMode_FrameUpdate.cpp calls camera->SetViewport (clShadow *camera) in place of SceneRender_SetViewportRect; its extab_user_renames section maps SetViewport__8clShadowFffffff to SceneRender_SetViewportRect; the private declaration is gone.
