@@ -819,31 +819,8 @@ unsigned int GetAnimState(KartDriver *km) {
 
 
 static inline void CancelCurrentItem(KartDriver *kart) {
-    int slot = kart->currentISESlot;
-
-    if (slot != -1) {
-        if (kart->iseActive == 1) {
-            kart->seSlots[slot]->Deactivate();
-        }
-        kart->refusesItems = 0;
-        kart->iseActive = 0;
-        kart->effectPhase = 0;
-        kart->currentISESlot = -1;
-        kart->currentItemId = -1;
-        kart->throwBack = 0;
-        if (kart->effectState != 0) {
-            ItemEffectState_Init(kart->effectState, -1);
-        }
-        kart->showAccessory = 0;
-        kart->homingMarker->SetTarget(0);
-        kart->homingMarker->Stop();
-        if (kart->fAllDisp != 0) {
-            kart->fAllDisp->active = 0;
-        }
-        if (kart->mslDisp != 0) {
-            kart->mslDisp->flag = 0;
-        }
-        kart->homingMarker->Stop();
+    if (kart->currentISESlot != -1) {
+        ClearCurrentItem(kart);
     }
     SetAnimState(kart, -1, 0, 1, 1.0f, 1.0f, 0.1f, (-1.0f));
     kart->hitDir = 0;
@@ -1265,28 +1242,7 @@ int KartMovement_EquipItem(KartDriver *kart, int item) {
     state->itemId = item;
     slot = kart->currentISESlot;
     if (slot != -1) {
-        if (kart->iseActive == 1) {
-            kart->seSlots[slot]->Deactivate();
-        }
-        kart->refusesItems = 0;
-        kart->iseActive = 0;
-        kart->effectPhase = 0;
-        kart->currentISESlot = -1;
-        kart->currentItemId = -1;
-        kart->throwBack = 0;
-        if (kart->effectState != 0) {
-            ItemEffectState_Init(kart->effectState, -1);
-        }
-        kart->showAccessory = 0;
-        kart->homingMarker->SetTarget(0);
-        kart->homingMarker->Stop();
-        if (kart->fAllDisp != 0) {
-            kart->fAllDisp->active = 0;
-        }
-        if (kart->mslDisp != 0) {
-            kart->mslDisp->flag = 0;
-        }
-        kart->homingMarker->Stop();
+        ClearCurrentItem(kart);
     }
     for (slot = 0; slot < 10; slot++) {
         if (!kart->seSlots[slot]->IsActive()) {
@@ -1409,28 +1365,7 @@ extern float g_kartAnimKnockdownWeight;
 CharacterData *GetCharacterDataEntry(int id);
 
 void KartMovement_ResetOnTimeout(KartDriver *kart) {
-    if (kart->iseActive == 1) {
-        kart->seSlots[kart->currentISESlot]->Deactivate();
-    }
-    kart->refusesItems = 0;
-    kart->iseActive = 0;
-    kart->effectPhase = 0;
-    kart->currentISESlot = -1;
-    kart->currentItemId = -1;
-    kart->throwBack = 0;
-    if (kart->effectState != 0) {
-        ItemEffectState_Init(kart->effectState, -1);
-    }
-    kart->showAccessory = 0;
-    kart->homingMarker->SetTarget(0);
-    kart->homingMarker->Stop();
-    if (kart->fAllDisp != 0) {
-        kart->fAllDisp->active = 0;
-    }
-    if (kart->mslDisp != 0) {
-        kart->mslDisp->flag = 0;
-    }
-    kart->homingMarker->Stop();
+    ClearCurrentItem(kart);
     kart->currentState = 0x2B;
     kart->animFrame = 0.0f;
     kart->dt = 1.0f;
@@ -1447,28 +1382,7 @@ void KartMovement_ResetOnTimeout(KartDriver *kart) {
     }
 }
 void KartMovement_ResetOnGoal(KartDriver *kart) {
-    if (kart->iseActive == 1) {
-        kart->seSlots[kart->currentISESlot]->Deactivate();
-    }
-    kart->refusesItems = 0;
-    kart->iseActive = 0;
-    kart->effectPhase = 0;
-    kart->currentISESlot = -1;
-    kart->currentItemId = -1;
-    kart->throwBack = 0;
-    if (kart->effectState != 0) {
-        ItemEffectState_Init(kart->effectState, -1);
-    }
-    kart->showAccessory = 0;
-    kart->homingMarker->SetTarget(0);
-    kart->homingMarker->Stop();
-    if (kart->fAllDisp != 0) {
-        kart->fAllDisp->active = 0;
-    }
-    if (kart->mslDisp != 0) {
-        kart->mslDisp->flag = 0;
-    }
-    kart->homingMarker->Stop();
+    ClearCurrentItem(kart);
     kart->currentState = 0x2A;
     kart->animLoop = 0;
     kart->animFrame = 0.0f;
