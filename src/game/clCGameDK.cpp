@@ -46,7 +46,7 @@ struct VObj {
 
 
 #include "game/types/clJobRunner.h"
-struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
+struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 #include "game/types/clCGame.h"
 
 

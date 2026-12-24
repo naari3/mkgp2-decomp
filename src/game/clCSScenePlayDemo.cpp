@@ -5,7 +5,6 @@
 #include "game/Scene_80164614Private.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
-#include "game/types/CarObject.h"
 #include "game/types/DemoRace.h"
 #include "game/types/clShadow.h"
 #include "game/types/clCSPlayDemoDeleteView.h"

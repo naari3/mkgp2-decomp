@@ -1,6 +1,5 @@
 /* 0x80052F20..0x80052FB0: the item state's hold on the running damage
  * action (C7ItemOwners::active), dropped once its Tick reports it over. */
-#include "game/types/CarObject.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/types/C7ItemOwners.h"
