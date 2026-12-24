@@ -18,14 +18,12 @@ extern PlayerData g_playerData;
 void MsgPopup_Open(int);
 void card_save_trigger(int);
 unsigned char CardSave_Tick();
-int Sci2Card_GetPrintErrorCode();
+#include "game/Sci2CardRW.h"
 int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);
 void MsgPopup_Finish();
 void YesNo_Finish();
 int CardRW_GetSubState();
-void card_eject_init();
-unsigned char card_eject_state_machine();
 unsigned char YesNo_GetPromptActive();
 int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
@@ -38,7 +36,6 @@ void clMnSetting_Destroy();
 struct clMnSetting *clMnSetting_GetInstance();
 void UiSE_CountdownTick(int);
 void YesNo_SetPromptActive(int);
-unsigned char Sci2Card_GetReceiptTestFlag();
 void YesNo_Close();
 unsigned char YesNo_IsOpen();
 }
