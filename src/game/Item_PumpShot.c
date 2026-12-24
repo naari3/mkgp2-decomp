@@ -21,8 +21,8 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 struct KartDriver;
 extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, struct KartDriver *b);
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
-extern void TwinSpriteOverlay_Update(void);
+#include "game/DrawEffectSpawn.h"
+extern void TwinSpriteOverlay_Update(struct DrawEffect *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -37,7 +37,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int 
 
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
-extern void EffectVfx82_FieldItemDropPuff_Tick(void);
+extern void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
 
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -336,7 +336,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
-extern void KartBurstShard_SpawnSet(unsigned char *fx);
+extern void KartBurstShard_SpawnSet(struct DrawEffect *);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
 extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
@@ -537,7 +537,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
             it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
             PlaceAtNozzle((unsigned char *)it, self);
             ((DrawEffect *)it)->driver = sub->driver;
-            KartBurstShard_SpawnSet((unsigned char *)it);
+            KartBurstShard_SpawnSet((DrawEffect *)it);
         }
         SoundMgr_PlaySE_Positional_ByValue(0xD0, self->position, 0);
         sub->fire = 0;

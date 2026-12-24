@@ -28,7 +28,7 @@ unsigned char Math_Segment2DIntersect(float, float, float, float, float, float, 
 int KartMovement_CalcFinishPosition(KartDriver *, int);
 void KartMovement_ResetOnGoal(KartDriver *);
 void KartMovement_ResetOnTimeout(KartDriver *);
-void CoinJumpFlasher_SetArmed(void *, int);
+#include "game/ISESlot.h"
 void KartItem_SetGoalReached(KartDriver *, int);
 int IsTimerModeEnabled(void);
 unsigned char IsRaceStarted(void);

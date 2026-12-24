@@ -142,7 +142,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
         yaw = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
         spread = 0.5f * speed;
         for (i = 0; i < count; i++) {
-            self = (DrawEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            self = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.5f;
@@ -205,7 +205,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
         yaw2 = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
         spread2 = 0.5f * speed;
         for (i = 0; i < count; i++) {
-            self = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
+            self = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 GetSpawnPosition(&self->vel, 0.0f, 0.0f,
@@ -230,7 +230,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
             }
         }
         if (ground == 4) {
-            self = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
+            self = DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.0f;
@@ -276,7 +276,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
         break;
     case 2:
     case 3:
-        e = (DrawEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             e->pos.y += 1.5f;
@@ -311,7 +311,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
         }
         break;
     case 4:
-        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             e->pos.y += 1.0f;
@@ -319,7 +319,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
         }
         break;
     case 5:
-        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             Vec3_Copy(&e->vel, vel);
@@ -352,7 +352,7 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
     case 1:
     case 2:
     case 3:
-        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_KartDustRing_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_KartDustRing_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
@@ -363,7 +363,7 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
     case 4:
     case 5:
         for (i = 0; i < 4; i++) {
-            DrawEffect *s = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_KartSpark_Update);
+            DrawEffect *s = DrawEffect_SpawnDirect(DrawEffect_KartSpark_Update);
             if (s != 0) {
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;

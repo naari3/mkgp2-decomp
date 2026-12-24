@@ -9,7 +9,7 @@
 #define V_(e, o) ((Vec *)((e) + (o)))
 #define SLOT(e) ((e) + 0x14)
 
-extern DrawEffect *DrawEffect_SpawnDirect(void *callback);  /* void (*)(DrawEffect *) */
+#include "game/DrawEffectSpawn.h"
 extern void DrawEffect_Free(void *e);
 extern void VfxSlot_BindResource(void *slot, int res);
 extern void VfxSlot_BindResourceEx(void *slot, unsigned int res, int flags);
@@ -27,7 +27,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 extern void VfxSlot_SetScaleUniform(float scale, void *slot);
-extern void *KartDriver_GetKartRootMtx(void *driver);
+extern void *KartDriver_GetKartRootMtx(struct KartDriver *driver);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);

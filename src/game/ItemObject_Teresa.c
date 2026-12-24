@@ -28,8 +28,8 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void Effect_ExplosionPiece_Update(unsigned char *self);
+#include "game/DrawEffectSpawn.h"
+extern void Effect_ExplosionPiece_Update(struct DrawEffect *);
 #include "game/Mtx_TransposeToMtx44.h"
 
 static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)

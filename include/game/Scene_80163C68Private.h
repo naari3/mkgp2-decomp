@@ -27,7 +27,7 @@ void KartItem_TriggerStateAction(struct KartDriver *);
 int KartItem_IsAtStartSlot(struct KartDriver *);
 void CoinRows_DrawTimed();
 #include "game/TransitionEffect.h"
-void ItemSelect_DrawUIHelperIfActive(void *);
+#include "game/ItemSelect.h"
 void HSD_LObjDeleteCurrentAll(int);
 void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 }

@@ -17,9 +17,9 @@
 #include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
-extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
+#include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
-extern void Effect_Res76_MatrixSource_Init(void);
+extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
 
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)

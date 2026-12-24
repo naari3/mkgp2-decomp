@@ -46,7 +46,7 @@ extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsign
 #ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(DrawEffect *));
+#include "game/DrawEffectSpawn.h"
 extern void Effect_KartTrailRes3A_Update(DrawEffect *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

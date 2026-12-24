@@ -22,14 +22,12 @@
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
 
-
 #include "game/types/Deletable.h"
 
 struct Destroyable {
     virtual void v0();
     virtual void Destroy(int flag);
 };
-
 
 #include "game/types/HSD_LObj.h"
 
@@ -40,7 +38,6 @@ struct Destroyable {
 #include "game/types/InputPlayer.h"
 
 #include "game/types/SuikaBallObj.h"
-
 
 struct SuikaSlot {
     clNormal3D *objA;
@@ -151,28 +148,11 @@ unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, v
 extern float g_randTable64[];
 extern float g_randTable48[];
 
-
-
-
 #pragma section R ".extab_user"
-
-
-
-
-
 
 #pragma section R ".extabindex_user"
 
-
-
-
-
-
 }
-
-
-
-
 
 /* .rodata pool 0x80357008..0x80357B00, defined before its first use */
 struct JointSetDesc {
@@ -227,16 +207,6 @@ extern "C" const Vec3 g_suikaBallFenceEdges[4][2] = {
     { { 313.91f, 0.0f, 960.16f }, { 260.2f, 0.0f, 1042.56f } },
 };
 
-
-
-
-
-
-
-
-
-
-
 #include "game/singleton.h"
 
 #include <dolphin/gx/GXVert.h>
@@ -284,20 +254,24 @@ static inline void DrawCardWalls(void)
     HSD_StateInvalidate(0x7e);
 }
 
-
-
 /* A goal or checkpoint line: two end points, the direction between them
  * and its normal in the ground plane. */
 /* The goal line's end points and the ball's start height and depth stay
  * named: the pool has the first end point before the second, while the
  * literals of these by-value arguments are numbered last argument first. */
-extern const float lbl_806D7300, lbl_806D7304;
-extern const float lbl_806D7308, lbl_806D730C, lbl_806D7310, lbl_806D7314;
 struct GVec { float x, y, z; };
-static inline GVec MkVec(float x, float y, float z) { GVec v; v.x = x; v.y = y; v.z = z; return v; }
 struct GoalSegment {
     Vec3 p0, p1, dir, normal;
     GoalSegment(GVec a, GVec b) { Set(a, b); }
+    /* From the six coordinates: the two points are locals, filled in order
+     * (a's constants are pooled ahead of b's), and go to Set() by value. */
+    GoalSegment(float ax, float ay, float az, float bx, float by, float bz) {
+        GVec a;
+        GVec b;
+        a.x = ax; a.y = ay; a.z = az;
+        b.x = bx; b.y = by; b.z = bz;
+        Set(a, b);
+    }
     void Set(GVec a, GVec b) {
         p0.x = a.x;
         p0.y = a.y;
@@ -349,8 +323,6 @@ static inline bool GateList_Update(GoalLineSet *list, Vec3 *pos)
     return false;
 }
 
-
-
 static inline int HsdRef_Dec(HsdRefObj *o)
 {
     int done = o->ref == (unsigned short)-1;
@@ -388,8 +360,6 @@ static inline void FreeBufs(SuikaBall *self)
     }
 }
 
-
-
 #include "game/types/KartDriver.h"
 
 #include "game/types/CourseEnvironment.h"
@@ -411,11 +381,6 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
 
-
-
-
-
-
 struct JointSet {
     clNormal3D *a;
     clNormal3D *b;
@@ -429,9 +394,10 @@ struct JointSet {
 #include "game/JObjInline.h"
 
 /*
- * clCGameMR::clCGameMR: the mode's constructor. The goal-line constructor takes
- * its two end points by value and forwards them to Set() by value; that
- * extra copy (and MkVec's local) is what gives the target's stack layout.
+ * clCGameMR::clCGameMR: the mode's constructor. The goal line is built from
+ * its six coordinates; GoalSegment's constructor fills two local points and
+ * hands them to Set() by value, which is the target's stack layout (two
+ * points, then their copies).
  * Float literals in the joint-set loop keep 0.0f from being hoisted into f31.
  */
 inline void clCGameMR::AddBallToCamera(void *cam) {
@@ -439,18 +405,6 @@ inline void clCGameMR::AddBallToCamera(void *cam) {
         ((clShadow *)cam)->AddObject(Archive_GetRootJObj(suikaBall->obj));
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Deferred code generation emits these in target address order. */
 static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, float kz, float spread)
@@ -485,9 +439,6 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, fl
         fw->shots[i].vel.y = 1.8199999f;
     }
 }
-
-
-
 
 clCGameMR::clCGameMR() {
     Vec3 pos;
@@ -547,7 +498,7 @@ clCGameMR::clCGameMR() {
     prevPos.y = 0.0f;
     prevPos.z = 0.0f;
     if ((suikaBall = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
-        suikaBall->SetPos(1950.6f, lbl_806D7300, lbl_806D7304);
+        suikaBall->SetPos(1950.6f, (-195.0f), 539.1f);
         AddBallToCamera(g_raceCamera);
         if (courseData != 0) {
             suikaBall->SetParams(courseData[0], courseData[1], courseData[2], courseData[3], courseData[4], courseData[5]);
@@ -555,7 +506,7 @@ clCGameMR::clCGameMR() {
     }
     sea = new clSea;
     ripple = new clRipple;
-    goalLine = new GoalSegment(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
+    goalLine = new GoalSegment((-150.37912f), (-195.0f), 752.06f, (-184.21106f), (-195.0f), 842.5418f);
     slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];

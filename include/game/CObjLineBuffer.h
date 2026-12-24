@@ -10,8 +10,8 @@ struct CameraFrustum;
 extern "C" {
 #endif
 
-struct CameraFrustum *CObj_GetLineBufferPtr(void *);
-int CObj_SetMode(void *, int);
+struct CameraFrustum *CObj_GetLineBufferPtr(struct clCamera *self);
+int CObj_SetMode(struct clCamera *self, unsigned char value);
 
 #ifdef __cplusplus
 }

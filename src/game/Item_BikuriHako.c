@@ -162,8 +162,8 @@ typedef float Mtx44[4][4];
 
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 #include "game/Mtx_TransposeToMtx44.h"
-extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
-extern void SpawnRisingTextAndBurst(void);
+#include "game/DrawEffectSpawn.h"
+extern void SpawnRisingTextAndBurst(struct DrawEffect *);
 extern void DebrisArray_Update(void);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -252,7 +252,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                     e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
                     Vec3_Copy(&e->pos, &self->position);
                 } else {
-                    e = DrawEffect_SpawnDirect(DebrisArray_Update);
+                    e = DrawEffect_SpawnDirect((DrawEffectCallback)DebrisArray_Update);
                     Vec3_Copy(&e->pos, &self->position);
                     Vec3_Copy(&e->vel, &self->velocity);
                 }
@@ -265,7 +265,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             }
             break;
         case 1:
-            e = DrawEffect_SpawnDirect(DebrisArray_Update);
+            e = DrawEffect_SpawnDirect((DrawEffectCallback)DebrisArray_Update);
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Copy(&e->vel, &self->velocity);
             se1 = self->position;
@@ -275,7 +275,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             self->step = 0;
             break;
         case 4:
-            e = DrawEffect_SpawnDirect(DebrisArray_Update);
+            e = DrawEffect_SpawnDirect((DrawEffectCallback)DebrisArray_Update);
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Copy(&e->vel, &self->velocity);
             se4 = self->position;

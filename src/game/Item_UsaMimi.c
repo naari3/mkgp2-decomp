@@ -86,7 +86,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 extern void CarrotItemEffect_Update(void);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectHitFx.h"
-extern DrawEffect *DrawEffect_SpawnDirect(void (*fn)(void));
+#include "game/DrawEffectSpawn.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif

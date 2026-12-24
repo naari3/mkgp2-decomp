@@ -82,7 +82,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     }
 }
 
-extern unsigned char *DrawEffect_SpawnDirect(void (*)(void *));
+#include "game/DrawEffectSpawn.h"
 
 void KartFootEffect_Spawn(DrawEffect *self) {
     unsigned char *cursor, *row;
@@ -98,7 +98,7 @@ void KartFootEffect_Spawn(DrawEffect *self) {
         cursor = row;
         for (slot = 0; slot < 3; slot++, cursor++) {
             if (*cursor) {
-                child = (DrawEffect *)DrawEffect_SpawnDirect((void (*)(void *))KartFootEffect_Tick);
+                child = DrawEffect_SpawnDirect(KartFootEffect_Tick);
                 if (child) {
                     Vec3_Copy(&child->pos, &self->pos);
                     child->flags[0] = bank;

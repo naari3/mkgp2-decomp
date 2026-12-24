@@ -10,9 +10,9 @@
 #include "game/types/BurstEffect.h"
 typedef Vec BurstVec3;
 
-extern BurstEffect *DrawEffect_SpawnDirect(void (*update)(BurstEffect *));
-extern void Effect_DustScatter_Update(BurstEffect *);
-extern void Effect_HitFlash_Update(BurstEffect *);
+#include "game/DrawEffectSpawn.h"
+extern void Effect_DustScatter_Update(struct DrawEffect *);
+extern void Effect_HitFlash_Update(struct DrawEffect *);
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps the two tick functions from auto-inlining this one, which the unit
@@ -396,7 +396,7 @@ extern void SoundMgr_PlaySE_Positional();
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int EffectVfx82_FieldItemDropPuff_Tick[];
+extern void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
 
 /* --- function index (1 fns, .text 0x800FE1EC..0x800FEA94) ---
  * [  0] 0x800FE1EC size:0x8A8   global StarItem_FlightAndLockOnTick
@@ -577,7 +577,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
-            effect = (void *)DrawEffect_SpawnDirect((void *)EffectVfx82_FieldItemDropPuff_Tick);
+            effect = (void *)DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
             if (effect != 0) {
                 Vec3_Copy((Vec *)(effect + 0x8C), &item->position);
                 GetSpawnPosition((Vec *)(effect + 0x98), 0.0f, 3.141592f + work->u14.angle, 0.0f);

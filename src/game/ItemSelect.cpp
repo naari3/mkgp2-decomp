@@ -2,6 +2,7 @@
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
 #include "game/ItemSelectChildSprite.h"
+#include "game/ItemSelect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 
@@ -199,7 +200,7 @@ static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot
     return 1;
 }
 
-void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, void *input, int frame, float value) {
+void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, unsigned int buttons, int frame, float value) {
     KartDriver *kart = car->GetDriver();
     if (self->queuedItem >= 0 && !IsBusy(self, car)) {
         GiveItem(self, car, self->queuedItem);
@@ -220,7 +221,7 @@ void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, void 
     if (self->hud) self->hud->Update(frame);
     if (self->timer > 0) {
         if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
-            if (self->timer > 1 && self->spinning && Input_IsItemButtonPressed((int)input)) {
+            if (self->timer > 1 && self->spinning && Input_IsItemButtonPressed(buttons)) {
                 self->lastSlot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
                 self->result = self->lastSlot;
                 self->timer = 1;
@@ -313,7 +314,7 @@ void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, void 
         }
     } else {
         self->result = -1;
-        if (car->IsJumping() != 1 && self->slot >= 0 && Input_IsItemButtonPressed((int)input)) {
+        if (car->IsJumping() != 1 && self->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
             if (UseItem(self, car, self->slot, value) == 1) {
                 self->state--;
                 if (self->state <= 0) {

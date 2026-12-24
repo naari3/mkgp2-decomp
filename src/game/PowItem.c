@@ -57,7 +57,7 @@ extern float AngleStepForward_OrSnap(float current, float target, float step);
 struct DrawEffect;
 extern void DrawEffect_Free(struct DrawEffect *effect);
 #include "game/DrawEffectCallbacks.h"
-extern DrawEffect *DrawEffect_SpawnDirect(void *factory);
+#include "game/DrawEffectSpawn.h"
 extern float FAbs_FloatAsDouble(float x);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, struct ItemObject *self, int mode);
 #include "game/ItemAlias.h"
@@ -87,7 +87,7 @@ extern float Vec3_ToYaw(float *v);
 /* --- extern decls: sdata2 float tuning bank --- */
 
 /* --- extern decls: large-data refs (@ha/@l pairs, asm_fn body only) --- */
-extern void EffectVfx4E_TextSplash_Tick(void);
+extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
 #include "game/DrawEffectHitFx.h"
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and

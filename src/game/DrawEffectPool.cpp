@@ -8,37 +8,37 @@ extern "C" {
 #include "game/DrawEffectPool.h"
 
 /* The update callback of each DrawEffect type, read by the spawn functions. */
-void CelebPop17_SpawnAll();
+void CelebPop17_SpawnAll(struct DrawEffect *);
 void CharaPop12_SpawnAll();
-void DrawEffect_Cb_KartFlatBurst_Spawner();
-void DrawEffect_Cb_KartHaloPlate_Init();
-void DrawEffect_Cb_KartRotatingSparkle_Tick();
-void DrawEffect_Cb_KartSparkleSpray_Spawner();
-void DrawEffect_Cb_KartTwoPlaneRing_Tick();
-void DrawEffect_Splatter_Update();
-void KartFootEffect_Spawn();
-void KartFx_MasterTick();
-void VfxBannerSequence_Tick();
-void VfxSpritePopup_TickType0();
-void VfxSpritePopup_TickType1();
-void *g_drawEffectTypeCallbacks[18] = {
+void DrawEffect_Cb_KartFlatBurst_Spawner(struct DrawEffect *);
+void DrawEffect_Cb_KartHaloPlate_Init(struct DrawEffect *);
+void DrawEffect_Cb_KartRotatingSparkle_Tick(struct DrawEffect *);
+void DrawEffect_Cb_KartSparkleSpray_Spawner(struct DrawEffect *);
+void DrawEffect_Cb_KartTwoPlaneRing_Tick(struct DrawEffect *);
+void DrawEffect_Splatter_Update(struct DrawEffect *);
+void KartFootEffect_Spawn(struct DrawEffect *);
+void KartFx_MasterTick(struct DrawEffect *);
+void VfxBannerSequence_Tick(struct DrawEffect *);
+void VfxSpritePopup_TickType0(struct DrawEffect *);
+void VfxSpritePopup_TickType1(struct DrawEffect *);
+DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
-    (void *)KartFx_MasterTick,
-    (void *)KartFootEffect_Spawn,
-    (void *)KartFootEffect_Spawn,
-    (void *)KartFootEffect_Spawn,
-    (void *)DrawEffect_Splatter_Update,
-    (void *)DrawEffect_Cb_KartTwoPlaneRing_Tick,
-    (void *)DrawEffect_Cb_KartFlatBurst_Spawner,
-    (void *)DrawEffect_Cb_KartHaloPlate_Init,
-    (void *)DrawEffect_Cb_KartRotatingSparkle_Tick,
-    (void *)DrawEffect_Cb_KartSparkleSpray_Spawner,
-    (void *)DrawEffect_Cb_KartSparkleSpray_Spawner,
-    (void *)CharaPop12_SpawnAll,
-    (void *)CelebPop17_SpawnAll,
-    (void *)VfxBannerSequence_Tick,
-    (void *)VfxSpritePopup_TickType1,
-    (void *)VfxSpritePopup_TickType0,
+    KartFx_MasterTick,
+    KartFootEffect_Spawn,
+    KartFootEffect_Spawn,
+    KartFootEffect_Spawn,
+    DrawEffect_Splatter_Update,
+    DrawEffect_Cb_KartTwoPlaneRing_Tick,
+    DrawEffect_Cb_KartFlatBurst_Spawner,
+    DrawEffect_Cb_KartHaloPlate_Init,
+    DrawEffect_Cb_KartRotatingSparkle_Tick,
+    DrawEffect_Cb_KartSparkleSpray_Spawner,
+    DrawEffect_Cb_KartSparkleSpray_Spawner,
+    (DrawEffectCallback)CharaPop12_SpawnAll,
+    CelebPop17_SpawnAll,
+    VfxBannerSequence_Tick,
+    VfxSpritePopup_TickType1,
+    VfxSpritePopup_TickType0,
     0
 };
 void VfxSlot_Release(VfxSlot *slot);
@@ -103,7 +103,7 @@ DrawEffect *DrawEffect_SpawnByType(unsigned char type)
     return e;
 }
 
-DrawEffect *DrawEffect_SpawnDirect(void *callback)
+DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback)
 {
     return DrawEffect_SpawnInline(callback);
 }
@@ -216,7 +216,7 @@ static inline void UpdateSlots(DrawEffect *slot) {
     int i=0;
     do {
         if(slot->active) {
-            if(slot->callback) ((void (*)(DrawEffect *))slot->callback)(slot);
+            if(slot->callback) slot->callback(slot);
             Vec3_Copy(&slot->cullCenter,&slot->pos);
             slot->cullRadius=20.0f*slot->scale;
             if(slot->cullRadius<0.0f) slot->cullRadius=1.0f;

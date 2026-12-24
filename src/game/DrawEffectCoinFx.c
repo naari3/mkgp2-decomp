@@ -74,7 +74,7 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha);
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(DrawEffect *effect, Vec position, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &position, scale, alpha); }
 
-extern void Effect_SparkSprayCompound_Update(DrawEffect *effect);
+extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 
 
 

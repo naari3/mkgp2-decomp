@@ -676,7 +676,7 @@ signed char AIItemSlot_GetItemUse(int slot);
 #include "game/clObjCollChecker.h"
 float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
-void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
+#include "game/ItemSelect.h"
 
 float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);

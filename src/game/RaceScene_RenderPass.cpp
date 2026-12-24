@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/SceneFog.h"
+#include "game/clGameMain.h"
 #include "game/clItemBoxManager.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/LakituStart.h"
@@ -188,7 +189,6 @@ void ProcessSystemTick(const char *msg);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 #include "game/clLineManager.h"
-void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"

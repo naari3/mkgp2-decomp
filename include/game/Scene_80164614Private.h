@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_80164614_PRIVATE_H
 #define GAME_SCENE_80164614_PRIVATE_H
 #include "game/types/PlayerData.h"
+#include "game/clGameMain.h"
 #include "game/clEnemyParam.h"
 #include "game/LakituStart.h"
 #include "game/RaceContext.h"
@@ -69,7 +70,6 @@ void ItemUse_ResetAllKartUseSlots();
 void RaceScene_ClearPlayerSlotPointers();
 #include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
-void *GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
 void *GetCourseBgmEntry(void);
 void CoinSystem_Init(int, int);

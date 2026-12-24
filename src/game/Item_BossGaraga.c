@@ -17,8 +17,8 @@
 
 typedef float Mtx44[4][4];
 
-extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
-extern void Effect_SeC2_PositionalUpdate(void);
+#include "game/DrawEffectSpawn.h"
+extern void Effect_SeC2_PositionalUpdate(struct DrawEffect *);
 extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *e, Mtx44 m, float speed);
 
 extern CameraView g_drawEffectCamera;

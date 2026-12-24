@@ -20,7 +20,7 @@
 
 extern float BuildOrientationFromYaw(float);
 extern void DrawEffect_Free(DrawEffect *);
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 extern void GetSpawnPosition(Vec *, float, float, float);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);

@@ -22,7 +22,7 @@ static inline int DrawEffect_AllocSlot(void)
     return -1;
 }
 
-static inline DrawEffect *DrawEffect_SpawnInline(void *callback)
+static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
 {
     int i;
     DrawEffect *e;

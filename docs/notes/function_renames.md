@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clCGameMR: GoalSegment gets a six-float constructor (12-24, fable thread)
+
+No symbol changes (everything is inline). `src/game/clCGameMR.cpp`:
+`GoalSegment(float ax, float ay, float az, float bx, float by, float bz)`
+is new and builds the goal line; the file-local `MkVec` helper is gone. The
+unit's labels are literals and `src/game/autodata/sdata2_806D7300.c` is
+removed.
+
 ## TextRow.cpp is cut from clCpop.cpp (12-24, fable thread)
 
 No name changes. `TextRow::TextRow`, `TextRow::~TextRow`, `TextRow_Draw`,
@@ -2301,3 +2309,25 @@ functions in include/game/TransitionEffect.h take and return struct clScreenEffe
 clScreenEffect::Create returns clScreenEffect *. The Transition()/getTransition() helpers
 and the g_screenEffect declarations in Scene_801638B4Private.h, Scene_80163C68Private.h
 and TaMode_FrameUpdate_private.h use clScreenEffect *.
+2026-12-24 (lane 1): clGameMain.h: GetCourseDataPtr returns the struct BuiltinLightDesc * it is
+defined with; RaceScene_RenderPass.cpp, TaModeInitPrivate.h and Scene_80164614Private.h include
+it instead of void * copies (clCSSceneAttract.cpp keeps its own).
+2026-12-24 (lane 1): CupRoundTable.h declares CupRoundTable_GetInstance (struct CupRoundTable *);
+clEzTop.cpp, clCSSceneNextRace.cpp and types/clMnSetting.h use it instead of void / void *
+copies. Item_MameBlock.c takes ItemTracker_GetTargetKart from ItemTracker.h.
+2026-12-24 (lane 1): DVDLoad.h declares DVDLoad_OpenAllocReadRelocSync (struct Archive *) as
+defined. clRom.cpp keeps its own DVDLoad declarations: its DVDLoad_GetFileLength returns int
+and that changes DVDFile_LoadSync with the header's unsigned long (2 words).
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h no longer declares the LapBannerScene_*
+functions inside namespace tafu; TaModeInitPrivate.h includes LapBanner.h at global scope.
+Not done: CarObject (types/CarObject.h) is a second view of clCarObject with its own
+constructor (__ct__9CarObject..., renamed to CarObject_Init per unit in
+extab_user_renames.json); PlayerCar, BLPlayerCar and RCPlayerCar derive from it. Its
+constructor's parameters (float x, z, yaw; int camArg) differ from clCarObject's (float x,
+y, z; unsigned char camArg), so unifying them changes call sites; CarObject_FrameUpdate's
+callers stay void *.
+2026-12-24 (lane 1): ISESlot.h declares CoinJumpFlasher_SetArmed(struct clCarObject *, unsigned char) and CoinJumpFlasher_Toggle(struct clCarObject *) as defined; the void * copies in three private headers are gone.
+2026-12-24 (lane 1): clRom.h declares `struct clRom *FileLoader_Open(const char *path)`; clFlowChara.cpp includes clRom.h and clFlow.cpp StrPcbDevice.h instead of local void * copies (clFlow.cpp carries a mkgp2-pc patch: one declaration line gone near line 246). clCSSceneAttract.cpp keeps `void *clCSPartsPlayDemo_Create`: including types/clCSPartsPlayDemo.h there changes the DOL (the header's DemoRace includes emit more data).
+2026-12-24 (lane 1): CObjLineBuffer.h takes `struct clCamera *` (CObj_SetMode's value is unsigned char, as defined); two private copies replaced by the include. Not done: the NokoNokoChallenge_* functions (MiniGame.h): each challenge unit declares them with its own parameter and return types (bool/int/unsigned char brake, four coin-table return types), so including MiniGame.h fails with illegal function overloading until those views are unified.
+2026-12-24 (lane 1): ItemBox_ProcessPickup's fourth parameter is `unsigned int buttons` (was `void *input`, only ever cast to int); ItemSelect.h declares it and ItemSelect_DrawUIHelperIfActive with ItemSelect / clCarObject pointers, ItemSelect.cpp includes it, and three void * copies are gone.
+2026-12-24 (lane 1): TornadoEffect.h declares KartBody_SetWarpTransitFlag(struct TornadoEffect *, unsigned char) as defined.

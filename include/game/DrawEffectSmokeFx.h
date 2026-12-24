@@ -11,7 +11,7 @@ struct Vec;
 extern "C" {
 #endif
 
-void DrawEffect_KartWheel_TripleChildSpawn(struct DrawEffect *self);
+void DrawEffect_KartWheel_TripleChildSpawn(struct DrawEffect *);
 void DrawEffect_KartWheel_TripleChildUpdate(struct DrawEffect *child, struct Vec *pos, float scale, float alpha);
 
 #ifdef __cplusplus
