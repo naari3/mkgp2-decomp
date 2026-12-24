@@ -5391,6 +5391,7 @@
     "@59": "global:sdata_806CF750_data_80491070"
   },
   "src/game/clFlowCourse.cpp": {
+    "SetCourse__12clFlowCourseFi": "CourseSel_SetCourse",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__dt__6SpriteFv": "Sprite_Destroy",

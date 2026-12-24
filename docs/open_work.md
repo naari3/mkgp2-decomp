@@ -419,6 +419,7 @@ headers list them).
 | clMapAnimManager (MapAnim.cpp) | 6 TaskBucket_* / MapAnim_* | done 12-24 (lane 2): members (LoadCupGroup, LoadGroup, AddInstances, UpdateGroup, DrawGroup, SeekMapAnims); clDNStartDino's `Load(..., const void *)` view is gone, and DinoMotionFile was the same struct as TrackGroup (types/TrackGroup.h) |
 | StrPcb (StrPcbDevice.cpp) | 30 StrPcb_* in an `extern "C"` block | open; only the ctor and dtor are members |
 | KartDriver (KartItem.cpp 50, RaceVoice.cpp 10, KartVariantBindings, clEnemyFace) | item handlers, voice cues | weak: the class's own methods are in car.cpp, these sit in other units |
+| clFlowCourse (clFlowCourse.cpp) | CourseSel_SetCourse | done 12-24 (lane 2): member SetCourse (uncalled) |
 | others (SpriteHandle ResCtrl, CarBodyDamage C7ItemOwners, clCSSceneAttract SceneCache_*, DbgMenu, ThinkBoxCreate, single functions) | 1 to 4 each | thread_tips reasons for most; clCSSceneAttract is avoided |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
