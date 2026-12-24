@@ -732,9 +732,6 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.sdata      start:0x806CEFE0 end:0x806CF008
 	.sdata2     start:0x806D3290 end:0x806D33A0
 
-game/autodata/data_803FE8D8.c:
-	.data       start:0x803FE8D8 end:0x803FE918
-
 game/OperationClockState.c:
 	extab       start:0x80009260 end:0x80009280
 	extabindex  start:0x80021D1C end:0x80021D4C
@@ -769,6 +766,7 @@ game/CardPrinterChecker_States.c:
 	extabindex  start:0x80021DF4 end:0x80021E24
 	.text       start:0x8008F074 end:0x8008F4CC
 	.rodata     start:0x803133E0 end:0x803134B0
+	.data       start:0x803FE8D8 end:0x803FE918
 	.sdata2     start:0x806D33A8 end:0x806D33D8
 
 game/CardTaskPrintJob_IsRunning_Thunk.cpp:
@@ -799,9 +797,6 @@ game/KartJointData.c:
 	.rodata     start:0x80313648 end:0x80315378
 	.data       start:0x803FE918 end:0x803FED28
 	.sdata      start:0x806CF018 end:0x806CF0D0
-
-game/autodata/sdata_806CF0D0.c:
-	.sdata      start:0x806CF0D0 end:0x806CF100
 
 game/CardSaveData_Parser.cpp:
 	extab       start:0x80009370 end:0x800093B0
@@ -938,6 +933,7 @@ game/Sci2Card_BuildRetryReceiptLine.c:
 	.rodata     start:0x80317948 end:0x80318138
 	.data       start:0x803FFDF0 end:0x803FFEA8
 	.bss        start:0x805AC550 end:0x805AC600
+	.sdata      start:0x806CF0D0 end:0x806CF100
 	.sbss       start:0x806D1210 end:0x806D1258
 	.sdata2     start:0x806D3578 end:0x806D3600
 
@@ -2997,9 +2993,6 @@ game/clFlowRoulette.cpp:
 	.sdata      start:0x806CFE08 end:0x806CFE30
 	.sdata2     start:0x806D9DB0 end:0x806D9E20
 
-game/autodata/sdata2_806D9E20.c:
-	.sdata2     start:0x806D9E20 end:0x806D9E88
-
 game/clFlowGpPlease.cpp:
 	extab       start:0x8001482C end:0x80014B08
 	extabindex  start:0x80027EC0 end:0x80027F44
@@ -3007,6 +3000,7 @@ game/clFlowGpPlease.cpp:
 	.rodata     start:0x8039B3F8 end:0x8039B46C
 	.data       start:0x8049B160 end:0x8049B1C0
 	.sdata      start:0x806CFE30 end:0x806CFE58
+	.sdata2     start:0x806D9E20 end:0x806D9E88
 
 game/clFlowTaPlease.cpp:
 	extab       start:0x80014B08 end:0x80014C44
@@ -4126,15 +4120,13 @@ game/CardSetupFlowDraw.cpp:
 	.sdata      start:0x806D08F0 end:0x806D0940
 	.sdata2     start:0x806DBF80 end:0x806DBFA0
 
-game/autodata/sdata2_806DBFA0.c:
-	.sdata2     start:0x806DBFA0 end:0x806DBFC8
-
 game/CardPrintFlow.cpp:
 	extab       start:0x8001E1D4 end:0x8001E26C
 	extabindex  start:0x8002B508 end:0x8002B52C
 	.text       start:0x8024B77C end:0x8024BE64
 	.ctors      start:0x802E8964 end:0x802E8968
 	.sbss       start:0x806D1AA0 end:0x806D1AB8
+	.sdata2     start:0x806DBFA0 end:0x806DBFC8
 
 game/SceneRoleTransitions.cpp:
 	extab       start:0x8001E26C end:0x8001E570

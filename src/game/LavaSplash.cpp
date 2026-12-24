@@ -43,13 +43,32 @@ void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 }
 
-/* Uncalled pool owner (fakematch): two dropped classes, see docs/notes/open_work_history.md. */
-void clLavaSplash::UnusedResources() {
-    DebugPrintf("KP_yougan_yuka.dat");
-    DebugPrintf("KP_yougan_taki.dat");
-    DebugPrintf("clLavaLake");
-    DebugPrintf("clLavaFalls");
+/* fakematch (stand-in classes): the lava falls and the lava lake. Nothing
+ * creates them and the linker drops their code and tables; what stays is
+ * their resource names and type names at the end of the unit's .rodata, in
+ * the places these definitions give (functions ahead of clLavaSplash's,
+ * which -inline deferred generates last; tables written after the code).
+ * The classes and the two files are the target's, the members are guesses.
+ * natural: the original classes. */
+struct clLavaFalls : clMapEffectParts {
+    clNormal3D *model;
+    clLavaFalls();
+    virtual ~clLavaFalls();
+};
+clLavaFalls::clLavaFalls() {
+    model = new clNormal3D("KP_yougan_taki.dat", 0);
 }
+clLavaFalls::~clLavaFalls() {}
+
+struct clLavaLake : clMapEffectParts {
+    clNormal3D *model;
+    clLavaLake();
+    virtual ~clLavaLake();
+};
+clLavaLake::clLavaLake() {
+    model = new clNormal3D("KP_yougan_yuka.dat", 0);
+}
+clLavaLake::~clLavaLake() {}
 
 
 clLavaSplash::clLavaSplash() {

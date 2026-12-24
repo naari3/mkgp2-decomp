@@ -537,7 +537,7 @@ struct ResultParamsSprite {
     ResultParamsSprite();
 };
 extern "C" {
-extern int g_ccClass;
+#include "game/clGame.h"
 
 
 

@@ -71,12 +71,8 @@ extern PlayerData g_playerData;
 extern BackupData g_backupData;
 extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE, g_isPcbHost;
-extern unsigned char g_roundItemChoices[3];
 extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
-extern unsigned int g_syncCupId;
-extern int g_pcbSlotMode;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
-extern int g_consecutiveWinsTier;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
@@ -158,7 +154,6 @@ C_REGION_BEGIN
 /* Observed link-slot storage only; no foreign data is owned by this TU. */
 #include "game/types/PcbLinkSlot.h"
 extern TCPConn* g_pcbOutgoingConns[];
-extern int g_localPcbRole;
 #include "game/TCPListenPoll.h"
 extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
 extern void TCPConn_Close(TCPConn*);
@@ -360,7 +355,6 @@ unsigned char g_ringBufferBase[64][0xDC];
 unsigned char g_pcbHostSnapshots[2][0x1C];
 #pragma cplusplus reset
 C_REGION_BEGIN
-extern unsigned char g_isCommHost;
 extern void* memcpy(void*, const void*, unsigned long);
 extern int TCPConn_PollRecvComplete(TCPConn*);
 extern unsigned short TCPConn_PeekRxMessage(TCPConn*, unsigned short*, unsigned char**);
@@ -474,8 +468,6 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
     return 1;
 }
 
-extern int g_currentSceneState;
-extern int g_localPcbRole;
 extern void PCBComm_BuildBroadcastSlot(void);
 extern int PcbConn_TryReceiveAck(TCPConn *connection);
 extern int TCPConn_EnqueueMessage(TCPConn *connection, unsigned short type,
@@ -935,7 +927,6 @@ typedef struct CommEntry {
     unsigned char padDA[2];
 } CommEntry;
 
-extern unsigned char g_isCommHost;
 
 static inline CommEntry *CommBroadcast_CurrentEntry(void)
 {
@@ -1186,8 +1177,6 @@ void PCBComm_SetEntryPressed(void) {
 
 /* ==== PCBCommSnapshot.c ==== */
 
-extern int g_localPcbRole;
-extern unsigned char g_isCommHost;
 extern PlayerData g_playerData;
 
 /* The caller supplies an extra mode argument; the observed callee ignores it. */
@@ -1213,7 +1202,6 @@ int PCBComm_PackAndTriggerCardSnapshot(void)
 /* ==== ResetIOPorts.c ==== */
 /* ResetIOPorts @ 0x80084FF0, 192 bytes. */
 
-extern int g_localPcbRole;
 
 int ResetIOPorts(void) {
     int role;
@@ -1249,8 +1237,6 @@ void *PcbSyncTable_Ptr(void)
  * g_pcbHostSnapshots + 0x1C (host send).
  */
 
-extern unsigned char g_isCommHost;
-extern int g_localPcbRole;
 
 
 void *SyncSlot_GetHostSend(void) {
@@ -1331,7 +1317,6 @@ void PcbSlot_ResetScratchAreas(void)
  * Clients index into a 16-entry ring at g_ringBufferBase + g_ringReadIdx * 0xdc.
  */
 
-extern unsigned char g_isCommHost;
 
 void *RingBuffer_GetRankSlot(int kartIdx) {
     if (kartIdx < 0 || kartIdx >= 4) {
@@ -1417,8 +1402,6 @@ int PcbSyncTable_MyFlagIsSet(void)
 /* ==== PCBCommHostConfirm.c ==== */
 /* Only the observed sync bytes are viewed here; globals retain their ownership. */
 
-extern int g_currentSceneState;
-extern unsigned char g_isCommHost;
 
 int PCBComm_ConfirmHostBattle(void)
 {
@@ -1489,8 +1472,6 @@ int PCBComm_PromoteToClientConfirmed(void) {
 #define g_pcbHostSnapshots ((signed char *)g_pcbHostSnapshots)
 /* PCB sync-table and link-slot peer counters, 0x800856F4..0x80085DD8. */
 
-extern int g_localPcbRole;
-extern int g_currentSceneState;
 
 #define PCB_SLOT_SCENE(s) PCB_HDR_SCENE((s)->hdr.word)
 
@@ -1665,7 +1646,6 @@ int PcbSync_AlwaysZero_Stub(void)
  *   as halfword-aligned storage to reproduce the target's lhz/lbz access mix.
  */
 
-extern unsigned int g_syncCupId;
 
 
 int SyncSlot_ApplyCourseChoice(void) {
@@ -1832,8 +1812,6 @@ struct Sync {
 };
 extern "C" {
 extern BackupData g_backupData;
-extern u8 g_isCommHost;
-extern int g_gameMode;
 long long OSGetTime(void);
 u8 TCPListen_Poll(TCPListenState *, u8);
 #include "game/Backup.h"

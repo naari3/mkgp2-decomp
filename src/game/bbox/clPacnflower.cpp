@@ -1,7 +1,7 @@
 #include "game/types/clPacnflower.h"
 #include "game/GameIds.h"
 extern "C" {
-extern int g_cupId;
+#include "game/clGame.h"
 void DebugPrintf(const char *, ...);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 #include "game/MemoryManager_Alloc.h"

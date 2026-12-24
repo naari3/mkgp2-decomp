@@ -24,14 +24,6 @@
 #include "game/types/InputImpl.h"
 
 extern "C" {
-extern int g_localPcbRole;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_roundIndex;
-extern int g_ccClass;
-extern unsigned char g_playConfirmed;
-extern unsigned char g_roundItemChoices[3];
 extern int g_cardMode;
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];

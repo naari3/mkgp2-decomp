@@ -36,16 +36,11 @@ void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-int DList_CountVertices(HSD_PObj *h);
-unsigned char DList_GetIndices(HSD_PObj *h, int attr, void *out, int count);
-unsigned char DList_SetSequentialIndices(HSD_PObj *h, int attr);
-void DList_SetIndices(HSD_PObj *h, int attr, void *indices, int count);
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-extern int g_cupId;
-extern int g_courseVariantIdx;
+#include "game/clGame.h"
 }
 
 /* Two joints of the same mesh; their positions are blended into output. */

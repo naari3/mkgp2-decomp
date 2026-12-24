@@ -5,7 +5,6 @@
 extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849};
 
 /* sdata symbols referenced from asm */
-extern unsigned char g_allCupsComplete[1];
 /* clFlowCup extab bundle: generated from target assembly. */
 /*
  * clFlowCup::Draw    @ 0x801C7360 (0x3CC)
@@ -41,7 +40,6 @@ struct CupName {
 
 extern "C" {
 extern CupName g_cupNames[];
-extern int g_roundIndex;
 int ReleaseResource(int);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
@@ -113,7 +111,7 @@ CupName g_cupNames[9] = {
 extern unsigned char IsCardValid(void);
 #include "game/PCBCheck.h"
 extern unsigned char PreloadResource(int);
-extern void SetSyncTarget(int);
+#include "game/clGame.h"
 extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int idx, int n);
 
 
@@ -121,10 +119,8 @@ extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int id
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-extern void SetCourseParams(int course, int a, int b, int c);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
-extern unsigned int g_ccClass;
 
 extern PlayerData g_playerData;
 const CupSide g_cupArrowPositions[8] = {
@@ -980,7 +976,7 @@ unsigned char clFlowCup::TickSlot(int index) {
  * open. Under -inline deferred it is generated last, so it comes first in
  * .text. */
 extern PlayerData g_playerData;
-extern "C" void SetCourseParams(int,int,int,int);
+extern "C" int SetCourseParams(int,int,int,int);
 extern "C" unsigned char RoundIsUnlocked(PlayerData *,int);
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
 typedef enum {

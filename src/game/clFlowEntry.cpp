@@ -179,7 +179,6 @@ struct CardReader {
 };
 
 extern "C" {
-extern int g_gameMode;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void SetTimerModeEnabled(int enable);

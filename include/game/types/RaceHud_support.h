@@ -37,7 +37,6 @@
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/SpriteHandle.h"
-extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
 struct InputManager *GetInputManager(void);
@@ -52,7 +51,6 @@ extern const float g_faceIconScaleY;
 extern const float g_resultGPSlotX[6];
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
-extern int g_gameMode;
 float Saturate_Double(float v, float lo, float hi);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
 void SpritePairOwner_Tick(void *box);

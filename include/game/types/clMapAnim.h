@@ -22,7 +22,7 @@ void __assert(const char *, int, const char *);
 void DebugPrintf(const char *, ...);
 int strcmp(const char *, const char *);
 void HSD_JObjAnim(HSD_JObj *);
-extern int g_cupId;
+#include "game/clGame.h"
 }
 
 extern "C++" {

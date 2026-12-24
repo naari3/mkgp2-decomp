@@ -31,7 +31,6 @@ static inline int selection(const clFlowClass *self) { return self->selection; }
 static inline void SetPos(Sprite *s, float x, float y) { s->x=x; s->y=y; }
 extern "C" {
 extern InputState *g_pInputState;
-extern int g_gameMode;
 #include "game/SpriteHandle.h"
 void SetSyncTarget(int target);
 }
@@ -101,8 +100,6 @@ clFlowClass::clFlowClass() {
 
 extern "C" {
 
-extern int g_ccClass;
-extern int g_gameMode;
 
 
 extern unsigned char *SyncSlot_GetRecv(void);

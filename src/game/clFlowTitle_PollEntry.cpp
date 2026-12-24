@@ -11,11 +11,8 @@ extern "C" unsigned char PcbSync_AnyJoinedPcbHasReadyFlagBit1(void);
 extern "C" int PcbSync_AnyPeerAtState5(void);
 extern "C" int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 extern "C" void SetLocalPcbRole(int);
-extern "C" void SetSyncTarget(int);
-extern "C" void SetTimerModeEnabled(int);
-extern int g_gameMode;
+#include "game/clGame.h"
 #include "game/CreditMgr.h"
-extern signed char g_playConfirmed;
 
 #include "game/types/clFlowTitle.h"
 

@@ -39,11 +39,8 @@ inline FlowChildOwner::~FlowChildOwner() throw() { delete payload; }
 struct WeightedEntry { int id, weight; };
 
 extern "C" {
-extern int g_characterId;
-extern int g_gameMode;
 extern PlayerData g_playerData;
-extern unsigned char g_roundItemChoices[4];
-void SetSyncTarget(int);
+#include "game/clGame.h"
 
 
 

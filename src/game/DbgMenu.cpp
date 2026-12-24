@@ -214,12 +214,6 @@ float g_scrollListY;
 signed char g_scrollListInit;
 extern PaletteSet g_dbgAkabeiPalette;
 extern PaletteSet g_dbgJoutyuuPalette;
-extern int g_gameMode;
-extern int g_ccClass;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_roundIndex;
 }
 
 #include "game/types/JointTable.h"

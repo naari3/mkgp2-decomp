@@ -6936,6 +6936,57 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Literals out of order inside one function: a helper that is an ordinary function defined later (12-24, fable thread)
+
+A function's float literals (and strings) are numbered when the compiler
+generates that function, and under `-inline deferred` that is in reverse
+source order. Two cases look the same in the caller's code and differ in
+the pool:
+
+- a `static inline` helper has no turn of its own; its literals are
+  numbered inside the caller, wherever it is defined (also at the end of
+  the file);
+- an ordinary function (no `inline`) that `-inline auto` expands has its
+  own turn, at its place in the file. Global and unreferenced, its copy is
+  dropped by the linker (a static one would be kept).
+
+So when a pool has a group of values in a place that no linked function
+explains, look for the piece of a linked function that uses exactly that
+group in that order, and make it an ordinary function defined where the
+group has to be numbered: after every function whose literals follow it.
+clFlowCourse.cpp: the pool opened with 640, 1, 0, 255 (the remote cursor
+loop of Update, now `UpdateRemoteIcons`, defined last in the file) and had
+1/60, -1 between AdvanceRow's and Update's literals (the decision
+countdown, now `TickDecision`, defined right behind Update). Update's code
+did not change by one byte, and the guessed stand-in
+`FlowCourse_DroppedRoutine` went.
+
+clEzTop.cpp, same reading: `backward = player->GetBrake() >= 0.5f` stood
+three times in Update and the 0.5 had to come ahead of Draw's ">>" (Draw is
+generated first). A named `const float` defined between the two functions
+held the slot; `bool EzBrakePressed(InputPlayer *)` defined at the end of
+the file does it without a named object. Code written out several times in
+one function is a hint of such a helper.
+
+clFlowGpPlease.cpp, a pool that was blocked on "255 before 640 and 480 in
+clFilterNode::Draw" after twenty forms of Draw: the alpha conversion
+`(unsigned char)(255.0f * value)` as an ordinary function
+(`FilterAlpha`, defined behind Draw in FlowGpPleaseNodes.h) gives the order
+with Draw's code unchanged, and tools/own_pool.py then took the whole pool
+(OWN_POOL_PADOK=1 plus `"#preserve_comment": "1"`). Before trying forms of
+the function itself, try this.
+
+CardPrintFlow.cpp is the same in a unit without `-inline deferred`
+(functions are generated in source order there, so the helper stands in
+front): the target has 1.0 ahead of DrawError's 640, 480, 320, 240, and
+`void ShowFullSize(ResCtrl &, float x, float y)` defined before DrawError
+gives it. A `static inline` helper in the same place does not (measured:
+640, 480, 320, 240, 1.0).
+
+Fast check: compile the file without the stand-in and print the object's
+.sdata2 as floats beside the target's (ten lines of Python over the ELF
+section); the values that moved name the helper.
+
 ## A stand-in that prints the whole pool: remove it, compile, read the few strings that move (12-24, fable thread)
 
 clMiyazaki.cpp had an uncalled `PrintPool` that named all 86 strings of the
@@ -6970,6 +7021,14 @@ defined last it is generated first (strings at the front of the pool), every
 call is still inlined by `-inline auto`, and the linker drops the copy
 nobody calls. An uncalled function with the same strings as an inline one
 in the same file is this case: drop the `inline`.
+
+LavaSplash.cpp: the four trailing strings are two files and two type names
+of classes nothing creates. Written as those classes (out-of-line
+constructor that loads the file, out-of-line destructor as key function,
+defined ahead of clLavaSplash's functions) the pool is the target's, with
+no print function; the declaration order of the two classes makes no
+difference, the order of their constructors does. The mark stays there
+because the members are guesses.
 
 Method, ten minutes: copy the source without the stand-in, compile it
 (/tmp scratch), compare the two objects' .rodata string by string. Strings

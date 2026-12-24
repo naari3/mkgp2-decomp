@@ -23,9 +23,7 @@
 
 extern "C" {
 extern PlayerData g_playerData;
-extern int g_ccClass;
-extern int g_gameMode;
-extern int g_cupId;
+#include "game/clGame.h"
 extern int g_cardMode;
 void card_force_backup_now(void);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);

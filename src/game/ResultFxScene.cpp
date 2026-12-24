@@ -23,7 +23,7 @@ typedef float Mtx[3][4];
 #include "game/types/TextManager.h"
 
 extern "C" {
-extern int g_cupId;
+#include "game/clGame.h"
 extern int ReleaseResource(int resId);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
@@ -32,8 +32,6 @@ extern int Cup_GetName(int id, int lang);
 extern "C" {
 
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
-extern int g_ccClass;
-extern int g_roundIndex;
 extern PlayerData g_playerData;
 }
 

@@ -10,8 +10,7 @@ extern "C" {
 extern C8Input *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/clGame.h"
-const char *Item_GetLocalizedName(int);
-const char *Item_GetLocalizedAsset(int,int);
+#include "game/ItemTables.h"
 
 float TaRecord_GetTime_Current(int);
 float Course_GetRecordCursorX(int,int);
@@ -339,7 +338,6 @@ clFlowTaPlease::~clFlowTaPlease() {
 extern "C" {
 void SpritePairOwner_Tick(void *);
 int GetDisplayBufferIndex();
-extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 static inline PlayerCharacterView *GetPlayerCharacter() { return (PlayerCharacterView *)&g_playerData; }

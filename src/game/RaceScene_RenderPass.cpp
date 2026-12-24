@@ -138,26 +138,9 @@ unsigned char g_fullThrottleHoldFlag;
 unsigned int g_prevFrameTimestampHi;
 unsigned int g_prevFrameTimestampLo;
 extern int g_frameCounter;
-extern int g_gameMode;
-extern unsigned char g_isCommHost;
-extern int g_spawnedKartCount;
-extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_vsPeerLap;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
-extern int g_ccClass;
-extern int g_kartVariant;
-extern int g_kartStartSlot;
-extern clShadow *g_raceCamera;
 extern class clCarObject *g_carObjects[4];
 extern PlayerData g_playerData;
-extern unsigned char g_namCamFlag;
-extern struct KartDriver *g_playerRenderObj;
-extern unsigned char g_lakituStartAnimDone;
-extern int g_itemChoiceMode;
-extern unsigned char g_roundItemChoices[3];
-extern unsigned char g_raceEnded;
 extern int g_finalRacePosition;
 extern float g_bestLapTime;
 extern float g_currentLapTime;
@@ -169,9 +152,7 @@ extern int g_totalLaps;
 extern float g_raceTimeRemaining;
 extern float g_lapBonusTimeDelta;
 extern int g_raceFrameCounterLo2digits;
-extern int g_roundIndex;
 extern HudManager *g_raceHud;
-extern int g_humanPlayerCount;
 
 void SetSyncTarget(int target);
 #include "game/clGame.h"
@@ -200,14 +181,11 @@ long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"
 
-extern int g_currentSceneState;
 class clRankLog;
 extern clRankLog *g_rankLog;
 #include "game/types/clScreenEffect.h"
 Vec g_raceCamEye;
 Vec g_raceCamInterest;
-extern unsigned char g_rendererGateFlag;
-extern unsigned char g_nonFirstFinishFlag;
 #include "game/clEzTop.h"
 
 #include "game/ItemShowcase.h"

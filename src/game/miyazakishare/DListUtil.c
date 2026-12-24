@@ -881,13 +881,13 @@ extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-int DList_SetSequentialIndices(DListPObj *pobj, int attr);
+unsigned char DList_SetSequentialIndices(DListPObj *pobj, int attr);
 
 int DList_SetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count);
 
-int DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count);
+unsigned char DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count);
 
-unsigned int DList_CountVertices(DListPObj *pobj);
+int DList_CountVertices(DListPObj *pobj);
 
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius);
 
@@ -1481,7 +1481,7 @@ unsigned int DList_CountFaces(DListPObj *pobj) {
     return count;
 }
 
-unsigned int DList_CountVertices(DListPObj *pobj) {
+int DList_CountVertices(DListPObj *pobj) {
     unsigned int count;
     unsigned char *p;
     unsigned char *end;
@@ -1511,7 +1511,7 @@ unsigned int DList_CountVertices(DListPObj *pobj) {
     return count;
 }
 
-int DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count) {
+unsigned char DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
     unsigned char *end;
@@ -1601,7 +1601,7 @@ int DList_SetIndices(DListPObj *pobj, int attr, unsigned short *indices, int cou
     return 1;
 }
 
-int DList_SetSequentialIndices(DListPObj *pobj, int attr) {
+unsigned char DList_SetSequentialIndices(DListPObj *pobj, int attr) {
     int idx;
     unsigned char *p;
     unsigned char *end;

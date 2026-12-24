@@ -44,7 +44,6 @@ static inline void CreateInputState() {
 extern "C" {
 #include "game/CreditMgr.h"
 extern unsigned char g_flowTitleActive;
-extern unsigned char g_playConfirmed;
 #include "game/clFlow.h"
 int CreditMgr_GetCreditCount(int arg);
 void SetSyncTarget(int target);

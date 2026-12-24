@@ -149,7 +149,7 @@ clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
-void SetTimerModeEnabled(int); void SetCourseParams(int,int,int,int);
+void SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
 #include "game/clGame.h"
 int GetDisplayBufferIndex();
 void SetKartVariant(int); void SetTableVariant(int);

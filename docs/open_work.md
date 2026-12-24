@@ -130,7 +130,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Source units named by address | 1 of 540 | |
 | String data declared as a named object | 295 defined, 157 extern uses, in 89 files (12-24 12:30Z) | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). Below 0x801D0000 and in the card / PlayerData units (lane 2, 12-24) what is left is not a literal: most are named only at their definition (PlayerData 46, BootDispatcher 13, BananaTriple 6, TornadoFlight 5, Item_WaraiBukuro 4, clKPTrap 3, ...): no code reads them, so a literal would not be emitted; the rest sit between objects in an order a literal cannot take (KartItem's bazooka and mametchi joints around sJObjNoQuatAssert, Item_WaraiBukuro's two joints before the next unit's Vec objects, CardTaskManager_RenderOverlay's message tables with padded Japanese arrays and the printer log pools). RaceVoice's g_characterVoices is a short table, not a string. `tools/str2lit.py` read another unit's copy of a static name before 12-24 (BombItem_Active's sEffectJoint came out as item_warai_effect_joint). |
 | Function names declared by hand in more than one file | 544 names in 157 owners (12-24 12:50Z; 825 in 184 before) | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time. Lane 1 did clGame, SpriteHandle, TextRenderer_Draw, PCBCheck, BootDispatcher, MemoryManager_Alloc, CourseTables, Backup, CoinSystem (files left and why: "clGame.c declarations left outside clGame.h" below); lane 3 takes ItemAliasSprite, WeatherSystem, clMnYesNoWindow, DListUtil, PlayerDataCard, CoinMilage; most other owners are item units (lane 2) or SDK/sysdolphin whose users still pass `void *` |
-| `extern` data declared by hand in more than one file | 45 names in 12 owners (1259 local lines, 12-24 12:45Z) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (209 local copies of what an included header already says, in 55 units). clGame.c (28) is lane 1's. Left on 12-24 by lane 2 because the users disagree on the type: g_drawManager (TornadoEffect.c: clCSSceneAttract says `VObj *` and deletes it, DbgMenu `DbgModel *`), g_screenEffect (car.cpp: TaMode_FrameUpdate `Deletable *`), g_courseData (PathCursor.cpp: `Deletable *` / `void *`; PathCursor.h also clashes with clEnemyRunInterface's Vec3_Normalize), __OSCurrHeap (`volatile` in NamCam and the SDK). Lines that declare several names (`extern float a[], b[];`) are not seen by the tool; clFlowCourse's g_flowHint lines stay because it re-exports them from a namespace. sdata_806CF0D0.c (card command state) waits for its card unit. dup_decls in the card units: clFlowCard.cpp keeps 32 of its 33 copies because the headers that make them are included further down, after the first users; Sci2Card.cpp, Sci2Card_SendCmds.c (memset), PlayerData.cpp and Sci2Card_BuildRetryReceiptLine.c do not build or do not match without theirs (not looked into further). |
+| `extern` data declared by hand in more than one file | 45 names in 12 owners (1259 local lines, 12-24 12:45Z) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (209 local copies of what an included header already says, in 55 units). clGame.c (28) is lane 1's. Left on 12-24 by lane 2 because the users disagree on the type: g_drawManager (TornadoEffect.c: clCSSceneAttract says `VObj *` and deletes it, DbgMenu `DbgModel *`), g_screenEffect (car.cpp: TaMode_FrameUpdate `Deletable *`), g_courseData (PathCursor.cpp: `Deletable *` / `void *`; PathCursor.h also clashes with clEnemyRunInterface's Vec3_Normalize), __OSCurrHeap (`volatile` in NamCam and the SDK). Lines that declare several names (`extern float a[], b[];`) are not seen by the tool; clFlowCourse's g_flowHint lines stay because it re-exports them from a namespace. The card command state (once sdata_806CF0D0.c) is Sci2Card_BuildRetryReceiptLine.c's since 12-24. dup_decls in the card units: clFlowCard.cpp keeps 32 of its 33 copies because the headers that make them are included further down, after the first users; Sci2Card.cpp, Sci2Card_SendCmds.c (memset), PlayerData.cpp and Sci2Card_BuildRetryReceiptLine.c do not build or do not match without theirs (not looked into further). |
 | Marked fakematches | 140 comments in 76 files | see "Fakematch marks" below |
 | Units reordered after compiling | text 2 units / 209 functions (car, clCSSceneAttract; STLContainer needs none since it uses the real std::map, 12-23); data 3 units / 19 symbols (auto_ONKARTHIT_block, clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
 | Units with a declared extab order | 3 (auto_ONKARTHIT_block, clCSSceneAttract, KartMovement) | not counted as fakematch; parked |
@@ -322,6 +322,29 @@ g_lapChangePending) sit between Rand.c's and clGameMain.cpp's .sbss, two
 units that are next to each other in text and each hold one 8-byte slot,
 so no unit in text order is left to define them.
 
+## Units that may once have been one file (lane 2, 12-24 13:20Z)
+
+Below 0x801D0000 and the card units; from `tools/tu_audit.py` (MERGE),
+docs/notes/autodata_users.md and units with no data of their own. Strongest
+first. Who takes which: card and menu units lane 2, item units fable thread.
+
+| # | Units (text order, adjacent) | Evidence | State |
+|---|---|---|---|
+| 1 | CardSetupFlowDraw.cpp + CardPrintFlow.cpp | `__sinit_CardPrintFlow_cpp`; contiguous text/extab; clRsCardT1 split across both; shared .sdata2 | lane 3 got it to three open points (section "Card units" below); lane 2 next |
+| 2 | clMnCardT0 + clMnCardT00 + clMnCardT01 (0x801F9F04..0x801FC614) | autodata rodata_803BFF40 read by all three | lane 2 |
+| 3 | clFlowEntry + clFlowCard (0x801BA1A4..0x801C1F88) | autodata sdata2_806D9960 read by both (9 + 73 objects) | lane 2; clFlowCard is parked (open order puzzles) |
+| 4 | Sci2Card_PollAndAdvanceState .. Sci2Card_PrintReceipt (20 units, 0x80091FD4..0x80094D80) + Sci2Card_BuildRetryReceiptLine | none of the 20 has data; all read the card state that Sci2Card_BuildRetryReceiptLine defines (.sbss 0x806D1210.., .sdata 0x806CF0D0..) | lane 2 |
+| 5 | CardPrinterChecker_States .. CardPrinterChecker_Draw (6 units, 0x8008F074..0x8008FA2C) | StartCleaning reads States' state constants; three of the six have no data; the state constants are C++ pointers to members, so the file was probably C++ | lane 2, tried 12-24 with tools/join_units.py (States' `-str reuse,readonly` is `-rostr`): every function keeps its size, but .text grows by 0x40 (the static CardPrinterChecker_DrawTitle, 0x70, is still emitted) and extab by 0x20 (the extab keys of the joined units were not moved yet); not landed |
+| 6 | CardSaveData_Parser + Items + CardData_InitDefaults (0x8008FA2C..0x80090FF0) | Items reads Parser's .rodata tables (g_cardSlotItems, g_ownedItemAliasRows) and has no data | lane 2 (weak: the tables are global) |
+| 7 | PlayerData_FromLegacyCard + PlayerDataCard + PlayerData_AllCupsCleared3rd + PlayerData | one .sdata2 run for all four (section "Card units") | blocked: AllCupsCleared3rd is GC/1.2.5n |
+| 8 | ItemHitRegistry.c + Item.c | g_itemHitKinds (.rodata) read by both | fable thread (items) |
+| 9 | Item units 0x800E8818..0x8010BEE0 (34) | tu_audit M1: 25 .rodata objects (sHeldOffset ...) | fable thread; probably header tables, not one file |
+| 10 | Item_PumpShot, Item_SuperStar, Item_Tick_EiyoDrink, HeartCompoundItem, Item_Tick_MameDrink, ResourceTable_GetFlagsByte | autodata sdata_806CF3C0 | fable thread |
+
+Done on 12-24 without a merge (the data's owner was clear): sdata_806CF0D0
+to Sci2Card_BuildRetryReceiptLine.c, data_803FE8D8 to
+CardPrinterChecker_States.c.
+
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
 
 Tried on 12-23 evening; none landed. No stand-in functions or pragmas were
@@ -360,6 +383,13 @@ used to force an order.
   tools/extab_user_renames.json; (3) the `extern:` keys for the RTTI names
   (`@1619`, `@1621` in the merged numbering) make mwldeppc fail with an
   internal error at ELF_linker.c line 1993.
+  For (1), 12-24 13:15Z (fable thread): an ordinary (not `inline`)
+  function in front of DrawError that holds the 1.0f gives the target
+  order; CardPrintFlow.cpp as its own unit now has such a helper
+  (`ShowFullSize`, ASSUMED) and owns .sdata2 0x806DBFA0..0x806DBFC8. In
+  the merged file the 1.0f more likely belongs to one of
+  CardSetupFlowDraw.cpp's helpers written without `inline`
+  (docs/thread_tips.md, "Literals out of order inside one function").
 - **The caption strings at the head of sdata2_806D9988.c (clFlowCard) and
   sdata2_806DBFE0.c (ContinueScene)** are the same six (" ", "%d00円",
   "作る", "する", "しない", "Please"), each at its pool's start: a header of
@@ -389,7 +419,9 @@ used to force an order.
   the pointers point to: one more sign that CardSetupFlowDraw and
   CardPrintFlow are one file (thread_tips, "CardSetupFlowDraw (+
   CardPrintFlow)"); CardSetupFlowDraw reads no float, so the 1.0 is not
-  explained by the merge alone.
+  explained by the merge alone. Done 12-24 13:15Z for the floats: the
+  unit owns 0x806DBFA0..0x806DBFC8 (an ordinary helper in front of
+  DrawError holds the 1.0).
 - **CardCreditFlow**: the compiled pool is 0x58 bytes against a 0x2C run;
   the extra literals come from inlines whose copies the linker drops.
 - **CardTaskManager_RenderOverlay strings**: "Device Check" and
@@ -609,11 +641,9 @@ boundaries.
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess |
 | sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
-| sdata2_806D9E20 | clFlowGpPlease | literal order (255 before 640/480 in clFilterNode::Draw; thread_tips. Also tried 12-24: a function-local `static const float` 255 is weak, sits at the front and the literal is still pooled at the end. Later on 12-24, twenty forms of Draw: literals are numbered where instructions are selected, in evaluation order, so 255 first needs the product formed before the size is stored, and every such form schedules the code differently (alpha in a local ahead of the stores, a fill helper taking the colour, a setup helper as the object of SetColor, a derived control). Emitting clSpriteNode::Draw weak in this unit (inline destructor, as clFlowCard) gives exactly 255, 640, 480 with unchanged code, since that Draw multiplies by 255 and is generated just ahead, but it also emits the class name string, which this unit does not have. What is left: a function with a 255.0f that was generated ahead of clFilterNode::Draw and is not in the image (dead-stripped), which would be a guess) |
 | sdata2_806DA570 | NamCamFlow | the pool was numbered in two passes, and the first belongs to code that is not in the image. Measured 12-24 (fable thread): the `(int)lbl` reads no longer block it (four `float` locals with the literal values keep the run-time conversion and give the same code), and `OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/NamCamFlow.cpp` writes every label as a literal (the unit's object also reads 0x806DA84C..0x806DA85C, so the run has to be named). The compiled pool then follows the functions from the last to the first, as `-inline deferred` does: capture rectangle, 640, 480, 320, 240, 1.0, 0.0, 160, 0.25, 1.1, ... The target has, behind the two position pairs: 640, 480, 320, 240, 1.0 (read by Update), 160 (DrawPrompt), 144 (DrawLabels), 0.0, the int conversion constant (only NamCamImage::Draw, the unit's first function), 0.75 (DrawLabels, which reads it before 144), the string and 1.25 (constructor); then a second pass in the same last-to-first order with what is left: capture rectangle (Update), 0.25, 1.1, 108, 180, 532 (TickCountdown), 0.85, 1.5 (clEzNamCamCount::Update), 16, 12, 305, 140, 0.8, 1.0667, 120 (NamCamImage::Draw). Strings, named `const float`, function-local `static const float` and the conversion constant are all numbered when code is generated (measured), and literal arguments of inline setters are numbered with their caller, so the first pass is functions generated ahead of clEzNamCam2::Update: defined behind it in the file and removed by the linker (my reading: an earlier version of the screen, clEzNamCam2 being the second). Only guessed stand-ins would reproduce it; not written |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
-| sdata2_806DBFA0 | CardPrintFlow | order of literals. The eight keyboard page pointers in front (0x806DBF80..0x806DBFA0) are defined in CardSetupFlowDraw.cpp since 12-24 (CardPrintFlow.cpp copies them at start-up, so they are another file's objects). What is left compiles as 640, 480, 320, 240, 1.0, -2, 270, 300, "E%d", which is also the order clRsCardT1::DrawError, the first function, loads them in; the target has 1.0 in front of 640, so 1.0 was numbered before DrawError was generated. Not found what does it (fable thread, 12-24) |
 
 **.sdata2 pools read by several units**: sdata2_806D8798 (ChoicePanel's
 constants: resultscene_nm1, BattleContinueScene, CardCreditFlow, AccoladeTA,
@@ -640,12 +670,16 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   counter class names KartAlertPanel.cpp no longer emits), and the unread entries of rodata_803EFEA0 (17)
   and rodata_803F0824 (1).
 - Read by units named after one function, whose original TU is not known
-  yet: data_803FE8D8 (CardPrinterChecker_*), sdata_806CF0D0 (Sci2Card_*,
-  CardSave_*, CardRegister_*), sdata_806CF198 (TaMode_FrameUpdate),
+  yet: sdata_806CF198 (TaMode_FrameUpdate),
   sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
   AI_GetHitCooldown). They move when those units are merged into their
   file. (rodata_8032D9C8 went to Item.c, ItemObject_Tick.c and
-  ItemObject_Teresa.c on 12-24: each unit owned a part of it.)
+  ItemObject_Teresa.c on 12-24: each unit owned a part of it. sdata_806CF0D0,
+  the card command settings, is Sci2Card_BuildRetryReceiptLine.c's .sdata
+  since 12-24: its strings are that unit's and it lies between
+  KartJointData's and clGame's .sdata. data_803FE8D8, the printer checker's
+  state constants, is CardPrinterChecker_States.c's .data: the unit defines
+  all four handlers.)
 - Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
   records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
   thread). The names stay because "clHidaka_test99" sits between
@@ -801,7 +835,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 ## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 
 `owner_header.py use include/game/clGame.h FILE` was run on every file that
-declares a clGame.c name by hand; 41 files now take clGame.h, after
+declares a clGame.c name by hand; 49 files now take clGame.h, after
 ProcessSystemTick, GetStartPosition, RaceSlot_InitSlot,
 GetKartModelNameEntry and g_playerRenderObj were made to agree with
 clGame.c. The rest keep their own lines because the header and the file
@@ -809,8 +843,8 @@ disagree, and the caller's type is what produces its code:
 
 | Name | clGame.h / clGame.c | Files that differ |
 | --- | --- | --- |
-| `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | clCGameKP, KartItem |
+| `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | KartItem |
 | `GetKartSlotKartVariant` | `KartDriver *` (all callers) / `int` reading `kartVariant`; the slot field and the name are wrong, not the callers | |
 | `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h (clEnemyFace.cpp passes `e->kart`, which loads it), KartChoiceFinish |
-| signedness / volatile / array size of data | `g_kartStartSlot`, `g_raceCounter`, `g_syncCupId`, `g_gameMode`, `g_cupId`, `g_ccClass`, `g_playConfirmed`, `g_allCupsComplete`, `g_roundItemChoices` | clCSSceneAttract, clEzTop, clFlowCourse, car, clWater, clCSSceneAccolade, clFlowTitle_PollEntry, clFlowCup, clFlowRoulette |
+| signedness / volatile of data | `g_kartStartSlot`, `g_raceCounter` (volatile), `g_ccClass` (`long` in clCSSceneAccolade), `g_cupId` and `g_raceCamera` in clCSSceneAttract (RaceCamera view) | clCSSceneAttract, clEzTop, clCSSceneAccolade |
 | TaMode (namespace tafu views) | a global declaration next to the `tafu::` one is ambiguous | TaModeInitPrivate.h, TaMode_FrameUpdate_private.h |

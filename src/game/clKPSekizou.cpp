@@ -7,7 +7,7 @@
 #include "game/types/Vec3f.h"
 
 extern "C" {
-extern int g_reverseRoundFlag;
+#include "game/clGame.h"
 void DebugPrintf(const char *, ...);
 void Object_GetJObjPositionVec(struct clNormal3D *, Vec3f *);
 unsigned char Cull_SphereVisible(Vec3f *, float);

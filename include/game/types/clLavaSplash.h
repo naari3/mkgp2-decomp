@@ -39,7 +39,6 @@ struct clLavaSplash : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     int Spawn(float x, float y, float z, float size);
-    void UnusedResources();
 };
 
 #endif /* GAME_TYPES_CLLAVASPLASH_H */

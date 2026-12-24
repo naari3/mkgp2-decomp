@@ -23,8 +23,7 @@ void operator delete(void *p) throw();
 
 extern "C" {
 extern InputState *g_pInputState;
-extern int g_gameMode;
-extern int g_roundIndex;
+#include "game/clGame.h"
 void CreditMgr_SetActiveSlot(int slot);
 #include "game/types/SpriteResourceId.h"
 void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
