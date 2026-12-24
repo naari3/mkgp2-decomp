@@ -9357,3 +9357,13 @@ and the older notes above ("mwcc-debugger", "PCBComm_Process").
    order, argument order: by-value arguments that are inline calls are
    evaluated last argument first); a named block local declared right
    after the local it must follow (PCBComm_Process).
+## Two classes with one name in one TU: a local class (lane 3, 12-24)
+
+clNameDisp.cpp emits the type info of a ten-slot `clCounterInterface` that
+is not the counter base of types/clCounterInterface.h. Declared as a local
+class inside the function that uses it (ProbeCounter), it no longer needs
+the `#define clCounterInterface FlowFader` fakematch: MWCC writes the plain
+class name into a local class's type-info string and only suffixes the
+symbol names (`__vt__36clCounterInterface$609clNameDisp_cpp`), which the
+unit's json block renames. The same works wherever a unit must emit type
+info for a name that a header already uses for another class.
