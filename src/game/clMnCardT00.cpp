@@ -12,14 +12,12 @@ extern unsigned char g_yesNoHideButtonText;
 #include "game/clMnYesNoWindow.h"
 void YesNo_ShowButtonText(int);
 int CardErr_CheckCleaning(int, int);
-void UiSE_Decide2();
 void MsgPopup_Finish();
 void YesNo_Finish();
 int CardErr_CheckPing();
 void YesNo_Close();
 unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
-void UiSE_CountdownTick(int);
 extern const int g_mnProceedButtons;
 #include "game/UISeHelpers.h"
 extern PlayerData g_playerData;
@@ -29,14 +27,12 @@ struct InputManager *GetInputManager(void);
 #include "game/Sci2CardRW.h"
 void MsgPopup_Close(void);
 void CardRegister_KickoffArm(void);
-int MsgPopup_GetCurrent(void);
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
 clMnSetting *clMnSetting_GetInstance(void);
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
 int MenuInput_GetDir(InputPlayer *input);
-void UiSE_SelectChange(void);
 }
 
 clMnCardT00::~clMnCardT00() {}

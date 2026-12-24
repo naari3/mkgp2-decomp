@@ -31,7 +31,6 @@ extern clRankLog *g_rankLog;
 unsigned char CreditMgr_TryConfirmPlay(int);
 void TitleStats_ResetRaceStagingState(clRankLog *);
 void RankLog_OnRoundComplete(clRankLog *);
-int isJapanese();
 }
 
 static inline clRankLog *TitleTracker() { return SINGLETON_INSTANCE(g_rankLog); }
@@ -191,15 +190,11 @@ struct clCSSceneNextRace : clSceneInterface {
 };
 extern "C" {
 void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
-void SpriteHandle_ResetAll();
 }
 extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/types/RoundResult.h"
-int CupRoundTable_GetCourse(void *p, int a, int b);
-int CupRoundTable_GetVariant(void *p, int a, int b);
 #include "game/CardReward.h"
-void CupRoundTable_Destroy(void);
 }
 
 extern "C" clCSSceneNextRace *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }

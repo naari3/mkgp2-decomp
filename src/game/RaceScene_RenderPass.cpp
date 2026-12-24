@@ -154,9 +154,7 @@ extern float g_lapBonusTimeDelta;
 extern int g_raceFrameCounterLo2digits;
 extern HudManager *g_raceHud;
 
-void SetSyncTarget(int target);
 #include "game/clGame.h"
-void RaceScene_ClearPlayerSlotPointers(void);
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
@@ -164,10 +162,7 @@ void SoundChannels_ClearAll(void);
 #include "game/clLineManager.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/RaceContext.h"
-int GetKartStartSlot(int displayIdx);
 #include "game/car.h"
-void *CourseData_GetDefaultPathKey_Safe(void);
-KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 #include "game/ItemSelect.h"
 #include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"

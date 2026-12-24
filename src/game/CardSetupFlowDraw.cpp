@@ -320,8 +320,6 @@ void clRsCard::Select() {
 }
 
 extern "C" {
-unsigned char Sci2Card_IsCardInReader();
-unsigned char ServiceValue_Get();
 
 extern int g_cardMenuStep;
 clMnTaskInterface *clMnCardT01_Create(int);

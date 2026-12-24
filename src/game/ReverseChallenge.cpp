@@ -29,8 +29,6 @@ extern "C" {
 #include "game/RaceContext.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-extern void VfxSlotMgr_Shutdown();
-extern void __dt__7clCGameFv(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
@@ -132,7 +130,6 @@ extern struct InputManager *GetInputManager(void);
 extern float (*KartDriver_GetKartRootMtx(struct KartDriver *obj))[4];
 extern void KartMovement_ResetOnGoal(struct KartDriver *obj);
 extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);
-extern int MiniGame_GetTimerValue(void);
 #include "game/MathLib.h"
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
@@ -195,9 +192,7 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/types/size_t.h"
-extern void CourseObjectManager_Init();
 #include "game/clGameMain.h"
-extern int IsUraCourseFromSubMode(void);
 #include "game/PreloadEffectResources.h"
 extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void SoundChannels_ClearAll();
