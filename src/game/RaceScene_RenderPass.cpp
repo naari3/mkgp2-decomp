@@ -160,7 +160,7 @@ void RaceScene_ClearPlayerSlotPointers(void);
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
-void CourseObjectManager_Init(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/clLineManager.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/RaceContext.h"
@@ -221,13 +221,11 @@ void PlayStats_OnRace1stPlace_Stub(void);
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 
 extern Deletable *g_courseData;
 
 void HitMessageOverlay_Destroy(void);
-void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"

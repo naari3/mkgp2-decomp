@@ -135,7 +135,7 @@ extern void Frame_SetClearColor(int r, int g, int b, int a);
 extern void DrawManager_GetOrCreate(void);
 extern void DMAChannelManager_Init(void);
 extern void SoundChannels_ClearAll(void);
-extern void CourseObjectManager_Init(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 extern void CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
@@ -319,7 +319,6 @@ static const char *s_testCourseJointNames[10] = {
 };
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
-extern void VfxSlotMgr_Shutdown(void);
 extern void ClRomTable_PurgeAll(void);
 extern void SceneDrawList_Reset(void);
 extern void clDrawMan_Buckets_Reset(DbgModel *m);

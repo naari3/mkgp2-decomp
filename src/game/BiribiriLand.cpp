@@ -26,7 +26,7 @@ extern "C" {
 #include "game/singleton.h"
 
 #include "game/CourseEnvironment.h"
-void DrawEffect_TickAndCull(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
 #include "game/car.h"
@@ -566,7 +566,6 @@ clCGamePC::~clCGamePC()
 
 extern "C" {
 void SoundChannels_ClearAll(void);
-void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"

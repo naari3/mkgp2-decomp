@@ -35,7 +35,7 @@ void Jyugemu_ReverseFlag_Render(void *p);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 #include "game/CalcSoundDirection.h"
-void DrawEffect_TickAndCull(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"

@@ -63,7 +63,7 @@ extern float g_raceTimeRemaining;
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
-void CourseObjectManager_Init(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clGame.h"
@@ -179,7 +179,6 @@ extern "C" {
 extern class clShadow *g_raceCamera;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
 void SpriteHandle_ResetAll(void);
 }
@@ -832,7 +831,6 @@ struct ItemBoxManager;
 extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/CourseEnvironment.h"
-void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int state);
 }
 
