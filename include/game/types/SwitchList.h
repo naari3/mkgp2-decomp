@@ -21,7 +21,7 @@ struct SwitchNode {
 struct SwitchList {
     SwitchNode *head;
     inline void Append(SwitchNode *n);
-    SwitchList(void *root);
+    SwitchList(struct clNormal3D *root);
     ~SwitchList();
 };
 
