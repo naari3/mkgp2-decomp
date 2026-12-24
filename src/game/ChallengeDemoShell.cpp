@@ -14,7 +14,8 @@ const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 int sprintf(char *s, const char *format, ...);
 void KartMovement_EquipItem(KartDriver *driver, int item);
 unsigned char RenderObj_UseItem(KartDriver *driver, unsigned char a, unsigned char b);
-void *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
+struct DrawEffect;
+struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
 }
 
 #include "game/types/clCGameDemoDK.h"

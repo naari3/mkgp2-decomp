@@ -33,7 +33,7 @@ extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 extern void SpriteSlot_Container_Free(struct ItemObject *self);
-extern void *ItemObject_AllocGabyou(void);
+extern struct ItemObject *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
 extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, struct KartDriver *target);

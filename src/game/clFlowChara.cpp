@@ -26,7 +26,8 @@ static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
 extern "C" {
 extern signed char g_charaStatTable[3][13][3];
 void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
-void *ResolveJointByName(struct clNormal3D *, const char*);
+struct HSD_JObj;
+struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char*);
 
 
 void *GetTextureByIdAndLang(int, int);

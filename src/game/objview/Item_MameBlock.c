@@ -28,7 +28,7 @@ static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_L
 extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 extern short ItemAlias_HitRemapLookup(int);
-extern void *ItemTracker_GetTargetKart(ItemObject *);
+extern struct KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
 extern void Effect_KartJoint15_Res7B_Update(DrawEffect *);

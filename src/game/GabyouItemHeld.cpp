@@ -20,7 +20,7 @@
  * No inline ASM or manually emitted EH is used. */
 extern "C" {
 ItemObject *ItemObject_SpawnWithAlias(int, int);
-void * DrawEffect_SpawnDirect(void *);
+struct DrawEffect *DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
 
