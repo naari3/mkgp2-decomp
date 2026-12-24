@@ -6958,6 +6958,22 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A literal that comes too early in the pool: an unread object the linker dropped (12-24, fable thread)
+
+- clEzTop.cpp: "BATTLE" stands in .sdata2 right behind "REVERSE", far
+  ahead of kEzGameModeNames, the only table that uses it. The source had
+  a named `static const char kEzBattle[]` placed there and the table
+  pointing at it. Literals are pooled, so the plain reading is an object
+  between the two tables that used "BATTLE" first and that nothing reads.
+- An unreferenced global in .sdata is taken out by the linker and the gap
+  closes (.sdata is not reached through an anchor). So
+  `const char *kEzBattleName = "BATTLE";` between the tables, with the
+  plain literal back in kEzGameModeNames, gives the target image: the
+  object file has four bytes more of .sdata and the link drops them.
+- The mark stays, as an assumed object (its name and type are guesses),
+  but the tables are now written the natural way. Use this before
+  rewiring a table to a named string.
+
 ## Two never-called stand-ins the new lenses do not remove (12-24, fable thread)
 
 - csSceneCoinMilage.cpp, CoinMilage_FadeInUnlinked (its 0.0, 1.0, 1/30
