@@ -6984,6 +6984,34 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## One zero constant copied at many sites is one inline's local (12-24 21:10Z, fable thread)
+
+- KartAudioChannel.c had `const Vec3 kKartAudioZeroPos`, copied into a
+  local at eight places (three statement macros and four written-out
+  blocks), each followed by the same three member stores and
+  `SoundMgr_SetPos`. A local aggregate initialiser has one image per
+  function, so eight initialisers would give eight images; one image
+  shared by eight sites is one inline function expanded eight times:
+  `KartAudio_Play(self, se)` (play, then the positional copy with
+  `Vec3 pos = { 0.0f, 0.0f, 0.0f };`). The out-of-line
+  SoundObj_PlaySE_Direct is that inline's body. The three macros, the
+  named constant and the `SoundSource` view of the matrix at those sites
+  are gone.
+- Arguments are evaluated before the inline's tests: the id has to be
+  combined inside (`se | ((self->channel & 0xF) << 27)`), not passed in
+  ready-made (the `or` then comes before the muted test).
+- Stack slots tell the nesting depth. Locals of first-level inlines come
+  first, in call order; a local of an inline inside an inline comes after
+  all of them, wherever its call stands in the text. SoundVolumePan_Update:
+  three plays (0x38, 0x2C, 0x20), the skid follow block (0x14) and last
+  the play inside KAC_PlaySkid, although it is called before the follow
+  block. So the follow block is an inline too (`KartAudio_FollowSource`,
+  its own image kVolumePanZeroPos), and a block written in the function
+  itself would have taken the highest slot.
+- A json rename key for such an image (`"@8": "kKartAudioZeroPos"`) is
+  counted as misplaced by data_key_check (main.elf keeps the @N name), so
+  none was added; the name stays in symbols.txt.
+
 ## Statement macros that were inline functions (12-24 21:05Z, fable thread)
 
 - A `do { ... } while (0)` macro that names a member or takes plain
