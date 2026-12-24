@@ -72,7 +72,6 @@ void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
 #include "game/TransitionEffect.h"
 int GetKartSlotCharId(int slot);
-void CObj_SetMode(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
 void WeatherSystem_OnFinalLap(void);

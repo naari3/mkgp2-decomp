@@ -7,6 +7,7 @@
 #include "game/LakituStart.h"
 #include "game/LapBanner.h"
 #include "game/ISESlot.h"
+#include "game/CObjLineBuffer.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"

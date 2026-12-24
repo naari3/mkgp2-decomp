@@ -44,7 +44,7 @@ int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int, int, float, float);
 int RaceResult_InsertSortedRank(int, int, float, float);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
-void CObj_SetMode(clCamera *, int);
+#include "game/CObjLineBuffer.h"
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void KartMovement_ResetOnGoal(struct KartDriver *);
 void KartMovement_ResetOnTimeout(struct KartDriver *);
