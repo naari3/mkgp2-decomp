@@ -719,3 +719,20 @@ is.
 - Asm that is asm in the original sources (Dolphin OS/mtx, TRK, MusyX
   runtime, `HSD_SaveContext`): `docs/agents/asm_fn_split_20261109.md`.
 - PC-only behaviour, renderer or platform code: that is mkgp2-pc.
+
+## void * redeclarations left (lane 1, 12-24 09:50Z)
+
+`python3 -I tools/helpers/redecl_void_params.py` counts 229 (1227 at 07:08Z).
+Lane 1's types that stay, with the reason (details in
+docs/notes/function_renames.md, 12-24 lines):
+
+| Type / functions | Count | Why it stays |
+|---|---|---|
+| clCSSceneAttract.cpp locals (TornadoEffect, TextManager, ItemEffectBus, NamCamTexture, FlashOverlay, clCSModel, CObj_*) | ~35 | The unit's order tables (extab_order 94, text_order 96) and view structs; including types/clCSPartsPlayDemo.h already moves the DOL. Do it together with that unit's order work. |
+| Vec3 / Terrain_RaycastWall, Terrain_GetGroundHeight* | 8 + 40 call sites | Terrain.c takes `float *pos`; callers pass Vec, Vec3c, PhysicsPlainVec, RRVec3 or float *. clEnemyRunInterface includes both collision private headers, so one header must change with all of them. |
+| clCGame / NokoNokoChallenge_* | 5 | Each challenge unit declares its own brake and coin-table types (handed to lane 3, 12-24 09:29Z). |
+| clRom / Archive_GetCurrent, clRom_Release | 5 | clNormal3D::archive is void *. |
+| CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
+| clLineManager / CourseData_* | 3 | GroundedWaypoint vs Waypoint views, ResolveByKey's second parameter (handed to lane 3). |
+| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot) | ~6 | Debug console with per-function view namespaces. |
+| SpriteSlotInit, clEnemyThink | 28 + | Postponed (12-24 split). |
