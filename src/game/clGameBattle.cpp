@@ -16,6 +16,7 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/LakituStart.h"
 #include "game/GameIds.h"
 #include "game/ItemTables.h"
 #include "game/clGameMain.h"
@@ -205,7 +206,6 @@ int GetKartSlotCharId(int);
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
 void SetPlayerCarObject(struct clCarObject *car);
-void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
 KartModelFiles *GetKartModelNameEntry(int, int);
 float RaceScene_GetPerspFovyForCup();
 void CommBroadcast_SetKartRankNibble(int, int);

@@ -1,5 +1,6 @@
 #include "game/types/WeatherSystem.h"
 #include "game/RaceContext.h"
+#include "game/LakituStart.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
@@ -662,7 +663,6 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 #include "game/car.h"
-extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -723,7 +723,6 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
-#include "game/LakituStart.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);

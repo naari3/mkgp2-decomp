@@ -2,6 +2,7 @@
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
 #include "game/voice/RaceVoice.h"
+#include "game/LakituStart.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
 #include "game/StrPcbDevice.h"
@@ -135,7 +136,6 @@ void KartItem_SetPlayerName(struct KartDriver *renderObj, PlayerData *playerData
 void KartItem_SetRankIcon(struct KartDriver *renderObj, int displayIdx);
 void SetPlayerCarObject(struct clCarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
-void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 const char **GetKartModelNameEntry(int charId, int variant);
 float RaceScene_GetPerspFovyForCup(void);
 unsigned char *GetKartSlotKartVariant(int slot);

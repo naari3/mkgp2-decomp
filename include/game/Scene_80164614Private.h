@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_80164614_PRIVATE_H
 #define GAME_SCENE_80164614_PRIVATE_H
 #include "game/types/PlayerData.h"
+#include "game/LakituStart.h"
 #include "game/RaceContext.h"
 #include "game/Scene3D.h"
 #include "game/Scene_80163EF4Private.h"
@@ -81,7 +82,6 @@ void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 const char **GetKartModelNameEntry(int, int);
 float RaceScene_GetPerspFovyForCup();
-void LakituStart_SetCountdownHoldFrames(void *, int);
 
 void CourseBgm_Load();
 void PreloadEffectResources(int);

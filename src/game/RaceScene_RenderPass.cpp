@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/SceneFog.h"
+#include "game/LakituStart.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -199,7 +200,6 @@ int GetKartSlotCharId(int slot);
 #include "game/car.h"
 void SetPlayerCarObject(struct clCarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
-void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 float RaceScene_GetPerspFovyForCup(void);
 struct KartDriver *GetKartSlotKartVariant(int slot);
@@ -269,7 +269,6 @@ void clItemBoxManager_Update(void *mgr);
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 void IsTimerModeEnabled(void);
-void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_ReverseFlag_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);

@@ -2230,3 +2230,5 @@ void * copies. ResultFxScene.cpp keeps its own (passes its SpriteRef view).
 defined (struct KartAudioChannel *; AudioChannel_DtorWithSeStop takes a short and returns the
 channel, SoundObj_PlaySE_Direct an unsigned int mask); KartAudioChannel.c, clCGameKP.cpp and
 clEnemyThink.cpp include it.
+2026-12-24 (lane 1): LakituStart.h: Object_RenderJObjIfWithinRange takes the LakituStart * and
+returns int as defined; six files use the header instead of void * copies.
