@@ -751,9 +751,11 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 - Continue screen: done 12-24. rodata_803EFEA0, rodata_803F0824,
   rodata_803F08B4, sdata_806D0970 and sdata2_806DBFE0 are ContinueScene.cpp's
   own sections (shared header tables, string literals, pool).
+- rodata_803BFF40 (the card menu timeouts) is UISeHelpers.c's since 12-24:
+  it opens the .rodata after clCardErrCheck's, 8-aligned (lane 2).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
-  rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
+  rodata_803F1C9C (MWRTTI bad_cast
   strings, runtime library).
 
 ## Objects still to name (lane 3, 12-24)
