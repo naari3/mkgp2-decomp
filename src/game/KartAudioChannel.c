@@ -543,7 +543,6 @@ void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind)
     }
 }
 
-#pragma push
 
 int IsAudioMutedItem(void *self, int id) {
     const int *p = kUnvoicedItems;
@@ -556,7 +555,6 @@ int IsAudioMutedItem(void *self, int id) {
     }
     return 1;
 }
-#pragma pop
 
 /*
  * KartItemAudio item-SE dispatchers.

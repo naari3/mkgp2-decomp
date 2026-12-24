@@ -175,7 +175,6 @@ static f32 spl_GetArcLengthDx(f32 start, f32 midpoint)
     return (midpoint - start) / 8.0F;
 }
 
-#pragma push
 static f32 splArcLengthSegment(const f32 coeffs[5], f32 start, f32 end)
 {
     f32 dx, t, sum;
@@ -197,7 +196,6 @@ static f32 splArcLengthSegment(const f32 coeffs[5], f32 start, f32 end)
            3.0F;
 }
 
-#pragma pop
 f32 splArcLengthGetParameter(HSD_Spline* spl, f32 u)
 {
     s32 idx = 0;
@@ -246,10 +244,8 @@ f32 splArcLengthGetParameter(HSD_Spline* spl, f32 u)
 
     return (result + idx) / (spl->numcv - 1.0F);
 }
-#pragma push
 
 void splArcLengthPoint(Vec3* vec3, HSD_Spline* spline, f32 farg0)
 {
     splGetSplinePoint(vec3, spline, splArcLengthGetParameter(spline, farg0));
 }
-#pragma pop

@@ -62,12 +62,10 @@ void OSReport_PrintSpaces(s32 count)
 }
 
 #ifdef MUST_MATCH
-#pragma push
 static char unused1[] = "entry %d <null>\n";
 static char unused2[] = "entry %d - %d <null>\n";
 static char unused3[] = "entry %d(%d)";
 static char unused4[] = "  nb_alloc %d nb_free %d\n";
-#pragma pop
 #endif
 
 HSD_MemoryEntry* GetMemoryEntry(s32 idx)
@@ -408,9 +406,7 @@ HSD_ClassInfo* hsdSearchClassInfo(const char* class_name)
 }
 
 #ifdef MUST_MATCH
-#pragma push
 static char unused5[] = "info_hash";
-#pragma pop
 #endif
 
 void DumpClassStat(HSD_ClassInfo* info, s32 level)
