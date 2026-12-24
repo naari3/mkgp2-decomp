@@ -9343,7 +9343,13 @@ and the older notes above ("mwcc-debugger", "PCBComm_Process").
      into fresh loads, coloured first (26 lines). Not fixed by a multiply
      helper taking the velocity as an argument (either order) or by passing
      the three components as arguments of SetEmberPosition (the loads are
-     then hoisted, 32).
+     then hoisted, 32). Copying ember->vel into a local Vec3f member by
+     member at the top keeps the three as surviving values and gives every
+     register of the target, but the three loads then come before the
+     position stores (16 lines); the same member copies placed where the
+     target loads them are propagated again (26). The target's loads sit
+     right after the previous position store with nothing between load and
+     use, so what keeps them named there is still open.
 6. Levers that change numbering, in the order to try: declaration order
    within one kind; moving a value into or out of an inline helper (named
    temporary versus fresh); creating a value later in the code (statement
