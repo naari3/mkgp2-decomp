@@ -6996,6 +6996,10 @@ adjacent, is the home.
   game/JObjInline.h, which gained `HSD_JObjGetMtxPtr` (setup, then
   `jobj->mtx`; the 0x47C assert is the one inside `HSD_JObjSetupMatrix`,
   a second one in the getter makes .text 24 bytes longer).
+- SpriteSlot.c: the three JointByName getters wrote the same getter out
+  (assert 0x47C, then the 0x25D assert and the dirty test); they call
+  `HSD_JObjGetMtxPtr` from game/JObjInline.h and the file's own
+  `update_matrix__JointByName` is gone.
 - KartItem.cpp cannot include game/JObjInline.h yet: the header chain
   declares `JObj_IsForwardDotBelowThreshold` returning unsigned char
   (include/game/KartItem.h) while the definition returns int.

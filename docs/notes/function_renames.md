@@ -1637,6 +1637,8 @@ uses game/JObjInline.h instead of its own `KP_GetTranslate`,
 `KP_MtxIsDirty`, `KP_SetMtxDirty`, `KP_SetTranslate`,
 `HSD_JObjMtxIsDirty`, `HSD_JObjSetupMatrix` and `HSD_JObjGetMtxPtr`.
 Item_BikuuriBall.c: new inline `BikuuriBall_Burst`.
+SpriteSlot.c: the static inline `update_matrix__JointByName` is removed
+(game/JObjInline.h).
 
 ## Inlines replacing written-out blocks (12-24 21:40Z, fable thread)
 
