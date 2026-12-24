@@ -2307,3 +2307,6 @@ it instead of void * copies (clCSSceneAttract.cpp keeps its own).
 2026-12-24 (lane 1): CupRoundTable.h declares CupRoundTable_GetInstance (struct CupRoundTable *);
 clEzTop.cpp, clCSSceneNextRace.cpp and types/clMnSetting.h use it instead of void / void *
 copies. Item_MameBlock.c takes ItemTracker_GetTargetKart from ItemTracker.h.
+2026-12-24 (lane 1): DVDLoad.h declares DVDLoad_OpenAllocReadRelocSync (struct Archive *) as
+defined. clRom.cpp keeps its own DVDLoad declarations: its DVDLoad_GetFileLength returns int
+and that changes DVDFile_LoadSync with the header's unsigned long (2 words).
