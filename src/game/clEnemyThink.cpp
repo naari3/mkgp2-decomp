@@ -887,7 +887,14 @@ static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &ma
     right.z = rightZWorld;
 #ifdef __MWERKS__
     /* fakematch: retain the left point's address as a separate value in r3.
-     * Natural: query the two transformed points individually. */
+     * Natural: query the two transformed points individually.
+     * 12-24: the target forms `&left` (r3) and `&normal` (r5) before the
+     * two point transforms and `&ground` (r4) and `&color` (r6) after
+     * them, and keeps the corner table in r4. The plain call forms r3 and
+     * r4 first and r5, r6 last, table in r5 (41 lines, same length). The
+     * same with the point in a `Vec *` or `Vec *const` local; with
+     * `ground` and `color`, `color` alone, or `normal` too as locals of
+     * this function instead of parameters (41 to 53 lines). */
     for (int i = 0; i < 1; ++i) {
         if (Terrain_GetGroundHeightWithPenetration(&left + i, &ground, &normal, &color, 10.0f)) c0 = color;
     }
