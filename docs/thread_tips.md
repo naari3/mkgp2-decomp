@@ -9033,3 +9033,9 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
   CardCreate_Page, clMiyoshiCardCreate). `MemoryManager_TimedFree(p)` of a
   struct with no destructor is `delete p;` too. Static members called by C
   name (JvsInput_Set*Calibration) take the same kind of key.
+- PathManager.cpp Path_LookupCheckpointOffset/MaxProgressOffset stay on
+  `void *self` and the PathSlot view: with `PathManager *` and
+  `PathEntry *entry = self->entries; entry += k;` CW adds an extra
+  `addi r3,self,16` (the target folds 0x10 into the load offset);
+  `&self->entries[k]` and `self->entries + k` give the addi+lwzx form the
+  file's comment warns about. GetEntrySubStruct takes the class.
