@@ -28,8 +28,9 @@ const char *GetTextureByIdAndLang(int id, int lang);
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 extern int g_cupId;
-void *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
 int rand(void);

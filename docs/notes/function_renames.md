@@ -2280,3 +2280,5 @@ namespaces use the global g_itemBoxManager, Scene_80164614Private.h's GetCourseB
 returns void * like clGame.h. DbgMenu.cpp and clCSSceneAttract.cpp keep their own
 declarations (DbgModel / VObj views) under the new name.
 mkgp2-pc: callers of SoundDriver_GetOrCreate in port patches need the new name.
+
+2026-12-24 (lane 2): InputMgr_GetPlayer takes the InputManager * (was InputObject ** / void *) and returns its clInputJAMMA *; GetInputManager is declared returning struct InputManager * everywhere. clMiyazaki json key: InputMgr_GetPlayer__6view10FP12InputManageri.

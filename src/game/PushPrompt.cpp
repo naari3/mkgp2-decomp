@@ -31,8 +31,9 @@ extern int vsprintf(char *buf, const char *fmt, va_list args);
 #include "game/types/InputPlayer.h"
 
 extern "C" {
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
 }
 
 struct clCSPartsMsgWindow;

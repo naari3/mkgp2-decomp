@@ -174,8 +174,9 @@ void ResCtrl_Clear(ResCtrl *);
 static inline void ResCtrl_Clear(ResCtrl * a0) { ((void (*)(ResCtrl *))&course_sel::ResCtrl_Clear)(a0); }
 #endif
 short GetCourseShortIdByCupAndMirror(int, int);
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();

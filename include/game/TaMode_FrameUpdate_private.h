@@ -47,8 +47,9 @@ static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
 extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);

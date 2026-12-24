@@ -38,8 +38,9 @@ extern "C" {
 const char *GetTextureByIdAndLang(int id, int lang);
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
-void *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float g_faceIconScaleX;

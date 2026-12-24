@@ -936,8 +936,9 @@ void clCGameDN::Draw() {
 extern "C" {
 extern unsigned char g_autoAccelerate;
 extern const XZ lbl_806DCF60, lbl_806DCF68;
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);

@@ -130,8 +130,9 @@ typedef struct ScaleVec {
 } ScaleVec;
 
 extern "C" {
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
 extern void Frame_SetClearColor(int r, int g, int b, int a);
 extern void DrawManager_GetOrCreate(void);

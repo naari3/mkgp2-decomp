@@ -37,8 +37,9 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 extern PlayerData g_playerData;
 extern InputState *g_pInputState;
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 int ItemUnlock_Get(int group, int slot);
 const char *Item_GetLocalizedName(int item);
 const char *Item_GetLocalizedVariantText(int item, int kind);

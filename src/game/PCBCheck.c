@@ -87,8 +87,9 @@ extern int g_pcbSlotMode;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern int g_consecutiveWinsTier;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
-extern BroadcastInput** GetInputManager(void);
-extern BroadcastInput* InputMgr_GetPlayer(BroadcastInput**, unsigned int);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern BroadcastInput* InputMgr_GetPlayer(struct InputManager *, unsigned int);
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 #include "game/clGame.h"
 extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);

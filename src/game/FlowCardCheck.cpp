@@ -1369,7 +1369,7 @@ int clFlowCardCheck::Update() {
             }
         }
         {
-            void *mgr = GetInputManager();
+            struct InputManager *mgr = GetInputManager();
             if (InputMgr_GetPlayer(mgr, 0)->GetAccelerator() < 0.5f) {
                 stickLatch = 0;
             }

@@ -200,8 +200,9 @@ struct IconSet {
 extern "C" {
 Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 #include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);

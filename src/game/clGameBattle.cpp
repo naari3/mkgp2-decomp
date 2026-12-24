@@ -646,8 +646,9 @@ void PcbSlot_ResetScratchAreas(void);
 void CommBroadcast_ClearTable(void);
 void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 int GetCoinMilage(PlayerData *playerData);
 struct clCarObject *GetPlayerCarObject(void);
 #include "game/ISESlot.h"

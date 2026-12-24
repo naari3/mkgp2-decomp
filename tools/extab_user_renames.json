@@ -9518,7 +9518,7 @@
     "DbgConsole_Clear__6view10Fv": "DbgConsole_Clear",
     "CGameCoin_ProcessInput__6view10FP10InputState": "CGameCoin_ProcessInput",
     "GetInputManager__6view10Fv": "GetInputManager",
-    "InputMgr_GetPlayer__6view10FPvi": "InputMgr_GetPlayer",
+    "InputMgr_GetPlayer__6view10FP12InputManageri": "InputMgr_GetPlayer",
     "clMnLabelManager_Free__6view10Fv": "clMnLabelManager_Free",
     "clMnLabelManager_Update__6view10Fv": "clMnLabelManager_Update",
     "PcbLink_GetInstance__6view10Fv": "PcbLink_GetInstance",

@@ -143,8 +143,9 @@ extern struct InputState *g_pInputState;
 extern int g_characterId;
 extern int g_gameMode;
 extern PlayerData g_playerData;
-extern void *GetInputManager(void);
-extern void InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern void InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern void SetKartVariant(int v);
 }
 

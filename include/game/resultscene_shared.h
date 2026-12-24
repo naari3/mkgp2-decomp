@@ -202,8 +202,9 @@ struct clCSPartsGetTitle : clCTaskInterface {
 typedef clInputInterface InputPlayer;
 
 extern "C" {
-extern void *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 
 }
 

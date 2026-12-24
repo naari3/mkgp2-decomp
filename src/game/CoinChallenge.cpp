@@ -308,8 +308,9 @@ void HSD_StateInvalidate(int);
 /* Update */
 struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
-void *GetInputManager();
-InputPlayer *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 #include "game/ChallengeGoalCamera.h"

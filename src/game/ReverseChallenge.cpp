@@ -127,8 +127,9 @@ typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 #include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
-extern void *GetInputManager(void);
-extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 extern float (*KartDriver_GetKartRootMtx(struct KartDriver *obj))[4];
 extern void KartMovement_ResetOnGoal(struct KartDriver *obj);
 extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);

@@ -24,7 +24,8 @@ void card_cleaning_state_machine(); int CountPeersWithRole(int);
 
 float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 
-void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void); clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
@@ -178,8 +179,8 @@ struct CardReader {
 
 extern "C" {
 extern int g_gameMode;
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager *GetInputManager(void);
+InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 void SetTimerModeEnabled(int enable);
 void SetLocalPcbRole(int role);
 }

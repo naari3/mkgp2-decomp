@@ -722,8 +722,9 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/ChallengeGoalCamera.h"
-extern void *GetInputManager(void);
-extern void *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
+extern void *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);

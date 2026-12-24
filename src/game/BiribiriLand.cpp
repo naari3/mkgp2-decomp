@@ -176,8 +176,9 @@ typedef float BiribiriMtx[3][4];
 
 extern "C" {
 #include "game/ChallengeGoalCamera.h"
-void *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
 #include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(struct KartDriver *obj);
 void KartMovement_ResetOnGoal(struct KartDriver *obj);

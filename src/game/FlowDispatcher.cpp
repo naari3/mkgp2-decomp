@@ -287,7 +287,8 @@ void DebugOverlay_Dispatch(FlowDispatcher *);
 #include "game/PCBCheck.h"
 unsigned char ServiceButton_Handler();
 void Profiler_ResetWriteIndex();
-void *GetInputManager();
+struct InputManager;
+struct InputManager *GetInputManager(void);
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get();
@@ -297,7 +298,7 @@ void CreditHud_Draw(CreditHud *);
 #include "game/SpriteHandle.h"
 }
 #include "game/types/clInputInterface.h"
-extern "C" clInputInterface *InputMgr_GetPlayer(void *, unsigned int);
+extern "C" clInputInterface *InputMgr_GetPlayer(struct InputManager *, unsigned int);
 #include "game/types/ScopedTimer.h"
 extern "C" void MainGameLoop(FlowDispatcher *self)
 {

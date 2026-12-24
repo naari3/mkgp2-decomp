@@ -5,8 +5,9 @@
 #include "game/types/clInputInterface.h"
 #include "game/types/Sprite.h"
 extern "C" {
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
+struct InputManager;
+struct InputManager *GetInputManager(void);
+clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 void OverlayText(int, int, int, const char *, ...);
 void SpriteHandle_DrawAllLayersThunk1();
 }

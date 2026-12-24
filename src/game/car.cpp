@@ -229,11 +229,12 @@ extern void EffectSteering_InitForViscosity(EffectSteering *, float, float, floa
 extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, float, float);
 extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
 extern struct clCamera *GetCourseScene3D(void);
-extern void *GetInputManager(void);
+struct InputManager;
+extern struct InputManager *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 #include "game/cmd.h"
-extern void InputMgr_GetPlayer(void *, int);
+extern void InputMgr_GetPlayer(struct InputManager *, int);
 extern void InterpolationStep(SpeedInitOwner *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);
