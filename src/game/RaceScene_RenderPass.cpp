@@ -198,10 +198,8 @@ struct InputManager *GetInputManager(void);
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
-void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 #include "game/clObjCollChecker.h"
 #include "game/JyugemuFlag.h"
-void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 #ifdef __MWERKS__
@@ -223,7 +221,6 @@ void PlayStats_OnRace1stPlace_Stub(void);
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void Jyugemu_ReverseFlag_Render(void *p);
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 
@@ -719,14 +716,14 @@ int clGameSingle::Update()
         b.x = cp1[1];
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(g_carObjects[0]->GetDriver(), &a, &b) == 1) {
-            Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 1);
+            this->jyugemuReverse->SetState(1);
             RaceVoice_TickOvertakeTimer(((KartDriver *)g_carObjects[0]->GetDriver())->raceSlot);
             clRankLog *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
-            Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 0);
+            this->jyugemuReverse->SetState(0);
             RaceVoice_ResetOvertakeCountdown(((KartDriver *)g_carObjects[0]->GetDriver())->raceSlot);
             clRankLog *stats = TitleStats();
             if (stats != 0) {
@@ -747,7 +744,7 @@ int clGameSingle::Update()
         this->lakitu = 0;
     }
     Jyugemu_Flag_Tick(this->jyugemuFlag);
-    Jyugemu_ReverseFlag_Tick(this->jyugemuReverse);
+    this->jyugemuReverse->Tick();
     LapBannerScene_UpdateAndDriveAnim(this->lapBanner);
     this->environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(this->scene, &g_raceCamEye);
@@ -880,7 +877,7 @@ void clGameSingle::Draw()
             Object_RenderJObjIfWithinRange(this->lakitu);
         }
         Jyugemu_Flag_Render(this->jyugemuFlag);
-        Jyugemu_ReverseFlag_Render(this->jyugemuReverse);
+        this->jyugemuReverse->Render();
         LapBannerScene_RenderIfActive(this->lapBanner);
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();

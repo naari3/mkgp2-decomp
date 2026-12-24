@@ -651,11 +651,9 @@ signed char AIItemSlot_GetItemUse(int slot);
 
 float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
-void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void PathManager_UpdateAll(PathManager *path);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
-void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(struct PathManager *path, int a, int b);
@@ -1023,13 +1021,13 @@ int clGameBattle::Update()
         b.x = cp1[1];
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(g_playerRenderObj, &a, &b) == 1) {
-            Jyugemu_ReverseFlag_SetState(reverseFlag, 1);
+            reverseFlag->SetState(1);
             stats = VsTitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
-            Jyugemu_ReverseFlag_SetState(reverseFlag, 0);
+            reverseFlag->SetState(0);
             stats = VsTitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
@@ -1071,7 +1069,7 @@ int clGameBattle::Update()
         lakitu = 0;
     }
     Jyugemu_Flag_Tick(flag);
-    Jyugemu_ReverseFlag_Tick(reverseFlag);
+    reverseFlag->Tick();
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
     environment->UpdateAndCullZones_Timed();
 

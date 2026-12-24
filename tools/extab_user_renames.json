@@ -2041,6 +2041,8 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "Tick__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Tick",
+    "SetState__18JyugemuReverseFlagFUc": "Jyugemu_ReverseFlag_SetState",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
     "Draw__12clGameBattleFv": "RaceScene_RenderFrame",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -8844,6 +8846,9 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "Tick__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Tick",
+    "Render__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Render",
+    "SetState__18JyugemuReverseFlagFUc": "Jyugemu_ReverseFlag_SetState",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
