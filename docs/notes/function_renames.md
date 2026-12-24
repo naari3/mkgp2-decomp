@@ -2429,3 +2429,4 @@ callers stay void *.
 2026-12-24 (lane 1): PlayerData * in clFlowCup.cpp (PlayerData_HasReachedRound) and ResultFxScene.cpp (PlayerData_AllCupsCleared3rd); RaceScene_RenderPass.cpp declares CalcSoundDirection with PathManager *.
 2026-12-24 (lane 1): PathManager_UpdateAll and CalcSoundDirection are declared with PathManager * (as PathManager.h) in clGameBattle.cpp, RivalRun.cpp, Scene_80163EF4Private.h and TaMode_FrameUpdate_private.h. PathManager.cpp's definition keeps its UpdateManager view.
 2026-12-24 (lane 1): clCSSceneAttract.cpp: the clNormal3D functions (ResolveJointByName, clNormal3D_SetAnimLoop, clNormal3D_Exec, Object_RenderJObjTree) are declared with clNormal3D * as clNormal3D.h; the two scene members and the SceneCache_AcquireNormal locals are clNormal3D *.
+2026-12-24 (lane 1): clCSSceneAttract.cpp declares CObj_GetInterest / CObj_GetEyePosition as Scene3D.h (clCamera *, int return); the RaceCam view objs[] is cast at the calls.

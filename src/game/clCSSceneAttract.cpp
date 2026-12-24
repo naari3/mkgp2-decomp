@@ -203,8 +203,8 @@ void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void HSD_TObjSetReflectionOffset(float u, float v);
 void HSD_TObjClearReflectionOffset(void);
-void CObj_GetInterest(void *cam, void *out);
-void CObj_GetEyePosition(void *cam, void *out);
+int CObj_GetInterest(clCamera *cam, void *out);
+int CObj_GetEyePosition(clCamera *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
 void HSD_JObjSetupMatrixSub(void *jobj);
 #include "game/ItemEffectBus.h"
@@ -2776,7 +2776,7 @@ void clCSPartsSales2::Update() {
         }
         SetCourseScene3D(this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
-            CObj_GetInterest(this->objs[this->mode], &scissor);
+            CObj_GetInterest((clCamera *)this->objs[this->mode], &scissor);
             SceneRender_SetViewportRect(this->camera, scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
         }
     }
@@ -2931,8 +2931,8 @@ void clCSPartsSales2::Update() {
         Vec eye = *(const Vec *)&kSales2CamEye;
         Vec target = *(const Vec *)&kSales2CamTarget;
         if (this->objs[this->mode] != 0) {
-            CObj_GetEyePosition(this->objs[this->mode], &eye);
-            CObj_GetInterest(this->objs[this->mode], &target);
+            CObj_GetEyePosition((clCamera *)this->objs[this->mode], &eye);
+            CObj_GetInterest((clCamera *)this->objs[this->mode], &target);
         }
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
