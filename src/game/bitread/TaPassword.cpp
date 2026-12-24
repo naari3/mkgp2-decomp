@@ -199,7 +199,12 @@ static inline unsigned char ShufflePacked(unsigned int seed) {
     const int (*swap)[2];
     unsigned char schedule = seed % 6;
     /* fakematch (permuter): the scale and table address use separate registers.
-     * natural: swap = g_taPasswordSwaps[schedule]; */
+     * natural: swap = g_taPasswordSwaps[schedule];
+     * Tried (12-24), all 9 lines off with the scale in the register the
+     * target gives the table address: the row as a const local, an
+     * enum-typed index, &row[0], *(table + i), i[table], byte-pointer
+     * sums in both orders, table[0] + i * 12. With the schedule computed
+     * by the caller and passed in (index or row) 79 lines. */
     {
         uintptr_t address = SwapRowOffset(schedule);
         address += (uintptr_t)g_taPasswordSwaps;
