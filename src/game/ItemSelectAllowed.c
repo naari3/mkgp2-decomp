@@ -54,11 +54,12 @@ const int g_roundItemTable[8][4][3] = {
     }
 };
 
-#pragma push
-#pragma opt_propagation off
 unsigned char IsItemSelectAllowed(void) {
     int selected[3] = {ITEM_MIDORI_KOURA, ITEM_TERESA, ITEM_TARAI};
-    int cup, round;
+    /* Enum-typed, so each is read once and kept (docs/thread_tips.md, "An
+     * enum-typed local is not propagated"). */
+    enum CupId cup;
+    enum RoundIndex round;
     g_roundItemChoices[0] = selected[0];
     g_roundItemChoices[1] = selected[1];
     g_roundItemChoices[2] = selected[2];
@@ -75,5 +76,4 @@ unsigned char IsItemSelectAllowed(void) {
     g_roundItemChoices[2] = selected[2];
     return 0;
 }
-#pragma pop
 

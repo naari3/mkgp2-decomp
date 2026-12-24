@@ -53,7 +53,14 @@ extern int SoundMgr_CountActiveSEInstances(int sound);
 
 extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int a);
 
+#ifdef __MWERKS__
 extern void SoundMgr_PlaySE_WithChannel(int sound, Vec position, int channel);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern void SoundMgr_PlaySE_WithChannel(int sound, const Vec *position, int channel);
+static inline void SoundMgr_PlaySE_WithChannel_ByValue(int sound, Vec position, int channel) { SoundMgr_PlaySE_WithChannel(sound, &position, channel); }
+#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
+#endif
 
 void SoundMgr_StopSE_OrSpecial(int id, int handle);
 

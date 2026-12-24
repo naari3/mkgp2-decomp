@@ -20,6 +20,9 @@ extern void * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
 
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
+#endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
@@ -275,9 +278,6 @@ typedef struct Mtx34 { float m[3][4]; } Mtx34;
 
 extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern void DrawEffect_Free(void *e);
 

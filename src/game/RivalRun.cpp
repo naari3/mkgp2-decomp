@@ -55,7 +55,7 @@ struct RIRival {
     int item;                  /* 0x44 */
     int aimFrames;             /* 0x48 */
     float accelScale;          /* 0x4C */
-    void *render;              /* 0x50: the player's kart */
+    KartDriver *render;        /* 0x50: the player's kart */
     RIRival(PathManager *path, int startSlot, void *course);
     void Update();
     void Tactics();

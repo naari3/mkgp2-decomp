@@ -89,8 +89,8 @@ extern "C" {
 extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, Vec *, int);
-extern void *GetKartSlotKartVariant(int);
-extern float *KartDriver_GetKartRootMtx(void *);
+extern struct KartDriver *GetKartSlotKartVariant(int);
+extern float *KartDriver_GetKartRootMtx(struct KartDriver *);
 extern void Vec3_Subtract(Vec *, Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
 extern unsigned char SoundMgr_IsReady(int);
@@ -113,7 +113,7 @@ void clPacnflower::Update() {
     triggered = 0;
     for (i=0; i<count; i++) {
         ObjViewFrame *f = &frames[i];
-        void *kart;
+        KartDriver *kart;
         int j;
         if (f->active == 0) {
             float time = AdvanceFrameTime(f, 1.0f);

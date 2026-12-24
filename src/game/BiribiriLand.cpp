@@ -179,10 +179,10 @@ extern "C" {
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 #include "game/RaceContext.h"
-BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
-void KartMovement_ResetOnGoal(void *obj);
-void KartMovement_ResetOnTimeout(void *obj);
-void KartReaction_Rear(void *obj);
+BiribiriMtx *KartDriver_GetKartRootMtx(struct KartDriver *obj);
+void KartMovement_ResetOnGoal(struct KartDriver *obj);
+void KartMovement_ResetOnTimeout(struct KartDriver *obj);
+void KartReaction_Rear(struct KartDriver *obj);
 int MiniGame_GetTimerValue(void);
 int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 BiribiriCoinRank **NokoNokoChallenge_GetCoinDivisor(void);

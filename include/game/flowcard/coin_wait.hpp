@@ -50,21 +50,14 @@ extern "C" inline void CoinWait_TickPanelOpen(CoinWait *self) {
     }
 }
 
-/* fakematch (hand): opt_propagation off keeps `dir` a local, so its load is
- * emitted before the panel load (the scheduler keeps block order for the two
- * equal-key loads). natural: no pragma, ChoicePanel_Update(self->panel.p, in->dir, press).
- * Tried 12-23 without the pragma: same size, the dir and panel loads swapped,
- * also with dir through an inline getter and the panel through operator->. */
-#pragma push
-#pragma opt_propagation off
+/* `dir` is an InputStep local: a local of enum type stays a value of its
+ * own, so its load is emitted ahead of the panel's (docs/thread_tips.md,
+ * "An enum-typed local is not propagated"). */
 extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
     InputState *in = GetInput();
     InputMgr_GetPlayer(GetInputManager(), 0);
-    /* fakematch: the (unsigned char) cast forces the extrwi truncation (with
-     * the pragma above; without it in->Decided() gives the same code).
-     * Natural code: bool press = in->Decided(); */
-    bool press = (unsigned char)(in->held == 1);
-    int dir = in->dir;
+    bool press = in->Decided();
+    InputStep dir = in->dir;
     ChoicePanel_Update(self->panel.p, dir, press);
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
@@ -108,7 +101,6 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
         CoinWait_Finish(self);
     }
 }
-#pragma pop
 
 extern "C" inline void CoinWait_TickCardSave(CoinWait *self) {
     if (CardSave_Tick()) {

@@ -6897,6 +6897,21 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## An enum-typed field read into an enum local keeps the load where it is written (12-24)
+
+coin_wait.hpp CoinWait_TickChoice had `#pragma opt_propagation off` so
+that `int dir = in->dir;` stayed a local and its load came before the
+panel's. With the field typed as an enum (`InputStep dir;` in InputState)
+and `InputStep dir = in->dir;` the local stays without any pragma: an
+enum-typed local is not propagated, also when it is a plain copy of a
+memory read (a `const int` local is folded there, see below). The
+`(unsigned char)` cast on the button test went with it: `in->Decided()`
+gives the same code once the pragma is gone.
+When a change like this renumbers the compiler's `@N` names in the unit,
+main.dol differs by a few literals left in .sdata2 although every function
+matches: run the key repair (`tools/extab_renumber.py`, top of this file's
+"Key repair" notes) before concluding the form is wrong.
+
 ## A const local is not replaced by the value it copies (12-24)
 
 `T *p = obj.get();` (an inline accessor's result) leaves no trace of `p`:
@@ -9282,7 +9297,9 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   type as in clMnCardT0, it matches (was marked fakematch). Natural form
   found the same day: read the member, `fx = this->owner->tornado.p;`,
   which matches with no cast; declaration and statement order changed
-  nothing (44 lines each). clMnCardT0 Start keeps its marked casts: without
+  nothing (44 lines each). (Solved later by the fable thread, 12-24 05:52:
+  `FlowSceneList *const seq = self->seq.get();`.) clMnCardT0 Start kept its
+  marked casts at first: without
   them 24 lines off (mode and the list trade r29/r30) whatever the order of
   `mode`, `p` and a function-level `seq`, with `self->seq->Add` directly,
   `&*self->seq`, `operator->()`, an inline `SeqOf(self)`, or `this` for the
@@ -9617,6 +9634,21 @@ and the older notes above ("mwcc-debugger", "PCBComm_Process").
    order, argument order: by-value arguments that are inline calls are
    evaluated last argument first); a named block local declared right
    after the local it must follow (PCBComm_Process).
+7. Measured 12-24 06:00Z (lane 1), the same shape in three places: a
+   vector copied member by member and then used (clMrrDisp2::CalcCenter
+   projection, KartMovement_PhysicsStep ground projection, CarBodyDamage arm
+   copy). The copy's loads must be created in an order other than x, y, z
+   while the stores stay x, y, z. clMrrDisp2: member assigns x, z, y give
+   every register, 6 lines left (load position and store order); a copy
+   constructor, `= end`, a 3-float constructor or a separate Scale all give
+   x, y, z (12 lines). If one natural spelling turns up for one of them,
+   try it on the other two.
+   - A named local the target treats as a fresh value: Terrain
+     GetGroundHeightWithPenetration's z. Named, it gets the lowest vreg
+     and is coloured last (41 lines); read as `pos[2]` in the expression
+     it is a fresh load and every register matches (4 lines, scheduling).
+   - Count lines beyond the matching build's own: a .o diff of a matching
+     function still shows the SDA relocations (clMnPopup: 29 lines).
 ## Two classes with one name in one TU: a local class (lane 3, 12-24)
 
 clNameDisp.cpp emits the type info of a ten-slot `clCounterInterface` that

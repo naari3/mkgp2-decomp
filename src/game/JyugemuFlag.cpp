@@ -8,7 +8,7 @@ extern "C" {
 float Jyugemu_Flag_Ctor_data_806CEFB8 = 1.0f;
 float Jyugemu_Flag_Ctor_data_806CEFBC = 120.0f;
 void __assert(const char *, int, const char *);
-float (*KartDriver_GetKartRootMtx(void *))[4];
+float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 }
 
 #include "game/types/clCamera.h"
@@ -74,7 +74,7 @@ int JyugemuFlag::Render() {
     return 1;
 }
 
-int JyugemuFlag::SetKartDriver(void *driver_) {
+int JyugemuFlag::SetKartDriver(KartDriver *driver_) {
     if (this->driver != 0) {
         return 0;
     }

@@ -559,7 +559,7 @@ void Path_ResetCursorForKart(PathManager *self, int kart)
  * (first free one when slot == -1) for a car and reset its progress.
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
-void KartItem_SetParticipantIndex(void *kart, int slot);
+void KartItem_SetParticipantIndex(struct KartDriver *kart, int slot);
 
 int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, void *kart, int slot)
 {
@@ -612,7 +612,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, v
         e->lapTimes[i] = 0.0f;
     }
     if (kart != 0) {
-        KartItem_SetParticipantIndex(kart, slot);
+        KartItem_SetParticipantIndex((struct KartDriver *)kart, slot); /* kart comes in as a void * (FPfPfPfPvPvi) */
     }
     return slot;
 }

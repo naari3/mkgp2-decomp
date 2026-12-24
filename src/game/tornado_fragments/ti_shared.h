@@ -4,7 +4,7 @@
 #define GAME_TORNADO_FRAGMENTS_TI_SHARED_H
 
 extern float *KartDriver_GetJointByIdx(void *kart, int joint);
-extern float *KartDriver_GetKartRootMtx(void *kart);
+extern float *KartDriver_GetKartRootMtx(struct KartDriver *kart);
 extern void SpriteSlot_Container_Free(void *self);
 
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

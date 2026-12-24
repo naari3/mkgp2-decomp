@@ -5,6 +5,11 @@
 /* The original rodata block combines eight cups, four rounds, three slots,
  * the default slot IDs, and two diagnostic format strings. */
 struct ItemSelectionDefaults { int values[3]; };
+/* g_roundIndex: rounds 0-3 of a cup and the same four again as 4-7. */
+enum RoundIndex {
+    ROUND_INDEX_FIRST = 0,
+    ROUND_INDEX_LAST = 7
+};
 extern int g_cupId, g_roundIndex;
 extern unsigned char g_roundItemChoices[3], g_cardUse;
 extern PlayerData g_playerData;

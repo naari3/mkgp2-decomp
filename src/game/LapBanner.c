@@ -167,7 +167,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
     Vec3 pos = { 0.8f, 0.8f, 0.8f };
     HSD_JObjSetScale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
-    driver = drv;
+    driver = (KartDriver *)drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
 }
 #pragma cplusplus reset
 C_REGION_BEGIN

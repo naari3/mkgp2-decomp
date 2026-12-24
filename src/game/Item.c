@@ -30,7 +30,7 @@ extern void VfxSlot_SetRotationXYZFromVec(void *slot, const Vec *rot);
 extern void VfxSlot_SetRotationXYZ(void *slot, float x, float y, float z);
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
-extern float *KartDriver_GetKartRootMtx(void *driver);
+extern float *KartDriver_GetKartRootMtx(struct KartDriver *driver);
 extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 static inline void DrawEffect_TickTimer(unsigned int *t)
 {
@@ -528,7 +528,7 @@ Vec *hit, Vec *normal);
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
 extern Float3 g_homingProbeDistances[];
 extern Float3 g_homingTurnFactors[];
-static inline float ItemHoming_GetTargetYaw(const Vec *origin, void *driver)
+static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {
 Vec targetPosition;
 Mtx44_GetTranslation_RowMajor(&targetPosition,
@@ -539,7 +539,7 @@ static inline void *ItemHoming_FindTarget(Vec *scanOrigin, void *owner, float cu
 {
 void *bestDriver;
 int index;
-void *driver;
+struct KartDriver *driver;
 float bestAngle;
 float angle;
 Vec candidatePosition;
@@ -710,7 +710,7 @@ Vec2_RotateY(velocity, velocity, -heightA);
 Vec2_RotateX(velocity, velocity, bend);
 Vec2_RotateY(velocity, velocity, heightA);
 }
-static inline void ClampLaunchPosition(ItemObject *self, void *kart, Vec position,
+static inline void ClampLaunchPosition(ItemObject *self, struct KartDriver *kart, Vec position,
 float matrix[4][4], float inverse[4][4])
 {
 Vec localPosition;
@@ -747,7 +747,7 @@ BendLaunchVelocity(&self->velocity, self->position, self->rotation.y,
 distance, bend);
 }
 {
-void *kart = self->common.driver;
+struct KartDriver *kart = self->common.driver;
 ClampLaunchPosition(self, kart, self->position, matrix, inverse);
 }
 }
@@ -1252,7 +1252,7 @@ return -1;
 /* ==== game/ItemTrackedHoming.c (0x800db784) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
-void Item_ComputeYawRelativeApproach(Vec *out, void *kart,
+void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart,
 const Vec *position, const Vec *direction)
 {
 Vec approach;
@@ -1608,7 +1608,7 @@ int i;
 for (i = 0; i < 0x80; i++) {
 RaceContextSlot *slot = (RaceContextSlot *)RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
 if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
-void *driver = slot->ownerKart;
+struct KartDriver *driver = slot->ownerKart;
 float angle;
 float dist;
 if (exclude != 0 && exclude == driver) {
@@ -1666,7 +1666,7 @@ Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, 0xd));
 }
 
 /* ==== game/KartDriver_TransformWorldToLocalY0.c (0x800dc6d0) ==== */
-void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, void *kart)
+void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, struct KartDriver *kart)
 {
 float m[4][4];
 float inv[4][4];
