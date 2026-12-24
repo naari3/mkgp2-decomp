@@ -9419,6 +9419,11 @@ per function, objdump labels a multi-section object wrongly):
   `addi r3,self,16` (the target folds 0x10 into the load offset);
   `&self->entries[k]` and `self->entries + k` give the addi+lwzx form the
   file's comment warns about. GetEntrySubStruct takes the class.
+- car.cpp g_carObjectList stays `unsigned int`, read through the
+  `gCarList` cast macro: typed `clCollPlayer *` (with the macro gone) the
+  DOL no longer matches and 126 @N keys move, with the class declared
+  inside or outside the extern "C" block. g_playerCarObject took
+  `clCarObject *` without trouble.
 
 ## Reading the colouring trace: a recipe for register-only diffs (12-24 04:30Z, lane 1)
 
