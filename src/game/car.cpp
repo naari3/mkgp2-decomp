@@ -187,7 +187,7 @@ extern unsigned char lbl_806D27DC[8];
 /*
  * dtk reversed-extab group `auto_KartItem_OnKartHit_text` bundle (1 TU, indivisible).
  * Functions with a plain extab entry get it from `#pragma exceptions on`;
- * the eleven whose entries carry cleanup actions (Vec3c_Dtor etc.) are
+ * the two whose entries carry cleanup actions (Tick, MainUpdate: Vec3c_Dtor, Quat_Dtor) are
  * still emitted by hand via .extab_user/.extabindex_user, and
  * tools/extab_order.json interleaves the two sets.
  *
@@ -1701,7 +1701,6 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         KartItem_AddImpactClamped(this->movement.p, d);
     }
 }
-#pragma exceptions reset
 
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi */
     if (this->coinJumpEnabled == 0 || this->isPlayer == 0 ||

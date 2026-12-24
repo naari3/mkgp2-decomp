@@ -10594,7 +10594,14 @@ Still declared (tools/data_order.json). Two readings checked:
   have no range although `d` is still read after them. So either the
   original's Vec3c at 0x2C is a temporary whose full expression ends
   right after EffectState_HasContent, or the StrPcb functions were
-  declared `throw()` there. Not tried yet.
+  declared `throw()` there. Done 12-24 18:00Z: `Vec3c dv; float *const d
+  = &dv.x;` with the function under exceptions on gives the same code and
+  the target's entry (108a0000 00000148 00180010 0 8200002c Vec3c_Dtor),
+  so the hand-written ApplyImpact entry is gone (keys "@1210"/"@1211").
+  Tick (Vec3c_Dtor on sp+0x14, the `s.row` slot, range from the return of
+  TornadoEffect_SetMatrixRow0_5c): a block-local `Vec3c row(k0, vy, k0)`
+  in place of s.row moves the frame (231 lines); splitting the `s` struct
+  into separate locals 550. Still hand-written, with MainUpdate.
 - clEnemyRunInterface apply_push (mark at the pointer copy): writing the
   copy as three member stores followed by `float rawX = push.x, ...` grows
   the frame by 0x10 (142 lines against 8 for the marked form). The marks
