@@ -1608,6 +1608,28 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The rest of the debug menu's data is defined in DbgMenu.cpp (12-24, fable thread)
+
+- `src/game/autodata/data_8041C7E0.c`, `rodata_8032CB38.c` and
+  `rodata_8032D098.c` are gone; `rodata_8032D270.c` (class names) is new.
+- Defined in DbgMenu.cpp now, same names: g_dbgPaletteColors,
+  g_dbgLoadedTlut, g_sprMng2TestResStops, data_8041A4F8_data_8041C894,
+  g_dbgParticleResTree (an `AnimEntry[4]`; was declared `unsigned char[]`
+  by its reader), g_scrollListEntries.
+- No longer source names: g_tplTestStageNames (the ten strings are the
+  initialisers of the static `s_testCourseJointNames`), g_jointBrowserTable
+  (a local initialiser of clHidaka_test07's Update), g_atrTestStrings and
+  the `STR(offset)` reads (string literals), lbl_8032D064, lbl_8032D084.
+
+## g_dbgSceneEntries is defined in DbgMenu.cpp (12-24, fable thread)
+
+No symbol changes. The debug menu's scene list moved from
+`src/game/autodata/data_8041C7E0.c` to the end of `src/game/DbgMenu.cpp`,
+with its fourteen labels ("00:Spr Viewer" .. "13:Prx Test2") as string
+literals; lbl_8032CF94..lbl_8032D03C and lbl_806D5868 are no longer source
+names, `sdata2_806D5868.c` is gone and the two other autodata files are
+shorter (data to 0x8041C920, rodata to 0x8032CF94).
+
 ## Item class and model names are string literals of their tables (12-24, fable thread)
 
 The 34 labels lbl_806D5978..lbl_806D5A78 (ItemClassTable.c) and
@@ -2403,3 +2425,16 @@ callers stay void *.
 2026-12-24 (lane 1): TaMode_FrameUpdate: g_raceCamera is ::clShadow * in tafu and tadtor; host-view wrappers gone.
 2026-12-24 (lane 1): ChallengeGoalCamera.cpp calls g_raceCamera->SetViewport (clShadow *, types/clShadow.h) in place of SceneRender_SetViewportRect(void *, ...); its extab_user_renames section maps SetViewport__8clShadowFffffff to SceneRender_SetViewportRect. DemoKartScene.h declares g_raceCamera as class clShadow *.
 2026-12-24 (lane 1): TaMode_FrameUpdate.cpp calls camera->SetViewport (clShadow *camera) in place of SceneRender_SetViewportRect; its extab_user_renames section maps SetViewport__8clShadowFffffff to SceneRender_SetViewportRect; the private declaration is gone.
+2026-12-24 (lane 3): clEnemyRunInterface's PhysicsPlainVec and PhysicsCollisionVec views are Vec3 and Vec3c (types/PhysicsVec.h is gone; the plain vectors' set() calls are the file's set_vector helper). KartMovement.cpp, clEnemyRunInterface.cpp and clEnemyThink.cpp take Terrain_* from Terrain.h (collision_private.h includes it; the attribute out-parameter is unsigned int).
+2026-12-24 (lane 1): PlayerData * in clFlowCup.cpp (PlayerData_HasReachedRound) and ResultFxScene.cpp (PlayerData_AllCupsCleared3rd); RaceScene_RenderPass.cpp declares CalcSoundDirection with PathManager *.
+2026-12-24 (lane 1): PathManager_UpdateAll and CalcSoundDirection are declared with PathManager * (as PathManager.h) in clGameBattle.cpp, RivalRun.cpp, Scene_80163EF4Private.h and TaMode_FrameUpdate_private.h. PathManager.cpp's definition keeps its UpdateManager view.
+2026-12-24 (lane 1): clCSSceneAttract.cpp: the clNormal3D functions (ResolveJointByName, clNormal3D_SetAnimLoop, clNormal3D_Exec, Object_RenderJObjTree) are declared with clNormal3D * as clNormal3D.h; the two scene members and the SceneCache_AcquireNormal locals are clNormal3D *.
+2026-12-24 (lane 1): clCSSceneAttract.cpp declares CObj_GetInterest / CObj_GetEyePosition as Scene3D.h (clCamera *, int return); the RaceCam view objs[] is cast at the calls.
+2026-12-24 (lane 1): clCSSceneAttract.cpp: SetCourseScene3D declared with clCamera * (RaceCam view cast at the calls); lists[] and the two lobjs members are LObjList * and LObjList_ApplyForCObj takes it (casts at the deletes dropped).
+2026-12-24 (lane 1): clCSSceneAttract.cpp: SceneCache_AcquireNormal / AcquireModel / AcquireACamera take (SprScene *set, int id) in place of (void *, int).
+2026-12-24 (lane 1): clCSSceneAttract.cpp declares TexMgr_SetTexture / SetScale / SetPos and TextRenderer_Draw with struct TextManager *; the second text of arr is &arr[1] in place of (char *)arr + 0x230.
+2026-12-24 (lane 1): clFlowChara.cpp declares GetTextureByIdAndLang returning const char * and TexMgr_SetTexture(struct TextManager *, const char *, ...).
+2026-12-24 (lane 1): clFlowKart_Init.c declares LObjList_ApplyForCObj(struct LObjList *) returning int, as LObjList.h.
+2026-12-24 (lane 1): PlayerData * in CoinMilage.cpp (GetCoinMilage), clFlow.cpp (PlayerData_IsCurrentCupStageCleared) and ContinueScene_private.h (PlayerData_HasReachedRound); Cave16ACtor.cpp takes CObj_GetLineBufferPtr from CObjLineBuffer.h (the CameraFrustum * cast at the call is gone).
+2026-12-24 (lane 1): BananaField.cpp's SpawnEntry { float pos[3]; int extra; } is ItemBoxSpawnEntry (types/ItemBoxSpawnEntry.h, x/y/z/flags); IsSpawnTableTerminator comes from ItemBoxSpawn.h.
+2026-12-24 (lane 1): ShadowBillboard.h declares ShadowBillboard_SetHeightOffset with struct ShadowBillboard * as defined (no unit includes it; car.cpp keeps its clPlayCamera view).

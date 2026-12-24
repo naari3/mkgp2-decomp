@@ -79,7 +79,7 @@ struct InputManager *GetInputManager(void);
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-void LObjList_ApplyForCObj(void*);
+int LObjList_ApplyForCObj(struct LObjList *);
 void KartDriver_RenderTimed(KartDriver*,int,int);
 
 void SpriteHandle_DrawOnce(void*,int);

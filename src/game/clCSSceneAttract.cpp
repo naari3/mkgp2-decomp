@@ -103,19 +103,19 @@ void MemoryManager_Free(void *p);
 extern void PSMTXIdentity(float (*m)[4]);
 void PreloadEffectResources(int id);
 void PreloadItemResources(int id);
-void *ResolveJointByName(void *root, char *name);
+struct HSD_JObj *ResolveJointByName(clNormal3D *root, const char *name);
 void SetResourceLoadingFlag(int on);
 extern void SoundChannels_ClearAll();
-void TexMgr_SetTexture(void *t, const char *fmt, ...);
+void TexMgr_SetTexture(struct TextManager *t, const char *fmt, ...);
 #include "game/TornadoEffect.h"
 #include "game/KartItemRender.h"
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
-void clNormal3D_SetAnimLoop(void *o, float x, int a, float y, float z, float w);
+void clNormal3D_SetAnimLoop(clNormal3D *o, float x, int a, float y, float z, float w);
 void SpriteHandle_ResetAll(void);
-void *SceneCache_AcquireNormal(void *spr, int phase);
-void *SceneCache_AcquireModel(void *spr, int phase);
-void *SceneCache_AcquireACamera(void *spr, int phase);
+void *SceneCache_AcquireNormal(class SprScene *set, int id);
+void *SceneCache_AcquireModel(class SprScene *set, int id);
+void *SceneCache_AcquireACamera(class SprScene *set, int id);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
@@ -173,12 +173,12 @@ extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void TextRenderer_Draw(void *a, void *b, int c);
+void TextRenderer_Draw(void *a, struct TextManager *b, int c);
 void *TextRenderer_GetInstance(void);
-void TexMgr_SetScale(void *t, float sx, float sy);
-void TexMgr_SetPos(void *t, float x, float y);
+void TexMgr_SetScale(struct TextManager *t, float sx, float sy);
+void TexMgr_SetPos(struct TextManager *t, float x, float y);
 extern void JObj_Hide();
-void clNormal3D_Exec(void *o);
+void clNormal3D_Exec(clNormal3D *o);
 void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
 void VisualEffectHolder_Dtor(void *p, int flag);
@@ -188,23 +188,23 @@ void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
 void Object_DtorWithGXSync(void *o, int flag);
 void SceneDrawList_Reset(void);
-void SetCourseScene3D(void *s);
+void SetCourseScene3D(clCamera *s);
 void VfxSlotMgr_Shutdown(void);
 extern struct VObj *g_drawManager;
 void DrawEffect_TickAndCull(void);
 void HSD_LObjDeleteCurrentAll(int a);
 void ItemObjectManager_Render(void);
 void KartDriver_RenderTimed(struct KartDriver *d, int pass, int a);
-void LObjList_ApplyForCObj(void *l);
-void Object_RenderJObjTree(void *j, int mask);
+int LObjList_ApplyForCObj(struct LObjList *l);
+int Object_RenderJObjTree(clNormal3D *j, int mask);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void HSD_TObjSetReflectionOffset(float u, float v);
 void HSD_TObjClearReflectionOffset(void);
-void CObj_GetInterest(void *cam, void *out);
-void CObj_GetEyePosition(void *cam, void *out);
+int CObj_GetInterest(clCamera *cam, void *out);
+int CObj_GetEyePosition(clCamera *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
 void HSD_JObjSetupMatrixSub(void *jobj);
 #include "game/ItemEffectBus.h"
@@ -848,8 +848,8 @@ public:
     int mode;
     clNormal3D *stage;
     clACamera *cam;
-    void *lobjs;
-    void *scene;
+    LObjList *lobjs;
+    clNormal3D *scene;
     unsigned char active;
     char pad25[3];
     int phase;
@@ -915,8 +915,8 @@ public:
     float alpha;
     clNormal3D *stage;
     clACamera *cam;
-    void *lobjs;
-    void *scene;
+    LObjList *lobjs;
+    clNormal3D *scene;
     CourseSprTrack *tracks;
     unsigned char bgmOn;
     unsigned char active;
@@ -1219,7 +1219,7 @@ public:
     VObj *camera;
     HsdObj *lights;
     RaceCam *objs[21];
-    void *lists[21];
+    LObjList *lists[21];
     clNormal3D *models[21];
     KartDriver *drivers[11];
     TornadoEffect *effects[11];
@@ -1367,9 +1367,9 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
     this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
 
 extern "C" void *clCSPartsExplain_Create(void);
-extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
-extern "C" void *SceneCache_AcquireModel(void *p0, int p1);
-extern "C" void *SceneCache_AcquireACamera(void *p0, int p1);
+extern "C" void *SceneCache_AcquireNormal(SprScene *set, int id);
+extern "C" void *SceneCache_AcquireModel(SprScene *set, int id);
+extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
 extern "C" void *clCSPartsSales_Create(int a);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
@@ -1559,15 +1559,15 @@ inline void clCSPartsExplain::Update() {
         }
     }
     this->cam = (clACamera *)SceneCache_AcquireACamera(this->cache, this->phase);
-    this->lobjs = SceneCache_AcquireModel(this->cache, this->phase);
-    this->scene = SceneCache_AcquireNormal(this->cache, this->phase);
+    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->cache, this->phase);
+    this->scene = (clNormal3D *)SceneCache_AcquireNormal(this->cache, this->phase);
 
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->phaseT);
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        ((clNormal3D *)this->scene)->SetAnimFrame(this->phaseT);
+        this->scene->SetAnimFrame(this->phaseT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -1937,14 +1937,14 @@ inline void clCSPartsSales::Update() {
         }
     }
     this->cam = (clACamera *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
-    this->lobjs = SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
-    this->scene = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->scene = (clNormal3D *)SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        ((clNormal3D *)this->scene)->SetAnimFrame(this->keyT);
+        this->scene->SetAnimFrame(this->keyT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -2070,9 +2070,9 @@ inline void clCSPartsSales::Update() {
         TexMgr_SetPos(this->arr, 280.0f, 16.0f);
         TexMgr_SetScale(this->arr, 1.0f, 1.0f);
         TextRenderer_Draw(TextRenderer_GetInstance(), this->arr, 0);
-        TexMgr_SetPos((char *)this->arr + 0x230, 280.0f, 32.0f);
-        TexMgr_SetScale((char *)this->arr + 0x230, 1.0f, 1.0f);
-        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)this->arr + 0x230, 0);
+        TexMgr_SetPos(&this->arr[1], 280.0f, 32.0f);
+        TexMgr_SetScale(&this->arr[1], 1.0f, 1.0f);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &this->arr[1], 0);
     }
     {
         Vec eye;
@@ -2727,7 +2727,7 @@ void clCSPartsSales2::Update() {
                         delete this->objs[k];
                     }
                     if (this->lists[k] != 0) {
-                        delete (LObjList *)this->lists[k];
+                        delete this->lists[k];
                     }
                     if (this->models[k] != 0) {
                         Object_DtorWithGXSync(this->models[k], 1);
@@ -2774,9 +2774,9 @@ void clCSPartsSales2::Update() {
             this->models[this->mode]->SetAnimFrame((float)this->timer);
             clNormal3D_Exec(this->models[this->mode]);
         }
-        SetCourseScene3D(this->objs[this->mode]);
+        SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
-            CObj_GetInterest(this->objs[this->mode], &scissor);
+            CObj_GetInterest((clCamera *)this->objs[this->mode], &scissor);
             SceneRender_SetViewportRect(this->camera, scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
         }
     }
@@ -2931,8 +2931,8 @@ void clCSPartsSales2::Update() {
         Vec eye = *(const Vec *)&kSales2CamEye;
         Vec target = *(const Vec *)&kSales2CamTarget;
         if (this->objs[this->mode] != 0) {
-            CObj_GetEyePosition(this->objs[this->mode], &eye);
-            CObj_GetInterest(this->objs[this->mode], &target);
+            CObj_GetEyePosition((clCamera *)this->objs[this->mode], &eye);
+            CObj_GetInterest((clCamera *)this->objs[this->mode], &target);
         }
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
@@ -2991,7 +2991,7 @@ void clCSPartsSales2::Update() {
 void clCSPartsSales2::Draw() {
     int i;
     if (this->objs[this->mode] != 0) {
-        SetCourseScene3D(this->objs[this->mode]);
+        SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
@@ -3134,7 +3134,7 @@ clCSPartsSales2::~clCSPartsSales2() {
             delete this->objs[i];
         }
         if (this->lists[i] != 0) {
-            delete (LObjList *)this->lists[i];
+            delete this->lists[i];
         }
         if (this->models[i] != 0) {
             Object_DtorWithGXSync(this->models[i], 1);
@@ -3921,10 +3921,10 @@ clCSPartsSales::clCSPartsSales(int a)
     list = new SprScene;
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {
-        void *o;
+        clNormal3D *o;
         SceneCache_AcquireACamera(list, g_salesCameraKeys[j].id);
         SceneCache_AcquireModel(list, g_salesCameraKeys[j].id);
-        if ((o = SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
+        if ((o = (clNormal3D *)SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
@@ -3939,11 +3939,11 @@ extern "C" void *clCSPartsSales_Create(int a) {
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
 }
-extern "C" inline void *SceneCache_AcquireACamera(void *p0, int p1) {
-    return SceneCache_Acquire((SprScene *)p0, p1, 2);
+extern "C" inline void *SceneCache_AcquireACamera(SprScene *set, int id) {
+    return SceneCache_Acquire(set, id, 2);
 }
-extern "C" inline void *SceneCache_AcquireModel(void *p0, int p1) {
-    return SceneCache_Acquire((SprScene *)p0, p1, 3);
+extern "C" inline void *SceneCache_AcquireModel(SprScene *set, int id) {
+    return SceneCache_Acquire(set, id, 3);
 }
 extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type)
 {
@@ -4002,8 +4002,8 @@ extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsig
     set->scenes.push_back(entry);
     return entry.obj;
 }
-extern "C" inline void *SceneCache_AcquireNormal(void *p0, int p1) {
-    return SceneCache_Acquire((SprScene *)p0, p1, 0);
+extern "C" inline void *SceneCache_AcquireNormal(SprScene *set, int id) {
+    return SceneCache_Acquire(set, id, 0);
 }
 clCSPartsExplain::clCSPartsExplain()
 {
@@ -4045,14 +4045,14 @@ clCSPartsExplain::clCSPartsExplain()
     SceneCache_AcquireModel(cache, 11);
     SceneCache_AcquireModel(cache, 12);
     {
-        void *o;
-        if ((o = SceneCache_AcquireNormal(cache, 10)) != 0) {
+        clNormal3D *o;
+        if ((o = (clNormal3D *)SceneCache_AcquireNormal(cache, 10)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if ((o = SceneCache_AcquireNormal(cache, 11)) != 0) {
+        if ((o = (clNormal3D *)SceneCache_AcquireNormal(cache, 11)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if ((o = SceneCache_AcquireNormal(cache, 12)) != 0) {
+        if ((o = (clNormal3D *)SceneCache_AcquireNormal(cache, 12)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }

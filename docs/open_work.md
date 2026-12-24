@@ -595,9 +595,7 @@ conversion constant, "", 60, 346, 454, 400, 450, 193, 244 where the target
 has 244, 450, 400, conversion constant, "", 60, 346, 454, 193: the back and
 front handle positions were numbered first and in the other order, and the
 unit's object pools more than the run, so the unit boundaries around
-ContinueSceneDraw/Tick come first), sdata2_806D5868 ("10:---", read by the debug menu table in
-data_8041C7E0; the three file names in front of it are ItemModelTables.c's
-string literals since 12-24).
+ContinueSceneDraw/Tick come first).
 
 **.data/.rodata/.sdata objects**:
 - Remnants with no reader, kept for their bytes: data_803F776C,
@@ -611,8 +609,17 @@ string literals since 12-24).
   sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
   AI_GetHitCooldown), rodata_8032D9C8 (ItemObject_* and Item). They move
   when those units are merged into their file.
-- Debug menu: data_8041C7E0, rodata_8032CB38, rodata_8032D098 (DbgMenu;
-  the tables reference each other, docs/wip/DbgMenu_PreloadResourceTree_r1a.cpp).
+- Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
+  records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
+  thread). The names stay because "clHidaka_test99" sits between
+  clHidaka_base's and clHidaka_test13's and no such class is in the image:
+  it was defined behind clHidaka_test13 and dropped by the linker; writing
+  it would be a guessed stand-in. Also open: the scene constructors are
+  named one row off (DbgScene01_SprMng2Test_Ctor builds clHidaka_test00,
+  whose label is "00:Spr Viewer", ..., TestMenuRaceStart_Ctor builds
+  clHidaka_test13 "13:Prx Test2", and DbgScene00_SpriteViewer_Ctor builds
+  the menu itself); so are the helpers named after them
+  (DbgScene03_TplTest_* work on clHidaka_test02, the map viewer).
 - Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
   sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
   ContinueSceneTick). The hand-built type info of RsContinue00 (names,
@@ -723,9 +730,10 @@ is.
   tag inside its C region, and a struct clNormal3D * there clashes with the
   C++ class defined later.
 - DrawEffect callbacks defined on their own views keep a
-  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: CharaPop12_SpawnAll
-  (void *), TripleBladeRing_Update (the ring's tail from 0xD4 is not
-  DrawEffect's), CelebPop17_Update and DrawEffect_NoopUpdate (void).
+  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: TripleBladeRing_Update
+  (the ring's tail from 0xD4 is not DrawEffect's) and DrawEffect_NoopUpdate
+  (void). CharaPop12_SpawnAll and CelebPop17_Update take the DrawEffect
+  since 12-24 11:30Z (lane 2).
   Item_Tick_Magnet.c still declares TripleBladeRing_SetWorldYaw with
   DrawEffect * for the same reason.
 
@@ -735,19 +743,21 @@ is.
   runtime, `HSD_SaveContext`): `docs/agents/asm_fn_split_20261109.md`.
 - PC-only behaviour, renderer or platform code: that is mkgp2-pc.
 
-## void * redeclarations left (lane 1, 12-24 09:50Z)
+## void * redeclarations left (lane 1, 12-24 09:50Z, updated 11:10Z)
 
-`python3 -I tools/helpers/redecl_void_params.py` counts 229 (1227 at 07:08Z).
-Lane 1's types that stay, with the reason (details in
-docs/notes/function_renames.md, 12-24 lines):
+`python3 -I tools/helpers/redecl_void_params.py` counts 127 at 11:05Z (229 at
+09:50Z, 1227 at 07:08Z). Lane 1's types that stay, with the reason (details
+in docs/notes/function_renames.md, 12-24 lines):
 
 | Type / functions | Count | Why it stays |
 |---|---|---|
-| clCSSceneAttract.cpp locals (TornadoEffect, TextManager, ItemEffectBus, NamCamTexture, FlashOverlay, clCSModel, CObj_*) | ~35 | The unit's order tables (extab_order 94, text_order 96) and view structs; including types/clCSPartsPlayDemo.h already moves the DOL. Do it together with that unit's order work. |
-| Vec3 / Terrain_RaycastWall, Terrain_GetGroundHeight* | 8 + 40 call sites | Terrain.c takes `float *pos`; callers pass Vec, Vec3c, PhysicsPlainVec, RRVec3 or float *. clEnemyRunInterface includes both collision private headers, so one header must change with all of them. |
-| clCGame / NokoNokoChallenge_* | 5 | Each challenge unit declares its own brake and coin-table types (handed to lane 3, 12-24 09:29Z). |
-| clRom / Archive_GetCurrent, clRom_Release | 5 | clNormal3D::archive is void *. |
+| clCSSceneAttract.cpp: RaceCam, RaceCamera, VObj views (clItemBoxManager_Update, SetActiveCamera there), FlashOverlay, NamCamTexture | ~10 | RaceCam's comment: typed as clACamera the unit emits clACamera's inline destructor elsewhere. The clNormal3D, LObjList, TextManager, CObj_*, SprScene, CoinSystem and get_title_name ones are typed since 11:00Z. |
+| csSceneCoinMilage.cpp TexMgr_* / TextRenderer_Draw | 6 | Its TextSprite members passed as `text.tm()` move the DOL (12-24 11:08Z try); a plain cast would only hide the view. |
+| ClSoundVec (clsound_spatial_private.h, ClSound.h) | 1 type | ClSound.h with `struct Vec` clashes on the host with dolphin/mtx.h's anonymous `Vec` typedef (CardCreate_Page.cpp, ClSound.c). |
+| WeatherSystem.cpp SoundMgr_* / ClSound_* | 3 | Including ClSound.h there gives a multiply-defined g_weatherSystem at link; ClSound.h's comment says the unit keeps its own prototypes. |
+| clRom / Archive_GetCurrent, clRom_Release | 5 | Lane 2 types the archive fields of clNormal3D, clCamera and LObjList as clRom * (push 12-24 11:37Z). |
+| PathManager_UpdateAll | (counted) | Callers now use PathManager * as PathManager.h; the definition keeps its UpdateManager view, so the tool still counts them. |
 | CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
-| clLineManager / CourseData_* | 3 | GroundedWaypoint vs Waypoint views, ResolveByKey's second parameter (handed to lane 3). |
-| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot) | ~6 | Debug console with per-function view namespaces. |
-| SpriteSlotInit, clEnemyThink | 28 + | Postponed (12-24 split). |
+| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot, Archive_GetCurrent) | ~6 | Debug console with per-function view namespaces. |
+| TaMode_FrameUpdate tafu views left | 4 | g_taGhostCursor, g_taGhostFrameCount / g_taGhostFrame and g_taIdleSince* are signedness views (unsigned int vs int / unsigned long). g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
+| clEnemyThink | | Postponed (12-24 split). SpriteSlotInit is gone (lane 2, 12-24 10:07Z): the initialisers take the SpriteSlot. |

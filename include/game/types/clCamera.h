@@ -20,7 +20,7 @@ struct clCamera {
     float offsetX, offsetY, offsetZ; /* 0x14 JyugemuFlag::Update adds these to the kart's position */
     float yaw;                       /* 0x20 and turns the flag by this */
     int pointCount; /* 0x24: points recorded */
-    void *archive; /* 0x28: nonzero once the scene is loaded; the C helpers test it */
+    struct clRom *archive; /* 0x28: nonzero once the scene is loaded; the C helpers test it */
     Scene3DDesc *desc; /* 0x2C */
     unsigned char pad30[0x4];
     float points[1024][3]; /* 0x34: the recorded path (x, y, z) */

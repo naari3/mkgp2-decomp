@@ -9,7 +9,7 @@ extern "C" {
 
 /* The update callback of each DrawEffect type, read by the spawn functions. */
 void CelebPop17_SpawnAll(struct DrawEffect *);
-void CharaPop12_SpawnAll();
+void CharaPop12_SpawnAll(struct DrawEffect *);
 void DrawEffect_Cb_KartFlatBurst_Spawner(struct DrawEffect *);
 void DrawEffect_Cb_KartHaloPlate_Init(struct DrawEffect *);
 void DrawEffect_Cb_KartRotatingSparkle_Tick(struct DrawEffect *);
@@ -34,7 +34,7 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     DrawEffect_Cb_KartRotatingSparkle_Tick,
     DrawEffect_Cb_KartSparkleSpray_Spawner,
     DrawEffect_Cb_KartSparkleSpray_Spawner,
-    (DrawEffectCallback)CharaPop12_SpawnAll,
+    CharaPop12_SpawnAll,
     CelebPop17_SpawnAll,
     VfxBannerSequence_Tick,
     VfxSpritePopup_TickType1,

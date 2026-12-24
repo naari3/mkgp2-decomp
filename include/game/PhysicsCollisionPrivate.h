@@ -2,7 +2,7 @@
 #define GAME_PHYSICS_COLLISION_PRIVATE_H
 
 /* Private views recovered from the PhysicsState collision disassembly. */
-#include "game/types/PhysicsVec.h"
+#include "game/types/Vec3c.h"
 #include "game/types/CollisionObject.h"
 struct PhysicsCollisionCar {
     virtual void Slot08();
@@ -26,7 +26,7 @@ struct PhysicsCollisionBody {
     char pad00[0x2C];
     int kartIndex;              /* 0x2C: index into Read_U32 (the kart controllers) */
     char pad30[0x1C];
-    PhysicsPlainVec center;     /* 0x4C */
+    Vec3 center;     /* 0x4C */
 };
 /* The record PhysicsState_SetCollidedObject stores (clEnemyRunInterface 0x124). */
 struct PhysicsCollisionHit {
@@ -34,11 +34,11 @@ struct PhysicsCollisionHit {
     char pad01[3];
     PhysicsCollisionBody *other; /* 0x04 */
     float penetration;          /* 0x08 */
-    PhysicsPlainVec direction;  /* 0x0C */
+    Vec3 direction;  /* 0x0C */
 };
 
 extern "C" {
-extern const PhysicsPlainVec g_enemyRunGroundCorners[4];
+extern const Vec3 g_enemyRunGroundCorners[4];
 extern void *Read_U32[];
 extern struct clObjCollChecker *g_objCollChecker;
 void *KartController_GetRenderObj(void *);
@@ -55,7 +55,6 @@ struct KartDriver;
 void KartReaction_Front(struct KartDriver *);
 void KartReaction_Side(struct KartDriver *);
 void KartReaction_Rear(struct KartDriver *kart);
-unsigned char Terrain_RaycastWall(const void *, const void *, void *, void *);
 double cos(double);
 double sin(double);
 }

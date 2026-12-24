@@ -114,7 +114,7 @@ extern unsigned char IsCardValid(void);
 extern void PCBComm_PackAndTriggerCardSnapshot(void);
 extern void PreloadResource(int);
 extern void SetSyncTarget(int);
-extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
+extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int idx, int n);
 
 
 /* === clFlowCup::Update === */

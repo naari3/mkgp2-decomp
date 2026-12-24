@@ -4,7 +4,7 @@
 /* The driving part of a computer kart (clEnemyRunInterface.cpp): position,
  * speed and steering along the path its PathFollower picks. clEnemyThink
  * owns one, of either steering variant. C++ only. */
-#include "game/types/PhysicsVec.h"
+#include "game/types/Vec3c.h"
 #include "game/types/EnemyRunMatrix.h"
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
@@ -26,7 +26,7 @@ public:
     TornadoEffect *tornado;
     int kartId,pathId,characterId;
     Vec3 corners[4];             /* 0x1C: ground probe points (KartPhysics_AlignToGround) */
-    PhysicsCollisionVec position,previous;
+    Vec3c position,previous;
     unsigned char active;
     char reserved65[3];
     float speed,minimumSpeed,targetMinimumSpeed,maximumSpeed,targetMaximumSpeed,yaw,roll,matrixYaw;
@@ -38,13 +38,13 @@ public:
     int cooldown;
     unsigned char grounded,spinning; /* spinning: set by clEnemyRunInterface::StartSpin */
     char reservedA6[2];
-    PhysicsCollisionVec vectorA8,vectorB4;
+    Vec3c vectorA8,vectorB4;
     int collisionTimer,itemHitMode,transitTimer;
-    PhysicsCollisionVec push,collision;
+    Vec3c push,collision;
     EnemyRunMatrix world;
     void *collidedObject;        /* 0x124: set by clEnemyRunInterface::SetCollidedObject */
     void *collidedKart;          /* 0x128: render object of the kart hit this frame */
-    PhysicsCollisionVec vector12C;
+    Vec3c vector12C;
     unsigned char wallHit;       /* 0x138 */
     char reserved139[3];
     float scale,lateralPosition,lateralWander;
@@ -56,7 +56,7 @@ public:
     float fallingVelocity;
     unsigned char airborne;
     char reserved16D[3];
-    PhysicsPlainVec targetPosition,velocity;
+    Vec3 targetPosition,velocity;
     unsigned char warped;
     char reserved189[3];
     int currentPath,previousPath;
