@@ -6928,6 +6928,15 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Short strings that only a table points at: write them in the table (12-24, fable thread)
+
+`tools/own_pool.py` looks for pool entries that code reads, so a `-rostr`
+unit whose table initialisers point at strings of up to 7 characters
+("no code reads it") is refused. Write the strings into the initialisers
+by hand and run `tools/own_pool_manual.py game/<unit> LO HI`: the short
+strings land in .sdata2 in the order the table names them first
+(ItemClassTable.c, 34 names; ItemModelTables.c, 3).
+
 ## Integer constants read from .sdata2 are another file's objects (12-24, fable thread)
 
 Measured with clButtonLamp.cpp's flags: an integer or char constant the

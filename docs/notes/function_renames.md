@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## Item class and model names are string literals of their tables (12-24, fable thread)
+
+The 34 labels lbl_806D5978..lbl_806D5A78 (ItemClassTable.c) and
+lbl_806D5850, lbl_806D5858, lbl_806D5860 (ItemModelTables.c) no longer
+exist as source names: the tables hold "test", "harisen", ..., "no_bone",
+"bb.dat", "rub.dat" directly. `sdata2_806D5978.c` is gone and
+`sdata2_806D5850.c` is `sdata2_806D5868.c` (one string).
+
 ## The keyboard page pointers are defined in CardSetupFlowDraw.cpp (12-24, fable thread)
 
 No symbol changes. g_nameKeysHiraganaPtr .. g_nameKeysLowerPtr (eight
