@@ -261,8 +261,8 @@ extern int KartItem_CancelIfNotForced(KartDriver *driver);
 extern void KartItem_SetVelocity(void *, void *);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern int KartMovement_GetCurrentItemId(KartDriver *driver);
-extern void KartMovement_PhysicsStep(void *, float, float, float, int);
-extern void KartMovement_RotateByYaw(void *mv, float yaw);
+extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active);
+extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw);
 extern void KartReaction_Front(KartDriver *);
 extern void KartReaction_Side(KartDriver *);
 extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
@@ -275,7 +275,7 @@ extern void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
 extern void SetAnimSpin(KartDriver *);
-extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
+extern unsigned char ShadowAreaMgr_QueryPoint(class clShadowManager *mgr, float x, float y, float z);
 extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
 extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);
 extern void ShadowBillboard_SetHeightOffset(clPlayCamera *bb, float v);
@@ -322,7 +322,7 @@ extern int WarpZone_FindContaining(struct WarpDashMgr *mgr, float x, float y, fl
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
-extern void KartMovement_PitchUpAndLift(void *, float, float, float);
+extern void KartMovement_PitchUpAndLift(KartMovement *mv, float, float, float);
 extern void __ct__15CollisionObjectFii(void *, int, int);
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
@@ -341,7 +341,7 @@ extern unsigned int g_gameMode;
 extern unsigned char g_lakituDropStarted;
 extern struct clObjCollChecker *g_objCollChecker;
 extern unsigned int g_ezTopUseMenuSystem;
-extern void *g_shadowAreaMgr;
+extern class clShadowManager *g_shadowAreaMgr;
 extern void *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E8;
