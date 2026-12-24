@@ -6958,7 +6958,26 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
-## Two join candidates of tu_audit, one joined and one not (12-24, fable thread)
+## Two never-called stand-ins the new lenses do not remove (12-24, fable thread)
+
+- csSceneCoinMilage.cpp, CoinMilage_FadeInUnlinked (its 0.0, 1.0, 1/30
+  open the pool). Update starts a fade with the same three values, so the
+  stand-in was tried as an ordinary helper called from there: the unit is
+  `-inline deferred,noauto`, the call stays a `bl`, and the text is 32
+  bytes short. The ordinary-function lens needs `auto`; check the unit's
+  flags first.
+- clFlowGpPlease.cpp, the three dynamic_cast probes (they put the name
+  "nsMenuUtil::clMenuNode" in front of "nsFlowGpPlease::clItemInfoNode").
+  Tried with clMenuNode's weak table in the unit (MENUNODE_WEAK_TABLE, as
+  in clFlowBtPlease) and no probes: the first two names come out right
+  without their probes, but the weak tables are written in the order
+  clItemInfoNode, clFilterNode, clMenuNode, and a class's name is made
+  with its own table, the base's name right behind it. Moving
+  ~clMenuNode's definition to the end of the file (it is then generated
+  second) and giving Update and Draw in-class bodies change neither
+  order. The target needs clMenuNode's type data made before
+  clItemInfoNode's; what does that without a cast is not found.
+
 
 - clFlowItem.cpp + ItemSelectChoiceInit.cpp (shared g_itemGridIds): one
   file. The second unit was RefillChoice's constructor alone, with no
