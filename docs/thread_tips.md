@@ -9330,6 +9330,20 @@ and the older notes above ("mwcc-debugger", "PCBComm_Process").
    - clItemboxCheck FindWithinRadiusXZ with literals: the hoisted 0.0 gets
      a fresh number above the named `pz`, so no statement or declaration
      order can put it between pz and px (eight forms gave the same swap).
+   - ItemAliasSprite::Draw (mark at its DrawPrimarySprites): the target
+     keeps the receiver in r31, coloured before every named local, so it is
+     a temporary above them (the mark's loop variable `last`), not `this`
+     (argument r32, coloured last, r29). An inline returning its argument
+     (`self = DrawPrimarySprite(this)`) or the whole body in an inline taking
+     `self` is copy-propagated back to `this` (94 lines).
+   - clDNStartDino SetEmberPosition (mark at the volatile velocity): in the
+     target vx, vy, vz survive as temporaries numbered below sx, sy, sz, so
+     the scale registers are coloured first (f3, f2, f1) and the velocity
+     loads after them (f4, f3, f2). Read plainly they are copy-propagated
+     into fresh loads, coloured first (26 lines). Not fixed by a multiply
+     helper taking the velocity as an argument (either order) or by passing
+     the three components as arguments of SetEmberPosition (the loads are
+     then hoisted, 32).
 6. Levers that change numbering, in the order to try: declaration order
    within one kind; moving a value into or out of an inline helper (named
    temporary versus fresh); creating a value later in the code (statement
