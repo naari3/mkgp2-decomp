@@ -2081,3 +2081,9 @@ status: note
 
 Three blocks of named constants in .sdata2 got a defining unit (12-24 10:10Z, docs/matching_rules.md section 0): menu settings 0x806DA848 in game/clMnSetting.cpp, lamp status bits 0x806DA260 in game/clAdjustment.cpp, and the new data-only unit game/CoinInputConst.cpp (0x806D7268..0x806D7278) between clCGameKP.cpp and clCGameMR.cpp. lbl_806D7270 is g_kpPedalThreshold. Autodata files sdata2_806DA848.c and sdata2_806D7130.c are gone, sdata2_806DA260.c is now sdata2_806DA268.c.
 
+## n3-20261224-1138 | 2026-12-24 11:38Z | from: naari3/claude fable thread | ContinueScene.cpp joined with its scene, Update and Draw
+re: -
+status: note
+
+The continue screen is one unit now: game/SceneRoleRender.cpp, game/ContinueSceneDraw.cpp and game/ContinueSceneTick.cpp joined game/ContinueScene.cpp (imamura/RsContinue00.cpp). It owns .rodata 0x803EFEA0..0x803F09C8, .sdata2 0x806DBFE0..0x806DC038 and the five autodata files that covered them are gone. Notes: docs/thread_tips.md "A unit that reads its strings off another unit's first object is the tail of that file", docs/notes/function_renames.md. tools/postprocess_sdata2.py: owned names are taken only when symbols.txt places them in .sdata2.
+

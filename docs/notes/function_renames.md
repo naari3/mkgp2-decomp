@@ -1608,6 +1608,20 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The continue screen is one unit, ContinueScene.cpp (12-24, fable thread)
+
+- `src/game/SceneRoleRender.cpp` (clRsContinue00), `ContinueSceneDraw.cpp`
+  and `ContinueSceneTick.cpp` (clRsContinueTask::Draw, ::Update) are gone;
+  their functions are in `src/game/ContinueScene.cpp` with the same names.
+  The struct clRsContinue00 is declared in that file.
+- `src/game/autodata/rodata_803EFEA0.c`, `rodata_803F0824.c`,
+  `rodata_803F08B4.c`, `sdata_806D0970.c` and `sdata2_806DBFE0.c` are gone.
+  `g_continueCreditFormats` is defined in ContinueScene.cpp (`const char *[2]`).
+- No longer source names: lbl_803EFEA0 and the `base + offset` reads,
+  lbl_806DC00C..lbl_806DC030, ContinueScene_rodata_803F0848/_803F0860
+  (string and float literals now), the static inline CounterDraw of
+  ContinueSceneTick.cpp (it was CoinCounter::Draw).
+
 ## The rest of the debug menu's data is defined in DbgMenu.cpp (12-24, fable thread)
 
 - `src/game/autodata/data_8041C7E0.c`, `rodata_8032CB38.c` and

@@ -24,6 +24,13 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-24 11:45Z: the continue screen is one unit. `game/SceneRoleRender.cpp`,
+  `game/ContinueSceneDraw.cpp` and `game/ContinueSceneTick.cpp` joined
+  `game/ContinueScene.cpp` (imamura/RsContinue00.cpp), which now owns its
+  .rodata from 0x803EFEA0, its pool and five former autodata files. A unit
+  whose strings are read as offsets off an object in front of it is the tail
+  of that object's file (`docs/thread_tips.md`, "A unit that reads its
+  strings off another unit's first object").
 - 2026-12-24 10:10Z: three small blocks of named constants in .sdata2 have a
   defining unit now, and their autodata files are gone or shorter: the menu
   settings at 0x806DA848 (`game/clMnSetting.cpp`), the lamp status bits at
