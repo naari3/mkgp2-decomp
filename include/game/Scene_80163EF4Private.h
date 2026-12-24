@@ -37,7 +37,7 @@ void CollisionMgr_Update(void *);
 void PathManager_UpdateAll(void *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
-void TransitionEffect_Tick(void *);
+#include "game/TransitionEffect.h"
 void CoinJumpFlasher_SetArmed(void *, int);
 
 int GetKartSlotCharId(int);

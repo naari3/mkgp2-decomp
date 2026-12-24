@@ -301,7 +301,7 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
-void TransitionEffect_RenderPass(void*, int);
+#include "game/TransitionEffect.h"
 void SpriteHandle_DrawSingleLayer(int);
 void HSD_StateInvalidate(int);
 
@@ -327,7 +327,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #endif
 void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_RecomputeCull(void *);
-void TransitionEffect_Tick(void *);
 #include "game/CoinMilage.h"
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
@@ -346,7 +345,7 @@ void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 
 /* constructor */
-void DMAChannelManager_Init(); void* TransitionEffect_GetOrCreate();
+void DMAChannelManager_Init();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);
 void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
@@ -457,7 +456,7 @@ CoinIcons::CoinIcons(int n) {
     slide = 0.0f;
 }
 
-static inline void* PresentOrNull(void* p) {
+template <class T> static inline T *PresentOrNull(T *p) {
     if (!p) p = 0;
     return p;
 }
@@ -546,7 +545,7 @@ clCGameYI::~clCGameYI() {
     g_drawManager = 0;
 }
 
-static inline void *getTransition() {
+static inline clScreenEffect *getTransition() {
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 

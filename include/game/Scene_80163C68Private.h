@@ -14,7 +14,7 @@
 extern "C" {
 extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
-extern void *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect;
 extern int g_totalLaps;
 extern int g_currentLap;
 void Jyugemu_Flag_Render(void *);
@@ -26,13 +26,13 @@ struct KartDriver *GetKartSlotKartVariant(int);
 void KartItem_TriggerStateAction(struct KartDriver *);
 int KartItem_IsAtStartSlot(struct KartDriver *);
 void CoinRows_DrawTimed();
-void TransitionEffect_RenderPass(void *, int);
+#include "game/TransitionEffect.h"
 void ItemSelect_DrawUIHelperIfActive(void *);
 void HSD_LObjDeleteCurrentAll(int);
 void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 }
 
 static inline clItemBoxManager *BoxManager() { return g_itemBoxManager == 0 ? 0 : g_itemBoxManager; }
-static inline void *Transition() { return g_screenEffect == 0 ? 0 : g_screenEffect; }
+static inline struct clScreenEffect *Transition() { return g_screenEffect == 0 ? 0 : g_screenEffect; }
 
 #endif

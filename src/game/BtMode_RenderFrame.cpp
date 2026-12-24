@@ -62,7 +62,7 @@ static inline clItemBoxManager *ItemBoxMgr(void)
     return g_itemBoxManager;
 }
 
-static inline void *Transition(void)
+static inline struct clScreenEffect *Transition(void)
 {
     if (g_screenEffect == 0) {
         return 0;

@@ -494,6 +494,7 @@ void VSMode_Init(void* self_)
 
 /* ==== clGameBattle::~clGameBattle ==== */
 #include "game/Scene_801638B4Private.h"
+#include "game/types/clScreenEffect.h"
 extern "C" {
 extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, g_battleLoadDone;

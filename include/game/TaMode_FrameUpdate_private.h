@@ -15,7 +15,7 @@ struct TaGhostFrame {
 extern "C" {
 extern int g_sceneTransitionTimer;
 extern clRankLog *g_rankLog; /* the includer declares clRankLog outside namespace tafu */
-extern void *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect;
 extern unsigned char g_raceEnded;
 extern int g_ccClass;
 #ifdef __MWERKS__
@@ -72,7 +72,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
-void TransitionEffect_Tick(void *fx);
+#include "game/TransitionEffect.h"
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
 void CObj_SetMode(void *scene, int v);
@@ -90,7 +90,7 @@ static inline clRankLog *TitleStats(void)
     return SINGLETON_INSTANCE(g_rankLog);
 }
 
-static inline void *Transition(void)
+static inline struct clScreenEffect *Transition(void)
 {
     return SINGLETON_INSTANCE(g_screenEffect);
 }

@@ -117,7 +117,7 @@ void ProcessSystemTick(const char *msg);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
 int HeapStats_DumpForTag(const char *tag, int prev);
-void TransitionEffect_GetOrCreate(void);
+#include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);

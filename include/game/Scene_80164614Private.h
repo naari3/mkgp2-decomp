@@ -67,7 +67,7 @@ void HSD_FObjForceLinearInterp(int);
 void SetLocalPcbRole(int);
 void ItemUse_ResetAllKartUseSlots();
 void RaceScene_ClearPlayerSlotPointers();
-void TransitionEffect_GetOrCreate();
+#include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
 void *GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);

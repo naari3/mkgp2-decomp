@@ -288,7 +288,7 @@ static inline struct clDrawManager *DrawMan() { return SINGLETON_INSTANCE(g_draw
 
 static inline clItemBoxManager *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
 
-static inline void *Transition() { return SINGLETON_INSTANCE(g_screenEffect); }
+static inline struct clScreenEffect *Transition() { return SINGLETON_INSTANCE(g_screenEffect); }
 
 static inline clRankLog *TitleStats(void)
 {

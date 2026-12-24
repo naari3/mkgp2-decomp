@@ -2282,3 +2282,8 @@ declarations (DbgModel / VObj views) under the new name.
 mkgp2-pc: callers of SoundDriver_GetOrCreate in port patches need the new name.
 
 2026-12-24 (lane 2): InputMgr_GetPlayer takes the InputManager * (was InputObject ** / void *) and returns its clInputJAMMA *; GetInputManager is declared returning struct InputManager * everywhere. clMiyazaki json key: InputMgr_GetPlayer__6view10FP12InputManageri.
+2026-12-24 (lane 3): TransitionEffectView (TransitionEffectPrivate.h) is gone; the transition
+functions in include/game/TransitionEffect.h take and return struct clScreenEffect *, and
+clScreenEffect::Create returns clScreenEffect *. The Transition()/getTransition() helpers
+and the g_screenEffect declarations in Scene_801638B4Private.h, Scene_80163C68Private.h
+and TaMode_FrameUpdate_private.h use clScreenEffect *.

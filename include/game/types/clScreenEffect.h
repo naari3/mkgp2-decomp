@@ -68,7 +68,7 @@ public:
     TransitionRenderState<clScreenEffect> renderState;
     clScreenEffect();
     virtual ~clScreenEffect();
-    static TransitionEffectView *Create();
+    static clScreenEffect *Create();
 };
 extern "C" clScreenEffect *g_screenEffect;
 
