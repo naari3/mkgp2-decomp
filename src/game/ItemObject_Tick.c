@@ -775,8 +775,6 @@ extern void Effect_SparkSprayCompound_Init(struct DrawEffect *);
 extern void Effect_BindRes25_Init(struct DrawEffect *);
 #endif
 extern double sin(double x);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 extern void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *sub);
@@ -1411,8 +1409,6 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * boost bonus, and drives a child effect until the release flag is set
  * (kinds 0x14/0x15 play an SE when dropped). */
 
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 #ifdef __MWERKS__
 extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
 #else
@@ -1624,8 +1620,6 @@ extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *
 extern void DrawEffect_Cb_KartShadow_TwoSlot(struct DrawEffect *);
 extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
 #endif
