@@ -53,9 +53,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - **Marks we recommend keeping; naari3 has not decided yet**: the uncalled
   stand-in functions that only place strings
   (`include/game/types/StrippedHeaderFunction.h`, csSceneCoinMilage,
-  CardCreate_Page), LavaSplash, clMnYesNoWindow and clCSSceneAccoladeTA
-  (clMiyazaki's stand-in went 12-24: every string had a real place, see
-  docs/thread_tips.md). The evidence is in `docs/notes/open_work_history.md`
+  CardCreate_Page), LavaSplash and clCSSceneAccoladeTA (the stand-ins of
+  clMiyazaki and clMnYesNoWindow went 12-24: every string had a real
+  place, see docs/thread_tips.md). The evidence is in `docs/notes/open_work_history.md`
   ("Fakematch marks waiting for a decision"). If a natural form matches, the
   mark may go. naari3 answered only for `bitpack_init`
   (src/util/bitpack.c, 12-23 「bitpack_init外して良さそう」): it is unmarked,

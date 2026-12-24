@@ -3,6 +3,11 @@
 #define TEXTMANAGER_EXTERN_CTOR
 /* Its tables leave Finish/Update/Draw pure (null slots). */
 #define CLYTASK_EMIT_VTABLES
+/* The counters with the header's inline destructors: the unit constructs
+ * them and so carries weak copies of their tables. The linker keeps another
+ * unit's; the type names ("clFloatCounter", "clCounterInterface",
+ * "clIntCounter") stay behind in this unit's .rodata. */
+#define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clMnYesNo.h"
 #include "game/TextRenderer_Draw.h"
 /* The window's default position and the two button offset pairs: named
@@ -604,19 +609,6 @@ void clMnSelYes::DrawLabel() {
     SpriteHandle_DrawOnce(&c, lay);
 }
 
-/* Uncalled pool-order member, as clLineManager::PrintLines (layout fakematch).
- * The two clMnYesNoManager messages and the inline helpers' RTTI names sit
- * behind the coin messages of clMnSelYes::DrawCredits in .rodata, so what
- * wrote them stood in front of DrawCredits (-inline deferred generates
- * the later function first). */
-void clMnYesNoWindow::PrintPoolStrings() {
-    DebugPrintf("clMnYesNoManager::free()\n");
-    DebugPrintf("clMnYesNoManager::load()\n");
-    DebugPrintf("clFloatCounter");
-    DebugPrintf("clCounterInterface");
-    DebugPrintf("clIntCounter");
-    DebugPrintf("clYTaskManager<clMnTaskInterface>");
-}
 
 void clMnSelYes::DrawCredits() {
     int lay = layer;

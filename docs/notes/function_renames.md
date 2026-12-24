@@ -1620,6 +1620,14 @@ and its `game/types/DataBuf.h` include went with them.
   emits weak copies of clMenuInput's and clSceneInterface's destructors and
   tables (dropped at link).
 
+## clMnYesNoWindow.cpp without PrintPoolStrings (12-24, fable thread)
+
+- `clMnYesNoWindow::PrintPoolStrings` (uncalled, marked) is gone, also from
+  include/game/types/clMnYesNo.h.
+- The unit defines CLCOUNTERS_INLINE_DTORS: clFloatCounter, clIntCounter
+  and clCounterInterface have inline destructors here and the unit emits
+  weak copies of their tables and destructors (dropped at link).
+
 ## Scene3D.c is in source order reversed; FlowDispatcher.cpp writes its texts (12-24, fable thread)
 
 - src/game/Scene3D.c: same functions, same names, defined in the reverse

@@ -213,7 +213,6 @@ struct clMnCdAllow : clMnTaskInterface {
 };
 
 struct clMnYesNoWindow : clMnTaskInterface {
-    void PrintPoolStrings();
     std::auto_ptr<FlowSceneList> list;
     int layer;
     int kind;

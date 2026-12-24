@@ -6957,6 +6957,12 @@ four strings, and each of the four named its own cause:
   TESINGLETON_DTOR_SPECIALIZED) and the scene interface without a key
   function (CLSCENEINTERFACE_WEAK_TABLE).
 
+clMnYesNoWindow.cpp, same day: without `PrintPoolStrings` only three type
+names were missing ("clFloatCounter", "clCounterInterface", "clIntCounter");
+`#define CLCOUNTERS_INLINE_DTORS` ahead of the includes (the unit
+constructs the counters, so with inline destructors it emits their weak
+tables) gave the whole .rodata.
+
 Method, ten minutes: copy the source without the stand-in, compile it
 (/tmp scratch), compare the two objects' .rodata string by string. Strings
 that only moved point at a helper defined elsewhere in the file; strings
