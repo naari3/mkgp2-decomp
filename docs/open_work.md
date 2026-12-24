@@ -340,6 +340,7 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 | 8 | ItemHitRegistry.c + Item.c | g_itemHitKinds (.rodata) read by both | fable thread (items) |
 | 9 | Item units 0x800E8818..0x8010BEE0 (34) | tu_audit M1: 25 .rodata objects (sHeldOffset ...) | fable thread; probably header tables, not one file |
 | 10 | Item_PumpShot, Item_SuperStar, Item_Tick_EiyoDrink, HeartCompoundItem, Item_Tick_MameDrink, ResourceTable_GetFlagsByte | autodata sdata_806CF3C0 | fable thread |
+| 11 | FlowCardCheck.cpp + FlowCardCheck_hooks.cpp (0x80232884..0x802379F8) | the four empty clFlowCCInterface hooks follow FlowCardCheck's text and have no data | lane 2 12-24 14:00Z: not one file. In the target the weak `__dt__17clFlowCCInterfaceFv` (0x802379A0) comes before the hooks; inside FlowCardCheck.cpp (built -inline deferred) the hooks land in its main .text and the weak dtor after them, wherever they are defined. clFlowItem.cpp, next in text order, is deferred too, so the hooks stay a unit of their own |
 
 Done on 12-24 without a merge (the data's owner was clear): rodata_803BFF40 to UISeHelpers.c, sdata_806CF0D0
 to Sci2Card_BuildRetryReceiptLine.c, data_803FE8D8 to
