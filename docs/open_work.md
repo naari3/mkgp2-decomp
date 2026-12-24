@@ -648,7 +648,7 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | clEzMenu.cpp | data_order .data/.rodata/.sdata | 13 |
 | HudFlow, HudResultFlow, HudAlternate, resultscene, clGame.c | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
 | car.cpp | data_order (.data 13, .rodata 11, .sdata 7) | 31 |
-| car.cpp | hand-written extab (`.extab_user`): ApplyImpactImpulseAndRumble, KartItem_Tick, MainUpdate | 3 |
+| car.cpp | hand-written extab (`.extab_user`): KartItem_Tick, MainUpdate (ApplyImpactImpulseAndRumble's is compiler-made since 12-24 18:00Z) | 2 |
 | car.cpp | extab_order | 95 |
 | KartMovement.cpp | extab_order | 27 |
 | clCSSceneAttract.cpp | extab_order, text_order | 94, 96 |
