@@ -7000,6 +7000,20 @@ adjacent, is the home.
   (assert 0x47C, then the 0x25D assert and the dirty test); they call
   `HSD_JObjGetMtxPtr` from game/JObjInline.h and the file's own
   `update_matrix__JointByName` is gone.
+- Fifteen more units dropped their own copies of the jobj.h inlines for
+  game/JObjInline.h (DebrisBurst, clKPSekizou, clKPCandle, DListUtil,
+  MapEffectFA, PodiumPose, clCGameDK, clCGameDemoKP, clCGameKP,
+  clDKFallSound, clDKOstrich, clPCFruit, clPCGrass, clRBShootingStar,
+  clWCYukinko). Method: remove ONE local helper at a time, rename its
+  calls to the HSD name picked by the helper's first assert line (0x25d
+  is tried as MtxIsDirty, SetMtxDirty and SetupMatrix; 0x47c as
+  SetupMatrix and GetMtxPtr), keep the step when the object is the same.
+  Helpers that stayed local have another shape (a second-pointer assert,
+  a whole-vector copy, a returned pointer): clKPTrap, LensFlare,
+  mapobject, mapeffect, clRBSatellite, KartTireFX, clFlowChara and the
+  rest of PodiumPose, clPCFruit, clDKOstrich, MapEffectFA.
+  After such a step the unit's @N keys are stale and the build stops in
+  postprocess ("symbols not found"): run tools/fix_at_keys.py first.
 - KartItem.cpp cannot include game/JObjInline.h yet: the header chain
   declares `JObj_IsForwardDotBelowThreshold` returning unsigned char
   (include/game/KartItem.h) while the definition returns int.

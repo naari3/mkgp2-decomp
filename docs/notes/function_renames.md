@@ -1639,6 +1639,14 @@ uses game/JObjInline.h instead of its own `KP_GetTranslate`,
 Item_BikuuriBall.c: new inline `BikuuriBall_Burst`.
 SpriteSlot.c: the static inline `update_matrix__JointByName` is removed
 (game/JObjInline.h).
+Fifteen units replaced file-local jobj helpers (static inlines only, no
+symbol changes) by the HSD names of game/JObjInline.h: DebrisBurst.cpp,
+clKPSekizou.cpp, clKPCandle.cpp, miyazakishare/DListUtil.c,
+mapeffect/MapEffectFA.cpp, PodiumPose.cpp, clCGameDK.cpp,
+clCGameDemoKP.cpp, clCGameKP.cpp, clDKFallSound.cpp,
+mapeffect/clDKOstrich.cpp, objview/clPCFruit.cpp, objview/clPCGrass.cpp,
+objview/clRBShootingStar.cpp, objview/clWCYukinko.cpp. None of them is
+patched by the port.
 
 ## Inlines replacing written-out blocks (12-24 21:40Z, fable thread)
 

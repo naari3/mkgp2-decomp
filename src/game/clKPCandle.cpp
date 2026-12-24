@@ -23,14 +23,7 @@ void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 }
 
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *out) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    out->x = jobj->translate.x;
-    out->y = jobj->translate.y;
-    out->z = jobj->translate.z;
-}
+#include "game/JObjInline.h"
 
 clKPCandle::clKPCandle(HSD_JObj *src) {
     DebugPrintf(" CreateMapEffect : clKPCandle\n");

@@ -16,26 +16,7 @@ void __assert(char *, int, char *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 }
 
-static inline float HSD_JObjGetTranslationX(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3F1, "jobj");
-    }
-    return jobj->translate.x;
-}
-
-static inline float HSD_JObjGetTranslationY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3FD, "jobj");
-    }
-    return jobj->translate.y;
-}
-
-static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x409, "jobj");
-    }
-    return jobj->translate.z;
-}
+#include "game/JObjInline.h"
 
 #include "game/types/clKPSekizou.h"
 

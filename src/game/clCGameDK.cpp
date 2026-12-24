@@ -231,21 +231,7 @@ static inline unsigned int NkGetJointFlags(HSD_JObj *jobj) {
     return jobj->flags;
 }
 
-static inline void NkSetupMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        unsigned int flags = NkGetJointFlags(jobj);
-        unsigned char dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
+#include "game/JObjInline.h"
 
 static inline void NkSetCounter(IconSet *icons, int shown) {
     if (shown > 99) shown = 99;
@@ -570,7 +556,7 @@ int clCGameDK::Update()
         if (obj != 0 && obj->model != 0) {
             HSD_JObj *joint = ResolveJointByName(obj->model, "item_center_joint");
             if (joint != 0) {
-                NkSetupMatrix(joint);
+                HSD_JObjSetupMatrix(joint);
                 pos.x = joint->mtx[0][3];
                 pos.y = joint->mtx[1][3];
                 pos.z = joint->mtx[2][3];

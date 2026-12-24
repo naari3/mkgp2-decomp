@@ -142,16 +142,11 @@ static inline YukinkoParticle *FindFree(Owner *o) {
     }
     return 0;
 }
-static inline unsigned char MatrixDirty(HSD_JObj *j) {
-    unsigned char dirty;
-    if (j == 0) __assert("jobj.h", 0x25D, "jobj");
-    dirty = 0;
-    if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty = 1;
-    return dirty;
-}
+#include "game/JObjInline.h"
+
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     if (j == 0) __assert("jobj.h", 0x47C, "jobj");
-    if (j != 0 && MatrixDirty(j)) HSD_JObjSetupMatrixSub(j);
+    if (j != 0 && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
     p->pos.x = j->mtx[0][3];
     p->pos.y = j->mtx[1][3];
     p->pos.z = j->mtx[2][3];

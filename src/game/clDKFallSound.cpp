@@ -12,17 +12,8 @@ extern "C" {
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 }
-static inline unsigned char Dirty(HSD_JObj *j) {
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    unsigned char ret=0;
-    if (!(j->flags & 0x800000) && (j->flags & 0x40)) ret=1;
-    return ret;
-}
-static inline float (*Matrix(HSD_JObj *j))[4] {
-    if (!j) __assert("jobj.h", 0x47c, "jobj");
-    if (j && Dirty(j)) HSD_JObjSetupMatrixSub(j);
-    return j->mtx;
-}
+#include "game/JObjInline.h"
+
 clDKFallSound::clDKFallSound(HSD_JObj *root) {
     DebugPrintf(" CreateMapEffect : clDKFallSound\n");
     positions = 0;
@@ -36,9 +27,9 @@ clDKFallSound::clDKFallSound(HSD_JObj *root) {
         int i=0;
         for (j=(root == 0 ? 0 : root->child); j; j=(j == 0 ? 0 : j->next)) {
             if (i >= count) break;
-            positions[i].x=Matrix(j)[0][3];
-            positions[i].y=Matrix(j)[1][3];
-            positions[i].z=Matrix(j)[2][3];
+            positions[i].x=HSD_JObjGetMtxPtr(j)[0][3];
+            positions[i].y=HSD_JObjGetMtxPtr(j)[1][3];
+            positions[i].z=HSD_JObjGetMtxPtr(j)[2][3];
             ++i;
         }
     }
