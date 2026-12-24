@@ -2019,7 +2019,7 @@ void CelebPop17_Update(DrawEffect *e) {
 void CelebPop17_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
-        DrawEffect *child = DrawEffect_SpawnDirect((DrawEffectCallback)CelebPop17_Update);
+        DrawEffect *child = DrawEffect_SpawnDirect(CelebPop17_Update);
         if (child) { child->variant = i; Vec3_Copy((Vec *)&child->pos, (const Vec *)&parent->pos); }
     }
     DrawEffect_Free(parent);

@@ -730,9 +730,10 @@ is.
   tag inside its C region, and a struct clNormal3D * there clashes with the
   C++ class defined later.
 - DrawEffect callbacks defined on their own views keep a
-  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: CharaPop12_SpawnAll
-  (void *), TripleBladeRing_Update (the ring's tail from 0xD4 is not
-  DrawEffect's), CelebPop17_Update and DrawEffect_NoopUpdate (void).
+  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: TripleBladeRing_Update
+  (the ring's tail from 0xD4 is not DrawEffect's) and DrawEffect_NoopUpdate
+  (void). CharaPop12_SpawnAll and CelebPop17_Update take the DrawEffect
+  since 12-24 11:30Z (lane 2).
   Item_Tick_Magnet.c still declares TripleBladeRing_SetWorldYaw with
   DrawEffect * for the same reason.
 
@@ -759,4 +760,4 @@ in docs/notes/function_renames.md, 12-24 lines):
 | CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
 | clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot, Archive_GetCurrent) | ~6 | Debug console with per-function view namespaces. |
 | TaMode_FrameUpdate tafu views left | 4 | g_taGhostCursor, g_taGhostFrameCount / g_taGhostFrame and g_taIdleSince* are signedness views (unsigned int vs int / unsigned long). g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
-| SpriteSlotInit, clEnemyThink | 28 + | Postponed (12-24 split). |
+| clEnemyThink | | Postponed (12-24 split). SpriteSlotInit is gone (lane 2, 12-24 10:07Z): the initialisers take the SpriteSlot. |
