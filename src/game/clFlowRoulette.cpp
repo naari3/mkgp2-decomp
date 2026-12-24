@@ -49,11 +49,11 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, floa
 
 
 void ResCtrl_Clear(ResCtrl *);
-int SpriteHandle_CreateDefault(ResCtrl *, int);
+int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
-void SpriteHandle_Destroy(int);
+void SpriteHandle_Destroy(int h);
 
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);

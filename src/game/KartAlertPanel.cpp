@@ -30,7 +30,7 @@
 extern "C" {
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
+void SpriteHandle_Destroy(int h);
 void SpriteHandle_SetActiveFlag(int sprite, unsigned char active);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, int alpha);

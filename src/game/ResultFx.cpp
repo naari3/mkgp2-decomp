@@ -39,7 +39,7 @@ extern void SpriteHandle_Destroy(int h);
 inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
-extern void SpriteHandle_DrawOnce(void *res, int n);
+extern unsigned char SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 extern const char *Course_GetTexture(int cup, int line, int lang);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);

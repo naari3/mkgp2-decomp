@@ -870,7 +870,7 @@ void SprSlot_SetPos(float x, float y) {
 
 
 extern void ResCtrl_Clear(ResCtrl *rc);
-extern int SpriteHandle_CreateDefault(ResCtrl *rc, int layer);
+extern int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 
 static inline int IsSpecial(int id) {
     int i;
