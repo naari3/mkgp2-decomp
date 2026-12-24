@@ -49,7 +49,7 @@ extern void card_force_backup_now(void);
 extern void PlayStats_AccumulateCcClassPlay(void);
 #include "game/PlayStats.h"
 #include "game/PathCursor.h"
-extern void *CourseData_GetDefaultPathKey(void *);
+extern void *CourseData_GetDefaultPathKey(struct clLineManager *p);
 }
 
 #include "game/types/clDrawManager.h"
@@ -225,7 +225,7 @@ extern "C" void RaceScene_ClearPlayerSlotPointers(void) {
 }
 
 extern "C" void *CourseData_GetDefaultPathKey_Safe(void) {
-    void *ptr;
+    struct clLineManager *ptr;
     if ((ptr = g_courseData) == 0) {
         ptr = 0;
     }
