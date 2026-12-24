@@ -127,7 +127,8 @@ const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
+struct Vec;
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
 #include "game/ItemHitRegistry.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -167,7 +168,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #endif
 extern int ItemCollision_Check(ItemObject *self);
 extern void KartDriver_CancelItem(struct KartDriver *kart);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, int b);
 
 static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
 {

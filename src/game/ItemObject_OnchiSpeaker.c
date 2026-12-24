@@ -475,7 +475,8 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 }
 
 #ifdef __MWERKS__
-extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(void *, Vec, float, float);
+struct DrawEffect;
+extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(void *, Vec *, float, float);

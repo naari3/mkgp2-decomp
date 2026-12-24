@@ -19,14 +19,15 @@ extern int Item_AdvanceFallingDrop(struct ItemObject *self, float f, void *a, fl
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, struct KartDriver *kart);
+struct Vec;
+extern void ItemHit_Dispatch(ItemObject *self, int kind, struct Vec *pos, struct KartDriver *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 #include "game/Mtx_TransposeToMtx44.h"
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 #ifdef __MWERKS__
-extern void Item_BendVelocityByGroundProbe(void *vel, Vec pos, float yaw, float a, float b);
+extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BendVelocityByGroundProbe(void *, Vec *, float, float, float);

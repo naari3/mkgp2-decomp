@@ -1405,7 +1405,7 @@ extern const char ItemObject_Tick_DispatchcTo15_rodata_8032E5EC[];
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 #ifdef __MWERKS__
-extern void KartDriver_BuildJoint12EulerTransform(void *slot, void *driver, Vec ofs, Vec rot, float scale);
+extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void KartDriver_BuildJoint12EulerTransform(void *, void *, Vec *, Vec *, float);

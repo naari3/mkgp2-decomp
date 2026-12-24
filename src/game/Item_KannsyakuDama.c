@@ -16,7 +16,8 @@
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 struct KartDriver;
-extern void Item_ComputeBiasedTargetPos(void *dst, Vec *pos, struct KartDriver *target);
+struct Vec;
+extern void Item_ComputeBiasedTargetPos(struct Vec *dst, Vec *pos, struct KartDriver *target);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
 extern void Vec3_OrthoProjectThenScaleByLen(void *dst, Vec *v, Vec *n);
 extern void SpriteSlot_Container_Free(struct ItemObject *);

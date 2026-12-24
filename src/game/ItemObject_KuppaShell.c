@@ -22,14 +22,15 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
+struct Vec;
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, int b);
 #ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, struct KartDriver *target, Vec pos, Vec v);
+extern void Item_ComputeYawRelativeApproach(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);

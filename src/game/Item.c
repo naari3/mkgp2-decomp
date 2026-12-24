@@ -24,7 +24,8 @@ C_REGION_BEGIN
 /* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
 #include "game/types/Vec.h"
 extern void *DrawEffect_SpawnDirect(void *);
-extern void DrawEffect_Free(void *e);
+struct DrawEffect;
+extern void DrawEffect_Free(struct DrawEffect *e);
 struct VfxSlot;
 extern void VfxSlot_BindResource(struct VfxSlot *slot, int res);
 extern void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, int enabled);

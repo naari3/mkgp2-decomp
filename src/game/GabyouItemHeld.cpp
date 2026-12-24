@@ -284,7 +284,8 @@ signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 int ItemAlias_HitRemapLookup(int);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-void Effect_TwoChild_Res8F_Update(void *);
+struct DrawEffect;
+void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
 
 static inline void Recover(ItemObject *item, int kind)

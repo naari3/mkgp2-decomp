@@ -45,7 +45,8 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float KartCharacterParam_GetVfxBindHeightOffset(struct KartDriver *kart);
 extern int KartDriver_CancelItem(struct KartDriver *kart);
-extern void ItemHit_Dispatch(struct ItemObject *self, int kind, void *pos, struct KartDriver *kart);
+struct Vec;
+extern void ItemHit_Dispatch(struct ItemObject *self, int kind, struct Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
