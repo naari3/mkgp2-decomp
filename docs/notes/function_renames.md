@@ -2310,3 +2310,11 @@ copies. Item_MameBlock.c takes ItemTracker_GetTargetKart from ItemTracker.h.
 2026-12-24 (lane 1): DVDLoad.h declares DVDLoad_OpenAllocReadRelocSync (struct Archive *) as
 defined. clRom.cpp keeps its own DVDLoad declarations: its DVDLoad_GetFileLength returns int
 and that changes DVDFile_LoadSync with the header's unsigned long (2 words).
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h no longer declares the LapBannerScene_*
+functions inside namespace tafu; TaModeInitPrivate.h includes LapBanner.h at global scope.
+Not done: CarObject (types/CarObject.h) is a second view of clCarObject with its own
+constructor (__ct__9CarObject..., renamed to CarObject_Init per unit in
+extab_user_renames.json); PlayerCar, BLPlayerCar and RCPlayerCar derive from it. Its
+constructor's parameters (float x, z, yaw; int camArg) differ from clCarObject's (float x,
+y, z; unsigned char camArg), so unifying them changes call sites; CarObject_FrameUpdate's
+callers stay void *.

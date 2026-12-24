@@ -60,7 +60,6 @@ int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
-void LapBannerScene_UpdateAndDriveAnim(void *banner);
 void ItemObjectManager_Update(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec a, Vec b);
@@ -79,7 +78,6 @@ void CObj_SetMode(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
 void WeatherSystem_OnFinalLap(void);
-void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
 void CoinSystem_TimedUpdate(void);
