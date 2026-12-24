@@ -9639,7 +9639,7 @@ and the older notes above ("mwcc-debugger", "PCBComm_Process").
    while the stores stay x, y, z. clMrrDisp2: member assigns x, z, y give
    every register, 6 lines left (load position and store order); a copy
    constructor, `= end`, a 3-float constructor or a separate Scale all give
-   x, y, z (10 lines). If one natural spelling turns up for one of them,
+   x, y, z (12 lines). If one natural spelling turns up for one of them,
    try it on the other two.
    - A named local the target treats as a fresh value: Terrain
      GetGroundHeightWithPenetration's z. Named, it gets the lowest vreg
