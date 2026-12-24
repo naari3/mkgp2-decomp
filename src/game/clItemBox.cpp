@@ -98,11 +98,11 @@ void clItemBoxManager_TeardownAssets(void)
     g_itemBoxChannelA = 0;
     delete g_itemBoxDebrisChannel;
     g_itemBoxDebrisChannel = 0;
-    Object_DtorWithGXSync(g_itemBoxModel, 1);
+    delete g_itemBoxModel;
     g_itemBoxModel = 0;
     g_itemBoxJointB = 0;
     g_itemBoxJointA = 0;
-    Object_DtorWithGXSync(g_itemBoxDebrisModel, 1);
+    delete g_itemBoxDebrisModel;
     g_itemBoxDebrisModel = 0;
     g_itemBoxDebrisJoint = 0;
 }

@@ -10289,6 +10289,7 @@
     "@1725": "@eti_8002B310"
   },
   "src/game/clItemBox.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
