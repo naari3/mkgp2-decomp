@@ -24,8 +24,8 @@ unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
 unsigned char card_rw_state_machine_short(void);
 unsigned char card_send_cleaning_cmd_init(void);
-void card_send_ping_cmd_init(void);
-void card_send_read_cmd_init(void);
+unsigned char card_send_ping_cmd_init(void);
+unsigned char card_send_read_cmd_init(void);
 
 #ifdef __cplusplus
 }
@@ -38,7 +38,9 @@ extern "C" {
 #endif
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
+#ifndef SCI2CARDRW_OWNER /* the users' view; Sci2Card_BuildRetryReceiptLine.c defines it as a Stopwatch (its m_start word) */
 extern unsigned int g_cardSaveStartTick;
+#endif
 extern int g_printFontPage;
 #ifdef __cplusplus
 }

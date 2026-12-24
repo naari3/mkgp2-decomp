@@ -216,7 +216,6 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
 }
 
 #include "game/OSAlloc_Game.h"
-extern void OSFreeToHeap(void *heap, void *p);
 #include "game/MemoryManager_Alloc.h"
 
 }
@@ -236,7 +235,6 @@ DisplayContext::~DisplayContext() { /* DisplayContext_Dtor */
 extern "C" const float lbl_806DA288;
 extern "C" void *memset(void *dst, int c, unsigned long n);
 extern "C" unsigned short OSGetFontEncode(void);
-extern "C" void *OSAllocFromHeap(void *heap, unsigned long size);
 extern "C" int OSInitFont(void *fifo);
 
 DisplayContext::DisplayContext() { /* DisplayContext_Init */

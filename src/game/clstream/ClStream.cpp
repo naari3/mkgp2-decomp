@@ -1,7 +1,5 @@
 extern "C" {
 #include "game/OSAlloc_Game.h"
-extern void OSFreeToHeap(void *heap, void *ptr);
-extern void *OSAllocFromHeap(void *heap, unsigned long size);
 
 #include "game/types/ClStream.h"
 

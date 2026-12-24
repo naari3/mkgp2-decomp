@@ -158,7 +158,7 @@ extern "C" {
 #include "game/types/ChoicePanel.h"
 
 extern "C" {
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 extern void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);

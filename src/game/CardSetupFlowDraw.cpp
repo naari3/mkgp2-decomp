@@ -86,7 +86,7 @@ template <class T> struct PrintOwn {
 };
 #include "game/types/clTimerDisp.h"
 extern "C" {
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 extern const int g_cardFadeFrames;
 }
 static inline void SetInput(unsigned char enabled) {

@@ -1,7 +1,7 @@
 /* nsCarBodyDamage: the car body's five damage actions (impact, tornado lift,
  * explosion tumble, slip, tractor-beam spin) under their abstract base
  * clDamageAction, and C7ItemOwners, the per-car owner that creates them.
- * One original TU, 0x80052FB0..0x80056150, merged from 20 units
+ * One original TU, 0x80052F20..0x80056150, merged from 21 units
  * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
  *
  * GC/2.6 (the game's compiler), code generated as it is read: the definitions are in address
@@ -226,6 +226,25 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
     timer--;
     owner->kart->SetMatrix(mtx.v);
+}
+
+/* 0x80052F20..0x80052FB0 (was ItemStateGuard.cpp): the item state's hold on
+ * the running damage action, dropped once its Tick reports it over. */
+unsigned char C7ItemOwners::PruneIfDeadAndReport() {
+    if (this->active == 0) {
+        return 0;
+    }
+    if (!this->active->Tick()) {
+        this->active->Init();
+        this->active = 0;
+        return 0;
+    }
+    return 1;
+}
+
+/* No exception table entry in the binary for this one. */
+unsigned char C7ItemOwners::IsActive() {
+    return this->active != 0;
 }
 
 /* Declarations for the functions below (some are called before their

@@ -17,7 +17,7 @@ extern "C" {
 extern PlayerData g_playerData;
 extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int g_cardRenewFadeLength;
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 void CoinCounter_Update(CoinCounter*);
 void clFlowKart_SetupTextLayout(FlowPanel*,int);
 void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);

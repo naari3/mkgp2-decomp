@@ -28,8 +28,6 @@
 
 extern "C" {
 #include "game/Debug.h"
-void *OSAllocFromHeap(void *heap, unsigned long size);
-void OSFreeToHeap(void *heap, void *ptr);
 int snprintf(char *, unsigned long, const char *, ...);
 
 extern unsigned char g_memoryManagerReady;

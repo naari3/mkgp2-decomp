@@ -28,6 +28,8 @@ struct C7ItemOwners {
     nsCarBodyDamage::clDamageAction *active; /* the running action, 0 when none */
     C7ItemOwners(clCarObject *);
     ~C7ItemOwners();
+    unsigned char PruneIfDeadAndReport();
+    unsigned char IsActive();
 
     bool IsLanded() {
         if (kart->IsAirborne() == 1 || kart->IsJumping() == 1) {

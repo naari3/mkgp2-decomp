@@ -648,7 +648,6 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
  * compiler emit the queued destructors of BootNotice and BootWait now, which
  * is where their exception tables are (docs/thread_tips.md). */
 extern "C" {
-void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 #include "game/OSAlloc_Game.h"
 }
 
