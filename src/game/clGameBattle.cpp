@@ -678,7 +678,7 @@ float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
-void PathManager_UpdateAll(void *path);
+void PathManager_UpdateAll(PathManager *path);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
