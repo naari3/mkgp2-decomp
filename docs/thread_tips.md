@@ -6984,6 +6984,19 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Statement macros that were inline functions (12-24 21:05Z, fable thread)
+
+- A `do { ... } while (0)` macro that names a member or takes plain
+  values compiles to the same object as a static inline taking the
+  member's address or the values: PlayStats.c `PLAYSTATS_INC(field)` (69
+  uses) is `PlayStats_Count(&g_playStats.field)` /
+  `PlayStats_Count6(...)`, DrawEffectKartFx.c `RELEASE(m, v)` is
+  `KartFx_Release(&fx->m, v)`, RaceVoice.cpp `PUSH_ONE_OF_3/2` are
+  `PushOneOf3/2(a, b, c, channel)`.
+- The section hashes of the object are equal, but main.dol differs until
+  the unit's @N keys are refreshed (tools/fix_at_keys.py): an inline
+  function shifts the anonymous numbering where a macro does not.
+
 ## A pointer local keeps a float in memory where `&x` does not (12-24 20:28Z, fable thread)
 
 - EffectSteering.c, clActionDelay::Step: the target stores 0.0f to the

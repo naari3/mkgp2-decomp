@@ -1628,6 +1628,15 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Statement macros became inline functions (12-24 21:05Z, fable thread)
+
+No function or data renames. DrawEffectKartFx.c and voice/RaceVoice.cpp
+(both patched by the port): the macro `RELEASE(m, v)` is the inline
+`KartFx_Release(&fx->m, v)`, and `PUSH_ONE_OF_3(...)` / `PUSH_ONE_OF_2(...)`
+are the inlines `PushOneOf3(...)` / `PushOneOf2(...)` with the same
+arguments. PlayStats.c: `PLAYSTATS_INC(field)` is
+`PlayStats_Count(&g_playStats.field)`, `PLAYSTATS_INC6` is `PlayStats_Count6`.
+
 ## Seven item units call SoundMgr_PlaySE_Positional by value (12-24 20:05Z, fable thread)
 
 No renames. Item_UsaMimi.c, ShellItem.c, Item_OjamaFrame.c, Item_Kamen.c,
