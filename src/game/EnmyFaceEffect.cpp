@@ -123,13 +123,13 @@ static const Vec3 sQuadTop[4] = {
 struct PalSlot {
     unsigned char free;
     void *data;
-    void *pal;
+    TEXPalette *pal;
 };
 
 static Vec3c sPosA = Vec3c(0.0f, 0.0f, 0.0f);
 static Vec3c sPosB = Vec3c(0.0f, 13.0f, 15.0f);
 static void *sBuffers[12];
-static void *sPalettes[12];
+static TEXPalette *sPalettes[12];
 static PalSlot sPalSlots[10];
 static unsigned char sLoaded;
 
