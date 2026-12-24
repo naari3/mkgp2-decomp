@@ -21,7 +21,7 @@ struct clInterface {
 }
 PMF_TYPE(CardStep, nsWakeup::clInterface, int, ());
 extern "C" CardStep __ptmf_null;
-struct PrintState { char storage[0x14]; PrintState(); ~PrintState(); };
+#include "game/types/PrintState.h"
 namespace nsWakeup {
 struct clSteerChecker;
 struct clButtonChecker;
@@ -73,10 +73,6 @@ unsigned char ServiceEnable_Get();
 unsigned char GetVBlankFlag();
 unsigned char Backup_GetMinutesSinceBoot(int);
 #include "game/Sci2CardRW.h"
-void CardPrinterChecker_StartCleaningJob(PrintState *);
-unsigned char CardTaskPrintJob_IsRunning_Thunk(PrintState *);
-unsigned char CardTaskPrintJob_IsSuccess(PrintState *);
-void CardPrinterChecker_DrawErrorOverlay(PrintState *);
 void CardPrinterChecker_DrawStatusErrorLabel(int);
 int NamCam_Init();
 void NamCam_End();
