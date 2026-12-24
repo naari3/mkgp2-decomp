@@ -166,27 +166,19 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, ItemWorkCommon *sub)
  * sub = self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
  * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
 
-#ifdef __MWERKS__
-extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, int mode);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCallbacks.h"
 static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int mode) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, mode); }
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
-#endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 extern int ItemCollision_Check(ItemObject *self);
-#ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, Vec pos, Vec curVel);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(float *vel, void *target, Vec pos, Vec curVel) { Item_ComputeYawRelativeApproach(vel, target, &pos, &curVel); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int flag, float scale);
 extern int SoundMgr_CountActiveSEInstances(int se);

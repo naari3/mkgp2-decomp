@@ -49,12 +49,4 @@ static inline void DrawEffect_TickTimer(unsigned int *t)
     }
 }
 
-#define TICK_TIMERS()                                       \
-    do {                                                    \
-        DrawEffect_TickTimer((unsigned int *)(self + 0x180)); \
-        DrawEffect_TickTimer((unsigned int *)(self + 0x184)); \
-        DrawEffect_TickTimer((unsigned int *)(self + 0x188)); \
-        DrawEffect_TickTimer((unsigned int *)(self + 0x18C)); \
-    } while (0)
-
 #endif

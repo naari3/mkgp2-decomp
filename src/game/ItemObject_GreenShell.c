@@ -51,23 +51,15 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
-#ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-#ifdef __MWERKS__
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
 extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float a, float b, float c);
 
 static inline float sinf(float x)
@@ -94,14 +86,10 @@ extern void Item_PrepareHitRebound(ItemObject *self, struct Vec *a, struct Vec *
 extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, struct KartDriver *b);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
-#ifdef __MWERKS__
-extern void Vec3_AddNormalizedXZ(ItemObject *self, struct Vec *a, Vec b);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Vec3_AddNormalizedXZ(ItemObject *, struct Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, struct Vec *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
-#endif
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);

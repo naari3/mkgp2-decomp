@@ -1628,6 +1628,31 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## By-value helpers shared by both compilers (12-24 21:15Z, fable thread)
+
+No renames. In 30 units the `#ifdef __MWERKS__` / `#else` pairs around a
+by-value callee were reduced to the `#else` branch (pointer prototype,
+`Xxx_ByValue` inline, `#define`), which is what the port already
+compiled; nothing changes for the host build. The list of units is in
+docs/thread_tips.md under the same date. DrawEffectKartFx.c,
+GabyouItem.cpp and others with port patches are among them: the removed
+lines are the `#ifdef __MWERKS__`, the direct prototype, `#else` and
+`#endif` around each block.
+
+## Statement macros became inline functions (12-24 21:05Z, fable thread)
+
+No function or data renames. DrawEffectKartFx.c and voice/RaceVoice.cpp
+(both patched by the port): the macro `RELEASE(m, v)` is the inline
+`KartFx_Release(&fx->m, v)`, and `PUSH_ONE_OF_3(...)` / `PUSH_ONE_OF_2(...)`
+are the inlines `PushOneOf3(...)` / `PushOneOf2(...)` with the same
+arguments. PlayStats.c: `PLAYSTATS_INC(field)` is
+`PlayStats_Count(&g_playStats.field)`, `PLAYSTATS_INC6` is `PlayStats_Count6`.
+GabyouItem.cpp (patched by the port): `SET_REASON(n)` is the inline
+`Gabyou_React(item, n)`. KartAudioChannel.c: the macros `KAC_PLAY_POSITIONAL`,
+`KIA_PLAY_POSITIONAL` and `KIA_PLAY_VOICE` are the inlines `KartAudio_Play(self, se)`
+and `KartAudio_PlayVoice(self, ofs)`; the object `kKartAudioZeroPos` is no longer
+defined in the source (it is the image of the inline's local initialiser).
+
 ## Seven item units call SoundMgr_PlaySE_Positional by value (12-24 20:05Z, fable thread)
 
 No renames. Item_UsaMimi.c, ShellItem.c, Item_OjamaFrame.c, Item_Kamen.c,
@@ -2817,3 +2842,10 @@ callers stay void *.
 2026-12-24 (lane 1): Tachometer.h gives the int returns the unit defines and adds Tachometer_SetCoinCount / Tachometer_UpdateDisplaySpeed; car.cpp, clGameBattle.cpp, TaMode_FrameUpdate.cpp, TaModeInitPrivate.h and TaMode_FrameUpdate_private.h include it instead of their own declarations (car.cpp's said `void`).
 
 2026-12-24 (lane 1): Cull_SphereInFrustum.h declares the definitions' own types (Vec3f *, Cull_BeginFrame(float (*)[4], float *)) and the unit includes it; clCamera::projection is `float projection[18]` (was `unsigned char[0x48]`), Scene3D.c passes the view matrix as `float (*)[4]`; clWCBlossom.cpp includes the header instead of its own declaration.
+
+2026-12-24 (lane 3): data: g_taIdleSinceHi + g_taIdleSinceLo (.sbss 0x806D13C0/0x806D13C4) -> g_taIdleSince (one unsigned long long OSTime at 0x806D13C0); TaMode_FrameUpdate.cpp now defines its .sbss 0x806D1388..0x806D13D0.
+2026-12-24 (lane 1): NamCamFlow.cpp owns .sbss 0x806D1960..0x806D1968: g_namCamLoadDelay / g_namCamLoadDelayInit are the function-local `static int loadDelay = 0;` of clNamCamFlow's draw and its guard (symbols.txt scope:local; the externs in NamCamFlow_missing_private.h are gone).
+
+2026-12-24 (lane 1): clEnemyRunInterface.cpp: clEnemyRunInterface_rodata_803BDD1C -> g_enemyKartHitRadius (the kart-to-kart contact radius, [0] read in the collision step). clEnemyHitPosture_bss_806D18D8 / 18EC / 18F0 / 1900 keep their address names: no source reads them (360, 8, 0.8 and 5 degrees in radians).
+
+2026-12-24 (lane 2): the TextManager setters are members (types/TextManager.h, defined in TextRenderer_Draw.cpp); the symbols keep their C names through tools/extab_user_renames.json: TexMgr_ApplyAlign = TextManager::ApplyAlign, TexMgr_SetAlign = ::SetAlign(int), TexMgr_SetMode = ::SetMode(int), TexMgr_SetTextureW = ::SetTextureW(const void *, ...), TexMgr_SetTexture = ::SetTexture(const char *, ...), TexMgr_SetAngle, TexMgr_SetScale, TexMgr_SetPosZ, TexMgr_SetPos. 29 units and 8 headers call the members (keys in each unit's section). C units (PCBCheck.c, clFlowKart_Init.c) and units holding the object as another type (csSceneCoinMilage, clMnYesNoWindow, clCSSceneAttract, ChoicePanelInline.h, anon_8021BC44Types.h) keep the C names. TexMgr_Init and TexMgr_Apply stay C functions.

@@ -246,16 +246,17 @@ DrawEffectKartFx, ItemObjectManager, ItemHitRegistry, SpriteHandle,
 clCGameDemoKP, clCGameKP, clCGameDK, clCGameMR, BiribiriLand, RivalRun,
 Cull_SphereInFrustum, CoinSystem, OrthoCam, RenderTargetSingleton,
 KartPreview. Left there, with the reason:
-- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: the file is several
-  former units in namespaces whose headers declare the same globals with
-  different types; and g_taIdleSinceHi/Lo sit on an 8-byte boundary after
-  the 1-byte g_taAutoAccel, so they are probably one OSTime (`long long`)
-  whose halves the code reads separately.
+- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: done 12-24 21:00Z
+  (lane 3) once the namespaces were gone: the unit defines all 17 in
+  address order, and g_taIdleSinceHi/Lo are one `unsigned long long
+  g_taIdleSince` (OSTime). With whole-value stores the code matches when
+  the pedal branch clears g_taAutoAccel before it stores the time.
 - g_spriteProfileTimes (.bss 0x80657208): only SpriteHandle reads it, but
   with it inside SpriteHandle.cpp the code addresses the unit's .bss from
   0x20 further on, so the target's section starts after it.
 - lbl_805DF3D0 (.bss 0x805DF3D0, 0x98 bytes): read by four of the seven
   DrawEffect*Fx files; which one defines it is open.
+- Above 0x801D0000 (lane 1, 12-24 21:20Z): NamCamFlow's 0x806D1960..0x806D1968 is a function-local static with its guard (done). CupRoundTable 0x806D1980..0x806D19A8 and clYokome's 0x806D1A00..0x806D1A28 have the same shape: the singleton pointer, then its storage 0x20 further on. Defined in the unit, the storage lands at +0x4 (own_zero_data.py --write), so something else fills 0x1984..0x199F (0x1A04..0x1A1F); open.
 - DemoFlow_ResetTwoFlags .sbss 0x806D14A4 shares its 8-byte slot with
   clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
@@ -415,7 +416,7 @@ headers list them).
 | clNormal3D (clNormal3D.cpp) | 20 Object_* / JObj_* | lane 1, 12-23: C regions call them |
 | clEnemyThink, clEnemyRunInterface | 24 AI_*, 11 | lane 1 (thread_tips) |
 | clPlaneHitManager (clPlaneHitManager.cpp) | SpecialFaceMesh_Raycast, SpecialFace_RaycastSegment (+ AddFace, RaycastThunk, _Create) | done 12-24 (lane 2): Raycast and SpecialFaceNative::RaycastSegment are members; RaycastThunk is the C wrapper that calls the member, so it and AddFace / _Create stay C (their callers, clRom, clKPTrap, CarBodyDamage and Terrain.c, are built without the MSL C++ headers the class needs) |
-| TextManager (TextRenderer_Draw.cpp) | 7 TexMgr_Set* | open, large: SetPos alone has 32 caller files, and several hold the object as their own TextSprite / TexMgr class, so those views go first |
+| TextManager (TextRenderer_Draw.cpp) | 9 TexMgr_* setters | done 12-24 (lane 2): SetPos, SetPosZ, SetScale, SetAngle, SetAlign, SetMode, SetTexture, SetTextureW (its format is `const void *`: callers pass SJIS strings and the UTF-16 player name alike) and ApplyAlign are members; 29 units and 8 headers call them. Left on the C names: PCBCheck.c and clFlowKart_Init.c (C), csSceneCoinMilage (TextSprite view, see below), clMnYesNoWindow, clCSSceneAttract, ChoicePanelInline.h (fable thread) and anon_8021BC44Types.h (fails to build as members). TexMgr_Apply as a member `Apply()` makes TextRenderer_Draw.cpp emit a weak ResCtrl destructor that the target does not have, so it stays a C function, like TexMgr_Init (the inline constructor calls it with `this`). |
 | clMapAnimManager (MapAnim.cpp) | 6 TaskBucket_* / MapAnim_* | done 12-24 (lane 2): members (LoadCupGroup, LoadGroup, AddInstances, UpdateGroup, DrawGroup, SeekMapAnims); clDNStartDino's `Load(..., const void *)` view is gone, and DinoMotionFile was the same struct as TrackGroup (types/TrackGroup.h) |
 | StrPcb (StrPcbDevice.cpp) | 30 StrPcb_* in an `extern "C"` block | lane 1 looked 12-24 20:10Z, not converted: every one of the 18 caller files calls `StrPcb_X(StrPcb_GetInstance(), ...)` through StrPcbDevice.h, which only forward-declares the struct; a member call needs class StrPcb, which lives in StrPcbLifetimePrivate.h together with its own `typedef unsigned char u8` and C declarations of memset / OSGetTick / Clamp_Int, so the class has to move to a plain header first (include/game/types/StrPcb.h) and the callers take that. No caller holds a prototype that differs from the definition (clCGameKP's `CoinStrPcb *StrPcb_GetInstance(void)` is only a pointer view), so nothing says they were C. Tried 12-24 20:20Z: the class moved to a plain header (types/StrPcb.h, StrPcbDevice.h includes it under C++), the 30 functions as members (same code, same offsets in StrPcbDevice.o) and the 18 callers as `StrPcb_GetInstance()->X(...)`. The callers' objects then change: their extab grows (clMnSystem 0x2AC -> 0x38C, clCSSceneAttract 0xB18 -> 0xB88, EffectSteering 0x3E8 -> 0x418) and clMnSystem's ~clIntCounter is 4 bytes longer, so main.dol moves. Making the class visible is enough for that: with only types/StrPcb.h included by StrPcbDevice.h and no function changed, clMnSystem's extab is already 0x38C and ~clIntCounter already 4 bytes longer. So the callers in the original did not see this class definition (its inline StrPcbBuffer destructor and the `delete` in it are the likely cause, not checked). Reverted. |
 | KartDriver (KartItem.cpp 50, RaceVoice.cpp 10, KartVariantBindings, clEnemyFace) | item handlers, voice cues | weak: the class's own methods are in car.cpp, these sit in other units |
@@ -647,9 +648,9 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | clEzMenu.cpp | data_order .data/.rodata/.sdata | 13 |
 | HudFlow, HudResultFlow, HudAlternate, resultscene, clGame.c | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
 | car.cpp | data_order (.data 13, .rodata 11, .sdata 7) | 31 |
-| car.cpp | hand-written extab (`.extab_user`): ApplyImpactImpulseAndRumble, KartItem_Tick, MainUpdate | 3 |
+| car.cpp | hand-written extab (`.extab_user`): KartItem_Tick, MainUpdate (ApplyImpactImpulseAndRumble's is compiler-made since 12-24 18:00Z) | 2 |
 | car.cpp | extab_order | 95 |
-| KartMovement.cpp | extab_order | 27 |
+| KartMovement.cpp | extab_order (lane 1, 12-24 21:20Z: without it the weak Vec3c / Quat destructors come right after their first users, the target has them last; declaring the three destructors in class and defining them inline at the end of the file under `#pragma defer_codegen on` keeps them out of line, so eight functions grow; the free math helpers then also come out in another order) | 27 |
 | clCSSceneAttract.cpp | extab_order, text_order | 94, 96 |
 
 ## Pool order above 0x801D0000 (lane 1, 12-23)

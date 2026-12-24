@@ -177,13 +177,13 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     }
     text = new NamCamText[3];
     text->font = 1;
-    TexMgr_SetPos(text, lbl_806DA570[0], lbl_806DA570[1]);
-    if (Sci2Card_IsCardInReader()) TexMgr_SetTextureW(text, &g_playerData);
-    else TexMgr_SetTexture(text, lbl_806DA5AC);
+    text->SetPos(lbl_806DA570[0], lbl_806DA570[1]);
+    if (Sci2Card_IsCardInReader()) text->SetTextureW(g_playerData.name);
+    else text->SetTexture(lbl_806DA5AC);
     text[1].color = 0xFFFFFFBF;
-    TexMgr_SetScale(text + 1, lbl_806DA5B0, lbl_806DA5B0);
+    (text + 1)->SetScale(lbl_806DA5B0, lbl_806DA5B0);
     text[2].color = 0xFFFFFFBF;
-    TexMgr_SetScale(text + 2, lbl_806DA5B0, lbl_806DA5B0);
+    (text + 2)->SetScale(lbl_806DA5B0, lbl_806DA5B0);
     /* fakematch (scheduling): the first label loads Y before X in both layouts.
      * natural: pass both coordinates from the position table directly.
      * Tried 12-24, all with the first label's table address in r3 and X
@@ -195,16 +195,16 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
      * over the table. */
     if (!isJapanese()) {
         float y = (const volatile float &)kNamCamEnglish[1];
-        TexMgr_SetPos(text + 1, kNamCamEnglish[0], y);
-        TexMgr_SetTexture(text + 1, g_namCamHintJp[0]);
-        TexMgr_SetPos(text + 2, kNamCamEnglish[2], kNamCamEnglish[3]);
-        TexMgr_SetTexture(text + 2, g_namCamHintJp[1]);
+        (text + 1)->SetPos(kNamCamEnglish[0], y);
+        (text + 1)->SetTexture(g_namCamHintJp[0]);
+        (text + 2)->SetPos(kNamCamEnglish[2], kNamCamEnglish[3]);
+        (text + 2)->SetTexture(g_namCamHintJp[1]);
     } else {
         float y = (const volatile float &)kNamCamJapanese[1];
-        TexMgr_SetPos(text + 1, kNamCamJapanese[0], y);
-        TexMgr_SetTexture(text + 1, g_namCamHintEn[0]);
-        TexMgr_SetPos(text + 2, kNamCamJapanese[2], kNamCamJapanese[3]);
-        TexMgr_SetTexture(text + 2, g_namCamHintEn[1]);
+        (text + 1)->SetPos(kNamCamJapanese[0], y);
+        (text + 1)->SetTexture(g_namCamHintEn[0]);
+        (text + 2)->SetPos(kNamCamJapanese[2], kNamCamJapanese[3]);
+        (text + 2)->SetTexture(g_namCamHintEn[1]);
     }
 }
 
@@ -469,9 +469,9 @@ void clEzNamCam2::Update() {
     NamCam_DrawPrompt(self);
     if (self->state >= 0 && self->state <= 2) {
         capture = self->capture;
-        if (!g_namCamLoadDelayInit) { g_namCamLoadDelay = 0; g_namCamLoadDelayInit = 1; }
-        if (g_namCamLoadDelay > 0) --g_namCamLoadDelay;
-        if (g_namCamLoadDelay <= 0) {
+        static int loadDelay = 0; /* frames to wait before the next capture is loaded */
+        if (loadDelay > 0) --loadDelay;
+        if (loadDelay <= 0) {
             void *handle;
             unsigned char descriptor[12];
             if (NamCam_GetImageHandle(&handle, 0) == 1) {
@@ -493,7 +493,7 @@ void clEzNamCam2::Update() {
                 }
                 capture->ready = 1;
             }
-            g_namCamLoadDelay = 0;
+            loadDelay = 0;
         }
     }
     self->list->Update();

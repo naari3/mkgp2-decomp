@@ -396,14 +396,10 @@ extern void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 extern double sin(double);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec pos);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *, Vec *);
 static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { SpriteSlot_SetPositionFromVec(slot, &pos); }
 #define SpriteSlot_SetPositionFromVec SpriteSlot_SetPositionFromVec_ByValue
-#endif
 extern void SpriteSlot_SetRotationQuat(struct SpriteSlot *slot, float x, float y, float z);
 extern void SpriteSlot_SetScaleUniform(struct SpriteSlot *slot, float s);
 #include "game/Mtx_TransposeToMtx44.h"

@@ -33,7 +33,6 @@ extern "C" {
 extern PlayerData g_playerData;
 void CardName_ReleaseTexture();
 int TextRenderer_GetInstance();
-void TexMgr_SetTextureW(TextManager *, const char *, ...);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
 }
@@ -199,23 +198,23 @@ clNameDisp::clNameDisp(int layer_)
     slide->Set(220.0f, 0.0f, 7);
     fade->Set(1.0f, 1.0f, 1);
     if (Sci2Card_IsCardInReader() == 1) {
-        TexMgr_SetTextureW(text, (const char *)&g_playerData);
+        text->SetTextureW(g_playerData.name);
     } else {
         int character = g_characterId;
         const char *s = isJapanese() == 0 ? internationalLabels[character] : japaneseLabels[character];
-        TexMgr_SetTexture(text, s);
+        text->SetTexture(s);
     }
     if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader())
         index = 0;
     if (g_gameMode == GAMEMODE_VS) {
         index += 2;
-        TexMgr_SetAlign(text, 0);
+        text->SetAlign(0);
     } else {
-        TexMgr_SetAlign(text, 1);
+        text->SetAlign(1);
     }
     text->font = 0;
-    TexMgr_SetScale(text, 1.0f, 1.0f);
-    TexMgr_ApplyAlign(text);
+    text->SetScale(1.0f, 1.0f);
+    text->ApplyAlign();
     TexMgr_Apply(text);
 }
 
@@ -270,10 +269,10 @@ void clNameDisp::Update() {
         }
     }
     float value = slide->Value();
-    TexMgr_SetPos(text, g_nameDispTextPos[index].x - value,
+    text->SetPos(g_nameDispTextPos[index].x - value,
                 g_nameDispTextPos[index].y);
     float alpha = fade->Value();
-    TexMgr_SetScale(text, alpha, alpha);
+    text->SetScale(alpha, alpha);
     TextRenderer_Draw(context, text, layer);
     fade->Step();
     if (fade->Done()) {

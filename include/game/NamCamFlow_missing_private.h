@@ -44,8 +44,6 @@ void DrawNamCamImage(void *, void *, int, int, int,
 void ResetIOPorts();
 int NamCam_GetImageHandle(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
-extern int g_namCamLoadDelay;
-extern signed char g_namCamLoadDelayInit;
 extern const float lbl_806DA580, lbl_806DA584, lbl_806DA58C;
 extern const float lbl_806DA5B4, lbl_806DA5B8, lbl_806DA5BC, lbl_806DA5C0;
 extern const float lbl_806DA5E0, lbl_806DA5E4, lbl_806DA5E8, lbl_806DA5EC;

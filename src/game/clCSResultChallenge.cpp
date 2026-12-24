@@ -237,16 +237,16 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     for (i = 0; i < 11; i++) {
         HudRes_FillColors(&res[i], 0xFFFFFF00);
     }
-    TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x8A, -1));
-    TexMgr_SetPos(&texts[0], 80.0f, 380.0f);
+    texts[0].SetTexture(GetTextureByIdAndLang(0x8A, -1));
+    texts[0].SetPos(80.0f, 380.0f);
     if (idx == 1 || idx == 6) {
         skipCheck = 0;
-        TexMgr_SetTexture(&texts[1], "");
-        TexMgr_SetTexture(&texts[2], "");
+        texts[1].SetTexture("");
+        texts[2].SetTexture("");
         for (int i = 5; i < 11; i++) {
             res[i].resId = 0x1ECD;
         }
-        TexMgr_SetPos(&texts[0], 80.0f, 360.0f);
+        texts[0].SetPos(80.0f, 360.0f);
         res[1].Show(400.0f, 355.0f, 1.0f);
         res[3].Show(400.0f, 355.0f, 1.0f);
         res[2].Show(450.0f, 355.0f, 1.0f);
@@ -265,7 +265,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         m = n;
         if (!isJapanese()) m = n * 2;
         x0 = 320.0f - 0.5f * (w * (float)(len1 + m + len2 + 1));
-        TexMgr_SetPos(&texts[1], x0, 330.0f);
+        texts[1].SetPos(x0, 330.0f);
         x = (float)(len1 + 1) * w + x0;
         switch (n) {
         case 3:
@@ -281,9 +281,9 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
             res[10].Show(x, 330.0f, 1.0f);
             x += (float)m * w / (float)n;
         }
-        TexMgr_SetPos(&texts[2], x, 330.0f);
-        TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
-        TexMgr_SetTexture(&texts[2], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
+        texts[2].SetPos(x, 330.0f);
+        texts[1].SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        texts[2].SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
     }
     if (isJapanese() == 1) {
         texts[0].advance = (-4.0f);
@@ -291,7 +291,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     for (i = 0; i < 3; i++) {
         texts[i].color = 0xFFFFFF00;
         texts[i].font = 1;
-        TexMgr_ApplyAlign(&texts[i]);
+        texts[i].ApplyAlign();
     }
 }
 
@@ -590,13 +590,13 @@ extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D2);
     TextManager tm;
     tm.font = 1;
-    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x8A, -1));
+    tm.SetTexture(GetTextureByIdAndLang(0x8A, -1));
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
     if (idx != 9 && idx != 6) {
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        tm.SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
         TexMgr_Apply(&tm);
-        TexMgr_SetTexture(&tm, GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
+        tm.SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         TexMgr_Apply(&tm);
     }
 }

@@ -352,7 +352,7 @@ clFlowChara::clFlowChara() {
     lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
-    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(
+    tm.SetTexture(GetTextureByIdAndLang(
                                textureIds[GetFrameIdxFromVisualIdx(selection)] + 0x95, -1));
     TexMgr_Apply(&tm);
     resCtrl.resId = 0x1d5c;
@@ -831,8 +831,8 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     k = 0;
     stat3 = stat + 2;
     while (k < 5 - *stat3) { Sprite_SetAnimParam(this->stats[2], (short)*anims, -1); ++anims; ++k; }
-    TexMgr_SetTexture(this->texMgr, GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
-    TexMgr_SetPos(this->texMgr, 100.0f, 389.0f);
+    this->texMgr->SetTexture(GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
+    this->texMgr->SetPos(100.0f, 389.0f);
     float spacing = isJapanese() == 0 ? -2.0f : -2.5f;
     this->texMgr->advance = spacing;
 }

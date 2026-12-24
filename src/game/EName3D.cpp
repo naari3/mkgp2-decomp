@@ -145,21 +145,21 @@ clEName3D::clEName3D(KartDriver *k, int p) {
         }
     }
     if (wname[0] == 0xFFFF) {
-        TexMgr_SetTexture(tex, name);
+        tex->SetTexture(name);
     } else {
-        TexMgr_SetTextureW(tex, wname);
+        tex->SetTextureW(wname);
     }
     if (g_gameMode == GAMEMODE_VS) {
         big = 1;
     }
     if (big == 1) {
-        TexMgr_SetAlign(tex, 0);
+        tex->SetAlign(0);
     } else {
-        TexMgr_SetAlign(tex, 1);
+        tex->SetAlign(1);
     }
-    TexMgr_SetAlign(tex, 1);
-    TexMgr_SetMode(tex, 1);
-    TexMgr_ApplyAlign(tex);
+    tex->SetAlign(1);
+    tex->SetMode(1);
+    tex->ApplyAlign();
     TexMgr_Apply(tex);
 }
 
@@ -185,8 +185,8 @@ void clEName3D::Draw() {
     if (hidden != 1 && !(scale < 0.5f)) {
         float px = s * kOffsetX[big * 2] + pos.x;
         s *= 0.875f;
-        TexMgr_SetPosZ(tex, px, pos.y, pos.z);
-        TexMgr_SetScale(tex, s, s);
+        tex->SetPosZ(px, pos.y, pos.z);
+        tex->SetScale(s, s);
         TextRenderer_Draw(list, tex, prio);
     }
 }

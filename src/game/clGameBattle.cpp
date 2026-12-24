@@ -641,15 +641,11 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(struct PathManager *path, int a, int b);
-#ifdef __MWERKS__
-void VfxSlotMgr_Update(VsVec a, VsVec b);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(VsVec *, VsVec *);
 static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Update(&a, &b); }
 #undef VfxSlotMgr_Update
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
 CommRingEntry *RingBuffer_GetEntryHead(void);
 void HitMessageOverlay_FrameUpdate(void);
 

@@ -100,8 +100,8 @@ clRubStar::clRubStar()
     sprites[1] = new SpriteBox(&rc, 4);
     sprites[1]->SetActive(0);
     text = new TextManager;
-    TexMgr_SetTexture(text, "");
-    TexMgr_SetPos(text, sBase.x + sOffsets[2].x, sBase.y + sOffsets[2].y);
+    text->SetTexture("");
+    text->SetPos(sBase.x + sOffsets[2].x, sBase.y + sOffsets[2].y);
 }
 
 clRubStar::~clRubStar() {
@@ -242,9 +242,9 @@ void clRubStar::Refresh() {
             sprites[1]->SetResource(0x1ECD);
         }
         if (name[0] != 0xFFFF) {
-            TexMgr_SetTextureW(text, name);
+            text->SetTextureW(name);
         } else {
-            TexMgr_SetTexture(text, tex);
+            text->SetTexture(tex);
         }
         Tween_Set(fader.get(), 10, 0.0f, 1.0f);
         DebugPrintf("Super Star Start!!\n");

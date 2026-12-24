@@ -197,14 +197,10 @@ int GetCoinMilage(PlayerData *playerData);
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-#ifdef __MWERKS__
-void VfxSlotMgr_Update(Vec a, Vec b);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
 void HitMessageOverlay_FrameUpdate(void);
 
 

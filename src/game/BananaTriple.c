@@ -51,14 +51,10 @@ const Vec g_enrakuHeldRotation[1] = {
 };
 const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
-#ifdef __MWERKS__
-extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *owner, Vec *pos, Vec dir) { Vec3_AddNormalizedXZ(owner, pos, &dir); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
-#endif
 struct KartDriver;
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
 struct SpriteSlot;
@@ -261,23 +257,15 @@ extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, fl
 static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
-#ifdef __MWERKS__
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-#ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
 #ifdef __MWERKS__

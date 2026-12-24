@@ -27,33 +27,21 @@ void Item_HomingScanAndSteer(ItemObject *, float *, int);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 #include "game/ItemAlias.h"
-#ifdef __MWERKS__
-void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec, Vec);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 void ItemHit_Dispatch(ItemObject *, void *, int, int);
 int Item_CheckWallCollision(ItemObject *, Vec *, Vec *);
-#ifdef __MWERKS__
-void Item_BounceOffWall(float, float, ItemObject *, Vec, unsigned int, signed char);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, unsigned int, signed char);
 static inline void Item_BounceOffWall_ByValue(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect) { Item_BounceOffWall(horizontalScale, verticalVelocity, item, &normal, sound, effect); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
 int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
-#ifdef __MWERKS__
-void DrawEffect_ItemHitBurst_Spawn(Vec, Vec, signed char);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, signed char);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, signed char strength) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, strength); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
-#endif
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else
