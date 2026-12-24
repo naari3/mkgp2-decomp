@@ -19,7 +19,7 @@
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
-struct EffectState { unsigned char opaque[40]; EffectState(KartDriver*); };
+#include "game/types/RearTargetPicker.h"
 /* clFAllDisp (game/types/clFAllDisp.h) is abstract there (a pure slot keeps
  * its table in place), so it cannot be new-ed here: HUD28 stands in. */
 struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28(); };
@@ -154,7 +154,7 @@ static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(void *state, int id);
+void ItemEffectState_Init(RearTargetPicker *state, int id);
 
 static inline void ClearCurrentItem(KartDriver *kart)
 {
@@ -199,7 +199,7 @@ extern void ItemObject_SetDirection(void *obj, Vec3 v); /* by value, as ItemTrac
 extern void ItemObject_SetOwner(void *obj, int a, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(void *obj, KartDriver *kart);
 #include "game/types/RearTarget.h"
-extern RearTarget *ItemEffectMgr_GetPickedSlot(void *state);
+extern RearTarget *ItemEffectMgr_GetPickedSlot(RearTargetPicker *state);
 
 int AnimState_UpdateEquipped(KartDriver *kart)
 {
@@ -2090,7 +2090,7 @@ void clNormal3D_Exec(clNormal3D *);
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
-void ItemEffectMgr_TickPickLowestTimer(void *);
+void ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *);
 void Object_StartAnim(clNormal3D *, float, float, float);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
@@ -2826,7 +2826,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     } else { this->fAllDisp=0; this->mslDisp=0; }
     this->tireFX=new KartTireFX(characterId,mode,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);
     if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
-    this->effectState=new EffectState(this);
+    this->effectState=new RearTargetPicker(this);
     this->itemStats=new ItemUseStats(this);
     if (this->localPlayer!=0) { this->rubDisp=new clRubDisp(); this->rubStar=new clRubStar(); }
     else { this->rubDisp=0; this->rubStar=0; }
