@@ -670,7 +670,7 @@ signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int pathSlot);
+float CalcSoundDirection(struct KartDriver *render, PathManager *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
 #include "game/ItemSelect.h"
 

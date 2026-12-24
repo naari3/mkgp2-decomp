@@ -52,7 +52,7 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
-float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);
+float CalcSoundDirection(::KartDriver *render, ::PathManager *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
@@ -105,11 +105,10 @@ extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
 extern ::ItemSelectChildSprite *g_taSound;
+extern ::PathManager *g_taPathManager;
 #ifdef __MWERKS__
-extern void *g_taPathManager;
 extern class clCarObject *g_taGhostCar;
-#else /* this namespace sees them with another type: views of the same objects */
-static void * &g_taPathManager = *(void * *)&::g_taPathManager;
+#else /* this namespace sees it with another type: a view of the same object */
 static class clCarObject * &g_taGhostCar = *(class clCarObject * *)&::g_taGhostCar;
 #endif
 #ifdef __MWERKS__

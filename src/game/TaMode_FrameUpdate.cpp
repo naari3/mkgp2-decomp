@@ -29,6 +29,7 @@ extern "C" {
 
 }
 class clRankLog;
+struct PathManager;
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/Scene3D.h"
