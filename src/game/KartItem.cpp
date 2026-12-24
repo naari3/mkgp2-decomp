@@ -1038,8 +1038,6 @@ static const char sWaluigiSuspensionJoint[32] = "waluigi_cart_Suspension_joint";
 static const char sMonsterKartPropellerJoint[32] = "monster_cart_propeller_joint";
 static const char sMonsterKartWingJoint[24] = "monster_cart_wing_joint";
 static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
-/* [32]: four more zero bytes end the unit's .rodata (0x802EAEFC); kept here so the
- * section keeps its size */
 
 
 #include "game/ItemClassTable.h"
