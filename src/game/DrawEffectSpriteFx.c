@@ -1813,8 +1813,8 @@ void KartAttachedSpin_Update(ItemObject *self)
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
         Vec2_RotateX(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-45.0f)));
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-        if ((*(unsigned char * *)(&w->target)) != 0) {
-            Mtx44_GetTranslation_RowMajor((&w->anchor), KartDriver_GetKartRootMtx((*(unsigned char * *)(&w->target))));
+        if (w->target != 0) {
+            Mtx44_GetTranslation_RowMajor((&w->anchor), KartDriver_GetKartRootMtx(w->target));
         }
         (w->timers[0]) = 10;
         self->state++;
@@ -1831,10 +1831,10 @@ void KartAttachedSpin_Update(ItemObject *self)
     }
     self->rotation.x = BuildOrientationFromYaw((-0.17453289f) + self->rotation.x);
     self->velocity.y += (-0.1f);
-    if ((*(unsigned char * *)(&w->target)) != 0) {
+    if (w->target != 0) {
         Vec kartPos;
         Vec delta;
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx((*(unsigned char * *)(&w->target))));
+        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
         Vec3_Subtract_DestFirst(&delta, &kartPos, (&w->anchor));
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
         Vec3_Copy((&w->anchor), &kartPos);
