@@ -1,3 +1,4 @@
+#include "game/LUT_Trig.h"
 #include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
@@ -78,11 +79,9 @@ struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 void KartMovement_EquipItem(KartDriver *driver, int item);
-struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
-int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 }
 
@@ -541,7 +540,6 @@ void JumpGauge::Update(clCarObject *car) {
 extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/SpriteGroupCreate.h"
-float Cosf_LUT_Wrap(float x);
 }
 
 static inline void TickSlot(GridSlot *s, float rise) {
@@ -623,7 +621,6 @@ extern float g_raceTimeRemaining;
 extern const float g_jumpDistanceHudPos[14];
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
-#include "game/LUT_Trig.h"
 #include "game/Terrain.h"
 #include "game/LakituStart.h"
 #ifdef __MWERKS__
@@ -634,7 +631,6 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-unsigned char IsRaceStarted();
 
 #include "game/CoinMilage.h"
 int MiniGame_GetTargetDistance();

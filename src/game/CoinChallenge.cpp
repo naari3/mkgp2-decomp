@@ -311,7 +311,6 @@ void HSD_StateInvalidate(int);
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-unsigned char IsRaceStarted();
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
@@ -341,15 +340,11 @@ void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 
 /* constructor */
-void DMAChannelManager_Init();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(int on);
 void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
-int GetDisplayBufferIndex();
 struct CICar;
-struct KartModelFiles *GetKartModelNameEntry(int,int);
-void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 
 void CourseObjects_Activate();
