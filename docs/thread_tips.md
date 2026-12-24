@@ -8968,6 +8968,20 @@ Still declared (tools/data_order.json). Two readings checked:
   unit, so a second unit would most likely repeat 0.0f or 1.0f. (Not
   checked: where a split inside the text run would fall.)
 
+- .sdata2 pool (12-24 02:50Z, own_pool.py on main 810bc1243): the pool is
+  still out of order, and it says the same thing as the extab_order table.
+  The target's pool opens with the item-effect handlers' constants: 62 (the
+  one-entry id list FindIgnored reads, a function-local `static const int`
+  works), -1, 0.1, 0.0, 3.0 (ApplyBoost in the handlers ~line 3658), 0.858,
+  6.0, 1.0, 0.5, 8.0, 1.5, 5.0, 7.0, 10.0 (the same handlers), 0.35
+  (~3921), 20 (~4515), then sqrtf's 0.5 / 3.0 and the clCarObject methods'
+  constants. Our build allocates them in definition order, so these come
+  last. Text order is right only because `-sym on` files the sections;
+  the generation order (what the extab table and the pool record) is
+  still not. Constants are allocated in generation order, so the pool
+  needs the same fix as the extab_order entry. car.cpp's 29 extern
+  declarations of pool labels that no code read are gone.
+
 ## car.cpp marks: forms tried (12-24 01:00Z, lane 1)
 
 Counts are normalized fdiff lines for the one function; a clean build of the
