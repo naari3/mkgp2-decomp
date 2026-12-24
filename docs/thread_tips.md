@@ -10200,6 +10200,17 @@ per function, objdump labels a multi-section object wrongly):
   taken when the call is checked). So in the original either the code that
   calls Apply is not in one inline function with id, sl2, ev and obj, or
   Apply is not an inline function visible there. Open.
+- Fable's rule (an ordinary, non-inline function that `-inline auto` may
+  expand is numbered where it is defined) checked against this, 12-24
+  14:15Z (lane 1): the four ordinary functions Apply, SelectAndDispatch,
+  GenericHandler and OnHit moved, unchanged, in front of CmuStateBody (they
+  are defined after MainUpdate today). MainUpdate then calls CmuStateBody
+  instead of expanding it (542 diff lines) at `inline_max_size(2000)`, and
+  at 8000 it expands both and Apply too (814). So an ordinary function in
+  view counts into the estimate like an inline one; being non-inline is
+  not the way out. What is left: Apply defined behind MainUpdate (as now)
+  but generated in front of it, which only a header or a second pass
+  could give.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 

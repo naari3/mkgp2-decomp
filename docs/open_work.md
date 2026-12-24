@@ -96,6 +96,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   the lowest slot); nesting the declarations swaps the slots instead.
   Doing it also means generating CmuQuat's destructor as Quat_Dtor.
   Text order: solved 12-23 night, see the first lines of this entry.
+  Fable's rule on ordinary helpers checked 12-24 14:15Z: Apply as an
+  ordinary function in view of MainUpdate blocks CmuStateBody the same way,
+  thread_tips "car.cpp generation order".
   ThinkBoxCreate keeps its own CarObject_GetRenderObj declaration: it
   includes include/game/car.h only further down, and the line is context
   in its port patch),
