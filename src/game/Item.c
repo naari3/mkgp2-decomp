@@ -1418,7 +1418,7 @@ struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const unsigned char *name);
+extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], struct SpriteSlot *slot, const unsigned char *name);
 static inline float Gabyou_HandHeight(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
@@ -1811,7 +1811,7 @@ extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
 extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
-extern int JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
+extern int JointByName_GetWorldPosition(Vec *out, struct SpriteSlot *slot, const char *name);
 extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }
 
