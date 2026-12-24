@@ -165,20 +165,18 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
     g_overlayView.x=0; g_overlayView.y=0; g_overlayView.width=640; g_overlayView.height=480;
     GXSetScissor(0,0,640,480);
     {
-        float dy; float d; float c; float dx; float cosine; float sine; float a; float b;
-        a=0.0f; b=-1.0f; c=320.0f; d=240.0f;
-        /* the constants are used before the offsets are converted (register order) */
-        OverlayRotation rotation(c,d,a,b);
+        float dy; float dx; float cosine; float sine;
+        OverlayRotation rotation(320.0f,240.0f,0.0f,-1.0f);
         dx=((640-g_overlayView.width)>>1)-g_overlayView.x;
         dy=((480-g_overlayView.height)>>1)-g_overlayView.y;
         float target[3]; float up[3]; float eye[3];
         g_overlayRotation=rotation;
-        up[0]=a; up[1]=-1.0f; up[2]=0.0f;
+        up[0]=0.0f; up[1]=-1.0f; up[2]=0.0f;
         sine=g_overlayRotation.values[2]; cosine=g_overlayRotation.values[3];
-        eye[0]=c-sine*dy-cosine*dx;
-        eye[1]=d+sine*dx-cosine*dy;
+        eye[0]=320.0f-sine*dy-cosine*dx;
+        eye[1]=240.0f+sine*dx-cosine*dy;
         eye[2]=-300.0f;
-        target[0]=eye[0]; target[1]=eye[1]; target[2]=a;
+        target[0]=eye[0]; target[1]=eye[1]; target[2]=0.0f;
         C_MTXLookAt(g_overlayViewMtx,eye,up,target);
     }
     GXLoadPosMtxImm(g_overlayViewMtx,0);

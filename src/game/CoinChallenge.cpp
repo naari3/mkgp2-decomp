@@ -620,14 +620,12 @@ int clCGameYI::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(projection, scissor);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
-        float zero;
         float remaining;
         remaining = g_raceTimeRemaining;
-        zero = 0.0f;
-        if (remaining >= zero) {
+        if (remaining >= 0.0f) {
             g_raceTimeRemaining = remaining - 0.016666668f;
-            if (g_raceTimeRemaining < zero) {
-                g_raceTimeRemaining = zero;
+            if (g_raceTimeRemaining < 0.0f) {
+                g_raceTimeRemaining = 0.0f;
                 g_raceEnded = 1;
             }
         }

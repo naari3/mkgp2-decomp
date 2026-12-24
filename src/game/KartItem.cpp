@@ -2152,11 +2152,10 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         obj->turnBlend = value;
         if (value < limit) obj->turnBlend = -1.0f;
     } else {
-        float limit = 1.0f;
         float step = 0.045f;
         float value = obj->turnBlend + step;
         obj->turnBlend = value;
-        if (value > limit) obj->turnBlend = 1.0f;
+        if (value > 1.0f) obj->turnBlend = 1.0f;
     }
     neutralFrame = 30.0f * (2.0f - (1.0f + obj->turnBlend));
     if (!obj->freezeAnim) {
@@ -2233,11 +2232,10 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
                     } else {
                         { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
-                    float limit = 1.0f;
                     float step = 0.1f;
                     float value = obj->turnTransition + step;
                     obj->turnTransition = value;
-                    if (value >= limit) obj->turnTransition = 1.0f;
+                    if (value >= 1.0f) obj->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
                     { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
@@ -2255,11 +2253,10 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
                     } else {
                         { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
-                    float limit = 1.0f;
                     float step = 0.1f;
                     float value = obj->turnTransition + step;
                     obj->turnTransition = value;
-                    if (value >= limit) obj->turnTransition = 1.0f;
+                    if (value >= 1.0f) obj->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
                     { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
@@ -2277,11 +2274,10 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
                     } else {
                         { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
-                    float limit = 1.0f;
                     float step = 0.1f;
                     float value = obj->turnTransition + step;
                     obj->turnTransition = value;
-                    if (value >= limit) obj->turnTransition = 1.0f;
+                    if (value >= 1.0f) obj->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
                     { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
@@ -2297,11 +2293,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
                     } else {
                         { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
-                    float limit = 0.0f;
-                    float step = 0.1f;
-                    float value = obj->turnTransition - step;
+                    float value = obj->turnTransition - 0.1f;
                     obj->turnTransition = value;
-                    if (value <= limit) {
+                    if (value <= 0.0f) {
                         obj->turnTransition = 0.0f;
                         obj->turnBank = 0;
                     }

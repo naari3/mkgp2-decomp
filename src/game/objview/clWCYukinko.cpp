@@ -168,8 +168,7 @@ static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->scale = 1.0f + NextScale(o);
     {
         float r = NextScale(o);
-        float k = 0.05f;
-        p->growth = k * r + k;
+        p->growth = 0.05f * r + 0.05f;
     }
     p->alpha = 1.0f;
     p->velocity.x = 4.0f * NextVelocity(o) - 2.0f;

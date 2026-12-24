@@ -315,18 +315,16 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 
 static inline int Expired(DrawEffect *effect, float decay)
 {
-    float minimum = 0.0f;
     effect->slot.alpha -= decay;
-    if (effect->slot.alpha < minimum) return 1;
+    if (effect->slot.alpha < 0.0f) return 1;
     return 0;
 }
 
 extern void KartFx_DustStreamerPieceTick(DrawEffect *effect);
 
 static inline int Decay(float *value, float step) {
-    float minimum = 0.0f;
     *value -= step;
-    if (*value < minimum) return 1;
+    if (*value < 0.0f) return 1;
     return 0;
 }
 
@@ -1761,9 +1759,8 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     }
     if (payload->starCooldown) --payload->starCooldown;
     if (0.1f <= payload->charge) {
-        float limit = 1.0f;
         payload->driftGrowth += 0.05f;
-        if (limit < payload->driftGrowth) payload->driftGrowth = limit;
+        if (1.0f < payload->driftGrowth) payload->driftGrowth = 1.0f;
     } else payload->driftGrowth = 0.0f;
     if (enabled && 0.1f <= payload->charge && !payload->driftCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx9_DriftSpark_Tick);
@@ -1785,9 +1782,8 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         }
     }
     if (0.5f <= payload->charge) {
-        float limit = 1.0f;
         payload->exhaustGrowth += 0.05f;
-        if (limit < payload->exhaustGrowth) payload->exhaustGrowth = limit;
+        if (1.0f < payload->exhaustGrowth) payload->exhaustGrowth = 1.0f;
     } else {
         payload->exhaustGrowth -= 0.05f;
         if (payload->exhaustGrowth < 0.0) payload->exhaustGrowth = 0.0f;
@@ -3671,9 +3667,8 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     case 1: break;
     }
     if (effect->timers[0] == 0) {
-        float minimum = 0.0f;
         effect->slot.alpha -= 0.015000001f;
-        if (effect->slot.alpha <= minimum) {
+        if (effect->slot.alpha <= 0.0f) {
             DrawEffect_Free(effect);
             return;
         }
@@ -3735,15 +3730,13 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
     case 0: {
-        float zero;
         { int i; for (i = 0; i < 3; ++i) {
             payload->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (payload->children[i])
                 VfxSlot_BindResourceEx(&payload->children[i]->slot, 0x11, 0);
         } }
-        zero = 0.0f;
-        payload->param[0] = zero;
-        effect->slot.alpha = zero;
+        payload->param[0] = 0.0f;
+        effect->slot.alpha = 0.0f;
         effect->slot.visible = 0;
         payload->timers[0] = 0;
         ++effect->state;
@@ -3761,11 +3754,9 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     if (payload->timers[0]) effect->slot.alpha = 1.0f;
     else {
         float current = effect->slot.alpha;
-        float decrement = 0.05f;
-        float minimum = 0.0f;
-        float faded = current - decrement;
+        float faded = current - 0.05f;
         effect->slot.alpha = faded;
-        if (effect->slot.alpha < minimum) effect->slot.alpha = minimum;
+        if (effect->slot.alpha < 0.0f) effect->slot.alpha = 0.0f;
     }
     if (effect->slot.alpha) {
         if (FinalLapCoinJump_CheckActiveForObject(payload->driver)) effect->slot.visible = 0;
@@ -3982,9 +3973,8 @@ void KartFx_JumpDustSmokeTick(DrawEffect *effect) {
         break;
     }
     case 2: {
-        float minimum = 0.0f;
         effect->scale -= 0.065f;
-        if (effect->scale < minimum) {
+        if (effect->scale < 0.0f) {
             DrawEffect_Free(effect);
             return;
         }
@@ -4209,8 +4199,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
                 e->param[0] += 0.2f;
                 if (1.0f < e->param[0]) e->param[0] = 1.0f;
             } else {
-                float minimum = 0.9f;
-                if (DecayTo(&e->param[0], 0.01f, minimum)) e->param[0] = minimum;
+                if (DecayTo(&e->param[0], 0.01f, 0.9f)) e->param[0] = 0.9f;
             }
             if (e->timers[2] == 0 && interrupt) e->timers[0] = 0;
             if (e->timers[0] == 0) ++e->step;

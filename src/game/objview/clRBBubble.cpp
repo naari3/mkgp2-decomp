@@ -173,7 +173,7 @@ void clRBBubble::Update() {
     clRBBubble *o = this;
     clCamera *camera;
     Vec3 eye, pos, delta, nearest;
-    float zero, best, dist, r;
+    float best, dist, r;
     int i;
     BubbleEmitter *e;
     BubbleParticle *p;
@@ -183,13 +183,12 @@ void clRBBubble::Update() {
     CObj_GetEyePosition(camera,&eye);
     nearest=origin;
     best=(-1.0f);
-    zero=0.0f;
     for(i=0;i<o->count;i++) {
         e=&o->emitters[i];
         CopyPos(&pos, GetJoint(e));
         Vec3_Subtract(&pos,&eye,&delta);
         dist=PSVECSquareMag(&delta);
-        if(best<zero || dist<best) { best=dist; nearest.x=pos.x; nearest.y=pos.y; nearest.z=pos.z; }
+        if(best<0.0f || dist<best) { best=dist; nearest.x=pos.x; nearest.y=pos.y; nearest.z=pos.z; }
         if(e->delay) { e->delay--; continue; }
         if (!(dist<2250000.0f)) continue;
         p=FreeParticle(o);

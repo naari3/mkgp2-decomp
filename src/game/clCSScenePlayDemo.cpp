@@ -276,9 +276,8 @@ unsigned char DemoRace::Tick() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
-        float zero = 0.0f;
         float raceTime = g_raceTimeRemaining;
-        if (raceTime > zero) {
+        if (raceTime > 0.0f) {
             g_raceTimeRemaining -= (1.0f / 60.0f);
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;

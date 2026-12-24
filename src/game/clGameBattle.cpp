@@ -1103,14 +1103,12 @@ int clGameBattle::Update()
     VfxSlotMgr_Update(s_vsProj, s_vsScissor);
 
     if (g_rendererGateFlag == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
-        float t;
         if (g_isCommHost == 1) {
-            t = g_raceTimeRemaining - 0.016666668f;
+            g_raceTimeRemaining -= 0.016666668f;
         } else {
-            t = RingBuffer_GetEntryHead()->timeRemaining;
+            g_raceTimeRemaining = RingBuffer_GetEntryHead()->timeRemaining;
         }
-        g_raceTimeRemaining = t;
-        if ((float)(double)t <= 0.0f) {
+        if (g_raceTimeRemaining <= 0.0f) {
             if (g_playerRenderObj->goalReached == 0) {
                 hud->ShowTimeUp();
             }

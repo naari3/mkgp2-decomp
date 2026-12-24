@@ -108,9 +108,8 @@ void clMrrItem::Update() {
   float v = this->fade->Value();
   switch (this->state) {
   case 0: {
-   float k = 1.5f;
-   if (k == v) {
-    this->fade->Set(k,1.0f,8);
+   if (1.5f == v) {
+    this->fade->Set(1.5f,1.0f,8);
     this->size->Set(1.5f,1.0f,8);
    } else {
     this->fade->Set(1.0f,1.0f,1);
@@ -120,16 +119,15 @@ void clMrrItem::Update() {
    break;
   }
   case 2: {
-   float k = 1.5f;
-   if (k == v) {
+   if (1.5f == v) {
     switch (this->category) {
     case 1:
-     this->fade->Set(k,1.0f,10);
+     this->fade->Set(1.5f,1.0f,10);
      this->size->Set(2.0f,1.0f,10);
      this->offset->Set(0.0f,(-59.0f),10);
      break;
     case 3:
-     this->fade->Set(k,1.0f,10);
+     this->fade->Set(1.5f,1.0f,10);
      this->size->Set(2.0f,1.0f,10);
      break;
     default:

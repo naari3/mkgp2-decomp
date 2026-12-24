@@ -6984,6 +6984,81 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## `(float)(double)x` was covering for a temporary (12-24 18:15Z, fable thread)
+
+- clGameBattle::Update: `float t = host ? g_raceTimeRemaining - step :
+  head->timeRemaining; g_raceTimeRemaining = t; if ((float)(double)t <=
+  0.0f)` had the cast to get the target's `frsp` before the compare. The
+  target is `g_raceTimeRemaining -= 0.016666668f;` / `g_raceTimeRemaining
+  = RingBuffer_GetEntryHead()->timeRemaining;` and `if
+  (g_raceTimeRemaining <= 0.0f)`: a global read back after its store is
+  rounded again.
+- Scene3D.c (mode 1): `float tx = (float)(double)x; ... vector.x = tx +
+  matrix[3];` is `vector.x += matrix[3];` after the `vector.x = x;` above
+  it.
+So an `frsp` on a value that is already single usually means the source
+read a stored float back, not a cast.
+
+## Locals that only hold a literal (12-24 18:10Z, fable thread)
+
+`float zero = 0.0f;`, `float one = 1.0f;`, `float limit = 1.0f;`, `float
+minimum = 0.0f;`, `float k = 1000.0f;` and the like, never assigned again,
+were left over from matching by hand. Writing the literal at each use
+gives the same object in 46 of 60 cases tried (45 applied): CarBodyDamage.cpp (8),
+DrawEffectKartFx.c (9), KartItem.cpp (6), GabyouItem.cpp (3),
+clMrrDisp2.cpp (2), LapBanner.c (3), ReverseChallenge.cpp (2), and one
+each in EffectSteering.c (2 names), G2DLoad.cpp, Scene3D.c,
+clCSScenePlayDemo.cpp, clFlow.cpp, GabyouItemUpdate.cpp,
+JyugemuReverseFlag.cpp, clCSSceneAccolade.cpp, clCrsDisp.cpp,
+clFlowChara.cpp, objview/clWCYukinko.cpp. clTPLLoad.cpp's four
+("register order") went the same way.
+- The local is needed (object differs) in: CarBodyDamage.cpp `half =
+  0.08975979f`, DrawEffectSpriteFx.c `k = 0.04f`, JyugemuReverseFlag.cpp
+  the second `step`, KartItem.cpp four `step`, Scene3D.c `step = 0.8f`,
+  clFlowItem.cpp two `k = 0.125f`. These are real: a literal used twice
+  through a local is loaded once and kept in a register.
+- The same with the literal assigned in a statement of its own (`float
+  zero; ... zero = 0.0f;`): 11 more in CoinChallenge.cpp,
+  DrawEffectHitFx.c (2), DrawEffectKartFx.c, EffectSteering.c, G2DLoad.cpp
+  (one, half), GabyouItemHeld.cpp, clFlowKart_Init.c,
+  objview/clRBBubble.cpp. DrawEffectSpriteFx.c `zero` at 801 is needed.
+  objview/Item_MameBlock.c (limit, zero) also goes but its port patch
+  stops applying, so it waits like MukadeItem.c. Tool: /tmp/w/try/lit2.py.
+- MukadeItem.c `zero` also goes, but the PC port's patch for that file
+  then no longer applies; left for after the next port sync.
+- Scratch tool: /tmp/w/try/lit.py (name pattern as argument, `--write`);
+  it substitutes inside the enclosing block and compares section hashes.
+- Names not swept because they read as real constants: step, scale, angle,
+  alpha, width and the like where they are assigned later.
+
+## An initialised all-float struct is copied as words (12-24 18:05Z, fable thread)
+
+GC/2.6 copies `Vec a = *p;` (initialisation of a plain struct of three
+floats) with `lwz`/`stw`, and `a = *p;` (assignment) with `lfs`/`stfs`.
+DrawEffectPool.cpp had the word copies written by hand: an `operator=` and
+a copy constructor that went through `*(int *)&x`, plus a CameraInputs
+class whose constructor ordered the two copies. Plain `MgrVec` with
+`MgrVec eye = *position; MgrVec lookAt = *target; BuildCamera(eye, lookAt);`
+in VfxSlotMgr_Update is the same object. Stack slots follow the order the
+objects are created in: the first initialised local has the lowest
+address, the copy made for a by-value parameter of an inline comes after
+the caller's locals when the locals live in another inline (17 lines of
+slot numbers off), and before them when they are the function's own.
+Not removable: clTPLLoad.cpp RotData::operator= (a four-float loop, the
+compiler's own is 16 bytes longer).
+
+## Unmarked gotos looked at (12-24 18:00Z, fable thread)
+
+60 `goto` lines in the fable lane's units have no mark near them. Read by
+kind, none is a matching shape on its face: `goto fail` / `goto close`
+clean-up chains (DVDLoad.c 14, objview/clRipple.cpp 13, objview/clSea.cpp
+10, CollisionFile.cpp), a jump out of a search loop (csAnim.cpp), and
+shared exits of menu state functions (`goto confirmed` in ContinueScene and
+BattleContinueScene, `goto finish` in clCSSceneNextRace, `goto purchase` in
+clMnCardT01, `goto steer` in Item.c). They stay as they are and get no
+mark. The four that were shapes (a null check written as a jump to the
+return) went on 12-24 17:31Z.
+
 ## `Tuned(float)` was degrees to radians (12-24 17:45Z, fable thread)
 
 clEnemyHitPosture.cpp kept fifteen `extern const float` tuning values that
@@ -10576,6 +10651,49 @@ Still declared (tools/data_order.json). Two readings checked:
   still not. Constants are allocated in generation order, so the pool
   needs the same fix as the extab_order entry. car.cpp's 29 extern
   declarations of pool labels that no code read are gone.
+
+## car.cpp and the enemy-run units, 12-24 17:50Z (lane 1)
+
+- CarObject_FrameUpdate is clCarObject::FrameUpdate now (no change to the
+  object). CarObject_GetDrift as a member (`GetDrift(float *__restrict)`,
+  `this` copied into a `__restrict` local, or read into locals first)
+  gives the target's three instructions only with both restricts, but the
+  unit's `@N` numbering moves (data_key_check: 22 misplaced, car.cpp's
+  rodata strings and the 0x803F75EC table out of place) and main.dol
+  changes, so it stays a free function. KartItem_GetMaxSpeedWithBonus:
+  see its comment (as a member the loop gets other registers).
+- ApplyImpact's hand-written table: its one range is 0x148..0x160, the
+  return address of `bl EffectState_HasContent` only, with one action,
+  Vec3c_Dtor on sp+0x2C, which is `d` (d at 0x2C..0x34, mtx at 0x38). The
+  two StrPcb calls a few instructions later (returns at 0x19C and 0x1A8)
+  have no range although `d` is still read after them. So either the
+  original's Vec3c at 0x2C is a temporary whose full expression ends
+  right after EffectState_HasContent, or the StrPcb functions were
+  declared `throw()` there. Done 12-24 18:00Z: `Vec3c dv; float *const d
+  = &dv.x;` with the function under exceptions on gives the same code and
+  the target's entry (108a0000 00000148 00180010 0 8200002c Vec3c_Dtor),
+  so the hand-written ApplyImpact entry is gone (keys "@1210"/"@1211").
+  Tick (Vec3c_Dtor on sp+0x14, the `s.row` slot, range from the return of
+  TornadoEffect_SetMatrixRow0_5c): a block-local `Vec3c row(k0, vy, k0)`
+  in place of s.row moves the frame (231 lines); splitting the `s` struct
+  into separate locals 550. Closest: s.row taken out of the struct (so
+  the struct is sqD, col2c8, col2c4, vel, m) and the block-local Vec3c:
+  48 lines, all stack slots: the Vec3c goes to sp+0x8 below the struct
+  (target: sqD 0x8, col2c8 0xc, col2c4 0x10, row 0x14, vel 0x20). With
+  sqD and the two terrain ints as block locals too, the ints go to
+  registers (280). So in the original sqD and the terrain ints are
+  memory locals declared after the row block's Vec3c, or temporaries of
+  inline functions. Still hand-written, with MainUpdate.
+- clEnemyRunInterface apply_push (mark at the pointer copy): writing the
+  copy as three member stores followed by `float rawX = push.x, ...` grows
+  the frame by 0x10 (142 lines against 8 for the marked form). The marks
+  of clEnemyRunInterface and clEnemyThink were read together for a shared
+  cause: the two Vec copy marks (apply_push z,y,x / y,x,z; the corner
+  offset x,z,y) and the three row-pointer marks of clEnemyThink (279, 355,
+  383, 886: `for (i = 0; i < 1; ++i)` loops and an OR copy that keep an
+  address in its own register) have no single type or inline method in
+  common that we found; the row ones all come from KCMatrix's
+  `multiply<const float *&>` taking the row pointer by reference.
 
 ## car.cpp marks: forms tried (12-24 01:00Z, lane 1)
 
