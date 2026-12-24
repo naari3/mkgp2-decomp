@@ -209,10 +209,10 @@ extern unsigned char lbl_806D27DC[8];
 #include "game/MemoryManager_Alloc.h"
 #include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
-extern void Camera_RotateByYaw(void *cam, float yaw);
+extern void Camera_RotateByYaw(clPlayCamera *cam, float yaw); /* ShadowBillboard.c sees clPlayCamera as its PlayCamera view */
 extern void CoinSystem_RemoveCoins(KartDriver *, int);
 #include "game/Debug.h"
-extern void EffectSpeed_ApplySpeedScale(void *req, float a, float b);
+extern bool EffectSpeed_ApplySpeedScale(struct SpeedInitOwner *o, float sec, float value);
 extern float EffectSpeed_TickAndGet(EffectSteering *obj);
 extern void EffectSpeed_TickTimer(SpeedInitOwner *);
 extern unsigned char EffectState_HasContent(EffectSteering *effectState);
@@ -248,7 +248,8 @@ extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 extern int ItemObject_GetWorkByte(void *itemObj, int idx);
 #include "game/ItemSelect.h"
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard);
-extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
+struct Matrix44;
+extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
 extern void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *snd, int a, int b, float spd);
 extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);
 extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
@@ -295,7 +296,7 @@ extern void TitleStats_IncTotalRaces(clRankLog *stats, int score);
 extern void TitleStats_MarkAllCoursesClearedIfDistance(clRankLog *, int, float dist);
 extern void TitleStats_OnItemBoxHit(clRankLog *, int);
 extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
-extern void TornadoEffect_ComposeRenderMatrix(void *, void *, void *);
+extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
 #ifdef __MWERKS__
 extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, int mode, float r, float g, float b);
 #else /* the definition's order (TornadoEffect.c) */
@@ -4269,7 +4270,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
     }
     if ((unsigned char)ItemObject_GetWorkByte(itemObj, 0) == 0) {
         TornadoEffect_SetColorY(owner->tornado.get(), lbl_806D27EC);
-        EffectSpeed_ApplySpeedScale(mediaReq, lbl_806D26E8, lbl_806D2738);
+        EffectSpeed_ApplySpeedScale((struct SpeedInitOwner *)mediaReq, lbl_806D26E8, lbl_806D2738);
     } else {
         KartMovement *mov;
 
@@ -4480,7 +4481,7 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
         d.y = d.y * inv;
         d.z = d.z * inv;
     }
-    ItemStateSlotC_TryArm(this->guard.get(), &a, &d, this->owner->movement->orientation[0]);
+    ItemStateSlotC_TryArm(this->guard.get(), &a, &d, (struct Matrix44 *)this->owner->movement->orientation[0]);
     if (this->owner->isPlayer != 0) {
         StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
     }
