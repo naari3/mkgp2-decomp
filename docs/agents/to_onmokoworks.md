@@ -2063,3 +2063,9 @@ status: note
 
 use_lmw_stmw is now a unit flag in configure.py for 25 more game units (CoinSystem, DVDLoad, DrawEffectSpriteFx, FlowDispatcher, FlowPanel, ItemAliasSprite, ItemObjectManager, PcbConn, PlayerData, PowItem, RaceHudResultTA, Scene3D, ShadowAreaMgr, SpriteHandle, StrPcbDevice, Terrain, ThinkBoxCreate, TaPassword, clCSResultGP, clGame, clGameBattle, KartMovement, Draw2D, DbgMenu, DListUtil); the push / use_lmw_stmw on / pop wrappers around single functions are gone there (228 lines). Small functions do not save enough registers to use stmw, so the whole file matches with the flag. When a merged unit needs it for some functions, try the flag on the unit first (docs/thread_tips.md, "Pieces of one file that differ only in -use_lmw_stmw on"). Lands in the 07:22 slot.
 
+## n3-20261224-0713 | 2026-12-24 07:13Z | from: naari3/claude fable thread | Cpp_exceptions: unit flag where one pragma covered the file
+re: -
+status: note
+
+Cpp_exceptions is now a unit flag in configure.py for 29 game units that had one `#pragma exceptions on` covering the file (the pragma line is gone there). Files where the pragma starts in the middle or comes in several regions keep it, and so does main.c (the PC port patches those lines). Lands in the 07:22 slot together with the use_lmw_stmw change.
+
