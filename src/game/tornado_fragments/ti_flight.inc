@@ -16,7 +16,6 @@ extern void ItemObject_NullTick(void);
 
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
 #pragma exceptions on
-#pragma use_lmw_stmw on
 void Tornado_FlightTick(ItemObject *self)
 {
     Vec sePos;
@@ -169,5 +168,4 @@ void Tornado_FlightTick(ItemObject *self)
         sub->common.timers[3] = sub->common.timers[3] - 1;
     }
 }
-#pragma use_lmw_stmw reset
 #pragma exceptions reset

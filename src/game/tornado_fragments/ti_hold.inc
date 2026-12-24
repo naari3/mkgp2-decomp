@@ -11,7 +11,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern void SpriteSlot_TickAnim();
 
 #pragma exceptions on
-#pragma use_lmw_stmw on
 void TornadoItem_HoldTick(ItemObject *self)
 {
     float handMtx[4][4];
@@ -114,5 +113,4 @@ void TornadoItem_HoldTick(ItemObject *self)
         SpriteSlot_TickAnim(&sub->children[i]->sprite);
     }
 }
-#pragma use_lmw_stmw reset
 #pragma exceptions reset
