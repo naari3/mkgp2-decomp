@@ -1647,6 +1647,9 @@ clCGameDemoKP.cpp, clCGameKP.cpp, clDKFallSound.cpp,
 mapeffect/clDKOstrich.cpp, objview/clPCFruit.cpp, objview/clPCGrass.cpp,
 objview/clRBShootingStar.cpp, objview/clWCYukinko.cpp. None of them is
 patched by the port.
+sprite/Sprite.cpp (patched by the port: the hunks still apply) lost the
+static inline `PreloadParams`, CoinSystem.c the static inline
+`CoinCleanup`; the callers use the real functions.
 
 ## Inlines replacing written-out blocks (12-24 21:40Z, fable thread)
 

@@ -7014,6 +7014,15 @@ adjacent, is the home.
   rest of PodiumPose, clPCFruit, clDKOstrich, MapEffectFA.
   After such a step the unit's @N keys are stale and the build stops in
   postprocess ("symbols not found"): run tools/fix_at_keys.py first.
+- An inline that repeats a real function of the same file word for word
+  is the real function inlined: sprite/Sprite.cpp `PreloadParams` was
+  `SpriteAnimData_Preload` (its result unused), CoinSystem.c
+  `CoinCleanup` was `CoinSystem_Shutdown`. It only works when the real
+  function is defined BEFORE the caller: CoinMilage.cpp `FindMilestone`,
+  PCBCheck.c `PcbSync_CountJoined` and RaceVoice.cpp `SpriteVoice_Push`
+  have their real twin later in the file, and with a prototype in front
+  the call is not inlined (.text 92, 132 and 16160 bytes shorter). Those
+  keep the twin until the definition order is known.
 - KartItem.cpp cannot include game/JObjInline.h yet: the header chain
   declares `JObj_IsForwardDotBelowThreshold` returning unsigned char
   (include/game/KartItem.h) while the definition returns int.
