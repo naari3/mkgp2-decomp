@@ -647,13 +647,13 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 
 #include "game/types/KartDriver.h"
 
-extern struct clCarObject *GetPlayerCarObject(void *item);
+extern struct clCarObject *GetPlayerCarObject(void);
 #include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
 void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
 {
-    clCarObject *car = GetPlayerCarObject(item);
+    clCarObject *car = GetPlayerCarObject();
     clRubStar *target;
 
     if (car != 0) {
