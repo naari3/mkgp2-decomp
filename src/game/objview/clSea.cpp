@@ -24,7 +24,7 @@ struct HSD_JObj;
 #include "game/types/HSD_PObj.h"
 
 extern "C" {
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);

@@ -15,7 +15,7 @@ void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 double atan2(double, double);
 void __assert(char *, int, char *);
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 }
 
 struct AirShipPathState {

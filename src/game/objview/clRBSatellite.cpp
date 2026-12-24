@@ -14,7 +14,7 @@
 
 extern "C" {
 void __assert(char *, int, char *);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 }
 
 static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {

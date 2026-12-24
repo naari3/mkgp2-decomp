@@ -76,7 +76,7 @@ void KartMovement_EquipItem(struct KartDriver *obj, int item);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
 struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *o);
-void HSD_JObjSetFlags(void *jobj, unsigned int flags);
+#include "sysdolphin/baselib/jobj.h"
 void Object_SetJObjScaleXYZ(struct clNormal3D *o, float x, float y, float z);
 
 #include "game/CourseEnvironment.h"
@@ -207,7 +207,6 @@ void Vec3_Normalize(void *in, void *out);
 NkSlot *KartItem_GetCurrentISESlot(struct KartDriver *);
 HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 float Vec3_Dot(Vec *a, Vec *b);
 #ifdef __MWERKS__

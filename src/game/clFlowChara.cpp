@@ -214,7 +214,7 @@ int Object_DriveAnimMatrix(clNormal3D*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
 void __assert(const char*, int, const char*);
-void HSD_JObjSetupMatrixSub(HSD_JObj*);
+#include "sysdolphin/baselib/jobj.h"
 }
 static inline int ApplyCharaInput(clFlowChara* self, InputState* input)
 {

@@ -40,8 +40,7 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha
 extern "C" {
 extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
-void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
-void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
+#include "sysdolphin/baselib/jobj.h"
 }
 
 #include "game/JObjInline.h"

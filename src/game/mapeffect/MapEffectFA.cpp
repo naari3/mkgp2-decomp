@@ -248,7 +248,7 @@ void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 }
 static inline unsigned char MatrixIsDirty(HSD_JObj *j) {
     if (!j) __assert("jobj.h", 0x25d, "jobj");

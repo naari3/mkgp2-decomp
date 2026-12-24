@@ -3143,7 +3143,17 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "AllocArray",
-    "__dla__FPv": "MemoryManager_Free"
+    "__dla__FPv": "MemoryManager_Free",
+    "@32": "@etb_80010A4C",
+    "@33": "@eti_8002651C",
+    "@119": "@etb_80010A54",
+    "@120": "@eti_80026528",
+    "@183": "@etb_80010A5C",
+    "@184": "@eti_80026534",
+    "@267": "@etb_80010A64",
+    "@268": "@eti_80026540",
+    "@313": "@etb_80010A8C",
+    "@314": "@eti_8002654C"
   },
   "src/game/LogoAnim.cpp": {
     "extab_fn_80141990": "@etb_8000D7AC",

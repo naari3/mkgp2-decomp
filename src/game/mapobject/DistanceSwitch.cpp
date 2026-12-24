@@ -10,8 +10,7 @@ extern "C" {
 #include "game/clGame.h"
 unsigned char Cull_SphereInFrustum(Vec3f *, float);
 float PSVECSquareMag(const Vec3f *);
-void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
-void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
+#include "sysdolphin/baselib/jobj.h"
 
 void DistanceSwitchList_Update(SwitchList *self) {
     for (SwitchNode *entry = self->head; entry; entry = entry->next) {

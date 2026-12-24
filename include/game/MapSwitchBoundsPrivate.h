@@ -6,8 +6,6 @@
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
 #include "game/clNormal3D.h"
-void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
-void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3 *, Vec3 *);
 float Vec3_Magnitude(Vec3 *);
 }

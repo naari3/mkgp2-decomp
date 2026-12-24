@@ -28,7 +28,7 @@ typedef clWCYukinko Owner;
 extern "C" {
 #include "game/clGame.h"
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(const Mtx, const Mtx, Mtx);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
@@ -44,7 +44,6 @@ void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern void __assert(char *, int, char *);
 }
 // Original shared pool: short/long placements, origin, type names and resources.

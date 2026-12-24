@@ -14,7 +14,7 @@ extern clNormal3D *g_mapEffectFAModels[3];
 extern const char *g_magicEffectFiles[3];
 extern const char EffectFA_Ctor_rodata_8036D960[];
 extern char g_mobjBufferMode1[];
-void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
+#include "sysdolphin/baselib/jobj.h"
 }
 
 #endif
