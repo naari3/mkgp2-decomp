@@ -6,6 +6,8 @@
  * with its static initializer. */
 extern "C" {
 #include "game/clMnSetting.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
 
@@ -140,7 +142,7 @@ void clCSSceneNextRaceBT::Update() {
             clRankLog *log = GetRankLog();
             if (log) {
                 RankLog_OnRoundComplete(log);
-                TitleStats_ResetRaceStagingState(log);
+                log->ResetRaceStagingState();
             }
             time = 0.0f;
             state = 4;
@@ -390,7 +392,7 @@ NetJoinPopup::NetJoinPopup() {
         boxes[i]->Cull();
     }
     if (GetRankLog()) {
-        TitleStats_ResetRaceStagingState(GetRankLog());
+        (GetRankLog())->ResetRaceStagingState();
     }
     SetPcbSub(0);
 }

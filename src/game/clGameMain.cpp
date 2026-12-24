@@ -43,7 +43,6 @@ extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
 extern void *ChallengeDemo_Create(void);
-extern void RankLog_InitStartRace(clRankLog *rec);
 extern void PlayerData_RefreshDerivedStats(clRankLog *rec);
 extern void card_force_backup_now(void);
 #include "game/clDrawManager.h"
@@ -81,6 +80,8 @@ int g_sceneTransitionTimer = -1;
 #include "game/types/clGameSingle.h"
 #include "game/car.h"
 #include "game/clGame.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 
 class clGameMain : public clJobRunner {
 public:
@@ -173,7 +174,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     }
     rec = SINGLETON_INSTANCE(g_rankLog);
     if (rec != 0) {
-        RankLog_InitStartRace(rec);
+        rec->initStartRace();
         PlayerData_RefreshDerivedStats(rec);
     }
     return new clGameMain;

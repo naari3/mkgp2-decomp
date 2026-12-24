@@ -21,6 +21,8 @@ void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
 #include "game/clRom.h"
 #include "game/StrPcbDevice.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 void SetSyncTarget(int);
 void ProcessSystemTick(const char *msg);
 void PlayStats_EndPlaySession();
@@ -74,7 +76,7 @@ clGameOver::~clGameOver() {
     g_gameMode = GAMEMODE_GP;
     CardSession_Reset();
     if (SINGLETON_INSTANCE(g_rankLog))
-        RankLog_Reset(SINGLETON_INSTANCE(g_rankLog));
+        (SINGLETON_INSTANCE(g_rankLog))->Reset();
     g_pendingEnding = -1;
     g_cc150RaceCount = 0;
     SpriteHandle_Destroy(handle);

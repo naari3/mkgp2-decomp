@@ -36,6 +36,8 @@ static inline clRankLog *GetRankLog() {
 #include "game/types/clSceneInterface.h"
 #include "game/RankLog.h"
 #include "game/clGame.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 
 struct clCSSceneNextRaceGP : clSceneInterface {
     int state;
@@ -113,7 +115,7 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     }
     if (GetRankLog()) {
         RankLog_OnRoundComplete(GetRankLog());
-        TitleStats_ResetRaceStagingState(GetRankLog());
+        (GetRankLog())->ResetRaceStagingState();
     }
     PlayStats_IncPlayCount();
 }
