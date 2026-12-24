@@ -4607,7 +4607,9 @@ void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  
      * has no destructor. The three loads reuse s/vy/vx and the sum reuses vz so
      * that the sum is coloured after the y and z values (target f7), and 1/60 is
      * a literal, not the extern, so its load is a backend temp coloured before
-     * the products. */
+     * the products. Measured 12-24: with 0.0f / 1.0f literals for the two
+     * externs in this function the marked form still matches, and a Vec3c
+     * built from the velocity (or from s/vy/vx) is 110 lines off either way. */
     float *vel = &mv->velocity.x;
     s = vel[0]; vy = vel[1]; vx = vel[2];
     Vec3c w2;
