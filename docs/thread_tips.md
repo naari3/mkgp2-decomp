@@ -9000,6 +9000,10 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   r29/r30. Where the target reuses the dead local's register (Start's 0x28
   T02 branch, both Advance calls), a fresh uncast local
   `FlowSceneList *list = self->seq.get();` takes that register.
+- car.cpp ItemEffectTable::TickStatus (lane 2, 12-24): the `void *fx`
+  local typed `TornadoEffect *` swaps fx and the bus (r30/r31); with
+  `fx = (TornadoEffect *)this->owner->tornado.get();`, a cast to its own
+  type as in clMnCardT0, it matches.
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 

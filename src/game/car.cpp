@@ -301,12 +301,12 @@ extern void TitleStats_OnItemBoxHit(void *, int);
 extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
 extern void TornadoEffect_ComposeRenderMatrix(void *, void *, void *);
 #ifdef __MWERKS__
-extern void TornadoEffect_SetColorRGBLerp(void *fx, int mode, float r, float g, float b);
+extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, int mode, float r, float g, float b);
 #else /* the definition's order (TornadoEffect.c) */
-extern void TornadoEffect_SetColorRGBLerp(void *fx, float r, float g, float b, unsigned char now);
+extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, float r, float g, float b, unsigned char now);
 #define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
 #endif
-extern void TornadoEffect_SetColorY(void *, float); /* StopCarObjectSE forwards its own float argument (f1 is left alone) */
+extern void TornadoEffect_SetColorY(TornadoEffect *fx, float y); /* StopCarObjectSE forwards its own float argument (f1 is left alone) */
 extern void TornadoEffect_SetSpinAngle(TornadoEffect *, float);
 extern void TornadoEffect_SetTargetLean(TornadoEffect *, float);
 extern void TornadoEffect_SetSecondaryVisualState(TornadoEffect *, int, int);
@@ -315,7 +315,7 @@ extern void TornadoEffect_SetModelMatrix(TornadoEffect *obj, float *m);
 extern void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *obj, float x, float y, float z);
 extern void TornadoEffect_TriggerShadowArea(TornadoEffect *obj);
 extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
-extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
+extern void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *fx, float scale);
 extern struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
 extern void WarpZone_CalcExitPosition(struct WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
 extern int WarpZone_FindContaining(struct WarpDashMgr *mgr, float x, float y, float z);
@@ -4220,13 +4220,13 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
 
 void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus__15ItemEffectTableFv */
     ItemEffectBus *bus;
-    void *fx;
+    TornadoEffect *fx;
     unsigned char hit;
     float s;
     float c;
 
     bus = this->owner->driver->itemBus;
-    fx = this->owner->tornado.get();
+    fx = (TornadoEffect *)this->owner->tornado.get(); /* the cast to its own type keeps fx in r30 (without it fx and the bus trade r30/r31) */
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, 0x200000ULL) == 1 && Flags_Test(fl, 0x4000000000000000ULL) == 1) {
