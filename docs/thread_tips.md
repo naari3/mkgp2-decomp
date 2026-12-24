@@ -6849,6 +6849,29 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## A pointer read twice with nothing stored between: two inline accessors (12-24)
+
+clEnemyThink::Collide was held by `#pragma opt_common_subs off`. All the
+pragma bought was one instruction: the target reads `driver->itemBus`
+again for the store that follows two flag tests, with the driver pointer
+itself still shared (`lwz r5, 0x304(r7)`). No store or call lies between
+the two reads, so the natural `drv->itemBus` twice (or `driver.p->itemBus`
+twice) shares the bus pointer too. What gives the target is the bus reached
+through two inline functions, both times:
+
+    static inline KartDriver *ThinkDriver(clEnemyThink *t) { return (KartDriver *)t->driver.p; }
+    static inline ItemEffectBus *DriverItemBus(KartDriver *k) { return k->itemBus; }
+    ... DriverItemBus(ThinkDriver(self))->mask ...
+    DriverItemBus(ThinkDriver(self))->nextTarget = other;
+
+One accessor is not enough (either one alone, or one doing both reads,
+shares everything). Same "one round" behaviour as the loop note below: the
+inner calls' results are merged, the outer reads were different expressions
+when the compiler looked. Sign: a second-level pointer (`a->b->c`) whose
+middle link is loaded again while the first link stays in its register, and
+no store, call or volatile between. Worth trying on marks that keep a value
+"live" or read it "a second time" through a volatile.
+
 ## Offsets not moved out of a loop: the base is assigned inside it (12-24)
 
 clCSSceneCardBrowse::DrawTimeAttackData was held by `#pragma

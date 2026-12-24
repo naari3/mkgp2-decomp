@@ -671,18 +671,15 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 }
 
 /* 0x801E66B4: pushed by another kart */
-/* fakematch (pragma): opt_common_subs off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * What the pragma buys is one instruction (12-24): the target reads the
- * driver's item bus a second time for `nextTarget = other` (`lwz r5,
- * 0x304(r7)`, the driver itself still in r7), and without the pragma the
- * pointer read for the first flag test is reused (127 instructions for 128).
- * Nothing is stored or called between the two reads in the output. Tried:
- * no `drv` local (`driver.p->itemBus` written twice), no `self`/`other`
- * copies, HasFlag taking its arguments by reference or through a pointer, a
- * 64-bit wrapper struct by value, the result through a reference, a bool
- * helper on the bus. */
-#pragma opt_common_subs off
+/* The kart this controller drives, and a kart's item bus. Collide reaches
+ * the bus through both, twice: the compiler then shares the driver pointer
+ * but reads the bus again for `nextTarget = other` (`lwz r5, 0x304(r7)`), as
+ * the target does. With the two reads written out (`driver.p->itemBus`, with
+ * or without a local) the bus pointer is shared as well, one instruction
+ * short; that form was held by `#pragma opt_common_subs off` until 12-24. */
+static inline KartDriver *ThinkDriver(clEnemyThink *think) { return (KartDriver *)think->driver.p; }
+static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->itemBus; }
+
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;
     clEnemyThink *self = this;
@@ -690,13 +687,11 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     float *m;
     float dx, dy, dz;
     float distance, strength;
-    KartDriver *drv;
     if (!other) return 0;
     status = other->itemBus;
-    drv = (KartDriver *)self->driver.p;
-    if (HasFlag(drv->itemBus->mask, 0x80) == 1) return 0;
+    if (HasFlag(DriverItemBus(ThinkDriver(self))->mask, 0x80) == 1) return 0;
     if (HasFlag(status->mask, 0x80) == 1) return 0;
-    drv->itemBus->nextTarget = other;
+    DriverItemBus(ThinkDriver(self))->nextTarget = other;
     m = KartDriver_GetKartRootMtx(other);
     dx = m[3] - self->position.x;
     dy = m[7] - self->position.y;
@@ -710,7 +705,6 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     if (((status->mask & 0x20000000) != 0)) self->steering.p->ForcePosture(2);
     return 1;
 }
-#pragma opt_common_subs reset
 
 /* 0x801E6670, 0x801E65B8 */
 /* Start an item effect for `duration` frames: confirm it on the item bus
