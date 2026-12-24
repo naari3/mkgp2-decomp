@@ -2,6 +2,7 @@
 #define KART_COLLISION_PRIVATE_H
 #include "game/kartmove/speed_private.h"
 #include "game/types/Vec3c.h"
+#include "game/Terrain.h"
 struct KartCollisionParams {
     unsigned char pad0[0x90];
     Vec3 probes[4];
@@ -47,8 +48,6 @@ struct KartCollisionState {
     Vec3 wallPoint;
 };
 extern "C" {
-unsigned char Terrain_RaycastWall(const void*, const void*, void*, void*);
-unsigned char Terrain_GetGroundHeightWithPenetration(const void*, float*, void*, void*, float);
 float Saturate_Double(float, float, float);
 double cos(double);
 double sin(double);

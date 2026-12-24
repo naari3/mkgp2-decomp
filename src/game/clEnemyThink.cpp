@@ -14,6 +14,7 @@
 #include "game/types/size_t.h"
 #include "game/ItemTracker.h"
 #include "game/KartItem.h"
+#include "game/Terrain.h"
 #include "game/GameIds.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/Vec3c.h"
@@ -146,7 +147,6 @@ void RenderObj_ToggleLapSegment(KartDriver *,int),KartPhysics_UpdateSmoothing(cl
 KCMatrix *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *);
 AIPosition *PhysicsState_GetPositionPtr(clEnemyRunInterface *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
-unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *,int *,float);
 void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *,float,float,float),TornadoEffect_SetModelMatrix(TornadoEffect *,const KCMatrix *);
 unsigned char ShadowAreaMgr_QueryPoint(const class clShadowManager *,float,float,float);
 void TornadoEffect_TriggerShadowArea(TornadoEffect *);
@@ -294,7 +294,7 @@ static inline void TransformRearPoint(const Vec &point, const KCMatrix &matrix,
     }
 }
 
-static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color);
+static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, unsigned int &color);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
 extern "C" void KartController_Update(clEnemyThink *self) {
     if (!self->path) return;
@@ -416,7 +416,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     RenderObj_ItemStateMachine_Timed(self->driver.p,0,angular,speed);
     Vec offset,normal,right,left;
     float ground;
-    int color;
+    unsigned int color;
     TornadoEffect *tornado=UpdateTerrainColors(self,mat,left,right,normal,ground,color);
     const Vec *offsetData=&sKartAttachOffset;
     offset.x=offsetData->x; offset.y=offsetData->y; offset.z=offsetData->z;
@@ -866,7 +866,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color) {
+static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, unsigned int &color) {
     TornadoEffect *tornado=self->tornado.p;
     TornadoEffect_SetTireStrengthAndRate(tornado,0.0f,1.0f);
     int c0,c1; // Inline locals permit the shared zero to coalesce.
