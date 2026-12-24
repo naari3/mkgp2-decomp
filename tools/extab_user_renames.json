@@ -7900,6 +7900,7 @@
     "@2472": "@eti_8002ABFC"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
+    "SetViewport__8clShadowFffffff": "SceneRender_SetViewportRect",
     "#preserve_comment": "1",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
     "@1036": "@etb_80009A68",

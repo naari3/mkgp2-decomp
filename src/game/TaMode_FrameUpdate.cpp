@@ -466,7 +466,7 @@ int clGameTimeAttack::Update()
     float accel = 0.0f;
     float steer, brake;
     signed char coins;
-    void *camera;
+    clShadow *camera;
     signed char started;
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (tafu::g_taSound) tafu::g_taSound->Update(__ptmf_test(taMemberFunction) != 0);
@@ -593,7 +593,7 @@ int clGameTimeAttack::Update()
             CObj_ApplyViewport(scene, &book->target);
         }
         camera = tafu::g_raceCamera;
-        SceneRender_SetViewportRect(camera,
+        camera->SetViewport(
             (tafu::g_carObjects[0])->GetTransformMatrix()[12],
             (tafu::g_carObjects[0])->GetTransformMatrix()[13],
             (tafu::g_carObjects[0])->GetTransformMatrix()[14],
