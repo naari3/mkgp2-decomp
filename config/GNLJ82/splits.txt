@@ -2045,7 +2045,7 @@ game/CoinSystem.c:
 	.rodata     start:0x8035C240 end:0x8035C678
 	.data       start:0x8048E4B8 end:0x8048E4E4
 	.bss        start:0x80677CC8 end:0x80677CD8
-	.sbss       start:0x806D1528 end:0x806D1548
+	.sbss       start:0x806D1528 end:0x806D1550
 	.sdata2     start:0x806D73E8 end:0x806D7480
 
 game/csAnim.cpp:
@@ -3927,6 +3927,7 @@ game/clFlowItem.cpp:
 	.rodata     start:0x803DC0C0 end:0x803DC318
 	.data       start:0x804EE520 end:0x804EE55C
 	.sdata      start:0x806D0728 end:0x806D0798
+	.sbss       start:0x806D1A88 end:0x806D1A90
 	.sdata2     start:0x806DB888 end:0x806DB970
 
 game/ItemSelectChoiceInit.cpp:
