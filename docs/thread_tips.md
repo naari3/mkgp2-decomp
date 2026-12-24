@@ -6999,6 +6999,12 @@ adjacent, is the home.
   its place). Not tried: MathLib.c (lane 3), car.cpp (lane 1),
   clEnemyThink.cpp and clEnemyRunInterface.cpp (lane 1); in those the
   root is often part of a larger helper with a reference result.
+- Reference counters that stay (tried 17:36Z, all same size, registers
+  differ): ThinkBoxCreate.cpp FrameUpdatePairs, FrameFindRank and
+  UpdateRecords with a counter of their own; UpdateRecords written out
+  in clEnemyThinkBoxVSsvr::Update with the function's `i` (with `record`
+  or a new local, with `position.z` or a copy of it); EnmyFaceEffect.cpp
+  TransformQuads and DrawQuads with local counters.
 - HomingMarker.cpp: `PulsePhase(float sample, float &out)` was not needed.
   Pulse computing on its own parameter, and the lock-on case on its own
   local (`float t = WrapFloat(...); if (t >= 5.0f) t = ...`), give the same
