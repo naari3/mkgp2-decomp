@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-unsigned int Terrain_ApplyCup2FlagPatch(int flags);
+unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags);
 
 #ifdef __cplusplus
 }

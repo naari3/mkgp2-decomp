@@ -1,3 +1,5 @@
+#define VFXSLOT_OWNER
+#include "game/VfxSlot.h"
 #include "game/types/VfxSlot.h"
 #include "game/types/Vec3.h"
 #include "game/types/Vec.h"

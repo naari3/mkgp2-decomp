@@ -9,10 +9,14 @@
 extern "C" {
 #endif
 
+#ifndef COURSEUITABLES_OWNER /* the callers' view; CourseUiTables.c defines it as `int Course_GetPreviewAnimId(int cup, int round, int second)` */
 short Course_GetPreviewAnimId(int, int, int);
+#endif
 float Course_GetRecordCursorX(int cup, int longRound);
 short Cup_GetPanelSpriteId(int);
+#ifndef COURSEUITABLES_OWNER /* the callers' view; CourseUiTables.c defines it as `int GetCourseShortIdByCupAndMirror(int cup, int round)` */
 short GetCourseShortIdByCupAndMirror(int, int);
+#endif
 
 #ifdef __cplusplus
 }
