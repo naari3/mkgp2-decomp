@@ -6897,6 +6897,30 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## A constant that must stay a variable: an enum-typed local (12-24)
+
+Third of the enum notes. In the two expanded copies of the default course
+reset (clGame.c) the second rank row is written with a register holding 1,
+and that register is a variable of the expanded function: it is coloured
+with the function's locals, before the row cursor. An `int` local set to 1,
+or the literal, is propagated; the constant then lives in a later
+temporary, and the cursor and the 1 trade registers (53 lines). The
+fakematch kept the local with `opt_dead_assignments off`. An enum-typed
+local (`RoundLength longRound; longRound = ROUND_LONG; ... p->b =
+longRound;`) is not propagated and matches with no pragma. The same thing
+replaces `opt_propagation off` in ItemWnd::ShowItem (csSceneCoinMilage.cpp;
+a second pragma is still needed there).
+
+In short, for the optimizer an enum value is opaque where an int is not:
+no mask for `c ? A : B`, no folding of a test on it, no propagation of a
+local holding it. A pragma mark that switches off propagation, dead
+assignments or common subexpressions around one value is worth one try
+with an enum type for that value.
+
+Also from clGame's constructor: `lbz; extsb; subi; extsb` (sign extension
+twice) is `signed char c = (signed char)field; ... (signed char)(c - 1)`
+with the first cast written; without it the first extsb is dropped.
+
 ## Every saved register one off: one temporary too many (12-24)
 
 Symptom: all instructions right, the saved registers permuted through the

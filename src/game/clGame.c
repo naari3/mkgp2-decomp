@@ -4460,9 +4460,6 @@ extern BackupData g_backupData;
 }
 
 
-/* fakematch (pragma): the inlined default reset needs its local `longRound`
- * kept as a variable; see SetDefaultCourseParams. */
-#pragma opt_dead_assignments off
 clGame::clGame() {
     int slot;
     bool noCredit;
@@ -4470,7 +4467,8 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (g_displayContextBanksInit != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            signed char fill = (signed char)(g_backupData.cabinet - 1);
+            signed char cabinet = (signed char)g_backupData.cabinet;
+            signed char fill = (signed char)(cabinet - 1);
             memset(g_displayContextBanks + bank * 0x8000, fill, 0x8000);
         }
         g_displayContextBanksInit = 1;
@@ -4631,10 +4629,6 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
     g_rankSlotCount = 0;
 }
 
-#pragma push
-/* fakematch (pragma): the inlined default reset needs its local `longRound`
- * kept as a variable; see SetDefaultCourseParams. */
-#pragma opt_dead_assignments off
 void RaceFlow_ResetState_FullColdInit(void)
 {
     memset(&g_playerData, 0, 0x1DC);
@@ -4662,7 +4656,6 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_allCupsComplete[1] = 0;
     g_allCupsComplete[2] = 0;
 }
-#pragma pop
 
 
 /* ==== PlayerData_ResetForFlow.c ==== */
@@ -4724,13 +4717,18 @@ extern "C" {
  *    char)g_backupData.cabinet;` and fills with `(signed char)(cabinet -
  *    1)`: the target sign-extends twice, and the pragma was keeping the
  *    first extension as well.
- * Two things are open, so nothing is changed yet. (1) An `inline`
+ * The enum local and the cabinet read are now in the source below, and the
+ * two pragmas are gone. Two things keep the second routine in place. (1) An `inline`
  * SetCourseParams is not generated out of line, and the image has it at
  * 0x8009CBFC in the middle of this file; a plain function is not expanded
  * by automatic inlining (also with always_inline) when it is defined
  * after its callers. (2) With the enum local the out-of-line copy loads
  * the 1 twice (249 instructions for 248); only the literal form above
  * matches it. */
+/* The long-round value of the second rank row. As an enum-typed local it
+ * stays a variable in the expanded copies (an int local or the literal is
+ * propagated, and the cursor and the 1 then trade registers). */
+enum RoundLength { ROUND_SHORT, ROUND_LONG };
 static inline void SetDefaultCourseParams(void)
 {
     int i;
@@ -4769,7 +4767,7 @@ static inline void SetDefaultCourseParams(void)
     if (!g_courseRanksInitialized) {
         RankEntry *p = g_raceResultRankEntries[0];
         RankSlot *rank = g_rankSlots;
-        int longRound;
+        RoundLength longRound;
 
         for (i = 0; i < 5; ++i, ++p) {
             p->a = 0;
@@ -4777,7 +4775,7 @@ static inline void SetDefaultCourseParams(void)
             p->score = 0.0f;
             p->time = 1000.0f;
         }
-        longRound = 1;
+        longRound = ROUND_LONG;
         for (i = 0; i < 5; ++i, ++p) {
             p->a = 0;
             p->b = longRound;
