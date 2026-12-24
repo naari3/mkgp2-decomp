@@ -155,7 +155,6 @@ static const IconPos s_iconPos[8] = {
  * challenge. Same frame shape as MiniGame_CoinChallenge_Update; adds the
  * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
  * counter icons and the nearest-shell arrow. */
-struct NkVec { float x, y, z; };
 /* empty out-of-line dtor is Vec3c_Dtor (renamed in extab_user_renames.json) */
 #include "game/types/Vec3c.h"
 #include "game/types/clInputInterface.h"
@@ -213,8 +212,8 @@ NkSlot *KartItem_GetCurrentISESlot(struct KartDriver *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
-void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
-float Vec3_Dot(NkVec *a, NkVec *b);
+void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
+float Vec3_Dot(Vec *a, Vec *b);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else
@@ -347,7 +346,7 @@ static inline int NkFindFreeShot(clCGameCoinBase *s) {
     return idx;
 }
 
-static inline void NkFireShot(clCGameCoinBase *s, NkVec *pos, NkVec *dir) {
+static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
     if (IsCardValid()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
         if (SoundMgr_IsActive(0xab) == 1) {
@@ -368,7 +367,7 @@ static inline void NkFireShot(clCGameCoinBase *s, NkVec *pos, NkVec *dir) {
     }
 }
 
-static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, Vec3c &vel) {
+static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit, Vec &dir, Vec3c &vel) {
     if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
         self->car->GetVelocity(&vel);
         dir.x = hit.x - pos->x;
@@ -523,9 +522,9 @@ int clCGameDK::Update()
     clInputInterface *input;
     float accel, brake;
     float (*mtx)[4];
-    NkVec pos;
-    NkVec hit;
-    NkVec dir;
+    Vec pos;
+    Vec hit;
+    Vec dir;
     int defeated;
 
     if (x34 == 0) {
@@ -571,7 +570,7 @@ int clCGameDK::Update()
     pos.y = mtx[1][3];
     pos.z = mtx[2][3];
     Vec3c vel;
-    NkVec target;
+    Vec target;
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
 
     {
