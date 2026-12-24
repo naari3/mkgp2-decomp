@@ -188,11 +188,7 @@ void HitMessageOverlay_Destroy(void);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
-#ifdef __MWERKS__
-void SetPlayerCarObject(struct clCarObject *car);
-#else /* this namespace declares SetPlayerCarObject with other types: a view of the same object */
-static inline void SetPlayerCarObject(clCarObject * a0) { ::SetPlayerCarObject(a0); }
-#endif
+void SetPlayerCarObject(clCarObject *car);
 void CoinSystem_Shutdown(void);
 void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
