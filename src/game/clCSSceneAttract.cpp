@@ -106,7 +106,7 @@ void PreloadItemResources(int id);
 struct HSD_JObj *ResolveJointByName(clNormal3D *root, const char *name);
 void SetResourceLoadingFlag(int on);
 extern void SoundChannels_ClearAll();
-void TexMgr_SetTexture(void *t, const char *fmt, ...);
+void TexMgr_SetTexture(struct TextManager *t, const char *fmt, ...);
 #include "game/TornadoEffect.h"
 #include "game/KartItemRender.h"
 extern void __construct_array();
@@ -173,10 +173,10 @@ extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void TextRenderer_Draw(void *a, void *b, int c);
+void TextRenderer_Draw(void *a, struct TextManager *b, int c);
 void *TextRenderer_GetInstance(void);
-void TexMgr_SetScale(void *t, float sx, float sy);
-void TexMgr_SetPos(void *t, float x, float y);
+void TexMgr_SetScale(struct TextManager *t, float sx, float sy);
+void TexMgr_SetPos(struct TextManager *t, float x, float y);
 extern void JObj_Hide();
 void clNormal3D_Exec(clNormal3D *o);
 void KartDriver_Dtor(void *p, int flag);
@@ -2070,9 +2070,9 @@ inline void clCSPartsSales::Update() {
         TexMgr_SetPos(this->arr, 280.0f, 16.0f);
         TexMgr_SetScale(this->arr, 1.0f, 1.0f);
         TextRenderer_Draw(TextRenderer_GetInstance(), this->arr, 0);
-        TexMgr_SetPos((char *)this->arr + 0x230, 280.0f, 32.0f);
-        TexMgr_SetScale((char *)this->arr + 0x230, 1.0f, 1.0f);
-        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)this->arr + 0x230, 0);
+        TexMgr_SetPos(&this->arr[1], 280.0f, 32.0f);
+        TexMgr_SetScale(&this->arr[1], 1.0f, 1.0f);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &this->arr[1], 0);
     }
     {
         Vec eye;
