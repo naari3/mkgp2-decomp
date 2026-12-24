@@ -26,7 +26,18 @@ void ObjectChain_Unused(float *out) {
  * `node` and the matrix pointer in the outermost level only (20 lines).
  * Reassigning `node` instead of `next` saves r26 as well (64 lines); the
  * order of the declarations, C or C++, and the accessor's return form do not
- * move the outer pair. Any extra node (`!= 0`, `const`) costs one level. */
+ * move the outer pair. Any extra node (`!= 0`, `const`) costs one level.
+ * 12-24, colouring trace of the natural form: the saved registers go obj,
+ * arg, cam, then the inner levels' temporaries (three take r28, two r27),
+ * then the outer `mtx` (r27, the lowest one handed out that its neighbours
+ * leave free), `next`, and `node` last (r28). For the target the outer
+ * matrix pointer has to be coloured while only r28 is handed out, that is
+ * ahead of the inner temporaries, so it is numbered above them here: a
+ * named local of the outermost level cannot be. Tried without effect: the
+ * pointer as a const local, the function compiled as C++, `next` const.
+ * `node->mtx` read directly after an inline setup (no pointer local) and
+ * the accessor repeated at each use change the size (267, 207, 311
+ * instructions). */
 void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, void *obj, float hi, float lo) {
     {
         ChainMtx *mtx;
