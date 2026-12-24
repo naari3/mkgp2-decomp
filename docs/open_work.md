@@ -528,10 +528,9 @@ What the 35 left are:
   (EffectKey is a five-word magic-stick key, not CSAnimKey; BubbleParticle is not Ember;
   DKBirdMarker / JDCamera, Debris / KartTireFX, ArrowLayout / RivalAvoidanceCandidate,
   WaterItem / ShadowEntry, Ostrich / clWarpAutoRun likewise), so nothing to fold.
-- SpriteSlot.c SpriteSlotInit: SpriteSlot typing belongs to the third lane.
-  Not a copy (12-23, lane 3): SpriteSlotInit keeps a scale at 0x18 and a position at 0x1C
-  where the merged SpriteSlot has alpha and r, g, b, and a completed flag at 0xA where it
-  has state; folding it needs the merged SpriteSlot split back by user first.
+- SpriteSlot.c SpriteSlotInit: folded into SpriteSlot (lane 2, 12-24 10:07Z). Its
+  "scale" at 0x18 and "position" at 0x1C are the alpha and r, g, b the initialisers set
+  to 1 (Object_SetColorRGBA reads them), and its completed flag at 0xA is SpriteSlot.state.
 - Kept, kartmove/KartMovement.cpp SpeedCurve / SpeedCurveTbl (MovementSettings /
   KartSpeedCurve): the file's views are tied to KartMovement_Dtor matching (see
   docs/thread_tips.md, the reverted KartMovement view unification); fold them together with that.
