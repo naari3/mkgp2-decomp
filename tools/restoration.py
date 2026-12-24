@@ -295,9 +295,33 @@ def unnamed_in_source(P, syms, root):
             except OSError:
                 pass
     secs = P.DATA_SECS + ('.bss', '.sbss', '.sbss2')
-    left = [n for n, sec, a, z, k in syms if k == 'object' and sec in secs
-            and not n.startswith(('gap_', 'pad_')) and P.UNNAMED.search(n) and n in words]
-    return {'unnamed_in_source': len(left)}
+    unnamed = [(n, sec) for n, sec, a, z, k in syms if k == 'object' and sec in secs
+               and not n.startswith(('gap_', 'pad_')) and P.UNNAMED.search(n)]
+    left = [n for n, sec in unnamed if n in words]
+    # The rest are what the compiler made without a name in the original too
+    # (counted apart since 2026-12-24): string literals, floating-point pool
+    # constants, and other literal or pool entries. extab / extabindex are not
+    # in these counts at all.
+    tags = {}
+    try:
+        for line in open(os.path.join(root, 'config', 'GNLJ82', 'symbols.txt'), encoding='utf-8'):
+            m = re.match(r'(\S+) = [^;]*;.*\bdata:(\w+)', line)
+            if m:
+                tags[m.group(1)] = m.group(2)
+    except OSError:
+        pass
+    made = collections.Counter()
+    for n, sec in unnamed:
+        if n in words:
+            continue
+        t = tags.get(n)
+        if t == 'string':
+            made['strings'] += 1
+        elif t in ('float', 'double') or sec == '.sdata2':
+            made['consts'] += 1
+        else:
+            made['other'] += 1
+    return {'unnamed_in_source': len(left), 'compiler_made': dict(made)}
 
 
 def collect(root=ROOT, dol=None):
@@ -356,6 +380,9 @@ def summary(d):
                      dsym_total=y['data']['total'], dsym_named=y['data']['named'])
     if ok('symbols_left'):
         s.update(dsym_unnamed_in_src=d['symbols_left']['unnamed_in_source'])
+        made = d['symbols_left'].get('compiler_made') or {}
+        s.update(dsym_made_strings=made.get('strings', 0), dsym_made_consts=made.get('consts', 0),
+                 dsym_made_other=made.get('other', 0))
     if ok('offsets'):
         s.update(offset_accesses=d['offsets']['accesses'])
     if ok('units'):
@@ -395,8 +422,11 @@ def table(s):
         ('Members still called unk_/field_', '%s' % g('unk_members'), ''),
         ('Initialised data defined by the unit that uses it', '%s / %s bytes' % (g('data_in_tu'), g('data_total')), pct(g('data_in_tu', 0), g('data_total', 0))),
         ('Functions with a name', '%s / %s' % (g('fn_named'), g('fn_total')), pct(g('fn_named', 0), g('fn_total', 0))),
-        ('Data symbols with a name', '%s / %s' % (g('dsym_named'), g('dsym_total')), pct(g('dsym_named', 0), g('dsym_total', 0))),
+        ('Data symbols with a name (of those that need one)', '%s / %s' % (g('dsym_named'), g('dsym_named', 0) + g('dsym_unnamed_in_src', 0)),
+         pct(g('dsym_named', 0), g('dsym_named', 0) + g('dsym_unnamed_in_src', 0))),
         ('  unnamed ones a source still uses by name', '%s' % g('dsym_unnamed_in_src'), ''),
+        ('  left out: unnamed in the original too (strings / constants / other)', '%s / %s / %s'
+         % (g('dsym_made_strings'), g('dsym_made_consts'), g('dsym_made_other')), ''),
         ('Accesses by byte offset', '%s' % g('offset_accesses'), ''),
         ('Source units still named by address', '%s / %s' % (g('units_addr_named'), g('units')), pct(g('units_addr_named', 0), g('units', 0))),
         ('Data-only units', '%s' % g('units_data_only'), ''),
