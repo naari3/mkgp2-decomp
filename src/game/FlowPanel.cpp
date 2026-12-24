@@ -59,10 +59,10 @@ FlowPanel::FlowPanel() {
     }
     for (int i = 0; i < 3; i++) {
         texts[i] = new TextManager;
-        TexMgr_SetTexture(texts[i], "");
+        texts[i]->SetTexture("");
         texts[i]->advance = scale;
         texts[i]->font = 1;
-        TexMgr_SetScale(texts[i], spacing, spacing);
+        texts[i]->SetScale(spacing, spacing);
     }
     nextLayout = -1;
     queued = 0;
@@ -123,7 +123,7 @@ static inline void ClosePanel(FlowPanel *self) {
         Sprite_SetAnimTime(self->labelA, 0.0f);
         self->labelA->layer = self->layer;
         for (int i = 0; i < 3; i++) {
-            TexMgr_SetTexture(self->texts[i], "");
+            self->texts[i]->SetTexture("");
             self->texts[i]->color = 0xFFFFFF00;
         }
         ResCtrl_Clear(self->icons[1]);
@@ -342,13 +342,13 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
     if (isJapanese() == 1 && self->layout == 8) {
         FKPosition p;
         p = g_flowKartPositions[0] + g_flowKartPositions[4];
-        TexMgr_SetPos(self->texts[0], p.x - 10.0f, p.y);
+        self->texts[0]->SetPos(p.x - 10.0f, p.y);
         p = g_flowKartPositions[0] + g_flowKartPositions[5];
-        TexMgr_SetPos(self->texts[1], p.x - 10.0f, p.y);
+        self->texts[1]->SetPos(p.x - 10.0f, p.y);
         p = g_flowKartPositions[0] + g_flowKartPositions[6];
-        TexMgr_SetPos(self->texts[2], p.x - 10.0f, p.y);
+        self->texts[2]->SetPos(p.x - 10.0f, p.y);
         for (int i = 0; i < 3; i++) {
-            TexMgr_SetScale(self->texts[i], 0.7f, 0.7f);
+            self->texts[i]->SetScale(0.7f, 0.7f);
         }
     }
 }
@@ -374,10 +374,10 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     else this->labelA=new Sprite(0x10,1,0);
     FKSetSpritePos(this->labelA,g_flowKartPositions[0].x,g_flowKartPositions[0].y);
     this->labelA->layer=this->layer;
-    TexMgr_SetTexture(this->texts[0],entry->text[0]);
-    TexMgr_SetTexture(this->texts[1],entry->text[1]);
-    TexMgr_SetTexture(this->texts[2],entry->text[2]);
-    for(i=0;i<3;++i) TexMgr_SetAlign(this->texts[i],entry->mode);
+    this->texts[0]->SetTexture(entry->text[0]);
+    this->texts[1]->SetTexture(entry->text[1]);
+    this->texts[2]->SetTexture(entry->text[2]);
+    for(i=0;i<3;++i) this->texts[i]->SetAlign(entry->mode);
     if (entry->mode==1) {
         p = g_flowKartPositions[0] + g_flowKartPositions[1];
         FKPlaceText(this->texts[0], p);
@@ -396,8 +396,8 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     float scale;
     if (isJapanese() == 0) scale=g_flowPanelTextScale; else scale=g_flowPanelTextScaleJP;
     for(i=0;i<3;++i) {
-        TexMgr_SetScale(this->texts[i],scale,scale);
-        TexMgr_ApplyAlign(this->texts[i]);
+        this->texts[i]->SetScale(scale,scale);
+        this->texts[i]->ApplyAlign();
         this->texts[i]->color=0xFFFFFF00;
     }
     ResCtrl_Clear(this->icons[1]);
@@ -452,7 +452,7 @@ void FlowPanel::Close() {
     Sprite_SetAnimTime(this->labelA, 0.0f);
     this->labelA->layer = this->layer;
     for (i = 0; i < 3; i++) {
-        TexMgr_SetTexture(this->texts[i], "");
+        this->texts[i]->SetTexture("");
         this->texts[i]->color = -0x100;
     }
     ResCtrl_Clear(this->icons[1]);
@@ -512,7 +512,7 @@ void FlowPanel::SetPos(float x, float y) {
 
 
 void FlowPanel::SetText(const char *text, int idx) {
-    TexMgr_SetTexture(this->texts[idx], text);
+    this->texts[idx]->SetTexture(text);
 }
 
 /* Defined last, so that no use folds them. */

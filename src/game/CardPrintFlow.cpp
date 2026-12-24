@@ -26,21 +26,21 @@ void clRsCardT1::DrawError() {
     ctrl.SetColor(255);
     SpriteHandle_DrawOnce(&ctrl, 6);
     TextManager text;
-    TexMgr_SetAlign(&text, 1);
+    text.SetAlign(1);
     text.font = 1;
     text.advance = (-2.0f);
     text.color = ~0U;
-    TexMgr_SetPos(&text, 320.0f, 240.0f);
-    TexMgr_SetTexture(&text, GetTextureByIdAndLang(153, -1));
-    TexMgr_ApplyAlign(&text);
+    text.SetPos(320.0f, 240.0f);
+    text.SetTexture(GetTextureByIdAndLang(153, -1));
+    text.ApplyAlign();
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
-    TexMgr_SetPos(&text, 320.0f, 270.0f);
-    TexMgr_SetTexture(&text, GetTextureByIdAndLang(g_printErrorCaptions[error].texture, -1));
-    TexMgr_ApplyAlign(&text);
+    text.SetPos(320.0f, 270.0f);
+    text.SetTexture(GetTextureByIdAndLang(g_printErrorCaptions[error].texture, -1));
+    text.ApplyAlign();
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
-    TexMgr_SetPos(&text, 320.0f, 300.0f);
-    TexMgr_SetTexture(&text, "E%d", g_printErrorCaptions[error].code);
-    TexMgr_ApplyAlign(&text);
+    text.SetPos(320.0f, 300.0f);
+    text.SetTexture("E%d", g_printErrorCaptions[error].code);
+    text.ApplyAlign();
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
 }
 

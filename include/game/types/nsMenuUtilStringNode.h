@@ -18,9 +18,9 @@ public:
         tracks[3].SetAll(x, x, MENUNODE_ONE, MENUNODE_ZERO, x);
         tracks[4].SetAll(y, y, MENUNODE_ONE, MENUNODE_ZERO, y);
         text.font = 1;
-        TexMgr_SetAlign(&text, 1);
-        TexMgr_SetTextureW(&text, str);
-        TexMgr_ApplyAlign(&text);
+        text.SetAlign(1);
+        text.SetTextureW(str);
+        text.ApplyAlign();
         red = 255;
         green = 255;
         blue = 255;
@@ -29,7 +29,7 @@ public:
     }
     void SetSpacing(int spacing) {
         text.advance = spacing;
-        TexMgr_ApplyAlign(&text);
+        text.ApplyAlign();
     }
 #ifdef NSMENUUTIL_STRINGNODE_INLINE
     inline virtual ~clStringNode();

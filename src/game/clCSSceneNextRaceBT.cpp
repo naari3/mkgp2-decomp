@@ -154,7 +154,7 @@ void clCSSceneNextRaceBT::Update() {
         if (scroll <= -scrollMin) {
             scroll = scrollMin;
         }
-        TexMgr_SetPos(text->tm(), scroll, 320.0f);
+        (text->tm())->SetPos(scroll, 320.0f);
         waiter->Update();
         panel->Update(0);
         box->Cull();
@@ -239,8 +239,8 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     box->Cull();
     text = new TextSprite;
     text->font = 1;
-    TexMgr_SetTexture((TextManager *)text, GetTextureByIdAndLang(0x74, -1));
-    TexMgr_SetPos(text->tm(), scroll, 320.0f);
+    ((TextManager *)text)->SetTexture(GetTextureByIdAndLang(0x74, -1));
+    (text->tm())->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
     prompt->SetFrontPos(170.0f, 450.0f);
     prompt->SetFrontHandlePos(254.0f, 452.0f);
@@ -248,11 +248,11 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     prompt->SetBackHandlePos(433.0f, 452.0f);
     SpritePairOwner_Reset(prompt);
     prompt->FadeIn();
-    TexMgr_SetAlign(text->tm(), 2);
-    TexMgr_ApplyAlign(text->tm());
+    (text->tm())->SetAlign(2);
+    (text->tm())->ApplyAlign();
     scrollMin = -text->cursorX;
-    TexMgr_SetAlign(text->tm(), 0);
-    TexMgr_ApplyAlign(text->tm());
+    (text->tm())->SetAlign(0);
+    (text->tm())->ApplyAlign();
     SetSyncTarget(0x31);
     SetLocalPcbRole(5);
     PlayStats_IncPlayCount();

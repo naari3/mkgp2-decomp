@@ -271,11 +271,11 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     flag=0; state=0; selection=-1;
     SetupBgSprites(0);
     text=new C8Text;
-    TexMgr_SetTexture(text,Item_GetLocalizedName(0x7D));
+    text->SetTexture(Item_GetLocalizedName(0x7D));
     text->color=0xE02020FF;
     for(int i=0;i<3;i++) {
         texts[i]=new C8Text;
-        TexMgr_SetTexture(texts[i],Item_GetLocalizedAsset(0x7D,i));
+        texts[i]->SetTexture(Item_GetLocalizedAsset(0x7D,i));
     }
     params[0]=SpriteAnim_FindParam(sprite,0x1ECD);
     params[1]=SpriteAnim_FindParam(sprite,0x1ECF);
@@ -366,13 +366,13 @@ int clFlowTaPlease::Update() {
     SpriteAnimSample pos;
     RumbleUpdate();
     SpriteAnim_Sample(this->sprite, (int)(*this->params[0]), &pos);
-    TexMgr_SetPos(this->text, pos.x, pos.y);
+    this->text->SetPos(pos.x, pos.y);
     SpriteAnim_Sample(this->sprite, (int)(*this->params[1]), &pos);
-    TexMgr_SetPos(this->texts[0], pos.x, pos.y);
+    this->texts[0]->SetPos(pos.x, pos.y);
     SpriteAnim_Sample(this->sprite, (int)(*this->params[2]), &pos);
-    TexMgr_SetPos(this->texts[1], pos.x, pos.y);
+    this->texts[1]->SetPos(pos.x, pos.y);
     SpriteAnim_Sample(this->sprite, (int)(*this->params[3]), &pos);
-    TexMgr_SetPos(this->texts[2], pos.x, pos.y);
+    this->texts[2]->SetPos(pos.x, pos.y);
     Sprite_AdvanceAnim(this->sprite, 0.0165f);
     SpritePairOwner_Tick(this->prompt.get());
     C8SpriteBox *badge = this->box.get();

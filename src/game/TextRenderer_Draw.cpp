@@ -1013,11 +1013,9 @@ int vsprintf(char *, const char *, va_list);
 void *memset(void *dst, int c, unsigned int n);
 }
 
-extern "C" {
-
-
 /* Lays the glyphs out for the alignment: cursorX from the line width. */
-void TexMgr_ApplyAlign(TextManager *label) {
+void TextManager::ApplyAlign() {
+    TextManager *label = this;
     float width = 0.0f;
     float spacing = label->advance;
     float narrow;
@@ -1063,7 +1061,8 @@ void TexMgr_ApplyAlign(TextManager *label) {
 }
 
 /* 0 left, 1 centre, 2 right; anything else is left. */
-void TexMgr_SetAlign(TextManager *text, int align) {
+void TextManager::SetAlign(int align) {
+    TextManager *text = this;
     if (align < 1 || align > 2) {
         text->align = 0;
         return;
@@ -1072,14 +1071,13 @@ void TexMgr_SetAlign(TextManager *text, int align) {
 }
 
 /* 1 draws at text->z (TexMgr_SetPosZ); anything else is 0. */
-void TexMgr_SetMode(TextManager *text, int mode) {
+void TextManager::SetMode(int mode) {
+    TextManager *text = this;
     if (mode != 0 && mode != 1) {
         text->mode = 0;
         return;
     }
     text->mode = mode;
-}
-
 }
 
 static inline unsigned short LookupWide(const char *cursor) {
@@ -1126,11 +1124,12 @@ static inline void DecodeText(TextManager *self, char *cursor) {
     }
 }
 
-extern "C" void TexMgr_SetTextureW(TextManager *self, const unsigned short *format, ...) {
+void TextManager::SetTextureW(const void *format, ...) {
+    TextManager *self = this;
     unsigned short narrowFormat[0x200];
     char buffer[0x200];
     va_list args;
-    wcscpy(narrowFormat, format);
+    wcscpy(narrowFormat, (const unsigned short *)format);
     int enabled = OSDisableInterrupts();
     va_start(args, format);
     vsprintf(buffer, (const char *)narrowFormat, args);
@@ -1139,7 +1138,8 @@ extern "C" void TexMgr_SetTextureW(TextManager *self, const unsigned short *form
     DecodeText((TextManager *)self, buffer);
 }
 
-extern "C" void TexMgr_SetTexture(TextManager *self, const char *format, ...) {
+void TextManager::SetTexture(const char *format, ...) {
+    TextManager *self = this;
     char buffer[0x200];
     va_list args;
     int enabled = OSDisableInterrupts();
@@ -1150,27 +1150,27 @@ extern "C" void TexMgr_SetTexture(TextManager *self, const char *format, ...) {
     DecodeText((TextManager *)self, buffer);
 }
 
+void TextManager::SetAngle(float angle) {
+    this->angle = angle;
+}
+
+void TextManager::SetScale(float sx, float sy) {
+    scaleX = sx;
+    scaleY = sy;
+}
+
+void TextManager::SetPosZ(float x, float y, float z) {
+    this->x = x;
+    this->y = y;
+    this->z = z;
+}
+
+void TextManager::SetPos(float x, float y) {
+    this->x = x;
+    this->y = y;
+}
+
 extern "C" {
-
-void TexMgr_SetAngle(TextManager *text, float angle) {
-    text->angle = angle;
-}
-
-void TexMgr_SetScale(TextManager *text, float sx, float sy) {
-    text->scaleX = sx;
-    text->scaleY = sy;
-}
-
-void TexMgr_SetPosZ(TextManager *text, float x, float y, float z) {
-    text->x = x;
-    text->y = y;
-    text->z = z;
-}
-
-void TexMgr_SetPos(TextManager *text, float x, float y) {
-    text->x = x;
-    text->y = y;
-}
 
 void TexMgr_Init(void *self) {
     TextManager *t = (TextManager *)self;

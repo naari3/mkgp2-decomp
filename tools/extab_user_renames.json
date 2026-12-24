@@ -529,6 +529,9 @@
     "@1870": "@eti_8002894C"
   },
   "src/game/clFlowRoulette.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "@328": "@etb_80014720",
     "@329": "@eti_80027E6C",
@@ -853,6 +856,8 @@
     "@748": "@eti_800217D0"
   },
   "src/game/CardPrinterChecker_Draw.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "@25": "@etb_80009328",
@@ -1264,6 +1269,10 @@
     "@1810": "lbl_8049155C"
   },
   "src/game/misc3d/Draw2D.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor",
@@ -1690,6 +1699,9 @@
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "StlList_InitEmpty"
   },
   "src/game/clFlowItem.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
@@ -2324,6 +2336,12 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/clFlowCard.cpp": {
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "ShowLabels<8KeyLabel>__FPC8KeyLabelii": "KeyLabel_ShowList",
     "__dt__Q23std56vector<P11TextManager,Q23std25allocator<P11TextManager>>Fv": "TextManagerVector_Dtor",
     "__dt__Q23std44vector<P6Sprite,Q23std19allocator<P6Sprite>>Fv": "SpriteVector_Dtor",
@@ -2543,6 +2561,8 @@
     "@4818": "lbl_8049A9DC"
   },
   "src/game/clFlowTaPlease.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "#preserve_comment": "1",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -3260,6 +3280,11 @@
     "@29": "PushPrompt_rodata_803607A8"
   },
   "src/game/ResultFx.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__RTTI__17clCSPartsInerface": "data_8048E548_data_806CF694",
@@ -3535,6 +3560,9 @@
     "@1003": "lbl_803F0AC8"
   },
   "src/game/KartAlertPanel.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@643": "@etb_8001EBD4",
     "@644": "@eti_8002B838",
@@ -3648,6 +3676,7 @@
     "@879": "@eti_8002B934"
   },
   "src/game/TitleNameHudUpdate.cpp": {
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "#preserve_comment": "1",
     "@638": "@etb_8001EF8C",
     "@639": "@eti_8002B940",
@@ -3747,6 +3776,8 @@
     "@501": "sdata_806D09E8_data_804F20A8"
   },
   "src/game/ItemViewer.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "@544": "@etb_8001F184",
@@ -4051,6 +4082,7 @@
     "@226": "@eti_8002A2FC"
   },
   "src/game/clCSSceneAccoladeTA.cpp": {
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
@@ -4242,6 +4274,10 @@
     "kWork": "global:kWork"
   },
   "src/game/clCSSceneNextRaceBT.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
     "init__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUlRCUl": "PtrVector_ConstructFill",
@@ -5091,6 +5127,13 @@
     "@1470": "@eti_8002A980"
   },
   "src/game/EName3D.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetMode__11TextManagerFi": "TexMgr_SetMode",
+    "SetPosZ__11TextManagerFfff": "TexMgr_SetPosZ",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
@@ -5249,6 +5292,10 @@
     "@1090": "@eti_8002B604"
   },
   "src/game/CardPrintFlow.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "@425": "@etb_8001E1D4",
     "@426": "@eti_8002B508",
     "@532": "@etb_8001E1FC",
@@ -5480,6 +5527,15 @@
     "@553": "@eti_8002AD58"
   },
   "src/game/TextRenderer_Draw.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetMode__11TextManagerFi": "TexMgr_SetMode",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetAngle__11TextManagerFf": "TexMgr_SetAngle",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetPosZ__11TextManagerFfff": "TexMgr_SetPosZ",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@480": "@etb_80017688",
     "@481": "@eti_8002906C",
@@ -5498,6 +5554,11 @@
     "sGlyphTable": "global:g_glyphTable"
   },
   "src/game/TextRow.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "insert__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUlUlRCUl": "PtrVec_InsertFill",
     "__ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc": "SharedPtr_Init",
     "__dt__Q23std12length_errorFv": "ClStrPcb_Dtor",
@@ -5618,6 +5679,10 @@
     "@110": "@eti_80029B94"
   },
   "src/game/clMnCardErr.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -5665,6 +5730,11 @@
     "@236": "@eti_8002A7D0"
   },
   "src/game/clFlowBtPlease.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "#preserve_comment": "1",
     "__ct__9FadeTrackFv": "RankingTween_ctor",
@@ -5732,6 +5802,9 @@
     "@667": "ranking_display_data_8049B510"
   },
   "src/game/clMnPopup.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "Kill__15clMnTaskManagerFUi": "clMnTaskManager_Kill",
@@ -6390,6 +6463,15 @@
     "@8": "lbl_8036DFE8"
   },
   "src/game/NamCamFlow.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetMode__11TextManagerFi": "TexMgr_SetMode",
+    "SetAngle__11TextManagerFf": "TexMgr_SetAngle",
+    "SetPosZ__11TextManagerFfff": "TexMgr_SetPosZ",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
     "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
@@ -7217,6 +7299,8 @@
     "@405": "@eti_800280C4"
   },
   "src/game/KartInfoPanel.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "SetItem__13KartInfoPanelFiUc": "ItemInfoPanel_SetItem",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__dt__9SpritePtrFv": "__dt__12SpriteHolderFv",
@@ -7432,6 +7516,10 @@
     "@476": "global:sdata_806D0728_data_804EEC10"
   },
   "src/game/ResultFxScene.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6BC",
     "@265": "@etb_8000D764",
@@ -7748,6 +7836,8 @@
     "@66": "@eti_8001FB50"
   },
   "src/game/clFlowChara.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "#preserve_comment": "1",
     "partialThresholds": "global:g_frameUnlockThresholds_Partial",
@@ -7809,6 +7899,9 @@
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/clCSSceneAccolade.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__nw__FUl": "Alloc",
     "__ct__12TripleHolderFifff": "ItemTrio_Init",
     "__ct__10PairHolderFifff": "PumpPair_Init",
@@ -7872,6 +7965,11 @@
     "@131": "@eti_8002AD70"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "#preserve_comment": "1",
@@ -7954,6 +8052,15 @@
     "@1101": "sdata_806CF750_data_80490A7C"
   },
   "src/game/FlowCardCheck.cpp": {
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetMode__11TextManagerFi": "TexMgr_SetMode",
+    "SetAngle__11TextManagerFf": "TexMgr_SetAngle",
+    "SetPosZ__11TextManagerFfff": "TexMgr_SetPosZ",
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -8863,6 +8970,8 @@
     "@680": "global:jumptable_804EECF4"
   },
   "src/game/clMnCardT01.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "#preserve_comment": "1",
     "__dt__11ChoicePanelFv": "ChoicePanel_dtor",
     "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
@@ -9124,6 +9233,9 @@
     "@768": "global:LapSelect_80146410_rodata_80362650"
   },
   "src/game/clCSResultChallenge.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "#preserve_comment": "1",
     "@522": "@etb_8000DFAC",
     "@523": "@eti_800253AC",
@@ -9819,6 +9931,8 @@
     "@2205": "jumptable_80491958"
   },
   "src/game/CardTaskManager_RenderOverlay.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "DrawErrorOverlay__10PrintStateFv": "CardPrinterChecker_DrawErrorOverlay",
     "IsRunning__10PrintStateFv": "CardTaskPrintJob_IsRunning_Thunk",
     "IsSuccess__10PrintStateFv": "CardTaskPrintJob_IsSuccess",
@@ -10328,6 +10442,12 @@
     "@3284": "lbl_806D190C"
   },
   "src/game/clNameDisp.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "SetTextureW__11TextManagerFPCve": "TexMgr_SetTextureW",
     "#preserve_comment": "1",
     "Value__14clFloatCounterFv": "Tween_GetValue",
     "Set__14clFloatCounterFffs": "Tween_Set",
@@ -11468,6 +11588,11 @@
     "@825": "@eti_80026EC4"
   },
   "src/game/FlowPanel.cpp": {
+    "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
+    "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
@@ -11786,6 +11911,7 @@
     "@1632": "optionText658"
   },
   "src/game/resultscene/resultscene.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
     "#preserve_comment": "1",

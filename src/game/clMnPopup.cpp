@@ -521,8 +521,8 @@ static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
     float base = -40.0f;
     for (line = 0; line < 4; cursor.Next(), ++line) {
         float yy = s * (base + (float)cursor.dy);
-        TexMgr_SetPos(cursor.Get(popup->texts), popup->x + ox, popup->y + yy);
-        TexMgr_SetScale(cursor.Get(popup->texts), ts, ts);
+        (cursor.Get(popup->texts))->SetPos(popup->x + ox, popup->y + yy);
+        (cursor.Get(popup->texts))->SetScale(ts, ts);
     }
 }
 
@@ -822,7 +822,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     texts = new TextManager[4];
     for (i = 0; i < 4; i++) {
         texts[i].font = 1;
-        TexMgr_SetTexture(&texts[i], MsgPopup_GetText(msg, i));
+        texts[i].SetTexture(MsgPopup_GetText(msg, i));
     }
 }
 
@@ -958,7 +958,7 @@ void clMnPopup::Draw() {
 }
 
 void clMnPopupCoin::Update() {
-    TexMgr_SetTexture(&texts[1], MsgPopup_GetText(msgId + (g_backupData.coin != 0), 1), g_popupCoinValue);
+    texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.coin != 0), 1), g_popupCoinValue);
     clMnPopup::Update();
 }
 

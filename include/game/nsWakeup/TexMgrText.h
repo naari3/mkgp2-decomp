@@ -6,11 +6,11 @@ extern "C" void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const c
     char buffer[0x200];
     va_list args;
     text.font=font; text.color=0xFFFFFFFF;
-    TexMgr_SetPos((TextManager *)&text,x,y);
+    ((TextManager *)&text)->SetPos(x,y);
     int enabled=OSDisableInterrupts();
     va_start(args,format); vsprintf(buffer,format,args); va_end(args);
     OSRestoreInterrupts(enabled);
-    TexMgr_SetTexture((TextManager *)&text,buffer);
+    ((TextManager *)&text)->SetTexture(buffer);
     TextRenderer_Draw(TextRenderer_GetInstance(),(TextManager *)&text,0);
 }
 extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
@@ -19,11 +19,11 @@ extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
     char buffer[0x200];
     va_list args;
     text.font=font; text.color=(r<<24)|(g<<16)|(b<<8)|a;
-    TexMgr_SetPos((TextManager *)&text,x,y);
+    ((TextManager *)&text)->SetPos(x,y);
     int enabled=OSDisableInterrupts();
     va_start(args,format); vsprintf(buffer,format,args); va_end(args);
     OSRestoreInterrupts(enabled);
-    TexMgr_SetTexture((TextManager *)&text,buffer);
+    ((TextManager *)&text)->SetTexture(buffer);
     TextRenderer_Draw(TextRenderer_GetInstance(),(TextManager *)&text,0);
 }
 #endif

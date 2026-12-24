@@ -295,11 +295,11 @@ clCSPartsConquer::clCSPartsConquer() {
         }
     }
     tm.font = 1;
-    TexMgr_SetAlign(&tm, 1);
+    tm.SetAlign(1);
     tm.advance = -3.0f;
     tm.color = 0xE0E02000;
-    TexMgr_SetPos(&tm, 320.0f, 326.0f);
-    TexMgr_SetTexture(&tm, GetTextureByIdAndLang(0x5C, -1), Cup_GetName(g_cupId, -1));
-    TexMgr_ApplyAlign(&tm);
+    tm.SetPos(320.0f, 326.0f);
+    tm.SetTexture(GetTextureByIdAndLang(0x5C, -1), Cup_GetName(g_cupId, -1));
+    tm.ApplyAlign();
     bgmStarted = 0;
 }

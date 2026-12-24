@@ -15,7 +15,7 @@ static inline void FKShowIconAt(ResCtrl *icon, const FKPosition &p) { icon->flag
 extern "C" {
 extern const FKPosition g_flowKartPositions[];
 }
-static inline void FKPlaceText(TextManager *t, const FKPosition &p) { TexMgr_SetPos(t,p.x,p.y); }
+static inline void FKPlaceText(TextManager *t, const FKPosition &p) { t->SetPos(p.x,p.y); }
 static inline FKPosition FKOffset(float x,float y,const FKPosition &b) { FKPosition r; r.x=x+b.x; r.y=y+b.y; return r; }
 
 #endif

@@ -464,11 +464,11 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
         float dx = (const volatile float &)d->offs[0][0];
         float y = (const volatile float &)d->ay;
         float dy = (const volatile float &)d->offs[0][1];
-        TexMgr_SetPos((TextManager *)label, x + dx, y + dy);
+        ((TextManager *)label)->SetPos(x + dx, y + dy);
     }
-    TexMgr_SetPos(POPUP_TXT(d, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
-    TexMgr_SetPos(POPUP_TXT(d, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
-    TexMgr_SetPos(POPUP_TXT(d, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
+    (POPUP_TXT(d, 1))->SetPos(d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
+    (POPUP_TXT(d, 2))->SetPos(d->bx + d->offs[2][0], d->by + d->offs[2][1]);
+    (POPUP_TXT(d, 3))->SetPos(d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
         float k = 0.5f;
         PopupSprite_SetPos((Sprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);

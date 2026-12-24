@@ -53,6 +53,18 @@ struct TextManager {
 #else
     ~TextManager() {}
 #endif
+    /* The setters (TextRenderer_Draw.cpp; their symbols keep the old C
+     * names TexMgr_*, which C units and callers with their own view of
+     * the object still use). */
+    void ApplyAlign();
+    void SetAlign(int align);
+    void SetMode(int mode);
+    void SetTextureW(const void *format, ...); /* callers pass SJIS strings and UTF-16 names alike */
+    void SetTexture(const char *format, ...);
+    void SetAngle(float angle);
+    void SetScale(float sx, float sy);
+    void SetPosZ(float x, float y, float z);
+    void SetPos(float x, float y);
     /* 0x18 is set to 1 with the colour (ResultFx, ResultFxScene). */
     void SetColor(unsigned int c) {
         font = 1;

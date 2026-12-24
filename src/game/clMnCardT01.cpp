@@ -68,13 +68,13 @@ clMnCardT01::clMnCardT01(int arg)
     texts[0].font = 1;
     texts[1].font = 1;
     texts[2].font = 1;
-    TexMgr_SetPos(&texts[0], 116.0f, 92.0f);
-    TexMgr_SetPos(&texts[1], 116.0f, 116.0f);
-    TexMgr_SetPos(&texts[2], 116.0f, 140.0f);
+    texts[0].SetPos(116.0f, 92.0f);
+    texts[1].SetPos(116.0f, 116.0f);
+    texts[2].SetPos(116.0f, 140.0f);
     jp = isJapanese() != 0;
-    TexMgr_SetTexture(&texts[0], g_noCardWarningText[jp][0]);
-    TexMgr_SetTexture(&texts[1], g_noCardWarningText[jp][1]);
-    TexMgr_SetTexture(&texts[2], g_noCardWarningText[jp][2]);
+    texts[0].SetTexture(g_noCardWarningText[jp][0]);
+    texts[1].SetTexture(g_noCardWarningText[jp][1]);
+    texts[2].SetTexture(g_noCardWarningText[jp][2]);
     if (jp == 1) {
         texts[0].advance = (-2.0f);
         texts[1].advance = (-2.0f);

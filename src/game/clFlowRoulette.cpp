@@ -155,7 +155,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     for (i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
             textures[i][j] = new TextManager;
-            TexMgr_SetTexture(textures[i][j], "test");
+            textures[i][j]->SetTexture("test");
         }
         textures[i][1]->advance = (-1.0f);
         textures[i][2]->advance = (-1.0f);
@@ -191,7 +191,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
         groups[i]->SetAnimParamCached(0x1ED3, 0x1ECD);
         for (int j = 0; j < 4; ++j) {
             textures[i][j]->color = 0xFFFFFF00;
-            TexMgr_ApplyAlign(textures[i][j]);
+            textures[i][j]->ApplyAlign();
         }
     }
     ResCtrl local;
@@ -236,10 +236,10 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
         }
     }
     for (i = 0; i < 3; ++i) {
-        TexMgr_SetTexture(textures[i][0], Item_GetLocalizedName(selected[i]));
-        TexMgr_SetTexture(textures[i][1], Item_GetLocalizedAsset(selected[i], 0));
-        TexMgr_SetTexture(textures[i][2], Item_GetLocalizedAsset(selected[i], 1));
-        TexMgr_SetTexture(textures[i][3], Item_GetLocalizedAsset(selected[i], 2));
+        textures[i][0]->SetTexture(Item_GetLocalizedName(selected[i]));
+        textures[i][1]->SetTexture(Item_GetLocalizedAsset(selected[i], 0));
+        textures[i][2]->SetTexture(Item_GetLocalizedAsset(selected[i], 1));
+        textures[i][3]->SetTexture(Item_GetLocalizedAsset(selected[i], 2));
         for (int j = 0; j < 4; ++j) TexMgr_Apply(textures[i][j]);
     }
     for (i = 0; i < 3; ++i) {
@@ -490,13 +490,13 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     Sprite_SetAnimTime(sprite, SpriteAnim_GetLength(sprite));
 
     SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, &pos);
-    TexMgr_SetPos(this->textures[slot][0], pos.x, pos.y);
+    this->textures[slot][0]->SetPos(pos.x, pos.y);
     SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, &pos);
-    TexMgr_SetPos(this->textures[slot][1], pos.x, pos.y);
+    this->textures[slot][1]->SetPos(pos.x, pos.y);
     SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, &pos);
-    TexMgr_SetPos(this->textures[slot][2], pos.x, pos.y);
+    this->textures[slot][2]->SetPos(pos.x, pos.y);
     SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, &pos);
-    TexMgr_SetPos(this->textures[slot][3], pos.x, pos.y);
+    this->textures[slot][3]->SetPos(pos.x, pos.y);
 
     Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);
     this->groups[slot]->SetAnimParamCached(0x1ECF, 0x1ECD);

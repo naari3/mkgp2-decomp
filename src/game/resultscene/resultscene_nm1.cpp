@@ -84,23 +84,23 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     SpriteAnim_SetFlag(anims[1]->sprite, 1);
     texts[0] = new TextManager;
     int charId = g_characterId;
-    TexMgr_SetTexture(texts[0], get_title_name(TitleTracker_Get(), title, rank, charId, character));
+    texts[0]->SetTexture(get_title_name(TitleTracker_Get(), title, rank, charId, character));
     texts[0]->color = 0xFFFFFF00;
     texts[0]->font = 1;
-    TexMgr_SetAlign(texts[0], 1);
+    texts[0]->SetAlign(1);
     if (isJapanese() == 1) {
-        TexMgr_SetScale(texts[0], 0.9f, 0.9f);
+        texts[0]->SetScale(0.9f, 0.9f);
         texts[0]->advance = (-2.0f);
     }
-    TexMgr_ApplyAlign(texts[0]);
+    texts[0]->ApplyAlign();
     texts[1] = new TextManager;
-    TexMgr_SetTexture(texts[1], get_title_name_global(TitleTracker_Get()));
+    texts[1]->SetTexture(get_title_name_global(TitleTracker_Get()));
     texts[1]->color = 0xFFFFFF00;
-    TexMgr_SetAlign(texts[1], 1);
+    texts[1]->SetAlign(1);
     texts[1]->advance = (-1.0f);
-    if (!isJapanese()) TexMgr_SetPos(texts[1], 355.0f, 191.0f);
-    else TexMgr_SetPos(texts[1], 370.0f, 191.0f);
-    TexMgr_ApplyAlign(texts[1]);
+    if (!isJapanese()) texts[1]->SetPos(355.0f, 191.0f);
+    else texts[1]->SetPos(370.0f, 191.0f);
+    texts[1]->ApplyAlign();
     PreloadResource(0x152c);
     ResCtrl r;
     r.resId = 0x152c;
@@ -300,7 +300,7 @@ void clCSPartsGetTitle::Draw() {
         void *mgr;
         int j;
         SpriteAnim_Sample(anims[0]->sprite, 0x23e5, &pos);
-        TexMgr_SetPos(texts[0], pos.x, 12.0f + pos.y);
+        texts[0]->SetPos(pos.x, 12.0f + pos.y);
         mgr = TextRenderer_GetInstance();
         for (j = 0; j < 2; j++) TextRenderer_Draw(mgr, texts[j], 6);
     }
