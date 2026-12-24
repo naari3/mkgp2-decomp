@@ -194,7 +194,7 @@ void clRubStar::Refresh() {
     KartDriver *k;
     int i;
     for (i = 0; i < 6; i++) {
-        k = GetKartSlotKartVariant(i);
+        k = RaceSlot_GetDriverPtr(i);
         if (k && TestFlag(k, 0x800000000000ULL) == 1) {
             found = 1;
             break;

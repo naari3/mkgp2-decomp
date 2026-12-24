@@ -408,7 +408,7 @@ clGameSingle::clGameSingle()
     g_itemSelects[2] = 0;
     g_itemSelects[3] = 0;
     {
-        KartDriver *variant = GetKartSlotKartVariant(g_playerKartSlot);
+        KartDriver *variant = RaceSlot_GetDriverPtr(g_playerKartSlot);
         variant->localPlayer = 1;
     }
     g_itemSelects[0] = new ItemSelect(g_playerKartSlot, 1);
@@ -887,7 +887,7 @@ void clGameSingle::Draw()
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         for (i = 0; i < 8; i++) {
-            KartDriver *kart = GetKartSlotKartVariant(i);
+            KartDriver *kart = RaceSlot_GetDriverPtr(i);
             if (kart != 0) {
                 KartItem_TriggerStateAction(kart);
                 KartItem_IsAtStartSlot(kart);

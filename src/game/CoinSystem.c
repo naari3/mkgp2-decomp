@@ -250,7 +250,7 @@ void CoinSystem_UpdateAll(void)
     }
 
     for (i = 0; i < 8; i++) {
-        kart = GetKartSlotKartVariant(i);
+        kart = RaceSlot_GetDriverPtr(i);
         if (kart == 0 || kart->slot < 0 || kart->slot > 3) {
             continue;
         }

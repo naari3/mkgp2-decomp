@@ -4327,7 +4327,7 @@ typedef struct RaceKartSlot {
     int charId;                 /* 0x04 */
     int unused08;                 /* 0x08 */
     int unused0C;                 /* 0x0C */
-    int kartVariant;            /* 0x10 */
+    struct KartDriver *driver;  /* 0x10: RaceSlot_SetDriverPtr */
     unsigned char items[3];     /* 0x14 */
     unsigned char pad17;
 } RaceKartSlot;
@@ -4500,19 +4500,19 @@ clGame::clGame() {
     g_raceKartSlots[slot].charId = 1;
     g_raceKartSlots[slot].unused08 = 1;
     g_raceKartSlots[slot].unused0C = 0;
-    g_raceKartSlots[slot].kartVariant = 0;
+    g_raceKartSlots[slot].driver = 0;
     for (slot = 1; slot < 7; ++slot) {
         g_raceKartSlots[slot].driverId = 6;
         g_raceKartSlots[slot].charId = slot + 1;
         g_raceKartSlots[slot].unused08 = 1;
         g_raceKartSlots[slot].unused0C = 0;
-        g_raceKartSlots[slot].kartVariant = 0;
+        g_raceKartSlots[slot].driver = 0;
     }
     g_raceKartSlots[7].driverId = 0;
     g_raceKartSlots[7].charId = 0;
     g_raceKartSlots[7].unused08 = 1;
     g_raceKartSlots[7].unused0C = 0;
-    g_raceKartSlots[7].kartVariant = 0;
+    g_raceKartSlots[7].driver = 0;
     g_raceKartSlots[7].items[0] = ITEM_TERESA;
     g_raceKartSlots[7].items[1] = ITEM_HARISENBON;
     g_raceKartSlots[7].items[2] = ITEM_BANANA;
@@ -4757,7 +4757,7 @@ static inline void SetDefaultCourseParams(void)
         g_raceKartSlots[i].items[0] = ITEM_STAR;
         g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].kartVariant = 0;
+        g_raceKartSlots[i].driver = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
 #else
@@ -4826,7 +4826,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         g_raceKartSlots[i].items[0] = ITEM_STAR;
         g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].kartVariant = 0;
+        g_raceKartSlots[i].driver = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
 #else
@@ -6189,7 +6189,7 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].items[0] = ITEM_STAR;
         g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].kartVariant = 0;
+        g_raceKartSlots[i].driver = 0;
         g_raceSlotCounters[i] = 0;
     }
 }
@@ -6209,7 +6209,7 @@ int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
     g_raceKartSlots[i].charId = chara;
     g_raceKartSlots[i].unused08 = unused08;
     g_raceKartSlots[i].unused0C = unused0C;
-    g_raceKartSlots[i].kartVariant = 0;
+    g_raceKartSlots[i].driver = 0;
     return 1;
 }
 
@@ -6225,21 +6225,21 @@ int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
     return 1;
 }
 
-int RaceSlot_SetDriverPtr(int i, int v)
+int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
 {
     if (i < 0 || i >= 8) {
         return 0;
     }
-    g_raceKartSlots[i].kartVariant = v;
+    g_raceKartSlots[i].driver = driver;
     return 1;
 }
 
-int GetKartSlotKartVariant(int i)
+struct KartDriver *RaceSlot_GetDriverPtr(int i)
 {
     if (i < 0 || i >= 8) {
         return 0;
     }
-    return g_raceKartSlots[i].kartVariant;
+    return g_raceKartSlots[i].driver;
 }
 
 int RaceSlot_GetDriverId(int i)
@@ -6617,7 +6617,7 @@ static inline void KartSlot_Set(int i, int driver, int chr)
     g_raceKartSlots[i].charId = chr;
     g_raceKartSlots[i].unused08 = 1;
     g_raceKartSlots[i].unused0C = 0;
-    g_raceKartSlots[i].kartVariant = 0;
+    g_raceKartSlots[i].driver = 0;
 }
 
 int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
