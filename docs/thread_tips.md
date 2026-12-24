@@ -6849,6 +6849,45 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## One local reassigned, read through a reference: "all but the last copy differ" (12-24)
+
+FlowPanel::SetPos and ::Open place three texts and three icons from
+`base + offset[i]`. With `Helper(obj, FKOffset(x, y, pos[i]))` (a temporary
+per call, helper taking the position by value) only the last call of each
+run matched; the earlier ones computed and copied Y before X, or swapped the
+two float registers, and were held by volatile reads (three marks). The form
+that gives the target for every call is the one clFlowKart_SetupTextLayout
+already had in its source:
+
+    FKPosition p;                       /* one local for the whole function */
+    p = FKOffset(x, y, g_flowKartPositions[1]);
+    FKPlaceText(this->texts[0], p);     /* helper takes const FKPosition & */
+    p = FKOffset(x, y, g_flowKartPositions[2]);
+    ...
+
+What did not work: a block-scoped `FKPosition p = ...` per call (by value or
+by reference), the same local with by-value helpers (72 instructions
+longer), a two-step loop over the first two texts, a constructor taking the
+two sums, Y assigned before X in the offset helper. Sign to look for: a run
+of the same inlined call in one block where the copy of a small struct
+(lwz/stw pairs) is ordered differently in all but the last.
+
+## A hand-written library function at the head of a unit may belong to the unit before it (12-24)
+
+clCSSceneCardBrowse.cpp began with two C functions nobody in the unit called
+(`CardBrowseList_Init`, `LGuard_dtor`), written at the end of the file so
+that deferred generation put them first. They are template instances of the
+unit in front, clCSSceneAttract.cpp, which uses `std::list<SprInst>` and
+emits both itself (its copies were dropped at link time, as duplicates of the
+hand-written ones). Moving the split boundary behind them (text, extab,
+extabindex), deleting the copies, adding the two names to the attract
+unit's entries in tools/text_order.json and tools/extab_order.json and
+running `extab_renumber.py --write` on both units matched at once. Signs to
+look for: a library-shaped function (list or vector code) at one end of a
+unit that the unit never calls, a rename line for the same mangled name in
+the neighbouring unit's block of tools/extab_user_renames.json, and the
+neighbour's own library instances right next to it.
+
 ## The choice panel's vectors use at() (12-24)
 
 `POPUP_SPR` / `POPUP_TXT` in `game/ChoicePanelInline.h` and
@@ -8647,12 +8686,12 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
 
 ## C units built with -Cpp_exceptions on, moved to .cpp (lane 3, 12-23)
 
-- Done: WeatherSystem, ClStream, RaceVoice (its trailing zero data block reversed), ShadowTree, NokoNoko, BananaField, HomingTarget_Draw, SceneFog, TaPassword, DebugOverlay_KartPhysics, Backup_Region, BBox_HideAll. Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
+- Done: WeatherSystem, ClStream, RaceVoice (its trailing zero data block reversed), ShadowTree, NokoNoko, BananaField, HomingTarget_Draw, SceneFog, TaPassword, DebugOverlay_KartPhysics, Backup_Region, BBox_HideAll, PathCursor (lane 2, 12-24: its InitFromPath/Free/ResetToPath are now the real constructor, destructor and member), KartEffectFadeTransit (lane 2, 12-24: methods, ctor, dtor; it needed `extab_padding=b""` in configure.py, else the json `__dl__FPv` key is never applied and the link fails on `operator delete`). Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
 - What C allowed and C++ does not: `void *` from OSAllocFromHeap assigned to a typed pointer (cast it); a char array exactly filled by a string literal (`char a[32] = "..32 chars.."`, write it as a char list); file-scope `const` data is internal in C++ (`extern const` keeps it global); zero data is emitted in definition order in C++ and in reverse in C (swap the definitions).
 - ClSound stays C: as C++ eight functions with an early `return 1;` before an inline slot search (ClSound_Stop, _FadeOut, ...) set up the stack frame before the test instead of after it.
 - `#pragma cplusplus off` regions in .cpp units: KartMovement.cpp (8) and clFlow.cpp (6) compile to the same bytes as C++ inside `extern "C" { }`. clRBBubble.cpp's one region does not (clRBBubble::Update changes), so it stays.
 - A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
-- Stay C: Item_MameBlock and DListUtil.
+- Stay C: Item_MameBlock and DListUtil. KartAudioChannel (lane 2, 12-24): as C++ the copies of the kKartAudioZeroPos Vec3 come out as float loads where the target has lwz/stw (SoundObj_PlaySE_Direct and others), besides the const data turning local, so its constructor and destructor stay C functions.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
 
 ## Own declarations left beside an owner header, and why (lane 1, 12-23)
@@ -9008,6 +9047,63 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
   0xAC0 against 0xAC8, the frsp go missing).
 - 4686 Projectile: `Vec3c v(mv->velocity)` with one length gives about 30
   lines; the target keeps two velocity copies and rounds the loaded values.
+
+## car.cpp generation order: one list, no contradiction (12-24 03:00Z, lane 1)
+
+Checked for the coordinator: do the target's extab order, the order in which
+the pool first holds each function's constants, and the string order give
+one generation order? They do, and it is not `-inline deferred` (that
+generates a unit's functions last-defined first: a raw compile of car.cpp
+with it gives `112 73 72 ... 1 0`). In target text indices (car.cpp = 0..57
+plus the helpers 74..79, then 58..73, then the other files) the target's
+extab order is
+
+    0 1 2 3 4 5 58 6 7 8 59 60 61 62 63 69 70 71 72 73 9 10 ... 19 20
+    80 82 64 65 93 21 22 23 24 81 25 98..111 26 27 30 39..57 66 67 68 112
+    94 95 96 85
+
+(58 ItemSecondaryLane::Handle, 59..63 ItemEffectTable::Apply,
+SelectAndDispatch, GenericHandler, OnHit, ItemEffect_Dispatch, 64/65
+TickLanes/TickStatus, 66..68 the three OnApply functions, 69..73
+ItemStateBlock). Every jump is the known rule: an inline function that is
+referenced but not expanded is generated right after its first user. The
+pool's first constants (62, -1, 0.1, then the handlers') and the strings
+fit the same list.
+
+What a raw compile of a reworked car.cpp showed (files and scripts:
+/mnt/project-files/lane1/car_genorder/, based on main cd436e5c8; `ord2.py
+car.o` prints ours against the target, `calls.py car.o NAME...` the calls
+per function, objdump labels a multi-section object wrongly):
+
+- Lines ~3446-4680 (the HIE_* helpers, Handle, ItemEffectTable, OnApply,
+  ItemStateBlock) as `inline` functions in one file, car_items.inc,
+  included before UseItem; UseItem and the OnHit_Sub3/OnHit_Test/Collide
+  block moved behind the include. The generation order then matches the
+  target from 0 to 19, and 58..63, 69..73 are one .text behind car.cpp's.
+- The OnApply functions: the table (sItemEffectDescs, which must stay
+  `static const` in its old place; `extern const` with an initializer puts
+  it in .data) references them before their definition, so they are
+  generated where they are defined. Defined in the same file, entered a
+  second time after OnFallOff (`#define CAR_ITEMS_PART2` and the include
+  again), they come out as 57 66 67 68 112 in the same .text as 58..63: a
+  file entered twice keeps one section. Defined inline before the table
+  they come out reversed (68 67 66) after the next definition.
+- TickLanes/TickStatus defined the same way right after MainUpdate give
+  `80 82 93 64 65` (target `80 82 64 65 93`): Quat_Dtor, still pending from
+  MainUpdate, is generated when the next definition starts.
+- Handle and GenericHandler expand ApplyBoost in the target although
+  ApplyBoost (45) is generated much later. An inline helper with
+  ApplyBoost's body, defined before the include and called by Handle,
+  GenericHandler and ApplyBoost, gives both handlers the target's calls.
+- Blocker: MainUpdate. Its fakematch (CmuMainBody under `always_inline`)
+  expands every inline function in reach, so ItemEffectTable::Apply and
+  TickLanes go into MainUpdate (the target calls them). With
+  `inline_max_size` in place of `always_inline` CmuMainBody is expanded at
+  20000 and up, and Apply with it. So the order can only move after
+  MainUpdate is written naturally, which is also what the three
+  hand-written extab entries (ApplyImpact, Tick, MainUpdate: their Vec3c /
+  CmuQuat locals) wait for. Until then the extab_order and data order
+  tables and the pool stay as they are.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 

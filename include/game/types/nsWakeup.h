@@ -43,8 +43,8 @@ struct CardFrameTimer {
 #include "game/types/BackupData.h"
 extern "C" {
 extern void *__vt__Q28nsWakeup11clInterface[], *__vt__Q28nsWakeup15clButtonChecker[];
-extern CardTextLine CardTaskChecks_data_803FE480[][2];
-extern CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[][2];
+extern CardTextLine g_steerCheckerLines[][2];
+extern CardTextLine g_buttonCheckerLines[][2];
 extern const CardTextLine g_cameraCheckerTexts[8];
 extern const char *const g_printerCheckerTexts[26];
 extern BackupData g_backupData;
@@ -106,7 +106,7 @@ static inline void CardDrawLine(CardTextLine *line) {
         line->r, line->g, line->b, line->a, line->format);
 }
 static inline void CardDrawWelcome(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)CardTaskChecks_data_803FE480 + offset) + isJapanese());
+    CardDrawLine((CardTextLine *)((unsigned char *)g_steerCheckerLines + offset) + isJapanese());
 }
 static inline void CardDrawFrame() {
     ResCtrl rc;
@@ -118,7 +118,7 @@ static inline void CardDrawFrame() {
 }
 #define CardMicroseconds(ticks) (((ticks) * 8) / ((*(unsigned int *)0x800000F8 / 4) / 125000))
 static inline void CardDrawWait(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)CardTaskWaitInput_DrawByButtons_data_803FE5FC + offset) + isJapanese());
+    CardDrawLine((CardTextLine *)((unsigned char *)g_buttonCheckerLines + offset) + isJapanese());
 }
 static inline void CardDrawCamera(unsigned int offset) {
     CardDrawLine((CardTextLine *)((unsigned char *)g_cameraCheckerTexts + offset) + isJapanese());

@@ -1271,7 +1271,14 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
 static inline void SetScaledWallVector(PhysicsCollisionVec &out, float x, float y, float z, float scale) {
     /* fakematch (component copies): keep the original values live across the
      * unscaled stores so GC/2.6 gives both copies the target FPR order.
-     * natural: copy the vector, then scale its components in place. */
+     * natural: copy the vector, then scale its components in place.
+     * Tried 12-24: `v.set(x, y, z)` followed by an in-place scale (as a
+     * helper, as operator*=, or `o = v * s` component by component) gives
+     * the corner offset (first use) as in the target; only the push vector
+     * (second use) differs, 11 lines: the target loads and multiplies the
+     * normal in the order x, z, y, the natural form in x, y, z. Building the
+     * vector with its copy constructor moves the first use too; an
+     * operator* returning a new vector is 6 instructions longer. */
     out.set(x, y, z);
     out.set(x * scale, y * scale, z * scale);
 }

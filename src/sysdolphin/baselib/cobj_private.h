@@ -41,10 +41,8 @@ static inline int cobj_normalize_check(Vec3* src, Vec3* dst)
 extern HSD_CObjInfo hsdCObj;
 extern HSD_ClassInfo* default_class;
 extern HSD_CObj* current;
-extern int HSD_CObjSetCurrent_data_806D0D48;
-extern int HSD_CObjSetCurrent_data_806D0D4C;
-#define ref_width HSD_CObjSetCurrent_data_806D0D48
-#define ref_height HSD_CObjSetCurrent_data_806D0D4C
+extern int ref_width;
+extern int ref_height;
 extern Vec3 upvec2roll_orig;
 extern Vec3 upvec2roll_uy;
 extern Vec3 cobjload_default_up;

@@ -328,7 +328,7 @@ const ItemDescriptor g_itemDescriptors[327] = {
     { 0x1422, 0x1B8C, 3, 0 }
 };
 
-const char *const ItemLocalizedName_rodata_803DE9AC[329] = {
+const char *const g_itemNameTextJp[329] = {
     "てすと",
     "ハンマー",
     "ハンマー",
@@ -660,7 +660,7 @@ const char *const ItemLocalizedName_rodata_803DE9AC[329] = {
     "END"
 };
 
-const char *const ItemAliasLocalizedVariant_rodata_803DFF74[316][3] = {
+const char *const g_itemDescTextJp[316][3] = {
     { "アイテム説明が入る予定", "　", "　" },
     { "一定時間、相手をたたきま", "す。たたかれるとダメージ", "を受けます。" },
     { "一定時間、相手をたたきま", "す。たたかれるとダメージ", "を受けます。" },
@@ -1298,7 +1298,7 @@ const char *const g_itemAssetTable_EN[316][3] = {
     { "アイテム説明が入る予定", "　", "　" }
 };
 
-const char *const ItemLocalizedName_rodata_803E2914[317] = {
+const char *const g_itemNameTextEn[317] = {
     "てすと",
     "Hammer",
     "Hammer",
@@ -1618,7 +1618,7 @@ const char *const ItemLocalizedName_rodata_803E2914[317] = {
     "END"
 };
 
-const char *const ItemAliasLocalizedVariant_rodata_803E3868[316][3] = {
+const char *const g_itemDescTextEn[316][3] = {
     { "アイテム説明が入る予定", "　", "　" },
     { "Can hit rival. ", "Gives damage", "when hit." },
     { "Can hit rival. ", "Gives damage", "when hit." },

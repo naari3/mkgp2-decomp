@@ -221,9 +221,9 @@ const char *Item_GetLocalizedVariantText(int id, int variant) {
         variant = 0;
     }
     if (isJapanese() == 0) {
-        return ItemAliasLocalizedVariant_rodata_803DFF74[index][variant];
+        return g_itemDescTextJp[index][variant];
     } else {
-        return ItemAliasLocalizedVariant_rodata_803E3868[index][variant];
+        return g_itemDescTextEn[index][variant];
     }
 }
 
@@ -255,8 +255,8 @@ const char *Item_GetLocalizedName(int id) {
     int index;
     if (id < 0 || id >= 0x147) index = 0x146;
     else index = g_itemIdToIndexTable[id];
-    if (isJapanese() == 0) return ItemLocalizedName_rodata_803DE9AC[index];
-    else return ItemLocalizedName_rodata_803E2914[index];
+    if (isJapanese() == 0) return g_itemNameTextJp[index];
+    else return g_itemNameTextEn[index];
 }
 
 /*

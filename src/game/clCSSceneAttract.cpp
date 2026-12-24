@@ -304,7 +304,6 @@ void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
 void clItemBoxManager_Draw(VObj *m);
 void CoinRows_DrawTimed(void);
-void CardBrowseList_Init(void *l);
 #include "game/types/clCSModel.h"
 
 struct PairPos {

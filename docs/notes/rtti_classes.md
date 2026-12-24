@@ -1241,7 +1241,7 @@ the class data only has to come last, which it does. Flags as before plus
   inside it). 0x804EDD50 starts the time-attack result unit: its first
   object `clCSSceneAccoladeTA_data_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
   `.ctors` entry of that unit) fills at start-up.
-- The table `clCSPartsContPlayerBT_Update_rodata_803C53C0` (values of sprite key 0x157A per icon state) is
+- The table `g_contPlayerIconKeyByState` (values of sprite key 0x157A per icon state) is
   defined in the unit; with `-rostr` it lands in front of the two names as
   in the original.
 

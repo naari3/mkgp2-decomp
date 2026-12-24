@@ -1,4 +1,5 @@
 /* ---- PathCursor.c ---- */
+extern "C" {
 #include "game/PathCursor.h"
 
 /*
@@ -251,52 +252,34 @@ int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, flo
     return best;
 }
 
-/* ---- PathCursor_ResetToPath.c ---- */
-#pragma push
-/* Reset a path cursor onto the path with the given key. */
-#include "game/types/PathCursor.h"
-
-void *g_courseData;
+struct clLineManager *g_courseData;
 extern int CourseData_ResolveByKey(struct clLineManager *courseData, struct Waypoint *points);
-
-void PathCursor_ResetToPath(PathCursor *self, Waypoint *points)
-{
-    self->count = 0;
-    self->cursor = -1;
-    self->points = points;
-    if (points != 0) {
-        self->count = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, points);
-    }
-}
-#pragma pop
-
-/* ---- PathCursor_Free.c ---- */
-#pragma push
 #include "game/MemoryManager_Alloc.h"
+} /* extern "C" */
 
-void *PathCursor_Free(void *p, short should_delete) {
-    if ((p != 0) && (0 < should_delete)) {
-        MemoryManager_TimedFree(p);
-    }
-    return p;
-}
-#pragma pop
-
-/* ---- PathCursor_InitFromPath.c ---- */
-#pragma push
-/* Initialise a path cursor onto the path with the given key. */
 #include "game/types/PathCursor.h"
 
-
-PathCursor *PathCursor_InitFromPath(PathCursor *self, Waypoint *points)
+/* Reset the cursor onto the path with the given key. */
+void PathCursor::ResetToPath(Waypoint *path)
 {
-    self->count = 0;
-    self->cursor = -1;
-    self->points = points;
-    if (points != 0) {
-        self->count = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, points);
+    count = 0;
+    cursor = -1;
+    points = path;
+    if (path != 0) {
+        count = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, path);
     }
-    self->progress = 0;
-    return self;
 }
-#pragma pop
+
+PathCursor::~PathCursor() {}
+
+/* Start the cursor on the path with the given key. */
+PathCursor::PathCursor(Waypoint *path)
+{
+    count = 0;
+    cursor = -1;
+    points = path;
+    if (path != 0) {
+        count = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, path);
+    }
+    progress = 0;
+}

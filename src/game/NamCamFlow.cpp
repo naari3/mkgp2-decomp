@@ -191,7 +191,14 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     text[2].color = 0xFFFFFFBF;
     TexMgr_SetScale(text + 2, lbl_806DA5B0, lbl_806DA5B0);
     /* fakematch (scheduling): the first label loads Y before X in both layouts.
-     * natural: pass both coordinates from the position table directly. */
+     * natural: pass both coordinates from the position table directly.
+     * Tried 12-24, all with the first label's table address in r3 and X
+     * loaded first (5 instructions per layout): the plain call; the table as
+     * two {x, y} pairs, passed by member, by reference, or through one
+     * reassigned local (the FlowPanel form, docs/thread_tips.md); `&text[1]`
+     * and a local for the text; an inline wrapper taking the floats by value
+     * or by reference, for the first label or for both; a pointer stepped
+     * over the table. */
     if (!isJapanese()) {
         float y = (const volatile float &)kNamCamEnglish[1];
         TexMgr_SetPos(text + 1, kNamCamEnglish[0], y);

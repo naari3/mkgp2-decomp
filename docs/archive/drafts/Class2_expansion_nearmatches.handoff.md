@@ -253,7 +253,7 @@ index 3ccec05..a8797c5 100644
 -extern unsigned int ItemEffect_Projectile_rodata_802ED5B4[];
 -extern unsigned int ItemEffect_Trap_rodata_802ED7BC[];
 +
- extern unsigned int CarObject_HandleItemEffect_rodata_802ED94C[];
+ extern unsigned int sHandledEffectItems[];
  extern unsigned int KartItem_ApplyImpactReflectAndDampVelocity_rodata_802ED9E4[];
  extern unsigned int KartItem_PerFrameStep_rodata_802ED9F4[];
 @@ -942,6 +941,175 @@ typedef struct SweepCfgView {
