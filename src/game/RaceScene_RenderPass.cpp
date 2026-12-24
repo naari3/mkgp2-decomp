@@ -194,7 +194,7 @@ struct RaceContextSlot *GetRaceContextPtr(void);
 void *GetCourseBgmEntry(void);
 int GetDisplayBufferIndex(void);
 int GetKartStartSlot(int displayIdx);
-void GetStartPosition(int slot, float *x, int flag, float *y);
+int GetStartPosition(int idx, float *x, float *y, float *z);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
 #include "game/car.h"

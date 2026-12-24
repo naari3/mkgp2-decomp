@@ -582,7 +582,7 @@ extern void PSMTXIdentity(float m[3][4]);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern void PSMTXRotRad(float m[3][4], char axis, float rad);
 extern void PSMTXTrans(float m[3][4], float x, float y, float z);
-extern void ProcessSystemTick(int);
+void ProcessSystemTick(const char *msg);
 extern const short g_resultFrameAnimBase[4];
 }
 

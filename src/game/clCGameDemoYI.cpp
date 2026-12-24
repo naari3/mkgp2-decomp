@@ -31,7 +31,7 @@ void CoinRows_DrawTimed(void);
 void CoinSystem_TimedUpdate(void);
 void CoinSystem_Shutdown(void);
 void CoinRows_CollectAll(void);
-const char *GetCollisionFilename(void);
+#include "game/clGame.h"
 void CoinSystem_Init(DemoCoinSet *coins, int arg);
 }
 

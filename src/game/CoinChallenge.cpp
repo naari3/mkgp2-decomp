@@ -346,7 +346,7 @@ void DMAChannelManager_Init();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);
 void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
-void ProcessSystemTick(int);
+void ProcessSystemTick(const char *msg);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
 int GetDisplayBufferIndex();
 struct CICar;

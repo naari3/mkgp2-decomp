@@ -9,7 +9,7 @@ void operator delete(void *);
 #include "game/types/LakituStart.h"
 extern "C" {
 void PSMTXIdentity(Mtx);
-void GetStartPosition(int, float *, int, float *);
+int GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/Terrain.h"
 void SetRaceStartFlag(int);
 extern unsigned char g_lakituDropStarted;

@@ -115,10 +115,10 @@ extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 void CourseObjectManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
-void GetStartPosition(int idx, float *x, float *y, float *z);
+int GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"
-void ProcessSystemTick(int arg);
+void ProcessSystemTick(const char *msg);
 void SoundChannels_ClearAll(void);
 #include "game/clItemBoxManager.h"
 void StrPcb_ForceRun_Neutral(void *pcb);

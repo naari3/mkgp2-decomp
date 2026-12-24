@@ -64,7 +64,7 @@ extern void ResEntry_ReleaseAll();
 void CalcEarnedCoins(void);
 const char *ItemRes_LookupByKey_Thunk(int key);
 void PlayerData_ApplyItemUnlockById(int id);
-void ProcessSystemTick(int t);
+void ProcessSystemTick(const char *msg);
 struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *Item_GetDisplayXform(int id);
 struct clSceneInterface;

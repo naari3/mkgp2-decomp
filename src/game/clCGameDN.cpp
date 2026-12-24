@@ -73,12 +73,12 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void ProcessSystemTick(int arg);
+void ProcessSystemTick(const char *msg);
 struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
-void GetStartPosition(int idx, float *x, float *y, float *z);
+int GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/car.h"
 void KartMovement_EquipItem(KartDriver *driver, int item);
 void SetPlayerCarObject(struct clCarObject *car);
