@@ -14,7 +14,7 @@ static const int lbl_806DB590[2] = { 7661, 7667 };
 /* The tire-sprite textures, palettes and TLUTs LoadEffect loads (.sdata,
  * explicit zeros). */
 void *g_tireSpriteTextures[2] = { 0, 0 };
-TPLPalette *g_tireSpritePalettes[2] = { 0, 0 };
+TEXPalette *g_tireSpritePalettes[2] = { 0, 0 };
 void *g_tireSpriteTluts[2] = { 0, 0 };
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
@@ -24,7 +24,7 @@ extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.
 
 void TireSprite_Load() {
     void **textures;
-    TPLPalette **palettes;
+    TEXPalette **palettes;
     const int *resources;
     void **tluts;
     int i;
@@ -52,7 +52,7 @@ void TireSprite_Load() {
         if (*palettes == 0) {
             return;
         }
-        n = (*palettes)->count;
+        n = (*palettes)->numDescriptors;
         *textures = AllocArray(n << 5);
         *tluts = AllocArray(n * 0xC);
         for (k = 0; k < n; k++) {
@@ -107,7 +107,7 @@ static inline void LoadTireSpriteResources() {
     DebugPrintf("Start LoadEffect - tire sprite\012");
     void **tluts;
     const int *resources;
-    TPLPalette **palettes;
+    TEXPalette **palettes;
     void **textures;
     int i;
     i = 0;
@@ -121,7 +121,7 @@ static inline void LoadTireSpriteResources() {
         if (path == 0) return;
         TEXLoadPalette_Retry(palettes, path);
         if (*palettes == 0) return;
-        unsigned int count = (*palettes)->count;
+        unsigned int count = (*palettes)->numDescriptors;
         *textures = AllocArray(count << 5);
         *tluts = AllocArray(count * 0xC);
         for (unsigned int k = 0; k < count; ++k) {

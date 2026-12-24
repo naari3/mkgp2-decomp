@@ -5,10 +5,13 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
+struct CupRoundTable;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+struct CupRoundTable *CupRoundTable_GetInstance(void);
 void CupRoundTable_Destroy(void);
 int CupRoundTable_GetCourse(void *p, int a, int b);
 int CupRoundTable_GetVariant(void *p, int a, int b);

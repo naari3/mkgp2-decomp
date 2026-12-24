@@ -36,12 +36,7 @@ void GXInitTexObjCI(void *obj, void *data, unsigned short width, unsigned short 
 void GXInitTexObjLOD(void *obj, int minFilter, int magFilter, float minLod, float maxLod,
                      float lodBias, unsigned char biasClamp, unsigned char edgeLod, int maxAniso);
 
-void TEXBindPaletteEntry_CI(TEXPalette *pal, void *obj, void *tlutObj, unsigned int tlutName, int id);
-void TEXBindPaletteEntry_RGB(TEXPalette *pal, void *obj, int id);
-void TEXReleasePalette(TEXPalette **pal);
-TEXDescriptor *TEXGetPaletteEntry(TEXPalette *pal, unsigned int id);
-void TEXLoadPalette(TEXPalette **pal, const char *path);
-void TEXLoadPalette_Retry(TEXPalette **pal, const char *path);
+#include "game/texPalette.h"
 }
 
 /* The SDK's TEXGetGXTexObjFromPaletteCI. */

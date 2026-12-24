@@ -11,6 +11,7 @@
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
 #include "game/MenuInput.h"
+#include "game/CupRoundTable.h"
 #include "game/Rumble.h"
 #include "game/types/clSceneInterface.h"
 #include "game/CSParts.h"
@@ -196,7 +197,6 @@ extern "C" {
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
 #include "game/types/RoundResult.h"
-void *CupRoundTable_GetInstance(void);
 int CupRoundTable_GetCourse(void *p, int a, int b);
 int CupRoundTable_GetVariant(void *p, int a, int b);
 #include "game/CardReward.h"

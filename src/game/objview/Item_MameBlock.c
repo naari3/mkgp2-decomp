@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
@@ -28,7 +29,6 @@ static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_L
 extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 extern short ItemAlias_HitRemapLookup(int);
-extern struct KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
 extern void Effect_KartJoint15_Res7B_Update(DrawEffect *);

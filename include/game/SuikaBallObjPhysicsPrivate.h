@@ -12,7 +12,7 @@ extern void PSMTXConcat(const Mtx, const Mtx, Mtx);
 extern void PSVECScale(const Vec *, Vec *, float);
 extern void PSVECAdd(const Vec *, const Vec *, Vec *);
 typedef struct {
- void *object; float radius; Mtx matrix; Vec position, velocity; float spin; Vec spin_axis;
+ struct clNormal3D *object; float radius; Mtx matrix; Vec position, velocity; float spin; Vec spin_axis;
  unsigned char hit, damp; unsigned short unused;
  float inner, outer, restitution, gravity, air_drag, ground_drag;
 } SuikaBallPhysics;
@@ -24,6 +24,6 @@ extern float Vec3_Dot(const Vec *, const Vec *);
 extern void Vec3_Normalize(const Vec *, Vec *);
 extern unsigned char Terrain_RaycastWall(const Vec *, const Vec *, Vec *, Vec *);
 extern unsigned char Terrain_GetGroundHeight(const Vec *, float *, void *, void *);
-extern void Object_DriveAnimMatrix(void *);
+extern void Object_DriveAnimMatrix(struct clNormal3D *);
 
 #endif

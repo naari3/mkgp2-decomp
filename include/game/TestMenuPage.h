@@ -16,7 +16,7 @@ extern char lbl_8030E598[];
 struct InputManager;
 struct InputManager *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
+#include "game/DisplayContext.h"
 }
 
 /* Draws a menu table; entry `sel` blinks. */

@@ -4,18 +4,19 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct PaletteEntry;
-struct PaletteSet;
+#include "game/types/TEXPalette.h"
+#include "game/types/TEXDescriptor.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void TEXBindPaletteEntry_CI(void *pal, void *rgb, void *ci, int color, int i);
-void TEXBindPaletteEntry_RGB(void *pal, void *rgb, int i);
-struct PaletteEntry *TEXGetPaletteEntry(void *pal, int i);
-void TEXLoadPalette_Retry(struct PaletteSet *set, char *name);
-void TEXReleasePalette(void *pal);
+void TEXBindPaletteEntry_CI(TEXPalette *pal, void *obj, void *tlutObj, unsigned int tlutName, int id);
+void TEXBindPaletteEntry_RGB(TEXPalette *pal, void *obj, int id);
+void TEXReleasePalette(TEXPalette **pal);
+TEXDescriptor *TEXGetPaletteEntry(TEXPalette *pal, unsigned int id);
+void TEXLoadPalette(TEXPalette **pal, const char *path);
+void TEXLoadPalette_Retry(TEXPalette **pal, const char *path);
 
 #ifdef __cplusplus
 }

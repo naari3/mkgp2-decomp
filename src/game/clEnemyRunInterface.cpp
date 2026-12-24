@@ -79,7 +79,7 @@ void KartPhysics_ApplyCollisionForce(class clEnemyRunInterface *);
 void PhysicsState_WallCollisionCheck(class clEnemyRunInterface *);
 int PhysicsState_KartCollisionCheck(class clEnemyRunInterface *);
 void KartPhysics_AlignToGround(class clEnemyRunInterface *, Vec3 *, PhysicsGroundMatrix *, float);
-void *Path_GetWaypointPtr(void *, int);
+Waypoint *Path_GetWaypointPtr(PathCursor *path, int index);
 }
 
 extern "C" {
@@ -302,7 +302,7 @@ void Vec3_Add_DestFirst(PhysicsPlainVec *, const PhysicsPlainVec *, const Physic
 void Vec2_RotateY(PhysicsPlainVec *, const PhysicsPlainVec *, float);
 GroundedWaypoint *CourseData_GetPath(void *, int);
 int CourseData_ResolveByKey(void *, const void *);
-int PathIndex_AdvanceCircular(void *, int);
+int PathIndex_AdvanceCircular(PathCursor *path, int delta);
 float Vec3_DistanceSqrt(const PhysicsPlainVec *, const PhysicsPlainVec *);
 #ifdef __MWERKS__
 void Vec3_Lerp(PhysicsPlainVec *, PhysicsPlainVec, PhysicsPlainVec, float);
@@ -469,7 +469,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
         break;
     }
 
-    void *path=self->path->GetCursor();
+    PathCursor *path=self->path->GetCursor();
     GroundedWaypoint *ahead=(GroundedWaypoint *)Path_GetWaypointPtr(path,PathIndex_AdvanceCircular(path,2));
     float yaw=self->yaw;
     float bend=(float)atan2(ahead->x-self->position.x,ahead->z-self->position.z)-yaw;
@@ -673,9 +673,9 @@ extern "C" {
 extern struct PathManager *g_pathSystem;
 extern AIPairRecord g_aiPairRecords[8];
 extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
-PathEntry *PathManager_GetEntrySubStruct(void *, int);
-int Waypoint_FindNearest(void *, int, float,float,float,float);
-int Path_GetTotalCount(void *);
+PathEntry *PathManager_GetEntrySubStruct(PathManager *self, int kartIndex);
+int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
+int Path_GetTotalCount(PathCursor *path);
 float PSVECSquareDistance(const void *,const void *);
 }
 static inline float rivalSegmentYaw(const RivalWaypoint *a, const RivalWaypoint *b) {
@@ -738,7 +738,7 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     static float angleLo = -angleHi;
     if(candidate.angle>angleHi) return -amount;
     if(angleLo>candidate.angle) return amount;
-    void *path=self->path->GetCursor();
+    PathCursor *path=self->path->GetCursor();
     /* fakematch: the ray origin is materialized after the path lookup.
      * natural: pass &candidate.position to both raycasts.
      * Tried 12-24, all 146 lines: `&candidate.position` in both calls, a

@@ -1,22 +1,31 @@
 #ifndef GAME_TYPES_DISPLAYCONTEXT_H
 #define GAME_TYPES_DISPLAYCONTEXT_H
 
-struct TextEntry;
+struct DebugFontHeader;
+
+/* One queued line of debug text (DrawText). */
+typedef struct TextEntry {
+    /* 0x00 */ int x;
+    /* 0x04 */ int y;
+    /* 0x08 */ unsigned char color;
+    /* 0x09 */ char pad09[3];
+    /* 0x0C */ float scale;
+    /* 0x10 */ char text[0x74];
+} TextEntry;
 
 /* The debug text console (DisplayContext_Init/_Dtor, 0xD8 bytes): the OS
- * font buffer, the text entry table and the draw state DrawText uses. */
+ * font buffer, the text entry table and the GX state DisplayContext_Flush
+ * saves and restores around drawing it. */
 typedef struct DisplayContext DisplayContext;
 struct DisplayContext {
-    /* 0x000 */ void *fifo;
-    /* 0x004 */ int f4;
-    /* 0x008 */ int f8;
-    /* 0x00C */ unsigned char alpha;
-    /* 0x00D */ unsigned char pad_00D[0x3];
-    /* 0x010 */ float f10;
-    /* 0x014 */ char f14[0x74];
-    /* 0x088 */ struct TextEntry *entries;
+    /* 0x000 */ struct DebugFontHeader *font;
+    /* 0x004 */ TextEntry current;
+    /* 0x088 */ TextEntry *entries;
     /* 0x08C */ int count;
-    /* 0x090 */ unsigned char pad_090[0x48];
+    /* 0x090 */ int cull;
+    /* 0x094 */ float projection[7];
+    /* 0x0B0 */ float viewport[6];
+    /* 0x0C8 */ unsigned int scissor[4];
 #ifdef __cplusplus
     DisplayContext();
     ~DisplayContext();

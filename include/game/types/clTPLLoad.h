@@ -13,7 +13,6 @@
 #include "game/types/GXTlutObj.h"
 #endif
 
-struct PaletteView { int unused; int count; };
 /* One palette entry bound for drawing (TEXBindPaletteEntry_CI/_RGB), with
  * its size and half-texel UV bounds. 0x44 bytes; G2DLoad.cpp draws them. */
 struct TPLTexture {
@@ -22,18 +21,18 @@ struct TPLTexture {
     unsigned short x, y, width, height;
     float u0, v0, u1, v1;
 };
-extern "C" void TEXLoadPalette_Retry(PaletteView **, const char *);
+#include "game/texPalette.h"
 
 class clTPLexp {
 public:
     /* the destructor is declared first so that the vtable pointer is at 0 */
     virtual ~clTPLexp();
-    PaletteView *palette;
+    TEXPalette *palette;
     int refs;
     int count; /* set before clTPLLoad's vtable pointer is stored, so it is the base's */
     clTPLexp(const char *name) : palette(0), refs(1) {
         TEXLoadPalette_Retry(&palette, name);
-        count = palette->count;
+        count = palette->numDescriptors;
     }
 };
 class clTPLLoad : public clTPLexp {

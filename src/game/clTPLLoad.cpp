@@ -16,16 +16,13 @@ void operator delete[](void *);
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"
 extern "C" {
-void TEXReleasePalette(void **palette);
+#include "game/texPalette.h"
 #include "game/MemoryManager_Alloc.h"
-TEXDescriptor *TEXGetPaletteEntry(PaletteView *,int);
-void TEXBindPaletteEntry_CI(PaletteView *,void *,void *,int,int);
-void TEXBindPaletteEntry_RGB(PaletteView *,void *,int);
 }
 clTPLexp::~clTPLexp() {
     refs--;
     if (refs <= 0 && palette != 0) {
-        TEXReleasePalette((void **)&palette);
+        TEXReleasePalette(&palette);
         palette = 0;
     }
 }
@@ -35,7 +32,7 @@ static float InvSize(unsigned short n);
 clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     data=0;
     int i;
-    PaletteView *pal=palette;
+    TEXPalette *pal=palette;
     int num=count;
     TPLTexture *out;
     data=(TPLTexture *)AllocArray(num*sizeof(TPLTexture));

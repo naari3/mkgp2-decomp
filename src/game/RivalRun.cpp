@@ -665,7 +665,7 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 #include "game/car.h"
-extern void TransitionEffect_RenderPass(void *, int);
+#include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void HSD_StateInvalidate(int);
@@ -1592,7 +1592,6 @@ extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadItemResources.h"
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void SoundChannels_ClearAll();
-extern void TransitionEffect_GetOrCreate();
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_totalLaps;

@@ -420,7 +420,7 @@ static inline double SB_fabsd(double x) {
     return __fabs(x);
 }
 
-static inline void *CamFx_Get(void) {
+static inline struct clScreenEffect *CamFx_Get(void) {
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 

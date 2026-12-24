@@ -2,8 +2,12 @@
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
 #include "game/voice/RaceVoice.h"
+#include "game/clGameMain.h"
 #include "game/clEnemyParam.h"
 #include "game/LakituStart.h"
+#include "game/LapBanner.h"
+#include "game/ISESlot.h"
+#include "game/CObjLineBuffer.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
@@ -117,12 +121,11 @@ void ProcessSystemTick(const char *msg);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
 int HeapStats_DumpForTag(const char *tag, int prev);
-void TransitionEffect_GetOrCreate(void);
+#include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
-void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void SetActiveCamera(int index, clShadow *cam);
 struct RaceContextSlot *GetRaceContextPtr(void);

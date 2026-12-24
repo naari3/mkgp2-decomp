@@ -16,7 +16,7 @@
 extern "C" {
 
 int SuikaBallObj::Render() {
-    void *jobj = obj;
+    clNormal3D *jobj = obj;
     if (jobj != 0) {
         return Object_RenderJObjTree(jobj, 7);
     }

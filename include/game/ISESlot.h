@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-void CoinJumpFlasher_SetArmed(void *car, int armed);
-void CoinJumpFlasher_Toggle(void *car);
+void CoinJumpFlasher_SetArmed(struct clCarObject *self, unsigned char armed);
+void CoinJumpFlasher_Toggle(struct clCarObject *self);
 
 #ifdef __cplusplus
 }

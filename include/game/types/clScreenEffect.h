@@ -45,8 +45,8 @@ struct TransitionRouletteInit {
     float elapsed;
     unsigned char active;
     TransitionRouletteInit() {
-        ((clNormal3D *)holder.object)->SetJObjFlagsAll(0x200);
-        ((clNormal3D *)holder.object)->SetEnabled(1);
+        holder.object->SetJObjFlagsAll(0x200);
+        holder.object->SetEnabled(1);
         remaining = 0.0f;
     }
 };
@@ -68,7 +68,7 @@ public:
     TransitionRenderState<clScreenEffect> renderState;
     clScreenEffect();
     virtual ~clScreenEffect();
-    static TransitionEffectView *Create();
+    static clScreenEffect *Create();
 };
 extern "C" clScreenEffect *g_screenEffect;
 

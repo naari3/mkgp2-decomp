@@ -187,6 +187,7 @@ struct clFlowGpPlease : clFlowProcess { char state[0x1c - 4]; clFlowGpPlease(); 
 struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); int Update(); void Draw(); };
 
 extern "C"{
+#include "game/StrPcbDevice.h"
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
 extern void *__vt__6clFlow[];
 /* The flow's zero data (.sbss 0x806D17F0..0x806D1860), in address order;
@@ -243,7 +244,6 @@ void Frame_SetClearColor(int,int,int,int);
 void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); int FlowTimer_Set(float);
-void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
 unsigned char PlayerData_IsCurrentCupStageCleared(void *);
 void FlowCoinDisplay_Show(int);

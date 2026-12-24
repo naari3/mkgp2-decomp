@@ -33,7 +33,7 @@ struct LoaderDelete162 {
 
 extern "C" {
 extern const char lbl_80369C94[], lbl_80369CCC[];
-extern DeleteObject162 *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect;
 extern DeleteObject162 *g_courseData[2];
 void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);

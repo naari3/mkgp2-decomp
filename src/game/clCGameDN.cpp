@@ -669,7 +669,7 @@ static inline float JD_sqrtf(float x) {
     return x;
 }
 
-static inline void *getTransition() {
+static inline clScreenEffect *getTransition() {
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 

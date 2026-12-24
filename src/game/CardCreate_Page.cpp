@@ -926,7 +926,7 @@ C_REGION_END
 #include "game/clsound/ClSound.h"
 
 extern "C" {
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
+#include "game/DisplayContext.h"
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned char retry, unsigned char recover);
 }
 #pragma cplusplus off
@@ -1742,7 +1742,6 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
-extern void DisplayContext_Flush(void *ctx);
 extern void ReleaseResource(int resId);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);

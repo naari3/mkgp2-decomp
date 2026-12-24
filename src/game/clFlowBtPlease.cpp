@@ -37,7 +37,7 @@ unsigned char IsSyncReached();
 void SyncSlot_ApplyCourseChoice();
 #include "game/CourseUiTables.h"
 const char *Course_GetName(int, int, int);
-void TexMgr_SetTextureW(void *, const char *, ...);
+void TexMgr_SetTextureW(struct TextManager *, const char *, ...);
 #include "game/SpriteGroupCreate.h"
 unsigned char FaceEffect_IsSlotActive(int);
 #include "game/RankLog.h"
@@ -45,7 +45,7 @@ short FaceEffect_GetEmblemId(int);
 int FaceEffect_GetEmblemRes(int);
 void RenderObj_ItemStateMachine_Timed(KartDriver *, int, float, float);
 void *TextRenderer_GetInstance();
-void TextRenderer_Draw(void *, void *, int);
+void TextRenderer_Draw(void *, struct TextManager *, int);
 #include "game/LObjList.h"
 void KartDriver_RenderTimed(KartDriver *, int, int);
 }

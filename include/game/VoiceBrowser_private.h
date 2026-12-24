@@ -14,7 +14,7 @@ struct VoiceBrowser {
 extern "C" {
 VoiceClip *VoiceClip_Get(int);
 int VoiceClip_WrapId(int);
-void DisplayContext_Flush(void *);
+#include "game/DisplayContext.h"
 extern OSTime g_voiceStreamLastPollTime, g_voiceStreamStartTime;
 }
 #endif
