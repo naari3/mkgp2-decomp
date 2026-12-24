@@ -13,8 +13,6 @@ extern "C" {
 extern void *__vt__17clResultInterface[], *__vt__16clSceneInterface[];
 
 void clTimerDisp_Draw(clTimerDisp *);
-void clMnCardT0Interface_DrawOwner(void *); void FlowSceneHost_UpdateScenes(void *);
-unsigned char FlowSceneHost_HasEjectTask(void *);
 void SpriteHandle_DrawSingleLayer(int); void PreviewModel_RenderLayer(int);
 void CGameCoin_ProcessInput(InputState *);
 void SpriteHandle_TeardownHook(); void FlashFx_Destroy();
