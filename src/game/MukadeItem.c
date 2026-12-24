@@ -12,6 +12,8 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -323,10 +325,8 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         if (Item_CheckWallCollision(item, &wall, 0)) {
-            Vec normal;
             item->hitState = 0;
-            normal = wall;
-            Item_BounceOffWall(0.2f, 2.0f, item, &normal, 0x86, 2);
+            Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
             item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;

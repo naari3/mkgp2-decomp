@@ -1628,6 +1628,16 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Wall normals passed by value (12-24 19:05Z, fable thread)
+
+No renames. MukadeItem.c (the port has a patch for it) lost the local
+`Vec normal` in the wall bounce of its thrown state: the call is now
+`Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2)` through the
+file-local `Item_BounceOffWall_ByValue` inline added after the includes.
+The same edit in Item_PrincessBird.c, Item_UsaMimi.c,
+Item_ItemFuuinMisile.c, Item_PetitMonster.c and Item_BossGaraga.c, and in
+GabyouTriple.c `Mtx44_Translate` takes `self->position` by value.
+
 ## Local arrays and literals where the PC port has patches (12-24 18:45Z, fable thread)
 
 No function or symbol was renamed; these are source shapes in files that

@@ -157,6 +157,8 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 
@@ -168,7 +170,6 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     Vec localPos;
     Vec localVel;
     Vec sePos;
-    Vec wallVec;
     float range;
     float speedCap;
     int collision;
@@ -266,8 +267,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        wallVec = wallResult;
-        Item_BounceOffWall(0.1f, 2.0f, self, &wallVec, 0xcb, 2);
+        Item_BounceOffWall(0.1f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         self->state = ITEM_STATE_REACT;
         self->step = 0;

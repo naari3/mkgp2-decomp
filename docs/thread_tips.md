@@ -6996,6 +6996,16 @@ adjacent, is the home.
   takes its stack slot after the declared locals, so the declared `pos`
   was a stand-in for it. Look for a local that is only assigned from a
   member and passed by address once.
+- The same for `Item_BounceOffWall`: a `wallVec = wallResult;` copy passed
+  by address once was the by-value temporary in Item_PrincessBird.c,
+  Item_UsaMimi.c, Item_ItemFuuinMisile.c, Item_PetitMonster.c,
+  Item_BossGaraga.c and MukadeItem.c (the copy was the last declared
+  local). Where the copy is declared before other locals the by-value
+  form moves its slot and the code differs: EggItem.c, Item_Kamen.c,
+  Item_NazoNoTamago.c, ItemObject_ChainShellPair.c, GabyouTriple.c
+  (`bounce`), PowItem.c, Item_OjamaFrame.c, Item_KannsyakuDama.c; those
+  are real locals or need the other temporaries of the function found
+  first. /tmp scan: a Vec local with one assignment and one `&x` use.
 - Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
   `extern "C"` after two type fixes (the `(void *)` cast on
   `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in
