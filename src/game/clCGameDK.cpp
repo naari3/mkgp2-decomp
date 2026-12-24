@@ -77,7 +77,7 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void KartMovement_EquipItem(struct KartDriver *obj, int item);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
-void *Archive_GetRootJObj(struct clNormal3D *o);
+struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Object_SetJObjScaleXYZ(struct clNormal3D *o, float x, float y, float z);
 

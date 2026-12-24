@@ -42,7 +42,8 @@ struct clNormal3D;
 extern void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
 extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
 extern void Object_RenderJObjTree(struct clNormal3D *, int);
-extern void *Archive_GetRootJObj(struct clNormal3D *);
+struct HSD_JObj;
+extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
