@@ -84,7 +84,6 @@ inline clCSPartsInerface::clCSPartsInerface() {
 
 extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
-#include "game/types/SpriteRef.h"
 
 /* The cup trophy shown on the result screen. */
 #include "game/SpriteAnimHandle_private.h"
