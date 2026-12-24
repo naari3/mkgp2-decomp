@@ -728,7 +728,14 @@ static inline void ArmAxisNormalize(Vec3c* v) {
  * Vec3c's base Vec3 (through Vec3c itself the results are forwarded into the stores).
  * natural: Vec3c axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp;
  * 99.72% also with the base-class Vec3c, x and z of the copy swap f5/f7).
- * See docs/regalloc_patterns.md section 105. */
+ * See docs/regalloc_patterns.md section 105.
+ * Colouring trace 12-24 (thread_tips "Reading the colouring trace"), with the natural
+ * `ArmCross(&axis, &v)` (a = b x a): the target creates the copy's loads z, y, x (z gets
+ * the lowest number, is coloured last and takes f7 because the x result already holds f4)
+ * but stores them x, y, z, so up.x dies early and the z result reuses its f5.
+ * `Vec3c axis = up` copies words (51 lines); `Vec3c axis(up.x, up.y, up.z)`, member
+ * assignments x, y, z or `ArmSet(&axis, ...)` create and store x, y, z (32); member
+ * assignments z, y, x create and store z, y, x (32). */
 static inline void ArmCrossCopy(Vec3* out, const Vec3* o, const Vec3* src) {
     float tx, ty, tz;
     float z=src->z; float y=src->y; float x=src->x;
