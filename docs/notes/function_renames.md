@@ -2232,3 +2232,8 @@ channel, SoundObj_PlaySE_Direct an unsigned int mask); KartAudioChannel.c, clCGa
 clEnemyThink.cpp include it.
 2026-12-24 (lane 1): LakituStart.h: Object_RenderJObjIfWithinRange takes the LakituStart * and
 returns int as defined; six files use the header instead of void * copies.
+2026-12-24 (lane 1): new header include/game/WarpZoneQuery.h with WarpDashMgr.cpp's C-linkage
+WarpDashMgr_GetInstance (unsigned char id) and WarpZone_FindContaining / CalcExitPosition /
+FindContainingOBB as defined (struct WarpDashMgr *), for C callers that cannot include the C++
+WarpDashMgr.h; WarpDashMgr.cpp, Item.c, RivalRun.cpp and car.cpp use it. clEnemyThink.cpp
+(postponed type) keeps its void * copies.

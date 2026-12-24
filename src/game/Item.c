@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
@@ -283,9 +284,6 @@ return 0;
 }
 
 /* ==== game/ItemMotion.c (0x800d957c) ==== */
-extern void *WarpDashMgr_GetInstance(unsigned char side);
-extern int WarpZone_FindContaining(void *manager, float x, float y, float z);
-extern int WarpZone_FindContainingOBB(void *manager, float x, float y, float z);
 extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int mode);
 int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
@@ -294,7 +292,7 @@ float gravity)
 Vec nextPosition;
 Vec groundPosition;
 float groundY;
-void *manager;
+struct WarpDashMgr *manager;
 float pitch;
 float speed;
 float inverseLength;
@@ -347,7 +345,7 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
 {
 Vec groundPosition;
 float groundY;
-void *manager;
+struct WarpDashMgr *manager;
 float minimumY;
 if (item == 0) {
 goto null_item;
@@ -388,7 +386,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 Vec nextPosition;
 Vec groundPosition;
 float groundY;
-void *manager;
+struct WarpDashMgr *manager;
 float speed;
 float inverseLength;
 if (item == 0) {

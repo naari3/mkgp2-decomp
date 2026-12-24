@@ -1,4 +1,5 @@
 #include "game/types/WeatherSystem.h"
+#include "game/WarpZoneQuery.h"
 #include "game/RaceContext.h"
 #include "game/LakituStart.h"
 #include "game/types/RaceContextSlot.h"
@@ -881,8 +882,6 @@ extern "C" {
 extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
 extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
 extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);
-extern void *WarpDashMgr_GetInstance(int create);
-extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
