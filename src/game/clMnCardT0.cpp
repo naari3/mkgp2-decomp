@@ -47,7 +47,8 @@ void MsgPopup_Close();
 
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int); void clMnLabel_Select(int);
 void clMnTaskManager_Kill(void *,int);  int MsgPopup_GetCurrent();
-clMnSetting *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
+clMnSetting *clMnSetting_GetInstance();
+#include "game/Sci2CardRW.h"
 void MsgPopup_Open(int); void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();
 void *clMnTimeSprTask_Create(int,int); void *clMnCardT00_Create(int);
 }
