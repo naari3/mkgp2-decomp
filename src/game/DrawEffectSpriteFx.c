@@ -194,9 +194,10 @@ typedef float Mtx34[3][4];
 extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float z);
 extern float Vec3_HorizontalYawTo(Vec3 *from, Vec3 *to);
 extern float Vec3_PitchTo(Vec3 *from, Vec3 *to);
-extern void cLNormal3DWrap_Slot_Render(void *slot);
-extern void cLNormal3DWrap_Slot_SetMatrixSource(void *slot, Mtx34 *m);
-extern void cLNormal3DWrap_Slot_SetRotationQuat(void *slot, float x, float y, float z, float w);
+struct cLNormal3DWrap_Slot;
+extern void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *slot);
+extern void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, Mtx34 *m);
+extern void cLNormal3DWrap_Slot_SetRotationQuat(struct cLNormal3DWrap_Slot *slot, float x, float y, float z, float w);
 extern void PSMTXMultVec(void *m, Vec3 *src, Vec3 *dst);
 extern void Mtx44_TransformVec3(Vec3 *, const float *, Vec3 *);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -941,7 +942,7 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
     float xf[12];
     TripleBladeRingFx *fx;
     int i;
-    void *slot;
+    struct cLNormal3DWrap_Slot *slot;
     float scale;
     DrawEffect *actor;
 
@@ -1746,7 +1747,7 @@ void TwinSpriteOverlay_Render(void *arg) {
     Vec3 p;
     Vec3 at;
     Vec3 eye;
-    void *wrap;
+    struct cLNormal3DWrap_Slot *wrap;
     float scaleX;
     float scaleY;
     float sx;
