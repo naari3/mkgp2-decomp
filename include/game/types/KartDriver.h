@@ -4,7 +4,7 @@
 struct HomingMarker;
 struct ISESlot;
 struct ItemUseStats;
-struct EffectState;
+struct RearTargetPicker;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
