@@ -1408,8 +1408,8 @@ extern const char ItemObject_Tick_DispatchcTo15_rodata_8032E5EC[];
 extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_BuildJoint12EulerTransform(void *, void *, Vec *, Vec *, float);
-static inline void KartDriver_BuildJoint12EulerTransform_ByValue(void *slot, void *driver, Vec ofs, Vec rot, float scale) { KartDriver_BuildJoint12EulerTransform(slot, driver, &ofs, &rot, scale); }
+extern void KartDriver_BuildJoint12EulerTransform(void *, struct KartDriver *, Vec *, Vec *, float);
+static inline void KartDriver_BuildJoint12EulerTransform_ByValue(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale) { KartDriver_BuildJoint12EulerTransform(slot, driver, &ofs, &rot, scale); }
 #define KartDriver_BuildJoint12EulerTransform KartDriver_BuildJoint12EulerTransform_ByValue
 #endif
 
