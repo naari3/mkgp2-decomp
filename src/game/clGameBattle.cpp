@@ -200,7 +200,7 @@ int IsTimerModeEnabled();
 
 
 void SetCourseScene3D(clCamera*);
-void CourseBgm_Load();
+#include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
@@ -647,7 +647,6 @@ signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-float CalcSoundDirection(struct KartDriver *render, PathManager *path, float *steer, int pathSlot);
 #include "game/ItemSelect.h"
 
 float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);

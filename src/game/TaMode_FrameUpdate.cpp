@@ -177,7 +177,7 @@ void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);
-void CourseBgm_Free(void);
+#include "game/CalcSoundDirection.h"
 void SceneDrawList_Reset(void);
 void clRom_PurgeAll(void);
 void MemoryManager_Free(void *p);

@@ -169,7 +169,7 @@ int GetKartStartSlot(int displayIdx);
 void *CourseData_GetDefaultPathKey_Safe(void);
 KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 #include "game/ItemSelect.h"
-void CourseBgm_Load(void);
+#include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/clEnemyParam.h"
@@ -195,7 +195,6 @@ void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-float CalcSoundDirection(struct KartDriver *render, PathManager *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
@@ -225,7 +224,6 @@ void PlayStats_OnRace1stPlace_Stub(void);
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 void Jyugemu_ReverseFlag_Render(void *p);
-void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 
@@ -234,7 +232,6 @@ extern Deletable *g_courseData;
 void HitMessageOverlay_Destroy(void);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
-void CourseBgm_Free(void);
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
 }
