@@ -37,7 +37,7 @@ extern "C" {
 extern BackupData g_backupData;
 unsigned char IsSyncReached();
 void GX_BeginDraw();
-void GX_EndDraw(int);
+#include "game/G2DLoad.h"
 void *GetDisplayContext(int);
 void DrawNamCamImage(void *, void *, int, int, int,
     unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);

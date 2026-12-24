@@ -155,8 +155,8 @@ extern "C" {
 #include "game/clGame.h"
 extern int SetCourseParams(int, int, int, int);
 extern unsigned char PreloadResource(int);
-extern int GetCoinMilage(PlayerData *playerData);
-extern unsigned char IsCardValid(void);
+#include "game/PlayerData.h"
+#include "game/SpriteGroupCreate.h"
 extern void TexMgr_Apply(void *self);
 }
 

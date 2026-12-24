@@ -90,8 +90,7 @@ struct SharedEffect {
 extern "C" {
 SharedEffect *g_homingSharedEffect;
 int g_homingSharedEffectRefs;
-void GX_EndDraw(int);
-void GX_BeginDraw(void);
+#include "game/G2DLoad.h"
 float ClampFloat(float, float, float);
 }
 

@@ -5,13 +5,8 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | autodata unit | objects | unused | users (objects used) |
 |---|---|---|---|
 | data_803F776C | 1 | 1 |  |
-| data_80491200 | 1 | 1 |  |
-| data_8049B550 | 1 | 1 |  |
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
-| rodata_8039C600 | 1 | 1 |  |
 | rodata_803BFEF8 | 1 | 0 | clCardErrCheck 1 |
-| rodata_803BFF40 | 2 | 0 | clMnCardT00 2, clMnCardT01 2, clMnCardT0 1 |
-| rodata_803F1048 | 2 | 2 |  |
 | rodata_803F1C9C | 3 | 0 | Runtime.PPCEABI.H/MWRTTI_bad_cast 3 |
 | sdata2_806D2380 | 9 | 0 | Terrain 9 |
 | sdata2_806D26E0 | 61 | 0 | car 61 |
@@ -31,5 +26,3 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806DB018 | 82 | 0 | clCSSceneAccoladeTA 82 |
 | sdata2_806DB500 | 32 | 0 | clDNStartDino 32 |
 | sdata2_806DBE08 | 15 | 0 | CardCreditFlow 15 |
-| sdata_806CF198 | 4 | 0 | TaMode_FrameUpdate 4 |
-| sdata_806D09C8 | 1 | 0 | KartChoiceFinish 1, PlayerData 1 |

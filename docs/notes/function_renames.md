@@ -1628,6 +1628,30 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clFlowBtPlease.cpp writes its own weak tables (12-24, fable thread)
+
+- src/game/autodata/data_8049B550.c and rodata_8039C600.c are gone, and
+  lbl_8039C600 with them; clFlowBtPlease.cpp's .data now ends at
+  0x8049B5C8 and its .rodata at 0x8039C658. No function changed.
+- include/game/types/clMenuNode.h: new switch MENUNODE_WEAK_TABLE
+  (Update and Draw declared inline), set by clFlowBtPlease.cpp only.
+- src/game/autodata/data_80491200.c is gone: clKPChara.cpp's .data ends
+  at 0x80491218 (CLMAPEFFECTPARTS_WEAK_TABLE, new switch in
+  include/game/types/clMapEffectParts.h).
+- src/game/autodata/rodata_803F1048.c is gone, lbl_803F1048 and
+  lbl_803F105C with it: KartAlertPanel.cpp defines
+  CLCOUNTERS_INLINE_DTORS and its .rodata ends at 0x803F1070.
+
+
+- src/game/autodata/sdata_806CF198.c is gone: g_taGhostItemUses and
+  g_taFinishTime are defined in src/game/TaMode_FrameUpdate.cpp, and the
+  two RTTI records (GameModeBase_RTTI_806CF1A0,
+  __RTTI__16clGameTimeAttack) are the ones the compiler writes for the
+  unit. No name changed.
+- src/game/autodata/sdata_806D09C8.c is gone: g_pendingEnding is an
+  `int` defined in src/game/RoundResult.cpp (it was `int[2]`, the second
+  word being padding).
+
 ## AI_GetHitCooldown.c and PathRule.c are the head of clEnemyParam.cpp (12-24, fable thread)
 
 - src/game/AI_GetHitCooldown.c and src/game/PathRule.c are gone; their
@@ -2616,3 +2640,10 @@ callers stay void *.
 2026-12-24 (lane 1): clCGameKP takes clGame.h (Input_IsItemButtonPressed(int), g_raceCamera clShadow *).
 2026-12-24 (lane 1): CoinChallenge and clCGameDN drop local declarations their headers already give (dup_decls.py --apply; clCGameDN includes LUT_Trig.h first). KartAlertPanel, clCSOrgKartModel, clFlowBtPlease, clDNBress, EnmyFaceEffect and BattleContinueScene keep theirs: the header that gives them is included after the first use, and moving it up breaks the unit.
 2026-12-24 (lane 1): 52 files drop their own extern lines for clGame.c data and take them from clGame.h (data_header.py use): PCBCheck, RaceScene_RenderPass, clGameBattle, clCGameDN/KP, DbgMenu, the clFlow* units, mapeffect, mapobject, objview water/sea/ripple, clMnSystem headers and others.
+2026-12-24 (lane 1): clFlow, RaceVoice and resultscene_shared.h take clGame.c data from clGame.h (included near the top).
+2026-12-24 (lane 1): car, PCBCheck, TaMode_FrameUpdate and RankLog_titlecheck.inc compare g_gameMode, g_ccClass, g_cupId and g_characterId with GameIds.h names (tools/enum_apply.py); car drops its (int) casts (g_gameMode is int now).
+2026-12-24 (lane 1): TaMode_FrameUpdate.cpp has no tafu / tadtor namespaces any more: one global declaration per name; local statics taNormalRecords, taReverseRecords and taMemberFunction lose their __4tafu suffix (symbols.txt and extab_user_renames.json); TaModeInitPrivate.h and TaMode_FrameUpdate_private.h take clGame.h; the @N keys were placed again with fix_at_keys.py --rank HEAD.
+2026-12-24 (lane 1): clCSSceneAttract's RaceCamera view is gone: clCSPartsSales2::camera is a clShadow * built with new clShadow and set up with clShadow::SetViewport (json key SetViewport__8clShadowFffffff in its block replaces the RaceCamera ctor key); g_raceCamera is clShadow * there too.
+2026-12-24 (lane 1): clCSSceneAttract takes SetActiveCamera from BootDispatcher.h (passes the clShadow) and the clItemBoxManager functions and g_itemBoxManager from clItemBoxManager.h / types/clItemBoxManager.h instead of its void * and VObj * views.
+
+2026-12-24 (lane 2): src/game/Items.cpp and src/game/CardData_InitDefaults.c are joined into src/game/CardSaveData_Parser.cpp (no renames; Items_ResolveOwnedAlias, its helpers and CardData_InitDefaults keep their names and C linkage). mkgp2-pc has no patch for the three files; its unit lists follow the decomp splits. src/game/autodata/rodata_803BFF40.c is removed: g_cardMenuTimeouts and g_cardMenuRetryTimeouts are defined in src/game/UISeHelpers.c.

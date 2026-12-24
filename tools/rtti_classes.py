@@ -52,7 +52,7 @@ class Dol:
 # (docs/notes/rtti_classes.md, "clFlowBtPlease"). Nothing marks them apart from
 # a pure-virtual table such as clJobRunner's {record, 0, 0, dtor}.
 DROPPED_WEAK_LEFTOVERS = {
-    0x8049B550,     # autodata/data_8049B550.c: clStringNode/clSpriteNode/clFilterNode
+    0x8049B550,     # clFlowBtPlease.cpp: clStringNode/clSpriteNode/clFilterNode
 }
 
 def find_dol():

@@ -36,7 +36,7 @@ void clMnLabelManager_Load(int arg);
 int clMnLabel_Add(int cur);
 clMnTaskInterface *clMnBackTask_Create(int arg);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
-clMnSetting *clMnSetting_GetInstance(void);
+#include "game/clMnSetting.h"
 clSceneInterface *clMnCard_Create(void);
 clSceneInterface *clEzNamCam2_Create(int chara, int arg);
 #include "game/SpriteHandle.h"

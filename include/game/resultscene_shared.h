@@ -2,6 +2,7 @@
 #define GAME_RESULTSCENE_SHARED_H
 
 #include "game/types/ConfettiField.h"
+#include "game/clGame.h"
 #include "game/LObjList.h"
 #include "game/SpriteAnimParamBlock.h"
 #include "game/Scene3D.h"
@@ -131,7 +132,6 @@ extern void HSD_StateInvalidate(int state);
 #include "game/types/clSceneInterface.h"
 
 extern "C" {
-extern int g_cupId;
 extern void DebugPrintf(const char *fmt, ...);
 extern void SpriteHandle_DrawSingleLayer(int i);
 }
@@ -405,7 +405,6 @@ extern "C" {
 extern "C" {
 extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
-extern int g_characterId;
 extern const char *get_title_name(clRankLog *, int, unsigned char, int, int);
 extern const char *get_title_name_global(clRankLog *);
 extern void SpriteGroup_CreateOrInit(struct SpriteAnimHandle **, const int *, int, float, float);
@@ -582,7 +581,6 @@ extern void PSMTXIdentity(float m[3][4]);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern void PSMTXRotRad(float m[3][4], char axis, float rad);
 extern void PSMTXTrans(float m[3][4], float x, float y, float z);
-#include "game/clGame.h"
 extern const short g_resultFrameAnimBase[4];
 }
 

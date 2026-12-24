@@ -417,7 +417,7 @@ extern const float lbl_806D9AD0;
 void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 void CardRegister_KickoffArm(void);
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 }
 
 struct NameEntry;

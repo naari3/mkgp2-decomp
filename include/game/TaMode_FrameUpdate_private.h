@@ -10,13 +10,10 @@
 
 extern "C" {
 extern int g_sceneTransitionTimer;
-extern clRankLog *g_rankLog; /* the includer declares clRankLog outside namespace tafu */
+extern clRankLog *g_rankLog;
 extern struct clScreenEffect *g_screenEffect;
-extern unsigned char g_raceEnded;
-extern int g_ccClass;
-extern ::clCarObject *g_carObjects[];
+extern clCarObject *g_carObjects[];
 extern PlayerData g_playerData;
-extern unsigned char g_rendererGateFlag;
 extern float g_raceTimeRemaining;
 extern int g_currentLap;
 extern int g_totalLaps;
@@ -26,12 +23,8 @@ extern float g_totalRaceTime;
 extern int g_finalRacePosition;
 extern unsigned char g_finalLapBannerShown;
 extern int g_raceResultCode;
-extern unsigned char g_finalLapCoinJumpEnabled;
-extern struct KartDriver *g_playerRenderObj;
-extern int g_cupId;
-extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
-extern ::WeatherSystem *g_weatherSystem;
+extern WeatherSystem *g_weatherSystem;
 extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
@@ -39,11 +32,10 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 long long OSGetTime(void);
-unsigned char IsRaceStarted(void);
-float CalcSoundDirection(::KartDriver *render, ::PathManager *path, float *steer, int flag);
+#include "game/clGame.h"
+float CalcSoundDirection(KartDriver *render, PathManager *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
-int GetDisplayBufferIndex(void);
-void PathManager_UpdateAll(::PathManager *path);
+void PathManager_UpdateAll(PathManager *path);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void ItemObjectManager_Update(void);
@@ -58,7 +50,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
 #include "game/TransitionEffect.h"
-int GetKartSlotCharId(int slot);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
 void WeatherSystem_OnFinalLap(void);
@@ -77,9 +68,9 @@ static inline struct clScreenEffect *Transition(void)
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 
-static inline ::clItemBoxManager *ItemBoxMgr(void)
+static inline clItemBoxManager *ItemBoxMgr(void)
 {
-    return SINGLETON_INSTANCE(::g_itemBoxManager);
+    return SINGLETON_INSTANCE(g_itemBoxManager);
 }
 
 static inline float QuantizeInput(float v)
@@ -92,11 +83,11 @@ struct TaBookend { Vec eye, target; };
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
-extern ::ItemSelectChildSprite *g_taSound;
-extern ::PathManager *g_taPathManager;
-extern ::clCarObject *g_taGhostCar;
-extern ::clShadow *g_raceCamera;
-extern ::TaGhostFrame *g_taGhostCursor;
+extern ItemSelectChildSprite *g_taSound;
+extern PathManager *g_taPathManager;
+extern clCarObject *g_taGhostCar;
+extern clShadow *g_raceCamera;
+extern TaGhostFrame *g_taGhostCursor;
 extern unsigned long g_taGhostFrameCount;
 extern int g_taGhostFrame;
 extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
@@ -105,9 +96,8 @@ extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
 extern int g_longRoundFlag, g_reverseRoundFlag;
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
-int KartMovement_GetCurrentItemId(::KartDriver *);
-unsigned char Input_IsItemButtonPressed(int buttons);
-unsigned char RenderObj_UseItem(::KartDriver *, int, int);
+int KartMovement_GetCurrentItemId(KartDriver *);
+unsigned char RenderObj_UseItem(KartDriver *, int, int);
 void RankLog_OnPlayerVictory(clRankLog *, int, int);
 TaBookend *TaMode_GetDemoCameraBookend(void);
 void Vec3_Subtract(const Vec *, const Vec *, Vec *);

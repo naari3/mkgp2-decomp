@@ -22,6 +22,8 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Backup_Region.h"
@@ -176,10 +178,8 @@ void TexMgr_SetPos(struct TextManager *t, float x, float y);
 extern void JObj_Hide();
 void clNormal3D_Exec(clNormal3D *o);
 void KartDriver_Dtor(void *p, int flag);
-void SetActiveCamera(void *cam, int a);
 void VisualEffectHolder_Dtor(void *p, int flag);
 extern struct KartDriver *g_playerRenderObj;
-extern void *g_raceCamera;
 void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
 void Object_DtorWithGXSync(void *o, int flag);
@@ -265,10 +265,7 @@ void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
 #include "game/CoinSystem.h"
-extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
-void clItemBoxManager_Update(void *mgr);
-void clItemBoxManager_Draw(VObj *m);
 #include "game/types/clCSModel.h"
 
 struct PairPos {
@@ -606,7 +603,6 @@ void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
-void clItemBoxManager_GetOrCreate(const void *tbl);
 extern int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
 
@@ -1184,11 +1180,9 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
 
 #include "game/types/CourseEnvironment.h"
 
-class RaceCamera {
-public:
-    char data[0x2C];
-    RaceCamera (float a, float b, int w, int h, void *lights);
-};
+#include "game/types/clShadow.h"
+#include "game/BootDispatcher.h"
+extern clShadow *g_raceCamera;
 
 class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:
@@ -1207,7 +1201,7 @@ public:
     int cardSlot;
     int scriptIdx;
     CourseEnvironment *env;
-    VObj *camera;
+    clShadow *camera;
     HsdObj *lights;
     RaceCam *objs[21];
     LObjList *lists[21];
@@ -2644,8 +2638,8 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_courseVariantIdx = 0;
     env = new CourseEnvironment;
     lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = (VObj *)new RaceCamera (1000.0f, 0.1f, 0x200, 0x200, lights);
-    SetActiveCamera(0, (int)camera);
+    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
+    SetActiveCamera(0, camera);
     g_raceCamera = camera;
     for (i = 0; i < 11; i++) {
         drivers[i] = 0;
@@ -2768,7 +2762,7 @@ void clCSPartsSales2::Update() {
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
             CObj_GetInterest((clCamera *)this->objs[this->mode], &scissor);
-            SceneRender_SetViewportRect(this->camera, scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
+            this->camera->SetViewport(scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
         }
     }
     while (this->scriptIdx < this->scriptCount) {
@@ -4013,7 +4007,7 @@ clCSPartsExplain::clCSPartsExplain()
     cam = 0;
     lobjs = 0;
     scene = 0;
-    clItemBoxManager_GetOrCreate(kDemoCoinTable);
+    clItemBoxManager_GetOrCreate((void *)kDemoCoinTable);
     CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
