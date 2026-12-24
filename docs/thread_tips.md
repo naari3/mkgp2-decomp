@@ -6849,6 +6849,34 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## `cond ? 4 : 0` as a branch, not a mask: the arms are enumerators (12-24)
+
+Symptom: the target has `li r3, 4; cmpwi r0, 0; bne; li r3, 0` where a plain
+`reverse ? 4 : 0` compiles to the mask (`neg; or; srawi; and`, one
+instruction longer), and the fakematch keeps the branch with
+`opt_propagation off` and a variable for the zero (`int zero = 0; ...
+(reverse ? 4 : zero)`).
+
+A conditional whose arms have an **enum type** is left as a branch. int,
+unsigned, long, char, short and sizeof arms, an inline function returning
+the conditional, and an inline function per arm all become the mask;
+`long long` too. (Pointer arms also stay a branch.) So
+
+    enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
+    g_roundIndex = selected % 2 + (!reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
+
+matches the destructor and Update of clFlowCourse with no pragma. The
+register preloaded before the compare holds the *second* arm, so the order
+of the arms (with the condition negated or not) picks `li 4 ... bne; li 0`
+against `li 0 ... beq; li 4`.
+
+Why an if statement with a local (`int offset = 4; if (!reverse) offset =
+0;`) gives the same instructions with the registers swapped: the value of a
+conditional expression is made while the expression is generated, after the
+temporaries of the operand on its left, so it is coloured before them and
+gets the lower register; a named local is numbered before all of them.
+(`python3 tools/mwtrace.py ... --only PCODE` shows the vreg numbers.)
+
 ## Every saved register one off: one temporary too many (12-24)
 
 Symptom: all instructions right, the saved registers permuted through the
