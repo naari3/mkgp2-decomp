@@ -14,8 +14,12 @@ int Chara_GetIconId(int chara);
 const char *Chara_GetName(int id, int lang);
 int Cup_GetModelResource(int cup, int mode);
 const char *Cup_GetName(int id, int lang);
+#ifndef COURSETABLES_OWNER /* the callers' view; CourseTables.c defines it differently */
 float *ItemClass_GetColor(int a);
+#endif
+#ifndef COURSETABLES_OWNER /* the callers' view; CourseTables.c defines it differently */
 struct ShowXform *Item_GetDisplayXform(int item);
+#endif
 
 #ifdef __cplusplus
 }

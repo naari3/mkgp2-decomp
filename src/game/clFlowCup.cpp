@@ -40,7 +40,7 @@ struct CupName {
 
 extern "C" {
 extern CupName g_cupNames[];
-int ReleaseResource(int);
+#include "game/SpriteHandle.h"
 
 /* === extracted from auto_clFlowCup_Draw_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -110,7 +110,6 @@ CupName g_cupNames[9] = {
 
 #include "game/SpriteGroupCreate.h"
 #include "game/PCBCheck.h"
-extern unsigned char PreloadResource(int);
 #include "game/clGame.h"
 extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int idx, int n);
 

@@ -1055,7 +1055,7 @@ trees take about 10 GB with `--keep`.
 - EName3D.cpp, FaceRing_Reset.c and ENo3D.cpp are one deferred GC/2.6 TU (0x802300CC..0x80230644): source order is clENo3D (ctor, dtor, SetPos, Draw, Reset), then clEName3D. It owns .sdata2 0x806DB680..0x806DB6DC. What was the label `lbl_806DB6B8` (-35.0) is the first element of a two-float `static const` table (-35, -51) that sits in .sdata2 because it is 8 bytes; the 8-byte character names of the name tables are there for the same reason (-rostr). An unreferenced float right after a referenced one in the pool is a hint for such a small table.
 - The empty function at 0x80230400 is `clENo3D::Update` (once `Reset__8FaceRingFv`, when clEnemyFace.cpp called it through a FaceRing stand-in).
 - clMnSystem01Battle, clMnSystem01Single, clMnSystem01 and clMnSystem were one TU (joined into clMnSystem.cpp 2026-12-18, lane 2), with the autodata pieces in front of them (the clEzTopInterface/clSceneInterface names, RTTI records and hierarchy). Clues: Single used Battle's class-name string, three of them were in DATA_ALIGN4_TUS (their .data started mid-TU), and the four .rodata pieces are contiguous from the 8-aligned 0x803C3508. Source order is the reverse of .text (deferred): clMnSystem, clMnSystem01, Single, Battle. Single had been matched without `-inline deferred,noauto`; with its functions reversed it builds the same under the TU's flags. `tools`-free check of a join: compile the joined file raw and map every data symbol to the target symbol at (section start + offset); here all of them landed on the right address first time.
-- clCardErrCheck.cpp is MnCardSys.cpp (the `__FILE__` string of its two DebugPrintf calls, autodata rodata_803BFEF8.c). Its .rodata starts there, 8-aligned: "MnCardSys.cpp", "clYTaskManager<clMnTaskInterface>", "clCardErrCheck"; with the file name as a literal the build places it right, but the template's RTTI name only comes out if the unit sees the real clYTaskManager<clMnTaskInterface> (game/types/clMnTaskManagerY.h, an MSL unit) instead of the FlowSceneList view, so the unit keeps `#align4` for now.
+- clCardErrCheck.cpp is MnCardSys.cpp (the `__FILE__` string of its two DebugPrintf calls, autodata rodata_803BFEF8.c). Its .rodata starts there, 8-aligned: "MnCardSys.cpp", "clYTaskManager<clMnTaskInterface>", "clCardErrCheck"; since 12-24 (lane 2) the unit owns it: the file name is a literal in both calls, the inline clMnTaskManager constructor makes the compiler emit the template's weak table and RTTI, and the linker drops both (another unit's copy is kept) but not the name in the target; the build keeps the name with `"@N": "active:lbl_803BFF08"` in tools/extab_user_renames.json, the same as an unreferenced literal. `#align4` is gone.
 - HudFlow.cpp / HudResultFlow.cpp / HudAlternate.cpp (clResultType00/01/02, tools/extab_order.json entries; tried 2026-12-18, lane 2): with `-sym on` and `Destroy() { delete this; }` inline in the class header, HudFlow's extab comes out in the target order without the entry, but the non-virtual-base destructor thunk `@8@__dt__14clResultType00Fv` stays in the file's own .text, so it lands in front of Destroy instead of behind it (one extabindex word off by 8). Something must make the thunk come from the header too.
 - KartAlertPanel.cpp (2026-12-18, lane 2): `base + 0x50C/0x524/0x534` from 0x803F0AD8 was the compiler's pooled .rodata base. The unit now owns .rodata 0x803F0AD8..0x803F1020 (speed table + three zeros, the 26 character-name literals of the two name tables, a Vec2[4] offset table, a 12-byte "no name" NameBuf, "clRubStar", "Super Star End/Start"), .data 0x804EF0C8..0x804EF140 and .sdata2 0x806DC0A8..0x806DC0F8, with `-rostr -inline deferred` and the functions reversed: that is what puts the RTTI name "clRubStar" in front of Refresh's strings (the class name is made when the first function, the constructor, is read; the literals when each function is generated). "Super Star Restart" and "Stop" joined 12-22 (Restart is a plain static StarRestart() defined after OnItem, see "Static helpers place their literals" below). Left in autodata/rodata_803F1048.c (force_active in config.yml, nothing reads them): "clCounterInterface"/"clFloatCounter" are not emitted (the original's clFloatCounter probably had its table emitted here).
 - HUD and flow units taking their pools (2026-12-18, lane 2): RacePopups, SpeedHud, TitleNameHudUpdate, HudManager, ItemViewer, KartChoiceFinish, CoinMilage, clCSOrgKartModel own their .sdata2 now (floats as literals, short strings as literals under -rostr). Two things to watch: a pool whose int-to-float double sits after an odd number of floats needs `"#preserve_comment": "1"` once the unit has `global:` renames (RacePopups, TitleNameHudUpdate: without it the double is packed 4 bytes early); and `x * 0.125f` creates 0.125 before the 8.0f of `(t - 8.0f)`, where the target has 8.0 first: write `/ 8.0f` and let the compiler make the reciprocal (FlowPanel_Update). The 17 words at 0x806DC178 are HudManager's part masks (g_hudPartMask0..16, game/HudPartMask.h). clCSOrgKartModel needed `-rostr` (the character names are 6..8-byte literals in .sdata2) and `t = animTime; t += 1.0f` for the old `animTime + lbl` load order.
@@ -4401,6 +4401,17 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   unused global function doing `dynamic_cast<clMnTaskManager *>` on a
   `clYTaskManager<clMnTaskInterface> *`, defined right before
   clMnPopupManager_Load or at the end of the file (no change: 0x216C).
+  Fable's key-function lead, same day: with Draw declared before Update in
+  clMnTaskManager (so Draw is the key function; the vtable slots come from
+  the base and do not move, and with the data_order entry the DOL is still
+  identical) the names do move behind the free()/load() strings, as in the
+  target, but come out template first, then clMnTaskManager, and without
+  the extra 4 zero bytes. Reading: under deferred, load() (defined after
+  Draw) is generated first and its inlined `new clMnTaskManager` writes the
+  weak template table (and its name) before Draw writes clMnTaskManager's.
+  The target's order (clMnTaskManager, then the template as its base) wants
+  the key function generated before load(), i.e. defined after it, which
+  none of the unit's clMnTaskManager members is. Header left as it was.
 
 - Lead for the `auto_inline off` pragmas, not followed up yet (12-22):
   in a unit that is not deferred, a callee can only be expanded when it is
@@ -6973,6 +6984,73 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## The order of class tables at the end of a unit (clEzMenu, 12-24 15:50Z, fable thread)
+
+clEzMenu.cpp lost its stand-ins (types/clIntCounter801F.h with a keyed
+`~clIntCounter` and a `Holder801F2724` class renamed to std::auto_ptr's
+destructor). It now has the counters' destructors inline like every other
+unit, and a constructor the linker dropped, defined after `~clEzMenu`.
+The data order (tools/data_order.json) is still moved; this is what was
+measured about it (GC/2.6, no `-inline deferred`, `-sym on -RTTI on`).
+
+How the compiler orders things, each checked by a scratch compile:
+
+- Tables are written at the end of the unit from a stack: the class whose
+  table was referred to last (in generated code) comes first. A probe
+  function at the top of the file that constructs a clIntCounter moved the
+  counters' tables behind clEzMenu's. The order of the class definitions,
+  which virtual is the key function, and whether an inline destructor is
+  defined inside or after the class make no difference. An inline
+  constructor nobody calls refers to nothing.
+- Popping a class writes its name, then for each base that has no record
+  yet the base's name and record, then its own record, base list and
+  table. So `.rodata` shows the pop order with the derived name first, and
+  a base name in front of its derived class means the base was popped
+  earlier (docs/notes/rtti_classes.md, "RTTI name order").
+- An inline function that is called or named by an exception table is
+  generated right after the function that first asks for it, and under
+  `-sym on` its .text section is created then; an inline destructor that
+  is only ever expanded comes at the end. The extab entries follow the
+  same order. This is what places the constructor: the target has
+  ~clIntCounter, then std::auto_ptr<clIntCounter>'s destructor, behind
+  ~clEzMenu in .text and in extab. ~clEzMenu expands auto_ptr's
+  destructor inline (it asks only for ~clIntCounter), nothing else in the
+  unit refers to the out-of-line one, and a constructor of the class does
+  (it must destroy `fade` if construction fails). Defined before
+  ~clEzMenu the constructor pulls both destructors in front of the menu
+  methods' extab entries (measured with an empty body, `fade(new
+  clIntCounter)` and `fade.reset(new clIntCounter)`); defined after it,
+  .text, extab and the section order are the target's.
+- The unit's `...data.0` anchor is renamed to `clEzMenu_data_804E4C28` in
+  the json, so `readelf -s | grep '\.\.\.data'` on the built object
+  does not show it. The anchor rule of 14:31Z stands; the paragraph in
+  the next section that doubts it was written before I saw the rename.
+
+What does not fit yet. The target's class data is
+
+| Section | Order |
+|---|---|
+| .data | clEzMenu's base list and table, clIntCounter's base list and table, 0x30 zero bytes |
+| .sdata | records of clSceneInterface, clEzMenu, clCounterInterface, clIntCounter |
+| .rodata | names clEzMenu, clSceneInterface, clCounterInterface, clIntCounter |
+
+- With the constructor last, the stack gives clCounterInterface,
+  clIntCounter, clSceneInterface, clEzMenu (the reverse groups).
+- With a constructor as the unit's first function the stack gives all
+  three sections right except one thing: clCounterInterface's dropped
+  table stands between clEzMenu's table and clIntCounter's base list
+  (popped before clIntCounter, which is what puts its name first), and
+  mwld zero-fills it in place, 0xC bytes too early. And the destructors
+  are then generated too early (above).
+- `fade(new clIntCounter)` with clIntCounter's constructor inline gives
+  the target's .data exactly, and the names clIntCounter,
+  clCounterInterface (one pair swapped).
+- So the target needs clCounterInterface's record before clIntCounter's
+  while its table comes after (or is removed by the linker, which it
+  does only behind a dead object), and nothing before ~clEzMenu may ask
+  for a destructor. A fifth class would leave a name (KartAlertPanel's
+  dropped classes do), and there are exactly four.
+
 ## Zero words in front of a unit can belong to the unit before it (12-24 15:12Z, fable thread)
 
 NamCamFlow.cpp carried a FAKEMATCH array of nine zero words at 0x804E529C.
@@ -6999,7 +7077,9 @@ table and g_namCamTexCoords (0x804E5290..0x804E52C0) are three things:
   Split a zero run by the neighbour's alignment first (0x804E52C0 is a
   multiple of 32), then read the type names in the *previous* unit's
   .rodata for a class with RTTI and no table.
-- The anchor rule of 14:31Z below does not hold as written: clEzMenu.o
+- CORRECTED 15:50Z: clEzMenu.o does have the anchor (renamed in the
+  json), so the rule of 14:31Z below holds for it. The rest of this
+  bullet was written without knowing that: clEzMenu.o
   has no `...data.0` symbol and no section-relative .data relocations,
   and both weak duplicates at the end of its .data stay as zero words in
   our link (`"#preserve_comment"` on or off makes no difference, tested on
@@ -7248,6 +7328,16 @@ gives it. A `static inline` helper in the same place does not (measured:
 Fast check: compile the file without the stand-in and print the object's
 .sdata2 as floats beside the target's (ten lines of Python over the ELF
 section); the values that moved name the helper.
+
+In a unit built with `-inline deferred,noauto` an ordinary helper is not
+expanded (its calls stay `bl`). `#pragma push` / `#pragma auto_inline on`
+around the helper's definition alone makes its callers expand it, and the
+helper keeps its own turn at its place in the file (lane 2, 12-24:
+CardCreate_Page's CardRwStatus_Draw, the status line ten card pages print,
+and csSceneCoinMilage's CoinMilage_FadeIn replaced two uncalled stand-ins
+that only held their literals; `inline` instead numbers the literals in
+each caller, and both units fail without noauto). The pragma is marked
+fakematch (pragma); it is still better than a function nothing calls.
 
 ## A stand-in that prints the whole pool: remove it, compile, read the few strings that move (12-24, fable thread)
 

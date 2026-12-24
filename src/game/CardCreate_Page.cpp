@@ -932,11 +932,9 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned c
 #pragma cplusplus off
 C_REGION_BEGIN
 
-/* FAKEMATCH: never called, the linker drops it. The card R/W status line
- * of the card pages has its pool slot right after CardRW_ErrorDisplay's
- * messages, ahead of every page that prints it, so a routine generated
- * between the two used it first; this one stands in for it. */
-void CardRwStatus_DrawUnlinked(TestPage *self, int a, int b, int c);
+/* The card R/W status line that ten card pages print (defined below,
+ * behind the pages; see the mark there). */
+void CardRwStatus_Draw(TestPage *self, int a, int b, int c);
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
 int BackupMemoryInitialize_Page(TestPage *, int, int);
@@ -3270,7 +3268,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3366,7 +3364,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3451,7 +3449,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3528,7 +3526,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3653,7 +3651,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
             unsigned char b;
             unsigned char a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 0xA8, 0x48, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
@@ -3775,7 +3773,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
             unsigned char b;
             unsigned char a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 0xA8, 0x48, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             DrawText(self->text, 0x2A, 0x60, 4, 1.0f, "             !!!CAUTION!!!      ");
@@ -3912,7 +3910,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (self->text != 0) {
             BackupData *backup = Repair_GetBackup(self);
@@ -4027,7 +4025,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
@@ -4130,7 +4128,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             if (self->step == 1 || self->step == 2 || self->step == 3 || self->step == 4) {
@@ -4236,7 +4234,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
         if (self->text != 0) {
             unsigned char c, b, a;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+            CardRwStatus_Draw(self, a, b, c);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
@@ -5347,10 +5345,23 @@ int UI_PageDispatcher(TestPage *self, int phase)
     return 0;
 }
 
-void CardRwStatus_DrawUnlinked(TestPage *self, int a, int b, int c)
+/* fakematch (pragma): auto_inline on for this one helper. Its format string
+ * has its pool slot right after CardRW_ErrorDisplay's messages, ahead of
+ * every page that prints it: an ordinary function defined here has its own
+ * turn there under -inline deferred (docs/thread_tips.md, "Literals out of
+ * order inside one function"), and the ten pages expand it. The unit is
+ * -inline deferred,noauto, which leaves the calls as `bl`; `inline` expands
+ * them but numbers the string inside each page; the whole unit with
+ * auto inlining does not match (12-24, lane 2). This replaces an uncalled
+ * stand-in that only held the string.
+ * natural: the same function without the pragma. */
+#pragma push
+#pragma auto_inline on
+void CardRwStatus_Draw(TestPage *self, int a, int b, int c)
 {
     DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
 }
+#pragma pop
 C_REGION_END
 #pragma cplusplus on
 extern "C" {

@@ -10,7 +10,7 @@ void DebugPrintf(const char *, ...);
 int HSD_GetNbBits(unsigned int);
 void *AllocArray(unsigned long);
 int sprintf(char *, const char *, ...);
-HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
+#include "game/clNormal3D.h"
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void __assert(const char *, int, const char *);
 }
@@ -42,7 +42,6 @@ extern class clPlaneHitManager *g_specialFaceMesh;
 KartDriver *RaceSlot_GetDriverPtr(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
-void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
 static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {

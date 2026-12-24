@@ -214,7 +214,7 @@ extern struct InputManager *GetInputManager(void);
 extern "C" {
 
 #include "game/MemoryManager_Alloc.h"
-extern void SpriteHandle_DrawOnce(void *p, int n);
+extern unsigned char SpriteHandle_DrawOnce(void *p, int n);
 extern void ChoicePanel_Update(ChoicePanel *o, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 

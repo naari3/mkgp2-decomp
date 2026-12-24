@@ -30,7 +30,7 @@ struct DrawEffect;
 
 extern "C" {
 void DebugPrintf(const char *, ...);
-HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
+#include "game/clNormal3D.h"
 void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);

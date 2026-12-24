@@ -75,7 +75,7 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 }
 }
 extern "C" {
-void SpriteHandle_DrawOnce(void *ctrl, int layer);
+unsigned char SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
 #include "game/clFlowCourse_Update_private.h"
 namespace course_update {

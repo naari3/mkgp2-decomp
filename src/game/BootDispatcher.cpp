@@ -6,6 +6,8 @@
  * accessors (once VBlank.c: their bytes stand between the boot variables in
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
  * and BackupBuffer_InitAsTexture.c. */
+#define BOOTDISPATCHER_OWNER
+#include "game/BootDispatcher.h"
 #include "game/clstream/ClStream.h"
 #include "game/StrPcbDevice.h"
 #include "game/clsound/ClSound.h"

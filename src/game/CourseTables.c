@@ -7,6 +7,8 @@
  * GetTextureByIdAndLang, which uses the same tables.
  */
 
+#define COURSETABLES_OWNER
+#include "game/CourseTables.h"
 #include "game/types/text_word.h"
 #include "game/autodata.h"
 

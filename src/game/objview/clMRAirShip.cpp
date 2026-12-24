@@ -7,7 +7,7 @@ extern "C" {
 #include "game/clGame.h"
 unsigned char Cull_SphereVisible(Vec3f *, float);
 #include "game/MemoryManager_Alloc.h"
-void Object_DtorWithGXSync(void *, int);
+#include "game/clNormal3D.h"
 }
 #include "game/types/clMRAirShip.h"
 struct Path186Def {

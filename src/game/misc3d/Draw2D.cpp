@@ -12,7 +12,7 @@
 extern "C" {
 int vsprintf(char *, const char *, va_list);
 int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
-void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
+#include "game/SpriteHandle.h"
 
 }
 

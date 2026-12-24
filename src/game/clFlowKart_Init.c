@@ -61,7 +61,7 @@ extern "C" {
 #include "game/clGame.h"
 extern InputState* g_pInputState;
 extern PlayerData g_playerData;
-unsigned char PreloadResource(int);
+#include "game/SpriteHandle.h"
 void PSMTXScale(float*, float, float, float);
 void PSMTXTrans(float*, float, float, float);
 void PSMTXIdentity(float*);
@@ -81,7 +81,6 @@ void SpriteHandle_DrawAllLayersThunk2();
 int LObjList_ApplyForCObj(struct LObjList *);
 void KartDriver_RenderTimed(KartDriver*,int,int);
 
-void SpriteHandle_DrawOnce(void*,int);
 
 
 void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,short);

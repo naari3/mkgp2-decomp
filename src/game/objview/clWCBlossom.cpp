@@ -7,7 +7,7 @@
 #include "game/types/clWCBlossom.h"
 extern "C" {
 extern struct BlossomEmitter kBlossomEmitters[7];
-void Object_DtorWithGXSync(void *, int);
+#include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */

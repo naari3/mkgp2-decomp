@@ -103,7 +103,7 @@ extern PlayerData g_playerDataBackup;
 extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
-void SpriteHandle_DrawAllLayersThunk2(void);
+#include "game/SpriteHandle.h"
 void TexMgr_SetTextureW(TextManager *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
@@ -414,7 +414,6 @@ extern "C" {
 extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
-void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 void CardRegister_KickoffArm(void);
 #include "game/SpriteGroupCreate.h"

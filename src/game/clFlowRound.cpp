@@ -33,15 +33,13 @@ void operator delete(void *p);
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
-unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
 #include "game/clGame.h"
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
-void SpriteHandle_DrawOnce(void *obj, int layer);
 void MemoryManager_TimedFree(void *);
-int ReleaseResource(int);
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {

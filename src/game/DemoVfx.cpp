@@ -25,11 +25,8 @@ HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
-void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
-void Object_DtorWithGXSync(void *, int);
+#include "game/clNormal3D.h"
 void MemoryManager_TimedFree(void *);
-HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
-HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 }
 
 static inline float Rand64(int *idx) {

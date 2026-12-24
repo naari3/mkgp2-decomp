@@ -5,7 +5,7 @@
 /* nsMenuUtil menu rows as clCSPartsTARanking.cpp sees them. The inline
  * ~clMenuNode is this header's .text under -sym on (0x80145DB0), and
  * clSpriteNode::Draw (types/nsMenuUtilNodes.h) follows it (0x80145E14). */
-extern "C" void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
+extern "C" unsigned char SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 #include "game/types/ResCtrl.h"
 #define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"

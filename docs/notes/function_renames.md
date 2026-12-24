@@ -1628,6 +1628,20 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clEzMenu.cpp: stand-in classes removed, a constructor added (12-24, fable thread)
+
+- include/game/types/clIntCounter801F.h is deleted. `Holder801F2724`,
+  `Owned801F2724` and the CLINTCOUNTER_DTOR_KEY switch of
+  types/clCounters.h no longer exist. clEzMenu.cpp defines
+  CLCOUNTERS_INLINE_DTORS instead, so `~clIntCounter` and
+  `~clCounterInterface` are inline there and
+  `std::auto_ptr<clIntCounter>::~auto_ptr` is the real template's.
+- `clEzMenu::clEzMenu()` is new (declared in types/clEzMenu.h, defined at
+  the end of clEzMenu.cpp, empty body). The linker drops it from the
+  image; a host build keeps it.
+- No function was renamed or moved; the addresses of the unit are
+  unchanged.
+
 ## NamCamFlow's zero array removed; clEzMenu gets a weak clSceneInterface table (12-24, fable thread)
 
 - `NamCamFlow_droppedWeakTables` (.data 0x804E529C, 0x24 bytes) no longer
@@ -2678,3 +2692,14 @@ callers stay void *.
 2026-12-24 (lane 1): clGame.c includes clGame.h (with `#define CLGAME_OWNER`, which hides the REG_ARGS view of SetRaceResultLatestPtr). To agree with the definitions: ProcessSystemTick is defined `(const char *msg)`, SetTimerModeEnabled is declared `int` (clEzTop, clFlowEntry, clFlow too). Types: include/game/types/CharacterEntry.h and CharacterDataEntry.h are gone; every user takes types/CharacterData.h, now the full 0x2C row of g_characterDataTable (clGame.c's CharacterDataRow is gone too): name, driver_model (was file/body), bone_model (anim/hand), bone_b_model (other/effect), lod_model, mirror_model, anims (motion/parts/handleFiles), winAnimEnd (endFrame42), goalPose (goalAnim/flag20), placedAnimEnd (endFrame43), pose (timeoutAnim/x28). The *_handle_dat tables are `const char *[49]`. GetCharacterDataEntry returns `struct CharacterData *`.
 
 2026-12-24 (lane 1): 13 files that include clGame.h drop clGame.c data names from their multi-name `extern int a, b;` lines (data_header.py only reads one-name lines). No renames; RaceVoice.cpp, clGameBattle.cpp, clFlow.cpp and others lose those lines (context for port patches only).
+
+2026-12-24 (lane 1): SpriteHandle.cpp includes SpriteHandle.h (with `#define SPRITEHANDLE_OWNER`, which hides the callers' `(int, int)` view of SpriteHandle_SetActiveFlag; the definition takes `unsigned char`). To agree: SpriteHandle_CreateDefault and SpriteHandle_DrawOnce are defined `(struct ResCtrl *ctrl, int layer)`; SpriteHandle_DrawOnce returns `unsigned char` in the header and in the 11 headers / files that declared it `void`; Resource_LoadTexUV is `unsigned char (int id, float *uv, float *uv2)` in the header and the definition. No renames.
+
+2026-12-24 (lane 1): PCBCheck.c includes PCBCheck.h (with `#define PCBCHECK_OWNER`, which hides the callers' views that differ from the definitions: PcbSlot_GetByIndex as `unsigned char *`, PCBComm_Process as `(int, int)`, and IsSyncReached / PcbSlot_IsReadyByIndex / PcbSync_AnyPeerAtState5 returning a byte; defined as `int` they keep the target's code, which `unsigned char` / `signed char` do not). To agree: PcbSyncTable_Ptr and SyncSlot_GetHostSend are defined returning `unsigned char *`, SyncSlot_GetRecv `struct PcbSyncSnapshot *`; PCBComm_Init, PCBComm_PackAndTriggerCardSnapshot, PcbComm_Shutdown and SyncSlot_ApplyCourseChoice are declared `int` (as defined; callers ignore it); PCBComm_ConfirmHostBattle is defined `unsigned char`; g_pcbCreditChanged is `unsigned int` in PCBCheck.h and clFlowFigure.cpp. No renames.
+
+2026-12-24 (lane 1): MemoryManager_Alloc.cpp, CoinSystem.c, Backup.cpp, CourseTables.c and BootDispatcher.cpp include their own headers. Where the callers' declaration differs from the definition in a way that changes code (Backup_PublishShadowCopy's register argument, Frame_SetClearColor / ServiceValue_Set int vs unsigned char, ServiceLatch_CheckTriggered's byte return, HeapStats_DumpForTag's second argument, CourseTables' ItemClass_GetColor / Item_GetDisplayXform return types) the header line is hidden in the owner by BACKUP_OWNER / COURSETABLES_OWNER / BOOTDISPATCHER_OWNER. Backup.h now says `int Backup_PublishShadowCopy_Inline(void)` and `unsigned int PcbIdToIp_GetCached(int id)`, as defined. No renames.
+2026-12-24 (lane 2): CardCreate_Page.cpp: CardRwStatus_DrawUnlinked -> CardRwStatus_Draw (local, dropped by the linker; no symbol in main.dol). The ten card pages call it in place of their own DrawText of "   %02d   %02d   %02d". mkgp2-pc port/patches/src/game/CardCreate_Page.cpp.patch wraps the old declaration line in a C region; the declaration now reads `void CardRwStatus_Draw(TestPage *self, int a, int b, int c);` under a new comment.
+
+2026-12-24 (lane 2): csSceneCoinMilage.cpp: CoinMilage_FadeInUnlinked -> CoinMilage_FadeIn (dropped by the linker; no symbol in main.dol). Update's case 7 calls it in place of `nodes.at(0)->tracks[0].Set(0.0f, 1.0f, 0.033333335f)`.
+
+2026-12-24 (lane 2): clCardErrCheck.cpp: g_mnCardSysSourceFile is gone; its two DebugPrintf calls pass the literal "MnCardSys.cpp", and the template type name after it is the compiler's (kept by an active: key). Autodata rodata_803BFEF8.c removed; clCardErrCheck owns .rodata from 0x803BFEF8. symbols.txt still names 0x803BFEF8 g_mnCardSysSourceFile (size 0x34).
