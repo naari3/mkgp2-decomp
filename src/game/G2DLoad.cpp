@@ -222,9 +222,8 @@ struct DrawQuad7F50 {
         double height = __fabs(d->height * d->scaleY);
         w = width;
         h = height;
-        float zero = 0.0f;
-        if (zero == d->angle) {
-            dx = zero;
+        if (0.0f == d->angle) {
+            dx = 0.0f;
             sinPart = dx;
             cosPart = -0.5f;
         } else {

@@ -283,10 +283,9 @@ extern "C" int EffectSteering_InitForShake(EffectSteering *self, float duration,
 void clActionShake::Reset() { /* 0x8005B880 size:0x4C */
     EffectSteering *s;
     /* The shared zero literal can be loaded in the function prologue. */
-    float zero = 0.0f;
-    amp = zero;
+    amp = 0.0f;
     period = 0;
-    accum = zero;
+    accum = 0.0f;
     s = owner;
     s->owner->ResetWheel();
     s->force = 0.0f;

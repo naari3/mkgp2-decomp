@@ -240,13 +240,12 @@ int LapBannerScene_RenderIfActive(LapBannerScene *self) {
 }
 
 void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
-    float zero = 0.0f;
     float step = 1.0f;
     float limit = 150.0f;
 
     self->active = 1;
-    self->timer = zero;
-    clNormal3D_SetAnimLoop(self->obj, zero, 0, step, zero, limit);
+    self->timer = 0.0f;
+    clNormal3D_SetAnimLoop(self->obj, 0.0f, 0, step, 0.0f, limit);
     SetEnable__18JyugemuReverseFlagFUc(0);
 }
 C_REGION_END
