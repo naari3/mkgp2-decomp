@@ -105,20 +105,15 @@ extern TaGhostFrame *g_taGhostCursor;
 #else /* this namespace sees g_taGhostCursor with another type: a view of the same object */
 static TaGhostFrame * &g_taGhostCursor = *(TaGhostFrame * *)&::g_taGhostCursor;
 #endif
+extern unsigned long g_taGhostFrameCount;
 #ifdef __MWERKS__
-extern unsigned int g_taGhostFrameCount, g_taGhostFrame;
-#else /* this namespace sees them with another type: views of the same objects */
-static unsigned int &g_taGhostFrameCount = *(unsigned int *)&::g_taGhostFrameCount;
+extern unsigned int g_taGhostFrame;
+#else /* this namespace sees it with another type: a view of the same object */
 static unsigned int &g_taGhostFrame = *(unsigned int *)&::g_taGhostFrame;
 #endif
 extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
-#ifdef __MWERKS__
-extern unsigned int g_taIdleSinceHi, g_taIdleSinceLo;
-#else /* this namespace sees them with another type: views of the same objects */
-static unsigned int &g_taIdleSinceHi = *(unsigned int *)&::g_taIdleSinceHi;
-static unsigned int &g_taIdleSinceLo = *(unsigned int *)&::g_taIdleSinceLo;
-#endif
+extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
 extern int g_longRoundFlag, g_reverseRoundFlag;
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
