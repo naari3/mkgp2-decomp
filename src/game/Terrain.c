@@ -117,7 +117,9 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
      * `row = (pos[2] + grid->offsetZ) / ...` (as Terrain_GetGroundHeight
      * writes it) every register matches and only two pairs are scheduled
      * the other way: x before K, and the grid reload before z (4 lines,
-     * size equal). Row before col gives 28. */
+     * size equal). Row before col gives 28. A text permuter seeded with
+     * that form (12 minutes, 3 workers) found nothing better that is still
+     * correct code. */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;

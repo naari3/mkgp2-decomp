@@ -7,7 +7,8 @@
 
 #include "game/SpriteSlot.h"
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int flag);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
+struct KartDriver;
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
@@ -42,13 +43,13 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #endif
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
-extern float KartCharacterParam_GetVfxBindHeightOffset(void *kart);
-extern int KartDriver_CancelItem(void *kart);
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
+extern float KartCharacterParam_GetVfxBindHeightOffset(struct KartDriver *kart);
+extern int KartDriver_CancelItem(struct KartDriver *kart);
+extern void ItemHit_Dispatch(void *self, int kind, void *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
-extern void KartDriver_GrantItemIfBounded(void *kart, int item, unsigned char force);
+extern void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int item, unsigned char force);
 
 extern ItemObject g_itemObjectManager[];
 const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };

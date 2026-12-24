@@ -9,9 +9,9 @@
 extern "C" {
 extern int g_reverseRoundFlag;
 void DebugPrintf(const char *, ...);
-void Object_GetJObjPositionVec(void *, Vec3f *);
+void Object_GetJObjPositionVec(struct clNormal3D *, Vec3f *);
 unsigned char Cull_SphereVisible(Vec3f *, float);
-void Object_RenderJObjTree(void *, int);
+void Object_RenderJObjTree(struct clNormal3D *, int);
 void __assert(char *, int, char *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 }

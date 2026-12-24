@@ -12,9 +12,9 @@
 extern "C" {
 void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(Vec3f *, float);
-void Object_SetJObjPositionVec(void *, Vec3f *);
-void Object_RenderJObjTree(void *, int);
-void clNormal3D_Exec(void *);
+void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
+void Object_RenderJObjTree(struct clNormal3D *, int);
+void clNormal3D_Exec(struct clNormal3D *);
 void DebugPrintf(const char *, ...);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, int);

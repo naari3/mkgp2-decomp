@@ -13,9 +13,10 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(void *slot, float scale);
+struct SpriteSlot;
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
 #include "game/ItemAlias.h"
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
@@ -310,8 +311,8 @@ extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, float *pos, float *rot, float scale);
+extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 
 void Item_Tick_Pooka(ItemObject *self)
 {

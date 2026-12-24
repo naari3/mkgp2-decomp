@@ -202,7 +202,6 @@ static unsigned char TCPConn_PollOpen(TCPConn* self)
 
 
 /* ---- PcbConn_TryReceiveAck.c ---- */
-#pragma push
 /* Wait for and consume a pending TCP acknowledgement, 0x80086CCC..0x80086D6C. */
 
 
@@ -228,7 +227,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
     conn->sendPending = 0;
     return 1;
 }
-#pragma pop
 
 /* ---- TCPConnSend.c ---- */
 /* Only fields observed by the send path are modeled. */
@@ -298,7 +296,6 @@ int TCPConn_PollSend(TCPConn *self)
 }
 
 /* ---- TCPConn.c ---- */
-#pragma push
 /* TCPConn rx-message peek/consume helpers.
  *
  * role 1 = incoming connection.
@@ -367,7 +364,6 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
     }
     return msgPtr[1] - 4;
 }
-#pragma pop
 
 /* ---- TCPConnEnqueue.c ---- */
 
@@ -407,7 +403,6 @@ int TCPConn_EnqueueMessage(TCPConn* self, unsigned short type,
 }
 
 /* ---- PcbConn_RecycleIfOver.c ---- */
-#pragma push
 
 int PcbConn_RecycleIfOver(TCPConn *conn)
 {
@@ -419,10 +414,8 @@ int PcbConn_RecycleIfOver(TCPConn *conn)
     conn->closeCount = 0;
     return 1;
 }
-#pragma pop
 
 /* ---- TCPConn_Reset.c ---- */
-#pragma push
 /* TCPConn_Reset @ 0x80087170 (size 0x68)
  *
  * Marks a TCP connection as resetting and seeds the retry/timeout counter
@@ -455,7 +448,6 @@ int TCPConn_Reset(TCPConn *conn) {
     }
     return ret;
 }
-#pragma pop
 
 /* ---- TCPConnPoll.c ---- */
 /* Only fields observed in the polling state machine are modeled here. */
@@ -571,7 +563,6 @@ void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
 }
 
 /* ---- PcbConn_Close.cpp ---- */
-#pragma push
 } /* extern "C" */
 /* TCP connection destructor, 0x80087760..0x80087880. */
 
@@ -628,15 +619,12 @@ PcbConn::~PcbConn()
 {
     Close();
 }
-#pragma pop
 extern "C" {
 
 /* ---- PcbConn_MarkDisabled.c ---- */
-#pragma push
 
 void PcbConn_MarkDisabled(TCPConn *conn) {
     conn->active = 0;
     conn->state = 11;
 }
-#pragma pop
 } /* extern "C" */

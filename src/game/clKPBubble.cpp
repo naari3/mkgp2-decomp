@@ -11,8 +11,8 @@
 extern "C" {
 void DebugPrintf(const char *, ...);
 void *AllocArray(int);
-void Object_SetJObjScaleXYZ(void *,float,float,float);
-HSD_JObj *Archive_GetRootJObj(void *);
+void Object_SetJObjScaleXYZ(struct clNormal3D *,float,float,float);
+HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 void HSD_JObjSetFlags(HSD_JObj *,unsigned int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void HSD_DObjSetFlags(HSD_DObj *,int);
@@ -37,11 +37,11 @@ void DebugPrintf(const char *, ...);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 
 unsigned char Cull_SphereVisible(Vec3f *, float);
-void Object_SetJObjPositionVec(void *, Vec3f *);
-void Object_SetJObjRotationX(void *, float);
-void Object_SetJObjRotationY(void *, float);
-void Object_SetJObjRotationZ(void *, float);
-void Object_RenderJObjTree(void *, int);
+void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
+void Object_SetJObjRotationX(struct clNormal3D *, float);
+void Object_SetJObjRotationY(struct clNormal3D *, float);
+void Object_SetJObjRotationZ(struct clNormal3D *, float);
+void Object_RenderJObjTree(struct clNormal3D *, int);
 
 void PSMTXScale(Mtx, float, float, float);
 

@@ -12,11 +12,12 @@ void *AllocArray(unsigned long);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 unsigned char Cull_SphereVisible(Vec3 *, float);
-void Object_SetJObjPositionVec(void *, Vec3 *);
-void Object_SetJObjRotationX(void *, float);
-void Object_SetJObjRotationY(void *, float);
-void Object_SetJObjRotationZ(void *, float);
-void Object_RenderJObjTree(void *, int);
+struct clNormal3D;
+void Object_SetJObjPositionVec(struct clNormal3D *, Vec3 *);
+void Object_SetJObjRotationX(struct clNormal3D *, float);
+void Object_SetJObjRotationY(struct clNormal3D *, float);
+void Object_SetJObjRotationZ(struct clNormal3D *, float);
+void Object_RenderJObjTree(struct clNormal3D *, int);
 double atan2(double, double);
 }
 

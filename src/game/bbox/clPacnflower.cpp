@@ -160,10 +160,11 @@ void clPacnflower::Update() {
 
 extern "C" {
 extern unsigned char Cull_SphereVisible(Vec *p, float radius);
-extern void clNormal3D_Exec(void *model);
-extern void Object_SetJObjPositionVec(void *model, Vec *p);
-extern void Object_SetJObjRotationY(void *model, float r);
-extern void Object_RenderJObjTree(void *model, int mask);
+struct clNormal3D;
+extern void clNormal3D_Exec(struct clNormal3D *model);
+extern void Object_SetJObjPositionVec(struct clNormal3D *model, Vec *p);
+extern void Object_SetJObjRotationY(struct clNormal3D *model, float r);
+extern void Object_RenderJObjTree(struct clNormal3D *model, int mask);
 
 }
 void clPacnflower::Draw() {

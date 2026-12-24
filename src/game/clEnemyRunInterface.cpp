@@ -827,7 +827,15 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     if(angleLo>candidate.angle) return amount;
     void *path=self->path->GetCursor();
     /* fakematch: the ray origin is materialized after the path lookup.
-     * natural: pass &candidate.position to both raycasts. */
+     * natural: pass &candidate.position to both raycasts.
+     * Tried 12-24, all 146 lines: `&candidate.position` in both calls, a
+     * pointer local (plain or const) here or after the waypoint lookup, a
+     * reference, a `Position()` accessor on the candidate, and findRival
+     * storing the three members instead of calling set(). In every one
+     * the compiler forms the address once at the top (`addi r30, r1,
+     * 0x68` beside the candidate's constructor) and keeps it in r30 for
+     * the whole function, so `self` moves to r29; the target forms it
+     * here, in the register `self` has left. */
     PhysicsPlainVec *rayStart = reinterpret_cast<PhysicsPlainVec *>(
         reinterpret_cast<char *>(&candidate) + offsetof(RivalAvoidanceCandidate, position));
     int nearest = Waypoint_FindNearest(path, 0, candidate.position.x, candidate.position.y,

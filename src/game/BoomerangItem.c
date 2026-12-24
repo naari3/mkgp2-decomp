@@ -14,7 +14,8 @@
 
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char anim, float frame);
+struct SpriteSlot;
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, signed char anim, float frame);
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/KartItem.h"
@@ -123,7 +124,8 @@ const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
     { 1.0f, 0.8f, 1.2f, 1.0f }
 };
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
+struct KartDriver;
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 #include "game/ItemHitRegistry.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
@@ -163,7 +165,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern int ItemCollision_Check(ItemObject *self);
-extern void KartDriver_CancelItem(void *kart);
+extern void KartDriver_CancelItem(struct KartDriver *kart);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 
 static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
@@ -485,8 +487,8 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
  * item's top joint, scaled by the spin pace. */
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 #include "game/ItemAlias.h"
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
@@ -494,13 +496,13 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-extern void SpriteSlot_TickAnim(void *slot);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

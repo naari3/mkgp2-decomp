@@ -40,7 +40,7 @@ struct DebrisSpawn {
 extern "C" {
 extern float g_randTable64[64];
 void __assert(char *, int, char *);
-void Object_RenderJObjTree(void *, int);
+void Object_RenderJObjTree(struct clNormal3D *, int);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjSetFlags(HSD_JObj *, int);
@@ -49,7 +49,7 @@ void MemoryManager_TimedFree(void *);
 void Object_DtorWithGXSync(void *, int);
 void *AllocArray(int);
 int sprintf(char *, const char *, ...);
-HSD_JObj *ResolveJointByName(void *, char *);
+HSD_JObj *ResolveJointByName(struct clNormal3D *, char *);
 void HSD_JObjSetFlagsAll(HSD_JObj *, int);
 void HSD_JObjClearFlags(HSD_JObj *, int);
 void Vec3_Subtract(Vec3f *, const Vec3f *, Vec3f *);

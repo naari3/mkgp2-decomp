@@ -172,14 +172,15 @@ int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name
  * translate by an offset scaled by 1/KartFxParam_GetConst1p5, compose with the
  * joint matrix, then apply a uniform scale. */
 
-extern void KartDriver_GetJointMatrix4x3(void *driver, int joint, float m[4][4]);
+struct KartDriver;
+extern void KartDriver_GetJointMatrix4x3(struct KartDriver *driver, int joint, float m[4][4]);
 static inline void Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void PSMTXScale(float m[3][4], float x, float y, float z);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 
-void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, void *driver, const Vec *offset,
+void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, struct KartDriver *driver, const Vec *offset,
                                            const Vec *euler, float scale)
 {
     float joint[4][4];

@@ -538,7 +538,6 @@ int PlayStats_PublishStatsBlockShadow(void)
 }
 
 /* ---- PlayStats_CopyStatsBlock.c ---- */
-#pragma push
 /*
  * Statistics block copy, 0x8008DE60..0x8008E33C (GC/2.6).
  * The copy is three runs of struct copies. MWCC schedules each group of
@@ -626,7 +625,6 @@ void PlayStats_CopyStatsBlock(PlayStatsBlock *dst, const PlayStatsBlock *src)
     dst->p5[23] = src->p5[23];
     dst->p5[24] = src->p5[24];
 }
-#pragma pop
 
 /* ---- PlayStats_Clear.c ---- */
 /* ---- PlayStats_Clear.c ---- */
@@ -640,10 +638,8 @@ void PlayStats_Clear(void) {
 }
 
 /* ---- PlayStats_ShutdownStub.c ---- */
-#pragma push
 void PlayStats_ShutdownStub(void) {
 }
-#pragma pop
 
 /* ---- PlayStats_LoadOrInitForBoot.c ---- */
 #include "game/types/BackupData.h"

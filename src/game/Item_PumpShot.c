@@ -18,7 +18,8 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
+struct KartDriver;
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, struct KartDriver *b);
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void TwinSpriteOverlay_Update(void);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -26,7 +27,7 @@ extern void TwinSpriteOverlay_Update(void);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag) { SoundMgr_PlaySE_Positional(se, (float *)&pos, flag); }
-extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
+extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
 #include "game/clGame.h"
@@ -325,7 +326,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 extern void AnimState_SetEnabledTimers(void *anim, float t);
 #include "game/AnimState.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
 #else
@@ -336,7 +337,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 extern void KartBurstShard_SpawnSet(unsigned char *fx);
-extern int KartCharacterParam_GetIdentityIndex(void *kart);
+extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
 extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
@@ -544,7 +545,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
 }
 
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *obj);
 extern const float g_pumpHandHeight;
 extern const float g_pumpHandYaw;
 extern const float g_pumpHandScale;

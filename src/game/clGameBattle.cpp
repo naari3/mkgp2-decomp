@@ -202,8 +202,8 @@ int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
 int GetKartSlotCharId(int);
 #include "game/car.h"
-void KartItem_SetPlayerName(void*, unsigned short*);
-void KartItem_SetRankIcon(void*, int);
+void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
+void KartItem_SetRankIcon(struct KartDriver *, int);
 void SetPlayerCarObject(struct clCarObject *car);
 void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
 KartModelFiles *GetKartModelNameEntry(int, int);
@@ -673,7 +673,7 @@ signed char AIItemSlot_GetItemUse(int slot);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
+float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
 

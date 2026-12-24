@@ -31,16 +31,16 @@ void Object_DtorWithGXSync(void *, int);
 void MemoryManager_TimedFree(void *);
 void DebugPrintf(const char *, ...);
 int sprintf(char *, const char *, ...);
-void *ResolveJointByName(void *, char *);
-HSD_JObj *Archive_GetRootJObj(void *);
+void *ResolveJointByName(struct clNormal3D *, char *);
+HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 unsigned char Cull_SphereVisible(Vec3f *, float);
 void PSMTXScale(Mtx, float, float, float);
-void Object_SetJObjPositionVec(void *, Vec3f *);
-void Object_SetJObjScaleXYZ(void *, float, float, float);
-void Object_RenderJObjTree(void *, int);
+void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
+void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
+void Object_RenderJObjTree(struct clNormal3D *, int);
 }
 
 /* Uncalled pool owner, as clLineManager::PrintLines (fakematch). */

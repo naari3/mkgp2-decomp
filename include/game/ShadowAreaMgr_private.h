@@ -72,7 +72,7 @@ typedef struct ShadowAreaSrc {
 extern "C" {
 #endif
 extern void MemoryManager_TimedFree(void *);
-extern void *Archive_GetRootJObj(void *);
+extern void *Archive_GetRootJObj(struct clNormal3D *);
 extern u8 DList_GetPObjWorldQuads(void *, void *, void *);
 extern void Object_DtorWithGXSync(void *, int);
 

@@ -271,7 +271,6 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
 }
 
 /* ---- PlayerData_LoadFromCard.cpp ---- */
-#pragma push
 extern "C" {
 void *memcpy(void *, const void *, unsigned long);
 int PlayerData_ReadCardVersion(void *, u8 *);
@@ -328,7 +327,6 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     }
     return result;
 }
-#pragma pop
 
 /* ---- card_pack.cpp ---- */
 /* card_pack: packs the player record into the 0x45-byte card image.
