@@ -1,17 +1,18 @@
 #ifndef GAME_LAPBANNER_H
 #define GAME_LAPBANNER_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+/* The lap banner scene's functions (LapBanner.c), as defined there. */
 
+struct FinalLapBanner;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void LapBannerScene_RenderIfActive(void *p);
-void LapBannerScene_TriggerBannerAnim(void *banner);
-void LapBannerScene_UpdateAndDriveAnim(void *banner);
+void *LapBannerScene_Dtor(struct FinalLapBanner *self, short flag);
+int LapBannerScene_RenderIfActive(struct FinalLapBanner *self);
+void LapBannerScene_TriggerBannerAnim(struct FinalLapBanner *self);
+int LapBannerScene_UpdateAndDriveAnim(struct FinalLapBanner *self);
 
 #ifdef __cplusplus
 }

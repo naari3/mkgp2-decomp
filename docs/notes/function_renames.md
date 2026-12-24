@@ -2218,3 +2218,8 @@ and takes one). Not done, views on both sides: TransitionEffect (the definitions
 TransitionEffectView, a view of clScreenEffect), texPalette (PaletteView / PaletteEntry),
 clItemBoxManager (the class is defined only in clItemBoxManager.cpp, callers hold VObj /
 Deletable views to delete it), clCarObject arrays held as void * in some callers.
+2026-12-24 (lane 1): LapBanner.h declares the four LapBannerScene_* functions as defined
+(struct FinalLapBanner *, which LapBanner.c calls LapBannerScene; RenderIfActive and
+UpdateAndDriveAnim return int, Dtor added); the Scene_* private headers use it.
+TaMode_FrameUpdate_private.h keeps its void * copies (inside namespace tafu, where
+FinalLapBanner would be tafu::FinalLapBanner).

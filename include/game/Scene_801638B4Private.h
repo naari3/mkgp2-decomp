@@ -2,6 +2,7 @@
 #define GAME_SCENE_801638B4_PRIVATE_H
 
 #include "game/types/SceneRefObject.h"
+#include "game/LapBanner.h"
 #include "game/RaceContext.h"
 struct Trace162 { float x, y, z; int n; };
 struct LoaderDelete162 {
@@ -37,7 +38,6 @@ extern DeleteObject162 *g_courseData[2];
 void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
-void LapBannerScene_Dtor(void *, int);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 struct RaceContextSlot *GetRaceContextPtr(void);
 void CoinSystem_Shutdown();
