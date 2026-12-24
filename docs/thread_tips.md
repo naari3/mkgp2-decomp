@@ -7012,6 +7012,18 @@ A look at every `#pragma` in src/game that has no fakematch mark above it.
   table entry. A C++ member leaf does get one (clAdjustment::Select in
   LampTester.cpp, 8 bytes of extab and 12 of extabindex more without the
   pragma), so that one stays.
+- **Two whole-file settings, measured per function.** BootDispatcher.cpp's
+  `opt_propagation off`: without it only the function BootDispatcher
+  changes (1601 lines for 1594), the other 30 are the same. clRecDisp.cpp's
+  `optimization_level 3`: without it one pair of instructions in the
+  constructor swaps (`lfs f3, 0xc(r3)` before `li r4, 7`, the y of the
+  second panel position and the frame count of `slide->Set`), nothing else
+  in the 18 functions. Tried without the pragma: the position helper as a
+  struct assignment, as member assignments in both orders, through locals
+  (8 to 18 bytes off, the first call changes too); at the call a local for
+  the panel, the frame count or the counter (the same 4 bytes), a reference
+  or a row pointer for the position (the function shrinks). Both settings
+  stay.
 - **tools/prune_pragmas.py, report mode, over the 76 files with pragmas**
   (about 90 seconds with `--jobs 4`): 38 files have lines that change
   nothing. `--write` is not to be taken as it comes: it removed a
