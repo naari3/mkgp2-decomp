@@ -96,7 +96,7 @@ inline void clKPCharaData_NokoPata::Update() {
     Vec3 v;
     float nt;
     for (i = 0; i < 8; i++) {
-        k = GetKartSlotKartVariant(i);
+        k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
             v.x = (*KartDriver_GetKartRootMtx(k))[0][3];
             v.y = (*KartDriver_GetKartRootMtx(k))[1][3];

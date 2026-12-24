@@ -22,7 +22,7 @@ void Jyugemu_ReverseFlag_Render(void *);
 void AISystem_RenderAll(void *, int);
 void CollisionMgr_Render(void *);
 void SoundDirection_DebugDraw();
-struct KartDriver *GetKartSlotKartVariant(int);
+struct KartDriver *RaceSlot_GetDriverPtr(int);
 void KartItem_TriggerStateAction(struct KartDriver *);
 int KartItem_IsAtStartSlot(struct KartDriver *);
 void CoinRows_DrawTimed();

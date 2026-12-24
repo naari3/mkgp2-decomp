@@ -1,9 +1,6 @@
 extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 
-extern int g_cardCmdRetriesLeft;
-extern int g_cardPrintErrorCode;
-extern unsigned char g_cardCmdResult;
 #include "game/Sci2CardRW.h"
 
 /* 0x80092B18: start a space command and remember whether it was sent. */

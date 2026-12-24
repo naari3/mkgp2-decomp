@@ -39,7 +39,7 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 extern int g_totalLaps;
 extern class clPlaneHitManager *g_specialFaceMesh;
-KartDriver *GetKartSlotKartVariant(int);
+KartDriver *RaceSlot_GetDriverPtr(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
 void Object_DtorWithGXSync(void *, int);
@@ -191,7 +191,7 @@ void clKPTrap::Update() {
         if (e->state == 0 && e->trigger) {
             int k;
             for (k = 0; k < 8; k++) {
-                KartDriver *kart = GetKartSlotKartVariant(k);
+                KartDriver *kart = RaceSlot_GetDriverPtr(k);
                 if (kart && kart->lap < g_totalLaps) {
                     Vec3f p;
                     p.x = KartDriver_GetKartRootMtx(kart)[3];

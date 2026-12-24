@@ -97,7 +97,7 @@ extern "C" {
 #include "game/car.h"
 #include "game/LakituStart.h"
 
-void DrawEffect_TickAndCull(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/TransitionEffect.h"
 void HSD_StateInvalidate(int);
 }

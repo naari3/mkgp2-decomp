@@ -46,7 +46,6 @@ void KartPreview::Draw() {
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/CharacterData.h"
-#include "game/types/CharacterDataEntry.h"
 
 
 extern "C" {
@@ -110,9 +109,9 @@ int KartPreview::Update(float target) {
         this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[action]);
         ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->hand), Archive_GetRootJObj(this->body), 0.0f, 0);
         if (this->animNext == 0x2a) {
-            end = ((CharacterData *)GetCharacterDataEntry(this->characterId))->winAnimEnd;
+            end = GetCharacterDataEntry(this->characterId)->winAnimEnd;
         } else {
-            end = ((CharacterData *)GetCharacterDataEntry(this->characterId))->placedAnimEnd;
+            end = GetCharacterDataEntry(this->characterId)->placedAnimEnd;
         }
         if ((this->frame += this->speed) >= end) {
             this->frame = 0.0f;
@@ -352,7 +351,7 @@ static inline float JObjGetWorldY(HSD_JObj *jobj) {
 
 KartPreview::KartPreview(int id, void *anim) {
     KartModelFiles *files;
-    CharacterDataEntry *chara;
+    CharacterData *chara;
     int i;
 
     Clear();
@@ -363,15 +362,15 @@ KartPreview::KartPreview(int id, void *anim) {
     files = GetKartModelNameEntry(characterId, -1);
     chara = GetCharacterDataEntry(characterId);
     kart = new clNormal3D(files->full, 0);
-    body = new clNormal3D(chara->body, 0);
-    hand = new clNormal3D(chara->hand, 0);
-    effect = new clNormal3D(chara->effect, 0);
+    body = new clNormal3D(chara->driver_model, 0);
+    hand = new clNormal3D(chara->bone_model, 0);
+    effect = new clNormal3D(chara->bone_b_model, 0);
     kart->SetAnimBinding((float (*)[4])anim, 0);
     body->SetAnimBinding((float (*)[4])anim, 0);
     body->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (i = 0; i < 0x31; i++) {
-        if (chara->parts[i] != 0) {
-            parts[i] = new clNormal3D(chara->parts[i], 0);
+        if (chara->anims[i] != 0) {
+            parts[i] = new clNormal3D(chara->anims[i], 0);
         } else {
             parts[i] = 0;
         }

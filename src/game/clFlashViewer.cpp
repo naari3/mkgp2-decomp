@@ -93,18 +93,8 @@ int clFlashViewer::Update() {
     return -2;
 }
 
-extern "C" {
-extern const char *const lbl_806DA028;
-extern const char *const lbl_806DA02C;
-const char lbl_806DA020[] = "OFF";
-const char lbl_806DA024[] = "ON";
-const char *const lbl_806DA028 = lbl_806DA020;
-const char *const lbl_806DA02C = lbl_806DA024;
-}
 void clFlashViewer::Draw() {
-    const char *states[2];
-    states[0] = lbl_806DA028;
-    states[1] = lbl_806DA02C;
+    const char *states[2] = {"OFF", "ON"};
     if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= 0.6f) {
         OverlayText(2, 0, 0, "[FLASH TEST MODE]");
         OverlayText(2, 0, 1, " NAME-%03d : %s", animation, SpriteAnim_GetName(sprite));

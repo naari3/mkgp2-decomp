@@ -42,9 +42,9 @@ struct RoundResult {
         done = 0;
         coins = 0;
         coinGoal = 0;
-        DebugPrintf(kRoundResultCtorLog);
+        DebugPrintf("clRsInfomation : _ct.\n");
     }
-    ~RoundResult() { DebugPrintf(kRoundResultDtorLog); }
+    ~RoundResult() { DebugPrintf("clRsInfomation : _dt.\n"); }
     /* The one instance lives in g_roundResultBuffer. */
     static void *operator new(size_t) { void *p = g_roundResultBuffer; return p; }
     static void operator delete(void *);

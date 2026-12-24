@@ -37,7 +37,7 @@ struct CoinVObj {
 
 extern "C" {
 #include "game/CourseEnvironment.h"
-extern void DrawEffect_TickAndCull(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/clGame.h"
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/KartItemRender.h"
@@ -99,10 +99,8 @@ int g_koopaFireballCooldown;
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
-extern void VfxSlotMgr_Shutdown(void);
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
-void CourseObjectManager_Init(void);
 struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"

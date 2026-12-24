@@ -18,4 +18,15 @@ void UiSE_SelectChange(void);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern const int g_cardMenuTimeouts[];
+extern const int g_cardMenuRetryTimeouts[];
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_UISEHELPERS_H */

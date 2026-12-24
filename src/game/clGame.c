@@ -7,6 +7,8 @@
  * -inline deferred: the functions are defined in reverse address order;
  * the data definitions come first, in address order. The C parts are
  * compiled as C (C_REGION, `#pragma cplusplus`). */
+#define CLGAME_OWNER
+#include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/text_word.h"
 #include "game/GameIds.h"
@@ -34,19 +36,19 @@ extern int g_longRoundFlag;
 extern int g_courseVariantIdx;
 
 extern char *Block2[];
-extern char *mario_handle_dat[];
-extern char *luigi_handle_dat[];
-extern char *wario_handle_dat[];
-extern char *peach_handle_dat[];
-extern char *koopa_handle_dat[];
-extern char *kinopio_handle_dat[];
-extern char *donkey_handle_dat[];
-extern char *yoshi_handle_dat[];
-extern char *pacman_handle_dat[];
-extern char *mspacman_handle_dat[];
-extern char *monster_handle_dat[];
-extern char *waluigi_handle_dat[];
-extern char *mametch_handle_dat[];
+extern const char *mario_handle_dat[];
+extern const char *luigi_handle_dat[];
+extern const char *wario_handle_dat[];
+extern const char *peach_handle_dat[];
+extern const char *koopa_handle_dat[];
+extern const char *kinopio_handle_dat[];
+extern const char *donkey_handle_dat[];
+extern const char *yoshi_handle_dat[];
+extern const char *pacman_handle_dat[];
+extern const char *mspacman_handle_dat[];
+extern const char *monster_handle_dat[];
+extern const char *waluigi_handle_dat[];
+extern const char *mametch_handle_dat[];
 extern ItemBoxSpawnEntry g_mrHighwayShortItemBoxes[];
 extern ItemBoxSpawnEntry g_mrHighwayLongItemBoxes[];
 extern ItemBoxSpawnEntry g_dkJungleShortItemBoxes[];
@@ -248,7 +250,7 @@ KartModelFiles g_kartModelFileNames[3][13] = {
     "sp_cart_waluigi_mid.dat", "sp_cart_waluigi_low.dat", "sp_cart_mametch.dat", "sp_cart_mametch_mid.dat",
     "sp_cart_mametch_low.dat",
 };
-char *mario_handle_dat[49] = {
+const char *mario_handle_dat[49] = {
     "mario_handle.dat", "mario_item_handle.dat", "mario_item_handle.dat", 0,
     0, "mario_tamb_cen.dat", "mario_item_pa_tamb.dat", "mario_item_goo_tamb.dat",
     0, 0, "mario_tamb_l.dat", "mario_item_pa_tamb_l.dat",
@@ -263,7 +265,7 @@ char *mario_handle_dat[49] = {
     "mario_hit_thunder.dat", 0, 0, 0,
     0,
 };
-char *luigi_handle_dat[49] = {
+const char *luigi_handle_dat[49] = {
     "luigi_handle.dat", "luigi_item_handle.dat", "luigi_item_handle.dat", 0,
     0, "luigi_tamb_cen.dat", "luigi_item_pa_tamb.dat", "luigi_item_goo_tamb.dat",
     0, 0, "luigi_tamb_l.dat", "luigi_item_pa_tamb_l.dat",
@@ -278,7 +280,7 @@ char *luigi_handle_dat[49] = {
     "luigi_hit_thunder.dat", 0, 0, 0,
     0,
 };
-char *wario_handle_dat[49] = {
+const char *wario_handle_dat[49] = {
     "wario_handle.dat", "wario_item_handle.dat", "wario_item_handle.dat", "wario_fart_handle.dat",
     "wario_pick_handle.dat", "wario_tamb_cen.dat", "wario_item_pa_tamb.dat", "wario_item_goo_tamb.dat",
     "wario_fart_tamb_cen.dat", "wario_pick_tamb_cen.dat", "wario_tamb_l.dat", "wario_item_pa_tamb_l.dat",
@@ -293,7 +295,7 @@ char *wario_handle_dat[49] = {
     "wario_hit_thunder.dat", "wario_biyoyonpunch.dat", "wario_item_eat.dat", "wario_fart_attack.dat",
     0,
 };
-char *peach_handle_dat[49] = {
+const char *peach_handle_dat[49] = {
     "peach_handle.dat", "peach_item_handle.dat", "peach_item_handle.dat", 0,
     0, "peach_tamb_cen.dat", "peach_item_pa_tamb.dat", "peach_item_goo_tamb.dat",
     0, 0, "peach_tamb_l.dat", "peach_item_pa_tamb_l.dat",
@@ -308,7 +310,7 @@ char *peach_handle_dat[49] = {
     "peach_hit_thunder.dat", "peach_item_drink.dat", 0, 0,
     0,
 };
-char *koopa_handle_dat[49] = {
+const char *koopa_handle_dat[49] = {
     "koopa_handle.dat", "koopa_item_handle.dat", "koopa_item_handle.dat", 0,
     0, "koopa_tamb_cen.dat", "koopa_item_pa_tamb.dat", "koopa_item_goo_tamb.dat",
     0, 0, "koopa_tamb_l.dat", "koopa_item_pa_tamb_l.dat",
@@ -323,7 +325,7 @@ char *koopa_handle_dat[49] = {
     "koopa_hit_thunder.dat", "koopa_item_eat.dat", "koopa_b_bazooka.dat", "koopa_fire_attack.dat",
     0,
 };
-char *kinopio_handle_dat[49] = {
+const char *kinopio_handle_dat[49] = {
     "kinopio_handle.dat", "kinopio_item_handle.dat", "kinopio_item_handle.dat", 0,
     0, "kinopio_tamb_cen.dat", "kinopio_item_pa_tamb.dat", "kinopio_item_goo_tamb.dat",
     0, 0, "kinopio_tamb_l.dat", "kinopio_item_pa_tamb_l.dat",
@@ -338,7 +340,7 @@ char *kinopio_handle_dat[49] = {
     "kinopio_hit_thunder.dat", 0, 0, 0,
     0,
 };
-char *donkey_handle_dat[49] = {
+const char *donkey_handle_dat[49] = {
     "donkey_handle.dat", "donkey_item_handle.dat", "donkey_item_handle.dat", "donkey_banana_handle.dat",
     0, "donkey_tamb_cen.dat", "donkey_item_pa_tamb.dat", "donkey_item_goo_tamb.dat",
     "donkey_banana_tamb_cen.dat", 0, "donkey_tamb_l.dat", "donkey_item_pa_tamb_l.dat",
@@ -353,7 +355,7 @@ char *donkey_handle_dat[49] = {
     "donkey_hit_thunder.dat", "donkey_slack_attack.dat", "donkey_slack_b_attack.dat", "donkey_item_eat.dat",
     "donkey_conga.dat",
 };
-char *yoshi_handle_dat[49] = {
+const char *yoshi_handle_dat[49] = {
     "yoshi_handle.dat", "yoshi_item_handle.dat", "yoshi_item_handle.dat", "yoshi_bero_handle.dat",
     0, "yoshi_tamb_cen.dat", "yoshi_item_pa_tamb.dat", "yoshi_item_goo_tamb.dat",
     "yoshi_bero_tamb_cen.dat", 0, "yoshi_tamb_l.dat", "yoshi_item_pa_tamb_l.dat",
@@ -368,7 +370,7 @@ char *yoshi_handle_dat[49] = {
     "yoshi_hit_thunder.dat", "yoshi_bero_attack.dat", 0, 0,
     0,
 };
-char *pacman_handle_dat[49] = {
+const char *pacman_handle_dat[49] = {
     "pacman_handle.dat", "pacman_item_handle.dat", "pacman_item_handle.dat", 0,
     0, "pacman_tamb_cen.dat", "pacman_item_pa_tamb.dat", "pacman_item_goo_tamb.dat",
     0, 0, "pacman_tamb_l.dat", "pacman_item_pa_tamb_l.dat",
@@ -383,7 +385,7 @@ char *pacman_handle_dat[49] = {
     "pacman_hit_thunder.dat", 0, 0, 0,
     0,
 };
-char *mspacman_handle_dat[49] = {
+const char *mspacman_handle_dat[49] = {
     "mspacman_handle.dat", "mspacman_item_handle.dat", "mspacman_item_handle.dat", 0,
     0, "mspacman_tamb_cen.dat", "mspacman_item_pa_tamb.dat", "mspacman_item_goo_tamb.dat",
     0, 0, "mspacman_tamb_l.dat", "mspacman_item_pa_tamb_l.dat",
@@ -398,7 +400,7 @@ char *mspacman_handle_dat[49] = {
     "mspacman_hit_thunder.dat", 0, 0, 0,
     0,
 };
-char *monster_handle_dat[49] = {
+const char *monster_handle_dat[49] = {
     "monster_handle.dat", "monster_item_handle.dat", "monster_item_handle.dat", 0,
     0, "monster_tamb_cen.dat", "monster_item_pa_tamb.dat", "monster_item_goo_tamb.dat",
     0, 0, "monster_tamb_l.dat", "monster_item_pa_tamb_l.dat",
@@ -413,7 +415,7 @@ char *monster_handle_dat[49] = {
     "monster_hit_thunder.dat", "monster_item_eat.dat", 0, 0,
     0,
 };
-char *waluigi_handle_dat[49] = {
+const char *waluigi_handle_dat[49] = {
     "waluigi_handle.dat", "waluigi_item_handle.dat", "waluigi_item_handle.dat", 0,
     0, "waluigi_tamb_cen.dat", "waluigi_item_pa_tamb.dat", "waluigi_item_goo_tamb.dat",
     0, 0, "waluigi_tamb_l.dat", "waluigi_item_pa_tamb_l.dat",
@@ -428,7 +430,7 @@ char *waluigi_handle_dat[49] = {
     "waluigi_hit_thunder.dat", 0, 0, 0,
     0,
 };
-char *mametch_handle_dat[49] = {
+const char *mametch_handle_dat[49] = {
     "mametch_handle.dat", "mametch_item_handle.dat", "mametch_item_handle.dat", 0,
     0, "mametch_tamb_cen.dat", "mametch_item_pa_tamb.dat", "mametch_item_goo_tamb.dat",
     0, 0, "mametch_tamb_l.dat", "mametch_item_pa_tamb_l.dat",
@@ -443,20 +445,8 @@ char *mametch_handle_dat[49] = {
     "mametch_hit_thunder.dat", 0, 0, 0,
     0,
 };
-/* The layout readers know as CharacterData (include/game/types/CharacterData.h). */
-typedef struct CharacterDataRow {
-    char *name;
-    char *driver_model;
-    char *bone_model;
-    char *p0C[3];
-    char **handleFiles;
-    float winAnimEnd;
-    unsigned char flag20;
-    unsigned char pad21[3];
-    float placedAnimEnd;
-    unsigned int x28;
-} CharacterDataRow;
-CharacterDataRow g_characterDataTable[15] = {
+#include "game/types/CharacterData.h"
+CharacterData g_characterDataTable[15] = {
     { "MARIO    ", "mario_hyouji.dat", "mario_bone_a.dat", "mario_bone_b.dat", "lod_mario.dat", "mirror_mario.dat", mario_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
     { "LUIGI    ", "luigi_hyouji.dat", "luigi_bone_a.dat", "luigi_bone_b.dat", "lod_luigi.dat", "mirror_luigi.dat", luigi_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
     { "WARIO    ", "wario_hyouji.dat", "wario_bone_a.dat", "wario_bone_b.dat", "lod_wario.dat", "mirror_wario.dat", wario_handle_dat, 40.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
@@ -4327,7 +4317,7 @@ typedef struct RaceKartSlot {
     int charId;                 /* 0x04 */
     int unused08;                 /* 0x08 */
     int unused0C;                 /* 0x0C */
-    int kartVariant;            /* 0x10 */
+    struct KartDriver *driver;  /* 0x10: RaceSlot_SetDriverPtr */
     unsigned char items[3];     /* 0x14 */
     unsigned char pad17;
 } RaceKartSlot;
@@ -4500,19 +4490,19 @@ clGame::clGame() {
     g_raceKartSlots[slot].charId = 1;
     g_raceKartSlots[slot].unused08 = 1;
     g_raceKartSlots[slot].unused0C = 0;
-    g_raceKartSlots[slot].kartVariant = 0;
+    g_raceKartSlots[slot].driver = 0;
     for (slot = 1; slot < 7; ++slot) {
         g_raceKartSlots[slot].driverId = 6;
         g_raceKartSlots[slot].charId = slot + 1;
         g_raceKartSlots[slot].unused08 = 1;
         g_raceKartSlots[slot].unused0C = 0;
-        g_raceKartSlots[slot].kartVariant = 0;
+        g_raceKartSlots[slot].driver = 0;
     }
     g_raceKartSlots[7].driverId = 0;
     g_raceKartSlots[7].charId = 0;
     g_raceKartSlots[7].unused08 = 1;
     g_raceKartSlots[7].unused0C = 0;
-    g_raceKartSlots[7].kartVariant = 0;
+    g_raceKartSlots[7].driver = 0;
     g_raceKartSlots[7].items[0] = ITEM_TERESA;
     g_raceKartSlots[7].items[1] = ITEM_HARISENBON;
     g_raceKartSlots[7].items[2] = ITEM_BANANA;
@@ -4578,7 +4568,7 @@ C_REGION_BEGIN
 #include "game/TCPConn.h"
 #include "game/PCBCheck.h"
 
-void ProcessSystemTick(void) {
+void ProcessSystemTick(const char *msg) {
     Frame_Begin();
     SpriteHandlePool_GC();
     Frame_PostDraw_BackupBuffer();
@@ -4757,7 +4747,7 @@ static inline void SetDefaultCourseParams(void)
         g_raceKartSlots[i].items[0] = ITEM_STAR;
         g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].kartVariant = 0;
+        g_raceKartSlots[i].driver = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
 #else
@@ -4826,7 +4816,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         g_raceKartSlots[i].items[0] = ITEM_STAR;
         g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].kartVariant = 0;
+        g_raceKartSlots[i].driver = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
 #else
@@ -6189,7 +6179,7 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].items[0] = ITEM_STAR;
         g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].kartVariant = 0;
+        g_raceKartSlots[i].driver = 0;
         g_raceSlotCounters[i] = 0;
     }
 }
@@ -6209,7 +6199,7 @@ int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
     g_raceKartSlots[i].charId = chara;
     g_raceKartSlots[i].unused08 = unused08;
     g_raceKartSlots[i].unused0C = unused0C;
-    g_raceKartSlots[i].kartVariant = 0;
+    g_raceKartSlots[i].driver = 0;
     return 1;
 }
 
@@ -6225,21 +6215,21 @@ int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
     return 1;
 }
 
-int RaceSlot_SetDriverPtr(int i, int v)
+int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
 {
     if (i < 0 || i >= 8) {
         return 0;
     }
-    g_raceKartSlots[i].kartVariant = v;
+    g_raceKartSlots[i].driver = driver;
     return 1;
 }
 
-int GetKartSlotKartVariant(int i)
+struct KartDriver *RaceSlot_GetDriverPtr(int i)
 {
     if (i < 0 || i >= 8) {
         return 0;
     }
-    return g_raceKartSlots[i].kartVariant;
+    return g_raceKartSlots[i].driver;
 }
 
 int RaceSlot_GetDriverId(int i)
@@ -6263,7 +6253,7 @@ CharacterData *GetCharacterDataEntry(int i)
     if (i < 0 || i >= 15) {
         return 0;
     }
-    return (CharacterData *)&g_characterDataTable[i];
+    return &g_characterDataTable[i];
 }
 
 const char *GetCharacterName(int i)
@@ -6477,7 +6467,7 @@ void *GetCourseBgmFilePath(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
 }
 
-int IsRaceStarted(void)
+unsigned char IsRaceStarted(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6617,7 +6607,7 @@ static inline void KartSlot_Set(int i, int driver, int chr)
     g_raceKartSlots[i].charId = chr;
     g_raceKartSlots[i].unused08 = 1;
     g_raceKartSlots[i].unused0C = 0;
-    g_raceKartSlots[i].kartVariant = 0;
+    g_raceKartSlots[i].driver = 0;
 }
 
 int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
@@ -6758,7 +6748,7 @@ int BattleRoulette_TickAndGetCounter(void)
     return g_raceFrameCounterLo2digits;
 }
 
-int Input_IsItemButtonPressed(int buttons)
+unsigned char Input_IsItemButtonPressed(int buttons)
 {
     if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & 0x2000)) {
         return 1;

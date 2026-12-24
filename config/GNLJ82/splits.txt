@@ -346,9 +346,6 @@ game/CarBodyDamage.cpp:
 	.sdata      start:0x806CEE20 end:0x806CEE50
 	.sdata2     start:0x806D27F8 end:0x806D2890
 
-game/autodata/data_803F776C.c:
-	.data       start:0x803F776C end:0x803F7780
-
 game/KartEffectFadeTransit.cpp:
 	extab       start:0x8000754C end:0x80007564
 	extabindex  start:0x800206E4 end:0x80020708
@@ -3883,19 +3880,14 @@ game/FlowCardCheck_hooks.cpp:
 	.text       start:0x802379E8 end:0x802379F8
 
 game/clFlowItem.cpp:
-	extab       start:0x8001C704 end:0x8001C920
-	extabindex  start:0x8002AC14 end:0x8002ACBC
-	.text       start:0x802379F8 end:0x8023B1A8
+	extab       start:0x8001C704 end:0x8001C938
+	extabindex  start:0x8002AC14 end:0x8002ACC8
+	.text       start:0x802379F8 end:0x8023B318
 	.rodata     start:0x803DC0C0 end:0x803DC318
 	.data       start:0x804EE520 end:0x804EE55C
 	.sdata      start:0x806D0728 end:0x806D0798
 	.sbss       start:0x806D1A88 end:0x806D1A90
 	.sdata2     start:0x806DB888 end:0x806DB970
-
-game/ItemSelectChoiceInit.cpp:
-	extab       start:0x8001C920 end:0x8001C938
-	extabindex  start:0x8002ACBC end:0x8002ACC8
-	.text       start:0x8023B1A8 end:0x8023B318
 
 game/KartChoice.cpp:
 	extab       start:0x8001C938 end:0x8001CA3C

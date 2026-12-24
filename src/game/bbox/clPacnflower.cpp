@@ -88,7 +88,7 @@ extern "C" {
 extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, Vec *, int);
-extern struct KartDriver *GetKartSlotKartVariant(int);
+extern struct KartDriver *RaceSlot_GetDriverPtr(int);
 extern float *KartDriver_GetKartRootMtx(struct KartDriver *);
 extern void Vec3_Subtract(Vec *, Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
@@ -122,7 +122,7 @@ void clPacnflower::Update() {
             if (time > 90.0f) { f->time = 0.0f; f->active = 0; }
         }
         for (j=0; j<8; j++) {
-            kart = GetKartSlotKartVariant(j);
+            kart = RaceSlot_GetDriverPtr(j);
             if (kart) {
                 Vec p;
                 p.x = KartDriver_GetKartRootMtx(kart)[3];

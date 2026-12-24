@@ -24,8 +24,7 @@ int Sci2Card_ClassifyStatusToCode(void);
 unsigned char Sci2Card_WaitCleaningComplete(void);
 typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
 Sci2Card *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
-unsigned char Sci2Card_IsStatusOkNonTerm(Sci2Card *card);
+#include "game/Sci2Card_Status.h"
 void Sci2Card_BeginReset(void);
 unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *s1, unsigned char *s2, unsigned char *s3);
 void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);

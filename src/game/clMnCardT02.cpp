@@ -15,7 +15,7 @@ unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;
 extern PlayerData g_playerData;
 #include "game/clGame.h"
-void MsgPopup_Open(int);
+#include "game/clMnPopup.h"
 void card_save_trigger(int);
 unsigned char CardSave_Tick();
 #include "game/Sci2CardRW.h"

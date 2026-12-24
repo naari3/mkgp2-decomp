@@ -2,10 +2,6 @@ extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 extern void Backup_PublishShadowCopy_Inline();
 
-extern int g_cardPrintErrorCode;
-extern int g_cardUnpackStatus;
-extern unsigned char g_cardInReader;
-extern unsigned char g_cardReceiptTestFlag;
 #include "game/Sci2CardRW.h"
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;

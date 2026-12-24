@@ -333,7 +333,7 @@ void SpriteHandle_RecomputeCull(void *);
 #include "game/BootDispatcher.h"
 void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
-void VfxSlotMgr_Shutdown(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
 void SpriteHandle_ResetAll(void);

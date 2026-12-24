@@ -229,8 +229,6 @@ void clRsCard::Update() {
 extern "C" {
 void CardEntry_Update(SetupReceipt *);
 void __dt__9CardEntryFv(SetupReceipt *, int);
-int Sci2Card_GetUnpackStatusCode();
-unsigned char Sci2Card_GetReceiptTestFlag();
 }
 void clRsCard::Receipt() {
     if (!this->receipt) this->receipt = new SetupReceipt(1);

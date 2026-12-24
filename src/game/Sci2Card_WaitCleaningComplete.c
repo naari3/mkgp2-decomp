@@ -4,7 +4,6 @@ extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 extern void Backup_PublishShadowCopy(void *backup);
 extern void Backup_PublishShadowCopy_Inline();
 
-extern int g_cardPrintErrorCode;
 #include "game/Sci2CardRW.h"
 extern BackupData g_backupData;
 

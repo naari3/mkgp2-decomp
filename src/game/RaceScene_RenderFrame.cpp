@@ -35,7 +35,7 @@ void Jyugemu_ReverseFlag_Render(void *p);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 #include "game/CalcSoundDirection.h"
-void DrawEffect_TickAndCull(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
@@ -102,7 +102,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
                 }
             }
             for (j = 0; j < 8; j++) {
-                KartDriver *kart = GetKartSlotKartVariant(j);
+                KartDriver *kart = RaceSlot_GetDriverPtr(j);
                 if (kart != 0) {
                     KartItem_TriggerStateAction(kart);
                     KartItem_IsAtStartSlot(kart);

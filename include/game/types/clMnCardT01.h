@@ -18,7 +18,7 @@ struct ChoicePanel;
 extern "C" {
 extern InputState *g_pInputState;
 extern clTimerDisp *g_flowCardFader;
-extern const int g_cardMenuTimeouts[];
+#include "game/UISeHelpers.h"
 extern const char *g_noCardWarningText[][3];
 int isJapanese(void);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);

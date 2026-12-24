@@ -6958,7 +6958,25 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
-## Zero words behind a unit's tables are weak tables the linker emptied (12-24, fable thread)
+## Two join candidates of tu_audit, one joined and one not (12-24, fable thread)
+
+- clFlowItem.cpp + ItemSelectChoiceInit.cpp (shared g_itemGridIds): one
+  file. The second unit was RefillChoice's constructor alone, with no
+  data, right behind clFlowItem's text; clFlowItem.cpp is `-inline
+  deferred`, so the constructor is the file's FIRST definition, in front
+  of RefillChoice::Update. The join failed the first build by 0x60 bytes:
+  the small unit's json block renamed its weak `__dt__11TextManagerFv` to
+  TextManager_Dtor, and without that line in the joined unit's block the
+  linker kept a second copy of the destructor. Carry the function renames
+  of the removed unit's block over before running fix_at_keys.
+- clEnemyParam.cpp + EnemyParamAux.c (the getter returns
+  kAIKartSpeedScales of clEnemyParam's .rodata): two files. The pool does
+  not decide (clEnemyParam's has no 60.0, EnemyParamAux's only that), but
+  .sbss does: g_tableVariant at 0x806D18B8 is four bytes, g_enemyParamAux
+  stands at 0x806D18C0, and one file would have put it at 0x806D18BC. A
+  four-byte hole in .sbss between two units' objects is the end padding
+  of the first unit.
+
 
 - clFlowBtPlease.cpp had 0x78 bytes behind its .data (three base lists,
   each followed by five zero words, then six zero words) and three class
@@ -6989,20 +7007,43 @@ adjacent, is the home.
   linker removes all of them (they are the last objects of .data, with no
   kept object behind them) and only the names stay. The json keys move:
   run fix_at_keys and extab_renumber.
-- Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
-  words but no seventh class name in .rodata).
-- Open: when the linker zero-fills a dropped weak table and when it
-  removes it. Zero-filled in our build: clFlowBtPlease (four tables, the
-  last one the unit's last .data object), clKPChara (last object),
-  clEzTop, clNoDisp. Removed in our build: KartAlertPanel's two counter
-  tables with their base list (last objects; the target has nothing
-  there either) and NamCamFlow.cpp's three counter tables, where the
-  target has nine zero words and the FAKEMATCH array stands in. Tried on
-  NamCamFlow 12-24 14:12Z: the counters' destructors declared inline and
-  never defined (no weak destructor in the object, tables still weak):
-  the tables were removed all the same and .data came out 0x20 short. So
-  it is not the bodies, not the table size (3 words are zero-filled in
-  clNoDisp) and not the position alone.
+- data_803F776C (0x14 zero bytes behind CarBodyDamage.cpp's tables) was
+  not a table at all: the next unit, KartItemRender.cpp, holds a GX
+  texture image, which is 32-byte aligned; that makes the unit's .data
+  start on a 32-byte boundary (0x803F7780) and the linker pads. With
+  `__attribute__((aligned(32)))` on g_kartItemFlashImage the autodata
+  file and the unit's entry in DATA_ALIGN4_TUS (configure.py) both go.
+  Before reading zero bytes between two units as an object, look at the
+  next unit's start address and at what it holds.
+- When the linker zero-fills a dropped weak table and when it removes it
+  (12-24 14:31Z): it depends on the object, not on the table. An object
+  whose code addresses .data through the section anchor has a local
+  symbol `...data.0` (`readelf -s unit.o | grep '\.\.\.data'`); the
+  linker then leaves that object's .data as it is, and a dropped weak
+  duplicate becomes zero words in place. Without the anchor the linker
+  takes unreferenced objects out and closes the gaps. Checked on seven
+  units: clFlowBtPlease, clKPChara, clEzTop have the anchor and keep zero
+  words; KartAlertPanel, clMnYesNoWindow, HitMessageOverlay and NamCamFlow
+  have none and lose the tables. The compiler uses the anchor when a
+  table or object is already written at the time the function that
+  refers to it is generated (the -inline deferred class action before the
+  constructor, TaMode_FrameUpdate.cpp's header comment).
+- NamCamFlow.cpp's nine zero words (FAKEMATCH array) read with this: the
+  target's .data there is 0x114 bytes, exactly the three zero tables, the
+  two arrays, and the tables and base lists the unit keeps, in one run.
+  If the nine words are zero-filled tables, the original object had the
+  anchor and nothing else in .data: no clEzNamCamDebug table, no
+  clSceneInterface copy, no base lists for the counters, and the three
+  counter tables written ahead of g_namCamTexCoords. Our object has
+  0x190 bytes and no anchor, and the linker removes the difference. The
+  other reading is an ordinary zero-initialised object of 36 bytes that
+  the original link kept. Tried 12-24 14:12Z: the counters'
+  destructors declared inline and never defined; the tables were removed
+  all the same. Tried 14:33Z: the nine words as the first member of one
+  struct with the two arrays (the linker keeps a whole object): Draw then
+  loads the struct's address once and reaches both arrays from it, where
+  the target has one `lis` per array, so they are separate objects. Open:
+  what the nine words are, and why the original link kept them.
 
 
 src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item
