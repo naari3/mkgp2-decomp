@@ -6964,10 +6964,9 @@ front of the double).
 The same reading for pointers: CardPrintFlow.cpp copies eight `const
 char *const` at start-up (a static initialiser, so it did not see their
 values); they are defined in CardSetupFlowDraw.cpp, which also defines the
-tables they point at. `tools/own_pool_manual.py` compares wrongly when the
-unit has weak sqrtf statics and relocated pool entries (the relocations
-are not shifted with `OWN_POOL_DROP_WEAK=1`): edit splits.txt and the
-autodata file by hand there and let the clean build judge.
+tables they point at. (`tools/own_pool_manual.py` with
+`OWN_POOL_DROP_WEAK=1` compared the relocated words at the wrong place
+then; fixed the same day.)
 In C a function's float literals are numbered before its int to float
 conversion constants (per function, in source order of the functions);
 DisplayContext.c's pool has the two conversion constants first, so a
