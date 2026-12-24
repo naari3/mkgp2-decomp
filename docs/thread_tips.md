@@ -7021,7 +7021,10 @@ adjacent, is the home.
   `PlayStats_Count6(...)`, DrawEffectKartFx.c `RELEASE(m, v)` is
   `KartFx_Release(&fx->m, v)`, RaceVoice.cpp `PUSH_ONE_OF_3/2` are
   `PushOneOf3/2(a, b, c, channel)`, model.c `CLAMP_U8(dst, v)` is
-  `ClampU8(&dst, v)` (returning the value instead differs).
+  `ClampU8(&dst, v)` (returning the value instead differs),
+  GabyouItem.cpp `SET_REASON(n)` is `Gabyou_React(item, n)`, and
+  KartTireFX.cpp's `HSD_JObjSetMtxDirty` macro plus its one-line inline
+  wrapper are the plain inline of that name.
 - Not every one: clMnBackTask.cpp `LOOKUP_BANNER_RES()` uses the
   caller's own `i`; as an inline it only matches when `i` is passed in
   by reference, which is no better than the macro, so it stays.
