@@ -502,22 +502,9 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [106] 0x80052DBC size:0x164   global KartMovement_UpdateBoostVisualBlend
  */
 
-/* --- struct views for promoted fns --- */
 
-
-
-
-
-
-/* views for the 0x8004EFD8 small getter cluster */
-
-
-
-/* views for the 0x8004F174 StrPcb / item ops cluster */
 #include "game/types/Vec3.h"
 
-
-/* driver-side state view consumed by TryStartByCategory__14ItemStateBlockFiPv */
 
 /* item category tables inside the sSpeedCurves rodata blob
  * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
@@ -545,14 +532,12 @@ typedef struct ItemCatEntry24 {
     char pad_0x4[0x14];                /* stride 0x18 */
 } ItemCatEntry24;
 
-/* item category sub-tables with their own labels (inside sSpeedCurves blob) */
 
 /* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
 typedef struct IdFlagPair {
     int v[2]; /* an array, so that C++ copies the pair as one block */
 } IdFlagPair;
 
-/* CarObject aux view: Vec3 copied out by CarObject_GetWallPoint */
 
 typedef struct ItemEffectLane {
     int itemId;                        /* +0x00 (table+0x28) */
@@ -604,7 +589,6 @@ struct ItemEffectTable {
 
 
 typedef struct ItemSecondaryLane ItemSecondaryLane;
-
 
 
 /* 7-entry x 0x18 item remap descriptor table (.rodata sItemRemapTable) */
@@ -677,7 +661,6 @@ typedef struct ItemLaneRunCursor {
     float blend;                       /* 0x3c */
 } ItemLaneRunCursor;
 
-/* item object position view (world pos at +0xa0) */
 /* obstacle hit event, copied by value (0x1EC bytes) before dispatch: an
  * ItemObject, but this unit sees ItemObject without its anonymous `work`
  * union (sizeof 0xEC), so the copy needs the full-size view. */
@@ -691,18 +674,6 @@ typedef struct ObstacleHitEvent {
     };
 } ObstacleHitEvent;
 
-
-
-
-
-
-
-
-
-
-
-
-/* --- views for Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv --- */
 
 /* trap effect table entry (stride 0x18, sTrapItems) */
 typedef struct TrapFxEntry {
@@ -725,10 +696,6 @@ typedef struct ProjFxEntry {
 } ProjFxEntry;
 
 
-/* item bus view exposing the trap scale slot at +0x28 */
-
-/* --- views for KartItem_OnKartHit --- */
-
 /* 0x1EC-byte hit event record built on the stack and dispatched virtually:
  * an ItemObject too (kind 0x08, position 0xA0); see ObstacleHitEvent. */
 typedef struct OnHitEvent {
@@ -744,19 +711,6 @@ typedef struct OnHitEvent {
 
 struct KartDriver;
 
-/* item bus view with the last-victim slot at +0x8 exposed */
-
-
-
-/* --- views for KartItem_Tick --- */
-
-
-
-
-/* frame-update view of the car object (kart slot, player flag, movement, coins) */
-
-
-/* CarObject warp/dash-zone view (0x8004D1A8) */
 
 static inline unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
     unsigned char result;
@@ -774,7 +728,6 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 
 /* --- forward decls --- */
-struct CarObject;
 struct CarObject;
 void CarObject_FrameUpdate(struct CarObject *self, void *arg);
 #ifdef __MWERKS__
@@ -2072,8 +2025,6 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
 }
 #pragma exceptions reset
 #undef VF
-
-/* --- views for KartItem_PerFrameStep (0x8004C320) --- */
 
 
 C_REGION_END
