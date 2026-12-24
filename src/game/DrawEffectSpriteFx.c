@@ -215,7 +215,6 @@ extern struct clDrawManager *g_drawManager;
 extern CameraView g_drawEffectCamera;
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
-typedef struct ShardAngles { float a[6]; } ShardAngles;
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -1517,9 +1516,6 @@ void CarrotItemEffect_Update(ItemObject *self)
     }
 }
 
-const ShardAngles g_burstShardAngles = {
-    { -90.0f, -54.0f, -18.0f, 18.0f, 54.0f, 90.0f }
-};
 
 /* KartBurstShard_SpawnSet (0x800B1FBC): one-shot DrawEffect callback that
  * spawns a KartFadeInEffect at the parent's translation plus 6 burst shards
@@ -1527,14 +1523,13 @@ const ShardAngles g_burstShardAngles = {
 void KartBurstShard_SpawnSet(DrawEffect *self)
 {
     float m[4][4];
-    ShardAngles angles;
     Vec pos;
     Vec dir;
     DrawEffect *child;
     float *angle;
     int i;
 
-    angles = g_burstShardAngles;
+    float angles[6] = { -90.0f, -54.0f, -18.0f, 18.0f, 54.0f, 90.0f };
     Mtx_TransposeToMtx44(m, self->slot.mtx);
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
@@ -1543,7 +1538,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     Vec3_Copy(&child->pos, &pos);
     child->driver = self->driver;
 
-    angle = angles.a;
+    angle = angles;
     for (i = 0; i < 6; i++) {
         child = DrawEffect_SpawnDirect(KartBurstShard_Update);
         Vec3_Copy(&child->pos, &pos);

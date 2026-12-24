@@ -8,14 +8,12 @@
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
 #include "game/types/FloatTriple.h"
-typedef struct { float v[6]; } FloatSix;
 
 #include "game/speed_curves.h"
 
 /* Hand offset and rotation of the held horn, and the rest scale of both bells. */
 static const FloatTriple sHornOffset = { 0.0f, 0.0f, 0.0f };
 static const FloatTriple sHornRotation = { 3.141592f, 3.141592f, 0.0f };
-static const FloatSix sBellRestScale = { { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f } };
 
 #include "game/types/ScaleKey.h"
 #include "game/Item.h"
@@ -66,7 +64,6 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
 {
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
-    FloatSix scale;
     Vec pos;
     FloatTriple a;
     FloatTriple b;
@@ -139,18 +136,18 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         SpriteSlot_SetScale(&self->sprite, 1.0f);
     }
     if (self->sprite.anim == 1) {
-        scale = sBellRestScale;
+        float scale[6] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
         x = self->sprite.frame;
         for (n = 0; n < 2; n++) {
             k = g_hornScaleKeys[n];
-            out = &scale.v[n * 3];
+            out = &scale[n * 3];
             for (i = 0; i < 3; i++) {
                 ScaleKey_Eval(&k[i], x, &out[i]);
 
             }
         }
-        SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn5_joint", scale.v[0], scale.v[1], scale.v[2]);
-        SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn6_joint", scale.v[3], scale.v[4], scale.v[5]);
+        SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn5_joint", scale[0], scale[1], scale[2]);
+        SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn6_joint", scale[3], scale[4], scale[5]);
     }
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;

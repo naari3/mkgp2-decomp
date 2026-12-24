@@ -7005,10 +7005,32 @@ inside the functions. What it took:
 - While only two of the four were local, their images came after the two
   named constants (named objects are written where they are defined);
   convert all of a unit's at once.
-Same trail elsewhere: ThinkBoxCreate.cpp `*(Words *)&position =
-*(const Words *)&kThinkBoxZero;` (not tried yet), clDNBress.cpp
-`*(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;` (a copy into
-an existing object, so probably an assignment from a local).
+Followed the same day:
+- ThinkBoxCreate.cpp: `Vec3 position = {0.0f, 0.0f, 0.0f};` declared at
+  the place of the cast copy; kThinkBoxZero is gone.
+- A sweep (/tmp/w/try/agg.py: every file-scope `const T name = {...};`
+  used once as `X = name;` or `T X = name;`, tried as an initialiser at
+  the use and at the declaration, sections compared without relocations)
+  found five more, and each had a one-member wrapper struct that existed
+  only to make the copy: DrawEffectSpriteFx.c `float angles[6] = {...}`
+  (was ShardAngles), ItemObject_Tick_Kind2c_Horn.c `float scale[6]` (was
+  FloatSix), Item_SealMissile.c `char names[3][0x40] = { "...", ... }`
+  (was JointNames), KartAlertPanel.cpp `unsigned short name[6] = {
+  0xFFFF, 0, 0, 0, 0, 0 };` (was AlertPanelName with `(int)0xFFFF0000`;
+  the header is removed), mapeffect/MapEffectFA.cpp `Vec3f delta = {0, 0,
+  0};`.
+- 16 differ. In .c files the initialiser can only stand at a block's
+  start, and moving it to the top of the function moves the copy. Where
+  the at-site form compiles the difference is stack slots
+  (GabyouTriple.c: `trail` and `pos` swap; locals take slots in
+  declaration order, and a struct passed by value gets its temporary
+  after the declared locals). Candidates left: BoomerangItem.c,
+  DrawEffectSpriteFx.c twinYaws, HandOverItem.c, ItemObject_Tick.c (2),
+  ItemObject_Tick_Kind2c_Horn.c (2), Item_KartPart.c, Item_Kumo.c (4),
+  Item_WaraiBukuro.c (2), StarItem.c. Units with a PC port patch were
+  skipped by the sweep (Item.c, DrawEffectKartFx.c and others).
+- clDNBress.cpp `*(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;`
+  is a copy into an existing object, not looked at.
 tools/data_key_check.py prints `UNRES src/game/Item_Kamen.c @68
 sTargetOffset`: the key is right but main.elf keeps the name `@68` at that
 address, as with displayfunc.c's zOne; harmless, not looked into.

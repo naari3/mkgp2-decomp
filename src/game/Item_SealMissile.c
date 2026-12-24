@@ -13,9 +13,6 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-typedef struct JointNames {
-    char n[3][0x40];
-} JointNames;
 
 /* .rodata 0x803307E8..0x80330D10, after the shared speed table. */
 static const Vec sRenderOffset59 = { 0.0f, 0.0f, 0.0f };
@@ -24,7 +21,6 @@ static const Vec sRenderOffset = { 0.0f, 0.0f, 0.0f };
 static const Vec sRenderRotation = { 3.141592f, 2.0943947f, -0.5235987f };
 static const Vec sClampOffset59 = { 0.0f, 1.0f, -6.0f };
 static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
-static const JointNames sCenterJoints = { { "item_center_aka_joint", "item_center_midori_joint", "item_center_ao_joint" } };
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #ifdef __MWERKS__
@@ -185,8 +181,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             self->sprite.animated = 1;
         }
         for (i = 0; i < 3; i++) {
-            JointNames names = sCenterJoints;
-            JointByName_GetWorldPosition(&pts[i], &self->sprite, names.n[i]);
+            char names[3][0x40] = { "item_center_aka_joint", "item_center_midori_joint", "item_center_ao_joint" };
+            JointByName_GetWorldPosition(&pts[i], &self->sprite, names[i]);
             pts[i].y = pts[i].y - 3.0f * self->scale;
         }
         GetSpawnPosition(&fwd, 0.0f, 0.0f, -1.0f);

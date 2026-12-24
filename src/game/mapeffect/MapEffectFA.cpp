@@ -67,7 +67,6 @@ const MapEffectDef g_magicEffectDefs[6] = {
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteKeys },
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteFadeKeys }
 };
-const Vec3f g_magicEffectOrigin = {0.0f, 0.0f, 0.0f};
 }
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
@@ -136,7 +135,6 @@ MapEffectFA::~MapEffectFA() {
 
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
-extern const Vec3f g_magicEffectOrigin;
 #include "game/clGame.h"
 unsigned char SoundMgr_PlaySE(int);
 
@@ -189,7 +187,7 @@ void MapEffectFA::Update() {
         break;
     }
     clCamera *scene = GetCourseScene3D();
-    Vec3f delta = g_magicEffectOrigin;
+    Vec3f delta = {0.0f, 0.0f, 0.0f};
     if (scene) {
         Vec3f camera;
         CObj_GetEyePosition(scene, &camera);
