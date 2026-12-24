@@ -6897,6 +6897,95 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## Saved registers handed out by cost: count the merged copies (12-24)
+
+This is the rule behind several "only this pragma gives the register order"
+marks (texp TExp2TevDesc, the result scene's panel layout, probably the
+`optimization_level` and `opt_lifetimes` ones).
+
+docs/mwcc_internals.md, colouring: simplify pushes every node whose
+remaining degree is below the number of free registers; if nodes are left
+over it computes spill costs and pushes the cheapest (cost / degree) first.
+Nodes are coloured in reverse push order. Two facts make this visible:
+
+- A node's remaining degree never drops for a neighbour that is a machine
+  register (11 or 12 of them: r0, r3..r12, sometimes r1) or a COALESCED
+  node (a copy the allocator merged; such nodes are never pushed). So a
+  long-lived value (this, a parameter, a pointer kept across the function)
+  is "stuck" as soon as machine neighbours + merged-copy neighbours reach
+  the register count: 28 when r31 is not free, else 29. In practice: 17
+  merged copies in the function.
+- Not stuck: the long-lived values are coloured highest number first, cost
+  is never computed (`cost=0` in the trace). Stuck: they are coloured most
+  expensive first (most uses), so `this` or the busiest pointer takes r31.
+
+`python3 -I tools/helpers/coalesced_degree.py UNIT FN SRC|- VREG...` prints,
+for each long-lived value, its machine neighbours (below 32) plus its
+coalesced neighbours (flags bit 4 in `mwtrace.py --only IGNODE`). texp with the pragma: 11 +
+17 = 28, cost order; natural: 11 + 0. Result scene Update: hand form 12 +
+18 = 30, natural SetRect form 12 + 16 = 28, one merged copy short.
+
+What makes a merged copy without changing one instruction:
+- `x = f();` kept in a temporary and passed on later (`mr r3, rX` merged
+  away): one per call result that is not consumed at once;
+- in an expanded inline, a same-type copy of a parameter: `u32 r = v;`
+  with `u32 v` stays a copy for the allocator; with `u8 v` it is a
+  conversion and the optimizer folds it. TEUndef with a u32 parameter gives
+  TExp2TevDesc 17 copies and the target's registers with no pragma;
+- `opt_propagation off` keeps every such copy, which is why that pragma
+  "works" in these places.
+
+So for a mark of this kind: get the count for the pragma build and the
+natural build, and look for the helper whose parameter type or local would
+supply the missing copies.
+
+## A copy the target keeps (`mr rSaved, rVolatile`): both sides are the function's own locals (12-24)
+
+`tools/mwtrace.py UNIT FN --only COALESCE` prints every register copy and
+why it was or was not merged: `merge`, `interfere`, `same`, or `named`.
+`named` means both sides are locals of the function being compiled (their
+numbers are below `first_temp`), and such a copy is never merged. The
+parameters and locals of an expanded inline are temporaries, so a copy
+between them, or from one of them into a caller's local, disappears.
+
+So when the target has a plain copy that an inline helper form loses
+(Sci2Card_Tick case 3: `mr r30, r3` for `p = data`), the two values were
+locals of the caller in the original: code written out in the function (or
+a macro), not a call to an inline. Helpers that take references to the
+caller's locals reproduce it for the same reason. The other direction
+works too: a copy we have and the target does not is a sign that one side
+was an inline's parameter.
+
+## "Scaled index in the pointer's register, table address in a scratch": first use through the index (12-24)
+
+amnet.c had four copies of one trace helper: two hand-shaped ones
+(`i = (n & 7) * sizeof(T); i += (u32)table; t = (T*)i;`), one all-index
+body, and one all-index body under `opt_dead_assignments off`. The target
+shape in every expansion is `mulli rT, rI, size; add rT, rBase, rT`: the
+product and the entry pointer are one node, the index is its own variable
+and the table address is a later temporary. `t = &table[i]` alone gives
+`addi rT, base; mulli rX; add rT, rT, rX` (the address goes into the
+pointer first).
+
+What gives the target without casts or pragmas, in all four places:
+
+    NetTrace* t;
+    u32 i = g_amNetTraceSeq & 7;
+    g_amNetTrace[i].seq = g_amNetTraceSeq++;   /* first use: through the index */
+    t = &g_amNetTrace[i];                       /* then the pointer */
+    t->op = op; ...
+
+The indexed store makes `i * size` a value of its own before the pointer
+exists; the pointer then starts from it. An all-index body matches some
+callers only, an all-pointer body none.
+
+How it was found: tools/mwtrace.py showed that under the pragma the index
+`i` kept a low (variable) number and the product one of its own, while the
+plain build had turned `i` into a late temporary. Two more forms keep `i` a
+variable and match the reset path alone: an enum-typed `i`, and `u32 i = n;
+i %= 8;` (assigned twice). The same shape is marked in amcoin.c,
+clCSSceneCourceAdj.cpp and TaPassword.cpp.
+
 ## An argument set up late, in the middle of straight code: a block ended there (12-24)
 
 AmSrv_ReadMemBlock and AmSrv_WriteMemBlock (amsrv.c) carried
@@ -9180,6 +9269,11 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   `&*self->seq`, `operator->()`, an inline `SeqOf(self)`, or `this` for the
   `self` alias (the alias itself is not needed: `this` with the casts also
   matches). Advance matches without casts in every one of these forms.
+  mwtrace COLOR shows why: with the cast each `seq` stays a named local
+  (vregs below `mode`, coloured after it, r29); without it `seq` is
+  copy-propagated into get()'s inline temporaries, numbered above `mode`,
+  which then take r30 first. auto_ptr's `ptr_` is private, so the car.cpp
+  fix (read the member) is not open here.
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 

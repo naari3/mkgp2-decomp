@@ -1171,7 +1171,9 @@ void clEFacePoly::Draw() {
    z, x, f, u, v), with the next u/v loaded right after the previous one is
    stored: live ranges are not split and the copies are not propagated. */
 /* fakematch (pragma): opt_lifetimes off opt_propagation off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * Measured 12-24 (lane 3): without both pragmas 644 lines differ, with only
+ * opt_lifetimes off 160, with only opt_propagation off 476. */
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off

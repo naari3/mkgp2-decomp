@@ -193,7 +193,10 @@ int clMiyoshi::Update() {
      * (the hoist); `switch` forms are 4 bytes long. The unit as a whole is
      * not built without the peephole pass: with it off this function still
      * differs (`lwz r12, 0(r3)` for the target's forwarded `0(r31)`) and the
-     * constructor wrapper and the destructor grow by 4 and 8 bytes. */
+     * constructor wrapper and the destructor grow by 4 and 8 bytes.
+     * Tried 12-24: the two values as enumerators of a result enum (the
+     * conditional, if/return and an enum-typed result local) hoist the
+     * `li r3, -2` the same way. */
     if (state->status != 3) {
         goto running;
     }
