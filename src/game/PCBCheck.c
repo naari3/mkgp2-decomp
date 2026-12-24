@@ -1,4 +1,6 @@
 #pragma cplusplus on
+#define PCBCHECK_OWNER
+#include "game/PCBCheck.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/types/pcb_link.h"
@@ -1223,7 +1225,7 @@ int ResetIOPorts(void) {
 }
 
 /* ==== PcbSyncTable_Ptr.c ==== */
-void *PcbSyncTable_Ptr(void)
+unsigned char *PcbSyncTable_Ptr(void)
 {
     return g_pcbSyncTable;
 }
@@ -1239,16 +1241,16 @@ void *PcbSyncTable_Ptr(void)
 
 
 
-void *SyncSlot_GetHostSend(void) {
+unsigned char *SyncSlot_GetHostSend(void) {
     unsigned char *p;
-    if (g_isCommHost == 0) return (void *)0;
+    if (g_isCommHost == 0) return 0;
     p = &g_pcbHostSnapshots[0x1c];
     if (g_localPcbRole != 0) return p;
-    return (void *)0;
+    return 0;
 }
 
-void *SyncSlot_GetRecv(void) {
-    return g_pcbHostSnapshots;
+struct PcbSyncSnapshot *SyncSlot_GetRecv(void) {
+    return (struct PcbSyncSnapshot *)g_pcbHostSnapshots;
 }
 
 void SyncSlot_Reset(void) {
@@ -1403,7 +1405,7 @@ int PcbSyncTable_MyFlagIsSet(void)
 /* Only the observed sync bytes are viewed here; globals retain their ownership. */
 
 
-int PCBComm_ConfirmHostBattle(void)
+unsigned char PCBComm_ConfirmHostBattle(void)
 {
     int scene = g_currentSceneState;
     unsigned char *slot = g_pcbSyncTable + g_myPcbId;
