@@ -8,23 +8,13 @@ extern "C" {
 #endif
 extern unsigned short g_jvsOperatorBits[16];
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void JvsInput_SetAccelCalibration(int);
-void JvsInput_SetBrakeCalibration(int);
-void JvsInput_SetSteeringCalibration(int);
-
 #ifdef __cplusplus
 }
 #endif
+
+/* The calibration setters are clInputJAMMA's static members. */
 #ifdef __cplusplus
-}
+#include "game/types/clInputJAMMA.h"
 #endif
 
 #endif /* GAME_CLINPUTJAMMA_H */

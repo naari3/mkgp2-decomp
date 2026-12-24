@@ -7235,6 +7235,9 @@
     "@557": "@eti_8002B424"
   },
   "src/game/BootDispatcher.cpp": {
+    "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
+    "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
+    "SetBrakeCalibration__12clInputJAMMAFi": "JvsInput_SetBrakeCalibration",
     "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
@@ -7590,9 +7593,20 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/VolumeCalibration.cpp": {
+    "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
+    "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
+    "SetBrakeCalibration__12clInputJAMMAFi": "JvsInput_SetBrakeCalibration",
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CED90",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@17": "@etb_80005EA0",
+    "@18": "@eti_8001FB2C",
+    "@45": "@etb_80005EA8",
+    "@46": "@eti_8001FB38",
+    "@53": "@etb_80005EB0",
+    "@54": "@eti_8001FB44",
+    "@65": "@etb_80005EB8",
+    "@66": "@eti_8001FB50"
   },
   "src/game/clFlowChara.cpp": {
     "#preserve_comment": "1",

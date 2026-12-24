@@ -549,9 +549,9 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     InputMgr_Init();
     StrPcb_EnsureInstance();
     BackupData *calibration = &g_backupData;
-    JvsInput_SetSteeringCalibration(calibration->steerCalib);
-    JvsInput_SetAccelCalibration(calibration->accelCalib);
-    JvsInput_SetBrakeCalibration(calibration->brakeCalib);
+    clInputJAMMA::SetSteeringCalibration(calibration->steerCalib);
+    clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
+    clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);
     StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->posCalib);
     StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->steeringPower);
     ClSound_InitSoundSystem();
