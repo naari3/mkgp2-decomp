@@ -6422,7 +6422,7 @@ void *CourseVariantTableLookup(void)
 }
 
 /* Despite the name: the course's item box placement table, passed to
- * SoundDriver_GetOrCreate (= clItemBoxManager_GetOrCreate). */
+ * clItemBoxManager_GetOrCreate. */
 void *GetCourseBgmEntry(void)
 {
     if (g_cupId < 0) {

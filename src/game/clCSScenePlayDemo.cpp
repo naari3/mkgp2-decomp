@@ -419,8 +419,8 @@ DemoRace::DemoRace(void *desc, int record) {
     g_raceCamera = shadow;
     RankingTable_Init(GetRaceContextPtr());
     ProcessSystemTick(0);
-    if (g_cupId == CUP_RB && g_roundIndex == 0) SoundDriver_GetOrCreate(0);
-    else SoundDriver_GetOrCreate(GetCourseBgmEntry());
+    if (g_cupId == CUP_RB && g_roundIndex == 0) clItemBoxManager_GetOrCreate(0);
+    else clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     ProcessSystemTick(0);
     CoinSystem_Init(0, 2);
     ProcessSystemTick(0);

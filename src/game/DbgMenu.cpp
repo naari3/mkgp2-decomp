@@ -287,7 +287,7 @@ extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
-extern void SoundDriver_GetOrCreate(void *table);
+extern void clItemBoxManager_GetOrCreate(void *table);
 extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
@@ -1272,7 +1272,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         Vec3_Copy(&self->c, &self->target);
         Vec3_Copy(&self->a, &self->pos);
         Vec3_Copy(&self->b, &self->pos);
-        SoundDriver_GetOrCreate(GetCourseBgmEntry());
+        clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
         self->inited = 1;
     }
     if (self->next) {

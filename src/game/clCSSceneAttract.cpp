@@ -642,7 +642,7 @@ void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
 void CoinSystem_Init(const void *tbl, int n);
-void SoundDriver_GetOrCreate(const void *tbl);
+void clItemBoxManager_GetOrCreate(const void *tbl);
 extern unsigned int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
 
@@ -4056,7 +4056,7 @@ clCSPartsExplain::clCSPartsExplain()
     cam = 0;
     lobjs = 0;
     scene = 0;
-    SoundDriver_GetOrCreate(kDemoCoinTable);
+    clItemBoxManager_GetOrCreate(kDemoCoinTable);
     CoinSystem_Init(kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();

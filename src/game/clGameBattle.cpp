@@ -16,6 +16,7 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/clItemBoxManager.h"
 #include "game/LakituStart.h"
 #include "game/GameIds.h"
 #include "game/ItemTables.h"
@@ -195,7 +196,6 @@ void CourseObjectManager_Init();
 struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void* GetCourseBgmEntry();
-void SoundDriver_GetOrCreate(void*);
 #include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(clRankLog *);
 void RaceSlot_InitSlot(int, int, int, int, int);
@@ -251,7 +251,7 @@ void VSMode_Init(void* self_)
     CourseObjectManager_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     RankingTable_Init(GetRaceContextPtr());
-    SoundDriver_GetOrCreate(GetCourseBgmEntry());
+    clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     CoinSystem_Init(0, 2);
 
     PcbLinkSlot* table = g_pcbLinkSlots;
@@ -704,7 +704,6 @@ void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 #include "game/CObjLineBuffer.h"
-void clItemBoxManager_Update(void *mgr);
 }
 
 static inline clRankLog *VsTitleStats(void)

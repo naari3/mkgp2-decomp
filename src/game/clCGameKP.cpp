@@ -1034,7 +1034,7 @@ clCGameKP::clCGameKP() {
     cmd = new InputCmd(0x3C);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
     driver->effectsEnabled = 1;

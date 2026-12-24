@@ -186,11 +186,6 @@ extern HsdRefObj *g_taShadowLight;
 static HsdRefObj * &g_taShadowLight = *(HsdRefObj * *)&::g_taShadowLight;
 #endif
 #ifdef __MWERKS__
-extern Deletable *g_itemBoxManager;
-#else /* this namespace sees g_itemBoxManager with another type: a view of the same object */
-static Deletable * &g_itemBoxManager = *(Deletable * *)&tafu::g_itemBoxManager;
-#endif
-#ifdef __MWERKS__
 extern Deletable *g_screenEffect;
 #else /* this namespace sees g_screenEffect with another type: a view of the same object */
 static Deletable * &g_screenEffect = *(Deletable * *)&tafu::g_screenEffect;
@@ -294,7 +289,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
     RankingTable_Init(GetRaceContextPtr());
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     CoinSystem_Init(0, 2);
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_taKartSlot;

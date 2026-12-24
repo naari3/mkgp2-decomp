@@ -16,7 +16,6 @@ extern "C" {
 extern int g_sceneTransitionTimer;
 extern clRankLog *g_rankLog; /* the includer declares clRankLog outside namespace tafu */
 extern void *g_screenEffect;
-extern void *g_itemBoxManager;
 extern unsigned char g_raceEnded;
 extern int g_ccClass;
 #ifdef __MWERKS__
@@ -82,7 +81,6 @@ void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
-void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
 }
 
@@ -96,9 +94,9 @@ static inline void *Transition(void)
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 
-static inline void *ItemBoxMgr(void)
+static inline ::clItemBoxManager *ItemBoxMgr(void)
 {
-    return SINGLETON_INSTANCE(g_itemBoxManager);
+    return SINGLETON_INSTANCE(::g_itemBoxManager);
 }
 
 static inline float QuantizeInput(float v)

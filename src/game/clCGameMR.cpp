@@ -508,7 +508,7 @@ clCGameMR::clCGameMR() {
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = (clCarObject *)new PlayerCar(&pos.x, &pos.z, GetChara(), 0, 0);
     car->SetPosition(&pos);

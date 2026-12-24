@@ -10361,7 +10361,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
     "ms_instance__31teSingleton<16clItemBoxManager>": "g_itemBoxManager",
-    "clItemBoxManager_GetOrCreate": "SoundDriver_GetOrCreate",
     "@587": "@etb_80007CC4",
     "@588": "@eti_80020C90",
     "@628": "@etb_80007CCC",

@@ -1,4 +1,5 @@
 #include "game/types/clYTaskManager.h"
+#include "game/types/clItemBoxManager.h"
 extern "C" {
 #include "game/HudPartMask.h"
 #include "game/types/clCarObject.h"
@@ -25,7 +26,6 @@ extern unsigned char g_taFirstFrameDone;
 extern class clCarObject *g_taGhostCar;
 extern struct ItemSelectChildSprite *g_taSound;
 extern struct clDrawManager *g_drawManager;
-extern void *g_itemBoxManager;
 extern struct clScreenEffect *g_screenEffect;
 
 #include "game/clDrawManager.h"
@@ -54,7 +54,7 @@ static inline struct clDrawManager *DrawMan(void)
     return g_drawManager;
 }
 
-static inline void *ItemBoxMgr(void)
+static inline clItemBoxManager *ItemBoxMgr(void)
 {
     if (g_itemBoxManager == 0) {
         return 0;

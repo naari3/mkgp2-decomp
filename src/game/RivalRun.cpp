@@ -1,5 +1,6 @@
 #include "game/types/WeatherSystem.h"
 #include "game/types/clItemBoxManager.h"
+#include "game/clItemBoxManager.h"
 #include "game/WarpZoneQuery.h"
 #include "game/RaceContext.h"
 #include "game/LakituStart.h"
@@ -667,7 +668,6 @@ extern void DrawEffect_TickAndCull();
 extern void TransitionEffect_RenderPass(void *, int);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
-extern void clItemBoxManager_Draw(void *);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -740,7 +740,6 @@ extern void VfxSlotMgr_Update(RRVec3 *, RRVec3 *);
 static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-extern void clItemBoxManager_Update(void *);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
@@ -1592,7 +1591,6 @@ extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadItemResources.h"
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void SoundChannels_ClearAll();
-#include "game/clItemBoxManager.h"
 extern void TransitionEffect_GetOrCreate();
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1655,7 +1653,7 @@ clCGameRB::clCGameRB() {
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
     g_pcbSlotMode = 0;
-    SoundDriver_GetOrCreate(0);
+    clItemBoxManager_GetOrCreate(0);
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);

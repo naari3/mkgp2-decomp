@@ -2271,3 +2271,12 @@ clCSScenePlayDemo.cpp deletes it without the cast (its @N keys renumbered). Stil
 clCSSceneAttract.cpp, DbgMenu.cpp, TaMode_FrameUpdate(_private). clItemBoxManager.h's
 Draw/Update keep void * because its includers' SoundDriver_GetOrCreate (another name of
 clItemBoxManager_GetOrCreate) declarations disagree (int, void *, const void *).
+2026-12-24 (lane 1): SoundDriver_GetOrCreate (0x8005FC48) is clItemBoxManager_GetOrCreate again:
+symbols.txt names it so and the extab_user_renames.json entry that renamed the compiled
+name is gone. clItemBoxManager.h declares it (struct clItemBoxManager *, void *table) and
+Draw/Update as defined; every caller uses the new name. The ItemBoxMgr / BoxManager /
+GetItemBoxMan / PresentOrNull helpers return clItemBoxManager *, TaMode_FrameUpdate's
+namespaces use the global g_itemBoxManager, Scene_80164614Private.h's GetCourseBgmEntry
+returns void * like clGame.h. DbgMenu.cpp and clCSSceneAttract.cpp keep their own
+declarations (DbgModel / VObj views) under the new name.
+mkgp2-pc: callers of SoundDriver_GetOrCreate in port patches need the new name.

@@ -6,6 +6,8 @@
 #include "game/LakituStart.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
+#include "game/clItemBoxManager.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/Scene3D.h"
 #include "game/types/PlayerData.h"
@@ -125,7 +127,6 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void SetActiveCamera(int index, clShadow *cam);
 struct RaceContextSlot *GetRaceContextPtr(void);
 void *GetCourseBgmEntry(void);
-void SoundDriver_GetOrCreate(void *entry);
 void CoinSystem_Init(int a, int b);
 int GetDisplayBufferIndex(void);
 int GetKartStartSlot(int displayIdx);
