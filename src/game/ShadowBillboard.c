@@ -70,14 +70,14 @@ void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled)
  * degree-to-radian factor at the head of the file's constants
  * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
  * ShadowBillboard_LerpMtx4x4. */
-float *CObj_GetViewMatrix_Cached(void *scene);
+float *CObj_GetViewMatrix_Cached(struct clCamera *scene);
 
 unsigned char SBShake_IsActive(const SBShake *sh) {
     return sh->timer > 0;
 }
 
 void SBShake_SetFromView(SBShake *sh, float dir) {
-    void *scene = GetCourseScene3D();
+    struct clCamera *scene = GetCourseScene3D();
     if (scene != 0) {
         float *m = CObj_GetViewMatrix_Cached(scene);
         sh->offset.x = 0.5f * (m[0] * dir);
@@ -161,7 +161,7 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 #include "game/types/ShadowBillboardSrc.h"
 
-void CObj_GetEyePosition(void *scene, Vec3f *out);
+void CObj_GetEyePosition(struct clCamera *scene, Vec3f *out);
 
 void ShadowBillboard_SetHeightOffset(ShadowBillboard *sb, float value)
 {

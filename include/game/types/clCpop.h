@@ -8,7 +8,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
 
-struct TaskListImpl;
+class clCTaskManager;
 class clIntCounter;
 class clFloatCounter;
 
@@ -29,7 +29,7 @@ struct clCpopSuccess : clCTaskInterface {
 
 /* Task list host that runs one clCpopFail1 (vtable __vt__10clCpopFail). */
 struct clCpopFail : clCTaskInterface {
-    std::auto_ptr<TaskListImpl> list;
+    std::auto_ptr<clCTaskManager> list;
     clCpopFail(int layer_, int id_);
     ~clCpopFail();
     void Finish();

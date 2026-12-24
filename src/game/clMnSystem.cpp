@@ -308,7 +308,7 @@ void clMnSystem01::Draw() {
 #include "game/types/clMnSystem01Single.h"
 
 static inline void AddInitialTask(FlowSceneList *l) {
-    MnTaskManager_Add(l, clMnBackTask_Create(0), 2);
+    l->Add(clMnBackTask_Create(0), 2);
 }
 
 clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
@@ -384,7 +384,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
 }
 
 clMnSystem01Single::~clMnSystem01Single() {
-    MnTaskManager_KillAll(list.get());
+    list->KillAll();
     clMnLabelManager_Free();
 }
 
@@ -529,7 +529,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
 }
 
 clMnSystem01Battle::~clMnSystem01Battle() {
-    MnTaskManager_KillAll(list.p);
+    list.p->KillAll();
     clMnLabelManager_Free();
 }
 

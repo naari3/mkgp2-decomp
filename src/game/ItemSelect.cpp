@@ -200,7 +200,7 @@ static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot
 }
 
 void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, void *input, int frame, float value) {
-    void *kart = car->GetDriver();
+    KartDriver *kart = car->GetDriver();
     if (self->queuedItem >= 0 && !IsBusy(self, car)) {
         GiveItem(self, car, self->queuedItem);
         self->queuedItem = -1;

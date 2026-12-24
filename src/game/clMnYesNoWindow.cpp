@@ -66,7 +66,7 @@ extern unsigned char YesNoCursor_RTTI_806D02B8[8];
 }
 
 static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, float y, unsigned char flag) {
-    MnTaskManager_Add(l, new clMnCdAllowDraw(id, layer, x, y, flag), 0);
+    l->Add(new clMnCdAllowDraw(id, layer, x, y, flag), 0);
 }
 
 /*
@@ -323,7 +323,7 @@ int YesNo_SetChoice(int choice) {
     if (g_yesNoTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
         CastYesNoTask(t)->choice = choice;
         return 1;
@@ -335,7 +335,7 @@ unsigned char YesNo_GetPromptActive(void) {
     if (g_yesNoTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
         return CastYesNoTask(t)->promptActive;
     }
@@ -348,11 +348,11 @@ int YesNo_SetPromptActive(unsigned char v) {
     if (g_yesNoTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         task->promptActive = v;
-        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.get(), 0));
+        clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
         if (l) {
             if (l->promptActive != v) {
                 SetButtonPrompt(l, v);
@@ -368,16 +368,16 @@ int YesNo_Open(int kind, unsigned char defYes) {
     if (g_yesNoTasks == 0) {
         return 0;
     }
-    MnTaskManager_Add(g_yesNoTasks, clMnYesNoWindow_Create(kind, defYes, g_yesNoLayer, 0), 0);
+    g_yesNoTasks->Add(clMnYesNoWindow_Create(kind, defYes, g_yesNoLayer, 0), 0);
     return 1;
 }
 
 int YesNo_Close(void) {
-    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.get(), 0));
-        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.get(), 1));
+        clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
+        clMnSelNo *r = CastYesNoButtonR(task->list->Find(1));
         CloseButton(l);
         CloseButton(r);
         ((clMnTaskManager *)task->list.get())->Kill(0xA);
@@ -387,7 +387,7 @@ int YesNo_Close(void) {
 }
 
 int YesNo_Finish(void) {
-    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
         t->finishState = 1;
         return 1;
@@ -396,7 +396,7 @@ int YesNo_Finish(void) {
 }
 
 int YesNo_IsOpen(void) {
-    return MnTaskManager_Find(g_yesNoTasks, 0) != 0;
+    return g_yesNoTasks->Find(0) != 0;
 }
 
 void clMnYesNoManager_Update(void) {
@@ -412,11 +412,11 @@ void clMnYesNoManager_Draw(void) {
 }
 
 void YesNo_ShowButtonText(bool show) {
-    clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
+    clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.get(), 0));
-        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.get(), 1));
+        clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
+        clMnSelNo *r = CastYesNoButtonR(task->list->Find(1));
         l->showText = show;
         r->showText = show;
     }
@@ -834,7 +834,7 @@ void clMnCdAllowDraw::Update() {
 void clMnCdAllowDraw::Draw() {}
 
 clMnCdAllow::~clMnCdAllow() {
-    MnTaskManager_KillAll(list.get());
+    list->KillAll();
     ReleaseResource(0x8A3);
 }
 
@@ -856,7 +856,7 @@ void clMnCdAllow::Update() {
         f = visible;
         py = y;
         px = x;
-        MnTaskManager_Add(l, new clMnCdAllowDraw(id, lay, px, py, f), 0);
+        l->Add(new clMnCdAllowDraw(id, lay, px, py, f), 0);
     }
     list->Update();
     timer->Step();
@@ -873,14 +873,14 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), promptActive(0) {
     {
         FlowSceneList *l = list.get();
-        MnTaskManager_Add(l, new clMnSelYes(kind_, layer_), 0);
+        l->Add(new clMnSelYes(kind_, layer_), 0);
     }
     {
         FlowSceneList *l = list.get();
-        MnTaskManager_Add(l, new clMnSelNo(kind_, layer_), 0);
+        l->Add(new clMnSelNo(kind_, layer_), 0);
     }
     {
-        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.get(), 0));
+        clMnYesNoInterface *b = CastYesNoButton(list->Find(0));
         if (b) {
             if (kind_ == 0xD) {
                 b->x = 216.0f;
@@ -893,7 +893,7 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
         }
     }
     {
-        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.get(), 1));
+        clMnYesNoInterface *b = CastYesNoButton(list->Find(1));
         if (b) {
             if (kind_ == 0xD) {
                 b->x = 442.0f;
@@ -907,9 +907,9 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
     }
     {
         FlowSceneList *l = list.get();
-        MnTaskManager_Add(l, new clMnCdAllow(layer_), 0x14);
+        l->Add(new clMnCdAllow(layer_), 0x14);
     }
-    clMnTaskInterface *c = MnTaskManager_Find(list.get(), 0xA);
+    clMnTaskInterface *c = list->Find(0xA);
     if (c) {
         bool v = choice == 0;
         CastYesNoCursor(c)->visible = v;
@@ -949,21 +949,21 @@ void clMnYesNoWindow::Finish() {
 }
 
 void clMnYesNoWindow::Update() {
-    clMnTaskInterface *t0 = MnTaskManager_Find(list.get(), 0);
+    clMnTaskInterface *t0 = list->Find(0);
     clMnSelYes *l = CastYesNoButtonL(t0);
-    clMnTaskInterface *t1 = MnTaskManager_Find(list.get(), 1);
+    clMnTaskInterface *t1 = list->Find(1);
     clMnSelNo *r = CastYesNoButtonR(t1);
     int sel = choice;
     if (l && r) {
         YESNO_SET_SELECTED(l, sel == 0);
         YESNO_SET_SELECTED(r, sel != 0);
     }
-    clMnTaskInterface *c = MnTaskManager_Find(list.get(), 0xA);
+    clMnTaskInterface *c = list->Find(0xA);
     if (c) {
         clMnCdAllow *cur = CastYesNoCursor(c);
         cur->visible = sel == 0;
     }
-    if (list->entries.count <= 0) {
+    if (list->Count() <= 0) {
         finishState = 1;
     }
     list->Update();

@@ -29,7 +29,7 @@ void KartItem_SetRankIcon(void *renderObj, int displayIdx);
 void KartItem_SetPlayerName(void *renderObj, unsigned short *name);
 void KartItem_TriggerStateAction(void *kart);
 unsigned char KartMovement_CanReceiveItem(void *, int);
-unsigned char KartMovement_EquipItem(void *obj, int item);
+unsigned char KartMovement_EquipItem(struct KartDriver *obj, int item);
 int KartMovement_GetCurrentItemId(void *kart);
 float KartMovement_GetVelocityMagnitude(struct KartDriver *kart);
 struct Vec *KartMovement_GetVelocityPtr(struct KartDriver *kart);

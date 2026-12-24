@@ -293,9 +293,9 @@ void *GetInputManager();
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get();
-const char *StrPcb_GetErrorCodeString(void *);
-unsigned char StrPcb_HasError(void *);
-unsigned char StrPcb_GetCommErrorFlag(void *);
+const char *StrPcb_GetErrorCodeString(struct StrPcb *);
+unsigned char StrPcb_HasError(struct StrPcb *);
+unsigned char StrPcb_GetCommErrorFlag(struct StrPcb *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void CreditHud_Draw(CreditHud *);
@@ -359,7 +359,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 self->overlay = WrapInRange(self->overlay + change, 0, 13);
             }
         }
-        void *pcb = StrPcb_GetInstance();
+        StrPcb *pcb = StrPcb_GetInstance();
         if (pcb && BootConfigFlag_Get() == 1) {
             StrPcb_GetErrorCodeString(pcb);
             if (StrPcb_HasError(pcb) == 1) error = 1;

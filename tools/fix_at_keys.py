@@ -24,6 +24,7 @@ the whole file); a block whose other lines would change is skipped.
     python3 -I tools/fix_at_keys.py src/game/Foo.cpp ...   [--dry-run]
     python3 -I tools/fix_at_keys.py --shift [REF] src/game/Foo.cpp ...
     python3 -I tools/fix_at_keys.py --place [REF] src/game/Foo.cpp ...
+    python3 -I tools/fix_at_keys.py --rank [REF] src/game/Foo.cpp ...
 
 --shift is for a unit whose keys were right at REF (default HEAD) and that
 only gained or lost anonymous objects in one run (new literals): it builds
@@ -38,6 +39,14 @@ new #include): it compiles the REF version and today's, and every @N key
 becomes the @M that today's raw object has at the same section, offset and
 size. It needs nothing from the target object, so it also places keys that
 name objects of other units.
+
+--rank [REF] is --place for a unit that gained or lost named objects (a
+weak table of a template class, a local RTTI object): an object's place is
+its section, its rank among the section's anonymous objects, and its size
+(the two builds' objects of a section are lined up by size, so an object
+gained or lost in the middle is skipped).
+The @etb_/@eti_ keys get placeholder numbers (the unit's exception tables
+may have changed): run tools/extab_renumber.py --write on the unit next.
 
 Then rebuild, check main.dol, and check with tools/extab_renumber.py.
 """
@@ -200,9 +209,11 @@ def shift_unit(src, ref, text):
     return text[:s] + blk2 + text[e:], f"{moved} keys moved by {k:+d} from @{at}"
 
 
-def raw_anon(cmd, cwd, outdir, name):
+def raw_anon(cmd, cwd, outdir, name, rank=False):
     """{@N: (section, offset, size)} of a freshly compiled object, offsets
-    without the unused <cmath> constants an MSL unit starts .sdata2 with."""
+    without the unused <cmath> constants an MSL unit starts .sdata2 with.
+    With rank, the offset is the object's rank among the anonymous objects
+    of its section instead (named objects that come or go do not move it)."""
     r = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True)
     raw = Path(outdir) / name
     if r.returncode != 0 or not raw.exists():
@@ -213,21 +224,42 @@ def raw_anon(cmd, cwd, outdir, name):
     for sec, off, size, name in syms:
         if name.endswith("$sqrtf__3stdFf") and "$localstatic" in name:
             dropped[sec] = max(dropped.get(sec, 0), off + size)
+    if rank:
+        out, seen = {}, {}
+        for sec, off, size, name in sorted(s for s in syms if E.is_anon(s[3])):
+            out[name] = (sec, seen.get(sec, 0), size)
+            seen[sec] = seen.get(sec, 0) + 1
+        return out
     return {name: (sec, off - dropped.get(sec, 0), size) for sec, off, size, name in syms if E.is_anon(name)}
 
 
-def place_unit(src, ref, text):
+def place_unit(src, ref, text, rank=False):
     built, _target = E.src_to_obj(src)
     with tempfile.TemporaryDirectory() as td:
         cmd = E.mwcc_command(built, td)
-        new = raw_anon(cmd, E.ROOT, td, built.name)
+        new = raw_anon(cmd, E.ROOT, td, built.name, rank)
         tree = Path(td) / "ref"
         tree.mkdir()
         arch = subprocess.run(["git", "archive", ref, "src", "include"], cwd=E.ROOT,
                               capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", str(tree)], input=arch, check=True)
         (tree / "build").symlink_to(E.ROOT / "build")
-        old = raw_anon(cmd, tree, td, built.name)
+        old = raw_anon(cmd, tree, td, built.name, rank)
+    if rank:
+        # line up each section's anonymous objects by size, so that objects
+        # gained or lost in the middle do not move the ones behind them
+        import difflib
+        for sec in sorted({p[0] for p in old.values()} | {p[0] for p in new.values()}):
+            o = sorted((p[1], p[2], n) for n, p in old.items() if p[0] == sec)
+            w = sorted((p[1], p[2], n) for n, p in new.items() if p[0] == sec)
+            sm = difflib.SequenceMatcher(None, [x[1] for x in o], [x[1] for x in w], autojunk=False)
+            for a, b, size in sm.get_matching_blocks():
+                for i in range(size):
+                    new[w[b + i][2]] = (sec, o[a + i][0], o[a + i][1])
+            lined = {w[b + i][2] for a, b, size in sm.get_matching_blocks() for i in range(size)}
+            for _r, _s, n in w:
+                if n not in lined:
+                    new[n] = (sec, -1, -1)
     at = {}
     for name, place in new.items():
         at.setdefault(place, []).append(name)
@@ -239,13 +271,24 @@ def place_unit(src, ref, text):
     blk = text[s:e]
     keys = re.findall(r'"(@\d+)":', blk)
     to = {}
-    for k in keys:
+    stale = []
+    for i, k in enumerate(keys):
+        if rank and k in old and old[k][0] in ("extab", "extabindex"):
+            to[k] = "@%d" % (900000 + i)    # tools/extab_renumber.py --write sets these
+            continue
         if k not in old:
+            if rank and re.fullmatch(r"@\d+", k):
+                stale.append(k)     # named nothing at REF either: left as it is
+                to[k] = k
+                continue
             return None, f"{k} is not an object of the {ref} build"
         hit = at.get(old[k], [])
         if len(hit) != 1:
             return None, f"{k} {old[k]} has {len(hit)} objects in today's build"
         to[k] = hit[0]
+    for k in stale:
+        if sum(1 for v in to.values() if v == k) > 1:
+            return None, f"{k} names no object of the {ref} build and its number is taken today"
     if len(set(to.values())) != len(to):
         return None, "two keys land on one object"
     moved = sum(1 for k, v in to.items() if k != v)
@@ -263,6 +306,9 @@ def main():
         if i + 1 < len(args) and not args[i + 1].startswith(("src/", "-")):
             ref = args.pop(i + 1)
     place = None
+    rank = "--rank" in args
+    if rank:
+        args[args.index("--rank")] = "--place"
     if "--place" in args:
         i = args.index("--place")
         place = "HEAD"
@@ -272,7 +318,7 @@ def main():
     text = E.RENAMES.read_text(encoding="utf-8")
     if place:
         for src in srcs:
-            new, why = place_unit(src, place, text)
+            new, why = place_unit(src, place, text, rank)
             print(f"{src}: {why}")
             if new is not None:
                 text = new

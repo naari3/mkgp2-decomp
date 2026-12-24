@@ -216,7 +216,7 @@ void KartItem_SetStrPcbIntensityFromSpeed(void *kart, float value);
 void KartItem_SetStrPcbForceLevel(void *kart, float value);
 void KartItem_SetStrPcbDamperLevel(void *kart, float value);
 void KartItem_SetStrPcbVibrationLevel(void *kart, float value);
-float StrPcb_GetIntensityScale(void *pcb);
+float StrPcb_GetIntensityScale(struct StrPcb *pcb);
 int abs(int v);
 
 }

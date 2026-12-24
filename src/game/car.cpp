@@ -33,7 +33,7 @@ unsigned int g_carObjectList;
 int g_coinSeAlternate;
 signed char g_coinSeAlternateInit;
 unsigned int g_playerCarObject;
-void *g_screenEffect;
+struct clScreenEffect *g_screenEffect;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
 
@@ -210,7 +210,7 @@ extern unsigned char lbl_806D27DC[8];
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
-extern float *CObj_GetViewMatrix_Cached(void *scene);
+extern float *CObj_GetViewMatrix_Cached(struct clCamera *scene);
 #include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void CoinSystem_RemoveCoins(KartDriver *, int);
@@ -231,7 +231,7 @@ extern void EffectSteering_InitForVibrate_Sub(EffectSteering *, float, float);
 extern void EffectSteering_InitForViscosity(EffectSteering *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, float, float);
 extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
-extern void *GetCourseScene3D(void);
+extern struct clCamera *GetCourseScene3D(void);
 extern void *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
@@ -285,22 +285,22 @@ extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
 extern void SetAnimSpin(KartDriver *);
 extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
-extern unsigned char ShadowBillboard_IsRenderReady(void *billboard);
-extern void ShadowBillboard_SetHoldMode(void *bb, int mode);
-extern void ShadowBillboard_SetHeightOffset(void *bb, float v);
-extern void ShadowBillboard_SetTargetSaturation(void *, float);
-extern void ShadowBillboard_SetFixedPosition(void *bb, void *vec);
-extern void ShadowBillboard_StepSimple(void *, void *, int);
-extern void ShadowBillboard_Tick(void *, void *, int);
-extern void ShadowBillboard_TriggerSpinFlash(void *);
+extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
+extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);
+extern void ShadowBillboard_SetHeightOffset(clPlayCamera *bb, float v);
+extern void ShadowBillboard_SetTargetSaturation(clPlayCamera *, float);
+extern void ShadowBillboard_SetFixedPosition(clPlayCamera *bb, Vec3c *vec);
+extern void ShadowBillboard_StepSimple(clPlayCamera *, void *, int);
+extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
+extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
 extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
 extern void SpeedBoost_Apply(KartEffectFadeTransit *obj, int id, float v);
-extern void StrPcb_SetForceLevel(void *pcb, int v);
-extern void StrPcb_SetDamperLevel(void *pcb, int v);
-extern void StrPcb_SetVibrationLevel(void *pcb, int v);
-extern void StrPcb_SetPositionOffset(void *pcb, int v);
-extern void StrPcb_StartShake(void *pcb, int a, int b, float f);
-extern void StrPcb_StartPulse(void *pcb, float t, int mode);
+extern void StrPcb_SetForceLevel(struct StrPcb *pcb, int v);
+extern void StrPcb_SetDamperLevel(struct StrPcb *pcb, int v);
+extern void StrPcb_SetVibrationLevel(struct StrPcb *pcb, int v);
+extern void StrPcb_SetPositionOffset(struct StrPcb *pcb, int v);
+extern void StrPcb_StartShake(struct StrPcb *pcb, int a, int b, float f);
+extern void StrPcb_StartPulse(struct StrPcb *pcb, float t, int mode);
 extern void Tachometer_SetCoinCount(int count);
 extern void Tachometer_UpdateDisplaySpeed(float current, float max);
 extern void TitleStats_IncCurrentRaceScore(void *, int, int);
@@ -3265,7 +3265,7 @@ void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartIt
     if (isPlayer) {
         float s = Saturate_Double(speed, -1.0f, lbl_806D26FC);
         float scaled;
-        void *pcb = StrPcb_GetInstance();
+        StrPcb *pcb = StrPcb_GetInstance();
         scaled = lbl_806D27E4 * s;
         StrPcb_SetPositionOffset(pcb, (int)(scaled * lbl_806D2700));
     }
@@ -4030,16 +4030,16 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned cha
                     TornadoEffect_SetColorY(owner->tornado.p, lbl_806D2700);
                     break;
                 case 1: {
-                    void *cam;
-                    if ((cam = (void *)g_screenEffect) == 0) {
+                    clScreenEffect *cam;
+                    if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
                     CameraEffect_Apply(cam, f44, 1);
                     break;
                 }
                 case 2: {
-                    void *cam;
-                    if ((cam = (void *)g_screenEffect) == 0) {
+                    clScreenEffect *cam;
+                    if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
                     CameraEffect_Apply(cam, f44, 3);
@@ -4205,16 +4205,16 @@ void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemE
                                         TornadoEffect_SetColorY(own2->tornado.get(), lbl_806D2700);
                                         break;
                                     case 1: {
-                                        void *cam;
-                                        if ((cam = (void *)g_screenEffect) == 0) {
+                                        clScreenEffect *cam;
+                                        if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
                                         CameraEffect_Apply(cam, f44, 1);
                                         break;
                                     }
                                     case 2: {
-                                        void *cam;
-                                        if ((cam = (void *)g_screenEffect) == 0) {
+                                        clScreenEffect *cam;
+                                        if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
                                         CameraEffect_Apply(cam, f44, 3);

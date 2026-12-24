@@ -11,7 +11,7 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/StrPcbDevice.h"
 #include "game/clGame.h"
-void CObj_UnprojectPoint(void *, float, float, float, float *, float *, float *);
+void CObj_UnprojectPoint(struct clCamera *, float, float, float, float *, float *, float *);
 }
 
 #include "game/types/clDrawManager.h"

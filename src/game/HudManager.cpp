@@ -4,10 +4,9 @@
  * constructor and destructor, and the scene list lookups.
  *
  * The manager owns a clCTaskManager at +0x00 and 23 HUD part slots at +0x10.
- * The task list members this unit uses are generated here; Find and Contains
- * (FlowSceneList_Find / FlowSceneList_Contains) are kept from this unit.
+ * The task list members this unit uses are generated here; the linker keeps
+ * Find and Contains from this unit (the first one that calls them).
  */
-#define CLCTASKMANAGER_MEMBERS
 
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"

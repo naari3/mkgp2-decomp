@@ -139,7 +139,7 @@ clMnLabel::~clMnLabel() {
     if (g_ccClass != CCCLASS_50) {
         ReleaseResource(0x8C5);
     }
-    MnTaskManager_KillAll(list.get());
+    list->KillAll();
     delete[] bg;
 }
 
@@ -175,7 +175,7 @@ extern "C" int clMnLabel_Select(int sel) {
     if (g_labelTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = MnTaskManager_Find(g_labelTasks, 0);
+    clMnTaskInterface *t = g_labelTasks->Find(0);
     if (t) {
         clMnLabel *c = CastMnLabel(t);
         int next = 0;
@@ -200,6 +200,6 @@ extern "C" int clMnLabel_Add(int cur) {
         return 0;
     }
     int layer = g_labelLayer;
-    MnTaskManager_Add(g_labelTasks, (clMnTaskInterface *)new clMnLabel(cur, layer, 0), 2);
+    g_labelTasks->Add((clMnTaskInterface *)new clMnLabel(cur, layer, 0), 2);
     return 1;
 }

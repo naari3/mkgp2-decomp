@@ -6790,6 +6790,49 @@ something the constructor names; a function read first and stripped is
 still the only reading, and the stand-in stays. resultscene.cpp and clGame.c
 have the same shape (the static initializer behind a header destructor).
 
+## The menus' task list is the real template in every unit (12-24)
+
+- `FlowSceneList` was a hand-written view (count, last, first, three C
+  functions) of `clYTaskManager<clMnTaskInterface>`. It is now a typedef of
+  the template, `clMnTaskManager` has one header, and the template header
+  defines its members for every unit (no `CLYTASKMANAGER_MEMBERS` switch).
+- What that does to a unit: it generates weak copies of the destructor and
+  of the members it calls (Add/Find/KillAll), the template's table, a local
+  RTTI record and the name string. The linker keeps the first copy of each
+  function and of the table (game/NamCamFlow.cpp, the first user in link
+  order) and drops the others without a trace: no gap in `.text`, `.data`,
+  `.rodata` or `.sdata` of the 13 user units, main.dol identical. The same
+  holds for `clYTaskManager<clCTaskInterface>`: Add and KillAll stay in
+  clTimeupDisp.cpp, Find and Contains in HudManager.cpp, simply because
+  those are the first units that call them. (So the earlier "one unit
+  generates the members" switch was not needed.)
+- Under -sym on the members must be in the same file as the destructor: the
+  target has destructor, KillAll, Find, Add in one run. A separate header
+  for the member definitions puts them in another `.text` (tried, wrong
+  order in NamCamFlow.cpp and clTimeupDisp.cpp).
+- Not the reason, but read on the way (compiler source, CDecl_CompleteClass):
+  a template class instance never has a key function, its table is written
+  in every unit that names it; only an explicit specialization follows the
+  key-function rule. `extern template class X<T>;` is accepted by GC/2.6
+  with a warning and changes nothing; `template class X<T>;` makes the
+  members strong (`T`) symbols. A precompiled header does not keep a table
+  out of the unit either (tried).
+- Inline wrappers `MnTaskManager_Find(list, id) { return list->Find(id); }`
+  are not neutral: the result goes through one more copy (`mr r0,r3`) in
+  five functions. The 97 calls are member calls now.
+- Keys: a unit that gains named objects (the weak table, the RTTI record)
+  and anonymous ones (the name string, new extab entries) cannot be
+  re-placed with `fix_at_keys.py --place`. `--rank [REF]` lines the
+  anonymous objects of each section up by size between the REF build and
+  today's, leaves the `@etb_`/`@eti_` keys to `extab_renumber.py --write`,
+  and keeps keys that named nothing at REF. Used on the 97 units that
+  include the template header; data_key_check stays at 7/0.
+- A unit that now sees the real list also generates
+  `std::__list_deleter<const void*>`'s constructor under its own name; it
+  needs the `DoublyLinkedList_Init` line in its block of
+  tools/extab_user_renames.json like the eight units that had it, or the
+  linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -8898,3 +8941,20 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
   0xAC0 against 0xAC8, the frsp go missing).
 - 4686 Projectile: `Vec3c v(mv->velocity)` with one length gives about 30
   lines; the target keeps two velocity copies and rounds the loaded values.
+
+## Owner headers typed, and the ones left void * (lane 2, 12-24)
+
+- `StrPcbDevice.h` and `clGame.h` (`GetCourseScene3D` now returns
+  `struct clCamera *`) took real types with no other change: a clean build
+  stayed byte-identical and host_check accepted every includer. Try the owner
+  header first; a probe is `rm -rf build/GNLJ82/src; ninja -k 0` and a count
+  of the FAILED lines.
+- `KartItem.h`: typing the `void *kart` parameters as `struct KartDriver *`
+  breaks 7 units (ItemSelect, Item.c, RaceScene_RenderFrame/_RenderPass,
+  BtMode_RenderFrame, RivalRun, clEnemyRunInterface). Their callers hold the
+  kart as `void *`, and private headers (ItemBoxProcessPickupPrivate.h,
+  PhysicsCollisionPrivate.h) repeat the old `void *` declarations, which C++
+  then calls an illegal overload. Only `KartMovement_EquipItem` is typed so far.
+- Stand-in console classes (`MiyoshiDisplay`, `BootDisplay`, 0xD8 bytes) are
+  `DisplayContext`: the ctor key in extab_user_renames.json becomes
+  `__ct__14DisplayContextFv` (sed on that line) and the output is unchanged.

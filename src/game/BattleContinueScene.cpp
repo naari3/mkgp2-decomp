@@ -445,7 +445,7 @@ void clRsContinueTaskBT::Update() {
     case 7:
         break;
     case 10:
-        if (list->entries.count <= 0 && detail->Closed() == 1) {
+        if (list->Count() <= 0 && detail->Closed() == 1) {
             finishState = 1;
             state = -1;
         }

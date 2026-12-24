@@ -3,9 +3,9 @@
 #include "game/types/clItemBoxResponder.h"
 
 extern "C" {
-extern void *g_itemBoxManager;
-void clItemBoxManager_UnregisterResponder(void *, clItemBoxResponder *);
-void clItemBoxManager_RegisterResponder(void *, clItemBoxResponder *);
+extern struct clItemBoxManager *g_itemBoxManager;
+void clItemBoxManager_UnregisterResponder(struct clItemBoxManager *, clItemBoxResponder *);
+void clItemBoxManager_RegisterResponder(struct clItemBoxManager *, clItemBoxResponder *);
 }
 void operator delete(void *);
 

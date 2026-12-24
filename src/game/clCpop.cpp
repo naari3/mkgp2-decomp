@@ -9,7 +9,9 @@
 #include "game/CoinMilestone.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
-#include "game/FadeLogo.h"
+#include "game/FlowScene.h"
+#include "game/types/clYTaskInterface.h"
+#include "game/types/clCTaskManager.h"
 #include "game/types/TextManager.h"
 #include "game/types/TextRow.h"
 #include "game/types/clYTaskInterface.h"
@@ -173,8 +175,8 @@ void clCpopFail1::Update() {
 void clCpopFail1::Draw() {
 }
 
-clCpopFail::clCpopFail(int layer_, int id_) : clCTaskInterface(id_), list(new TaskListImpl) {
-    TaskListImpl *l = list.get();
+clCpopFail::clCpopFail(int layer_, int id_) : clCTaskInterface(id_), list(new clCTaskManager) {
+    clCTaskManager *l = list.get();
     l->Add(new clCpopFail1(layer_, 0), 0);
 }
 
@@ -192,7 +194,7 @@ extern "C" void clCpopFail_Preload(void) {
 }
 
 void clCpopFail::Update() {
-    if (list->entries.count <= 0) {
+    if (list->Count() <= 0) {
         finishState = 1;
     }
     list->Update();
