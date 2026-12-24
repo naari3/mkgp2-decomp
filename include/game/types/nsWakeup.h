@@ -56,12 +56,11 @@ extern const char g_printerCheckerMsgs[], g_printerCleaningMsg[], g_printerClean
 extern const char lbl_80312F8C[], lbl_80312FA0[];
 void DebugPrintf(const char *, ...);
 struct Sci2Card;
-unsigned char Sci2Card_IsStatusOkNonTerm(struct Sci2Card *);
+#include "game/Sci2Card_Status.h"
 int Sci2Card_ClassifyStatusToCode();
 unsigned char Sci2Card_IsCardInReader();
 unsigned char Sci2Card_BeginSpace();
 unsigned char Sci2Card_WaitPingStatus();
-void Sci2Card_SendCmdRetry(struct Sci2Card *, int);
 void CardPrintJob_KickFontTransfer();
 unsigned char CardPrintJob_TickFontTransfer(void *);
 void ServiceLatchAux96_Set(int);
