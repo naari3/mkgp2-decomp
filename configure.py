@@ -775,7 +775,7 @@ config.libs = [
             MslObject(Matching, "game/clFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/UISeHelpers.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemUseStats.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/PathCursor.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/PathCursor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/LakituStart.cpp", extab_padding=b"", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/CourseEnvironment.cpp", extra_cflags=["-sym on", "-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], extab_padding=b""),
             Object(Matching, "game/Rand.c", extra_cflags=["-rostr"]),

@@ -11409,7 +11409,11 @@
     "@78": "@etb_8000B4E4",
     "@79": "@eti_80023C6C"
   },
-  "src/game/PathCursor.c": {
+  "src/game/PathCursor.cpp": {
+    "ResetToPath__10PathCursorFP8Waypoint": "PathCursor_ResetToPath",
+    "__dt__10PathCursorFv": "PathCursor_Free",
+    "__ct__10PathCursorFP8Waypoint": "PathCursor_InitFromPath",
+    "__dl__FPv": "MemoryManager_TimedFree",
     "@46": "@etb_800066B0",
     "@47": "@eti_8001FFDC",
     "@194": "@etb_800066B8",
@@ -11418,10 +11422,10 @@
     "@270": "@eti_8001FFF4",
     "@281": "@etb_800066C8",
     "@282": "@eti_80020000",
-    "@290": "@etb_800066D0",
-    "@291": "@eti_8002000C",
-    "@302": "@etb_800066D8",
-    "@303": "@eti_80020018"
+    "@289": "@etb_800066D0",
+    "@290": "@eti_8002000C",
+    "@301": "@etb_800066D8",
+    "@302": "@eti_80020018"
   },
   "src/game/KartPreviewObj.cpp": {
     "#preserve_comment": "1",

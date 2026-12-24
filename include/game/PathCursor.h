@@ -82,7 +82,7 @@ static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_courseData;
+extern struct clLineManager *g_courseData;
 #ifdef __cplusplus
 }
 #endif
