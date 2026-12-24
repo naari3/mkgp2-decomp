@@ -68,7 +68,7 @@ extern HSD_JObj *Archive_GetRootJObj(struct clNormal3D *model);
 extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 extern void Object_DtorWithGXSync(void *model, int flag);
 extern void Object_SetJObjScaleXYZ(struct clNormal3D *model, float x, float y, float z);
-extern void Object_SetJObjPositionVec(struct clNormal3D *object, const struct Vec *position);
+extern void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void JObj_SetRotationQuat(struct clNormal3D *model, float x, float y, float z);
 extern int clNormal3D_Exec(struct clNormal3D *self);
 extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);

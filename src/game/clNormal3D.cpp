@@ -486,7 +486,7 @@ void Object_SetJObjPositionXYZ(clNormal3D *object, float position_x,
 }
 
 
-void Object_SetJObjPositionVec(clNormal3D *object, const Vec *position) {
+void Object_SetJObjPositionVec(clNormal3D *object, Vec *position) {
     HSD_JObj *jobj = object->root;
 
     if (jobj != 0) {
@@ -652,7 +652,7 @@ extern void ObjectTree_BlendQuatLerp(clNormal3D *object, HSD_JObj *src, HSD_JObj
  * Automatic EH references the canonical cross-TU ScopedTimer destructor;
  * the compiler's weak destructor copy is discarded by the linker. */
 extern "C" {
-void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
+void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend);
 void ObjectTree_BlendOrCopy(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, float weight);
 }
 

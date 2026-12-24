@@ -12,7 +12,7 @@ void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
-void Object_SetJObjPositionVec(struct clNormal3D *object, const struct Vec *position);
+void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 void Object_SetJObjRotationX(struct clNormal3D *, float);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);

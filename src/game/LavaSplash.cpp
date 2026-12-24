@@ -38,7 +38,7 @@ void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/Cull_SphereInFrustum.h"
 void PSMTXScale(Mtx, float, float, float);
-void Object_SetJObjPositionVec(struct clNormal3D *object, const struct Vec *position);
+void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 }
