@@ -5,19 +5,19 @@
 #include "game/types/C7ItemOwners.h"
 #include "game/types/clDamageAction.h"
 
-extern "C" int ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard) {
-    if (guard->active == 0) {
+unsigned char C7ItemOwners::PruneIfDeadAndReport() {
+    if (this->active == 0) {
         return 0;
     }
-    if (!guard->active->Tick()) {
-        guard->active->Init();
-        guard->active = 0;
+    if (!this->active->Tick()) {
+        this->active->Init();
+        this->active = 0;
         return 0;
     }
     return 1;
 }
 
 /* No exception table entry in the binary for this one. */
-extern "C" unsigned char ItemStateGuard_IsActive(C7ItemOwners *guard) {
-    return guard->active != 0;
+unsigned char C7ItemOwners::IsActive() {
+    return this->active != 0;
 }

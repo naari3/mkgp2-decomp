@@ -2803,3 +2803,5 @@ callers stay void *.
 2026-12-24 (lane 2): clRom.cpp: Archive_GetCurrent -> GetCurrent__5clRomFv, the member clRom::GetCurrent just before the destructor (json there and in SceneDrawList, clNormal3D, LObjList, which call archive->GetCurrent()). Scene3D.c and clMiyazaki.cpp (its `void *` views) keep the C name, which game/clRom.h still declares.
 
 2026-12-24 (lane 2): DbgMenu.cpp: DbgScene03_TplTest_PollInput / _SelectStage / _UpdateCamera -> PollInput / SelectStage / UpdateCamera__15clHidaka_test02Fv, members that clHidaka_test02::Update calls (json).
+
+2026-12-24 (lane 2): ItemStateGuard.cpp: ItemStateGuard_PruneIfDeadAndReport -> PruneIfDeadAndReport__12C7ItemOwnersFv (returns unsigned char now; same code) and ItemStateGuard_IsActive -> IsActive__12C7ItemOwnersFv are C7ItemOwners members (json there and in car.cpp, whose 13 calls are `guard->IsActive()`). ItemStateGuard.cpp gets extab_padding=b"" in configure.py so its renames run.

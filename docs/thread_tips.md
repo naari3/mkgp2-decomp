@@ -10419,10 +10419,12 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
 - ResourceSlot_Load/Clear: in a C region of SpriteHandle.cpp.
 - PtrHolder_Destroy: a deleting destructor written out by hand (flag
   argument, returns this).
-- ItemStateGuard_IsActive/PruneIfDeadAndReport: ItemStateGuard is really
-  C7ItemOwners (active action at 0x18, CarBodyDamage.cpp has the full class);
-  the functions are its members once C7ItemOwners has a header that car.cpp,
-  CarBodyDamage.cpp and ItemStateGuard.cpp share.
+- ItemStateGuard_IsActive/PruneIfDeadAndReport: members of C7ItemOwners
+  since 12-24 (types/C7ItemOwners.h is the shared header; Prune returns
+  unsigned char, which car.cpp's test needs and the body does not change).
+  CarBodyDamage's ItemEffect_BossGrab / _TornadoLift / ItemEffectImpact_TryArm
+  / ItemStateSlotC_TryArm are still free: car.cpp passes float * and void *
+  views (orientation rows, the grab argument) where they take FxMatrix / int.
 
 ## C units built with -Cpp_exceptions on, moved to .cpp (lane 3, 12-23)
 

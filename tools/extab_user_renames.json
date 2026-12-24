@@ -1470,6 +1470,8 @@
     "@2505": "@eti_800274DC"
   },
   "src/game/car.cpp": {
+    "PruneIfDeadAndReport__12C7ItemOwnersFv": "ItemStateGuard_PruneIfDeadAndReport",
+    "IsActive__12C7ItemOwnersFv": "ItemStateGuard_IsActive",
     "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
     "RotateByYaw__12clPlayCameraFf": "Camera_RotateByYaw",
     "__dt__7CmuQuatFv": "Quat_Dtor",
@@ -12080,6 +12082,8 @@
     "@184": "@eti_8001F8EC"
   },
   "src/game/ItemStateGuard.cpp": {
+    "PruneIfDeadAndReport__12C7ItemOwnersFv": "ItemStateGuard_PruneIfDeadAndReport",
+    "IsActive__12C7ItemOwnersFv": "ItemStateGuard_IsActive",
     "@15": "@etb_8000718C",
     "@16": "@eti_8002057C"
   },
