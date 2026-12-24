@@ -1,6 +1,7 @@
 /* Course BGM direction, 0x80064D28..0x80064F58: the pan and volume of the
  * course's positional BGM from the kart's place on the path, and the load
  * and release of the course BGM blob. */
+#include "game/CalcSoundDirection.h"
 #include "game/types/PathEntry.h"
 
 #include "game/types/RivalWaypoint.h"

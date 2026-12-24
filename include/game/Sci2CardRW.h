@@ -9,12 +9,13 @@
 extern "C" {
 #endif
 
+int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_GetReceiptTestFlag(void);
 int Sci2Card_GetUnpackStatusCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
 void Sci2Card_ResetRetryAndStatus(void);
 unsigned char card_cleaning_state_machine(void);
-void card_eject_init(void);
+unsigned char card_eject_init(void);
 unsigned char card_eject_state_machine(void);
 unsigned char card_ping_state_machine(void);
 unsigned char card_read_tick(void);
@@ -22,7 +23,7 @@ int card_rw_get_substate(void);
 unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
 unsigned char card_rw_state_machine_short(void);
-void card_send_cleaning_cmd_init(void);
+unsigned char card_send_cleaning_cmd_init(void);
 void card_send_ping_cmd_init(void);
 void card_send_read_cmd_init(void);
 

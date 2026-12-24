@@ -14,7 +14,9 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern unsigned char g_kartItemFlashImage[];
+/* The image is a GX texture: 32-byte aligned, which makes the unit's
+ * .data start on a 32-byte boundary (0x803F7780). */
+extern unsigned char g_kartItemFlashImage[] __attribute__((aligned(32)));
 /* The flash material: a 128x128 CMPR image and its HSD descriptors. */
 BuiltinImageDesc g_kartItemFlashImageDesc = {
     g_kartItemFlashImage, 128, 128, 0xE, 0, 0.0f, 0.0f
@@ -31,7 +33,7 @@ BuiltinMaterial g_kartItemFlashMaterial = {
 BuiltinMObjDesc g_kartItemFlashMObjDesc = {
     0, 0x201D, &g_kartItemFlashTObjDesc, &g_kartItemFlashMaterial, 0, 0
 };
-unsigned char g_kartItemFlashImage[0x2000] = {
+unsigned char g_kartItemFlashImage[0x2000] __attribute__((aligned(32))) = {
     0x21, 0x04, 0x00, 0x00, 0x2A, 0xBF, 0xBF, 0xBF, 0x21, 0x04, 0x00, 0x00, 0xAA, 0xFF, 0xFF, 0xFF,
     0x21, 0x04, 0x00, 0x00, 0xBF, 0xBF, 0xBF, 0xBF, 0x08, 0x41, 0x08, 0x61, 0xAA, 0xAA, 0xAA, 0xAA,
     0x21, 0x04, 0x00, 0x00, 0xAA, 0xFF, 0xFF, 0xFF, 0x20, 0xE4, 0x00, 0x00, 0xAA, 0xFF, 0xFF, 0xFF,

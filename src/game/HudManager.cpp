@@ -73,7 +73,7 @@ HudPart *clFRnkDisp_Create(int layer);
 HudPart *clMrrDisp2_Create(int layer);
 HudPart *clNameDisp_Create(int layer);
 HudPart *clNoDisp_Create(int layer);
-unsigned char Sci2Card_IsCardInReader(void);
+#include "game/Sci2CardRW.h"
 void SpriteHandle_DrawLayerMask(int flags);
 }
 

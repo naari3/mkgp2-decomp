@@ -35708,7 +35708,6 @@ __vt__Q215nsCarBodyDamage15clTornadoDamage = .data:0x803F7724; // type:object si
 __vt__Q215nsCarBodyDamage14clDamageAction = .data:0x803F7738; // type:object size:0x14
 data_803F7690_data_803F774C = .data:0x803F774C; // type:object size:0xC
 __vt__Q215nsCarBodyDamage8clDamage = .data:0x803F7758; // type:object size:0x14
-lbl_803F776C = .data:0x803F776C; // type:object size:0x14
 g_kartItemFlashImageDesc = .data:0x803F7780; // type:object size:0x18
 g_kartItemFlashTObjDesc = .data:0x803F7798; // type:object size:0x5C
 g_kartItemFlashMaterial = .data:0x803F77F4; // type:object size:0x14

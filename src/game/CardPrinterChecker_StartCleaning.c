@@ -11,7 +11,7 @@ extern CardPrinterStatePtr g_printerStateCardResetWait; /* State_CardResetWait *
 
 void DebugPrintf(const char *fmt, ...);
 void MemoryManager_TimedFree(void *p);
-unsigned char card_send_cleaning_cmd_init(void);
+#include "game/Sci2CardRW.h"
 
 
 void *__dt__10PrintStateFv(void *p, short flag)

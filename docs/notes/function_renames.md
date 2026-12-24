@@ -1628,6 +1628,17 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## KartItemRender.cpp's image is 32-aligned (12-24, fable thread)
+
+- src/game/autodata/data_803F776C.c and lbl_803F776C are gone; nothing
+  was renamed. g_kartItemFlashImage carries `aligned(32)`.
+
+## ItemSelectChoiceInit.cpp is the head of clFlowItem.cpp (12-24, fable thread)
+
+- src/game/ItemSelectChoiceInit.cpp is gone: `RefillChoice::RefillChoice()`
+  (0x8023B1A8) is the first definition of src/game/clFlowItem.cpp, whose
+  .text now ends at 0x8023B318. No name changed.
+
 ## clFlowBtPlease.cpp writes its own weak tables (12-24, fable thread)
 
 - src/game/autodata/data_8049B550.c and rodata_8039C600.c are gone, and
@@ -2647,3 +2658,4 @@ callers stay void *.
 2026-12-24 (lane 1): clCSSceneAttract takes SetActiveCamera from BootDispatcher.h (passes the clShadow) and the clItemBoxManager functions and g_itemBoxManager from clItemBoxManager.h / types/clItemBoxManager.h instead of its void * and VObj * views.
 
 2026-12-24 (lane 2): src/game/Items.cpp and src/game/CardData_InitDefaults.c are joined into src/game/CardSaveData_Parser.cpp (no renames; Items_ResolveOwnedAlias, its helpers and CardData_InitDefaults keep their names and C linkage). mkgp2-pc has no patch for the three files; its unit lists follow the decomp splits. src/game/autodata/rodata_803BFF40.c is removed: g_cardMenuTimeouts and g_cardMenuRetryTimeouts are defined in src/game/UISeHelpers.c.
+2026-12-24 (lane 2): RaceScene_RenderPass.cpp and clGameBattle.cpp call JyugemuReverseFlag's Tick, Render and SetState as members (the `void *` C declarations Jyugemu_ReverseFlag_* are gone; their rename blocks map the mangled names to the same C names). CalcSoundDirection, CourseBgm_Load/Free and SoundDirection_DebugDraw are declared in the new include/game/CalcSoundDirection.h. include/game/Sci2CardRW.h: card_eject_init and card_send_cleaning_cmd_init return unsigned char (as defined) and Sci2Card_GetPrintErrorCode is declared there.

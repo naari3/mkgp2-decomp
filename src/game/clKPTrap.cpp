@@ -38,10 +38,10 @@ extern "C" {
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 extern int g_totalLaps;
-extern void *g_specialFaceMesh;
+extern class clPlaneHitManager *g_specialFaceMesh;
 KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
-void SpecialFaceMesh_AddFace(void *, SpecialFaceSource *);
+unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
@@ -211,7 +211,7 @@ void clKPTrap::Update() {
             unsigned char done = e->sub->released;
             e->sub->released = 0;
             if (done) {
-                void *mesh;
+                clPlaneHitManager *mesh;
                 int f;
                 e->state = 2;
                 mesh = SINGLETON_INSTANCE(g_specialFaceMesh);

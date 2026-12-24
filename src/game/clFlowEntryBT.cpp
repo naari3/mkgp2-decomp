@@ -31,8 +31,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
-void card_cleaning_state_machine(void);
-void card_send_cleaning_cmd_init(void);
+#include "game/Sci2CardRW.h"
 }
 
 #include "game/types/clFlowEntryBT.h"

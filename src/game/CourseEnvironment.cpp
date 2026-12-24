@@ -425,12 +425,13 @@ const char **GetJointNameTable();
 const char *GetCourseModelFilename();
 const char *GetCollisionBinFilename();
 CourseObject *GetCourseObjectTable();
-void *SceneDrawList_RegisterArchive(void *, int);
+void *SceneDrawList_RegisterArchive(clRom *, int);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 int strcmp(const char *, const char *);
 void MapAnim_LoadCupGroup(clMapAnimManager *, const char *, int, clNormal3D *);
 #include "game/Terrain.h"
-void clPlaneHitManager_Create(void *, int);
+struct FaceSourceGroup;
+void clPlaneHitManager_Create(struct FaceSourceGroup *, int);
 void Collision_RegisterSpecialFaces();
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int arg);
 void Occluder_CollectFromJObj(HSD_JObj *);
@@ -442,7 +443,7 @@ int ShadowTree_GetDObjCount(void *);
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
 void *CourseVariantTableLookup();
 void ShadowAreaMgr_GetOrCreate(void *);
-extern void *const g_specialFaceGroupsByCup[][2];
+extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
 void *operator new(size_t);

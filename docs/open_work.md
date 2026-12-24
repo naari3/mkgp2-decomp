@@ -96,11 +96,29 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   the lowest slot); nesting the declarations swaps the slots instead.
   Doing it also means generating CmuQuat's destructor as Quat_Dtor.
   Text order: solved 12-23 night, see the first lines of this entry.
+  Fable's rule on ordinary helpers checked 12-24 14:15Z: Apply as an
+  ordinary function in view of MainUpdate blocks CmuStateBody the same way,
+  thread_tips "car.cpp generation order".
   ThinkBoxCreate keeps its own CarObject_GetRenderObj declaration: it
   includes include/game/car.h only further down, and the line is context
   in its port patch),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
-  (pool order fixed by their literals).
+  (pool order fixed by their literals). Looked at again 12-24 14:10Z (lane 1)
+  with fable's rule (a non-inline helper's literals are numbered where it is
+  defined) and "`-inline deferred` = last function first": clMnPopup's three
+  .rodata entries are type records and names (clMnTaskManager in front of
+  clYTaskManager<clMnTaskInterface>, thread_tips "clMnPopup"), not literals,
+  so the rule does not reach them. DbgMenu's literal pool is the unit's own
+  already; what is left is the name "clHidaka_test99" in
+  autodata/rodata_8032D270.c, a class of which only the name is in the image
+  (see that file), not an order question. Sci2Card has no order table, no
+  autodata and owns its pool: nothing is left there. CardCreate_Page: what
+  is left is the never-called stand-in CardRwStatus_DrawUnlinked (its
+  string's pool slot); the unit is `-inline deferred,noauto`, so no
+  ordinary helper is expanded, and an inline one would number the string
+  in its caller, so the rule does not replace the stand-in (the mark stays,
+  as decided for guessed stand-ins). RivalRun: see its sdata2_806D7380
+  row in section A.
 
 ## A. Matching
 
@@ -128,7 +146,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
 | Data symbols with a name | 8475 of 9822 that need one (86.3 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
-| String data declared as a named object | 295 defined, 157 extern uses, in 89 files (12-24 12:30Z) | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). Below 0x801D0000 and in the card / PlayerData units (lane 2, 12-24) what is left is not a literal: most are named only at their definition (PlayerData 46, BootDispatcher 13, BananaTriple 6, TornadoFlight 5, Item_WaraiBukuro 4, clKPTrap 3, ...): no code reads them, so a literal would not be emitted; the rest sit between objects in an order a literal cannot take (KartItem's bazooka and mametchi joints around sJObjNoQuatAssert, Item_WaraiBukuro's two joints before the next unit's Vec objects, CardTaskManager_RenderOverlay's message tables with padded Japanese arrays and the printer log pools). RaceVoice's g_characterVoices is a short table, not a string. `tools/str2lit.py` read another unit's copy of a static name before 12-24 (BombItem_Active's sEffectJoint came out as item_warai_effect_joint). |
+| String data declared as a named object | 295 defined, 157 extern uses, in 89 files (12-24 12:30Z) | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). Below 0x801D0000 and in the card / PlayerData units (lane 2, 12-24) what is left is not a literal: most are named only at their definition (PlayerData 46, BootDispatcher 13, BananaTriple 6, TornadoFlight 5, Item_WaraiBukuro 4, clKPTrap 3, ...): no code reads them, so a literal would not be emitted; the rest sit between objects in an order a literal cannot take (KartItem's bazooka and mametchi joints around sJObjNoQuatAssert, Item_WaraiBukuro's two joints before the next unit's Vec objects, CardTaskManager_RenderOverlay's message tables with padded Japanese arrays and the printer log pools). RaceVoice's g_characterVoices is a short table, not a string. At 0x801D0000 and up outside the card units (lane 3, 12-24 14:40Z): RoundResult's two log strings (with `-rostr`) and clFlashViewer's OFF/ON (a local array initializer) are literals now; left: clMnPopup's 26 messages (no code reads them), MapAnim's YIA_c_waterfall_UV_joint (a literal in kAnim_YIA_waterfall_Animated lands after the viking tracks, the target has it before), ModelBank's clCharSelTank _dt (a literal in the inline destructor goes to the start of the pool), ItemSelectChildSprite's three class names (no code reads them); clDNStartDino's and clCSSceneAccoladeTA's are autodata .sdata2 objects; the other extern hits are class names (clFlowProcess ...), not strings. `tools/str2lit.py` read another unit's copy of a static name before 12-24 (BombItem_Active's sEffectJoint came out as item_warai_effect_joint). |
 | Function names declared by hand in more than one file | 544 names in 157 owners (12-24 12:50Z; 825 in 184 before) | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time. Lane 1 did clGame, SpriteHandle, TextRenderer_Draw, PCBCheck, BootDispatcher, MemoryManager_Alloc, CourseTables, Backup, CoinSystem (files left and why: "clGame.c declarations left outside clGame.h" below); lane 3 takes ItemAliasSprite, WeatherSystem, clMnYesNoWindow, DListUtil, PlayerDataCard, CoinMilage; most other owners are item units (lane 2) or SDK/sysdolphin whose users still pass `void *`: a cobj.h with the definitions' types (HSD_CObj *, Vec *) needs Scene3D's `HSDObj` view of the camera and clCamera::cobj typed first, and OrthoCam hands HSD_CObjLoadDesc a BuiltinCObjDesc (game/types/hsd_desc.h); the GX/mtx users write `int` where the SDK header has enums or u32 |
 | `extern` data declared by hand in more than one file | 45 names in 12 owners (1259 local lines, 12-24 12:45Z) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (209 local copies of what an included header already says, in 55 units). clGame.c (28) is lane 1's. Left on 12-24 by lane 2 because the users disagree on the type: g_drawManager (TornadoEffect.c: clCSSceneAttract says `VObj *` and deletes it, DbgMenu `DbgModel *`), g_screenEffect (car.cpp: TaMode_FrameUpdate `Deletable *`), g_courseData (PathCursor.cpp: `Deletable *` / `void *`; PathCursor.h also clashes with clEnemyRunInterface's Vec3_Normalize), __OSCurrHeap (`volatile` in NamCam and the SDK). Lines that declare several names (`extern float a[], b[];`) are not seen by the tool; clFlowCourse's g_flowHint lines stay because it re-exports them from a namespace. The card command state (once sdata_806CF0D0.c) is Sci2Card_BuildRetryReceiptLine.c's since 12-24. dup_decls in the card units: clFlowCard.cpp keeps 32 of its 33 copies because the headers that make them are included further down, after the first users; Sci2Card.cpp, Sci2Card_SendCmds.c (memset), PlayerData.cpp and Sci2Card_BuildRetryReceiptLine.c do not build or do not match without theirs (not looked into further). |
 | Marked fakematches | 140 comments in 76 files | see "Fakematch marks" below |
@@ -343,6 +361,9 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 | 11 | FlowCardCheck.cpp + FlowCardCheck_hooks.cpp (0x80232884..0x802379F8) | the four empty clFlowCCInterface hooks follow FlowCardCheck's text and have no data | lane 2 12-24 14:00Z: not one file. In the target the weak `__dt__17clFlowCCInterfaceFv` (0x802379A0) comes before the hooks; inside FlowCardCheck.cpp (built -inline deferred) the hooks land in its main .text and the weak dtor after them, wherever they are defined. clFlowItem.cpp, next in text order, is deferred too, so the hooks stay a unit of their own |
 | 12 | Sci2Card.cpp + Sci2Card_SendCmds, card_send_track_data, Sci2Card_GetResponsePayload, Sci2Card_ForceFail, card_eject, Sci2Card_Status (.c, 0x8007660C..0x80077B..) | six data-less C units after the Sci2Card class file, all on the Sci2Card record | lane 2 12-24 14:02Z: the C units also match with Sci2Card.cpp's `-inline noauto`, and joined into Sci2Card.cpp (one prototype each for Sci2Card_BuildPacket, AllocArray, memcpy, memset) they compile, but six functions change: the status tests compare the m_status bytes with character literals and get `cmpwi` in C++ where C gives `cmplwi` (Sci2Card_IsStatusOk02, IsStatusOkNonTerm, IsStatus1OneTwoThree), and card_eject, SendCmdSpace and SendCmdRetry test `BuildPacket(...) & 0xFF` through an `unsigned int` prototype that C++ cannot keep next to the definition's `unsigned char`. Not landed; the C units are C stand-ins for Sci2Card methods, so the real merge is a C++ rewrite |
 | 13 | AI_GetHitCooldown.c + PathRule.c + clEnemyParam.cpp (0x801DC888..0x801DE7B0) | their two table counts lie between clEnemyParam's ten in .sdata; no data of their own | done 12-24: one file, clEnemyParam.cpp |
+| 14 | LampTester.cpp + clAdjustment.cpp (+ clButtonLamp.cpp) (0x801DAA84..0x801DAF38) | tu_audit M5: resourceIds (.rodata) read by LampTester and clAdjustment, the two lamp status bytes (.sdata2) by clButtonLamp | lane 3 12-24 14:40Z: not one file. Joined, the .sdata2 packs the two status bytes right after LampTester's three floats (0xC), where the target has them at +0x10 after the 8-aligned end of LampTester's block; all three joined also put clAdjustment's RTTI name after clButtonLamp's two log strings in .rodata, where the target has it before. resourceIds and the status bytes are globals another file declares `extern` |
+| 15 | clFlowItem.cpp + ItemSelectChoiceInit.cpp (tu_audit M10 above 0x801D0000) | g_itemGridIds read by both; the second unit is RefillChoice's constructor with no data | done 12-24: one file, clFlowItem.cpp (the constructor is its first definition) |
+| 16 | clEnemyParam.cpp + EnemyParamAux.c (tu_audit M9 above 0x801D0000) | the getter returns clEnemyParam's kAIKartSpeedScales | not one file (fable thread, 12-24): .sbss has a four-byte hole between g_tableVariant (0x806D18B8) and g_enemyParamAux (0x806D18C0), the first unit's end padding |
 
 Done on 12-24 without a merge (the data's owner was clear): rodata_803BFF40 to UISeHelpers.c, sdata_806CF0D0
 to Sci2Card_BuildRetryReceiptLine.c, data_803FE8D8 to
@@ -663,7 +684,7 @@ boundaries.
 | sdata2_806D26E0 | car.cpp | generation order: the item-effect handlers' constants open the target's pool (thread_tips "car.cpp data order"); the four non-float entries are a local `static const int` and three constants no code reads |
 | sdata2_806D4E48 | Tachometer.c | only the six constants of Tachometer_RenderDigits are left (0.5, 1.6, 612, 443, 559, 427 at 0x806D4E48..0x806D4E60); the unit owns the rest of its pool from 0x806D4E60 since 12-24. The six sit in front of the literals of UpdateDisplaySpeed, which is generated first (its exception table is the unit's first), in the order RenderDigits reads them, and are read with direct loads. Tried 12-24 (fable thread): file-scope `const float` objects defined at the top give the place, but C folds a const float whose value is visible, so RenderDigits reads fresh literals and the pool has the six twice; three 8-byte const objects (`float[2]`, `{x, y}`) give the pool exactly but their second members are read through `li rN, sym@sda21`; `-sym on` with RenderDigits' file included first gives text and pool but the exception tables come out in the wrong order. What fits all of it: objects that RenderDigits sees only as `extern` declarations and that are defined ahead of UpdateDisplaySpeed, so in another object file linked in front, or a function that is not in the image. Measured 12-24 13:25Z: the whole body as an ordinary function defined ahead of UpdateDisplaySpeed gives the pool exactly (0.5 1.6 612 443 559 427 1.08 15 0 ...), but nothing expands a 230-instruction function into Tachometer_RenderDigits: with `-inline noauto` it is a call, with `-inline auto` too (and Init changes), and with the `inline` keyword the literals are numbered in the caller again. So the six belong to a second, dropped copy of that code, not to a helper |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess |
-| sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
+| sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`). Tried 12-24 14:05Z (lane 1) in the RIRival constructor (RivalRun.cpp, `fast = driftBoost > 0`), each compared with the target: the comparison as an ordinary non-inline helper `int RR_IsPositive(float)` defined in front (fable's rule), the plain `if (courseInfo->driftBoost > 0.0f)`, `driftBoost` read into a local first, the two loads in their own block, the two stores moved into both branches, and a `bool` kept in a local. The target interleaves the two loads with the `holdFrames`/`itemCooldown` copies, `driftBoost` first and 0.0 second; every natural form loads 0.0 first and `driftBoost` only after the copies (with the copies in the branches they are duplicated). Only the volatile reads give that order, so the pool stays here |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
 | sdata2_806DA570 | NamCamFlow | the pool was numbered in two passes, and the first belongs to code that is not in the image. Measured 12-24 (fable thread): the `(int)lbl` reads no longer block it (four `float` locals with the literal values keep the run-time conversion and give the same code), and `OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/NamCamFlow.cpp` writes every label as a literal (the unit's object also reads 0x806DA84C..0x806DA85C, so the run has to be named). The compiled pool then follows the functions from the last to the first, as `-inline deferred` does: capture rectangle, 640, 480, 320, 240, 1.0, 0.0, 160, 0.25, 1.1, ... The target has, behind the two position pairs: 640, 480, 320, 240, 1.0 (read by Update), 160 (DrawPrompt), 144 (DrawLabels), 0.0, the int conversion constant (only NamCamImage::Draw, the unit's first function), 0.75 (DrawLabels, which reads it before 144), the string and 1.25 (constructor); then a second pass in the same last-to-first order with what is left: capture rectangle (Update), 0.25, 1.1, 108, 180, 532 (TickCountdown), 0.85, 1.5 (clEzNamCamCount::Update), 16, 12, 305, 140, 0.8, 1.0667, 120 (NamCamImage::Draw). Strings, named `const float`, function-local `static const float` and the conversion constant are all numbered when code is generated (measured), and literal arguments of inline setters are numbered with their caller, so the first pass is functions generated ahead of clEzNamCam2::Update: defined behind it in the file and removed by the linker (my reading: an earlier version of the screen, clEzNamCam2 being the second). Only guessed stand-ins would reproduce it; not written |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
@@ -688,14 +709,13 @@ image; integer zeros for the three LOD arguments change nothing),
 sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 
 **.data/.rodata/.sdata objects**:
-- Remnants with no reader, kept for their bytes: data_803F776C (0x14
-  zero bytes behind CarBodyDamage.cpp's clDamage table: a five-word weak
-  table, but the unit's .rodata has no seventh class name for it). The
-  other four went 12-24 (data_8049B550, rodata_8039C600, data_80491200,
-  rodata_803F1048): clFlowBtPlease.cpp, clKPChara.cpp and
-  KartAlertPanel.cpp declare the classes with inline virtuals and the
-  compiler writes the weak tables and names (docs/thread_tips.md, "Zero
-  words behind a unit's tables"). Also the unread entries of rodata_803EFEA0 (17)
+- Remnants with no reader, kept for their bytes: none left as files
+  since 12-24. data_8049B550, rodata_8039C600, data_80491200 and
+  rodata_803F1048 were weak class tables and names (clFlowBtPlease.cpp,
+  clKPChara.cpp and KartAlertPanel.cpp declare the classes with inline
+  virtuals and the compiler writes them), data_803F776C was the linker's
+  padding in front of KartItemRender.cpp's 32-aligned image
+  (docs/thread_tips.md, "Zero words behind a unit's tables"). Also the unread entries of rodata_803EFEA0 (17)
   and rodata_803F0824 (1).
 - Read by units named after one function, whose original TU is not known
   yet: none left in .sdata since 12-24 (sdata_806CF198 is
@@ -733,9 +753,20 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 - Continue screen: done 12-24. rodata_803EFEA0, rodata_803F0824,
   rodata_803F08B4, sdata_806D0970 and sdata2_806DBFE0 are ContinueScene.cpp's
   own sections (shared header tables, string literals, pool).
+- rodata_803BFF40 (the card menu timeouts) is UISeHelpers.c's since 12-24:
+  it opens the .rodata after clCardErrCheck's, 8-aligned (lane 2).
 - Others with one reader but outside its unit's range: rodata_802E9828
-  (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
-  rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
+  (Terrain; measured 12-24 by the fable thread: Terrain_WallEdgeTest
+  matches only when the zero segment is declared without `const`. Every
+  const form, static, global, array, function-local, or extern const with
+  the definition behind the function, gives the same 19 different
+  instructions, and a local `= { 0 }` initialiser copies with four lwz.
+  So Terrain.c saw a non-const declaration while the object lies in
+  .rodata: it is defined `const` in another file. By link order that file
+  is one of the data-less units between clRom.cpp and StrPcbDevice.cpp:
+  CollisionFile_FixupPointers.c, StrPcb_988.c, QuadFrame.cpp, StrPcb.c;
+  nothing yet says which), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
+  rodata_803F1C9C (MWRTTI bad_cast
   strings, runtime library).
 
 ## Objects still to name (lane 3, 12-24)
