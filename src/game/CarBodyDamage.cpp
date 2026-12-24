@@ -342,8 +342,7 @@ extern double cos(double);
 }
 struct C7Quat { float x,y,z,w; ~C7Quat() {} };
 static inline void Normalize(Vec3c* v) {
-    float length=v->z*v->z+(v->x*v->x+v->y*v->y);
-    length = MathInline_sqrtf(length);
+    float length=MathInline_sqrtf(v->z*v->z+(v->x*v->x+v->y*v->y));
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
     else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
@@ -358,8 +357,7 @@ static inline void NormalizeCopy(Vec3c* v, const Vec3c* src) {
     float z=src->z;
     float y=src->y;
     *v=*src;
-    float length=LengthSquared(src->x,y,z);
-    length = MathInline_sqrtf(length);
+    float length=MathInline_sqrtf(LengthSquared(src->x,y,z));
     if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
     else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
 }
