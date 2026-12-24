@@ -6,6 +6,7 @@
  * One unit: its .bss holds the destructor record, g_profilerBuf and the
  * format buffer in that order, which two units linked one after the other
  * cannot give (the format buffer's functions come first in .text). */
+#include "game/Profiler.h"
 #include "game/types/reg_args.h"
 #include "game/types/va_list.h"
 #include "game/types/BackupData.h"

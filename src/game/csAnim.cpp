@@ -14,6 +14,7 @@
  */
 
 extern "C" {
+#include "game/csAnim.h"
 #include "game/types/CSAnimKey.h"
 
 } /* extern "C" */

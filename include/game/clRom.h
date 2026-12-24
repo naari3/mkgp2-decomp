@@ -11,10 +11,16 @@ extern "C" {
 
 struct clRom;
 void* Archive_GetCurrent(struct clRom *);
+#ifndef CLROM_OWNER /* the callers' view; clRom.cpp defines it as `void *DVDFile_LoadSync(char *path)` */
 int *DVDFile_LoadSync(char *path);
+#endif
 struct clRom *FileLoader_Open(const char *path);
+#ifndef CLROM_OWNER /* the callers' view; clRom.cpp defines it as `void SetResourceLoadingFlag(unsigned char flag)` */
 void SetResourceLoadingFlag(int);
+#endif
+#ifndef CLROM_OWNER /* the callers' view; clRom.cpp defines it as `int clRom_PurgeAll(void)` */
 void clRom_PurgeAll(void);
+#endif
 void clRom_Release(struct clRom *);
 
 #ifdef __cplusplus

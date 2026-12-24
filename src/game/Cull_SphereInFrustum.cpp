@@ -37,8 +37,7 @@ void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
 void Vec3_Normalize(const Vec3f *src, Vec3f *dst);
 #include "game/MemoryManager_Alloc.h"
 
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-unsigned int HSD_JObjGetFlags(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
 double tan(double);
 float Vec3_Magnitude(const Vec3f *v);

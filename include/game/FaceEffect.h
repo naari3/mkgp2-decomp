@@ -11,7 +11,9 @@ extern "C" {
 
 int FaceEffect_GetEmblemRes(int set);
 int FaceEffect_GetNameRes(int character, int set, int alt);
+#ifndef FACEEFFECT_OWNER /* the callers' view; FaceEffect.cpp defines it as `int FaceEffect_GetSlotRes(int *flag, int *name, int *emblem, int slot, int chara)` */
 unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
+#endif
 unsigned char FaceEffect_IsEmblemId__Fi(int id);
 
 #ifdef __cplusplus

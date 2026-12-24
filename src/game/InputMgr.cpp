@@ -1,3 +1,4 @@
+#include "game/InputMgr.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *);
@@ -13,12 +14,10 @@ extern "C" clInputInterface *InputMgr_GetPlayer(InputManager *mgr, unsigned int 
 }
 
 /* ---- InputObj_TickAndDispatch.cpp ---- */
-#pragma push
 void InputManager::TickAndDispatch() {
     clInputJAMMA::Tick();
     input->Read();
 }
-#pragma pop
 
 /* ---- InputMgr.c ---- */
 /* Native C++ ownership for the input manager and its virtual input object. */

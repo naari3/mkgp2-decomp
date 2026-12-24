@@ -11,6 +11,7 @@
  * -sym on their out-of-line destructors follow the file's .text; the dead
  * out-of-line constructor at the end generates them where the target has
  * them (docs/notes/rtti_classes.md, "clScreenEffect"). */
+#include "game/TransitionEffect.h"
 #include "game/types/size_t.h"
 #include "game/TransitionEffectPrivate.h"
 #include "game/singleton.h"

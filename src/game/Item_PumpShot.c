@@ -603,7 +603,6 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 }
 
 /* ---- Item_Tick_Pump.c ---- */
-#pragma push
 #include "game/types/ItemObject.h"
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"
@@ -623,7 +622,6 @@ AnimEntry g_pumpAnimA[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimACh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
-#pragma pop
 int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
 float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
 int g_pumpAnimBCh9Keys[6] = { 0, 5, 10, 12, 15, -2 };

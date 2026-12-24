@@ -105,6 +105,5 @@ static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) { return p ? p->pobj : 0; }
 static inline HSD_DObj *DObjNext(HSD_DObj *p) { return p ? p->next : 0; }
 static inline HSD_PObj *PObjNext(HSD_PObj *p) { return p ? p->next : 0; }
 
-extern "C" HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 
 #endif

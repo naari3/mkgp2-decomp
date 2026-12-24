@@ -3,6 +3,7 @@ extern "C" unsigned int g_kartSlotLastHitValue[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0x
 extern "C" unsigned int g_kartSlotHitFace[8] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000, 0x00000000 };
 struct KartDriver;
 extern "C" {
+#include "game/KartVariantBindings.h"
 #include "game/clGame.h"
 void EnemyFace_Request(KartDriver *variant, int resource, int value);
 int KartSlot_GetHitFaceVariant(KartDriver *variant) {

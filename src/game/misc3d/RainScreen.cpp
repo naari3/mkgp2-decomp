@@ -91,8 +91,7 @@ extern "C++" RainScreen::~RainScreen() {
 
 extern "C" {
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
-void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 }
 

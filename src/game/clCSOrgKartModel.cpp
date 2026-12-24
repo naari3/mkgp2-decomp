@@ -55,9 +55,6 @@ static const int animIds[4] = {0, 5, 42, 43};
 static const char *drivers[13] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};
 static const char *tireFiles[13] = {"sp_tire_set_mario.dat", "sp_tire_set_luigi.dat", "sp_tire_set_wario.dat", "sp_tire_set_peach.dat", "sp_tire_set_koopa.dat", "sp_tire_set_kinopio.dat", "sp_tire_set_donkey.dat", "sp_tire_set_yoshi.dat", "sp_tire_set_pacman.dat", "sp_tire_set_mspacman.dat", "sp_tire_set_monster.dat", "sp_tire_set_waluigi.dat", "sp_tire_set_mametch.dat"};
 
-
-#pragma push
-#pragma optimize_for_size on
 clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
@@ -156,9 +153,8 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_rl_joint"), 0x10);
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_rr_joint"), 0x10);
     if (withDriver == 1) {
-        const int *id = animIds;
-        for (int i = 0; i < 4; id++, i++) {
-            anims[i] = new clNormal3D(cd->anims[*id], 0);
+        for (int i = 0; i < 4; i++) {
+            anims[i] = new clNormal3D(cd->anims[animIds[i]], 0);
         }
         clNormal3D_SetAnimLoop(driverAnim, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
@@ -168,8 +164,6 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         }
     }
 }
-
-#pragma pop
 
 clCSOrgKartModel::~clCSOrgKartModel() {
     if (kart != 0) {

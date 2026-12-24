@@ -746,7 +746,6 @@ int SpriteSystem_Begin(void) {
     return 1;
 }
 
-#pragma push
 /* Turn the file-relative child pointers of a frame list into addresses. */
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n) {
     int i;
@@ -852,7 +851,6 @@ void SprSlot_SetPos(float x, float y) {
     }
 }
 
-#pragma push
 
 extern void ResCtrl_Clear(ResCtrl *rc);
 extern int SpriteHandle_CreateDefault(ResCtrl *rc, int layer);

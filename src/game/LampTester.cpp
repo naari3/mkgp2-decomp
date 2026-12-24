@@ -12,7 +12,6 @@ void clAdjustment::Draw() {
 }
 
 /* ---- LampTester_Update.cpp ---- */
-#pragma push
 #include "game/types/ResCtrl.h"
 
 extern "C" {
@@ -29,7 +28,6 @@ void clAdjustment::Update() {
     rc.z = 1.0f;
     SpriteHandle_DrawOnce(&rc, 0);
 }
-#pragma pop
 
 /* ---- LampTester_Select.c ---- */
 #pragma push

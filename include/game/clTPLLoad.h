@@ -9,7 +9,9 @@
 extern "C" {
 #endif
 
+#ifndef CLTPLLOAD_OWNER /* the callers' view; clTPLLoad.cpp defines it as `void NamCamTexture_Restore(NamCamTexture *s)` */
 void NamCamTexture_Restore(void *);
+#endif
 void NamCamTexture_ctor(void *);
 void OverlayView_Setup(unsigned int);
 

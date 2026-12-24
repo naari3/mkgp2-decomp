@@ -1,3 +1,5 @@
+#define FACEEFFECT_OWNER
+#include "game/FaceEffect.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"

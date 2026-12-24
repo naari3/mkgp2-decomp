@@ -32,7 +32,7 @@ extern "C" {
 void DebugPrintf(const char *, ...);
 #include "game/clNormal3D.h"
 void __assert(const char *, int, const char *);
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
 unsigned char SoundMgr_PlaySE(int id);
@@ -43,7 +43,6 @@ void SoundMgr_SetVolume(int id, int vol);
 void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
 #include "game/clGame.h"
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 }
 
 #include "game/speed_curves.h"

@@ -43,7 +43,6 @@ static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
     return !self->archive ? 0 : HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-#pragma exceptions on
 /* ---- clCamera.c ---- */
 typedef struct LinePoint { float x, y, z; } LinePoint;
 

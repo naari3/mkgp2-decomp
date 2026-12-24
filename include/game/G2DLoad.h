@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 void GX_BeginDraw(void);
-void GX_EndDraw(int);
+void GX_EndDraw(unsigned int mode);
 
 #ifdef __cplusplus
 }

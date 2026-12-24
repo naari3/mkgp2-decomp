@@ -82,7 +82,7 @@ void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 float Vec3_Magnitude(const Vec *v);
 void Vec3_Normalize(const Vec *v, Vec *out);
 double asin(double x);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);
 DrawMan *DrawManager_GetOrCreate(void);

@@ -11,6 +11,7 @@
  * them, which is why the jump table of clRsContinueTask::Update lies
  * between the two in .data.
  */
+#include "game/ContinueScene.h"
 #include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"

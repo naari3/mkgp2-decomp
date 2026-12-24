@@ -10,7 +10,7 @@ extern "C" {
 }
 
 extern "C" {
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 }
 static inline unsigned char Dirty(HSD_JObj *j) {
     if (!j) __assert("jobj.h", 0x25d, "jobj");

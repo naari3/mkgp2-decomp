@@ -32,7 +32,7 @@ int g_coinSparkDelay;
 int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 double cos(double);
@@ -665,7 +665,6 @@ extern int g_coinsCollectedBySlot[4];
 CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
-void HSD_JObjSetFlags(void *, unsigned int);
 void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
 #include "game/Terrain.h"
 }

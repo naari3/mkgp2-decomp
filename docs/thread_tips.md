@@ -6984,6 +6984,61 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Pragmas with no mark: four that plain code or a unit flag replaces (12-24 16:35Z, fable thread)
+
+A look at every `#pragma` in src/game that has no fakematch mark above it.
+
+- **`optimize_for_size on` around clCSOrgKartModel's constructor.** Only
+  the last loop needed it: `const int *id = animIds; for (i...; id++, i++)
+  anims[i] = new clNormal3D(cd->anims[*id], 0);` swaps the registers of
+  the id pointer and the strength-reduced index. Indexed plainly
+  (`cd->anims[animIds[i]]`) the compiler makes both itself and gives the
+  target. A hand-walked pointer beside a counter is worth undoing before
+  reaching for a pragma.
+- **`fp_contract off` before clFlow::Update.** One statement needed it:
+  `y = 210.0f + 1.8f * (float)frame;` becomes an fmadds. Written as
+  `y = 1.8f * (float)frame; scale = 0.01f * (float)frame;` and the
+  constants added at the two stores (`sprite->y = 210.0f + y;`), nothing is
+  fused: a product that sits in a local across another statement is not
+  contracted with a later add. `y = ...; y += 210.0f;` and adding in a
+  second assignment to the same local both still differ (registers).
+- **`dont_inline on` around one small function (clInputJAMMA::ClearBuffers,
+  clPCGrass.cpp's Float_Abs).** Both units match with the unit flag
+  `-inline noauto` and no pragma, which is what docs/matching_rules.md
+  already says for a target that calls an earlier-defined function. Check
+  the unit flag before keeping a `dont_inline` pair.
+- **`exceptions off` around a leaf function with C linkage**
+  (EffectState_HasContent): not needed, such a function gets no exception
+  table entry. A C++ member leaf does get one (clAdjustment::Select in
+  LampTester.cpp, 8 bytes of extab and 12 of extabindex more without the
+  pragma), so that one stays.
+- **Two whole-file settings, measured per function.** BootDispatcher.cpp's
+  `opt_propagation off`: without it only the function BootDispatcher
+  changes (1601 lines for 1594), the other 30 are the same. clRecDisp.cpp's
+  `optimization_level 3`: without it one pair of instructions in the
+  constructor swaps (`lfs f3, 0xc(r3)` before `li r4, 7`, the y of the
+  second panel position and the frame count of `slide->Set`), nothing else
+  in the 18 functions. Tried without the pragma: the position helper as a
+  struct assignment, as member assignments in both orders, through locals
+  (8 to 18 bytes off, the first call changes too); at the call a local for
+  the panel, the frame count or the counter (the same 4 bytes), a reference
+  or a row pointer for the position (the function shrinks). Both settings
+  stay.
+- **tools/prune_pragmas.py, report mode, over the 76 files with pragmas**
+  (about 90 seconds with `--jobs 4`): 38 files have lines that change
+  nothing. `--write` is not to be taken as it comes: it removed a
+  `#pragma pop` and left its `push` in three files, and in six it moved a
+  `pop` up to the first closing brace after the `push`. Kept by hand:
+  unmatched pushes (ClStream.cpp four, mapobject.cpp, Sprite.cpp two), a
+  `cplusplus reset` / `on` pair, a repeated `exceptions on`, an
+  `exceptions reset` and an empty `use_lmw_stmw off` scope. Not touched:
+  the card and menu files of lane 2, car.cpp, DbgMenu.cpp,
+  CardCreate_Page.cpp (the report lists 1 to 7 removable lines in each),
+  and the files where the tool only wanted to move a `pop` (CoinSystem.c,
+  ItemAlias.c, LampTester.cpp, Metrics.cpp, clMnYesNoWindow.cpp,
+  DListUtil.c): there the scope probably closes nothing that matters and
+  the pair can go as a whole, by hand.
+
 ## The order of class tables at the end of a unit (clEzMenu, 12-24 15:50Z, fable thread)
 
 clEzMenu.cpp lost its stand-ins (types/clIntCounter801F.h with a keyed

@@ -21,6 +21,7 @@
  * G2DSprite::SetCenter, G2DSprite::SetPos) take a NON-const pointer: under 2.5+ a
  * pointer-to-const parameter gets its own alias set and its loads would be
  * hoisted above the stack stores before them. */
+#include "game/G2DLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
 #include "game/types/G2DSprite.h"

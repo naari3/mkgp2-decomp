@@ -734,7 +734,12 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     data->byte17F = 0;
     /* fakematch: testing the unrolled loop's final count makes MWCC
      * reschedule the restores and load LR before r31 and r30.
-     * natural: fall through after clearing byte17F. */
+     * natural: fall through after clearing byte17F.
+     * Tried 12-24 (lane 2), none loads LR first (two keep the natural order,
+     * two move more): `unsigned int i`, an explicit `return;`, byte17F
+     * cleared before byte198, the 0x30 loop through an `unsigned char *` cast;
+     * returning the gpResult pointer (PlayerData::Reset's form) makes the
+     * zero r4 and still restores before LR. */
     if (i == sizeof(data->gpResult) * 2) {
         return;
     }

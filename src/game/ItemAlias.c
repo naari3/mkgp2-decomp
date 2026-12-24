@@ -112,7 +112,6 @@ ItemClassRow *GetItemDataEntry(int id)
 }
 
 /* ---- ItemTable_PopulateAliasedSlots.c ---- */
-#pragma push
 /* ItemTable_PopulateAliasedSlots (0x800D76E8): copies the class entry of
  * each alias source into item ids 0x9F..0x114, then fills the fixed extra
  * slots 0x109..0x114 from their base items. */
@@ -166,4 +165,3 @@ void ItemTable_PopulateAliasedSlots(void)
     memcpy(&g_itemClassTable[0x114], &g_itemClassTable[0x63], sizeof(ItemClassRow));
     g_itemClassTable[0x115].category = -1;
 }
-#pragma pop

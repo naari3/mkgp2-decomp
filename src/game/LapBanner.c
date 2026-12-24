@@ -37,7 +37,7 @@ typedef FinalLapBanner LapBannerScene;
 
 
 extern void __assert(char *, int, char *);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 struct clNormal3D;
 extern void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
 extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);

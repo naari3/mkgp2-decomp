@@ -9,13 +9,7 @@ void *Alloc(unsigned long);
 void MemoryManager_TimedFree(void *);
 #include "game/clNormal3D.h"
 HSD_JObj *HSD_JObjAlloc();
-void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
-void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
-void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjReqAnim(HSD_JObj *, float);
-void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 void HSD_JObjDestroy(HSD_JObj *);
 void PSMTXCopy(const float (*)[4], float (*)[4]);
 void __assert(const char *, int, const char *);

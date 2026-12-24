@@ -1,3 +1,4 @@
+#include "game/ShadowBillboard.h"
 #include "game/types/c_region.h"
 #include "game/MathLib.h"
 C_REGION_BEGIN

@@ -132,7 +132,7 @@ void SoundChannels_ClearAll(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
-void HSD_JObjSetFlags(void *jobj, unsigned int flags);
+#include "sysdolphin/baselib/jobj.h"
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];

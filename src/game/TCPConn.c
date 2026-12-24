@@ -1,6 +1,7 @@
 /* Link buffers and timer, 0x80087894..0x80087C34: the six 0xA000-byte
  * transmit buffers, the per-cabinet address ranges and the global link
  * timer. The tables are owned by their data units. */
+#include "game/TCPConn.h"
 #include "game/types/BackupData.h"
 #include "game/types/MediaBuffer.h"
 

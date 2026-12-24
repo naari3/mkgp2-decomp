@@ -12,7 +12,6 @@ void AIItemSlot_SetGrantedItem(int idx, int v) { g_aiItemSlots[idx].grantedItem 
 AIItemSlot *AIItemSlot_GetEntry(int idx) { return &g_aiItemSlots[idx]; }
 
 /* ---- AIItemSlot_SetPosition.c ---- */
-#pragma push
 #include "game/types/AIItemSlot.h"
 
 extern AIItemSlot g_aiItemSlots[];
@@ -21,7 +20,6 @@ extern void *memcpy(void *dst, const void *src, unsigned long n);
 void AIItemSlot_SetPosition(int idx, const void *src) {
     memcpy(&g_aiItemSlots[idx], src, 0xC);
 }
-#pragma pop
 
 /* ---- AIItemSlot_ResetAll.c ---- */
 #include "game/types/AIItemSlot.h"

@@ -2,6 +2,7 @@
  * getters over CupRoundParamTable, then the singleton release/get pair that
  * ends the unit. It has no state of its own: it lives in a static byte,
  * which the destructor clears. */
+#include "game/CupRoundTable.h"
 #include "game/types/CupRoundParams.h"
 typedef struct CupRoundTable {
     unsigned char unused;

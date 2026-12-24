@@ -7,8 +7,7 @@
 #include "game/types/ZoneVisibility.h"
 extern "C" {
 #include "game/clGame.h"
-void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
-void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
+#include "sysdolphin/baselib/jobj.h"
 
 void ZoneVisibility::Update() {
     Vec3f pos;

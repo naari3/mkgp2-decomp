@@ -1,6 +1,7 @@
 /* ---- RaceContextSlotGet.c ---- */
 /* Observed slot view; the complete runtime class is not yet established. */
 extern "C" {
+#include "game/RaceContext.h"
 #include "game/types/RaceContextSlot.h"
 
 static inline unsigned char Slot_IsAlive(RaceContextSlot* slot)
@@ -22,7 +23,6 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
 }
 
 /* ---- RaceContext.c ---- */
-#pragma push
 /* ---- ItemObjectManager_PerFrameUpdate.c ---- */
 /* ItemObjectManager_PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's
@@ -53,7 +53,6 @@ static inline float Vec_Distance(Vec *a, Vec *b)
     float dz = b->z - a->z;
     return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
 }
-#pragma pop
 
 static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlot *other, float radius)
 {

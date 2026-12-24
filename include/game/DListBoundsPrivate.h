@@ -15,7 +15,6 @@ extern const char DListUtil_rodata_80376F60[];
 extern void DList_SetupVtxLayout(VtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern void PSMTXMultVec(MtxPtr, const BoundsVec *, BoundsVec *);
 extern void Vec3_Subtract(const BoundsVec *, const BoundsVec *, BoundsVec *);
 extern float PSVECSquareMag(BoundsVec *);

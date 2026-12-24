@@ -2,6 +2,8 @@
  * 0x8003B314..0x8003D2FC. Most of it is still written as C functions on the
  * class layout; the constructor at the end is the class member. */
 extern "C" {
+#define PATHMANAGER_OWNER
+#include "game/PathManager.h"
 #include "game/types/PathSlot.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"

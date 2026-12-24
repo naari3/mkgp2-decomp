@@ -1724,7 +1724,6 @@ void clModelGroup::Append(clModelGroup *node) {
     }
 }
 
-#pragma push
 
 extern "C" void clModel_ListAppend(clModel *, clModel *);
 

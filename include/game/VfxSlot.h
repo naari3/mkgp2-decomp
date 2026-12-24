@@ -11,9 +11,13 @@ extern "C" {
 #endif
 
 struct VfxSlot;
+#ifndef VFXSLOT_OWNER /* the callers' view; VfxSlot.c defines it as `void VfxSlot_BindResourceEx(VfxSlot *self, int resource, int lit)` */
 void VfxSlot_BindResourceEx(struct VfxSlot *slot, unsigned int res, int flags);
+#endif
 void VfxSlot_Release(struct VfxSlot *slot);
+#ifndef VFXSLOT_OWNER /* the callers' view; VfxSlot.c defines it as `void VfxSlot_ResolveJoint(VfxSlot* vfx, void* joint)` */
 void VfxSlot_ResolveJoint(struct VfxSlot *slot, const char *name);
+#endif
 void VfxSlot_SetAnimFrame(struct VfxSlot *slot, float frame);
 void VfxSlot_SetAnimSpeed(struct VfxSlot *slot, float speed);
 void VfxSlot_SetPositionFromVec(struct VfxSlot *slot, const struct Vec *pos);

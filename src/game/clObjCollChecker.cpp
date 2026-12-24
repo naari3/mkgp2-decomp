@@ -1,3 +1,5 @@
+#define CLOBJCOLLCHECKER_OWNER
+#include "game/clObjCollChecker.h"
 #include "game/Collision.h"
 #include "game/CollisionObjectPrivate.h"
 

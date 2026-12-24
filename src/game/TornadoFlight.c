@@ -97,7 +97,6 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub)
         break;
     }
 }
-#pragma exceptions reset
 
 #include "src/game/tornado_fragments/ti_lock_on.inc"
 #include "src/game/tornado_fragments/ti_flight.inc"

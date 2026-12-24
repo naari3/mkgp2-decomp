@@ -61,7 +61,7 @@ typedef float Mtx[3][4];
 
 extern void __assert(char *, int, char *);
 extern HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void Mtx_TransposeToMtx44(float *dst, const Mtx src);
 

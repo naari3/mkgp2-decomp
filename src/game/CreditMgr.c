@@ -1,3 +1,5 @@
+#define CREDITMGR_OWNER
+#include "game/CreditMgr.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*

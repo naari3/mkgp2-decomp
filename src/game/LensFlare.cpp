@@ -35,7 +35,7 @@ void __assert(char *, int, char *);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
 HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
-HSD_DObj *HSD_JObjGetDObj(void *);
+#include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(void *, unsigned int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
