@@ -579,10 +579,12 @@ table).
   when those units are merged into their file.
 - Debug menu: data_8041C7E0, rodata_8032CB38, rodata_8032D098 (DbgMenu;
   the tables reference each other, docs/wip/DbgMenu_PreloadResourceTree_r1a.cpp).
-- Continue screen: data_804EEF78, rodata_803EFEA0, rodata_803F0824,
-  rodata_803F08B4, sdata_806D0970 (ContinueScene, ContinueSceneTick,
-  SceneRoleRender; the objects reference each other across .data/.sdata, and
-  ContinueScene's own pool fails above).
+- Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
+  sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
+  ContinueSceneTick). The hand-built type info of RsContinue00 (names,
+  base lists, RTTI records; data_804EEF78 and the rest of sdata_806D0970) is
+  emitted by SceneRoleRender.cpp since 12-24 (RODATA_ALIGN4_TUS in
+  configure.py). What is left waits for ContinueScene's own pool (above).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
