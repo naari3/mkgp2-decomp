@@ -2319,3 +2319,4 @@ constructor's parameters (float x, z, yaw; int camArg) differ from clCarObject's
 y, z; unsigned char camArg), so unifying them changes call sites; CarObject_FrameUpdate's
 callers stay void *.
 2026-12-24 (lane 1): ISESlot.h declares CoinJumpFlasher_SetArmed(struct clCarObject *, unsigned char) and CoinJumpFlasher_Toggle(struct clCarObject *) as defined; the void * copies in three private headers are gone.
+2026-12-24 (lane 1): clRom.h declares `struct clRom *FileLoader_Open(const char *path)`; clFlowChara.cpp includes clRom.h and clFlow.cpp StrPcbDevice.h instead of local void * copies (clFlow.cpp carries a mkgp2-pc patch: one declaration line gone near line 246). clCSSceneAttract.cpp keeps `void *clCSPartsPlayDemo_Create`: including types/clCSPartsPlayDemo.h there changes the DOL (the header's DemoRace includes emit more data).

@@ -11,7 +11,7 @@ extern "C" {
 
 void* Archive_GetCurrent(void*);
 int *DVDFile_LoadSync(char *path);
-void* FileLoader_Open(const char*);
+struct clRom *FileLoader_Open(const char *path);
 void SetResourceLoadingFlag(int);
 void clRom_PurgeAll(void);
 void clRom_Release(void*);

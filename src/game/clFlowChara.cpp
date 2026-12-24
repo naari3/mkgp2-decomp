@@ -201,9 +201,9 @@ void MemoryManager_TimedFree(void *p);
 #include "game/types/Sprite.h"
 #include "game/types/HSD_JObj.h"
 
+#include "game/clRom.h"
 extern "C" {
 extern signed char g_flowHintFade, g_flowHintVariant;
-void* FileLoader_Open(const char*);
 const char** GetKartModelNameEntry(int, int);
 void PSMTXScale(CharaMatrix*, float, float, float);
 void PSMTXRotRad(CharaMatrix*, int, float);
