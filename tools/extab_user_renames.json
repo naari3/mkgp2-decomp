@@ -10387,6 +10387,8 @@
     "@1178": "@eti_80020D20"
   },
   "src/game/KartItem.cpp": {
+    "__dt__13ItemEffectBusFv": "ItemEffectBus_Dtor",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "#preserve_comment": "1",
     "__ct__5HUD28Fv": "__ct__10clFAllDispFv",

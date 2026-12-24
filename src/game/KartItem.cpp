@@ -2848,8 +2848,6 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void Object_DtorWithGXSync(void *obj, int flags);
-void ItemEffectBus_Dtor(void *obj, int flags);
 
 extern clShadow *g_raceCamera;
 }
@@ -2868,19 +2866,19 @@ KartDriver::~KartDriver()
     int i;
 
     DetachModel();
-    Object_DtorWithGXSync(lodFar, 1);
-    Object_DtorWithGXSync(lodMid, 1);
-    Object_DtorWithGXSync(model, 1);
-    Object_DtorWithGXSync(driver, 1);
-    Object_DtorWithGXSync(animation, 1);
-    Object_DtorWithGXSync(other, 1);
+    delete lodFar;
+    delete lodMid;
+    delete model;
+    delete driver;
+    delete animation;
+    delete other;
     delete homingMarker;
-    ItemEffectBus_Dtor(itemBus, 1);
-    Object_DtorWithGXSync(shadow, 1);
+    delete itemBus;
+    delete shadow;
     delete tireFX;
-    MemoryManager_TimedFree(effectState);
-    Object_DtorWithGXSync(ponytail, 1);
-    MemoryManager_TimedFree(itemStats);
+    delete effectState;
+    delete ponytail;
+    delete itemStats;
     delete fAllDisp;
     delete mslDisp;
     delete rubDisp;
@@ -2889,9 +2887,9 @@ KartDriver::~KartDriver()
         delete seSlots[i];
     }
     for (i = 0; i < 49; i++) {
-        Object_DtorWithGXSync(parts[i], 1);
+        delete parts[i];
     }
-    Object_DtorWithGXSync(accessory, 1);
+    delete accessory;
     accessory = 0;
     RaceSlot_SetDriverPtr((int)(unsigned long)raceSlot, 0);
 }
