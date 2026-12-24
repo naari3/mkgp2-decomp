@@ -145,10 +145,14 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Effect_SmokeRing3_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
+static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
@@ -159,9 +163,6 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
     Vec ground;
     Vec pos3;
     Vec prevVel;
-    Vec se1;
-    Vec se2;
-    Vec nc;
     Vec vel;
     int landed;
     int res;
@@ -308,8 +309,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            se1 = self->position;
-            SoundMgr_PlaySE_Positional(0xCB, &se1, 0);
+            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
@@ -356,8 +356,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
             sub->smoke = 0;
             if ((int)self->hitSource == 1) {
-                se2 = self->position;
-                SoundMgr_PlaySE_Positional(0xCB, &se2, 0);
+                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.2f;
@@ -373,8 +372,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             return;
         }
         if (sub->phase != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
-            nc = normal;
-            Item_BounceOffWall(0.2f, 0.0f, self, &nc, 0xCB, 2);
+            Item_BounceOffWall(0.2f, 0.0f, self, normal, 0xCB, 2);
             if (sub->phase == 0 || sub->phase == 1) {
                 self->subStep = 2;
                 self->mode = 0;

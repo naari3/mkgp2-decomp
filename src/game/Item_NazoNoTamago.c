@@ -15,6 +15,8 @@
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
@@ -99,7 +101,6 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     Vec n;
     Vec apPos;
     Vec apVel;
-    Vec wall;
     int landed;
     int hit;
 
@@ -233,8 +234,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (self->subStep == 1) {
             if (Item_CheckWallCollision(self, &n, 0)) {
-                wall = n;
-                Item_BounceOffWall(0.2f, 0.0f, self, &wall, 0xCB, 2);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
             if (Item_AdvanceFallingDrop(self, 4.0f, &landed, 0)) {

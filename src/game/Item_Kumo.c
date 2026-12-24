@@ -436,20 +436,19 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 }
 
 #include "game/ItemAlias.h"
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
+#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 {
-    Vec g1;
-    Vec g2;
     float gy;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        g1 = self->position;
-        ItemObject_GetGroundTypeAt(&g1, &sub->u14.grow, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
         if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -474,8 +473,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
     if (self->mode != 5) {
         self->velocity.y += -0.1f;
     }
-    g2 = self->position;
-    if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y = self->position.y + (gy - sub->u14.grow);
         sub->u14.grow = gy;
     }
@@ -484,7 +482,6 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 {
-    Vec g;
     float range;
     float speedCap;
     int hit;
@@ -540,8 +537,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            g = self->position;
-            ItemObject_GetGroundTypeAt(&g, &sub->u14.grow, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
             sub->u14.grow = self->position.y - sub->u14.grow;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
