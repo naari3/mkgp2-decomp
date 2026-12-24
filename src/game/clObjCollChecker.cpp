@@ -6,9 +6,6 @@
 /* Sphere/box overlap tests (0x80207E3C..0x80208E30). */
 
 extern "C" {
-
-float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, CollisionObject *b);
-float Col_SphereBox(clObjCollChecker *self, CollisionObject *a, CollisionObject *b);
 void CollisionMgr_Render(void);
 }
 
@@ -82,7 +79,7 @@ static inline void Col_Support(CollisionObject *o, Vec *dir, Vec *out) {
     }
 }
 
-float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
+float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) {
     float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
@@ -102,7 +99,7 @@ float CollisionTest_CalcPenetration(clObjCollChecker *self, CollisionObject *a, 
     return d;
 }
 
-float Col_SphereBox(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
+float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
     float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
@@ -172,7 +169,7 @@ static inline float Col_SphereSphere(CollisionObject *a, CollisionObject *b) {
         (o)->other = oth;                               \
     } while (0)
 
-void CollisionTest_TestPair(clObjCollChecker *self, CollisionObject *a, CollisionObject *b) {
+void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     if (a == 0 || b == 0) {
         return;
     }
@@ -188,14 +185,14 @@ void CollisionTest_TestPair(clObjCollChecker *self, CollisionObject *a, Collisio
         if (b->type == 0) {
             depth = Col_SphereSphere(a, b);
         } else if (b->type == 1) {
-            depth = Col_SphereBox(self, a, b);
+            depth = SphereBox(a, b);
         }
         break;
     case 1:
         if (b->type == 0) {
-            depth = Col_SphereBox(self, b, a);
+            depth = SphereBox(b, a);
         } else if (b->type == 1) {
-            depth = CollisionTest_CalcPenetration(self, a, b);
+            depth = CalcPenetration(a, b);
         }
         break;
     }
@@ -252,7 +249,7 @@ void clObjCollChecker::Update() {
             for (jt = it + 1; jt != v.end(); jt++) {
                 for (a = *it; a; a = a->next) {
                     for (b = *jt; b; b = b->next) {
-                        CollisionTest_TestPair(this, a, b);
+                        TestPair(a, b);
                     }
                 }
             }

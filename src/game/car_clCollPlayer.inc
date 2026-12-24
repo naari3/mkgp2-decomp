@@ -60,7 +60,7 @@ void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSw
                     centerB.y = mt[13];
                     centerB.z = mt[14];
                     objB.SetBox(&centerB, &halfB, 8.0f, lbl_806D27B0, lbl_806D2714);
-                    if (g_objCollChecker && CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
+                    if (g_objCollChecker && g_objCollChecker->CalcPenetration(&objA, &objB) > lbl_806D26EC) {
                         (*na)->Collide((*nb)->driver.p);
                         (*nb)->Collide((*na)->driver.p);
                         done[i] = true;

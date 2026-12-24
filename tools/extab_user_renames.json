@@ -390,6 +390,7 @@
     "@91": "lbl_802EDB5C"
   },
   "src/game/clEnemyRunInterface.cpp": {
+    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
     "#preserve_comment": "1",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
     "__nw__FUl": "Alloc",
@@ -414,8 +415,6 @@
     "@900017": "@eti_80028B08",
     "@900018": "@etb_80016C44",
     "@900019": "@eti_80028B14",
-    "@1456": "lbl_803BDEA8",
-    "@1457": "lbl_803BDEB4",
     "@900022": "@etb_80016C54",
     "@900023": "@eti_80028B2C",
     "@900024": "@etb_80016C5C",
@@ -442,11 +441,13 @@
     "@900045": "@eti_80028BB0",
     "@900046": "@etb_80016E6C",
     "@900047": "@eti_80028BC8",
-    "@1301": "lbl_804E4BE0",
-    "@1300": "lbl_803BDE48",
-    "@1302": "lbl_803BDE58",
-    "@1454": "lbl_803BDE6C",
-    "@1455": "lbl_803BDE94"
+    "@1526": "lbl_803BDEA8",
+    "@1527": "lbl_803BDEB4",
+    "@1371": "lbl_804E4BE0",
+    "@1370": "lbl_803BDE48",
+    "@1372": "lbl_803BDE58",
+    "@1524": "lbl_803BDE6C",
+    "@1525": "lbl_803BDE94"
   },
   "src/game/clEnemyThink.cpp": {
     "#preserve_comment": "1",
@@ -1461,6 +1462,7 @@
     "@2505": "@eti_800274DC"
   },
   "src/game/car.cpp": {
+    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
     "RotateByYaw__12clPlayCameraFf": "Camera_RotateByYaw",
     "__dt__7CmuQuatFv": "Quat_Dtor",
     "@4827": "length_error_bases",
@@ -3047,6 +3049,9 @@
     "@424": "ClassSelTask_data_804EC344"
   },
   "src/game/clObjCollChecker.cpp": {
+    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
+    "SphereBox__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "Col_SphereBox",
+    "TestPair__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_TestPair",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__dt__6PtrVecFv",
     "__ct__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__ct__6PtrVecFv",
