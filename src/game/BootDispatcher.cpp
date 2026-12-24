@@ -50,13 +50,13 @@ void InputMgr_Init();
 void StrPcb_EnsureInstance();
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"
-void *StrPcb_GetInstance();
-void StrPcb_SetIntensityMode(void *, int);
+struct StrPcb *StrPcb_GetInstance();
+void StrPcb_SetIntensityMode(struct StrPcb *, int);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 #include "game/TextRenderer_Draw.h"
-void StrPcb_BeginEffect(void *, int);
-void StrPcb_DrainInputBuffer(void *);
+void StrPcb_BeginEffect(struct StrPcb *, int);
+void StrPcb_DrainInputBuffer(struct StrPcb *);
 void SpriteHandle_InitSystem();
 
 
@@ -73,7 +73,7 @@ void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
 struct Sci2Card *Sci2Card_Singleton_Get();
 void Sci2Card_Tick(struct Sci2Card *);
-void StrPcb_OutputTick(void *);
+void StrPcb_OutputTick(struct StrPcb *);
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
@@ -321,7 +321,7 @@ static inline void UpdatePerFrameState()
     RefreshBootState();
     InputManager *input=GetInputManager();
     if (input) input->TickAndDispatch();
-    void *pcb=StrPcb_GetInstance();
+    struct StrPcb *pcb=StrPcb_GetInstance();
     if (pcb) StrPcb_OutputTick(pcb);
     ClSound_Update();
     FrameUpdate();
