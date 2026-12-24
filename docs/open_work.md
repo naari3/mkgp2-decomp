@@ -786,7 +786,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 ## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 
 `owner_header.py use include/game/clGame.h FILE` was run on every file that
-declares a clGame.c name by hand; 38 files now take clGame.h, after
+declares a clGame.c name by hand; 40 files now take clGame.h, after
 ProcessSystemTick, GetStartPosition, RaceSlot_InitSlot,
 GetKartModelNameEntry and g_playerRenderObj were made to agree with
 clGame.c. The rest keep their own lines because the header and the file
@@ -799,4 +799,3 @@ disagree, and the caller's type is what produces its code:
 | `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h, clCSPartsContPlayerBT, KartChoiceFinish |
 | signedness / volatile / array size of data | `g_kartStartSlot`, `g_raceCounter`, `g_syncCupId`, `g_gameMode`, `g_cupId`, `g_ccClass`, `g_playConfirmed`, `g_allCupsComplete`, `g_roundItemChoices` | clCSSceneAttract, clEzTop, clFlowCourse, car, clWater, clCSSceneAccolade, clFlowTitle_PollEntry, clFlowCup, clFlowRoulette |
 | TaMode (namespace tafu views) | a global declaration next to the `tafu::` one is ambiguous | TaModeInitPrivate.h, TaMode_FrameUpdate_private.h |
-| others | `SetCourseParams`/`SetReverseRoundFlag` (CoinChallenge), `SetCardVolumeFlagByte` (clFlowTitle) | |

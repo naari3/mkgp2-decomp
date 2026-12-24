@@ -14,8 +14,7 @@ extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 extern unsigned char g_flowTitleActive;
 #include "game/MemoryManager_Alloc.h"
-void RaceFlow_ResetState_FullColdInit(void);
-void RaceSlot_ResetAll(void);
+#include "game/clGame.h"
 }
 
 static inline InputState *input_state() {
@@ -48,9 +47,6 @@ extern unsigned char g_flowTitleActive;
 extern unsigned char g_playConfirmed;
 #include "game/clFlow.h"
 int CreditMgr_GetCreditCount(int arg);
-void PlayerData_ResetForFlow(void);
-void SetCardVolumeFlagByte(int arg);
-void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 /* Returns the attract-mode clAttract (ZoneList_Attract.cpp), a clJobRunner. */
 clJobRunner *clAttract_Create(void);
