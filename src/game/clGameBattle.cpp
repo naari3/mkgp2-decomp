@@ -680,7 +680,7 @@ unsigned char IsRaceStarted(void);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
 
 float *Path_LookupCheckpointOffset(void *path, int slot, int which);
-unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
+unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);

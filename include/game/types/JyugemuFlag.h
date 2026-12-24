@@ -8,17 +8,18 @@ struct clCamera;
  * src/game/JyugemuFlag.cpp; the members keep their Jyugemu_Flag_* names
  * through tools/extab_user_renames.json). It follows the kart, offset by
  * the course scene's offset/yaw. */
+struct KartDriver;
 struct JyugemuFlag {
     clNormal3D *model;
     clCamera *scene;
-    void *driver;
+    struct KartDriver *driver;
 
     JyugemuFlag(clCamera *scene); /* Jyugemu_Flag_Ctor */
     ~JyugemuFlag();               /* Jyugemu_Flag_Dtor */
     int Update();
     int Tick();
     int Render();
-    int SetKartDriver(void *driver);
+    int SetKartDriver(struct KartDriver *driver);
 };
 
 #endif /* GAME_TYPES_JYUGEMUFLAG_H */

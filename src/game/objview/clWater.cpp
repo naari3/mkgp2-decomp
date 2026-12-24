@@ -33,7 +33,7 @@ void HSD_JObjClearFlags(HSD_JObj *jobj, unsigned int flags);
 unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 unsigned char IsRaceStarted(void);
-float (*KartDriver_GetKartRootMtx(void *kart))[4];
+float (*KartDriver_GetKartRootMtx(struct KartDriver *kart))[4];
 extern struct KartDriver *g_playerRenderObj;
 extern unsigned int g_cupId;
 extern int g_longRoundFlag;

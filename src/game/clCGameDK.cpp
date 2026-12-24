@@ -202,15 +202,15 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
-float (*KartDriver_GetKartRootMtx(void *))[4];
+float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 #include "game/ChallengeGoalCamera.h"
-unsigned char KartMovement_CanReceiveItem(void *, int);
+unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);
 void RenderObj_UseItem(void *, int, int);
 #include "game/LakituStart.h"
 void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-NkSlot *KartItem_GetCurrentISESlot(void *);
+NkSlot *KartItem_GetCurrentISESlot(struct KartDriver *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
@@ -225,8 +225,8 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 #include "game/CoinMilage.h"
-void KartMovement_ResetOnGoal(void *);
-void KartMovement_ResetOnTimeout(void *);
+void KartMovement_ResetOnGoal(struct KartDriver *);
+void KartMovement_ResetOnTimeout(struct KartDriver *);
 #include "game/CObjLineBuffer.h"
 }
 

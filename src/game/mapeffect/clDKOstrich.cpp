@@ -26,8 +26,8 @@ void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
-void *GetKartSlotKartVariant(int);
-float *KartDriver_GetKartRootMtx(void *);
+struct KartDriver *GetKartSlotKartVariant(int);
+float *KartDriver_GetKartRootMtx(struct KartDriver *);
 void *GetCourseScene3D();
 void CObj_GetEyePosition(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);
@@ -126,7 +126,7 @@ void clDKOstrich::Update() {
     unsigned char hit;
     hit = 0;
     for (i=0; i<8; ++i) {
-        void *kart = GetKartSlotKartVariant(i);
+        KartDriver *kart = GetKartSlotKartVariant(i);
         if (kart) {
             Vec3f p;
             p.x = KartDriver_GetKartRootMtx(kart)[3];

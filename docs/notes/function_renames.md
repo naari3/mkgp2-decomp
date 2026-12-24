@@ -2116,3 +2116,7 @@ lbl_803F07C4 -> RsContinue00_name_clMnCardT0Interface,
 lbl_803F07D8 -> RsContinue00_name_clYTaskInterface,
 lbl_803F07EC -> RsContinue00_name_clMnTaskInterface.
 src/game/autodata/data_804EEF78.c is removed.
+
+2026-12-24 (lane 2): JyugemuFlag::SetKartDriver takes a KartDriver *, so its json key is now
+SetKartDriver__11JyugemuFlagFP10KartDriver (C name Jyugemu_Flag_SetKartDriver unchanged).
+The kart functions in include/game/KartItem.h take struct KartDriver * (13 of them).

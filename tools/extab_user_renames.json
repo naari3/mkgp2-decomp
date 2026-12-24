@@ -734,7 +734,7 @@
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "Tick__11JyugemuFlagFv": "Jyugemu_Flag_Tick",
     "Render__11JyugemuFlagFv": "Jyugemu_Flag_Render",
-    "SetKartDriver__11JyugemuFlagFPv": "Jyugemu_Flag_SetKartDriver",
+    "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@195": "@etb_800089FC",
