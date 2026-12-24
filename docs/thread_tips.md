@@ -7007,6 +7007,45 @@ adjacent, is the home.
   moves x * x and z * z between f1 and f2. It now carries a fakematch mark
   with the forms tried. A comment that explains a helper by an effect is
   worth one compile without the helper.
+- **Once-used one-line helper inlines** (`static inline T f(args) { return
+  expr; }` called in one place, 48 in src/game outside other lanes' files):
+  each was written out at its call and compiled. 16 give the same object;
+  9 were taken (ViewerMul, FlagHeight, BootRefresh_InitialCount,
+  RoleRankLog, FKColor, GetRankLog, TitleTracker, indexed_value,
+  GetPlayerCharacter), 7 left because their twins in the same file do
+  change the object (AngleCos beside AngleSin in clMrrDisp2, QuatW beside
+  QuatX/Y/Z and IsSpecialMovementMode in KartMovement, GetChild/GetParent
+  beside DNext in DListUtil). The 32 that change the object are mostly
+  getters of a global used as a call argument (`GetChara()`, `TA_cup()`),
+  the dynamic_cast helpers of HudManager and by-value wrappers; those are
+  plausible original inlines.
+- **ClRomTable_PurgeAll** was one helper taking `int &count, int &i` with
+  a `goto` out of its inner search. A find inline that returns the entry
+  (indexing the table, `return &g_clRomTable[j]`), a remove inline that
+  calls it and a plain counting loop give the same object. With a walking
+  `entry` pointer in the find, or a walking `e` in the outer loop, it is
+  one instruction longer: the indexed form was the one.
+- **PCBCheck's `for (n < 1) CopyHostSnapshot(g_snaps[0], n + 1)`** is a
+  shift of a two-entry history: `for (int n = 0; n < 1; n++)
+  memcpy(g_snaps[n], g_snaps[n + 1], sizeof(g_snaps[n]));`. Without the
+  loop (`memcpy(g_snaps[0], g_snaps[1], ...)`) the function is two
+  instructions shorter, so the one-iteration loop is real.
+- **Did not go, now marked:** clButtonLamp's two gotos (a plain if/else
+  on a byte, adding a bit to one of two `unsigned char` masks, is compiled
+  as two tests).
+- **Did not go, not marked** (a helper with a reference result is not a
+  trick by itself): ThinkBoxCreate's `Decrement(int timer, int &result)`;
+  returning the value instead, in five forms, makes the unit 16 bytes
+  shorter.
+- **Still to look at with the same lens:** helpers that take scalar
+  references used as loop counters or results (`grep -rnE "^static inline
+  [A-Za-z_0-9 \*]+\([^)]*(int|float|short|char|long) *&[a-z]" src/game`,
+  41 in 18 files): FrameUpdatePairs, FrameFindRank and UpdateRecords in
+  ThinkBoxCreate, TransformQuads and DrawQuads in EnmyFaceEffect,
+  updateMatrices in clRBShootingStar, TA_makeDigits in
+  clCSSceneAccoladeTA, ReadCoinPulse in acLib. The `const T &` ones
+  (Interpolate, ClearPage, PickCol) read like template leftovers and were
+  left alone.
 - To find more: `grep -rnE "keeps? .*(register|r[0-9]+|f[0-9]+)" src/game`
   and the `fakematch:` marks written without a parenthesis (the count of
   `fakematch (` misses them).
