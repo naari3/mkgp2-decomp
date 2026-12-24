@@ -6911,6 +6911,35 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A pool constant no function order explains (12-24, fable thread)
+
+Measured on small files with a unit's flags (the method: compile a ten-line
+file with the unit's command line and dump .sdata2):
+
+- A literal gets its place in .sdata2 when the instruction that loads it is
+  selected: function by function in generation order (reverse source order
+  under `-inline deferred`), and inside a function in evaluation order.
+  Arguments of an inline call are evaluated right to left; a local that
+  holds a literal and is propagated is numbered at its use; a `const` local
+  likewise; int to float conversion constants come where the conversion is.
+- An `inline` function contributes nothing until a user is generated. A
+  `static` or global function that nothing references is still generated:
+  its literals stay in the pool and the linker removes its code. A weak
+  inline virtual that another unit's copy replaces behaves the same, but it
+  comes with the class's table and leaves the class name in the unit's
+  strings.
+- So when a unit's pool has a constant ahead of the place its only user
+  would put it (Tachometer: RenderDigits' six constants ahead of
+  UpdateDisplaySpeed's; clFlowGpPlease: 255 ahead of 640 and 480 in
+  clFilterNode::Draw), and no order of the functions in the image gives it,
+  a function that is not in the image was generated there. Look first for a
+  weak copy that fits (clSpriteNode::Draw multiplies by 255.0f and is
+  generated right ahead of clFilterNode::Draw: pool exact, code unchanged,
+  but the unit would gain the "nsMenuUtil::clSpriteNode" string it does not
+  have). If none fits, the function was dead-stripped and its body would be
+  a guess: leave the pool in autodata and write the finding in the
+  docs/open_work.md row.
+
 ## A pragma or a mark may be standing in for a literal (12-24, fable thread)
 
 - KartPhysics_GroundedMovement (clEnemyRunInterface.cpp) had `#pragma
