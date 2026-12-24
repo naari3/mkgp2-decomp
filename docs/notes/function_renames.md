@@ -1608,6 +1608,21 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The item units own their tables and joint names (12-24, fable thread)
+
+- `src/game/autodata/rodata_8032D9C8.c` is gone. New header
+  `include/game/types/ItemKindDef.h` (the row type and the declaration of
+  `g_itemHitKinds`, which Item.c defines; `pad[0x14]` became `int params[5]`).
+- No longer source names: GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8
+  and g_itemTickSpeedCurves (the units' copies of speed_curves.h, and the
+  `base + offset` reads off them), g_homingProbeDistances and
+  g_homingTurnFactors (locals of the inline ItemHoming_GetProbeTables),
+  g_hitPropagateZero (static `s_hitPropagateOffset`, the value is {0, 5, 0}),
+  g_lightAttachmentRestOffset, g_hornHeldOffset, g_hornHeldRotations (static
+  `s_` objects of ItemObject_Tick.c, typed Vec), ItemObject_Tick_DispatchcTo15_rodata_8032E5EC,
+  lbl_8032E618 and g_teresaCenterJointName (string literals).
+- Item.c, ItemObject_Tick.c and ItemObject_Teresa.c are built with `-rostr`.
+
 ## The continue screen is one unit, ContinueScene.cpp (12-24, fable thread)
 
 - `src/game/SceneRoleRender.cpp` (clRsContinue00), `ContinueSceneDraw.cpp`

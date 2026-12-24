@@ -627,8 +627,9 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   yet: data_803FE8D8 (CardPrinterChecker_*), sdata_806CF0D0 (Sci2Card_*,
   CardSave_*, CardRegister_*), sdata_806CF198 (TaMode_FrameUpdate),
   sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
-  AI_GetHitCooldown), rodata_8032D9C8 (ItemObject_* and Item). They move
-  when those units are merged into their file.
+  AI_GetHitCooldown). They move when those units are merged into their
+  file. (rodata_8032D9C8 went to Item.c, ItemObject_Tick.c and
+  ItemObject_Teresa.c on 12-24: each unit owned a part of it.)
 - Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
   records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
   thread). The names stay because "clHidaka_test99" sits between

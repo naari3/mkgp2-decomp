@@ -12,6 +12,7 @@
  */
 
 #include "game/types/HitItem.h"
+#include "game/types/ItemKindDef.h"
 #include "game/GameIds.h"
 
 typedef struct ItemHitEntry {
@@ -20,13 +21,8 @@ typedef struct ItemHitEntry {
     int kind;            /* 0x8 */
 } ItemHitEntry;
 
-typedef struct ItemKindDef {
-    int kind;                /* 0x0 */
-    unsigned char pad[0x14]; /* 0x4 */
-} ItemKindDef;
 
 ItemHitEntry g_itemHitRegistry[64];
-extern const ItemKindDef g_itemHitKinds[24];
 
 int g_itemHitKind69Count;
 int g_itemHitKind62Count;
