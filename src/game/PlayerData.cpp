@@ -469,7 +469,7 @@ extern const char *g_defaultPlayerNames[13][2] = {
     "まめっち",
     "ｍａｍｅ"
 };
-extern int isJapanese(void);
+#include "game/BootDispatcher.h"
 extern char *strcpy(char *, const char *);
 extern int rand(void);
 extern const char *g_defaultPlayerNames[][2];

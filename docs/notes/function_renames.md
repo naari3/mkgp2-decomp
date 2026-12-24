@@ -1628,6 +1628,29 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Local arrays and literals where the PC port has patches (12-24 18:45Z, fable thread)
+
+No function or symbol was renamed; these are source shapes in files that
+mkgp2-pc patches, listed so the patches can be remade at the next sync.
+- src/game/DrawEffectKartFx.c: `BoostOffsets offsets = { { ... } };` is
+  `Vec offsets[11] = { ... };` (same eleven entries in the same order,
+  `offsets.entries[i]` is `offsets[i]`); `RingAngles angles = { 0.0f x 8 };`
+  is `float angles[8] = { ... };` (`angles.value[i]` is `angles[i]`). The
+  typedefs BoostOffsets and RingAngles are gone. `const Vec
+  g_kartTrailOffset` is gone: `Vec off = { 0.0f, 0.0f, 0.0f };` at its
+  one use.
+- src/game/GabyouItemHeld.cpp: `HeldRadii radii = { { ... } };` is
+  `Vec radii[11] = { ... };` (same entries and order, `radii.entry[i]` is
+  `radii[i]`); struct HeldRadii is gone. `float zero` in the held tick is
+  the literal 0.0f.
+- src/game/MukadeItem.c: `float zero = 0.0f;` is the literal.
+- src/game/objview/Item_MameBlock.c: `limit` (1.0f) and `zero` (0.0f) are
+  the literals.
+- Earlier the same day, in files with patches that still applied:
+  src/game/KartItem.cpp and src/game/GabyouItem.cpp (literal locals
+  `limit`, `step`, `minimum`), src/game/clGameBattle.cpp
+  (`g_raceTimeRemaining -= 0.016666668f;` without a temporary).
+
 ## clEzMenu.cpp: stand-in classes removed, a constructor added (12-24, fable thread)
 
 - include/game/types/clIntCounter801F.h is deleted. `Holder801F2724`,
@@ -2717,3 +2740,11 @@ callers stay void *.
 2026-12-24 (lane 2): CardPrinterChecker_States.c, CardTaskPrintJob_IsRunning_Thunk.cpp, CardTaskPrintJob_IsSuccess.c, CardPrinterChecker_StartCleaning.c and CardTaskPrintJob_InitStateVector.c are one C++ file, src/game/PrintState.cpp, with the class PrintState (include/game/types/PrintState.h). The symbols in main.dol keep their names: tools/extab_user_renames.json renames the methods back (StateFinished__10PrintStateFv -> CardPrinterChecker_State_Finished, StateCardEjectWait -> CardPrinterChecker_State_CardEjectWait, StateCleaningWait -> CardPrinterChecker_State_CleaningWait, StateCardResetWait -> CardPrinterChecker_State_CardResetWait, DrawErrorOverlay -> CardPrinterChecker_DrawErrorOverlay, IsRunning -> CardTaskPrintJob_IsRunning_Thunk, IsSuccess -> CardTaskPrintJob_IsSuccess, StartCleaning -> CardPrinterChecker_StartCleaningJob; __ct__/__dt__10PrintStateFv unchanged), in PrintState.cpp and in its caller CardTaskManager_RenderOverlay.cpp. The method names are guesses from the old C names. The five state constants (g_printerStateCardResetWait, ..CleaningWait, ..CardEjectWait, ..Finished, g_printerCheckerStates) are the compiler's pointer-to-member constants, named by json keys. CardPrinterChecker_DrawTitle is DrawTitle (a global the linker drops; no symbol in main.dol). The headers CardTaskPrintJob.h, CardPrinterChecker.h and CardPrinterStatePtr.h are gone (no users left); nsWakeup.h includes PrintState.h in place of its stand-in.
 
 2026-12-24 (lane 2): Sci2Card_SendCmds.c, card_send_track_data.c, Sci2Card_GetResponsePayload.c, Sci2Card_ForceFail.c, card_eject.c and Sci2Card_Status.c are joined into src/game/Sci2Card.cpp as Sci2Card methods. The symbols in main.dol keep their names: tools/extab_user_renames.json renames each method back (SendCmdPing__8Sci2CardFv -> Sci2Card_SendCmdPing, and the same for SendCmdPrint, SendCmdReset, SendCmdLedSet, SendCmdRegister, GetResponsePayload, ForceFailState, SendCmdOptions, SendCmdCleaning, SendCmdSpace, SendCmdRetry, GetResponseStatus, the IsStatus* tests, IsRetryExhausted, IsStatusOk02, IsStatusOkNonTerm, ResetRetryCount and IsIdleOrExhausted; SendTrackData -> card_send_track_data, Eject -> card_eject). Sci2Card_BuildPacket and Sci2Card_Tick are the methods BuildPacket and Tick (same json renames). The method names are guesses from the C names. New inline Sci2Card::StartCommand (no symbol).
+2026-12-24 (lane 1): clEnemyThink.cpp and clEnemyRunInterface.cpp write their four angle tunables in degrees through `DegToRad` (6.5, 60, 16 and 5 degrees; same bits, as in clEnemyHitPosture.cpp). 833.3334 is 3000 / 3.6 but 333.33337 is one ULP above 1200 / 3.6, so the speed limits stay as written. No renames.
+
+
+2026-12-24 (lane 2): RaceContextSlot_Init moves from Terrain_FlagsToTypeId.c to the end of RaceContext.cpp as RaceContextSlot's constructor (after its destructor; the json key __ct__15RaceContextSlotFv -> RaceContextSlot_Init keeps the name). splits: RaceContext.cpp .text now ends 0x800A51F8, Terrain_FlagsToTypeId.c starts there.
+
+2026-12-24 (lane 2): kartmove/KartMovement_SetReverse.c is joined into kartmove/KartMovement.cpp as KartMovement::SetReverse, its first function (json key SetReverse__12KartMovementFUc -> KartMovement_SetReverse; car.cpp keeps calling the C name).
+
+2026-12-24 (lane 2): ShadowBillboard.c: Camera_RotateByYaw and PlayCamera_Dtor (both C) are clPlayCamera::RotateByYaw and clPlayCamera::~clPlayCamera in the C++ part of the file, right before the constructor (json: RotateByYaw__12clPlayCameraFf -> Camera_RotateByYaw, in ShadowBillboard.c and car.cpp; the destructor keeps its symbol __dt__12clPlayCameraFv; the old key PlayCamera_Dtor -> __dt__12clPlayCameraFv is gone). The inline copy of RotateByYaw is gone: the constructor inlines the out-of-line method. car.cpp calls camera->RotateByYaw. The view header types/PlayCamera.h is gone.

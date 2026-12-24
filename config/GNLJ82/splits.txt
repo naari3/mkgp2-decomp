@@ -957,13 +957,13 @@ game/TaMode_FrameUpdate.cpp:
 game/RaceContext.cpp:
 	extab       start:0x80009C5C end:0x80009C94
 	extabindex  start:0x80022340 end:0x80022394
-	.text       start:0x800A4578 end:0x800A51C4
+	.text       start:0x800A4578 end:0x800A51F8
 	.sdata2     start:0x806D4868 end:0x806D48B0
 
 game/Terrain_FlagsToTypeId.c:
 	extab       start:0x80009C94 end:0x80009C9C
 	extabindex  start:0x80022394 end:0x800223A0
-	.text       start:0x800A51C4 end:0x800A5578
+	.text       start:0x800A51F8 end:0x800A5578
 	.rodata     start:0x80322120 end:0x80322188
 	.data       start:0x8040F100 end:0x8040F148
 	.bss        start:0x805D2B40 end:0x805D2F40
@@ -2783,13 +2783,10 @@ game/kartmove/DebugOverlay_KartPhysics.cpp:
 	.text       start:0x801998F8 end:0x801999D0
 	.rodata     start:0x8037DD78 end:0x8037DDC8
 
-game/kartmove/KartMovement_SetReverse.c:
-	.text       start:0x801999D0 end:0x801999E0
-
 game/kartmove/KartMovement.cpp:
 	extab       start:0x80012600 end:0x80012980
 	extabindex  start:0x800273D4 end:0x800274E8
-	.text       start:0x801999E0 end:0x8019F5BC
+	.text       start:0x801999D0 end:0x8019F5BC
 	.rodata     start:0x8037DDC8 end:0x8037DDE0
 	.data       start:0x804963F8 end:0x80496428
 

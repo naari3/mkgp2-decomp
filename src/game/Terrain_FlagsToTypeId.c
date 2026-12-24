@@ -17,20 +17,6 @@ TerrainTypeEntry g_terrainTypeTable[9] = {
     { 0x1000, 1 }
 };
 
-void RaceContextSlot_Init(RaceContextSlot *slot)
-{
-    slot->type = -1;
-    slot->id = -1;
-    slot->phase = 0;
-    slot->modeTimer = 0;
-    slot->driver = 0;
-    slot->driverIndex = 0;
-    slot->word88 = 0;
-    slot->word8C = 0;
-    slot->target = -1;
-    slot->index94 = -1;
-}
-
 static inline unsigned int Terrain_TestMask(unsigned int mask, unsigned int flags)
 {
     return (mask & flags) != 0;

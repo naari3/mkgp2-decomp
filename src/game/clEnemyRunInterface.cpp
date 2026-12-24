@@ -90,18 +90,19 @@ extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
 static inline float Tuned(float v) { return v; }
+static inline float DegToRad(float deg) { return deg * 0.017453292f; }
 static inline void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;
     dest.z = z;
 }
 float g_enemySpeedDeltaLimit = Tuned(1000000.0f);
-float g_enemyAvoidAngle = Tuned(1.0471976f);
-float g_enemyAvoidSteer = Tuned(0.27925268f);
+float g_enemyAvoidAngle = DegToRad(60.0f);
+float g_enemyAvoidSteer = DegToRad(16.0f);
 float g_enemySlipMaxSpeed = Tuned(1600000.0f);
 float g_enemyImpactLimit = Tuned(333.33337f);
 float g_enemyPushLimit = Tuned(833.3334f);
-float g_enemyType2SteerGain = Tuned(0.08726646f);
+float g_enemyType2SteerGain = DegToRad(5.0f);
 }
 
 /* 0x801F0BD4 */

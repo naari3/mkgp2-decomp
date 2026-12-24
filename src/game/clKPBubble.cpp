@@ -28,7 +28,6 @@ void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_TimedFree(void *);
 void DebugPrintf(const char *, ...);
 
 void HSD_DObjClearFlags(HSD_DObj *, int);

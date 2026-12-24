@@ -12,7 +12,7 @@
 #include "game/types/ShadowBillboard.h"
 
 extern "C" {
-struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
+#include "game/ItemObjectManager.h"
 int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                         Vec *out, float magnitude);
 void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled);

@@ -48,7 +48,7 @@ extern unsigned char WeatherSystem_PickVariant(int x);
 extern unsigned char clStream_IsPlaying(int);
 extern void clStream_stop(int);
 extern void ClSound_FadeOutGroup(int, int);
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern int SoundMgr_Play(int id);
 extern int ClSound_SetPitch(unsigned int id, unsigned short pitch);
 extern int ClSound_SetSurround(unsigned int id, unsigned char surround);

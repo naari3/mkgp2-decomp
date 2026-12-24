@@ -186,7 +186,6 @@ void ShadowBillboard_SetFixedPosition(ShadowBillboard *sb, const Vec3f *v)
 #include "game/singleton.h"
 
 
-#include "game/types/PlayCamera.h"
 
 extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 
@@ -225,7 +224,7 @@ unsigned int g_pcCourseCamCount = 0x42;
  * [  5] 0x80063EE0 size:0x28    global ShadowBillboard_BeginFadeCleanup
  * [  6] 0x80063F08 size:0x28    global ShadowBillboard_BeginBoostScale
  * [  7] 0x80063F30 size:0x380   global Camera_RotateByYaw
- * [  8] 0x800642B0 size:0x5C    global PlayCamera_Dtor
+ * [  8] 0x800642B0 size:0x5C    global __dt__12clPlayCameraFv
  * [  9] 0x8006430C size:0x614   global PlayCamera_Init
  * [ 10] 0x80064920 size:0x3B4   global Mtx34_Orthonormalize
  */
@@ -306,7 +305,6 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
 struct LineCam;
 void ShadowBillboard_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, void *worldObj);
 void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
-void Camera_RotateByYaw(PlayCamera *cam, float yaw);
 #include "game/types/Mtx34Orthonormalize.h"
 
 /* --- function bodies --- */
@@ -877,47 +875,6 @@ void ShadowBillboard_BeginBoostScale(ShadowBillboard *sb) {
 }
 
 #pragma exceptions on
-
-void Camera_RotateByYaw(PlayCamera *cam, float yaw) {
-    Mtx44S rot;
-    Mtx44S *dst = (Mtx44S *)cam->buffer;
-    float c;
-    float s;
-    int i;
-
-    for (i = 0; i < 16; i++) {
-        rot.v[i] = 0.0f;
-    }
-    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = cosf(0.017453292519943295 * yaw);
-    s = sinf(0.017453292519943295 * yaw);
-    rot.v[0] = c;
-    rot.v[8] = s;
-    rot.v[10] = c;
-    rot.v[2] = -s;
-    Mtx44S_Mul(&rot, &rot, dst);
-    *dst = rot;
-}
-
-#pragma exceptions reset
-
-#pragma exceptions on
-
-PlayCamera *PlayCamera_Dtor(PlayCamera *cam, short flags) {
-    if (cam != 0) {
-        if (&cam->buffer != 0) {
-            MemoryManager_TimedFree(cam->buffer);
-        }
-        if (flags > 0) {
-            MemoryManager_TimedFree(cam);
-        }
-    }
-    return cam;
-}
-
-#pragma exceptions reset
-
-#pragma exceptions on
 C_REGION_END
 #pragma cplusplus on
 
@@ -930,7 +887,7 @@ static inline void Mtx44_Identity(float *m) {
     m[0] = m[5] = m[10] = m[15] = 1.0f;
 }
 
-inline void clPlayCamera::RotateByYaw(float yaw) {
+void clPlayCamera::RotateByYaw(float yaw) {
     Mtx44S rot;
     Mtx44S *dst = (Mtx44S *)view.m;
     float c;
@@ -950,6 +907,9 @@ inline void clPlayCamera::RotateByYaw(float yaw) {
     Mtx44S_Mul(&rot, &rot, dst);
     *dst = rot;
 }
+
+/* The deleting destructor: the view matrix buffer is a PCMtxBuf. */
+clPlayCamera::~clPlayCamera() {}
 
 clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement *src_, unsigned char active_,
                            unsigned char isPlayer, unsigned char coinJumpEnabled_, float yaw)

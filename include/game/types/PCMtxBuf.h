@@ -5,7 +5,7 @@
  * original: with -sym on the destructor (PCMtxBuf_Dtor, 0x80064CD4) goes to
  * this header's .text, after ShadowBillboard.c's own functions and after
  * Mtx34Orthonormalize.h's. */
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 struct PCMtxBuf {
     float *m;

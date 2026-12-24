@@ -101,7 +101,7 @@ extern unsigned char Sci2Card_IsStatus2Three(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2Five(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2A(Sci2Card *card);
 extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
-extern unsigned char ServiceLatch_CheckTriggered(void);
+#include "game/BootDispatcher.h"
 extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
 extern int Sci2Card_BuildRetryReceiptLine(int line);
@@ -252,7 +252,6 @@ static inline unsigned char Receipt_PollState(void) {
 extern void *memset(void *, int, unsigned long);
 extern int sprintf(char *, const char *, ...);
 extern char *strcat(char *, const char *);
-extern int isJapanese(void);
 extern const char *Sci2Card_GetReceiptStringEntry_p0(int);
 extern void Sci2Card_SendCmdLedSet(Sci2Card *, int, int);
 extern void Sci2Card_SendCmdRegister(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);

@@ -271,7 +271,6 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
 #include "game/ItemEffectBusPrivate.h"
 #include "game/ItemEffectBus.h"
 #include "game/clGame.h"
-struct HeldRadii { Vec entry[11]; };
 extern "C" {
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, signed char, float);
@@ -441,7 +440,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
     }
     case 3: {
         /* Copied whole (132 bytes) before the subphase dispatch. */
-        HeldRadii radii = { {
+        Vec radii[11] = {
             { 0.0f, 2.5f, 0.0f },
             { 0.0f, 3.0f, 0.0f },
             { 0.0f, 1.5f, 0.0f },
@@ -453,7 +452,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             { 0.0f, 3.0f, 0.0f },
             { 0.0f, 3.0f, 0.0f },
             { 0.0f, 1.0f, 0.0f },
-        } };
+        };
         switch (item->subStep) {
         case 0: {
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
@@ -463,7 +462,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             context->u00.attached = 0;
             Vec initialPosition;
             Mtx44_GetTranslation_RowMajor(&initialPosition, KartDriver_GetJointByIdx(context->target, 15));
-            float radius = radii.entry[KartCharacterParam_GetIdentityIndex(context->target)].y;
+            float radius = radii[KartCharacterParam_GetIdentityIndex(context->target)].y;
             float ownerScale = KartFxParam_GetConst1p5(context->driver);
             initialPosition.y = ownerScale * radius + initialPosition.y;
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialPosition);
@@ -492,7 +491,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             if (1.0f < context->u14.t) context->u14.t = 1.0f;
             Vec targetPosition;
             Mtx44_GetTranslation_RowMajor(&targetPosition, KartDriver_GetJointByIdx(context->target, 15));
-            float radius = radii.entry[KartCharacterParam_GetIdentityIndex(context->target)].y;
+            float radius = radii[KartCharacterParam_GetIdentityIndex(context->target)].y;
             float ownerScale = KartFxParam_GetConst1p5(context->driver);
             targetPosition.y = ownerScale * radius + targetPosition.y;
             Vec scaledOffset;
@@ -576,7 +575,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
                     context->u00.attached = 0;
                     Vec newPosition;
                     Mtx44_GetTranslation_RowMajor(&newPosition, KartDriver_GetJointByIdx(context->target, 15));
-                    targetValue = radii.entry[KartCharacterParam_GetIdentityIndex(context->target)].y;
+                    targetValue = radii[KartCharacterParam_GetIdentityIndex(context->target)].y;
                     float nextScale = KartFxParam_GetConst1p5(context->driver);
                     newPosition.y = nextScale * targetValue + newPosition.y;
                     Vec3_Subtract_DestFirst(&context->anchor, &item->position, &newPosition);

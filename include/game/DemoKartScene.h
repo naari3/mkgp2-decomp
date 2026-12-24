@@ -88,10 +88,7 @@ void SetResourceLoadingFlag(unsigned char on);
 DrawMan *DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
-void ItemObjectManager_Update(void);
-void ItemObjectManager_Render(void);
-void ItemObjectManager_Reset(void);
+#include "game/ItemObjectManager.h"
 void CourseObjectManager_Init(void);
 unsigned char clNormal3D_SetAnimLoop(clNormal3D *n, float x, struct clNormal3D *a, float y, float z, float w);
 void clNormal3D_Exec(clNormal3D *n);

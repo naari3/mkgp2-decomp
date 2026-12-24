@@ -62,10 +62,9 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
+#include "game/ItemObjectManager.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
-extern ItemObject *ItemObject_SpawnWithAlias(int, int);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 #ifdef __MWERKS__

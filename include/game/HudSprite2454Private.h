@@ -20,7 +20,7 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"
 void Tween_Set(HudTween *, int, float, float);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 inline void HudTweenTick(HudTween *t) {
     t->frame++;

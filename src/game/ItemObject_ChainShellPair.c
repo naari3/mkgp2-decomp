@@ -141,7 +141,6 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 #include "game/ItemHitRegistry.h"
 extern void Effect_SmokeRing3_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"

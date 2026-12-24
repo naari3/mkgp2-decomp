@@ -233,7 +233,6 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
  * hits, landing and timeouts end it with their own end codes in mode. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 #include "game/ItemAlias.h"
 
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub)

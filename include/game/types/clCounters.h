@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLCOUNTERS_H
 #define GAME_TYPES_CLCOUNTERS_H
 
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 /*
  * The frame counters of the menu and flow tasks: clCounterInterface (a

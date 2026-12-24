@@ -45,6 +45,13 @@ static inline float LookupSpeed(KartMovement *k) {
     return s;
 }
 
+/* The reverse switch: the steering flag and the movement flag together
+ * (was its own unit, KartMovement_SetReverse.c, right before this file). */
+void KartMovement::SetReverse(unsigned char v) {
+    reverseSteer = v;
+    reverse = reverseSteer;
+}
+
 float KartMovement::CalcMaxSpeed(int) {
     return lbl_806D96DC * LookupSpeed(this);
 }

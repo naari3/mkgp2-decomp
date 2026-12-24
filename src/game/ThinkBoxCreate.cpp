@@ -1051,7 +1051,6 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
 
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 extern "C" {
-extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
 extern int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 extern int GroupBonusRule_Find(void);
@@ -1138,7 +1137,6 @@ static inline float GetRangeSq(int setting) { float range = GroupBonusRule_GetRa
 }
 void clEnemyThinkBoxVSsvr::Update() {
     KartDriver *player;
-    Vec3 position;
     AIPairRecord *base;
     AIPairRecord *record;
     int i;
@@ -1149,12 +1147,7 @@ void clEnemyThinkBoxVSsvr::Update() {
         player = (GetPlayerCarObject())->GetDriver();
     else
         player = 0;
-    {
-        struct Words {
-            int w[3];
-        };
-        *(Words *)&position = *(const Words *)&kThinkBoxZero;
-    }
+    Vec3 position = {0.0f, 0.0f, 0.0f};
     if (player) {
         position.x = KartDriver_GetKartRootMtx(player)[3];
         position.z = KartDriver_GetKartRootMtx(player)[11];
@@ -1572,4 +1565,3 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
     Speed(this, kart);
 }
 
-extern "C" const Vec3 kThinkBoxZero = {0.0f, 0.0f, 0.0f};

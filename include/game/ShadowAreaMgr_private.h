@@ -71,7 +71,7 @@ typedef struct ShadowAreaSrc {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 struct HSD_JObj;
 #include "game/clNormal3D.h"
 
