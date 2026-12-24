@@ -28,7 +28,7 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, int b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }

@@ -56,7 +56,7 @@ extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *owner, Vec *pos, Vec dir) { Vec3_AddNormalizedXZ(owner, pos, &dir); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 struct KartDriver;
-extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
 void Item_DecayVelocityScalar(struct ItemObject *, float);

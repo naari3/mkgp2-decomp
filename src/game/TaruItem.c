@@ -44,7 +44,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern void SoundMgr_PlaySE_Positional(int se, void *pos, int ch);
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 struct KartDriver;
-extern void ItemHit_Dispatch(ItemObject *, int, int, struct KartDriver *);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ShellPile.h"
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }

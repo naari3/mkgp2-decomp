@@ -46,7 +46,7 @@ extern void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int mod
 extern int ItemCollision_Check(struct ItemObject *self);
 #include "game/ItemAlias.h"
 extern void Item_ComputeYawRelativeApproach(Vec *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
-extern void ItemHit_Dispatch(struct ItemObject *self, int a, Vec *pos, int b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
 extern void Item_BounceOffWall(float f1, float f2, struct ItemObject *self, Vec *normal, int a, int b);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);

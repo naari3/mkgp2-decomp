@@ -38,7 +38,7 @@ extern void SpriteSlot_Container_Free(struct ItemObject *self);
 extern struct ItemObject *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
-extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, struct KartDriver *target);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float k1, float k2, float k3);
@@ -143,7 +143,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case 0:
             if (sub->u00.directHit != 0) {
-                ItemHit_Dispatch(self, 0, &self->position.x, sub->target);
+                ItemHit_Dispatch(self, 0, &self->position, sub->target);
             }
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             sub->anchor.y = 2.0f;

@@ -1213,8 +1213,7 @@ ItemCategoryBudget_Decrement(item->common.driver->itemStats, item->kind);
 typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/HitItem.h"
-extern void ItemHit_Dispatch(ItemObject *item, signed char mode,
-Vec *position, KartDriver *driver);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ItemEffectBus.h"
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {

@@ -16,7 +16,7 @@ unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 void *FindNearestDriverWithinConeAndRadius(const Vec *pos, void *kart, int flag, float yaw, float cone, float radius);
 void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
-void ItemHit_Dispatch(struct ItemObject *self, int kind, Vec *pos, struct KartDriver *kart);
+void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 struct ItemObject *ItemObject_AllocGabyou(void);
 void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);

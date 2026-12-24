@@ -20,7 +20,7 @@ struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
 struct Vec;
-extern void ItemHit_Dispatch(ItemObject *self, int kind, struct Vec *pos, struct KartDriver *kart);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 #include "game/Mtx_TransposeToMtx44.h"
 extern unsigned int CourseInteractMover_Update[];

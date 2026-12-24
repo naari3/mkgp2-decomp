@@ -62,7 +62,7 @@ void Item_HomingScanAndSteer(ItemObject *,float *,int);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 #include "game/ItemAlias.h"
-void ItemHit_Dispatch(ItemObject *,int,int,int);
+void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
