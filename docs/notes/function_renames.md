@@ -2301,3 +2301,6 @@ functions in include/game/TransitionEffect.h take and return struct clScreenEffe
 clScreenEffect::Create returns clScreenEffect *. The Transition()/getTransition() helpers
 and the g_screenEffect declarations in Scene_801638B4Private.h, Scene_80163C68Private.h
 and TaMode_FrameUpdate_private.h use clScreenEffect *.
+2026-12-24 (lane 1): clGameMain.h: GetCourseDataPtr returns the struct BuiltinLightDesc * it is
+defined with; RaceScene_RenderPass.cpp, TaModeInitPrivate.h and Scene_80164614Private.h include
+it instead of void * copies (clCSSceneAttract.cpp keeps its own).
