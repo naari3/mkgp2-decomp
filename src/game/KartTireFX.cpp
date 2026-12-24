@@ -48,16 +48,11 @@ static inline bool HSD_JObjMtxIsDirty(HSD_JObj *jobj)
     return result;
 }
 
-#define HSD_JObjSetMtxDirty(jobj)                        \
-    {                                                    \
-        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {    \
-            HSD_JObjSetMtxDirtySub(jobj);                \
-        }                                                \
-    }
-
-static inline void HSD_JObjSetMtxDirtyInline(HSD_JObj *jobj)
+static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj)
 {
-    HSD_JObjSetMtxDirty(jobj);
+    if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
+        HSD_JObjSetMtxDirtySub(jobj);
+    }
 }
 
 static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
@@ -202,7 +197,7 @@ int KartTireFX::ApplyAndRender() {
         HSD_JObjSetRotationX(this->rotRR, this->rearSpin);
     }
     this->ShowGearStageJObjs();
-    HSD_JObjSetMtxDirtyInline(Archive_GetRootJObj(this->model));
+    HSD_JObjSetMtxDirty(Archive_GetRootJObj(this->model));
     HSD_JObjCheckDependAll(Archive_GetRootJObj(this->model));
     Object_RenderJObjTree(this->model, 7);
     return 1;
