@@ -18,7 +18,6 @@ extern const char g_mnCardSysSourceFile[];
 void DebugPrintf(const char *fmt, ...);
 void card_save_trigger(int mode);
 #include "game/Sci2CardRW.h"
-int Sci2Card_GetPrintErrorCode(void);
 }
 
 #include "game/types/clMnCardClasses.h"
