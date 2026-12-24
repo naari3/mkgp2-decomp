@@ -15,43 +15,32 @@ int strcmp(const char *a, const char *b);
 }
 
 
-static inline void ClRomTable_PurgeEntries(int &count, int &i)
+static inline ClRomEntry *ClRomTable_Find(const char *path)
 {
-    ClRomEntry *table;
-    const char *path;
-    ClRomEntry *e;
-    ClRomEntry *entry;
-    int j;
-    ClRomEntry *found;
+    for (int j = 0; j < 40; j++) {
+        if (g_clRomTable[j].path != 0 && strcmp(g_clRomTable[j].path, path) == 0) return &g_clRomTable[j];
+    }
+    return 0;
+}
 
-    table = g_clRomTable;
-    count = 0;
-    for (i = 0, e = table; i < 40; i++, e++) {
-        path = e->path;
-        if (path != 0) {
-            entry = table;
-            for (j = 0; j < 40; j++, entry++) {
-                if (entry->path != 0 && strcmp(entry->path, path) == 0) {
-                    found = &g_clRomTable[j];
-                    goto found_entry;
-                }
-            }
-            found = 0;
-found_entry:
-            if (found != 0) {
-                delete found->rom;
-                found->rom = 0;
-                found->path = 0;
-            }
-            count++;
-        }
+static inline void ClRomTable_Remove(const char *path)
+{
+    ClRomEntry *found = ClRomTable_Find(path);
+    if (found != 0) {
+        delete found->rom;
+        found->rom = 0;
+        found->path = 0;
     }
 }
 
 extern "C" int ClRomTable_PurgeAll(void)
 {
-    int count;
-    int i;
-    ClRomTable_PurgeEntries(count, i);
+    int count = 0;
+    for (int i = 0; i < 40; i++) {
+        if (g_clRomTable[i].path != 0) {
+            ClRomTable_Remove(g_clRomTable[i].path);
+            count++;
+        }
+    }
     return count;
 }
