@@ -20,11 +20,11 @@ struct GreenShellWork {
     /* 0x04C */ struct DrawEffect *eff;
     /* 0x050 */ struct DrawEffect *spark;
     /* 0x054 */ unsigned char pad_054[0x8];
-    /* 0x05C */ void *gabyou;
+    /* 0x05C */ struct ItemObject *gabyou;
     /* 0x060 */ unsigned char pad_060[0x34];
     /* 0x094 */ void *owner;
-    /* 0x098 */ void *driver;
-    /* 0x09C */ void *target;
+    /* 0x098 */ struct KartDriver *driver;
+    /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;
     /* 0x0A1 */ unsigned char pad_0A1[0x4F];
     /* 0x0F0 */ unsigned char shellColor;
