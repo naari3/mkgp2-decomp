@@ -122,7 +122,6 @@ extern "C" {
 
 #include "game/KartMovement.h"
 #include "game/types/CarObject.h"
-typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
 #include "game/ChallengeGoalCamera.h"
@@ -135,11 +134,7 @@ extern void KartMovement_ResetOnGoal(struct KartDriver *obj);
 extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);
 extern int MiniGame_GetTimerValue(void);
 #include "game/MathLib.h"
-extern int NokoNokoChallenge_CalcResultText(void *self, int won, int arg);
-extern RCCoinTier **NokoNokoChallenge_GetCoinDivisor(void);
-extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, int holding);
-extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char won);
-extern int NokoNokoChallenge_TransitionToResult(void *self);
+#include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
@@ -487,12 +482,12 @@ int clCGameWC::Update()
             int coins;
             t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             coins = 0;
-            RCCoinTier **tbl = NokoNokoChallenge_GetCoinDivisor();
+            CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
             if (tbl != 0 && x42 == 1) {
                 int i;
-                for (i = 0; (*tbl)[i].coins > 0; i++) {
-                    if (t <= (*tbl)[i].limit) {
-                        coins = (*tbl)[i].coins;
+                for (i = 0; tbl->steps[i].coins > 0; i++) {
+                    if (t <= tbl->steps[i].threshold) {
+                        coins = tbl->steps[i].coins;
                         break;
                     }
                 }

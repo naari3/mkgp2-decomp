@@ -4,19 +4,21 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+#include "game/types/CoinTable.h"
+struct clCGame;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 int IsUraCourseFromSubMode(void);
-float *MiniGame_GetCourseData(void);
+const float *MiniGame_GetCourseData(void);
 int MiniGame_GetTimerValue(void);
-int NokoNokoChallenge_CalcResultText(void *, int, int);
-int *NokoNokoChallenge_GetCoinDivisor(void);
-unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
-void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
-int NokoNokoChallenge_TransitionToResult(void *self);
+int NokoNokoChallenge_CalcResultText(struct clCGame *self, unsigned char goal, int text);
+union CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
+unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, int brake);
+void NokoNokoChallenge_SaveResult(struct clCGame *self, int coins, unsigned int won);
+int NokoNokoChallenge_TransitionToResult(struct clCGame *self);
 void __dt__7clCGameFv(void *, int);
 
 #ifdef __cplusplus

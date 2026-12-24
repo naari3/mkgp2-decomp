@@ -1409,7 +1409,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     int hit;
     int n;
     int coins;
-    int *divisor;
+    CoinTable *divisor;
     int dir;
     KoopaFireball *fb;
     clCGameKP *me = this; /* the kart matrix is reached through a copy of
@@ -1727,7 +1727,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             divisor = NokoNokoChallenge_GetCoinDivisor();
             if (divisor != 0) {
                 if (n > 0 && n <= 4) {
-                    coins = divisor[n - 1];
+                    coins = divisor->byCount[n - 1];
                 } else {
                     coins = 0;
                 }
