@@ -6989,7 +6989,7 @@ adjacent, is the home.
 - The triple `extern void X(..., Vec *, ...); static inline void
   X_ByValue(..., Vec v, ...) { X(..., &v, ...); } #define X X_ByValue`
   stood in every caller (Item_ComputeYawRelativeApproach in 30 files,
-  ItemObject_GetGroundTypeAt 26, Item_BounceOffWall 25, ...). Thirteen of
+  ItemObject_GetGroundTypeAt 26, Item_BounceOffWall 25, ...). Eleven of
   them are now `include/game/byvalue/X.h`: the prototype as the owner
   header has it, the helper, the macro. 65 units include them and give
   the same object; the helper's parameter names and a `void *` first
