@@ -1,19 +1,22 @@
 #ifndef GAME_SOUNDMGR_SE_H
 #define GAME_SOUNDMGR_SE_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+/* Declarations of this unit's functions that other units call, with the
+ * definitions' types: the position goes by value (MWCC passes the address
+ * of a copy the caller makes). Units that pass the address of their own
+ * copy keep a pointer prototype where the by-value call puts the copies
+ * in other stack slots (docs/open_work.md, "SoundMgr_*"). */
 
-struct Vec;
+#include "game/types/Vec.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-int SoundMgr_CountActiveSEInstances(int se);
-void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
-void SoundMgr_PlaySE_WithChannel(int, struct Vec *, int);
-void SoundMgr_StopSE_OrSpecial(int se, int ch);
+int SoundMgr_CountActiveSEInstances(unsigned int id);
+void SoundMgr_PlaySE_Positional(unsigned int se, struct Vec pos, int ch);
+void SoundMgr_PlaySE_WithChannel(unsigned int id, struct Vec pos, int ch);
+void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 
 #ifdef __cplusplus
 }

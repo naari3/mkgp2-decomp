@@ -30,9 +30,9 @@ extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 extern short ItemAlias_HitRemapLookup(int);
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
-extern void SoundMgr_PlaySE_Positional(int, Vec, int);
 extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);

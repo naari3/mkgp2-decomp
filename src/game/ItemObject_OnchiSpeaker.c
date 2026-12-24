@@ -33,6 +33,7 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *a0, float (*a1)[4], Vec a2) 
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 #include "game/Mtx_TransposeToMtx44.h"
+#include "game/SoundMgr_SE.h"
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, int, float);
 extern void SpriteSlot_SetScale(struct SpriteSlot *, float);
@@ -290,7 +291,6 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern int ItemAlias_HitRemapLookup(int);
 extern float Vec3_ToYaw(Vec *);
-extern void SoundMgr_PlaySE_Positional(int, Vec, int);
 static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 

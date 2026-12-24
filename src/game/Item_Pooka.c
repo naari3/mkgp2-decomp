@@ -19,7 +19,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
 #include "game/ItemAlias.h"
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 
 
@@ -308,9 +307,7 @@ extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Effect_FourSpark_Res65_68_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
+#include "game/SoundMgr_SE.h"
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 
@@ -363,8 +360,7 @@ void Item_Tick_Pooka(ItemObject *self)
                         e->scale = self->scale;
                         e->driver = sub->target;
                     }
-                    snd = self->position;
-                    SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
+                    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
                     self->sprite.animated = 0;
                     self->state = ITEM_STATE_DONE;
                     self->step = 0;
@@ -392,8 +388,7 @@ void Item_Tick_Pooka(ItemObject *self)
                     e->scale = self->scale;
                     e->driver = sub->target;
                 }
-                snd = self->position;
-                SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
+                SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
                 self->step = 0;
@@ -405,7 +400,6 @@ void Item_Tick_Pooka(ItemObject *self)
         case 7:
             {
                 DrawEffect *e;
-                Vec snd;
 
                 e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
                 if (e != 0) {
@@ -413,8 +407,7 @@ void Item_Tick_Pooka(ItemObject *self)
                     e->scale = self->scale;
                     e->driver = sub->target;
                 }
-                snd = self->position;
-                SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
+                SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
                 self->step = 0;

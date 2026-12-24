@@ -8,16 +8,12 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
+#include "game/SoundMgr_SE.h"
 
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 
 void Item_Tick_Bero(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    Vec pos;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -37,8 +33,7 @@ void Item_Tick_Bero(ItemObject *self)
         }
         if (self->sprite.animated) {
             if (10.0f == self->sprite.frame) {
-                pos = self->position;
-                SoundMgr_PlaySE_Positional(0xB8, &pos, 0);
+                SoundMgr_PlaySE_Positional(0xB8, self->position, 0);
             }
             if (self->sprite.state == 2) {
                 self->sprite.animated = 0;

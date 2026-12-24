@@ -1,3 +1,4 @@
+#include "game/SoundMgr_SE.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
@@ -14,10 +15,6 @@
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 
 extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 
@@ -104,8 +101,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
                 GetSpawnPosition(&e->offset, 0.5f, 1.0f, 1.0f);
                 e->flags[3] = 1;
             }
-            pos = self->position;
-            SoundMgr_PlaySE_Positional(0x87, &pos, 0);
+            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
         }
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
@@ -231,14 +227,12 @@ extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 static inline void Item_Explode(ItemObject *self)
 {
     int i;
     DrawEffect *e;
-    Vec snd;
 
     for (i = 0; i < 3; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
@@ -255,8 +249,7 @@ static inline void Item_Explode(ItemObject *self)
             e->flags[3] = 1;
         }
     }
-    snd = self->position;
-    SoundMgr_PlaySE_Positional(0x87, &snd, 0);
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;
     self->step = 0;

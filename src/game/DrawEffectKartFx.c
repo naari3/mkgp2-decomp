@@ -183,20 +183,9 @@ static inline void ReleaseTrailGroup(KartFxState *view)
 
 #include "game/DrawEffectCoinFx.h"
 
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 
-extern signed char SoundMgr_CountActiveSEInstances(int se);
 
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 
-#ifdef __MWERKS__
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
-static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
-#endif
 
 extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
 
@@ -409,11 +398,8 @@ static inline unsigned char DriftFlag(ItemEffectBus *state) {
 
 extern float FAbs_FloatAsDouble(float x);
 
-extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int a);
 
-extern void SoundMgr_PlaySE_WithChannel(int sound, Vec position, int channel);
 
-void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
@@ -894,6 +880,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
 extern struct clDrawManager *g_drawManager;
 
 #include "game/cLNormal3DWrap.h"
+#include "game/SoundMgr_SE.h"
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
