@@ -219,7 +219,6 @@ static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj
  * anywhere in the function give that; what was asserted is not recoverable
  * (docs/thread_tips.md, "Sprite handle TU"). */
 #define RESSLOT_ASSERT(cond) ((void)0)
-#pragma push
 unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
     int group;
     int i;
@@ -259,7 +258,6 @@ unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
     }
     return 1;
 }
-#pragma pop
 
 ResourceSlot::ResourceSlot() {
     id = -1;

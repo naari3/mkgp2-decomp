@@ -188,7 +188,6 @@ void EnemyItemTable_Release(void) {
 #pragma pop
 
 /* ---- EnemyItemTable_Get.c ---- */
-#pragma push
 
 EnemyItemTable *EnemyItemTable_Get(void) {
     if (g_enemyItemTableInstance == 0) {
@@ -196,4 +195,3 @@ EnemyItemTable *EnemyItemTable_Get(void) {
     }
     return g_enemyItemTableInstance;
 }
-#pragma pop

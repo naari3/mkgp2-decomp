@@ -27,10 +27,8 @@ extern char *GetCourseBgmFilePath(void);
  * between the collision and item passes; it stands right before
  * CalcSoundDirection (a debug drawing of the BGM direction would fit). The
  * file before it ends with its header functions. No exception table entry. */
-#pragma push
 void SoundDirection_DebugDraw(void) {
 }
-#pragma pop
 
 float CalcSoundDirection(struct KartDriver *kart, struct PathManager *path, float *outVolume, int index) {
     float out[3];
