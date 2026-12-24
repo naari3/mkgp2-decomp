@@ -435,6 +435,18 @@ used to force an order.
   `clRsCardT1::run` strings, while the compiler emits it after "clRsCard"
   at the end of the unit, so the original emitted clSceneInterface's RTTI
   earlier (a dynamic_cast or vtable of it before clRsCardT1::Update).
+  Measured 12-24 15:45Z (lane 2, the merged file compiled alone, .rodata
+  strings read): without the two hand-written names the compiler gives
+  ..., clMnCardRenew, run x2, "clRsCard", "clSceneInterface",
+  "clYTaskManager<clMnTaskInterface>"; with CLSCENEINTERFACE_WEAK_TABLE
+  ..., run x2, "clSceneInterface", "clRsCard", "clYTaskManager<...>"
+  (the two class names in the target's order, but behind the run strings).
+  The run strings as literals in clRsCardT1::Update (not named objects)
+  give the same order; `inline` on Update drops them. Two things stay:
+  the scene interface's name has to be emitted before Update's literals,
+  and the target has no "clYTaskManager<clMnTaskInterface>" name in this
+  unit, which the inline clMnTaskManager constructor brings (the base
+  vtable it stores).
 - **The caption strings at the head of sdata2_806D9988.c (clFlowCard) and
   sdata2_806DBFE0.c (ContinueScene)** are the same six (" ", "%d00円",
   "作る", "する", "しない", "Please"), each at its pool's start: a header of
