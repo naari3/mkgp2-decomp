@@ -291,9 +291,6 @@ void *GetInputManager();
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get();
-const char *StrPcb_GetErrorCodeString(struct StrPcb *);
-unsigned char StrPcb_HasError(struct StrPcb *);
-unsigned char StrPcb_GetCommErrorFlag(struct StrPcb *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void CreditHud_Draw(CreditHud *);

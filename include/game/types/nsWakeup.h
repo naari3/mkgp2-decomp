@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_NSWAKEUP_H
 #define GAME_TYPES_NSWAKEUP_H
 #include "game/types/pmf.h"
+#include "game/StrPcbDevice.h"
 #include "game/TextDraw801F.h"
 #include "game/ServiceButtonPrivate.h"
 #include "libc/stdarg.h"
@@ -53,13 +54,6 @@ extern const char  g_cameraCheckTimeoutMsg[], g_cameraCheckRetryMsg[], g_printer
 extern const char g_printerCheckerMsgs[], g_printerCleaningMsg[], g_printerCleaningErrorMsg[], g_printerExecModeErrorMsg[], lbl_80312F5C[];
 extern const char lbl_80312F8C[], lbl_80312FA0[];
 void DebugPrintf(const char *, ...);
-int StrPcb_TimerTick(void *);
-const char *StrPcb_GetErrorCodeString(void *);
-unsigned char StrPcb_HasError(void *);
-unsigned char StrPcb_GetCommErrorFlag(void *);
-unsigned char StrPcb_IsInErrorState(void *);
-void StrPcb_BeginTimedNeutral(void *);
-void StrPcb_DrainInputBuffer(void *);
 unsigned char Sci2Card_IsStatusOkNonTerm(void *);
 int Sci2Card_ClassifyStatusToCode();
 int Sci2Card_GetPrintErrorCode();

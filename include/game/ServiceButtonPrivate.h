@@ -1,6 +1,7 @@
 #ifndef SERVICE_BUTTON_PRIVATE_H
 #define SERVICE_BUTTON_PRIVATE_H
 #include "game/types/size_t.h"
+#include "game/StrPcbDevice.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clTestMode.h"
 class ServiceOwned { public: virtual ~ServiceOwned(); };
@@ -29,8 +30,7 @@ void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
 void VIWaitForRetrace(); void GXInvalidateTexAll();
 void Sci2Card_Tick(void *); void AcLib_Update();
 unsigned int OSGetTick();
-void *StrPcb_GetInstance();
-void StrPcb_OutputTick(void *); void ClSound_Update(); void FrameUpdate();
+void ClSound_Update(); void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 void PcbComm_Shutdown(); void FreeMediaBuffers();
 void Sci2Card_Shutdown();

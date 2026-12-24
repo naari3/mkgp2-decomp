@@ -1,4 +1,5 @@
 #include "game/types/clFlowProcess.h"
+#include "game/StrPcbDevice.h"
 #include "game/singleton.h"
 
 #include "game/types/InputState.h"
@@ -15,9 +16,6 @@ extern unsigned char g_flowTitleActive;
 void *Alloc(unsigned long size);
 void RaceFlow_ResetState_FullColdInit(void);
 void RaceSlot_ResetAll(void);
-void *StrPcb_GetInstance(void);
-void StrPcb_ForceRun_Neutral(void *pcb);
-void StrPcb_ResetCommands_Neutral(void *pcb, int arg);
 }
 
 static inline InputState *input_state() {
@@ -56,8 +54,6 @@ void PlayerData_ResetForFlow(void);
 void SetCardVolumeFlagByte(int arg);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
-void StrPcb_ResetCommands_NeutralDefault(void *pcb);
-void StrPcb_ResetCommands_Zero(void *pcb, int arg);
 /* Returns the attract-mode clAttract (ZoneList_Attract.cpp), a clJobRunner. */
 clJobRunner *clAttract_Create(void);
 }

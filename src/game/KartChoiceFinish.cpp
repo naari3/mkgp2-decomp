@@ -20,7 +20,6 @@ void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
 #include "game/clRom.h"
 #include "game/StrPcbDevice.h"
-void StrPcb_WaitForState1(void *);
 void SetSyncTarget(int);
 void ProcessSystemTick(int);
 void PlayStats_EndPlaySession();

@@ -22,6 +22,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
+#include "game/StrPcbDevice.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/HomingMarker.h"
@@ -138,9 +139,6 @@ void RaceFlow_ResetState_FullColdInit(void);
 void RumbleUpdate(void);
 void SetCourseParams(int course, int a, int b, int c);
 extern void SetSyncTarget(int target);
-void *StrPcb_GetInstance(void);
-void StrPcb_ResetCommands_NeutralDefault(void *pcb);
-void StrPcb_ResetCommands_Zero(void *pcb, int arg);
 void TEXBindPaletteEntry_RGB(void *pal, void *out, int idx);
 void TEXLoadPalette_Retry(void **out, char *name);
 class clRankLog;

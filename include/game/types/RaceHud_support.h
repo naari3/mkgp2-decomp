@@ -2,6 +2,7 @@
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
 #include "game/misc3d/Backup_Region.h"
+#include "game/StrPcbDevice.h"
 
 #include "game/miyazakishare/DListUtil.h"
 
@@ -53,15 +54,12 @@ void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 extern int g_gameMode;
 float Saturate_Double(float v, float lo, float hi);
-void *StrPcb_GetInstance(void);
-void StrPcb_SetStatusBits(void *p, int bits, int flag);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
 void SpritePairOwner_Tick(void *box);
 class clRankLog;
 unsigned char get_title_result(clRankLog *p, int *a, int *b, int flag);
 void wcscpy(void *dst, const short *src);
 extern clRankLog *g_rankLog;
-void StrPcb_ClearStatusBits(void *p, int bits);
 void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);

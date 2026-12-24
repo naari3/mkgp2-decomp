@@ -1,6 +1,7 @@
 #include "game/StrPcbLifetimePrivate.h"
 extern "C" {
 #include "game/StrPcb.h"
+#include "game/StrPcbDevice.h"
 #include "game/types/BackupData.h"
 typedef struct StrPcbChanStatus {
     int word0;
@@ -149,7 +150,7 @@ int StrPcb_TimerTick(StrPcb *pcb);
 
 void StrPcb_BeginTimedNeutral(StrPcb *pcb);
 
-int StrPcb_HasError(StrPcb *pcb);
+u8 StrPcb_HasError(StrPcb *pcb);
 
 u8 StrPcb_GetCommErrorFlag(StrPcb *pcb);
 
@@ -185,7 +186,7 @@ void StrPcb_SetPositionOffset(StrPcb *pcb, int value);
 
 int StrPcb_GetReceivedPosData(StrPcb *pcb);
 
-void StrPcb_SetPositionTarget(StrPcb *pcb, int target);
+void StrPcb_SetPositionTarget(StrPcb *pcb, short target);
 
 u8 StrPcb_IsInErrorState(StrPcb *pcb);
 
@@ -195,7 +196,6 @@ void StrPcb_SetIntensityMode(StrPcb *pcb, int mode);
 
 void StrPcb_BeginEffect(StrPcb *pcb, int effect);
 
-void StrPcb_DrainInputBuffer(void);
 
 
 /*
@@ -498,7 +498,7 @@ void StrPcb_BeginTimedNeutral(StrPcb *pcb)
     }
 }
 
-int StrPcb_HasError(StrPcb *pcb)
+u8 StrPcb_HasError(StrPcb *pcb)
 {
     if ((char)pcb->errorCode[0] == 'E') {
         if ((char)pcb->errorCode[1] != '0' || (char)pcb->errorCode[2] != '0') {
@@ -696,7 +696,7 @@ int StrPcb_GetReceivedPosData(StrPcb *pcb)
     return pcb->receivedPosData;
 }
 
-void StrPcb_SetPositionTarget(StrPcb *pcb, int target)
+void StrPcb_SetPositionTarget(StrPcb *pcb, short target)
 {
     pcb->dirty = 1;
     pcb->positionTarget = target & 0x3FF;
@@ -725,7 +725,7 @@ void StrPcb_BeginEffect(StrPcb *pcb, int effect)
     pcb->effectState = 1;
 }
 
-void StrPcb_DrainInputBuffer(void)
+void StrPcb_DrainInputBuffer(StrPcb *)
 {
     int i;
     int count;

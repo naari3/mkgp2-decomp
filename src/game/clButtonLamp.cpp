@@ -15,7 +15,7 @@ extern "C" {
 
 extern "C" const unsigned char g_lamp0StatusBit, g_lamp1StatusBit;
 extern "C" void StatusOutput_Update(clButtonLamp *self) {
-    unsigned int on, off;
+    unsigned char on, off;
     int frame;
     if (self->enabled) {
         frame = self->frame;
@@ -50,8 +50,8 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
         off |= g_lamp1StatusBit;
     output1_done:;
         if (StrPcb_GetInstance()) {
-            if ((unsigned char)on) StrPcb_SetStatusBits(StrPcb_GetInstance(), on, self->status);
-            if ((unsigned char)off) StrPcb_ClearStatusBits(StrPcb_GetInstance(), off);
+            if (on) StrPcb_SetStatusBits(StrPcb_GetInstance(), on, self->status);
+            if (off) StrPcb_ClearStatusBits(StrPcb_GetInstance(), off);
         }
         self->frame++;
         if (self->frame >= 60) self->frame = 0;
