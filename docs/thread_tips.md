@@ -6956,9 +6956,16 @@ SlideIn(int) was that (docs/notes/function_renames.md).
   in that order needed the two constants read through labels (as literals
   they are numbered first and loaded last). With `pos->x`, `0.0f`,
   `pos->z` and `150.0f` written where the loop uses them, the hoisted
-  temporaries come out in the target's order and registers. (A call inside
-  the loop stops the member reads from moving, so this is for loops
-  without one, or for the constants only.)
+  temporaries come out in the target's order and registers.
+- Whether a member read moves out of a loop that calls a function depends
+  on the pointer's type: through a pointer to const (`const RRVec3 *pos`)
+  it moves, through a plain pointer it is read again on every pass.
+  clItemboxCheck::FindWithinRadiusXZ had the same four loads (x, 0.0f, z,
+  250000.0f in f28..f31) and locals that could only be ordered with label
+  reads; with the parameter declared `const Vec *pos` and everything
+  written in the loop it matches, which also says what the original
+  signature was. The "x, 0.0f, z, limit" order in front of a loop is the
+  sign to look for.
 - The whole unit then took its pool (0x806DA428..0x806DA54C, 68 reads, the
   autodata file is gone). Every function's code is the target's with the
   labels as literals, no pragma, and two more plain forms: `if (savedStep)`

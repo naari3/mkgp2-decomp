@@ -15,7 +15,7 @@ struct clItemboxCheck {
 
     clItemboxCheck(const ItemBoxSpawnEntry *spawn);
     ~clItemboxCheck();
-    int FindWithinRadiusXZ(Vec *pos);
+    int FindWithinRadiusXZ(const Vec *pos);
 };
 
 extern "C" {

@@ -393,7 +393,7 @@ Caster_Setup	Setup__6CasterFP8HSD_JObjUc
 NokoNoko_Update	Update__8NokoNokoFv
 NokoNoko_InitEntity	__ct__8NokoNokoFP3Vec
 ZoneTable_FindContaining	FindContaining__9ZoneTableFP4Vec3
-clItemboxCheck_FindWithinRadiusXZ	FindWithinRadiusXZ__14clItemboxCheckFP3Vec
+clItemboxCheck_FindWithinRadiusXZ	FindWithinRadiusXZ__14clItemboxCheckFPC3Vec
 EffectHandle_Draw	Draw__12HomingMarkerFv
 clCSPartsPlatform_IsDone	IsDone__17clCSPartsPlatformFv
 WeatherSystem_Init	__ct__13WeatherSystemFUc
@@ -1607,6 +1607,16 @@ moved from 0x80157EA8 to 0x80157F1C.
 
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
+
+## clItemboxCheck::FindWithinRadiusXZ takes a pointer to const (12-24, fable thread)
+
+- `FindWithinRadiusXZ__14clItemboxCheckFP3Vec` ->
+  `FindWithinRadiusXZ__14clItemboxCheckFPC3Vec` (`int FindWithinRadiusXZ(const
+  Vec *pos)`; the code only matches naturally with the const).
+- `src/game/autodata/sdata2_806D8B00.c` is gone: clItemboxCheck.cpp writes
+  0.0f and 250000.0f (were `lbl_806D8B00`, `lbl_806D8B04`) as literals.
+- RivalRun.cpp no longer reads `lbl_806D73A0`; `lbl_806D738C` is still read by
+  RIRival's constructor.
 
 ## clEnemyRunInterface owns its float pool (12-24, fable thread)
 
