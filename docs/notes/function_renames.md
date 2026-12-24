@@ -1637,6 +1637,11 @@ three hunks fail before and after), DrawEffectBurstFx.c, DrawEffectSpriteFx.c an
 DrawEffectItemFx.c. KartItem.cpp (patched by the port: the hunks still
 apply) calls its own `ClearCurrentItem` at four more places.
 
+clFlowCup.cpp: new inline `ShowTile`; the view structs `CupTileOwner` and
+`CupTileSlot` (include/game/CupTileState_private.h) are removed, their
+fields are `clFlowCup::mode`, `lastCupOpen`, `lastCupOpenSecond` and
+`CupSlot`.
+
 ## By-value helpers shared by both compilers (12-24 21:15Z, fable thread)
 
 No renames. In 30 units the `#ifdef __MWERKS__` / `#else` pairs around a

@@ -6996,6 +6996,11 @@ adjacent, is the home.
   marker and display lines behind grows .text by 136 bytes. The two
   `slot != -1` copies read `currentISESlot` again inside the inline and
   still give the same object, so the `slot` local was not in the original.
+- clFlowCup.cpp: the five tile blocks of `SetTileState` and the one in
+  `TickSlot` are one inline, `ShowTile(self, slot, index, anim, dy)`. The
+  `0.0f + y` that needed an `OffsetY` helper is the inline's `dy`
+  parameter (the other callers pass 15.0f). `SetTileState` reads the real
+  class now; the `CupTileOwner` / `CupTileSlot` views are gone.
 - KartPreviewObj.cpp: the seven `SetAnim` + speed/blend/frameEnd blocks do
   NOT fold into one inline. Four float parameters gives the same size but
   another order of loads; a reference to the four tuning floats as one
