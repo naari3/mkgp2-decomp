@@ -5,7 +5,7 @@
  * game/clMnCardT0.cpp casts to it. */
 #include "game/FlowScene.h"
 
-extern "C" const int g_cardMenuTimeouts[];
+#include "game/UISeHelpers.h"
 struct clMnCardT00 : clMnCardT0Interface {
     clMnCardT00(int arg) : clMnCardT0Interface(arg), kind(2), retries(0), reading(0), flash(0) {
         state = 0; subState = 0; timer = g_cardMenuTimeouts[0] + 1;

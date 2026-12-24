@@ -33,7 +33,7 @@ static inline void UpdateKart(FlowPanel *kart) {
 }
 
 extern "C" {
-extern const int g_cardMenuRetryTimeouts[];
+#include "game/UISeHelpers.h"
 
 extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);

@@ -21,7 +21,7 @@ unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
 void UiSE_CountdownTick(int);
 extern const int g_mnProceedButtons;
-extern const int g_cardMenuRetryTimeouts[];
+#include "game/UISeHelpers.h"
 extern PlayerData g_playerData;
 struct InputManager;
 struct InputManager *GetInputManager(void);
