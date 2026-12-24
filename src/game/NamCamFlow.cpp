@@ -469,9 +469,9 @@ void clEzNamCam2::Update() {
     NamCam_DrawPrompt(self);
     if (self->state >= 0 && self->state <= 2) {
         capture = self->capture;
-        if (!g_namCamLoadDelayInit) { g_namCamLoadDelay = 0; g_namCamLoadDelayInit = 1; }
-        if (g_namCamLoadDelay > 0) --g_namCamLoadDelay;
-        if (g_namCamLoadDelay <= 0) {
+        static int loadDelay = 0; /* frames to wait before the next capture is loaded */
+        if (loadDelay > 0) --loadDelay;
+        if (loadDelay <= 0) {
             void *handle;
             unsigned char descriptor[12];
             if (NamCam_GetImageHandle(&handle, 0) == 1) {
@@ -493,7 +493,7 @@ void clEzNamCam2::Update() {
                 }
                 capture->ready = 1;
             }
-            g_namCamLoadDelay = 0;
+            loadDelay = 0;
         }
     }
     self->list->Update();

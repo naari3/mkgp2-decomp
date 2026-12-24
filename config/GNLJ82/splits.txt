@@ -3194,6 +3194,7 @@ game/NamCamFlow.cpp:
 	.rodata     start:0x803BDF20 end:0x803BE6BC
 	.data       start:0x804E52C0 end:0x804E53B0
 	.sdata      start:0x806D0010 end:0x806D0050
+	.sbss       start:0x806D1960 end:0x806D1968
 
 game/clEzTop.cpp:
 	extab       start:0x800173D8 end:0x800174E4

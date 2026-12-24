@@ -2844,3 +2844,4 @@ callers stay void *.
 2026-12-24 (lane 1): Cull_SphereInFrustum.h declares the definitions' own types (Vec3f *, Cull_BeginFrame(float (*)[4], float *)) and the unit includes it; clCamera::projection is `float projection[18]` (was `unsigned char[0x48]`), Scene3D.c passes the view matrix as `float (*)[4]`; clWCBlossom.cpp includes the header instead of its own declaration.
 
 2026-12-24 (lane 3): data: g_taIdleSinceHi + g_taIdleSinceLo (.sbss 0x806D13C0/0x806D13C4) -> g_taIdleSince (one unsigned long long OSTime at 0x806D13C0); TaMode_FrameUpdate.cpp now defines its .sbss 0x806D1388..0x806D13D0.
+2026-12-24 (lane 1): NamCamFlow.cpp owns .sbss 0x806D1960..0x806D1968: g_namCamLoadDelay / g_namCamLoadDelayInit are the function-local `static int loadDelay = 0;` of clNamCamFlow's draw and its guard (symbols.txt scope:local; the externs in NamCamFlow_missing_private.h are gone).
