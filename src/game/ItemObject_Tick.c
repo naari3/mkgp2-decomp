@@ -110,8 +110,9 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 extern void *memcpy(void *dst, const void *src, unsigned long n);
-extern void Item_PropagateHitToDriversInRadius(void *item, void *driver);
-extern float KartCharacterParam_GetKinopioBoostBonus(void *driver);
+struct KartDriver;
+extern void Item_PropagateHitToDriversInRadius(void *item, struct KartDriver *driver);
+extern float KartCharacterParam_GetKinopioBoostBonus(struct KartDriver *driver);
 
 void ItemObject_TickHornBlastShockwave(ItemObject *self)
 {
@@ -254,7 +255,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
 extern Vec g_lightAttachmentRestOffset;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void Item_PropagateHitToAllDrivers(ItemObject *self, void *driver);
+extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 extern void Effect_TwoChild_Res35_36_Init(unsigned char *self);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 /* by-value call sites; the parameter is laid out like the argument copy */

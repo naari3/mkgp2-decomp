@@ -237,7 +237,7 @@ void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 unsigned char IsRaceStarted(void);
-float CalcSoundDirection(void *render, void *path, float *steer, int flag);
+float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
 #include "game/ThinkBoxCreate.h"

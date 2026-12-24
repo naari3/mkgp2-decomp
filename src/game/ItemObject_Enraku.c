@@ -20,7 +20,8 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_SmokeCloud_Update(unsigned char *self);
 extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
+struct KartDriver;
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -28,10 +29,10 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 #ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
+extern void Item_ComputeYawRelativeApproach(void *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
+extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif

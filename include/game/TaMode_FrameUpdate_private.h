@@ -54,7 +54,7 @@ void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
-float CalcSoundDirection(void *render, void *path, float *steer, int flag);
+float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);
 void CarObject_FrameUpdate(void *car, unsigned int held);
 int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
@@ -154,11 +154,6 @@ int KartMovement_GetCurrentItemId(::KartDriver *);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(::KartDriver *, int, int);
 void RankLog_OnPlayerVictory(clRankLog *, int, int);
-#ifdef __MWERKS__
-void KartMovement_EquipItem(::KartDriver *, int);
-#else /* this namespace declares KartMovement_EquipItem with other types: a view of the same object */
-static inline void KartMovement_EquipItem(::KartDriver * a0, int a1) { ((void (*)(::KartDriver *, int))&::KartMovement_EquipItem)(a0, a1); }
-#endif
 void ItemEffectBus_ClearMask(void *, unsigned long long);
 void ItemEffectBus_OrMask(void *, unsigned long long);
 void *StrPcb_GetInstance(void);

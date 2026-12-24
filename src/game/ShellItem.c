@@ -30,12 +30,13 @@ extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
 static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
+struct KartDriver;
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 extern void SpriteSlot_Container_Free(void *self);
 extern void *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
-extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, void *target);
+extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, struct KartDriver *target);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -47,7 +48,7 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
-extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
+extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_BounceOffWall(float k1, float k2, void *self, float *normal, int se, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);

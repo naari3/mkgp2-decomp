@@ -656,13 +656,14 @@ extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
+struct KartDriver;
+extern void ItemHit_Dispatch(void *self, int kind, void *pos, struct KartDriver *kart);
 extern float Vec3_ToYaw(void *v);
 #ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
+extern void Item_ComputeYawRelativeApproach(void *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
+extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif

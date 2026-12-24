@@ -59,11 +59,12 @@ extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *owner, Vec *pos, Vec dir) { Vec3_AddNormalizedXZ(owner, pos, &dir); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
-extern void ItemHit_Dispatch(ItemObject *, int, Vec *, void *);
+struct KartDriver;
+extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetScale(void *, float);
 void Item_DecayVelocityScalar(void *, float);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 #include "game/BananaTripleDispatchPrivate.h"
 
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state)
@@ -267,11 +268,11 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 #endif
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
+extern void Item_ComputeYawRelativeApproach(void *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);
+static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, struct KartDriver *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
@@ -295,11 +296,11 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec a, Vec b, int flag, float s);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 #ifdef __MWERKS__
-extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec src, void *kart);
+extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec src, struct KartDriver *kart);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, void *);
-static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
+extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, struct KartDriver *);
+static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, struct KartDriver *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);

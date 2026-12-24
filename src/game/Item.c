@@ -1808,8 +1808,8 @@ extern unsigned char g_finalLapCoinJumpEnabled;
 
 extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
-extern void HitMessageOverlay_Show(void *owner, void *kart, int flag);
-extern void KartSlot_RecordItemHit(void *kart, int kind, unsigned char cls);
+extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
+extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
 extern int JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }

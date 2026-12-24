@@ -73,7 +73,7 @@ void CourseObjectManager_Init(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
-void KartMovement_EquipItem(void *obj, int item);
+void KartMovement_EquipItem(struct KartDriver *obj, int item);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
 void *Archive_GetRootJObj(void *o);
@@ -205,7 +205,7 @@ clInputInterface *InputMgr_GetPlayer(void *, int);
 float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 #include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);
-void RenderObj_UseItem(void *, int, int);
+void RenderObj_UseItem(struct KartDriver *, int, int);
 #include "game/LakituStart.h"
 void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"

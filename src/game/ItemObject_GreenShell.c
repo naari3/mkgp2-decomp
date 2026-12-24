@@ -26,17 +26,18 @@ static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, fl
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 #ifdef __MWERKS__
-extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec src, void *kart);
+struct KartDriver;
+extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec src, struct KartDriver *kart);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, void *);
+extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, struct KartDriver *);
 static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
@@ -48,10 +49,10 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
+extern void Item_ComputeYawRelativeApproach(void *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
+extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
@@ -98,7 +99,7 @@ extern void Effect_SparkSprayCompound_Update(unsigned char *self);
 extern void Effect_SpinBurst_Update(unsigned char *self);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, struct KartDriver *b);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #ifdef __MWERKS__

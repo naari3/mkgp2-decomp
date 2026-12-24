@@ -270,7 +270,7 @@ extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
 extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 extern void RankLog_OnHit(clRankLog *, int);
-extern void RankLog_OnMatchEnd(clRankLog *, int, void *, void *);
+extern void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);
 extern void RankLog_OnPlayerDefeated(clRankLog *, int);
 extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, void *arg, float steering, float spin);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
