@@ -6753,12 +6753,42 @@ literals. Writing them as literals (26 labels, values from the image:
   panel, so no code changed; resultscene.cpp became an MslObject for the
   include. Only the `@N` keys moved (`fix_at_keys.py --place HEAD`, then
   `extab_renumber.py --write`).
-- The two vector destructors still carry the old symbol names
-  `__dt__10ResultBuf1Fv` / `__dt__10ResultBuf2Fv` (symbols.txt and the
-  mappings in tools/extab_user_renames.json). Renaming them is a symbols
-  change of its own.
+- The two vector destructors are `TextManagerVector_Dtor` and
+  `SpriteVector_Dtor` in symbols.txt (before 12-24 `__dt__10ResultBuf1Fv` /
+  `__dt__10ResultBuf2Fv`); tools/extab_user_renames.json maps the real
+  names to them.
 - A quick way to find who still uses a default view: point the default at an
   undeclared name and run `ninja -k 0`; the failing units are the users.
+
+## StrippedHeaderFunction in the three result flows: two readings ruled out (12-24)
+
+HudFlow / HudResultFlow / HudAlternate (clResultType00..02), looked at again
+with the generation trace (`tools/inltrace.py game/HudFlow
+'DEFERPOP|SRCFN|DATA __vt'`):
+
+- Without the stand-in the order is Destroy (inline, generated first when
+  the class table is written, in the class header's .text), then Leave,
+  Enter, the destructor and the constructor from the unit's file, and the
+  thunk lands behind the constructor: the thunk goes into the .text that is
+  current at the end, the constructor's.
+- Destroy written as the first ordinary function of the unit (so that it is
+  generated last and the thunk follows it) gives the target's code order
+  with no stand-in, in one .text, but the wrong extab order: the target's
+  tables are Destroy, Leave, Enter, destructor, constructor (sizes 8, 8,
+  0x18, 8, 0x1C), so Destroy is generated first there. It is the inline
+  member it is now.
+- "An inline function the constructor names and does not expand, generated
+  behind it and dropped by the linker": the only things all three
+  constructors name are clResultInterface's constructor (called) and
+  destructor (in the exception table), and both are ordinary functions of
+  RaceHudDraw.cpp, the next unit (Draw, Update, destructor, constructor in
+  the reverse of their definitions). Nothing else is named by
+  clResultType02's constructor.
+
+So what is generated last is not one of the visible functions and not
+something the constructor names; a function read first and stripped is
+still the only reading, and the stand-in stays. resultscene.cpp and clGame.c
+have the same shape (the static initializer behind a header destructor).
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -8003,6 +8033,43 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   base has to sit in its own header. clNameDisp's ten-pure-virtual clCounterInterface is a second class
   of the same name in the target, so its rename stays.
 
+### Per-function compiler-setting marks against unit-wide settings (lane 3, 12-24)
+
+Each pragma below was removed and the unit rebuilt with one unit-wide change
+at a time: the matching `-opt no...` flag for the whole unit, `-sym on`,
+`-inline noauto`, `-inline deferred`, `-O4,s`, compilers GC/1.3.2, 2.0, 2.5,
+2.7 (and `-proc 603/603e/604/750/7400/generic` for the scheduling 603
+ones). Compared function by function with `-sym off` added (a `-sym on`
+unit otherwise shows section noise). None matches; the pragma stays.
+Remaining functions off without the pragma, then with the unit-wide flag:
+
+- clFlowCourse (opt_propagation, Update and ~clFlowCourse): 2 functions;
+  `-opt nopropagation` fixes both but breaks Draw, the ctor and
+  CourseBanner_Update. One push/pop over both would cover
+  CourseBanner_Update too.
+- EnmyFaceEffect DrawPoly (lifetimes + propagation): 1; unit-wide 4 others.
+- clCSSceneCardBrowse DrawTimeAttackData (loop_invariants): 1; `-opt
+  noloop` breaks the other three Draw*Data.
+- clCrsDisp ~clCrsDisp (common_subs): 1; `-opt nocse` breaks three.
+- clEnemyThink Collide (common_subs): 1 (+ the AIOwn dtor noise); `-opt
+  nocse` breaks ApplyIncomingItem and KartController_Update.
+- clMrrDisp2 ItemPanel_Draw (lifetimes): 1; unit-wide breaks two.
+- clNormal3D clNormal3D_Exec (lifetimes): 1; unit-wide breaks
+  ObjectTree_BlendOrCopy.
+- csSceneCoinMilage (propagation + lifetimes): 2; unit-wide breaks 19.
+- RainScreen Draw (propagation): 1; unit-wide breaks the ctor.
+- VolumeCalibration clCab::Update, WarpDashMgr clWarpAutoRun ctor
+  (scheduling 603): 1 each; no `-proc` value fixes them without breaking
+  others.
+- CardData_InitDefaults epilogue (natural fall-through): 2 lines off under
+  GC/1.3..2.7 and with `-inline deferred`, `-use_lmw_stmw on`, C++, `-sym
+  on`, `-O3`, `-inline off`; 1.0..1.2.5n, 3.0a3 and `-O4,s` are far off.
+- clMiyoshiCardCreate Update `return status == 3 ? -4 : -2;`: 7 off under
+  GC/1.3.2, 2.0, 2.5, 2.6, 2.7, with `-inline noauto` and with `-sym on`.
+So these are real per-function settings (or code the compiler would only
+give with them), not a unit setting written per function as RaceVoice's
+`-inline noauto` was.
+
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 
 79 of the 322 non-autodata `.c` files in src/game show C++ traces (mangled
@@ -8805,3 +8872,30 @@ Still declared (tools/data_order.json). Two readings checked:
   constants) and one "car.cpp" string. MWCC pools equal constants per
   unit, so a second unit would most likely repeat 0.0f or 1.0f. (Not
   checked: where a split inside the text run would fall.)
+
+## car.cpp marks: forms tried (12-24 01:00Z, lane 1)
+
+Counts are normalized fdiff lines for the one function; a clean build of the
+marked HEAD form gives 10 (relocation noise only), so 10 means matched.
+
+- 1787 ApplyImpact (`d` reload): replacing the `pd = &mtx[-3]` block with an
+  inline `DotAI(q, pd)` whose products are named locals (t0 = q0*d0, t1, sum,
+  t2, return t2 + sum) reproduces the reload and the whole schedule: 50 lines,
+  register colouring only. Other forms: one pw expression 30 lines but fused
+  fmadds and no reload; named q/d temps 81; a mtxd helper 60/89; dot3 through
+  a pointer 104. A 20-minute cperm on the DotAI form stayed at score 24.
+- 2142 PerFrameStep (mode snapshots): any form without the pointer (an inline
+  `CarGetTerrain(mv, &a, &b)`, `unsigned mode[2]` in either index order, two
+  one-element arrays) keeps the values in registers, the frame shrinks by
+  0x10 and every slot moves: 434-480 lines.
+- 2322 PerFrameStep (v_vb copy): member-wise copy written z, y, x gives 14
+  lines; the only difference left is that the target stores x (sp+0x24)
+  before z (sp+0x2c). Load order and named float locals change nothing; all
+  36 load/store orders give 14, 22 or 26. `v_nb = v_vb`, PfsVecSet on the
+  members, a reference or a pointer give 22; a Vec3c constructor 309.
+- 2602 CmuVecCross: a double-argument inline in between
+  (`CmuVecCrossD(o, a, b->x, b->y, b->z)` with `(float)` casts inside) brings
+  the frsp in naturally: 72 lines (32 words); plain member reads 76 (size
+  0xAC0 against 0xAC8, the frsp go missing).
+- 4686 Projectile: `Vec3c v(mv->velocity)` with one length gives about 30
+  lines; the target keeps two velocity copies and rounds the loaded values.

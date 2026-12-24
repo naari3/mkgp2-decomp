@@ -1407,7 +1407,6 @@ BendInYawFrame(vel, pitch, &groundY);
 #include "game/types/ItemObject.h"
 struct Accessory;
 struct ItemUseStats;
-struct EffectState;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
@@ -1634,7 +1633,6 @@ return best;
 /* ==== game/FinalLapCoinJump_CheckActiveForObject.c (0x800dc638) ==== */
 struct Accessory;
 struct ItemUseStats;
-struct EffectState;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;

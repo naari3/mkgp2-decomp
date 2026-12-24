@@ -326,9 +326,9 @@ extern void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *obj, float x, float y,
 extern void TornadoEffect_TriggerShadowArea(TornadoEffect *obj);
 extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
 extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
-extern void *WarpDashMgr_GetInstance(unsigned char id);
-extern void WarpZone_CalcExitPosition(void *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
-extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
+extern struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
+extern void WarpZone_CalcExitPosition(struct WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
+extern int WarpZone_FindContaining(struct WarpDashMgr *mgr, float x, float y, float z);
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
@@ -2010,7 +2010,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
                 TornadoEffect_SetTerrainTypes(this->tornado.p, s.col2c4, s.col2c8);
             }
             {
-                void *snd = this->audio.p;
+                KartAudioChannel *snd = this->audio.p;
                 KartAudioChannel_PlayColorMatchSE(snd, s.col2c4, s.col2c8,
                                                   this->movement.p->CalcSpeedWithCoinBonus(0));
             }
@@ -2504,7 +2504,7 @@ static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
 
 void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWarpAndDash */
     KartMovement *mv = this->movement.get();
-    void *mgr;
+    WarpDashMgr *mgr;
     int zone;
     int dash;
 
@@ -2912,11 +2912,11 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
         TitleTracker_Empty_PreFinalizeHook((unsigned int)t, self->kartSlot);
     }
     if (self->isPlayer == 1) {
-        void *mov;
+        KartMovement *mov;
         float maxSpd;
         mov = self->movement;
-        maxSpd = ((KartMovement *)mov)->CalcMaxSpeed(1);
-        Tachometer_UpdateDisplaySpeed(((KartMovement *)mov)->CalcCurrentSpeed(1), maxSpd);
+        maxSpd = mov->CalcMaxSpeed(1);
+        Tachometer_UpdateDisplaySpeed(mov->CalcCurrentSpeed(1), maxSpd);
         Tachometer_SetCoinCount(self->coinCount);
     }
 }
@@ -3089,9 +3089,9 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
         }
         if (isPlayer == 1) {
-            void *mv = movement.p;
-            float max = ((KartMovement *)mv)->CalcMaxSpeed(1);
-            Tachometer_UpdateDisplaySpeed(((KartMovement *)mv)->CalcCurrentSpeed(1), max);
+            KartMovement *mv = movement.p;
+            float max = mv->CalcMaxSpeed(1);
+            Tachometer_UpdateDisplaySpeed(mv->CalcCurrentSpeed(1), max);
             Tachometer_SetCoinCount(coinCount);
         }
     }
@@ -3131,7 +3131,7 @@ C_REGION_BEGIN
 void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size:0x204  UpdateCamera__11clCarObjectFPvi */
     KartMovement *mv;
     ItemEffectBus *bus;
-    void *bb;
+    clPlayCamera *bb;
     float keySpeed;
     float ratio;
     float sel;
@@ -4391,7 +4391,7 @@ int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  T
  * (addi r0,r31,K; add; lwz 4/8). The boss-grab branch is an inline: inlining
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
 static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
-    void *bb2;
+    clPlayCamera *bb2;
     ItemEffect_BossGrab(self->guard.get(), self->owner->movement->orientation[0], arg, sBossGrabItems[idx].valA);
     bb2 = self->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb2, 4);
@@ -4465,7 +4465,7 @@ int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 si
     }
     idx = ItemTable_FindTornadoItem((ItemCatEntry12 *)sTornadoItems, 0x1, itemId);
     if (idx >= 0) {
-        void *bb;
+        clPlayCamera *bb;
 
         if (this->curItemId >= 0) {
             return 2;
@@ -4539,7 +4539,7 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
     const ItemObject *obj = (const ItemObject *)arg;
     Vec3c a; /* sp+0x24 */
     Vec3c d; /* sp+0x18 */
-    void *bb;
+    clPlayCamera *bb;
     float vx, mag, vy, vz;
 
     a.y = lbl_806D271C;

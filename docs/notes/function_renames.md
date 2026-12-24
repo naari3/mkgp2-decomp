@@ -1545,6 +1545,20 @@ TaskList_Add is `Add`, FlowSceneList_Contains `Contains`, FlowSceneList_Find
 tools/extab_user_renames.json). HUDInitView, HUDList, HUDListBase and
 HUDListOwner are removed.
 
+## ChoicePanel list destructors (12-24)
+
+The panel's lists are std::vector in every unit, so the view names go:
+
+| old | new |
+| --- | --- |
+| `__dt__10ResultBuf1Fv` | `TextManagerVector_Dtor` (`std::vector<TextManager *>::~vector`) |
+| `__dt__10ResultBuf2Fv` | `SpriteVector_Dtor` (`std::vector<Sprite *>::~vector`) |
+
+`ResultBuf`, `ResultBufMid`, `ResultBuf1`, `ResultBuf2`, `ChoicePanelList`,
+`PtrVector_ConstructFill` and `g_resultBufFill` no longer exist;
+`CHOICEPANEL_SPRITE_LIST` / `CHOICEPANEL_TEXT_LIST` are gone
+(include/game/types/ChoicePanel.h names the vectors itself).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1976,3 +1990,4 @@ HUDListOwner are removed.
 - 2026-12-23 lane 3: types only: BananaTriple.c uses BananaWork for every banana state; the views BananaState (BananaTripleDispatchPrivate.h) and BananaDriverState (BananaTripleStuckPrivate.h) are gone (matrixEnabled = applyTransform, timer..timer10 = timers[0..3], lift = u18.lift, effect = chained, dispatchHit = directHit, the stuck state's driver = target; BananaWork gained rebound (union with landed), delta, offset and active).
 - 2026-12-23 lane 3: types only: StarItem.c uses ItemWorkCommon for its work area; StarWork (include/game/StarItemPrivate.h, removed) is gone (timer..timer4 = timers[0..3], delta/velocity = anchor/vel, owner = driver, action = launch, contact = counter; height = u14.angle / u14.tether / u14.t / u14.groundY by state, lift = u18.spin / u18.tetherScale / u18.step). ItemWorkCommon's u18 gained spin and step.
 - 2026-12-23 lane 1: clCSSceneAttract.cpp uses real MSL lists (MslObject now): its scene/sprite set is `class SprScene { std::list<SceneCacheEntry> scenes; std::list<SprCacheVal> cache; std::list<SprInst> layers[2]; }` (the views SprSceneC, ObjListSet, ObjListSetFull, SprList/SprNode/SprIter, SceneListA, SprListC, LayerList, SetSubList/SetLNode, SceneCacheList and the SceneLists.cpp list code at the end of the file are gone). Symbol names did not change: the template instances keep their old names through tools/extab_user_renames.json (ObjList_*/insert__14SceneCacheList.../__ct__10SceneListAFv = `__list_deleter<SceneCacheEntry>` erase/insert/ctor, CacheList_*/__ct__8SprListCFv = `<SprCacheVal>`, SetSubList_EraseRange/LList_Insert/CardBrowseList_Init/LGuard_dtor = `<SprInst>`, __dt__9LayerListFv/__ct__9LayerListFv/__dt__8SprListCFv/__dt__10SceneListAFv = the `list<T>` ctor/dtors, ObjListSetFull_Destroy = `SprScene::~SprScene`). SceneCache_Acquire* take a SprScene and are inline (never expanded, too big); SprScene::Draw is inline. For the port: nothing outside the unit called these.
+- 2026-12-24 lane 2: `__ct__11EffectStateFP10KartDriver` -> `__ct__16RearTargetPickerFP10KartDriver` (symbols.txt too). KartDriver::effectState is the rear target picker of ItemEffectState.cpp; its struct moved to include/game/types/RearTargetPicker.h, the constructor is a real member, and KartItem.cpp news a RearTargetPicker instead of the opaque EffectState view. KartDriver::rubDisp/rubStar/mslDisp are typed clRubDisp/clRubStar/clMslDisp (were KartHelper; mslDisp's `active` is clMslDisp::flag).
