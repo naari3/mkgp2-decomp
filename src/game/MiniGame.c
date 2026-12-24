@@ -631,7 +631,7 @@ extern PlayerData g_playerData;
 struct clRankLog;
 extern struct clRankLog *g_rankLog;
 
-extern unsigned char RoundCupIsCompleted(PlayerData *, int, int, int);
+#include "game/PlayerDataCard.h"
 extern void PlayerData_RecordCupClear(PlayerData *, int, int, int);
 extern void PlayStats_OnMissionResult_Stub(void);
 extern void Empty_NokoNokoHook(int, int, int);

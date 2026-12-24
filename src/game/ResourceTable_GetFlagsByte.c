@@ -15879,8 +15879,9 @@ ResourceTableEntry kResourceTableExt[4] = {
 /* keep emit order = target section layout (do not sort). */
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int gResTableCacheIdx;
-extern unsigned int gResTableCacheKey;
+/* The unit's initialised small data (.sdata 0x806CF458..0x806CF460). */
+unsigned int gResTableCacheKey = 0xFFFFFFFF;
+unsigned int gResTableCacheIdx = 0xFFFFFFFF;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 

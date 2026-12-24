@@ -1628,6 +1628,46 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## AI_GetHitCooldown.c and PathRule.c are the head of clEnemyParam.cpp (12-24, fable thread)
+
+- src/game/AI_GetHitCooldown.c and src/game/PathRule.c are gone; their
+  functions (AI_GetHitCooldown, PathRule_GetPath, PathRule_GetKind,
+  PathRule_FindNext) open src/game/clEnemyParam.cpp (.text from
+  0x801DC888). No name changed; PathRule's copy of the inline
+  KartCond_MatchesRace is the file's one.
+- src/game/autodata/sdata_806CFEF0.c is gone: the twelve `g_*Count`
+  objects are defined in clEnemyParam.cpp behind their tables as
+  sizeof quotients.
+
+## DrawEffectSpriteFx, DrawEffectCoinFx and DbgMenu define their small data (12-24, fable thread)
+
+src/game/autodata/sdata_806CF2F8.c is gone. Same names, now defined in
+DrawEffectSpriteFx.c (g_risingText*), DrawEffectCoinFx.c
+(g_spinBurstResIdsA/B) and DbgMenu.cpp (g_sprMng2TestResStopCount,
+data_8041A4F8_data_806CF324 as `float[2]`, g_scrollListCount; DbgMenu's
+.sdata now starts at 0x806CF320).
+
+## The item units define their own small data (12-24, fable thread)
+
+src/game/autodata/sdata_806CF3C0.c is gone. Same names, now defined in:
+BananaTriple.c (g_bananaTripleSpriteAnims), HeartCompoundItem.c
+(g_heartCompoundAnimId, g_heartCarry*), Item_KannsyakuDama.c
+(g_kannsyakuDamaSpriteAnims), Item_SuperStar.c (g_superStar*),
+Item_PumpShot.c (g_pump*), Item_Tick_EiyoDrink.c (g_eiyoDrink*),
+Item_Tick_MameDrink.c (g_mameDrink*), ResourceTable_GetFlagsByte.c
+(gResTableCacheKey, gResTableCacheIdx). g_heartCarryBobAmp,
+g_pumpChildSpriteClass and g_mameDrinkFxScale are scalars (were 8 bytes
+with padding).
+
+## ItemHitRegistry.c is the head of Item.c (12-24, fable thread)
+
+- src/game/ItemHitRegistry.c is gone; its three functions, g_itemHitRegistry
+  and the four counters are in src/game/Item.c (.text from 0x800D8840,
+  .bss 0x80656F08, .sbss 0x806D14D8), no name changed.
+- In Item.c the constant tables (ItemHoming_GetProbeTables,
+  s_gabyouAttachPos/Rot, s_hitPropagateOffset, g_itemHitKinds) moved to the
+  top of the file, in front of the registry.
+
 ## CardPrintFlow.cpp owns its float pool (12-24, fable thread)
 
 - lbl_806DBFA0..lbl_806DBFC0 are literals in src/game/CardPrintFlow.cpp
@@ -2571,3 +2611,8 @@ callers stay void *.
 2026-12-24 (lane 1): CoinChallenge and clFlowTitle take clGame.h (SetReverseRoundFlag(int), SetCardVolumeFlagByte(unsigned char) as defined; both callers pass 0).
 2026-12-24 (lane 1): clCSPartsContPlayerBT takes GetDisplayBufferIndex from clGame.h.
 2026-12-24 (lane 3): DListUtil.h also declares DList_CountVertices (returns int; was unsigned int in DListUtil.c, the callers' int), DList_GetIndices and DList_SetSequentialIndices (return unsigned char, the callers' view; the definitions compile the same) and DList_SetIndices; clRipple and clSea take them from it. FlowCardCheckPages_private.h, Scene_8016234CPrivate.h, clCSSceneCardBrowse and clFlowTaPlease take the Item_* names from ItemTables.h.
+2026-12-24 (lane 1): g_syncCupId is int in clGame.h and PCBCheck.c (as defined), SetCourseParams returns int (as defined) in every declaration; car, clWater, clFlowCourse, clFlowCup, clFlowRoulette and clFlowTitle_PollEntry take clGame.h with the data types clGame.c gives (g_gameMode/g_cupId int, g_allCupsComplete/g_roundItemChoices [3], g_playConfirmed unsigned char); clCSSceneAttract's g_playerRenderObj is KartDriver * and g_currentSceneState int.
+2026-12-24 (lane 1): resultscene_shared.h takes clGame.h.
+2026-12-24 (lane 1): clCGameKP takes clGame.h (Input_IsItemButtonPressed(int), g_raceCamera clShadow *).
+2026-12-24 (lane 1): CoinChallenge and clCGameDN drop local declarations their headers already give (dup_decls.py --apply; clCGameDN includes LUT_Trig.h first). KartAlertPanel, clCSOrgKartModel, clFlowBtPlease, clDNBress, EnmyFaceEffect and BattleContinueScene keep theirs: the header that gives them is included after the first use, and moving it up breaks the unit.
+2026-12-24 (lane 1): 52 files drop their own extern lines for clGame.c data and take them from clGame.h (data_header.py use): PCBCheck, RaceScene_RenderPass, clGameBattle, clCGameDN/KP, DbgMenu, the clFlow* units, mapeffect, mapobject, objview water/sea/ripple, clMnSystem headers and others.

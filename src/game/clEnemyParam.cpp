@@ -46,9 +46,42 @@ extern "C" {
 #include "game/types/PathVariantEntry.h"
 
 #include "game/clGame.h"
-extern int g_PathVariantTableCount;
-extern PathVariantEntry g_PathVariantTable[];
-extern float PseudoRandom_Next(void);
+#include "game/types/HitCooldownEntry.h"
+/* ---- the hit cooldown and path rule lookups (0x801DC888, formerly
+ * AI_GetHitCooldown.c and PathRule.c): they search tables this file
+ * defines, and their counts stand between the other tables' counts. ---- */
+extern int g_aiHitCooldownCount;
+extern HitCooldownEntry g_aiHitCooldownTable[];
+
+static inline unsigned char KartCond_Matches(KartCond c, int kart) {
+    if (c.mode != -1 && c.mode != g_gameMode) {
+        return 0;
+    }
+    if (c.cup != -1 && c.cup != g_cupId) {
+        return 0;
+    }
+    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
+        return 0;
+    }
+    if (c.round != -1 && c.round != g_roundIndex) {
+        return 0;
+    }
+    if (c.kart != -1 && kart != -1 && c.kart != kart) {
+        return 0;
+    }
+    return 1;
+}
+
+int AI_GetHitCooldown(int kart) {
+    int i;
+
+    for (i = 0; i < g_aiHitCooldownCount; i++) {
+        if (KartCond_Matches(g_aiHitCooldownTable[i].cond, kart)) {
+            return g_aiHitCooldownTable[i].cooldown;
+        }
+    }
+    return 0;
+}
 
 static inline unsigned char KartCond_MatchesRace(KartCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
@@ -65,6 +98,44 @@ static inline unsigned char KartCond_MatchesRace(KartCond c) {
     }
     return 1;
 }
+
+extern int g_pathRuleCount;
+extern PathVariantEntry g_pathRules[];
+
+int PathRule_GetPath(int idx) {
+    if (idx < 0) {
+        return 0;
+    }
+    return g_pathRules[idx].variantB;
+}
+
+int PathRule_GetKind(int idx) {
+    if (idx < 0) {
+        return -1;
+    }
+    return g_pathRules[idx].variantA;
+}
+
+int PathRule_FindNext(int kart, int prev) {
+    int i;
+
+    if (g_pathRuleCount <= prev + 1) {
+        return -1;
+    }
+    for (i = prev + 1; i < g_pathRuleCount; i++) {
+        if (KartCond_MatchesRace(g_pathRules[i].cond)) {
+            if (g_pathRules[i].kart == -1 || kart == g_pathRules[i].kart) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+extern int g_PathVariantTableCount;
+extern PathVariantEntry g_PathVariantTable[];
+extern float PseudoRandom_Next(void);
+
 
 int PathVariant_Select(int kart) {
     int i;
@@ -137,24 +208,6 @@ int GroupBonusRule_Find(void) {
 extern int g_distanceSpeedBonusCount;
 extern DistanceBonusEntry g_aiDistanceBonusTable[];
 
-static inline unsigned char KartCond_Matches(KartCond c, int kart) {
-    if (c.mode != -1 && c.mode != g_gameMode) {
-        return 0;
-    }
-    if (c.cup != -1 && c.cup != g_cupId) {
-        return 0;
-    }
-    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
-        return 0;
-    }
-    if (c.round != -1 && c.round != g_roundIndex) {
-        return 0;
-    }
-    if (c.kart != -1 && kart != -1 && c.kart != kart) {
-        return 0;
-    }
-    return 1;
-}
 
 float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     int i;
@@ -3815,8 +3868,7 @@ extern "C" clEnemyParam *GetEnemyParam(void) {
 
 /* The AI parameter tables (.data 0x804E21B0..0x804E4828): lateral offsets,
  * rival patterns, run chances, item rules, path variants and rules, hit
- * cooldowns and the item lists. PathVariant_Select.c, PathRule.c and
- * AI_GetHitCooldown.c read three of them. */
+ * cooldowns and the item lists. Each table's count follows it. */
 #include "game/types/PathCond.h"
 #include "game/types/KartCond.h"
 #include "game/types/LateralOffsetEntry.h"
@@ -3836,6 +3888,7 @@ extern "C" clEnemyParam *GetEnemyParam(void) {
 LateralOffsetEntry g_lateralOffsetTable[1] = {
     { { -1, -1, -1, -1, 0xFF }, -1, 10.0f, 120 }
 };
+int g_lateralOffsetCount = sizeof(g_lateralOffsetTable) / sizeof(g_lateralOffsetTable[0]);
 RivalPatternEntry g_rivalPatterns[18] = {
     { { -1, -1, CCCLASS_50, 2, -1 }, -1, 20.0f, 0, 1, 15, 5.0f },
     { { -1, -1, CCCLASS_50, 3, -1 }, -1, 20.0f, 0, 1, 15, 5.0f },
@@ -3856,6 +3909,7 @@ RivalPatternEntry g_rivalPatterns[18] = {
     { { -1, -1, CCCLASS_150, -1, -1 }, -1, 20.0f, 0, 1, 15, 5.0f },
     { { -1, -1, CCCLASS_150, -1, -1 }, -1, 20.0f, 1, 1, 30, 10.0f }
 };
+int g_rivalPatternCount = sizeof(g_rivalPatterns) / sizeof(g_rivalPatterns[0]);
 EnemyRunChance g_enemyRunChances[7] = {
     { { GAMEMODE_VS, -1, -1, -1, -1 }, 0.0f, 180, 600000.0f },
     { { -1, -1, CCCLASS_150, -1, -1 }, 1.0f, 180, 600000.0f },
@@ -3865,6 +3919,7 @@ EnemyRunChance g_enemyRunChances[7] = {
     { { -1, -1, -1, -1, 4 }, 0.3f, 300, 260000.0f },
     { { -1, -1, -1, -1, 5 }, 0.0f, 300, 260000.0f }
 };
+int g_enemyRunChanceCount = sizeof(g_enemyRunChances) / sizeof(g_enemyRunChances[0]);
 ItemSuppressionEntry g_itemSuppressionTable[40] = {
     { { -1, CUP_MR, -1, -1, -1 }, 1, 0, 128 },
     { { -1, CUP_MR, -1, 0, -1 }, 6, 0, 128 },
@@ -3907,12 +3962,14 @@ ItemSuppressionEntry g_itemSuppressionTable[40] = {
     { { -1, CUP_DN, -1, 2, -1 }, 4, 0, 111 },
     { { -1, CUP_DN, -1, 3, -1 }, 4, 0, 111 }
 };
+int g_itemSuppressionCount = sizeof(g_itemSuppressionTable) / sizeof(g_itemSuppressionTable[0]);
 RangeEntry g_enemyRandRangeTable[4] = {
     { { GAMEMODE_VS, CUP_YI, -1, -1, -1 }, 120, 240 },
     { { GAMEMODE_VS, -1, -1, -1, -1 }, 240, 380 },
     { { -1, CUP_YI, -1, -1, -1 }, 240, 380 },
     { { -1, -1, -1, -1, -1 }, 450, 650 }
 };
+int g_enemyRandRangeCount = sizeof(g_enemyRandRangeTable) / sizeof(g_enemyRandRangeTable[0]);
 ItemTargeting g_itemTargetingTable[159] = {
     /* ITEM_TEST */ { -1, -1.0f, 0.0f },
     /* ITEM_HAMMER_L */ { 0, 50.0f, 90.0f },
@@ -4110,6 +4167,7 @@ ItemUseProbEntry g_itemUseProbTable[34] = {
     { { GAMEMODE_GP, -1, -1, -1, -1 }, 4, 0.1f },
     { { GAMEMODE_GP, -1, -1, -1, -1 }, 5, 0.2f }
 };
+int g_itemUseProbCount = sizeof(g_itemUseProbTable) / sizeof(g_itemUseProbTable[0]);
 DistanceBonusEntry g_aiDistanceBonusTable[8] = {
     { { GAMEMODE_VS, -1, CCCLASS_50, -1, -1 }, { { 0.0f, 10.0f, 7.0f, 5.0f, 88.8f, 88.8f }, { -3.0f, 0.0f, 20.0f, 30.0f, 88.8f, 88.8f }, { -10.0f, -30.0f, 0.0f, 0.0f, 88.8f, 88.8f }, { -30.0f, -30.0f, -60.0f, 0.0f, 88.8f, 88.8f }, { 88.8f, 88.8f, 88.8f, 88.8f, 88.8f, 88.8f }, { 88.8f, 88.8f, 88.8f, 88.8f, 88.8f, 88.8f } } },
     { { GAMEMODE_VS, -1, CCCLASS_100, -1, -1 }, { { 0.0f, 10.0f, 7.0f, 5.0f, 88.8f, 88.8f }, { -3.0f, 0.0f, 20.0f, 30.0f, 88.8f, 88.8f }, { -10.0f, -30.0f, 0.0f, 0.0f, 88.8f, 88.8f }, { -30.0f, -30.0f, -60.0f, 0.0f, 88.8f, 88.8f }, { 88.8f, 88.8f, 88.8f, 88.8f, 88.8f, 88.8f }, { 88.8f, 88.8f, 88.8f, 88.8f, 88.8f, 88.8f } } },
@@ -4120,6 +4178,7 @@ DistanceBonusEntry g_aiDistanceBonusTable[8] = {
     { { -1, -1, CCCLASS_100, -1, -1 }, { { 0.0f, 6.0f, 3.0f, -10.0f, -15.0f, -20.0f }, { -2.0f, 0.0f, 4.0f, -10.0f, -15.0f, -20.0f }, { -4.0f, -2.0f, 0.0f, 2.0f, -10.0f, -15.0f }, { -6.0f, -4.0f, -5.0f, 0.0f, 2.0f, -10.0f }, { -8.0f, -6.0f, -5.0f, -5.0f, 0.0f, -5.0f }, { -8.0f, -8.0f, -8.0f, -8.0f, -10.0f, 0.0f } } },
     { { -1, -1, CCCLASS_150, -1, -1 }, { { 0.0f, 1.0f, 2.0f, 3.0f, 0.0f, 0.0f }, { -1.0f, 0.0f, 1.0f, 2.0f, 0.0f, 0.0f }, { -2.0f, -1.0f, 0.0f, 1.0f, 2.0f, 0.0f }, { -4.0f, -2.0f, -1.0f, 0.0f, 1.0f, 2.0f }, { -6.0f, -4.0f, -2.0f, -1.0f, 0.0f, 1.0f }, { -8.0f, -6.0f, -4.0f, -2.0f, -1.0f, 0.0f } } }
 };
+int g_distanceSpeedBonusCount = sizeof(g_aiDistanceBonusTable) / sizeof(g_aiDistanceBonusTable[0]);
 GroupBonusRule g_groupBonusRules[5] = {
     { { 0, -1, -1, 4, -1 }, 200.0f, 2, -10.0f },
     { { 0, -1, -1, 5, -1 }, 200.0f, 2, -10.0f },
@@ -4127,6 +4186,7 @@ GroupBonusRule g_groupBonusRules[5] = {
     { { 0, -1, -1, 7, -1 }, 200.0f, 2, -20.0f },
     { { -1, -1, -1, -1, -1 }, 120.0f, 1, -20.0f }
 };
+int g_groupBonusRuleCount = sizeof(g_groupBonusRules) / sizeof(g_groupBonusRules[0]);
 PathVariantEntry g_PathVariantTable[73] = {
     { { GAMEMODE_GP, CUP_KP, CCCLASS_150, 5, -1 }, 0, 5, 0 },
     { { GAMEMODE_GP, CUP_KP, CCCLASS_150, 5, -1 }, 1, 1, 0 },
@@ -4202,6 +4262,7 @@ PathVariantEntry g_PathVariantTable[73] = {
     { { -1, -1, -1, -1, -1 }, 5, 1, 5 },
     { { -1, -1, -1, -1, -1 }, -1, 0, 0 }
 };
+int g_PathVariantTableCount = sizeof(g_PathVariantTable) / sizeof(g_PathVariantTable[0]);
 PathVariantEntry g_pathRules[12] = {
     { { -1, CUP_KP, -1, 7, -1 }, 0, 4, 3 },
     { { -1, CUP_KP, -1, 7, -1 }, 1, 4, 2 },
@@ -4216,6 +4277,7 @@ PathVariantEntry g_pathRules[12] = {
     { { -1, CUP_KP, -1, 7, -1 }, 4, 3, 3 },
     { { -1, CUP_KP, -1, 7, -1 }, 5, 3, 2 }
 };
+int g_pathRuleCount = sizeof(g_pathRules) / sizeof(g_pathRules[0]);
 HitCooldownEntry g_aiHitCooldownTable[5] = {
     { { GAMEMODE_GP, -1, -1, 4, -1 }, 200 },
     { { GAMEMODE_GP, -1, -1, 5, -1 }, 200 },
@@ -4223,6 +4285,7 @@ HitCooldownEntry g_aiHitCooldownTable[5] = {
     { { GAMEMODE_GP, -1, -1, 7, -1 }, 200 },
     { { -1, -1, -1, -1, -1 }, 300 }
 };
+int g_aiHitCooldownCount = sizeof(g_aiHitCooldownTable) / sizeof(g_aiHitCooldownTable[0]);
 ItemList g_aiItemLists[50] = {
     { { ITEM_TERESA, ITEM_HARISENBON, ITEM_TARAI, -1 } },
     { { ITEM_KAKUKAKU_TIYA, ITEM_TARAI, ITEM_OJAMA_FRAME, -1 } },
@@ -4325,4 +4388,5 @@ EnemyItemListEntry g_enemyItemListTable[48] = {
     { { GAMEMODE_VS, CUP_YI, -1, -1, -1 }, { 36, 40, -1, -1, -1, -1, -1, -1 } },
     { { GAMEMODE_VS, CUP_DN, -1, -1, -1 }, { 37, 39, -1, -1, -1, -1, -1, -1 } }
 };
+int g_enemyItemListCount = sizeof(g_enemyItemListTable) / sizeof(g_enemyItemListTable[0]);
 

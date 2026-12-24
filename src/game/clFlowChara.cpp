@@ -141,8 +141,6 @@ float g_tierCursorPosTable[13][2] = {
 extern "C" {
 struct InputState;
 extern struct InputState *g_pInputState;
-extern int g_characterId;
-extern int g_gameMode;
 extern PlayerData g_playerData;
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
@@ -155,7 +153,7 @@ extern void SetKartVariant(int v);
 extern "C" {
 
 #include "game/clGame.h"
-extern void SetCourseParams(int, int, int, int);
+extern int SetCourseParams(int, int, int, int);
 extern unsigned char PreloadResource(int);
 extern int GetCoinMilage(PlayerData *playerData);
 extern unsigned char IsCardValid(void);

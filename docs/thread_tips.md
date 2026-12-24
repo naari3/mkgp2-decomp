@@ -6936,6 +6936,51 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Initialised small data in autodata: one reader per object means the reader owns it now (12-24, fable thread)
+
+src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item
+units, each object read by one unit and the objects of a unit contiguous
+and in link order. They did not have to wait for those units to be merged
+into their files: the definitions went into the eight sources (in place of
+the `extern` lines, same order as the addresses), each unit got a
+`.sdata start end` line, and the first clean build matched.
+
+- An object of size 8 at the end of a unit's run with a second word of 0
+  (`float x[2] = { 2.0f, 0.0f }`) is a 4-byte scalar plus the padding to the
+  next unit's 8-aligned .sdata: define the scalar and set `size:0x4` in
+  symbols.txt.
+- `extern const float` declarations of such values (written to make loads
+  hoist) were not needed here; the plain definitions gave the same code.
+- sdata_806CF2F8.c went the same way an hour later (DrawEffectSpriteFx,
+  DrawEffectCoinFx, DbgMenu). Left: sdata_806CF198 (two values of
+  TaMode_FrameUpdate beside two type records the unit does not emit yet),
+  sdata_806D09C8 (one object, two readers).
+- sdata_806CFEF0.c showed a join instead: twelve table counts, ten read by
+  clEnemyParam.cpp and, between them, one each by PathRule.c and
+  AI_GetHitCooldown.c. A file writes its .sdata in definition order, so
+  objects of other units inside a unit's run mean one file. The two units
+  (text and extab right in front of clEnemyParam's, no data of their own)
+  are the head of clEnemyParam.cpp, and each count is
+  `int g_xCount = sizeof(table) / sizeof(table[0]);` behind its table.
+- Who reads what: grep each symbol of the range in build/GNLJ82/asm (the
+  table in docs/notes/autodata_users.md gives the counts only).
+
+## Joining a C file to the one that reads its table: define the const table before its first use (12-24, fable thread)
+
+ItemHitRegistry.c (text right in front of Item.c's, no data of its own,
+searches Item.c's `g_itemHitKinds`) is the head of Item.c. Pasted in front
+as it was, the table moved from .rodata to .data (576 bytes): a C `const`
+object that code reads through an `extern` declaration before the
+definition is seen is written as ordinary data. With the constant tables
+defined in front of the registry's functions, in their .rodata order
+(speed curves, the homing probe initialisers, the three `static const Vec`,
+the kind table), every section came out as the target's at the first
+build.
+
+Test before joining neighbours: the 34 item units 0x800E8818..0x8010BEE0
+all repeat pool values with their neighbour (0.0, 1.0, 0.05, ...), so none
+of them shares a file with the next (a file has each literal once).
+
 ## Literals out of order inside one function: a helper that is an ordinary function defined later (12-24, fable thread)
 
 A function's float literals (and strings) are numbered when the compiler

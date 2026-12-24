@@ -100,7 +100,7 @@ extern unsigned char Sci2Card_IsStatus2One(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2Three(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2Five(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2A(Sci2Card *card);
-extern void Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
+extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
 extern unsigned char ServiceLatch_CheckTriggered(void);
 extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
@@ -702,7 +702,7 @@ static inline unsigned char Receipt_Advance_p2(void) {
 }
 
 
-extern void *card_pack(void *source, void *destination, int mode);
+#include "game/PlayerDataCard.h"
 extern unsigned char card_send_track_data(Sci2Card *card, void *data, int size, int flags);
 extern unsigned char card_eject(Sci2Card *card);
 extern unsigned char card_eject_state_machine(void);
@@ -1899,6 +1899,17 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
 /* ==== the unit's zero-initialized globals (.bss 0x805AC550, .sbss 0x806D122C) ==== */
 } /* extern "C" */
 extern "C" {
+/* .sdata 0x806CF0D0..0x806CF100: the card command settings, in this order. */
+int g_cardCmdSubStep = 5;
+unsigned char g_receiptSkipHeader = 1;
+int g_cardRwSubState = 1;
+int g_registerReceiptStep = -1;
+int g_abortReceiptStep = -1;
+int g_cardCmdRetriesLeft = 2;
+int g_receiptErrorSource = 3;
+int g_cardReceiptMode = 3;
+const char *g_receiptRetryTitle[2] = { g_receiptRetryTitleJa, g_receiptRetryTitleEn };
+int g_cardEjectRetriesLeft[2] = { 5, 0 };
 /* The card state the card units share: this unit's .sbss runs from
  * 0x806D1210 to 0x806D1258 in this order. */
 int g_cardPrintErrorCode;

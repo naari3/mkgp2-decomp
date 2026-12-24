@@ -418,11 +418,7 @@ clModelGroup::~clModelGroup() {
  * clModel code's literals and the RTTI names of the model classes. */
 
 extern "C" {
-extern int g_cupId;
-extern int g_courseVariantIdx;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
-extern int g_gameMode;
+#include "game/clGame.h"
 float g_modelCullScale;
 #include "game/MemoryManager_Alloc.h"
 }

@@ -27,10 +27,6 @@ struct PathManager;
 extern "C" {
 extern const float g_crsDispPosByMode[3][2];
 extern const MapInfo kCourseMapInfo[][3];
-extern int g_countdownPhase;
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_longRoundFlag;
 unsigned char PreloadResource(int res);
 int ReleaseResource(int res);
 void SpriteHandle_GetResourceSize(int res, float *w, float *h);

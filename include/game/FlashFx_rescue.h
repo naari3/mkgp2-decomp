@@ -11,7 +11,7 @@
 static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
 
 extern "C" {
-extern int g_gameMode;
+#include "game/clGame.h"
 }
 
 #include "game/types/FlashFx.h"

@@ -1,3 +1,4 @@
+#include "game/LUT_Trig.h"
 #include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
@@ -54,16 +55,8 @@ extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f
 extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
 
 
-extern int g_ccClass;
-extern int g_characterId;
-extern int g_kartStartSlot;
-extern unsigned char g_lakituStartAnimDone;
-extern struct KartDriver *g_playerRenderObj;
 extern class clShadow *g_raceCamera;
-extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
-extern int g_reverseRoundFlag;
-extern int g_pcbSlotMode;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
@@ -78,11 +71,9 @@ struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 void KartMovement_EquipItem(KartDriver *driver, int item);
-struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
-int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 }
 
@@ -541,7 +532,6 @@ void JumpGauge::Update(clCarObject *car) {
 extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/SpriteGroupCreate.h"
-float Cosf_LUT_Wrap(float x);
 }
 
 static inline void TickSlot(GridSlot *s, float rise) {
@@ -623,7 +613,6 @@ extern float g_raceTimeRemaining;
 extern const float g_jumpDistanceHudPos[14];
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
-#include "game/LUT_Trig.h"
 #include "game/Terrain.h"
 #include "game/LakituStart.h"
 #ifdef __MWERKS__
@@ -634,7 +623,6 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-unsigned char IsRaceStarted();
 
 #include "game/CoinMilage.h"
 int MiniGame_GetTargetDistance();
@@ -922,7 +910,6 @@ void clCGameDN::Draw() {
 /* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
  * landing prediction (0x80210A50). */
 extern "C" {
-extern unsigned char g_autoAccelerate;
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 struct InputManager *GetInputManager(void);

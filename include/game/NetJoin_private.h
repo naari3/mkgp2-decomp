@@ -48,7 +48,6 @@ extern unsigned char g_continueAsBattleGuest;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */
 extern const int g_nextRaceCountdownFrames;
-extern int g_localPcbRole;
 #include "game/clGame.h"
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);

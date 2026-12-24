@@ -13,8 +13,7 @@ C_REGION_END
 #include "game/CSParts.h"
 
 extern "C" {
-extern int g_longRoundFlag;
-extern int g_roundIndex;
+#include "game/clGame.h"
 }
 
 static const CSAnimKey kStageFinalRoundAnimKeys[3] = {

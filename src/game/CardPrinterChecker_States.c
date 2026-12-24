@@ -151,3 +151,12 @@ void CardPrinterChecker_DrawErrorOverlay(CardPrinterChecker *self)
     }
 }
 
+
+/* The checker's states as pointer-to-member constants { this delta, -1 (not
+ * virtual), handler }, .data 0x803FE8D8..0x803FE918 in this order; the last
+ * one sends the checker to State_Finished after an error. */
+CardPrinterStatePtr g_printerStateCardResetWait = { 0, -1, (void *)CardPrinterChecker_State_CardResetWait };
+CardPrinterStatePtr g_printerStateCleaningWait = { 0, -1, (void *)CardPrinterChecker_State_CleaningWait };
+CardPrinterStatePtr g_printerStateCardEjectWait = { 0, -1, (void *)CardPrinterChecker_State_CardEjectWait };
+CardPrinterStatePtr g_printerStateFinished = { 0, -1, (void *)CardPrinterChecker_State_Finished };
+CardPrinterStatePtr g_printerCheckerStates = { 0, -1, (void *)CardPrinterChecker_State_Finished };

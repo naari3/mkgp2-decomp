@@ -38,7 +38,7 @@ struct CoinVObj {
 extern "C" {
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
-extern struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/KartItemRender.h"
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
@@ -58,17 +58,13 @@ extern void HSD_StateInvalidate(int);
 #include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-int GetDisplayBufferIndex(void);
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern struct RaceContextSlot *GetRaceContextPtr(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 #include "game/cmd.h"
 #include "game/InputMgr.h"
-extern unsigned char Input_IsItemButtonPressed(unsigned int);
 #include "game/SpriteGroupCreate.h"
-extern unsigned char IsRaceStarted(void);
 #include "game/RaceContext.h"
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
@@ -80,21 +76,17 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
-extern void SetCourseScene3D(struct clCamera *scene);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
-extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
-extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
 extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
 extern float Saturate_Double(float, float, float);
-extern int g_characterId;
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float g_koopaFlameScaleMin;
@@ -106,18 +98,14 @@ int g_koopaFireballCooldown;
 #include "game/ZoneList.h"
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
-extern void SetPlayerCarObject(struct clCarObject *car);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
-extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 void CourseObjectManager_Init(void);
 struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
-int GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"
-void ProcessSystemTick(const char *msg);
 void SoundChannels_ClearAll(void);
 #include "game/clItemBoxManager.h"
 void StrPcb_ForceRun_Neutral(void *pcb);
@@ -127,7 +115,6 @@ struct CoinStrPcb {
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
-extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"
 extern unsigned long OSGetTick(void);
 extern float g_koopaFireballAngleOther;

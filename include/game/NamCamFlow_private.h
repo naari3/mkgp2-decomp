@@ -146,7 +146,7 @@ extern const float lbl_806DA5C8, lbl_806DA5D8, lbl_806DA5DC;
 extern const int lbl_806DA854;
 int GetDisplayBufferIndex();
 void *SyncSlot_GetRecv();
-extern int g_localPcbRole;
+#include "game/clGame.h"
 extern const float lbl_806DA598, lbl_806DA5A8;
 extern const float lbl_806DA578[2];
 struct NamCamLayout {

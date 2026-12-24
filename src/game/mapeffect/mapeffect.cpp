@@ -29,10 +29,6 @@ struct clNormal3D;
 struct DrawEffect;
 
 extern "C" {
-extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
-extern int g_gameMode;
-extern int g_cupId;
 void DebugPrintf(const char *, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void __assert(const char *, int, const char *);

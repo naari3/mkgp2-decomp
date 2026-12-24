@@ -5,7 +5,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | autodata unit | objects | unused | users (objects used) |
 |---|---|---|---|
 | data_803F776C | 1 | 1 |  |
-| data_803FE8D8 | 5 | 0 | CardPrinterChecker_States 4, CardPrinterChecker_StartCleaning 1 |
 | data_80491200 | 1 | 1 |  |
 | data_8049B550 | 1 | 1 |  |
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
@@ -32,9 +31,5 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806DB018 | 82 | 0 | clCSSceneAccoladeTA 82 |
 | sdata2_806DB500 | 32 | 0 | clDNStartDino 32 |
 | sdata2_806DBE08 | 15 | 0 | CardCreditFlow 15 |
-| sdata_806CF0D0 | 10 | 0 | Sci2Card_BuildRetryReceiptLine 9, card_save_trigger 5, CardRegister_Session_Tick 5, Sci2Card_PollAndAdvanceState 5, CardSave_Tick_CaptureAndStart 3, CardSave_Tick_PollCleaningResult 2 |
 | sdata_806CF198 | 4 | 0 | TaMode_FrameUpdate 4 |
-| sdata_806CF2F8 | 11 | 0 | DrawEffectSpriteFx 6, DrawEffectCoinFx 2, DbgMenu 3 |
-| sdata_806CF3C0 | 35 | 0 | Item_PumpShot 9, Item_SuperStar 6, Item_Tick_EiyoDrink 6, HeartCompoundItem 5, Item_Tick_MameDrink 5, ResourceTable_GetFlagsByte 2 |
-| sdata_806CFEF0 | 12 | 0 | clEnemyParam 10, PathRule 1, AI_GetHitCooldown 1 |
 | sdata_806D09C8 | 1 | 0 | KartChoiceFinish 1, PlayerData 1 |

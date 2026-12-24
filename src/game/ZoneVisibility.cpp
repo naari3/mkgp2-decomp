@@ -351,9 +351,6 @@ inline void Zone::Append(Zone *zone) {
 
 
 extern "C" {
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
 }
 
 

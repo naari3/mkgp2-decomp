@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 struct Sci2Card;
-void Sci2Card_GetResponseStatus(struct Sci2Card *, unsigned char *, unsigned char *, unsigned char *);
+unsigned char Sci2Card_GetResponseStatus(struct Sci2Card *, unsigned char *, unsigned char *, unsigned char *);
 unsigned char Sci2Card_IsIdleOrExhausted(struct Sci2Card *card);
 unsigned char Sci2Card_IsRetryExhausted(struct Sci2Card *card);
 unsigned char Sci2Card_IsStatus1OneTwoThree(struct Sci2Card *card);

@@ -8,7 +8,6 @@ class ServiceOwned { public: virtual ~ServiceOwned(); };
 struct ServiceVI { unsigned char pad[0x48]; unsigned char r,g,b,a; };
 struct ServiceColor { unsigned char r,g,b,a; };
 extern "C" {
-extern int g_currentSceneState;
 extern unsigned char g_serviceButtonExtra,g_bootStatsOverlay,g_serviceEnable,g_serviceValue;
 extern struct CardTaskManager *g_cardTaskManager;
 extern void *g_bootTextBuffer,*g_bootTextChars;

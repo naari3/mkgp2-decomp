@@ -485,8 +485,7 @@ extern char *strcpy(char *, const char *);
 extern int rand(void);
 extern const char *g_defaultPlayerNames[][2];
 #include "game/CardReward.h"
-extern int CoinMilestone_FindIndex(int);
-extern CoinMilestone *CoinMilestone_Get(int);
+#include "game/CoinMilage.h"
 extern void DebugPrintf(const char *, ...);
 
 static inline int RollRareItem(void) {

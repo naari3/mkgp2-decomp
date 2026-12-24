@@ -346,10 +346,16 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #define Mtx44_Translate Mtx44_Translate_ByValue
 extern void Mtx_TransposeToMtx44(void *, void *src);
 
-extern float g_pumpSwingStep; /* swing speed */
-extern float g_pumpSwingMax; /* swing limit */
-extern float g_pumpAimRadius; /* aim radius */
-extern float g_pumpAimCone; /* aim cone */
+/* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
+int g_pumpSpriteClass = 151;
+float g_pumpHandHeight = 1.0f;
+float g_pumpHandYaw = -2.6179934f;
+float g_pumpHandScale = 0.8f;
+float g_pumpSwingStep = 0.069813155f;
+float g_pumpSwingMax = 1.0471973f;
+float g_pumpAimRadius = 1e+02f;
+float g_pumpAimCone = 0.26179934f;
+int g_pumpChildSpriteClass = 152;
 extern Vec g_pumpMountOffsets[13];
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
@@ -546,9 +552,6 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
 
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *obj);
-extern const float g_pumpHandHeight;
-extern const float g_pumpHandYaw;
-extern const float g_pumpHandScale;
 
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 {
@@ -639,8 +642,6 @@ AnimEntry g_pumpAnimB[7] = {
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
-extern int g_pumpSpriteClass;
-extern int g_pumpChildSpriteClass;
 
 void Item_Tick_Pump(ItemObject *self)
 {

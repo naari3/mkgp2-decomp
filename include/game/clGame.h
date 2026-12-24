@@ -49,7 +49,7 @@ void RaceSlot_ResetAll(void);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 struct RankSlot *RankSlot_GetByIndex(int i);
 void SetCardVolumeFlagByte(unsigned char);
-void SetCourseParams(int course, int a, int b, int c);
+int SetCourseParams(int course, int a, int b, int c);
 void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
 void SetLocalPcbRole(int role);
@@ -105,7 +105,7 @@ extern int g_reverseRoundFlag;
 extern int g_roundIndex;
 extern unsigned char g_roundItemChoices[3];
 extern int g_spawnedKartCount;
-extern unsigned int g_syncCupId;
+extern int g_syncCupId;
 #ifdef __cplusplus
 }
 #endif

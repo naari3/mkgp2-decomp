@@ -15,7 +15,7 @@ extern unsigned char Sci2Card_IsStatus2One(struct Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2Three(struct Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2Five(struct Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2A(struct Sci2Card *card);
-extern void Sci2Card_GetResponseStatus(struct Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
+extern unsigned char Sci2Card_GetResponseStatus(struct Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
 extern unsigned char ServiceLatch_CheckTriggered(void);
 extern unsigned char Sci2Card_IsStatus3Zero(struct Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);

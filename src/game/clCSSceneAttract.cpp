@@ -117,7 +117,7 @@ void *SceneCache_AcquireModel(class SprScene *set, int id);
 void *SceneCache_AcquireACamera(class SprScene *set, int id);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
-extern unsigned int g_kartStartSlot;
+extern int g_kartStartSlot;
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
 extern unsigned char IsCardValid(void);
@@ -136,7 +136,7 @@ void NamCam_Init(void);
 void OperationClock_Commit(void);
 void RaceFlow_ResetState_FullColdInit(void);
 void RumbleUpdate(void);
-void SetCourseParams(int course, int a, int b, int c);
+int SetCourseParams(int course, int a, int b, int c);
 extern void SetSyncTarget(int target);
 #include "game/texPalette.h"
 class clRankLog;
@@ -144,8 +144,8 @@ void TitleTracker_OnAttract_Stub(clRankLog *db);
 unsigned char VBlankValue_Get(void);
 void Frame_SetClearColor(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
-extern unsigned int g_cupId;
-extern unsigned int g_currentSceneState;
+extern int g_cupId;
+extern int g_currentSceneState;
 extern clRankLog *g_rankLog;
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
@@ -178,7 +178,7 @@ void clNormal3D_Exec(clNormal3D *o);
 void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
 void VisualEffectHolder_Dtor(void *p, int flag);
-extern unsigned int g_playerRenderObj;
+extern struct KartDriver *g_playerRenderObj;
 extern void *g_raceCamera;
 void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
@@ -607,7 +607,7 @@ void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
 void clItemBoxManager_GetOrCreate(const void *tbl);
-extern unsigned int g_kartStartSlot;
+extern int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
 
 }
@@ -2662,7 +2662,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
             effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
             TireEffect_ResetSpin(effects[i], 0.0f, 1.0f);
             if (i == 0) {
-                g_playerRenderObj = (unsigned int)drivers[i];
+                g_playerRenderObj = drivers[i];
             }
         }
     }
@@ -3188,7 +3188,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
                 self->effects[i] = new TornadoEffect(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
                 TireEffect_ResetSpin(self->effects[i], 0.0f, 1.0f);
                 if (i == 0) {
-                    g_playerRenderObj = (unsigned int)self->drivers[i];
+                    g_playerRenderObj = self->drivers[i];
                 }
             }
         }
