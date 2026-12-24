@@ -705,6 +705,8 @@
     "@62": "@eti_80020F78"
   },
   "src/game/ItemSelect.cpp": {
+    "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive",
+    "ProcessPickup__10ItemSelectFP11clCarObjectiUiif": "ItemBox_ProcessPickup",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@439": "@etb_80007DC0",
@@ -2093,6 +2095,7 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "ProcessPickup__10ItemSelectFP11clCarObjectiUiif": "ItemBox_ProcessPickup",
     "Tick__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Tick",
     "SetState__18JyugemuReverseFlagFUc": "Jyugemu_ReverseFlag_SetState",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
@@ -8973,6 +8976,8 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive",
+    "ProcessPickup__10ItemSelectFP11clCarObjectiUiif": "ItemBox_ProcessPickup",
     "Tick__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Tick",
     "Render__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Render",
     "SetState__18JyugemuReverseFlagFUc": "Jyugemu_ReverseFlag_SetState",
@@ -9306,6 +9311,8 @@
     "@82": "@eti_80025CAC"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive",
+    "ProcessPickup__10ItemSelectFP11clCarObjectiUiif": "ItemBox_ProcessPickup",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
     "@530": "@etb_8000FADC",
     "@531": "@eti_80025CB8",
@@ -12529,6 +12536,7 @@
     "@655": "@eti_80022994"
   },
   "src/game/RaceScene_RenderFrame.cpp": {
+    "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive",
     "@547": "@etb_80009624",
     "@548": "@eti_8002222C"
   },
