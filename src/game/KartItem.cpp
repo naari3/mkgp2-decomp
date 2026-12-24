@@ -2069,11 +2069,11 @@ int KartDriver::Render(int mode) {
 } /* extern "C" */
 
 extern "C"{
-int KartDriver_Render_p26(void *driver, int mode, int context);
+int KartDriver_Render_p26(KartDriver *driver, int mode, int context);
 }
 #define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
-extern "C" void KartDriver_RenderTimed(void *driver, int mode, int context) {
+extern "C" void KartDriver_RenderTimed(KartDriver *driver, int mode, int context) {
     ScopedTimer timer(23);
     KartDriver_Render_p26(driver, mode, context);
 }

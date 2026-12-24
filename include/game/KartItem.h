@@ -19,7 +19,7 @@ void *KartDriver_GetJObjRootIfReady(void *);
 void *KartDriver_GetJointByIdx(void *kart, int idx);
 void KartDriver_GetJointPosition(struct KartDriver *, int, struct Vec *);
 float *KartDriver_GetKartRootMtx(void *kart);
-void KartDriver_RenderTimed(void *, int, int);
+void KartDriver_RenderTimed(struct KartDriver *driver, int mode, int context);
 void KartItem_CancelAndQueueDefault(struct KartDriver *kart);
 int KartItem_CancelIfNotForced(void *render);
 struct ISESlot *KartItem_GetCurrentISESlot(void *obj);

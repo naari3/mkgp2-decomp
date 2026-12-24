@@ -252,7 +252,7 @@ extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);
 extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
 extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
 extern void *KartDriver_GetKartRootMtx(KartDriver *driver);
-extern void KartDriver_RenderTimed(void *, int, int);
+extern void KartDriver_RenderTimed(KartDriver *driver, int mode, int context);
 extern void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
