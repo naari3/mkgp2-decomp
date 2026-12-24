@@ -1608,6 +1608,16 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## Menu input direction (12-24, fable thread)
+
+| What | Before | After |
+|---|---|---|
+| `InputState::dir` (include/game/types/InputState.h) | `int dir` | `InputStep dir` (`INPUT_STEP_PREV` -1, `INPUT_STEP_NONE` 0, `INPUT_STEP_NEXT` 1) |
+
+No symbol changes. Code that stores a number in the field needs the
+enumerator (`p->dir = INPUT_STEP_NONE;` in GameMode_TitleSelect.cpp and
+clFlowTitle.cpp); reading it into an `int` is unchanged.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

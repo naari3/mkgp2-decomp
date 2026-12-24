@@ -36,7 +36,7 @@ static inline void CreateInputState() {
         p->words08[0] = 0;
         p->words08[1] = 0;
         p->words08[2] = 0;
-        p->dir = 0;
+        p->dir = INPUT_STEP_NONE;
         p->held = 0;
         p->edge = 0;
         p->words20[0] = 0;
