@@ -808,7 +808,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 ## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 
 `owner_header.py use include/game/clGame.h FILE` was run on every file that
-declares a clGame.c name by hand; 47 files now take clGame.h, after
+declares a clGame.c name by hand; 49 files now take clGame.h, after
 ProcessSystemTick, GetStartPosition, RaceSlot_InitSlot,
 GetKartModelNameEntry and g_playerRenderObj were made to agree with
 clGame.c. The rest keep their own lines because the header and the file
@@ -816,7 +816,7 @@ disagree, and the caller's type is what produces its code:
 
 | Name | clGame.h / clGame.c | Files that differ |
 | --- | --- | --- |
-| `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | clCGameKP, KartItem |
+| `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | KartItem |
 | `GetKartSlotKartVariant` | `KartDriver *` (all callers) / `int` reading `kartVariant`; the slot field and the name are wrong, not the callers | |
 | `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h (clEnemyFace.cpp passes `e->kart`, which loads it), KartChoiceFinish |
 | signedness / volatile of data | `g_kartStartSlot`, `g_raceCounter` (volatile), `g_ccClass` (`long` in clCSSceneAccolade), `g_cupId` and `g_raceCamera` in clCSSceneAttract (RaceCamera view) | clCSSceneAttract, clEzTop, clCSSceneAccolade |
