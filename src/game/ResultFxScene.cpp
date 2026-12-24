@@ -25,8 +25,6 @@ typedef float Mtx[3][4];
 extern "C" {
 extern int g_cupId;
 extern void ReleaseResource(int resId);
-extern void SpriteAnimHandle_Destroy(void *h, int flag);
-extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
 }
@@ -64,8 +62,6 @@ static const int s_cupParam[8][3] = {
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-extern void SpriteAnimHandle_Flush(void *p);
-extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 }
 
 #include "game/types/FxData.h"
@@ -85,7 +81,11 @@ int sResultSceneMarkerId = 118;
 
 #include "game/types/clCSPartsInerface.h"
 
-#include "game/types/SpriteRef.h"
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
+#include "game/SpriteAnimParamBlock.h"
+#include "game/SpriteGroupCreate.h"
+extern "C" void SpriteAnimHandle_Destroy(struct SpriteAnimHandle *h, int flag);
 
 static inline float Lerp(float a, float b, float r) {
     float d = b - a;
@@ -106,7 +106,7 @@ void clCSPartsConquer::Draw() {
     trophy->Draw();
     for (i = 0; i < 5; i++) {
         if (anims[i]) {
-            SpriteAnim_Draw(anims[i]->spr);
+            SpriteAnim_Draw(anims[i]->sprite);
         }
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 4);
@@ -134,8 +134,8 @@ void clCSPartsConquer::Update() {
         trophy->SetScale(s, s, s);
         u = t / 22.0f;
         tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
-        anims[3]->spr->alpha = u;
-        anims[4]->spr->alpha = u;
+        anims[3]->sprite->alpha = u;
+        anims[4]->sprite->alpha = u;
         if (22.0f == t) {
             state = 1;
             t = 0.0f;
@@ -149,7 +149,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 2:
-        SpriteAnim_Sample(anims[1]->spr, (short)s_cupParam[slot][frameOff], &pos);
+        SpriteAnim_Sample(anims[1]->sprite, (short)s_cupParam[slot][frameOff], &pos);
         r = t / 30.0f;
         sc = (1.0f - r) * s_cupScale[slot];
         trophy->SetScreenPos(Lerp(320.0f, pos.x, r), Lerp(300.0f, pos.y, r));
@@ -157,13 +157,13 @@ void clCSPartsConquer::Update() {
         if (t >= 30.0f) {
             state = 3;
             t = 0.0f;
-            SpriteGroup_CreateOrInit(&anims[2], (const char *)&sResultSceneMarkerId, 0, pos.x, pos.y);
+            SpriteGroup_CreateOrInit(&anims[2], &sResultSceneMarkerId, 0, pos.x, pos.y);
             SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EA2, s_cupParam[slot][frameOff]);
             SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EAA, s_cupParam[slot][frameOn]);
         }
         break;
     case 3:
-        if (!SpriteAnim_IsPlaying(anims[2]->spr)) {
+        if (!SpriteAnim_IsPlaying(anims[2]->sprite)) {
             SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[slot][frameOff], s_cupParam[slot][frameOn]);
             t = 0.0f;
             state = 4;
@@ -173,10 +173,10 @@ void clCSPartsConquer::Update() {
     case 4:
         if (t > 70.0f) {
             u = 1.0f - (t - 70.0f) / 10.0f;
-            anims[1]->spr->alpha = u;
-            anims[0]->spr->alpha = u;
-            anims[4]->spr->alpha = u;
-            anims[3]->spr->alpha = u;
+            anims[1]->sprite->alpha = u;
+            anims[0]->sprite->alpha = u;
+            anims[4]->sprite->alpha = u;
+            anims[3]->sprite->alpha = u;
             tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         }
         if (t >= 80.0f) {
@@ -200,7 +200,7 @@ void clCSPartsConquer::Update() {
     t += 1.0f;
     for (int k = 0; k < 5; k++) {
         if (anims[k]) {
-            Sprite_AdvanceAnim(anims[k]->spr, 0.0165f);
+            Sprite_AdvanceAnim(anims[k]->sprite, 0.0165f);
         }
     }
 }
@@ -280,16 +280,16 @@ clCSPartsConquer::clCSPartsConquer() {
     for (i = 0; i < 5; i++) {
         anims[i] = 0;
     }
-    SpriteGroup_CreateOrInit(&anims[0], (const char *)&sResultSceneTopId, 0, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[1], (const char *)&sResultSceneBottomId, 0, 320.0f, 384.0f);
-    SpriteGroup_CreateOrInit(&anims[3], (const char *)&sResultSceneTopFxId, 1, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[4], (const char *)&sResultSceneBottomFxId, 1, 320.0f, 384.0f);
+    SpriteGroup_CreateOrInit(&anims[0], &sResultSceneTopId, 0, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[1], &sResultSceneBottomId, 0, 320.0f, 384.0f);
+    SpriteGroup_CreateOrInit(&anims[3], &sResultSceneTopFxId, 1, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[4], &sResultSceneBottomFxId, 1, 320.0f, 384.0f);
     SpriteAnimParamBlock_SetAnimParamCached(anims[0], 0x1529, s_cupAnim[slot]);
-    anims[3]->spr->alpha = 0.0f;
-    anims[4]->spr->alpha = 0.0f;
+    anims[3]->sprite->alpha = 0.0f;
+    anims[4]->sprite->alpha = 0.0f;
     {
         SpriteAnimSample pos;
-        SpriteAnim_Sample(anims[1]->spr, (short)s_cupParam[slot][frameOff], &pos);
+        SpriteAnim_Sample(anims[1]->sprite, (short)s_cupParam[slot][frameOff], &pos);
     }
     for (i = 0; i < 8; i++) {
         if (cleared[i] == 1) {
