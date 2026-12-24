@@ -161,6 +161,32 @@ cannot be made natural. On 12-23 the unmarked ones were: 3 one-step loops, 6
 `do {} while (0)`, 4 `+ 0`, 1 `(void)`, 6 intrinsics and 57 volatiles, most of
 which are the natural MSL `sqrtf` idiom or hardware registers.
 
+## mkgp2-pc patches made unnecessary from here (lane 3, 12-24)
+
+Checked against mkgp2-pc main 231c321c0 (44 files in `port/patches/`). The
+source here was changed so that MWCC output stays byte-identical and the
+port's clang accepts it as is; the sync thread drops the patch at the next
+upstream merge.
+
+| Patch | Change here |
+|---|---|
+| src/game/CoinChallenge.cpp | `include/game/car.h` declares CarObject_Init in the constructor's order (floats third to fifth); the call follows. Same code under MWCC: floats go in their own registers. |
+| src/game/ThinkBoxCreate.cpp | GroupBonusRule_GetRadius takes the rule index (`int`) and is passed it (`mode` / `setting`, already in r3). |
+| src/game/DrawEffectCoinFx.c | SoundMgr_PlaySE_WithChannel: the `#ifdef __MWERKS__` by-value / by-address pair of ItemObject_GreenShell.c (docs/notes/port_abi.md). |
+| src/game/Item_HigeMissile.c | the existing `SoundMgr_PlaySE_Positional_ByAddress` block moved to the unit's first declaration. |
+| src/game/CardCreate_Page.cpp | nothing to do: the declaration is already inside the C region (the patch looks stale). |
+
+Left as PC-only: data hooks (PORT_DATA_LOADED), debug/nav/linkflow/netlink
+hooks, out-of-range table reads made safe (Gabyou*, Mukade, MameBlock,
+DrawEffectKartFx, EnemyItemTable), amnet/amsys/acsocket thread changes,
+DrawNamCamImage's GXSetCurrentMtx, clFlowItem's back-navigation guard,
+clItemBoxManager's list functions, TextRenderer_Draw's text reading,
+FlowDispatcher, clGame's gold-kart guard, Debug.c's `OSReport("%s", buf)`.
+Not fixable here without changing MWCC's code: the missing return values
+in Item.c (Item_OrbitAnchorKart) and KartItem.cpp (ItemHandler_Star): any
+`return` with a value adds a branch or a `li` (tried 12-24: `return 0;`,
+`return (int)self;`).
+
 ## Units that need another compiler version (12-23)
 
 One game unit matches only with a compiler other than the game's GC/2.6:

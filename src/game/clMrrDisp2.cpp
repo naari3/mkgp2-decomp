@@ -533,7 +533,16 @@ struct RivalVector {
     RivalVector(const RivalVector &v) : x(v.x), y(v.y), z(v.z) {}
     /* fakematch (projection copy): keeping the inputs live through the copy
      * gives GC/1.3.2 the target load order and FPRs for the scaled vector.
-     * natural: copy end, then scale its components in place. */
+     * natural: copy end, then scale its components in place.
+     * 12-24 (lane 1, colouring trace): `RivalVector projection(end);
+     * projection.Scale(amount);` (x *= s ...) differs only in end.y and
+     * end.z trading f6/f7 (10 lines); as `= end`, with x = x * s, with the
+     * products in locals or with a 3-float ctor, the same. The target needs
+     * the copy's loads created x, z, y: member assigns in that order give
+     * every register (6 lines left: the x load is scheduled first and the
+     * y/z stores follow the assigns). Other assign orders give 16 to 20.
+     * Same shape as KartMovement_PhysicsStep (docs/wip/
+     * kartmovement_header_trial) and the CarBodyDamage arm copy. */
     RivalVector(float a, float b, float c, float scale) : x(a), y(b), z(c) {
         x = a * scale;
         y = b * scale;

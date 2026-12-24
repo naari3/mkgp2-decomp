@@ -320,7 +320,9 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
          * Without the cast, 2 words off in every form tried 12-23: the plain
          * name, `&x[0]`, `x + 0`, an inline getter, the table as `[1][5]`
          * or unsized or `extern const`. Through a pointer constant or an
-         * array reference the function changes size. */
+         * array reference the function changes size. 12-24: the table as
+         * the array member of an unnamed struct is 2 words off as well; a
+         * const or plain local holding the table 53 to 55 lines. */
         if (!FindBonus(g_ccClass, (const AILapRule *)kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
             int course = cup - 1;
             FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);

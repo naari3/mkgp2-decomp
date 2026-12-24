@@ -371,7 +371,7 @@ struct CICar {
         int character=g_characterId;
         float yaw=GetCourseStartYaw();
         int display=GetDisplayBufferIndex();
-        CarObject_Init(this,display,character,0,0,1,6,0,0,*x,*z,yaw);
+        CarObject_Init(this,display,character,*x,*z,yaw,0,0,1,6,0,0);
     }
 };
 

@@ -6897,6 +6897,21 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## An enum-typed field read into an enum local keeps the load where it is written (12-24)
+
+coin_wait.hpp CoinWait_TickChoice had `#pragma opt_propagation off` so
+that `int dir = in->dir;` stayed a local and its load came before the
+panel's. With the field typed as an enum (`InputStep dir;` in InputState)
+and `InputStep dir = in->dir;` the local stays without any pragma: an
+enum-typed local is not propagated, also when it is a plain copy of a
+memory read (a `const int` local is folded there, see below). The
+`(unsigned char)` cast on the button test went with it: `in->Decided()`
+gives the same code once the pragma is gone.
+When a change like this renumbers the compiler's `@N` names in the unit,
+main.dol differs by a few literals left in .sdata2 although every function
+matches: run the key repair (`tools/extab_renumber.py`, top of this file's
+"Key repair" notes) before concluding the form is wrong.
+
 ## A const local is not replaced by the value it copies (12-24)
 
 `T *p = obj.get();` (an inline accessor's result) leaves no trace of `p`:
@@ -9532,6 +9547,11 @@ per function, objdump labels a multi-section object wrongly):
   `addi r3,self,16` (the target folds 0x10 into the load offset);
   `&self->entries[k]` and `self->entries + k` give the addi+lwzx form the
   file's comment warns about. GetEntrySubStruct takes the class.
+- clNormal3D_Exec `opt_lifetimes off` mark (lane 2, 12-24, quick look):
+  without the pragma 120 lines off, registers only. mwtrace COLOR: one
+  extra vreg appears without the pragma (every number above ~34 moves up
+  by one) and the first node coloured differently is the inline temporary
+  @1255 (r30 -> r29); the pass cursors then follow. Not tried further.
 - car.cpp g_carObjectList stays `unsigned int`, read through the
   `gCarList` cast macro: typed `clCollPlayer *` (with the macro gone) the
   DOL no longer matches and 126 @N keys move, with the class declared
