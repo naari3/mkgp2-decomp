@@ -19,7 +19,7 @@ void operator delete(void *);
 #include "game/types/GXChannel.h"
 
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 double tan(double);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);

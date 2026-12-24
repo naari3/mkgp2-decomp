@@ -46,12 +46,11 @@ extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 void ReleaseResource(int id);
 int isJapanese(void);
-struct RankSlot *RankSlot_GetByIndex(int i);
+#include "game/clGame.h"
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 extern const float g_resultGPSlotX[6];
-struct KartDriver *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 extern int g_gameMode;

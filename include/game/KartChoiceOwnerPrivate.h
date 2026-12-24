@@ -34,7 +34,7 @@ void SpriteHandle_SetScale(int, float, float);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 unsigned char Sci2Card_IsCardInReader();
-struct clCarObject *GetPlayerCarObject(void);
+#include "game/clGame.h"
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
 unsigned char FaceEffect_IsEmblemId__Fi(int);
 int FaceEffect_GetEmblemRes(int);

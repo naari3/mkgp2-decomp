@@ -28,7 +28,7 @@ extern int g_countdownPhase;
 extern int g_gameMode;
 const char *get_title_name_global(clRankLog *log);
 char *strncpy(char *dst, const char *src, unsigned long n);
-int GetDisplayBufferIndex(void);
+#include "game/clGame.h"
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);

@@ -36,7 +36,7 @@ void DebugPrintf(const char *fmt, ...);
 void PreloadResource(int id);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
-void SetSyncTarget(int);
+#include "game/clGame.h"
 extern int g_ccClass;
 extern int g_cupId;
 extern int g_roundIndex;

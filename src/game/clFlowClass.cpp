@@ -19,7 +19,7 @@ extern signed char g_flowHintFade,g_flowHintVariant;
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-void SetSyncTarget(int);
+#include "game/clGame.h"
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
 }

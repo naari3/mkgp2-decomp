@@ -42,12 +42,11 @@ void SpriteHandle_TeardownHook(void);
 void SpriteHandle_ResetAll(void);
 void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);
-void SetLocalPcbRole(int role);
+#include "game/clGame.h"
 void Frame_PostDrawOverlay(void);
 void Frame_UpdatePerFrameState(void);
 void DemoFlow_ResetTwoFlags(void);
 void OperationClock_Commit(void);
-void RaceFlow_ResetState_FullColdInit(void);
 clSceneInterface *clCSSceneAttract_Create(void);
 clMnSystem01 *clMnSystem01_Create(void);
 void CGameCoin_ProcessInput(InputState *in);

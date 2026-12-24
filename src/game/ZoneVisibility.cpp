@@ -6,7 +6,7 @@
 #include "game/types/ZoneVolume.h"
 #include "game/types/ZoneVisibility.h"
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 

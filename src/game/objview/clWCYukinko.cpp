@@ -26,7 +26,7 @@ struct Obj987Position { Vec3f pos; float yaw; };
 #include "game/types/clWCYukinko.h"
 typedef clWCYukinko Owner;
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXScale(Mtx, float, float, float);

@@ -5,7 +5,7 @@
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);

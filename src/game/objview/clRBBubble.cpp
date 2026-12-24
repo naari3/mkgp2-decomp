@@ -58,7 +58,7 @@ unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 void __assert(char *, int, char *);

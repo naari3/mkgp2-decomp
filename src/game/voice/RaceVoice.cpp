@@ -1163,7 +1163,7 @@ void RaceVoice_TickItemAttackCall(void) {
 
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_taMinLapPlayerIndex;
-extern unsigned char IsRaceStarted(void);
+#include "game/clGame.h"
 static inline int RaceVoice_Push(short id, short priority, unsigned char flag, unsigned char flush) {
     if (id == -1) {
         return 0;
@@ -3376,7 +3376,6 @@ void RaceVoice_PushCourseIntro(void) {
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex;
 extern int g_gameMode, g_humanPlayerCount, g_kartStartSlot;
 
-extern int GetKartSlotCharId(int slot);
 void VoiceIntro_PushForRaceMode(void) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;

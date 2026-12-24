@@ -137,7 +137,7 @@ MapEffectFA::~MapEffectFA() {
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
 extern const Vec3f g_magicEffectOrigin;
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 unsigned char SoundMgr_PlaySE(int);
 
 void MapEffectFA::Update() {

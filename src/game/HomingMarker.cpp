@@ -190,7 +190,7 @@ inline void SharedRef::SetPos(float x, float y, float z) {
 
 
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 
 void EffectHandle::Update() {
     clCamera *scene;
@@ -461,7 +461,6 @@ inline SharedRef::~SharedRef() {
 
 extern "C" {
 extern const Vec2f kWobbleAmplitude[];
-struct clCamera *GetCourseScene3D(void);
 float *KartDriver_GetKartRootMtx(struct KartDriver *);
 }
 

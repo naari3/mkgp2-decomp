@@ -2481,3 +2481,4 @@ callers stay void *.
 2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taGhostFrame is int (as TaModeInitPrivate.h), host-view wrapper gone; the comparison with the unsigned long count converts it either way.
 2026-12-24 (lane 1): clGame.h declares g_raceCamera as struct clShadow * (as clGame.c defines it). clCGameMR::AddBallToCamera takes clShadow * (no cast inside); with the void * parameter the typed global costs the ctor a register swap (r26 vs r23).
 2026-12-24 (lane 1): clGame.h declares GetStartPosition and RaceSlot_InitSlot returning int (as defined); clGameBattle.cpp takes ten clGame.c functions from clGame.h (owner_header.py use).
+2026-12-24 (lane 1): 26 more files (mapeffect, RaceVoice, clFlowRound/Entry/Class, clMnSystem.h, clCrsDisp.h, RaceHud_support.h, PathManager_UpdateAllPrivate.h and others) take clGame.c functions from clGame.h instead of declaring them by hand (owner_header.py use). Files left and why: docs/open_work.md.

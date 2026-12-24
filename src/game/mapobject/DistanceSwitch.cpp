@@ -7,7 +7,7 @@
 
 #include "game/types/SwitchList.h"
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 unsigned char Cull_SphereInFrustum(Vec3f *, float);
 float PSVECSquareMag(const Vec3f *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
