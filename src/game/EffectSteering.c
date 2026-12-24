@@ -441,13 +441,12 @@ inline unsigned char clActionSplit::SetValue(int v)
         return grew;
     }
 void clActionDelay::Step() {
-    /* fakematch (volatile): a volatile out keeps the 0.0f store and the popped
-     * value on the stack; plain, the inlined Pop keeps out in a register.
-     * natural: float out = 0.0f; ring.Pop(&out);
-     * (260 bytes for 280; the same with `Pop(float &out)`, tried 12-23.) */
-    volatile float out = 0.0f;
+    /* The pointer local is what keeps `out` in memory: with `ring.Pop(&out)`
+     * the inlined Pop holds it in a register (260 bytes for 280). */
+    float out = 0.0f;
+    float *p = &out;
 
-    ring.Pop((float *)&out);
+    ring.Pop(p);
     ring.Push(owner->owner->steerInput);
     owner->speed = out;
 }
