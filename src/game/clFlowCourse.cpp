@@ -444,30 +444,11 @@ static inline float ShowPeerIcon(CourseIcon &icon, const CourseLayout &row, floa
     icon.ctrl.Show(x + iconOffsets[icon.index][0], row.y + iconOffsets[icon.index][1], alpha);
     return alpha;
 }
-static inline void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
-    for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(self->icons[0])) {
-        if (i != GetDisplayBufferIndex()) {
-            int role = g_localPcbRole;
-            if (PcbSlot_GetByIndex(i)->HasRole(role)) {
-                int selected;
-                CourseLayout *layout = PeerCourse(PcbSlot_GetByIndex(i), &selected);
-                pageX = layout->x;
-                float a;
-                if (self->selection >= 8) pageX -= (640.0f);
-                CourseIcon **slot = reinterpret_cast<CourseIcon **>(
-                    reinterpret_cast<unsigned char *>(self) + offset + offsetof(clFlowCourse, icons));
-                CourseIcon *icon = *slot;
-                a = ShowPeerIcon(*icon, *layout, pageX);
-                if (self->state >= 3) a = (0.0f);
-                if (self->selection / 8 != selected / 8) a = (0.0f);
-                SetWhiteAlpha(&(*slot)->ctrl, a);
-            }
-        }
-    }
-}
+void UpdateRemoteIcons(clFlowCourse *self, float &pageX);
 
 }
 #include "game/clFlowCourseBanner.h"
+void TickDecision(clFlowCourse *self);
 int clFlowCourse::Update() {
     using course_update::CourseLayout;
     using course_update::g_playerData;
@@ -574,24 +555,7 @@ int clFlowCourse::Update() {
         int next = self->nextFlow;
         switch (next) {
         case -1: {
-            self->timeLeft -= (0.016666668f);
-            InputMgr_GetPlayer(GetInputManager(), 0);
-            if (CourseInput()->held == 1 || self->timeLeft < (0.0f)) {
-                SetRumbleMode(0, 1, 1);
-                if (CourseInput()) {
-                    InputState *input = CourseInput();
-                    input->enabled = 0; input->held = 0; input->edge = 0;
-                }
-                CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
-                g_syncCupId = self->selection;
-                SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
-                g_roundIndex = self->selection % 2 + (!self->reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
-                if (g_gameMode == GAMEMODE_TA) self->nextFlow = FLOW_TA_PLEASE; else self->decided = 1;
-                self->timeLeft = (-1.0f);
-                PlayDecideSE(); g_flowHintFade = -1;
-                self->prevArrowShown = 0; self->nextArrowShown = 0;
-            }
-            FlowTimer_Set(self->timeLeft);
+            TickDecision(self);
             next = self->nextFlow;
             break;
         }
@@ -775,6 +739,55 @@ int clFlowCourse::Update() {
         if (self->banner) CourseBanner_Update(self->banner);
     }
     return -1;
+}
+
+/* The decision countdown of the selecting state. An ordinary function
+ * defined behind Update: its literals (1/60, -1) are numbered ahead of
+ * Update's, as in the target; inlined into Update, the copy is dropped by
+ * the linker. ASSUMED name. */
+void TickDecision(clFlowCourse *self) {
+    using course_update::CourseLayout;
+    using course_update::g_playerData;
+    using course_update::g_flowHintVariant;
+    using course_update::g_flowHintFade;
+    using course_update::animIds;
+    using course_update::courseArrows;
+    using course_update::g_courseRowLayouts;
+    using course_update::GetInputManager;
+    using course_update::InputMgr_GetPlayer;
+    using course_update::SetCourseParams;
+    using course_update::IsSyncReached;
+    using course_update::SyncSlot_GetRecv;
+    using course_update::CourseInput;
+    using course_update::SetSpritePosition;
+    using course_update::SetWhiteAlpha;
+    using course_update::UpdatePreview;
+    using course_update::UpdateArrows;
+    using course_update::ActivatePulse;
+    using course_update::DeactivatePulse;
+    using course_update::ShowPulse;
+    using course_update::HidePulse;
+    using course_update::PulseAlpha;
+    using course_update::SetupExitSprites;
+    using course_update::UpdateRemoteIcons;
+    self->timeLeft -= (0.016666668f);
+    InputMgr_GetPlayer(GetInputManager(), 0);
+    if (CourseInput()->held == 1 || self->timeLeft < (0.0f)) {
+        SetRumbleMode(0, 1, 1);
+        if (CourseInput()) {
+            InputState *input = CourseInput();
+            input->enabled = 0; input->held = 0; input->edge = 0;
+        }
+        CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
+        g_syncCupId = self->selection;
+        SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
+        g_roundIndex = self->selection % 2 + (!self->reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
+        if (g_gameMode == GAMEMODE_TA) self->nextFlow = FLOW_TA_PLEASE; else self->decided = 1;
+        self->timeLeft = (-1.0f);
+        PlayDecideSE(); g_flowHintFade = -1;
+        self->prevArrowShown = 0; self->nextArrowShown = 0;
+    }
+    FlowTimer_Set(self->timeLeft);
 }
 
 void clFlowCourse::Draw() {
@@ -1038,23 +1051,33 @@ void CourseSel_SetCourse(clFlowCourse *self, int index) {
     self->preview.Show((265.0f), (388.0f), (1.0f));
 }
 
-/* fakematch (stand-in): the unit's float pool opens with these nine values
- * in this order, ahead of every literal Update makes, and no function that
- * was linked uses them first: a routine the linker dropped did. It is defined
- * last because -inline deferred generates the last function first. Its
- * contents are a guess; only the order of the values is known.
- * natural: the dropped routine itself. */
-void FlowCourse_DroppedRoutine(float *out) {
-    out[0] = 640.0f;
-    out[1] = 1.0f;
-    out[2] = 0.0f;
-    out[3] = 255.0f;
-    out[4] = 265.0f;
-    out[5] = 388.0f;
-    out[6] = 0.0165f;
-    out[7] = 0.016666668f;
-    out[8] = -1.0f;
-}
 
+}
+}
+namespace course_update {
+/* The other cabinets' cursors on the course rows. An ordinary function
+ * defined last in the file: -inline deferred generates it first, so its
+ * literals (640, 1, 0, 255) open the unit's float pool as in the target;
+ * Update's call is inlined and the linker drops this copy. ASSUMED name. */
+void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
+    for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(self->icons[0])) {
+        if (i != GetDisplayBufferIndex()) {
+            int role = g_localPcbRole;
+            if (PcbSlot_GetByIndex(i)->HasRole(role)) {
+                int selected;
+                CourseLayout *layout = PeerCourse(PcbSlot_GetByIndex(i), &selected);
+                pageX = layout->x;
+                float a;
+                if (self->selection >= 8) pageX -= (640.0f);
+                CourseIcon **slot = reinterpret_cast<CourseIcon **>(
+                    reinterpret_cast<unsigned char *>(self) + offset + offsetof(clFlowCourse, icons));
+                CourseIcon *icon = *slot;
+                a = ShowPeerIcon(*icon, *layout, pageX);
+                if (self->state >= 3) a = (0.0f);
+                if (self->selection / 8 != selected / 8) a = (0.0f);
+                SetWhiteAlpha(&(*slot)->ctrl, a);
+            }
+        }
+    }
 }
 }

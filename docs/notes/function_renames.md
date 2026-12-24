@@ -1628,6 +1628,14 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clFlowCourse.cpp without FlowCourse_DroppedRoutine (12-24, fable thread)
+
+- `FlowCourse_DroppedRoutine` (uncalled, marked) is gone.
+- `course_update::UpdateRemoteIcons` was `static inline` ahead of Update;
+  it is an ordinary function at the end of the file (forward declared).
+- New `TickDecision(clFlowCourse *)` behind Update holds Update's
+  `case -1` countdown. Both names ASSUMED; the linker drops both copies.
+
 ## LavaSplash.cpp: clLavaFalls and clLavaLake (12-24, fable thread)
 
 - `clLavaSplash::UnusedResources` is gone (also from clLavaSplash.h).

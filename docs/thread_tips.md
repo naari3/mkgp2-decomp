@@ -6936,6 +6936,35 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Literals out of order inside one function: a helper that is an ordinary function defined later (12-24, fable thread)
+
+A function's float literals (and strings) are numbered when the compiler
+generates that function, and under `-inline deferred` that is in reverse
+source order. Two cases look the same in the caller's code and differ in
+the pool:
+
+- a `static inline` helper has no turn of its own; its literals are
+  numbered inside the caller, wherever it is defined (also at the end of
+  the file);
+- an ordinary function (no `inline`) that `-inline auto` expands has its
+  own turn, at its place in the file. Global and unreferenced, its copy is
+  dropped by the linker (a static one would be kept).
+
+So when a pool has a group of values in a place that no linked function
+explains, look for the piece of a linked function that uses exactly that
+group in that order, and make it an ordinary function defined where the
+group has to be numbered: after every function whose literals follow it.
+clFlowCourse.cpp: the pool opened with 640, 1, 0, 255 (the remote cursor
+loop of Update, now `UpdateRemoteIcons`, defined last in the file) and had
+1/60, -1 between AdvanceRow's and Update's literals (the decision
+countdown, now `TickDecision`, defined right behind Update). Update's code
+did not change by one byte, and the guessed stand-in
+`FlowCourse_DroppedRoutine` went.
+
+Fast check: compile the file without the stand-in and print the object's
+.sdata2 as floats beside the target's (ten lines of Python over the ELF
+section); the values that moved name the helper.
+
 ## A stand-in that prints the whole pool: remove it, compile, read the few strings that move (12-24, fable thread)
 
 clMiyazaki.cpp had an uncalled `PrintPool` that named all 86 strings of the
