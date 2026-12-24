@@ -63,8 +63,8 @@ void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
-void Effect_HitFlash_Update(void *);
-DrawEffect *DrawEffect_SpawnDirect(void (*)(void *));
+void Effect_HitFlash_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(Vec *,struct KartDriver *,Vec,Vec);
 #else
@@ -121,7 +121,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
-void SpriteSlot_InitNonLoop(void *, int);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 void Item_DecayVelocityScalar(struct ItemObject *, float);

@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clCGameMR: GoalSegment gets a six-float constructor (12-24, fable thread)
+
+No symbol changes (everything is inline). `src/game/clCGameMR.cpp`:
+`GoalSegment(float ax, float ay, float az, float bx, float by, float bz)`
+is new and builds the goal line; the file-local `MkVec` helper is gone. The
+unit's labels are literals and `src/game/autodata/sdata2_806D7300.c` is
+removed.
+
 ## TextRow.cpp is cut from clCpop.cpp (12-24, fable thread)
 
 No name changes. `TextRow::TextRow`, `TextRow::~TextRow`, `TextRow_Draw`,
@@ -2323,3 +2331,8 @@ callers stay void *.
 2026-12-24 (lane 1): CObjLineBuffer.h takes `struct clCamera *` (CObj_SetMode's value is unsigned char, as defined); two private copies replaced by the include. Not done: the NokoNokoChallenge_* functions (MiniGame.h): each challenge unit declares them with its own parameter and return types (bool/int/unsigned char brake, four coin-table return types), so including MiniGame.h fails with illegal function overloading until those views are unified.
 2026-12-24 (lane 1): ItemBox_ProcessPickup's fourth parameter is `unsigned int buttons` (was `void *input`, only ever cast to int); ItemSelect.h declares it and ItemSelect_DrawUIHelperIfActive with ItemSelect / clCarObject pointers, ItemSelect.cpp includes it, and three void * copies are gone.
 2026-12-24 (lane 1): TornadoEffect.h declares KartBody_SetWarpTransitFlag(struct TornadoEffect *, unsigned char) as defined.
+2026-12-24 (lane 1): the DK, DN and MR challenge scenes build their kart with `new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), cc, 0, 1, pathId, 0, 0)`; types/PlayerCar.h (struct PlayerCar : CarObject) is gone and those units' rename key is `__ct__11clCarObjectFiifffiiUciUcUc` -> CarObject_Init. BiribiriLand and ReverseChallenge keep BLPlayerCar / RCPlayerCar on the CarObject view: their targets load g_characterId before calling GetDisplayBufferIndex (a helper parameter), which the direct new-expression does not do (26 lines in clCGamePC's constructor).
+2026-12-24 (lane 1): the kart's per-frame argument is the button mask: CarObject_FrameUpdate(struct clCarObject *self, unsigned int buttons) (car.h; was (CarObject *, void *) in car.cpp and (void *, int) for callers), clCarObject::MainUpdate(unsigned int) and PerFrameStep(unsigned int), passed on to RenderObj_ItemStateMachine_Timed's int. Mangled names: MainUpdate__11clCarObjectFPv -> MainUpdate__11clCarObjectFUi, PerFrameStep__11clCarObjectFPv -> PerFrameStep__11clCarObjectFUi (symbols.txt, extab_order.json, car.cpp's hand-written extab table).
+2026-12-24 (lane 1): NokoNoko.h takes Vec pointers; clCGameDK's NkVec view is Vec. The two functions keep an unsigned char return in the header although NokoNoko.cpp defines them returning int: the caller's target masks the result (int there drops 8 bytes from clCGameDK::Update, unsigned char in the definition changes NokoNoko.cpp).
+
+2026-12-24 (lane 2): SpriteSlot_InitLoop / SpriteSlot_InitNonLoop take the SpriteSlot * (the SpriteSlotInit view is gone); SpriteSlot byte 0x001 is mode (0 = InitLoop, 1 = InitNonLoop).

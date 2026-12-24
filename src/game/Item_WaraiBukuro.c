@@ -14,7 +14,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
 
-extern void VfxLaughInner_Tick(unsigned char *self);
+extern void VfxLaughInner_Tick(struct DrawEffect *);
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
@@ -554,7 +554,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);

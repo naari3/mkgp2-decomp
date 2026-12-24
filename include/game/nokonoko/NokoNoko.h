@@ -7,6 +7,8 @@
  * NokoNoko.c (which returns int and takes Vec *) keeps its own
  * definitions. The class is game/types/NokoNoko.h. */
 
+struct Vec;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -17,8 +19,10 @@ void NokoNoko_UpdateAll(void);
 void NokoNoko_Render(void);
 void NokoNoko_StopAllAlive(void);
 int NokoNoko_CountDefeated(void);
-unsigned char NokoNoko_FindNearest(void *pos, void *out);
-unsigned char NokoNoko_CheckHitAndKill(void *pos, void *hit, float radius);
+/* Defined returning int (NokoNoko.cpp); clCGameDK's target masks the
+ * result to a byte, so its callers see unsigned char. */
+unsigned char NokoNoko_FindNearest(const struct Vec *pos, struct Vec *out);
+unsigned char NokoNoko_CheckHitAndKill(struct Vec *pos, struct Vec *out, float radius);
 
 #ifdef __cplusplus
 }

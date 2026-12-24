@@ -20,7 +20,7 @@
 
 extern float BuildOrientationFromYaw(float);
 extern void DrawEffect_Free(DrawEffect *);
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 extern void GetSpawnPosition(Vec *, float, float, float);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
@@ -483,7 +483,7 @@ extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec
 static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(struct DrawEffect *a0, Vec a1, float a2, float a3) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(a0, &a1, a2, a3); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif
-extern void SpriteSlot_InitNonLoop(void *, int);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
 #else

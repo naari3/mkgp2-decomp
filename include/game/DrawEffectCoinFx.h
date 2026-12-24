@@ -10,7 +10,7 @@ struct Vec;
 extern "C" {
 #endif
 
-void CoinJumpFx_SpawnSlots(unsigned char *e);
+void CoinJumpFx_SpawnSlots(struct DrawEffect *);
 #ifdef __MWERKS__
 void CoinJumpFx_UpdateParticleGrid(void *fx, Vec pos, float scale, float alpha);
 #else
@@ -18,18 +18,18 @@ void CoinJumpFx_UpdateParticleGrid(void *fx, Vec pos, float scale, float alpha);
 void CoinJumpFx_UpdateParticleGrid(void *fx, const Vec *pos, float scale, float alpha);
 #endif
 #ifdef __MWERKS__
-void Effect_BindRes25_Init(void);
+void Effect_BindRes25_Init(struct DrawEffect *);
 #else
-void Effect_BindRes25_Init(void *fx); /* the definition's own type */
+void Effect_BindRes25_Init(struct DrawEffect *); /* the definition's own type */
 #endif
 void Effect_BuildYawPitchScaleMtx_48(unsigned char *, struct Vec *, float, float);
-void Effect_DustScatter_Update(void);
+void Effect_DustScatter_Update(struct DrawEffect *);
 #ifdef __MWERKS__
 void Effect_TwoChildRotate_FromPhase150(void *fx, Vec pos, float size, float alpha);
 #else
 void Effect_TwoChildRotate_FromPhase150(struct DrawEffect *fx, Vec *pos, float size, float alpha);
 #endif
-void Effect_TwoChild_Res3C_3D_Init(unsigned char *e);
+void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 
 #ifdef __cplusplus
 }

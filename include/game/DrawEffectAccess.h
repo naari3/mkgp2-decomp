@@ -9,7 +9,7 @@
 #define V_(e, o) ((Vec *)((e) + (o)))
 #define SLOT(e) ((e) + 0x14)
 
-extern DrawEffect *DrawEffect_SpawnDirect(void *callback);  /* void (*)(DrawEffect *) */
+#include "game/DrawEffectSpawn.h"
 extern void DrawEffect_Free(void *e);
 extern void VfxSlot_BindResource(void *slot, int res);
 extern void VfxSlot_BindResourceEx(void *slot, unsigned int res, int flags);

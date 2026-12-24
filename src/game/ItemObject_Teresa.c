@@ -28,8 +28,8 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void Effect_ExplosionPiece_Update(unsigned char *self);
+#include "game/DrawEffectSpawn.h"
+extern void Effect_ExplosionPiece_Update(struct DrawEffect *);
 #include "game/Mtx_TransposeToMtx44.h"
 
 static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
@@ -444,7 +444,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
  * robbed kart, burst into pieces, tether back to the owner, orbit the kart
  * or fade away. */
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else

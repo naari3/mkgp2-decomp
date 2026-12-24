@@ -23,7 +23,7 @@
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
-extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
+#include "game/DrawEffectSpawn.h"
 extern void Effect_CompoundRing_PlaceChildren(DrawEffect *ring, Mtx34 *m, float yaw, float scale, float alpha);
 extern double sin(double x);
 #include "game/clGame.h"
@@ -32,7 +32,7 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec 
 static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3((Vec *)out, (float (*)[4])m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #include "game/RaceContext.h"
-extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enable);
 #ifdef __MWERKS__
@@ -44,7 +44,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void Effect_KartAuraCompound_Update(char *self);
+extern void Effect_KartAuraCompound_Update(struct DrawEffect *);
 extern void Effect_KartGlow_Update(DrawEffect *self);
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */

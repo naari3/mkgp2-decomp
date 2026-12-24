@@ -20,7 +20,7 @@
  * No inline ASM or manually emitted EH is used. */
 extern "C" {
 ItemObject *ItemObject_SpawnWithAlias(int, int);
-struct DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
 
@@ -30,8 +30,8 @@ extern "C" {
 extern CameraView g_drawEffectCamera;
 void ItemObject_NullTick(ItemObject *);
 ItemObject *ItemObject_AllocFromPool(void (*)(ItemObject *));
-void Effect_TwoChild_Res3C_3D_Init(DrawEffect *);
-void SpriteSlot_InitNonLoop(void *, int);
+void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 void SpriteSlot_Container_Free(ItemObject *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -135,7 +135,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
     case ITEM_HANDLE_KIN: case ITEM_MEMAI_KIN:
         if (context->aliased == 0) {
             for (int i = 0; i < 3; ++i) {
-                DrawEffect *effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_ExplosionPiece_Update);
+                DrawEffect *effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (effect) {
                     Vec3_Copy(&effect->pos, &item->position);
                     GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -476,7 +476,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             }
             context->timers[1] = 10;
             if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                context->effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_TwoChild_Res8F_Update);
+                context->effect = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
             SoundMgr_PlaySE_Positional(0x98, item->position, 0);
             ++item->subStep;
             item->mode = 0;
@@ -651,7 +651,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             }
             break;
         case ITEM_MEMAI_KIN:
-            context->effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_TwoChild_Res3C_3D_Init);
+            context->effect = DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
             if (context->effect) Effect_TwoChild_Res3C_3D_Init(context->effect);
             break;
         }

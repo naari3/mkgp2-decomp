@@ -4,11 +4,14 @@
 /* A race kart (car.cpp). The scenes create it with `new clCarObject`
  * (the constructor keeps its name CarObject_Init through the scenes' rename
  * keys) and hold it as clCarObject * (g_carObjects, GetPlayerCarObject).
- * The challenge scenes build it through PlayerCar helpers derived from the
- * view below and keep it as clCarObject * after one cast.
+ * The DK, DN and MR challenge scenes do the same; BiribiriLand and
+ * ReverseChallenge build it through BLPlayerCar / RCPlayerCar helpers derived
+ * from the view below (their targets read g_characterId before
+ * GetDisplayBufferIndex, as a helper's parameter does) and keep it as
+ * clCarObject * after one cast.
  *
  * types/CarObject.h is the same object with the same member names and
- * offsets, for C code and for the PlayerCar construction helpers: C cannot
+ * offsets, for C code and for those two construction helpers: C cannot
  * see a class with bases and owning pointers, and a helper derived from
  * this polymorphic class would emit a vtable in its own unit. Keep the two
  * in step. */
@@ -110,8 +113,8 @@ public:
     unsigned char UseItem(int item, float distance);
     void ApplyImpact(int mode, float x, float y, float z);
     void Tick();
-    void PerFrameStep(void *arg);
-    void MainUpdate(void *arg);
+    void PerFrameStep(unsigned int buttons);
+    void MainUpdate(unsigned int buttons);
     void SetReverse(int v);
     void PlayCoinResultSE(int result);
     void PlayCoinSE();

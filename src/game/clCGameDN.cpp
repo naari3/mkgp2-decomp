@@ -98,7 +98,10 @@ float *MiniGame_GetCourseData(void);
 #include "game/types/clCarObject.h"
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
-#include "game/types/PlayerCar.h"
+extern "C" {
+int GetDisplayBufferIndex(void);
+float GetCourseStartYaw(void);
+}
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
@@ -322,7 +325,7 @@ clCGameDN::clCGameDN() {
     clItemBoxManager_GetOrCreate(0);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = (clCarObject *)new PlayerCar(&pos.x, &pos.z, GetChara(), GetCC(), 7);
+    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCC(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();

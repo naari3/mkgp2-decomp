@@ -11,11 +11,11 @@ struct Vec;
 extern "C" {
 #endif
 
-void Effect_Cluster16_Update(unsigned char *self);
-void Effect_ExplosionPiece_Update(void);
-void Effect_HitFlash_Update(void);
-void Effect_KartOrbitSpark_Update(unsigned char *self);
-void Effect_SparkSprayCompound_Update(struct DrawEffect *effect);
+void Effect_Cluster16_Update(struct DrawEffect *);
+void Effect_ExplosionPiece_Update(struct DrawEffect *);
+void Effect_HitFlash_Update(struct DrawEffect *);
+void Effect_KartOrbitSpark_Update(struct DrawEffect *);
+void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 void Effect_SparkSpray_PlaceChildren(unsigned char *, struct Vec *, float, float);
 
 #ifdef __cplusplus

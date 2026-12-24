@@ -563,12 +563,11 @@ boundaries.
 | sdata2_806D4E48 | Tachometer.c | only the six constants of Tachometer_RenderDigits are left (0.5, 1.6, 612, 443, 559, 427 at 0x806D4E48..0x806D4E60); the unit owns the rest of its pool from 0x806D4E60 since 12-24. The six sit in front of the literals of UpdateDisplaySpeed, which is generated first (its exception table is the unit's first), in the order RenderDigits reads them, and are read with direct loads. Tried 12-24 (fable thread): file-scope `const float` objects defined at the top give the place, but C folds a const float whose value is visible, so RenderDigits reads fresh literals and the pool has the six twice; three 8-byte const objects (`float[2]`, `{x, y}`) give the pool exactly but their second members are read through `li rN, sym@sda21`; `-sym on` with RenderDigits' file included first gives text and pool but the exception tables come out in the wrong order. What fits all of it: objects that RenderDigits sees only as `extern` declarations and that are defined ahead of UpdateDisplaySpeed, so in another object file linked in front, or a function that is not in the image |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess |
 | sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
-| sdata2_806D7130 | clCGameKP | lbl_806D7270 is declared as something else than a float (`OWN_POOL_EXTEND=1` widens an owned range since 12-24; clCGameDK took its pool that way) |
-| sdata2_806D7300 | clCGameMR | literal order (tried with `OWN_POOL_EXTEND=1`, and by hand 12-24): in `GoalSegment(MkVec(a...), MkVec(b...))` the second argument is evaluated first, so b's constants come first; the target has a's first. A local for the first vector changes the stack frame. Measured 12-24 (fable thread): struct arguments of a constructor are evaluated right to left whether taken by value or by reference to const, with MkVec or with a GVec constructor, and with explicit copies inside Set; those forms keep the code and give b first. The forms that give a first (two locals, a free inline `MakeSegment(a, b)` around the `new`, references all the way down) build the points ahead of the allocation or drop the stack copies, 64 or more lines off. A six-float constructor gives b first too |
+| sdata2_806D7130 | clCGameKP | lbl_806D7270 is declared as something else than a float (`OWN_POOL_EXTEND=1` widens an owned range since 12-24; clCGameDK took its pool that way). Looked at 12-24 (fable thread): the pool ends with the ints 1 and 2 (0x806D7268, 0x806D726C, `g_kpHeldButtonBit` / `g_kpAccelButtonBit`), then 0.7f and a pad; all three are read only by CGameCoin_ProcessInput (CoinInput.h, the unit's last function), each int with a direct `lwz rN, sym@sda21` before an `or`. It also reads 1.0 and 0x806D7194 from the pool in front, so it is the same object file. Under `-inline deferred` every object written at parse time sits at the front of .sdata2 (measured: local const aggregates, function-local statics of inline functions, defined `extern const`), and a literal bound to a `const unsigned int &` parameter gets its storage in .sdata, not .sdata2. So the two ints were created when ProcessInput was generated, like its 0.7f, and nothing tried creates an int there |
 | sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
 | sdata2_806D9E20 | clFlowGpPlease | literal order (255 before 640/480 in clFilterNode::Draw; thread_tips. Also tried 12-24: a function-local `static const float` 255 is weak, sits at the front and the literal is still pooled at the end. Later on 12-24, twenty forms of Draw: literals are numbered where instructions are selected, in evaluation order, so 255 first needs the product formed before the size is stored, and every such form schedules the code differently (alpha in a local ahead of the stores, a fill helper taking the colour, a setup helper as the object of SetColor, a derived control). Emitting clSpriteNode::Draw weak in this unit (inline destructor, as clFlowCard) gives exactly 255, 640, 480 with unchanged code, since that Draw multiplies by 255 and is generated just ahead, but it also emits the class name string, which this unit does not have. What is left: a function with a 255.0f that was generated ahead of clFilterNode::Draw and is not in the image (dead-stripped), which would be a guess) |
-| sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
+| sdata2_806DA570 | NamCamFlow | the pool was numbered in two passes, and the first belongs to code that is not in the image. Measured 12-24 (fable thread): the `(int)lbl` reads no longer block it (four `float` locals with the literal values keep the run-time conversion and give the same code), and `OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/NamCamFlow.cpp` writes every label as a literal (the unit's object also reads 0x806DA84C..0x806DA85C, so the run has to be named). The compiled pool then follows the functions from the last to the first, as `-inline deferred` does: capture rectangle, 640, 480, 320, 240, 1.0, 0.0, 160, 0.25, 1.1, ... The target has, behind the two position pairs: 640, 480, 320, 240, 1.0 (read by Update), 160 (DrawPrompt), 144 (DrawLabels), 0.0, the int conversion constant (only NamCamImage::Draw, the unit's first function), 0.75 (DrawLabels, which reads it before 144), the string and 1.25 (constructor); then a second pass in the same last-to-first order with what is left: capture rectangle (Update), 0.25, 1.1, 108, 180, 532 (TickCountdown), 0.85, 1.5 (clEzNamCamCount::Update), 16, 12, 305, 140, 0.8, 1.0667, 120 (NamCamImage::Draw). Strings, named `const float`, function-local `static const float` and the conversion constant are all numbered when code is generated (measured), and literal arguments of inline setters are numbered with their caller, so the first pass is functions generated ahead of clEzNamCam2::Update: defined behind it in the file and removed by the linker (my reading: an earlier version of the screen, clEzNamCam2 being the second). Only guessed stand-ins would reproduce it; not written |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
 | sdata2_806DBF80 | CardPrintFlow | named g_nameKeys*Ptr objects in the run |
@@ -700,9 +699,40 @@ is.
 - ThinkBoxCreate's start-phase speed setters read
   EnemyParam_GetKartSpeedScales() at the byte offset kart * 4, shared with
   the Read_U32 index; `[kart]` for both changes the code.
+- The Terrain functions: Terrain.h matches Terrain.c, but about 20 files
+  keep their own copies with Vec3 / Vec / Vec3f / float * positions and
+  int / void * outputs. Terrain_GetGroundHeight(WithPenetration) take
+  float * and carry volatile fakematches, so retyping the definitions to
+  Vec * was left alone; including Terrain.h needs `&pos.x` or casts at the
+  callers.
+- ObjectChainRenderPrivate.h keeps void * for Object_DriveAnimMatrix /
+  Object_RenderJObjTree: CourseEnvironment.cpp first meets the clNormal3D
+  tag inside its C region, and a struct clNormal3D * there clashes with the
+  C++ class defined later.
+- DrawEffect callbacks defined on their own views keep a
+  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: CharaPop12_SpawnAll
+  (void *), DebrisArray_Update, TripleBladeRing_Update, CelebPop17_Update
+  and DrawEffect_NoopUpdate (void).
 
 ## Not remaining work
 
 - Asm that is asm in the original sources (Dolphin OS/mtx, TRK, MusyX
   runtime, `HSD_SaveContext`): `docs/agents/asm_fn_split_20261109.md`.
 - PC-only behaviour, renderer or platform code: that is mkgp2-pc.
+
+## void * redeclarations left (lane 1, 12-24 09:50Z)
+
+`python3 -I tools/helpers/redecl_void_params.py` counts 229 (1227 at 07:08Z).
+Lane 1's types that stay, with the reason (details in
+docs/notes/function_renames.md, 12-24 lines):
+
+| Type / functions | Count | Why it stays |
+|---|---|---|
+| clCSSceneAttract.cpp locals (TornadoEffect, TextManager, ItemEffectBus, NamCamTexture, FlashOverlay, clCSModel, CObj_*) | ~35 | The unit's order tables (extab_order 94, text_order 96) and view structs; including types/clCSPartsPlayDemo.h already moves the DOL. Do it together with that unit's order work. |
+| Vec3 / Terrain_RaycastWall, Terrain_GetGroundHeight* | 8 + 40 call sites | Terrain.c takes `float *pos`; callers pass Vec, Vec3c, PhysicsPlainVec, RRVec3 or float *. clEnemyRunInterface includes both collision private headers, so one header must change with all of them. |
+| clCGame / NokoNokoChallenge_* | 5 | Each challenge unit declares its own brake and coin-table types (handed to lane 3, 12-24 09:29Z). |
+| clRom / Archive_GetCurrent, clRom_Release | 5 | clNormal3D::archive is void *. |
+| CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
+| clLineManager / CourseData_* | 3 | GroundedWaypoint vs Waypoint views, ResolveByKey's second parameter (handed to lane 3). |
+| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot) | ~6 | Debug console with per-function view namespaces. |
+| SpriteSlotInit, clEnemyThink | 28 + | Postponed (12-24 split). |

@@ -23,7 +23,7 @@ C_REGION_BEGIN
  * already defined. */
 /* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
 #include "game/types/Vec.h"
-extern struct DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 struct DrawEffect;
 extern void DrawEffect_Free(struct DrawEffect *e);
 struct VfxSlot;
@@ -1166,7 +1166,7 @@ item->common.launch = 1;
 
 /* ==== game/ItemGroundExplosion.c (0x800db3c0) ==== */
 #include "game/DrawEffectHitFx.h"
-extern void Effect_KartJoint12_3Stage_Update(void);
+extern void Effect_KartJoint12_3Stage_Update(struct DrawEffect *);
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)
@@ -1201,7 +1201,7 @@ Vec2_RotateY(&self->velocity, &self->velocity, -firstHeight);
 Vec2_RotateX(&self->velocity, &self->velocity, (-0.26179934f));
 Vec2_RotateY(&self->velocity, &self->velocity, firstHeight);
 for (i = 0; i < 6; ++i) {
-effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_ExplosionPiece_Update);
+effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
 if (effect != 0) {
 Vec3_Copy(&effect->pos, &self->position);
 GetSpawnPosition(&effect->vel, (0.0f), (0.0f), (1.0f));
@@ -1214,7 +1214,7 @@ effect->driver = self->common.driver;
 GetSpawnPosition(&effect->offset, (1.0f), (1.0f), (1.0f));
 }
 }
-effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_KartJoint12_3Stage_Update);
+effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
 if (effect != 0) {
 Mtx_TransposeToMtx44(inverseMatrix, KartDriver_GetKartRootMtx(self->common.driver));
 Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
@@ -1573,7 +1573,7 @@ JointByName_GetMatrix4x4Transposed(dst, &item->sprite, base + 0x678);
 /* ==== game/ItemObject_AllocGabyou.c (0x800dc418) ==== */
 extern ItemObject *ItemObject_AllocFromPool(void (*update)(void));
 extern void ItemObject_NullTick(void);
-extern void SpriteSlot_InitNonLoop(void *slot, int model);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int model);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float t);
 ItemObject *ItemObject_AllocGabyou(void)

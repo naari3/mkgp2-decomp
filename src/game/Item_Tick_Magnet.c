@@ -3,7 +3,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
-extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
+#include "game/DrawEffectSpawn.h"
 extern void TripleBladeRing_Update(void);
 #include "game/MathLib.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
@@ -27,7 +27,7 @@ void Item_Tick_Magnet(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.animated = 1;
         self->sprite.alpha = 0.0f;
-        w->fx = DrawEffect_SpawnDirect(TripleBladeRing_Update);
+        w->fx = DrawEffect_SpawnDirect((DrawEffectCallback)TripleBladeRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         GabyouItem_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);

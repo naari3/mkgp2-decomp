@@ -9,7 +9,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/clGame.h"
 
-extern DrawEffect *DrawEffect_SpawnDirect();
+#include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -17,7 +17,7 @@ extern DrawEffect *DrawEffect_SpawnDirect();
 #endif
 extern void SoundMgr_PlaySE_Positional();
 extern double sin(double);
-extern unsigned int Effect_KartJoint15_Res7B_Update[];
+extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 extern const float g_mukadeHeadHeights[];
 extern signed char ItemObject_GetGroundTypeAt();
 #ifdef __MWERKS__

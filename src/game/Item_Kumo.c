@@ -19,7 +19,7 @@
 #include "game/clGame.h"
 
 #include "game/DrawEffectHitFx.h"
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -122,8 +122,8 @@ extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void Effect_Res5F_Init(unsigned char *effect);
-extern void Effect_Res7Eor62_Variant_Init(unsigned char *effect);
+extern void Effect_Res5F_Init(struct DrawEffect *);
+extern void Effect_Res7Eor62_Variant_Init(struct DrawEffect *);
 
 extern CameraView g_drawEffectCamera;
 

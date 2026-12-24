@@ -409,7 +409,7 @@ int clCGameWC::Update()
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
-        CarObject_FrameUpdate(((CarObject *)car), 0);
+        CarObject_FrameUpdate(car, 0);
         car->UpdateCamera(scene, 0);
         CObj_GetEyePosition(scene, &eye);
         CObj_GetInterest(scene, &at);
@@ -425,7 +425,7 @@ int clCGameWC::Update()
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.5f);
-        CarObject_FrameUpdate(((CarObject *)car), 0);
+        CarObject_FrameUpdate(car, 0);
         ChallengeGoalCamera_Update(goalCam, scene,
                                    KartDriver_GetKartRootMtx(car->GetDriver()));
     }

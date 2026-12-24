@@ -17,9 +17,9 @@
 #include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
-extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
+#include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
-extern void Effect_Res76_MatrixSource_Init(void);
+extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
 
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
@@ -171,7 +171,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 extern void DrawEffect_Free(DrawEffect *e);
 struct SpriteSlot;

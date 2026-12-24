@@ -6,7 +6,7 @@
 /* A race kart: CarObject_Init (0x8004E618, car.cpp) is its
  * constructor. The C view of clCarObject (types/clCarObject.h): same member
  * names and offsets, without the bases and owning pointers, for C code and
- * for the PlayerCar helpers. Names ending in an offset are not understood
+ * for the BLPlayerCar / RCPlayerCar helpers. Names ending in an offset are not understood
  * yet. */
 struct KartDriver;
 struct KartMovement;

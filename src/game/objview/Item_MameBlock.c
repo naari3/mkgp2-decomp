@@ -31,8 +31,8 @@ extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int)
 extern short ItemAlias_HitRemapLookup(int);
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
-extern void Effect_KartJoint15_Res7B_Update(DrawEffect *);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*)(DrawEffect *));
+extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
@@ -347,7 +347,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 }
 
 float g_mameBlockHeldScale = 2.0f;
-extern void SpriteSlot_InitNonLoop(void *, int);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern void Item_RenderHandheldByCharacter(ItemObject *, const Vec *, const Vec *, int, float);

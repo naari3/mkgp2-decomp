@@ -6,6 +6,7 @@
     python3 -I tools/own_pool.py --all [--skip REGEX] [--max N]
     python3 -I tools/own_pool.py game/clFlow.cpp --lo 0x806D9880   # pool opens below the first named literal
     OWN_POOL_EXTEND=1 python3 -I tools/own_pool.py game/clCGameDK.cpp  # the unit owns the pool's start already
+    OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/NamCamFlow.cpp  # one of several runs
                                                     # (or the run ends where its owned part starts)
 
 A unit qualifies when the pool objects its target code reads (SDA21
@@ -183,6 +184,15 @@ def load():
             # or the run ends where the owned part starts (clCpop)
             elif u in own and len(rs) == 1 and rs[0][2] == own[u][0]:
                 cands[u] = rs[0]; EXTEND_HI[u] = own[u][1]
+    # OWN_POOL_RUN=0x806DA570: a unit with more than one run (its object also
+    # reads another unit's constants through a shared inline function) takes
+    # the run that starts there; the others stay labels
+    if os.environ.get('OWN_POOL_RUN'):
+        at = int(os.environ['OWN_POOL_RUN'], 16)
+        for u, rs in byu.items():
+            if u in ('?', '*') or u in own: continue
+            for r in rs:
+                if r[1] == at: cands[u] = r
     return cands, name2addr, sizes
 
 

@@ -9,11 +9,11 @@
 #include "game/ItemObjectManager.h"
 
 #ifdef __MWERKS__
-extern void Effect_KartOrbitSpark_Update(void);
+extern void Effect_KartOrbitSpark_Update(struct DrawEffect *);
 #else /* with its parameter, as the definition has it */
 #include "game/DrawEffectHitFx.h"
 #endif
-extern DrawEffect *DrawEffect_SpawnDirect(void (*fn)(void));
+#include "game/DrawEffectSpawn.h"
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 extern float g_superStarRiseAccel;
@@ -79,7 +79,7 @@ typedef struct SparkOffsets {
 } SparkOffsets;
 
 #ifdef __MWERKS__ /* elsewhere DrawEffectHitFx.h declares it with its parameter */
-extern void Effect_SparkSprayCompound_Update(void);
+extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 #endif
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
@@ -91,7 +91,7 @@ static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect
 #endif
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec pos, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(self, &pos, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 #ifdef __MWERKS__

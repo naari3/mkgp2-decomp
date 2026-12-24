@@ -25,8 +25,8 @@ C_REGION_END
 extern "C" {
 
 #include "game/ItemHitRegistry.h"
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
-extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
+#include "game/DrawEffectSpawn.h"
+extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"
 extern double sin(double);
 extern double cos(double);
@@ -78,7 +78,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->hitState = 1;
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        w->fx = DrawEffect_SpawnDirect((void *)Effect_TwoChild_Res8F_Update);
+        w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
         w->timers[0] = 900;
         w->timers[1] = 0;
         w->timers[2] = 10;
@@ -188,7 +188,7 @@ extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, flo
 static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *e, Vec pos, float a, float b) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(e, &pos, a, b); }
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
-extern void Effect_Burst_Res8F_Update(DrawEffect *e);
+extern void Effect_Burst_Res8F_Update(struct DrawEffect *);
 extern double sin(double);
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
@@ -308,7 +308,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         VfxEffect_UpdateTwoChildSpinAndSound_Helper(sub->fx, wp, self->scale, self->sprite.alpha);
-        fx = DrawEffect_SpawnDirect((void *)Effect_Burst_Res8F_Update);
+        fx = DrawEffect_SpawnDirect(Effect_Burst_Res8F_Update);
         Vec3_Copy(&fx->pos, &wp);
         Effect_Burst_Res8F_Update(fx);
     }

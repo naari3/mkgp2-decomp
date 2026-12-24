@@ -19,8 +19,8 @@ static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 #include "game/ItemObjectManager.h"
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-extern void Effect_Cluster16_Update(unsigned char *self);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern void Effect_Cluster16_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 extern void VfxEffect_InitVariantAndResetPos(DrawEffect *e, int variant, float a, float b, float c);
 #include "game/ItemAlias.h"
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
@@ -40,8 +40,8 @@ typedef struct KartPartScaleKeys {
     float v[12];
 } KartPartScaleKeys;
 
-extern void DrawEffect_KartWheel_TripleChildSpawn(unsigned char *self);
-extern void Effect_ExplosionPiece_Update(unsigned char *e);
+extern void DrawEffect_KartWheel_TripleChildSpawn(struct DrawEffect *);
+extern void Effect_ExplosionPiece_Update(struct DrawEffect *);
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
