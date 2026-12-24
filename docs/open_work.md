@@ -781,21 +781,20 @@ in docs/notes/function_renames.md, 12-24 lines):
 | TaMode_FrameUpdate tadtor views left | 2 | In tadtor g_taShadowLight (HsdRefObj, for the inline unref) and g_screenEffect (Deletable, for the delete). g_taGhostFrame (int), g_taGhostFrameCount and g_taIdleSince* (unsigned long) and g_taGhostCursor (a global TaGhostFrame *) have one type on both compilers since 11:48Z. g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
 | clEnemyThink | | Postponed (12-24 split). SpriteSlotInit is gone (lane 2, 12-24 10:07Z): the initialisers take the SpriteSlot. |
 
-## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:20Z)
+## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 
 `owner_header.py use include/game/clGame.h FILE` was run on every file that
-declares a clGame.c name by hand; 26 files now take clGame.h. The rest keep
-their own lines because the header and the file disagree, and the
-caller's type is what produces its code:
+declares a clGame.c name by hand; 38 files now take clGame.h, after
+ProcessSystemTick, GetStartPosition, RaceSlot_InitSlot,
+GetKartModelNameEntry and g_playerRenderObj were made to agree with
+clGame.c. The rest keep their own lines because the header and the file
+disagree, and the caller's type is what produces its code:
 
 | Name | clGame.h / clGame.c | Files that differ |
 | --- | --- | --- |
 | `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | clCGameKP, KartItem |
-| `ProcessSystemTick` | `(const char *)` / `(void)`; callers pass 0 | clCGameDN, clCGameDemoYI, clFlow, clCSSceneAccolade, KartChoiceFinish, Scene_80163EF4Private.h, Scene_80164614Private.h |
-| `GetStartPosition` | 4 floats; RaceScene_RenderPass passes `(int, float *, int, float *)` | RaceScene_RenderPass |
-| `RaceSlot_InitSlot` | `int` now; files say `void` | clFlowTaPlease, clFlowGpPlease (try dropping their line) |
-| `GetKartModelNameEntry` | `KartModelFiles *` / `void *`; files use `const char **` | clFlowChara, clCSPlayDemoDeleteView.h |
-| `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)` | clEnemyFace.h, clCSPartsContPlayerBT |
-| `g_playerRenderObj` | `KartDriver *` / `void *` views | TaModeInitPrivate.h, TaMode_FrameUpdate_private.h, DemoKartScene.h |
-| signedness / volatile / array size of data | `g_kartStartSlot`, `g_raceCounter`, `g_syncCupId`, `g_gameMode`, `g_cupId`, `g_playConfirmed`, `g_allCupsComplete`, `g_roundItemChoices` | clCSSceneAttract, clEzTop, clFlowCourse, car, clWater, clFlowTitle_PollEntry, clFlowCup, clFlowRoulette |
+| `GetKartSlotKartVariant` | `KartDriver *` (all callers) / `int` reading `kartVariant`; the slot field and the name are wrong, not the callers | |
+| `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h, clCSPartsContPlayerBT, KartChoiceFinish |
+| signedness / volatile / array size of data | `g_kartStartSlot`, `g_raceCounter`, `g_syncCupId`, `g_gameMode`, `g_cupId`, `g_ccClass`, `g_playConfirmed`, `g_allCupsComplete`, `g_roundItemChoices` | clCSSceneAttract, clEzTop, clFlowCourse, car, clWater, clCSSceneAccolade, clFlowTitle_PollEntry, clFlowCup, clFlowRoulette |
+| TaMode (namespace tafu views) | a global declaration next to the `tafu::` one is ambiguous | TaModeInitPrivate.h, TaMode_FrameUpdate_private.h |
 | others | `SetCourseParams`/`SetReverseRoundFlag` (CoinChallenge), `SetCardVolumeFlagByte` (clFlowTitle) | |
