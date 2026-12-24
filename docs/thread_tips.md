@@ -8003,6 +8003,38 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   base has to sit in its own header. clNameDisp's ten-pure-virtual clCounterInterface is a second class
   of the same name in the target, so its rename stays.
 
+### Per-function compiler-setting marks against unit-wide settings (lane 3, 12-24)
+
+Each pragma below was removed and the unit rebuilt with one unit-wide change
+at a time: the matching `-opt no...` flag for the whole unit, `-sym on`,
+`-inline noauto`, `-inline deferred`, `-O4,s`, compilers GC/1.3.2, 2.0, 2.5,
+2.7 (and `-proc 603/603e/604/750/7400/generic` for the scheduling 603
+ones). Compared function by function with `-sym off` added (a `-sym on`
+unit otherwise shows section noise). None matches; the pragma stays.
+Remaining functions off without the pragma, then with the unit-wide flag:
+
+- clFlowCourse (opt_propagation, Update and ~clFlowCourse): 2 functions;
+  `-opt nopropagation` fixes both but breaks Draw, the ctor and
+  CourseBanner_Update. One push/pop over both would cover
+  CourseBanner_Update too.
+- EnmyFaceEffect DrawPoly (lifetimes + propagation): 1; unit-wide 4 others.
+- clCSSceneCardBrowse DrawTimeAttackData (loop_invariants): 1; `-opt
+  noloop` breaks the other three Draw*Data.
+- clCrsDisp ~clCrsDisp (common_subs): 1; `-opt nocse` breaks three.
+- clEnemyThink Collide (common_subs): 1 (+ the AIOwn dtor noise); `-opt
+  nocse` breaks ApplyIncomingItem and KartController_Update.
+- clMrrDisp2 ItemPanel_Draw (lifetimes): 1; unit-wide breaks two.
+- clNormal3D clNormal3D_Exec (lifetimes): 1; unit-wide breaks
+  ObjectTree_BlendOrCopy.
+- csSceneCoinMilage (propagation + lifetimes): 2; unit-wide breaks 19.
+- RainScreen Draw (propagation): 1; unit-wide breaks the ctor.
+- VolumeCalibration clCab::Update, WarpDashMgr clWarpAutoRun ctor
+  (scheduling 603): 1 each; no `-proc` value fixes them without breaking
+  others.
+So these are real per-function settings (or code the compiler would only
+give with them), not a unit setting written per function as RaceVoice's
+`-inline noauto` was.
+
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 
 79 of the 322 non-autodata `.c` files in src/game show C++ traces (mangled
