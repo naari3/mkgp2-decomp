@@ -6,6 +6,7 @@
  */
 
 #include "game/GameIds.h"
+#include "game/KartPreview.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
@@ -37,7 +38,6 @@ extern void CardName_ReleaseTexture();
 int GetCoinCount(void);
 extern "C" void DebugPrintf(const char *, ...);
 extern unsigned long strlen(const char *);
-void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
 
 }

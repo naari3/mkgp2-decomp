@@ -3,6 +3,7 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include <dolphin/gx/GXEnum.h>
+#include "game/KartPreview.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
@@ -143,11 +144,7 @@ extern void TEXBindPaletteEntry_CI(void *pal, void *rgb, void *ci, int color, in
 extern void TEXBindPaletteEntry_RGB(void *pal, void *rgb, int i);
 extern void CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
-extern void PreviewModel_InitLists(void);
-extern void PreviewModel_FreeLists(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
-extern void PreviewModel_Queue(clCSModel *p, int a);
-extern void PreviewModel_RenderLayer(int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);

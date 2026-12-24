@@ -2253,3 +2253,7 @@ clDrawManager * they are defined with (DrawManager is clDrawManager's typedef). 
 inlines of RaceScene_RenderFrame / BtMode_RenderFrame / RaceScene_RenderPass return
 clDrawManager *, and CoinChallenge.cpp has a clDrawManager overload of PresentOrNull.
 clCSSceneAttract.cpp keeps its VObj declarations.
+2026-12-24 (lane 1): KartPreview.h: PreviewModel_Queue takes struct clCSModel * and
+PreviewModel_InitLists returns int, as defined; five files include it instead of their own
+copies. clCSSceneCardBrowse.cpp keeps its own: it queues a clCSKartModel, which derives from
+clCSModelInterface, not clCSModel. clCSSceneAttract.cpp keeps its void * copy.

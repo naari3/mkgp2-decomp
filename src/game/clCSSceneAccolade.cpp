@@ -1,4 +1,5 @@
 #include "game/GameIds.h"
+#include "game/KartPreview.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -46,7 +47,6 @@ extern const float g_faceIconScaleY;
 extern int g_gameMode;
 void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
-extern void PreviewModel_RenderLayer(int i);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
@@ -57,18 +57,15 @@ const char *Chara_GetName(int id, int lang);
 const char *Item_GetLocalizedName(int item);
 extern const char *g_accoladeWinnerText[4];
 int Item_GetOverlayIcon(int item);
-void PreviewModel_Queue(void *model, int a);
 const char *Item_GetLocalizedVariantText(int item, int line);
 #include "game/clRom.h"
 extern void ResEntry_ReleaseAll();
-extern void PreviewModel_FreeLists();
 void CalcEarnedCoins(void);
 const char *ItemRes_LookupByKey_Thunk(int key);
 void PlayerData_ApplyItemUnlockById(int id);
 void ProcessSystemTick(int t);
 struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *Item_GetDisplayXform(int id);
-void PreviewModel_InitLists(void);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
 
