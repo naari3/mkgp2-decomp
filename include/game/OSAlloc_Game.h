@@ -7,6 +7,10 @@
 extern "C" {
 #endif
 extern void *__OSCurrHeap;
+/* The callers pass the heap handle as a pointer; OSAlloc_Game.c takes it as int. */
+void *OSAllocFromHeap(void *heap, unsigned long size);
+void OSFreeToHeap(void *heap, void *ptr);
+void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 #ifdef __cplusplus
 }
 #endif

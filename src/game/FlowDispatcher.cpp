@@ -65,7 +65,6 @@ float Profiler_DrawBar(int, int, int);
 #include "game/Profiler.h"
 int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();
-void MemoryHeap_GetStats(void *, int *, int *, int *);
 #include "game/OSAlloc_Game.h"
 extern PlayerData g_playerData;
 void DebugOverlay_DumpPcbState();
