@@ -15,7 +15,6 @@
 
 extern "C" {
 
-#pragma exceptions on
 int SuikaBallObj::Render() {
     void *jobj = obj;
     if (jobj != 0) {

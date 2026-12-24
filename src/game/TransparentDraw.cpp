@@ -67,7 +67,6 @@ extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(TDrawObj *);
 
-#pragma exceptions on
 
 int TransparentDraw_InitEntry(TDrawEntry *self, TDrawDesc *desc) {
     if (self->handle != 0) {

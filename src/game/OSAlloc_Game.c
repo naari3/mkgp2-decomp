@@ -86,7 +86,6 @@ void MemoryHeap_GetStats(int heap, long *total, long *largest, long *count)
     *count = n;
 }
 
-#pragma exceptions on
 long OSCheckHeap(int heap)
 {
     HeapDesc *hd;

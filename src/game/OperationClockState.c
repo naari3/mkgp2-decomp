@@ -16,7 +16,6 @@ static inline unsigned int SecondsOfDay(void) {
     return t.hour * 3600 + t.min * 60 + t.sec;
 }
 
-#pragma exceptions on
 
 int DailyClock_GetCurrentSeconds(void *clock) {
     return SecondsOfDay();

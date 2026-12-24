@@ -21,7 +21,6 @@ const char *const g_printerErrorLabels[6][2][2] = {
  */
 
 } /* extern "C" */
-#pragma exceptions on
 
 #include "game/types/va_list.h"
 

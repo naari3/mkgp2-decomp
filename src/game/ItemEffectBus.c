@@ -28,7 +28,6 @@ void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask);
 #define ITEMEFFECTBUS_ASSERT(cond) ((void)0)
 
 /* Native body; exception tables are compiler emitted. */
-#pragma exceptions on
 void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask)
 {
     ITEMEFFECTBUS_ASSERT(bus != 0);

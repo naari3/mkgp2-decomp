@@ -18,7 +18,6 @@ static inline void Cleaning_MarkFailed(void)
     Backup_PublishShadowCopy_Inline();
 }
 
-#pragma exceptions on
 int CardSave_Tick_PollCleaningResult(void)
 {
     void *card;

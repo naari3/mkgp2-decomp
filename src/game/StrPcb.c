@@ -12,7 +12,6 @@
 
 #include "game/MemoryManager_Alloc.h"
 
-#pragma exceptions on
 void *Vec3c_Dtor(void *this, short flag) {
     if (this != 0) {
         if (flag > 0) {
