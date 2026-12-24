@@ -240,7 +240,7 @@ void MapEffectFA::Update() {
 }
 
 extern "C" {
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
+void Object_SetJObjPositionVec(struct clNormal3D *object, const struct Vec *position);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);

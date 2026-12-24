@@ -12,7 +12,7 @@
 extern "C" {
 void __assert(char *, int, char *);
 #include "game/Cull_SphereInFrustum.h"
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
+void Object_SetJObjPositionVec(struct clNormal3D *object, const struct Vec *position);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 int clNormal3D_Exec(struct clNormal3D *self);
 void DebugPrintf(const char *, ...);
