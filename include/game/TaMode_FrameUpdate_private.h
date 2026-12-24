@@ -92,7 +92,7 @@ extern unsigned long g_taGhostFrameCount;
 extern int g_taGhostFrame;
 extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
-extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
+extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
 int KartMovement_GetCurrentItemId(KartDriver *);

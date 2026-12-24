@@ -246,11 +246,11 @@ DrawEffectKartFx, ItemObjectManager, ItemHitRegistry, SpriteHandle,
 clCGameDemoKP, clCGameKP, clCGameDK, clCGameMR, BiribiriLand, RivalRun,
 Cull_SphereInFrustum, CoinSystem, OrthoCam, RenderTargetSingleton,
 KartPreview. Left there, with the reason:
-- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: the file is several
-  former units in namespaces whose headers declare the same globals with
-  different types; and g_taIdleSinceHi/Lo sit on an 8-byte boundary after
-  the 1-byte g_taAutoAccel, so they are probably one OSTime (`long long`)
-  whose halves the code reads separately.
+- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: done 12-24 21:00Z
+  (lane 3) once the namespaces were gone: the unit defines all 17 in
+  address order, and g_taIdleSinceHi/Lo are one `unsigned long long
+  g_taIdleSince` (OSTime). With whole-value stores the code matches when
+  the pedal branch clears g_taAutoAccel before it stores the time.
 - g_spriteProfileTimes (.bss 0x80657208): only SpriteHandle reads it, but
   with it inside SpriteHandle.cpp the code addresses the unit's .bss from
   0x20 further on, so the target's section starts after it.

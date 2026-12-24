@@ -941,6 +941,7 @@ game/TaMode_FrameUpdate.cpp:
 	.data       start:0x8040EA58 end:0x8040F0E8
 	.bss        start:0x805D2B28 end:0x805D2B40
 	.sdata      start:0x806CF198 end:0x806CF1B0
+	.sbss       start:0x806D1388 end:0x806D13D0
 	.sdata2     start:0x806D4830 end:0x806D4868
 
 game/RaceContext.cpp:

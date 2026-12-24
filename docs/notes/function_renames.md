@@ -2817,3 +2817,5 @@ callers stay void *.
 2026-12-24 (lane 1): Tachometer.h gives the int returns the unit defines and adds Tachometer_SetCoinCount / Tachometer_UpdateDisplaySpeed; car.cpp, clGameBattle.cpp, TaMode_FrameUpdate.cpp, TaModeInitPrivate.h and TaMode_FrameUpdate_private.h include it instead of their own declarations (car.cpp's said `void`).
 
 2026-12-24 (lane 1): Cull_SphereInFrustum.h declares the definitions' own types (Vec3f *, Cull_BeginFrame(float (*)[4], float *)) and the unit includes it; clCamera::projection is `float projection[18]` (was `unsigned char[0x48]`), Scene3D.c passes the view matrix as `float (*)[4]`; clWCBlossom.cpp includes the header instead of its own declaration.
+
+2026-12-24 (lane 3): data: g_taIdleSinceHi + g_taIdleSinceLo (.sbss 0x806D13C0/0x806D13C4) -> g_taIdleSince (one unsigned long long OSTime at 0x806D13C0); TaMode_FrameUpdate.cpp now defines its .sbss 0x806D1388..0x806D13D0.
