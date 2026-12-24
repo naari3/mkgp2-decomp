@@ -136,65 +136,35 @@ inline StrPcb::~StrPcb()
 extern "C" {
 /* Defined in game/Clamp.h, included at the end of the file. */
 int Saturate_Int(int v, int lo, int hi);
-float Saturate_Double(float v, float lo, float hi);
 
-void StrPcb_StateTick(StrPcb *pcb);
 
-u8 StrPcb_ParseResponse(StrPcb *pcb, const u8 *resp);
 
-void StrPcb_InputTick(StrPcb *pcb);
 
-void StrPcb_OutputTick(StrPcb *pcb);
 
-int StrPcb_TimerTick(StrPcb *pcb);
 
-void StrPcb_BeginTimedNeutral(StrPcb *pcb);
 
-u8 StrPcb_HasError(StrPcb *pcb);
 
-u8 StrPcb_GetCommErrorFlag(StrPcb *pcb);
 
-char *StrPcb_GetErrorCodeString(StrPcb *pcb);
 
-void StrPcb_ResetCommands_Zero(StrPcb *pcb, u8 resetValues);
 
-void StrPcb_ResetCommands_Neutral(StrPcb *pcb, u8 resetValues);
 
-int StrPcb_WaitForState1(StrPcb *pcb);
 
-int StrPcb_RunAndWaitIdle(StrPcb *pcb);
 
-void StrPcb_ResetCommands_NeutralDefault(StrPcb *pcb);
 
-void StrPcb_ForceRun_Neutral(StrPcb *pcb);
 
-void StrPcb_ClearStatusBits(StrPcb *pcb, u8 bits);
 
-void StrPcb_SetStatusBits(StrPcb *pcb, u8 bits, u8 force);
 
-void StrPcb_StartPulse(StrPcb *pcb, float time, int mode);
 
-void StrPcb_StartShake(StrPcb *pcb, int shakeFrames, int shakePeriod, float time);
 
-void StrPcb_SetVibrationLevel(StrPcb *pcb, u8 value);
 
-void StrPcb_SetDamperLevel(StrPcb *pcb, u8 value);
 
-void StrPcb_SetForceLevel(StrPcb *pcb, u8 value);
 
-void StrPcb_SetPositionOffset(StrPcb *pcb, int value);
 
-int StrPcb_GetReceivedPosData(StrPcb *pcb);
 
-void StrPcb_SetPositionTarget(StrPcb *pcb, short target);
 
-u8 StrPcb_IsInErrorState(StrPcb *pcb);
 
-float StrPcb_GetIntensityScale(StrPcb *pcb);
 
-void StrPcb_SetIntensityMode(StrPcb *pcb, int mode);
 
-void StrPcb_BeginEffect(StrPcb *pcb, int effect);
 
 
 
@@ -743,11 +713,8 @@ void StrPcb_DrainInputBuffer(StrPcb *)
 }
 
 } /* extern "C" */
-extern "C" StrPcb *StrPcb_GetInstance(void);
 
-extern "C" void StrPcb_EnsureInstance(void);
 
-extern "C" void StrPcb_Shutdown(void);
 
 
 StrPcb::StrPcb(int target) : buffer(new int)
