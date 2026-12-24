@@ -7025,11 +7025,13 @@ adjacent, is the home.
 - NamCamFlow.cpp's nine zero words (FAKEMATCH array) read with this: the
   target's .data there is 0x114 bytes, exactly the three zero tables, the
   two arrays, and the tables and base lists the unit keeps, in one run.
-  The original object therefore had the anchor and nothing else in .data:
-  no clEzNamCamDebug table, no clSceneInterface copy, no base lists for
-  the counters, and the three counter tables written ahead of
-  g_namCamTexCoords. Our object has 0x190 bytes and no anchor, and the
-  linker removes the difference. Tried 12-24 14:12Z: the counters'
+  If the nine words are zero-filled tables, the original object had the
+  anchor and nothing else in .data: no clEzNamCamDebug table, no
+  clSceneInterface copy, no base lists for the counters, and the three
+  counter tables written ahead of g_namCamTexCoords. Our object has
+  0x190 bytes and no anchor, and the linker removes the difference. The
+  other reading is an ordinary zero-initialised object of 36 bytes that
+  the original link kept. Tried 12-24 14:12Z: the counters'
   destructors declared inline and never defined; the tables were removed
   all the same. Tried 14:33Z: the nine words as the first member of one
   struct with the two arrays (the linker keeps a whole object): Draw then
