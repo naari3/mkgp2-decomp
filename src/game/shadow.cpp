@@ -77,8 +77,8 @@ void HSD_ViewingRectAddSphere(SRViewingRect *rect, SRVec3 *position, float radiu
 
 extern "C" {
 void HSD_ShadowRemove(HSD_Shadow *);
-void HSD_ShadowDeleteObject(void *, void *);
-void HSD_ShadowAddObject(void *, void *);
+void HSD_ShadowDeleteObject(HSD_Shadow *, void *);
+void HSD_ShadowAddObject(HSD_Shadow *, void *);
 }
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
