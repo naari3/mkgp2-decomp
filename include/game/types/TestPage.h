@@ -65,7 +65,7 @@ typedef struct TestPage {
     int keptPrintCount; /* 0x268 */
     unsigned char keptReceiptTest; /* 0x26C */
     unsigned char pad26D[0x3];
-    void *text; /* 0x270 */
+    struct DisplayContext *text; /* 0x270 */
     struct BackupData *data; /* 0x274: &g_backupData (clTestMode's constructor) */
     class clAdjustment *lampTester; /* 0x278 */
     CardRWStepFn tick; /* 0x27C */

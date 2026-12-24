@@ -37,7 +37,6 @@ typedef clInputInterface InputPlayer;
 
 #include "game/types/CourseBanner.h"
 
-
 /* The countdown length constant (see ContinueScene.cpp, g_continueTimerStart):
  * a dynamic const, so the file ends with its static initializer. Nothing in
  * this file reads its copy and the original kept it all the same (probably a
@@ -57,32 +56,12 @@ extern clTimerDisp *g_flowCardFader;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 extern RankLog *g_rankLog;
-extern const float lbl_806DC038;
-extern const float lbl_806DC03C;
-extern const float lbl_806DC040;
-extern const float lbl_806DC044;
-extern const float lbl_806DC048;
-extern const float lbl_806DC04C;
-extern const float lbl_806DC050;
-extern const float lbl_806DC054;
-extern const float lbl_806DC058;
-extern const float lbl_806DC05C;
-extern const float lbl_806DC060;
-extern const float lbl_806DC064;
-extern const float lbl_806DC068;
-extern const float lbl_806DC06C;
-extern const float lbl_806DC070;
-extern const float lbl_806DC074;
-extern const float lbl_806DC078;
-extern const float lbl_806DC07C;
-extern const float lbl_806DC080;
 #include "game/CreditMgr.h"
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/TimerDisp.h"
 #include "game/clFloatCntScheduler.h"
-
 
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
@@ -128,12 +107,12 @@ static inline float ElapsedMs(OSTime start) {
 
 inline CourseBanner::CourseBanner() : state(3), timer(0) {
     main.mode = 2;
-    main.SetSize(lbl_806DC038, lbl_806DC03C);
-    main.Show(lbl_806DC040, lbl_806DC044, lbl_806DC048);
+    main.SetSize(640.0f, 480.0f);
+    main.Show(320.0f, 240.0f, 1.0f);
     labels[0].resId = 0x1B12;
-    labels[0].Show(lbl_806DC040, lbl_806DC044, lbl_806DC048);
+    labels[0].Show(320.0f, 240.0f, 1.0f);
     labels[1].resId = 0x1B13;
-    labels[1].Show(lbl_806DC040, lbl_806DC068, lbl_806DC048);
+    labels[1].Show(320.0f, 232.0f, 1.0f);
     main.SetColor(0);
     labels[0].SetColor(0xFFFFFF00);
     labels[1].SetColor(0xFFFFFF00);
@@ -145,8 +124,6 @@ static inline void SetXY(Sprite *s, float x, float y) {
 }
 
 #include "game/ChoicePanelInline.h"
-
-
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     float timeLeft;
@@ -186,16 +163,16 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     autoQuit = 1;
     detail = new ChoicePanel(0, 0, 8);
-    detail->SetRect(lbl_806DC06C, lbl_806DC070, lbl_806DC074, lbl_806DC070);
+    detail->SetRect(213.0f, 217.0f, 426.0f, 217.0f);
     fader->Set(0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     waiter = new clCSPartsContPlayerBT;
     counter = new CoinCounter(1);
-    prompt.p->SetFrontPos(lbl_806DC078, lbl_806DC07C);
-    prompt.p->SetFrontHandlePos(lbl_806DC054, lbl_806DC050);
-    prompt.p->SetBackPos(lbl_806DC080, lbl_806DC050);
-    prompt.p->SetBackHandlePos(lbl_806DC04C, lbl_806DC050);
+    prompt.p->SetFrontPos(346.0f, 454.0f);
+    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
+    prompt.p->SetBackPos(193.0f, 450.0f);
+    prompt.p->SetBackHandlePos(244.0f, 450.0f);
     SpritePairOwner_Reset(prompt.p);
 }
 
@@ -216,16 +193,13 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
     }
 }
 
-
 extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) {
     return new clRsContinueTaskBT(id);
 }
 
-
 void clRsContinueTaskBT::Finish() {
     delete this;
 }
-
 
 void clRsContinueTaskBT::Select() {
     InputState *in;
@@ -246,7 +220,7 @@ void clRsContinueTaskBT::Select() {
     } else if (cursor > 1) {
         cursor = 1;
     }
-    if (timeLeft > lbl_806DC05C) {
+    if (timeLeft > 0.5f) {
         c = CreditMgr_GetCoinCount(0, -1);
         if (coins != c) {
             if (coins < CreditMgr_GetCoinsPerCredit(-1)) {
@@ -265,7 +239,7 @@ void clRsContinueTaskBT::Select() {
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
     clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
-    if (timeLeft > lbl_806DC05C && noCred && noCredit != noCred && !started && cursor > 0) {
+    if (timeLeft > 0.5f && noCred && noCredit != noCred && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
         state = 4;
@@ -273,7 +247,7 @@ void clRsContinueTaskBT::Select() {
     if (in->held == 1) {
         if (cursor == 0) {
             if (noCred) {
-                if (timeLeft > lbl_806DC05C) {
+                if (timeLeft > 0.5f) {
                     if (CreditMgr_TryConfirmPlay(1)) {
                         goto confirmed_;
                     }
@@ -300,7 +274,7 @@ void clRsContinueTaskBT::Select() {
             }
         }
     }
-    if (autoQuit && timeLeft <= lbl_806DC064) {
+    if (autoQuit && timeLeft <= 0.0f) {
         cursor = 1;
         g_continueChosen = 0;
         SetLocalPcbRole(0);
@@ -335,7 +309,6 @@ confirmed_:
     SetSyncTarget(0x32);
 }
 
-
 void clRsContinueTaskBT::Cancel() {
     ChoicePanel_Choose(detail, 0, 0);
     fader->Step();
@@ -344,7 +317,6 @@ void clRsContinueTaskBT::Cancel() {
         state = 2;
     }
 }
-
 
 void clRsContinueTaskBT::Confirm() {
     ChoicePanel_Choose(detail, 1, 0);
@@ -356,7 +328,6 @@ void clRsContinueTaskBT::Confirm() {
         state = 9;
     }
 }
-
 
 void clRsContinueTaskBT::Update() {
     InputState *in = GetInput();
@@ -392,7 +363,7 @@ void clRsContinueTaskBT::Update() {
             waiter->BeginClose();
         }
         if (waiting > 0) {
-            if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC05C) {
+            if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / 1000.0f >= 0.5f) {
                 if (PCBComm_ConfirmHostBattle() == 1) {
                     CourseBanner *p = panel.get();
                     if (p->state == 0 || p->state == 1) {
@@ -428,7 +399,7 @@ void clRsContinueTaskBT::Update() {
         }
         break;
     case 8:
-        if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC060) {
+        if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / 1000.0f >= 0.6f) {
             waiter->BeginClose();
             state = 9;
         }
@@ -464,7 +435,6 @@ void clRsContinueTaskBT::Update() {
     CoinCounter_Draw(counter);
     CourseBanner_Update(panel.get());
 }
-
 
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();

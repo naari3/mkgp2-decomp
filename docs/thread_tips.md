@@ -6557,6 +6557,22 @@ Things worth reusing:
 
 ## ChoicePanelInline.h with literals: ChoicePanel_Draw falls under the inline limit (12-23)
 
+**Done 12-24 (lane 1).** The header's constants are literals (the "" too).
+ChoicePanel_Draw stays at 514 with three changes, all natural C++: typed
+`std::vector` iterators in its two loops (-6), the four part sprites read
+through `SpriteHolder::get()` (+12), and the four `SpriteHandle_DrawOnce(&r,
+4)` calls written `r.Draw(4)` through an inline `ResCtrl::Draw` (+14). No
+caller expands it, every function of the nine users keeps its size, and
+tools/own_pool.py gave resultscene_nm1 (from 0x806D8798, the popup strings
+written as literals in resultscene_gettitle_rodata.inc), clFlowEntry,
+clFlowEntryBT, BattleContinueScene, clMnCardT01 (its " " written as a
+literal) and CardCreditFlow (from 0x806DBE08) their pools. resultscene_nm1
+and clMnCardT01 need `"#preserve_comment": "1"` (the int-to-float double).
+Left: ContinueScene (with `-rostr` and game/popup_tables.h its strings come
+first, but 244 450 400 land behind the double, "", 60 346 454 where the
+target has them in front) and clFlowCard (its pool holds the four
+g_flowCardKeys*Ptr pointers, which own_pool cannot rewrite).
+
 Lane 1 saw that the units above 0x801D0000 that include the panel open
 their .sdata2 with 640 480 320 240 1.0 / 244 450 400, the order in which
 ChoicePanel_Draw reads lbl_806D87CC.. today, so the header's constants were
@@ -8835,6 +8851,13 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   levels per site, and the real `ItemEffectLane` array (`&tbl->lanes[i]`
   150, `cursor = tbl->lanes; cursor++` 116). Per-site wrapper depth matters
   most (body called directly at any site: 146..238).
+- clMnCardT0.cpp Start/Advance (fable thread's report, solved 12-24): the
+  StepSeq stand-in and the dead-local reuse (`mode = (int)seq.get()`) went.
+  The real `FlowSceneList *seq = (FlowSceneList *)self->seq.get();` with a
+  cast to its own type matches; without the cast the list and mode trade
+  r29/r30. Where the target reuses the dead local's register (Start's 0x28
+  T02 branch, both Advance calls), a fresh uncast local
+  `FlowSceneList *list = self->seq.get();` takes that register.
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 

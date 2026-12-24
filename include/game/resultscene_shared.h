@@ -121,7 +121,6 @@ extern const PopupAnim g_titlePopupAnims[4] __attribute__((aligned(8)));
 
 #include "game/types/clCSModel.h"
 
-
 extern "C" {
 extern void HSD_StateInvalidate(int state);
 }
@@ -227,15 +226,6 @@ extern void ChoicePanel_Draw(ChoicePanel *p);
 
 extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
-extern const float lbl_806D87CC;
-extern const float lbl_806D87D0;
-extern const float lbl_806D87D4;
-extern const float lbl_806D87D8;
-extern const float lbl_806D87DC;
-extern const float lbl_806D87E0;
-extern const float lbl_806D87E4;
-extern const float lbl_806D87E8;
-extern const float lbl_806D87EC;
 
 void ChoicePanel_Draw(ChoicePanel *o) ;
 
@@ -254,7 +244,6 @@ void ChoicePanel_TickHide(ChoicePanel *o) ;
 void ChoicePanel_StartConfirm(ChoicePanel *o) ;
 
 extern void UiSE_Decide2(void);
-extern const char lbl_806D884C[4];
 
 void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
@@ -371,10 +360,6 @@ int has_title_changed(void) ;
 }
 
 extern "C" {
-extern const float lbl_806D87C8;
-extern const float lbl_806D87C4;
-extern const float lbl_806D8848;
-extern const float lbl_806D87F4;
 
 void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 }
@@ -396,11 +381,6 @@ void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 }
 
 extern "C" {
-extern const float lbl_806D880C;
-extern const float lbl_806D8834;
-extern const float lbl_806D87F0;
-extern const float lbl_806D8838;
-extern const float lbl_806D8830;
 extern int Clamp_Int(int v, int lo, int hi);
 extern void UiSE_SelectChange(void);
 
@@ -417,15 +397,10 @@ void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
 }
 
 extern "C" {
-extern const float lbl_806D8818, lbl_806D881C, lbl_806D8850, lbl_806D8854;
-extern const float lbl_806D8804, lbl_806D87FC, lbl_806D8800;
 }
 
 extern "C" {
 extern void PreloadResource(int id);
-extern const float lbl_806D8828, lbl_806D8858, lbl_806D885C;
-extern const float lbl_806D8860, lbl_806D8864, lbl_806D8868, lbl_806D886C, lbl_806D8870;
-extern const float lbl_806D8874, lbl_806D8878;
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
 extern int g_characterId;
 extern const char *get_title_name(void *, int, unsigned char, int, int);
@@ -443,8 +418,6 @@ extern "C" {
 extern void SpriteHandle_SetCornerAlpha(void *, int);
 extern void SpritePairOwner_Tick(SpritePairOwner *);
 #include "game/types/FlashFx.h"
-extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;
-extern const float lbl_806D8820, lbl_806D8824, lbl_806D882C;
 
 static inline bool RSInput_Pressed(InputState *in) {
     return in->held == 1;
@@ -478,7 +451,7 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
     TexMgr_SetPos(POPUP_TXT(d, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
     TexMgr_SetPos(POPUP_TXT(d, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
-        float k = lbl_806D8820;
+        float k = 0.5f;
         PopupSprite_SetPos((Sprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);
     }
 }
@@ -753,7 +726,6 @@ inline ResultFlakes::ResultFlakes() {
 }
 
 extern "C" {
-
 
 extern void RenderObj_ItemStateMachine_Timed(KartDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
