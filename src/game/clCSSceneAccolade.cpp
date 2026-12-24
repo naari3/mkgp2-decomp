@@ -35,7 +35,7 @@
 /* TOP-END */
 
 extern "C" {
-const char *GetTextureByIdAndLang(int id, int lang);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 struct InputManager;

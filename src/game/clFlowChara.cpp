@@ -31,7 +31,7 @@ struct HSD_JObj;
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char*);
 
 
-const char *GetTextureByIdAndLang(int, int);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/TextRenderer_Draw.h"
 int isJapanese();
 }

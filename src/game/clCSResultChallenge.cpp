@@ -24,7 +24,7 @@ struct HudResSet;
 /* TOP-END */
 
 extern "C" {
-const char *GetTextureByIdAndLang(int id, int lang);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"

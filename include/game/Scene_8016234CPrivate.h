@@ -25,7 +25,7 @@ const char *Round_GetName(int, int);
 #include "game/ItemTables.h"
 ItemTransform162 *ItemClass_GetColor(int);
 int Item_GetIconSprite(int, int);
-int GetTextureByIdAndLang(int, int);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 }
 
 #endif
