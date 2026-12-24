@@ -145,9 +145,9 @@ void CelebPop17_Update(DrawEffect *e);
  */
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
-#define VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(arg0_, arg1_) { extern void VfxSlot_SetPositionFromVec(void*a0, Vec a1); VfxSlot_SetPositionFromVec(arg0_, arg1_); }
+#define VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(arg0_, arg1_) { extern void VfxSlot_SetPositionFromVec(struct VfxSlot *a0, Vec a1); VfxSlot_SetPositionFromVec(arg0_, arg1_); }
 #else
-static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(void*a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
+static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(struct VfxSlot *a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #endif
 /* ---- CharaPop12_SpawnAll.c ---- */
 #ifdef __MWERKS__
@@ -515,7 +515,7 @@ void CelebPop17_SpawnAll(DrawEffect *parent);
 
 void CelebPop17_Update(DrawEffect *e);
 
-void CharaPop12_SpawnAll(void *effect);
+void CharaPop12_SpawnAll(DrawEffect *effect);
 
 void CharaPop12_Update(ItemObject *self);
 
@@ -844,7 +844,7 @@ void TripleBladeRing_Update(TripleBladeRing *self)
     if (self->termFlag != 0) {
         DrawEffect_Free(self->slotA);
         DrawEffect_Free(self->slotB);
-        DrawEffect_Free(self);
+        DrawEffect_Free((DrawEffect *)self);  /* the ring is a DrawEffect entry; its members from 0xD4 are its own */
     }
 }
 
@@ -1954,7 +1954,7 @@ void CharaPop12_Update(ItemObject *self)
     if ((w->timers[3]) != 0) (w->timers[3])--;
 }
 
-void CharaPop12_SpawnAll(void *effect)
+void CharaPop12_SpawnAll(DrawEffect *effect)
 {
     int i;
 
