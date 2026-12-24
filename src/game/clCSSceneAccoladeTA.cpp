@@ -235,7 +235,7 @@ inline void RecordBanner::Update() {
             a = 128;
         }
         back->SetAlpha(a);
-        if (!SpriteAnim_IsPlaying(flash.get())) {
+        if (!(flash.get())->IsPlaying()) {
             state++;
             glow->SetActive(1);
             label->SetActive(1);
@@ -255,7 +255,7 @@ inline void RecordBanner::Update() {
             timer = 0;
             glow->SetActive(0);
             label->SetActive(0);
-            Sprite_SetupAnim(flash.get(), 0x48, 1, 0);
+            (flash.get())->SetupAnim(0x48, 1, 0);
         }
         break;
     case 2: {
@@ -269,7 +269,7 @@ inline void RecordBanner::Update() {
             a = 0;
         }
         back->SetAlpha(a);
-        if (!SpriteAnim_IsPlaying(flash.get())) {
+        if (!(flash.get())->IsPlaying()) {
             state++;
             timer = 0;
             done = 1;
@@ -282,7 +282,7 @@ inline void RecordBanner::Update() {
     label->Cull();
     glow->Cull();
     back->Cull();
-    Sprite_AdvanceAnim(flash.get(), lbl_806DB0E4);
+    (flash.get())->AdvanceAnim(lbl_806DB0E4);
     timer++;
 }
 /* fakematch: never called, stripped by the linker; generated right after
@@ -567,7 +567,7 @@ void clCSSceneAccoladeTA::Update() {
         banner->Update();
     }
     timer += lbl_806DB07C;
-    Sprite_AdvanceAnim(course.p, lbl_806DB0E4);
+    course.p->AdvanceAnim(lbl_806DB0E4);
     SpritePairOwner_Tick(prompt.p);
     RumbleUpdate();
     Blink *b = blink.p;
@@ -581,7 +581,7 @@ void clCSSceneAccoladeTA::Update() {
                 b->closing = 0;
             }
         }
-        Sprite_AdvanceAnim(b->spr, lbl_806DB0E4);
+        b->spr->AdvanceAnim(lbl_806DB0E4);
     }
 }
 void clCSSceneAccoladeTA::Draw() {
@@ -595,7 +595,7 @@ void clCSSceneAccoladeTA::Draw() {
         SpriteHandle_DrawOnce(&bg, 7);
     }
     if (done != 1) {
-        SpriteAnim_Draw(course.p);
+        course.p->Draw();
         {
             ResCtrl band;
             unsigned int c2 = PackColor(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
@@ -623,7 +623,7 @@ void clCSSceneAccoladeTA::Draw() {
         }
         Blink *b = blink.p;
         if (b->active) {
-            SpriteAnim_Draw(b->spr);
+            b->spr->Draw();
         }
         HSD_StateInvalidate(-1);
     }
@@ -676,7 +676,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     course.p->SetPos(lbl_806DB09C, lbl_806DB0A0);
     SetCourseAnim(course.p, 0xA9C, 0);
     SetCourseAnim(course.p, 0xA9D, 1);
-    SpriteAnim_Preload(course.p);
+    course.p->Preload();
     course.p->alpha = lbl_806DB07C;
     blink.p->spr->layer = 5;
     blink.p->spr->x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);

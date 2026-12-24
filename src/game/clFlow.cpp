@@ -318,10 +318,10 @@ clFlow::clFlow() {
     g_flowTimerDigitSprites[0] = new Sprite(0xA2, 1, 0);
     g_flowTimerDigitSprites[1] = new Sprite(0xA1, 1, 0);
     g_flowTimerDigitSprites[2] = new Sprite(0xA0, 1, 0);
-    g_flowTimerDigitParams[0] = SpriteAnim_FindParam(g_flowTimerDigitSprites[0], 0x1842);
-    g_flowTimerDigitParams[1] = SpriteAnim_FindParam(g_flowTimerDigitSprites[0], 0x1843);
-    g_flowTimerDigitParams[2] = SpriteAnim_FindParam(g_flowTimerDigitSprites[1], 0x1842);
-    g_flowTimerDigitParams[4] = SpriteAnim_FindParam(g_flowTimerDigitSprites[2], 0x184C);
+    g_flowTimerDigitParams[0] = g_flowTimerDigitSprites[0]->FindParam(0x1842);
+    g_flowTimerDigitParams[1] = g_flowTimerDigitSprites[0]->FindParam(0x1843);
+    g_flowTimerDigitParams[2] = g_flowTimerDigitSprites[1]->FindParam(0x1842);
+    g_flowTimerDigitParams[4] = g_flowTimerDigitSprites[2]->FindParam(0x184C);
     g_flowTimerRingSprites[0] = new Sprite(0xA6, 1, 0);
     g_flowTimerRingSprites[1] = new Sprite(0xA5, 1, 0);
     g_flowTimerRingSprites[2] = new Sprite(0xA4, 1, 0);
@@ -549,28 +549,28 @@ int clFlow::Update() {
         }
     }
     if (g_flowBannerState != -1) {
-        if (g_flowBgSprite) Sprite_AdvanceAnim(g_flowBgSprite, 0.0165f);
+        if (g_flowBgSprite) g_flowBgSprite->AdvanceAnim(0.0165f);
         if (g_flowBannerSprite) {
             if (g_flowBannerState == 0) {
-                if (!Sprite_AdvanceAnim(g_flowBannerSprite, 0.0165f)) {
-                    Sprite_SetupAnim(g_flowBannerSprite, 0x4C, 1, 0);
-                    SpriteAnim_SetFlag(g_flowBannerSprite, 1);
+                if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
+                    g_flowBannerSprite->SetupAnim(0x4C, 1, 0);
+                    g_flowBannerSprite->SetFlag(1);
                     ++g_flowBannerState;
                 }
             } else if (g_flowBannerState == 1)
-                Sprite_AdvanceAnim(g_flowBannerSprite, 0.0165f);
+                g_flowBannerSprite->AdvanceAnim(0.0165f);
         }
     }
     if (g_flowGuideSprite) {
-        unsigned char active = Sprite_AdvanceAnim(g_flowGuideSprite, 0.0165f);
+        unsigned char active = g_flowGuideSprite->AdvanceAnim(0.0165f);
         if (g_flowGuideState == 0 && !active) {
-            Sprite_SetupAnim(g_flowGuideSprite, 0x1DD, 0, 0);
+            g_flowGuideSprite->SetupAnim(0x1DD, 0, 0);
             Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
-            SpriteAnim_Preload(g_flowGuideSprite);
+            g_flowGuideSprite->Preload();
             Sprite *sprite = g_flowGuideSprite;
             sprite->x = (-26.0f);
             sprite->y = 45.0f;
-            SpriteAnim_SetFlag(g_flowGuideSprite, 1);
+            g_flowGuideSprite->SetFlag(1);
             ++g_flowGuideState;
         }
         if (g_flowGuideState == 2 && !active) {
@@ -580,29 +580,29 @@ int clFlow::Update() {
         }
     }
     if (g_flowCaptionSprite) {
-        unsigned char active = Sprite_AdvanceAnim(g_flowCaptionSprite, 0.0165f);
+        unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
         if (g_flowCaptionState == 0 && !active) {
             if (g_flowCaptionKind == 13) {
-                Sprite_SetupAnim(g_flowCaptionSprite, 0x167, 1, 0);
+                g_flowCaptionSprite->SetupAnim(0x167, 1, 0);
                 Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, g_flowCaptionParam);
             }
             if (g_flowCaptionKind == 21) {
                 if (g_flowCaptionAlt)
-                    Sprite_SetupAnim(g_flowCaptionSprite, 0x18E, 1, 0);
+                    g_flowCaptionSprite->SetupAnim(0x18E, 1, 0);
                 else
-                    Sprite_SetupAnim(g_flowCaptionSprite, 0x184, 1, 0);
+                    g_flowCaptionSprite->SetupAnim(0x184, 1, 0);
             }
-            SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+            g_flowCaptionSprite->SetFlag(1);
             ++g_flowCaptionState;
         }
         if (g_flowCaptionState == 2) {
             ++g_flowCaptionTimer;
             if (g_flowCaptionKind == 13 && !active) {
-                Sprite_SetupAnim(g_flowCaptionSprite, 0x150, 1, 0);
+                g_flowCaptionSprite->SetupAnim(0x150, 1, 0);
                 Sprite *sprite = g_flowCaptionSprite;
                 sprite->x = 320.0f;
                 sprite->y = 265.0f;
-                SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+                g_flowCaptionSprite->SetFlag(1);
             }
             if (g_flowCaptionKind == 21) {
                 int frame = g_flowCaptionTimer;
@@ -666,8 +666,8 @@ int clFlow::Update() {
         }
     }
     if (g_flowHintAlpha > 0.0f) {
-        if (g_flowHintSpriteA) Sprite_AdvanceAnim(g_flowHintSpriteA, 0.0165f);
-        if (g_flowHintSpriteB) Sprite_AdvanceAnim(g_flowHintSpriteB, 0.0165f);
+        if (g_flowHintSpriteA) g_flowHintSpriteA->AdvanceAnim(0.0165f);
+        if (g_flowHintSpriteB) g_flowHintSpriteB->AdvanceAnim(0.0165f);
     }
     if (g_screenFadeIn) {
         if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
@@ -696,10 +696,10 @@ extern float g_screenFadeY, g_flowHintAlpha;
 void SpriteHandle_DrawAllLayersThunk1();
 }
 void clFlow::Draw() {
-    if (g_flowBgSprite) SpriteAnim_Draw(g_flowBgSprite);
-    if (g_flowBannerSprite) SpriteAnim_Draw(g_flowBannerSprite);
-    if (g_flowGuideSprite) SpriteAnim_Draw(g_flowGuideSprite);
-    if (g_flowCaptionSprite) SpriteAnim_Draw(g_flowCaptionSprite);
+    if (g_flowBgSprite) g_flowBgSprite->Draw();
+    if (g_flowBannerSprite) g_flowBannerSprite->Draw();
+    if (g_flowGuideSprite) g_flowGuideSprite->Draw();
+    if (g_flowCaptionSprite) g_flowCaptionSprite->Draw();
     if (child) child->Draw();
     if (g_screenFadeIn || g_screenFadeOut) {
         SprSlot_Create(2, 6, 0, 0, 0);
@@ -714,17 +714,17 @@ void clFlow::Draw() {
         SprSlot_SetPos(320.0f, 366.0f + g_screenFadeY);
         SprSlot_Commit();
     }
-    if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) SpriteAnim_Draw(g_flowTimerRingSprites[g_flowTimerRingStyle]);
-    if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) SpriteAnim_Draw(g_flowTimerDigitSprites[g_flowTimerDigitStyle]);
-    if (g_flowCoinSprite) SpriteAnim_Draw(g_flowCoinSprite);
+    if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) g_flowTimerRingSprites[g_flowTimerRingStyle]->Draw();
+    if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
+    if (g_flowCoinSprite) g_flowCoinSprite->Draw();
     if (g_flowHintAlpha > 0.0f) {
         if (g_flowHintSpriteA) {
             g_flowHintSpriteA->alpha = g_flowHintAlpha;
-            SpriteAnim_Draw(g_flowHintSpriteA);
+            g_flowHintSpriteA->Draw();
         }
         if (g_flowHintSpriteB) {
             g_flowHintSpriteB->alpha = g_flowHintAlpha;
-            SpriteAnim_Draw(g_flowHintSpriteB);
+            g_flowHintSpriteB->Draw();
         }
         if (g_flowHintVariant == 0)
             SprSlot_Create(0x1875, 5, 0, 0, 0);
@@ -795,18 +795,18 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
         return 0;
     }
     if (flag) {
-        Sprite_SetupAnim((struct Sprite *)sprite, 0x1E2, 1, 0);
+        ((struct Sprite *)sprite)->SetupAnim(0x1E2, 1, 0);
     } else {
         switch (g_gameMode) {
         case GAMEMODE_TA:
-            Sprite_SetupAnim(g_flowBgSprite, 0x199, 1, 0);
+            g_flowBgSprite->SetupAnim(0x199, 1, 0);
             break;
         case GAMEMODE_VS:
-            Sprite_SetupAnim(g_flowBgSprite, 0x198, 1, 0);
+            g_flowBgSprite->SetupAnim(0x198, 1, 0);
             break;
         case GAMEMODE_GP:
         default:
-            Sprite_SetupAnim(g_flowBgSprite, 0x197, 1, 0);
+            g_flowBgSprite->SetupAnim(0x197, 1, 0);
             break;
         }
     }
@@ -834,7 +834,7 @@ extern "C" int FlowGuide_Open(int value) {
     g_flowGuideMsgId = value;
     g_flowGuideSprite = new Sprite(0xC8, 0, 0);
     Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, value);
-    SpriteAnim_Preload(g_flowGuideSprite);
+    g_flowGuideSprite->Preload();
     SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
     g_flowGuideState = 0;
     return 1;
@@ -857,11 +857,11 @@ int FlowGuide_SetText(int value) {
         return 0;
     }
     g_flowGuideMsgId = value;
-    Sprite_SetupAnim(sprite, 0x1DD, 0, 0);
+    sprite->SetupAnim(0x1DD, 0, 0);
     Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)value);
-    SpriteAnim_Preload(g_flowGuideSprite);
+    g_flowGuideSprite->Preload();
     SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
-    SpriteAnim_SetFlag(g_flowGuideSprite, 1);
+    g_flowGuideSprite->SetFlag(1);
     return 1;
 }
 } /* extern "C" */
@@ -880,11 +880,11 @@ int FlowGuide_Close(void) {
     if (g_flowGuideState != 1) {
         return 0;
     }
-    Sprite_SetupAnim(sprite, 0xC7, 0, 0);
+    sprite->SetupAnim(0xC7, 0, 0);
     Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
-    SpriteAnim_Preload(g_flowGuideSprite);
+    g_flowGuideSprite->Preload();
     SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
-    SpriteAnim_SetFlag(g_flowGuideSprite, 0);
+    g_flowGuideSprite->SetFlag(0);
     g_flowGuideState = 2;
     return 1;
 }
@@ -927,7 +927,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
         }
         g_flowCaptionSprite->SetPos(320.0f, 210.0f);
         g_flowCaptionSprite->SetScaleY(0.0f);
-        SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+        g_flowCaptionSprite->SetFlag(1);
         g_flowCaptionState = 2;
         return 1;
     }
@@ -967,9 +967,9 @@ int FlowCaption_Decide(short value) {
     g_flowCaptionTimer = 0;
     g_flowCaptionState = 2;
     if (g_flowCaptionKind == 0xD) {
-        Sprite_SetupAnim((struct Sprite *)sprite, 0x1A, 0, 0);
+        ((struct Sprite *)sprite)->SetupAnim(0x1A, 0, 0);
         Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
-        SpriteAnim_Preload(g_flowCaptionSprite);
+        g_flowCaptionSprite->Preload();
     }
     return 1;
 }
@@ -986,10 +986,10 @@ int FlowCaption_SetValue(short value) {
     if (g_flowCaptionState != 1) {
         return 0;
     }
-    Sprite_SetupAnim((struct Sprite *)sprite, 0x167, 0, 0);
+    ((struct Sprite *)sprite)->SetupAnim(0x167, 0, 0);
     Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
-    SpriteAnim_Preload(g_flowCaptionSprite);
-    SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+    g_flowCaptionSprite->Preload();
+    g_flowCaptionSprite->SetFlag(1);
     return 1;
 }
 
@@ -1006,9 +1006,9 @@ int FlowCaption_Exit(void) {
         return 0;
     }
     if (g_flowCaptionAlt) {
-        Sprite_SetupAnim((struct Sprite *)sprite, 0x39, 1, 0);
+        ((struct Sprite *)sprite)->SetupAnim(0x39, 1, 0);
     } else {
-        Sprite_SetupAnim((struct Sprite *)sprite, 0x37, 1, 0);
+        ((struct Sprite *)sprite)->SetupAnim(0x37, 1, 0);
     }
     g_flowCaptionState = 4;
     return 1;
@@ -1024,11 +1024,11 @@ int FlowCaption_Close(short value) {
         return 0;
     }
     if (g_flowCaptionState <= 1) {
-        Sprite_SetupAnim((struct Sprite *)sprite, 0x1B, 0, 0);
+        ((struct Sprite *)sprite)->SetupAnim(0x1B, 0, 0);
         Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
-        SpriteAnim_Preload(g_flowCaptionSprite);
+        g_flowCaptionSprite->Preload();
     } else {
-        Sprite_SetupAnim((struct Sprite *)sprite, 0x13, 1, 0);
+        ((struct Sprite *)sprite)->SetupAnim(0x13, 1, 0);
     }
     g_flowCaptionState = 4;
     return 1;
@@ -1137,8 +1137,8 @@ int FlowTimer_UpdateDigits(void) {
             g_flowTimerSecond = (signed char)integral;
         }
         phase = 1.0 - phase;
-        Sprite_SetAnimTime(g_flowTimerDigitSprites[g_flowTimerDigitStyle], (float)phase);
-        Sprite_SetAnimTime(g_flowTimerRingSprites[g_flowTimerRingStyle], (float)phase);
+        g_flowTimerDigitSprites[g_flowTimerDigitStyle]->SetAnimTime((float)phase);
+        g_flowTimerRingSprites[g_flowTimerRingStyle]->SetAnimTime((float)phase);
         g_flowTimerShown = g_flowTimerValue;
     }
     return 1;
@@ -1174,12 +1174,12 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         int costTens = cost / 10;
         int costUnits = cost % 10;
         g_flowCoinSprite = new Sprite(0x17E, 1, 0);
-        g_flowCoinTensDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D63);
-        g_flowCoinUnitsDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D64);
-        g_flowCostTensDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D65);
-        g_flowCostUnitsDigit = SpriteAnim_FindParam(g_flowCoinSprite, 0x1D66);
+        g_flowCoinTensDigit = g_flowCoinSprite->FindParam(0x1D63);
+        g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(0x1D64);
+        g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);
+        g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(0x1D66);
         SetPosition(g_flowCoinSprite, 560.0f, 453.0f);
-        SpriteAnim_SetFlag(g_flowCoinSprite, 1);
+        g_flowCoinSprite->SetFlag(1);
         g_flowCoinSprite->layer = 7;
         if (cost != -1) {
             if (coinsTens != 0) {

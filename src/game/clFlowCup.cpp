@@ -64,16 +64,16 @@ extern CupIcon g_cupIconIds[];
 /* --- asm function bodies (.text order = fn address order) --- */
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
-        SpriteAnim_Draw((Sprite *)spr);
+        ((Sprite *)spr)->Draw();
     }
 }
 
 static inline void DrawSide(clFlowCup *self) {
     if (self->arrowLeft != 0 && self->showArrowLeft != 0) {
-        SpriteAnim_Draw(self->arrowLeft);
+        self->arrowLeft->Draw();
     }
     if (self->arrowRight != 0 && self->showArrowRight != 0) {
-        SpriteAnim_Draw(self->arrowRight);
+        self->arrowRight->Draw();
     }
 }
 
@@ -154,10 +154,10 @@ static inline void SetPairAlpha(clFlowCup *self, float a) {
 static inline void PlayCupMusic(clFlowCup *self, int sel) {
     if (self->music != 0 && self->musicState == 1) {
         self->musicSel = sel;
-        Sprite_SetupAnim(self->music, 0x183, 0, 0);
+        self->music->SetupAnim(0x183, 0, 0);
         Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
-        SpriteAnim_Preload(self->music);
-        SpriteAnim_SetFlag(self->music, 1);
+        self->music->Preload();
+        self->music->SetFlag(1);
     }
 }
 
@@ -343,8 +343,8 @@ clFlowCup::clFlowCup() {
         roundState[i] = -1;
     }
     message = new Sprite(0x1DE, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    labelParam = SpriteAnim_FindParam(message, 0x175B);
-    valueParam = SpriteAnim_FindParam(message, 0x1EA3);
+    labelParam = message->FindParam(0x175B);
+    valueParam = message->FindParam(0x1EA3);
     this->RefreshUnlocks(round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
@@ -455,11 +455,11 @@ int clFlowCup::Update() {
         }
         if (self->timer == 30) {
             if (self->mode == 1) {
-                Sprite_SetupAnim(self->pageTitle, 0x18E, 1, 0);
-                Sprite_SetupAnim(self->pageCaption, 0x1C7, 1, 0);
+                self->pageTitle->SetupAnim(0x18E, 1, 0);
+                self->pageCaption->SetupAnim(0x1C7, 1, 0);
             } else {
-                Sprite_SetupAnim(self->pageTitle, 0x184, 1, 0);
-                Sprite_SetupAnim(self->pageCaption, 0x1DD, 1, 0);
+                self->pageTitle->SetupAnim(0x184, 1, 0);
+                self->pageCaption->SetupAnim(0x1DD, 1, 0);
                 Sprite_SetAnimParam(self->pageCaption, 0x1AD4, 0x1AE3);
             }
         }
@@ -474,8 +474,8 @@ int clFlowCup::Update() {
         if (self->timer == 60) {
             self->arrowLeft = new Sprite(0x9C, 1, 0);
             self->arrowRight = new Sprite(0x9C, 1, 0);
-            SpriteAnim_SetFlag(self->arrowLeft, 1);
-            SpriteAnim_SetFlag(self->arrowRight, 1);
+            self->arrowLeft->SetFlag(1);
+            self->arrowRight->SetFlag(1);
             self->SetTileState(self->round, 4);
             UpdateSides(self);
             FlowTimer_Set(self->timeLeft);
@@ -505,9 +505,9 @@ int clFlowCup::Update() {
             if (self->round > 7) {
                 self->round = 7;
                 if (self->mode == 0 && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
-                    Sprite_SetupAnim(self->switchBack, 0x18F, 1, 0);
-                    Sprite_SetupAnim(self->switchTitle, 0x18E, 1, 0);
-                    Sprite_SetupAnim(self->switchCaption, 0x1C7, 1, 0);
+                    self->switchBack->SetupAnim(0x18F, 1, 0);
+                    self->switchTitle->SetupAnim(0x18E, 1, 0);
+                    self->switchCaption->SetupAnim(0x1C7, 1, 0);
                     self->mode = 1;
                     self->round = 0;
                     self->state = 4;
@@ -517,9 +517,9 @@ int clFlowCup::Update() {
             if (self->round < 0) {
                 self->round = 0;
                 if (self->mode == 1) {
-                    Sprite_SetupAnim(self->switchBack, 0x185, 1, 0);
-                    Sprite_SetupAnim(self->switchTitle, 0x184, 1, 0);
-                    Sprite_SetupAnim(self->switchCaption, 0x1DD, 1, 0);
+                    self->switchBack->SetupAnim(0x185, 1, 0);
+                    self->switchTitle->SetupAnim(0x184, 1, 0);
+                    self->switchCaption->SetupAnim(0x1DD, 1, 0);
                     Sprite_SetAnimParam(self->switchCaption, 0x1AD4, 0x1AE3);
                     self->mode = 0;
                     self->round = 7;
@@ -606,9 +606,9 @@ int clFlowCup::Update() {
             FlowGuide_Close();
             if (self->music != 0 && self->musicState == 1) {
                 self->musicState = 2;
-                Sprite_SetupAnim(self->music, 0x35, 0, 0);
+                self->music->SetupAnim(0x35, 0, 0);
                 Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
-                SpriteAnim_Preload(self->music);
+                self->music->Preload();
             }
             self->showPageBack = 0;
             self->timer = 0;
@@ -644,16 +644,16 @@ int clFlowCup::Update() {
             self->timer = 0;
             if (self->mode == 0) {
                 self->round = 7;
-                Sprite_SetupAnim(self->pageBack, 0x185, 1, 0);
-                Sprite_SetupAnim(self->pageTitle, 0x184, 1, 0);
-                Sprite_SetupAnim(self->pageCaption, 0x1DD, 0, 0);
+                self->pageBack->SetupAnim(0x185, 1, 0);
+                self->pageTitle->SetupAnim(0x184, 1, 0);
+                self->pageCaption->SetupAnim(0x1DD, 0, 0);
                 Sprite_SetAnimParam(self->pageCaption, 0x1AD4, 0x1AE3);
-                SpriteAnim_Preload(self->pageCaption);
+                self->pageCaption->Preload();
             } else {
                 self->round = 0;
-                Sprite_SetupAnim(self->pageBack, 0x18F, 1, 0);
-                Sprite_SetupAnim(self->pageTitle, 0x18E, 1, 0);
-                Sprite_SetupAnim(self->pageCaption, 0x1C7, 1, 0);
+                self->pageBack->SetupAnim(0x18F, 1, 0);
+                self->pageTitle->SetupAnim(0x18E, 1, 0);
+                self->pageCaption->SetupAnim(0x1C7, 1, 0);
             }
         }
         base = 640.0f + self->cupSlideX;
@@ -680,20 +680,20 @@ int clFlowCup::Update() {
     }
     if (self->pageCaption != 0) {
         self->pageCaption->x = (-26.0f) + self->frameSlideX;
-        Sprite_AdvanceAnim(self->pageCaption, 0.0165f);
+        self->pageCaption->AdvanceAnim(0.0165f);
     }
     if (self->pageTitle != 0) {
         self->pageTitle->x = 320.0f + self->cupSlideX;
-        Sprite_AdvanceAnim(self->pageTitle, 0.0165f);
+        self->pageTitle->AdvanceAnim(0.0165f);
     }
     if (self->pageBack != 0) {
         SetPos(self->pageBack, 322.0f + self->cupSlideX, 225.0f);
-        Sprite_AdvanceAnim(self->pageBack, 0.0165f);
+        self->pageBack->AdvanceAnim(0.0165f);
     }
     for (i = 0; i < 9; i++) {
         self->TickSlot(i);
     }
-    if (self->music != 0 && Sprite_AdvanceAnim(self->music, 0.0165f) == 0) {
+    if (self->music != 0 && self->music->AdvanceAnim(0.0165f) == 0) {
         if (self->musicState == 0) {
             self->musicState++;
             PlayCupMusic(self, self->musicSel);
@@ -706,17 +706,17 @@ int clFlowCup::Update() {
     }
     for (j = 0; j < 4; j++) {
         if (self->roundState[j] != -1) {
-            Sprite_AdvanceAnim((&self->pairs[j].a)[self->roundState[j]], 0.0165f);
+            ((&self->pairs[j].a)[self->roundState[j]])->AdvanceAnim(0.0165f);
         }
     }
     if (self->message != 0) {
-        Sprite_AdvanceAnim(self->message, 0.0165f);
+        self->message->AdvanceAnim(0.0165f);
     }
     if (self->arrowLeft != 0) {
-        Sprite_AdvanceAnim(self->arrowLeft, 0.0165f);
+        self->arrowLeft->AdvanceAnim(0.0165f);
     }
     if (self->arrowRight != 0) {
-        Sprite_AdvanceAnim(self->arrowRight, 0.0165f);
+        self->arrowRight->AdvanceAnim(0.0165f);
     }
     return -1;
 }
@@ -729,16 +729,16 @@ void clFlowCup::Draw() {
     int k;
 
     if (self->pageTitle != 0) {
-        SpriteAnim_Draw(self->pageTitle);
+        self->pageTitle->Draw();
     }
     if (self->pageBack != 0) {
-        SpriteAnim_Draw(self->pageBack);
+        self->pageBack->Draw();
     }
     if (self->music != 0) {
-        SpriteAnim_Draw(self->music);
+        self->music->Draw();
     }
     if (self->pageCaption != 0) {
-        SpriteAnim_Draw(self->pageCaption);
+        self->pageCaption->Draw();
     }
     for (i = 0; i < 9; i++) {
         if (i != self->round && self->slots[i].sprite != 0) {
@@ -749,11 +749,11 @@ void clFlowCup::Draw() {
         DrawSide(self);
     }
     if (self->slots[self->round].sprite != 0) {
-        SpriteAnim_Draw(self->slots[self->round].sprite);
+        self->slots[self->round].sprite->Draw();
         if (self->mode == 1) {
             SpriteAnimSample info;
 
-            SpriteAnim_Sample(self->slots[self->round].sprite, (int)g_cupIconIds[self->round].sub, &info);
+            self->slots[self->round].sprite->Sample((int)g_cupIconIds[self->round].sub, &info);
             SprSlot_Create(0x15F4, 5, 0, 0, 0);
             SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
             SprSlot_SetScale(0.8f, 0.8f);
@@ -782,18 +782,18 @@ void clFlowCup::Draw() {
     SprSlot_Commit();
     for (j = 0; j < 4; j++) {
         if (self->roundState[j] != -1) {
-            SpriteAnim_Draw((&self->pairs[j].a)[self->roundState[j]]);
+            ((&self->pairs[j].a)[self->roundState[j]])->Draw();
         }
     }
     if (self->message != 0) {
-        SpriteAnim_Draw(self->message);
+        self->message->Draw();
     }
     if (self->state == 4) {
-        SpriteAnim_Draw(self->switchTitle);
-        SpriteAnim_Draw(self->switchBack);
-        SpriteAnim_Draw(self->switchCaption);
+        self->switchTitle->Draw();
+        self->switchBack->Draw();
+        self->switchCaption->Draw();
         for (k = 0; k < 9; k++) {
-            SpriteAnim_Draw(self->icons[k]);
+            self->icons[k]->Draw();
         }
     }
 }
@@ -822,14 +822,14 @@ static void CountDown(clFlowCup *self) {
 static inline void ShowTile(clFlowCup *self, CupSlot *slot, int index, int anim, float dy)
 {
     if (!slot->sprite) slot->sprite = new Sprite(anim, 0, 0);
-    else Sprite_SetupAnim(slot->sprite, anim, 0, 0);
+    else slot->sprite->SetupAnim(anim, 0, 0);
     if (self->mode == 0 && index == 7 && self->lastCupOpen == 0)
         Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
     else if (self->mode == 1 && index == 7 && self->lastCupOpenSecond == 0)
         Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
     else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
     Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-    SpriteAnim_Preload(slot->sprite);
+    slot->sprite->Preload();
     slot->sprite->SetPos(g_cupIconIds[index].x, dy + g_cupIconIds[index].y);
 }
 
@@ -848,7 +848,7 @@ int clFlowCup::SetTileState(int index, int state) {
     case 2:
         ShowTile(this, slot, index, 384, 0.0f);
         slot->sprite->SetScale(0.7f);
-        SpriteAnim_SetFlag(slot->sprite, 1);
+        slot->sprite->SetFlag(1);
         break;
     case 3:
         ShowTile(this, slot, index, 49, 0.0f);
@@ -857,13 +857,13 @@ int clFlowCup::SetTileState(int index, int state) {
     case 4:
         ShowTile(this, slot, index, 50, 15.0f);
         slot->sprite->SetScale(1.0f);
-        SpriteAnim_SetFlag(slot->sprite, 1);
+        slot->sprite->SetFlag(1);
         break;
     case 5:
         ShowTile(this, slot, index, 51, 15.0f);
         slot->sprite->SetScale(1.0f);
         break;
-    case 6: SpriteAnim_SetFlag(slot->sprite, 0); break;
+    case 6: slot->sprite->SetFlag(0); break;
     }
     return 1;
 }
@@ -879,26 +879,26 @@ static inline float InterpolateFigurePosition(float start, float delta, int tick
 unsigned char clFlowCup::TickSlot(int index) {
     CupSlot* slot=&this->slots[index];
     if(!slot->sprite) return 0;
-    if(Sprite_AdvanceAnim(slot->sprite,0.0165f) == 1) return 1;
+    if(slot->sprite->AdvanceAnim(0.0165f) == 1) return 1;
     switch(slot->state) {
     case 1:
         ShowTile(this, slot, index, 0x182, 0.0f);
         slot->sprite->SetScale(0.7f);
-        SpriteAnim_SetFlag(slot->sprite,1);
+        slot->sprite->SetFlag(1);
         break;
     case 3:
         Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; return 0;
     case 5:
         if(slot->phase == 0) {
             if(!slot->sprite) slot->sprite=new Sprite(0x181,0,0);
-            else Sprite_SetupAnim(slot->sprite,0x181,0,0);
+            else slot->sprite->SetupAnim(0x181,0,0);
             if(this->mode == 0 && index == 7 && !this->lastCupOpen)
                 Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
             else if(this->mode == 1 && index == 7 && !this->lastCupOpenSecond)
                 Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
             else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
             Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
-            SpriteAnim_Preload(slot->sprite);
+            slot->sprite->Preload();
             slot->sprite->SetPos(g_cupIconIds[index].x,15.0f+g_cupIconIds[index].y);
             slot->sprite->SetScale(1.0f);
             slot->phase++;
@@ -981,7 +981,7 @@ static void CreateMusic(clFlowCup *self) {
         self->musicSel = 0;
         self->music = new Sprite(0x36, 0, 0);
         Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[0]);
-        SpriteAnim_Preload(self->music);
+        self->music->Preload();
         SetXY(self->music, 320.0f, 370.0f);
     }
 }

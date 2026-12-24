@@ -123,24 +123,24 @@ clFlowNamcam::clFlowNamcam() {
     for(int i=0;i<11;i++) {
         if(i==0) {
             icons[i]=new Sprite(0x1b2,0,0);
-            Sprite_SetAnimParam(icons[i],0xc32,mileageCharacter[g_characterId][1]); SpriteAnim_Preload(icons[i]);
+            Sprite_SetAnimParam(icons[i],0xc32,mileageCharacter[g_characterId][1]); icons[i]->Preload();
             labels[i]=new Sprite(0x1ae,0,0);
-            Sprite_SetAnimParam(labels[i],0x1cb7,mileageCharacter[g_characterId][0]); SpriteAnim_Preload(labels[i]);
+            Sprite_SetAnimParam(labels[i],0x1cb7,mileageCharacter[g_characterId][0]); labels[i]->Preload();
         } else {
             if(available[i]) {
                 icons[i]=new Sprite(0x1b3,0,0);
-                Sprite_SetAnimParam(icons[i],0xc3f,mileageEntries[i-1].label); SpriteAnim_Preload(icons[i]);
+                Sprite_SetAnimParam(icons[i],0xc3f,mileageEntries[i-1].label); icons[i]->Preload();
                 icons[i]->alpha=0.7f;
                 icons[i]->SetScale(0.6f);
                 count++;
             } else icons[i]=new Sprite(0x1b1,1,0);
             labels[i]=new Sprite(0x1ae,0,0);
-            Sprite_SetAnimParam(labels[i],0x1cb7,mileageEntries[i-1].title); SpriteAnim_Preload(labels[i]);
+            Sprite_SetAnimParam(labels[i],0x1cb7,mileageEntries[i-1].title); labels[i]->Preload();
         }
         icons[i]->SetPos(51.0f*(float)i+65.0f,308.0f);
-        SpriteAnim_SetFlag(icons[i],1);
+        icons[i]->SetFlag(1);
         labels[i]->SetPos(320.0f,137.0f);
-        SpriteAnim_SetFlag(labels[i],1);
+        labels[i]->SetFlag(1);
     }
     background=new Sprite(0x1ad, 0, 320.0f, 240.0f);
     title=new Sprite(0x5e, 1, 65.0f, 308.0f);
@@ -213,10 +213,10 @@ int clFlowNamcam::Update() {
 
     RumbleUpdate();
     if (ticks != 0) {
-        Sprite_AdvanceAnim(background, 0.0165f);
-        Sprite_AdvanceAnim(title, 0.0165f);
+        background->AdvanceAnim(0.0165f);
+        title->AdvanceAnim(0.0165f);
         if (prompt != 0) {
-            Sprite_AdvanceAnim(prompt, 0.033f);
+            prompt->AdvanceAnim(0.033f);
         }
         if (--ticks == 0) {
             complete = 1;
@@ -226,7 +226,7 @@ int clFlowNamcam::Update() {
         return -1;
     }
     if (complete != 0) {
-        Sprite_AdvanceAnim(background, 0.0165f);
+        background->AdvanceAnim(0.0165f);
         SetSyncTarget(0x14);
         if (syncWait == 0) {
             if (IsSyncReached() != 0) {
@@ -242,7 +242,7 @@ int clFlowNamcam::Update() {
         }
         return next;
     }
-    Sprite_AdvanceAnim(background, 0.0165f);
+    background->AdvanceAnim(0.0165f);
     namcam->Pump();
     input = MenuInput_Get();
     if (input != 0) {
@@ -284,21 +284,21 @@ int clFlowNamcam::Update() {
         }
     }
     for (i = 0; i < 0xb; i++) {
-        Sprite_AdvanceAnim(icons[i], 0.0165f);
-        Sprite_AdvanceAnim(labels[i], 0.0165f);
+        icons[i]->AdvanceAnim(0.0165f);
+        labels[i]->AdvanceAnim(0.0165f);
     }
-    Sprite_AdvanceAnim(title, 0.0165f);
+    title->AdvanceAnim(0.0165f);
     if (slots[slot] != 0) {
-        if (Sprite_AdvanceAnim(slots[slot], 0.0165f) == 0) {
+        if (slots[slot]->AdvanceAnim(0.0165f) == 0) {
             slot = (slot + 1) % 2;
-            Sprite_SetAnimTime(slots[slot], 0.0f);
+            slots[slot]->SetAnimTime(0.0f);
         }
     }
     if (frameA != 0) {
-        Sprite_AdvanceAnim(frameA, 0.0165f);
+        frameA->AdvanceAnim(0.0165f);
     }
     if (frameB != 0) {
-        Sprite_AdvanceAnim(frameB, 0.0165f);
+        frameB->AdvanceAnim(0.0165f);
     }
     return Confirm();
 }
@@ -321,7 +321,7 @@ void clFlowNamcam::Draw() {
     f32 dw;
     f32 dh;
 
-    SpriteAnim_Draw(background);
+    background->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     dw = g_backupData.namCamOffsetX;
@@ -332,35 +332,35 @@ void clFlowNamcam::Draw() {
     }
     for (i = 0; i < 0xb; i++) {
         if (i != selection) {
-            SpriteAnim_Draw(icons[i]);
+            icons[i]->Draw();
         }
     }
-    SpriteAnim_Draw(title);
-    SpriteAnim_Draw(labels[selection]);
-    SpriteAnim_Draw(icons[selection]);
+    title->Draw();
+    labels[selection]->Draw();
+    icons[selection]->Draw();
     SprSlot_Create(0x18dd, 5, 0, 0, 0);
     SprSlot_SetPos(320.0f, 388.0f);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {
         if (slots[slot] != 0) {
-            SpriteAnim_Draw(slots[slot]);
+            slots[slot]->Draw();
         }
         if (frameA != 0) {
-            SpriteAnim_Draw(frameA);
+            frameA->Draw();
         }
         if (frameB != 0) {
-            SpriteAnim_Draw(frameB);
+            frameB->Draw();
         }
         if (cursorL != 0) {
-            SpriteAnim_Draw(cursorL);
+            cursorL->Draw();
         }
         if (cursorR != 0) {
-            SpriteAnim_Draw(cursorR);
+            cursorR->Draw();
         }
     }
     if (ticks != 0) {
         if (prompt != 0) {
-            SpriteAnim_Draw(prompt);
+            prompt->Draw();
         }
     }
     if (skip != 0) {
@@ -402,7 +402,7 @@ static inline int ConfirmTick(clFlowNamcam *self) {
     confirmed = 0;
     player = InputMgr_GetPlayer(GetInputManager(), 0);
     if (self->cursorL != 0) {
-        if (Sprite_AdvanceAnim(self->cursorL, 0.0165f) == 0) {
+        if (self->cursorL->AdvanceAnim(0.0165f) == 0) {
             confirmed = 1;
         }
     }
@@ -412,7 +412,7 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         }
     }
     if (self->cursorR != 0) {
-        Sprite_AdvanceAnim(self->cursorR, 0.0165f);
+        self->cursorR->AdvanceAnim(0.0165f);
     }
     if (confirmed != 0) {
         SetRumbleMode(0, 1, 1);

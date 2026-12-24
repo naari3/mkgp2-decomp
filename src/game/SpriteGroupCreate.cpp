@@ -7,7 +7,7 @@ extern "C" void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *reso
     if (*out == 0) {
         *out = new SpriteAnimHandle(resource);
         (*out)->sprite->SetPos(x, y);
-        SpriteAnim_SetFlag((*out)->sprite, mode);
+        ((*out)->sprite)->SetFlag(mode);
     }
 }
 
@@ -25,7 +25,7 @@ extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resourc
     if (!*self) {
         *self = new Sprite(resource->id, 1, 0);
         SetPosition(*self, x, y);
-        SpriteAnim_SetFlag(*self, enabled);
+        (*self)->SetFlag(enabled);
     }
 }
 

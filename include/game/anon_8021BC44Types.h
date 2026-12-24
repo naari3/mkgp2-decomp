@@ -314,7 +314,7 @@ struct RecordBanner {
     void Update();
     void Draw() {
         if (state == 0 || state == 2) {
-            SpriteAnim_Draw(flash.p);
+            flash.p->Draw();
         }
         TextRow_Draw(&rows[0]);
         TextRow_Draw(&rows[1]);

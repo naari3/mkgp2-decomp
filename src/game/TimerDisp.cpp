@@ -22,9 +22,9 @@ void clTimerDisp::Reset() {
 void clTimerDisp::Draw() {
     if (sec >= 0) {
         rings[ring]->layer = prio;
-        SpriteAnim_Draw(rings[ring]);
+        rings[ring]->Draw();
         digitSpr[digitSet]->layer = prio;
-        SpriteAnim_Draw(digitSpr[digitSet]);
+        digitSpr[digitSet]->Draw();
     }
 }
 
@@ -52,12 +52,12 @@ void clTimerDisp::SetTime(float t) {
         if (sec <= 5) {
             ring = 2;
             markSec = sec;
-            Sprite_SetAnimTime(rings[ring], 0.0f);
+            rings[ring]->SetAnimTime(0.0f);
         }
     } else if (ring >= 2 && sec > 5) {
         ring = 0;
         markSec = sec;
-        Sprite_SetAnimTime(rings[ring], 0.0f);
+        rings[ring]->SetAnimTime(0.0f);
     }
     if (ring % 2 == 0 && markSec - sec > 0) {
         ring++;
@@ -80,8 +80,8 @@ void clTimerDisp::SetTime(float t) {
     rings[ring]->SetPos(x, y);
     digitSpr[digitSet]->SetPos(x, 8.0f + y);
     float f = 1.0f - (time - sec);
-    Sprite_SetAnimTime(rings[ring], f);
-    Sprite_SetAnimTime(digitSpr[digitSet], f);
+    rings[ring]->SetAnimTime(f);
+    digitSpr[digitSet]->SetAnimTime(f);
 }
 
 clTimerDisp::~clTimerDisp() {
@@ -118,8 +118,8 @@ clTimerDisp::clTimerDisp() {
     digitSpr[0] = new Sprite(0xA2, 1, 0);
     digitSpr[1] = new Sprite(0xA1, 1, 0);
     digitSpr[2] = new Sprite(0xA0, 1, 0);
-    SpriteAnim_SetFlag(rings[1], 1);
-    SpriteAnim_SetFlag(rings[3], 1);
+    rings[1]->SetFlag(1);
+    rings[3]->SetFlag(1);
     for (int i = 0; i < 4; i++) {
         rings[i]->SetPos(x, y);
     }
@@ -132,8 +132,8 @@ clTimerDisp::clTimerDisp() {
     digitSpr[2]->SetPos(x, 8.0f + y);
     digits[2][0] = 0;
     digits[2][1] = 0;
-    digits[0][0] = SpriteAnim_FindParam(digitSpr[0], 0x1842);
-    digits[0][1] = SpriteAnim_FindParam(digitSpr[0], 0x1843);
-    digits[1][0] = SpriteAnim_FindParam(digitSpr[1], 0x1842);
-    digits[2][0] = SpriteAnim_FindParam(digitSpr[2], 0x184C);
+    digits[0][0] = digitSpr[0]->FindParam(0x1842);
+    digits[0][1] = digitSpr[0]->FindParam(0x1843);
+    digits[1][0] = digitSpr[1]->FindParam(0x1842);
+    digits[2][0] = digitSpr[2]->FindParam(0x184C);
 }

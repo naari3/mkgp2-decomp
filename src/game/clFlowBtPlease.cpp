@@ -219,7 +219,7 @@ static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
                 if (entry->tracks[2].active == 1) entry->sprite->scaleY = entry->tracks[2].value;
                 if (entry->tracks[3].active == 1) entry->sprite->x = entry->tracks[3].value;
                 if (entry->tracks[4].active == 1) entry->sprite->y = entry->tracks[4].value;
-                Sprite_AdvanceAnim(entry->sprite, 0.0165f);
+                entry->sprite->AdvanceAnim(0.0165f);
             }
         }
     }
@@ -250,7 +250,7 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
  * (-sym on), after FadeTrack's constructor (0x801D3354, 0x801D3364). */
 
 inline void nsFlowBtPlease::clPlayerPlate::Draw() {
-    SpriteAnim_Draw(this->back.p);
+    this->back.p->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     void *draw = TextRenderer_GetInstance();
@@ -289,8 +289,8 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         ctrl.SetScale(0.6888889f);
         SpriteHandle_DrawOnce(&ctrl, 6);
     }
-    SpriteAnim_Draw(this->front.p);
-    if (this->hideMark != 1) SpriteAnim_Draw(this->mark.p);
+    this->front.p->Draw();
+    if (this->hideMark != 1) this->mark.p->Draw();
 }
 
 inline void nsFlowBtPlease::clPlayerPlate::Update() {
@@ -304,9 +304,9 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
     (&this->text0)->ApplyAlign();
     (&this->text2)->ApplyAlign();
     (&this->text1)->ApplyAlign();
-    Sprite_AdvanceAnim(this->back.p, 0.0165f);
-    Sprite_AdvanceAnim(this->front.p, 0.0165f);
-    Sprite_AdvanceAnim(this->mark.p, 0.0165f);
+    this->back.p->AdvanceAnim(0.0165f);
+    this->front.p->AdvanceAnim(0.0165f);
+    this->mark.p->AdvanceAnim(0.0165f);
     UpdateRankingTransform(this);
 }
 
@@ -322,12 +322,12 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     alternate = 0;
     labelVariant = 0;
     tracks[3].SetAll(fromX, toX, 0.06666667f, 0.0f, fromX);
-    SpriteAnim_SetFlag(mark.p, 1);
+    mark.p->SetFlag(1);
     mark.p->layer = 7;
     front.p->SetPos(0.0f, 0.0f);
     text0.SetTextureW(name);
     RankingNodeInfo pos;
-    SpriteAnim_Sample(front.p, 0x1ECD, (SpriteAnimSample *)(&pos));
+    front.p->Sample(0x1ECD, (SpriteAnimSample *)(&pos));
     labelPos[0][0] = pos.x;
     labelPos[0][1] = pos.y;
     text0.SetPos(pos.x, pos.y);
@@ -338,21 +338,21 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
     text2.SetTextureW(detail);
     text2.advance = (-2.0f);
-    SpriteAnim_Sample(front.p, 0x1ED7, (SpriteAnimSample *)(&pos));
+    front.p->Sample(0x1ED7, (SpriteAnimSample *)(&pos));
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
     text2.SetPos(pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED7, 0x1ECD);
     text1.SetAlign(0);
     text1.SetTexture("%03d", number);
-    SpriteAnim_Sample(front.p, 0x1ED9, (SpriteAnimSample *)(&pos));
+    front.p->Sample(0x1ED9, (SpriteAnimSample *)(&pos));
     int dx = RankingNameOffset();
     labelPos[2][0] = pos.x + dx;
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED9, 0x1ECD);
     text1.SetAlign(2);
-    SpriteAnim_Sample(front.p, 0xC24, (SpriteAnimSample *)(&pos));
+    front.p->Sample(0xC24, (SpriteAnimSample *)(&pos));
     labelPos[3][0] = pos.x;
     labelPos[3][1] = pos.y;
     const short (*params)[3] = rankingScreenParams;
@@ -550,7 +550,7 @@ static inline void DrawNodes(RankingFlowIter it, RankingFlowIter end) {
     for (; it != end; ++it) {
         nsMenuUtil::clMenuNode *e = *it;
         if (e->active) {
-            if (e->sprite != 0) SpriteAnim_Draw(e->sprite);
+            if (e->sprite != 0) e->sprite->Draw();
             e->Draw();
             if (e->flush == 1) SpriteHandle_DrawAllLayersThunk2();
         }

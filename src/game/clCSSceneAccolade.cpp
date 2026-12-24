@@ -684,7 +684,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;
-        SpriteAnim_SetFlag(itemFader, 1);
+        itemFader->SetFlag(1);
     }
     if (clStream_IsPlaying(BGM_SYS_SLT)) {
         clStream_stop(BGM_SYS_SLT);
@@ -1077,7 +1077,7 @@ void clCSSceneAccolade::Update() {
     this->platform->Update();
     this->confetti->Update();
     if (this->itemFader != 0) {
-        Sprite_AdvanceAnim(this->itemFader, 0.0165f);
+        this->itemFader->AdvanceAnim(0.0165f);
     }
     if (this->state <= 10 && this->state >= 5 && this->titleChanged == 1 && this->titleEarned == 0 && this->cupCleared == 0 &&
         !ClSound_IsActive(0x1F) && !clStream_IsPlaying(BGM_SYS_SLT)) {
@@ -1170,7 +1170,7 @@ void clCSSceneAccolade::Draw()
             this->coinPanel->Render();
         }
         if (this->itemFader != 0) {
-            SpriteAnim_Draw(this->itemFader);
+            this->itemFader->Draw();
         }
         for (i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);

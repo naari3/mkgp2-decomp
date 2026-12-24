@@ -380,7 +380,7 @@ int clFlowCCDate::Update() {
     }
     if (flashTimer > 0) --flashTimer;
     for (int i = 0; i < 6; i++) {
-        if (grp[i] != 0) Sprite_AdvanceAnim(grp[i]->sprite, 0.0165f);
+        if (grp[i] != 0) grp[i]->sprite->AdvanceAnim(0.0165f);
     }
     if (indicator != 0) SpritePairOwner_Tick(indicator);
 }
@@ -388,7 +388,7 @@ int clFlowCCDate::Update() {
 void clFlowCCDate::Draw() {
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) {
-            SpriteAnim_Draw(grp[i]->sprite);
+            grp[i]->sprite->Draw();
         }
     }
     SpriteHandle_DrawAllLayersThunk2();
@@ -576,7 +576,7 @@ int clFlowCCItem::Update() {
         indicator->SetBackHandlePos(597.0f + slide, 380.0f);
     }
     for (int i = 0; i < 7; i++) {
-        if (grp[i] != 0) Sprite_AdvanceAnim(grp[i]->sprite, 0.0165f);
+        if (grp[i] != 0) grp[i]->sprite->AdvanceAnim(0.0165f);
     }
     SpriteHandle_RecomputeCull(handle);
     for (int i = 0; i < 60; i++) SpriteHandle_RecomputeCull(handles[i]);
@@ -585,7 +585,7 @@ int clFlowCCItem::Update() {
 
 void clFlowCCItem::Draw() {
     for (int i = 0; i < 7; i++) {
-        if (grp[i] != 0) SpriteAnim_Draw(grp[i]->sprite);
+        if (grp[i] != 0) grp[i]->sprite->Draw();
     }
     void *list = TextRenderer_GetInstance();
     for (int i = 0; i < 8; i++) TextRenderer_Draw(list, text[i], 4);
@@ -604,7 +604,7 @@ void clFlowCCItem::Select(int delta) {
         int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[cursorRow][cursorColumn]);
         int res = (short)Item_GetIconSprite(item, 0);
         grp[4]->SetAnimParamCached(resId, res);
-        SpriteAnim_SetFlag(grp[4]->sprite, 1);
+        grp[4]->sprite->SetFlag(1);
         PositionSelection();
         grp[1]->SetAnimParamCached(resId, res);
         text[4]->SetTexture(Item_GetLocalizedName(item));
@@ -652,25 +652,25 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     SpriteGroup_CreateOrInit(&grp[6], kCharaGrp9, 0, kCharaGrpPos[6].x, kCharaGrpPos[6].y);
     SpriteGroup_CreateOrInit(&grp[7], kCharaGrp10, 0, kCharaGrpPos[7].x, kCharaGrpPos[7].y);
     SpriteAnimSample out;
-    SpriteAnim_Sample(grp[2]->sprite, 0x13B9, &out);
+    grp[2]->sprite->Sample(0x13B9, &out);
     slots[0][0] = out.x;
-    SpriteAnim_Sample(grp[2]->sprite, 0x13BA, &out);
+    grp[2]->sprite->Sample(0x13BA, &out);
     slots[0][1] = out.x;
-    SpriteAnim_Sample(grp[2]->sprite, 0x13BB, &out);
+    grp[2]->sprite->Sample(0x13BB, &out);
     slots[0][2] = out.x;
-    SpriteAnim_Sample(grp[2]->sprite, 0x13BC, &out);
+    grp[2]->sprite->Sample(0x13BC, &out);
     slots[0][3] = out.x;
-    SpriteAnim_Sample(grp[2]->sprite, 0x13BD, &out);
+    grp[2]->sprite->Sample(0x13BD, &out);
     slots[0][4] = out.x;
-    SpriteAnim_Sample(grp[3]->sprite, 0x13B9, &out);
+    grp[3]->sprite->Sample(0x13B9, &out);
     slots[1][0] = out.x;
-    SpriteAnim_Sample(grp[3]->sprite, 0x13BA, &out);
+    grp[3]->sprite->Sample(0x13BA, &out);
     slots[1][1] = out.x;
-    SpriteAnim_Sample(grp[3]->sprite, 0x13BB, &out);
+    grp[3]->sprite->Sample(0x13BB, &out);
     slots[1][2] = out.x;
-    SpriteAnim_Sample(grp[3]->sprite, 0x13BC, &out);
+    grp[3]->sprite->Sample(0x13BC, &out);
     slots[1][3] = out.x;
-    SpriteAnim_Sample(grp[3]->sprite, 0x13BD, &out);
+    grp[3]->sprite->Sample(0x13BD, &out);
     slots[1][4] = out.x;
     for (int i = 0; i < 6; i++) {
         int group = i + 2;
@@ -782,14 +782,14 @@ int clFlowCCCharaItem::Update() {
         }
     }
     for (int i = 0; i < 11; i++) {
-        if (grp[i] != 0) Sprite_AdvanceAnim(grp[i]->sprite, 0.0165f);
+        if (grp[i] != 0) grp[i]->sprite->AdvanceAnim(0.0165f);
     }
 }
 
 void clFlowCCCharaItem::Draw() {
     for (int i = 0; i < 11; i++) {
         if (grp[i] != 0) {
-            SpriteAnim_Draw(grp[i]->sprite);
+            grp[i]->sprite->Draw();
         }
     }
     void *list = TextRenderer_GetInstance();
@@ -1028,7 +1028,7 @@ int clFlowCCGP::Update() {
     }
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
-            Sprite_AdvanceAnim(grp[i]->sprite, 0.0165f);
+            grp[i]->sprite->AdvanceAnim(0.0165f);
         }
     }
     for (int i = 0; i < 2; i++) {
@@ -1039,7 +1039,7 @@ int clFlowCCGP::Update() {
 void clFlowCCGP::Draw() {
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
-            SpriteAnim_Draw(grp[i]->sprite);
+            grp[i]->sprite->Draw();
         }
     }
     void *list = TextRenderer_GetInstance();
@@ -1188,7 +1188,7 @@ int clFlowCCBattle::Update() {
     }
     for (int i = 0; i < 3; i++) {
         if (grp[i] != 0) {
-            Sprite_AdvanceAnim(grp[i]->sprite, 0.0165f);
+            grp[i]->sprite->AdvanceAnim(0.0165f);
         }
     }
 }
@@ -1196,7 +1196,7 @@ int clFlowCCBattle::Update() {
 void clFlowCCBattle::Draw() {
     for (int i = 0; i < 2; i++) {
         if (grp[i] != 0) {
-            SpriteAnim_Draw(grp[i]->sprite);
+            grp[i]->sprite->Draw();
         }
     }
     void *list = TextRenderer_GetInstance();
@@ -1215,8 +1215,8 @@ void clFlowCCBattle::Draw() {
             Sprite *s = grp[2]->sprite;
             s->x = x + slide;
             s->y = y;
-            Sprite_SetAnimTime(grp[2]->sprite, grid[idx]);
-            SpriteAnim_Draw(grp[2]->sprite);
+            grp[2]->sprite->SetAnimTime(grid[idx]);
+            grp[2]->sprite->Draw();
             x += 30.0f;
         }
         y += 32.0f;

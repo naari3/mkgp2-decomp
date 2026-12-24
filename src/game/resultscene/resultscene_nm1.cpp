@@ -81,7 +81,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, (-26.0f), 45.0f);
     anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
     anims[1]->sprite->alpha = 0.0f;
-    SpriteAnim_SetFlag(anims[1]->sprite, 1);
+    anims[1]->sprite->SetFlag(1);
     texts[0] = new TextManager;
     int charId = g_characterId;
     texts[0]->SetTexture(get_title_name(TitleTracker_Get(), title, rank, charId, character));
@@ -267,7 +267,7 @@ void clCSPartsGetTitle::Update() {
     }
     s->timer += 1.0f;
     for (i = 0; i < 3; i++) {
-        if (s->anims[i]) Sprite_AdvanceAnim(s->anims[i]->sprite, 0.0165f);
+        if (s->anims[i]) s->anims[i]->sprite->AdvanceAnim(0.0165f);
     }
     if (s->prompt) SpritePairOwner_Tick(s->prompt);
     if (s->detail) {
@@ -292,14 +292,14 @@ void clCSPartsGetTitle::Draw() {
     int i;
     if (state == 99) return;
     for (i = 0; i < 3; i++) {
-        if (anims[i]) SpriteAnim_Draw(anims[i]->sprite);
+        if (anims[i]) anims[i]->sprite->Draw();
     }
     if (prompt) prompt->Draw();
     if (anims[0]) {
         SpriteAnimSample pos;
         void *mgr;
         int j;
-        SpriteAnim_Sample(anims[0]->sprite, 0x23e5, &pos);
+        anims[0]->sprite->Sample(0x23e5, &pos);
         texts[0]->SetPos(pos.x, 12.0f + pos.y);
         mgr = TextRenderer_GetInstance();
         for (j = 0; j < 2; j++) TextRenderer_Draw(mgr, texts[j], 6);

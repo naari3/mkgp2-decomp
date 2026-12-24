@@ -49,7 +49,7 @@ struct SpriteAnimHandle {
                     params[i] = keys[i];
                 }
             }
-            SpriteAnim_Release(sprite);
+            sprite->Release();
         }
     }
 #ifdef __cplusplus

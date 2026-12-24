@@ -514,13 +514,13 @@ int clFlowChara::Update()
     }
     case 1:
         for (int i = 0; i < 13; ++i)
-            if (self->sprites[i] && (unsigned char)Sprite_AdvanceAnim(self->sprites[i], 0.0165f))
+            if (self->sprites[i] && (unsigned char)self->sprites[i]->AdvanceAnim(0.0165f))
                 self->SetFrameSprite(i, 0x169, 0, 0.7f);
         if (self->frame > 30) {
             for (int i = 0; i < 13; ++i) {
                 if (i == self->selection) self->SetFrameSprite(i, 0x1E, 0, 1.0f);
                 else self->SetFrameSprite(i, 0x168, 0, 0.7f);
-                SpriteAnim_SetFlag(self->sprites[i], 1);
+                self->sprites[i]->SetFlag(1);
             }
             FlowTimer_Set(self->timeLeft); self->pending = 1;
             SetRumbleOutput(0, 1);
@@ -559,7 +559,7 @@ int clFlowChara::Update()
         if (self->complete) self->pending = 1;
         break;
     case 4:
-        if ((unsigned char)SpriteAnim_IsPlaying2(self->sprites[self->selection]) == 0) {
+        if ((unsigned char)self->sprites[self->selection]->IsRunning() == 0) {
             self->SetFrameSprite(self->selection, 0x1D, -1, 1.0f);
             FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }
@@ -613,14 +613,14 @@ int clFlowChara::Update()
     case 6: return self->result;
     }
     for (int i = 0; i < 13; ++i)
-        if (self->sprites[i]) Sprite_AdvanceAnim(self->sprites[i], 0.0165f);
-    if (self->header) Sprite_AdvanceAnim(self->header, 0.0165f);
+        if (self->sprites[i]) self->sprites[i]->AdvanceAnim(0.0165f);
+    if (self->header) self->header->AdvanceAnim(0.0165f);
     if (self->display) {
-        if (self->leftArrow) Sprite_AdvanceAnim(self->leftArrow, 0.0165f);
-        if (self->rightArrow) Sprite_AdvanceAnim(self->rightArrow, 0.0165f);
-        if (self->stats[0]) Sprite_AdvanceAnim(self->stats[0], 0.0165f);
-        if (self->stats[1]) Sprite_AdvanceAnim(self->stats[1], 0.0165f);
-        if (self->stats[2]) Sprite_AdvanceAnim(self->stats[2], 0.0165f);
+        if (self->leftArrow) self->leftArrow->AdvanceAnim(0.0165f);
+        if (self->rightArrow) self->rightArrow->AdvanceAnim(0.0165f);
+        if (self->stats[0]) self->stats[0]->AdvanceAnim(0.0165f);
+        if (self->stats[1]) self->stats[1]->AdvanceAnim(0.0165f);
+        if (self->stats[2]) self->stats[2]->AdvanceAnim(0.0165f);
         if (self->normals[self->selection]) {
             clNormal3D_Exec(self->normals[self->selection]);
             if (self->state >= 3 && self->normals[self->selection]->GetAnimFrame() >= (displayScale)[3]) {
@@ -653,16 +653,16 @@ void clFlowChara::Draw() {
         SprSlot_Create(g_charaFrameParams[selection].icon,5,0,0,0);
         SprSlot_SetPos(207.0f,276.0f); SprSlot_Commit();
     }
-    for (i=0;i<13;i++) if(i != selection && sprites[i]) SpriteAnim_Draw(sprites[i]);
-    if (sprites[selection]) SpriteAnim_Draw(sprites[selection]);
-    if(header) SpriteAnim_Draw(header);
+    for (i=0;i<13;i++) if(i != selection && sprites[i]) sprites[i]->Draw();
+    if (sprites[selection]) sprites[selection]->Draw();
+    if(header) header->Draw();
     SpriteHandle_DrawAllLayersThunk2(); SprSlot_ClearAll();
     if(display) {
-        if(leftArrow) SpriteAnim_Draw(leftArrow);
-        if(rightArrow) SpriteAnim_Draw(rightArrow);
-        if(stats[0]) SpriteAnim_Draw(stats[0]);
-        if(stats[1]) SpriteAnim_Draw(stats[1]);
-        if(stats[2]) SpriteAnim_Draw(stats[2]);
+        if(leftArrow) leftArrow->Draw();
+        if(rightArrow) rightArrow->Draw();
+        if(stats[0]) stats[0]->Draw();
+        if(stats[1]) stats[1]->Draw();
+        if(stats[2]) stats[2]->Draw();
         if(owner && owner->Ready()) {
             lightList->ApplyForCObj(); owner->DebugFlush();
             if(alternateNormals[selection]) Object_RenderJObjTree(alternateNormals[selection],7);
@@ -736,11 +736,11 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     if (this->sprites[slot] == 0) {
         this->sprites[slot] = new Sprite(anim, 0, 0);
     } else {
-        Sprite_SetupAnim(this->sprites[slot], anim, 0, 0);
+        this->sprites[slot]->SetupAnim(anim, 0, 0);
     }
     Sprite_SetAnimParam(this->sprites[slot], 0x169B, g_charaFrameParams[slot].animA);
     Sprite_SetAnimParam(this->sprites[slot], 0x16A8, g_charaFrameParams[slot].animB);
-    SpriteAnim_Preload(this->sprites[slot]);
+    this->sprites[slot]->Preload();
     this->sprites[slot]->SetPos(g_charaFrameParams[slot].step * g_charaFrameParams[slot].index + g_charaFrameParams[slot].baseX,
                                 g_charaFrameParams[slot].y);
     this->sprites[slot]->SetScale(scale);

@@ -236,10 +236,10 @@ static inline float PulseAlpha(CoursePulse *p) {
     return 1.0f - (float)p->timer / 8.0f;
 }
 static inline void SetupExitSprites(clFlowCourse *self) {
-    if (self->left) Sprite_SetupAnim(self->left, 0x23, 1, 0);
-    if (self->right) Sprite_SetupAnim(self->right, 0x26, 1, 0);
+    if (self->left) self->left->SetupAnim(0x23, 1, 0);
+    if (self->right) self->right->SetupAnim(0x26, 1, 0);
     if (self->cupName) {
-        Sprite_SetupAnim(self->cupName, 0x83, 1, 0);
+        self->cupName->SetupAnim(0x83, 1, 0);
         Sprite_SetAnimParam(self->cupName, 0x1970, animIds[self->selection / 2]);
     }
 }
@@ -349,8 +349,8 @@ clFlowCourse::clFlowCourse() {
     FlowSetSpritePosition(right, (9.6e+02f), (213.0f));
     map = new Sprite(0x17F, 1, (92.0f), (383.0f),
         (0.6f), (0.6f), (0.0f), (0.0f));
-    mapIdA = SpriteAnim_FindParam(map, 0x1777);
-    mapIdB = SpriteAnim_FindParam(map, 0x1780);
+    mapIdA = map->FindParam(0x1777);
+    mapIdB = map->FindParam(0x1780);
     sel = selection;
     cup = sel / 2;
     mapIds = course_data::g_cupMapIds;
@@ -540,9 +540,9 @@ int clFlowCourse::Update() {
                 delete this->cupName;
                 this->cupName = new Sprite(0x1BF, 0, 0);
                 Sprite_SetAnimParam(this->cupName, 0x1970, animIds[this->selection / 2]);
-                SpriteAnim_Preload(this->cupName);
+                this->cupName->Preload();
                 SetSpritePosition(this->cupName, (3.2e+02f), (386.0f));
-                SpriteAnim_SetFlag(this->cupName, 1);
+                this->cupName->SetFlag(1);
             }
             PlaySelectChangeSE(); g_syncCupId = this->selection;
         }
@@ -689,43 +689,43 @@ int clFlowCourse::Update() {
         break;
     }
     if (this->left) {
-        if (!Sprite_AdvanceAnim(this->left, (0.0165f)) && !this->exiting) {
-            Sprite_SetupAnim(this->left, 0x16D, 1, 0); SpriteAnim_SetFlag(this->left, 1);
+        if (!this->left->AdvanceAnim((0.0165f)) && !this->exiting) {
+            this->left->SetupAnim(0x16D, 1, 0); this->left->SetFlag(1);
         }
         SetSpritePosition(this->left, (3.2e+02f) + this->scrollX, (213.0f));
     }
     if (this->right) {
-        if (!Sprite_AdvanceAnim(this->right, (0.0165f)) && !this->exiting) {
-            Sprite_SetupAnim(this->right, 0x16F, 1, 0); SpriteAnim_SetFlag(this->right, 1);
+        if (!this->right->AdvanceAnim((0.0165f)) && !this->exiting) {
+            this->right->SetupAnim(0x16F, 1, 0); this->right->SetFlag(1);
         }
         SetSpritePosition(this->right, (9.6e+02f) + this->scrollX, (213.0f));
     }
-    if (this->cupName && !Sprite_AdvanceAnim(this->cupName, (0.0165f)) && !this->exiting) {
-        Sprite_SetupAnim(this->cupName, 0x1BF, 0, 0);
+    if (this->cupName && !this->cupName->AdvanceAnim((0.0165f)) && !this->exiting) {
+        this->cupName->SetupAnim(0x1BF, 0, 0);
         Sprite_SetAnimParam(this->cupName, 0x1970, 0x196F);
-        SpriteAnim_Preload(this->cupName); SpriteAnim_SetFlag(this->cupName, 1);
+        this->cupName->Preload(); this->cupName->SetFlag(1);
     }
     if (this->pageHintA) {
-        Sprite_AdvanceAnim(this->pageHintA, (0.0165f));
+        this->pageHintA->AdvanceAnim((0.0165f));
         this->pageHintA->x = (585.0f) + this->scrollX;
     }
     if (this->pageHintB) {
-        Sprite_AdvanceAnim(this->pageHintB, (0.0165f));
+        this->pageHintB->AdvanceAnim((0.0165f));
         this->pageHintB->x = (704.0f) + this->scrollX;
     }
-    if (this->leftFrame) Sprite_AdvanceAnim(this->leftFrame, (0.0165f));
-    if (this->rightFrame) Sprite_AdvanceAnim(this->rightFrame, (0.0165f));
-    if (this->map) Sprite_AdvanceAnim(this->map, (0.0165f));
+    if (this->leftFrame) this->leftFrame->AdvanceAnim((0.0165f));
+    if (this->rightFrame) this->rightFrame->AdvanceAnim((0.0165f));
+    if (this->map) this->map->AdvanceAnim((0.0165f));
     CoursePulse *p = this->pulse;
     if (p && p->active) {
         if (p->timer <= 8) {
             p->sprite->alpha = PulseAlpha(p);
             if (p->timer++ == 8 && p->flag) { p->active = 0; p->flag = 0; }
         }
-        Sprite_AdvanceAnim(p->sprite, (0.0165f));
+        p->sprite->AdvanceAnim((0.0165f));
     }
-    if (this->prevArrow) Sprite_AdvanceAnim(this->prevArrow, (0.0165f));
-    if (this->nextArrow) Sprite_AdvanceAnim(this->nextArrow, (0.0165f));
+    if (this->prevArrow) this->prevArrow->AdvanceAnim((0.0165f));
+    if (this->nextArrow) this->nextArrow->AdvanceAnim((0.0165f));
     for (int i = 0; i < 18; i++) this->AdvanceRow(i);
     if (this->centerSelected == 1 && this->slots[this->selected].sprite) {
         SetSpritePosition(this->slots[this->selected].sprite, (3.2e+02f), (218.0f));
@@ -793,46 +793,46 @@ void clFlowCourse::Draw() {
     int j;
 
     if (left != 0) {
-        SpriteAnim_Draw(left);
+        left->Draw();
     }
     if (right != 0) {
-        SpriteAnim_Draw(right);
+        right->Draw();
     }
     if (cupName != 0) {
-        SpriteAnim_Draw(cupName);
+        cupName->Draw();
     }
     if (pageHintA != 0) {
-        SpriteAnim_Draw(pageHintA);
+        pageHintA->Draw();
     }
     if (pageHintB != 0) {
-        SpriteAnim_Draw(pageHintB);
+        pageHintB->Draw();
     }
     if (map != 0) {
-        SpriteAnim_Draw(map);
+        map->Draw();
     }
     if (leftFrame != 0) {
-        SpriteAnim_Draw(leftFrame);
+        leftFrame->Draw();
     }
     if (rightFrame != 0) {
-        SpriteAnim_Draw(rightFrame);
+        rightFrame->Draw();
     }
     SpriteHandle_DrawOnce(&preview, 5);
     if (pulse != 0 && pulse->active) {
-        SpriteAnim_Draw(pulse->sprite);
+        pulse->sprite->Draw();
     }
     for (i = 0; i < 18; i++) {
         if (i != selection && slots[i].sprite != 0) {
-            SpriteAnim_Draw(slots[i].sprite);
+            slots[i].sprite->Draw();
         }
     }
     if (slots[selection].sprite != 0) {
-        SpriteAnim_Draw(slots[selection].sprite);
+        slots[selection].sprite->Draw();
     }
     if (prevArrow != 0 && prevArrowShown) {
-        SpriteAnim_Draw(prevArrow);
+        prevArrow->Draw();
     }
     if (nextArrow != 0 && nextArrowShown) {
-        SpriteAnim_Draw(nextArrow);
+        nextArrow->Draw();
     }
     if (g_gameMode == GAMEMODE_VS) {
         for (j = 0; j < 4; j++) {
@@ -863,11 +863,11 @@ int clFlowCourse::SetRowState(int index, int state) {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[1].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[1].resource,0,0);
+        else row->sprite->SetupAnim(animations[1].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[1].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->y);
         break;
@@ -876,25 +876,25 @@ int clFlowCourse::SetRowState(int index, int state) {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[2].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[2].resource,0,0);
+        else row->sprite->SetupAnim(animations[2].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
-        SpriteAnim_SetFlag(row->sprite,1);
+        row->sprite->SetFlag(1);
         break;
     }
     case 3: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[3].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[3].resource,0,0);
+        else row->sprite->SetupAnim(animations[3].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[3].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
         break;
@@ -903,11 +903,11 @@ int clFlowCourse::SetRowState(int index, int state) {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[4].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[4].resource,0,0);
+        else row->sprite->SetupAnim(animations[4].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[4].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
         break;
@@ -916,39 +916,39 @@ int clFlowCourse::SetRowState(int index, int state) {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[5].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[5].resource,0,0);
+        else row->sprite->SetupAnim(animations[5].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->y);
-        SpriteAnim_SetFlag(row->sprite,1);
+        row->sprite->SetFlag(1);
         break;
     }
     case 6: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[6].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[6].resource,0,0);
+        else row->sprite->SetupAnim(animations[6].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[6].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->y);
-        SpriteAnim_SetFlag(row->sprite,1);
+        row->sprite->SetFlag(1);
         break;
     }
     case 7: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[7].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[7].resource,0,0);
+        else row->sprite->SetupAnim(animations[7].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[7].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->y);
         break;
@@ -965,20 +965,20 @@ int clFlowCourse::AdvanceRow(int index) {
     using course_rows::SetRowScale;
     CourseSlot *row = &slots[index];
     if (!row->sprite) return 0;
-    if (Sprite_AdvanceAnim(row->sprite,(0.0165f)) == 1) return 1;
+    if (row->sprite->AdvanceAnim((0.0165f)) == 1) return 1;
     switch(row->state) {
     case 1: {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[5].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[5].resource,0,0);
+        else row->sprite->SetupAnim(animations[5].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->y);
-        SpriteAnim_SetFlag(row->sprite,1);
+        row->sprite->SetFlag(1);
         break;
     }
     case 2: break;
@@ -986,14 +986,14 @@ int clFlowCourse::AdvanceRow(int index) {
         RowAnimation *animations = g_courseRowAnims;
         RowLayout *layout = &g_courseRowLayouts[index];
         if (!row->sprite) row->sprite = new Sprite(animations[2].resource,0,0);
-        else Sprite_SetupAnim(row->sprite, animations[2].resource,0,0);
+        else row->sprite->SetupAnim(animations[2].resource,0,0);
         Sprite_SetAnimParam(row->sprite,0x19AC,layout->a);
         Sprite_SetAnimParam(row->sprite,0x19B0,layout->b);
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
-        SpriteAnim_Preload(row->sprite);
+        row->sprite->Preload();
         SetRowScale(row->sprite,animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
-        SpriteAnim_SetFlag(row->sprite,1);
+        row->sprite->SetFlag(1);
         break;
     }
     case 4:

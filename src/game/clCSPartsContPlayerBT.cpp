@@ -38,7 +38,7 @@ struct TeamIcon {
         }
         anim = new SpriteAnimHandle(0xC9);
         anim->SetAnimParamCached(0x1567, s + 0x1567);
-        SpriteAnim_SetFlag(anim->sprite, 1);
+        anim->sprite->SetFlag(1);
         if (isMe == 1) {
             anim->SetAnimParamCached(0x156D, s + 0x1571);
         } else {
@@ -81,7 +81,7 @@ void clCSPartsContPlayerBT::SetLayer(int layer) {
 
 void clCSPartsContPlayerBT::Draw() {
     for (int i = 0; i < 4; i++) {
-        SpriteAnim_Draw(icons[i]->anim->sprite);
+        icons[i]->anim->sprite->Draw();
     }
 }
 
@@ -166,7 +166,7 @@ void clCSPartsContPlayerBT::Update() {
     }
     frame++;
     for (int i = 0; i < 4; i++) {
-        Sprite_AdvanceAnim(icons[i]->anim->sprite, 0.0165f);
+        icons[i]->anim->sprite->AdvanceAnim(0.0165f);
     }
 }
 

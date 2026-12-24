@@ -90,14 +90,14 @@ struct clMenuNode {
                 if (tracks[4].active == 1) {
                     sprite->y = tracks[4].value;
                 }
-                Sprite_AdvanceAnim(sprite, MENUNODE_FRAME_DT);
+                sprite->AdvanceAnim(MENUNODE_FRAME_DT);
             }
         }
     }
     void Render() {
         if (active) {
             if (sprite != 0) {
-                SpriteAnim_Draw(sprite);
+                sprite->Draw();
             }
             Draw();
             if (flush == 1) {

@@ -38,7 +38,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
             SpriteAnimSample info;
-            SpriteAnim_Sample(s, g_taRankingColumnNodes[i], &info);
+            s->Sample(g_taRankingColumnNodes[i], &info);
             xs[i] = info.x;
         }
     }

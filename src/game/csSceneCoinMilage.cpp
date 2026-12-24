@@ -366,7 +366,7 @@ struct ItemWnd {
         int i;
         for (i = 0; i < 3; i++) {
             if (spr[i] != 0) {
-                SpriteAnim_Draw(spr[i]);
+                spr[i]->Draw();
             }
         }
         void *mgr = TextRenderer_GetInstance();
@@ -417,7 +417,7 @@ struct NextWnd {
             }
             for (i = 0; i < 2; i++) {
                 if (spr[i] != 0) {
-                    SpriteAnim_Draw(spr[i]);
+                    spr[i]->Draw();
                 }
             }
         }
@@ -515,7 +515,7 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
 
 extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void);
 void clGetCoinSum::Draw() {
-        SpriteAnim_Draw(spr.get());
+        (spr.get())->Draw();
         if (isJapanese() == 0) {
             SpriteHandle_DrawOnce(&r[0], 1);
         } else {
@@ -591,7 +591,7 @@ void clGetCoinSum::Update() {
         r[1].Show(215.0f + x, 8.5f + y, 1.0f);
         Layout();
         spr->SetPos(tracks[3].value, tracks[4].value);
-        Sprite_AdvanceAnim(spr.get(), 0.0165f);
+        (spr.get())->AdvanceAnim(0.0165f);
         if (timer < 240) {
             timer++;
         }
@@ -621,7 +621,7 @@ void clGetSumLine::Draw() {
         } else {
             bar->SetPos(x - 20.0f, y - 30.0f);
         }
-        SpriteAnim_Draw(bar.get());
+        (bar.get())->Draw();
         if (isJapanese() == 0) {
             label.Show(43.0f + x, y - 1.0f, 1.0f);
         } else {
@@ -634,7 +634,7 @@ void clGetCoinLine::Draw() {
         float x = tracks[3].value;
         float y = tracks[4].value;
         spr->SetPos(x, y);
-        SpriteAnim_Draw(spr.get());
+        (spr.get())->Draw();
         SpriteHandle_DrawSingleLayer(1);
         if (model != 0) {
             model->SetScreenPos(x - 285.0f, 23.0f + y);
@@ -661,7 +661,7 @@ void clGetCoinLine::Update() {
         if (rot >= 360.0f) {
             rot -= 360.0f;
         }
-        Sprite_AdvanceAnim(spr.get(), 0.0165f);
+        (spr.get())->AdvanceAnim(0.0165f);
         if (timer < 80) {
             timer++;
         }
@@ -965,13 +965,13 @@ void ItemWnd::ShowItem() {
         spr[1]->alpha = 0.0f;
         float pos[12];
         char buf[0x40]; // SpriteAnim_Sample writes a 0x30-byte sprite node record.
-        SpriteAnim_Sample(spr[1], 0x1ECD, (SpriteAnimSample *)pos);
+        spr[1]->Sample(0x1ECD, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[3], pos[0], pos[1]);
-        SpriteAnim_Sample(spr[1], 0x1ECF, (SpriteAnimSample *)pos);
+        spr[1]->Sample(0x1ECF, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[4], pos[0], pos[1]);
-        SpriteAnim_Sample(spr[1], 0x1ED1, (SpriteAnimSample *)pos);
+        spr[1]->Sample(0x1ED1, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[5], pos[0], pos[1]);
-        SpriteAnim_Sample(spr[1], 0x1ED3, (SpriteAnimSample *)pos);
+        spr[1]->Sample(0x1ED3, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[6], pos[0], pos[1]);
         TexMgr_SetTexture(&texts[3], Item_GetLocalizedName(itemId));
         TexMgr_SetTexture(&texts[4], Item_GetLocalizedVariantText(itemId, 0));
@@ -1373,7 +1373,7 @@ void ItemWnd::Update() {
     timer++;
     for (int i = 0; i < 3; i++) {
         if (spr[i] != 0) {
-            Sprite_AdvanceAnim(spr[i], 0.0165f);
+            spr[i]->AdvanceAnim(0.0165f);
         }
     }
 }
@@ -1395,7 +1395,7 @@ void NextWnd::Count() {
     if (timer >= 260) {
         state = 4;
         timer = 0;
-        Sprite_SetupAnim(spr[0], 0x11, 1, 0);
+        spr[0]->SetupAnim(0x11, 1, 0);
         spr[1]->alpha = 0.0f;
         label.SetColor(0xFFFFFF00);
         SetDigitColor(0xFFFFFF00);
@@ -1411,17 +1411,17 @@ void NextWnd::Update() {
         if (timer >= 10) {
             state = 2;
             timer = 0;
-            Sprite_SetupAnim(spr[0], 0x12, 1, 0);
+            spr[0]->SetupAnim(0x12, 1, 0);
             spr[0]->alpha = 1.0f;
         }
         break;
     }
     case 2:
-        if (SpriteAnim_IsPlaying(spr[0]) == 0) {
-            SpriteAnim_Release(spr[0]);
+        if (spr[0]->IsPlaying() == 0) {
+            spr[0]->Release();
             state = 3;
             timer = 0;
-            Sprite_SetAnimTime(spr[1], 0.0f);
+            spr[1]->SetAnimTime(0.0f);
             spr[1]->alpha = 0.0f;
             label.SetColor(0xFFFFFFFF);
         }
@@ -1430,7 +1430,7 @@ void NextWnd::Update() {
         Count();
         break;
     case 4:
-        if (SpriteAnim_IsPlaying(spr[0]) == 0) {
+        if (spr[0]->IsPlaying() == 0) {
             timer = 0;
             state = 5;
             spr[0]->alpha = 0.0f;
@@ -1449,7 +1449,7 @@ void NextWnd::Update() {
     timer++;
     for (int i = 0; i < 2; i++) {
         if (spr[i] != 0) {
-            Sprite_AdvanceAnim(spr[i], 0.0165f);
+            spr[i]->AdvanceAnim(0.0165f);
         }
     }
 }

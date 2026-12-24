@@ -433,6 +433,7 @@ headers list them).
 | clHidaka_test02 (DbgMenu.cpp) | 3 DbgScene03_TplTest_* | done 12-24 (lane 2): members |
 | C7ItemOwners (ItemStateGuard.cpp, CarBodyDamage.cpp) | ItemStateGuard_IsActive, _PruneIfDeadAndReport; 4 ItemEffect* in CarBodyDamage | done 12-24 (lane 2) for the two guards, and ItemStateGuard.cpp is the start of CarBodyDamage.cpp (the class's file, in address order, matched as one unit); the four effects wait for car.cpp's float * / void * views to go |
 | clTimerDisp (TimerDisp.cpp) | clTimerDisp_Draw, clTimerDisp_SetTime | done 12-24 (lane 1): the definitions were already members under C names (json); the 18 calls in 11 files call the members now |
+| Sprite (sprite/Sprite.cpp) | 17 SpriteAnim_* / Sprite_* | done 12-24 (lane 2): members of Sprite (list in docs/notes/function_renames.md), 46 units and 7 headers call them; the constructors call `Load()` so it is still inlined into them as in the target (calling the C name instead leaves it out of line and the constructors shrink and the .text comes out 0x25C short). Left: clFlowKart_Init.c (C), clCSSceneAttract, ChoicePanelInline.h (fable thread). The SpriteAnim_SampleTree / DrawFrames helpers and SprSlot_* / SpriteAnimData_* stay free functions (no Sprite argument, or static helpers). |
 | others (SpriteHandle ResCtrl, CarBodyDamage C7ItemOwners, clCSSceneAttract SceneCache_*, DbgMenu, ThinkBoxCreate, single functions) | 1 to 4 each | thread_tips reasons for most; clCSSceneAttract is avoided |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)

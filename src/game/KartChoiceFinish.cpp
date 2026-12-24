@@ -94,7 +94,7 @@ void clGameOver::Update() {
     if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= 0.5f)) pressed = 0;
     switch (state) {
     case 0:
-        if (!SpriteAnim_IsPlaying(sprite)) { state = 1; timer = 0; }
+        if (!sprite->IsPlaying()) { state = 1; timer = 0; }
         if (pressed) {
             state = 2;
             timer = 0;
@@ -119,10 +119,10 @@ void clGameOver::Update() {
         break;
     }
     ++timer;
-    Sprite_AdvanceAnim(sprite, 0.0165f);
+    sprite->AdvanceAnim(0.0165f);
     SpriteHandle_RecomputeCull(handle);
 }
 
 void clGameOver::Draw() {
-    if (done != 1) { SpriteAnim_Draw(sprite); SpriteHandle_DrawAllLayersThunk2(); }
+    if (done != 1) { sprite->Draw(); SpriteHandle_DrawAllLayersThunk2(); }
 }

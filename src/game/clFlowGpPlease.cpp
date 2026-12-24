@@ -23,10 +23,7 @@ extern PlayerData g_playerData;
 #include "game/clGame.h"
 int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
-void Sprite_AdvanceAnim(Sprite *, float);
 void Sprite_Destroy(void *, int);
-void SpriteAnim_Preload(Sprite *);
-void SpriteAnim_Draw(void *);
 int Round_GetLabelAnimId(int);
 short Cup_GetPanelSpriteId(int);
 void CardReward_RollRandomItem();
@@ -72,7 +69,7 @@ clFlowGpPlease::clFlowGpPlease() {
     sprite->x = 320.0f; sprite->y = 240.0f;
     Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
     Sprite_SetAnimParam(sprite, 0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
-    SpriteAnim_Preload(sprite);
+    sprite->Preload();
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
     list.push_back(panel);
@@ -148,7 +145,7 @@ static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
                 if (entry->tracks[2].active == 1) entry->sprite->scaleY = entry->tracks[2].value;
                 if (entry->tracks[3].active == 1) entry->sprite->x = entry->tracks[3].value;
                 if (entry->tracks[4].active == 1) entry->sprite->y = entry->tracks[4].value;
-                Sprite_AdvanceAnim(entry->sprite, 0.0165f);
+                entry->sprite->AdvanceAnim(0.0165f);
             }
         }
     }
@@ -164,7 +161,7 @@ static inline void DrawNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
         nsMenuUtil::clMenuNode *e = *it;
         if (e->active) {
             if (e->sprite != 0) {
-                SpriteAnim_Draw(e->sprite);
+                e->sprite->Draw();
             }
             e->Draw();
             if (e->flush == 1) {

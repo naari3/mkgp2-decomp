@@ -8,7 +8,7 @@ static SpriteResourceId sBannerSprite = { 0x68 };
 
 void clCSSceneGetRace::Draw() {
     if (spr[0]) {
-        SpriteAnim_Draw(spr[0]);
+        spr[0]->Draw();
     }
     obj->Draw();
 }
@@ -61,7 +61,7 @@ void clCSSceneGetRace::Update() {
     }
     timer++;
     if (spr[0]) {
-        Sprite_AdvanceAnim(spr[0], 0.0165f);
+        spr[0]->AdvanceAnim(0.0165f);
     }
     obj->Tick();
     SpriteHandle_RecomputeCull(fade);
