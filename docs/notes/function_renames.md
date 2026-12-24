@@ -2198,3 +2198,11 @@ like clGame.h (including clGame.h itself clashes with those files' other declara
 RivalRun.cpp reads RaceContextSlot target / ownerKart instead of byte offsets. Kept: Item.c,
 clEnemyItemDegu.cpp (RaceSlot view), TaMode_FrameUpdate.cpp and its private header
 (declarations inside namespaces tafu / tadtor).
+2026-12-24 (lane 1): AnimState.h declares AnimState.c's functions as defined (struct AnimState *;
+AnimState_Step returns int); DrawEffectSpriteFx.c, ItemObjectManager.cpp, Item_PumpShot.c
+include it. Item_GunyaGummi.c's held-anim local is a struct AnimState * (with the typed
+prototypes a void * local takes the other register order). DbgMenu.cpp keeps its own
+declarations: DbgParticle.anim is unsigned char[0xE8] while the merged AnimState type is 0xF8
+(its d[8] tail is probably d[4]; not checked).
+PathCursor (PathCursor.cpp) not done: its callers pass g_pathSystem and RivalWaypoint views,
+and ThinkBoxCreate.cpp carries a mkgp2-pc patch.

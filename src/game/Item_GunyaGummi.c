@@ -437,7 +437,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
     case 1:
         GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
         if (w->anim) {
-            void *anim;
+            struct AnimState *anim;
             float y;
             float z;
             AnimState_Step(anim = w->anim);

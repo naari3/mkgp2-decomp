@@ -323,7 +323,6 @@ void Item_Tick_PumpShot(ItemObject *self)
 
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
 
-extern void AnimState_SetEnabledTimers(void *anim, float t);
 #include "game/AnimState.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);

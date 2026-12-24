@@ -1,4 +1,5 @@
 #include <dolphin/gx/GXEnum.h>
+#include "game/AnimState.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/c_region.h"
 #include "game/ItemObjectManager.h"
@@ -194,9 +195,6 @@ typedef struct TwinOffsets {
 } TwinOffsets;
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
-extern float AnimState_GetTotalScaleX(void *anim);
-extern float AnimState_GetTotalScaleY(void *anim);
-extern float AnimState_GetTotalWeight(void *anim);
 extern void CObj_GetInterest(void *cobj, Vec3 *out);
 extern void *CObj_GetProjMatrix_Cached(void *cobj);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *out);
@@ -217,9 +215,6 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(const float
 #endif
 extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
                                             float x, float y, float z, float bias);
-extern void *AnimStatePool_Alloc(void *desc);
-extern void AnimStatePool_Free(void *anim);
-extern int AnimState_Step(AnimState *anim);
 extern void DrawEffect_NoopUpdate(void);
 extern void *g_courseScene3D;
 extern struct clDrawManager *g_drawManager;
