@@ -1986,8 +1986,8 @@ void *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
-extern void *GetCourseScene3D(void);
-extern void CObj_GetEyePosition(void *scene, Vec *out);
+extern struct clCamera *GetCourseScene3D(void);
+extern void CObj_GetEyePosition(struct clCamera *scene, Vec *out);
 extern void Object_GetJObjPositionVec(clNormal3D *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
@@ -2092,7 +2092,7 @@ void clNormal3D_Exec(clNormal3D *);
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *);
 void Object_StartAnim(clNormal3D *, float, float, float);
-float (*CObj_GetViewMatrix_Cached(void *))[4];
+float (*CObj_GetViewMatrix_Cached(struct clCamera *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
 #include "game/KartJointData.h"
 }

@@ -11,15 +11,15 @@ extern "C" {
 
 int Clamp_Int(int, int, int);
 float Saturate_Double(float v, float lo, float hi);
-void StrPcb_ClearStatusBits(void *pcb, int bits);
-void StrPcb_ForceRun_Neutral(void *pcb);
-void *StrPcb_GetInstance(void);
-int StrPcb_GetReceivedPosData(void *pcb);
-void StrPcb_ResetCommands_Neutral(void *, int);
-void StrPcb_ResetCommands_NeutralDefault(void *pcb);
-void StrPcb_ResetCommands_Zero(void *pcb, int arg);
-void StrPcb_SetPositionTarget(void *, short);
-void StrPcb_SetStatusBits(void *pcb, int bits, int on);
+void StrPcb_ClearStatusBits(struct StrPcb *pcb, int bits);
+void StrPcb_ForceRun_Neutral(struct StrPcb *pcb);
+struct StrPcb *StrPcb_GetInstance(void);
+int StrPcb_GetReceivedPosData(struct StrPcb *pcb);
+void StrPcb_ResetCommands_Neutral(struct StrPcb *, int);
+void StrPcb_ResetCommands_NeutralDefault(struct StrPcb *pcb);
+void StrPcb_ResetCommands_Zero(struct StrPcb *pcb, int arg);
+void StrPcb_SetPositionTarget(struct StrPcb *, short);
+void StrPcb_SetStatusBits(struct StrPcb *pcb, int bits, int on);
 
 #ifdef __cplusplus
 }

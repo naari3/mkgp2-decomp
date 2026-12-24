@@ -1,0 +1,20 @@
+#pragma inline_bottom_up off
+extern "C" {
+inline float KmLen1(const Vec3 *v) { return Car_Vec3Length(v); }
+inline float KmLen(const Vec3 *v) { return KmLen1(v); }
+inline float KmNorm(Vec3 *v) { return Car_Vec3Normalize(v); }
+inline void KmRotY(Matrix44 *a, float f) { Car_Mtx44PreRotateY(a, f); }
+inline void KmXf1(const Matrix44 *a, Vec3 *o, const Vec3 *v) { Car_Mtx44TransformPoint(a, o, v); }
+inline void KmXf2(const Matrix44 *a, Vec3 *o, const Vec3 *v) { KmXf1(a, o, v); }
+inline void KmXf(const Matrix44 *a, Vec3 *o, const Vec3 *v) { KmXf2(a, o, v); }
+inline float KmCr2(Vec3 *a, const Vec3 *b) { return Car_Vec3CrossInPlace(a, b); }
+inline float KmCr1(Vec3 *a, const Vec3 *b) { return KmCr2(a, b); }
+inline float KmCr(Vec3 *a, const Vec3 *b) { return KmCr1(a, b); }
+inline void KmCap(SpeedCurve *s, float v) { SpeedCurve_UpdateSpeedCap(s, v); }
+}
+#define Car_Vec3Length KmLen
+#define Car_Vec3CrossInPlace KmCr
+#define Car_Vec3Normalize KmNorm
+#define Car_Mtx44PreRotateY KmRotY
+#define Car_Mtx44TransformPoint KmXf
+#define SpeedCurve_UpdateSpeedCap KmCap

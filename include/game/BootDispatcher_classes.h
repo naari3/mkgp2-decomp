@@ -1,5 +1,6 @@
 #ifndef BOOT_DISPATCHER_CLASSES_H
 #define BOOT_DISPATCHER_CLASSES_H
+#include "game/types/DisplayContext.h"
 /* The two helper classes of BootDispatcher.cpp. They live in a header
  * because the file is built with -sym on: the exception tables of their
  * destructors then follow BootDispatcher's (the first user) while the code
@@ -14,18 +15,13 @@ public:
             ((*(unsigned int *)0x800000F8/4)/125000))/1e+06f >= SAFE;
     }
 };
-class BootDisplay {
-    unsigned char data[0xD8];
-public:
-    BootDisplay();
-};
 class BootNotice {
 public:
     int remaining;
     void *display;
     BootNotice() {
         remaining=599;
-        if (!g_displayContext) g_displayContext=new BootDisplay;
+        if (!g_displayContext) g_displayContext=new DisplayContext;
         display=g_displayContext;
     }
     ~BootNotice() {

@@ -931,7 +931,7 @@
     "@150": "@eti_80020F9C"
   },
   "src/game/clMiyoshiCardCreate.cpp": {
-    "__ct__14MiyoshiDisplayFv": "DisplayContext_Init",
+    "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@223": "jumptable_803F9F00",
@@ -7227,7 +7227,7 @@
     "@557": "@eti_8002B424"
   },
   "src/game/BootDispatcher.cpp": {
-    "__ct__11BootDisplayFv": "DisplayContext_Init",
+    "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@447": "@eti_8001F460",
@@ -11735,10 +11735,10 @@
   "src/game/KartEffectFadeTransit.c": {
     "@30": "@etb_8000754C",
     "@31": "@eti_800206E4",
-    "@69": "@eti_800206F0",
-    "@87": "@eti_800206FC",
-    "@68": "@etb_80007554",
-    "@86": "@etb_8000755C"
+    "@70": "@eti_800206F0",
+    "@88": "@eti_800206FC",
+    "@69": "@etb_80007554",
+    "@87": "@etb_8000755C"
   },
   "src/game/sprite/Sprite.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",

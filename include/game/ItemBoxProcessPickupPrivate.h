@@ -9,9 +9,9 @@ extern unsigned char g_isCommHost;
 extern BackupData g_backupData;
 extern int g_multiItemByCount[13][3];
 extern int KartMovement_GetCurrentItemId(void *);
-extern unsigned char KartMovement_EquipItem(void *, int);
+extern unsigned char KartMovement_EquipItem(struct KartDriver *, int);
 extern unsigned char Input_IsItemButtonPressed(int buttons);
-extern void *StrPcb_GetInstance(void);
-extern void StrPcb_ClearStatusBits(void *, int);
-extern void StrPcb_SetStatusBits(void *, int, int);
+extern struct StrPcb *StrPcb_GetInstance(void);
+extern void StrPcb_ClearStatusBits(struct StrPcb *, int);
+extern void StrPcb_SetStatusBits(struct StrPcb *, int, int);
 #endif

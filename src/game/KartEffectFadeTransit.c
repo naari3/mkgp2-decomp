@@ -70,8 +70,8 @@ static inline void kart_set_level(KartMovement *kart, int level, float minTimer)
     }
 }
 
-static inline void *camera_effect(void) {
-    void *mgr = g_screenEffect;
+static inline struct clScreenEffect *camera_effect(void) {
+    struct clScreenEffect *mgr = g_screenEffect;
 
     if (mgr == 0) {
         return 0;
