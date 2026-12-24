@@ -587,8 +587,6 @@ extern "C" const struct CardPackMessages {
 };
 
 /* ---- Items.cpp ---- */
-#pragma push
-#pragma readonly_strings off
 // Ownership-dependent item aliases, read from the tables at the top of this file.
 struct AliasRow { int source; int ownedIndex; int result; };
 #include "game/types/PlayerData.h"
@@ -658,12 +656,8 @@ extern "C" unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData* self, int want
     }
     return 0;
 }
-#pragma pop
 
 /* ---- CardData_InitDefaults.c ---- */
-#pragma push
-#pragma use_lmw_stmw off
-#pragma readonly_strings off
 extern "C" {
 /*
  * CardData_InitDefaults, 0x80090C88..0x80090FF0: resets the in-memory
@@ -745,4 +739,3 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     }
 }
 }
-#pragma pop
