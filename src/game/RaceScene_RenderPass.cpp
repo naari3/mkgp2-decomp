@@ -172,7 +172,6 @@ extern int g_raceFrameCounterLo2digits;
 extern int g_roundIndex;
 extern HudManager *g_raceHud;
 extern int g_humanPlayerCount;
-extern PathManager *g_raceRankingPathObject;
 
 void SetSyncTarget(int target);
 #include "game/clGame.h"

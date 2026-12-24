@@ -175,7 +175,6 @@ extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
 extern HudManager* g_raceHud;
 extern PathManager* g_vsPathManager;
-extern PathManager* g_raceRankingPathObject;
 
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
