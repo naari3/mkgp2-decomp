@@ -7010,7 +7010,7 @@ adjacent, is the home.
 - Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
   words but no seventh class name in .rodata).
 - When the linker zero-fills a dropped weak table and when it removes it
-  (12-24 14:35Z): it depends on the object, not on the table. An object
+  (12-24 14:31Z): it depends on the object, not on the table. An object
   whose code addresses .data through the section anchor has a local
   symbol `...data.0` (`readelf -s unit.o | grep '\.\.\.data'`); the
   linker then leaves that object's .data as it is, and a dropped weak
@@ -7031,8 +7031,11 @@ adjacent, is the home.
   g_namCamTexCoords. Our object has 0x190 bytes and no anchor, and the
   linker removes the difference. Tried 12-24 14:12Z: the counters'
   destructors declared inline and never defined; the tables were removed
-  all the same. Next to try: what makes the counter tables come out
-  before the first array, and which function reaches .data by anchor.
+  all the same. Tried 14:33Z: the nine words as the first member of one
+  struct with the two arrays (the linker keeps a whole object): Draw then
+  loads the struct's address once and reaches both arrays from it, where
+  the target has one `lis` per array, so they are separate objects. Open:
+  what the nine words are, and why the original link kept them.
 
 
 src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item
