@@ -8716,6 +8716,16 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   `driver->itemBus` change nothing; the body called without the wrapper is
   198; CancelEffects' own declaration order 130; 80 random orders no better
   than 120. `this->owner->CancelEffects()` is not expanded (a call).
+  With HIE_CancelBodyB's declaration order as the one body it is 76:
+  the second expansion (0x26.. group) is then exact; the first swaps every
+  register class (A's order fixes that copy and breaks the other two), and
+  the third (0x141, result unused) swaps only i/tbl (r27/r28) and
+  owner/mediaReq. A hill climb over swaps and moves from B finds nothing
+  below 76. No effect: Handle's own declaration order (70 orders), the type
+  of `ok`, a reference parameter, a lane-taking wrapper, one or two wrapper
+  levels per site, and the real `ItemEffectLane` array (`&tbl->lanes[i]`
+  150, `cursor = tbl->lanes; cursor++` 116). Per-site wrapper depth matters
+  most (body called directly at any site: 146..238).
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
