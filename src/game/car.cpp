@@ -1265,11 +1265,7 @@ inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 /* One instance, registered by the constructor (g_carObjectList). */
-template <class T> class teSingleton {
-public:
-    teSingleton() { *(teSingleton **)&g_carObjectList = this; }
-    virtual ~teSingleton() {}
-};
+#include "game/types/teSingletonCarList.h"
 /* The karts of a race, for the kart-kart collision sweep. */
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
@@ -2571,11 +2567,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
  * slot survive). What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
 struct CmuMtx { float f[16]; };
-struct CmuQuat {
-    float x, y, z, w;
-    CmuQuat() { x = y = z = w = 0.0f; }
-    ~CmuQuat() {}
-};
+#include "game/types/CmuQuat.h"
 static inline void CmuSlotTick(ItemSecondaryLane *slot) {
     if (slot->itemId >= 0) {
         unsigned char expired = 0;
@@ -2885,9 +2877,23 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
     }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
+#pragma pop
+/* RunCollisionSweep is generated here, before MainUpdate, so that its file's
+ * .text and <vector>'s (its std::vector<bool>) are created before CmuQuat.h's
+ * (MainUpdate's pending Quat_Dtor). The target generated it right after
+ * MainUpdate (its extab entry follows MainUpdate's), so the extab order is
+ * still declared (tools/extab_order.json). */
+#include "src/game/car_clCollPlayer.inc"
+#pragma push
+#pragma always_inline on
+/* MainUpdate's own table is the hand-written one (exceptions off inside the
+ * body); Quat_Dtor, generated after it when the next definition starts, gets
+ * its compiler entry because exceptions are on again there. */
 void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
+#pragma exceptions off
     CmuMainBody(this, arg);
 }
+#pragma exceptions reset
 #pragma pop
 C_REGION_BEGIN
 
@@ -4763,153 +4769,25 @@ Vec3 CarObject_GetWallPoint(KartMovement *car) { /* 0x80051DD0 size:0x1C */
     return car->wallPoint;
 }
 
-/* The bitset is std::vector<bool>; its weak members (init, test_bit, set,
- * max_size and the destructor) are generated here. The inner iterator is
- * declared in the loop: assigning list.begin() to an outer one copies the
- * list<T*> iterator through the stack. */
+/* Ends the `#pragma exceptions off` region above (RunCollisionSweep used to
+ * follow here; it is in src/game/car_clCollPlayer.inc now). */
 #pragma exceptions reset
-void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSweep__12clCollPlayerFv */
-    int i;
-    int j;
 
-    frame = frame + 1;
-    if (frame < g_carObjectCount) {
-        return;
-    }
-    frame = 0;
-    std::vector<bool> done(list.size(), false);
-    for (int k = 0; k < list.size(); k++) {
-        done[k] = false;
-    }
-    std::list<clCarObject *>::iterator na = list.begin();
-    std::list<clCarObject *>::iterator sent = list.end();
-    i = 0;
-    while (na != sent) {
-        std::list<clCarObject *>::iterator nb = list.begin();
-        if (!done[i]) {
-            j = 0;
-            CollisionObject objA(-1, 0);
-            float mtxA[12];
-            float scrA[4];
-            float *mt = (*na)->movement.p->orientation[0];
-            Mtx4x4_TransposeTo4x3(mt, mtxA);
-            HSD_MtxGetRotation(mtxA, scrA);
-            Vec3 halfA = sSweepHalfExtentA;
-            halfA.x = lbl_806D27AC * scrA[0];
-            halfA.y = lbl_806D27AC * scrA[1];
-            halfA.z = lbl_806D27AC * scrA[2];
-            Vec3 centerA = sSweepCentreA;
-            centerA.x = mt[12];
-            centerA.y = mt[13];
-            centerA.z = mt[14];
-            CollisionObject_SetBox(&objA, &centerA, &halfA, 8.0f, lbl_806D27B0, lbl_806D2714);
-            while (nb != sent) {
-                if (i != j && !done[j]) {
-                    CollisionObject objB(-1, 0);
-                    float mtxB[12];
-                    float scrB[4];
-                    mt = (*nb)->movement.p->orientation[0];
-                    Mtx4x4_TransposeTo4x3(mt, mtxB);
-                    HSD_MtxGetRotation(mtxB, scrB);
-                    Vec3 halfB = sSweepHalfExtentB;
-                    halfB.x = lbl_806D27AC * scrB[0];
-                    halfB.y = lbl_806D27AC * scrB[1];
-                    halfB.z = lbl_806D27AC * scrB[2];
-                    Vec3 centerB = sSweepCentreB;
-                    centerB.x = mt[12];
-                    centerB.y = mt[13];
-                    centerB.z = mt[14];
-                    CollisionObject_SetBox(&objB, &centerB, &halfB, 8.0f, lbl_806D27B0, lbl_806D2714);
-                    if (g_objCollChecker && CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
-                        (*na)->Collide((*nb)->driver.p);
-                        (*nb)->Collide((*na)->driver.p);
-                        done[i] = true;
-                        done[j] = true;
-                        break;
-                    }
-                }
-                ++nb;
-                j++;
-            }
-        }
-        ++na;
-        i++;
-    }
-}
-
-/* The vtable, the base list and the RTTI of clCollPlayer and the weak
- * teSingleton<clCollPlayer> table and destructor are generated here. */
-clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
-
-/* The `this -= 12` thunks of clCarObject's clHitReaction slots
- * (0x8005249C..0x800524CC) are generated by the compiler at the end of the
- * unit; tools/text_order.json moves them here (FAKEMATCH). */
-
-C_REGION_BEGIN
-void *Quat_Dtor(void *self, short flag) { /* 0x800524CC size:0x3C */
-    if (self) {
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-/* clCollPlayer's std::list<clCarObject *> generates the weak members of
- * std::__list_imp / __list_deleter<const void *> at the end of the unit:
- * remove_if (StlList_RemoveByValueField), erase(first, last)
- * (StlList_EraseRange), insert (StlList_InsertBefore) and the constructor
- * (StlList_InitEmpty); tools/text_order.json places them here. */
-C_REGION_END
+/* What follows car.cpp's functions in .text comes from other files: the unit
+ * is built with -sym on, so each file that functions are generated from gets
+ * its own .text, in the order its first function was generated
+ * (docs/thread_tips.md, "car.cpp under -sym on"):
+ * car_clCollPlayer.inc (RunCollisionSweep, ~clCollPlayer), <vector>
+ * (std::vector<bool>, then the `this -= 12` thunks of clCarObject's
+ * clHitReaction slots, generated at the end of the unit), CmuQuat.h (its
+ * destructor, Quat_Dtor), <list> (remove_if, erase, insert, the
+ * constructor), teSingletonCarList.h, AIOwn.h (the AIOwn<T> destructors:
+ * `delete p` calls the part's deleting dtor with flag 1; the DELETE-self tail
+ * and the SPECIFICATION island (__unexpected) are CW dtor codegen under
+ * #pragma exceptions on) and car_BoostVisualBlend.inc. */
 #pragma cplusplus off
 C_REGION_BEGIN
-
-/* 0x80052744: the weak teSingleton<clCollPlayer> destructor (__dt__27teSingleton<12clCollPlayer>Fv),
- * generated with clCollPlayer's tables and placed by tools/text_order.json. */
-
-/* The weak AIOwn<T> destructors (include/game/AIOwn.h) come here, placed
- * by tools/text_order.json: `delete p` calls the part's deleting dtor
- * with flag 1; the DELETE-self tail and the SPECIFICATION island
- * (__unexpected) are CW dtor codegen under #pragma exceptions on. */
-
-void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter) { /* 0x80052DBC size:0x164 */
-    int ticks = drv->gapToLeader;
-    if (ticks <= 0) {
-        g_boostBlendLevel = 0.0f;
-        g_boostBlendScale = 0.0f;
-        if (*counter > 0) {
-            (*counter)--;
-            mv->boostSpeed = sBoostVisualBlend[1];
-            mv->boostAccel = sBoostVisualBlend[2];
-            mv->boostGrip = sBoostVisualBlend[3];
-            mv->wallDamping = 1.0f;
-            *outA = sBoostVisualBlend[0];
-        } else {
-            mv->boostSpeed = 0.0f;
-            mv->boostAccel = 0.0f;
-            mv->boostGrip = -0.0015f;
-            mv->wallDamping = 0.7f;
-            *outA = -0.05f;
-        }
-    } else {
-        float sat, s, inv, r, g, b, a;
-        *counter = 120;
-        sat = Saturate_Double((float)ticks - 1.0f, 0.0f, 2.0f);
-        s = sat * lbl_806D2700;
-        inv = 1.0f - s;
-        a = inv * sBoostVisualBlend[0] + s * sBoostVisualBlend[4];
-        r = inv * sBoostVisualBlend[1] + s * sBoostVisualBlend[5];
-        g = inv * sBoostVisualBlend[2] + s * sBoostVisualBlend[6];
-        b = inv * sBoostVisualBlend[3] + s * sBoostVisualBlend[7];
-        mv->boostSpeed = r;
-        mv->boostAccel = g;
-        mv->boostGrip = b;
-        mv->wallDamping = 1.0f;
-        *outA = a;
-        g_boostBlendLevel = sat;
-        g_boostBlendScale = s;
-    }
-}
+#include "src/game/car_BoostVisualBlend.inc"
 C_REGION_END
 
 /* MWCC instantiates templates (std::vector<bool>, std::length_error) at the

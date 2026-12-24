@@ -138,39 +138,6 @@ extern void SpriteHandle_DrawSingleLayer(int i);
 #include "game/types/clCSSceneEnding.h"
 
 extern "C" {
-extern void PtrVector_ConstructFill(void *, int, void *);
-extern void *g_resultBufFill;
-}
-
-struct ResultBuf {
-    int a;
-    int b;
-    void **data;
-    ResultBuf(int count) {
-        a = 0; b = 0; data = 0;
-        PtrVector_ConstructFill(this, count, &g_resultBufFill);
-    }
-    ~ResultBuf() { if (data) delete data; }
-    void **begin() { return data; }
-    void **end() { return data + b; }
-};
-
-struct ResultBufMid : ResultBuf {
-    ResultBufMid(int n) : ResultBuf(n) {}
-    ~ResultBufMid() {}
-};
-
-struct ResultBuf1 : ResultBufMid {
-    ResultBuf1(int n) : ResultBufMid(n) {}
-    ~ResultBuf1();
-};
-
-struct ResultBuf2 : ResultBufMid {
-    ResultBuf2(int n) : ResultBufMid(n) {}
-    ~ResultBuf2();
-};
-
-extern "C" {
 extern void SpriteHandle_ResetAll(void);
 }
 
@@ -185,27 +152,6 @@ extern "C" {
 
 #include "game/types/SpritePairOwner.h"
 
-struct PtrVecBase {
-    int cap;
-    int n;
-    void **data;
-    ~PtrVecBase() { if (data) delete data; }
-};
-
-struct PtrVecMid : PtrVecBase {
-    ~PtrVecMid() {}
-};
-
-struct PtrVec : PtrVecMid {
-    ~PtrVec() {}
-};
-
-/* The unit that holds the panel (resultscene_nm1.cpp) defines the two lists
- * as the std::vector they are; the other units see them through ResultBuf. */
-#ifndef CHOICEPANEL_SPRITE_LIST
-#define CHOICEPANEL_SPRITE_LIST ResultBuf2
-#define CHOICEPANEL_TEXT_LIST ResultBuf1
-#endif
 #define CHOICEPANEL_PART SpriteHolder
 #include "game/types/ChoicePanel.h"
 

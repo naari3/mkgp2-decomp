@@ -557,7 +557,7 @@ config.libs = [
             Object(Matching, "game/SoundMgr_SE.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             MslObject(Matching, "game/clGameBattle.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clFlowKart_Init.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-RTTI on", "-inline deferred", "-rostr", "-use_lmw_stmw on"]),
-            MslObject(Matching, "game/car.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr", *cflags_msl_cpp]),
+            MslObject(Matching, "game/car.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/cmd.cpp", extab_padding=b"\xc6\x02", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/CObjLineBuffer.cpp"),
         ],
@@ -1046,7 +1046,7 @@ config.libs = [
         "progress_category": "game",
         "objects": [
             Object(Matching, "game/clCSSceneCourceAdj.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
-            Object(Matching, "game/resultscene/resultscene.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
+            MslObject(Matching, "game/resultscene/resultscene.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/clCSSceneNextRace.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clCSPartsPlayDemo.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             MslObject(Matching, "game/clCSScenePlayDemo.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on", *cflags_msl_cpp]),
@@ -1106,7 +1106,7 @@ config.libs = [
             Object(Matching, "game/objview/clSea.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             MslObject(Matching, "game/resultscene/resultscene_nm1.cpp", extab_padding=b"\xc7\x02" * 2, extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/kartmove/KartMovement.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto", "-pragma \"inline_max_size(100000)\""]),
-            Object(Matching, "game/voice/RaceVoice.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
+            Object(Matching, "game/voice/RaceVoice.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on", "-inline noauto"]),
             # Data-only unit: the kart parameter sets GetKartParamBlock hands out.
             Object(Matching, "game/KartParamSets.c", extra_cflags=["-sdata 0", "-sdata2 0"]),
             Object(Matching, "game/kartmove/DebugOverlay_KartPhysics.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),

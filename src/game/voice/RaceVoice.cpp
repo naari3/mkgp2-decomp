@@ -1135,9 +1135,16 @@ extern OSTime g_bgmStateTime;
 extern signed char g_itemCallTarget;
 /* The item call state gives up after 8 seconds. Defined here, ahead of
  * TickItemAttackCall: its constants stand before that function's 2.5. */
+/* The unit is built with -inline noauto: none of the calls to functions
+ * defined earlier (FindEntryByPlayer, KartDistanceBehind/Ahead, the tick
+ * calls, CheckGoalTrigger) are inlined in the target. This helper is the
+ * exception: it is compiled in place (its 8.0 stands before the next
+ * function's 2.5 in .sdata2) and still inlined into its callers. */
+#pragma auto_inline on
 static int BgmStateTimedOut(void) {
     return (float)(OSTicksToMilliseconds(OSGetTime() - g_bgmStateTime)) / 1000.0f > 8.0f;
 }
+#pragma auto_inline reset
 void RaceVoice_TickItemAttackCall(void) {
     if ((float)(OSTicksToMilliseconds(OSGetTime() - g_bgmStateTime)) / 1000.0f > 2.5f) {
         SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[g_itemCallTarget].character,
@@ -2317,12 +2324,6 @@ extern short Voice_LookupCharacterLine(int character, int id, short variant);
 #define QUEUE_VOICE(id) VoiceQueue_PushSimple((id), 4)
 #define ENTRY_NAME_VOICE(e) Voice_LookupCharacterLine((e)->character, (e)->id, 1)
 extern float VoiceQueue_GetRemainingSeconds(void);
-/* fakematch: RaceVoice_FindEntryByPlayer is called through a second declaration under a _pN name
- * (tools/extab_user_renames.json maps it back to the same symbol). Calling
- * the definition earlier in this TU directly inlines it or changes the
- * caller's registers.
- * natural: call RaceVoice_FindEntryByPlayer itself. */
-extern RaceEntry *RaceVoice_FindEntryByPlayer_p14(int rank);
 extern int Race_CompareKartProgress(void *path, int a, int b);
 static inline int MidRaceParticipant(RaceEntry *entry) {
     return entry->kart->participantIndex;
@@ -2355,7 +2356,7 @@ void RaceVoice_TickMidRaceCall(void) {
                 if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
                     switch (g_raceEntryArray[g_taMinLapPlayerIndex].player) {
                     case 0:
-                        other = RaceVoice_FindEntryByPlayer_p14(1);
+                        other = RaceVoice_FindEntryByPlayer(1);
                         if (other) {
                             if (other->distance >= 7) {
                                 switch (g_voiceTickCounter % 3) {
@@ -2377,8 +2378,8 @@ void RaceVoice_TickMidRaceCall(void) {
                                 }
                             } else {
                                 gap = 1000;
-                                if (RaceVoice_FindEntryByPlayer_p14(1)) gap = RaceVoice_FindEntryByPlayer_p14(1)->distance;
-                                if (RaceVoice_FindEntryByPlayer_p14(2)) gap += RaceVoice_FindEntryByPlayer_p14(2)->distance;
+                                if (RaceVoice_FindEntryByPlayer(1)) gap = RaceVoice_FindEntryByPlayer(1)->distance;
+                                if (RaceVoice_FindEntryByPlayer(2)) gap += RaceVoice_FindEntryByPlayer(2)->distance;
                                 if (gap <= 0) {
                                     switch (g_voiceTickCounter % 2) {
                                     case 0:
@@ -2398,7 +2399,7 @@ void RaceVoice_TickMidRaceCall(void) {
                         break;
                     case 1:
                     case 2:
-                        other = RaceVoice_FindEntryByPlayer_p14(g_raceEntryArray[g_taMinLapPlayerIndex].player + 1);
+                        other = RaceVoice_FindEntryByPlayer(g_raceEntryArray[g_taMinLapPlayerIndex].player + 1);
                         if (other) {
                             if (g_raceEntryArray[g_taMinLapPlayerIndex].distance >= 7 && other->distance >= 7) {
                                 QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
@@ -2410,8 +2411,8 @@ void RaceVoice_TickMidRaceCall(void) {
                                 }
                             } else {
                                 gap = 1000;
-                                if (RaceVoice_FindEntryByPlayer_p14(1)) gap = RaceVoice_FindEntryByPlayer_p14(1)->distance;
-                                if (RaceVoice_FindEntryByPlayer_p14(2)) gap += RaceVoice_FindEntryByPlayer_p14(2)->distance;
+                                if (RaceVoice_FindEntryByPlayer(1)) gap = RaceVoice_FindEntryByPlayer(1)->distance;
+                                if (RaceVoice_FindEntryByPlayer(2)) gap += RaceVoice_FindEntryByPlayer(2)->distance;
                                 if (gap <= 0) {
                                     switch (g_voiceTickCounter % 2) {
                                     case 0:
@@ -2431,7 +2432,7 @@ void RaceVoice_TickMidRaceCall(void) {
                         break;
                     case 3:
                     case 4:
-                        other = RaceVoice_FindEntryByPlayer_p14(g_raceEntryArray[g_taMinLapPlayerIndex].player + 1);
+                        other = RaceVoice_FindEntryByPlayer(g_raceEntryArray[g_taMinLapPlayerIndex].player + 1);
                         if (other) {
                             if (g_raceEntryArray[g_taMinLapPlayerIndex].distance >= 7 && other->distance >= 7) {
                                 QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
@@ -2489,7 +2490,7 @@ void RaceVoice_TickMidRaceCall(void) {
             trigger = &g_voiceMidRaceTriggers[g_voiceMidRaceCheckpoint][g_voiceMidRaceIndex];
             count = 0;
             for (i = 0; i < 8; i++) {
-                byRank[i] = RaceVoice_FindEntryByPlayer_p14(i);
+                byRank[i] = RaceVoice_FindEntryByPlayer(i);
                 if (byRank[i] && byRank[i]->active) count++;
             }
             if (trigger->lapsLeft != g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].lapsLeft) return;
@@ -3128,7 +3129,7 @@ static inline float *Goal_Line(float *lines) {
     Goal_AdvanceLine(&line);
     return line;
 }
-int RaceVoice_CheckGoalTrigger(void) {
+unsigned char RaceVoice_CheckGoalTrigger(void) {
 
     int rankIndex;
     signed char rank;
@@ -4336,13 +4337,6 @@ int RaceVoice_OnItem99Use(int kart) {
 #include "game/ItemClassTable.h"
 extern unsigned char ItemClass_GetCategory(int);
 extern int RaceVoice_OnItem99Use(int);
-/* fakematch: RaceVoice_KartDistanceBehind/Ahead is called through a second declaration under a _pN name
- * (tools/extab_user_renames.json maps it back to the same symbol). Calling
- * the definition earlier in this TU directly inlines it or changes the
- * caller's registers.
- * natural: call RaceVoice_KartDistanceBehind/Ahead itself. */
-extern float RaceVoice_KartDistanceBehind_p47(void *, void *);
-extern float RaceVoice_KartDistanceAhead_p47(void *, void *);
 extern float g_itemCallVoiceLength;
 static inline KartDriver *ItemVoice_Kart(RaceEntry *entry) {
     return entry->kart;
@@ -4415,7 +4409,7 @@ static inline void FindNearestVoiceKart801B(int *chosen) {
     *chosen = -1;
     for (e = g_raceEntryArray, i = 0; i < 8; i++, e++) {
         if ((*e).id != -1) {
-            distance = RaceVoice_KartDistanceBehind_p47(ItemVoice_Kart(&g_raceEntryArray[g_taMinLapPlayerIndex]),
+            distance = RaceVoice_KartDistanceBehind(ItemVoice_Kart(&g_raceEntryArray[g_taMinLapPlayerIndex]),
                 ItemVoice_Kart(e));
             if (0.0f <= distance && distance <= best) {
                 *chosen = i;
@@ -4504,7 +4498,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         item != 0x2E && item != 0x2F && item != 0x31 && item != 0x30) {
         for (i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].id != -1 &&
-                RaceVoice_KartDistanceAhead_p47(ItemVoice_Kart(&g_raceEntryArray[g_taMinLapPlayerIndex]),
+                RaceVoice_KartDistanceAhead(ItemVoice_Kart(&g_raceEntryArray[g_taMinLapPlayerIndex]),
                     ItemVoice_Kart(&g_raceEntryArray[i])) > 0.0f) {
                 voice = ItemVoiceCharacterForEntry(data, active);
                 if (VoiceQueue_Push(voice, 11, 1, 1)) {
@@ -4765,20 +4759,15 @@ extern int g_currentVoiceDispatchId, g_voiceStreamVolume;
 extern OSTime g_voiceTickTime, g_bgmStateTime, g_goalFanfareStartTime;
 extern OSTime g_voiceStreamTime, g_voiceStreamStartTime, g_voiceStreamLastPollTime;
 
-extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void), RaceVoice_CheckGoalTrigger_p50(void);
+extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void);
 extern float *KartDriver_GetKartRootMtx(KartDriver *);
-/* fakematch: each of the _p50 tick calls (and RaceVoice_CheckGoalTrigger) is called through a second declaration under a _pN name
- * (tools/extab_user_renames.json maps it back to the same symbol). Calling
- * the definition earlier in this TU directly inlines it or changes the
- * caller's registers.
- * natural: call each of the _p50 tick calls (and RaceVoice_CheckGoalTrigger) itself. */
-extern void RaceVoice_TickItemAttackCall_p50(void), RaceVoice_TickCountdownCall(void), RaceVoice_TickItemUseCall(void), RaceVoice_TickHitCall_p50(void), RaceVoice_TickHitCallMode1_p50(void);
+extern void RaceVoice_TickCountdownCall(void), RaceVoice_TickItemUseCall(void);
 extern void RaceVoice_TickOpeningCall(void), RaceVoice_TickFirstLapCall(void), RaceVoice_TickFinalLapCall(void), RaceVoice_TickMidRaceCall(void), RaceVoice_TickReactionCalls(void);
 extern void RaceVoice_TickHitVictimCall(void), RaceVoice_TickGoalFanfare(void);
 #define TickBgmState() (*(signed char *)&g_bgmStateId)
 static inline void TickBgm(void) {
     if (TickBgmState() != 0) {
-        if (TickBgmState() == 7) RaceVoice_TickItemAttackCall_p50();
+        if (TickBgmState() == 7) RaceVoice_TickItemAttackCall();
         if ((int)g_bgmStateId == 8) RaceVoice_TickCountdownCall();
         if ((int)g_bgmStateId == 110 && g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
             if (BgmStateTimedOut())
@@ -4792,8 +4781,8 @@ static inline void TickBgm(void) {
             else
                 RaceVoice_TickItemUseCall();
         }
-        if ((int)g_bgmStateId == 14) RaceVoice_TickHitCall_p50();
-        if ((int)g_bgmStateId == 15) RaceVoice_TickHitCallMode1_p50();
+        if ((int)g_bgmStateId == 14) RaceVoice_TickHitCall();
+        if ((int)g_bgmStateId == 15) RaceVoice_TickHitCallMode1();
     } else {
         RaceVoice_TickOpeningCall();
         RaceVoice_TickFirstLapCall();
@@ -4951,7 +4940,7 @@ int Race_PerFrameTickAndAudio(void) {
         goal = TickGoalCheck();
         if (!goal) {
             if (!VoiceEvent_PushRace()) TickBgm();
-        } else if (RaceVoice_CheckGoalTrigger_p50()) {
+        } else if (RaceVoice_CheckGoalTrigger()) {
             goal = TickFanfare(entries);
             if (!goal)
                 RaceVoice_TickHitVictimCall();

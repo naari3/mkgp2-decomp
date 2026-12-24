@@ -6739,6 +6739,27 @@ literals. Writing them as literals (26 labels, values from the image:
   `extern "C" { }` by some unit: wrap the include in `extern "C++" { }`
   (MWCC does not mind either way; the host compiler does).
 
+## ChoicePanel: every unit sees the two lists as std::vector (12-24)
+
+- `ChoicePanel::sprites` / `labels` are `std::vector<Sprite *>` /
+  `std::vector<TextManager *>` in include/game/types/ChoicePanel.h itself
+  (it includes `<vector>`). Gone: the `CHOICEPANEL_SPRITE_LIST` /
+  `CHOICEPANEL_TEXT_LIST` macros, `ChoicePanelList`, and in
+  resultscene_shared.h `ResultBuf` / `ResultBufMid` / `ResultBuf1` /
+  `ResultBuf2`, `PtrVector_ConstructFill`, `g_resultBufFill` and three
+  unused `PtrVec*` structs. `CHOICEPANEL_PART` is still a macro.
+- The units that used a view (resultscene.cpp, clMnCardT0.cpp,
+  ContinueSceneDraw.cpp, ContinueSceneTick.cpp) never build or destroy a
+  panel, so no code changed; resultscene.cpp became an MslObject for the
+  include. Only the `@N` keys moved (`fix_at_keys.py --place HEAD`, then
+  `extab_renumber.py --write`).
+- The two vector destructors still carry the old symbol names
+  `__dt__10ResultBuf1Fv` / `__dt__10ResultBuf2Fv` (symbols.txt and the
+  mappings in tools/extab_user_renames.json). Renaming them is a symbols
+  change of its own.
+- A quick way to find who still uses a default view: point the default at an
+  undeclared name and run `ninja -k 0`; the failing units are the users.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7959,6 +7980,14 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   (Open/SetPos), `: FKPosition(other) {}` 48/48, a struct assignment 220/184.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
+- RaceVoice `_pN` calls (solved, 12-24): the unit is one TU (one .sdata2
+  pool for 0x801A1798..0x801B70EC with no repeated constants), so there is
+  no unit boundary behind the three marks. It builds with `-inline noauto`
+  instead: every earlier-defined function is then called directly, and only
+  BgmStateTimedOut, compiled in place (its 8.0 before TickItemAttackCall's
+  2.5) and inlined into Race_PerFrameTickAndAudio, sits in `#pragma
+  auto_inline on`. CheckGoalTrigger returns unsigned char (the caller tests
+  `clrlwi.`); its own code is the same.
 - clEzMenu counters (solved): the unit renamed FlowScene.h's counters to
   FlowFader / FlowFaderI and declared them again at the end. One
   declaration now: types/clCounters.h takes its base from
@@ -8647,7 +8676,14 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   in it do not stop the inlining in this C++ unit. Since the function lies
   in front of its caller and is a call in the target, check the unit
   boundary first (see "Lead for the `auto_inline off` pragmas" above); the
-  `_p47` and `_p50` marks are the same case.
+  `_p47` and `_p50` marks are the same case. tools/inltrace.py with the
+  direct call: `AUTOINL RaceVoice_FindEntryByPlayer statements=8 yes`,
+  TickMidRaceCall `total=3274` (far under 7000, so its limit stays 512),
+  `INLCHK ... <- RaceVoice_FindEntryByPlayer est=54 yes`, and RankVoice
+  (30) and MidRaceParticipant (9) are expanded in the same caller, as in
+  the target. Neither caller size nor the estimate can refuse it, so in the
+  original the function was not an automatic candidate here: another unit,
+  `auto_inline off`, or more than 30 statements.
 - ThinkBoxCreate.cpp Pair (scaleOffset): indexing both `Read_U32[kart]`
   and `EnemyParam_GetKartSpeedScales()[kart]` already shares one `slwi`,
   but the offset takes r24 instead of r26 (6 lines off), also with the
@@ -8665,3 +8701,65 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
 - car.cpp PerFrameStep v_vb: `PfsVecSet(&v_nb, v_vb.x, v_vb.y, v_vb.z)`
   and `v_nb = v_vb;` are 14 lines off; member stores, or locals read x,y,z
   or z,y,x, are 12 off: only x and z of the copy swap f4 and f6.
+- clEnemyRunInterface.cpp groundedSetWaypoint: `const GroundedWaypoint
+  &point = path[index]; start.set(point.x, point.y, point.z);` (or through
+  `path + index`) is 18 lines off: r10 and r12 swap around the stride.
+  Taking `follower->GetWaypointIndex()` or `self->path->GetPath()` in the
+  caller makes it worse (95, 20). pragmasweep on that form (GC/2.6, single
+  pragmas, 150 declaration orders) finds nothing under 14.
+- NamCamFlow.cpp with the split form and plain declarations: pragmasweep
+  (GC/2.6, single pragmas, 120 declaration orders) gets 96 down to 76 only.
+- car.cpp ItemSecondaryLane::Handle, cancel routine: one inline with
+  HIE_CancelBodyA's declaration order behind one wrapper, called from all
+  three case groups, is now 100 lines off (the mark says 172; lane 3's
+  operator-> changes came in between). The bus reads through
+  `driver->itemBus` change nothing; the body called without the wrapper is
+  198; CancelEffects' own declaration order 130; 80 random orders no better
+  than 120. `this->owner->CancelEffects()` is not expanded (a call).
+
+## car.cpp under -sym on (12-23 night, lane 1)
+
+car.cpp's text order needs no table any more (113 entries gone). What did it:
+
+- The target's extab is in generation order, and read next to the text
+  order it shows the file layout: under `-sym on` every file that functions
+  are generated from gets its own .text, in the order its first function
+  (including weak copies the linker drops) was generated, and inside one
+  .text the functions are in generation order. A function whose extab entry
+  sits early but whose code comes after the unit's own functions is in
+  another file. For car.cpp: RunCollisionSweep's entry follows MainUpdate's,
+  ~clCollPlayer's follows ~clCarObject's, but both are coded behind
+  CarObject_GetWallPoint; so they are a file of their own
+  (src/game/car_clCollPlayer.inc), and so are Quat_Dtor (CmuQuat's
+  destructor, include/game/types/CmuQuat.h), the teSingleton destructor
+  (include/game/types/teSingletonCarList.h) and
+  KartMovement_UpdateBoostVisualBlend (src/game/car_BoostVisualBlend.inc).
+- The section order then follows: car.cpp, car_clCollPlayer.inc, <vector>
+  (std::vector<bool>; the `this -= 12` thunks, generated at the end of the
+  unit, land in the .text that is current then), CmuQuat.h, <list> (created
+  early by a dropped __list_deleter destructor), teSingletonCarList.h,
+  AIOwn.h, car_BoostVisualBlend.inc.
+- In the target RunCollisionSweep, Bitset_Dtor, TickLanes, TickStatus and
+  Quat_Dtor are generated right after MainUpdate in that order: last-in
+  first-out of the inline functions MainUpdate referenced. So in the original
+  RunCollisionSweep is an inline function that was not expanded, and
+  ItemEffectTable's TickLanes/TickStatus (and probably the other functions
+  whose entries jump: ItemSecondaryLane::Handle, the ItemEffectTable and
+  ItemStateBlock members, the OnApply functions) are inline member functions
+  in headers. Here that clashes with CmuMainBody's `always_inline`: under it
+  every inline function is expanded (CInline.c: `if (copts.alwaysinline)
+  return TRUE`), and an inline RunCollisionSweep in reach makes CmuMainBody's
+  estimate 515 > 512, so MainUpdate stops expanding it. RunCollisionSweep is
+  therefore an ordinary function included before MainUpdate, which gives the
+  same sections; only its extab entry comes before MainUpdate's (the extab
+  order stays declared).
+- Quat_Dtor needs its compiler extab entry: a pending inline destructor is
+  generated when the next definition starts, with the exceptions state in
+  force there. MainUpdate keeps its hand-written table with `#pragma
+  exceptions off` inside its body and `reset` after it.
+- The @N keys moved: `at_label_remap.py snapshot` on the old tree, then
+  `apply --write` (139 keys; it edits the json as text).
+- tools/reorder_text.py moves functions inside one .text only, so it cannot
+  be combined with `-sym on`; its docstring's example (clEnemyHitPosture,
+  inline copies coded after the deque members but generated before them) is
+  the same pattern and worth the same reading.
