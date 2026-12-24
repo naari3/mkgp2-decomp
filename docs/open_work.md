@@ -699,7 +699,7 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
-  strings, runtime library), sdata_806CF2F8 (DrawEffect*Fx, DbgMenu),
+  strings, runtime library),
   sdata_806D09C8 (KartChoiceFinish, PlayerData).
 
 ## Objects still to name (lane 3, 12-24)

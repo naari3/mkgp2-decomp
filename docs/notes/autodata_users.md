@@ -32,6 +32,5 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806DB500 | 32 | 0 | clDNStartDino 32 |
 | sdata2_806DBE08 | 15 | 0 | CardCreditFlow 15 |
 | sdata_806CF198 | 4 | 0 | TaMode_FrameUpdate 4 |
-| sdata_806CF2F8 | 11 | 0 | DrawEffectSpriteFx 6, DrawEffectCoinFx 2, DbgMenu 3 |
 | sdata_806CFEF0 | 12 | 0 | clEnemyParam 10, PathRule 1, AI_GetHitCooldown 1 |
 | sdata_806D09C8 | 1 | 0 | KartChoiceFinish 1, PlayerData 1 |

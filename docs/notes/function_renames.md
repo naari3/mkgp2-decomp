@@ -1628,6 +1628,14 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## DrawEffectSpriteFx, DrawEffectCoinFx and DbgMenu define their small data (12-24, fable thread)
+
+src/game/autodata/sdata_806CF2F8.c is gone. Same names, now defined in
+DrawEffectSpriteFx.c (g_risingText*), DrawEffectCoinFx.c
+(g_spinBurstResIdsA/B) and DbgMenu.cpp (g_sprMng2TestResStopCount,
+data_8041A4F8_data_806CF324 as `float[2]`, g_scrollListCount; DbgMenu's
+.sdata now starts at 0x806CF320).
+
 ## The item units define their own small data (12-24, fable thread)
 
 src/game/autodata/sdata_806CF3C0.c is gone. Same names, now defined in:

@@ -1163,9 +1163,6 @@ game/clCGameDemoWC/Dtor.cpp:
 	.sdata      start:0x806CF2C8 end:0x806CF2F8
 	.sdata2     start:0x806D4F90 end:0x806D4FC8
 
-game/autodata/sdata_806CF2F8.c:
-	.sdata      start:0x806CF2F8 end:0x806CF330
-
 game/AnimState.c:
 	extab       start:0x8000A468 end:0x8000A4B0
 	extabindex  start:0x800228E0 end:0x80022934
@@ -1203,6 +1200,7 @@ game/DrawEffectSpriteFx.c:
 	.text       start:0x800B0654 end:0x800B4C28
 	.rodata     start:0x80328EB8 end:0x80329908
 	.data       start:0x8041A000 end:0x8041A1B8
+	.sdata      start:0x806CF2F8 end:0x806CF310
 	.sbss       start:0x806D14B0 end:0x806D14B8
 	.sdata2     start:0x806D5018 end:0x806D5168
 
@@ -1268,6 +1266,7 @@ game/DrawEffectCoinFx.c:
 	extab       start:0x8000AB80 end:0x8000AC10
 	extabindex  start:0x800232AC end:0x80023384
 	.text       start:0x800CC1DC end:0x800CE4C4
+	.sdata      start:0x806CF310 end:0x806CF320
 	.sdata2     start:0x806D5770 end:0x806D5850
 
 game/ItemModelTables.c:
@@ -1281,7 +1280,7 @@ game/DbgMenu.cpp:
 	.text       start:0x800CE4C4 end:0x800D2BEC
 	.rodata     start:0x8032CB38 end:0x8032D270
 	.data       start:0x8041C7E0 end:0x8041CBA8
-	.sdata      start:0x806CF330 end:0x806CF3BC
+	.sdata      start:0x806CF320 end:0x806CF3BC
 	.sbss       start:0x806D14C0 end:0x806D14D0
 	.sdata2     start:0x806D5868 end:0x806D5920
 

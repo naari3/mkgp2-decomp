@@ -6951,6 +6951,12 @@ the `extern` lines, same order as the addresses), each unit got a
   symbols.txt.
 - `extern const float` declarations of such values (written to make loads
   hoist) were not needed here; the plain definitions gave the same code.
+- sdata_806CF2F8.c went the same way an hour later (DrawEffectSpriteFx,
+  DrawEffectCoinFx, DbgMenu). Left: sdata_806CF198 (two values of
+  TaMode_FrameUpdate beside two type records the unit does not emit yet),
+  sdata_806CFEF0 (table counts of clEnemyParam with PathRule's and
+  AI_GetHitCooldown's between them: those two units are parts of
+  clEnemyParam's file), sdata_806D09C8 (one object, two readers).
 - Who reads what: grep each symbol of the range in build/GNLJ82/asm (the
   table in docs/notes/autodata_users.md gives the counts only).
 

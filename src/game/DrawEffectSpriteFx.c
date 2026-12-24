@@ -461,12 +461,13 @@ static inline float cosf(float x)
     return (float)cos(x);
 }
 #endif
-extern unsigned int g_risingTextDuration; /* boost frames */
-extern float g_risingTextVelocityY;        /* -25.0 start velocity */
-extern float g_risingTextBoostAccel;        /* 2.0 boost accel */
-extern float g_risingTextAccel;        /* 0.4 accel */
-extern float g_risingTextBoostGrowth;        /* 1.5 boost growth */
-extern float g_risingTextMaxScale;        /* 15.0 max scale */
+/* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
+unsigned int g_risingTextDuration = 15; /* boost frames */
+float g_risingTextVelocityY = -25.0f;   /* start velocity */
+float g_risingTextBoostAccel = 2.0f;
+float g_risingTextAccel = 0.4f;
+float g_risingTextBoostGrowth = 1.5f;
+float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
