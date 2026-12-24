@@ -1608,6 +1608,16 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## CoinInputConst.cpp, and lbl_806D7270 is g_kpPedalThreshold (12-24, fable thread)
+
+- New unit `src/game/CoinInputConst.cpp` (data only, .sdata2
+  0x806D7268..0x806D7278): defines g_kpHeldButtonBit, g_kpAccelButtonBit and
+  g_kpPedalThreshold. A port's build has to list it.
+- `lbl_806D7270` -> `g_kpPedalThreshold`, now a `const float` (was read as
+  `*(float *)&lbl_806D7270`, an `unsigned int`).
+- `src/game/autodata/sdata2_806D7130.c` is gone: clCGameKP.cpp and
+  types/CoinInput.h write their constants as literals.
+
 ## The lamp status bits are defined in clAdjustment.cpp (12-24, fable thread)
 
 No symbol changes. g_lamp0StatusBit and g_lamp1StatusBit moved from

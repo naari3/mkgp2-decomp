@@ -6942,6 +6942,16 @@ declaration and another file defines the constant: for the lamp bits
 clAdjustment.cpp (the lamp test screen), whose .text is the only one linked
 between the pool's neighbours besides the reader's. The two bytes are padded
 to 8 on both sides, which already said "an object file of its own".
+clCGameKP's pool ended with the ints 1 and 2 and a 0.7 that only
+CGameCoin_ProcessInput reads, far behind that function's other literals
+(1.0 and 3.0 sit near the front): the same case with a float along. No
+code is linked between clCGameKP.cpp and clCGameMR.cpp, so the three are a
+data-only unit, CoinInputConst.cpp; a unit without .text does not show up
+when you look for the units between two pools, think of one when the block
+is 8-aligned on both sides. With the three gone
+`OWN_POOL_PADOK=1 OWN_POOL_EXTEND=1 tools/own_pool.py game/clCGameKP.cpp`
+passed (the rename entry needs `"#preserve_comment": "1"` for the pad in
+front of the double).
 In C a function's float literals are numbered before its int to float
 conversion constants (per function, in source order of the functions);
 DisplayContext.c's pool has the two conversion constants first, so a
