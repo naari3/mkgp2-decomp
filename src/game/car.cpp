@@ -1694,10 +1694,11 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         pw[1] = mtx[9];
         pw[2] = mtx[10];
         {
-            /* fakematch (hand): natural code reads `d` here. The target loads d a second
-             * time for this dot product (separate from the loads used for r and d += w),
-             * which MWCC only does when the access goes through another object. */
-            float *pd = &mtx[-3];
+            /* Read through a pointer to const: the target loads d a second time for
+             * this dot product (separate from the loads used for r and d += w); read
+             * as d itself or through a plain float pointer, the earlier loads are
+             * reused (73-81 diff lines). */
+            const float *pd = d;
             float *q = &mtx[8];
             float t0 = q[0] * pd[0];
             float t1 = q[1] * pd[1];
