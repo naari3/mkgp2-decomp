@@ -368,8 +368,7 @@ void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 }
 
 extern "C" {
-extern int CreditMgr_GetCreditCount(int slot);
-extern int CreditMgr_GetCoinsPerCredit(int slot);
+#include "game/CreditMgr.h"
 extern InputState *g_pInputState;
 
 static inline InputState *PopupInput_Get() {

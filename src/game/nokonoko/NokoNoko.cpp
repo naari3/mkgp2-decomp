@@ -124,7 +124,7 @@ inline void NokoNoko::TurnBack() {
 }
 
 extern struct clNormal3D *g_nokonokoModels[];
-extern unsigned char Cull_SphereVisible(Vec *pos, float r);
+#include "game/Cull_SphereInFrustum.h"
 extern void clNormal3D_Exec(struct clNormal3D *obj);
 struct HSD_JObj;
 extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);

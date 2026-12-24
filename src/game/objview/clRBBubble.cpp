@@ -42,7 +42,7 @@ HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
 #include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
-HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
+#include "sysdolphin/baselib/mobj.h"
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 void Object_SetJObjPositionXYZ(clNormal3D *, float, float, float);
@@ -53,7 +53,7 @@ void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
 HSD_CObj *HSD_CObjGetCurrent(void);
 Mtx *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *cobj);
 void PSMTXCopy(const Mtx src, Mtx dst);
-unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
+#include "game/Cull_SphereInFrustum.h"
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);

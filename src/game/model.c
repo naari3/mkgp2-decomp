@@ -17,8 +17,7 @@ char *g_mobjLoadOwner;
 extern int hsdObjIsDescendantOf(void *obj, void *info);
 extern char *hsdNew(void *);
 extern void hsdInitClassInfo(void *, void *, const char *, const char *, unsigned int, unsigned int);
-extern void *HSD_MObjGetDefaultClass(void);
-extern void HSD_MObjSetDefaultClass(void *);
+#include "sysdolphin/baselib/mobj.h"
 extern void *HSD_JObjLoadJoint(void *);
 extern void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shapeAnim);
 extern void HSD_JObjAddChild(void *, void *);

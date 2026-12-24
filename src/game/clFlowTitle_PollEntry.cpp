@@ -2,7 +2,6 @@
 #include "game/GameIds.h"
 typedef clInputInterface InputPlayer;
 
-extern "C" unsigned char CreditMgr_TryConfirmPlay(int);
 struct InputManager;
 extern "C" struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

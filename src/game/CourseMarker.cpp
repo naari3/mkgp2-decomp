@@ -32,7 +32,7 @@ typedef struct DKBirdMarker {
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern unsigned char Cull_SphereVisible(Vec3f *, float);
+#include "game/Cull_SphereInFrustum.h"
 extern void clNormal3D_Exec(clNormal3D *);
 extern void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 extern void Object_SetJObjRotationY(clNormal3D *, float);

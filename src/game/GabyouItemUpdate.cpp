@@ -26,7 +26,7 @@ unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
 void Item_HomingScanAndSteer(ItemObject *, float *, int);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
-short ItemAlias_HitRemapLookup(int);
+#include "game/ItemAlias.h"
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec, Vec);
 #else

@@ -6,7 +6,7 @@ class clRankLog;
 extern "C" {
 int Items_ResolveOwnedAlias(LegacyCardData *, int);
 unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData *, int, unsigned char);
-int ItemAlias_DestToSource(int, unsigned char *);
+#include "game/ItemAlias.h"
 extern clRankLog *g_rankLog;
 unsigned char get_title_result(clRankLog *, int *, int *, int *);
 }

@@ -188,7 +188,7 @@ int clItemBox::Tick()
  * screen and in front of the camera. */
 extern "C" {
 extern int clItemBoxResponder_DrawDebris(DebrisBurst *self);
-extern unsigned char Cull_SphereVisibleEx(const Vec3f *pos, Vec3f *out, float radius);
+#include "game/Cull_SphereInFrustum.h"
 }
 
 inline void clItemBox::DrawModel() {

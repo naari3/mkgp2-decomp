@@ -13,7 +13,7 @@ void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
-unsigned char Cull_SphereVisible(Vec3f *, float);
+#include "game/Cull_SphereInFrustum.h"
 double tan(double);
 }
 #endif

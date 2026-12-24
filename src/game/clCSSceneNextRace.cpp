@@ -28,7 +28,7 @@ extern "C" {
 class clRankLog;
 extern clRankLog *g_rankLog;
 #include "game/clFlow.h"
-unsigned char CreditMgr_TryConfirmPlay(int);
+#include "game/CreditMgr.h"
 void TitleStats_ResetRaceStagingState(clRankLog *);
 void RankLog_OnRoundComplete(clRankLog *);
 }

@@ -25,9 +25,7 @@ void YesNo_Finish();
 int CardRW_GetSubState();
 int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
-int CreditMgr_GetPlayState(int);
-int CreditMgr_GetCreditCount(int);
-unsigned char CreditMgr_TryConfirmPlay(int);
+#include "game/CreditMgr.h"
 void UiSE_Decide2();
 void UiSE_SelectChange();
 void clMnSetting_Destroy();

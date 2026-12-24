@@ -16,7 +16,7 @@ float g_dvdMaxReadSec;
 float g_dvdLastReadSec;
 unsigned long g_dvdLastReadTick; /* tick of the last read */
 unsigned long g_dvdLastReadPage; /* last read end sector (>> 10) */
-extern void HSD_MObjSetTevStageCallback(void *cb);
+#include "sysdolphin/baselib/mobj.h"
 extern void HSD_StateInvalidate(int state);
 
 void DVDLoad_DrawDoneCallback(int result)
