@@ -108,7 +108,17 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
      * gives the target's load and store order and size (1176), with the
      * sentinel in f0 and x in f1 where the target has f1 and f0 (41 lines
      * follow from that). A const `pos`, a named local for the sentinel and
-     * the store written first change nothing. */
+     * the store written first change nothing.
+     * 12-24 (lane 1, colouring trace): the 41 lines come from z. As a
+     * named local it gets the lowest FPR vreg and is coloured last, so it
+     * takes f5 around offsetX's f2; the target's z f2 / offsetX f3 needs z
+     * coloured before the offsetX load, i.e. a fresh value. With no
+     * volatile anywhere, `float initial = K; float x = pos[0]; *height =
+     * initial;` in Terrain_InitHeight, `grid = g_collisionData.grid;` and
+     * `row = (pos[2] + grid->offsetZ) / ...` (as Terrain_GetGroundHeight
+     * writes it) every register matches and only two pairs are scheduled
+     * the other way: x before K, and the grid reload before z (4 lines,
+     * size equal). Row before col gives 28. */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;
