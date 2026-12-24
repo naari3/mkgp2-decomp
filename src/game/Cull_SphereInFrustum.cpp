@@ -3,6 +3,7 @@
  * Activation and the per-frame update live in CourseObjects_80138CE4.cpp.
  */
 #include "game/types/size_t.h"
+#include "game/Cull_SphereInFrustum.h"
 
 #include "game/types/Vec3f.h"
 struct OccluderShape {
@@ -42,10 +43,6 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *a, Vec3f
 double tan(double);
 float Vec3_Magnitude(const Vec3f *v);
 void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
-unsigned char Cull_SphereInFrustum(Vec3f *p, float r);
-unsigned char Cull_SphereVisibleEx(Vec3f *p, Vec3f *out, float r);
-unsigned char Cull_SphereVisible(Vec3f *p, float r);
-void Cull_BeginFrame(float (*m)[4], float *frustum);
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);
 void Occluder_CollectFromJObj(HSD_JObj *jobj);

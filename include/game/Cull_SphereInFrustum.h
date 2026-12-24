@@ -11,10 +11,10 @@ struct Vec;
 extern "C" {
 #endif
 
-void Cull_BeginFrame(const float *, const void *);
-unsigned char Cull_SphereInFrustum(struct Vec *pos, float radius);
-unsigned char Cull_SphereVisible(Vec3f *, float);
-unsigned char Cull_SphereVisibleEx(struct Vec *p, struct Vec *out, float r);
+void Cull_BeginFrame(float (*m)[4], float *frustum);
+unsigned char Cull_SphereInFrustum(Vec3f *p, float r);
+unsigned char Cull_SphereVisible(Vec3f *p, float r);
+unsigned char Cull_SphereVisibleEx(Vec3f *p, Vec3f *out, float r);
 
 #ifdef __cplusplus
 }
