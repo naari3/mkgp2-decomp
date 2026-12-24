@@ -79,7 +79,6 @@ static inline float Length(float value) {
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 extern "C" {
-void KartItemAudio_PlaySEByItemId(void *, int);
 }
 struct ItemVariants { int items[3]; };
 static inline void ItemVectorLength(float &value) {
@@ -138,10 +137,10 @@ struct KCMatrix {
     }
 };
 extern "C" {
-extern void *g_shadowAreaMgr;
-void *WarpDashMgr_GetInstance(int);
-int WarpZone_FindContaining(void *,float,float,float);
-void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
+extern class clShadowManager *g_shadowAreaMgr;
+struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char);
+int WarpZone_FindContaining(struct WarpDashMgr *,float,float,float);
+void WarpZone_CalcExitPosition(struct WarpDashMgr *, int, float *, float *, float *, float *, float, float, float);
 void PhysicsState_RenewLine(clEnemyRunInterface *);
 void RenderObj_ToggleLapSegment(KartDriver *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
 KCMatrix *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *);
@@ -149,7 +148,7 @@ AIPosition *PhysicsState_GetPositionPtr(clEnemyRunInterface *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
 unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *,int *,float);
 void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *,float,float,float),TornadoEffect_SetModelMatrix(TornadoEffect *,const KCMatrix *);
-unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
+unsigned char ShadowAreaMgr_QueryPoint(const class clShadowManager *,float,float,float);
 void TornadoEffect_TriggerShadowArea(TornadoEffect *);
 unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #include "game/Profiler.h"
@@ -320,7 +319,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     if(self->steering.p->GetState()==0 && !self->aux.p->GetWpType9Flag()) grounded=1;
     self->run.p->SetGrounded(grounded);
     self->run.p->SetWarped(0);
-    void *warp=WarpDashMgr_GetInstance(0);
+    WarpDashMgr *warp=WarpDashMgr_GetInstance(0);
     int zone=WarpZone_FindContaining(warp,self->position.x,self->position.y,self->position.z);
     if ((zone!=-1 && g_cupId==CUP_YI) || zone==self->driver.p->lapSegment) {
         AIPosition exit;

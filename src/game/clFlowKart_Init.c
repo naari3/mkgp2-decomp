@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
@@ -14,7 +15,7 @@
 void* operator new(size_t);
 void operator delete(void*);
 #include "game/types/clCamera.h"
-struct FKDriver;
+#include "game/types/KartDriver.h"
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 #include "game/types/LObjList.h"
@@ -55,7 +56,6 @@ static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 #include "game/types/InputState.h"
 #include "game/types/Sprite.h"
 #include "game/types/ResCtrl.h"
-struct FKDriver { unsigned char opaque[0x384]; FKDriver(int, int, float*, int, int, int); };
 
 extern "C" {
 #include "game/clGame.h"
@@ -68,10 +68,8 @@ void PSMTXTrans(float*, float, float, float);
 void PSMTXIdentity(float*);
 void PSMTXConcat(const float*, const float*, float*);
 void PSMTXRotRad(float*, int, float);
-unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
+unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
 #include "game/GetTextureByIdAndLang.h"
-void TexMgr_SetTexture(TextManager*, const char*, ...);
-void TexMgr_SetPos(TextManager*, float, float);
 #include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
 void* GetInputManager();
@@ -81,12 +79,12 @@ void InputMgr_GetPlayer(void*, int);
 
 void SpriteHandle_DrawAllLayersThunk2();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
-void KartDriver_RenderTimed(void*,int,int);
+void KartDriver_RenderTimed(KartDriver*,int,int);
 
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int);
+void SpriteHandle_DrawOnce(void*,int);
 
 
-void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
+void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,short);
 
 void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
@@ -447,8 +445,8 @@ static void SetupDrivers(clFlowKart *self, int character) {
     PSMTXRotRad(rotation, 'y', 5.5850534f);
     PSMTXConcat(rotation, self->matrix, self->matrix);
     PSMTXConcat(translation, self->matrix, self->matrix);
-    self->drivers[0] = new FKDriver(6, character, self->matrix, 0, 0, 0);
-    self->drivers[1] = new FKDriver(6, character, self->matrix, 0, 0, 2);
+    self->drivers[0] = new KartDriver(6, character, self->matrix, 0, 0, 0);
+    self->drivers[1] = new KartDriver(6, character, self->matrix, 0, 0, 2);
     if (self->drivers[0]) RenderObj_ItemStateMachine_Timed(self->drivers[0], 0, 0.0f, 0.0f);
     if (self->drivers[1]) RenderObj_ItemStateMachine_Timed(self->drivers[1], 0, 0.0f, 0.0f);
 }

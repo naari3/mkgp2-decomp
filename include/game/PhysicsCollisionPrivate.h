@@ -41,12 +41,6 @@ extern "C" {
 extern const PhysicsPlainVec g_enemyRunGroundCorners[4];
 extern void *Read_U32[];
 extern void *g_objCollChecker;
-extern float lbl_806DA42C, lbl_806DA444, lbl_806DA450;
-extern float lbl_806DA470, lbl_806DA474, lbl_806DA478, lbl_806DA47C;
-extern float lbl_806DA480, lbl_806DA484, lbl_806DA488, lbl_806DA48C;
-extern float lbl_806DA490, lbl_806DA494, lbl_806DA498;
-extern float lbl_806DA49C, lbl_806DA4A0, lbl_806DA4A4;
-extern double lbl_806DA458, lbl_806DA460;
 void *KartController_GetRenderObj(void *);
 PhysicsCollisionCar *GetPlayerCarBySlot(int);
 void Mtx4x4_TransposeTo4x3(const void *, void *);

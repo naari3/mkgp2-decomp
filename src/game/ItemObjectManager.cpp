@@ -3,6 +3,8 @@
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
 #include "game/types/clNormal3D.h"
+#include "game/AnimState.h"
+#include "game/JointByName.h"
 #include "game/clNormal3D.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -249,7 +251,6 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-void AnimStatePool_FreeAll(void);
 }
 #define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
@@ -430,7 +431,6 @@ void ItemObjectManager::RenderImpl()
 #include "game/types/ItemObjectManager.h"
 
 extern void ItemHitRegistry_PruneStale(void);
-extern int JointByName_GetWorldPosition(Vec *out, void *sprite, const char *joint);
 extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
 
 void ItemObjectManager::TickActiveItems()

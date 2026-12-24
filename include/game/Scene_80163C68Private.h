@@ -4,6 +4,8 @@
 // This caller passes the full integer alpha, before the callee narrows it.
 #define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
 #include "game/DemoKartScene.h"
+#include "game/LakituStart.h"
+#include "game/LapBanner.h"
 #include "game/Scene3D.h"
 #undef DebugDraw_ScreenFill
 
@@ -14,10 +16,8 @@ extern void *g_itemBoxManager;
 extern void *g_screenEffect;
 extern int g_totalLaps;
 extern int g_currentLap;
-void Object_RenderJObjIfWithinRange(void *);
 void Jyugemu_Flag_Render(void *);
 void Jyugemu_ReverseFlag_Render(void *);
-void LapBannerScene_RenderIfActive(void *);
 void AISystem_RenderAll(void *, int);
 void CollisionMgr_Render(void *);
 void SoundDirection_DebugDraw();

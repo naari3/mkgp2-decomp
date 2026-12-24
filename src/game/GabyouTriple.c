@@ -64,7 +64,8 @@ extern double atan(double x);
 extern double sin(double x);
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
 extern void *DrawEffect_SpawnDirect(void *factory);
-extern void DrawEffect_Free(void *effect);
+struct DrawEffect;
+extern void DrawEffect_Free(struct DrawEffect *effect);
 extern void EffectVfx7F_PulseFan_Tick(void);
 extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *time);
@@ -111,7 +112,8 @@ extern ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
 extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
+struct Vec;
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 
 void GabyouTripleParent_Update(ItemObject *self)

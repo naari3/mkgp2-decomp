@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
@@ -42,9 +43,6 @@ static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec 
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 void SpriteSlot_TickAnim(struct SpriteSlot *);
-void JointByName_GetMatrix4x4Transposed(Matrix4 *, void *, const char *);
-void JointByName_GetLocalMatrix4x3(float *, void *, const char *);
-void JointByName_GetWorldPosition(Vec *, void *, const char *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
 #ifdef __MWERKS__
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
@@ -286,7 +284,8 @@ signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 int ItemAlias_HitRemapLookup(int);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-void Effect_TwoChild_Res8F_Update(void *);
+struct DrawEffect;
+void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
 
 static inline void Recover(ItemObject *item, int kind)
@@ -720,11 +719,11 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             int i = childIndex;
             if (context->children[i]) {
                 if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL) {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(&jointMatrix, &item->sprite, "bom_small2_right_time_joint");
-                    else JointByName_GetMatrix4x4Transposed(&jointMatrix, &item->sprite, "bom_small2_left_time_joint");
+                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "bom_small2_right_time_joint");
+                    else JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "bom_small2_left_time_joint");
                 } else {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(&jointMatrix, &item->sprite, "item_right_time_joint");
-                    else JointByName_GetMatrix4x4Transposed(&jointMatrix, &item->sprite, "item_left_time_joint");
+                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "item_right_time_joint");
+                    else JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "item_left_time_joint");
                 }
                 Matrix4_Identity(rotationMatrix.m);
                 Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix.m, rotationMatrix.m);
@@ -753,7 +752,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
     }
     case ITEM_HANDLE_KIN:
         if (context->children[0]) {
-            JointByName_GetLocalMatrix4x3(context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
+            JointByName_GetLocalMatrix4x3((float (*)[4])context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
             Vec3_Copy(&context->children[0]->position, &item->position);
             context->children[0]->scale = item->scale;
             context->children[0]->sprite.alpha = item->sprite.alpha;

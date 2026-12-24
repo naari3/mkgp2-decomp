@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/ItemEffectBus.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -103,8 +104,8 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
  * scales its joints along keyframe curves. */
 
 
-extern void DrawEffect_Free(void *effect);
-extern void ItemEffectBus_OrMask(void *bus, ItemEffectMask mask);
+struct DrawEffect;
+extern void DrawEffect_Free(struct DrawEffect *effect);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifdef __MWERKS__
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
@@ -664,8 +665,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
-extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(void *e, Vec *pos, float scale, float alpha);
-extern void VfxEffect_UpdateChildVisScale_Helper(void *e, Vec *pos, float scale, float alpha);
+extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(struct DrawEffect *e, Vec *pos, float scale, float alpha);
+extern void VfxEffect_UpdateChildVisScale_Helper(struct DrawEffect *e, Vec *pos, float scale, float alpha);
 
 void Item_Tick_Kumo(ItemObject *self)
 {

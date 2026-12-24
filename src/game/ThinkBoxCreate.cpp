@@ -292,7 +292,7 @@ extern float GetBaseSpeedMax(clEnemyParam *, int, int);
 extern float *EnemyParam_GetKartSpeedScales(void);
 extern void KartController_SetTargetSpeed(struct clEnemyThink *, float, float);
 extern KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
-extern int AI_GetLapDifference(void *);
+extern int AI_GetLapDifference(struct clEnemyThink *);
 extern float AI_CalcDistanceSpeedBonus(int, int, int);
 extern float AI_CalcLapSpeedBonus(int, int, int, int);
 static inline void SetSpeed(struct clEnemyThink *ctrl, float min, float max) {
@@ -317,7 +317,7 @@ static inline float LapBonus(struct clEnemyThink *ctrl, int kart) {
 extern "C"{
 clCarObject *GetPlayerCarBySlot(int);
 void AIItemSlot_UpdateAll();
-int AI_GetCollidedObject(void *);
+int AI_GetCollidedObject(struct clEnemyThink *);
 }
 extern "C"{
 static inline clCarObject *FindLast() {
@@ -678,8 +678,8 @@ static inline float StartSpeed(int kart) {
     return 10.0f * (1000.0f * TuningFactor(kart));
 }
 extern "C"{
-unsigned char AI_HasItemBoxHit(void *);
-void AI_SetItemBoxHit(void *, int);
+unsigned char AI_HasItemBoxHit(struct clEnemyThink *);
+void AI_SetItemBoxHit(struct clEnemyThink *, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
 static inline int *ItemList(int kart) {
@@ -972,11 +972,11 @@ C_REGION_END
 extern "C"{
 extern int g_totalLaps;
 KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
-int AI_GetLapDifference(void *);
+int AI_GetLapDifference(struct clEnemyThink *);
 unsigned char AI_CheckItemSuppression(int, int, int);
-unsigned char AI_HasItem(void *);
-float AI_GetYaw(void *);
-int AI_GetItemType(void *);
+unsigned char AI_HasItem(struct clEnemyThink *);
+float AI_GetYaw(struct clEnemyThink *);
+int AI_GetItemType(struct clEnemyThink *);
 #ifdef __MWERKS__
 unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 #else
@@ -1198,15 +1198,15 @@ void AI_SetPosition(struct clEnemyThink *kart, int v);
 void AI_SetItemRestore(struct clEnemyThink *kart, int v);
 }
 extern "C"{
-unsigned char AI_HasItemBoxHit(void *);
-void AI_SetItemBoxHit(void *, int);
+unsigned char AI_HasItemBoxHit(struct clEnemyThink *);
+void AI_SetItemBoxHit(struct clEnemyThink *, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
 extern "C"{
-int AI_GetPosition(void *);
-float AI_GetYawF(void *);
-float AI_GetMatrixYaw(void *);
-unsigned char AI_IsItemIdle(void *);
+int AI_GetPosition(struct clEnemyThink *);
+float AI_GetYawF(struct clEnemyThink *);
+float AI_GetMatrixYaw(struct clEnemyThink *);
+unsigned char AI_IsItemIdle(struct clEnemyThink *);
 KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
 }
 static inline int ItemAt(const int *items, unsigned int index) {
@@ -1345,10 +1345,10 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
 
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
 extern "C"{
-extern unsigned char AI_HasItem(void *);
+extern unsigned char AI_HasItem(struct clEnemyThink *);
 extern unsigned char AI_CheckItemSuppression(int, int, int);
-extern float AI_GetYaw(void *);
-extern int AI_GetItemType(void *);
+extern float AI_GetYaw(struct clEnemyThink *);
+extern int AI_GetItemType(struct clEnemyThink *);
 #ifdef __MWERKS__
 extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 #endif

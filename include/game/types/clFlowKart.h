@@ -8,7 +8,7 @@ struct Sprite;
 struct clCamera;
 struct LObjList;
 struct TextManager;
-struct FKDriver;
+struct KartDriver;
 
 struct FKVec { float x, y, z; };
 
@@ -24,7 +24,7 @@ public:
     float timeLeft;
     clCamera* scene;
     LObjList* model;
-    FKDriver* drivers[2];
+    KartDriver* drivers[2];
     float matrix[12];
     FKVec position;
     Sprite* sprites[6];

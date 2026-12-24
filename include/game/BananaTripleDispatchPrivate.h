@@ -2,6 +2,7 @@
 #define GAME_BANANATRIPLEDISPATCH_PRIVATE_H
 
 #include "game/types/ItemObject.h"
+#include "game/JointByName.h"
 #include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/BananaWork.h"
@@ -24,7 +25,6 @@ static inline void Mtx44_Translate_ByValue(float a0[4][4], float a1[4][4], Vec a
 #define Mtx44_Translate Mtx44_Translate_ByValue
 extern void DbgScene_CopyMatrix3x4Transpose(void *, float [4][4]);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *);
-extern void JointByName_GetWorldPosition(Vec *, void *, char *);
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(ItemObject *, Vec, float, float);
 #else

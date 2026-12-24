@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_NSWAKEUP_H
 #define GAME_TYPES_NSWAKEUP_H
 #include "game/types/pmf.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/StrPcbDevice.h"
 #include "game/TextDraw801F.h"
 #include "game/ServiceButtonPrivate.h"
@@ -87,9 +88,6 @@ int NamCam_GetImageHandle(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
 int NamCam_TickShutdownCountdown();
 void *AllocArray(unsigned int);
-void TexMgr_Init(void *);
-void *TextRenderer_GetInstance();
-void TextRenderer_Draw(void *, TextManager *, int);
 int OSDisableInterrupts();
 void OSRestoreInterrupts(int);
 int vsprintf(char *, const char *, va_list);

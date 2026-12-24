@@ -2508,7 +2508,7 @@ extern int g_cupId,g_roundIndex;
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 int HeapStats_DumpForTag(const char *,int);
 KartModelFiles *GetKartModelNameEntry(int,int);
-void *GetRaceContextPtr(void);
+struct RaceContextSlot *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);
 HSD_JObj *ResolveJointByName(clNormal3D*,const char*);

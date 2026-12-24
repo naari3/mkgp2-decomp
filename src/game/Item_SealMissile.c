@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
@@ -48,7 +49,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern float Vec3_HorizontalYawTo(void *a, void *b);
 extern float Vec3_PitchTo(void *a, void *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 extern float Vec3_DistanceSqrt(void *a, void *b);
@@ -651,17 +651,18 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 }
 
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec a, Vec b, int flag, float s);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
+struct Vec;
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 struct KartDriver;
-extern void ItemHit_Dispatch(struct ItemObject *self, int kind, void *pos, struct KartDriver *kart);
+extern void ItemHit_Dispatch(struct ItemObject *self, int kind, struct Vec *pos, struct KartDriver *kart);
 extern float Vec3_ToYaw(void *v);
 #ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, struct KartDriver *target, Vec pos, Vec v);
+extern void Item_ComputeYawRelativeApproach(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(void *, struct KartDriver *, Vec *, Vec *);

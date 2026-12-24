@@ -6911,6 +6911,69 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A pragma or a mark may be standing in for a literal (12-24, fable thread)
+
+- KartPhysics_GroundedMovement (clEnemyRunInterface.cpp) had `#pragma
+  opt_common_subs off` and a register allocation mark on its first waypoint
+  read. Both were there because one constant, the 45 degree bend limit, was
+  read through `extern const float lbl_806DA4FC`. Two reads of an extern
+  label are a memory load, which common subexpression elimination merges
+  into one register; two uses of a literal are loaded where they are used,
+  as the target does. Turning elimination off un-merged the label, and the
+  rest of the function then had to be bent to what elimination would have
+  done by itself (a hand-computed byte offset to share `path + index * 16`).
+  With `45.0f` written in the source the function matches with default
+  settings and plain code.
+- So before working on a mark or an optimizer pragma in a function, look for
+  `lbl_806Dxxxx` float labels in it and try the values as literals first.
+  A literal needs no pool ownership: tools/postprocess_sdata2.py renames a
+  unit's anonymous `@N` .sdata2 objects to the shared pool's labels by
+  value, so `45.0f` links to lbl_806DA4FC as it is. (A value that the pool
+  holds twice is the case to check.) The `@N` extab keys of the unit do go
+  stale, since each literal takes a number: `python3 -I tools/fix_at_keys.py
+  --rank HEAD <src>` and `tools/extab_renumber.py --write <src>`.
+- What plain code needed once elimination was on, all found by compiling the
+  function without the pragma and looking at each place the target computes
+  a value twice:
+  - `K * old` multiplied out again after two loops: the operand was read
+    from the member again in between (`old = self->angularVelocity;` a
+    second time). The load itself is still shared, the product is not,
+    because the local was assigned again. An inline function called twice
+    does not do it (both expansions are merged), nor does swapping the
+    operands.
+  - `(max - min) / 45.0f * (45.0f - angle) + min` in an inline gave the
+    right instructions with two float registers exchanged; a local for the
+    quotient (`float range = (max - min) / 45.0f; return range * (45.0f -
+    angle) + min;`) fixes the fmadds operand order.
+  - `start.set(path[index].x, path[index].y, path[index].z)` written out at
+    the call; through an inline taking `path` and `index`, or through a
+    pointer or reference to `path[index]`, the product and one of the
+    aggregate's initial words exchange r10 and r12.
+- The whole unit then took its pool (0x806DA428..0x806DA54C, 68 reads, the
+  autodata file is gone). Every function's code is the target's with the
+  labels as literals, no pragma, and two more plain forms: `if (savedStep)`
+  instead of `savedStep != 0.0f` (the literal goes to the left of fcmpu
+  otherwise) and `float g = Tuned(x)` for the seven tuned globals.
+- The pool's order named a function that the source did not have. The
+  target has 1.0f and then the doubles 0.5 and 3.0 between PickRunChance's
+  60.0f and PhysicsState_RenewLine's 100000.0f, and neither function reads
+  them. Literals are numbered as functions are generated, under `-inline
+  deferred` from the end of the file to its start, so a function defined
+  between those two reads 60.0f, 1.0f, 0.5, 3.0 in that order: that is the
+  step along the heading (`speed / 60 / 60 / 60; if (speed < 1.0f) ...;
+  sqrt`), which the source had twice, as an inline of the grounded movement
+  and written out in KartPhysics_UpdateSmoothing. One plain `static void
+  TravelForward(self)` defined there and called from both gives the pool
+  order and the same code in both callers (the deferred inliner expands a
+  plain static). So when a pool has constants "too early", look for the
+  code that reads them in that order: it is probably one function, defined
+  at that place and expanded into its callers.
+- Two things the tool run needed: `OWN_POOL_DROP_WEAK=1` (std::sqrtf's weak
+  `_half` and `_three` sit at the front of the unit's .sdata2), and
+  lbl_806DA548 in symbols.txt was 8 bytes (its second word is the pad in
+  front of the next unit's pool), so the split "ended within a symbol"
+  until its size was 4.
+
 ## Per-function setting pragmas that are really the unit's flag (12-24)
 
 `#pragma push / use_lmw_stmw on / pop` around single functions was a

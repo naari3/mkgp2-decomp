@@ -1,4 +1,8 @@
 #include "game/types/WeatherSystem.h"
+#include "game/WarpZoneQuery.h"
+#include "game/RaceContext.h"
+#include "game/LakituStart.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
 #include "game/KartItem.h"
@@ -660,7 +664,6 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 #include "game/car.h"
-extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -721,8 +724,6 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
-extern void ItemObjectManager_PerFrameUpdate(void *);
-#include "game/LakituStart.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
@@ -881,8 +882,6 @@ extern "C" {
 extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
 extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
 extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);
-extern void *WarpDashMgr_GetInstance(int create);
-extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
@@ -1177,7 +1176,6 @@ extern "C++" void RRPathFollower::Update(const RRVec3 *pos) {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern unsigned long OSGetTick(void);
-extern char *RaceContextSlot_GetIfAlive(void *ctx, int slot);
 extern unsigned char Terrain_RaycastWall(RRVec3 *from, RRVec3 *to, RRVec3 *hit, RRVec3 *nrm);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1349,8 +1347,8 @@ extern "C++" void RIRival::Tactics() {
         }
         if (this->item != 0) {
             {
-                char *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), this->raceSlot);
-                *(int *)(slot + 0x90) = 0;
+                RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), this->raceSlot);
+                slot->target = 0;
             }
             if (KartMovement_EquipItem(this->car->GetDriver(), this->item)) {
                 this->aimFrames = this->info->aimFrames;
@@ -1479,7 +1477,6 @@ extern void ClRomTable_PurgeAll();
 #include "game/types/clObjCollChecker.h"
 #include "game/MemoryManager_Alloc.h"
 extern void Path_ResetCursorForKart(void *, int);
-extern void RankingTable_Init(void *);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
@@ -1745,8 +1742,8 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     accelScale = 0.0f;
     render = 0;
     for (i = 0; i < 0x80; i++) {
-        char *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-        if (slot != 0 && *(void **)(slot + 0xB4) == car->GetDriver()) {
+        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        if (slot != 0 && slot->ownerKart == car->GetDriver()) {
             raceSlot = i;
             break;
         }

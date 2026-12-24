@@ -574,7 +574,8 @@ extern void GXSetTevColorOp(int stage, int op, int bias, int scale, unsigned cha
 extern void GXSetTevSwapModeTable(int id, int r, int g, int b, int a);
 extern void GXSetTevSwapMode(int stage, int sel, int swap);
 extern void HSD_MObjSetTevStageCallback(int arg);
-extern void DrawEffect_ReleaseCallbackResources(void *drawEffect);
+struct DrawEffect;
+extern void DrawEffect_ReleaseCallbackResources(struct DrawEffect *drawEffect);
 extern void HSD_MObjClearOverride(void);
 }
 

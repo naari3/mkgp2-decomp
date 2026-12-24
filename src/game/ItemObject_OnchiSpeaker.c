@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -21,7 +22,6 @@ extern float BuildOrientationFromYaw(float);
 extern void DrawEffect_Free(DrawEffect *);
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
-extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 #ifdef __MWERKS__
@@ -475,7 +475,8 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 }
 
 #ifdef __MWERKS__
-extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(void *, Vec, float, float);
+struct DrawEffect;
+extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(void *, Vec *, float, float);

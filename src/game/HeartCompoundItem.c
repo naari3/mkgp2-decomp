@@ -9,6 +9,7 @@
  */
 
 #include "game/types/DrawEffect.h"
+#include "game/JointByName.h"
 #include "game/Item.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
@@ -28,7 +29,6 @@ extern double sin(double x);
 #include "game/clGame.h"
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-extern void JointByName_GetLocalMatrix4x3(Mtx34 *out, void *slot, const char *name);
 static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3((Vec *)out, (float (*)[4])m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #include "game/RaceContext.h"
@@ -230,7 +230,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
                             self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->fx != 0) {
-        JointByName_GetLocalMatrix4x3(&jm, &self->sprite, "heart_k_center_joint");
+        JointByName_GetLocalMatrix4x3(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
             Effect_CompoundRing_PlaceChildren(sub->fx, &jm, self->rotation.y,
                                               self->scale, self->sprite.alpha);

@@ -72,7 +72,7 @@ void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
-void *GetRaceContextPtr(void);
+struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
@@ -195,7 +195,7 @@ extern VObj *g_itemBoxManager;
 void SetPlayerCarObject(struct clCarObject *car);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
-void *GetRaceContextPtr(void);
+struct RaceContextSlot *GetRaceContextPtr(void);
 void SpriteHandle_ResetAll(void);
 }
 
@@ -629,7 +629,7 @@ extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern const float g_jumpDistanceHudPos[14];
-void *GetRaceContextPtr();
+struct RaceContextSlot *GetRaceContextPtr(void);
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
@@ -649,8 +649,8 @@ unsigned char IsRaceStarted();
 int MiniGame_GetTargetDistance();
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 
-void KartMovement_ResetOnGoal(void *);
-void KartMovement_ResetOnTimeout(void *);
+void KartMovement_ResetOnGoal(KartDriver *driver);
+void KartMovement_ResetOnTimeout(KartDriver *driver);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 #include "game/CObjLineBuffer.h"
 int NokoNokoChallenge_TransitionToResult(void *);

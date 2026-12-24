@@ -39,12 +39,14 @@ for (h, fn), rs in groups.items():
     ps = m.group(1).split(',')
     for r in rs: ps[int(r[3])] = re.sub(r'\b(?:const\s+)?void\s*\*', 'struct %s *' % r[4], ps[int(r[3])], count=1)
     s1 = s0[:m.start(1)] + ','.join(ps) + s0[m.end(1):]
-    for T in set(r[4] for r in rs):
-        if not re.search(r'^\s*(?:struct|class|typedef struct)\s+%s\b' % T, s1, re.M):
-            s1 = s1[:m.start()] + 'struct %s;\n' % T + s1[m.start():] if False else s1
+    missing = sorted(T for T in set(r[4] for r in rs)
+                     if not re.search(r'^\s*(?:struct|class|typedef struct)\s+%s\b' % T, s1, re.M))
+    if missing:
+        ls = s1.rfind('\n', 0, m.start()) + 1
+        s1 = s1[:ls] + ''.join('struct %s;\n' % T for T in missing) + s1[ls:]
     open(h, 'w', encoding='latin-1').write(s1)
     os.makedirs(S + '/trial', exist_ok=True)
-    us = objs(users(h))
+    us = objs([h] if h.endswith(('.c', '.cpp')) else users(h))
     for o in us:
         if os.path.exists(o): os.remove(o)
     r = subprocess.run(['ninja', '-k', '0'] + us, capture_output=True, text=True, errors='replace')

@@ -11,8 +11,8 @@ void operator delete(void *) throw();
 extern "C" {
 RaceSlot *RaceContextSlot_GetIfAlive(void *, int);
 int g_deguItemIndex;
-int GetAnimState(void *);
-unsigned char RenderObj_UseItem(void *, int, int);
+int GetAnimState(KartDriver *);
+unsigned char RenderObj_UseItem(KartDriver *, int, int);
 void *KartDriver_GetJObjRootIfReady(void *);
 float Vec3_Distance(Vec3 *, Vec3 *);
 unsigned char KartMovement_CanReceiveItem(int, int);

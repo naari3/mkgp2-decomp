@@ -227,7 +227,8 @@ SuikaBallObj::~SuikaBallObj()
  * its bounding box. The bounds are copied as words like the target. */
 extern "C" {
 
-extern unsigned char JObjTree_GetBounds(void *jobj, Vec3 *min, Vec3 *max);
+struct HSD_JObj;
+extern unsigned char JObjTree_GetBounds(struct HSD_JObj *jobj, Vec3 *min, Vec3 *max);
 extern void PSMTXIdentity(float m[3][4]);
 
 extern const Vec3 g_suikaBallZeroMin;

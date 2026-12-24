@@ -14,7 +14,6 @@ struct PhysicsGroundMatrix {
 };
 
 extern "C" {
-extern float lbl_806DA428, lbl_806DA43C, lbl_806DA4A8, lbl_806DA4AC;
 void QuadFrame_FromPackedCorners(float *, float *, float *);
 void Mtx34_Orthonormalize(void *);
 }

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -568,9 +569,9 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsigned char *name, float x, float y, float z);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const unsigned char *name);
 #ifdef __MWERKS__
-extern void VfxLaugh_Tick(void *e, Vec pos, unsigned char visible, float scale, float alpha);
+struct DrawEffect;
+extern void VfxLaugh_Tick(struct DrawEffect *e, Vec pos, unsigned char visible, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxLaugh_Tick(void *, Vec *, unsigned char, float, float);
@@ -657,7 +658,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
     SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)sChain6Joint, scale.x, scale.y, scale.z);
     SpriteSlot_TickAnim(&self->sprite);
     if (w->fx != 0) {
-        JointByName_GetWorldPosition(&jp, &self->sprite, (const unsigned char *)sEffectJoint);
+        JointByName_GetWorldPosition(&jp, &self->sprite, sEffectJoint);
         if (self->sprite.anim == 2 || self->sprite.anim == 3) {
             vis = self->sprite.animated;
         } else {
