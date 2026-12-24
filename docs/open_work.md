@@ -344,6 +344,16 @@ used to force an order.
   tools/extab_user_renames.json; (3) the `extern:` keys for the RTTI names
   (`@1619`, `@1621` in the merged numbering) make mwldeppc fail with an
   internal error at ELF_linker.c line 1993.
+- **The caption strings at the head of sdata2_806D9988.c (clFlowCard) and
+  sdata2_806DBFE0.c (ContinueScene)** are the same six (" ", "%d00円",
+  "作る", "する", "しない", "Please"), each at its pool's start: a header of
+  `static const char` captions that both files include. Taking them needs
+  the pools first, and own_pool.py refuses both (12-24 12:05Z): clFlowCard's
+  run holds the g_flowCardKeys*Ptr pointers (not a float, double or ASCII
+  string), and ContinueScene's .data changes with the literals.
+  clFlowCard's floats 640, 480, 320, 240, 1.0, -2, 270, 300, "E%d" are the
+  error panel's in the order DrawError uses them, the order the
+  CardPrintFlow merge above produces but its target does not.
 - **PlayerDataCard's .sdata2 strings**: they are this pool's tail, so they
   come with the merge above; as their own unit the order cannot match.
 - **clMnCardT01 (.sdata2 0x806DA7E4..0x806DA830)**: with the labels as
