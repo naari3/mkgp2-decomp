@@ -1029,7 +1029,8 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 
 
 /* ==== game/ItemObject_DecrementCategoryBudget.c (0x800dae88) ==== */
-extern void ItemCategoryBudget_Decrement(void *budget, int category);
+struct ItemUseStats;
+extern void ItemCategoryBudget_Decrement(struct ItemUseStats *budget, int category);
 void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 if (item != 0) {
 ItemCategoryBudget_Decrement(item->common.driver->itemStats, item->kind);

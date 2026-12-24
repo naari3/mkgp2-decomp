@@ -415,11 +415,12 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
 }
 
 /* ---- SpriteSlot_Render.c ---- */
-extern void Object_RenderJObjTree(void *object, int flags); /* SpriteSlot_Render is a draw callback that gets a void * */
+struct clNormal3D;
+extern void Object_RenderJObjTree(struct clNormal3D *object, int flags); /* SpriteSlot_Render is a draw callback: the model comes as void * */
 
 void SpriteSlot_Render(void *object)
 {
-    Object_RenderJObjTree(object, 7);
+    Object_RenderJObjTree((struct clNormal3D *)object, 7);
 }
 
 /* ---- SpriteSlot_TickAnim.c ---- */
