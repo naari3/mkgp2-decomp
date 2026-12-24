@@ -1,3 +1,4 @@
+#include "game/Tachometer.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* === extracted from auto_03_800AB17C_text === */

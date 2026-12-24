@@ -48,7 +48,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void WeatherSystem_OnFinish(int flag);
-void Tachometer_RenderDigits(void);
+#include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);

@@ -168,7 +168,7 @@ void clCSSceneNextRaceBT::Update() {
     } else {
         UiSE_CountdownTick((int)t);
     }
-    clTimerDisp_SetTime(ItemMsg_Get(), t);
+    ItemMsg_Get()->SetTime(t);
     time += 1.0f;
 }
 

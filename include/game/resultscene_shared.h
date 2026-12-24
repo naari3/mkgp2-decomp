@@ -159,7 +159,6 @@ extern "C" {
 
 extern "C" {
 #include "game/clFlowItem.h"
-extern void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
 extern int ReleaseResource(int id);

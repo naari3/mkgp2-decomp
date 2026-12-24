@@ -41,7 +41,7 @@ const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d0
 }
 
 extern "C" {
-extern const int g_countdownFrames;
+#include "game/clMnSetting.h"
 extern const int g_continueTimerStart = g_countdownFrames;
 }
 
@@ -116,7 +116,7 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
-    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / 60.0f);
+    ItemMsg_Get()->SetTime((float)timer / 60.0f);
     prompt.p->SetFrontPos(346.0f, 454.0f);
     prompt.p->SetFrontHandlePos(400.0f, 450.0f);
     prompt.p->SetBackPos(193.0f, 450.0f);
@@ -165,7 +165,7 @@ void clRsContinueTask::Select() {
     if (timer > 0) {
         timer--;
     }
-    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / 60.0f);
+    ItemMsg_Get()->SetTime((float)timer / 60.0f);
     UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);

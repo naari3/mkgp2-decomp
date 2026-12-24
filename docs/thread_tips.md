@@ -6984,6 +6984,21 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A pointer local keeps a float in memory where `&x` does not (12-24 20:28Z, fable thread)
+
+- EffectSteering.c, clActionDelay::Step: the target stores 0.0f to the
+  stack, lets the inlined `ESRing::Pop(float *out)` store the sample
+  there and reads it back at the end. `float out = 0.0f; ring.Pop(&out);`
+  keeps `out` in a register (260 bytes for 280), which the mark solved
+  with `volatile`. `float *p = &out; ring.Pop(p);` gives the target with
+  no volatile; so do `float &r = out; ... Pop(&r)` and a one-float class
+  whose constructor body assigns the member. Not enough: `float out[1]`
+  or a struct member with an initialiser (12 lines off), a union, a
+  constructor initialiser list, `*&out = 0.0f`, a zeroing inline, or the
+  whole exchange as an inline returning the value.
+- Use it wherever a mark says a value "stays on the stack" through an
+  inlined callee that takes its address.
+
 ## A by-value struct argument frees the declaration position in a C unit (12-24 19:05Z, fable thread)
 
 - GabyouTriple.c: the named constant `sTrailEnd` plus two locals

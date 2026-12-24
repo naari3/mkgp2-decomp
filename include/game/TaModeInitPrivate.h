@@ -63,7 +63,7 @@ extern const float lbl_806D47E0;
 extern const float lbl_806D47EC;
 extern const float lbl_806D47F4;
 
-extern int *HSD_RandSeedPtr;
+#include "sysdolphin/baselib/random.h"
 extern int g_raceSceneContextSwitch;
 extern int g_frameCounter;
 extern int g_vsPeerLap;
@@ -124,7 +124,7 @@ int Item_GetResourceId(int item);
 unsigned char PreloadResource(int id);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
-void Tachometer_Init(void);
+#include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);

@@ -89,7 +89,7 @@ inline void CoinContinue::Update() {
     case 3:
         break;
     }
-    clTimerDisp_SetTime(ItemMsg_Get(), timer);
+    ItemMsg_Get()->SetTime(timer);
     if (state != 1) {
         ChoicePanel_Update(detail.p, 0, 0);
     }

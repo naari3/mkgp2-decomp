@@ -29,7 +29,7 @@ struct ItemDisplay;
 class clRankLog;
 
 extern "C" {
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 extern const int g_continueTimerStart;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
@@ -51,7 +51,6 @@ bool CreditMgr_TryConfirmPlay(int slot);
 
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
-void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 
 
 void UiSE_CountdownTick(int t);

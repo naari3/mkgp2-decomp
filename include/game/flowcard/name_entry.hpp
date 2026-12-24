@@ -385,7 +385,7 @@ inline void NameEntry::Update() {
     if (timeLeft < 0.0f) {
         timeLeft = 0.0f;
     }
-    clTimerDisp_SetTime(GetFader(), timeLeft);
+    GetFader()->SetTime(timeLeft);
     if (state != 4 && state != 5 && timeLeft <= 0.0f) {
         Commit();
     }
@@ -466,7 +466,7 @@ inline void NameEntry::Draw() {
         SpriteHandle_DrawOnce(&rc, 7);
     }
     DrawKeyGroups(board);
-    clTimerDisp_Draw(GetFader());
+    GetFader()->Draw();
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Render();
     }
