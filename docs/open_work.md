@@ -424,6 +424,7 @@ headers list them).
 | KartInfoPanel, SwitchList | ItemInfoPanel_SetItem, DistanceSwitchList_Update | done 12-24 (lane 2): members (each sits among its class's own methods) |
 | clCSAnim (csAnim_Reset.cpp) | CSAnim_Reset | stays its own unit (lane 2, 12-24): as an inline member (or the inline C function) csAnim.cpp emits the out-of-line copy right after ResetTrack, its first user that needs one, where the target has it after the constructor |
 | ItemSelect (ItemSelect.cpp) | ItemSelect_DrawUIHelperIfActive, ItemBox_ProcessPickup | done 12-24 (lane 2): members |
+| SpriteAnimHandle (SpriteAnimParamBlock.cpp) | SpriteAnimParamBlock_SetAnimParamCached, SpriteAnimHandle_Flush | done 12-24 (lane 2): SetAnimParamCached is a member (98 calls in 7 units). Flush open: the header's inline Flush and this strong out-of-line C copy both exist |
 | others (SpriteHandle ResCtrl, CarBodyDamage C7ItemOwners, clCSSceneAttract SceneCache_*, DbgMenu, ThinkBoxCreate, single functions) | 1 to 4 each | thread_tips reasons for most; clCSSceneAttract is avoided |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)

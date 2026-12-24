@@ -8,7 +8,7 @@
  * SpriteAnimHandleDestroy.cpp and SpriteAnimHandleCtor.cpp).
  *
  * SpriteAnimHandle::SetKey                @ 0x8023EF38 (size 0x8C)
- * SpriteAnimParamBlock_SetAnimParamCached @ 0x8023EFC4 (size 0x98)
+ * SpriteAnimHandle::SetAnimParamCached    @ 0x8023EFC4 (size 0x98)
  * SpriteAnimHandle::Reload                @ 0x8023F05C (size 0x16C)
  *
  * SpriteAnimHandle:
@@ -57,17 +57,17 @@ void SpriteAnimHandle::SetKey(int key, int param) {
     }
 }
 
-void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *block, int oldParam, int newParam) {
+void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
     int i;
 
-    if (block->sprite) {
+    if (this->sprite) {
         for (i = 0; i < 50; i++) {
-            if (block->keys[i] == -1) {
+            if (this->keys[i] == -1) {
                 break;
             }
-            if (oldParam == block->params[i]) {
-                Sprite_SetAnimParam(block->sprite, oldParam, newParam);
-                block->params[i] = newParam;
+            if (oldParam == this->params[i]) {
+                Sprite_SetAnimParam(this->sprite, oldParam, newParam);
+                this->params[i] = newParam;
                 break;
             }
         }

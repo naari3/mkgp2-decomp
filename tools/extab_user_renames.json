@@ -524,6 +524,7 @@
     "@1870": "@eti_8002894C"
   },
   "src/game/clFlowRoulette.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "@328": "@etb_80014720",
     "@329": "@eti_80027E6C",
     "@407": "@etb_80014728",
@@ -860,6 +861,7 @@
     "@81": "@eti_80021E78"
   },
   "src/game/SpriteAnimParamBlock.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "extab_SpriteAnimParamBlock_Reload": "@etb_8001CDA4",
     "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C",
     "__nw__FUl": "Alloc",
@@ -1680,6 +1682,7 @@
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "StlList_InitEmpty"
   },
   "src/game/clFlowItem.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "@913": "@etb_8001C704",
@@ -3248,6 +3251,7 @@
     "@29": "PushPrompt_rodata_803607A8"
   },
   "src/game/ResultFx.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__RTTI__17clCSPartsInerface": "data_8048E548_data_806CF694",
     "__dt__11TextManagerFv": "TextManager_Dtor",
@@ -4023,6 +4027,7 @@
     "@583": "@eti_8002A2CC"
   },
   "src/game/clCSPartsContPlayerBT.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
@@ -7413,6 +7418,7 @@
     "@476": "global:sdata_806D0728_data_804EEC10"
   },
   "src/game/ResultFxScene.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6BC",
     "@265": "@etb_8000D764",
     "@266": "@eti_80025040",
@@ -7851,6 +7857,7 @@
     "@131": "@eti_8002AD70"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "#preserve_comment": "1",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__dt__Q23std56vector<P11TextManager,Q23std25allocator<P11TextManager>>Fv": "TextManagerVector_Dtor",
@@ -7931,6 +7938,7 @@
     "@1101": "sdata_806CF750_data_80490A7C"
   },
   "src/game/FlowCardCheck.cpp": {
+    "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nw__FUl": "Alloc",

@@ -142,16 +142,16 @@ static inline void ProcessItemInput(clFlowCCItem *page) {
 }
 
 static inline void SetCharaGroupFrame(SpriteAnimHandle *group, const int &which, int index) {
-    SpriteAnimParamBlock_SetAnimParamCached(group, 0x1D23, kCharaFrames[which][index][0]);
-    SpriteAnimParamBlock_SetAnimParamCached(group, 0x1D24, kCharaFrames[which][index][1]);
+    group->SetAnimParamCached(0x1D23, kCharaFrames[which][index][0]);
+    group->SetAnimParamCached(0x1D24, kCharaFrames[which][index][1]);
 }
 
 static inline void SetSpecialCharaCards(SpriteAnimHandle *group, int res) {
-    SpriteAnimParamBlock_SetAnimParamCached(group, 0x13B9, res);
-    SpriteAnimParamBlock_SetAnimParamCached(group, 0x13BA, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(group, 0x13BB, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(group, 0x13BC, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(group, 0x13BD, 0x1ECD);
+    group->SetAnimParamCached(0x13B9, res);
+    group->SetAnimParamCached(0x13BA, 0x1ECD);
+    group->SetAnimParamCached(0x13BB, 0x1ECD);
+    group->SetAnimParamCached(0x13BC, 0x1ECD);
+    group->SetAnimParamCached(0x13BD, 0x1ECD);
 }
 
 static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
@@ -168,7 +168,7 @@ static inline void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, c
         int res;
         for (int j = 0; j < 5; j++) {
             ResolveCharaCardResource(res, pd, id, j);
-            SpriteAnimParamBlock_SetAnimParamCached(group, kCharaParams[j], res);
+            group->SetAnimParamCached(kCharaParams[j], res);
         }
     } else {
         int res = 0x1422;
@@ -192,7 +192,7 @@ static inline void SetPageCharaGroup(clFlowCCCharaItem *page, int index) {
         int res;
         for (int j = 0; j < 5; j++) {
             ResolveCharaCardResource(res, pd, id, j);
-            SpriteAnimParamBlock_SetAnimParamCached(group, kCharaParams[j], res);
+            group->SetAnimParamCached(kCharaParams[j], res);
         }
     } else {
         int res = 0x1422;
@@ -243,11 +243,11 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     SpriteGroup_CreateOrInit(&grp[4], kDateGrp4, 0, kDateGrpPos[4].x, kDateGrpPos[4].y);
     SpriteGroup_CreateOrInit(&grp[5], kDateGrp5, 0, kDateGrpPos[5].x, kDateGrpPos[5].y);
     if (dateMode == 1) {
-        SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15F9, 0x15F7);
-        SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15D2, 0x1ECD);
+        grp[5]->SetAnimParamCached(0x15F9, 0x15F7);
+        grp[5]->SetAnimParamCached(0x15D2, 0x1ECD);
     } else {
-        SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15F8, 0x15F6);
-        SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15D2, 0x1ECD);
+        grp[4]->SetAnimParamCached(0x15F8, 0x15F6);
+        grp[4]->SetAnimParamCached(0x15D2, 0x1ECD);
     }
     for (i = 0; i < 12; i++) text[i] = new TextManager();
     text[0]->font = 1;
@@ -332,17 +332,17 @@ int clFlowCCDate::Update() {
         if (delta < 0 && dateMode == 0) {
             dateMode = 1;
             pageChanged = 1;
-            SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15F6, 0x15F8);
-            SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15F9, 0x15F7);
-            SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x1ECD, 0x15D2);
-            SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15D2, 0x1ECD);
+            grp[4]->SetAnimParamCached(0x15F6, 0x15F8);
+            grp[5]->SetAnimParamCached(0x15F9, 0x15F7);
+            grp[4]->SetAnimParamCached(0x1ECD, 0x15D2);
+            grp[5]->SetAnimParamCached(0x15D2, 0x1ECD);
         } else if (delta > 0 && dateMode == 1) {
             dateMode = 0;
             pageChanged = 1;
-            SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15F8, 0x15F6);
-            SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x15F7, 0x15F9);
-            SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15D2, 0x1ECD);
-            SpriteAnimParamBlock_SetAnimParamCached(grp[5], 0x1ECD, 0x15D2);
+            grp[4]->SetAnimParamCached(0x15F8, 0x15F6);
+            grp[5]->SetAnimParamCached(0x15F7, 0x15F9);
+            grp[4]->SetAnimParamCached(0x15D2, 0x1ECD);
+            grp[5]->SetAnimParamCached(0x1ECD, 0x15D2);
         }
         if (pageChanged) { UiSE_SelectChange(); flashTimer = 120; }
     } else {
@@ -603,10 +603,10 @@ void clFlowCCItem::Select(int delta) {
         } while (pd->unlockFlags[kCards[cursorRow][cursorColumn]] != 1);
         int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[cursorRow][cursorColumn]);
         int res = (short)Item_GetIconSprite(item, 0);
-        SpriteAnimParamBlock_SetAnimParamCached(grp[4], resId, res);
+        grp[4]->SetAnimParamCached(resId, res);
         SpriteAnim_SetFlag(grp[4]->sprite, 1);
         PositionSelection();
-        SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, res);
+        grp[1]->SetAnimParamCached(resId, res);
         TexMgr_SetTexture(text[4], Item_GetLocalizedName(item));
         TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
         TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
@@ -614,7 +614,7 @@ void clFlowCCItem::Select(int delta) {
         int param = Item_GetOverlayIcon(item);
         int anim = -1;
         if (param >= 0) anim = param + 0x1E1D;
-        SpriteAnimParamBlock_SetAnimParamCached(grp[1], paramId, anim);
+        grp[1]->SetAnimParamCached(paramId, anim);
         resId = res;
         paramId = anim;
     }
@@ -718,8 +718,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
         TexMgr_SetTexture(text[5], "");
         TexMgr_SetTexture(text[6], "");
         TexMgr_SetTexture(text[7], "");
-        SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, 0x1ECD);
-        SpriteAnimParamBlock_SetAnimParamCached(grp[1], paramId, 0x1ECD);
+        grp[1]->SetAnimParamCached(resId, 0x1ECD);
+        grp[1]->SetAnimParamCached(paramId, 0x1ECD);
     }
     if (isJapanese()) {
         TexMgr_SetPos(text[3], 365.0f, kItemTextPos[3].y);
@@ -826,8 +826,8 @@ void clFlowCCCharaItem::Select(int delta) {
                 TexMgr_SetTexture(text[5], "");
                 TexMgr_SetTexture(text[6], "");
                 TexMgr_SetTexture(text[7], "");
-                SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, 0x1ECD);
-                SpriteAnimParamBlock_SetAnimParamCached(grp[1], paramId, 0x1ECD);
+                grp[1]->SetAnimParamCached(resId, 0x1ECD);
+                grp[1]->SetAnimParamCached(paramId, 0x1ECD);
             }
             return;
         }
@@ -835,8 +835,8 @@ void clFlowCCCharaItem::Select(int delta) {
             ? PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(kCharaGroups[which][cursorGroup], cursorSlot + 1))
             : PlayerData_ResolveUnlockedIdByIndex(pd, 60);
         short res = Item_GetIconSprite(item, 0);
-        SpriteAnimParamBlock_SetAnimParamCached(grp[8], resId, res);
-        SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, res);
+        grp[8]->SetAnimParamCached(resId, res);
+        grp[1]->SetAnimParamCached(resId, res);
         TexMgr_SetTexture(text[4], Item_GetLocalizedName(item));
         TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
         TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
@@ -844,7 +844,7 @@ void clFlowCCCharaItem::Select(int delta) {
         int anim = Item_GetOverlayIcon(item);
         int newParam = -1;
         if (anim >= 0) newParam = anim + 0x1E1D;
-        SpriteAnimParamBlock_SetAnimParamCached(grp[1], paramId, newParam);
+        grp[1]->SetAnimParamCached(paramId, newParam);
         resId = res;
         paramId = newParam;
         float x = slots[cursorGroup % 2][cursorSlot];
@@ -905,19 +905,19 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
             int idx = i + 1;
             int j;
             for (j = 3; j > rank; j--) {
-                SpriteAnimParamBlock_SetAnimParamCached(grp[idx], kGPRankParams[j][0], 0x1ECD);
-                SpriteAnimParamBlock_SetAnimParamCached(grp[idx], kGPRankParams[j][1], 0x1ECD);
+                grp[idx]->SetAnimParamCached(kGPRankParams[j][0], 0x1ECD);
+                grp[idx]->SetAnimParamCached(kGPRankParams[j][1], 0x1ECD);
             }
             int m = rank;
             if (rank >= 4) {
                 m = 3;
             }
             for (j = m; j >= 0; j--) {
-                SpriteAnimParamBlock_SetAnimParamCached(grp[idx], kGPRankParams[j][1], 0x15EB);
+                grp[idx]->SetAnimParamCached(kGPRankParams[j][1], 0x15EB);
             }
             if (rank >= 4) {
-                SpriteAnimParamBlock_SetAnimParamCached(grp[idx], 0x15C8, 0x15FD);
-                SpriteAnimParamBlock_SetAnimParamCached(grp[idx], kGPCupAnim[i], kGPCupAnim[i] + 1);
+                grp[idx]->SetAnimParamCached(0x15C8, 0x15FD);
+                grp[idx]->SetAnimParamCached(kGPCupAnim[i], kGPCupAnim[i] + 1);
             }
         }
     }
@@ -1069,19 +1069,19 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     SpriteGroup_CreateOrInit(&grp[0], kBattleGrp0, 0, kBattleGrpPos[0].x, kBattleGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kBattleGrp1, 0, kBattleGrpPos[1].x, kBattleGrpPos[1].y);
     SpriteGroup_CreateOrInit(&grp[2], kBattleGrp2, 0, kBattleGrpPos[2].x, kBattleGrpPos[2].y);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x159D, 0x1ED3);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x159C, 0x1ED1);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x159B, 0x1ECF);
+    grp[1]->SetAnimParamCached(0x159D, 0x1ED3);
+    grp[1]->SetAnimParamCached(0x159C, 0x1ED1);
+    grp[1]->SetAnimParamCached(0x159B, 0x1ECF);
     short d;
     d = pd->wins < 100 ? 0x1ECD : pd->wins / 100 % 10 + 0x159B;
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x1ED3, d);
+    grp[1]->SetAnimParamCached(0x1ED3, d);
     d = pd->wins < 10 ? 0x1ECD : pd->wins / 10 % 10 + 0x159B;
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x1ED1, d);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x1ECF, pd->wins % 10 + 0x159B);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15B0, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15A8, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15A7, 0x1ECD);
-    SpriteAnimParamBlock_SetAnimParamCached(grp[1], 0x15A6, 0x1ECD);
+    grp[1]->SetAnimParamCached(0x1ED1, d);
+    grp[1]->SetAnimParamCached(0x1ECF, pd->wins % 10 + 0x159B);
+    grp[1]->SetAnimParamCached(0x15B0, 0x1ECD);
+    grp[1]->SetAnimParamCached(0x15A8, 0x1ECD);
+    grp[1]->SetAnimParamCached(0x15A7, 0x1ECD);
+    grp[1]->SetAnimParamCached(0x15A6, 0x1ECD);
     for (int i = 0; i < 7; i++) {
         text[i] = new TextManager();
     }
