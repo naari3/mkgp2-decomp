@@ -7016,11 +7016,12 @@ The same `Tuned` is in clEnemyThink.cpp and clEnemyRunInterface.cpp (lane
 - Header copies left: PathCursor.h (PathCursor's own, many users) and the
   KART_SPEED_ROOT macro of kartmove/speed_private.h (labels for the
   doubles, KartMovement is parked).
+- ShadowAreaMgr.cpp and Item.c followed once MathInline.h stopped
+  including game/types/Vec3f.h (ShadowAreaMgr has a Vec3f class of its
+  own); CarBodyDamage.cpp, RaceContext.cpp, WarpDashMgr.cpp and MathLib.c
+  had been getting Vec3f through it and now include it themselves.
 - Not done: Terrain.c (its copy names the 0.5 and 3.0 doubles by label,
-  the shared one differs), ShadowAreaMgr.cpp (MathInline.h includes
-  game/types/Vec3f.h, whose `typedef Vec3 Vec3f` collides there), Item.c
-  (its copy has the shared name already, the header does not compile in
-  its place). Not tried: MathLib.c (lane 3), car.cpp (lane 1),
+  the shared one differs). Not tried: MathLib.c (lane 3), car.cpp (lane 1),
   clEnemyThink.cpp and clEnemyRunInterface.cpp (lane 1); in those the
   root is often part of a larger helper with a reference result.
 - Reference counters that stay (tried 17:36Z, all same size, registers

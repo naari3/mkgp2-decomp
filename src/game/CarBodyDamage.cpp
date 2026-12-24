@@ -25,6 +25,7 @@
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
+#include "game/types/Vec3f.h"
 #include "game/MathInline.h"
 #include "game/C7ItemCtorPrivate.h"
 

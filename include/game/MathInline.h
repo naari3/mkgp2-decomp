@@ -1,8 +1,6 @@
 #ifndef GAME_MATHINLINE_H
 #define GAME_MATHINLINE_H
 
-#include "game/types/Vec3f.h"
-
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
 static inline float MathInline_sqrtf(float x)
 {
