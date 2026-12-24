@@ -6984,6 +6984,27 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Local sqrtf copies and a reference-result helper (12-24 17:40Z, fable thread)
+
+- Eight units defined the MSL sqrtf inline (`__frsqrte`, three Newton
+  steps, `volatile float y`) under a name of their own. Replacing the
+  definition by `#include "game/MathInline.h"` at the same place and the
+  calls by `MathInline_sqrtf` gives the same object in Scene3D.c,
+  QuadFrame.cpp, clObjCollChecker.cpp, CarBodyDamage.cpp (ArmAxisRoot),
+  clMrrDisp2.cpp, Item_Kamen.c, clCGameDN.cpp and KartMovement.cpp.
+- Not done: Terrain.c (its copy names the 0.5 and 3.0 doubles by label,
+  the shared one differs), ShadowAreaMgr.cpp (MathInline.h includes
+  game/types/Vec3f.h, whose `typedef Vec3 Vec3f` collides there), Item.c
+  (its copy has the shared name already, the header does not compile in
+  its place). Not tried: MathLib.c (lane 3), car.cpp (lane 1),
+  clEnemyThink.cpp and clEnemyRunInterface.cpp (lane 1); in those the
+  root is often part of a larger helper with a reference result.
+- HomingMarker.cpp: `PulsePhase(float sample, float &out)` was not needed.
+  Pulse computing on its own parameter, and the lock-on case on its own
+  local (`float t = WrapFloat(...); if (t >= 5.0f) t = ...`), give the same
+  object. Forms that return the value from a second helper differ by 10
+  to 19 bytes.
+
 ## Shapes with no mark: `self = this`, helper inlines, comments that name registers (12-24 17:05Z, fable thread)
 
 - **`T *self = this;` at the top of a member function** (106 in 29 files,
