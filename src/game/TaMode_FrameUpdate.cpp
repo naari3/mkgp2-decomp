@@ -197,11 +197,6 @@ extern class clShadow *g_raceCamera;
 static void * &g_raceCamera = *(void * *)&::g_raceCamera;
 #endif
 
-#ifdef __MWERKS__
-void SetActiveCamera(void *cam, int flag);
-#else /* this namespace declares SetActiveCamera with other types: a view of the same object */
-static inline void SetActiveCamera(void * a0, int a1) { ((void (*)(void *, int))&::SetActiveCamera)(a0, a1); }
-#endif
 void ItemShowcase_dtor(void *p, int flag);
 void ProcessSystemTick(const char *msg);
 void Tachometer_Destroy(void);
@@ -418,7 +413,7 @@ clGameTimeAttack::~clGameTimeAttack()
         delete (WeatherSystem *)tadtor::g_weatherSystem;
         tadtor::g_weatherSystem = 0;
     }
-    tadtor::SetActiveCamera(0, 0);
+    ::SetActiveCamera(0, 0);
     delete tadtor::g_taGhostCar;
     MemoryManager_Free(tadtor::g_taGhostFileData);
     tadtor::g_taGhostCar = 0;

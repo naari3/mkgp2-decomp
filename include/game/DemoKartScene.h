@@ -108,7 +108,7 @@ int SceneDrawList_RegisterArchive(void *archive, int layer);
 void SceneDrawList_Reset(void);
 void TransparentDraw_RemoveByOwner(int handle);
 void TransparentDraw_SortAndDispatch(void);
-void SetActiveCamera(int a, int b);
+#include "game/BootDispatcher.h"
 void SetPlayerCarObject(struct clCarObject *car);
 void clDrawMan_Buckets_Reset(DrawMan *dm);
 void clDrawMan_EndFrame_NoOp(DrawMan *dm);
