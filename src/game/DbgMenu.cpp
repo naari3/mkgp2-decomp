@@ -303,7 +303,10 @@ class clHidaka_test02;
 extern "C" {
 /* Joints of the test course. The ten names open the unit's .rodata and no
  * code reads them, so whatever held them was written when the file was
- * parsed and dropped afterwards. ASSUMED: a static list nothing uses. */
+ * parsed and dropped afterwards. CourseEnvironment.cpp's zone object lists
+ * name the same ten joints in the same order and also open that unit's
+ * .rodata with them, so both files got them from one header.
+ * ASSUMED: a static list nothing uses here, until that header exists. */
 static const char *s_testCourseJointNames[10] = {
     "test_course_ph_pos_a_joint",
     "test_course_ph_pos_b_joint",
