@@ -31,8 +31,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
-#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
+#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 

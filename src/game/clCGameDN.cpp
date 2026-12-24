@@ -892,7 +892,7 @@ void clCGameDN::Draw() {
             }
         }
         hud->DrawMasked(g_hudPartMask16);
-        ((HudManager *)hud)->DrawAll();
+        hud->DrawAll();
         TransitionEffect_RenderPass(GetTransition(), 1);
         HSD_StateInvalidate(0x7F);
     }

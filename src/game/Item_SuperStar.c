@@ -14,8 +14,7 @@ extern void Effect_KartOrbitSpark_Update(struct DrawEffect *);
 #include "game/DrawEffectHitFx.h"
 #endif
 #include "game/DrawEffectSpawn.h"
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarSpriteClass = 0x93;
 float g_superStarHandScale = 1.5f;
@@ -93,8 +92,7 @@ extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float s
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &pos, scale, alpha); }
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
-static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec pos, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(self, &pos, &rot, flag, scale); }
-#define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
+#include "game/byvalue/Item_RenderHandheldByCharacter.h"
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);

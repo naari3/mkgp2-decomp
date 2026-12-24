@@ -49,11 +49,11 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, floa
 
 
 void ResCtrl_Clear(ResCtrl *);
-int SpriteHandle_CreateDefault(ResCtrl *, int);
-void SpriteHandle_SetActiveFlag(int, int);
+int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
+void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 void SpriteHandle_SetCornerAlpha(int, int);
-void SpriteHandle_RecomputeCull(int);
-void SpriteHandle_Destroy(int);
+void SpriteHandle_RecomputeCull(int h);
+void SpriteHandle_Destroy(int h);
 
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
@@ -63,7 +63,7 @@ void Rand_SetSeedDebug(unsigned int);
 int Rand15();
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
-int Item_GetIconSprite(int, unsigned char *);
+unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
 int Item_GetOverlayIcon(int);
 int Item_GetTier(int);
 void UI_PlaySeDecide(void);

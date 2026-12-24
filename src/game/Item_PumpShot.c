@@ -14,13 +14,13 @@
 struct Vec;
 extern void Item_BendVelocityByGroundProbe(struct Vec *vel, float *pos, float yaw, float k1, float k2);
 #include "game/ItemObjectManager.h"
-extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 struct KartDriver;
-extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, struct KartDriver *b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectSpawn.h"
 extern void TwinSpriteOverlay_Update(struct DrawEffect *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -29,11 +29,11 @@ extern void TwinSpriteOverlay_Update(struct DrawEffect *);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag) { SoundMgr_PlaySE_Positional(se, (float *)&pos, flag); }
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
-extern int Item_CheckWallCollision(ItemObject *self, struct Vec *out, struct Vec *out2);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
+extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 #include "game/clGame.h"
 
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
@@ -269,7 +269,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/SpriteSlot.h"
 extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 void Item_Tick_PumpShot(ItemObject *self)
 {
@@ -338,10 +338,8 @@ extern void KartBurstShard_SpawnSet(struct DrawEffect *);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
 extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
+#include "game/byvalue/Mtx44_Translate.h"
 extern void Mtx_TransposeToMtx44(void *, void *src);
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */

@@ -29,7 +29,7 @@ static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_L
 extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
@@ -39,12 +39,10 @@ extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
-extern int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
-extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
+extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
-static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *height, void *normal) { return ItemObject_GetGroundTypeAt(&pos, height, normal); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 /* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
  * Item_Tick_MameBlock expands. Their stand-alone copies come first in the
@@ -254,11 +252,9 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec a0, void *
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern void ItemTracker_ReleaseLock(ItemObject *);
-extern int Item_CheckWallCollision(ItemObject *, Vec *, int);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
-static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_BounceOffWall.h"
 
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Vec wall;
@@ -339,8 +335,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 float g_mameBlockHeldScale = 2.0f;
 #include "game/SpriteSlot.h"
 struct SpriteSlot;
-extern void Item_RenderHandheldByCharacter(ItemObject *, const Vec *, const Vec *, int, float);
-extern void Item_InitLaunchFromKart(float, float, ItemObject *, Vec *);
+extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, const Vec *rotation, int mode, float baseScale);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
 extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);

@@ -38,11 +38,10 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, V
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern struct ItemObject *ItemObject_AllocGabyou(void);
-extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
+extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 extern void Effect_Cluster16_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
@@ -52,14 +51,10 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_BounceOffWall.h"
 extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float a, float b, float c);
 
 static inline float sinf(float x)
@@ -76,22 +71,20 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 }
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 extern void Effect_SpinBurst_Update(struct DrawEffect *);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 extern void Item_PrepareHitRebound(ItemObject *self, struct Vec *a, struct Vec *b, void *c);
-extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, struct KartDriver *b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_AddNormalizedXZ(ItemObject *, struct Vec *, Vec *);
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, struct Vec *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
-#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
+#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *e, Vec pos, float scale, float alpha);

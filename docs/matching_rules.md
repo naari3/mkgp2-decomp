@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-24 23:05Z: the by-value helper copies of the item and effect
+  units (`extern` + `static inline X_ByValue` + `#define X X_ByValue`, the
+  same three lines in up to 30 files) live in `include/game/byvalue/X.h`,
+  one header per function. A caller includes the ones it needs; the unit
+  that defines `X` must not. Details: docs/thread_tips.md, "By-value
+  helpers in one header each".
 - 2026-12-24 14:30Z: `game/ItemSelectChoiceInit.cpp` is gone, joined into
   `game/clFlowItem.cpp` as its first definition (RefillChoice's
   constructor). A `[unit-claim]` on clFlowItem.cpp covers it.

@@ -18,10 +18,8 @@
 typedef float Mtx44[4][4];
 
 #include "game/DrawEffectSpawn.h"
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/byvalue/Mtx44_Translate.h"
 extern void Effect_SeC2_PositionalUpdate(struct DrawEffect *);
 extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *e, Mtx44 m, float speed);
 
@@ -297,10 +295,8 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 
 extern const Vec g_bossGaragaHeldOffset;

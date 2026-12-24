@@ -17,10 +17,8 @@
 #include "game/DrawEffectSpawn.h"
 
 #include "game/ItemObjectManager.h"
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
-#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -110,8 +108,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
 {

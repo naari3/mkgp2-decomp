@@ -18,7 +18,7 @@ def strip(s):
 def norm_t(t):
     t=re.sub(r'\b(struct|class|extern|const|volatile)\b','',t)
     t=re.sub(r'\s+',' ',t).strip(); t=t.replace(' *','*').replace('* ','*')
-    t=re.sub(r'\bVec3f\b','Vec3',t)
+    t=re.sub(r'\bVec3f?\b','Vec',t)
     return t
 def ptype(p):
     p=p.strip()

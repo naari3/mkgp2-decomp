@@ -610,7 +610,7 @@ extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
 unsigned int OSGetTick(void);
 unsigned char IsSpawnTableTerminator(const SpawnRow *);
-int clNormal3D_SetAnimLoop(clNormal3D *, float, unsigned int, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 }
 static inline void DestroyNormals() {

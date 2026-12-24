@@ -32,7 +32,7 @@ void Object_SetJObjPositionVec(struct clNormal3D *, const Vec3f *);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_RenderJObjTree(struct clNormal3D *, int);
-void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 void DebugPrintf(const char *, ...);
 #include "game/clGame.h"
 #include "game/KartItem.h"

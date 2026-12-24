@@ -4241,7 +4241,7 @@ int RaceVoice_OnItem99Use(int kart) {
 /* ==== game/fn_801B4548.c (0x801b4548) ==== */
 
 #include "game/ItemClassTable.h"
-extern unsigned char ItemClass_GetCategory(int);
+extern unsigned char ItemClass_GetCategory(int id);
 extern int RaceVoice_OnItem99Use(int);
 extern float g_itemCallVoiceLength;
 static inline KartDriver *ItemVoice_Kart(RaceEntry *entry) {

@@ -19,15 +19,14 @@
 
 extern double cos(double);
 extern double sin(double);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps Item_Tick_OjamaFrame from auto-inlining this function, which the
  * unit used to get from `#pragma auto_inline off`. */
 #define OJAMAFRAME_ASSERT(cond) ((void)0)
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -141,13 +140,11 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -276,8 +273,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);

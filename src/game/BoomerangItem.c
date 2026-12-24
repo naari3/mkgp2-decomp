@@ -128,16 +128,14 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float 
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 struct Vec;
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #include "game/ItemHitRegistry.h"
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, void *groundY);
+#include "game/byvalue/Item_BounceOffWall.h"
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
 #else
@@ -164,7 +162,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #endif
 extern int ItemCollision_Check(ItemObject *self);
 extern void KartDriver_CancelItem(struct KartDriver *kart);
-extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, int b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
 {
@@ -491,8 +489,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #ifdef __MWERKS__

@@ -4,7 +4,7 @@
 extern "C" {
 extern int g_totalLaps;
 extern const DigitPosition g_raceDigitPositions[2][4];
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 unsigned char Sci2Card_IsCardInReader();

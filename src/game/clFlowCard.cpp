@@ -105,7 +105,7 @@ extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
 #include "game/SpriteHandle.h"
 void TexMgr_SetTextureW(TextManager *t, const char *s, ...);
-const char *GetTextureByIdAndLang(int id, int lang);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
 
@@ -379,7 +379,7 @@ struct CardRead {
 extern "C" {
 extern unsigned char g_cardUse;
 unsigned char Sci2Card_WaitPingStatus(void);
-void Sci2Card_BeginSpace(void);
+unsigned char Sci2Card_BeginSpace(void);
 struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 }

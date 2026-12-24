@@ -94,7 +94,7 @@ int TaPassword_GetChara(void) {
     return -1;
 }
 
-extern short CardChar_ToGlyphCode(int value);
+extern unsigned short CardChar_ToGlyphCode(unsigned short c);
 void TaPassword_GetName(short *dest) {
     if (g_taPasswordValid) {
         int i;

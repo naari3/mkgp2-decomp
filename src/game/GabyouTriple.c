@@ -42,15 +42,15 @@ struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *object);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
-extern void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int mode);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern int ItemCollision_Check(struct ItemObject *self);
 #include "game/ItemAlias.h"
 extern void Item_ComputeYawRelativeApproach(Vec *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
-extern void ItemHit_Dispatch(struct ItemObject *self, int a, Vec *pos, int b);
-extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
-extern void Item_BounceOffWall(float f1, float f2, struct ItemObject *self, Vec *normal, int a, int b);
-extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
-extern float Item_ProbeLateralGroundPitch(Vec *pos, float yaw, float a, float b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
+extern float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
+extern float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 extern float AngleStepForward_OrSnap(float current, float target, float step);
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
@@ -82,15 +82,11 @@ extern void Mtx44_Scale_Uniform(float scale, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
-extern void Mtx44_Translate(Mtx44 dst, const Mtx44 src, const Vec *offset);
-static inline void Mtx44_Translate_ByValue(Mtx44 dst, const Mtx44 src, Vec offset) { Mtx44_Translate(dst, src, &offset); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 extern void DbgScene_CopyMatrix3x4Transpose(float *dst, const Mtx44 src);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(Vec *, const Mtx44, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, const Mtx44 m, Vec in) { Mtx44_TransformVec3(out, m, &in); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
@@ -107,11 +103,11 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
  * ItemObject objects in a spread and frees itself. */
 
 extern ItemObject *ItemObject_AllocGabyou(void);
-extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
+extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
 struct Vec;
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 extern void Vec2_RotateY(struct Vec *dst, struct Vec *src, float a);
 
 void GabyouTripleParent_Update(ItemObject *self)

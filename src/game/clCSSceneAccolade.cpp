@@ -35,7 +35,7 @@
 /* TOP-END */
 
 extern "C" {
-const char *GetTextureByIdAndLang(int id, int lang);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
@@ -50,7 +50,7 @@ void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
 #include "game/FaceEffect.h"
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
-int Item_GetIconSprite(int item, int a);
+unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
 const char *Chara_GetName(int id, int lang);
@@ -69,7 +69,7 @@ struct GtItemPose *Item_GetDisplayXform(int id);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
 
-void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
+int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
 void SetTableVariant(int mode);
 #include "game/CardReward.h"

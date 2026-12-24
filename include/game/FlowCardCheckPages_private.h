@@ -60,7 +60,7 @@ void TextDraw_ReleaseLargeGlyphs(TextManager *tm);
 void TextDraw_ReleaseNormalGlyphs(TextManager *tm);
 void TexMgr_ApplyAlign(TextManager *tm);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-const char *GetTextureByIdAndLang(int id, int lang);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/BootDispatcher.h"
 extern unsigned char g_allCupsComplete[4];
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);

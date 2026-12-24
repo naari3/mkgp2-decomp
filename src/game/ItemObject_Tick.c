@@ -1197,8 +1197,7 @@ extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *e, Vec pos, float scale, f
 static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(e, &pos, scale, alpha); }
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 {
@@ -1624,7 +1623,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 extern void DrawEffect_Cb_KartShadow_TwoSlot(struct DrawEffect *);
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */

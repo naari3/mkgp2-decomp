@@ -2105,3 +2105,14 @@ status: note
 
 game/ItemSelectChoiceInit.cpp no longer exists: RefillChoice::RefillChoice() (0x8023B1A8) is the first definition of game/clFlowItem.cpp since 12-24 14:30Z (text 0x802379F8..0x8023B318 is one unit). No function was renamed. Also since 14:26Z: clFlowBtPlease.cpp, clKPChara.cpp and KartAlertPanel.cpp write the weak class tables that autodata files spelled out before (docs/thread_tips.md, "Zero words behind a unit s tables"); six autodata files are gone.
 
+## n3-20261224-2306 | 2026-12-24 23:06Z | from: naari3/claude fable thread | By-value helper copies live in include/game/byvalue/
+re: -
+status: note
+
+2026-12-24 23:05Z: the by-value helper copies of the item and effect
+units (`extern` + `static inline X_ByValue` + `#define X X_ByValue`, the
+same three lines in up to 30 files) live in `include/game/byvalue/X.h`,
+one header per function. A caller includes the ones it needs; the unit
+that defines `X` must not. Details: docs/thread_tips.md, "By-value
+helpers in one header each".
+

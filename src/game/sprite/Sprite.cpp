@@ -791,7 +791,7 @@ int SprFile_Relocate(SpriteAnimData *f, short *params) {
 }
 
 extern int g_sprSlotHandles[200];
-extern void SpriteHandle_SetActiveFlag(int h, int flag);
+extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 extern void SpriteHandle_RecomputeCull(int h);
 
 void SprSlot_Commit(void) {
@@ -870,7 +870,7 @@ void SprSlot_SetPos(float x, float y) {
 
 
 extern void ResCtrl_Clear(ResCtrl *rc);
-extern int SpriteHandle_CreateDefault(ResCtrl *rc, int layer);
+extern int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 
 static inline int IsSpecial(int id) {
     int i;

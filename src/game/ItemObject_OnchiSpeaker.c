@@ -25,9 +25,7 @@ extern void GetSpawnPosition(Vec *, float, float, float);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(Vec *, float (*a1)[4], Vec *);
-static inline void Mtx44_TransformVec3_ByValue(Vec *a0, float (*a1)[4], Vec a2) { Mtx44_TransformVec3(a0, a1, &a2); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/SoundMgr_SE.h"
 struct SpriteSlot;
@@ -217,8 +215,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 extern void Vec3_Copy(Vec *, Vec *);
 void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 {
@@ -285,10 +282,9 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 /* Held/launch/homing state for the Onchi Speaker item. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
-extern int ItemAlias_HitRemapLookup(int);
+extern int ItemAlias_HitRemapLookup(int srcId);
 extern float Vec3_ToYaw(Vec *);
-static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_BounceOffWall.h"
 
 static inline void SetLaunchGround(ItemObject *item, ItemWorkCommon *state)
 {

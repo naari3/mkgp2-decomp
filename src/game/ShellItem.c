@@ -24,11 +24,9 @@
 #include "game/clGame.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
-extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 #include "game/KartItem.h"
-extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, (float *)&b); }
-#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
+#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
@@ -38,21 +36,19 @@ extern void SpriteSlot_Container_Free(struct ItemObject *self);
 extern struct ItemObject *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
-extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, struct KartDriver *target);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
-extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float k1, float k2, float k3);
+extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern void Item_BounceOffWall(float k1, float k2, struct ItemObject *self, float *normal, int se, int flag);
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, (float *)&n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
-extern int Item_AdvanceProjectileSimple(float k1, float k2, struct ItemObject *self, float *anchor);
+#include "game/byvalue/Item_BounceOffWall.h"
+extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
@@ -143,7 +139,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case 0:
             if (sub->u00.directHit != 0) {
-                ItemHit_Dispatch(self, 0, &self->position.x, sub->target);
+                ItemHit_Dispatch(self, 0, &self->position, sub->target);
             }
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             sub->anchor.y = 2.0f;
@@ -187,7 +183,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         pos = self->position;
-        ItemObject_GetGroundTypeAt((float *)&pos, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&pos, &sub->u14.groundY, 0);
         if ((int)(unsigned char)self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -214,7 +210,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         ShellItem_Fall(&self->velocity.y, -0.1f);
     }
     pos2 = self->position;
-    if (ItemObject_GetGroundTypeAt((float *)&pos2, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
         self->position.y = self->position.y + (groundY - sub->u14.groundY);
         sub->u14.groundY = groundY;
     }
@@ -314,7 +310,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 1;
             self->sprite.castShadow = 1;
             posCopy = self->position;
-            ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;

@@ -147,7 +147,7 @@ clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 int SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void __dt__11clJobRunnerFv(void *, int);

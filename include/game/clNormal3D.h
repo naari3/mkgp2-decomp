@@ -35,7 +35,7 @@ void Object_SetJObjRotationZ(struct clNormal3D *, float);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 void clNormal3D_Exec(struct clNormal3D *);
-void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 
 #ifdef __cplusplus
 }

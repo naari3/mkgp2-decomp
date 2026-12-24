@@ -74,8 +74,6 @@ FlowPanel::FlowPanel() {
     pending.mode = 0;
     pending.state = -1;
 }
-#ifdef __MWERKS__
-#endif
 
 
 static inline void FreeBuffer(void *p) {
@@ -197,8 +195,6 @@ void FlowPanel::Update(bool pressed) {
     if (this->labelB) this->labelB->AdvanceAnim(0.0165f);
     this->timer++;
 }
-#ifdef __MWERKS__
-#endif
 
 
 extern "C" {
@@ -243,8 +239,6 @@ void FlowPanel::Draw() {
         }
     }
 }
-#ifdef __MWERKS__
-#endif
 
 /* The panel texts of each layout, Japanese and English
  * (clFlowKart_SetupTextLayout picks one by isJapanese()). */
@@ -352,8 +346,6 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
         }
     }
 }
-#ifdef __MWERKS__
-#endif
 
 
 unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
@@ -424,8 +416,6 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     UiSE_PanelOpen();
     return 1;
 }
-#ifdef __MWERKS__
-#endif
 
 void operator delete(void *p) throw();
 
@@ -463,8 +453,6 @@ void FlowPanel::Close() {
     }
     UiSE_PanelClose();
 }
-#ifdef __MWERKS__
-#endif
 
 /* FlowPanel (types/FlowPanel.h): set the layer of the panel and of its
  * label sprite. */
@@ -506,8 +494,6 @@ void FlowPanel::SetPos(float x, float y) {
     if (this->iconMode == 2) FKShowIconAt(this->icons[1],FKOffset(x,y,g_flowKartPositions[9]));
     if (this->iconMode == 3) FKSetSpritePos(this->labelB,FKOffset(x,y,g_flowKartPositions[7]));
 }
-#ifdef __MWERKS__
-#endif
 
 
 

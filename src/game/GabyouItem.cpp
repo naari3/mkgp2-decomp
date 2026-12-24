@@ -19,8 +19,7 @@
 struct GabyouReturnMatrix { float m[4][4]; };
 struct GabyouReturnTable { float value[11]; };
 extern "C" {
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 struct KartDriver;
 int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 float KartFxParam_GetConst1p5(void *);
@@ -52,32 +51,27 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec worl
 struct SpriteSlot;
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *,int);
 ItemObject *ItemObject_AllocGabyou();
-void Item_RenderFlyingFromKart(ItemObject *,void *,int,float,float,float);
+void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
-void Item_InitLaunchFromKart(float, float, ItemObject *, int);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 void Item_AccelClampVelocity(ItemObject *,float,float);
-void Item_HomingScanAndSteer(ItemObject *,float *,int);
+void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 #include "game/ItemAlias.h"
-void ItemHit_Dispatch(ItemObject *,int,int,int);
+void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 struct Vec;
-int Item_CheckWallCollision(ItemObject *,Vec *,struct Vec *);
-int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
+int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
+int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 double sin(double);
-int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
+int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
-static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, kind); }
-#define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
+#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else
@@ -115,7 +109,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 extern "C" {
 void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
+int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 void ItemObject_DecrementCategoryBudget(ItemObject *);
 #ifdef __MWERKS__
