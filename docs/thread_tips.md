@@ -9177,6 +9177,33 @@ per function, objdump labels a multi-section object wrongly):
   hand-written extab entries (ApplyImpact, Tick, MainUpdate: their Vec3c /
   CmuQuat locals) wait for. Until then the extab_order and data order
   tables and the pool stay as they are.
+- MainUpdate written naturally (12-24 03:30Z): an ordinary member function
+  with the body inline in it (no CmuMainBody, no `always_inline`) and three
+  small inline helpers comes to one register of the target
+  (/mnt/project-files/lane1/car_genorder/mainupdate_natural_car24.cpp, a
+  whole car.cpp on main 2ff54b614; fdiff 34 lines, 8 of them relocation
+  noise). The helpers: CmuUpright(self), the `case 0` block, with its
+  locals in the old order (t, b, a2; axis, colY, up) and the old
+  CmuRotateByAxis(&a2, &b, t, row, &axis); CmuGuardUpdate(guard), which
+  returns 0/1/2; and CmuGuardClear(guard), which it calls. MainUpdate needs
+  `inline_max_size(1500)` and `inline_max_total_size(100000)` to expand
+  CmuUpright (700 and 1000 are too small). What is left: ev and sl2 get r26
+  and the target gives them r27.
+- Why, from the colouring trace (`python3 tools/mwtrace.py`, COLOR and
+  VREG; a copy that compiles a file outside the tree is mwt.py in the same
+  folder). A node takes the lowest register that is already in use and free
+  of its neighbours, and nodes are coloured from the highest vreg down. An
+  inline function's locals become temporaries in reverse declaration order,
+  above all named locals. The target's order is bus, slot, guard, obj, ev,
+  sl2, id, row: exactly the order of CmuMainBody's locals declared in
+  reverse. ev and sl2 have to be coloured after obj (r27 is in use by then)
+  and before id (r26 is not yet). With helpers ev and sl2 are named locals
+  and come last, or temporaries of a helper of their own and come first
+  (r30). So the fakematch's one inline body is not arbitrary. id, sl2, ev
+  and obj are locals of one inline function, in that order. Not tried: one
+  inline function holding the guard update and the hit start (the code that
+  holds id, obj, ev and sl2) with those four locals declared id, sl2, ev,
+  obj.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 
