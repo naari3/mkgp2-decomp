@@ -6997,7 +6997,7 @@ what forces run-time initialisation, the product is folded after inlining.
 180.0)` are the same too; `deg * 3.1415927f / 180.0f`, `deg / 180.0f *
 3.1415927f` and the two with pi first round differently (.sdata2 differs).
 The same `Tuned` is in clEnemyThink.cpp and clEnemyRunInterface.cpp (lane
-1's units now): /tmp-free recipe = convert each literal with
+1's units now): the recipe is to convert each literal with
 `v * 180 / pi`, round to two places, compare the object.
 
 ## Local sqrtf copies and a reference-result helper (12-24 17:40Z, fable thread)
