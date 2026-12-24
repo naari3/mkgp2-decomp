@@ -123,13 +123,11 @@ extern const unsigned int g_kpHeldButtonBit;
 extern const unsigned int g_kpAccelButtonBit;
 extern const float g_kpPedalThreshold;
 struct clCGameKP;
-void clCGameKP_DrawRace(clCGameKP *self);
 struct DefeatDemo;
 struct BossKoopa;
 struct KoopaFireball;
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
-void CGameCoin_InitFields(clCGameKP *self);
 struct CoinInput;
 void CGameCoin_ProcessInput(CoinInput *s);
 
@@ -836,47 +834,47 @@ inline CoinShell::~CoinShell() {
  * and the input step (types/CoinInput.h) are inline functions of their
  * headers and get .text sections of their own behind this file's.
  *
- * The coins' Draw comes in front of clCGameKP_DrawRace in the tables: see
+ * The coins' Draw comes in front of clCGameKP::DrawRace in the tables: see
  * clCGameKP_DrawDefeat at the end of the file (ASSUMED, dropped by the
  * linker). No order file is needed. */
-extern "C" void CGameCoin_InitFields(clCGameKP *self) { /* 0x80130A88 size:0xD4 */
-    self->cmd = 0;
-    self->driver = 0;
-    self->tornado = 0;
-    self->audio = 0;
-    PSMTXIdentity(self->kartMtx);
-    self->rival = 0;
-    self->shellSet = 0;
-    self->jumpT = -1.0f;
-    self->hitT = -1.0f;
-    self->course = 0;
-    self->shellWait = 0;
-    self->yaw = 0.0f;
-    self->lane = 2;
-    self->laneTarget = 2;
-    self->lakitu = 0;
-    self->env = 0;
-    self->scene = 0;
-    self->goalCam = 0;
-    self->m60 = 0;
-    self->lights = 0;
-    self->hud = 0;
-    self->koopa = 0;
-    self->debris = 0;
-    self->demoVfx = 0;
-    self->defeatDemo = 0;
-    self->active = 0;
-    self->m7D = 0;
-    self->demoMode = 0;
-    self->defeated = 0;
-    self->demoFrame = 0;
-    self->lavaJointA = 0;
-    self->lavaJointB = 0;
-    self->lavaJointC = 0;
-    self->skydome = 0;
-    self->skycloud = 0;
-    self->skydomeAngle = 0.0f;
-    self->skycloudAngle = 0.0f;
+void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
+    this->cmd = 0;
+    this->driver = 0;
+    this->tornado = 0;
+    this->audio = 0;
+    PSMTXIdentity(this->kartMtx);
+    this->rival = 0;
+    this->shellSet = 0;
+    this->jumpT = -1.0f;
+    this->hitT = -1.0f;
+    this->course = 0;
+    this->shellWait = 0;
+    this->yaw = 0.0f;
+    this->lane = 2;
+    this->laneTarget = 2;
+    this->lakitu = 0;
+    this->env = 0;
+    this->scene = 0;
+    this->goalCam = 0;
+    this->m60 = 0;
+    this->lights = 0;
+    this->hud = 0;
+    this->koopa = 0;
+    this->debris = 0;
+    this->demoVfx = 0;
+    this->defeatDemo = 0;
+    this->active = 0;
+    this->m7D = 0;
+    this->demoMode = 0;
+    this->defeated = 0;
+    this->demoFrame = 0;
+    this->lavaJointA = 0;
+    this->lavaJointB = 0;
+    this->lavaJointC = 0;
+    this->skydome = 0;
+    this->skycloud = 0;
+    this->skydomeAngle = 0.0f;
+    this->skycloudAngle = 0.0f;
 }
 
 inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
@@ -963,7 +961,7 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
 clCGameKP::clCGameKP() {
     float x, y, z;
 
-    CGameCoin_InitFields(this);
+    InitFields();
     DrawManager_GetOrCreate();
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
@@ -1775,7 +1773,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         return;
     }
     if (demoMode == 0) {
-        clCGameKP_DrawRace(this);
+        DrawRace();
     } else if (defeated != 0) {
         if (defeatDemo->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
@@ -1818,35 +1816,35 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     HSD_StateInvalidate(0x7F);
 }
 
-extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 */
-    if (self->scene->Ready() == 1) {
+void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
+    if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
-        self->scene->DebugFlush();
+        this->scene->DebugFlush();
         SceneFog_Apply();
-        KartItem_DispatchEffectRenderByState(self->tornado);
-        self->rival->Draw();
-        KartItem_EndRenderOverride(self->tornado);
-        Object_RenderJObjIfWithinRange(self->lakitu);
-        self->env->RenderObjects_Timed();
-        self->debris->Draw();
-        self->env->RenderSubsystemPass2_Timed();
-        self->particles->Draw();
-        self->shellSet->Draw();
+        KartItem_DispatchEffectRenderByState(this->tornado);
+        this->rival->Draw();
+        KartItem_EndRenderOverride(this->tornado);
+        Object_RenderJObjIfWithinRange(this->lakitu);
+        this->env->RenderObjects_Timed();
+        this->debris->Draw();
+        this->env->RenderSubsystemPass2_Timed();
+        this->particles->Draw();
+        this->shellSet->Draw();
         ItemObjectManager_Render();
-        self->koopa->Draw();
+        this->koopa->Draw();
         DrawEffect_TickAndCull();
-        self->demoVfx->Draw();
+        this->demoVfx->Draw();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        self->env->RenderSubsystemPass4_Timed();
+        this->env->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-        self->scene->Render();
+        this->scene->Render();
     }
 }
 
-/* ASSUMED: not in the target. A function read after clCGameKP_DrawRace and
+/* ASSUMED: not in the target. A function read after clCGameKP::DrawRace and
  * dropped by the linker. The target generates the coins' Draw before
  * DrawRace although DrawRace is the first function of this file's text, and
  * this file's text section is opened before the coin header's: so a function

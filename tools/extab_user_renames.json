@@ -4869,6 +4869,8 @@
     "@1243": "lbl_803566F4"
   },
   "src/game/clCGameKP.cpp": {
+    "DrawRace__9clCGameKPFv": "clCGameKP_DrawRace",
+    "InitFields__9clCGameKPFv": "CGameCoin_InitFields",
     "#preserve_comment": "1",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
