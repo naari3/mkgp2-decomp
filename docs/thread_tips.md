@@ -6849,6 +6849,25 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## The choice panel's vectors use at() (12-24)
+
+`POPUP_SPR` / `POPUP_TXT` in `game/ChoicePanelInline.h` and
+`game/resultscene_shared.h` are `(o)->sprites.at(i)` and `(o)->labels.at(i)`
+now; the extern `PtrVec_At(void *, int)` stand-in is gone from both except
+for one call, `RSDetail_GetLabel` in resultscene_shared.h, which is part of
+the hand form already marked in `RSDetail_Layout`: with `labels.at()` there
+clCSPartsGetTitle::Update swaps r29 / r30 (the input pointer against the
+`new clTimerDisp` temporary; in the trace the two nodes change places in the
+colouring order, 33 before 49 in the target). Eleven units include the
+headers; the inline `vector<T*>::at` shifts their numbered objects, so their
+keys were re-placed (`fix_at_keys.py --rank HEAD`, then
+`extab_renumber.py --write`; three data keys of clFlowCard.cpp that `--rank`
+left as `@9001xx` placeholders were set by hand from
+`tools/data_key_check.py`'s FIX lines, because fix_at_keys skips a unit with
+`extern:` keys). `PtrVec_At` stays the linked name of
+`std::__vector_pod<unsigned long>::at` while game/types/PtrVec.h
+(anon_8021BC44Types.h) still calls it.
+
 ## After a header change, run host_check over all units (12-24)
 
 `tools/host_check.py` without arguments looks only at the units whose source

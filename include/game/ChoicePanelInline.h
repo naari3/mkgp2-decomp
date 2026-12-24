@@ -32,7 +32,6 @@ extern PopupInfo *g_popupInfoByLang[2];
 extern InputState *g_pInputState;
 extern BackupData g_backupData;
 extern int isJapanese(void);
-extern void **PtrVec_At(void *v, int i);
 extern void UiSE_Decide2(void);
 extern void UiSE_SelectChange(void);
 extern int Clamp_Int(int v, int lo, int hi);
@@ -70,8 +69,8 @@ static inline void PopupSprite_SetScale(Sprite *s, float k) {
 static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }
-#define POPUP_SPR(o, i) ((Sprite *)*PtrVec_At(&(o)->sprites, (i)))
-#define POPUP_TXT(o, i) ((TextManager *)*PtrVec_At(&(o)->labels, (i)))
+#define POPUP_SPR(o, i) ((o)->sprites.at(i))
+#define POPUP_TXT(o, i) ((o)->labels.at(i))
 static inline InputState *PopupInput_Get() {
     return SINGLETON_INSTANCE(g_pInputState);
 }

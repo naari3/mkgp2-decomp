@@ -232,7 +232,6 @@ void ChoicePanel_Draw(ChoicePanel *o) ;
 extern PopupInfo *g_popupInfoByLang[2];
 extern const PopupAnim g_titlePopupAnims[];
 extern int isJapanese(void);
-extern void **PtrVec_At(void *v, int i);
 extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
 static inline PopupInfo *PopupInfo_Get(int k) {
@@ -264,8 +263,8 @@ static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }
 
-#define POPUP_SPR(o, i) ((Sprite *)*PtrVec_At(&(o)->sprites, (i)))
-#define POPUP_TXT(o, i) ((TextManager *)*PtrVec_At(&(o)->labels, (i)))
+#define POPUP_SPR(o, i) ((o)->sprites.at(i))
+#define POPUP_TXT(o, i) ((o)->labels.at(i))
 
 void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
@@ -423,6 +422,13 @@ static inline bool RSInput_Pressed(InputState *in) {
     return in->held == 1;
 }
 
+extern void **PtrVec_At(void *v, int i);
+/* Part of the hand form marked in RSDetail_Layout below: the one lookup that
+ * still goes through the stand-in name of std::vector's at() (every other
+ * lookup of the panel is `sprites.at(i)` / `labels.at(i)`). With
+ * `d->labels.at(index)` here, typed or not, clCSPartsGetTitle::Update keeps
+ * the input pointer in r30 and the `new clTimerDisp` temporary in r29, the
+ * same swap as the natural SetRect form (tried 12-24). */
 static inline void *RSDetail_GetLabel(ChoicePanel *d, int index) {
     return *PtrVec_At(&d->labels, index);
 }
