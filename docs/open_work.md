@@ -981,7 +981,7 @@ is.
 
 ## void * redeclarations left (lane 1, 12-24 09:50Z, updated 11:10Z)
 
-`python3 -I tools/helpers/redecl_void_params.py` counts 127 at 11:05Z (229 at
+`python3 -I tools/helpers/redecl_void_params.py` counts 39 at 21:45Z (clLineManager's Waypoint view typed then; most of the rest are rows below, other lanes' card/sprite units, or Item.c's HitItem), 127 at 11:05Z (229 at
 09:50Z, 1227 at 07:08Z). Lane 1's types that stay, with the reason (details
 in docs/notes/function_renames.md, 12-24 lines):
 
