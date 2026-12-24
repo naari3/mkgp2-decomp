@@ -1,5 +1,6 @@
 #pragma cplusplus on
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
 #include "game/types/clInputInterface.h"
@@ -1180,7 +1181,7 @@ void PCBComm_SetEntryPressed(void) {
 extern PlayerData g_playerData;
 
 /* The caller supplies an extra mode argument; the observed callee ignores it. */
-extern void* card_pack(void* source, void* destination, int mode);
+#include "game/PlayerDataCard.h"
 
 int PCBComm_PackAndTriggerCardSnapshot(void)
 {
@@ -1899,7 +1900,7 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
     int i;
     u8 update = 0;
     u32 tick = OSGetTick();
-    if (g_gameMode == 2 ||
+    if (g_gameMode == GAMEMODE_VS ||
         (tick - g_pcbLastUpdateTick) / ((*(u32 *)0x800000F8 / 4) / 1000) >= 15) {
         update = 1;
         g_pcbLastUpdateTick = tick;

@@ -1,0 +1,22 @@
+#ifndef GAME_PLAYERDATACARD_H
+#define GAME_PLAYERDATACARD_H
+
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+struct PlayerData;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned char PlayerData_HasReachedRound(struct PlayerData *p, int a, int b, int c);
+unsigned char RoundCupIsCompleted(struct PlayerData *, int, int, int);
+unsigned char RoundIsUnlocked(struct PlayerData *,int);
+void* card_pack(void* source, void* destination, int mode);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* GAME_PLAYERDATACARD_H */

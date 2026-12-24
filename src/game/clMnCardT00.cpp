@@ -9,11 +9,10 @@ void operator delete(void *) throw();
 #include "game/types/clMnCardT00.h"
 extern "C" {
 extern unsigned char g_yesNoHideButtonText;
-void YesNo_Open(int, int);
+#include "game/clMnYesNoWindow.h"
 void YesNo_ShowButtonText(int);
 int Sci2Card_GetPrintErrorCode();
 int CardErr_CheckCleaning(int, int);
-void YesNo_SetChoice(int);
 void UiSE_Decide2();
 void MsgPopup_Finish();
 void YesNo_Finish();
@@ -37,9 +36,7 @@ int CardErr_CheckEject(int code);
 clMnSetting *clMnSetting_GetInstance(void);
 #include "game/clGame.h"
 void MsgPopup_Open(int id);
-unsigned char YesNo_GetPromptActive(void);
 int MenuInput_GetDir(InputPlayer *input);
-void YesNo_SetPromptActive(int arg);
 void UiSE_SelectChange(void);
 }
 

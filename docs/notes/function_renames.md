@@ -1628,6 +1628,46 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## AI_GetHitCooldown.c and PathRule.c are the head of clEnemyParam.cpp (12-24, fable thread)
+
+- src/game/AI_GetHitCooldown.c and src/game/PathRule.c are gone; their
+  functions (AI_GetHitCooldown, PathRule_GetPath, PathRule_GetKind,
+  PathRule_FindNext) open src/game/clEnemyParam.cpp (.text from
+  0x801DC888). No name changed; PathRule's copy of the inline
+  KartCond_MatchesRace is the file's one.
+- src/game/autodata/sdata_806CFEF0.c is gone: the twelve `g_*Count`
+  objects are defined in clEnemyParam.cpp behind their tables as
+  sizeof quotients.
+
+## DrawEffectSpriteFx, DrawEffectCoinFx and DbgMenu define their small data (12-24, fable thread)
+
+src/game/autodata/sdata_806CF2F8.c is gone. Same names, now defined in
+DrawEffectSpriteFx.c (g_risingText*), DrawEffectCoinFx.c
+(g_spinBurstResIdsA/B) and DbgMenu.cpp (g_sprMng2TestResStopCount,
+data_8041A4F8_data_806CF324 as `float[2]`, g_scrollListCount; DbgMenu's
+.sdata now starts at 0x806CF320).
+
+## The item units define their own small data (12-24, fable thread)
+
+src/game/autodata/sdata_806CF3C0.c is gone. Same names, now defined in:
+BananaTriple.c (g_bananaTripleSpriteAnims), HeartCompoundItem.c
+(g_heartCompoundAnimId, g_heartCarry*), Item_KannsyakuDama.c
+(g_kannsyakuDamaSpriteAnims), Item_SuperStar.c (g_superStar*),
+Item_PumpShot.c (g_pump*), Item_Tick_EiyoDrink.c (g_eiyoDrink*),
+Item_Tick_MameDrink.c (g_mameDrink*), ResourceTable_GetFlagsByte.c
+(gResTableCacheKey, gResTableCacheIdx). g_heartCarryBobAmp,
+g_pumpChildSpriteClass and g_mameDrinkFxScale are scalars (were 8 bytes
+with padding).
+
+## ItemHitRegistry.c is the head of Item.c (12-24, fable thread)
+
+- src/game/ItemHitRegistry.c is gone; its three functions, g_itemHitRegistry
+  and the four counters are in src/game/Item.c (.text from 0x800D8840,
+  .bss 0x80656F08, .sbss 0x806D14D8), no name changed.
+- In Item.c the constant tables (ItemHoming_GetProbeTables,
+  s_gabyouAttachPos/Rot, s_hitPropagateOffset, g_itemHitKinds) moved to the
+  top of the file, in front of the registry.
+
 ## CardPrintFlow.cpp owns its float pool (12-24, fable thread)
 
 - lbl_806DBFA0..lbl_806DBFC0 are literals in src/game/CardPrintFlow.cpp
@@ -2576,3 +2616,10 @@ callers stay void *.
 2026-12-24 (lane 1): clCGameKP takes clGame.h (Input_IsItemButtonPressed(int), g_raceCamera clShadow *).
 2026-12-24 (lane 1): CoinChallenge and clCGameDN drop local declarations their headers already give (dup_decls.py --apply; clCGameDN includes LUT_Trig.h first). KartAlertPanel, clCSOrgKartModel, clFlowBtPlease, clDNBress, EnmyFaceEffect and BattleContinueScene keep theirs: the header that gives them is included after the first use, and moving it up breaks the unit.
 2026-12-24 (lane 1): 52 files drop their own extern lines for clGame.c data and take them from clGame.h (data_header.py use): PCBCheck, RaceScene_RenderPass, clGameBattle, clCGameDN/KP, DbgMenu, the clFlow* units, mapeffect, mapobject, objview water/sea/ripple, clMnSystem headers and others.
+2026-12-24 (lane 1): clFlow, RaceVoice and resultscene_shared.h take clGame.c data from clGame.h (included near the top).
+2026-12-24 (lane 1): car, PCBCheck, TaMode_FrameUpdate and RankLog_titlecheck.inc compare g_gameMode, g_ccClass, g_cupId and g_characterId with GameIds.h names (tools/enum_apply.py); car drops its (int) casts (g_gameMode is int now).
+2026-12-24 (lane 1): TaMode_FrameUpdate.cpp has no tafu / tadtor namespaces any more: one global declaration per name; local statics taNormalRecords, taReverseRecords and taMemberFunction lose their __4tafu suffix (symbols.txt and extab_user_renames.json); TaModeInitPrivate.h and TaMode_FrameUpdate_private.h take clGame.h; the @N keys were placed again with fix_at_keys.py --rank HEAD.
+2026-12-24 (lane 1): clCSSceneAttract's RaceCamera view is gone: clCSPartsSales2::camera is a clShadow * built with new clShadow and set up with clShadow::SetViewport (json key SetViewport__8clShadowFffffff in its block replaces the RaceCamera ctor key); g_raceCamera is clShadow * there too.
+2026-12-24 (lane 1): clCSSceneAttract takes SetActiveCamera from BootDispatcher.h (passes the clShadow) and the clItemBoxManager functions and g_itemBoxManager from clItemBoxManager.h / types/clItemBoxManager.h instead of its void * and VObj * views.
+
+2026-12-24 (lane 2): src/game/Items.cpp and src/game/CardData_InitDefaults.c are joined into src/game/CardSaveData_Parser.cpp (no renames; Items_ResolveOwnedAlias, its helpers and CardData_InitDefaults keep their names and C linkage). mkgp2-pc has no patch for the three files; its unit lists follow the decomp splits. src/game/autodata/rodata_803BFF40.c is removed: g_cardMenuTimeouts and g_cardMenuRetryTimeouts are defined in src/game/UISeHelpers.c.

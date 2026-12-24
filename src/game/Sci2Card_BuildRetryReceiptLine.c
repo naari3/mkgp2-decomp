@@ -702,7 +702,7 @@ static inline unsigned char Receipt_Advance_p2(void) {
 }
 
 
-extern void *card_pack(void *source, void *destination, int mode);
+#include "game/PlayerDataCard.h"
 extern unsigned char card_send_track_data(Sci2Card *card, void *data, int size, int flags);
 extern unsigned char card_eject(Sci2Card *card);
 extern unsigned char card_eject_state_machine(void);

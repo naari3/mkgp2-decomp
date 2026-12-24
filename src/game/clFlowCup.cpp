@@ -977,7 +977,7 @@ unsigned char clFlowCup::TickSlot(int index) {
  * .text. */
 extern PlayerData g_playerData;
 extern "C" int SetCourseParams(int,int,int,int);
-extern "C" unsigned char RoundIsUnlocked(PlayerData *,int);
+#include "game/PlayerDataCard.h"
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
 typedef enum {
     FIGURE_LABEL_CUP_FIRST = 0x1EA2,

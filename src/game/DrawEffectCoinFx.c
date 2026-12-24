@@ -42,7 +42,10 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
-extern unsigned char g_spinBurstResIdsA[6], g_spinBurstResIdsB[6];
+/* Effect_SpinBurst_Update picks one of the first four resource ids at
+ * random (.sdata 0x806CF310..0x806CF320). */
+unsigned char g_spinBurstResIdsA[6] = { 0x3F, 0x40, 0x41, 0x42, 0x43, 0 };
+unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
 
 
 

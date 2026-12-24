@@ -146,7 +146,12 @@ extern unsigned char ItemShowcase_Update(void *p);
 
 #include "game/types/AnimEntry.h"
 /* The test scenes' tables, in the order they are laid out. */
-extern "C" { extern char data_8041A4F8_data_806CF324[]; }
+/* The head of the unit's .sdata (0x806CF320..0x806CF330). */
+extern "C" {
+int g_sprMng2TestResStopCount = 13;
+float data_8041A4F8_data_806CF324[2] = { 0.0f, 1.0f };
+int g_scrollListCount = 6;
+}
 int g_dbgPaletteColors[16] = {
     0, 1, 2, 3, 4, 5, 6, 7,
     8, 9, 10, 11, 12, 13, 14, 15
@@ -193,7 +198,6 @@ ScrollEntry g_scrollListEntries[6] = {
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
-extern int g_scrollListCount;
 extern void *__vt__8clHidaka[];
 extern void *__vt__13clHidaka_base[];
 extern void *clHidaka_test13_vtable_8041C9F4[];
@@ -331,7 +335,6 @@ extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
 
 
 extern "C" {
-extern int g_sprMng2TestResStopCount;
 }
 
 static inline void SceneBase_Init(void *p)

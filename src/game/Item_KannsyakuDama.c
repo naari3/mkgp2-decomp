@@ -271,7 +271,8 @@ extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 #include "game/DrawEffectSpawn.h"
 extern void Effect_KartAttach_Res59_Update(struct DrawEffect *);
-extern unsigned char g_kannsyakuDamaSpriteAnims[4];
+/* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
+unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
 
 void Item_KannsyakuDama_PieceTick(ItemObject *self)
 {
