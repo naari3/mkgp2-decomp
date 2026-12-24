@@ -165,7 +165,7 @@ void *Path_LookupMaxProgressOffset(void *self, int kartIndex, int offsetDelta) {
     return Path_GetWaypointPtr(self, iv);
 }
 
-void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
+PathEntry *PathManager_GetEntrySubStruct(PathManager *self, int kartIndex) {
     if (PathManager_HasPathLoaded(self) == 0) {
         return 0;
     }
@@ -175,7 +175,7 @@ void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
     if (kartIndex >= 8) {
         return 0;
     }
-    return (char *)self + kartIndex * 0x98 + 0x10;
+    return &self->entries[kartIndex];
 }
 
 /*
