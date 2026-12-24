@@ -6897,6 +6897,20 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## An index sum held in its own local is not folded into the displacement (12-24)
+
+`a.c[i + 1]` with an int `i` folds the + 1 into the load's displacement
+(`slwi; add; lhz 0x2A`). The target of NameEntry::Draw has `addi; slwi;
+addi 0x28; lhzx`. A cast of the index to unsigned long gave that, and so
+does plain code: `int cell = i + 1; ch = name.c[cell];` (an unsigned local
+does too). An unsigned constant in the expression (`i + 1U`) does not (48
+lines). Try this before a cast when the target keeps an index sum apart.
+
+When a guessed parameter makes the compiler load a constant twice
+(`li r5, 18` for a store and `li r4, 18` for the argument) and no body reads
+the parameter, the parameter is probably not there: the card check pages'
+SlideIn(int) was that (docs/notes/function_renames.md).
+
 ## An enum-typed field read into an enum local keeps the load where it is written (12-24)
 
 coin_wait.hpp CoinWait_TickChoice had `#pragma opt_propagation off` so
