@@ -303,14 +303,13 @@ void clCSSceneNextRace::Update() {
     if (!s->active) s->active = 1;
 }
 void clCSSceneNextRace::Draw() {
-    clCSSceneNextRace *self = this;
     int i;
-    if (!self->done && self->active == 1) {
+    if (!this->done && this->active == 1) {
         for (i = 0; i < 8; i++) {
             SpriteHandle_DrawSingleLayer(i);
         }
-        if (self->panel) {
-            self->panel->Render();
+        if (this->panel) {
+            this->panel->Render();
         }
         HSD_StateInvalidate(-1);
     }

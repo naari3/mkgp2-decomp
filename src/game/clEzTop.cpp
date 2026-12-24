@@ -249,87 +249,86 @@ static inline void *CourseTable801F() {
 }
 bool EzBrakePressed(InputPlayer *player);
 void clEzTopForText::Update() {
-    clEzTopForText *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     unsigned char pressed = input->IsPressed(1);
-    switch (self->state) {
+    switch (this->state) {
     case 0:
         if (pressed == 1) {
-            self->cup++;
-            self->cup = WrapInRange(self->cup, 0, 16);
+            this->cup++;
+            this->cup = WrapInRange(this->cup, 0, 16);
         }
         break;
     case 1:
         if (pressed == 1) {
-            self->longRound++;
-            self->longRound = WrapInRange(self->longRound, 0, 1);
+            this->longRound++;
+            this->longRound = WrapInRange(this->longRound, 0, 1);
         }
         break;
     case 2:
         if (pressed == 1) {
-            self->reverse++;
-            self->reverse = WrapInRange(self->reverse, 0, 1);
+            this->reverse++;
+            this->reverse = WrapInRange(this->reverse, 0, 1);
         }
         break;
     case 3:
         if (pressed == 1) {
-            self->variant++;
-            self->variant = WrapInRange(self->variant, 0, 3);
+            this->variant++;
+            this->variant = WrapInRange(this->variant, 0, 3);
         }
         break;
     case 4:
         if (pressed == 1) {
-            self->character++;
-            self->character = WrapInRange(self->character, 0, 12);
+            this->character++;
+            this->character = WrapInRange(this->character, 0, 12);
         }
         break;
     case 5:
         if (pressed == 1) {
-            self->kart++;
-            self->kart = WrapInRange(self->kart, 0, 3);
+            this->kart++;
+            this->kart = WrapInRange(this->kart, 0, 3);
         }
         break;
     case 6:
         if (pressed == 1) {
-            self->mode++;
-            self->mode = WrapInRange(self->mode, 0, 2);
+            this->mode++;
+            this->mode = WrapInRange(this->mode, 0, 2);
         }
         break;
     case 7:
         if (pressed == 1) {
-            self->itemCount++;
-            self->itemCount = WrapInRange(self->itemCount, 0, 7);
+            this->itemCount++;
+            this->itemCount = WrapInRange(this->itemCount, 0, 7);
         }
         break;
     case 8:
         if (pressed == 1) {
-            if (self->gate == 0) self->gate = 1;
-            else self->gate = 0;
+            if (this->gate == 0) this->gate = 1;
+            else this->gate = 0;
         }
         break;
     case 9:
         if (pressed == 1) {
             if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(1) == 1) {
-                self->roundIndex++;
-                self->roundIndex = WrapInRange(self->roundIndex, 0, 7);
+                this->roundIndex++;
+                this->roundIndex = WrapInRange(this->roundIndex, 0, 7);
             }
-            if (self->mode == 0) {
-                self->longRound = CupRoundTable_GetCourse(CourseTable801F(), self->cup, self->roundIndex);
-                self->variant = CupRoundTable_GetVariant(CourseTable801F(), self->cup, self->roundIndex);
-                self->reverse = CupRoundTable_GetRound(CourseTable801F(), self->cup, self->roundIndex);
+            if (this->mode == 0) {
+                this->longRound = CupRoundTable_GetCourse(CourseTable801F(), this->cup, this->roundIndex);
+                this->variant = CupRoundTable_GetVariant(CourseTable801F(), this->cup, this->roundIndex);
+                this->reverse = CupRoundTable_GetRound(CourseTable801F(), this->cup, this->roundIndex);
             }
         }
         break;
     case 10:
         if (pressed == 1) {
-            self->cc++;
-            self->cc = WrapInRange(self->cc, 0, 2);
+            this->cc++;
+            this->cc = WrapInRange(this->cc, 0, 2);
         }
         break;
     case 11:
         if (pressed == 1) {
-            self->jumpMode++;
-            self->jumpMode = WrapInRange(self->jumpMode, JUMP_INPUT_ACCEL_AND_BRAKE, JUMP_INPUT_DOUBLE_ACCEL);
+            this->jumpMode++;
+            this->jumpMode = WrapInRange(this->jumpMode, JUMP_INPUT_ACCEL_AND_BRAKE, JUMP_INPUT_DOUBLE_ACCEL);
         }
         break;
     case 13: {
@@ -341,20 +340,20 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) self->state2 = 0;
+        if (down == 1) this->state2 = 0;
         if (held == 1) {
-            if (self->state2 > 0) self->state2--;
+            if (this->state2 > 0) this->state2--;
             else {
-                self->state2 = 10;
+                this->state2 = 10;
                 do {
                     if (backward) {
-                        self->items[0]--;
-                        if (self->items[0] <= 1) self->items[0] = 276;
+                        this->items[0]--;
+                        if (this->items[0] <= 1) this->items[0] = 276;
                     } else {
-                        self->items[0]++;
-                        if (self->items[0] >= 277) self->items[0] = 1;
+                        this->items[0]++;
+                        if (this->items[0] >= 277) this->items[0] = 1;
                     }
-                } while (ItemClass_GetFlagByte0(self->items[0]) == 0);
+                } while (ItemClass_GetFlagByte0(this->items[0]) == 0);
             }
         }
         break;
@@ -368,20 +367,20 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) self->state2 = 0;
+        if (down == 1) this->state2 = 0;
         if (held == 1) {
-            if (self->state2 > 0) self->state2--;
+            if (this->state2 > 0) this->state2--;
             else {
-                self->state2 = 10;
+                this->state2 = 10;
                 do {
                     if (backward) {
-                        self->items[1]--;
-                        if (self->items[1] <= 1) self->items[1] = 276;
+                        this->items[1]--;
+                        if (this->items[1] <= 1) this->items[1] = 276;
                     } else {
-                        self->items[1]++;
-                        if (self->items[1] >= 277) self->items[1] = 1;
+                        this->items[1]++;
+                        if (this->items[1] >= 277) this->items[1] = 1;
                     }
-                } while (ItemClass_GetFlagByte0(self->items[1]) == 0);
+                } while (ItemClass_GetFlagByte0(this->items[1]) == 0);
             }
         }
         break;
@@ -395,80 +394,79 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) self->state2 = 0;
+        if (down == 1) this->state2 = 0;
         if (held == 1) {
-            if (self->state2 > 0) self->state2--;
+            if (this->state2 > 0) this->state2--;
             else {
-                self->state2 = 10;
+                this->state2 = 10;
                 do {
                     if (backward) {
-                        self->items[2]--;
-                        if (self->items[2] <= 1) self->items[2] = 276;
+                        this->items[2]--;
+                        if (this->items[2] <= 1) this->items[2] = 276;
                     } else {
-                        self->items[2]++;
-                        if (self->items[2] >= 277) self->items[2] = 1;
+                        this->items[2]++;
+                        if (this->items[2] >= 277) this->items[2] = 1;
                     }
-                } while (ItemClass_GetFlagByte0(self->items[2]) == 0);
+                } while (ItemClass_GetFlagByte0(this->items[2]) == 0);
             }
         }
         break;
     }
     case 12:
         if (pressed == 1) {
-            self->selection++;
-            if (self->selection > 2) self->selection = 0;
+            this->selection++;
+            if (this->selection > 2) this->selection = 0;
         }
         break;
     }
-    self->widgets[0]->SetItem(self->items[0], 0);
-    self->widgets[1]->SetItem(self->items[1], 0);
-    self->widgets[2]->SetItem(self->items[2], 0);
-    self->widgets[0]->Update(1);
-    self->widgets[1]->Update(1);
-    self->widgets[2]->Update(1);
+    this->widgets[0]->SetItem(this->items[0], 0);
+    this->widgets[1]->SetItem(this->items[1], 0);
+    this->widgets[2]->SetItem(this->items[2], 0);
+    this->widgets[0]->Update(1);
+    this->widgets[1]->Update(1);
+    this->widgets[2]->Update(1);
     if (!input->IsHeld(1)) {
-        if (input->IsPressed(0x40) == 1) self->state--;
-        else if (input->IsPressed(0x80) == 1) self->state++;
-        else if (input->IsPressed(0x800)) self->state++;
+        if (input->IsPressed(0x40) == 1) this->state--;
+        else if (input->IsPressed(0x80) == 1) this->state++;
+        else if (input->IsPressed(0x800)) this->state++;
     }
-    self->state = WrapInRange(self->state, 0, 15);
-    if (input->IsPressed(0x400) == 1) self->done = 1;
+    this->state = WrapInRange(this->state, 0, 15);
+    if (input->IsPressed(0x400) == 1) this->done = 1;
 }
 
 void clEzTopForText::Draw() {
-    clEzTopForText *self = this;
-    OverlayText(2, 0, self->state, ">>");
-    OverlayText(2, 3, 0, "stage       : %02d : %s", self->cup, DebugOverlay_GetCupLabel(self->cup));
-    OverlayText(2, 3, 1, "stage type  : %02d : %s", self->longRound, DebugOverlay_GetLongRoundLabel(self->longRound));
-    OverlayText(2, 3, 2, "direction   : %02d : %s", self->reverse, kEzDirectionNames[self->reverse]);
-    OverlayText(2, 3, 3, "time zone   : %02d : %s", self->variant, DebugOverlay_GetDaytimeLabel(self->variant));
-    OverlayText(2, 3, 4, "play chara  : %02d : %s", self->character, GetCharacterName(self->character));
-    OverlayText(2, 3, 5, "kart type   : %02d : %s", self->kart, kEzKartTypeNames[self->kart]);
-    OverlayText(2, 3, 6, "game mode   : %02d : %s", self->mode, kEzGameModeNames[self->mode]);
-    OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", self->itemCount, 7);
-    OverlayText(2, 3, 8, "time count  : %02d : %s", self->gate, kEzTimeCountNames[self->gate]);
-    OverlayText(2, 3, 9, "round       : %02d : Round %02d", self->roundIndex, self->roundIndex + 1);
-    OverlayText(2, 3, 10, "class       : %02d : %s", self->cc, kEzClassNames[self->cc]);
-    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", self->jumpMode, kEzJumpTypeNames[self->jumpMode]);
-    OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", self->selection, kEzEnemyLevelNames[self->selection]);
-    OverlayText(2, 3, 13, "Item-0      :%03d : %s : %s", self->items[0],
-                kEzItemCategoryNames[GetItemDataEntry_Bounded(self->items[0])->category],
-                GetItemDataEntry_Bounded(self->items[0])->name);
-    OverlayText(2, 3, 14, "Item-1      :%03d : %s : %s", self->items[1],
-                kEzItemCategoryNames[GetItemDataEntry_Bounded(self->items[1])->category],
-                GetItemDataEntry_Bounded(self->items[1])->name);
-    OverlayText(2, 3, 15, "Item-2      :%03d : %s : %s", self->items[2],
-                kEzItemCategoryNames[GetItemDataEntry_Bounded(self->items[2])->category],
-                GetItemDataEntry_Bounded(self->items[2])->name);
+    OverlayText(2, 0, this->state, ">>");
+    OverlayText(2, 3, 0, "stage       : %02d : %s", this->cup, DebugOverlay_GetCupLabel(this->cup));
+    OverlayText(2, 3, 1, "stage type  : %02d : %s", this->longRound, DebugOverlay_GetLongRoundLabel(this->longRound));
+    OverlayText(2, 3, 2, "direction   : %02d : %s", this->reverse, kEzDirectionNames[this->reverse]);
+    OverlayText(2, 3, 3, "time zone   : %02d : %s", this->variant, DebugOverlay_GetDaytimeLabel(this->variant));
+    OverlayText(2, 3, 4, "play chara  : %02d : %s", this->character, GetCharacterName(this->character));
+    OverlayText(2, 3, 5, "kart type   : %02d : %s", this->kart, kEzKartTypeNames[this->kart]);
+    OverlayText(2, 3, 6, "game mode   : %02d : %s", this->mode, kEzGameModeNames[this->mode]);
+    OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", this->itemCount, 7);
+    OverlayText(2, 3, 8, "time count  : %02d : %s", this->gate, kEzTimeCountNames[this->gate]);
+    OverlayText(2, 3, 9, "round       : %02d : Round %02d", this->roundIndex, this->roundIndex + 1);
+    OverlayText(2, 3, 10, "class       : %02d : %s", this->cc, kEzClassNames[this->cc]);
+    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", this->jumpMode, kEzJumpTypeNames[this->jumpMode]);
+    OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", this->selection, kEzEnemyLevelNames[this->selection]);
+    OverlayText(2, 3, 13, "Item-0      :%03d : %s : %s", this->items[0],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(this->items[0])->category],
+                GetItemDataEntry_Bounded(this->items[0])->name);
+    OverlayText(2, 3, 14, "Item-1      :%03d : %s : %s", this->items[1],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(this->items[1])->category],
+                GetItemDataEntry_Bounded(this->items[1])->name);
+    OverlayText(2, 3, 15, "Item-2      :%03d : %s : %s", this->items[2],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(this->items[2])->category],
+                GetItemDataEntry_Bounded(this->items[2])->name);
     OverlayText(2, 3, 17, "[SELECT ITEM NAME]");
-    OverlayText(2, 3, 18, "Item0 : %s", GetItemDataEntry_Bounded(self->items[0])->name);
-    OverlayText(2, 3, 19, "Item1 : %s", GetItemDataEntry_Bounded(self->items[1])->name);
-    OverlayText(2, 3, 20, "Item2 : %s", GetItemDataEntry_Bounded(self->items[2])->name);
+    OverlayText(2, 3, 18, "Item0 : %s", GetItemDataEntry_Bounded(this->items[0])->name);
+    OverlayText(2, 3, 19, "Item1 : %s", GetItemDataEntry_Bounded(this->items[1])->name);
+    OverlayText(2, 3, 20, "Item2 : %s", GetItemDataEntry_Bounded(this->items[2])->name);
     OverlayText(2, 3, 22, "ITEM SELECT TEST->");
-    self->widgets[0]->Draw();
-    if (self->modeFlag == 1) {
-        self->widgets[1]->Draw();
-        self->widgets[2]->Draw();
+    this->widgets[0]->Draw();
+    if (this->modeFlag == 1) {
+        this->widgets[1]->Draw();
+        this->widgets[2]->Draw();
     }
 }
 

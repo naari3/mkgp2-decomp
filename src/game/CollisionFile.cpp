@@ -78,7 +78,6 @@ extern "C++" CollisionFile::~CollisionFile() {
 }
 
 CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) {
-    CollisionFile *self = this;
     CollisionDVDFileInfo file;
     u32 length;
     u32 last;
@@ -86,25 +85,25 @@ CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) 
     g_collisionFileCount = CountCollisionTypes(g_collisionFileNames);
     if (DVDOpen(path, &file)) {
         length = (file.length + 31) & ~31;
-        if (self->data) {
-            OSFreeToHeap(__OSCurrHeap, self->data);
-            self->data = 0;
+        if (this->data) {
+            OSFreeToHeap(__OSCurrHeap, this->data);
+            this->data = 0;
         }
-        if (!self->data) {
-            self->data = OSAllocFromHeap(__OSCurrHeap, length);
-            self->size = length;
+        if (!this->data) {
+            this->data = OSAllocFromHeap(__OSCurrHeap, length);
+            this->size = length;
         }
         last = file.startAddr + file.length - 1;
         DVDLoad_WaitIfSamePage(file.startAddr);
-        result = DVDReadPrio(&file, self->data, length, 0, 2);
+        result = DVDReadPrio(&file, this->data, length, 0, 2);
         DVDLoad_RecordOpStart(last);
         if (result >= 0) {
-            self->collision = CollisionFile_FixupPointers(self->data);
+            this->collision = CollisionFile_FixupPointers(this->data);
             goto close;
         }
     }
     Free();
-    self->collision = 0;
+    this->collision = 0;
 close:
     while (!DVDClose(&file)) {}
     return;

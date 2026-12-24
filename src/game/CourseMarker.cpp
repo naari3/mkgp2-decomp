@@ -84,7 +84,6 @@ clDKBirdB::~clDKBirdB() {
 }
 
 void clDKBirdB::Update() {
-    clDKBirdB *self = this;
     int i;
     KartDriver *kart;
     Vec3f kp;
@@ -99,28 +98,28 @@ void clDKBirdB::Update() {
             for (i = 0; i < 3; i++) {
                 Vec3_Subtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
-                    if (self->markers[i].state == 0) {
-                        self->markers[i].state = 1;
-                        self->markers[i].t = 0.0f;
-                        self->markers[i].frame = 0.0f;
+                    if (this->markers[i].state == 0) {
+                        this->markers[i].state = 1;
+                        this->markers[i].t = 0.0f;
+                        this->markers[i].frame = 0.0f;
                         kp = sPaths[i].start;
                     }
-                } else if (self->markers[i].state == 2) {
-                    self->markers[i].state = 0;
+                } else if (this->markers[i].state == 2) {
+                    this->markers[i].state = 0;
                 }
-                if (self->markers[i].state == 1) {
-                    self->markers[i].frame += 1.0f;
-                    self->markers[i].t += 0.0055555557f;
-                    if (self->markers[i].t < 1.0f) {
-                        d.x = self->markers[i].pos.x;
-                        d.y = self->markers[i].pos.y;
-                        d.z = self->markers[i].pos.z;
-                        Curve_SinArcPoint(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end, &self->markers[i].pos,
-                                    self->markers[i].t);
-                        self->markers[i].rotY = atan2(self->markers[i].pos.x - d.x,
-                                                      self->markers[i].pos.z - d.z);
+                if (this->markers[i].state == 1) {
+                    this->markers[i].frame += 1.0f;
+                    this->markers[i].t += 0.0055555557f;
+                    if (this->markers[i].t < 1.0f) {
+                        d.x = this->markers[i].pos.x;
+                        d.y = this->markers[i].pos.y;
+                        d.z = this->markers[i].pos.z;
+                        Curve_SinArcPoint(&sPaths[i].start, &sPaths[i].trigger, &sPaths[i].end, &this->markers[i].pos,
+                                    this->markers[i].t);
+                        this->markers[i].rotY = atan2(this->markers[i].pos.x - d.x,
+                                                      this->markers[i].pos.z - d.z);
                     } else {
-                        self->markers[i].state = 2;
+                        this->markers[i].state = 2;
                     }
                 }
             }

@@ -364,20 +364,19 @@ static inline void UpdateFade(clFlowTaPlease *self) {
 }
 }
 int clFlowTaPlease::Update() {
-    clFlowTaPlease *self = this;
     SpriteAnimSample pos;
     RumbleUpdate();
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[0]), &pos);
-    TexMgr_SetPos(self->text, pos.x, pos.y);
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[1]), &pos);
-    TexMgr_SetPos(self->texts[0], pos.x, pos.y);
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[2]), &pos);
-    TexMgr_SetPos(self->texts[1], pos.x, pos.y);
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[3]), &pos);
-    TexMgr_SetPos(self->texts[2], pos.x, pos.y);
-    Sprite_AdvanceAnim(self->sprite, 0.0165f);
-    SpritePairOwner_Tick(self->prompt.get());
-    C8SpriteBox *badge = self->box.get();
+    SpriteAnim_Sample(this->sprite, (int)(*this->params[0]), &pos);
+    TexMgr_SetPos(this->text, pos.x, pos.y);
+    SpriteAnim_Sample(this->sprite, (int)(*this->params[1]), &pos);
+    TexMgr_SetPos(this->texts[0], pos.x, pos.y);
+    SpriteAnim_Sample(this->sprite, (int)(*this->params[2]), &pos);
+    TexMgr_SetPos(this->texts[1], pos.x, pos.y);
+    SpriteAnim_Sample(this->sprite, (int)(*this->params[3]), &pos);
+    TexMgr_SetPos(this->texts[2], pos.x, pos.y);
+    Sprite_AdvanceAnim(this->sprite, 0.0165f);
+    SpritePairOwner_Tick(this->prompt.get());
+    C8SpriteBox *badge = this->box.get();
     if (badge->enabled) {
         if (badge->timer <= 8) {
             float scale;
@@ -391,39 +390,38 @@ int clFlowTaPlease::Update() {
         }
         Sprite_AdvanceAnim((Sprite *)badge->sprite, 0.0165f);
     }
-    if (self->selection != -1) return self->selection;
-    UpdateFade(self);
-    if (self->flag == 1 && self->state > 30.0f) {
+    if (this->selection != -1) return this->selection;
+    UpdateFade(this);
+    if (this->flag == 1 && this->state > 30.0f) {
         EnterRace(VSMode_SeedRandomItemSequence(0, g_characterId, 0));
-        self->selection = 42;
+        this->selection = 42;
     }
-    return self->selection;
+    return this->selection;
 }
 
 static float FadeRatio(clFlowTaPlease *self);
 
 void clFlowTaPlease::Draw()
 {
-    clFlowTaPlease *self = this;
     void *mgr;
     int i;
 
-    SpriteAnim_Draw(self->sprite);
-    self->prompt->Draw();
-    if (self->box->enabled) {
-        SpriteAnim_Draw((Sprite *)self->box->sprite);
+    SpriteAnim_Draw(this->sprite);
+    this->prompt->Draw();
+    if (this->box->enabled) {
+        SpriteAnim_Draw((Sprite *)this->box->sprite);
     }
     mgr = TextRenderer_GetInstance();
-    TextRenderer_Draw(mgr, self->text, 5);
+    TextRenderer_Draw(mgr, this->text, 5);
     for (i = 0; i < 3; i++) {
-        TextRenderer_Draw(mgr, self->texts[i], 5);
+        TextRenderer_Draw(mgr, this->texts[i], 5);
     }
-    if (self->flag == 1) {
+    if (this->flag == 1) {
         ResCtrl ctrl;
         ctrl.mode = RESCTRL_TEV_COLOR;
         ctrl.SetSize(640.0f, 480.0f);
         ctrl.Show(320.0f, 240.0f, 1.0f);
-        ctrl.SetColor((unsigned char)(255.0f * FadeRatio(self)));
+        ctrl.SetColor((unsigned char)(255.0f * FadeRatio(this)));
         SpriteHandle_DrawOnce(&ctrl, 7);
     }
 }
