@@ -8998,7 +8998,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   GetPositionPtr (clEnemyThink reads them as its KCMatrix / AIPosition
   views), Wall/KartCollisionCheck (in namespaces with their own helpers),
   EnemyRun_GetWaypointIndex (a second copy of GetWaypointIndex).
-  ThinkBoxCreate's AIKart is still a copy of clEnemyThink.
+  ThinkBoxCreate's AIKart copy is gone (12-24, lane 3): the class is
+  include/game/types/clEnemyThink.h and Read_U32 holds clEnemyThink *.
 - clMrrDisp2_SetPath: now a member (12-24, lane 1); RivalPath was the
   PathManager.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
