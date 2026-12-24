@@ -912,6 +912,6 @@ disagree, and the caller's type is what produces its code:
 
 | Name | clGame.h / clGame.c | Files that differ |
 | --- | --- | --- |
-| `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | KartItem |
+| `Input_IsItemButtonPressed` | `(int buttons)`; both it and IsRaceStarted are defined `unsigned char` since 12-24 14:40Z (same DOL) | KartItem (ItemHandler_Star passes its `void *input` handler argument, which holds the buttons) |
 | `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h (clEnemyFace.cpp passes `e->kart`, which loads it), KartChoiceFinish |
 | signedness / volatile of data | `g_kartStartSlot`, `g_raceCounter` (volatile), `g_ccClass` (`long` in clCSSceneAccolade), `g_cupId` and `g_courseVariantIdx` (unsigned) in clCSSceneAttract | clCSSceneAttract, clEzTop, clCSSceneAccolade |

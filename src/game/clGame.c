@@ -6477,7 +6477,7 @@ void *GetCourseBgmFilePath(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
 }
 
-int IsRaceStarted(void)
+unsigned char IsRaceStarted(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6758,7 +6758,7 @@ int BattleRoulette_TickAndGetCounter(void)
     return g_raceFrameCounterLo2digits;
 }
 
-int Input_IsItemButtonPressed(int buttons)
+unsigned char Input_IsItemButtonPressed(int buttons)
 {
     if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & 0x2000)) {
         return 1;

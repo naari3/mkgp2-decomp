@@ -2661,3 +2661,5 @@ callers stay void *.
 2026-12-24 (lane 2): RaceScene_RenderPass.cpp and clGameBattle.cpp call JyugemuReverseFlag's Tick, Render and SetState as members (the `void *` C declarations Jyugemu_ReverseFlag_* are gone; their rename blocks map the mangled names to the same C names). CalcSoundDirection, CourseBgm_Load/Free and SoundDirection_DebugDraw are declared in the new include/game/CalcSoundDirection.h. include/game/Sci2CardRW.h: card_eject_init and card_send_cleaning_cmd_init return unsigned char (as defined) and Sci2Card_GetPrintErrorCode is declared there.
 
 2026-12-24 (lane 1): GetKartSlotKartVariant (0x8009C900) is RaceSlot_GetDriverPtr and returns struct KartDriver * (every caller already used it so): RaceKartSlot +0x10 is the driver pointer that RaceSlot_SetDriverPtr (now `int (int, struct KartDriver *)`, declared in clGame.h) stores, not a kart variant. The field is RaceKartSlot::driver. Renamed in symbols.txt and all callers.
+
+2026-12-24 (lane 1): IsRaceStarted and Input_IsItemButtonPressed (clGame.c) are defined returning `unsigned char`, as clGame.h and every caller declare them (no rename).
