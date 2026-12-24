@@ -17,7 +17,7 @@ C_REGION_END
 
 extern "C" {
 extern unsigned char *RankSlot_GetByIndex(int i);
-extern int Cup_GetModelResource(int cup, int mode);
+#include "game/CourseTables.h"
 }
 
 static const CSAnimKey sRankKeys[6] = {

@@ -264,13 +264,11 @@ void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
-void CoinSystem_Shutdown(void);
+#include "game/CoinSystem.h"
 extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
-void CoinSystem_TimedUpdate(void);
 void clItemBoxManager_Draw(VObj *m);
-void CoinRows_DrawTimed(void);
 #include "game/types/clCSModel.h"
 
 struct PairPos {
@@ -608,7 +606,6 @@ void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
-int CoinSystem_Init(struct CoinSpawn *table, int mode);
 void clItemBoxManager_GetOrCreate(const void *tbl);
 extern unsigned int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);

@@ -2528,3 +2528,4 @@ callers stay void *.
 2026-12-24 (lane 1): 18 files (clCSSceneAttract, clFlowClass, clTitleDisp2.h, clCrsDisp.h, anon_8021BC44Types.h, the clMnSystem headers and others) take SpriteHandle.cpp functions from SpriteHandle.h (owner_header.py use).
 2026-12-24 (lane 1): 44 files take functions from TextRenderer_Draw.h, PCBCheck.h, BootDispatcher.h and MemoryManager_Alloc.h instead of declaring them by hand (owner_header.py use).
 2026-12-24 (lane 1): AllocArray is (unsigned long) in every game declaration outside the card and item units (one of those changes code with it); eight more files take MemoryManager_Alloc.h.
+2026-12-24 (lane 1): CSPartsResultRank, clMnSystem.h and clCSSceneAttract take CourseTables.h, Backup.h and CoinSystem.h.
