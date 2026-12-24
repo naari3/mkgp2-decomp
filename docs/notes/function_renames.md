@@ -1636,6 +1636,11 @@ No function or data renames. DrawEffectKartFx.c and voice/RaceVoice.cpp
 are the inlines `PushOneOf3(...)` / `PushOneOf2(...)` with the same
 arguments. PlayStats.c: `PLAYSTATS_INC(field)` is
 `PlayStats_Count(&g_playStats.field)`, `PLAYSTATS_INC6` is `PlayStats_Count6`.
+GabyouItem.cpp (patched by the port): `SET_REASON(n)` is the inline
+`Gabyou_React(item, n)`. KartAudioChannel.c: the macros `KAC_PLAY_POSITIONAL`,
+`KIA_PLAY_POSITIONAL` and `KIA_PLAY_VOICE` are the inlines `KartAudio_Play(self, se)`
+and `KartAudio_PlayVoice(self, ofs)`; the object `kKartAudioZeroPos` is no longer
+defined in the source (it is the image of the inline's local initialiser).
 
 ## Seven item units call SoundMgr_PlaySE_Positional by value (12-24 20:05Z, fable thread)
 
