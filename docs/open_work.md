@@ -384,7 +384,7 @@ row; tell the board or the thread before taking another lane's row.
 | # | Unit | Evidence | Owner / state |
 |---|---|---|---|
 | 1 | TornadoEffect.c (0x80056CB0..0x80058DE8) | holds the C++ constructor `__ct__13TornadoEffectFUcP10KartDriverffiUcf` in a `#pragma cplusplus on` block; 25 C functions take TornadoEffect * (TornadoEffect_Tick, _SetSteer, _ApplyItemVisual_*, ...) | lane 2 |
-| 2 | Terrain_FlagsToTypeId.c, first function RaceContextSlot_Init (0x800A51C4) | RaceContext.cpp, the unit right before it, calls it as `__ct__15RaceContextSlotFv` (json rename); so it is RaceContextSlot's constructor and maybe RaceContext.cpp's last function | lane 2 |
+| 2 | Terrain_FlagsToTypeId.c, first function RaceContextSlot_Init (0x800A51C4) | RaceContext.cpp, the unit right before it, calls it as `__ct__15RaceContextSlotFv` (json rename); so it is RaceContextSlot's constructor and maybe RaceContext.cpp's last function | done 12-24 (lane 2): the constructor is the last function of RaceContext.cpp, after the destructor; the split moved |
 | 3 | ShadowBillboard.c: PlayCamera_Dtor, PlayCamera_Init, Camera_RotateByYaw | PlayCamera_Dtor has the deleting destructor's shape (`short flags`, tests `this`) | lane 2 |
 | 4 | Scene3D.c: the CObj_* functions of its C region (11 take clCamera *) | the same file defines clCamera's constructor, destructor, Ready, DebugFlush and Render | lane 2 |
 | 5 | kartmove/KartMovement_SetReverse.c | one setter on KartMovement, the unit right before KartMovement.cpp | lane 2 |
