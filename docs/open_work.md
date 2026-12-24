@@ -588,7 +588,15 @@ TextRenderer_DrawEntry, the first function, converts signed first, so the two
 conversion constants were made by a function ahead of it that is not in the
 image; integer zeros for the three LOD arguments change nothing),
 sdata2_806DBFE0 (BattleContinueScene + ContinueScene; ContinueScene's .data
-changes with literals), sdata2_806D5850 (ItemModelTables + the debug menu
+changes with literals. Looked at 12-24, fable thread: the six short strings
+at the head are read only by the tables in rodata_803EFEA0, ContinueScene
+reads 0x806DC00C..0x806DC038 and BattleContinueScene the last two words.
+`OWN_POOL_RUN=0x806DC00C tools/own_pool.py game/ContinueScene.cpp` compiles
+conversion constant, "", 60, 346, 454, 400, 450, 193, 244 where the target
+has 244, 450, 400, conversion constant, "", 60, 346, 454, 193: the back and
+front handle positions were numbered first and in the other order, and the
+unit's object pools more than the run, so the unit boundaries around
+ContinueSceneDraw/Tick come first), sdata2_806D5850 (ItemModelTables + the debug menu
 table).
 
 **.data/.rodata/.sdata objects**:
