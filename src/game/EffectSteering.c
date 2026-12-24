@@ -169,14 +169,10 @@ extern "C" void EffectState_ReleaseAndClear(EffectSteering *s)
     s->inputMode = 0;
 }
 
-/* No exception table entry in the binary for this one. */
-#pragma push
-#pragma exceptions off
 extern "C" unsigned char EffectState_HasContent(EffectSteering *s)
 {
     return s->inputMode != 0;
 }
-#pragma pop
 
 /* The speed the kart runs at: its own, or `value` while the input listener
  * is set and the counter runs. */
