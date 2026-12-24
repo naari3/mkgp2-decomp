@@ -4305,7 +4305,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int arg)
     InputPlayer *pl;
     unsigned char up;
     unsigned char ok;
-    void *text;
+    DisplayContext *text;
     int coins;
     int y;
     if (phase == 0) {
