@@ -1,5 +1,6 @@
 /* Countdown HUD, retained after the result-popup class split. */
-#include "game/FadeLogo.h"
+#include "game/FlowScene.h"
+#include "game/types/clYTaskInterface.h"
 #include "game/GameIds.h"
 
 extern "C" {

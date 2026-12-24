@@ -1589,6 +1589,10 @@ KillAll`, `include/game/types/clMnTaskManagerY.h` (merged into
 `clMnTaskManager.h`), and the switches `CLYTASKMANAGER_MEMBERS`,
 `CLCTASKMANAGER_MEMBERS`, `FLOWSCENE_NO_TASKMANAGER`.
 
+clCpopFail's list is a `clCTaskManager` too, so `include/game/FadeLogo.h`
+(`TaskListBase`, `TaskListImpl`, `TaskEntries*`, `FadeLogoScene`) and
+`include/game/types/TaskNode.h`, `TaskIter.h`, `TaskEntriesMid.h` are gone.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
