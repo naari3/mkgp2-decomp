@@ -321,7 +321,21 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
      * (self in r26 and the list in r31 where the target has self in r31 and
      * the list in r30). The decrement spelled other ways, inline accessors
      * for the timer and other declaration orders of number/time/id/input
-     * leave self last. */
+     * leave self last.
+     * Counted 12-24 (tools/helpers/coalesced_degree.py, docs/thread_tips.md
+     * "Saved registers handed out by cost"): self has 11 machine neighbours,
+     * 6 long-lived ones (number, input, id, time and the two list copies)
+     * and 11 merged copies in the natural form, 28 in all, one below the 29
+     * free registers, so it is pushed before the four locals and coloured
+     * after them. The volatile reload adds a twelfth merged copy (the
+     * loaded timer, merged into r3) and self is coloured first. What is
+     * missing is therefore one merged copy that meets self, anywhere in
+     * the function. Forms that do not supply it: a plain, long or unsigned
+     * local for the timer, an inline wrapper around the call (by value, by
+     * reference, with a copy of its parameter), inline wrappers around
+     * GetInputManager or InputMgr_GetPlayer (the result goes straight on),
+     * a local for the manager, a second task local, the new object kept in
+     * a local before Add. */
     int timer = (const volatile int &)self->timer;
     UiSE_TimeVoice(timer);
     bool finish = false;
