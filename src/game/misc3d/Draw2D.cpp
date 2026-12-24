@@ -544,8 +544,6 @@ extern "C" void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, 
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, layer);
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" {
 /* ASSUMED: the clock helpers the linker dropped. Their digit templates sit in
  * .rodata six before Draw2D_TimeRGBA's and one after it, so eight helpers were
@@ -772,7 +770,6 @@ void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx
           digits[5],digits[4],digits[3],digits[2],digits[1],digits[0]);
     }
 }
-#pragma pop
 }
 
 extern "C" {

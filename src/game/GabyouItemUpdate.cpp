@@ -18,7 +18,8 @@
  */
 extern "C" {
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
-unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
+struct KartDriver;
+unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 void Item_InitLaunchFromKart(float, float, ItemObject *, const Vec *);
 int ItemHitRegistry_AddEntry(ItemObject *);
 unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
@@ -27,11 +28,11 @@ void Item_DecayVelocityScalar(void *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
 #ifdef __MWERKS__
-void Item_ComputeYawRelativeApproach(Vec *, void *, Vec, Vec);
+void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec, Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(Vec *, void *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, void *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
+extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, Vec *);
+static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 void ItemHit_Dispatch(ItemObject *, void *, int, int);

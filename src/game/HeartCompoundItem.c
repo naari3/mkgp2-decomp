@@ -33,16 +33,17 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx4
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #include "game/RaceContext.h"
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
+struct SpriteSlot;
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enable);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void SpriteSlot_TickAnim(void *slot);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void Effect_KartAuraCompound_Update(char *self);
 extern void Effect_KartGlow_Update(DrawEffect *self);
 
@@ -55,7 +56,6 @@ extern float g_heartCarryPhaseStep;
 extern float g_heartCarryRollAmp;
 extern float g_heartCarryBobAmp;
 
-#pragma exceptions on
 
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;

@@ -87,7 +87,6 @@ static inline DrawManager *CurrentDrawManager()
     return manager;
 }
 
-#pragma use_lmw_stmw on
 extern "C" void clDrawMan_Buckets_Dispatch(DrawManager *self)
 {
     int i = self->bucketCount;
@@ -125,7 +124,6 @@ clDrawManager::clDrawManager() {
     SetDefaultRange();
     Reset();
 }
-#pragma use_lmw_stmw off
 
 DrawBucket::DrawBucket() { Reset(); }
 DrawNode::DrawNode() { Reset(); }

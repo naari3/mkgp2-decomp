@@ -18,7 +18,6 @@ extern int acGetLastError(unsigned int socket);
 extern void *memset(void *dst, int c, unsigned int n);
 #include "game/MemoryManager_Alloc.h"
 
-#pragma exceptions on
 int TCPConn_LogError(int result, unsigned int socket, const char *context) {
     if (result <= 0 && result == -1) {
         return acGetLastError(socket);

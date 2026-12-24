@@ -163,7 +163,7 @@ void CharaPop12_Update(ItemObject *self);
 #ifdef __MWERKS__
 #define SpriteSlot_SetTransform_ByValue__CharaPop12_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }
 #else
-static inline void SpriteSlot_SetTransform_ByValue__CharaPop12_Update(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
+static inline void SpriteSlot_SetTransform_ByValue__CharaPop12_Update(struct SpriteSlot *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #endif
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -178,7 +178,7 @@ extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 #define SpriteSlot_SetTransform_ByValue__KartAttachedSpin_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }
 #else
-static inline void SpriteSlot_SetTransform_ByValue__KartAttachedSpin_Update(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
+static inline void SpriteSlot_SetTransform_ByValue__KartAttachedSpin_Update(struct SpriteSlot *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #endif
 /* ---- TwinSpriteOverlay.c ---- */
 /*
@@ -483,7 +483,7 @@ float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never s
 #ifdef __MWERKS__
 #define SpriteSlot_SetTransform_ByValue__RisingTextSprite_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }
 #else
-static inline void SpriteSlot_SetTransform_ByValue__RisingTextSprite_Update(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
+static inline void SpriteSlot_SetTransform_ByValue__RisingTextSprite_Update(struct SpriteSlot *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #endif
 extern void *CObj_GetProjMatrix_Cached(void *scene);
 static inline void ScreenToWorld(Vec *out, Vec screen)
@@ -683,8 +683,6 @@ void RisingTextSprite_Update(ItemObject *self)
     if ((w->timers[3]) != 0) (w->timers[3])--;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void ParticleBurst_Update(DrawEffect *self)
 {
     float edge;
@@ -767,7 +765,6 @@ void ParticleBurst_Update(DrawEffect *self)
         break;
     }
 }
-#pragma pop
 
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = {0.0f, 0.0f, 1.0f};
@@ -775,8 +772,6 @@ void ParticleBurst_DrawCb(DrawEffect *self) {
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager, (void (*)(void *))ParticleBurst_Draw, self, p.x, p.y, p.z, 0.0f);
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void ParticleBurst_Draw(DrawEffect *self) {
     Mtx44 m;
     Mtx34 m34;
@@ -828,7 +823,6 @@ void ParticleBurst_Draw(DrawEffect *self) {
         }
     }
 }
-#pragma pop
 
 /* ---- TripleBladeRing_Update.c ---- */
 /*
@@ -1080,8 +1074,6 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-#pragma push
-#pragma use_lmw_stmw on
 /* KartShellRibbonDraw (0x800B3250): draws the shell-ribbon board behind a
  * kart. It sets up a one-texture, vertex-colour GX pass, then draws the
  * back panel (texture 0x174) and the front ribbon (texture 0x170) as quads
@@ -1208,7 +1200,6 @@ void KartShellRibbonDraw(DrawEffect *self)
         HSD_StateInvalidate(-1);
     }
 }
-#pragma pop
 
 /* The carrot effect's karts: the thrower and the kart it hit. */
 void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target)
@@ -1218,8 +1209,6 @@ void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriv
     c->owner = target;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /* KartPair3ArmUpdate (0x800B2AF8): carrot item effect (sprite 0x8D). Three
  * carrots wander around the screen, bouncing off its edges, while the
  * horn SE loops; once the timer runs out they leave the screen and the
@@ -1369,7 +1358,6 @@ void KartPair3ArmUpdate(ItemObject *self)
         c->counter--;
     }
 }
-#pragma pop
 
 /* ---- CarrotItemEffect_AddDraw.c ---- */
 /* CarrotItemEffect_AddDraw: queue CarrotItemEffect_Render in the sorted draw
@@ -1382,8 +1370,6 @@ void CarrotItemEffect_AddDraw(char *self) {
 }
 
 
-#pragma push
-#pragma use_lmw_stmw on
 /* CarrotItemEffect_Render (0x800B23CC): draws the carrot item effect. Three
  * carrot models are placed at spawn points projected through the course
  * camera and rendered, then the two trailing ribbons are drawn as quads
@@ -1470,7 +1456,6 @@ void CarrotItemEffect_Render(ItemObject *self)
         HSD_StateInvalidate(-1);
     }
 }
-#pragma pop
 
 /* ---- CarrotItemEffect_Update.c ---- */
 /* CarrotItemEffect_Update (0x800B2164): the carrot worn on the driver's head.
@@ -1548,8 +1533,6 @@ const ShardAngles g_burstShardAngles = {
     { -90.0f, -54.0f, -18.0f, 18.0f, 54.0f, 90.0f }
 };
 
-#pragma push
-#pragma use_lmw_stmw on
 /* KartBurstShard_SpawnSet (0x800B1FBC): one-shot DrawEffect callback that
  * spawns a KartFadeInEffect at the parent's translation plus 6 burst shards
  * fanned around Z by the angle table, then frees itself. */
@@ -1588,7 +1571,6 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     }
     DrawEffect_Free(self);
 }
-#pragma pop
 
 /* ---- KartBurstShard_Update.c ---- */
 /* KartBurstShard_Update (0x800B1DB0): one shard of the kart burst (resource

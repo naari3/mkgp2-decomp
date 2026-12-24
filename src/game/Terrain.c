@@ -1,5 +1,4 @@
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
@@ -118,7 +117,9 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
      * `row = (pos[2] + grid->offsetZ) / ...` (as Terrain_GetGroundHeight
      * writes it) every register matches and only two pairs are scheduled
      * the other way: x before K, and the grid reload before z (4 lines,
-     * size equal). Row before col gives 28. */
+     * size equal). Row before col gives 28. A text permuter seeded with
+     * that form (12 minutes, 3 workers) found nothing better that is still
+     * correct code. */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;
@@ -252,7 +253,6 @@ extern "C" unsigned char Terrain_GetGroundHeight(float *pos, float *outHeight, f
 #pragma pop
 
 #pragma push
-#pragma use_lmw_stmw on
 C_REGION_BEGIN
 /*
  * Wall raycast between two positions, 0x80035AE4..0x80035ED4: special-face
@@ -415,8 +415,6 @@ unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float ax, float a
     return 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /* Wall list vs. XZ segment test, 0x80036278..0x800364C8. */
 
 #include "game/types/TerrainSegment.h"
@@ -488,7 +486,6 @@ unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, Te
     }
     return 0;
 }
-#pragma pop
 
 /* The course's collision data. An aggregate initialised with zeros, which
  * is why it lies in .sdata (0x806CED58) and not in .sbss. */
@@ -577,8 +574,6 @@ unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
     return hit;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /* Terrain_WallEdgeTest, 0x80036710..0x80036988.
  * The edge cursor advances through the triangle's object representation.
  * The starting edge and its successor use the same vertex array. */
@@ -665,5 +660,4 @@ tested:
     }
     return 0;
 }
-#pragma pop
 

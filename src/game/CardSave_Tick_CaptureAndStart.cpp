@@ -1,5 +1,4 @@
 /* Card save tick: captures g_playerData into the backup shadow and starts the save. */
-#pragma exceptions on
 extern "C" {
 #pragma pack(push, 1)
 /* PlayerData::cupRank occupies six words at 0x1BA. */

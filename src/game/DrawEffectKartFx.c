@@ -243,7 +243,7 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 #include "game/DrawEffectHitFx.h"
 
 
-extern float KartCharacterParam_GetFxSizeFactor(void *driver);
+extern float KartCharacterParam_GetFxSizeFactor(struct KartDriver *driver);
 
 
 extern int Rand_RangeInt(int lo, int hi);
@@ -363,11 +363,11 @@ extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 typedef struct BoostOffsets { Vec entries[11]; } BoostOffsets;
 
-extern float KartCharacterParam_GetBoostFxSizeFactor(void *driver);
+extern float KartCharacterParam_GetBoostFxSizeFactor(struct KartDriver *driver);
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
-extern int KartCharacterParam_GetIdentityIndex(void *driver);
+extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *driver);
 
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
     int i;

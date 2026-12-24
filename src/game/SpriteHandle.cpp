@@ -11,8 +11,6 @@ extern "C" {
  * Most of the file is C; the parts that need classes are C++ regions.
  */
 /* ---- texture UV loading ---- */
-#pragma push
-#pragma use_lmw_stmw on
 /* --- owned .data 0x804221C8..0x80422208 (tools/own_data.py) --- */
 /* element type read off the values (all small integers), not from code */
 int g_tlutNameIds[16] = {
@@ -117,11 +115,9 @@ int Resource_LoadTexUV(int id, float *uv, float *uv2)
     }
     return 1;
 }
-#pragma pop
 
 /* ---- resource slots ---- */
 #pragma push
-#pragma use_lmw_stmw on
 /*
  * 0x8011DC20..0x8011DF98: ResourceSlot, a loaded texture palette (TPL) with
  * one GXTexObj per texture, a GXTlutObj per CI texture and the TLUT slot it
@@ -438,7 +434,6 @@ void SpriteHandle::Draw() {
     }
 }
 
-#pragma use_lmw_stmw on
 extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     int is3D = 0;
     int useColor = 0;
@@ -924,7 +919,6 @@ static inline ResEntry *FindResEntry(int id) {
     return 0;
 }
 
-#pragma use_lmw_stmw on
 extern "C" void SpriteLayer_SetResource(int h, int id) {
     if (h != 0) {
         SpriteHandle *s = &g_SpriteHandlePool[(h - 1) % 500];
@@ -1030,7 +1024,6 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
         }
     }
 }
-#pragma use_lmw_stmw reset
 
 extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
     if (h != 0) {
@@ -1194,7 +1187,6 @@ static inline int MakeHandleId(int type, int idx) {
     return type * 500 + idx + 1;
 }
 
-#pragma use_lmw_stmw on
 extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     AccumTimer total(0);
     ScopedTimer timer(0xD);
@@ -1414,7 +1406,6 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     h->dirty = 0;
     return MakeHandleId(b, index);
 }
-#pragma use_lmw_stmw reset
 
 extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
     if (!IsValidResourceId(id)) {
@@ -1455,7 +1446,6 @@ extern "C" void ResEntry_ReleaseAll(void) {
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
  * functions that -inline auto expands into themselves.
  */
-#pragma use_lmw_stmw on
 extern "C" int ReleaseResource(int id) {
     int a = SpriteResId_Resolve(id);
     int n = ResourceTable_GetChainNextId(a);
@@ -1504,7 +1494,6 @@ extern "C" unsigned char PreloadResource(int id) {
     }
     return 0;
 }
-#pragma use_lmw_stmw reset
 
 extern "C" void SpriteHandlePool_GC(void) {
     SpriteNode *n = g_spriteList->head;
@@ -1549,14 +1538,12 @@ extern "C" void SpriteHandle_ResetAll(void) {
     g_spriteList->Clear();
 }
 
-#pragma use_lmw_stmw on
 extern "C" void SpriteHandle_InitSystem(void) {
     g_spriteList = new SpriteList(500);
     SpriteHandle_ResetAll();
     g_nextTlutName = 0;
     DisplayBuffers_Reset();
 }
-#pragma use_lmw_stmw reset
 
 void SpriteHandle::UpdateClipFlags() {
     float sx;

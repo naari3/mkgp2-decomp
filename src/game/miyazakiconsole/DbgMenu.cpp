@@ -245,7 +245,6 @@ extern "C" void DbgMenu_DrawAll(void) {
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 static inline void DrawBorderFrame(int x, int y, int lines) {
     TextBuffer buf = {0};
     int col;

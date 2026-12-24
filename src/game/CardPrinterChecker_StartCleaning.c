@@ -13,7 +13,6 @@ void DebugPrintf(const char *fmt, ...);
 void MemoryManager_TimedFree(void *p);
 unsigned char card_send_cleaning_cmd_init(void);
 
-#pragma exceptions on
 
 void *__dt__10PrintStateFv(void *p, short flag)
 {

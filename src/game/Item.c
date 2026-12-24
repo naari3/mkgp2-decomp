@@ -1414,9 +1414,10 @@ struct KartHelper;
 struct clNormal3D;
 struct TireFX;
 extern unsigned char GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8[];
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void SpriteSlot_TickAnim(void *slot);
+struct SpriteSlot;
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const unsigned char *name);
 static inline float Gabyou_HandHeight(KartDriver *kart)
 {
@@ -1573,8 +1574,8 @@ JointByName_GetMatrix4x4Transposed(dst, &item->sprite, base + 0x678);
 extern ItemObject *ItemObject_AllocFromPool(void (*update)(void));
 extern void ItemObject_NullTick(void);
 extern void SpriteSlot_InitNonLoop(void *slot, int model);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float t);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float t);
 ItemObject *ItemObject_AllocGabyou(void)
 {
 ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
@@ -1808,8 +1809,8 @@ extern unsigned char g_finalLapCoinJumpEnabled;
 
 extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
-extern void HitMessageOverlay_Show(void *owner, void *kart, int flag);
-extern void KartSlot_RecordItemHit(void *kart, int kind, unsigned char cls);
+extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
+extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
 extern int JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }

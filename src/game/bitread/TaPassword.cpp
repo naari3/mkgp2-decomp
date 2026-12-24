@@ -94,8 +94,6 @@ int TaPassword_GetChara(void) {
     return -1;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 extern short CardChar_ToGlyphCode(int value);
 void TaPassword_GetName(short *dest) {
     if (g_taPasswordValid) {
@@ -106,7 +104,6 @@ void TaPassword_GetName(short *dest) {
         }
     }
 }
-#pragma pop
 
 void TaPassword_ClearSavedText(void) {
     ClearBytes(g_taPasswordSavedText, 0x1a);
@@ -226,8 +223,6 @@ static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void TaPassword_Build(const unsigned short *name, int chara, int kart,
                  int ccClass, int cup, int longRound, int reverse, unsigned int coins,
                  unsigned char a, unsigned char b, unsigned char c,
@@ -290,7 +285,6 @@ void TaPassword_Build(const unsigned short *name, int chara, int kart,
         EncodeText(g_taPasswordSavedText);
     }
 }
-#pragma pop
 
 void TaPassword_Clear(void) {
     g_taPasswordValid = 0;

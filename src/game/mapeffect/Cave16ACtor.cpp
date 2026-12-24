@@ -24,9 +24,10 @@ extern "C" {
 #ifdef __MWERKS__
 extern void Object_SetColorAlphaOnly(void *, int);
 #else /* the definition's order (src/game/Object_Color.c) */
-extern void Object_SetColorAlphaOnly(void *, float a, int);
+struct clNormal3D;
+extern void Object_SetColorAlphaOnly(struct clNormal3D *, float a, int);
 #endif
-extern void Object_RenderJObjTree(void *, int);
+extern void Object_RenderJObjTree(struct clNormal3D *, int);
 extern void *CObj_GetLineBufferPtr(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);

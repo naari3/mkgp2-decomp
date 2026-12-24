@@ -120,7 +120,6 @@ extern "C" {
 /* ---- ItemTables.c ---- */
 #pragma push
 #pragma exceptions on
-#pragma use_lmw_stmw on
 /*
  * Item table accessors @ 0x8023D6D4..0x8023DCEC, one unit: the item class
  * flag byte, the unlock grid, the resource .dat path, the localized texts

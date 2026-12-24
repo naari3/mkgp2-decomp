@@ -776,10 +776,10 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     self->mtx[1][3] = pos.y;
     self->mtx[2][3] = pos.z;
     if (!self->landed) {
-        if (Contains__10ZoneVolumeFP3Vec(self->ground, &pos) == 1) {
+        if (self->ground->Contains(&pos) == 1) {
             self->landed = 1;
         }
-    } else if (pos.y < -110.0f || !Contains__10ZoneVolumeFP3Vec(self->ground, &pos)) {
+    } else if (pos.y < -110.0f || !self->ground->Contains(&pos)) {
         self->state = 5;
         self->t = 0.0f;
     }
@@ -1430,7 +1430,7 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
 }
 
 int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
-    void *bus;
+    ItemEffectBus *bus;
     clInputInterface *pad;
     CoinShell *ss;
     Vec3 pos;

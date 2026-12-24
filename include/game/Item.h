@@ -11,11 +11,12 @@ struct ItemObject;
 extern "C" {
 #endif
 
-unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
+struct KartDriver;
+unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 void *FindNearestDriverWithinConeAndRadius(const Vec *pos, void *kart, int flag, float yaw, float cone, float radius);
 void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
-void ItemHit_Dispatch(struct ItemObject *self, int kind, Vec *pos, void *kart);
+void ItemHit_Dispatch(struct ItemObject *self, int kind, Vec *pos, struct KartDriver *kart);
 struct ItemObject *ItemObject_AllocGabyou(void);
 void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
@@ -26,7 +27,7 @@ int Item_AdvanceTrackedHomingState(void *item, Vec *velocity, float step);
 void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float speed, float pitch);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, struct ItemObject *self, const Vec *normal, int sound, int effect);
 int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, Vec *outHitPosition);
-void Item_ComputeYawRelativeApproach(Vec *out, void *kart, const Vec *position, const Vec *direction);
+void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, const Vec *position, const Vec *direction);
 void Item_DecayVelocityScalar(struct ItemObject *self, float k);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);
 void Item_InitLaunchFromKart(float distance, float bend, struct ItemObject *self, const Vec *origin);
@@ -34,19 +35,19 @@ int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, f
 void Item_PrepareHitRebound(struct ItemObject *self, Vec *rebound, Vec *oldPosition, unsigned int *state);
 float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
-void Item_PropagateHitToDriversInRadius(struct ItemObject *self, void *kart);
+void Item_PropagateHitToDriversInRadius(struct ItemObject *self, struct KartDriver *kart);
 void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 void Item_RenderFlyingFromKart(struct ItemObject *self, void *obj, int a, float x, float y, float z);
 void Item_RenderHandheldByCharacter(struct ItemObject *self, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);
-int KartCharacterParam_GetIdentityIndex(void *);
-float KartCharacterParam_GetVfxBindHeightOffset(void *kart);
-int KartDriver_CancelItem(void *kart);
+int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
+float KartCharacterParam_GetVfxBindHeightOffset(struct KartDriver *kart);
+int KartDriver_CancelItem(struct KartDriver *kart);
 void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
-void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, void *kart);
+void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, struct KartDriver *kart);
 float KartFxParam_GetConst1p5(void *kart);
-void KartItem_ApplyEffectToTarget(struct ItemObject *item, void *target, int mode);
-int KartItem_QueryEffectStateFromIse(void *);
+void KartItem_ApplyEffectToTarget(struct ItemObject *item, struct KartDriver *target, int mode);
+int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, const Vec *dir);
 
 #ifdef __cplusplus

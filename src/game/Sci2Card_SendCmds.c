@@ -14,7 +14,6 @@ extern unsigned int strlen(const char *s);
 extern void *AllocArray(unsigned int size);
 extern void MemoryManager_Free(void *ptr);
 
-#pragma exceptions on
 unsigned char Sci2Card_SendCmdPing(Sci2Card *card)
 {
     if (Sci2Card_BuildPacket(card, card->m_txBuf, &card->m_txLen, 2, 0x40, 0, 0) == 1) {

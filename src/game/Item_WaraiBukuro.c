@@ -14,8 +14,9 @@
 #include "game/clGame.h"
 
 extern void VfxLaughInner_Tick(unsigned char *self);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(void *slot, float scale);
+struct SpriteSlot;
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #include "game/SoundMgr_SE.h"
@@ -378,7 +379,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
     }
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 #include "game/ItemAlias.h"
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
@@ -557,16 +558,16 @@ extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-extern void SpriteSlot_SetJointScaleByName(void *slot, const unsigned char *name, float x, float y, float z);
-extern void SpriteSlot_TickAnim(void *slot);
+extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsigned char *name, float x, float y, float z);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const unsigned char *name);
 #ifdef __MWERKS__
 extern void VfxLaugh_Tick(void *e, Vec pos, unsigned char visible, float scale, float alpha);

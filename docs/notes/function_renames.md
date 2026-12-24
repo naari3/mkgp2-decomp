@@ -2131,3 +2131,7 @@ src/game/autodata/data_804EEF78.c is removed.
 2026-12-24 (lane 2): JyugemuFlag::SetKartDriver takes a KartDriver *, so its json key is now
 SetKartDriver__11JyugemuFlagFP10KartDriver (C name Jyugemu_Flag_SetKartDriver unchanged).
 The kart functions in include/game/KartItem.h take struct KartDriver * (13 of them).
+2026-12-24 (lane 3): SteerMgr's constructor takes the kart's TornadoEffect *, so its symbol is now
+__ct__8SteerMgrFP10KartDriverP13TornadoEffect (was __ct__8SteerMgrFP10KartDriverPv). The
+functions in include/game/ItemEffectBus.h and include/game/TornadoEffect.h take
+struct ItemEffectBus * and struct TornadoEffect * instead of void *.

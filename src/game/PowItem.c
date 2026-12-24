@@ -31,7 +31,8 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #endif
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(void *item, float scalar);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
+struct KartDriver;
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
@@ -65,7 +66,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 extern void ItemHit_Dispatch(void *self, int a, void *pos, int b);
 extern void Item_BounceOffWall(float f1, float f2, void *self, Vec *normal, int a, int b);
 extern int Item_CheckWallCollision(void *self, Vec *outNormal, int mode);
-extern void Item_ComputeYawRelativeApproach(float *vel, void *kart, Vec *pos, Vec *prevVel);
+extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
 extern void Item_InitLaunchFromKart(float a, float b, void *self, int mode);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
@@ -250,8 +251,6 @@ static inline void PowItem_DropChildren(ItemWorkCommon *sub)
     sub->child = 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
 {
     int hit;
@@ -609,7 +608,6 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
 }
-#pragma pop
 
 void PowItem_Update(ItemObject *self)
 {

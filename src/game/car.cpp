@@ -270,7 +270,7 @@ extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
 extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 extern void RankLog_OnHit(clRankLog *, int);
-extern void RankLog_OnMatchEnd(clRankLog *, int, void *, void *);
+extern void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);
 extern void RankLog_OnPlayerDefeated(clRankLog *, int);
 extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, void *arg, float steering, float spin);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
@@ -1694,10 +1694,11 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         pw[1] = mtx[9];
         pw[2] = mtx[10];
         {
-            /* fakematch (hand): natural code reads `d` here. The target loads d a second
-             * time for this dot product (separate from the loads used for r and d += w),
-             * which MWCC only does when the access goes through another object. */
-            float *pd = &mtx[-3];
+            /* Read through a pointer to const: the target loads d a second time for
+             * this dot product (separate from the loads used for r and d += w); read
+             * as d itself or through a plain float pointer, the earlier loads are
+             * reused (73-81 diff lines). */
+            const float *pd = d;
             float *q = &mtx[8];
             float t0 = q[0] * pd[0];
             float t1 = q[1] * pd[1];
@@ -2035,6 +2036,10 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
 C_REGION_END
 #pragma cplusplus on
 static inline void PfsVecSet(Vec3c *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+/* The source is a const pointer parameter: as a plain pointer (or with the
+ * members read directly) the three loads are forwarded from v_vb's stores
+ * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
+static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) { PfsVecSet(d, s->x, s->y, s->z); }
 static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) { float x = a->y * b->z - a->z * b->y; float y = a->z * b->x - a->x * b->z; float z = a->x * b->y - a->y * b->x; PfsVecSet(o, x, y, z); }
 static inline void PfsVecNormalize(Vec3c *v) {
     float len = KartItem_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
@@ -2055,7 +2060,8 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
      * pointer locals, which keeps them in stack slots across the call
      * (lwz r5 / lwz r0, stw 0x14 / stw 0x10; docs/regalloc_patterns.md
      * section 131). natural: unknown; plain locals take r29, struct members
-     * go through r0. */
+     * go through r0. 12-24 (lane 1): plain locals or enum-typed locals
+     * (the opaque-enum view) both give 420 diff lines. */
     unsigned int modeA;         /* sp+0x14: mov->mode2c4 snapshot */
     unsigned int modeB;         /* sp+0x10: mov->mode2c8 snapshot */
     unsigned int *pmA = &modeA;
@@ -2231,11 +2237,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
                 PfsVecSet(&v_na, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
                 PfsVecNormalize(&v_na);
-                /* fakematch (hand): v_vb read through a float pointer, so the
-                 * three loads are not forwarded across the stores into v_nb
-                 * and keep the parameter registers of PfsVecSet.
-                 * natural: v_nb = v_vb through the class's own copy. */
-                PfsVecSet(&v_nb, ((float *)&v_vb)[0], ((float *)&v_vb)[1], ((float *)&v_vb)[2]);
+                PfsVecCopy(&v_nb, &v_vb);
                 v_nb.y = 0.0f;
                 PfsVecNormalize(&v_nb);
                 PfsVecCross(&v_na, &v_nb, &v_na);
@@ -2514,7 +2516,9 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
 /* fakematch (hand): `by` is assigned twice and every component goes through
  * (float)(double); the second web of `by` is a late temporary, which gives the
  * target's load order and registers.
- * natural: o = a x b written with three plain float locals. */
+ * natural: o = a x b written with three plain float locals.
+ * 12-24 (lane 1): plain locals, const locals, const pointer parameters or
+ * the members read in the products all give MainUpdate 68 more diff lines. */
 static inline void CmuVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float by = (float)(double)b->x;
     float bx = by;

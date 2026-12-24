@@ -232,7 +232,6 @@ void PlayStats_IncVsPlay(void) {
     }
 }
 
-#pragma exceptions on
 
 void PlayStats_IncVsPeerCount(void) {
     int peers;

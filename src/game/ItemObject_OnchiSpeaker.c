@@ -33,8 +33,9 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *a0, float (*a1)[4], Vec a2) 
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 #include "game/Mtx_TransposeToMtx44.h"
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
-extern void SpriteSlot_SetScale(void *, float);
+struct SpriteSlot;
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, int, float);
+extern void SpriteSlot_SetScale(struct SpriteSlot *, float);
 extern void Vec2_RotateY(Vec *, Vec *, float);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern float Vec3_HorizontalYawTo(Vec *, Vec *);
@@ -54,7 +55,6 @@ extern void DrawEffect_Cb_UVScroll_Tick();
 extern const Vec g_onchiSpeakerKartOffset;
 extern const char g_onchiSpeakerJointName[];
 
-#pragma exceptions on
 
 static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *state)
 {
@@ -287,7 +287,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern int ItemAlias_HitRemapLookup(int);
 extern float Vec3_ToYaw(Vec *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
@@ -484,14 +484,14 @@ static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(void *a0,
 #endif
 extern void SpriteSlot_InitNonLoop(void *, int);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(void *, Vec, Vec, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec a1, Vec a2, float a3) { SpriteSlot_SetTransform(a0, &a1, &a2, a3); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void SpriteSlot_TickAnim(void *);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *);
 void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
 {
     OnchiSpeakerTickState *state = (OnchiSpeakerTickState *)item->work;

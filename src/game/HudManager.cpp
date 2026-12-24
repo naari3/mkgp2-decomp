@@ -385,13 +385,9 @@ void HudManager::ShowFinalLap() {
  * @ 0x80253E18..0x80253E68.
  */
 
-extern "C" {
-void SetValue__10clCoinDispFi(void *disp, int value);
-}
-
 void HudManager::SetCoinCount(int value) {
     if (this->parts[8]) {
-        SetValue__10clCoinDispFi(AsCoinDisp(this->parts[8]), value);
+        AsCoinDisp(this->parts[8])->SetValue(value);
     }
 }
 
@@ -424,14 +420,10 @@ void HudManager::SetKartSpeed(float) {
  * HUD manager: forward the lap scale to the slot 5 part @ 0x80253EC4..0x80253F2C.
  */
 
-extern "C" {
-void SetLapTime__9clRecDispFif(void *part, int lap, float v);
-}
-
 void HudManager::SetLapScale(float v) {
     lapScale = v;
     if (parts[5]) {
-        SetLapTime__9clRecDispFif(AsRecDisp(parts[5]), lap - 1, v);
+        AsRecDisp(parts[5])->SetLapTime(lap - 1, v);
     }
 }
 
@@ -469,13 +461,9 @@ void HudManager::SetCurrentLap(int currentLap) {
  * HUD manager: speed gauge feed and destructor @ 0x80253FD8..0x8025421C.
  */
 
-extern "C" {
-void SetValue__9clTimDispFf(void *gauge, float v);
-}
-
 void HudManager::SetSpeed(float v) {
     if (parts[6]) {
-        SetValue__9clTimDispFf(AsTimDisp(parts[6]), v);
+        AsTimDisp(parts[6])->SetValue(v);
     }
     timeLeft = v;
     if (timeLeft <= 3.0f && timeLeft > 2.0f && warnSecond < 0) {

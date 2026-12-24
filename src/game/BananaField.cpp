@@ -7,11 +7,11 @@ extern "C" {
 
 /* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 
-extern void Object_SetJObjRotationX(void *obj, float v);
-extern void Object_SetJObjRotationZ(void *obj, float v);
-extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
-extern void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
-extern void Object_RenderJObjTree(void *obj, int flags);
+extern void Object_SetJObjRotationX(struct clNormal3D *obj, float v);
+extern void Object_SetJObjRotationZ(struct clNormal3D *obj, float v);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int idx);
+extern void Object_SetJObjPositionXYZ(struct clNormal3D *obj, float x, float y, float z);
+extern void Object_RenderJObjTree(struct clNormal3D *obj, int flags);
 
 void BananaField::Render() {
     Banana *b;
@@ -83,10 +83,10 @@ void BananaField::CheckCollision(float (*kart)[4], Vec3 *delta) {
 } /* extern "C" */
 extern "C" {
 void *AllocArray(int size);
-void Object_SetJObjScaleXYZ(void *, float, float, float);
-void Object_SetJObjRotationY(void *, float);
-void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
-void clNormal3D_Exec(void *);
+void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
+void Object_SetJObjRotationY(struct clNormal3D *, float);
+void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
+void clNormal3D_Exec(struct clNormal3D *);
 unsigned char IsSpawnTableTerminator(void *);
 unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox

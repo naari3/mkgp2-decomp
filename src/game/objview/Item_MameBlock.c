@@ -11,11 +11,12 @@ const float kMameBlockCharacterLift[12] = {
 };
 Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
+struct KartDriver;
 extern void *KartDriver_GetKartRootMtx(struct KartDriver *);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
 extern void *KartDriver_GetJointByIdx(void *, int);
-extern int KartCharacterParam_GetIdentityIndex(void *);
+extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 #ifdef __MWERKS__
 extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 #else
@@ -24,11 +25,11 @@ extern void Vec3_Lerp(Vec *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern int KartItem_QueryEffectStateFromIse(void *);
-extern void KartItem_ApplyEffectToTarget(ItemObject *, void *, int);
+extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
+extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 extern short ItemAlias_HitRemapLookup(int);
 extern void *ItemTracker_GetTargetKart(ItemObject *);
-extern void ItemHit_Dispatch(ItemObject *, int, Vec *, void *);
+extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
 extern void Effect_KartJoint15_Res7B_Update(DrawEffect *);
 extern DrawEffect *DrawEffect_SpawnDirect(void (*)(DrawEffect *));
@@ -36,7 +37,7 @@ extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern void Item_DecayVelocityScalar(ItemObject *, float);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
 extern int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
 extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
@@ -347,14 +348,15 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 
 float g_mameBlockHeldScale = 2.0f;
 extern void SpriteSlot_InitNonLoop(void *, int);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
+struct SpriteSlot;
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern void Item_RenderHandheldByCharacter(ItemObject *, const Vec *, const Vec *, int, float);
 extern void Item_InitLaunchFromKart(float, float, ItemObject *, Vec *);
 extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
 extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern void SpriteSlot_Container_Free(ItemObject *);
-extern void SpriteSlot_SetTransform(void *, const Vec *, const Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, const Vec *, const Vec *, float);
 void Item_Tick_MameBlock(ItemObject *self) {
     /* Preserve the by-value vector copies used by these pointer ABIs. */
     Vec transformPos;

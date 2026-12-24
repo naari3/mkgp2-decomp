@@ -129,7 +129,6 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
 }
 
 /* ==== game/AI_SystemInit.cpp (0x801ebc8c) ==== */
-#pragma use_lmw_stmw on
 void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/clEnemyThink.h"
@@ -214,10 +213,8 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
         box.reset();
     }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_SystemDtor.cpp (0x801ebaf4) ==== */
-#pragma use_lmw_stmw on
 extern "C" {
 void EnemyParam_ReleaseAux();
 void EnemyItemTable_ReleaseAux();
@@ -286,10 +283,8 @@ AISystem::~AISystem()
     g_pathSystem = 0;
 }
 #pragma opt_propagation reset
-#pragma use_lmw_stmw reset
 
 /* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
-#pragma use_lmw_stmw on
 extern "C"{
 extern int g_cupId, g_roundIndex, g_totalLaps;
 extern float GetBaseSpeedMin(clEnemyParam *, int, int);
@@ -384,7 +379,6 @@ void RankingMgr_UpdatePositions(AISystem *self) {
     UpdateAll(self);
 }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/AISystem_RenderAll.c (0x801eb91c) ==== */
 #pragma cplusplus off
@@ -407,7 +401,6 @@ C_REGION_END
 #pragma cplusplus reset
 
 /* ==== game/PseudoRandom_NextIndex.c (0x801eb708) ==== */
-#pragma use_lmw_stmw on
 #pragma cplusplus off
 C_REGION_BEGIN
 #include "game/types/PcbLinkSlot.h"
@@ -429,10 +422,8 @@ int PseudoRandom_NextIndex(void) {
 }
 C_REGION_END
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_UpdatePerFrameState.cpp (0x801eadc8) ==== */
-#pragma use_lmw_stmw on
 #include "game/types/Vec.h"
 typedef float Mtx[3][4];
 extern "C"{
@@ -662,10 +653,8 @@ void clEnemyThinkBoxGrandPrix::Update() {
         }
     }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
-#pragma use_lmw_stmw on
 #include "game/types/AIItemSlot.h"
 extern "C"{
 extern int g_cupId;
@@ -726,10 +715,8 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
         AI_SetItemRestore(ctrl, items[ReplayRandCursor_Advance(items, count, 0)]);
     }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
-#pragma use_lmw_stmw on
 extern "C" {
 extern GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
 extern int abs(int);
@@ -910,10 +897,8 @@ static float FollowBonusNear(clEnemyThinkBoxGrandPrix *self, AIPairRecord *recor
     if (0.0f < bonus) bonus = -bonus;
     return bonus;
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_CalcItemSpeedBonus.c (0x801ea500) ==== */
-#pragma use_lmw_stmw on
 #pragma cplusplus off
 C_REGION_BEGIN
 extern struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
@@ -978,10 +963,8 @@ float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *self, int kart, flo
 }
 C_REGION_END
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
-#pragma use_lmw_stmw on
 #include "game/types/Vec3.h"
 #include "game/clNormal3D.h"
 #include "game/car.h"
@@ -1067,10 +1050,8 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
         AI_UseItem(ctrl, target);
     }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
-#pragma use_lmw_stmw on
 extern "C" {
 extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
@@ -1205,10 +1186,8 @@ void clEnemyThinkBoxVSsvr::Update() {
         }
     }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
-#pragma use_lmw_stmw on
 extern "C"{
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
@@ -1266,10 +1245,8 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     }
     AIItemSlot_SetGrantedItem(kart, item);
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_CalcTargetSpeed_PairTracking.c (0x801e9a84) ==== */
-#pragma use_lmw_stmw on
 extern "C" {
 /* s32 (long) in the original: the int conversion of the cup and round
  * reads keeps them in their own registers without opt_propagation off. */
@@ -1365,10 +1342,8 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
 void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
     Pair(this, kart);
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
-#pragma use_lmw_stmw on
 extern "C"{
 extern unsigned char AI_HasItem(void *);
 extern unsigned char AI_CheckItemSuppression(int, int, int);
@@ -1441,10 +1416,8 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
     }
 }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/fn_801E96BC.c (0x801e96bc) ==== */
-#pragma use_lmw_stmw on
 extern "C" {
 typedef Vec3 AIVec;
 static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
@@ -1504,7 +1477,6 @@ void clEnemyThinkBoxVScli::Update() {
         }
     }
 }
-#pragma use_lmw_stmw reset
 
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
@@ -1539,7 +1511,6 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
 }
 
 /* ==== game/AI_CalcVSTargetSpeed.c (0x801e93ac) ==== */
-#pragma use_lmw_stmw on
 extern "C" {
 
 static inline void VSSetSpeed(struct clEnemyThink *ctrl, float min, float max) {
@@ -1603,6 +1574,5 @@ static inline void Speed(clEnemyThinkBoxVScli *self, int kart) {
 void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
     Speed(this, kart);
 }
-#pragma use_lmw_stmw reset
 
 extern "C" const Vec3 kThinkBoxZero = {0.0f, 0.0f, 0.0f};

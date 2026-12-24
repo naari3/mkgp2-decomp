@@ -314,7 +314,7 @@ extern "C" {
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(clCamera *s);
 extern void LObjList_ApplyForCObj(void *l);
-extern void KartDriver_RenderTimed(void *d, int a, int b);
+extern void KartDriver_RenderTimed(struct KartDriver *d, int a, int b);
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
         if (e->on >= 0) {

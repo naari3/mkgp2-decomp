@@ -13,7 +13,6 @@ extern "C" void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const c
     TexMgr_SetTexture((TextManager *)&text,buffer);
     TextRenderer_Draw(TextRenderer_GetInstance(),(TextManager *)&text,0);
 }
-#pragma use_lmw_stmw on
 extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
     int r, int g, int b, int a, const char *format, ...) {
     TextManager text;
@@ -27,5 +26,4 @@ extern "C" void TexMgr_DrawText_Format(float x, float y, int font,
     TexMgr_SetTexture((TextManager *)&text,buffer);
     TextRenderer_Draw(TextRenderer_GetInstance(),(TextManager *)&text,0);
 }
-#pragma use_lmw_stmw reset
 #endif

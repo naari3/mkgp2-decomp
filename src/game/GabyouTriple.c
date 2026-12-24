@@ -37,13 +37,14 @@ extern void GetSpawnPosition(Vec *v, float x, float y, float z);
 extern void Item_DecayVelocityScalar(void *item, float scalar);
 extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *object);
+struct KartDriver;
+extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *object);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
 extern int ItemCollision_Check(void *self);
 #include "game/ItemAlias.h"
-extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
+extern void Item_ComputeYawRelativeApproach(Vec *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
 extern void ItemHit_Dispatch(void *self, int a, Vec *pos, int b);
 extern int Item_CheckWallCollision(void *self, Vec *outNormal, int mode);
 extern void Item_BounceOffWall(float f1, float f2, void *self, Vec *normal, int a, int b);

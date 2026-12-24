@@ -22,7 +22,6 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) 
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
-#pragma exceptions on
 void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 {
     DrawEffect *glow;
@@ -92,7 +91,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
  * shockwave rings, each tilted to the ground and faded with the distance. */
 
 extern float KartFxParam_GetConst1p5(void *driver);
-extern void Item_PropagateHitToDriversInRadius(ItemObject *self, void *kart);
+extern void Item_PropagateHitToDriversInRadius(ItemObject *self, struct KartDriver *kart);
 #ifdef __MWERKS__
 extern unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, Vec *hit, Vec *normal);
 #else

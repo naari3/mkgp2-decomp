@@ -13,8 +13,8 @@ extern "C" {
 
 
 extern void __assert(const char *file, int line, const char *expr);
-extern void Object_RenderJObjTree(void *obj, int mask);
-extern void Object_DriveAnimMatrix(void *obj);
+extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
+extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 
 #include "game/JObjInline.h"
 void KartPreview::Draw() {
@@ -50,13 +50,13 @@ void KartPreview::Draw() {
 
 
 extern "C" {
-void *Archive_GetRootJObj(void *obj);
-void JObj_Hide(void *obj, void *part, int flag);
-void JObj_Show(void *obj, void *part, int flag);
-void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
-void Object_StartAnim(void *obj, float a, float b, float c);
+void *Archive_GetRootJObj(struct clNormal3D *obj);
+void JObj_Hide(struct clNormal3D *obj, void *part, int flag);
+void JObj_Show(struct clNormal3D *obj, void *part, int flag);
+void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, void *a, void *b, float t, void *c);
+void Object_StartAnim(struct clNormal3D *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
-void clNormal3D_Exec(void *obj);
+void clNormal3D_Exec(struct clNormal3D *obj);
 extern float g_kartSteerStep;
 }
 

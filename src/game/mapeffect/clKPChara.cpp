@@ -24,11 +24,11 @@ typedef float Mtx[3][4];
 
 extern "C" {
 unsigned char Cull_SphereVisible(Vec3f *, float);
-void clNormal3D_Exec(void *);
-void Object_SetJObjPositionVec(void *, const Vec3f *);
-void Object_SetJObjRotationY(void *, float);
-void Object_SetJObjScaleXYZ(void *, float, float, float);
-void Object_RenderJObjTree(void *, int);
+void clNormal3D_Exec(struct clNormal3D *);
+void Object_SetJObjPositionVec(struct clNormal3D *, const Vec3f *);
+void Object_SetJObjRotationY(struct clNormal3D *, float);
+void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
+void Object_RenderJObjTree(struct clNormal3D *, int);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 void DebugPrintf(const char *, ...);
 KartDriver *GetKartSlotKartVariant(int slot);

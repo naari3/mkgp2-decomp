@@ -99,8 +99,6 @@ static inline void ArchiveRelocate(Archive *archive)
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 
 Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
 {
@@ -201,7 +199,6 @@ fail:
     }
     return 0;
 }
-#pragma pop
 
 
 float DVDLoad_GetMaxReadSec(void) {
@@ -212,8 +209,6 @@ float DVDLoad_GetLastReadSec(void) {
     return g_dvdLastReadSec;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /*
  * DVDLoad_ReadFileTimed, 0x8007DFE4..0x8007E178: opens a DVD file, reads a range of
  * it with priority 2 while polling the callback, and records how long the
@@ -269,12 +264,9 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
     }
     return 1;
 }
-#pragma pop
 
 /* Narrow DVD file ABI view: the SDK aggregate header imports unavailable MSL headers. */
 typedef signed long s32;
-#pragma push
-#pragma use_lmw_stmw on
 int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length, s32 offset, int stage)
 {
     u32 end = file->startAddr + file->length - 1;
@@ -295,7 +287,6 @@ int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length, s32 offset
     g_dvdLastReadTick = OSGetTick();
     return 1;
 }
-#pragma pop
 
 void DVDLoad_RecordOpStart(unsigned int offset)
 {

@@ -1,6 +1,4 @@
 #pragma cplusplus on
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/clFlow.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
@@ -157,14 +155,12 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->queued = count;
 }
 }
-#pragma pop
 #pragma cplusplus reset
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
 
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* Observed link-slot storage only; no foreign data is owned by this TU. */
@@ -337,7 +333,6 @@ int PCBCheck_ProcessLinks(void)
 #pragma pop
 
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/types/reg_args.h"
 /* PCB link communication unit, .text 0x80083348..0x80086A0C: receive / send /
  * sync-state, sync phases, ring-buffer and slot accessors, boot PCB check,

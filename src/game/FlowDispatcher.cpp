@@ -270,8 +270,6 @@ FlowDispatcher::~FlowDispatcher()
 }
 
 /* ---- MainGameLoop.cpp ---- */
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/types/reg_args.h"
 #include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
@@ -392,7 +390,6 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
     }
     Game_Shutdown();
 }
-#pragma pop
 
 /* ---- FlowDispatcher_Create ---- */
 /* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in

@@ -93,7 +93,8 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 extern const FloatTriple g_hornHeldOffset;
 extern const FloatTriple g_hornHeldRotations;
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
+struct SpriteSlot;
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -110,8 +111,9 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 extern void *memcpy(void *dst, const void *src, unsigned long n);
-extern void Item_PropagateHitToDriversInRadius(void *item, void *driver);
-extern float KartCharacterParam_GetKinopioBoostBonus(void *driver);
+struct KartDriver;
+extern void Item_PropagateHitToDriversInRadius(void *item, struct KartDriver *driver);
+extern float KartCharacterParam_GetKinopioBoostBonus(struct KartDriver *driver);
 
 void ItemObject_TickHornBlastShockwave(ItemObject *self)
 {
@@ -252,16 +254,16 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
  * its scale pulses along a 4-segment keyframe curve. */
 
 extern Vec g_lightAttachmentRestOffset;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void SpriteSlot_SetScale(void *slot, float s);
-extern void Item_PropagateHitToAllDrivers(ItemObject *self, void *driver);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 extern void Effect_TwoChild_Res35_36_Init(unsigned char *self);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
-extern void SpriteSlot_SetPositionFromVec(void *slot, Vec *pos);
-extern void SpriteSlot_SetRotationQuatFromVec(void *slot, Vec *rot);
-extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
+extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec *pos);
+extern void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec *rot);
+extern void SpriteSlot_SetScaleXYZ(struct SpriteSlot *slot, float x, float y, float z);
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
 static inline float LerpScalar(float a, float b, float t)
@@ -380,12 +382,12 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * its 600-frame life ends. */
 
 extern const char g_itemTickSpeedCurves[];
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
@@ -745,7 +747,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
-extern void SpriteSlot_TickAnim(void *slot);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void Effect_SparkSprayCompound_Init(unsigned char *self);
 #ifdef __MWERKS__ /* elsewhere DrawEffectCoinFx.h declares it */
 extern void Effect_BindRes25_Init(unsigned char *self);
@@ -1173,7 +1175,7 @@ typedef struct {
 extern CameraView g_drawEffectCamera;
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
-extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
+extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
@@ -1611,7 +1613,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
 
 extern const char lbl_8032E618[];
-extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
+extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 extern void DrawEffect_Cb_KartShadow_TwoSlot(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);

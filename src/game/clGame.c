@@ -4440,8 +4440,6 @@ C_REGION_BEGIN
 
 /* ==== RaceContext_InitDefaults.c ==== */
 C_REGION_END
-#pragma push
-#pragma use_lmw_stmw on
 
 extern "C" {
 void ItemTable_PopulateAliasedSlots(void);
@@ -4532,7 +4530,6 @@ clGame::clGame() {
 }
 
 
-#pragma pop
 C_REGION_BEGIN
 
 /* ==== RaceContext_Dtor.c ==== */
@@ -6607,7 +6604,6 @@ static inline void KartSlot_Set(int i, int driver, int chr)
     g_raceKartSlots[i].kartVariant = 0;
 }
 
-#pragma use_lmw_stmw on
 int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 {
     unsigned char used[13];
