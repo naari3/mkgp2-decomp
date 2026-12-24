@@ -2060,7 +2060,8 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
      * pointer locals, which keeps them in stack slots across the call
      * (lwz r5 / lwz r0, stw 0x14 / stw 0x10; docs/regalloc_patterns.md
      * section 131). natural: unknown; plain locals take r29, struct members
-     * go through r0. */
+     * go through r0. 12-24 (lane 1): plain locals or enum-typed locals
+     * (the opaque-enum view) both give 420 diff lines. */
     unsigned int modeA;         /* sp+0x14: mov->mode2c4 snapshot */
     unsigned int modeB;         /* sp+0x10: mov->mode2c8 snapshot */
     unsigned int *pmA = &modeA;
@@ -2515,7 +2516,9 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
 /* fakematch (hand): `by` is assigned twice and every component goes through
  * (float)(double); the second web of `by` is a late temporary, which gives the
  * target's load order and registers.
- * natural: o = a x b written with three plain float locals. */
+ * natural: o = a x b written with three plain float locals.
+ * 12-24 (lane 1): plain locals, const locals, const pointer parameters or
+ * the members read in the products all give MainUpdate 68 more diff lines. */
 static inline void CmuVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float by = (float)(double)b->x;
     float bx = by;
