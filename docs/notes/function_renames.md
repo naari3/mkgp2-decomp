@@ -1628,6 +1628,29 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Local arrays and literals where the PC port has patches (12-24 18:45Z, fable thread)
+
+No function or symbol was renamed; these are source shapes in files that
+mkgp2-pc patches, listed so the patches can be remade at the next sync.
+- src/game/DrawEffectKartFx.c: `BoostOffsets offsets = { { ... } };` is
+  `Vec offsets[11] = { ... };` (same eleven entries in the same order,
+  `offsets.entries[i]` is `offsets[i]`); `RingAngles angles = { 0.0f x 8 };`
+  is `float angles[8] = { ... };` (`angles.value[i]` is `angles[i]`). The
+  typedefs BoostOffsets and RingAngles are gone. `const Vec
+  g_kartTrailOffset` is gone: `Vec off = { 0.0f, 0.0f, 0.0f };` at its
+  one use.
+- src/game/GabyouItemHeld.cpp: `HeldRadii radii = { { ... } };` is
+  `Vec radii[11] = { ... };` (same entries and order, `radii.entry[i]` is
+  `radii[i]`); struct HeldRadii is gone. `float zero` in the held tick is
+  the literal 0.0f.
+- src/game/MukadeItem.c: `float zero = 0.0f;` is the literal.
+- src/game/objview/Item_MameBlock.c: `limit` (1.0f) and `zero` (0.0f) are
+  the literals.
+- Earlier the same day, in files with patches that still applied:
+  src/game/KartItem.cpp and src/game/GabyouItem.cpp (literal locals
+  `limit`, `step`, `minimum`), src/game/clGameBattle.cpp
+  (`g_raceTimeRemaining -= 0.016666668f;` without a temporary).
+
 ## clEzMenu.cpp: stand-in classes removed, a constructor added (12-24, fable thread)
 
 - include/game/types/clIntCounter801F.h is deleted. `Holder801F2724`,
@@ -2725,3 +2748,9 @@ callers stay void *.
 2026-12-24 (lane 2): kartmove/KartMovement_SetReverse.c is joined into kartmove/KartMovement.cpp as KartMovement::SetReverse, its first function (json key SetReverse__12KartMovementFUc -> KartMovement_SetReverse; car.cpp keeps calling the C name).
 
 2026-12-24 (lane 2): ShadowBillboard.c: Camera_RotateByYaw and PlayCamera_Dtor (both C) are clPlayCamera::RotateByYaw and clPlayCamera::~clPlayCamera in the C++ part of the file, right before the constructor (json: RotateByYaw__12clPlayCameraFf -> Camera_RotateByYaw, in ShadowBillboard.c and car.cpp; the destructor keeps its symbol __dt__12clPlayCameraFv; the old key PlayCamera_Dtor -> __dt__12clPlayCameraFv is gone). The inline copy of RotateByYaw is gone: the constructor inlines the out-of-line method. car.cpp calls camera->RotateByYaw. The view header types/PlayCamera.h is gone.
+
+2026-12-24 (lane 1): clFlowKart_Init.c's static SetupDrivers is the member clFlowKart::SetupDrivers(int). MiniGame.c's NokoNokoChallenge_HandleBrakeInput / _SaveResult / _CalcResultText / _TransitionToResult are clCGame members: HandleBrakeInput__7clCGameFb (the brake flag is a bool; the callers' flags in clCGameDK, RivalRun, CoinChallenge, clCGameMR, ReverseChallenge and clCGameDN are bool too), SaveResult__7clCGameFiUi, CalcResultText__7clCGameFUci, TransitionToResult__7clCGameFv; callers say `HandleBrakeInput(flag)` etc. inside the mini-game methods, and MiniGame.h no longer declares them. MiniGame.c's end is no longer `#pragma cplusplus off`. mkgp2-pc: CoinChallenge.cpp.patch does not touch these lines (checked); no other patch names them.
+
+2026-12-24 (lane 2): ItemUseStats.c is joined into the end of KartItem.cpp (its .data starts four-byte aligned right behind KartItem.cpp's, so it was the same file; the DATA_ALIGN4_TUS entry in configure.py is gone). The functions are ItemUseStats methods, linked under their C names (json, KartItem.cpp section): Decrement, Increment, GetEquippedItemId, GetUsedItemId, GetCountBanana, GetCountCat7_9, GetCountShell, GetCountCat5_6_8, RegisterUse -> ItemUseStats_*; DecrementForItem -> ItemCategoryBudget_Decrement. The inline helpers ItemUseStats_DecrementCategory / _IncrementCategory are the inline members DecrementCategory / IncrementCategory. GetItemDataEntry_Bounded stays extern "C". Method names are guesses.
+
+2026-12-24 (lane 2): Scene3D.c: the 13 C functions after clCamera::Render are clCamera members, linked under their C names (json, Scene3D.c section): GetViewMatrix_Cached, GetProjMatrix_Cached, GetEyePosition, GetInterest, LinePath_Step, SetWorldMatrix, LoadIntoGX, ApplyViewport, UnprojectPoint, ProjectPoint, UpdatePerspParam -> CObj_*; SetupProjection -> Scene3D_SetupProjection; GetCameraPos -> Scene3D_GetCameraPos. The method names are guesses from the C names. clCamera_DebugDraw stays extern "C".

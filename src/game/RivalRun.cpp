@@ -774,7 +774,7 @@ int clCGameRB::Update()
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     {
-    int flag;
+    bool flag;
     clInputInterface *input = (clInputInterface *)InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_raceEnded != 1) {
         float accelerator;
@@ -785,11 +785,11 @@ int clCGameRB::Update()
             accelerator = 0.8f;
         }
         brake = input->GetBrake();
-        flag = 0;
+        flag = false;
         if (IsIdleInput(accelerator, brake) && IsRaceStarted()) {
-            flag = 1;
+            flag = true;
         }
-        if (NokoNokoChallenge_HandleBrakeInput(this, flag) == 1) {
+        if (HandleBrakeInput(flag) == 1) {
             accelerator = 1.0f;
         }
         car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
@@ -838,18 +838,18 @@ int clCGameRB::Update()
         if (resultFrames == 0) {
             if (won) {
                 SetCoinCount(NokoNokoChallenge_GetCoinDivisor()->divisor);
-                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), 15);
+                hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
                 WeatherSystem_OnFinish(1);
             } else {
                 SetCoinCount(0);
-                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), 0);
+                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 WeatherSystem_OnFinish(0);
             }
-            NokoNokoChallenge_SaveResult(this, won ? 15 : 0, won);
+            SaveResult(won ? 15 : 0, won);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
         } else if (hud->ResultOverlayDone()) {
-            return NokoNokoChallenge_TransitionToResult(this);
+            return TransitionToResult();
         }
         resultFrames++;
     }

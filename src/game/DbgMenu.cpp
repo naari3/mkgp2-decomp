@@ -131,7 +131,7 @@ struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
-extern void Frame_SetClearColor(int r, int g, int b, int a);
+#include "game/BootDispatcher.h"
 extern void DrawManager_GetOrCreate(void);
 extern void DMAChannelManager_Init(void);
 extern void SoundChannels_ClearAll(void);

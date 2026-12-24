@@ -6984,6 +6984,81 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Zero constants copied through a cast were local aggregate initialisers (12-24 18:35Z, fable thread)
+
+SuikaBallObj.cpp had four named `const` objects of zeros in .rodata
+(g_suikaBallZeroMin/Max, g_suikaBallZeroProbesOld/New) and copied them
+with `*(W3 *)&min = *(const W3 *)&g_suikaBallZeroMin;` and struct
+assignment. They are the images the compiler writes for
+`Vec3 min = { 0.0f, 0.0f, 0.0f };` and `BallProbes old_points = { ... };`
+inside the functions. What it took:
+- The images go to .rodata in source order, the functions to .text in
+  generation order. The image has Render, UpdatePhysics, destructor,
+  constructor in .text and the constructor's images first in .rodata, so
+  the source is constructor, destructor, UpdatePhysics, Render and the
+  unit is compiled with `-inline deferred` (added in configure.py). Extab
+  and extabindex came out right without any other change.
+- With the initialisers written at the place of the old copies, the
+  stack slots of UpdatePhysics were 0x30 off until `Mtx rolling_rotation;`
+  was declared after the probe sets: locals take their slots in
+  declaration order, so the original declared it further down.
+- While only two of the four were local, their images came after the two
+  named constants (named objects are written where they are defined);
+  convert all of a unit's at once.
+Followed the same day:
+- ThinkBoxCreate.cpp: `Vec3 position = {0.0f, 0.0f, 0.0f};` declared at
+  the place of the cast copy; kThinkBoxZero is gone.
+- A sweep (/tmp/w/try/agg.py: every file-scope `const T name = {...};`
+  used once as `X = name;` or `T X = name;`, tried as an initialiser at
+  the use and at the declaration, sections compared without relocations)
+  found five more, and each had a one-member wrapper struct that existed
+  only to make the copy: DrawEffectSpriteFx.c `float angles[6] = {...}`
+  (was ShardAngles), ItemObject_Tick_Kind2c_Horn.c `float scale[6]` (was
+  FloatSix), Item_SealMissile.c `char names[3][0x40] = { "...", ... }`
+  (was JointNames), KartAlertPanel.cpp `unsigned short name[6] = {
+  0xFFFF, 0, 0, 0, 0, 0 };` (was AlertPanelName with `(int)0xFFFF0000`;
+  the header is removed), mapeffect/MapEffectFA.cpp `Vec3f delta = {0, 0,
+  0};`.
+- 16 differ. In .c files the initialiser can only stand at a block's
+  start, and moving it to the top of the function moves the copy. Where
+  the at-site form compiles the difference is stack slots
+  (GabyouTriple.c: `trail` and `pos` swap; locals take slots in
+  declaration order, and a struct passed by value gets its temporary
+  after the declared locals). Candidates left: BoomerangItem.c,
+  DrawEffectSpriteFx.c twinYaws, HandOverItem.c, ItemObject_Tick.c (2),
+  ItemObject_Tick_Kind2c_Horn.c (2), Item_KartPart.c, Item_Kumo.c (4),
+  Item_WaraiBukuro.c (2), StarItem.c. Units with a PC port patch were
+  skipped by the sweep (Item.c, DrawEffectKartFx.c and others).
+- One-member wrapper structs around a local initialised array
+  (`typedef struct { Vec v[4]; } DirTable; DirTable dirs = {{...}};`,
+  uses `dirs.v[i]`) are plain arrays (`Vec dirs[4] = {...};`): same object
+  in DrawEffectItemFx.c (DirTable), DrawEffectSmokeFx.c (RingPair),
+  Item_KartPart.c (BurstIdx), Item_NazoNoTamago.c (ItemPickTable),
+  Item_Unibo.c (F3), DrawEffectKartFx.c (BoostOffsets, RingAngles),
+  GabyouItemHeld.cpp (HeldRadii). Tool: /tmp/w/try/unwrap.py. It leaves a
+  wrapper alone when the variable is used whole (passed, assigned,
+  `sizeof`) or the struct is used outside local declarations (30 such).
+- An image of zeros that is copied and then filled member by member is
+  an array with non-constant initialisers: `float dims[4] = { FAbs(a),
+  FAbs(b), ... };` makes the compiler copy a zero image first and store
+  the values after. DrawEffectSpriteFx.c KartShellRibbonDraw has five
+  such copies in a row (`*(RibbonPts *)pts = sRibbonPts;` ...
+  sRibbonDims and sRibbonCtr are the zero rows), which reads as `Vec
+  pts[8] = {...}; int signs[8][2] = {...}; float dims[4] = {...}; float
+  ctr[4] = {...}; int uvIdx[4][2] = {...};` after the first statements of
+  the block. Not done: the unit is compiled as C (`-lang=c`), where a
+  declaration cannot follow a statement; `#pragma cplusplus on` around the
+  function did not change that, and the whole file as C++ fails on its
+  linkage declarations (line 455) before it gets there. For whoever makes
+  the unit C++. misc3d/Draw2D.cpp's `Digits init = {0}; int *digits =
+  init.d;` (eight functions) is not a plain `int digits[7] = {0};`
+  (same size, other code).
+- clDNBress.cpp `*(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;`
+  is a copy into an existing object, not looked at.
+tools/data_key_check.py prints `UNRES src/game/Item_Kamen.c @68
+sTargetOffset`: the key is right but main.elf keeps the name `@68` at that
+address, as with displayfunc.c's zOne; harmless, not looked into.
+
 ## `(float)(double)x` was covering for a temporary (12-24 18:15Z, fable thread)
 
 - clGameBattle::Update: `float t = host ? g_raceTimeRemaining - step :
@@ -7022,10 +7097,11 @@ clFlowChara.cpp, objview/clWCYukinko.cpp. clTPLLoad.cpp's four
   DrawEffectHitFx.c (2), DrawEffectKartFx.c, EffectSteering.c, G2DLoad.cpp
   (one, half), GabyouItemHeld.cpp, clFlowKart_Init.c,
   objview/clRBBubble.cpp. DrawEffectSpriteFx.c `zero` at 801 is needed.
-  objview/Item_MameBlock.c (limit, zero) also goes but its port patch
-  stops applying, so it waits like MukadeItem.c. Tool: /tmp/w/try/lit2.py.
-- MukadeItem.c `zero` also goes, but the PC port's patch for that file
-  then no longer applies; left for after the next port sync.
+  objview/Item_MameBlock.c (limit, zero) followed with MukadeItem.c.
+  Tool: /tmp/w/try/lit2.py.
+- MukadeItem.c `zero` went too once the sync thread said patches are
+  remade at every sync (record such changes in
+  docs/notes/function_renames.md; no need to ask first).
 - Scratch tool: /tmp/w/try/lit.py (name pattern as argument, `--write`);
   it substitutes inside the enclosing block and compares section hashes.
 - Names not swept because they read as real constants: step, scale, angle,

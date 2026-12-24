@@ -24,7 +24,7 @@ extern "C" {
 extern void DebugPrintf(const char *, ...);
 extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
-extern int isJapanese(void);
+#include "game/BootDispatcher.h"
 extern u16 CardChar_ToGlyphCode(u8);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
@@ -278,7 +278,7 @@ u8 card_unpack(PlayerData *, void *, u8);
 void CardData_InitDefaults(LegacyCardData *, int);
 u8 card_unpack_legacy_dispatch(LegacyCardData *, const void *, u8);
 
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern BitpackEntry g_cardFieldLayout[];
 }
 void *operator new(size_t);

@@ -91,9 +91,8 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         {
-            float zero = 0.0f;
             state->u18.lift += state->u1C.gravity;
-            if (state->u18.lift <= zero) state->u18.lift = zero;
+            if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
         }
         heights = *(const struct Heights *)g_mukadeHeadHeights;
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));

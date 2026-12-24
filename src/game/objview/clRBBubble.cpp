@@ -62,7 +62,6 @@ void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 void __assert(char *, int, char *);
 #include "game/MemoryManager_Alloc.h"
-void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);
 }
 

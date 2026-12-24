@@ -1557,7 +1557,7 @@ extern "C"{
 extern Sprite *g_testModeSprite;
 void MemoryManager_Free(void *p);
 void *AllocArray(int size);
-unsigned char GetVBlankFlag(void);
+#include "game/BootDispatcher.h"
 void NamCam_Init(void);
 void NamCam_End(void);
 int NamCam_GetImageHandle(void *out, int arg);
@@ -1692,7 +1692,6 @@ unsigned char PcbSlot_IsReadyByIndex(int);
 int PcbSync_CountJoinedPcbs(void);
 void VBlankValue_Set(int);
 void ServiceEnable_Set(int);
-void ServiceValue_Set(int);
 }
 static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 {
@@ -1712,7 +1711,6 @@ static inline unsigned int GameSetting_Flag(unsigned int value)
 extern "C"{
 
 
-void Game_Shutdown(void);
 static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 {
     int i;
@@ -1741,8 +1739,6 @@ extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
-extern void Frame_SetClearColor(int, int, int, int);
-extern int isJapanese(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 extern unsigned char PreloadResource(int resId);
 

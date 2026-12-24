@@ -226,7 +226,6 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {

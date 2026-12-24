@@ -17,6 +17,6 @@ void SpriteHandle_DrawSingleLayer(int); void PreviewModel_RenderLayer(int);
 void CGameCoin_ProcessInput(InputState *);
 void SpriteHandle_TeardownHook(); void FlashFx_Destroy();
 void __dt__14clCardErrCheckFv(void *,int);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 #endif

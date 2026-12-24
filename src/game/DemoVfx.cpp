@@ -26,7 +26,7 @@ void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
 #include "game/clNormal3D.h"
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 
 static inline float Rand64(int *idx) {

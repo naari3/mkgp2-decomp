@@ -60,7 +60,6 @@ void SetSyncTarget(int);
 int rand(void);
 #include "game/SpriteGroupCreate.h"
 #include "game/MemoryManager_Alloc.h"
-void MemoryManager_Free(void *p);
 
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"

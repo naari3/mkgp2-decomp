@@ -170,7 +170,6 @@ static inline void updateChild(float *row, DrawEffectLinks *group, DrawEffect *e
 
 extern double sin(double angle);
 
-typedef struct { Vec v[4]; } DirTable;
 
 typedef struct { const char *name[4]; } JointTable;
 
@@ -839,12 +838,12 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
 {
     float inv[4][4];
     /* Local aggregate initializers supply the copied direction and joint tables. */
-    DirTable dirs = {{
+    Vec dirs[4] = {
         {0.126f, 0.20099998f, 0.0f},
         {-0.182f, 0.20099998f, 0.0f},
         {-0.168f, -0.20100003f, 0.0f},
         {0.196f, -0.20100003f, 0.0f},
-    }};
+    };
     Vec v;
     JointTable joints = {{
         "raly_x_smoke__T_T_2_1_joint",
@@ -861,9 +860,9 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x70, 0);
         VfxSlot_ResolveJoint(&self->slot, joints.name[self->variant]);
-        Vec3_Scale(self->scale, &self->offset, &dirs.v[self->variant]);
+        Vec3_Scale(self->scale, &self->offset, &dirs[self->variant]);
         Vec3_Copy(&self->origin, &self->pos);
-        Vec3_Scale(10.0f, &self->vel, &dirs.v[self->variant]);
+        Vec3_Scale(10.0f, &self->vel, &dirs[self->variant]);
         self->slot.alpha = 1.0f;
         self->timers[0] = 10;
         self->param[0] = self->scale / 20.0f;

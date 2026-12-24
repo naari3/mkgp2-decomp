@@ -21,7 +21,6 @@
 
 #include "game/types/Vec2.h"
 
-#include "game/types/AlertPanelName.h"
 #include "game/types/PcbLinkSlot.h"
 
 #include "game/types/KartDriver.h"
@@ -62,7 +61,6 @@ const char *g_alertPanelRomanNames[13] = {
 }
 
 static const Vec2 sOffsets[4] = { { 0.0f, 0.0f }, { -74.0f, -14.0f }, { -54.0f, -10.0f }, { 44.0f, -10.0f } };
-static const AlertPanelName sNoName = { { (int)0xFFFF0000, 0, 0 } };
 static const Vec2 sBase = { 320.0f, 118.0f };
 
 #include "game/types/SpriteBox.h"
@@ -214,7 +212,6 @@ void clRubStar::Refresh() {
         int slot;
         unsigned char local;
         const char *tex;
-        AlertPanelName name;
         kart = k;
         active = 1;
         hold = 0;
@@ -231,11 +228,11 @@ void clRubStar::Refresh() {
             int chr = kart->chara;
             tex = isJapanese() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         }
-        name = sNoName;
+        unsigned short name[6] = { 0xFFFF, 0, 0, 0, 0, 0 };
         if (local) {
             PcbLinkSlot *p = PcbSlot_GetByIndex(slot);
             if (p->hdr.bytes.status.cardUse) {
-                wcsncpy((unsigned short *)&name, p->info.name, 0xC);
+                wcsncpy(name, p->info.name, 0xC);
             }
         }
         sprites[0]->SetResource(0x14AB);
@@ -244,8 +241,8 @@ void clRubStar::Refresh() {
         } else {
             sprites[1]->SetResource(0x1ECD);
         }
-        if (*(unsigned short *)&name != 0xFFFF) {
-            TexMgr_SetTextureW(text, (unsigned short *)&name);
+        if (name[0] != 0xFFFF) {
+            TexMgr_SetTextureW(text, name);
         } else {
             TexMgr_SetTexture(text, tex);
         }

@@ -31,7 +31,7 @@ struct Cave16A : MapPart16A {
 };
 extern "C" {
 extern int g_longRoundFlag;
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 DObj16A *HSD_JObjGetDObj(HSD_JObj *);
 TObj16A *HSD_MObjGetTObj(void *);
 struct KartDriver *RaceSlot_GetDriverPtr(int);

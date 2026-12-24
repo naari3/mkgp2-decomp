@@ -13,7 +13,7 @@
 #include "game/ItemTracker.h"
 struct Vec;
 extern void Item_BendVelocityByGroundProbe(struct Vec *vel, float *pos, float yaw, float k1, float k2);
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
+#include "game/ItemObjectManager.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -270,7 +270,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 #include "game/SpriteSlot.h"
 extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_PumpShot(ItemObject *self)
 {
@@ -335,7 +334,6 @@ extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, fl
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
-extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 extern void KartBurstShard_SpawnSet(struct DrawEffect *);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
@@ -637,7 +635,6 @@ AnimEntry g_pumpAnimB[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
 

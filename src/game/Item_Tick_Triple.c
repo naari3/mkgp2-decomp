@@ -4,9 +4,8 @@
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
 
-extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
+#include "game/ItemObjectManager.h"
 extern void ItemObject_SetLaunch(ItemObject *obj, int v);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_Triple(ItemObject *self)
 {

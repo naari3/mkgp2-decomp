@@ -1,44 +1,76 @@
-/* ---- SuikaBallObj_Render.c ---- */
-/* SuikaBallObj_Render
- *
- * 0x801240B4 (size 0x30). Conditional tail-call wrapper around
- * Object_RenderJObjTree (Object_RenderJObjTree). Dereferences its argument to get a JObj
- * pointer; if non-null, calls Object_RenderJObjTree(jobj, 7) and returns its
- * result. Otherwise returns 0 (the loaded null naturally lives in r3).
- *
- * Has extab/extabindex entry with the "Large Frame: Yes" flag, so emit via
- * #pragma exceptions on / reset.
- */
-
+/* SuikaBallObj: the watermelon ball model and its rolling physics.
+ * .text 0x801240B4..0x80124AE8. The unit is compiled with -inline deferred,
+ * so the image has the functions in the reverse of this order (Render
+ * first, the constructor last), while .rodata 0x80355900..0x80355978 keeps
+ * the order of the source: the constructor's two zero bounds, then the two
+ * zero probe sets of UpdatePhysics. All four are the images of local
+ * aggregate initialisers. */
 #include "game/types/SuikaBallObj.h"
 #include "game/clNormal3D.h"
-
 extern "C" {
-
-int SuikaBallObj::Render() {
-    clNormal3D *jobj = obj;
-    if (jobj != 0) {
-        return Object_RenderJObjTree(jobj, 7);
-    }
-    return (int)jobj;
-}
-
-/* ---- SuikaBallObj.c ---- */
 #include "game/SuikaBallObjPhysicsPrivate.h"
 #include "game/types/Vec3.h"
+}
+#include "game/types/size_t.h"
+void *operator new(size_t size);
+void operator delete(void *p);
+#include "game/types/clNormal3D.h"
+extern "C" {
+struct HSD_JObj;
+extern unsigned char JObjTree_GetBounds(struct HSD_JObj *jobj, Vec3 *min, Vec3 *max);
+extern void PSMTXIdentity(float m[3][4]);
+}
 
-/* .rodata 0x80355900..0x80355978: the zero bounds Init copies and the two
- * probe sets UpdatePhysics starts from. */
-const Vec3 g_suikaBallZeroMin = { 0.0f, 0.0f, 0.0f };
-const Vec3 g_suikaBallZeroMax = { 0.0f, 0.0f, 0.0f };
-const BallProbes g_suikaBallZeroProbesOld = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
-const BallProbes g_suikaBallZeroProbesNew = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
+/* The constructor (0x80124984) loads the suika ball model and sizes it from
+ * its bounding box. */
+SuikaBallObj::SuikaBallObj(const char *file)
+{
 
+    obj = 0;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    f44[0] = 0.0f;
+    f44[1] = 0.0f;
+    f44[2] = 0.0f;
+    f44[4] = 0.0f;
+    f44[5] = 0.0f;
+    f44[6] = 0.0f;
+    scale = 5.0f;
+    f44[3] = 0.0f;
+    hit = 0;
+    goal = 0;
+    params[0] = 0.3f;
+    params[1] = 0.4f;
+    params[2] = 0.8f;
+    params[3] = 0.1f;
+    params[4] = 0.98f;
+    params[5] = 0.96f;
+    clNormal3D *p = new clNormal3D(file, 0);
+    obj = p;
+    if (p != 0) {
+        Vec3 min = { 0.0f, 0.0f, 0.0f };
+        Vec3 max = { 0.0f, 0.0f, 0.0f };
+        if (JObjTree_GetBounds(Archive_GetRootJObj(obj), &min, &max)) {
+            scale = 0.5f * (max.x - min.x);
+        }
+        PSMTXIdentity(mtx);
+        Object_BindMatrixSource(obj, mtx, 0);
+    }
+}
+/* The destructor (0x8012491C) frees the model. */
+/* The destructor (0x8012491C) frees the model. */
+SuikaBallObj::~SuikaBallObj()
+{
+    if (obj != 0) {
+        delete obj;
+    }
+    obj = 0;
+}
+extern "C" {
 void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velocity, float radius)
 {
  Mtx kick_rotation;
- BallProbes old_points, new_points;
- Mtx rolling_rotation;
  Vec contact, normal, delta, work, center, right, forward;
  float ground;
  float old_x, old_y, old_z, distance;
@@ -117,7 +149,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
   }
  }
  PSVECAdd(&ball->position,&ball->velocity,&ball->position);
- old_points=g_suikaBallZeroProbesOld;
+ BallProbes old_points = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
  old_points.v[0].x=old_x+ball->radius;
  old_points.v[0].y=old_y;
  old_points.v[0].z=old_z;
@@ -130,7 +162,8 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
  old_points.v[3].x=old_x;
  old_points.v[3].y=old_y;
  old_points.v[3].z=old_z-ball->radius;
- new_points=g_suikaBallZeroProbesNew;
+ BallProbes new_points = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
+ Mtx rolling_rotation;
  new_points.v[0].x=ball->position.x+ball->radius;
  new_points.v[0].y=ball->position.y;
  new_points.v[0].z=ball->position.z;
@@ -203,70 +236,12 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
  ball->velocity.y-=ball->gravity;
  ball->spin*=0.98f;
 }
-
-} /* extern "C" */
-#include "game/types/size_t.h"
-void *operator new(size_t size);
-void operator delete(void *p);
-#include "game/types/Vec3.h"
-struct W3 { int a, b, c; };
-#include "game/types/clNormal3D.h"
-
-/* The destructor (0x8012491C) frees the model. */
-SuikaBallObj::~SuikaBallObj()
-{
-    if (obj != 0) {
-        delete obj;
+/* 0x801240B4: draws the model if it was loaded. */
+int SuikaBallObj::Render() {
+    clNormal3D *jobj = obj;
+    if (jobj != 0) {
+        return Object_RenderJObjTree(jobj, 7);
     }
-    obj = 0;
+    return (int)jobj;
 }
-
-/* The constructor (0x80124984) loads the suika ball model and sizes it from
- * its bounding box. The bounds are copied as words like the target. */
-extern "C" {
-
-struct HSD_JObj;
-extern unsigned char JObjTree_GetBounds(struct HSD_JObj *jobj, Vec3 *min, Vec3 *max);
-extern void PSMTXIdentity(float m[3][4]);
-
-extern const Vec3 g_suikaBallZeroMin;
-extern const Vec3 g_suikaBallZeroMax;
-}
-
-SuikaBallObj::SuikaBallObj(const char *file)
-{
-    Vec3 min;
-    Vec3 max;
-
-    obj = 0;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    f44[0] = 0.0f;
-    f44[1] = 0.0f;
-    f44[2] = 0.0f;
-    f44[4] = 0.0f;
-    f44[5] = 0.0f;
-    f44[6] = 0.0f;
-    scale = 5.0f;
-    f44[3] = 0.0f;
-    hit = 0;
-    goal = 0;
-    params[0] = 0.3f;
-    params[1] = 0.4f;
-    params[2] = 0.8f;
-    params[3] = 0.1f;
-    params[4] = 0.98f;
-    params[5] = 0.96f;
-    clNormal3D *p = new clNormal3D(file, 0);
-    obj = p;
-    if (p != 0) {
-        *(W3 *)&min = *(const W3 *)&g_suikaBallZeroMin;
-        *(W3 *)&max = *(const W3 *)&g_suikaBallZeroMax;
-        if (JObjTree_GetBounds(Archive_GetRootJObj(obj), &min, &max)) {
-            scale = 0.5f * (max.x - min.x);
-        }
-        PSMTXIdentity(mtx);
-        Object_BindMatrixSource(obj, mtx, 0);
-    }
 }

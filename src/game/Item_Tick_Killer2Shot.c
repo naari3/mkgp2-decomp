@@ -16,7 +16,6 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);

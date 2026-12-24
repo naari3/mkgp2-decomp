@@ -15,7 +15,7 @@ extern "C" {
 unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float ms);
 #ifdef SCOPEDTIMER_OUTOFLINE_DTOR
-void MemoryManager_TimedFree(void *ptr);
+#include "game/MemoryManager_Alloc.h"
 #endif
 }
 

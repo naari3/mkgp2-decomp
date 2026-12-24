@@ -5,7 +5,7 @@
 extern "C++" {
 void operator delete(void *);
 }
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 /* clCSPartsGoal (game/LogoAnim.cpp): the "goal" logo (resource 0x139F) the
  * result screens show. */

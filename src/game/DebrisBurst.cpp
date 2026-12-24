@@ -44,7 +44,6 @@ void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjSetFlags(HSD_JObj *, int);
 #include "game/MemoryManager_Alloc.h"
-void MemoryManager_TimedFree(void *);
 void Object_DtorWithGXSync(void *, int);
 int sprintf(char *, const char *, ...);
 HSD_JObj *ResolveJointByName(struct clNormal3D *, char *);

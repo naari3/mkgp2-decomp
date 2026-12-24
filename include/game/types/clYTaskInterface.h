@@ -21,7 +21,7 @@
  * units delete through the global operator.
  */
 
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 #ifdef CLYTASK_EMIT_VTABLES
 #define CLYTASK_SLOT = 0

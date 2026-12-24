@@ -848,7 +848,7 @@ extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
 extern int g_flowGuideState;
 extern unsigned char g_flowActive;
-extern void *Alloc(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 int FlowGuide_SetText(int value) {
     struct Sprite *sprite = g_flowGuideSprite;
     if (sprite == 0) {
@@ -873,7 +873,6 @@ extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
 extern int g_flowGuideState;
 extern unsigned char g_flowActive;
-extern void *Alloc(unsigned long);
 int FlowGuide_Close(void) {
     struct Sprite *sprite = g_flowGuideSprite;
     if (sprite == 0) {

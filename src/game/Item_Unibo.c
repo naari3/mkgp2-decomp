@@ -10,7 +10,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
-typedef struct F3 { float v[3]; } F3;
 
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -50,9 +49,9 @@ void Item_Tick_UniboAttached(ItemObject *self)
         w->u14.t = 0.0f;
         {
             /* Starting yaw of each of the three spiny balls: 0, 120 and 240 degrees. */
-            F3 tbl = { { 0.0f, 2.0943947f, 4.1887894f } };
+            float tbl[3] = { 0.0f, 2.0943947f, 4.1887894f };
 
-            w->u18.angle = tbl.v[self->variant];
+            w->u18.angle = tbl[self->variant];
         }
         w->timers[0] = 600;
         w->timers[1] = 0;

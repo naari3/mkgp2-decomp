@@ -3012,3 +3012,68 @@ KartDriver::KartDriver()
 {
     Init();
 }
+
+/* The item-use counters (was ItemUseStats.c after this file: its .data, the
+ * two switch tables of the inline category steps, starts four-byte aligned
+ * right behind this file's .data). */
+extern "C" ItemClassRow *GetItemDataEntry_Bounded(int id)
+{
+    return ItemClass_LookupBounded(id);
+}
+
+void ItemUseStats::Decrement(int category)
+{
+    DecrementCategory(category);
+}
+
+void ItemUseStats::Increment(int category)
+{
+    IncrementCategory(category);
+}
+
+int ItemUseStats::GetEquippedItemId()
+{
+    if (equipped == 1) {
+        return itemId;
+    }
+    return -1;
+}
+
+int ItemUseStats::GetUsedItemId()
+{
+    if (used == 1) {
+        return itemId;
+    }
+    return -1;
+}
+
+int ItemUseStats::GetCountBanana()
+{
+    return banana;
+}
+
+int ItemUseStats::GetCountCat7_9()
+{
+    return cat7_9;
+}
+
+int ItemUseStats::GetCountShell()
+{
+    return shell;
+}
+
+int ItemUseStats::GetCountCat5_6_8()
+{
+    return cat5_6_8;
+}
+
+void ItemUseStats::DecrementForItem(int itemId)
+{
+    DecrementCategory(ItemClass_LookupBounded(itemId)->category);
+}
+
+void ItemUseStats::RegisterUse()
+{
+    used = 1;
+    IncrementCategory(ItemClass_LookupBounded(itemId)->category);
+}

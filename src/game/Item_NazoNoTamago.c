@@ -17,7 +17,6 @@
 #include "game/ItemAlias.h"
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 
-typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
@@ -321,10 +320,10 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         {
             /* Outcome of the egg (0 = direct hit, 1 = hit and explosion,
              * 2 = item): in battle the fixed sequence, in turn. */
-            ItemPickTable tbl = { { 0, 2, 1, 2, 0, 1, 2, 0, 1 } };
+            unsigned char tbl[9] = { 0, 2, 1, 2, 0, 1, 2, 0, 1 };
 
             if (g_gameMode == GAMEMODE_VS) {
-                sub->u00.directHit = tbl.b[g_tamagoPickCursor++ % 9];
+                sub->u00.directHit = tbl[g_tamagoPickCursor++ % 9];
             } else {
                 sub->u00.directHit = Rand_RangeIntMax(15) % 3;
             }

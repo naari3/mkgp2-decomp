@@ -24,7 +24,7 @@ extern unsigned char g_raceEnded, g_continueChosen;
 
 clSceneInterface *clCSSceneAccolade_Create(); clSceneInterface *clCSSceneGetTitle_Create(); clSceneInterface *clCSSceneCoinMilage_Create(); clSceneInterface *clCSSceneGetRace_Create(); clSceneInterface *clRsContinueGP_Create(); clSceneInterface *clCSSceneEnding_Create(int);
 void SetTableVariant(int); unsigned char has_title_changed();
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 /* The result screens' music: the system-select stream, started at its
  * configured volume, unless it is already playing. */

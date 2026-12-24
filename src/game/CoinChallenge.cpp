@@ -584,9 +584,9 @@ int clCGameYI::Update() {
         if (g_autoAccelerate == 0) accelerator = input->GetAccelerator();
         else accelerator = 0.8f;
         brake = input->GetBrake();
-        int holding = 0;
-        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = 1;
-        if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) accelerator = 1.0f;
+        bool holding = false;
+        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = true;
+        if (HandleBrakeInput(holding) == 1) accelerator = 1.0f;
         car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
@@ -643,18 +643,18 @@ int clCGameYI::Update() {
                 SetCoinCount(awards);
                 if (won != 0) {
                     KartDriver *render = car->GetDriver();
-                    hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
+                    hud->ShowChallengeResult(1, CalcResultText(1, 0), render->coins);
                     KartMovement_ResetOnGoal(car->GetDriver());
                 } else {
                     KartDriver *render = car->GetDriver();
-                    hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
+                    hud->ShowChallengeResult(0, CalcResultText(0, 0), render->coins);
                     KartMovement_ResetOnTimeout(car->GetDriver());
                 }
-                NokoNokoChallenge_SaveResult(this, awards, won);
+                SaveResult(awards, won);
                 icons->exiting = 1;
                 CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
-            } else if (hud->ResultOverlayDone()) return NokoNokoChallenge_TransitionToResult(this);
+            } else if (hud->ResultOverlayDone()) return TransitionToResult();
             ++resultFrames;
         }
     }

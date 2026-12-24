@@ -143,21 +143,19 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             break;
         }
         {
-            float step, limit, value;
+            float step, value;
             value = state->u14.groundY;
             step = 0.2f;
-            limit = 1.0f;
             state->u14.groundY = value + step;
-            if (limit < state->u14.groundY) state->u14.groundY = limit;
+            if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
         }
         if (state->timers[0] == 0) state->u1C.gravity += -0.1f;
         {
-            float zero, gravity, lift;
+            float gravity, lift;
             lift = state->u18.lift;
             gravity = state->u1C.gravity;
-            zero = 0.0f;
             state->u18.lift = lift + gravity;
-            if (state->u18.lift <= zero) state->u18.lift = zero;
+            if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
         }
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
         joint.y += self->scale + (state->u18.lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);

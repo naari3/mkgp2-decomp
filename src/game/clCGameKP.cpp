@@ -1721,7 +1721,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), debris->CountActive());
+                hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
                 SetCourseScene3D(defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
@@ -1731,12 +1731,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SoundMgr_Stop(0x37);
                 }
                 rival->StartPose();
-                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), debris->CountActive());
+                hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
                 CObj_SetMode(scene, 1);
                 WeatherSystem_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }
-            NokoNokoChallenge_SaveResult(this, coins, defeated);
+            SaveResult(coins, defeated);
         } else if (defeated) {
             defeatDemo->Update();
         }
@@ -1751,7 +1751,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             CoinShot_Spawn(particles, 2, coinPos, -50.0f);
         }
         if (hud->ResultOverlayDone()) {
-            return NokoNokoChallenge_TransitionToResult(this);
+            return TransitionToResult();
         }
     } else {
         CObj_GetEyePosition(scene, &eye);

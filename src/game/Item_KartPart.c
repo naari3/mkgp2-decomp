@@ -27,9 +27,6 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *targ
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 
-typedef struct BurstIdx {
-    unsigned char v[3][6];
-} BurstIdx;
 
 typedef struct BurstPos {
     Vec v[6];
@@ -64,7 +61,7 @@ extern void DrawEffect_ApplyScaleAndIntensity(DrawEffect *e, Vec pos, float scal
  * kind, and the pieces' scales. */
 static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
 {
-    BurstIdx idx = { { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } } };
+    unsigned char idx[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
     BurstPos pos = { { { 1.5f, 1.5f, 1.5f }, { 0.3f, 0.2f, 0.3f }, { 0.5f, 0.0f, 1.0f },
                        { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f }, { 0.4f, 0.4f, 0.8f } } };
     DrawEffect *e;
@@ -83,13 +80,13 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
             e->driver = w->target;
             switch (self->kind) {
             case ITEM_ONBORO_HANDLE:
-                k = idx.v[0][i];
+                k = idx[0][i];
                 break;
             case ITEM_DEKATIBI_TIYA:
-                k = idx.v[1][i];
+                k = idx[1][i];
                 break;
             case ITEM_KAKUKAKU_TIYA:
-                k = idx.v[2][i];
+                k = idx[2][i];
                 break;
             }
             if (k == 0) {
