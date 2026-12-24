@@ -174,7 +174,10 @@ void clCSSceneCourceAdj::Update() {
            base in r4; 4 words): the pointer as above, a reference, the table
            through a local `models`, the index through a local, direct
            `g_adjCourseModels[g_adjCourse].x` three times, `entry = table;
-           entry += index;` and `index + table`. */
+           entry += index;` and `index + table`.
+           12-24 (lane 3), same swap: `models` declared once at the top of
+           Update and assigned in both blocks, two inline accessors
+           (table, then &table[i]), `entry` declared at the top. */
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;

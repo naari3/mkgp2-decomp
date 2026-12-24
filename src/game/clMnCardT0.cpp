@@ -71,12 +71,13 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         return;
     }
     mode = clMnSetting_GetInstance()->mode;
-    /* fakematch (permuter): the casts of seq.get() to its own type below
-     * exist only for register allocation; without them the list and mode
-     * trade r29/r30 (the 0x28 branch wants none).
-     * natural: FlowSceneList *seq = self->seq.get(); */
+    /* The list pointers are const locals: a const local keeps its own
+     * register number (below `mode`, so mode is coloured first and takes
+     * r30), where a plain local is replaced by get()'s temporary, which is
+     * numbered above mode (docs/thread_tips.md, "A const local is not
+     * replaced by the value it copies"). */
     {
-        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnTimeSprTask_Create(0, 8), 0);
     }
     p = self->seq->Find(8);
@@ -84,21 +85,21 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(p), g_cardMenuTimeouts[0] + 1);
     }
     {
-        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnPedalSprTask_Create(0, 0, 9), 0x32);
     }
     {
-        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnHandleTask_Create(0, 0xA), 0x32);
     }
     if (mode == 2) {
-        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnCardT00_Create(2), 0x28);
     } else if (Sci2Card_GetUnpackStatusCode() == 5) {
         FlowSceneList *list = self->seq.get();
         list->Add(new clMnCardT02(0, 4), 0x28);
     } else {
-        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnCardT00_Create(2), 0x28);
     }
     self->fade->Set(0, 0x3C, 0x3C);

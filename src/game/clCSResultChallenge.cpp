@@ -565,7 +565,11 @@ void HudResSet::Update() {
  * unknown. A local, a helper, an early return and a switch were tried; with
  * -inline deferred,noauto instead, PtrHolder's destructor is not expanded in
  * the class destructor (368 bytes instead of 456), or, declared inline, it is
- * generated behind the constructor and not last (docs/thread_tips.md). */
+ * generated behind the constructor and not last (docs/thread_tips.md).
+ * 12-24 (lane 3): the unit is one TU (one .sdata2 pool, 0.0f once), so no
+ * boundary separates TickHud from Update. With `step` a std::auto_ptr (two
+ * inline accessors deep) and no pragma, TickHud is still expanded in Update
+ * (36 bytes longer) and Draw takes r28 for r29. */
 #pragma auto_inline off
 void clCSResultChallenge::TickHud() {
     this->step.p->Update();

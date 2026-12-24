@@ -273,7 +273,16 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
  * opt_dead_assignments off splits base's live range and fixes the saved
  * register numbering.
  * natural: no dead def and no pragma (base is only assigned after the
- * g_pcbCommEnabled check). */
+ * g_pcbCommEnabled check).
+ * Measured 12-24: the natural form differs in one instruction pair only:
+ * the address of g_pcbLinkSlots is formed in the walking pointer's register
+ * and copied to base (`addi r28; mr r27,r28`), the target forms it in base's
+ * and copies it (`addi r27; mr r28,r27`). The colouring is the same in both
+ * (base r27, walking pointer r28); what differs is which of the two receives
+ * the addi. All 120 declaration orders of slot, base, candidate, i and
+ * recover give that; base initialised at its declaration hoists the load
+ * above the check, base in a block after the check is 97 lines, the loop
+ * stepping slot from base 89, no base at all 183. */
 #pragma push
 #pragma opt_dead_assignments off
 int PCBCheck_ProcessLinks(void)

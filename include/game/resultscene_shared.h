@@ -446,7 +446,20 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
          * clCSPartsGetTitle::Update the input pointer and the `new
          * clTimerDisp` temporary swap r29 / r30 (9 words); declaration
          * orders, a loop-local index, direct `in->held` reads and a
-         * wrapper inline did not move them. */
+         * wrapper inline did not move them.
+         * What the swap is (12-24, docs/thread_tips.md "Saved registers
+         * handed out by cost"): in Update `this` has 12 machine neighbours
+         * and, with SetRect, 16 merged copies = 28, one short of the 29
+         * that make simplify fall back to spill costs. This form adds one
+         * merged copy per expansion (`mr r3, label`, the label kept in a
+         * temporary across the volatile reads), 18 in all, and the three
+         * long-lived values are then coloured by cost: this, the input
+         * pointer, the timer display. So the original Update had at least
+         * one more copy that the allocator merged, anywhere in the
+         * function; it need not be in the panel code at all. In SetRect a
+         * local for the first label (pointer or reference) is forwarded
+         * and adds none; `panel = new ChoicePanel; s->detail = panel;
+         * panel->SetRect()` changes the code (no reload). */
         float x = (const volatile float &)d->ax;
         float dx = (const volatile float &)d->offs[0][0];
         float y = (const volatile float &)d->ay;
