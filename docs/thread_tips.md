@@ -6983,6 +6983,12 @@ file with the unit's command line and dump .sdata2):
   file included at the top is generated first and placed behind the main
   file's functions (C units too; checked on Tachometer.c). Check the
   exception table order before using this: it must agree.
+- In C a file-scope `const float k = 0.5f;` is an object in .sdata2 at the
+  place of its definition (ahead of the literals of the functions behind
+  it), but a use that can see the value reads a fresh literal instead, so
+  the pool gets the value twice. A const aggregate is not folded, but only
+  its first member is read with a direct load; the others go through
+  `li rN, sym@sda21`.
 - So when a unit's pool has a constant ahead of the place its only user
   would put it (Tachometer: RenderDigits' six constants ahead of
   UpdateDisplaySpeed's; clFlowGpPlease: 255 ahead of 640 and 480 in

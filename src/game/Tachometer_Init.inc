@@ -8,13 +8,8 @@ C_REGION_BEGIN
 extern void PreloadResource(int id);
 #include "game/clGame.h"
 extern int g_tachometer_ccOffset;
-extern const float lbl_806D4E78;
-extern const float lbl_806D4E7C;
-extern const float lbl_806D4E80;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern const float lbl_806D4E68;
-#define TACH_ZERO lbl_806D4E68
 
 C_REGION_END
 #pragma cplusplus on
@@ -37,13 +32,13 @@ extern "C" int Tachometer_Init(void)
     g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;
-    g_tachometer_offsetX = TACH_ZERO;
-    g_tachometer_offsetY = TACH_ZERO;
-    g_tachometer_maxDisplaySpeed = lbl_806D4E78;
-    g_tachometer_displaySpeed = TACH_ZERO;
-    g_tachometer_slideX = TACH_ZERO;
-    g_tachometer_maxSpeedRef = lbl_806D4E7C;
-    Tachometer_UpdateDisplaySpeed(TACH_ZERO, lbl_806D4E80);
+    g_tachometer_offsetX = 0.0f;
+    g_tachometer_offsetY = 0.0f;
+    g_tachometer_maxDisplaySpeed = 200.0f;
+    g_tachometer_displaySpeed = 0.0f;
+    g_tachometer_slideX = 0.0f;
+    g_tachometer_maxSpeedRef = 1.0f;
+    Tachometer_UpdateDisplaySpeed(0.0f, -1.0f);
     PreloadResource(g_tachGlyphRes[0][g_tachUnit]);
     needle = g_tachGlyphRes[2];
     PreloadResource(needle[g_tachUnit]);
