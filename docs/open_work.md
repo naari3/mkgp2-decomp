@@ -595,9 +595,7 @@ conversion constant, "", 60, 346, 454, 400, 450, 193, 244 where the target
 has 244, 450, 400, conversion constant, "", 60, 346, 454, 193: the back and
 front handle positions were numbered first and in the other order, and the
 unit's object pools more than the run, so the unit boundaries around
-ContinueSceneDraw/Tick come first), sdata2_806D5868 ("10:---", read by the debug menu table in
-data_8041C7E0; the three file names in front of it are ItemModelTables.c's
-string literals since 12-24).
+ContinueSceneDraw/Tick come first).
 
 **.data/.rodata/.sdata objects**:
 - Remnants with no reader, kept for their bytes: data_803F776C,

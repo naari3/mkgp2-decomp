@@ -6928,6 +6928,20 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A table at the end of a deferred unit puts its strings ahead of the functions' (12-24, fable thread)
+
+DbgMenu.cpp (`-inline deferred -rostr`): the scene list
+`{ constructor, "00:Spr Viewer" }, ...` needs the fourteen constructors, so
+it stands behind them at the end of the file, yet its labels sit in front
+of every string the unit's functions use (.rodata 0x8032CF94, ahead of
+0x8032D04C) and its one short label "10:---" opens the unit's .sdata2. That
+is the general rule at work: an initialiser's strings are written when it
+is parsed, a function's when it is generated, and a deferred unit generates
+nothing until the whole file is parsed. After such a move the `@N` keys
+shift: `tools/fix_at_keys.py --rank HEAD <src>`, then
+`tools/extab_renumber.py --write <src>` (reorder_extab.py fails with a
+KeyError until then).
+
 ## Short strings that only a table points at: write them in the table (12-24, fable thread)
 
 `tools/own_pool.py` looks for pool entries that code reads, so a `-rostr`

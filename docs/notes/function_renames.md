@@ -1608,6 +1608,15 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## g_dbgSceneEntries is defined in DbgMenu.cpp (12-24, fable thread)
+
+No symbol changes. The debug menu's scene list moved from
+`src/game/autodata/data_8041C7E0.c` to the end of `src/game/DbgMenu.cpp`,
+with its fourteen labels ("00:Spr Viewer" .. "13:Prx Test2") as string
+literals; lbl_8032CF94..lbl_8032D03C and lbl_806D5868 are no longer source
+names, `sdata2_806D5868.c` is gone and the two other autodata files are
+shorter (data to 0x8041C920, rodata to 0x8032CF94).
+
 ## Item class and model names are string literals of their tables (12-24, fable thread)
 
 The 34 labels lbl_806D5978..lbl_806D5A78 (ItemClassTable.c) and

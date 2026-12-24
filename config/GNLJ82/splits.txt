@@ -1278,24 +1278,21 @@ game/ItemModelTables.c:
 	.data       start:0x8041A4F8 end:0x8041C7E0
 	.sdata2     start:0x806D5850 end:0x806D5868
 
-game/autodata/sdata2_806D5868.c:
-	.sdata2     start:0x806D5868 end:0x806D5870
-
 game/autodata/data_8041C7E0.c:
-	.data       start:0x8041C7E0 end:0x8041C990
+	.data       start:0x8041C7E0 end:0x8041C920
 
 game/autodata/rodata_8032CB38.c:
-	.rodata     start:0x8032CB38 end:0x8032D04C
+	.rodata     start:0x8032CB38 end:0x8032CF94
 
 game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC
 	extabindex  start:0x80023384 end:0x800236A8
 	.text       start:0x800CE4C4 end:0x800D2BEC
-	.rodata     start:0x8032D04C end:0x8032D098
-	.data       start:0x8041C990 end:0x8041CBA8
+	.rodata     start:0x8032CF94 end:0x8032D098
+	.data       start:0x8041C920 end:0x8041CBA8
 	.sdata      start:0x806CF330 end:0x806CF3BC
 	.sbss       start:0x806D14C0 end:0x806D14D0
-	.sdata2     start:0x806D5870 end:0x806D5920
+	.sdata2     start:0x806D5868 end:0x806D5920
 
 game/autodata/sdata_806CF3C0.c:
 	.sdata      start:0x806CF3C0 end:0x806CF460

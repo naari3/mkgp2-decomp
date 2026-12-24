@@ -1941,3 +1941,24 @@ clHidaka::~clHidaka()
 {
     if (sub != 0) delete sub;
 }
+
+/* The debug menu's scene list: constructor and label of each row. The
+ * labels are numbered from 00 and the constructors' names from 01, so each
+ * constructor is named after the next row's scene (names from before the
+ * list was read; not renamed here). */
+DbgMenuEntry g_dbgSceneEntries[14] = {
+    { (DbgSceneCtor)DbgScene01_SprMng2Test_Ctor, "00:Spr Viewer" },
+    { (DbgSceneCtor)DbgScene02_MapViewer_Ctor, "01:SprMng2 Test" },
+    { (DbgSceneCtor)DbgScene03_TplTest_Ctor, "02:Map Viewer" },
+    { (DbgSceneCtor)DbgScene04_AnmTest_Ctor, "03:TPL Test" },
+    { (DbgSceneCtor)DbgScene05_TplTest2_Ctor, "04:Anm Test" },
+    { (DbgSceneCtor)DbgScene06_SprMng2Test_Ctor, "05:TPL Test2" },
+    { (DbgSceneCtor)DbgScene07_ScrEffTest_Ctor, "06:SprMng2 Test" },
+    { (DbgSceneCtor)DbgScene08_AtrTest_Ctor, "07:ScrEff Test" },
+    { (DbgSceneCtor)DbgScene09_Flash_Ctor, "08:Atr Test" },
+    { (DbgSceneCtor)DbgScene10_TtlTest_Ctor, "09:Flash" },
+    { (DbgSceneCtor)DbgScene11_Empty_Ctor, "10:---" },
+    { (DbgSceneCtor)DbgScene12_PrzTest_Ctor, "11:Ttl Test" },
+    { (DbgSceneCtor)DbgScene13_PrxTest2_Ctor, "12:Prz Test" },
+    { (DbgSceneCtor)TestMenuRaceStart_Ctor, "13:Prx Test2" }
+};

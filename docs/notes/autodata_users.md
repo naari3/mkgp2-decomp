@@ -26,7 +26,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806D4E48 | 6 | 0 | Tachometer 6 |
 | sdata2_806D51BC | 73 | 0 | DrawEffectKartFx 73 |
 | sdata2_806D52E0 | 56 | 0 | DrawEffectKartFx 56 |
-| sdata2_806D5868 | 1 | 0 | autodata/data_8041C7E0 1 |
 | sdata2_806D7048 | 28 | 0 | clCGameDK 28 |
 | sdata2_806D7380 | 22 | 0 | RivalRun 22 |
 | sdata2_806D8798 | 50 | 0 | resultscene/resultscene_nm1 50, BattleContinueScene 26, CardCreditFlow 26, clCSSceneAccoladeTA 26, clCSSceneNextRaceBT 26, clFlowCard 26 |
