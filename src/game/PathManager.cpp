@@ -6,7 +6,6 @@ extern "C" {
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/PathManager_UpdateAllPrivate.h"
-#include "game/types/PathParticipant.h"
 #include "game/types/PathCursor.h"
 #include "game/types/PathEntry.h"
 #include "game/types/PathManager.h"
