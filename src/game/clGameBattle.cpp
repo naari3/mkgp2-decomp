@@ -218,8 +218,6 @@ void CourseBgm_Load();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
-void* GetEnemyParam();
-void clEnemyParam_FillItemListIds(void*, int, int, int);
 #include "game/clEnemyParam.h"
 long long OSGetTime(void);
 

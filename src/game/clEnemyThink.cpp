@@ -159,7 +159,7 @@ unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *
 void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetModelMatrix(void *,const void *),TornadoEffect_Tick(void *,int);
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerShadowArea(void *),ItemEffectBus_TickTornadoCooldown(void *);
-unsigned char EnemyParam_IsDebugTextOn(void *);
+unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #include "game/Profiler.h"
 }
 extern "C" {

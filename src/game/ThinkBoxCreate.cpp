@@ -136,8 +136,7 @@ void operator delete(void *) throw();
 extern "C"{
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
 extern void *g_pathSystem, *g_aiCollisionMgr;
-void *GetEnemyParam();
-void *clEnemyParam4Player_Get();
+struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
 void *PathFollower_EnsureGlobalAlloc();
 void PathFollower_EnsureAuxAlloc();
 void EnemyItemTable_GetAux();
@@ -293,8 +292,8 @@ AISystem::~AISystem()
 #pragma use_lmw_stmw on
 extern "C"{
 extern int g_cupId, g_roundIndex, g_totalLaps;
-extern float GetBaseSpeedMin(void *, int, int);
-extern float GetBaseSpeedMax(void *, int, int);
+extern float GetBaseSpeedMin(clEnemyParam *, int, int);
+extern float GetBaseSpeedMax(clEnemyParam *, int, int);
 extern float *EnemyParam_GetKartSpeedScales(void);
 extern void KartController_SetTargetSpeed(struct clEnemyThink *, float, float);
 extern KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
@@ -457,10 +456,10 @@ struct AIFramePosition : Vec {
 extern "C"{
 int Waypoint_FindNearest(void *, int, float, float, float, float);
 int Path_GetTotalCount(void *);
-struct GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
-void *clEnemyParam4Player_Get();
-float clEnemyParam4Player_GetLeadGap();
-float clEnemyParam4Player_GetTrailGap();
+struct GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
+struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
+float clEnemyParam4Player_GetLeadGap(struct clEnemyParam4Player *);
+float clEnemyParam4Player_GetTrailGap(struct clEnemyParam4Player *);
 int GroupBonusRule_Find();
 float GroupBonusRule_GetRadius(int);
 int GroupBonusRule_GetMinCount(int);
@@ -603,8 +602,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         if (behind) {
             int playerProgress, rivalProgress;
             FrameRaceProgress(player, waypoint, behind, behindRecord, playerProgress, rivalProgress);
-            clEnemyParam4Player_Get();
-            if (clEnemyParam4Player_GetLeadGap() <= 10.0f * (float)playerProgress -
+            if (clEnemyParam4Player_GetLeadGap(clEnemyParam4Player_Get()) <= 10.0f * (float)playerProgress -
                     10.0f * (float)rivalProgress) {
                 this->useBoost = 1;
             }
@@ -619,8 +617,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         if (ahead) {
             int playerProgress, rivalProgress;
             FrameRaceProgress(player, waypoint, ahead, aheadRecord, playerProgress, rivalProgress);
-            clEnemyParam4Player_Get();
-            if (clEnemyParam4Player_GetTrailGap() <= 10.0f * (float)rivalProgress -
+            if (clEnemyParam4Player_GetTrailGap(clEnemyParam4Player_Get()) <= 10.0f * (float)rivalProgress -
                     10.0f * (float)playerProgress) {
                 this->useBrake = 1;
             }
@@ -673,7 +670,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
 extern "C"{
 extern int g_cupId;
 extern int g_roundIndex;
-float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
+float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
@@ -734,7 +731,7 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 /* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
+extern GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
 extern int abs(int);
 extern float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *, int, float, float);
 extern void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *, int);
@@ -802,7 +799,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         record->avoidTimer = 1;
     } else {
         struct clEnemyThink *ctrl = Read_U32[kart];
-        void *param = GetEnemyParam();
+        clEnemyParam *param = GetEnemyParam();
         int cup;
         int round;
         float min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
@@ -919,13 +916,13 @@ static float FollowBonusNear(clEnemyThinkBoxGrandPrix *self, AIPairRecord *recor
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 C_REGION_BEGIN
-extern void *clEnemyParam4Player_Get(void);
-extern float clEnemyParam4Player_GetBoostBonus(void *param);
-extern float clEnemyParam4Player_GetBrakePenalty(void *param);
-extern int clEnemyParam4Player_GetBonkPenaltyFrames(void *param);
-extern float clEnemyParam4Player_GetBonkPenalty(void *param);
-extern int clEnemyParam4Player_GetHitPenaltyFrames(void *param);
-extern float clEnemyParam4Player_GetHitPenalty(void *param);
+extern struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
+extern float clEnemyParam4Player_GetBoostBonus(struct clEnemyParam4Player *);
+extern float clEnemyParam4Player_GetBrakePenalty(struct clEnemyParam4Player *);
+extern int clEnemyParam4Player_GetBonkPenaltyFrames(struct clEnemyParam4Player *);
+extern float clEnemyParam4Player_GetBonkPenalty(struct clEnemyParam4Player *);
+extern int clEnemyParam4Player_GetHitPenaltyFrames(struct clEnemyParam4Player *);
+extern float clEnemyParam4Player_GetHitPenalty(struct clEnemyParam4Player *);
 extern int AI_GetHitCooldown(int kart);
 static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) {
     unsigned long long f = s->mask;
@@ -935,7 +932,7 @@ static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) 
 float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *self, int kart, float min, float max) {
     ItemEffectBus *status;
     struct clEnemyThink *kartObj;
-    void *param;
+    struct clEnemyParam4Player *param;
     float bonus;
     kartObj = Read_U32[kart];
     param = clEnemyParam4Player_Get();
@@ -1213,7 +1210,7 @@ void clEnemyThinkBoxVSsvr::Update() {
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
+float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
@@ -1302,7 +1299,7 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
  * helper like SetInitialSpeed gives 10 lines. */
     unsigned int scaleOffset;
     int cup;
-    void *param;
+    clEnemyParam *param;
     int drank;
     struct clEnemyThink **p;
     KartDriver *reference;
@@ -1511,7 +1508,7 @@ void clEnemyThinkBoxVScli::Update() {
 
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
-float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
+float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
@@ -1552,7 +1549,7 @@ static inline void Speed(clEnemyThinkBoxVScli *self, int kart) {
     int round;
     float max;
     AIPairRecord *record;
-    void *param;
+    clEnemyParam *param;
     float bonus;
     struct clEnemyThink *ctrl;
     unsigned int scaleOffset;
