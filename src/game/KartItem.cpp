@@ -188,16 +188,16 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void Object_BindMatrixSource(void *obj, Mtx m, int flag);
 extern void Object_DriveAnimMatrix(clNormal3D *obj);
 #ifdef __MWERKS__
-extern void ItemObject_WritePositionTo(void *obj, Vec3 v);
+extern void ItemObject_WritePositionTo(struct ItemObject *obj, Vec3 v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void ItemObject_WritePositionTo(void *, Vec3 *);
-static inline void ItemObject_WritePositionTo_ByValue(void *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
+extern void ItemObject_WritePositionTo(struct ItemObject *, Vec3 *);
+static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
 #endif
-extern void ItemObject_SetDirection(void *obj, Vec3 v); /* by value, as ItemTracker.c defines it */
-extern void ItemObject_SetOwner(void *obj, int a, KartDriver *kart);
-extern void ItemObject_SetHomingTarget(void *obj, KartDriver *kart);
+extern void ItemObject_SetDirection(struct ItemObject *obj, Vec3 v); /* by value, as ItemTracker.c defines it */
+extern void ItemObject_SetOwner(struct ItemObject *obj, int a, KartDriver *kart);
+extern void ItemObject_SetHomingTarget(struct ItemObject *obj, KartDriver *kart);
 #include "game/types/RearTarget.h"
 extern RearTarget *ItemEffectMgr_GetPickedSlot(RearTargetPicker *state);
 
@@ -254,7 +254,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
         if (kart->equipTimer == 30) {
             int id = 0;
             int alias = 0xFF;
-            void *obj;
+            ItemObject *obj;
             float (*muzzleMtx)[4];
             Vec3 pos;
             Vec3 dir;
