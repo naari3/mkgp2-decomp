@@ -389,7 +389,7 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
     int cnt = 0;
     void **it;
     for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
-        if (!SpriteAnim_IsPlaying2((struct Sprite *)*it)) cnt++;
+        if (!((struct Sprite *)*it)->IsRunning()) cnt++;
     }
     return cnt;
 }

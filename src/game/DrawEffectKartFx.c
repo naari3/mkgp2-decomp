@@ -1134,10 +1134,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetRotationZ(self->rot.z, &self->slot);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {
@@ -1255,10 +1252,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
             self->slot.visible = 1;
         }
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {
@@ -1542,10 +1536,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
     } else {
         self->slot.visible = 0;
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* EffectVfx84_85_BoostChargeRing_Tick (0x800C0C7C): boost-charge spark
@@ -1598,10 +1589,7 @@ void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &origin, &self->offset);
     SetPosition(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {
@@ -2463,10 +2451,7 @@ void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetRotationZ(self->rot.z, &self->slot);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {
@@ -2687,10 +2672,7 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
     c4 = self->rot;
     VfxSlot_SetRotationXYZFromVec(&self->slot, &c4);
     self->slot.alpha = 1.0f;
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* KartFxExhaustRay + EffectVfx10_KartTrail_Tick (0x800BD1BC..0x800BDD74).
@@ -4411,10 +4393,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
             }
         }
     }
-    DrawEffect_TickTimer(&d->timers[0]);
-    DrawEffect_TickTimer(&d->timers[1]);
-    DrawEffect_TickTimer(&d->timers[2]);
-    DrawEffect_TickTimer(&d->timers[3]);
+    DrawEffect_TickTimers(d->timers);
 }
 
 void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *self)
@@ -4576,10 +4555,7 @@ void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     SetPosV(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_Cb_KartFire_WithSE99 (0x800B72FC): kart fire effect. It keeps
@@ -4732,10 +4708,7 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
     DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     self->scale = 1.0f;
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {
@@ -4909,10 +4882,7 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
         self->flags[0] = 1;
         self->timers[1] = 5;
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* KartFx_DispatchByStateBits (0x800B6700): spawns the per-kart state
@@ -5016,10 +4986,7 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_Cb_MutekiStar_VfxB (0x800B61D4): companion sparkle that orbits
@@ -5083,10 +5050,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetRotationZ(self->rot.z, &self->slot);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_Cb_MutekiStar_VfxA (0x800B5E68): star-power sparkle (resource
@@ -5162,10 +5126,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetRotationZ(self->rot.z, &self->slot);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
@@ -5195,10 +5156,7 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
         }
         break;
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_Cb_KartVfx_Bind4or5_Variant (0x800B5B00): short kart flash

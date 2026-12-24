@@ -3,9 +3,10 @@
  *
  * vtable-dispatched dtor with 13+ callers across KartMovement_Init,
  * WarpZone_*, WarpDashMgr_Init etc. Body is byte-identical to its
- * dead-code twin TerrainStepper_Dtor (see game/StrPcb_988.c) but the two
+ * dead-code twin TerrainStepper_Dtor (see game/TerrainStepperDtor.c) but the two
  * functions live in separate vtable slots so the binary keeps both.
  *
+ * (src/game/StrPcb.c until 12-24; the name came from its neighbours.)
  * Lives in its own TU because of the QuadFrame_FromPackedCorners/QuadFrame_FromCornerPtrs wedge
  * (extabindex-carrying functions between 0x80036988 and 0x80036E40).
  */

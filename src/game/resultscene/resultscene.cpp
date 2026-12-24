@@ -154,7 +154,7 @@ unsigned char clMessageTask::IsFinished() {
 void clMessageTask::Draw() {
     if (done != 1) {
         SpriteHandle_DrawOnce(&message, 3);
-        SpriteAnim_Draw((Sprite *)sprite.s);
+        ((Sprite *)sprite.s)->Draw();
     }
 }
 
@@ -196,7 +196,7 @@ void clMessageTask::Update() {
     }
     }
     timer++;
-    Sprite_AdvanceAnim((Sprite *)sprite.s, 0.0165f);
+    ((Sprite *)sprite.s)->AdvanceAnim(0.0165f);
 }
 
 clMessageTask::~clMessageTask() {
@@ -214,7 +214,7 @@ void clAccoladeTask::Draw() {
         confetti->Draw();
         SpriteHandle_DrawOnce(&dim, 0);
         SpriteHandle_DrawOnce(&fade, 7);
-        if (stage >= 3) SpriteAnim_Draw(sprite);
+        if (stage >= 3) sprite->Draw();
         for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         drawPending = 0;
@@ -249,12 +249,12 @@ void clAccoladeTask::Update() {
         if (timer >= 30.0f) {
             timer = 0.0f;
             stage = 3;
-            Sprite_SetAnimTime(sprite, 0.0f);
+            sprite->SetAnimTime(0.0f);
         }
         break;
     }
     case 3:
-        if (!SpriteAnim_IsPlaying(sprite)) {
+        if (!sprite->IsPlaying()) {
             timer = 0.0f;
             stage = 4;
         }
@@ -278,7 +278,7 @@ void clAccoladeTask::Update() {
     timer += 1.0f;
     platform->Update();
     confetti->Update();
-    if (stage >= 3) Sprite_AdvanceAnim(sprite, 0.0165f);
+    if (stage >= 3) sprite->AdvanceAnim(0.0165f);
     if (!drawPending) drawPending = 1;
 }
 

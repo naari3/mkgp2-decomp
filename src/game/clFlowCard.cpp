@@ -628,15 +628,15 @@ struct SpritePair {
         Sprite *s = a.get();
         s->x = lbl_806D9ACC;
         s->y = lbl_806D9A48;
-        SpriteAnim_SetFlag(a.get(), 1);
+        (a.get())->SetFlag(1);
         s = b.get();
         s->x = lbl_806D9AD0;
         s->y = lbl_806D9A98;
-        SpriteAnim_SetFlag(b.get(), 1);
+        (b.get())->SetFlag(1);
     }
     void Advance() {
-        Sprite_AdvanceAnim(a.get(), lbl_806D9A70);
-        Sprite_AdvanceAnim(b.get(), lbl_806D9A70);
+        (a.get())->AdvanceAnim(lbl_806D9A70);
+        (b.get())->AdvanceAnim(lbl_806D9A70);
     }
 };
 
@@ -970,8 +970,8 @@ int clFlowCard::Update() {
 void clFlowCard::Draw() {
     SpritePair *pair = sprites.p;
     if (pair->show) {
-        SpriteAnim_Draw(pair->a.get());
-        SpriteAnim_Draw(pair->b.get());
+        (pair->a.get())->Draw();
+        (pair->b.get())->Draw();
         ShowLabels(g_flowCardPromptLabels, 2, 5);
     }
     if (state == 0) {

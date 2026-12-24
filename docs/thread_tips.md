@@ -6984,6 +6984,28 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Written-out copies of an existing inline (12-24 21:40Z, fable thread)
+
+- `DrawEffect_TickTimers(timers)` in include/game/DrawEffectAccess.h is the
+  four `DrawEffect_TickTimer` calls every effect update began with (six
+  units, 31 sites). It takes `unsigned int *` because one caller ticks a
+  view that is not a `DrawEffect`.
+- KartItem.cpp: the body of `ClearCurrentItem` was written out four more
+  times. All four call the inline now, but only when the WHOLE body is
+  replaced: replacing the part up to `showAccessory = 0` and leaving the
+  marker and display lines behind grows .text by 136 bytes. The two
+  `slot != -1` copies read `currentISESlot` again inside the inline and
+  still give the same object, so the `slot` local was not in the original.
+- clFlowCup.cpp: the five tile blocks of `SetTileState` and the one in
+  `TickSlot` are one inline, `ShowTile(self, slot, index, anim, dy)`. The
+  `0.0f + y` that needed an `OffsetY` helper is the inline's `dy`
+  parameter (the other callers pass 15.0f). `SetTileState` reads the real
+  class now; the `CupTileOwner` / `CupTileSlot` views are gone.
+- KartPreviewObj.cpp: the seven `SetAnim` + speed/blend/frameEnd blocks do
+  NOT fold into one inline. Four float parameters gives the same size but
+  another order of loads; a reference to the four tuning floats as one
+  struct grows .text by 28 bytes. Left written out.
+
 ## By-value helpers no longer differ per compiler (12-24 21:15Z, fable thread)
 
 - Many item and effect units declared a by-value callee twice: under

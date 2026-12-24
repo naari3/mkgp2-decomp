@@ -19,7 +19,7 @@ struct clFlashViewer : clJobRunner {
         animation = 0;
         repeat = 0;
         sprite = new Sprite(0, 1, 0);
-        SpriteAnim_SetFlag(sprite, 1);
+        sprite->SetFlag(1);
         sprite->SetPos(320.0f, 240.0f);
     }
 };
@@ -79,17 +79,17 @@ int clFlashViewer::Update() {
         }
     }
     if (changed) {
-        Sprite_SetupAnim(sprite, animation, 1, 0);
-        SpriteAnim_SetFlag(sprite, 1);
+        sprite->SetupAnim(animation, 1, 0);
+        sprite->SetFlag(1);
         dt = 0.0f;
     }
     if (repeat > 0) repeat--;
     if (in->IsPressed(0x800)) {
-        if (SpriteAnim_IsLooping(sprite)) SpriteAnim_SetFlag(sprite, 0);
-        else SpriteAnim_SetFlag(sprite, 1);
+        if (sprite->IsLooping()) sprite->SetFlag(0);
+        else sprite->SetFlag(1);
     }
     SprSlot_ClearAll();
-    Sprite_AdvanceAnim(sprite, dt);
+    sprite->AdvanceAnim(dt);
     return -2;
 }
 
@@ -97,13 +97,13 @@ void clFlashViewer::Draw() {
     const char *states[2] = {"OFF", "ON"};
     if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= 0.6f) {
         OverlayText(2, 0, 0, "[FLASH TEST MODE]");
-        OverlayText(2, 0, 1, " NAME-%03d : %s", animation, SpriteAnim_GetName(sprite));
-        OverlayText(2, 0, 2, " FRAME    : %f (MAX %f)", SpriteAnim_GetTime(sprite), SpriteAnim_GetLength(sprite));
-        OverlayText(2, 0, 3, " LOOP     : %s", states[SpriteAnim_IsLooping(sprite)]);
+        OverlayText(2, 0, 1, " NAME-%03d : %s", animation, sprite->GetName());
+        OverlayText(2, 0, 2, " FRAME    : %f (MAX %f)", sprite->GetTime(), sprite->GetLength());
+        OverlayText(2, 0, 3, " LOOP     : %s", states[sprite->IsLooping()]);
         sprite->SetPos(320.0f, 240.0f);
     } else {
         sprite->SetPos(0.0f, 0.0f);
     }
-    SpriteAnim_Draw(sprite);
+    sprite->Draw();
     SpriteHandle_DrawAllLayersThunk1();
 }

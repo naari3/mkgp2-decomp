@@ -118,9 +118,9 @@ static inline void ClosePanel(FlowPanel *self) {
         self->timer = 0;
         self->alpha = 128;
         self->layout = -1;
-        if (self->labelA) Sprite_SetupAnim(self->labelA, 15, 1, 0);
+        if (self->labelA) self->labelA->SetupAnim(15, 1, 0);
         else self->labelA = new Sprite(15, 1, 0);
-        Sprite_SetAnimTime(self->labelA, 0.0f);
+        self->labelA->SetAnimTime(0.0f);
         self->labelA->layer = self->layer;
         for (int i = 0; i < 3; i++) {
             self->texts[i]->SetTexture("");
@@ -129,7 +129,7 @@ static inline void ClosePanel(FlowPanel *self) {
         ResCtrl_Clear(self->icons[1]);
         ResCtrl_Clear(self->icons[0]);
         ResCtrl_Clear(self->icons[2]);
-        if (self->labelB) SpriteAnim_Release(self->labelB);
+        if (self->labelB) self->labelB->Release();
         UiSE_PanelClose();
     }
 }
@@ -148,10 +148,10 @@ void FlowPanel::Update(bool pressed) {
             this->texts[1]->color = c;
             this->texts[2]->color = c;
         }
-        if (!SpriteAnim_IsPlaying(this->labelA)) {
+        if (!this->labelA->IsPlaying()) {
             this->state = 2;
             this->timer = 0;
-            SpriteAnim_Release(this->labelA);
+            this->labelA->Release();
             this->icons[0]->resId = 0x1E86;
             this->texts[0]->color = -1;
             this->texts[1]->color = -1;
@@ -173,10 +173,10 @@ void FlowPanel::Update(bool pressed) {
             this->texts[1]->color = c;
             this->texts[2]->color = c;
         }
-        if (!SpriteAnim_IsPlaying(this->labelA) || this->timer >= 20) {
+        if (!this->labelA->IsPlaying() || this->timer >= 20) {
             this->state = 0;
             this->timer = 0;
-            SpriteAnim_Release(this->labelA);
+            this->labelA->Release();
             if (this->queued == 1) {
                 this->Open(&this->pending);
                 this->layout = this->nextLayout;
@@ -193,8 +193,8 @@ void FlowPanel::Update(bool pressed) {
         }
         break;
     }
-    if (this->labelA) Sprite_AdvanceAnim(this->labelA, 0.0165f);
-    if (this->labelB) Sprite_AdvanceAnim(this->labelB, 0.0165f);
+    if (this->labelA) this->labelA->AdvanceAnim(0.0165f);
+    if (this->labelB) this->labelB->AdvanceAnim(0.0165f);
     this->timer++;
 }
 #ifdef __MWERKS__
@@ -225,10 +225,10 @@ void FlowPanel::Draw() {
         SpriteHandle_DrawOnce(&rc, this->layer);
     }
     if (this->labelA != 0) {
-        SpriteAnim_Draw(this->labelA);
+        this->labelA->Draw();
     }
     if (this->labelB != 0) {
-        SpriteAnim_Draw(this->labelB);
+        this->labelB->Draw();
     }
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = this->icons[i];
@@ -370,7 +370,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     this->timer=0;
     this->alpha=0;
     this->mode=entry->mode;
-    if (this->labelA) Sprite_SetupAnim(this->labelA,0x10,1,0);
+    if (this->labelA) this->labelA->SetupAnim(0x10,1,0);
     else this->labelA=new Sprite(0x10,1,0);
     FKSetSpritePos(this->labelA,g_flowKartPositions[0].x,g_flowKartPositions[0].y);
     this->labelA->layer=this->layer;
@@ -414,9 +414,9 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     this->iconMode=entry->state;
     if (this->iconMode==2) FKShowIcon(this->icons[1],g_flowKartPositions[0]+g_flowKartPositions[9]);
     if (entry->state==3) {
-        if (this->labelB) Sprite_SetupAnim(this->labelB,0x19,1,0);
+        if (this->labelB) this->labelB->SetupAnim(0x19,1,0);
         else this->labelB=new Sprite(0x19,1,0);
-        SpriteAnim_SetFlag(this->labelB,1);
+        this->labelB->SetFlag(1);
         this->labelB->layer=6;
         FKSetSpritePos(this->labelB,g_flowKartPositions[0]+g_flowKartPositions[7]);
     }
@@ -445,11 +445,11 @@ void FlowPanel::Close() {
     this->alpha = 0x80;
     this->layout = -1;
     if (this->labelA != 0) {
-        Sprite_SetupAnim(this->labelA, 0xF, 1, 0);
+        this->labelA->SetupAnim(0xF, 1, 0);
     } else {
         this->labelA = new Sprite(0xF, 1, 0);
     }
-    Sprite_SetAnimTime(this->labelA, 0.0f);
+    this->labelA->SetAnimTime(0.0f);
     this->labelA->layer = this->layer;
     for (i = 0; i < 3; i++) {
         this->texts[i]->SetTexture("");
@@ -459,7 +459,7 @@ void FlowPanel::Close() {
     ResCtrl_Clear(this->icons[0]);
     ResCtrl_Clear(this->icons[2]);
     if (this->labelB != 0) {
-        SpriteAnim_Release(this->labelB);
+        this->labelB->Release();
     }
     UiSE_PanelClose();
 }

@@ -95,7 +95,7 @@ static inline void DrawItem(PanelItem *p)
 {
     if (p->active) {
         if (p->sprite) {
-            SpriteAnim_Draw(p->sprite);
+            p->sprite->Draw();
         }
         p->Draw();
         if (p->flush == 1) {
@@ -133,7 +133,7 @@ static inline void PanelItem_Tick(PanelItem *p)
         if (p->tracks[2].active == 1) p->sprite->scaleY = p->tracks[2].Get();
         if (p->tracks[3].active == 1) p->sprite->x = p->tracks[3].Get();
         if (p->tracks[4].active == 1) p->sprite->y = p->tracks[4].Get();
-        Sprite_AdvanceAnim(p->sprite, 0.0165f);
+        p->sprite->AdvanceAnim(0.0165f);
     }
 }
 
@@ -288,7 +288,7 @@ void clCSPartsTARanking::Show() {
     Sprite *sprite = new Sprite(0x74, 1, 0);
     sprite->x = 286.0f;
     sprite->y = 454.0f;
-    SpriteAnim_SetFlag(sprite, 1);
+    sprite->SetFlag(1);
     item = new PanelItem(sprite, 0x2d);
     item->tracks[0].Set(0.0f, 1.0f, 0.1f);
     this->vec.push_back(item);
@@ -394,7 +394,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                     c->state = 0;
                 }
             }
-            Sprite_AdvanceAnim(c->sprite, 0.0165f);
+            c->sprite->AdvanceAnim(0.0165f);
         }
     }
 }
@@ -405,7 +405,7 @@ extern "C++" void clCSPartsTARanking::Draw() {
             DrawItem(*it);
         }
         if (this->cursor->on) {
-            SpriteAnim_Draw(this->cursor->sprite);
+            this->cursor->sprite->Draw();
         }
     }
 }

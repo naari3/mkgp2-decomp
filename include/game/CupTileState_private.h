@@ -9,18 +9,6 @@ extern "C" {
 #include "game/clGame.h"
 }
 
-struct CupTileSlot {
-    int state, timer, frame;
-    Sprite *sprite;
-};
-struct CupTileOwner {
-    char opaque[0x20];
-    CupTileSlot slots[9];
-    char opaqueB0[0x68];
-    unsigned char mode;
-    char opaque119[0x3B];
-    unsigned char unlock154, unlock155;
-};
 struct CupTileInfo { short id, sub; float x, y; };
 
 struct RoundTileSlot {

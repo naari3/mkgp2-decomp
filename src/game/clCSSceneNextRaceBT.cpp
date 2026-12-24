@@ -6,6 +6,8 @@
  * with its static initializer. */
 extern "C" {
 #include "game/clMnSetting.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
 
@@ -140,7 +142,7 @@ void clCSSceneNextRaceBT::Update() {
             clRankLog *log = GetRankLog();
             if (log) {
                 RankLog_OnRoundComplete(log);
-                TitleStats_ResetRaceStagingState(log);
+                log->ResetRaceStagingState();
             }
             time = 0.0f;
             state = 4;
@@ -268,7 +270,7 @@ extern "C" clCSSceneNextRaceBT *clCSSceneNextRaceBT_Create(void) {
 
 void NetJoinPopup::Draw() {
     if (spr) {
-        SpriteAnim_Draw(spr);
+        spr->Draw();
     }
     if (popup) {
         ChoicePanel_Draw(popup);
@@ -302,7 +304,7 @@ void NetJoinPopup::Update() {
         if (timer <= 10) {
             boxes[2]->SetAlpha((int)(128.0f * (timer / 10.0f)));
         }
-        if (!SpriteAnim_IsPlaying(spr)) {
+        if (!spr->IsPlaying()) {
             boxes[0]->SetActive(1);
             boxes[1]->SetActive(1);
             spr->alpha = 0.0f;
@@ -320,7 +322,7 @@ void NetJoinPopup::Update() {
         break;
     case 2:
         if (popup->Closed() == 1) {
-            Sprite_SetupAnim(spr, 0x11, 1, 0);
+            spr->SetupAnim(0x11, 1, 0);
             boxes[0]->SetActive(0);
             boxes[1]->SetActive(0);
             state = 3;
@@ -331,7 +333,7 @@ void NetJoinPopup::Update() {
         if (timer <= 10) {
             boxes[2]->SetAlpha((int)(128.0f * (1.0f - timer / 10.0f)));
         }
-        if (timer >= 10 && !SpriteAnim_IsPlaying(spr)) {
+        if (timer >= 10 && !spr->IsPlaying()) {
             state = 4;
             timer = 0;
         }
@@ -342,7 +344,7 @@ void NetJoinPopup::Update() {
         ChoicePanel_Update(popup, in->dir, pressed);
     }
     if (spr) {
-        Sprite_AdvanceAnim(spr, 0.0165f);
+        spr->AdvanceAnim(0.0165f);
     }
     for (int i = 0; i < 3; i++) {
         if (boxes[i]) {
@@ -390,7 +392,7 @@ NetJoinPopup::NetJoinPopup() {
         boxes[i]->Cull();
     }
     if (GetRankLog()) {
-        TitleStats_ResetRaceStagingState(GetRankLog());
+        (GetRankLog())->ResetRaceStagingState();
     }
     SetPcbSub(0);
 }

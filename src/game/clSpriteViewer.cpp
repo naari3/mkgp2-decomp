@@ -31,17 +31,17 @@ struct clSpriteViewer : clJobRunner {
         g_spriteViewerResList[0] = resource;
         sprite = new Sprite(0x1EB, 1, g_spriteViewerResList);
         sprite->SetPos(100.0f, 100.0f);
-        SpriteAnim_SetFlag(sprite, 1);
+        sprite->SetFlag(1);
     }
     void Reload() {
-        SpriteAnim_Release(sprite);
+        sprite->Release();
         g_spriteViewerResList[0] = resource;
-        SpriteAnim_Load(sprite, 0x1EB, 1, g_spriteViewerResList);
+        sprite->Load(0x1EB, 1, g_spriteViewerResList);
     }
     void Reload(int value) {
-        SpriteAnim_Release(sprite);
+        sprite->Release();
         g_spriteViewerResList[0] = value;
-        SpriteAnim_Load(sprite, 0x1EB, 1, g_spriteViewerResList);
+        sprite->Load(0x1EB, 1, g_spriteViewerResList);
     }
 };
 
@@ -104,7 +104,7 @@ int clSpriteViewer::Update() {
     }
     if (repeat > 0) repeat--;
     SprSlot_ClearAll();
-    Sprite_AdvanceAnim(sprite, 0.0165f);
+    sprite->AdvanceAnim(0.0165f);
     return -2;
 }
 
@@ -119,6 +119,6 @@ void clSpriteViewer::Draw() {
             OverlayText(2, 0, 3, "NAME : %s", ResourceTable_GetName(resource));
         }
     }
-    SpriteAnim_Draw(sprite);
+    sprite->Draw();
     SpriteHandle_DrawAllLayersThunk1();
 }

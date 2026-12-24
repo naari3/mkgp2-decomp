@@ -318,7 +318,7 @@ int clFlowRoulette::Update() {
         }
         if (this->intro == 16) {
             this->groups[3]->Reload(70);
-            SpriteAnim_SetFlag(this->groups[3]->sprite, 1);
+            this->groups[3]->sprite->SetFlag(1);
             if (this->stage == 0) {
                 SpriteGroup_CreateOrInit(&this->groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
                 this->groups[4]->sprite->layer = 6;
@@ -354,7 +354,7 @@ int clFlowRoulette::Update() {
     }
     clFlowRoulette *animCursor;
     for (i = 0, animCursor = this; i < 5; ++i, animCursor = (clFlowRoulette *)((char *)animCursor + 4)) {
-        if (animCursor->groups[0]) Sprite_AdvanceAnim(animCursor->groups[0]->sprite, 0.0165f);
+        if (animCursor->groups[0]) animCursor->groups[0]->sprite->AdvanceAnim(0.0165f);
     }
     SpriteHandle_RecomputeCull(this->sprite[0]);
     SpritePairOwner_Tick(this->child.payload);
@@ -377,7 +377,7 @@ void clFlowRoulette::Draw() {
     int j;
 
     for (k = 0; k < 5; k++) {
-        if (this->groups[k]) SpriteAnim_Draw(this->groups[k]->sprite);
+        if (this->groups[k]) this->groups[k]->sprite->Draw();
     }
     ctx = TextRenderer_GetInstance();
     for (i = 0; i < 3; i++) {
@@ -402,7 +402,7 @@ int clFlowRoulette::Decide() {
             if(this->groups[4]) {
                 this->groups[4]->Reload(0x54);
                 this->groups[4]->sprite->layer=6;
-                SpriteAnim_SetFlag(this->groups[4]->sprite,0);
+                this->groups[4]->sprite->SetFlag(0);
             }
             this->stage=2;
         }
@@ -473,7 +473,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     int i;
 
     this->groups[slot]->Reload(0x53);
-    SpriteAnim_Preload(this->groups[slot]->sprite);
+    this->groups[slot]->sprite->Preload();
     this->groups[slot]->SetKey(0x13B9, Item_GetIconSprite(item, 0));
     n = Item_GetOverlayIcon(item);
     this->groups[slot]->SetKey(0x1E1D, n < 0 ? -1 : n + 0x1E1D);
@@ -485,20 +485,20 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     }
     this->textures[slot][0]->color = 0xE0202000;
 
-    savedTime = SpriteAnim_GetTime(this->groups[slot]->sprite);
+    savedTime = this->groups[slot]->sprite->GetTime();
     sprite = this->groups[slot]->sprite;
-    Sprite_SetAnimTime(sprite, SpriteAnim_GetLength(sprite));
+    sprite->SetAnimTime(sprite->GetLength());
 
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, &pos);
+    this->groups[slot]->sprite->Sample(0x1ECD, &pos);
     this->textures[slot][0]->SetPos(pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, &pos);
+    this->groups[slot]->sprite->Sample(0x1ECF, &pos);
     this->textures[slot][1]->SetPos(pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, &pos);
+    this->groups[slot]->sprite->Sample(0x1ED1, &pos);
     this->textures[slot][2]->SetPos(pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, &pos);
+    this->groups[slot]->sprite->Sample(0x1ED3, &pos);
     this->textures[slot][3]->SetPos(pos.x, pos.y);
 
-    Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);
+    this->groups[slot]->sprite->SetAnimTime(savedTime);
     this->groups[slot]->SetAnimParamCached(0x1ECF, 0x1ECD);
     this->groups[slot]->SetAnimParamCached(0x1ED1, 0x1ECD);
     this->groups[slot]->SetAnimParamCached(0x1ED3, 0x1ECD);

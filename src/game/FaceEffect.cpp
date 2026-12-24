@@ -468,10 +468,10 @@ void clFaceEffect::Update(unsigned char draw) {
         UpdateIcon(draw, px, py);
     }
     if (animOn == 1) {
-        Sprite_AdvanceAnim(sprL, 0.0165f);
-        Sprite_AdvanceAnim(sprR, 0.0165f);
-        SpriteAnim_Draw(sprL);
-        SpriteAnim_Draw(sprR);
+        sprL->AdvanceAnim(0.0165f);
+        sprR->AdvanceAnim(0.0165f);
+        sprL->Draw();
+        sprR->Draw();
     }
 }
 

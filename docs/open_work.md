@@ -257,6 +257,7 @@ KartPreview. Left there, with the reason:
 - lbl_805DF3D0 (.bss 0x805DF3D0, 0x98 bytes): read by four of the seven
   DrawEffect*Fx files; which one defines it is open.
 - Above 0x801D0000 (lane 1, 12-24 21:20Z): NamCamFlow's 0x806D1960..0x806D1968 is a function-local static with its guard (done). CupRoundTable 0x806D1980..0x806D19A8 and clYokome's 0x806D1A00..0x806D1A28 have the same shape: the singleton pointer, then its storage 0x20 further on. Defined in the unit, the storage lands at +0x4 (own_zero_data.py --write), so something else fills 0x1984..0x199F (0x1A04..0x1A1F); open.
+- DbgMenu's .bss 0x80638068..0x80638300 (lane 1, 12-24 21:40Z): it follows g_dbgParticles, which DbgScene_InitAnimSlotArray.cpp (DbgMenu's own static initializer) defines, so that file is the place. Not done: the two palette sets are 0x50 and 0x54 apart while the PaletteSet the code reads is 0x14 bytes, so 0x3C bytes behind each are unaccounted for (a bigger type whose rest nothing reads, or objects nothing reads); defining only the three objects packs them.
 - DemoFlow_ResetTwoFlags .sbss 0x806D14A4 shares its 8-byte slot with
   clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
@@ -409,7 +410,7 @@ headers list them).
 | Class (unit) | Functions | State |
 |---|---|---|
 | clObjCollChecker (clObjCollChecker.cpp) | CollisionTest_CalcPenetration, Col_SphereBox, CollisionTest_TestPair | done 12-24 (lane 2): members. CollisionMgr_Render stays C (callers pass an argument the definition lacks) |
-| clRankLog (RankLog.cpp) | 22 RankLog_* / TitleStats_* / TitleTracker_* | stay: TitleStats_AccumDistanceCounter, get_title_name and RankLog_OnRoundComplete need the callers' own prototypes |
+| clRankLog (RankLog.cpp) | 22 RankLog_* / TitleStats_* / TitleTracker_* | done 12-24 22:00Z (lane 2) for 17: the debug strings "clRanklog::initStartRace" and "clRanklog::Reset" name two of them as members, and all 17 compile the same as members (list in docs/notes/function_renames.md), called as members from 8 units. Free functions still: TitleStats_AccumDistanceCounter, get_title_name and RankLog_OnRoundComplete (the callers' own prototypes), get_title_result, get_title_name_global and race_result_handler (C-style names). car.cpp keeps the C names: its calls come before its own teSingleton variant, which clRankLog.h needs. |
 | PathManager (PathManager.cpp) | 6 Path_* / PathManager_* | stay: Path_LookupCheckpointOffset and PathManager_UpdateAll need the callers' prototypes |
 | clCamera (CObjLineBuffer.cpp) | CObj_SetMode, CObj_GetLineBufferPtr | stay: CObj_GetLineBufferPtr needs the callers' prototype |
 | PlayerData (PlayerData*.cpp, CoinMilage.cpp) | about 12 | stay: see thread_tips "Free functions left as they are" (GetStreak, HasReachedRound) |
@@ -432,6 +433,7 @@ headers list them).
 | clHidaka_test02 (DbgMenu.cpp) | 3 DbgScene03_TplTest_* | done 12-24 (lane 2): members |
 | C7ItemOwners (ItemStateGuard.cpp, CarBodyDamage.cpp) | ItemStateGuard_IsActive, _PruneIfDeadAndReport; 4 ItemEffect* in CarBodyDamage | done 12-24 (lane 2) for the two guards, and ItemStateGuard.cpp is the start of CarBodyDamage.cpp (the class's file, in address order, matched as one unit); the four effects wait for car.cpp's float * / void * views to go |
 | clTimerDisp (TimerDisp.cpp) | clTimerDisp_Draw, clTimerDisp_SetTime | done 12-24 (lane 1): the definitions were already members under C names (json); the 18 calls in 11 files call the members now |
+| Sprite (sprite/Sprite.cpp) | 17 SpriteAnim_* / Sprite_* | done 12-24 (lane 2): members of Sprite (list in docs/notes/function_renames.md), 46 units and 7 headers call them; the constructors call `Load()` so it is still inlined into them as in the target (calling the C name instead leaves it out of line and the constructors shrink and the .text comes out 0x25C short). Left: clFlowKart_Init.c (C), clCSSceneAttract, ChoicePanelInline.h (fable thread). The SpriteAnim_SampleTree / DrawFrames helpers and SprSlot_* / SpriteAnimData_* stay free functions (no Sprite argument, or static helpers). |
 | others (SpriteHandle ResCtrl, CarBodyDamage C7ItemOwners, clCSSceneAttract SceneCache_*, DbgMenu, ThinkBoxCreate, single functions) | 1 to 4 each | thread_tips reasons for most; clCSSceneAttract is avoided |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
@@ -852,12 +854,22 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   So Terrain.c saw a non-const declaration while the object lies in
   .rodata: it is defined `const` in another file. By link order that file
   is one of the data-less units between clRom.cpp and StrPcbDevice.cpp:
-  CollisionFile_FixupPointers.c, StrPcb_988.c, QuadFrame.cpp, StrPcb.c;
+  CollisionFile_FixupPointers.c, TerrainStepperDtor.c and Vec3cDtor.c (StrPcb_988.c and StrPcb.c until 12-24), QuadFrame.cpp;
   nothing yet says which),
   rodata_803F1C9C (MWRTTI bad_cast
   strings, runtime library).
 
 ## Objects still to name (lane 3, 12-24)
+
+Recount at 0x801D0000 and up, outside the card and PlayerData units (lane 3,
+12-24 21:30Z): `fn_` 16, all comments that name a former file; `lbl_` 428,
+nearly all `.sdata2` pool constants (they become literals with their pool,
+`own_pool.py`, not names); 63 other address names, of which clMnPopup's
+msgString_ texts and the hand-built RTTI objects stay for the reasons below.
+Named now: g_dnLensflareHideArea, the row type EnemyItemReaction
+(g_enemyItemTable), clCSSceneGetRace_private.h (was anon_80224ECC); lane 1
+named g_enemyKartHitRadius and keeps clEnemyHitPosture_bss_806D18D8..1900
+(no reader). No `param_N` or Ghidra locals are left in these units.
 
 The 261 initialised and zero-data objects a source still spells by an
 address name (01:30Z): 36 clMnPopup tables are named by their text
@@ -970,7 +982,7 @@ is.
 
 ## void * redeclarations left (lane 1, 12-24 09:50Z, updated 11:10Z)
 
-`python3 -I tools/helpers/redecl_void_params.py` counts 127 at 11:05Z (229 at
+`python3 -I tools/helpers/redecl_void_params.py` counts 39 at 21:45Z (clLineManager's Waypoint view typed then; most of the rest are rows below, other lanes' card/sprite units, or Item.c's HitItem), 127 at 11:05Z (229 at
 09:50Z, 1227 at 07:08Z). Lane 1's types that stay, with the reason (details
 in docs/notes/function_renames.md, 12-24 lines):
 
@@ -995,7 +1007,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 
 ## Units that do not include their own header yet (lane 1, 12-24 16:10Z)
 
-Since 12-24 afternoon 64 game units include `include/game/<Unit>.h` themselves (the eight owners above, 35 that needed nothing, 21 where a caller view that the code needs is hidden from the owner by `#ifndef <UNIT>_OWNER`, with the definition's signature in the comment). A unit compiled against its own header cannot drift from it. Tachometer.c and Cull_SphereInFrustum.cpp joined 12-24 20:40Z (the headers now give the definitions' types; clCamera::projection is `float[18]`, the frustum Cull_BeginFrame takes; clCGameDemoYI, clKPThunder and DrawEffectPool keep their own views, which pass a local LineBuffer, a `float[3]` and a `Vec *`), and TimerDisp.h has no C declarations left (the callers call clTimerDisp::Draw / SetTime as members, so the header only includes the class). Not done, with the reason: Terrain.c (its header's `Vec` tag clashes with the unit's), TornadoEffect.c (the header and the unit both define struct TornadoEffect), StrPcb.c (misnamed: the unit holds only Vec3c_Dtor, game/StrPcb.h belongs to the StrPcb controller in StrPcbDevice.c; a rename of the unit would settle it), ChallengeGoalCamera.cpp (its one declaration takes `void *` because the callers pass KartDriver_GetKartRootMtx results, which eleven files declare with five different return types: `void *`, `float *`, `const float *`, `Mtx *`, `float (*)[4]`; one declaration of that function comes first), clFloatCntScheduler.cpp (Tween_Set is Tween::Set called through a C view with the frame count first, which fixes the argument load order, see types/tween_set_order.h; Tween_GetValue is clFloatCounter::Value under a C name, and its ~100 callers hold clCounterInterface pointers); and the single-function units whose only declaration is a caller view (Mtx4x4_TransposeTo4x3, DbgScene_CopyMatrix3x4Transpose, Mtx_TransposeToMtx44, ChallengeDemo_Create, SpriteGroupCreate, acLib), where hiding it would check nothing. Item, card, DrawEffect and 0x80140000..0x801D0000 units were not tried (other lanes). Tool: `python3 -I tools/helpers/self_include.py src/game/Unit.cpp` (one unit at a time; it builds and checks the SHA-1 itself).
+Since 12-24 afternoon 64 game units include `include/game/<Unit>.h` themselves (the eight owners above, 35 that needed nothing, 21 where a caller view that the code needs is hidden from the owner by `#ifndef <UNIT>_OWNER`, with the definition's signature in the comment). A unit compiled against its own header cannot drift from it. Tachometer.c and Cull_SphereInFrustum.cpp joined 12-24 20:40Z (the headers now give the definitions' types; clCamera::projection is `float[18]`, the frustum Cull_BeginFrame takes; clCGameDemoYI, clKPThunder and DrawEffectPool keep their own views, which pass a local LineBuffer, a `float[3]` and a `Vec *`), StrPcb.c is now Vec3cDtor.c (it holds only Vec3c_Dtor; game/StrPcb.h is the StrPcb controller's), and TimerDisp.h has no C declarations left (the callers call clTimerDisp::Draw / SetTime as members, so the header only includes the class). Not done, with the reason: Terrain.c (its header's `Vec` tag clashes with the unit's), TornadoEffect.c (the header and the unit both define struct TornadoEffect), ChallengeGoalCamera.cpp (its one declaration takes `void *` because the callers pass KartDriver_GetKartRootMtx results, which eleven files declare with five different return types: `void *`, `float *`, `const float *`, `Mtx *`, `float (*)[4]`; one declaration of that function comes first), clFloatCntScheduler.cpp (Tween_Set is Tween::Set called through a C view with the frame count first, which fixes the argument load order, see types/tween_set_order.h; Tween_GetValue is clFloatCounter::Value under a C name, and its ~100 callers hold clCounterInterface pointers); and the single-function units whose only declaration is a caller view (Mtx4x4_TransposeTo4x3, DbgScene_CopyMatrix3x4Transpose, Mtx_TransposeToMtx44, ChallengeDemo_Create, SpriteGroupCreate, acLib), where hiding it would check nothing. Item, card, DrawEffect and 0x80140000..0x801D0000 units were not tried (other lanes). Tool: `python3 -I tools/helpers/self_include.py src/game/Unit.cpp` (one unit at a time; it builds and checks the SHA-1 itself).
 
 ## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 

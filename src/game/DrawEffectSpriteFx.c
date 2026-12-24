@@ -1560,10 +1560,7 @@ void KartBurstShard_Update(DrawEffect *self)
     }
     VfxSlot_SetRotationZ(self->rot.z, &self->slot);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* ---- KartFadeInEffect_Update.c ---- */

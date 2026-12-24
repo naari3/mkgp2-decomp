@@ -22,7 +22,7 @@ void SpritePairOwner::SetFrontPos(float x, float y) {
     if (sprite) { sprite->x=x; sprite->y=y; }
 }
 void SpritePairOwner::Draw() {
-    for (int i=0; i<2; ++i) if (this->sprites[i]) SpriteAnim_Draw(this->sprites[i]);
+    for (int i=0; i<2; ++i) if (this->sprites[i]) this->sprites[i]->Draw();
 }
 }
 
@@ -35,7 +35,7 @@ void SpritePairOwner::Tick() {
     for (int i=0; i<2; ++i) {
         if (sprites[i]) {
             sprites[i]->alpha=alpha;
-            Sprite_AdvanceAnim(sprites[i],0.0165f);
+            sprites[i]->AdvanceAnim(0.0165f);
         }
     }
     for (int i=0; i<2; ++i) {
@@ -75,12 +75,12 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
     handles[0]=-1; handles[1]=-1;
     if (back>=0) {
         sprites[1]=new Sprite(back,1,0);
-        SpriteAnim_SetFlag(sprites[1],1);
+        sprites[1]->SetFlag(1);
         sprites[1]->layer=layer;
     }
     if (front>=0) {
         sprites[0]=new Sprite(front,1,0);
-        SpriteAnim_SetFlag(sprites[0],1);
+        sprites[0]->SetFlag(1);
         sprites[0]->layer=layer;
     }
     ResCtrl rc;

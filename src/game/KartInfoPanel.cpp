@@ -50,7 +50,7 @@ static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
 void KartInfoPanel::Draw() {
-    SpriteAnim_Draw(this->sprite.p);
+    this->sprite.p->Draw();
     if ((unsigned char)(g_kartInfoPanelEntries[this->kind].name >= 0) == 1)
         FKDrawText(this,&this->name,0xE0,0x20,0x20);
     for (int i=0;i<3;++i) {
@@ -155,12 +155,12 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     y = 0.0f;
     sprite->SetPos(x, y);
     ResetAlpha(this);
-    t = SpriteAnim_GetTime(sprite.p);
+    t = sprite.p->GetTime();
     spr = sprite.p;
-    Sprite_SetAnimTime(spr, SpriteAnim_GetLength(spr));
+    spr->SetAnimTime(spr->GetLength());
     wmemset(name.buf, 0, 0x21);
     if (HasText(g_kartInfoPanelEntries[kind].name) == 1) {
-        if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].name, &pos) == 1) {
+        if (sprite.p->Sample((int)g_kartInfoPanelEntries[kind].name, &pos) == 1) {
             name.x = pos.x;
             name.y = pos.y;
         }
@@ -168,7 +168,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     for (i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
         if (HasText(g_kartInfoPanelEntries[kind].text[i]) == 1) {
-            if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].text[i], &pos) == 1) {
+            if (sprite.p->Sample((int)g_kartInfoPanelEntries[kind].text[i], &pos) == 1) {
                 subs[i].x = pos.x;
                 subs[i].y = pos.y;
             }
@@ -178,5 +178,5 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     for (int j = 0; j < 3; j++) {
         Sprite_SetAnimParam(sprite.p, g_kartInfoPanelEntries[kind].text[j], 0x1ECD);
     }
-    Sprite_SetAnimTime(sprite.p, t);
+    sprite.p->SetAnimTime(t);
 }

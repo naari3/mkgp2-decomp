@@ -124,7 +124,7 @@ static inline void input_reset(void) {
 extern "C" {
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
-        SpriteAnim_Draw((Sprite *)spr);
+        ((Sprite *)spr)->Draw();
     }
 }
 
@@ -167,10 +167,10 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
 static inline void SetTitle(clFlowRound *self, int idx) {
     if (self->title != 0 && self->titleState == 1) {
         self->titleIndex = idx;
-        Sprite_SetupAnim(self->title, 0x1BF, 0, 0);
+        self->title->SetupAnim(0x1BF, 0, 0);
         Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        SpriteAnim_Preload(self->title);
-        SpriteAnim_SetFlag(self->title, 1);
+        self->title->Preload();
+        self->title->SetFlag(1);
     }
 }
 
@@ -497,15 +497,15 @@ int clFlowRound::Update() {
             }
         }
         if (this->phaseTimer == 45) {
-            Sprite_SetupAnim(this->sprF0, 0xC7, 1, 0);
+            this->sprF0->SetupAnim(0xC7, 1, 0);
             Sprite_SetAnimParam(this->sprF0, 0x1AD4, 0x1AE4);
             this->SetTileState(this->round, 6);
             FlowCaption_Exit();
             if (this->title != 0 && this->titleState == 1) {
                 this->titleState = 2;
-                Sprite_SetupAnim(this->title, 0x83, 0, 0);
+                this->title->SetupAnim(0x83, 0, 0);
                 Sprite_SetAnimParam(this->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-                SpriteAnim_Preload(this->title);
+                this->title->Preload();
             }
             this->phaseTimer = 0;
             this->nextPhase = 1;
@@ -548,27 +548,27 @@ int clFlowRound::Update() {
                 flag->fadingOut = 0;
             }
         }
-        Sprite_AdvanceAnim(flag->spr, 0.0165f);
+        flag->spr->AdvanceAnim(0.0165f);
     }
     if (this->arrowLeft != 0) {
-        Sprite_AdvanceAnim(this->arrowLeft, 0.0165f);
+        this->arrowLeft->AdvanceAnim(0.0165f);
     }
     if (this->arrowRight != 0) {
-        Sprite_AdvanceAnim(this->arrowRight, 0.0165f);
+        this->arrowRight->AdvanceAnim(0.0165f);
     }
     if (this->sprF0 != 0) {
-        Sprite_AdvanceAnim(this->sprF0, 0.0165f);
+        this->sprF0->AdvanceAnim(0.0165f);
     }
     if (this->sprEC != 0) {
-        Sprite_AdvanceAnim(this->sprEC, 0.0165f);
+        this->sprEC->AdvanceAnim(0.0165f);
     }
     if (this->spr28 != 0) {
-        Sprite_AdvanceAnim(this->spr28, 0.0165f);
+        this->spr28->AdvanceAnim(0.0165f);
     }
     for (int j = 0; j < 4; j++) {
         UpdateTile(this, j);
     }
-    if (this->title != 0 && Sprite_AdvanceAnim(this->title, 0.0165f) == 0) {
+    if (this->title != 0 && this->title->AdvanceAnim(0.0165f) == 0) {
         if (this->titleState == 0) {
             this->titleState++;
             SetTitle(this, this->titleIndex);
@@ -587,16 +587,16 @@ void clFlowRound::Draw() {
     int i;
 
     if (this->sprF0 != 0) {
-        SpriteAnim_Draw(this->sprF0);
+        this->sprF0->Draw();
     }
     if (this->spr28 != 0) {
-        SpriteAnim_Draw(this->spr28);
+        this->spr28->Draw();
     }
     if (this->title != 0) {
-        SpriteAnim_Draw(this->title);
+        this->title->Draw();
     }
     if (this->sprEC != 0) {
-        SpriteAnim_Draw(this->sprEC);
+        this->sprEC->Draw();
     }
     SpriteHandle_DrawOnce(&this->cupPanel, 5);
     SpriteHandle_DrawOnce(&this->modePanel, 5);
@@ -630,13 +630,13 @@ void clFlowRound::Draw() {
         DrawSprite(this->slots[this->round].spr);
     }
     if (this->modeFlag != 0 && this->modeFlag->visible != 0) {
-        SpriteAnim_Draw(this->modeFlag->spr);
+        this->modeFlag->spr->Draw();
     }
     if (this->arrowLeft != 0 && this->showArrowLeft == 1) {
-        SpriteAnim_Draw(this->arrowLeft);
+        this->arrowLeft->Draw();
     }
     if (this->arrowRight != 0 && this->showArrowRight == 1) {
-        SpriteAnim_Draw(this->arrowRight);
+        this->arrowRight->Draw();
     }
 }
 
@@ -698,14 +698,14 @@ int clFlowRound::SetTileState(int index, int state) {
         break;
     case 2:
         CreateTile(this, index, 15, 0.0f, 0.7f);
-        SpriteAnim_SetFlag(slot->spr, 1);
+        slot->spr->SetFlag(1);
         break;
     case 3:
         CreateTile(this, index, 12, 0.0f, 0.7f);
         break;
     case 4:
         CreateTile(this, index, 9, 10.0f, 1.0f);
-        SpriteAnim_SetFlag(slot->spr, 1);
+        slot->spr->SetFlag(1);
         break;
     case 5:
         CreateTile(this, index, 6, 10.0f, 1.0f);
@@ -730,7 +730,7 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
     if (slot->spr == 0) {
         slot->spr = new Sprite(anim, 0, 0);
     } else {
-        Sprite_SetupAnim(slot->spr, anim, 0, 0);
+        slot->spr->SetupAnim(anim, 0, 0);
     }
     switch (slot->variant) {
     case 0:
@@ -747,7 +747,7 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
         break;
     }
     Sprite_SetAnimParam(slot->spr, 0x1A1E, res->a);
-    SpriteAnim_Preload(slot->spr);
+    slot->spr->Preload();
     SetPos(slot->spr, pos->x, pos->y + dy);
     SetScale(slot->spr, scale, scale);
 }
@@ -755,7 +755,7 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
 static void UpdateTile(clFlowRound *self, int j) {
     RoundSlot *slot = &self->slots[j];
 
-    if (slot->spr != 0 && Sprite_AdvanceAnim(slot->spr, 0.0165f) != 1) {
+    if (slot->spr != 0 && slot->spr->AdvanceAnim(0.0165f) != 1) {
         switch (slot->state) {
         case 1:
             if (slot->step == 0) {
@@ -763,13 +763,13 @@ static void UpdateTile(clFlowRound *self, int j) {
                 slot->spr->x = (640.0f + g_roundTilePos[j].x) - (640.0f * (float)slot->frame) / 12.0f;
                 if (slot->frame >= 12) {
                     slot->step++;
-                    SpriteAnim_SetFlag(slot->spr, 1);
+                    slot->spr->SetFlag(1);
                 }
             }
             break;
         case 5:
             CreateTile(self, j, 0, 15.0f, 1.0f);
-            SpriteAnim_SetFlag(slot->spr, 1);
+            slot->spr->SetFlag(1);
             break;
         case 3:
         case 6:
@@ -787,7 +787,7 @@ static void CreateTitle(clFlowRound *self) {
         self->titleIndex = 0;
         self->title = new Sprite(0x84, 0, 0);
         Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        SpriteAnim_Preload(self->title);
+        self->title->Preload();
         SetPos(self->title, 320.0f, 388.0f);
     }
 }

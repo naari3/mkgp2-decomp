@@ -97,14 +97,14 @@ int clFlowFigure::Update() {
         PlaySoundDSP(0x271);
     }
     if (sprites[0] != 0) {
-        Sprite_AdvanceAnim(sprites[0], 0.0165f);
+        sprites[0]->AdvanceAnim(0.0165f);
     }
-    if (sprites[3] != 0 && Sprite_AdvanceAnim(sprites[3], 0.0165f) == 0) {
+    if (sprites[3] != 0 && sprites[3]->AdvanceAnim(0.0165f) == 0) {
         Sprite_Destroy(sprites[3], 1);
         sprites[3] = 0;
     }
     if (sprites[4] != 0) {
-        Sprite_AdvanceAnim(sprites[4], 0.0165f);
+        sprites[4]->AdvanceAnim(0.0165f);
     }
     peers = CountPeersWithRole(1);
     if (peerCount != peers) {
@@ -116,17 +116,17 @@ int clFlowFigure::Update() {
     syncValue = PcbSyncTable_GetMyValue();
     FlowTimer_Set(syncValue);
     if (syncValue < 6.0f && sprites[2] != 0) {
-        Sprite_SetAnimTime(sprites[2], 6.0f - syncValue);
+        sprites[2]->SetAnimTime(6.0f - syncValue);
     }
     return AttractJoin_Poll(this);
 }
 
 void clFlowFigure::Draw() {
     if (sprites[0] != 0) {
-        SpriteAnim_Draw(sprites[0]);
+        sprites[0]->Draw();
     }
     if (sprites[3] != 0) {
-        SpriteAnim_Draw(sprites[3]);
+        sprites[3]->Draw();
     } else {
         SprSlot_Create(0x1E86, 4, 0, 0, 0);
         SprSlot_SetPos(320.0f, 223.0f);
@@ -138,14 +138,14 @@ void clFlowFigure::Draw() {
             SprSlot_Create(0x1597, 4, 0, 0, 0);
         SprSlot_SetPos(160.0f, 403.0f);
         SprSlot_Commit();
-            SpriteAnim_Draw(sprites[4]);
+            sprites[4]->Draw();
         }
     }
     if (sprites[1] != 0) {
-        SpriteAnim_Draw(sprites[1]);
+        sprites[1]->Draw();
     }
     if (syncValue < 6.0f && sprites[2] != 0) {
-        SpriteAnim_Draw(sprites[2]);
+        sprites[2]->Draw();
     }
 }
 #ifdef __MWERKS__

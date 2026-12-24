@@ -650,6 +650,8 @@ CommRingEntry *RingBuffer_GetEntryHead(void);
 void HitMessageOverlay_FrameUpdate(void);
 
 #include "game/CObjLineBuffer.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 }
 
 static inline clRankLog *VsTitleStats(void)
@@ -1161,7 +1163,7 @@ int clGameBattle::Update()
             g_vsFramesSinceFinish++;
             stats = VsTitleStats();
             if (stats != 0) {
-                RankLog_SetRaceResult(stats, GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
+                stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
             }
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
@@ -1171,7 +1173,7 @@ int clGameBattle::Update()
             }
             stats = VsTitleStats();
             if (stats != 0) {
-                TitleTracker_ResetPerRound(stats, GetDisplayBufferIndex(), g_currentLap - 1);
+                stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             }
             g_lapChangePending = 0;
         }

@@ -27,7 +27,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     ResNode *r;
     {
         s = new Sprite(0x3F, 1, 0);
-        SpriteAnim_SetFlag(s, 1);
+        s->SetFlag(1);
         s->x = lbl_806D9A84;
         s->y = lbl_806D9A40;
         s->scaleX = lbl_806D9A88;
@@ -38,7 +38,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     }
     {
         s = new Sprite(0x4A, 1, 0);
-        SpriteAnim_SetFlag(s, 1);
+        s->SetFlag(1);
         s->x = lbl_806D9A90;
         s->y = lbl_806D9A48;
         o = new FadeObj(s, 30);
@@ -47,7 +47,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     }
     {
         s = new Sprite(0x75, 1, 0);
-        SpriteAnim_SetFlag(s, 1);
+        s->SetFlag(1);
         s->x = lbl_806D9A94;
         s->y = lbl_806D9A98;
         o = new FadeObj(s, 30);
@@ -56,7 +56,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     }
     {
         s = new Sprite(0x74, 1, 0);
-        SpriteAnim_SetFlag(s, 1);
+        s->SetFlag(1);
         s->x = lbl_806D9A9C;
         s->y = lbl_806D9A98;
         o = new FadeObj(s, 30);
@@ -271,7 +271,7 @@ inline void NameEntry::Update() {
     int r;
     bool wrap;
     if (state == 0) {
-        if (Sprite_AdvanceAnim(frame.get(), lbl_806D9A70) == 1) {
+        if ((frame.get())->AdvanceAnim(lbl_806D9A70) == 1) {
             return;
         }
         SetInput(1);
@@ -443,7 +443,7 @@ inline void NameEntry::DrawKeys() {
 }
 
 inline void NameEntry::Draw() {
-    SpriteAnim_Draw(frame.get());
+    (frame.get())->Draw();
     DrawKeys();
     for (int i = 0; i < 5; i++) {
         ResCtrl rc;

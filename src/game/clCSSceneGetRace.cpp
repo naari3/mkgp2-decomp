@@ -1,14 +1,14 @@
 /* clCSSceneGetRace (0x80224ECC..0x802253EC): fade-in/out banner scene.
  * One TU with RTTI, so it owns the vtable __vt__16clCSSceneGetRace, the base list
  * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings. */
-#include "game/anon_80224ECC_private.h"
+#include "game/clCSSceneGetRace_private.h"
 #include "game/GameIds.h"
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 
 void clCSSceneGetRace::Draw() {
     if (spr[0]) {
-        SpriteAnim_Draw(spr[0]);
+        spr[0]->Draw();
     }
     obj->Draw();
 }
@@ -61,7 +61,7 @@ void clCSSceneGetRace::Update() {
     }
     timer++;
     if (spr[0]) {
-        Sprite_AdvanceAnim(spr[0], 0.0165f);
+        spr[0]->AdvanceAnim(0.0165f);
     }
     obj->Tick();
     SpriteHandle_RecomputeCull(fade);

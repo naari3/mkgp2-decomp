@@ -100,8 +100,8 @@ int clFlowEntry::Update() {
     this->timeLeft = PcbSyncTable_GetMyValue();
     FlowTimer_Set(this->timeLeft);
     float timeLeft = this->timeLeft;
-    if (timeLeft < 6.0f && this->fade) Sprite_SetAnimTime((Sprite *)this->fade, 6.0f - timeLeft);
-    if (this->sprite) Sprite_AdvanceAnim((Sprite *)this->sprite, 0.0165f);
+    if (timeLeft < 6.0f && this->fade) ((Sprite *)this->fade)->SetAnimTime(6.0f - timeLeft);
+    if (this->sprite) ((Sprite *)this->sprite)->AdvanceAnim(0.0165f);
     if (this->next == -1) {
         clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
         if (this->cardMode) {
@@ -155,8 +155,8 @@ int clFlowEntry::Update() {
     return -1;
 }
 void clFlowEntry::Draw() {
-    if (sprite) SpriteAnim_Draw((Sprite *)sprite);
-    if (timeLeft < 6.0f && fade) SpriteAnim_Draw((Sprite *)fade);
+    if (sprite) ((Sprite *)sprite)->Draw();
+    if (timeLeft < 6.0f && fade) ((Sprite *)fade)->Draw();
     if (card) ChoicePanel_Draw(card);
 }
 

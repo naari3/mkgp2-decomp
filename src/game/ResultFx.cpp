@@ -265,7 +265,7 @@ void clCSPartsChallenge::Update() {
     t3 += 1.0f;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            Sprite_AdvanceAnim(anims[i]->sprite, 0.0165f);
+            anims[i]->sprite->AdvanceAnim(0.0165f);
         }
     }
     SpriteHandle_RecomputeCull(sprite);
@@ -505,7 +505,7 @@ void clCSPartsChallenge::Render() {
     int i;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            SpriteAnim_Draw(anims[i]->sprite);
+            anims[i]->sprite->Draw();
         }
     }
 }
