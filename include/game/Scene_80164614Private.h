@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_80164614_PRIVATE_H
 #define GAME_SCENE_80164614_PRIVATE_H
 #include "game/types/PlayerData.h"
+#include "game/clEnemyParam.h"
 #include "game/LakituStart.h"
 #include "game/RaceContext.h"
 #include "game/Scene3D.h"
@@ -87,8 +88,5 @@ void CourseBgm_Load();
 void PreloadEffectResources(int);
 
 void PreloadItemResources(int);
-void *GetEnemyParam();
-void clEnemyParam_FillItemListIds(void *, int, int, int);
-int *AI_GetItemList(void *, int, int, int, int);
 }
 #endif

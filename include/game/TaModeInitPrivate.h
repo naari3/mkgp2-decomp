@@ -2,6 +2,7 @@
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
 #include "game/voice/RaceVoice.h"
+#include "game/clEnemyParam.h"
 #include "game/LakituStart.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
@@ -147,9 +148,6 @@ void PreloadEffectResources(int set);
 void PreloadItemResources(int item);
 int Item_GetResourceId(int item);
 void PreloadResource(int id);
-void *GetEnemyParam(void);
-void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
-int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
 void Tachometer_Init(void);

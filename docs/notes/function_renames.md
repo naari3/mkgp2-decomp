@@ -2257,3 +2257,6 @@ clCSSceneAttract.cpp keeps its VObj declarations.
 PreviewModel_InitLists returns int, as defined; five files include it instead of their own
 copies. clCSSceneCardBrowse.cpp keeps its own: it queues a clCSKartModel, which derives from
 clCSModelInterface, not clCSModel. clCSSceneAttract.cpp keeps its void * copy.
+2026-12-24 (lane 1): TaModeInitPrivate.h, Scene_80164614Private.h and types/clMrrFace.h use
+clEnemyParam.h for GetEnemyParam / AI_GetItemList / clEnemyParam_FillItemListIds instead of
+void * copies.
