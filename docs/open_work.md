@@ -716,8 +716,10 @@ is.
   C++ class defined later.
 - DrawEffect callbacks defined on their own views keep a
   (DrawEffectCallback) cast at DrawEffect_SpawnDirect: CharaPop12_SpawnAll
-  (void *), DebrisArray_Update, TripleBladeRing_Update, CelebPop17_Update
-  and DrawEffect_NoopUpdate (void).
+  (void *), TripleBladeRing_Update (the ring's tail from 0xD4 is not
+  DrawEffect's), CelebPop17_Update and DrawEffect_NoopUpdate (void).
+  Item_Tick_Magnet.c still declares TripleBladeRing_SetWorldYaw with
+  DrawEffect * for the same reason.
 
 ## Not remaining work
 
