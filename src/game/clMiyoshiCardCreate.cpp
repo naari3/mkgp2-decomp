@@ -79,8 +79,7 @@ public:
     virtual ~clMiyoshi();
 };
 extern "C" {
-void DrawText(void *, int, int, int, float, const char *, ...);
-void DisplayContext_Flush(void *);
+#include "game/DisplayContext.h"
 }
 static inline void Miyoshi_EnsureContext() {
     if (g_displayContext == 0) {
