@@ -36,7 +36,6 @@ extern int g_roundIndex, g_cupId;
 
 extern "C" {
 #include "game/EnemyItemTable.h"
-extern int EnemyItemTable_GetEffectKind(void *, int);
 void AI_UpdateItemEffects(class clEnemyThink *self);
 }
 
@@ -80,8 +79,6 @@ static inline float Length(float value) {
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 extern "C" {
-int EnemyItemTable_GetCooldown(void *, int);
-int EnemyItemTable_GetReaction(void *, int);
 void KartItemAudio_PlaySEByItemId(void *, int);
 }
 struct ItemVariants { int items[3]; };
@@ -714,7 +711,7 @@ unsigned char AI_IsItemIdle(clEnemyThink *self) {
 
 /* 0x801E5B50: item effect timers */
 extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
-    void *catalog;
+    EnemyItemTable *catalog;
     int category;
     ItemEffectBus *bus;
     if (!self->item.p) return;

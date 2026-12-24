@@ -27,13 +27,7 @@ extern "C" {
 
 void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);
 
-void *EnemyItemTable_Get(void);
-void EnemyItemTable_Release(void);
-int EnemyItemTable_HasPushBack(void *tbl, int item);
-int EnemyItemTable_GetDriveType(void *tbl, int idx);
-float EnemyItemTable_GetDriveParam(void *tbl, int idx);
-int EnemyItemTable_GetPosture(void *tbl, int item);
-int EnemyItemTable_GetDuration(void *tbl, int item);
+#include "game/EnemyItemTable.h"
 
 /* Tuning values, set up by the static initializer at the end of the file. */
 extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, clEnemyHitPosture_bss_806D18D8;
@@ -610,7 +604,7 @@ void SteerMgr::ForcePosture(int state) {
 
 void SteerMgr::ApplyItemHit(int item, char *other) {
     ItemEffectBus *bus;
-    void *tbl;
+    EnemyItemTable *tbl;
     int st;
     int t;
     if (this->state != 0) {
