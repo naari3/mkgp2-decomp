@@ -83,6 +83,8 @@ extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
 extern void Mtx44_Translate(Mtx44 dst, const Mtx44 src, const Vec *offset);
+static inline void Mtx44_Translate_ByValue(Mtx44 dst, const Mtx44 src, Vec offset) { Mtx44_Translate(dst, src, &offset); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern void DbgScene_CopyMatrix3x4Transpose(float *dst, const Mtx44 src);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
 #ifdef __MWERKS__
@@ -198,15 +200,12 @@ void GabyouTripleParent_Update(ItemObject *self)
 
 /* Where a flying shell's trail ends, in its own space (after the parent's
  * launch tables: deferred inlining emits those first). */
-static const Vec sTrailEnd = { 0.0f, 4.0f, 0.0f };
 
 void GabyouTripleChild_Update(ItemObject *self)
 {
     ItemWorkCommon *sub;
     Mtx44 m44;
     Mtx44 m44b;
-    Vec trail;
-    Vec pos;
 
     sub = (ItemWorkCommon *)self->work;
     switch (self->state) {
@@ -262,12 +261,11 @@ void GabyouTripleChild_Update(ItemObject *self)
         Matrix4_PreMultiplyRotZ(self->rotation.z, m44, m44);
         Matrix4_PreMultiplyRotX(self->rotation.x, m44, m44);
         Matrix4_PreMultiplyRotY(self->rotation.y, m44, m44);
-        pos = self->position;
-        Mtx44_Translate(m44, m44, &pos);
+        Mtx44_Translate(m44, m44, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m44);
     }
     if (sub->fx != 0) {
-        trail = sTrailEnd;
+        Vec trail = { 0.0f, 4.0f, 0.0f };
         Mtx_TransposeToMtx44(m44b, self->sprite.matrix);
         Mtx44_TransformVec3(&sub->fx->pos, m44b, trail);
         sub->fx->scale = self->scale;

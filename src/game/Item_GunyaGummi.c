@@ -14,6 +14,8 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *src);
 
@@ -42,7 +44,6 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 {
     float m[4][4];
     Vec pos;
-    Vec tpos;
     float groundY;
 
     switch (self->step) {
@@ -102,13 +103,14 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
     Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.groundY, 1.0f - sub->u14.groundY, 1.0f + sub->u14.groundY);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-    tpos = self->position;
-    Mtx44_Translate(m, m, &tpos);
+    Mtx44_Translate(m, m, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
 }
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -119,7 +121,6 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
     Vec root;
     Vec kpos;
     Vec pos;
-    Vec dir;
     int i;
     DrawEffect *e;
 
@@ -164,8 +165,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
         }
         break;
     }
-    dir = sub->anchor;
-    Vec3_AddNormalizedXZ(self, &sub->offset, &dir);
+    Vec3_AddNormalizedXZ(self, &sub->offset, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->offset);
     Item_DecayVelocityScalar(self, 2.0f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {

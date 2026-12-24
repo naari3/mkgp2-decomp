@@ -147,7 +147,6 @@ short g_kartSelectCharaSprites[14] = {
 
 }
 
-static void SetupDrivers(clFlowKart *self, int character);
 
 clFlowKart::clFlowKart() {
     Vec vector;
@@ -182,7 +181,7 @@ clFlowKart::clFlowKart() {
     vector.z = 0.0f;
     CObj_ApplyViewport(scene, &vector);
     character = g_characterId;
-    SetupDrivers(this, character);
+    SetupDrivers(character);
     if (input()) {
         InputState* controller = input();
         controller->enabled = 1;
@@ -426,26 +425,26 @@ int clFlowKart::HandleConfirm() {
     return result;
 }
 
-/* The two drivers' pose: a plain static helper, so it is generated (and its
+/* The two drivers' pose: an ordinary member, so it is generated (and its
  * constants pooled) between UpdateDisplay and HandleConfirm, then inlined
  * into the ctor and stripped. */
-static void SetupDrivers(clFlowKart *self, int character) {
+void clFlowKart::SetupDrivers(int character) {
     float scaling[12], rotation[12], translation[12];
 
     PSMTXScale(scaling, 0.85f, 0.85f, 0.85f);
-    copy_position(&self->position, &s_position);
-    PSMTXTrans(translation, self->position.x, self->position.y, self->position.z);
-    PSMTXIdentity(self->matrix);
-    PSMTXConcat(scaling, self->matrix, self->matrix);
+    copy_position(&this->position, &s_position);
+    PSMTXTrans(translation, this->position.x, this->position.y, this->position.z);
+    PSMTXIdentity(this->matrix);
+    PSMTXConcat(scaling, this->matrix, this->matrix);
     PSMTXRotRad(rotation, 'x', 0.17453292f);
-    PSMTXConcat(rotation, self->matrix, self->matrix);
+    PSMTXConcat(rotation, this->matrix, this->matrix);
     PSMTXRotRad(rotation, 'y', 5.5850534f);
-    PSMTXConcat(rotation, self->matrix, self->matrix);
-    PSMTXConcat(translation, self->matrix, self->matrix);
-    self->drivers[0] = new KartDriver(6, character, self->matrix, 0, 0, 0);
-    self->drivers[1] = new KartDriver(6, character, self->matrix, 0, 0, 2);
-    if (self->drivers[0]) RenderObj_ItemStateMachine_Timed(self->drivers[0], 0, 0.0f, 0.0f);
-    if (self->drivers[1]) RenderObj_ItemStateMachine_Timed(self->drivers[1], 0, 0.0f, 0.0f);
+    PSMTXConcat(rotation, this->matrix, this->matrix);
+    PSMTXConcat(translation, this->matrix, this->matrix);
+    this->drivers[0] = new KartDriver(6, character, this->matrix, 0, 0, 0);
+    this->drivers[1] = new KartDriver(6, character, this->matrix, 0, 0, 2);
+    if (this->drivers[0]) RenderObj_ItemStateMachine_Timed(this->drivers[0], 0, 0.0f, 0.0f);
+    if (this->drivers[1]) RenderObj_ItemStateMachine_Timed(this->drivers[1], 0, 0.0f, 0.0f);
 }
 
 void clFlowKart::UpdateDisplay(int kart) {

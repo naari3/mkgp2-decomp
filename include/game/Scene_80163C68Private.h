@@ -28,7 +28,7 @@ int KartItem_IsAtStartSlot(struct KartDriver *);
 void CoinRows_DrawTimed();
 #include "game/TransitionEffect.h"
 #include "game/ItemSelect.h"
-void HSD_LObjDeleteCurrentAll(int);
+#include "sysdolphin/baselib/lobj.h"
 void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 }
 

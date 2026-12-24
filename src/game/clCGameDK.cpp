@@ -69,7 +69,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 void SoundChannels_ClearAll(void);
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
-HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 void KartMovement_EquipItem(struct KartDriver *obj, int item);
@@ -277,10 +277,10 @@ static inline void NkUpdateIcons(IconSet *icons) {
     }
 }
 
-static inline int NkShouldHoldBrake(float accel, float brake) {
-    int holding = 0;
+static inline bool NkShouldHoldBrake(float accel, float brake) {
+    bool holding = false;
     if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
-        holding = 1;
+        holding = true;
     }
     return holding;
 }
@@ -534,8 +534,8 @@ int clCGameDK::Update()
             accel = 0.8f;
         }
         brake = input->GetBrake();
-        int holding = NkShouldHoldBrake(accel, brake);
-        if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) {
+        bool holding = NkShouldHoldBrake(accel, brake);
+        if (HandleBrakeInput(holding) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(input->GetSteering(), accel, brake, IsRaceStarted());
@@ -662,19 +662,19 @@ int clCGameDK::Update()
                     SetCoinCount(coins);
                 }
                 if (x36 != 0) {
-                    hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    hud->ShowChallengeResult(1, CalcResultText(1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     KartMovement_ResetOnGoal(car->GetDriver());
                 } else {
-                    hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    hud->ShowChallengeResult(0, CalcResultText(0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     KartMovement_ResetOnTimeout(car->GetDriver());
                 }
-                NokoNokoChallenge_SaveResult(this, coins, x36);
+                SaveResult(coins, x36);
                 CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) {
-                return NokoNokoChallenge_TransitionToResult(this);
+                return TransitionToResult();
             }
             x3C++;
         }

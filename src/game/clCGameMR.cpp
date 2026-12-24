@@ -129,7 +129,7 @@ extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void SoundChannels_ClearAll(void);
 #include "game/clGameMain.h"
-HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -610,18 +610,18 @@ int clCGameMR::Update()
     if (g_raceEnded != 1 && this->state >= 0) {
         float accel;
         float brake;
-        int braking;
+        bool braking;
         if (g_autoAccelerate == 0) {
             accel = pad->GetAccelerator();
         } else {
             accel = 0.8f;
         }
         brake = pad->GetBrake();
-        braking = 0;
+        braking = false;
         if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
-            braking = 1;
+            braking = true;
         }
-        if (NokoNokoChallenge_HandleBrakeInput(this, braking) == 1) {
+        if (HandleBrakeInput(braking) == 1) {
             accel = 1.0f;
         }
         this->car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
@@ -731,18 +731,18 @@ int clCGameMR::Update()
             ClSound_FadeOut(0xd5, 2);
             if (this->goalReached != 0) {
                 KartMovement_ResetOnGoal(this->car->GetDriver());
-                this->hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), 0);
+                this->hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
                 CObj_SetMode(this->scene, 1);
                 SoundMgr_Play(0xd6);
             } else {
-                this->hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), 0);
+                this->hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 CObj_SetMode(this->scene, 1);
             }
-            NokoNokoChallenge_SaveResult(this, this->coins, this->goalReached);
+            SaveResult(this->coins, this->goalReached);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
         } else if (this->state > 0 && this->hud->ResultOverlayDone()) {
-            return NokoNokoChallenge_TransitionToResult(this);
+            return TransitionToResult();
         }
         this->state++;
     }

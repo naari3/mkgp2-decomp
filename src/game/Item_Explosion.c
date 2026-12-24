@@ -19,6 +19,8 @@ extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(struct DrawEffect *);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern double sin(double);
 #include "game/ItemAlias.h"
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
+#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 
 extern void Effect_DustBurst4_Update(struct DrawEffect *);
 
@@ -84,7 +86,6 @@ void Item_Tick_SwarmCloud(ItemObject *self)
     Vec t;
     Vec d;
     Vec se;
-    Vec g;
     float gy;
     int hit;
 
@@ -131,8 +132,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             }
         }
         Vec3_Scale(0.8f, &self->velocity, &self->velocity);
-        g = self->position;
-        if (ItemObject_GetGroundTypeAt(&g, &gy, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
             if (self->position.y - gy < 10.0f) {
                 self->velocity.y += 0.05f;
             } else {

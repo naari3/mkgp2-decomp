@@ -65,7 +65,7 @@ extern float g_raceTimeRemaining;
 void SoundChannels_ClearAll(void);
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
-struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
@@ -795,13 +795,13 @@ int clCGameDN::Update() {
                 distance = this->distance;
                 ok = distance >= (float)ok;
                 if (reached != 0) {
-                    hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, ok), (int)distance);
+                    hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
                     KartMovement_ResetOnGoal(car->GetDriver());
                 } else {
-                    hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, ok), (int)distance);
+                    hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
                     KartMovement_ResetOnTimeout(car->GetDriver());
                 }
-                NokoNokoChallenge_SaveResult(this, coinCount, reached);
+                SaveResult(coinCount, reached);
                 {
                     TimerDisplay *t = timer;
                     t->slide = 0.0f;
@@ -810,7 +810,7 @@ int clCGameDN::Update() {
                 CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) {
-                return NokoNokoChallenge_TransitionToResult(this);
+                return TransitionToResult();
             }
             resultFrames++;
         }
@@ -954,7 +954,7 @@ static inline unsigned char InRect(const Rect *r, const XZ &p) {
 }
 
 void clCGameDN::HandlePhysics() {
-    int braking;
+    bool braking;
     int buttons;
     GoalLine *goal;
     clInputInterface *pad;
@@ -973,11 +973,11 @@ void clCGameDN::HandlePhysics() {
         } else {
             accel = 0.8f;
         }
-        braking = 0;
+        braking = false;
         if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
-            braking = 1;
+            braking = true;
         }
-        if (NokoNokoChallenge_HandleBrakeInput(this, braking) == 1) {
+        if (HandleBrakeInput(braking) == 1) {
             accel = 1.0f;
         }
         this->car->ApplyInput(steer, accel, brake, IsRaceStarted());

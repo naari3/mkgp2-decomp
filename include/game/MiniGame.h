@@ -14,13 +14,7 @@ extern "C" {
 int IsUraCourseFromSubMode(void);
 const float *MiniGame_GetCourseData(void);
 int MiniGame_GetTimerValue(void);
-int NokoNokoChallenge_CalcResultText(struct clCGame *self, unsigned char goal, int text);
 union CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
-#ifndef MINIGAME_OWNER /* the callers' view; MiniGame.c defines it as `unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, unsigned char brake)` */
-unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, int brake);
-#endif
-void NokoNokoChallenge_SaveResult(struct clCGame *self, int coins, unsigned int won);
-int NokoNokoChallenge_TransitionToResult(struct clCGame *self);
 void __dt__7clCGameFv(void *, int);
 
 #ifdef __cplusplus

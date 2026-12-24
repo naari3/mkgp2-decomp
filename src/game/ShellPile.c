@@ -111,6 +111,8 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
 
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 
 void ShellPilePiece_Tick(ItemObject *self)
 {
@@ -119,10 +121,6 @@ void ShellPilePiece_Tick(ItemObject *self)
     Vec cur;
     Vec delta;
     Vec half;
-    Vec t0;
-    Vec t1;
-    Vec t2;
-    Vec t3;
     ShellPileConfig *cfg;
     int i;
 
@@ -185,24 +183,20 @@ void ShellPilePiece_Tick(ItemObject *self)
         }
     }
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
-    t0 = self->velocity;
-    Mtx44_Translate(m, m, &t0);
+    Mtx44_Translate(m, m, self->velocity);
     if (w->target != 0) {
         Mtx44_GetTranslation_RowMajor(&cur, KartDriver_GetKartRootMtx(w->target));
         Vec3_Subtract_DestFirst(&delta, &cur, &w->anchor);
-        t1 = delta;
-        Mtx44_Translate(m, m, &t1);
+        Mtx44_Translate(m, m, delta);
         Vec3_Copy(&w->anchor, &cur);
     }
     Mtx44_GetTranslation_ColMajor(&self->position, m);
     Vec3_Scale((-1.0f), &half, &self->position);
-    t2 = half;
-    Mtx44_Translate(m, m, &t2);
+    Mtx44_Translate(m, m, half);
     Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
     Matrix4_PreMultiplyRotX(0.005235987f * w->u14.spin, m, m);
     Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
-    t3 = self->position;
-    Mtx44_Translate(m, m, &t3);
+    Mtx44_Translate(m, m, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     ItemObject_TickTimer(&w->timers[0]);
     ItemObject_TickTimer(&w->timers[1]);
@@ -225,7 +219,6 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
     float m[4][4];
     float scale[4][4];
     Vec center;
-    Vec local;
     ShellPileConfig *cfg;
     ItemObject *e;
     DrawEffect *fx;
@@ -283,8 +276,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
             e->variant = (unsigned char)i;
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotX(0.017453289f * cfg->pieces[i].rotX, m, m);
-            local = cfg->pieces[i].offset;
-            Mtx44_Translate(m, m, &local);
+            Mtx44_Translate(m, m, cfg->pieces[i].offset);
             Matrix4_Multiply(m, m, root);
             Mtx44_GetTranslation_ColMajor(&e->position, m);
             Matrix4_Identity(scale);

@@ -37,7 +37,7 @@ CamView *g_orthoCamView;
 extern double atan(double);
 extern double tan(double);
 extern void HSD_CObjSetFrustum(void *cobj, float a, float b, float c, float d);
-extern void HSD_LObjSetupInit(void *cobj);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/MemoryManager_Alloc.h"
 
 float CamView::GetFov() {

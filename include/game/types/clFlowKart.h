@@ -32,6 +32,7 @@ public:
     ResCtrl resource;
     clFlowKart();
     void UpdateDisplay(int);
+    void SetupDrivers(int character);
     int HandleConfirm();
 };
 

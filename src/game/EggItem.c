@@ -31,6 +31,8 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
@@ -67,7 +69,6 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
-    Vec hitVel;
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -86,8 +87,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
         self->state = ITEM_STATE_DONE;
         self->step = ITEM_STEP_SETUP;
     } else {
-        hitVel = sub->anchor;
-        Vec3_AddNormalizedXZ(self, &sub->vel, &hitVel);
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
         Item_DecayVelocityScalar(self, 3.0f);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);

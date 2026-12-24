@@ -1558,10 +1558,7 @@ extern Sprite *g_testModeSprite;
 void MemoryManager_Free(void *p);
 void *AllocArray(int size);
 #include "game/BootDispatcher.h"
-void NamCam_Init(void);
-void NamCam_End(void);
-int NamCam_GetImageHandle(void *out, int arg);
-void NamCam_LoadImage(void *handle, void *buf, void *out);
+#include "game/NamCam.h"
 void SpriteHandle_DrawAllLayersThunk1(void);
 }
 class CameraImage {

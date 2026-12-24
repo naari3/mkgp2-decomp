@@ -6984,6 +6984,52 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A by-value struct argument frees the declaration position in a C unit (12-24 19:05Z, fable thread)
+
+- GabyouTriple.c: the named constant `sTrailEnd` plus two locals
+  (`Vec trail; Vec pos;`) became `Vec trail = { 0.0f, 4.0f, 0.0f };` at
+  the top of the `if (sub->fx != 0)` block once the position copy that
+  sat between them was a by-value argument
+  (`Mtx44_Translate(m44, m44, self->position)` through a
+  `Mtx44_Translate_ByValue` inline, the same pattern as
+  `Item_BounceOffWall_ByValue`). The temporary of a by-value argument
+  takes its stack slot after the declared locals, so the declared `pos`
+  was a stand-in for it. Look for a local that is only assigned from a
+  member and passed by address once.
+- The same for `Item_BounceOffWall`: a `wallVec = wallResult;` copy passed
+  by address once was the by-value temporary in Item_PrincessBird.c,
+  Item_UsaMimi.c, Item_ItemFuuinMisile.c, Item_PetitMonster.c,
+  Item_BossGaraga.c and MukadeItem.c (the copy was the last declared
+  local). Where the copy is declared before other locals the by-value
+  form moves its slot and the code differs: EggItem.c, Item_Kamen.c,
+  Item_NazoNoTamago.c, ItemObject_ChainShellPair.c, GabyouTriple.c
+  (`bounce`), PowItem.c, Item_OjamaFrame.c, Item_KannsyakuDama.c; those
+  are real locals or need the other temporaries of the function found
+  first. /tmp scan: a Vec local with one assignment and one `&x` use.
+- The same test run over every by-value helper the repository already has
+  (scratch tool: per unit and function, add the helper, turn each `&copy`
+  into the copied expression, compare the object): 21 more cases in 19
+  units were temporaries (Item_ComputeYawRelativeApproach x8 units,
+  Mtx44_Translate x7, Vec3_AddNormalizedXZ x4, ItemObject_GetGroundTypeAt
+  in Item_Explosion.c, VfxSlot_SetPositionFromVec in VfxLaugh.c); 66
+  differ and 35 did not compile (a prototype in the file that disagrees
+  with the helper, mostly SoundMgr_PlaySE_Positional and
+  ItemObject_GetGroundTypeAt). The helper has to cover every call of the
+  function in the file, so one call with a real local makes the whole
+  function "differs"; those want a per-call try.
+- Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
+  `extern "C"` after two type fixes (the `(void *)` cast on
+  `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in
+  `Item_ComputeYawRelativeApproach_ByValue`), and all functions but
+  Item_Tick_WaraiBukuro keep their code; in that one `scale = sScaleInit`
+  turns from a float copy (`lfs/stfs`) into a word copy, so it has to be
+  `Vec scale = { 1.0f, 1.0f, 1.0f };` at the use. With both `sScaleInit`
+  and `sHomeOffset` as local initialisers the code is right, but the two
+  images move from .rodata+0x3FC (before the joint name strings) to
+  +0x4B8, after every named constant of the file, and .rodata grows by 2
+  bytes. The file also carries the data of the item units that follow it,
+  so the image order waits for those units to be joined to it.
+
 ## Zero constants copied through a cast were local aggregate initialisers (12-24 18:35Z, fable thread)
 
 SuikaBallObj.cpp had four named `const` objects of zeros in .rodata
