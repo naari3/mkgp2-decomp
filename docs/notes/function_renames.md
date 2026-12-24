@@ -1628,6 +1628,13 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clEzTop.cpp: kEzBrakeThreshold is a literal in EzBrakePressed (12-24, fable thread)
+
+- `kEzBrakeThreshold` (named const float, data order mark) is gone.
+- New `bool EzBrakePressed(InputPlayer *)` at the end of the file (ASSUMED
+  name); clEzTopForText::Update calls it three times. The linker drops the
+  out-of-line copy.
+
 ## clFlowCourse.cpp without FlowCourse_DroppedRoutine (12-24, fable thread)
 
 - `FlowCourse_DroppedRoutine` (uncalled, marked) is gone.

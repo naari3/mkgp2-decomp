@@ -6961,6 +6961,13 @@ countdown, now `TickDecision`, defined right behind Update). Update's code
 did not change by one byte, and the guessed stand-in
 `FlowCourse_DroppedRoutine` went.
 
+clEzTop.cpp, same reading: `backward = player->GetBrake() >= 0.5f` stood
+three times in Update and the 0.5 had to come ahead of Draw's ">>" (Draw is
+generated first). A named `const float` defined between the two functions
+held the slot; `bool EzBrakePressed(InputPlayer *)` defined at the end of
+the file does it without a named object. Code written out several times in
+one function is a hint of such a helper.
+
 Fast check: compile the file without the stand-in and print the object's
 .sdata2 as floats beside the target's (ten lines of Python over the ELF
 section); the values that moved name the helper.
