@@ -700,6 +700,27 @@ is.
 - ThinkBoxCreate's start-phase speed setters read
   EnemyParam_GetKartSpeedScales() at the byte offset kart * 4, shared with
   the Read_U32 index; `[kart]` for both changes the code.
+- clCSPartsConquer's `anims` are SpriteRef *, a one-member view of
+  SpriteAnimHandle (its first member is the Sprite *). The handle functions
+  (SpriteGroup_CreateOrInit, SpriteAnimParamBlock_SetAnimParamCached,
+  SpriteAnimHandle_Flush / _Destroy) are still declared with void * in
+  ResultFxScene.cpp for that reason. The full struct lives only in
+  SpriteAnimHandle_private.h with its inline constructors; including it in
+  types/clCSPartsConquer.h was not tried (it may emit the constructors).
+- The Terrain functions: Terrain.h matches Terrain.c, but about 20 files
+  keep their own copies with Vec3 / Vec / Vec3f / float * positions and
+  int / void * outputs. Terrain_GetGroundHeight(WithPenetration) take
+  float * and carry volatile fakematches, so retyping the definitions to
+  Vec * was left alone; including Terrain.h needs `&pos.x` or casts at the
+  callers.
+- ObjectChainRenderPrivate.h keeps void * for Object_DriveAnimMatrix /
+  Object_RenderJObjTree: CourseEnvironment.cpp first meets the clNormal3D
+  tag inside its C region, and a struct clNormal3D * there clashes with the
+  C++ class defined later.
+- DrawEffect callbacks defined on their own views keep a
+  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: CharaPop12_SpawnAll
+  (void *), DebrisArray_Update, TripleBladeRing_Update, CelebPop17_Update
+  and DrawEffect_NoopUpdate (void).
 
 ## Not remaining work
 
