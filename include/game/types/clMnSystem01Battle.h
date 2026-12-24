@@ -39,7 +39,7 @@ void clMnTaskManager_Kill(FlowSceneList *list, int id);
 clMnSetting *clMnSetting_GetInstance(void);
 clSceneInterface *clMnCard_Create(void);
 clSceneInterface *clEzNamCam2_Create(int chara, int arg);
-void SpriteHandle_DrawAllLayersThunk2(void);
+#include "game/SpriteHandle.h"
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);

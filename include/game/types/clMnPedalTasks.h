@@ -39,7 +39,7 @@ extern "C" {
 extern const int kCountdownDigitResIds[10];
 extern const int kCountdownLightResIds[15];
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 float Tween_GetValue(clCounterInterface *fader);

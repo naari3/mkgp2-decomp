@@ -37,9 +37,8 @@ extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 void *Alloc(unsigned long size);
 clMnSetting *clMnSetting_GetInstance(void);
-void SpriteHandle_DrawAllLayersThunk2(void);
+#include "game/SpriteHandle.h"
 void SpriteHandle_TeardownHook(void);
-void SpriteHandle_ResetAll(void);
 void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);
 #include "game/clGame.h"

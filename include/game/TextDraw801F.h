@@ -5,7 +5,7 @@
 #include "game/types/CharEntry.h"
 extern "C" {
 extern CharEntry g_glyphTable[];
-void SpriteHandle_DrawOnce(ResCtrl *, int);
+#include "game/SpriteHandle.h"
 double sin(double);
 double cos(double);
 }

@@ -20,7 +20,7 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteLayer_SetResource(int, int);
 void SpriteHandle_SetPos(int, float, float);
 void SpriteHandle_SetScale(int, float, float);
-void ResCtrl_Clear(ResCtrl *);
+#include "game/SpriteHandle.h"
 unsigned char IsRaceStarted();
 int RecTime_GetDigit(int, float);
 }

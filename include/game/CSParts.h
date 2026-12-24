@@ -19,7 +19,7 @@ void operator delete(void *);
 extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
-extern unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 
 }
 

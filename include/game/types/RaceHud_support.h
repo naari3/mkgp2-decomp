@@ -36,7 +36,7 @@
 
 extern "C" {
 void MemoryManager_TimedFree(void *p);
-unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
@@ -44,7 +44,6 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-int ReleaseResource(int id);
 int isJapanese(void);
 #include "game/clGame.h"
 int FaceEffect_GetNameRes(int a, int b, int c);

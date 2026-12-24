@@ -6,8 +6,7 @@
 extern "C" {
 extern const float g_itemPanelFacePartOffsets[12];
 extern const float g_faceIconScaleX,g_faceIconScaleY;
-void ResCtrl_Clear(ResCtrl *);
-void SpriteHandle_DrawOnce(ResCtrl *, int);
+#include "game/SpriteHandle.h"
 void ItemPanel_DrawCaution(clMrrFace *,float,float,float);
 int ItemUseStats_GetEquippedItemId(struct ItemUseStats *stats);
 int KartMovement_GetCurrentItemId(KartDriver *);

@@ -23,8 +23,7 @@ extern const YesNoPos lbl_806DAAF8;
 
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-unsigned char PreloadResource(int id);
-int ReleaseResource(int id);
+#include "game/SpriteHandle.h"
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 }

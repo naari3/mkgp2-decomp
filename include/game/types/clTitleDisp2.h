@@ -29,18 +29,11 @@ extern int g_gameMode;
 const char *get_title_name_global(clRankLog *log);
 char *strncpy(char *dst, const char *src, unsigned long n);
 #include "game/clGame.h"
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_RecomputeCull(int sprite);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
+#include "game/SpriteHandle.h"
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 float Tween_GetValue(clCounterInterface *fader);
-unsigned char PreloadResource(int id);
-int ReleaseResource(int id);
 void DebugPrintf(const char *fmt, ...);
 }
 

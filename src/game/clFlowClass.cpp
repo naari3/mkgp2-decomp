@@ -33,7 +33,7 @@ static inline void SetPos(Sprite *s, float x, float y) { s->x=x; s->y=y; }
 extern "C" {
 extern InputState *g_pInputState;
 extern int g_gameMode;
-unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 void SetSyncTarget(int target);
 }
 
@@ -108,7 +108,6 @@ extern int g_gameMode;
 
 extern unsigned char *SyncSlot_GetRecv(void);
 
-extern int ReleaseResource(int id);
 
 }
 clFlowClass::~clFlowClass() {
