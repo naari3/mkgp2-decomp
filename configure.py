@@ -633,7 +633,6 @@ config.libs = [
             Object(Matching, "game/SpriteAnimParamBlock.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             MslObject(Matching, "game/SpriteGroupCreate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/VolumeCalibration.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on"]),
-            Object(Matching, "game/ItemHitRegistry.c"),
             Object(Matching, "game/ItemSelectAllowed.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/StarItem.c", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b""),
             Object(Matching, "game/Item.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),

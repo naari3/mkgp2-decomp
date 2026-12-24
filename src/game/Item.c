@@ -17,6 +17,207 @@
  * file is built with read-only strings (-rostr). */
 #include "game/speed_curves.h"
 C_REGION_BEGIN
+/* ==== the item hit registry (0x800d8840, formerly ItemHitRegistry.c) ====
+ * The items currently registered against a kart, with per-kind counters:
+ * g_itemHitRegistry (.bss, 64 entries), g_itemHitTotal and the counters of
+ * kinds 0x46/0x82, 0x62 and 0x69 (.sbss). The unit's constant tables stand
+ * in front of it: the registry searches g_itemHitKinds, and a const object
+ * used before its definition would go to .data. */
+#include "game/types/Vec.h"
+#include "game/types/Float3.h"
+#include "game/types/HitItem.h"
+
+/* The three wall probes of the homing steer: how far ahead, and to which
+ * side (in units of 45 degrees). ASSUMED helper: the two tables are local
+ * initialisers (each loaded by its own address, created ahead of
+ * Item_HomingScanAndSteer and in this order) that are copied inside the
+ * probe loop into locals declared in the other order; an inline function
+ * that hands both out is the smallest source that gives all three. */
+static inline void ItemHoming_GetProbeTables(Float3 *distances, Float3 *factors)
+{
+Float3 d = { { 15.0f, 15.0f, 50.0f } };
+Float3 f = { { 0.0f, 1.0f, -1.0f } };
+*distances = d;
+*factors = f;
+}
+/* Start values of GabyouItem_BuildOrUpdateAttachTransform (0x8032DDDC,
+ * 0x8032DDE8: ahead of the hit table in .rodata, so defined up here). */
+static const Vec s_gabyouAttachPos = { 0.0f, 0.0f, 0.0f };
+static const Vec s_gabyouAttachRot = { 0.0f, 0.0f, 0.0f };
+static const Vec s_hitPropagateOffset = { 0.0f, 5.0f, 0.0f };
+/* The item kinds that register hits (the registry below looks a kind
+ * up here), 0x8032DE00. */
+const ItemKindDef g_itemHitKinds[24] = {
+    { 45, 1, 1, 2, 3, 1 },
+    { 50, 1, 1, 2, 3, -1 },
+    { 51, 1, 1, 2, 3, -1 },
+    { 52, 1, 1, 2, 3, -1 },
+    { 53, 1, 1, 2, 3, -1 },
+    { 54, 1, 1, 2, 3, -1 },
+    { 59, 1, 1, 3, -1, -1 },
+    { 101, 1, 1, -1, -1, -1 },
+    { 102, 1, 1, -1, -1, -1 },
+    { 103, 1, 1, -1, -1, -1 },
+    { 67, 1, 1, 2, 2, -1 },
+    { 68, 1, 1, 2, 2, -1 },
+    { 70, 3, 1, 1, 3, -1 },
+    { 74, 1, 1, 2, 4, -1 },
+    { 76, 1, 1, 2, 2, -1 },
+    { 86, 1, 1, 3, 2, -1 },
+    { 98, 3, 1, 1, -1, -1 },
+    { 105, 5, 1, 1, 2, -1 },
+    { 119, 1, 1, 2, 2, -1 },
+    { 138, 1, 1, 1, 2, -1 },
+    { 144, 1, 1, 1, 2, -1 },
+    { 150, 1, 1, 1, 2, -1 },
+    { 151, 1, 1, 1, 2, -1 },
+    { 43, 1, -1, -1, -1, -1 },
+};
+typedef struct ItemHitEntry {
+    HitItem *item;       /* 0x0 */
+    unsigned char flag;  /* 0x4 */
+    int kind;            /* 0x8 */
+} ItemHitEntry;
+
+
+ItemHitEntry g_itemHitRegistry[64];
+
+int g_itemHitKind69Count;
+int g_itemHitKind62Count;
+int g_itemHitKind46Count;
+int g_itemHitTotal;
+
+int ItemHitRegistry_RemoveEntry(HitItem *item, int unused, int *outTotal) {
+    int i;
+    int j;
+
+    if (outTotal != 0) {
+        *outTotal = g_itemHitTotal;
+    }
+
+    for (i = 0; i < 64; i++) {
+        if (g_itemHitRegistry[i].item == item) {
+            if (g_itemHitRegistry[i].flag == 0) {
+                return 0;
+            }
+            for (j = i; j < 63; j++) {
+                g_itemHitRegistry[j].item = g_itemHitRegistry[j + 1].item;
+                g_itemHitRegistry[j].flag = g_itemHitRegistry[j + 1].flag;
+                g_itemHitRegistry[j].kind = g_itemHitRegistry[j + 1].kind;
+            }
+            g_itemHitRegistry[63].item = 0;
+            g_itemHitRegistry[63].flag = 0;
+            g_itemHitRegistry[63].kind = -1;
+            return 1;
+        }
+    }
+    return 1;
+}
+
+int ItemHitRegistry_AddEntry(HitItem *item) {
+    int i;
+    int found;
+
+    found = -1;
+    for (i = 0; i < 24; i++) {
+        if (item->kind == g_itemHitKinds[i].kind) {
+            found = i;
+            break;
+        }
+    }
+    if (found < 0) {
+        return 0;
+    }
+
+    for (i = 0; i < 64; i++) {
+        if (g_itemHitRegistry[i].item == item) {
+            return 1;
+        }
+        if (g_itemHitRegistry[i].item == 0) {
+            g_itemHitRegistry[i].item = item;
+            g_itemHitRegistry[i].flag = 0;
+            g_itemHitRegistry[i].kind = item->kind;
+            if (item->kind == ITEM_GABYOU || item->kind == ITEM_TRIPLE_GABYOU) {
+                g_itemHitKind46Count++;
+                if (g_itemHitKind46Count % 3 == 0) {
+                    g_itemHitTotal++;
+                }
+            } else if (item->kind == 0x62) {
+                g_itemHitKind62Count++;
+                if (g_itemHitKind62Count % 3 == 0) {
+                    g_itemHitTotal++;
+                }
+            } else if (item->kind == ITEM_KANNSYAKU_DAMA) {
+                g_itemHitKind69Count++;
+                if (g_itemHitKind69Count % 5 == 0) {
+                    g_itemHitTotal++;
+                }
+            } else {
+                g_itemHitTotal++;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void ItemHitRegistry_PruneStale(void) {
+    int i;
+
+    for (i = 0; i < 64; i++) {
+        HitItem *it = g_itemHitRegistry[i].item;
+        unsigned char stale;
+
+        if (it == 0) {
+            continue;
+        }
+        stale = 1;
+        if (it->inUse != 0) {
+            if (it->kind == g_itemHitRegistry[i].kind) {
+                stale = 0;
+            }
+        }
+        if (g_itemHitTotal > 3 || stale == 1) {
+            g_itemHitRegistry[i].flag = 1;
+            if (it->kind == ITEM_GABYOU || it->kind == ITEM_TRIPLE_GABYOU) {
+                g_itemHitKind46Count--;
+                if (g_itemHitKind46Count % 3 == 0) {
+                    g_itemHitTotal--;
+                }
+            } else if (it->kind == 0x62) {
+                g_itemHitKind62Count--;
+                if (g_itemHitKind62Count % 3 == 0) {
+                    g_itemHitTotal--;
+                }
+            } else if (it->kind == ITEM_KANNSYAKU_DAMA) {
+                g_itemHitKind69Count--;
+                if (g_itemHitKind69Count % 5 == 0) {
+                    g_itemHitTotal--;
+                }
+            } else {
+                g_itemHitTotal--;
+            }
+            if (stale == 1) {
+                g_itemHitRegistry[i].item = 0;
+            }
+        }
+    }
+}
+
+void ItemHitRegistry_Reset(void) {
+    int i;
+
+    for (i = 0; i < 64; i++) {
+        g_itemHitRegistry[i].item = 0;
+        g_itemHitRegistry[i].flag = 0;
+        g_itemHitRegistry[i].kind = -1;
+    }
+    g_itemHitTotal = 0;
+    g_itemHitKind46Count = 0;
+    g_itemHitKind62Count = 0;
+    g_itemHitKind69Count = 0;
+}
+
 /* 29 TUs merged by tools/merge_tus.py, .text 0x800d8e20..0x800dca70.
  * Each section is the preprocessed original TU. Names keep a _pN suffix only
  * where the parts declare them differently (types defined in several parts,
@@ -530,23 +731,6 @@ extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
 Vec *hit, Vec *normal);
 #include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
-/* The three wall probes of the homing steer: how far ahead, and to which
- * side (in units of 45 degrees). ASSUMED helper: the two tables are local
- * initialisers (each loaded by its own address, created ahead of
- * Item_HomingScanAndSteer and in this order) that are copied inside the
- * probe loop into locals declared in the other order; an inline function
- * that hands both out is the smallest source that gives all three. */
-static inline void ItemHoming_GetProbeTables(Float3 *distances, Float3 *factors)
-{
-Float3 d = { { 15.0f, 15.0f, 50.0f } };
-Float3 f = { { 0.0f, 1.0f, -1.0f } };
-*distances = d;
-*factors = f;
-}
-/* Start values of GabyouItem_BuildOrUpdateAttachTransform (0x8032DDDC,
- * 0x8032DDE8: ahead of the hit table in .rodata, so defined up here). */
-static const Vec s_gabyouAttachPos = { 0.0f, 0.0f, 0.0f };
-static const Vec s_gabyouAttachRot = { 0.0f, 0.0f, 0.0f };
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {
 Vec targetPosition;
@@ -1044,35 +1228,6 @@ typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 extern void ItemHit_Dispatch(ItemObject *item, signed char mode,
 Vec *position, KartDriver *driver);
 #include "game/ItemEffectBus.h"
-static const Vec s_hitPropagateOffset = { 0.0f, 5.0f, 0.0f };
-/* The item kinds that register hits (ItemHitRegistry.c looks a kind up
- * here), 0x8032DE00. */
-const ItemKindDef g_itemHitKinds[24] = {
-    { 45, 1, 1, 2, 3, 1 },
-    { 50, 1, 1, 2, 3, -1 },
-    { 51, 1, 1, 2, 3, -1 },
-    { 52, 1, 1, 2, 3, -1 },
-    { 53, 1, 1, 2, 3, -1 },
-    { 54, 1, 1, 2, 3, -1 },
-    { 59, 1, 1, 3, -1, -1 },
-    { 101, 1, 1, -1, -1, -1 },
-    { 102, 1, 1, -1, -1, -1 },
-    { 103, 1, 1, -1, -1, -1 },
-    { 67, 1, 1, 2, 2, -1 },
-    { 68, 1, 1, 2, 2, -1 },
-    { 70, 3, 1, 1, 3, -1 },
-    { 74, 1, 1, 2, 4, -1 },
-    { 76, 1, 1, 2, 2, -1 },
-    { 86, 1, 1, 3, 2, -1 },
-    { 98, 3, 1, 1, -1, -1 },
-    { 105, 5, 1, 1, 2, -1 },
-    { 119, 1, 1, 2, 2, -1 },
-    { 138, 1, 1, 1, 2, -1 },
-    { 144, 1, 1, 1, 2, -1 },
-    { 150, 1, 1, 1, 2, -1 },
-    { 151, 1, 1, 1, 2, -1 },
-    { 43, 1, -1, -1, -1, -1 },
-};
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
 unsigned char result;

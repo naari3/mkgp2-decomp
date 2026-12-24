@@ -1336,17 +1336,14 @@ game/ItemObjectManager.cpp:
 	.sbss       start:0x806D14D0 end:0x806D14D8
 	.sdata2     start:0x806D5A80 end:0x806D5AB8
 
-game/ItemHitRegistry.c:
-	.text       start:0x800D8840 end:0x800D8E20
-	.bss        start:0x80656F08 end:0x80657208
-	.sbss       start:0x806D14D8 end:0x806D14E8
-
 game/Item.c:
 	extab       start:0x8000B35C end:0x8000B47C
 	extabindex  start:0x80023A20 end:0x80023BD0
-	.text       start:0x800D8E20 end:0x800DD5FC
+	.text       start:0x800D8840 end:0x800DD5FC
 	.rodata     start:0x8032D9C8 end:0x8032E060
 	.data       start:0x8041E8B0 end:0x8041EBBC
+	.bss        start:0x80656F08 end:0x80657208
+	.sbss       start:0x806D14D8 end:0x806D14E8
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
 
 game/ItemTracker.c:

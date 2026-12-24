@@ -1628,6 +1628,15 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## ItemHitRegistry.c is the head of Item.c (12-24, fable thread)
+
+- src/game/ItemHitRegistry.c is gone; its three functions, g_itemHitRegistry
+  and the four counters are in src/game/Item.c (.text from 0x800D8840,
+  .bss 0x80656F08, .sbss 0x806D14D8), no name changed.
+- In Item.c the constant tables (ItemHoming_GetProbeTables,
+  s_gabyouAttachPos/Rot, s_hitPropagateOffset, g_itemHitKinds) moved to the
+  top of the file, in front of the registry.
+
 ## CardPrintFlow.cpp owns its float pool (12-24, fable thread)
 
 - lbl_806DBFA0..lbl_806DBFC0 are literals in src/game/CardPrintFlow.cpp

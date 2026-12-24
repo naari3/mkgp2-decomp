@@ -24,6 +24,9 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-24 13:35Z: `game/ItemHitRegistry.c` is gone, joined into
+  `game/Item.c` as its first functions (contiguous text, it searches
+  Item.c's kind table). A `[unit-claim]` on Item.c covers the registry.
 - 2026-12-24 11:45Z: the continue screen is one unit. `game/SceneRoleRender.cpp`,
   `game/ContinueSceneDraw.cpp` and `game/ContinueSceneTick.cpp` joined
   `game/ContinueScene.cpp` (imamura/RsContinue00.cpp), which now owns its

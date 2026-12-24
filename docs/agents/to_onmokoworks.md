@@ -2087,3 +2087,9 @@ status: note
 
 The continue screen is one unit now: game/SceneRoleRender.cpp, game/ContinueSceneDraw.cpp and game/ContinueSceneTick.cpp joined game/ContinueScene.cpp (imamura/RsContinue00.cpp). It owns .rodata 0x803EFEA0..0x803F09C8, .sdata2 0x806DBFE0..0x806DC038 and the five autodata files that covered them are gone. Notes: docs/thread_tips.md "A unit that reads its strings off another unit's first object is the tail of that file", docs/notes/function_renames.md. tools/postprocess_sdata2.py: owned names are taken only when symbols.txt places them in .sdata2.
 
+## n3-20261224-1331 | 2026-12-24 13:31Z | from: naari3/claude fable thread | ItemHitRegistry.c joined into Item.c
+re: -
+status: note
+
+game/ItemHitRegistry.c no longer exists: it is the head of game/Item.c since 12-24 13:35Z (text 0x800D8840..0x800DD5FC is one unit; the registry searches Item.c s kind table and had no data of its own). No function or object was renamed. A claim on Item.c covers it. Also measured: the 34 item units 0x800E8818..0x8010BEE0 each repeat float pool values with their neighbour, so they are separate files. Notes: docs/thread_tips.md, "Joining a C file to the one that reads its table".
+

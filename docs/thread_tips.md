@@ -6936,6 +6936,22 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Joining a C file to the one that reads its table: define the const table before its first use (12-24, fable thread)
+
+ItemHitRegistry.c (text right in front of Item.c's, no data of its own,
+searches Item.c's `g_itemHitKinds`) is the head of Item.c. Pasted in front
+as it was, the table moved from .rodata to .data (576 bytes): a C `const`
+object that code reads through an `extern` declaration before the
+definition is seen is written as ordinary data. With the constant tables
+defined in front of the registry's functions, in their .rodata order
+(speed curves, the homing probe initialisers, the three `static const Vec`,
+the kind table), every section came out as the target's at the first
+build.
+
+Test before joining neighbours: the 34 item units 0x800E8818..0x8010BEE0
+all repeat pool values with their neighbour (0.0, 1.0, 0.05, ...), so none
+of them shares a file with the next (a file has each literal once).
+
 ## Literals out of order inside one function: a helper that is an ordinary function defined later (12-24, fable thread)
 
 A function's float literals (and strings) are numbered when the compiler
