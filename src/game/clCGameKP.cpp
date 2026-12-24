@@ -63,7 +63,7 @@ extern void HSD_StateInvalidate(int);
 #include "game/Debug.h"
 int GetDisplayBufferIndex(void);
 extern void *GetInputManager(void);
-extern void *GetRaceContextPtr(void);
+extern struct RaceContextSlot *GetRaceContextPtr(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 #include "game/cmd.h"

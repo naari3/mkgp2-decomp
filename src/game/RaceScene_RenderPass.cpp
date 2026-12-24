@@ -187,7 +187,7 @@ void CourseObjectManager_Init(void);
 #include "game/clLineManager.h"
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void *GetRaceContextPtr(void);
+struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void *GetCourseBgmEntry(void);
 void SoundDriver_GetOrCreate(void *entry);

@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_80164614_PRIVATE_H
 #define GAME_SCENE_80164614_PRIVATE_H
 #include "game/types/PlayerData.h"
+#include "game/RaceContext.h"
 #include "game/Scene3D.h"
 #include "game/Scene_80163EF4Private.h"
 struct HSD_LObj;
@@ -68,7 +69,6 @@ void TransitionEffect_GetOrCreate();
 void CourseData_GetOrCreate(int, int, int);
 void *GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
-void RankingTable_Init(void *);
 int GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(int);
 void CoinSystem_Init(int, int);

@@ -306,7 +306,7 @@ void SpriteHandle_DrawSingleLayer(int);
 void HSD_StateInvalidate(int);
 
 /* Update */
-void *GetRaceContextPtr();
+struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void *GetInputManager();
 InputPlayer *InputMgr_GetPlayer(void *, int);

@@ -2,6 +2,7 @@
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
 #include "game/voice/RaceVoice.h"
+#include "game/RaceContext.h"
 #include "game/StrPcbDevice.h"
 #include "game/Scene3D.h"
 #include "game/types/PlayerData.h"
@@ -119,8 +120,7 @@ void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void SetActiveCamera(int index, clShadow *cam);
-void *GetRaceContextPtr(void);
-void RankingTable_Init(void *ctx);
+struct RaceContextSlot *GetRaceContextPtr(void);
 void *GetCourseBgmEntry(void);
 void SoundDriver_GetOrCreate(void *entry);
 void CoinSystem_Init(int a, int b);

@@ -191,7 +191,7 @@ HSD_LObj *HSD_LObjLoadDesc(void *);
 #include "game/BootDispatcher.h"
 void SoundChannels_ClearAll();
 void CourseObjectManager_Init();
-void* GetRaceContextPtr();
+struct RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void* GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(void*);
@@ -670,7 +670,6 @@ float *AIItemSlot_GetEntry(int slot);
 short AIItemSlot_GetGrantedItem(int slot);
 signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
-void ItemObjectManager_PerFrameUpdate(void *ctx);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int pathSlot);

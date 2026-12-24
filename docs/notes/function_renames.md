@@ -2191,3 +2191,10 @@ TornadoEffect.c); TornadoEffect.h's KartBody_SetWarpTransitFlag / SetFullTireStr
 SetTerrainTypes keep int parameters (the definitions take unsigned char / unsigned int; the
 callers' codegen follows the header) and its Tick / ApplyItemVisual_Primary arities differ
 from the definitions (open since November, see the mkgp2-pc notes).
+2026-12-24 (lane 1): RaceContext.h: ItemObjectManager_PerFrameUpdate and RankingTable_Init take
+the RaceContextSlot * they are defined with; 10 files include it instead of their own
+declarations, and the void * redeclarations of GetRaceContextPtr say struct RaceContextSlot *
+like clGame.h (including clGame.h itself clashes with those files' other declarations).
+RivalRun.cpp reads RaceContextSlot target / ownerKart instead of byte offsets. Kept: Item.c,
+clEnemyItemDegu.cpp (RaceSlot view), TaMode_FrameUpdate.cpp and its private header
+(declarations inside namespaces tafu / tadtor).
