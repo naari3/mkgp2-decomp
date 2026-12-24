@@ -546,8 +546,6 @@ config.libs = [
             Object(Matching, "game/FlowDispatcher.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-rostr", "-lang=c++", "-sym on"]),
             MslObject(Matching, "game/CardTaskManager_RenderOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/RaceContext.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "game/Items.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/CardData_InitDefaults.c"),
             MslObject(Matching, "game/STLContainer.cpp", extab_padding=b"\x02\x55", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/KartFootEffect.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/SceneDrawList.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"]),

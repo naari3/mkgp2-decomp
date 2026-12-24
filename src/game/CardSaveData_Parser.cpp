@@ -1,3 +1,7 @@
+/* CardSaveData_Parser.cpp: one file with what were Items.cpp and
+ * CardData_InitDefaults.c (12-24): adjacent in every section, Items reads
+ * this unit's .rodata tables and has no data of its own. The blocks keep
+ * the settings the former units were matched with. */
 /* Legacy card unpacking: the parameter tables (.rodata 0x80315378..),
  * the record schemas and their field names, the two decoders (v0 records
  * through card_unpack_v1, v1 through CardSaveData_Parser), the checksum
@@ -581,3 +585,159 @@ extern "C" const struct CardPackMessages {
     "over card memory %d\n",
     "chara id error\n",
 };
+
+/* ---- Items.cpp ---- */
+#pragma push
+#pragma readonly_strings off
+// Ownership-dependent item aliases, read from the tables at the top of this file.
+struct AliasRow { int source; int ownedIndex; int result; };
+#include "game/types/PlayerData.h"
+#include "game/types/LegacyCardData.h"
+extern "C" {
+extern const int *g_variantItemTables[6];
+extern PlayerData g_playerData;
+#include "game/ItemAlias.h"
+}
+static inline int OwnedAlias(LegacyCardData* self, const AliasRow* row, int item) {
+    if (row->source == item && self->getItemList[row->ownedIndex] == 1) return row->result;
+    return -1;
+}
+static inline int Resolve(LegacyCardData* self, int slot) {
+    if (slot < 0 || (unsigned int)slot >= 60) return 0;
+    const AliasRow* row;
+    int item = g_cardSlotItems[slot];
+    int i;
+    if (item >= 0x115 && item <= 0x11A) {
+        item -= 0x115;
+        item = g_variantItemTables[item][g_playerData.variant];
+    }
+    row = (const AliasRow *)g_ownedItemAliasRows;
+    for (i = 0; i < 104; ++i) {
+        int alias = OwnedAlias(self, row, item);
+        if (alias >= 0) { item = alias; break; }
+        ++row;
+    }
+    return item;
+}
+extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot) {
+    if (slot < 0 || (unsigned int)slot >= 60) return 0;
+    int item = g_cardSlotItems[slot];
+    int i;
+    if (item >= 0x115 && item <= 0x11A) {
+        item -= 0x115;
+        item = g_variantItemTables[item][g_playerData.variant];
+    }
+    for (i = 0; i < 104; ++i) {
+        int alias = OwnedAlias(self, &((const AliasRow *)g_ownedItemAliasRows)[i], item);
+        if (alias >= 0) { item = alias; break; }
+    }
+    return item;
+}
+extern "C" unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData* self, int wanted, unsigned char aliasMode) {
+    signed char wantedFlag = 0;
+    int wantedSource = ItemAlias_DestToSource((unsigned char)wanted, (unsigned char*)&wantedFlag);
+    for (int i = 0; i < 60; ++i) {
+        if (self->items[i] == 1) {
+            int resolved = Resolve(self, i);
+            unsigned char found = 0;
+            if (0 == aliasMode) { if (wanted == resolved) found = 1; }
+            else {
+                signed char resolvedFlag = 0;
+                int source = ItemAlias_DestToSource((unsigned char)resolved, (unsigned char*)&resolvedFlag);
+                if (source == wantedSource) {
+                    if (1 == resolvedFlag && (signed char)wantedFlag == 0) found = 1;
+                    else if ((signed char)resolvedFlag == 0 && (signed char)0 == wantedFlag) found = 1;
+                    else if ((signed char)1 == resolvedFlag && wantedFlag == 1) found = 1;
+                }
+                if (0x3F == wanted && 0x3D == source) found = 1;
+                if (0x3A == wanted && source == 0x39) found = 1;
+                if (0x33 == wanted && 0x32 == source) found = 1;
+            }
+            if (found == 1) return 1;
+        }
+    }
+    return 0;
+}
+#pragma pop
+
+/* ---- CardData_InitDefaults.c ---- */
+#pragma push
+#pragma use_lmw_stmw off
+#pragma readonly_strings off
+extern "C" {
+/*
+ * CardData_InitDefaults, 0x80090C88..0x80090FF0: resets the in-memory
+ * card save image to a fresh card.
+ *
+ * The record type and its field names are in LegacyCardData.h.
+ */
+
+#include "game/types/LegacyCardData.h"
+
+#include "game/clGame.h"
+
+
+void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
+{
+    int i;
+
+    for (i = 0; i < 6; i++) {
+        data->name[i] = 0;
+    }
+    for (i = 0; i < 0x3C; i++) {
+        data->items[i] = 0;
+    }
+    {
+        int j;
+        for (j = 0; j < 0x64; j++) {
+            data->getItemList[j] = 0;
+        }
+    }
+    data->language = isJapanese();
+    data->chara = -1;
+    data->remain = 50;
+    data->update = 0;
+    data->volume = 2;
+    memset(data, 0, 0xC);
+    data->ura = 0;
+    data->camera = 1;
+    data->items[0] = 1;
+    data->items[1] = 1;
+    data->items[2] = 1;
+    data->items[3] = 1;
+    data->items[4] = 1;
+    data->items[5] = 1;
+    data->items[6] = 1;
+    data->items[7] = 1;
+    data->items[8] = 1;
+    data->items[9] = 1;
+    data->items[10] = 1;
+    data->items[11] = 1;
+    data->items[23] = 1;
+    data->items[22] = 1;
+    data->lastGetItem = 0xFF;
+    data->title = 0;
+    data->titleParam = 0xFF;
+    data->volumeFlag = 0;
+    if (applyVolume == 1) {
+        SetCardVolumeFlagByte(data->volumeFlag);
+    }
+    for (i = 0; i < 0x30; i++) {
+        data->gpResult[0][i] = 0;
+    }
+    data->playSundayCount = 0;
+    data->playCount = 0;
+    data->playTotal = 0;
+    data->byte184 = 0;
+    data->uraReset = data->ura;
+    data->byte198 = 0;
+    data->byte17F = 0;
+    /* fakematch: testing the unrolled loop's final count makes MWCC
+     * reschedule the restores and load LR before r31 and r30.
+     * natural: fall through after clearing byte17F. */
+    if (i == sizeof(data->gpResult) * 2) {
+        return;
+    }
+}
+}
+#pragma pop
