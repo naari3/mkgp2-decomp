@@ -326,6 +326,24 @@ used to force an order.
   The four units also differ in flags (-Cpp_exceptions, -rostr,
   -inline deferred,noauto, -use_lmw_stmw), which a merged file has to
   settle with the original's pragmas.
+- **CardSetupFlowDraw.cpp + CardPrintFlow.cpp are one file, named
+  CardPrintFlow.cpp** (lane 3, 12-24 12:00Z; not landed). Their extab,
+  extabindex and .text are contiguous (0x8024B77C), CardPrintFlow has no
+  data of its own, its float literals are sdata2_806DBFA0.c right after
+  CardSetupFlowDraw's .sdata2, the static initializer is called
+  `__sinit_CardPrintFlow_cpp`, and clRsCardT1's methods are split across
+  the two. Tried: CardSetupFlowDraw.cpp's text followed by CardPrintFlow.cpp's,
+  with CardSetupFlowDraw's flags (-RTTI on -rostr -use_lmw_stmw on) and
+  literals in place of the lbl_806DBFxx externs. Every non-weak function
+  keeps its size and the unit's own extab matches, but three things are
+  left: (1) the float pool comes out 640, 480, 320, 240, 1.0 (order of use
+  in DrawError) where the target has 1.0 first, so some earlier code in the
+  original file used 1.0f; (2) the TU's weak `erase` / `insert` of
+  std::__list_deleter<const void *> keep their extab in the output (0x10
+  bytes after 0x8001E26C) because other units rename those functions in
+  tools/extab_user_renames.json; (3) the `extern:` keys for the RTTI names
+  (`@1619`, `@1621` in the merged numbering) make mwldeppc fail with an
+  internal error at ELF_linker.c line 1993.
 - **PlayerDataCard's .sdata2 strings**: they are this pool's tail, so they
   come with the merge above; as their own unit the order cannot match.
 - **clMnCardT01 (.sdata2 0x806DA7E4..0x806DA830)**: with the labels as
