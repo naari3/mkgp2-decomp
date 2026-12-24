@@ -9297,7 +9297,9 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   type as in clMnCardT0, it matches (was marked fakematch). Natural form
   found the same day: read the member, `fx = this->owner->tornado.p;`,
   which matches with no cast; declaration and statement order changed
-  nothing (44 lines each). clMnCardT0 Start keeps its marked casts: without
+  nothing (44 lines each). (Solved later by the fable thread, 12-24 05:52:
+  `FlowSceneList *const seq = self->seq.get();`.) clMnCardT0 Start kept its
+  marked casts at first: without
   them 24 lines off (mode and the list trade r29/r30) whatever the order of
   `mode`, `p` and a function-level `seq`, with `self->seq->Add` directly,
   `&*self->seq`, `operator->()`, an inline `SeqOf(self)`, or `this` for the
