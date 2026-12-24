@@ -1731,13 +1731,13 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
-extern int ReleaseResource(int resId);
+extern int ReleaseResource(int id);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
-extern unsigned char PreloadResource(int resId);
+extern unsigned char PreloadResource(int id);
 
 extern BackupData g_backupData;
 extern unsigned char g_testModeActive;

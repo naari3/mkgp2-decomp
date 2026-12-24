@@ -923,7 +923,7 @@ void SprSlot_ClearAll(void) {
 }
 
 extern int g_spriteSystemInited;
-extern int ReleaseResource(short id);
+extern int ReleaseResource(int id);
 #include "game/MemoryManager_Alloc.h"
 
 static inline void ReleaseParams(SpriteAnimData *d) {
@@ -955,7 +955,7 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
 }
 
 extern short g_spritePreloadIds[];
-extern unsigned char PreloadResource(short id);
+extern unsigned char PreloadResource(int id);
 
 int SpriteAnimData_Preload(SpriteAnimData *d) {
     int i;

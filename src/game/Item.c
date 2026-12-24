@@ -238,7 +238,7 @@ extern void VfxSlot_SetRotationXYZFromVec(struct VfxSlot *slot, const Vec *rot);
 extern void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float z);
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
-extern float *KartDriver_GetKartRootMtx(struct KartDriver *driver);
+#include "game/KartItem.h"
 extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 static inline void DrawEffect_TickTimer(unsigned int *t)
 {
@@ -2351,13 +2351,6 @@ extern signed char ItemClass_GetCategory(int idx);
 extern void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
 }
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -2387,25 +2380,6 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
         return 0;
     }
     return 0;
-}
-
-static inline KartDriver *ItemCollision_GetContactKart(ItemObject *self)
-{
-    ItemWorkCommon *w;
-    int slot;
-
-    if (self == 0) {
-        return 0;
-    }
-    w = &self->common;
-    if (w->contactState == 0) {
-        return 0;
-    }
-    slot = w->contactSlot;
-    if (slot == -1) {
-        return 0;
-    }
-    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
 }
 
 static inline unsigned char ItemCollision_HasFlag(ItemEffectBus *st, unsigned long long mask)
@@ -2496,11 +2470,11 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         return 0;
     }
     w = &self->common;
-    Timer_Tick(&w->hitCooldown);
+    DrawEffect_TickTimer(&w->hitCooldown);
     if (!ItemCollision_IsContactActive(self)) {
         return 0;
     }
-    kart = ItemCollision_GetContactKart(self);
+    kart = ItemHit_GetContactKart(self);
     if (kart == 0) {
         return 5;
     }

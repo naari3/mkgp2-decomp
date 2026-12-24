@@ -9,7 +9,10 @@
 extern "C" {
 #endif
 
-void ChallengeGoalCamera_Update(void *, void *, void *);
+struct ChallengeGoalCamera;
+struct clCamera;
+/* mtx: the kart's root matrix (KartDriver_GetKartRootMtx), 3x4 floats. */
+void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, struct clCamera *cam, const float *mtx);
 
 #ifdef __cplusplus
 }

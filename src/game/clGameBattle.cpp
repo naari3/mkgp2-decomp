@@ -618,7 +618,6 @@ void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 #include "game/ItemShowcase.h"
 void race_result_handler(clRankLog *stats, int pos, int running);
-void PathManager_RefreshFinishPositions(PathManager *path);
 int CountPeersWithRole(int role);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void AIItemSlot_SetPosition(int slot, void *pos);
@@ -640,7 +639,6 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-int Race_CompareKartProgress(struct PathManager *path, int a, int b);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(VsVec *, VsVec *);
 static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Update(&a, &b); }
@@ -818,7 +816,7 @@ int clGameBattle::Update()
     } else if (g_sceneTransitionTimer > 0) {
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer == 0) {
-                PathManager_RefreshFinishPositions(g_vsPathManager);
+                g_vsPathManager->RefreshFinishPositions();
                 SetSyncTarget(0x2D);
             }
         } else {
@@ -1076,7 +1074,7 @@ int clGameBattle::Update()
                 render->gapToNext = -1;
                 for (int j = 0; j < 4; j++) {
                     if (g_carObjects[j] != 0) {
-                        int gap = Race_CompareKartProgress(g_vsPathManager, g_carPathIds[i], g_carPathIds[j]);
+                        int gap = g_vsPathManager->CompareKartProgress(g_carPathIds[i], g_carPathIds[j]);
                         g_carObjects[j]->GetDriver()->gapToLeader = gap;
                     }
                 }
@@ -1085,7 +1083,7 @@ int clGameBattle::Update()
                     if (g_carObjects[j] != 0) {
                         if (VsRank(g_carObjects[j]->GetDriver()) == VsRank(render) - 1) {
                             render->gapToNext =
-                                Race_CompareKartProgress(g_vsPathManager, g_carPathIds[j], g_carPathIds[i]);
+                                g_vsPathManager->CompareKartProgress(g_carPathIds[j], g_carPathIds[i]);
                         }
                     }
                 }
@@ -1150,7 +1148,7 @@ int clGameBattle::Update()
                                                            g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
             hud->ShowFinish();
-            CObj_SetMode(scene, 1);
+            scene->SetMode(1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(flag, g_playerRenderObj);
                 WeatherSystem_OnFinish(1);

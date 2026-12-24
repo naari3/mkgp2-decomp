@@ -6337,7 +6337,7 @@ function for function with `std::vector`, but as an MSL unit it emits 0x10
 more bytes of .sdata and 0x10C more of .sdata2 than the target and
 tools/fix_at_keys.py cannot follow its `@N` labels (they move by 400 and
 459); it was left on types/PtrVec.h, which TextRow.h and
-anon_8021BC44Types.h (clCSSceneAccoladeTA.cpp) still use.
+clCSSceneAccoladeTA_types.h (clCSSceneAccoladeTA.cpp) still use.
 
 ## VHolder is std::auto_ptr (12-23)
 
@@ -6407,7 +6407,7 @@ Other holders checked the same day (each was a struct with `T *p` and
   CoinWindowHolder (the last two hold a FlowPanel; its destructor's home is
   still named `__dt__15Own<9FlowPanel>Fv` in clFlowCard, reached through a
   key in each unit's block).
-- The `Own<T>` of anon_8021BC44Types.h (clCSSceneAccoladeTA): with auto_ptr
+- The `Own<T>` of clCSSceneAccoladeTA_types.h (clCSSceneAccoladeTA): with auto_ptr
   the constructor differs by 24 bytes at 0x8021C4FC. Left as it is.
 - NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
   NamCamListHolder) compile to the same code as auto_ptr but the unit's
@@ -6688,7 +6688,7 @@ literals. Writing them as literals (26 labels, values from the image:
   the unit. One such line took `-inline deferred` away from clYokome and
   clFloatCntScheduler and showed up as shifted pools two units further on.
 - Left: `include/game/types/PtrVec.h` is still used by
-  include/game/anon_8021BC44Types.h (the AccoladeTA side, which waits for
+  include/game/clCSSceneAccoladeTA_types.h (the AccoladeTA side, which waits for
   the user).
 
 ## SpriteHandle.cpp: C++ throughout; its lists are two global std::list arrays (12-23)
@@ -6983,6 +6983,57 @@ the block is that unit's .sdata2 and the autodata file is gone. For any
 other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
+
+## Scans for written-out inlines and duplicate inlines (12-24 22:35Z, fable thread)
+
+Three mechanical scans, each followed by "replace one thing, compile the
+unit alone, keep it when every section hash is the same":
+
+- A static inline whose statements appear, line for line, inside another
+  function of the same file (35 hits, 11 units changed). Kept:
+  CarBodyDamage `Normalize`, DrawEffectKartFx (ten more timer blocks,
+  written `if (t) --t;`, are `DrawEffect_TickTimers`; the local
+  `AdvanceTimers` and `Timers` are gone), GabyouItem `MarkFinished`,
+  GabyouItemHeld `Finish`, GabyouItemUpdate `Retire`, Enraku
+  `Enraku_KillSmoke`, GreenShell `GreenShell_Spin`, TransitionEffect
+  `ScreenFlatQuad`. Not the same object: CarBodyDamage `*Mtx_Identity`
+  and `SetVector`, EnmyFaceEffect `MakeMtx`, Dossun `Dossun_Kick`,
+  ItemSelectChildSprite `SetPartPos`, RaceContext `Slot_Clear`,
+  TransitionEffect `*Camera` and `ScreenTexturedMaterial`, RaceVoice
+  `StopVoice`.
+- Two inlines of one file with the same body (merged units keep one per
+  old file). Folded: RaceVoice.cpp `Goal_SelectOther`, `SelectKartVoice`,
+  `Goal_Select`, `RaceEvent_Select` into `SpriteVoice_Select`,
+  `SelectEvent` into `Goal_SelectFirst`, `StopStream` into
+  `StopCurrentVoice`; Item.c `Timer_Tick` into `DrawEffect_TickTimer`;
+  KartMovement.cpp `VecSet` into `SetV3`. NOT foldable although the text
+  is the same: RaceVoice.cpp `TickCharacter` (declares `voice` first) and
+  `RaceVoice_Character` as a forwarder.
+  A second pass over pairs with the same text AND the same parameter
+  list folded eleven more (list in docs/notes/function_renames.md). Not
+  foldable: CarBodyDamage `*Mtx_Identity`, TransitionEffect `*Camera`,
+  clFlowCourse `FlowSetSpritePosition` / `FlowCourseCup`. Left for the
+  lane that owns them: the pairs in ThinkBoxCreate, clCGameDN, clEzMenu,
+  clMnYesNoWindow (0x801D0000 and up; all fold with the same object) and
+  the per-function `_ByValue__*` copies of DrawEffectSpriteFx.c.
+- The same scan with the inline's parameters as wildcards (each body
+  line becomes a pattern, later uses of a parameter must repeat the first
+  capture; file-local inlines and those of directly included game/
+  headers; 28 hits). Kept: PcbConn.cpp (`TCPConn_AddReadSocket` and
+  `TCPConn_AddWriteSocket` were one helper, now `TCPConn_FdSet`, also
+  written out in `TCPConn_Readable`), SpriteSlot.c, TransitionEffect.cpp
+  `ScreenFlatMaterial`, bbox/BBox.cpp `ClearBounds`, KartMovement.cpp
+  `SetV3`, DListUtil.c (`GXPosition3f32__DebugDraw` at four sites, and
+  `ExtendBounds__DList_Bounds` is the header's `Extend__Bounds`),
+  clPCFruit.cpp `HSD_JObjSetMtxDirty`. Most of the other hits do not
+  compile as generated (a value where the helper takes a pointer) and
+  were not followed up: CarBodyDamage `SetVector`, ItemSelectChildSprite
+  `SetItemPos` / `SetPartPos`, RaceContext `Slot_Clear`, clCSSceneGetRace
+  `DeleteSprite`, KartMovement `ScaleCollisionVector` / `SetJumpNormal`,
+  RaceVoice `PlayVoice`; CardReward `Shuffle` compiles and differs.
+- EnmyFaceEffect.cpp `RotMtxVec(v, rot)` was `RotMtx(rot, v.x, v.y, v.z)`
+  written out: the three reads in z, y, x order are the arguments being
+  evaluated last to first.
 
 ## More written-out blocks, and one that is not an inline (12-24 22:10Z, fable thread)
 
@@ -8814,7 +8865,7 @@ left as `@9001xx` placeholders were set by hand from
 `tools/data_key_check.py`'s FIX lines, because fix_at_keys skips a unit with
 `extern:` keys). `PtrVec_At` stays the linked name of
 `std::__vector_pod<unsigned long>::at` while game/types/PtrVec.h
-(anon_8021BC44Types.h) still calls it.
+(clCSSceneAccoladeTA_types.h) still calls it.
 
 ## After a header change, run host_check over all units (12-24)
 

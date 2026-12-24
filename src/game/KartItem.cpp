@@ -1571,17 +1571,6 @@ void KartDriver_GetJointMatrix4x3(KartDriver *self, int idx, float out[4][4]) {
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj) {
-    unsigned char result;
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
 static inline float (*JointMatrix_p8(HSD_JObj *jobj))[4] {
     return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
@@ -1641,11 +1630,11 @@ float (*KartDriver_GetJointByIdx_p8(KartDriver *driver, int idx))[4] {
     return 0;
 }
 
-void *KartDriver_GetKartRootMtx(KartDriver *self) {
+float *KartDriver_GetKartRootMtx(KartDriver *self) {
     if (self->model == 0 || self->driver == 0) {
         return 0;
     }
-    return self->model->GetJObjLocalMatrix();
+    return self->model->GetJObjLocalMatrix()[0];
 }
 
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);

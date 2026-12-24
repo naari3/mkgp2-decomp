@@ -1,5 +1,5 @@
-#ifndef GAME_ANON_8021BC44_TYPES_H
-#define GAME_ANON_8021BC44_TYPES_H
+#ifndef GAME_CLCSSCENEACCOLADETA_TYPES_H
+#define GAME_CLCSSCENEACCOLADETA_TYPES_H
 #include "game/ItemDisplay.h"
 
 #include "game/misc3d/Backup_Region.h"

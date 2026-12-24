@@ -1464,7 +1464,6 @@ extern void ClRomTable_PurgeAll();
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/MemoryManager_Alloc.h"
-extern void Path_ResetCursorForKart(PathManager *, int);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
@@ -1521,7 +1520,7 @@ static inline void RRDestroyRival(RIRival *rival)
 {
     if (rival) {
         if (rival->path && rival->pathSlot >= 0)
-            Path_ResetCursorForKart(rival->path, rival->pathSlot);
+            rival->path->ResetCursorForKart(rival->pathSlot);
         delete rival->car;
         if (rival->follower)
             MemoryManager_TimedFree(rival->follower);

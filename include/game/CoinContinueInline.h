@@ -4,7 +4,7 @@
 
 /*
  * CoinContinue (the coin continue panel of the time attack result scene;
- * class in game/anon_8021BC44Types.h): its members, inline. The target
+ * class in game/clCSSceneAccoladeTA_types.h): its members, inline. The target
  * has their code in a group of its own behind the scene's (a header's
  * section under -sym on) and their exception tables behind the first user
  * of each: the destructor behind the scene's, Draw behind Draw, Update,

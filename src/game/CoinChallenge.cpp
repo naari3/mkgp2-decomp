@@ -387,7 +387,7 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/StrPcbDevice.h"
 #include "game/ItemObjectManager.h"
 extern "C" {
-unsigned char PreloadResource(int res);
+unsigned char PreloadResource(int id);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 }
@@ -648,7 +648,7 @@ int clCGameYI::Update() {
                 }
                 SaveResult(awards, won);
                 icons->exiting = 1;
-                CObj_SetMode(scene, 1);
+                scene->SetMode(1);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) return TransitionToResult();
             ++resultFrames;

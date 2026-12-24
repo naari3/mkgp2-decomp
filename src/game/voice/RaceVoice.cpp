@@ -12,6 +12,7 @@ static short g_charRaceStartModeVoices[52] = { 132, 133, 136, 134, 138, 139, 137
 static float g_goalFanfareTriggerLines[512] = { 1768.47f, 537.839f, 910.367f, 450.83f, 2327.661f, -1688.69f, 1387.028f, -1583.92f, 1768.47f, 537.839f, 910.367f, 450.83f, 2004.455f, -3602.7f, 2018.97f, -4468.24f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -2499.69f, -1578.18f, -1970.73f, -2267.08f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, -1718.41f, 937.3354f, -1715.02f, -283.698f, -372.723f, -5426.9f, -1293.21f, -4873.8f, 8439.728f, -6645.35f, 9035.791f, -5961.93f, -3173.68f, -1498.61f, -2889.98f, -415.478f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, -1394.63f, -18747.8f, -1958.05f, -19267.4f, -926.751f, -7806.82f, -1506.46f, -7715.82f, -3079.45f, -8685.95f, -2619.22f, -9267.82f, -411.811f, -8151.07f, 435.6408f, -8133.84f, 2313.279f, -506.541f, 2089.377f, -1168.07f, 2465.689f, -8110.1f, 2437.364f, -7412.06f, 495.9469f, 371.7117f, 771.0945f, -561.351f, 3447.454f, -5925.11f, 2267.49f, -5963.47f, 2289.338f, -278.388f, 1357.019f, -439.24f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1477.977f, -1086.33f, 1569.586f, -225.64f, 2039.702f, -3493.85f, 2901.47f, -3575.89f, 1307.852f, -167.173f, 642.7135f, -160.669f, 1307.852f, -167.173f, 642.7135f, -160.669f, 81.02992f, 212.7279f, 325.296f, -183.095f, -3424.34f, -1965.88f, -3122.19f, -2780.18f, 422.1387f, -586.08f, 1156.084f, -293.059f, -442.132f, -4376.9f, -143.52f, -5104.31f, 4146.43f, -2725.37f, 3120.056f, -2971.09f, -442.132f, -4376.9f, -143.52f, -5104.31f, -3382.3f, 1047.152f, -3328.33f, -197.575f, -507.264f, -6700.62f, -1518.9f, -6342.8f, 7893.967f, -5246.43f, 8799.753f, -5160.63f, -5191.15f, -888.452f, -4037.15f, -508.203f, 1453.551f, 1651.29f, 2121.119f, 1898.849f, 595.993f, -2113.38f, 578.8952f, -1400.16f, 1696.317f, 3138.992f, 1898.459f, 2522.139f, 595.993f, -2113.38f, 578.8952f, -1400.16f, -4251.7f, 5244.699f, -4236.56f, 5916.27f, -5109.94f, -1661.52f, -5115.71f, -2404.49f, -5108.88f, 3315.92f, -5090.44f, 2727.839f, -4198.52f, -16.0238f, -4218.51f, -737.213f, -2283.92f, -18182.8f, -2666.08f, -18844.9f, -1423.65f, -10693.5f, -2111.94f, -10358.0f, -4149.32f, -9338.81f, -3734.09f, -9933.46f, -311.693f, -9998.22f, 528.7855f, -10093.0f, 3436.173f, -854.175f, 3213.157f, -1516.43f, 3971.32f, -8053.58f, 3794.392f, -7383.35f, 2745.075f, 122.4011f, 2436.26f, -817.229f, 3552.8f, -5435.13f, 2463.34f, -4980.31f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1768.47f, 537.839f, 910.367f, 450.83f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -959.082f, -915.382f, -1142.53f, -456.645f, -4028.9f, -2309.89f, -4848.1f, -2601.32f, 878.6921f, -1208.36f, 1668.684f, -1202.45f, -1178.01f, -3631.78f, -613.541f, -4185.75f, 3112.141f, -1494.67f, 2122.698f, -1837.4f, -1178.01f, -3631.78f, -613.541f, -4185.75f, -5191.15f, -888.452f, -4037.15f, -508.203f, -2012.26f, -7718.03f, -1911.64f, -6662.13f, 7518.811f, -4332.61f, 8365.833f, -3857.38f, -3382.3f, 1047.152f, -3328.33f, -197.575f, 1454.335f, 925.94f, 1945.066f, 408.1282f, 2237.439f, -1122.5f, 1524.218f, -1105.68f, 3132.154f, 1820.31f, 2401.135f, 2248.334f, 582.4063f, -4297.33f, 1156.203f, -3674.28f, -3507.08f, 5742.808f, -4236.56f, 5916.27f, -5090.24f, -1038.67f, -5110.89f, -1788.98f, -4784.94f, 2519.878f, -4486.33f, 2022.656f, -4164.36f, 574.0964f, -4192.53f, 93.8864f, -2553.5f, -18130.8f, -3273.32f, -1.822e+04f, -2565.48f, -12370.9f, -3097.81f, -1.182e+04f, -5645.01f, -10269.5f, -5260.8f, -10898.3f, -265.719f, -12541.3f, -710.87f, -12282.9f, 4494.828f, -1304.81f, 4077.423f, -1862.79f, 5071.05f, -6115.7f, 4389.039f, -6132.64f, 5103.855f, -930.745f, 4275.844f, -1468.29f, 3849.692f, -4468.14f, 2717.474f, -4133.68f, -88.6484f, 2102.789f, 209.9257f, 1945.856f, -157.007f, -909.628f, 166.0061f, -909.628f, -88.6484f, 2102.789f, 209.9257f, 1945.856f, -157.007f, -909.628f, 166.0061f, -909.628f, -289.884f, 1746.578f, 194.6254f, 1535.0f, 163.4106f, -1634.0f, -274.662f, -1634.0f, -289.884f, 1746.578f, 194.6254f, 1535.0f, -701.134f, -1184.45f, -862.174f, -840.944f, -382.308f, 1208.842f, 142.5021f, 1208.842f, 111.553f, -2307.6f, -440.423f, -2307.6f, -382.308f, 1208.842f, 142.5021f, 1208.842f, 111.553f, -2307.6f, -440.423f, -2307.6f, -510.573f, -170.11f, -520.472f, 348.0672f, -138.233f, -3513.97f, -648.316f, -3638.31f, -4085.27f, -6283.7f, -3157.62f, -6204.83f, -1962.37f, -2567.07f, -2445.23f, -1988.6f, -6.149f, 1931.34f, -6.149f, 2349.86f, -1365.07f, -882.9f, -951.163f, -882.9f, -6.149f, 1931.34f, -6.149f, 2349.86f, -1365.07f, -247.41f, -951.163f, -211.129f, 4151.31f, 1983.777f, 3725.211f, 2985.777f, 4751.523f, -1775.71f, 5199.084f, -1775.71f, 4151.31f, 1983.777f, 3725.211f, 2985.777f, 4751.523f, -1775.71f, 5199.084f, -1775.71f, -1078.92f, -704.0f, 161.1272f, -704.0f, -1078.92f, -4822.44f, 161.1272f, -4822.44f, -1078.92f, -704.0f, 161.1272f, -704.0f, -1078.92f, -4822.44f, 161.1272f, -4822.44f, 815.8426f, -1950.77f, 377.1053f, -1950.77f, 425.9941f, -6208.62f, 795.9836f, -6208.62f, 815.8426f, -1950.77f, 377.1053f, -1950.77f, 425.9941f, -6208.62f, 795.9836f, -6208.62f };
 static float g_voiceGoalTriggerLines[384] = { 1768.47f, 537.839f, 910.367f, 450.83f, 2327.661f, -1688.69f, 1387.028f, -1583.92f, 1768.47f, 537.839f, 910.367f, 450.83f, 2004.455f, -3602.7f, 2018.97f, -4468.24f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -2499.69f, -1578.18f, -1970.73f, -2267.08f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, -1718.41f, 937.3354f, -1715.02f, -283.698f, -372.723f, -5426.9f, -1293.21f, -4873.8f, 8439.728f, -6645.35f, 9035.791f, -5961.93f, -3173.68f, -1498.61f, -2889.98f, -415.478f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, -1394.63f, -18747.8f, -1958.05f, -19267.4f, -926.751f, -7806.82f, -1506.46f, -7715.82f, -3079.45f, -8685.95f, -2619.22f, -9267.82f, -411.811f, -8151.07f, 435.6408f, -8133.84f, 2313.279f, -506.541f, 2089.377f, -1168.07f, 2465.689f, -8110.1f, 2437.364f, -7412.06f, 495.9469f, 371.7117f, 771.0945f, -561.351f, 3447.454f, -5925.11f, 2267.49f, -5963.47f, 2289.338f, -278.388f, 1357.019f, -439.24f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1477.977f, -1086.33f, 1569.586f, -225.64f, 2039.702f, -3493.85f, 2901.47f, -3575.89f, 1307.852f, -167.173f, 642.7135f, -160.669f, 1307.852f, -167.173f, 642.7135f, -160.669f, 81.02992f, 212.7279f, 325.296f, -183.095f, -3424.34f, -1965.88f, -3122.19f, -2780.18f, 422.1387f, -586.08f, 1156.084f, -293.059f, -442.132f, -4376.9f, -143.52f, -5104.31f, 4146.43f, -2725.37f, 3120.056f, -2971.09f, -442.132f, -4376.9f, -143.52f, -5104.31f, -3382.3f, 1047.152f, -3328.33f, -197.575f, -507.264f, -6700.62f, -1518.9f, -6342.8f, 7893.967f, -5246.43f, 8799.753f, -5160.63f, -5191.15f, -888.452f, -4037.15f, -508.203f, 1453.551f, 1651.29f, 2121.119f, 1898.849f, 595.993f, -2113.38f, 578.8952f, -1400.16f, 1696.317f, 3138.992f, 1898.459f, 2522.139f, 595.993f, -2113.38f, 578.8952f, -1400.16f, -4251.7f, 5244.699f, -4236.56f, 5916.27f, -5109.94f, -1661.52f, -5115.71f, -2404.49f, -5108.88f, 3315.92f, -5090.44f, 2727.839f, -4198.52f, -16.0238f, -4218.51f, -737.213f, -2283.92f, -18182.8f, -2666.08f, -18844.9f, -1423.65f, -10693.5f, -2111.94f, -10358.0f, -4149.32f, -9338.81f, -3734.09f, -9933.46f, -311.693f, -9998.22f, 528.7855f, -10093.0f, 3436.173f, -854.175f, 3213.157f, -1516.43f, 3971.32f, -8053.58f, 3794.392f, -7383.35f, 2745.075f, 122.4011f, 2436.26f, -817.229f, 3552.8f, -5435.13f, 2463.34f, -4980.31f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1768.47f, 537.839f, 910.367f, 450.83f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -959.082f, -915.382f, -1142.53f, -456.645f, -4028.9f, -2309.89f, -4848.1f, -2601.32f, 878.6921f, -1208.36f, 1668.684f, -1202.45f, -1178.01f, -3631.78f, -613.541f, -4185.75f, 3112.141f, -1494.67f, 2122.698f, -1837.4f, -1178.01f, -3631.78f, -613.541f, -4185.75f, -5191.15f, -888.452f, -4037.15f, -508.203f, -2012.26f, -7718.03f, -1911.64f, -6662.13f, 7518.811f, -4332.61f, 8365.833f, -3857.38f, -3382.3f, 1047.152f, -3328.33f, -197.575f, 1454.335f, 925.94f, 1945.066f, 408.1282f, 2237.439f, -1122.5f, 1524.218f, -1105.68f, 3132.154f, 1820.31f, 2401.135f, 2248.334f, 582.4063f, -4297.33f, 1156.203f, -3674.28f, -3507.08f, 5742.808f, -4236.56f, 5916.27f, -5090.24f, -1038.67f, -5110.89f, -1788.98f, -4784.94f, 2519.878f, -4486.33f, 2022.656f, -4164.36f, 574.0964f, -4192.53f, 93.8864f, -2553.5f, -18130.8f, -3273.32f, -1.822e+04f, -2565.48f, -12370.9f, -3097.81f, -1.182e+04f, -5645.01f, -10269.5f, -5260.8f, -10898.3f, -265.719f, -12541.3f, -710.87f, -12282.9f, 4494.828f, -1304.81f, 4077.423f, -1862.79f, 5071.05f, -6115.7f, 4389.039f, -6132.64f, 5103.855f, -930.745f, 4275.844f, -1468.29f, 3849.692f, -4468.14f, 2717.474f, -4133.68f };
 static float g_voiceGoalLines[128] = { -201.18f, -213.533f, 183.614f, -230.03398f, 153.282f, 1636.7032f, -284.2171f, 1636.4587f, -201.18f, -213.533f, 183.614f, -230.03398f, 153.282f, 1636.7032f, -284.2171f, 1636.4587f, -260.498f, -1407.86f, 322.4785f, -1417.255f, 1083.0388f, 721.842f, 588.741f, 670.6726f, -1779.859f, -1278.534f, -1478.817f, -1522.087f, 234.432f, 1257.713f, -265.4083f, 1283.768f, -185.34f, -3026.755f, 249.0038f, -3029.839f, -409.3689f, 1324.764f, 16.5604f, 1348.2292f, -185.34f, -3026.755f, 249.0038f, -3029.839f, -409.3689f, 1324.764f, 16.5604f, 1348.2292f, -45.821f, -3568.114f, -643.736f, -3793.785f, -1006.581f, -164.576f, -992.863f, 222.0674f, -2587.469f, -2887.962f, -2846.327f, -2383.6433f, 9641.412f, -6800.125f, 10143.142f, -6793.339f, -950.045f, -528.08f, -1393.861f, -519.7816f, 365.9475f, 1892.796f, 370.2835f, 2354.19f, -950.045f, -528.08f, -1393.861f, -519.7816f, -868.1425f, 1847.723f, -1145.4685f, 2264.767f, 5277.651f, -2485.5781f, 4683.555f, -2458.715f, 5328.101f, 1951.339f, 4731.27f, 1907.893f, 5277.651f, -2485.5781f, 4683.555f, -2458.715f, 5328.101f, 1951.339f, 4731.27f, 1907.893f, -1013.743f, -5897.129f, -594.02f, -6077.016f, -1207.396f, -604.267f, -762.916f, -289.1883f, 120.396f, -6000.453f, -302.7211f, -6198.421f, 339.724f, -417.486f, -93.6626f, -75.2166f, 429.451f, -6503.396f, 783.341f, -6505.9976f, 1903.332f, -1033.349f, 2066.085f, -646.1079f, 429.451f, -6503.396f, 783.341f, -6505.9976f, 3121.5415f, -933.835f, 3228.275f, -577.0184f };
+#include "game/types/PathManager.h"
 #include "game/os_time.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
@@ -1222,21 +1223,6 @@ static inline short Goal_SelectFirst(int character, int id) {
     }
     return voice;
 }
-static inline short Goal_SelectOther(int character, int id) {
-    short *normal = g_characterVoices;
-    short *special = g_characterModeVoices;
-    short voice = 0x43;
-    if (character > -1 && character < 13) {
-        if (g_gameMode == GAMEMODE_VS) {
-            if (id >= 0 && id <= 3)
-                voice = special[character + id * 13];
-            else
-                voice = normal[character];
-        } else
-            voice = normal[character];
-    }
-    return voice;
-}
 static inline int Goal_ParticipantOffset(size_t offset) {
     const unsigned char *entries = (const unsigned char *)&g_raceEntryArray;
     const unsigned char *kartFields = entries + offsetof(RaceEntry, kart);
@@ -1265,15 +1251,14 @@ void RaceVoice_TickGoalFanfare(void) {
     g_voiceQueueTail = 0;
     g_voiceLastTime = OSGetTime();
     if (g_goalFanfareVariant == 1) {
-        if (Race_CompareKartProgress(g_raceRankingPathObject,
-                Goal_Participant(g_lastPlayerIndexCrossingCheckpoint),
+        if (g_raceRankingPathObject->CompareKartProgress(Goal_Participant(g_lastPlayerIndexCrossingCheckpoint),
                 Goal_Participant(g_goalFanfarePlayerIndex)) <= 0) {
             VoiceQueue_Push(0x238, -2, 0, 1);
             VoiceQueue_Push(Goal_SelectFirst(g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].character,
                                 g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].id),
                 -2, 0, 1);
             VoiceQueue_Push(0x280, -2, 0, 1);
-            VoiceQueue_Push(Goal_SelectOther(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
+            VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
                                 g_raceEntryArray[g_goalFanfarePlayerIndex].id),
                 -2, 0, 1);
             VoiceQueue_Push(0x23F, -2, 0, 1);
@@ -1284,13 +1269,13 @@ void RaceVoice_TickGoalFanfare(void) {
             VoiceQueue_Push(0x280, -2, 0, 1);
             entry = RaceVoice_FindByRank(1);
             if (entry && entry->participant)
-                VoiceQueue_Push(Goal_SelectOther(entry->character, entry->id), -2, 0, 1);
+                VoiceQueue_Push(SpriteVoice_Select(entry->character, entry->id), -2, 0, 1);
             entry = RaceVoice_FindByRank(2);
             if (entry && entry->participant)
-                VoiceQueue_Push(Goal_SelectOther(entry->character, entry->id), -2, 0, 1);
+                VoiceQueue_Push(SpriteVoice_Select(entry->character, entry->id), -2, 0, 1);
             entry = RaceVoice_FindByRank(3);
             if (entry && entry->participant)
-                VoiceQueue_Push(Goal_SelectOther(entry->character, entry->id), -2, 0, 1);
+                VoiceQueue_Push(SpriteVoice_Select(entry->character, entry->id), -2, 0, 1);
             VoiceQueue_Push(0x241, -2, 0, 1);
         }
         return;
@@ -1303,7 +1288,7 @@ void RaceVoice_TickGoalFanfare(void) {
         VoiceQueue_Push(Goal_SelectFirst(g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].character,
                             g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].id),
             -2, 0, 1);
-        VoiceQueue_Push(Goal_SelectOther(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
+        VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
                             g_raceEntryArray[g_goalFanfarePlayerIndex].id),
             -2, 0, 1);
         VoiceQueue_Push(0x239, -2, 0, 1);
@@ -1337,8 +1322,7 @@ void RaceVoice_TickGoalFanfare(void) {
             else
                 VoiceQueue_Push(0x23D, -2, 0, 1);
         } else if (g_gameMode != GAMEMODE_VS) {
-            comparison = Race_CompareKartProgress(g_raceRankingPathObject,
-                Goal_Participant(g_lastPlayerIndexCrossingCheckpoint),
+            comparison = g_raceRankingPathObject->CompareKartProgress(Goal_Participant(g_lastPlayerIndexCrossingCheckpoint),
                 Goal_ParticipantOffset(playerOffset));
             if (player != 0 && comparison <= 0) {
                 VoiceQueue_Push(0x238, -2, 0, 1);
@@ -1346,7 +1330,7 @@ void RaceVoice_TickGoalFanfare(void) {
                                     g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].id),
                     -2, 0, 1);
                 VoiceQueue_Push(0x280, -2, 0, 1);
-                VoiceQueue_Push(Goal_SelectOther(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
+                VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_goalFanfarePlayerIndex].character,
                                     g_raceEntryArray[g_goalFanfarePlayerIndex].id),
                     -2, 0, 1);
                 VoiceQueue_Push(0x23F, -2, 0, 1);
@@ -1375,21 +1359,6 @@ extern signed char g_goalFanfarePhase;
 extern int g_goalFanfarePlayerId;
 extern OSTime g_goalFanfarePhaseTime, g_goalCloseCallTime;
 
-static inline short SelectEvent(int character, int id) {
-    short *normal = g_charGoalVoices;
-    short *special = g_charGoalModeVoices;
-    short voice = 0x43;
-    if (character > -1 && character < 13) {
-        if (g_gameMode == GAMEMODE_VS) {
-            if (id >= 0 && id <= 3)
-                voice = special[character + id * 13];
-            else
-                voice = normal[character];
-        } else
-            voice = normal[character];
-    }
-    return voice;
-}
 void RaceVoice_TickHitVictimCall(void) {
     unsigned char pushed = 0;
     OSTime now = OSGetTime();
@@ -1478,7 +1447,7 @@ void RaceVoice_TickHitVictimCall(void) {
     if (!pushed && g_currentVoiceStreamHandle == -1) {
         for (i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].announced) {
-                VoiceQueue_Push(SelectEvent(g_raceEntryArray[i].character, g_raceEntryArray[i].id), -1, 0, 1);
+                VoiceQueue_Push(Goal_SelectFirst(g_raceEntryArray[i].character, g_raceEntryArray[i].id), -1, 0, 1);
                 if (g_voiceTickCounter % 2 == 0)
                     pushed = VoiceQueue_Push(0x233, -1, 0, 1);
                 else
@@ -2501,7 +2470,7 @@ void RaceVoice_TickMidRaceCall(void) {
                             second = j;
                     }
                 }
-                gap = Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second]));
+                gap = g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second]));
                 if (gap >= 7) {
                     if (g_voiceTickCounter % 3 == 0) {
                         QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
@@ -2545,7 +2514,7 @@ void RaceVoice_TickMidRaceCall(void) {
                             third = j;
                     }
                 }
-                if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[third])) <= 0) {
+                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[third])) <= 0) {
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[first]));
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
@@ -2557,7 +2526,7 @@ void RaceVoice_TickMidRaceCall(void) {
                     g_voiceMidRaceIndex++;
                     return;
                 }
-                if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) >= 7) {
+                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) >= 7) {
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
                     if (g_voiceTickCounter % 2 == 0) {
                         QUEUE_VOICE(0x1A5);
@@ -2567,7 +2536,7 @@ void RaceVoice_TickMidRaceCall(void) {
                     g_voiceMidRaceIndex++;
                     return;
                 }
-                if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second])) >= 7 && Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) <= 0) {
+                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second])) >= 7 && g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) <= 0) {
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
                     if (g_voiceTickCounter % 2 == 0) {
@@ -2578,7 +2547,7 @@ void RaceVoice_TickMidRaceCall(void) {
                     g_voiceMidRaceIndex++;
                     return;
                 }
-                if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second])) >= 7 && Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) >= 7) {
+                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second])) >= 7 && g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) >= 7) {
                     if (g_voiceTickCounter % 3 == 0) {
                         QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
                         QUEUE_VOICE(0x1A3);
@@ -2786,26 +2755,8 @@ void RaceVoice_TickFinalLapCall(void) {
 
 extern unsigned char g_voiceFirstLapCallDone;
 extern int g_voiceFirstLapCount;
-static inline void AdvanceGoalLine(float **line) {
-*line += (g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4;
-}
 static inline float *GetGoalLine(void) {
     return &g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4];
-}
-static inline short SelectKartVoice(int character, int id) {
-    short *normal = g_characterVoices;
-    short *special = g_characterModeVoices;
-    short voice = 0x43;
-    if (character > -1 && character < 13) {
-        if (g_gameMode == GAMEMODE_VS) {
-            if (id >= 0 && id <= 3)
-                voice = special[character + id * 13];
-            else
-                voice = normal[character];
-        } else
-            voice = normal[character];
-    }
-    return voice;
 }
 void RaceVoice_TickFirstLapCall(void) {
 
@@ -2839,11 +2790,11 @@ void RaceVoice_TickFirstLapCall(void) {
                     if (RaceVoice_EntryCrossedSegment(GetGoalLine(), &g_raceEntryArray[i]) && !g_raceEntryArray[i].silent) {
                         switch (g_voiceTickCounter % 3) {
                         case 0:
-                            RaceVoice_Push(SelectKartVoice(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
+                            RaceVoice_Push(SpriteVoice_Select(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
                             RaceVoice_Push(0x198, 1, 0, 0);
                             break;
                         case 1:
-                            RaceVoice_Push(SelectKartVoice(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
+                            RaceVoice_Push(SpriteVoice_Select(g_raceEntryArray[i].character, g_raceEntryArray[i].id), 1, 0, 0);
                             RaceVoice_Push(0x199, 1, 0, 0);
                             break;
                         default:
@@ -2980,21 +2931,6 @@ static inline unsigned char RaceEvent_Queued(short id) {
     }
     return 0;
 }
-static inline short RaceEvent_Select(int character, int id) {
-    short voice = 0x43;
-    short *normal = g_characterVoices;
-    short *special = g_characterModeVoices;
-    if (character > -1 && character < 13) {
-        if (g_gameMode == GAMEMODE_VS) {
-            if (id >= 0 && id <= 3)
-                voice = special[character + id * 13];
-            else
-                voice = normal[character];
-        } else
-            voice = normal[character];
-    }
-    return voice;
-}
 unsigned char VoiceEvent_PushRace(void) {
     OSTime now;
     int i;
@@ -3006,7 +2942,7 @@ unsigned char VoiceEvent_PushRace(void) {
     }
     if (g_raceEntryArray[g_currentRaceEventPlayer].state == 2) {
         if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
-            RaceEvent_Push(RaceEvent_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
+            RaceEvent_Push(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
             RaceEvent_Push(0x24B, -1, 0, 1);
         }
         g_lastRaceEventVoiceTime = now;
@@ -3014,7 +2950,7 @@ unsigned char VoiceEvent_PushRace(void) {
     }
     if (g_raceEntryArray[g_currentRaceEventPlayer].state == 3) {
         if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
-            RaceEvent_Push(RaceEvent_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
+            RaceEvent_Push(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
             RaceEvent_Push(0x24C, -1, 0, 1);
         }
         g_lastRaceEventVoiceTime = now;
@@ -3024,7 +2960,7 @@ unsigned char VoiceEvent_PushRace(void) {
         if (g_raceEntryArray[i].homingTarget == g_currentRaceEventPlayer) {
             if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
                 if ((float)(OSTicksToMilliseconds(now - g_raceEventRepeatTime)) / 1000.0f >= 6.0f) {
-                    RaceEvent_Push(RaceEvent_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
+                    RaceEvent_Push(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
                     RaceEvent_Push(0x24D, -1, 0, 1);
                     g_raceEventRepeatTime = now;
                 }
@@ -3038,7 +2974,7 @@ unsigned char VoiceEvent_PushRace(void) {
             (const void *)g_raceEntryArray[i].driver ==
                 (const void *)g_raceEntryArray[g_currentRaceEventPlayer].kart) {
             if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
-                RaceEvent_Push(RaceEvent_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
+                RaceEvent_Push(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
                 RaceEvent_Push(0x24E, -1, 0, 1);
             }
             g_lastRaceEventVoiceTime = now;
@@ -3047,7 +2983,7 @@ unsigned char VoiceEvent_PushRace(void) {
     }
     if (g_raceEntryArray[g_currentRaceEventPlayer].present && g_raceEntryArray[g_currentRaceEventPlayer].kind != 0x99) {
         if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
-            RaceEvent_Push(RaceEvent_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
+            RaceEvent_Push(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
             RaceEvent_Push(0x24F, -1, 0, 1);
         }
         g_lastRaceEventVoiceTime = now;
@@ -3055,7 +2991,7 @@ unsigned char VoiceEvent_PushRace(void) {
     }
     if (g_raceEntryArray[g_currentRaceEventPlayer].rival && !RaceEvent_Queued(0x250)) {
         if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
-            RaceEvent_Push(RaceEvent_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
+            RaceEvent_Push(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
             RaceEvent_Push(0x250, -1, 0, 1);
         }
         g_lastRaceEventVoiceTime = now;
@@ -3064,7 +3000,7 @@ unsigned char VoiceEvent_PushRace(void) {
     if ((float)(OSTicksToMilliseconds(now - g_lastRaceEventVoiceTime)) / 1000.0f >= 7.0f) {
         if (!RaceEvent_Queued(0x251) && !RaceEvent_Queued(0x252) && !RaceEvent_Queued(0x253)) {
             if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
-                RaceEvent_Push(RaceEvent_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
+                RaceEvent_Push(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
                 if (g_voiceTickCounter % 3 == 0)
                     RaceEvent_Push(0x251, -1, 0, 1);
                 else if (g_voiceTickCounter % 3 == 1)
@@ -3084,24 +3020,6 @@ extern unsigned char g_voiceGoalTriggered;
 extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_goalTriggerPlayerIndex, g_goalFanfarePlayerId;
 RaceEntry *g_voiceRankEntries[8];
-static inline int Goal_EntryParticipant(RaceEntry *entry) {
-    return entry->kart->participantIndex;
-}
-static inline short Goal_Select(int character, int id) {
-    short *normal = g_characterVoices;
-    short *special = g_characterModeVoices;
-    short voice = 0x43;
-    if (character > -1 && character < 13) {
-        if (g_gameMode == GAMEMODE_VS) {
-            if (id >= 0 && id <= 3)
-                voice = special[character + id * 13];
-            else
-                voice = normal[character];
-        } else
-            voice = normal[character];
-    }
-    return voice;
-}
 static inline void Goal_RoundOffset(int *offset, int reverse) {
 *offset = g_longRoundFlag * 8 + reverse * 4;
 }
@@ -3155,14 +3073,14 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                 unsigned int variant = g_voiceTickCounter % 3;
                 if (variant == 0) {
                     VoiceQueue_Push(0x20D, -1, 0, 1);
-                    VoiceQueue_Push(Goal_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
+                    VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
                     VoiceQueue_Push(0x20E, -1, 0, 1);
                 } else if (variant == 1) {
-                    VoiceQueue_Push(Goal_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
+                    VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
                     VoiceQueue_Push(0x20F, -1, 0, 1);
                     VoiceQueue_Push(0x210, -1, 0, 1);
                 } else {
-                    VoiceQueue_Push(Goal_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
+                    VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
                     VoiceQueue_Push(0x20F, -1, 0, 1);
                     VoiceQueue_Push(0x211, -1, 0, 1);
                 }
@@ -3195,13 +3113,13 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
                 {
                     unsigned int variant = g_voiceTickCounter % 3;
                     if (variant == 0) {
-                        VoiceQueue_Push(Goal_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
+                        VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
                         VoiceQueue_Push(0x219, -1, 0, 1);
                     } else if (variant == 1) {
-                        VoiceQueue_Push(Goal_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
+                        VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
                         VoiceQueue_Push(0x21A, -1, 0, 1);
                     } else {
-                        VoiceQueue_Push(Goal_Select((g_voiceRankEntries[1])->character, (g_voiceRankEntries[1])->id), -1, 0, 1);
+                        VoiceQueue_Push(SpriteVoice_Select((g_voiceRankEntries[1])->character, (g_voiceRankEntries[1])->id), -1, 0, 1);
                         VoiceQueue_Push(0x21B, -1, 0, 1);
                     }
                 }
@@ -3241,10 +3159,10 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
         }
     }
     default: {
-        int diff = Race_CompareKartProgress(g_raceRankingPathObject, Goal_EntryParticipant(g_voiceRankEntries[0]), Goal_EntryParticipant(&g_raceEntryArray[g_taMinLapPlayerIndex]));
+        int diff = g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(g_voiceRankEntries[0]), MidRaceParticipant(&g_raceEntryArray[g_taMinLapPlayerIndex]));
         if (diff < 3) {
             VoiceQueue_Push(0x20D, -1, 0, 1);
-            VoiceQueue_Push(Goal_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
+            VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
             {
                 unsigned int variant = g_voiceTickCounter % 3;
                 if (variant == 0) {
@@ -3257,7 +3175,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
             }
         } else if (diff >= 3) {
             VoiceQueue_Push(0x21F, -1, 0, 1);
-            VoiceQueue_Push(Goal_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
+            VoiceQueue_Push(SpriteVoice_Select(g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), -1, 0, 1);
             {
                 unsigned int variant = g_voiceTickCounter % 3;
                 if (variant == 0) {
@@ -4690,18 +4608,10 @@ static inline void StopVoice(void) {
     g_voiceStreamStartTime = 0;
     g_voiceStreamLastPollTime = 0;
 }
-static inline void StopStream(void) {
-    if (g_currentVoiceStreamHandle != -1) {
-        ClStream_Stop(g_currentVoiceStreamHandle);
-    }
-    g_currentVoiceStreamHandle = -1;
-    g_voiceStreamStartTime = 0;
-    g_voiceStreamLastPollTime = 0;
-}
 static inline void PlayVoice(int id) {
     OSTime now;
     if (g_currentVoiceStreamHandle != -1) {
-        StopStream();
+        StopCurrentVoice();
     }
     g_countdownVoiceId = id;
     g_currentVoiceStreamHandle = ClStream_PlayMono(g_voicePlayCountTable[id].path, 0, 1);
@@ -4896,7 +4806,7 @@ int Race_PerFrameTickAndAudio(void) {
             if (entry->id != -1 && TickPlayerRank(entry) != 0) {
                 for (j = 0; j < 8; j++) {
                     if (entries[j].id != -1 && TickPlayerRank(&entries[j]) == TickRankOf(entry) - 1) {
-                        entry->distance = Race_CompareKartProgress(g_raceRankingPathObject, g_raceEntryArray[j].kart->participantIndex, entry->kart->participantIndex);
+                        entry->distance = g_raceRankingPathObject->CompareKartProgress(g_raceEntryArray[j].kart->participantIndex, entry->kart->participantIndex);
                         if (TickPlayerRank(entry) != entry->previousRank) {
                             entry->hits = 0;
                             entry->previousRank = entry->player;

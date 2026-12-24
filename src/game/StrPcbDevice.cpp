@@ -102,15 +102,6 @@ static inline void StrPcb_SetPositionTargetInline(StrPcb *pcb, int target)
     pcb->dirty = 1;
     pcb->positionTarget = target & 0x3FF;
 }
-static inline u8 StrPcb_HasErrorInt(StrPcb *pcb)
-{
-    if ((int)pcb->errorCode[0] == 'E') {
-        if ((int)pcb->errorCode[1] != '0' || (int)pcb->errorCode[2] != '0') {
-            return 1;
-        }
-    }
-    return pcb->stickyError;
-}
 inline StrPcb::~StrPcb()
 {
     int timeout;
@@ -121,7 +112,7 @@ inline StrPcb::~StrPcb()
         while (linkState != 1) {
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
-            if (commError == 1 || StrPcb_HasErrorInt(this) == 1) {
+            if (commError == 1 || HasErr(this) == 1) {
                 break;
             }
             if (timeout-- < 0) {

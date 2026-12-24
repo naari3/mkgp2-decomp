@@ -704,9 +704,7 @@ static inline void ArmNormalizeCopy(Vec3c* v, const Vec3c* src) {
 // Axis normalization uses zero consistently for the degenerate-vector checks.
 #include "game/MathInline.h"
 static inline void ArmAxisNormalize(Vec3c* v) {
-    float length=MathInline_sqrtf(v->z*v->z+(v->x*v->x+v->y*v->y));
-    if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
-    else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
+    Normalize(v);
 }
 
 /* fakematch (register allocation): the copy of `src` and the cross product share one inline and

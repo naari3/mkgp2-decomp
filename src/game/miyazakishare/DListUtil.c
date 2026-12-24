@@ -771,20 +771,6 @@ static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, B
     }
     return 0;
 }
-static inline void ExtendBounds__DList_Bounds(BoundsVec *lo, BoundsVec *hi, BoundsVec *v) {
-    if (0.0f==lo->x && 0.0f==lo->y && 0.0f==lo->z &&
-        0.0f==hi->x && 0.0f==hi->y && 0.0f==hi->z) {
-        lo->x=v->x; lo->y=v->y; lo->z=v->z;
-        hi->x=v->x; hi->y=v->y; hi->z=v->z;
-    } else {
-        if (v->x<lo->x) lo->x=v->x;
-        if (v->y<lo->y) lo->y=v->y;
-        if (v->z<lo->z) lo->z=v->z;
-        if (v->x>hi->x) hi->x=v->x;
-        if (v->y>hi->y) hi->y=v->y;
-        if (v->z>hi->z) hi->z=v->z;
-    }
-}
 static inline HSD_JObj *GetChild__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->child; }
 static inline HSD_JObj *GetNext__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->next; }
 static inline HSD_JObj *GetParent__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->parent; }
@@ -1385,7 +1371,7 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
             n=GXDATA_U16(p+1);
             p+=3;
             for (i=0;i<n;++i) {
-                if (ReadBoundsPosition__DList_Bounds(p,&v)) ExtendBounds__DList_Bounds(&lo,&hi,&v);
+                if (ReadBoundsPosition__DList_Bounds(p,&v)) Extend__Bounds(&lo,&hi,&v);
                 p+=g_dlistVtxSize;
             }
         }
@@ -2024,18 +2010,10 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
             float nd = -depth;
             float nw = -w;
             float nh = -h;
-            GXFIFO.f32 = nw;
-            GXFIFO.f32 = h;
-            GXFIFO.f32 = nd;
-            GXFIFO.f32 = w;
-            GXFIFO.f32 = h;
-            GXFIFO.f32 = nd;
-            GXFIFO.f32 = w;
-            GXFIFO.f32 = nh;
-            GXFIFO.f32 = nd;
-            GXFIFO.f32 = nw;
-            GXFIFO.f32 = nh;
-            GXFIFO.f32 = nd;
+            GXPosition3f32__DebugDraw(nw, h, nd);
+            GXPosition3f32__DebugDraw(w, h, nd);
+            GXPosition3f32__DebugDraw(w, nh, nd);
+            GXPosition3f32__DebugDraw(nw, nh, nd);
         }
         HSD_StateInvalidate(0x7e);
     }

@@ -32,7 +32,7 @@ void HSD_JObjClearFlags(HSD_JObj *jobj, unsigned int flags);
 #include "game/Cull_SphereInFrustum.h"
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 #include "game/clGame.h"
-float (*KartDriver_GetKartRootMtx(struct KartDriver *kart))[4];
+#include "game/KartItem.h"
 }
 
 /* One joint of a water model and its texture scroll. */
@@ -241,7 +241,7 @@ clWater::~clWater() {
 
 void clWater::Update() {
     struct KartDriver *kart;
-    float (*m)[4];
+    float *m;
     WaterGroup *g;
     WaterItem *e;
 
@@ -249,10 +249,10 @@ void clWater::Update() {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
             m = KartDriver_GetKartRootMtx(kart);
             inside = 1;
-            if (m[0][3] < sBounds[0]) return;
-            if (m[0][3] > sBounds[1]) return;
-            if (m[2][3] < sBounds[2]) return;
-            if (m[2][3] > sBounds[3]) return;
+            if (m[3] < sBounds[0]) return;
+            if (m[3] > sBounds[1]) return;
+            if (m[11] < sBounds[2]) return;
+            if (m[11] > sBounds[3]) return;
         }
         inside = 0;
         for (g = groups; g != 0; g = g->next) {

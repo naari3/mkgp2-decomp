@@ -212,13 +212,7 @@ void BBox::SetBounds(Vec3 *min, Vec3 *max) {
 }
 
 static inline void Base_Dtor(BBox *n) {
-    n->min.x = 0.0f;
-    n->min.y = 0.0f;
-    n->min.z = 0.0f;
-    n->max.x = 0.0f;
-    n->max.y = 0.0f;
-    n->max.z = 0.0f;
-    n->radius = 0.0f;
+    ClearBounds(n);
     g_bboxNodeCount--;
 }
 

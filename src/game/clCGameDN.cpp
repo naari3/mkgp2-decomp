@@ -803,7 +803,7 @@ int clCGameDN::Update() {
                     t->slide = 0.0f;
                     t->exiting = 1;
                 }
-                CObj_SetMode(scene, 1);
+                scene->SetMode(1);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();

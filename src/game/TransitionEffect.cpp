@@ -332,35 +332,14 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
     Mtx44 projection;
     ScreenProjection(projection);
     RouletteQuadCamera(view, 1.5707963705062866);
-    GXSetNumTevStages(1);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_SET);
-    GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    ScreenFlatMaterial(GX_BL_ONE);
     unsigned int a, b, g, r;
     r = (int)Saturate_Double(0.0f, 0.0f, 255.0f);
     c = 255.0f * alpha;
     g = (int)Saturate_Double(c, 0.0f, 255.0f);
     b = (int)Saturate_Double(c, 0.0f, 255.0f);
     a = (int)Saturate_Double(255.0f * (0.7f * alpha), 0.0f, 255.0f);
-    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    float y1, x1, y0, x0;
-    x0 = -320.0f;
-    y0 = -240.0f;
-    x1 = 320.0f;
-    y1 = 240.0f;
-    ScreenPosition(x0, y0);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y0);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y1);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x0, y1);
-    ScreenColor(r,g,b,a);
+    ScreenFlatQuad(r, g, b, a);
     RestoreScreenChannel();
 }
 

@@ -12,7 +12,7 @@
 extern "C" {
 unsigned char g_jyugemuReverseFlagEnabled = 1;
 void __assert(const char *, int, const char *);
-float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
+#include "game/KartItem.h"
 #include "game/clGame.h"
 void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 void Vec3_Normalize(Vec3 *, Vec3 *);
@@ -53,7 +53,7 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
 
 int JyugemuReverseFlag::Tick() {
     float bob;
-    float (*matrix)[4];
+    float *matrix;
     clCamera *camera;
     Vec3 target, eye, direction;
     if (!this->model) return 0;
@@ -75,9 +75,9 @@ int JyugemuReverseFlag::Tick() {
     }
     bob = 40.0f * (float)sin(this->phase);
     matrix = KartDriver_GetKartRootMtx(this->driver);
-    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), matrix[0][3]);
-    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), 28.0f + matrix[1][3] + bob);
-    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), matrix[2][3]);
+    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), matrix[3]);
+    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), 28.0f + matrix[7] + bob);
+    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), matrix[11]);
     camera = GetCourseScene3D();
     if (camera) {
         CObj_GetEyePosition(camera, &eye);

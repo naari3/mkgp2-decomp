@@ -571,7 +571,7 @@ int clGameTimeAttack::Update()
     }
     if (!g_taFirstFrameDone) g_taFirstFrameDone = 1;
     if (demoCamera) {
-        CObj_SetMode(scene, 0);
+        scene->SetMode(0);
         TaBookend *book = TaMode_GetDemoCameraBookend();
         if (book) {
             Vec direction;
@@ -655,7 +655,7 @@ int clGameTimeAttack::Update()
                 TitleStats_FinalizeRace_PlayCountThenTitle(stats);
             }
             hud->ShowFinish();
-            CObj_SetMode(scene, 1);
+            scene->SetMode(1);
             WeatherSystem_OnFinish(1);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;

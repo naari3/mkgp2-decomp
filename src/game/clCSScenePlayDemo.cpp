@@ -296,7 +296,7 @@ unsigned char DemoRace::Tick() {
             RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
-            CObj_SetMode(this->scene, 1);
+            this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(this->flag, g_carObjects[0]->GetDriver());
                 KartMovement_ResetOnGoal(g_carObjects[0]->GetDriver());

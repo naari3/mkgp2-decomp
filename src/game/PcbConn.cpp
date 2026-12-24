@@ -58,7 +58,8 @@ static inline unsigned int TCPConn_SelectMask(unsigned int bit)
          | ((bit >> 8) & 0x0000FF00U) | ((bit >> 24) & 0x000000FFU);
 }
 
-static inline void TCPConn_AddReadSocket(unsigned int *set, int socket)
+/* FD_SET: marks a socket in a select set. */
+static inline void TCPConn_FdSet(unsigned int *set, int socket)
 {
     unsigned int index = (unsigned int)socket >> 5;
     unsigned int mask = TCPConn_SelectMask(1U << (socket & 31));
@@ -76,7 +77,7 @@ static inline unsigned char TCPConn_Readable(int socket)
     if (socket < 0) return ready;
     {
         memset(set, 0, sizeof(set));
-        TCPConn_AddReadSocket(set, socket);
+        TCPConn_FdSet(set, socket);
         result = acSelect(socket + 1, set, 0, 0, &timeout);
         if (result < 0) {
             TCPConn_LogError(result, socket, "select");
@@ -232,19 +233,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 /* Only fields observed by the send path are modeled. */
 
 
-static inline unsigned int TCPConn_SendMask(unsigned int bit)
-{
-    return ((bit << 24) & 0xFF000000U) | ((bit << 8) & 0x00FF0000U)
-         | ((bit >> 8) & 0x0000FF00U) | ((bit >> 24) & 0x000000FFU);
-}
-
-static inline void TCPConn_AddWriteSocket(unsigned int *set, int socket)
-{
-    unsigned int index = (unsigned int)socket >> 5;
-    unsigned int mask = TCPConn_SendMask(1U << (socket & 31));
-    set[index] |= mask;
-}
-
 static inline unsigned char TCPConn_Writable(int socket)
 {
     unsigned int set[8];
@@ -255,12 +243,12 @@ static inline unsigned char TCPConn_Writable(int socket)
     timeout.micros = lbl_806DCF14;
     if (socket < 0) return ready;
     memset(set, 0, sizeof(set));
-    TCPConn_AddWriteSocket(set, socket);
+    TCPConn_FdSet(set, socket);
     result = acSelect(socket + 1, 0, set, 0, &timeout);
     if (result < 0) {
         TCPConn_LogError(result, socket, "select");
         ready = 0;
-    } else if ((set[(unsigned int)socket >> 5] & TCPConn_SendMask(1U << (socket & 31))) == 0) {
+    } else if ((set[(unsigned int)socket >> 5] & TCPConn_SelectMask(1U << (socket & 31))) == 0) {
         ready = 0;
     } else {
         ready = 1;

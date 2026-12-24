@@ -1628,6 +1628,33 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Duplicate file-local inlines folded (12-24 22:35Z, fable thread)
+
+Static inlines only, no symbol changes. voice/RaceVoice.cpp:
+`Goal_SelectOther`, `SelectKartVoice`, `Goal_Select`, `RaceEvent_Select`
+are `SpriteVoice_Select`; `SelectEvent` is `Goal_SelectFirst`;
+`StopStream` is `StopCurrentVoice`. Item.c: `Timer_Tick` is
+`DrawEffect_TickTimer`. kartmove/KartMovement.cpp: `VecSet` is `SetV3`.
+Second pass (same-text inlines, same parameters): DrawEffectKartFx.c
+`SetPosition` is `VfxSlot_SetPositionFromVec_ByValue`; GabyouItem.cpp
+`DecayLifetime` is `TickDecayLifetime`; Item.c
+`ItemCollision_GetContactKart` is `ItemHit_GetContactKart`; KartItem.cpp
+`HSD_JObjMtxIsDirty_p8` is `HSD_JObjMtxIsDirty`; PcbConn.cpp
+`TCPConn_SendMask` is `TCPConn_SelectMask`; StrPcbDevice.cpp
+`StrPcb_HasErrorInt` is `HasErr`; clFlow.cpp `SetPosition` is
+`SpriteObj_SetPos`; KartMovement.cpp `MatrixIdentity` is `Identity`;
+RaceVoice.cpp `AdvanceGoalLine` is `RaceVoice_AdvanceGoalLine` and
+`Goal_EntryParticipant` is `MidRaceParticipant`.
+PcbConn.cpp: `TCPConn_AddReadSocket` and `TCPConn_AddWriteSocket` are
+one inline, `TCPConn_FdSet`. miyazakishare/DListUtil.c:
+`ExtendBounds__DList_Bounds` is `Extend__Bounds`
+(game/DListBoundsPrivate.h).
+EnmyFaceEffect.cpp: `RotMtxVec` is `RotMtx`. DrawEffectKartFx.c:
+`AdvanceTimers` and `Timers` are `DrawEffect_TickTimers`. The port
+patches of RaceVoice.cpp, DrawEffectKartFx.c, GabyouItemHeld.cpp,
+GabyouItem.cpp and Item.c fail on the same number of hunks before and
+after (5, 3, 3, 0, 0); the other units have no patch.
+
 ## Inlines replacing written-out blocks, second batch (12-24 22:10Z, fable thread)
 
 No function was renamed or moved. include/game/CupTileState_private.h is
@@ -2895,3 +2922,13 @@ callers stay void *.
 2026-12-24 (lane 2): 17 RankLog.cpp functions are clRankLog members (types/clRankLog.h); RankLog_InitStartRace is `initStartRace` (the game's own debug string says "clRanklog::initStartRace"), RankLog_Reset `Reset` ("clRanklog::Reset"), the others drop their prefix: TitleStats_ResetRaceStagingState, _CaptureRoundContext, _IncTotalRaces, _MarkAllCoursesClearedIfDistance, _OnItemBoxHit, _IncCurrentRaceScore, _IncPerfectCount, RankLog_OnPlayerVictory, _OnOpponentDefeated, _OnHit, _OnMatchEnd, _OnPlayerDefeated, _UpdateTechnicalFlag, _SetRaceResult, TitleTracker_ResetPerRound. The symbols keep the C names. Callers that call the members: KartChoiceFinish, RaceScene_RenderPass, TaMode_FrameUpdate, clCSSceneNextRace, clCSSceneNextRaceBT, clCSSceneNextRaceGP, clGameBattle, clGameMain. car.cpp (its calls come before its own teSingleton variant), C units and ContinueScene keep the C names; get_title_result, get_title_name(_global), race_result_handler, TitleStats_AccumDistanceCounter and RankLog_OnRoundComplete stay free functions.
 
 2026-12-24 (lane 3): no renames; definitions retyped to the callers' view (same code): GetCourseShortIdByCupAndMirror, Course_GetPreviewAnimId return short; FaceEffect_GetRes, FaceEffect_GetSlotRes, YesNo_IsOpen return unsigned char; Fraction_GetDigit(int, int) returns int.
+2026-12-24 (lane 1): KartDriver_GetKartRootMtx is declared `float *` everywhere (20 declarations had `void *`, `const float *`, `Mtx *`, `float (*)[4]`, BiribiriMtx *); KartItem.cpp returns `GetJObjLocalMatrix()[0]`. Users that indexed it as a matrix index the floats (`m[3]`, `m[7]`, `m[11]`): JyugemuFlag, JyugemuReverseFlag, clCGameDK, clWater, BiribiriLand, clKPChara; the three that pass it on as a matrix cast it (CalcSoundDirection, clCGameMR, ReverseChallenge's BananaField::CheckCollision). 14 local declarations are replaced by game/KartItem.h; car.cpp, clCGameDK, clCGameDN, ti_shared.h and DNFlash_private.h keep one line (KartItem.h clashes with their other views). ChallengeGoalCamera_Update takes `(ChallengeGoalCamera *, clCamera *, const float *)` and its unit includes its header; clCGameKP passes `kartMtx[0]`.
+
+2026-12-24 (lane 1): ReleaseResource / PreloadResource: the local prototypes take the definitions' forms (`int ReleaseResource(int id)`, `unsigned char PreloadResource(int id)`; 9 and 13 files, one at a time, main.dol checked). Left: DrawEffectSpriteFx.c (`void (void *res)` for both) and NamCamFlow_private.h's `void PreloadResource(int)`, which their code needs. Tool: tools/helpers/decl_variants.py lists every function declared with more than one type.
+
+2026-12-24 (lane 2): 5 PathManager.cpp functions are PathManager members (types/PathManager.h); the symbols keep their C names through tools/extab_user_renames.json: Path_LookupMaxProgressOffset = LookupMaxProgressOffset, PathManager_GetEntrySubStruct = GetEntry, PathManager_RefreshFinishPositions = RefreshFinishPositions, Race_CompareKartProgress = CompareKartProgress, Path_ResetCursorForKart = ResetCursorForKart. Callers converted: clCrsDisp, clEnemyFace, clMrrDisp2, RaceScene_RenderPass, clGameBattle, RaceVoice, RivalRun.
+
+2026-12-24 (lane 2): CObj_SetMode is clCamera::SetMode (types/clCamera.h, defined in CObjLineBuffer.cpp); the symbol keeps the C name through tools/extab_user_renames.json, and configure.py adds game/CObjLineBuffer to the plain units that get the rename step (mkgp2-pc's configure.py needs the same line on the next sync).
+
+
+2026-12-24 (lane 3): header include/game/anon_8021BC44Types.h -> include/game/clCSSceneAccoladeTA_types.h, and anon_80224ECC_private.h -> clCSSceneGetRace_private.h (the units they belong to).

@@ -181,10 +181,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                if (w->eff != 0) {
-                    w->eff->finished = 1;
-                }
-                w->eff = 0;
+                Enraku_KillSmoke(w);
                 self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
