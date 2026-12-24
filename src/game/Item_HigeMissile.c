@@ -214,7 +214,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_Container_Free(void *);
+extern void SpriteSlot_Container_Free(struct ItemObject *);
 
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
 {

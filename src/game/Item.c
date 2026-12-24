@@ -24,10 +24,11 @@ C_REGION_BEGIN
 #include "game/types/Vec.h"
 extern void *DrawEffect_SpawnDirect(void *);
 extern void DrawEffect_Free(void *e);
-extern void VfxSlot_BindResource(void *slot, int res);
-extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int enabled);
-extern void VfxSlot_SetRotationXYZFromVec(void *slot, const Vec *rot);
-extern void VfxSlot_SetRotationXYZ(void *slot, float x, float y, float z);
+struct VfxSlot;
+extern void VfxSlot_BindResource(struct VfxSlot *slot, int res);
+extern void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, int enabled);
+extern void VfxSlot_SetRotationXYZFromVec(struct VfxSlot *slot, const Vec *rot);
+extern void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float z);
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
 extern float *KartDriver_GetKartRootMtx(struct KartDriver *driver);

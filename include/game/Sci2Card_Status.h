@@ -9,21 +9,22 @@
 extern "C" {
 #endif
 
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
-unsigned char Sci2Card_IsIdleOrExhausted(void *card);
-unsigned char Sci2Card_IsRetryExhausted(void *card);
-unsigned char Sci2Card_IsStatus1OneTwoThree(void *card);
-unsigned char Sci2Card_IsStatus1Zero(void *card);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus2Five(void *card);
-unsigned char Sci2Card_IsStatus2One(void *card);
-unsigned char Sci2Card_IsStatus2Three(void *card);
-unsigned char Sci2Card_IsStatus2Two(void *card);
-unsigned char Sci2Card_IsStatus3Five(void *);
-unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
-void Sci2Card_ResetRetryCount(void *card);
-void Sci2Card_SendCmdRetry(void *, int);
-unsigned char Sci2Card_SendCmdSpace(void *self);
+struct Sci2Card;
+void Sci2Card_GetResponseStatus(struct Sci2Card *, unsigned char *, unsigned char *, unsigned char *);
+unsigned char Sci2Card_IsIdleOrExhausted(struct Sci2Card *card);
+unsigned char Sci2Card_IsRetryExhausted(struct Sci2Card *card);
+unsigned char Sci2Card_IsStatus1OneTwoThree(struct Sci2Card *card);
+unsigned char Sci2Card_IsStatus1Zero(struct Sci2Card *card);
+unsigned char Sci2Card_IsStatus2A(struct Sci2Card *);
+unsigned char Sci2Card_IsStatus2Five(struct Sci2Card *card);
+unsigned char Sci2Card_IsStatus2One(struct Sci2Card *card);
+unsigned char Sci2Card_IsStatus2Three(struct Sci2Card *card);
+unsigned char Sci2Card_IsStatus2Two(struct Sci2Card *card);
+unsigned char Sci2Card_IsStatus3Five(struct Sci2Card *);
+unsigned char Sci2Card_IsStatusOkNonTerm(struct Sci2Card *card);
+void Sci2Card_ResetRetryCount(struct Sci2Card *card);
+void Sci2Card_SendCmdRetry(struct Sci2Card *, int);
+unsigned char Sci2Card_SendCmdSpace(struct Sci2Card *self);
 
 #ifdef __cplusplus
 }

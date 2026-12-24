@@ -13,7 +13,7 @@ struct KartDriver;
 extern "C" {
 #endif
 
-unsigned char ItemObject_GetWorkByte(void *itemObj, int idx);
+unsigned char ItemObject_GetWorkByte(struct ItemObject *itemObj, int idx);
 void ItemObject_SetHomingTarget(struct ItemObject *obj, struct KartDriver *target);
 void ItemObject_SetDirection(struct ItemObject *obj, Vec v);
 void ItemTracker_AcquireLock(struct ItemObject *self);

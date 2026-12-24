@@ -30,20 +30,20 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #define GetSpawnPosition GetSpawnPosition_Reordered
 #endif
 extern float BuildOrientationFromYaw(float yaw);
-extern void Item_DecayVelocityScalar(void *item, float scalar);
+extern void Item_DecayVelocityScalar(struct ItemObject *item, float scalar);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
+extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_OrbitAnchorKart(void *, float *, int, float, float);
+extern int Item_OrbitAnchorKart(struct ItemObject *, float *, int, float, float);
 static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self, float *offset, int timer) { return Item_OrbitAnchorKart(self, offset, timer, k1, k2); }
 #define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
 #endif
-extern void ItemObject_DecrementCategoryBudget(void *self);
-extern void SpriteSlot_Container_Free(void *self);
+extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
+extern void SpriteSlot_Container_Free(struct ItemObject *self);
 extern void Matrix4_Identity(float *mtx);
 extern void Mtx44_Scale_Uniform(float scale, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);
@@ -58,17 +58,17 @@ extern void DrawEffect_Free(void *effect);
 #include "game/DrawEffectCallbacks.h"
 extern DrawEffect *DrawEffect_SpawnDirect(void *factory);
 extern float FAbs_FloatAsDouble(float x);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int mode);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, struct ItemObject *self, int mode);
 #include "game/ItemAlias.h"
-extern int ItemCollision_Check(void *self);
+extern int ItemCollision_Check(struct ItemObject *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
-extern void ItemHit_Dispatch(void *self, int a, void *pos, int b);
-extern void Item_BounceOffWall(float f1, float f2, void *self, Vec *normal, int a, int b);
-extern int Item_CheckWallCollision(void *self, Vec *outNormal, int mode);
+extern void ItemHit_Dispatch(struct ItemObject *self, int a, void *pos, int b);
+extern void Item_BounceOffWall(float f1, float f2, struct ItemObject *self, Vec *normal, int a, int b);
+extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
-extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
-extern void Item_InitLaunchFromKart(float a, float b, void *self, int mode);
+extern void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int mode);
+extern void Item_InitLaunchFromKart(float a, float b, struct ItemObject *self, int mode);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
 extern float Rand_RangeFloat(float lo, float hi);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

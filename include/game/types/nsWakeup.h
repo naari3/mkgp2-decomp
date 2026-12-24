@@ -54,13 +54,14 @@ extern const char  g_cameraCheckTimeoutMsg[], g_cameraCheckRetryMsg[], g_printer
 extern const char g_printerCheckerMsgs[], g_printerCleaningMsg[], g_printerCleaningErrorMsg[], g_printerExecModeErrorMsg[], lbl_80312F5C[];
 extern const char lbl_80312F8C[], lbl_80312FA0[];
 void DebugPrintf(const char *, ...);
-unsigned char Sci2Card_IsStatusOkNonTerm(void *);
+struct Sci2Card;
+unsigned char Sci2Card_IsStatusOkNonTerm(struct Sci2Card *);
 int Sci2Card_ClassifyStatusToCode();
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 unsigned char Sci2Card_BeginSpace();
 unsigned char Sci2Card_WaitPingStatus();
-void Sci2Card_SendCmdRetry(void *, int);
+void Sci2Card_SendCmdRetry(struct Sci2Card *, int);
 void CardPrintJob_KickFontTransfer();
 unsigned char CardPrintJob_TickFontTransfer(void *);
 void ServiceLatchAux96_Set(int);
