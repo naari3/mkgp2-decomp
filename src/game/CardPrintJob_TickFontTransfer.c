@@ -5,7 +5,6 @@ extern void *CardPrintJob_GetFontPagePayload(int page);
 extern unsigned char Sci2Card_SendCmdPrint(struct Sci2Card *card, int page, void *payload);
 extern unsigned int OSGetTick(void);
 
-extern int g_cardCmdStep;
 #include "game/Sci2CardRW.h"
 extern unsigned int g_cardFontTransferStartTick;
 

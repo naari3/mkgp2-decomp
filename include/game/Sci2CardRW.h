@@ -44,4 +44,20 @@ extern int g_printFontPage;
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern unsigned char g_cardCmdResult;
+extern int g_cardCmdRetriesLeft;
+extern int g_cardCmdStep;
+extern unsigned char g_cardInReader;
+extern int g_cardPrintErrorCode;
+extern unsigned char g_cardReceiptTestFlag;
+extern int g_cardUnpackStatus;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_SCI2CARDRW_H */
