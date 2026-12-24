@@ -6984,6 +6984,22 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## An initialised all-float struct is copied as words (12-24 18:05Z, fable thread)
+
+GC/2.6 copies `Vec a = *p;` (initialisation of a plain struct of three
+floats) with `lwz`/`stw`, and `a = *p;` (assignment) with `lfs`/`stfs`.
+DrawEffectPool.cpp had the word copies written by hand: an `operator=` and
+a copy constructor that went through `*(int *)&x`, plus a CameraInputs
+class whose constructor ordered the two copies. Plain `MgrVec` with
+`MgrVec eye = *position; MgrVec lookAt = *target; BuildCamera(eye, lookAt);`
+in VfxSlotMgr_Update is the same object. Stack slots follow the order the
+objects are created in: the first initialised local has the lowest
+address, the copy made for a by-value parameter of an inline comes after
+the caller's locals when the locals live in another inline (17 lines of
+slot numbers off), and before them when they are the function's own.
+Not removable: clTPLLoad.cpp RotData::operator= (a four-float loop, the
+compiler's own is 16 bytes longer).
+
 ## Unmarked gotos looked at (12-24 18:00Z, fable thread)
 
 60 `goto` lines in the fable lane's units have no mark near them. Read by
