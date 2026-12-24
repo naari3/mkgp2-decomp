@@ -6984,6 +6984,35 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Scans for written-out inlines and duplicate inlines (12-24 22:35Z, fable thread)
+
+Three mechanical scans, each followed by "replace one thing, compile the
+unit alone, keep it when every section hash is the same":
+
+- A static inline whose statements appear, line for line, inside another
+  function of the same file (35 hits, 11 units changed). Kept:
+  CarBodyDamage `Normalize`, DrawEffectKartFx (ten more timer blocks,
+  written `if (t) --t;`, are `DrawEffect_TickTimers`; the local
+  `AdvanceTimers` and `Timers` are gone), GabyouItem `MarkFinished`,
+  GabyouItemHeld `Finish`, GabyouItemUpdate `Retire`, Enraku
+  `Enraku_KillSmoke`, GreenShell `GreenShell_Spin`, TransitionEffect
+  `ScreenFlatQuad`. Not the same object: CarBodyDamage `*Mtx_Identity`
+  and `SetVector`, EnmyFaceEffect `MakeMtx`, Dossun `Dossun_Kick`,
+  ItemSelectChildSprite `SetPartPos`, RaceContext `Slot_Clear`,
+  TransitionEffect `*Camera` and `ScreenTexturedMaterial`, RaceVoice
+  `StopVoice`.
+- Two inlines of one file with the same body (merged units keep one per
+  old file). Folded: RaceVoice.cpp `Goal_SelectOther`, `SelectKartVoice`,
+  `Goal_Select`, `RaceEvent_Select` into `SpriteVoice_Select`,
+  `SelectEvent` into `Goal_SelectFirst`, `StopStream` into
+  `StopCurrentVoice`; Item.c `Timer_Tick` into `DrawEffect_TickTimer`;
+  KartMovement.cpp `VecSet` into `SetV3`. NOT foldable although the text
+  is the same: RaceVoice.cpp `TickCharacter` (declares `voice` first) and
+  `RaceVoice_Character` as a forwarder.
+- EnmyFaceEffect.cpp `RotMtxVec(v, rot)` was `RotMtx(rot, v.x, v.y, v.z)`
+  written out: the three reads in z, y, x order are the arguments being
+  evaluated last to first.
+
 ## More written-out blocks, and one that is not an inline (12-24 22:10Z, fable thread)
 
 - Item_BikuuriBall.c: the five burst blocks of the tick are one inline,

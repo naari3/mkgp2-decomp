@@ -169,9 +169,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
         }
         break;
     }
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
+    Finish(item);
 }
 }
 
@@ -227,9 +225,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         decrement = 0.05f;
         item->sprite.alpha = lifetime - decrement;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Finish(item);
             return;
         }
     }

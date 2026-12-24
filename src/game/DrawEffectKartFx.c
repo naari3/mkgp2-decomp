@@ -339,13 +339,6 @@ static inline void GrowToLimit(float *value, float step, float limit) {
     if (maximum < *value) *value = maximum;
 }
 
-static inline void AdvanceTimers(DrawEffect *effect) {
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-}
-
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 
@@ -365,13 +358,6 @@ static inline void FreeBoostChildren(DrawEffectLinks *payload) {
     }
 }
 
-
-static inline void Timers(DrawEffect *effect) {
-    if (effect->timers[0] != 0) --effect->timers[0];
-    if (effect->timers[1] != 0) --effect->timers[1];
-    if (effect->timers[2] != 0) --effect->timers[2];
-    if (effect->timers[3] != 0) --effect->timers[3];
-}
 
 extern void KartFx_DriftPuffParticleTick(DrawEffect *effect);
 
@@ -2868,10 +2854,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     Matrix4_PreMultiplyRotY(effect->rot.y, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
     DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_BurnoutChargeTick(DrawEffect *e) {
@@ -3237,10 +3220,7 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, screen);
     if (effect->driver->effectsEnabled == 0) effect->slot.visible = 0;
     else effect->slot.visible = 1;
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
 }
 
 /* KartFx_DispatchGroupA: the kart effect controller (KartFxState) spawns
@@ -3438,10 +3418,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
     if (effect->flags[0] >= 0) SoundMgr_PlaySE_WithChannel(0x61, effect->pos, effect->flags[0]);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_DriftPuffTick(DrawEffect *effect) {
@@ -3492,7 +3469,7 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
     }
     DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, base);
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
-    Timers(effect);
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
@@ -3536,7 +3513,7 @@ void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    Timers(effect);
+    DrawEffect_TickTimers(effect->timers);
 }
 
 const float g_flashOrbitParams[4] = { 0.3f, -0.3f, -1.0f, 1.0f };
@@ -3618,10 +3595,7 @@ void KartFx_JumpLandPuffTick(DrawEffect *effect) {
         }
         break;
     }
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
@@ -3662,10 +3636,7 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
 }
@@ -3829,7 +3800,7 @@ void KartFx_Slot50_RingExplodeTick(DrawEffect *effect) {
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
-    AdvanceTimers(effect);
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
@@ -3872,7 +3843,7 @@ void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
-    AdvanceTimers(effect);
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_RingExplodeRayTick(DrawEffect *effect) {
@@ -3905,7 +3876,7 @@ void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
-    AdvanceTimers(effect);
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_Slot68_JumpDustSpawner(DrawEffect *effect) {
@@ -4119,10 +4090,7 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
     else VfxSlot_SetScaleUniform(scale, &effect->slot);
     if (effect->driver->effectsEnabled == 0) effect->slot.visible = 0;
     else effect->slot.visible = 1;
-    if (effect->timers[0] != 0) --effect->timers[0];
-    if (effect->timers[1] != 0) --effect->timers[1];
-    if (effect->timers[2] != 0) --effect->timers[2];
-    if (effect->timers[3] != 0) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
 }
 
 void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
@@ -4292,10 +4260,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
 }
 
 /* DrawEffect_Cb_KartWheel_DualSpawn (0x800B7C9C): parent of two wheel

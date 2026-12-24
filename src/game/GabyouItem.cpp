@@ -230,9 +230,7 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     if (context->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            MarkFinished(item);
             return;
         }
     }
@@ -288,9 +286,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     }
     if (context->timers[0] == 0) {
         if (DecayLifetime(item, 0.05f)) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            MarkFinished(item);
             return;
         }
     }

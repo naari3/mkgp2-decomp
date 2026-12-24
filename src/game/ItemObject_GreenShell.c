@@ -383,10 +383,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         if (1.0471973f < w->spin) {
             w->spin = 1.0471973f;
         }
-        self->rotation.y = BuildOrientationFromYaw(self->rotation.y + w->spin);
-        w->phase = BuildOrientationFromYaw(0.5235987f + w->phase);
-        self->rotation.x = 0.785398f * sinf(w->phase);
-        Item_DecayVelocityScalar(self, 1.75f);
+        GreenShell_Spin(self, w);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:

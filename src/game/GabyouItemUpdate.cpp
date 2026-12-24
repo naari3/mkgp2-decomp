@@ -164,9 +164,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 break;
             case 2:
                 context->launch = 0;
-                item->sprite.animated = 0;
-                item->state = ITEM_STATE_DONE;
-                item->step = ITEM_STEP_SETUP;
+                Retire(item);
                 break;
             }
             break;

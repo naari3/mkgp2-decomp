@@ -2351,13 +2351,6 @@ extern signed char ItemClass_GetCategory(int idx);
 extern void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
 }
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -2496,7 +2489,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         return 0;
     }
     w = &self->common;
-    Timer_Tick(&w->hitCooldown);
+    DrawEffect_TickTimer(&w->hitCooldown);
     if (!ItemCollision_IsContactActive(self)) {
         return 0;
     }

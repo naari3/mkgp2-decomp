@@ -321,12 +321,6 @@ extern "C" {
 #include "game/types/Vec3.h"
 extern const float lbl_806D9700;
 
-static inline void VecSet(Vec3 *d, float x, float y, float z) {
-    d->x = x;
-    d->y = y;
-    d->z = z;
-}
-
 static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
     v->x -= n->x * d;
@@ -355,7 +349,7 @@ unsigned char KartMovement::TryJump(float f) {
         return 0;
     }
     liftVelocity.y = lbl_806D9700 * (lbl_806D96D4 - orientation[1][1]) + lbl_806D9700 * f;
-    VecSet(&supportNormal, orientation[1][0], orientation[1][1], orientation[1][2]);
+    SetV3(&supportNormal, orientation[1][0], orientation[1][1], orientation[1][2]);
     RemoveComponent(&velocity, &supportNormal);
     fallVelocity.x = zero;
     fallVelocity.y = zero;

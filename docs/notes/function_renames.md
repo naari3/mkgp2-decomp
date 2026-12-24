@@ -1628,6 +1628,19 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Duplicate file-local inlines folded (12-24 22:35Z, fable thread)
+
+Static inlines only, no symbol changes. voice/RaceVoice.cpp:
+`Goal_SelectOther`, `SelectKartVoice`, `Goal_Select`, `RaceEvent_Select`
+are `SpriteVoice_Select`; `SelectEvent` is `Goal_SelectFirst`;
+`StopStream` is `StopCurrentVoice`. Item.c: `Timer_Tick` is
+`DrawEffect_TickTimer`. kartmove/KartMovement.cpp: `VecSet` is `SetV3`.
+EnmyFaceEffect.cpp: `RotMtxVec` is `RotMtx`. DrawEffectKartFx.c:
+`AdvanceTimers` and `Timers` are `DrawEffect_TickTimers`. The port
+patches of RaceVoice.cpp, KartMovement.cpp, GabyouItem.cpp,
+DrawEffectKartFx.c, Item.c and CarBodyDamage.cpp fail on the same number
+of hunks before and after (5, 5, 3, 3, 0, 0).
+
 ## Inlines replacing written-out blocks, second batch (12-24 22:10Z, fable thread)
 
 No function was renamed or moved. include/game/CupTileState_private.h is

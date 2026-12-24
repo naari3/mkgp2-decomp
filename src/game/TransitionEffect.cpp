@@ -347,20 +347,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
     g = (int)Saturate_Double(c, 0.0f, 255.0f);
     b = (int)Saturate_Double(c, 0.0f, 255.0f);
     a = (int)Saturate_Double(255.0f * (0.7f * alpha), 0.0f, 255.0f);
-    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    float y1, x1, y0, x0;
-    x0 = -320.0f;
-    y0 = -240.0f;
-    x1 = 320.0f;
-    y1 = 240.0f;
-    ScreenPosition(x0, y0);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y0);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y1);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x0, y1);
-    ScreenColor(r,g,b,a);
+    ScreenFlatQuad(r, g, b, a);
     RestoreScreenChannel();
 }
 
