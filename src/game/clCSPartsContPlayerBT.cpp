@@ -8,6 +8,7 @@
  * clCSPartsInerface is keyed in clCSPartsPedal.cpp.
  */
 #include "game/sprite/Sprite.h"
+#include "game/SpriteAnimParamBlock.h"
 #include "game/CSParts.h"
 
 #define SPRITE_HANDLE_OUTLINE
@@ -17,7 +18,6 @@ extern "C" {
 unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetSceneByIndex(int slot);
 
-void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *s, int key, int value);
 int GetDisplayBufferIndex(void);
 }
 

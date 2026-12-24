@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/misc3d/Draw2D.h"
+#include "game/SpriteAnimParamBlock.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
 #include "game/GetTextureByIdAndLang.h"
@@ -44,8 +45,6 @@ extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 
 extern void clMnPedalSprTask_Close(void *h);
-extern void SpriteAnimHandle_Flush(void *p);
-extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);

@@ -12,6 +12,7 @@
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
 #include "game/ItemDisplay.h"
+#include "game/SpriteAnimParamBlock.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
@@ -49,7 +50,6 @@ void SetSyncTarget(int);
 unsigned char PreloadResource(int);
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, float);
 
-void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *, int, int);
 
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);

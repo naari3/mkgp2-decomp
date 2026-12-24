@@ -16,6 +16,7 @@
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
 #include "game/types/clTimerDisp.h"
+#include "game/SpriteAnimParamBlock.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/ItemDisplay.h"
@@ -97,7 +98,6 @@ unsigned char ItemUnlock_Contains(int);
 int ItemUnlock_FindColumn(int);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
 
-void SpriteAnimParamBlock_SetAnimParamCached(struct SpriteAnimHandle *, int, int);
 void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
 void PreloadResource(int);
 void ResCtrl_Clear(ResCtrl *);
@@ -114,7 +114,6 @@ void UiSE_Decide();
 void UiSE_KeyPress();
 #include "game/UISeHelpers.h"
 #include "game/TimerDisp.h"
-void SpriteAnimHandle_Flush(struct SpriteAnimHandle *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
 int sRefillChoiceGroup1Id = 81;
 int sRefillChoiceGroup2Id = 88;

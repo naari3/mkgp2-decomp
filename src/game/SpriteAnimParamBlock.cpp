@@ -34,6 +34,7 @@ typedef struct SpriteAnimRes {
 
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
+#include "game/SpriteAnimParamBlock.h"
 
 extern "C" {
 

@@ -2223,3 +2223,6 @@ Deletable views to delete it), clCarObject arrays held as void * in some callers
 UpdateAndDriveAnim return int, Dtor added); the Scene_* private headers use it.
 TaMode_FrameUpdate_private.h keeps its void * copies (inside namespace tafu, where
 FinalLapBanner would be tafu::FinalLapBanner).
+2026-12-24 (lane 1): new owner header include/game/SpriteAnimParamBlock.h for the two
+C-linkage SpriteAnimHandle functions (SetAnimParamCached, Flush); 8 files use it instead of
+void * copies. ResultFxScene.cpp keeps its own (passes its SpriteRef view).
