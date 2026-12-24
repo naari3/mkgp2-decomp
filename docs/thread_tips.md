@@ -9861,6 +9861,20 @@ the header or before SceneCache_AcquireACamera, Release non-inline (key
 function), the Sales ctor inline after clCSPartsSales_Create. So the
 declared extab and text orders stay.
 
+Looked at again 12-24 14:20Z (lane 1, with fable's helper rule and
+"deferred = last function first"): the target's own extab for
+clCSSceneAttract(int, void *) (its first entry, offset 0x98 in
+build/GNLJ82/obj/game/clCSSceneAttract.o) already names
+~clTaskInterface as a cleanup action, so the image does not generate it at
+its first reference either; what is late in the image is the moment the
+destructor is generated, i.e. clTaskInterface's class action. Moving
+clCSPartsNamcam's constructor out of the class to the end of the file
+(`inline`, still expanded under deferred) changes nothing. The helper rule
+does not apply here: the unit is `-inline deferred,noauto`, so no ordinary
+function is expanded. Not tried: what makes a class action run after a
+given round (CParser_GlobalCleanup), e.g. clTaskInterface's class
+completed later in the file than its first use.
+
 ## NamCamFlow: the Y-before-X label position (12-23, lane 1)
 
 clEzNamCam2's constructor loads the first label's Y through a pointer to
