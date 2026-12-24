@@ -27,7 +27,7 @@ struct KartDriver;
 float CalcSoundDirection(struct KartDriver *, void *, float *, int);
 int KartMovement_GetCurrentItemId(struct KartDriver *);
 unsigned char IsRaceStarted();
-void CarObject_FrameUpdate(void *, int);
+#include "game/car.h"
 #include "game/ItemSelect.h"
 void RankingMgr_UpdatePositions(void *);
 Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);

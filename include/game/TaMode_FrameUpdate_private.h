@@ -53,7 +53,6 @@ clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);
-void CarObject_FrameUpdate(void *car, unsigned int held);
 int GetCoinMilage(PlayerData *playerData);
 int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);

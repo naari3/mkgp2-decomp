@@ -113,8 +113,8 @@ public:
     unsigned char UseItem(int item, float distance);
     void ApplyImpact(int mode, float x, float y, float z);
     void Tick();
-    void PerFrameStep(void *arg);
-    void MainUpdate(void *arg);
+    void PerFrameStep(unsigned int buttons);
+    void MainUpdate(unsigned int buttons);
     void SetReverse(int v);
     void PlayCoinResultSE(int result);
     void PlayCoinSE();
