@@ -66,7 +66,7 @@ void GXLoadPosMtxImm(Mtx m, int id);
 void GXBegin(int prim, int fmt, int n);
 void HSD_StateInvalidate(int state);
 void HSD_CObjGetViewingMtx(void *cobj, Mtx m);
-float HSD_CObjGetNear(void *cobj);
+#include "sysdolphin/baselib/cobj.h"
 float HSD_CObjGetFar(void *cobj);
 struct clCamera;
 clCamera *GetCourseScene3D(void);
