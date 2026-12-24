@@ -12,8 +12,8 @@ extern "C" {
 float PSVECSquareMag(const Vec3f *);
 #include "sysdolphin/baselib/jobj.h"
 
-void DistanceSwitchList_Update(SwitchList *self) {
-    for (SwitchNode *entry = self->head; entry; entry = entry->next) {
+void SwitchList::Update() {
+    for (SwitchNode *entry = this->head; entry; entry = entry->next) {
         if (0.0f != entry->radius) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec3f pos;

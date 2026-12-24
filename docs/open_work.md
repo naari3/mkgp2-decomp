@@ -421,6 +421,8 @@ headers list them).
 | KartDriver (KartItem.cpp 50, RaceVoice.cpp 10, KartVariantBindings, clEnemyFace) | item handlers, voice cues | weak: the class's own methods are in car.cpp, these sit in other units |
 | clFlowCourse (clFlowCourse.cpp) | CourseSel_SetCourse | done 12-24 (lane 2): member SetCourse (uncalled) |
 | CreditHud (CreditHud.cpp) | CreditHud_Draw | done 12-24 (lane 2): member Draw beside Update; callers call the members |
+| KartInfoPanel, SwitchList | ItemInfoPanel_SetItem, DistanceSwitchList_Update | done 12-24 (lane 2): members (each sits among its class's own methods) |
+| clCSAnim (csAnim_Reset.cpp) | CSAnim_Reset | stays its own unit (lane 2, 12-24): as an inline member (or the inline C function) csAnim.cpp emits the out-of-line copy right after ResetTrack, its first user that needs one, where the target has it after the constructor |
 | others (SpriteHandle ResCtrl, CarBodyDamage C7ItemOwners, clCSSceneAttract SceneCache_*, DbgMenu, ThinkBoxCreate, single functions) | 1 to 4 each | thread_tips reasons for most; clCSSceneAttract is avoided |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)

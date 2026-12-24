@@ -32,7 +32,6 @@ short Cup_GetPanelSpriteId(int);
 void CardReward_RollRandomItem();
 void CardReward_Pick(int, int);
 
-void ItemInfoPanel_SetItem(struct KartInfoPanel *self, int item, unsigned char loadText);
 
 int GetDisplayBufferIndex();
 }

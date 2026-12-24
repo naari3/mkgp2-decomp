@@ -7043,6 +7043,7 @@
     "@888": "lbl_803EEC28"
   },
   "src/game/mapobject/DistanceSwitch.cpp": {
+    "Update__10SwitchListFv": "DistanceSwitchList_Update",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@39": "global:SwitchList_ct_rodata_80371E98",
     "@40": "lbl_80371EA4",
@@ -7146,6 +7147,7 @@
     "@505": "sdata_806D0728_data_804EEB00"
   },
   "src/game/clFlowGpPlease.cpp": {
+    "SetItem__13KartInfoPanelFiUc": "ItemInfoPanel_SetItem",
     "#preserve_comment": "1",
     "__ct__9FadeTrackFv": "GpTween_ctor",
     "Update__Q210nsMenuUtil10clMenuNodeFv": "clMenuNode_Update",
@@ -7193,6 +7195,7 @@
     "@405": "@eti_800280C4"
   },
   "src/game/KartInfoPanel.cpp": {
+    "SetItem__13KartInfoPanelFiUc": "ItemInfoPanel_SetItem",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__dt__9SpritePtrFv": "__dt__12SpriteHolderFv",
     "__nw__FUl": "Alloc",
@@ -10889,6 +10892,7 @@
     "@349": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
+    "Update__10SwitchListFv": "DistanceSwitchList_Update",
     "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
     "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
     "LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D": "MapAnim_LoadCupGroup",
