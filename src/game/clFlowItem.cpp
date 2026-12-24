@@ -491,7 +491,6 @@ static inline void ItemSel_Ready(ItemSelectState *sel) {
 /* RefillChoice's constructor, the file's last function in the binary
  * (0x8023B1A8) and so its first definition: besides the fields it loads
  * the two texts of every item the player has unlocked. */
-extern "C" const char *Item_GetLocalizedAsset(int, int);
 static inline int ChoiceCharacter() {
     int character = g_characterId;
     if (character < 0) character = 0;

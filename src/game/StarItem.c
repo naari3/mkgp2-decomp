@@ -309,7 +309,6 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 
 /* --- extern decls: sda21-referenced data --- */
 
