@@ -1264,7 +1264,14 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
     ember->vel.z = velocityZ;
     /* fakematch (register allocation): reloading each velocity component keeps
      * the scaled results in the scale vector's FPRs.
-     * natural: read ember->vel directly. */
+     * natural: read ember->vel directly.
+     * Measured 12-24: direct reads give 13 lines, 11 with the scales
+     * declared sz, sy, sx; all float register numbers. The three velocity
+     * loads and the products then share f1, where the target has the loads
+     * in f4, f3, f2 and each product in its scale's register. The
+     * declaration order of the other locals (192 orders, also with separate
+     * locals for the products) changes nothing; one expression per
+     * component gives 22. */
     const volatile Vec3f &velocity = ember->vel;
     vx = velocity.x;
     px = position->x;
