@@ -155,7 +155,7 @@ extern void SetKartVariant(int v);
 extern "C" {
 
 #include "game/clGame.h"
-extern void SetCourseParams(int, int, int, int);
+extern int SetCourseParams(int, int, int, int);
 extern unsigned char PreloadResource(int);
 extern int GetCoinMilage(PlayerData *playerData);
 extern unsigned char IsCardValid(void);

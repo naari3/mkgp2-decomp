@@ -257,7 +257,7 @@ void SetReverseRoundFlag(int);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
 unsigned char PreloadResource(int);
-void SetSyncTarget(int);
+#include "game/clGame.h"
 void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
 }

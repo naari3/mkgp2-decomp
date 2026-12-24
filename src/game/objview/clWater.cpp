@@ -32,10 +32,10 @@ float Vec3_Magnitude(Vec3 *v);
 void HSD_JObjClearFlags(HSD_JObj *jobj, unsigned int flags);
 unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
-unsigned char IsRaceStarted(void);
+#include "game/clGame.h"
 float (*KartDriver_GetKartRootMtx(struct KartDriver *kart))[4];
 extern struct KartDriver *g_playerRenderObj;
-extern unsigned int g_cupId;
+extern int g_cupId;
 extern int g_longRoundFlag;
 }
 

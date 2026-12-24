@@ -227,16 +227,14 @@ extern void EffectSteering_InitForVibrate_Sub(EffectSteering *, float, float);
 extern void EffectSteering_InitForViscosity(EffectSteering *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, float, float);
 extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
-extern struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
 extern void GetKartParamBlock();
-extern int GetKartStartSlot(int);
 #include "game/cmd.h"
 #include "game/InputMgr.h"
 extern void InterpolationStep(SpeedInitOwner *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
-extern unsigned char IsRaceStarted(void);
 #include "game/ItemEffectBus.h"
 extern void ItemEffectBus_ClearByTable8(ItemEffectBus *, int);
 extern void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *, float, float, float);
@@ -331,7 +329,7 @@ extern void *memset(void *, int, unsigned long);
 extern unsigned long strlen(const char *);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_gameMode;
+extern int g_gameMode;
 extern unsigned char g_lakituDropStarted;
 #include "game/clObjCollChecker.h"
 #include "game/clGameMain.h"

@@ -51,7 +51,7 @@ void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
-void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
+void SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);

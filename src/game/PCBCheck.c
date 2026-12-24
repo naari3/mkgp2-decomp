@@ -73,7 +73,7 @@ extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_ca
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE, g_isPcbHost;
 extern unsigned char g_roundItemChoices[3];
 extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
-extern unsigned int g_syncCupId;
+extern int g_syncCupId;
 extern int g_pcbSlotMode;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern int g_consecutiveWinsTier;
@@ -1665,7 +1665,7 @@ int PcbSync_AlwaysZero_Stub(void)
  *   as halfword-aligned storage to reproduce the target's lhz/lbz access mix.
  */
 
-extern unsigned int g_syncCupId;
+extern int g_syncCupId;
 
 
 int SyncSlot_ApplyCourseChoice(void) {

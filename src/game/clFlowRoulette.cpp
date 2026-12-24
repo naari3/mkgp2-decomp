@@ -42,8 +42,8 @@ extern "C" {
 extern int g_characterId;
 extern int g_gameMode;
 extern PlayerData g_playerData;
-extern unsigned char g_roundItemChoices[4];
-void SetSyncTarget(int);
+extern unsigned char g_roundItemChoices[3];
+#include "game/clGame.h"
 
 
 
