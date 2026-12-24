@@ -46,13 +46,13 @@ class clCarObject;
 struct RIRival {
     RIRivalInfo *info;         /* 0x00 */
     clCarObject *car;          /* 0x04 */
-    RRVec3 pos;                /* 0x08 */
+    Vec pos;                /* 0x08 */
     PathManager *path;         /* 0x14 */
     int pathSlot;              /* 0x18 */
     int raceSlot;              /* 0x1C */
     RRPathFollower *follower;  /* 0x20 */
     int laneCooldown;          /* 0x24 */
-    RRVec3 aim;                /* 0x28 */
+    Vec aim;                /* 0x28 */
     int driftDir;              /* 0x34 */
     unsigned char fast;        /* 0x38 */
     int holdFrames;            /* 0x3C */
@@ -632,14 +632,14 @@ extern const float g_rivalRoute2b[684] = {
     5244.836f, -4410.186f, -199.0002f, 5243.756f
 };
 typedef struct RRPathRoute {
-    RRVec3 *pts;
+    Vec *pts;
     int count;
 } RRPathRoute;
 /* Per lane: the two routes (points, point count) RRPathFollower follows. */
 extern const RRPathRoute g_rivalRoutes[3][2] = {
-    { { (RRVec3 *)g_rivalRoute0a, 207 }, { (RRVec3 *)g_rivalRoute0b, 319 } },
-    { { (RRVec3 *)g_rivalRoute1a, 191 }, { (RRVec3 *)g_rivalRoute1b, 255 } },
-    { { (RRVec3 *)g_rivalRoute2a, 185 }, { (RRVec3 *)g_rivalRoute2b, 228 } },
+    { { (Vec *)g_rivalRoute0a, 207 }, { (Vec *)g_rivalRoute0b, 319 } },
+    { { (Vec *)g_rivalRoute1a, 191 }, { (Vec *)g_rivalRoute1b, 255 } },
+    { { (Vec *)g_rivalRoute2a, 185 }, { (Vec *)g_rivalRoute2b, 228 } },
 };
 /* RIRival::Update tuning (.sdata, ahead of the RTTI records) */
 float g_rivalAiSteerGain = 5.0f;
@@ -734,11 +734,11 @@ extern void PathManager_UpdateAll(void *);
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
 #ifdef __MWERKS__
-extern void VfxSlotMgr_Update(RRVec3 a, RRVec3 b);
+extern void VfxSlotMgr_Update(Vec a, Vec b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(RRVec3 *, RRVec3 *);
-static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Update(&a, &b); }
+extern void VfxSlotMgr_Update(Vec *, Vec *);
+static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 
@@ -815,7 +815,7 @@ int clCGameRB::Update()
     CObj_GetEyePosition(scene, g_rivalRunCamEye);
     CObj_GetInterest(scene, g_rivalRunCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
+    VfxSlotMgr_Update(*(Vec *)g_rivalRunCamEye, *(Vec *)g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         mine = car->GetDriver()->lap;
         rival = this->rival->car->GetDriver()->lap;
@@ -879,9 +879,9 @@ extern "C" {
 #endif
 #include "game/ItemEffectBus.h"
 #include "game/StrPcbDevice.h"
-extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
-extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
-extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);
+extern float Vec3_Dot(const Vec *a, const Vec *b);
+extern void Vec3_Normalize(const Vec *v, Vec *out);
+extern void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
@@ -896,9 +896,9 @@ extern "C++" void RIRival::Update() {
     float speed;
     float side;
     float t;
-    RRVec3 toAim;
-    RRVec3 fwd;
-    RRVec3 right;
+    Vec toAim;
+    Vec fwd;
+    Vec right;
 
     accel = steer = 0.0f;
 
@@ -990,7 +990,7 @@ extern "C++" void RIRival::Update() {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float PSVECSquareMag(const RRVec3 *v);
+extern float PSVECSquareMag(const Vec *v);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -999,7 +999,7 @@ extern float PSVECSquareMag(const RRVec3 *v);
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 /* --- function index (1 fns, .text 0x80135EFC..0x80136148) ---
- * [  0] 0x80135EFC size:0x24C   global Update__14RRPathFollowerFPC6RRVec3
+ * [  0] 0x80135EFC size:0x24C   global Update__14RRPathFollowerFPC3Vec
  */
 
 /* --- forward decls --- */
@@ -1022,7 +1022,7 @@ static inline const RRPathRoute *RR_Routes(int lane) {
  * a parameter so the caller can write `dist = K` inside the argument
  * (`lfs f31,K; fmr f27,f31`). The natural code is two RR_FindNearest calls
  * after `dist = K;`. */
-static inline int RR_FindNearest2(RRVec3 *pts, int count, const RRVec3 *pos, float init) {
+static inline int RR_FindNearest2(Vec *pts, int count, const Vec *pos, float init) {
     int best;
     int i;
     float bestDist;
@@ -1034,7 +1034,7 @@ static inline int RR_FindNearest2(RRVec3 *pts, int count, const RRVec3 *pos, flo
     py = pos->y;
     pz = pos->z;
     for (i = 0; i < count; i++) {
-        RRVec3 d;
+        Vec d;
         float m;
         d.x = pts[i].x - px;
         d.y = pts[i].y - py;
@@ -1048,7 +1048,7 @@ static inline int RR_FindNearest2(RRVec3 *pts, int count, const RRVec3 *pos, flo
     return best;
 }
 
-static inline int RR_FindNearest3(RRVec3 *pts, int count, const RRVec3 *pos, float init) {
+static inline int RR_FindNearest3(Vec *pts, int count, const Vec *pos, float init) {
     int best;
     int i;
     float pz;
@@ -1062,7 +1062,7 @@ static inline int RR_FindNearest3(RRVec3 *pts, int count, const RRVec3 *pos, flo
     py = pos->y;
     pz = pos->z;
     for (i = 0; i < count; i++) {
-        RRVec3 d;
+        Vec d;
         float m;
         d.x = pts[i].x - px;
         d.y = pts[i].y - py;
@@ -1076,8 +1076,8 @@ static inline int RR_FindNearest3(RRVec3 *pts, int count, const RRVec3 *pos, flo
     return best;
 }
 
-static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
-    RRVec3 *p;
+static inline int RR_FindNearest(Vec *pts, int count, const Vec *pos) {
+    Vec *p;
     int best;
     int i;
     float bestDist;
@@ -1089,7 +1089,7 @@ static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
     py = pos->y;
     pz = pos->z;
     for (i = 0, p = pts; i < count; p++, i++) {
-        RRVec3 d;
+        Vec d;
         float m;
         d.x = p->x - px;
         d.y = p->y - py;
@@ -1107,7 +1107,7 @@ static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
  * the mark there), so the pool stays in autodata (sdata2_806D7380.c). */
 extern const float lbl_806D738C;
 
-static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RRVec3 *pos, RRVec3 *relp) {
+static inline void RR_Follow(RRPathFollower *pf, Vec *pts, int last, const Vec *pos, Vec *relp) {
     /* The position and the two constants are read inside the loop: the
      * compiler moves all four in front of it, in the target's order (x,
      * 0.0f, z, 150.0f). Locals for them in front of the loop come out as
@@ -1118,12 +1118,12 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
         pf->target.y = 0.0f;
         pf->target.z = pts[pf->seg].z;
         if (pf->seg == last) {
-            RRVec3 *c = &pts[pf->seg];
+            Vec *c = &pts[pf->seg];
             pf->dir.x = c[0].x - c[-1].x;
             pf->dir.y = 0.0f;
             pf->dir.z = c[0].z - c[-1].z;
         } else {
-            RRVec3 *c = &pts[pf->seg];
+            Vec *c = &pts[pf->seg];
             pf->dir.x = c[1].x - c[0].x;
             pf->dir.y = 0.0f;
             pf->dir.z = c[1].z - c[0].z;
@@ -1149,10 +1149,10 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
     }
 }
 
-extern "C++" void RRPathFollower::Update(const RRVec3 *pos) {
-    RRVec3 *pts = RR_Routes(this->lane)[this->route].pts;
+extern "C++" void RRPathFollower::Update(const Vec *pos) {
+    Vec *pts = RR_Routes(this->lane)[this->route].pts;
     int count = RR_Routes(this->lane)[this->route].count;
-    RRVec3 rel;
+    Vec rel;
 
     if (this->needsSearch) {
         this->needsSearch = 0;
@@ -1169,7 +1169,7 @@ extern "C++" void RRPathFollower::Update(const RRVec3 *pos) {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern unsigned long OSGetTick(void);
-extern unsigned char Terrain_RaycastWall(RRVec3 *from, RRVec3 *to, RRVec3 *hit, RRVec3 *nrm);
+#include "game/Terrain.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -1190,7 +1190,7 @@ static inline int RR_Lap(void *r) {
 }
 
 
-static inline void RivalRun_CopyVec(RRVec3 *dst, RRVec3 *src) {
+static inline void RivalRun_CopyVec(Vec *dst, Vec *src) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
@@ -1214,14 +1214,14 @@ static inline float RivalRun_RandF(void) {
 }
 
 extern "C++" void RIRival::Tactics() {
-    RRVec3 other;
-    RRVec3 me;
-    RRVec3 side;
-    RRVec3 dir;
-    RRVec3 n;
-    RRVec3 fwd;
-    RRVec3 hit;
-    RRVec3 nrm;
+    Vec other;
+    Vec me;
+    Vec side;
+    Vec dir;
+    Vec n;
+    Vec fwd;
+    Vec hit;
+    Vec nrm;
     float *mtx;
     float dist;
     float dot;
@@ -1382,7 +1382,7 @@ extern "C++" void RIRival::Tactics() {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float Vec3_Magnitude(const RRVec3 *v);
+extern float Vec3_Magnitude(const Vec *v);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -1391,16 +1391,16 @@ extern float Vec3_Magnitude(const RRVec3 *v);
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 /* --- function index (1 fns, .text 0x801367F4..0x80136BA8) ---
- * [  0] 0x801367F4 size:0x3B4   global CalcDistance__14RRPathFollowerFP6RRVec3P6RRVec3
+ * [  0] 0x801367F4 size:0x3B4   global CalcDistance__14RRPathFollowerFP3VecP3Vec
  */
 
 
 /* --- asm function bodies (.text order = fn address order) --- */
-extern "C++" float RRPathFollower::CalcDistance(RRVec3 *from, RRVec3 *to) {
-    RRVec3 *pts = RR_Routes(this->lane)[this->route].pts;
+extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
+    Vec *pts = RR_Routes(this->lane)[this->route].pts;
     int count = RR_Routes(this->lane)[this->route].count;
-    RRVec3 rel;
-    RRVec3 dir;
+    Vec rel;
+    Vec dir;
     float dist;
     int a;
     int b;
@@ -1614,7 +1614,7 @@ static inline int RIGetChara() { return (int)g_characterId; }
 #include "game/types/WeatherSystem.h"
 
 clCGameRB::clCGameRB() {
-    RRVec3 pos;
+    Vec pos;
     float camA, camB;
     void *course;
     float *mtx;
@@ -1784,7 +1784,7 @@ extern "C" {
  * end distance on the same frame. Returns the follower for chained init.
  */
 
-extern "C++" RRPathFollower::RRPathFollower(const RRVec3 *pos) {
+extern "C++" RRPathFollower::RRPathFollower(const Vec *pos) {
     needsSearch = 1;
     lane = 0;
     route = 0;
