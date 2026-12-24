@@ -407,17 +407,12 @@ clFlowCourse::clFlowCourse() {
     g_syncCupId = 0; InitRumbleController(1);
 }
 
-/* fakematch (pragma): opt_propagation off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * Tried 12-23 without the pragma: plain `delete icons[i]` and
- * `delete slots[i].sprite` loops give the target's loops, and
- * `int offset = 4; int round = selected % 2; if (!reverse) offset = 0;
- * g_roundIndex = round + offset;` gives the target's size (688) with the
- * offset and the remainder in each other's registers (8 lines); a plain
- * `reverse ? 4 : 0` becomes a mask (692). With the pragma kept the plain
- * loops do not match. */
-#pragma push
-#pragma opt_propagation off
+/* g_roundIndex is the round of the cup (0 or 1) plus one of these. The
+ * conditional below has this enum type: the compiler turns an int
+ * `reverse ? 4 : 0` into a mask, and leaves an enum one as a branch
+ * (docs/thread_tips.md). */
+enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
+
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
     if (SINGLETON_INSTANCE(g_pInputState)) {
@@ -431,13 +426,11 @@ clFlowCourse::~clFlowCourse() {
         g_syncCupId = selected;
         g_cupId = FlowCourseCup(selected / 2);
         SetReverseRoundFlag(reverse);
-        int zero = 0;
-        g_roundIndex = selected % 2 + (reverse ? 4 : zero);
+        g_roundIndex = selected % 2 + (!reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
         g_longRoundFlag = selected % 2;
     }
-    for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(icons[0])) {
-        delete *reinterpret_cast<CourseIcon **>(
-            reinterpret_cast<unsigned char *>(this) + offset + offsetof(clFlowCourse, icons));
+    for (int i = 0; i < 4; ++i) {
+        delete icons[i];
     }
     delete banner;
     delete prevArrow;
@@ -451,15 +444,13 @@ clFlowCourse::~clFlowCourse() {
     delete cupName;
     delete pageHintA;
     delete pageHintB;
-    for (int i = 0, offset = 0; i < 18; ++i, offset += sizeof(slots[0])) {
-        delete reinterpret_cast<CourseSlot *>(
-            reinterpret_cast<unsigned char *>(this) + offset + offsetof(clFlowCourse, slots))->sprite;
+    for (int i = 0; i < 18; ++i) {
+        delete slots[i].sprite;
     }
     FlowGuide_Close();
     SpriteSystem_ReleaseResources();
 }
 
-#pragma pop
 namespace course_update {
 static inline CourseLayout *PeerCourse(const CourseRecvSlot *slot, int *out) {
     int selected = slot->Selection();
@@ -496,10 +487,6 @@ static inline void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
 
 }
 #include "game/clFlowCourseBanner.h"
-/* fakematch (pragma): opt_propagation off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
-#pragma push
-#pragma opt_propagation off
 int clFlowCourse::Update() {
     using course_update::CourseLayout;
     using course_update::g_playerData;
@@ -617,8 +604,7 @@ int clFlowCourse::Update() {
                 CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
                 g_syncCupId = self->selection;
                 SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
-                int zero = 0;
-                g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
+                g_roundIndex = self->selection % 2 + (!self->reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
                 if (g_gameMode == GAMEMODE_TA) self->nextFlow = FLOW_TA_PLEASE; else self->decided = 1;
                 self->timeLeft = (-1.0f);
                 PlayDecideSE(); g_flowHintFade = -1;
@@ -809,7 +795,6 @@ int clFlowCourse::Update() {
     }
     return -1;
 }
-#pragma pop
 
 void clFlowCourse::Draw() {
     CourseBanner *b;

@@ -14,10 +14,12 @@
  * clCDispInterface table this unit emits (keyed copy in anon_8021550C) is
  * the 12 zero bytes at 0x804EE88C: mwld drops it and zero-fills its space.
  * No data or text reorder is needed. */
-/* FAKEMATCH: this unit declares its own clCounterInterface below (the class
- * whose table, record and name it must emit); the counter base of the
- * included headers is spelled FlowFader here so the two do not collide. */
-#define clCounterInterface FlowFader
+/* The ten-slot clCounterInterface whose table, record and name this unit
+ * emits is not the counter base of types/clCounterInterface.h (one
+ * destructor slot); it is declared inside ProbeCounter below, so both
+ * coexist. MWCC still writes the plain name "clCounterInterface" into a
+ * local class's type info; only the symbol names get the $N suffix
+ * (renamed in tools/extab_user_renames.json). */
 #include "game/RaceDigitGapPrivate.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
@@ -26,7 +28,6 @@
 #include "game/types/HudSelectionPosition.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
-#undef clCounterInterface
 
 extern "C" {
 extern PlayerData g_playerData;
@@ -66,23 +67,6 @@ extern const HudSelectionPosition g_nameDispTextPos[4] = {
     { 48.0f, 339.0f }
 };
 }
-
-/* A counter interface with ten pure virtual functions. Nothing in the
- * target uses it; its weak table (0x804EE898, slots all zero), record and
- * name sit between clCDispInterface's and clNoDisp's, see ProbeCounter. */
-class clCounterInterface {
-public:
-    clCounterInterface() {}
-    virtual void f0() = 0; virtual void f1() = 0; virtual void f2() = 0; virtual void f3() = 0;
-    virtual void f4() = 0; virtual void f5() = 0; virtual void f6() = 0; virtual void f7() = 0;
-    virtual void f8() = 0; virtual void f9() = 0;
-};
-/* A counter keyed in some other unit (no table emitted here). */
-class clCounter : public clCounterInterface {
-public:
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
-    virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
-};
 
 /* The player's name over the kart. */
 class clNameDisp : public clCDispInterface {
@@ -308,7 +292,25 @@ void clNameDisp::Draw() {}
  * table (renamed onto clNoDisp's in tools/extab_user_renames.json so the
  * link resolves). The original was some user of a counter that the linker
  * dropped; which one is unknown. */
-static void *ProbeCounter() { return new clCounter; }
+static void *ProbeCounter() {
+    /* A counter interface with ten pure virtual functions. Nothing in the
+     * target uses it; its weak table (0x804EE898, slots all zero), record and
+     * name sit between clCDispInterface's and clNoDisp's. */
+    class clCounterInterface {
+    public:
+        clCounterInterface() {}
+        virtual void f0() = 0; virtual void f1() = 0; virtual void f2() = 0; virtual void f3() = 0;
+        virtual void f4() = 0; virtual void f5() = 0; virtual void f6() = 0; virtual void f7() = 0;
+        virtual void f8() = 0; virtual void f9() = 0;
+    };
+    /* A counter keyed in some other unit (no table emitted here). */
+    class clCounter : public clCounterInterface {
+    public:
+        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+        virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+    };
+    return new clCounter;
+}
 
 void clNameDisp::Start(int delay) {
     if (state < 4) id = delay + 1;

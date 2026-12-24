@@ -32,8 +32,9 @@
 extern "C" {
 #include "game/StrPcbDevice.h"
 #include "game/car.h"
-unsigned char SpecialFaceMesh_RaycastThunk(void *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
-extern void *g_specialFaceMesh;
+class clPlaneHitManager;
+unsigned char SpecialFaceMesh_RaycastThunk(clPlaneHitManager *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
+extern clPlaneHitManager *g_specialFaceMesh;
 double cos(double);
 double sin(double);
 }
@@ -158,7 +159,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     start.v[12] = amp * Mtx44Cos(angle) + base.x;
     start.v[13] += axis.y;
     start.v[14] = amp * Mtx44Sin(angle) + base.z;
-    void *mesh;
+    clPlaneHitManager *mesh;
     if ((mesh = g_specialFaceMesh) == 0) {
         mesh = 0;
     }
@@ -182,7 +183,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
 }
 
 inline void nsCarBodyDamage::clFlyDamage::Snap() {
-    void *mesh;
+    clPlaneHitManager *mesh;
     if ((mesh = g_specialFaceMesh) == 0) {
         mesh = 0;
     }
@@ -208,7 +209,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     start.v[12] = pos.x;
     start.v[13] = pos.y * (1.0f - t) + (17.0f + pos.y) * t;
     start.v[14] = pos.z;
-    void *mesh;
+    clPlaneHitManager *mesh;
     if ((mesh = g_specialFaceMesh) == 0) {
         mesh = 0;
     }

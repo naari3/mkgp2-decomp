@@ -64,47 +64,24 @@ s32 AmSrv_SetStateWords9And10(u8 ch) {
     return 1;
 }
 
-/* fakematch (compiler setting): match the common-subexpression setting of the
- * paired read handler. natural: apply the setting to both in their original TU. */
-#pragma push
-#pragma opt_common_subs off
-static inline u32* PacketWordAddress(const NetPacket* req, u32 base) {
-    return (u32*)((base + BSWAP32(req->result)) & ~3U);
-}
-
-static inline void StoreSwappedWord(u32* dest, u32 value) {
-    *dest = BSWAP32(value);
-}
-
 s32 AmSrv_WriteMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
     NetResetState* rs = Net_GetResetState();
-    u32* p;
-    int i;
+    u32 addr = rs->memBase + BSWAP32(req->result);
+    u32* p = (u32*)(addr & ~3);
 
-    StoreSwappedWord(p = PacketWordAddress(req, rs->memBase), req->arg[0]);
-    for (i = 1; i < 6; ++i) {
-        p[i] = BSWAP32(req->arg[i]);
-    }
-    {
-        u32 fl;
-        rsp->id = req->id;
-        rsp->sub = req->sub;
-        fl = BSWAP16(req->flags) | 0x8000;
-        rsp->flags = BSWAP16(fl);
-    }
+    p[0] = BSWAP32(req->arg[0]);
+    p[1] = BSWAP32(req->arg[1]);
+    p[2] = BSWAP32(req->arg[2]);
+    p[3] = BSWAP32(req->arg[3]);
+    p[4] = BSWAP32(req->arg[4]);
+    p[5] = BSWAP32(req->arg[5]);
+    REPLY(rsp, req);
     NetChan_Reply(ch);
     return 1;
 }
 
-#pragma pop
-
-/* fakematch (pragma): opt_common_subs off for this function (reset after it); as
- * a file setting it breaks the unit (tried 12-23). natural: no pragma. */
-#pragma opt_common_subs off
-/* Matches with opt_common_subs off; the reply header is spelled out so the
- * flag word still goes through one byte-reversed store. */
 s32 AmSrv_ReadMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
@@ -119,17 +96,10 @@ s32 AmSrv_ReadMemBlock(u8 ch) {
     rsp->arg[3] = BSWAP32(p[4]);
     rsp->arg[4] = BSWAP32(p[5]);
     rsp->arg[5] = BSWAP32(p[6]);
-    {
-        u32 fl;
-        rsp->id = req->id;
-        rsp->sub = req->sub;
-        fl = BSWAP16(req->flags) | 0x8000;
-        rsp->flags = BSWAP16(fl);
-    }
+    REPLY(rsp, req);
     NetChan_Reply(ch);
     return 1;
 }
-#pragma opt_common_subs reset
 
 s32 AmSrv_ReadStateWord(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);

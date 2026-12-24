@@ -6849,6 +6849,136 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## `cond ? 4 : 0` as a branch, not a mask: the arms are enumerators (12-24)
+
+Symptom: the target has `li r3, 4; cmpwi r0, 0; bne; li r3, 0` where a plain
+`reverse ? 4 : 0` compiles to the mask (`neg; or; srawi; and`, one
+instruction longer), and the fakematch keeps the branch with
+`opt_propagation off` and a variable for the zero (`int zero = 0; ...
+(reverse ? 4 : zero)`).
+
+A conditional whose arms have an **enum type** is left as a branch. int,
+unsigned, long, char, short and sizeof arms, an inline function returning
+the conditional, and an inline function per arm all become the mask;
+`long long` too. (Pointer arms also stay a branch.) So
+
+    enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
+    g_roundIndex = selected % 2 + (!reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
+
+matches the destructor and Update of clFlowCourse with no pragma. The
+register preloaded before the compare holds the *second* arm, so the order
+of the arms (with the condition negated or not) picks `li 4 ... bne; li 0`
+against `li 0 ... beq; li 4`.
+
+Why an if statement with a local (`int offset = 4; if (!reverse) offset =
+0;`) gives the same instructions with the registers swapped: the value of a
+conditional expression is made while the expression is generated, after the
+temporaries of the operand on its left, so it is coloured before them and
+gets the lower register; a named local is numbered before all of them.
+(`python3 tools/mwtrace.py ... --only PCODE` shows the vreg numbers.)
+
+## 0/1 made twice (`neg; or; srwi` two times): an enum between the two tests (12-24)
+
+Same family as the enum conditional above. CourseEnvironment::Load passes
+"is the round reversed" to WarpDashMgr_GetOrCreate and the target turns the
+flag into 0/1 twice. Every int, bool or unsigned char helper, nested up to
+three deep, is folded into one test; the fakematch kept both with
+`opt_dead_assignments off`. With an enum in between both stay:
+
+    enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
+    static inline RoundDirection GetRoundDirection() {
+        return g_reverseRoundFlag != 0 ? ROUND_REVERSE : ROUND_FORWARD;
+    }
+    ... GetRoundDirection() != ROUND_FORWARD ...
+
+The conditional with arms 1 and 0 is the first `neg; or; srwi`, the
+comparison of the enum value is the second. A cast `(RoundDirection)(flag
+!= 0)` in the helper folds again; it has to be the conditional. Wherever
+the optimizer "should" have simplified an int expression and the target did
+not, try an enum type for the value before reaching for a pragma.
+
+## An argument set up late, in the middle of straight code: a block ended there (12-24)
+
+AmSrv_ReadMemBlock and AmSrv_WriteMemBlock (amsrv.c) carried
+`opt_common_subs off`. In the target the `mr r3, r29` for the last call
+sits after the seven byte-swapped stores and before the reply header, and
+the pointer lives in r3 until then; our code had the `mr` right after the
+previous call and the pointer in r4. `tools/mwtrace.py ... --only
+SBLOCK,SSKIP,PCODE` showed why: with the pragma the straight-line code is
+TWO blocks (the second starts in the middle of the header, between two
+statements), and the scheduler can lift the argument copy only to the top
+of its own block. The code generator starts a new block when the one it is
+filling gets long; without common subexpressions the byte swap macro
+generated enough code for that, with them it did not.
+
+The fix was the macro, not a setting: amnet_priv.h writes BSWAP32 as
+mask-then-shift (`((v) & 0xFF00u) << 8`), amsrv_private.h had
+shift-then-mask (`((v) << 8) & 0xFF0000`). Same instructions for one use,
+but more nodes; with the amnet form both handlers match as plain code
+(seven assignments and REPLY), no pragma, and the rest of the unit is
+unchanged.
+
+Take away: when a pragma mark only moves an argument copy or a constant
+load to a later point of straight-line code, look at the blocks in the
+trace. An extra block means the original expression was bigger than ours;
+look for the same macro or helper written differently in a sister file.
+(acsocket_private.h and amsock.c still have the short form.)
+
+## A constant that must stay a variable: an enum-typed local (12-24)
+
+Third of the enum notes. In the two expanded copies of the default course
+reset (clGame.c) the second rank row is written with a register holding 1,
+and that register is a variable of the expanded function: it is coloured
+with the function's locals, before the row cursor. An `int` local set to 1,
+or the literal, is propagated; the constant then lives in a later
+temporary, and the cursor and the 1 trade registers (53 lines). The
+fakematch kept the local with `opt_dead_assignments off`. An enum-typed
+local (`RoundLength longRound; longRound = ROUND_LONG; ... p->b =
+longRound;`) is not propagated and matches with no pragma. The same thing
+replaces `opt_propagation off` in ItemWnd::ShowItem (csSceneCoinMilage.cpp;
+a second pragma is still needed there).
+
+In short, for the optimizer an enum value is opaque where an int is not:
+no mask for `c ? A : B`, no folding of a test on it, no propagation of a
+local holding it. A pragma mark that switches off propagation, dead
+assignments or common subexpressions around one value is worth one try
+with an enum type for that value.
+
+Also from clGame's constructor: `lbz; extsb; subi; extsb` (sign extension
+twice) is `signed char c = (signed char)field; ... (signed char)(c - 1)`
+with the first cast written; without it the first extsb is dropped.
+
+## Every saved register one off: one temporary too many (12-24)
+
+Symptom: all instructions right, the saved registers permuted through the
+whole function, and an `opt_common_subs off` pragma "fixes" it. In the
+clCrsDisp destructor the target has `this` r30, cursor r29, counter r28,
+hidden delete flag r27; without the pragma the flag came first (r30).
+
+Read it from the colouring trace, also for a candidate outside the tree:
+
+    python3 tools/mwtrace.py game/clCrsDisp __dt__9clCrsDispFv --only COLOR,VREG [--src /tmp/cand.cpp]
+
+- A node with **28 or more neighbours** (`nb=` on its COLOR line, machine
+  registers included; 28 = the registers that can be handed out when r31 is
+  the frame pointer) is coloured before all others, lowest vreg first. The
+  rest are coloured from the highest vreg down.
+- `this` and the hidden flag live through the whole function, so they
+  neighbour every other value. One temporary more or less moves one of them
+  across the limit, and the whole order turns over. Here the flag had 27
+  neighbours in the target form and 28 in the natural one.
+- The extra node was a common-subexpression temporary (`TEMPNEW ...
+  outer=` names the pass; `PCODE pre` shows its uses). `int cup = g_cupId;
+  if (cup >= 9) cup -= 8;` is first rewritten to use `g_cupId` three times
+  and then shares the load in a new temporary next to `cup`: two nodes.
+  `int cup; if ((cup = g_cupId) >= 9) cup -= 8;` loads straight into `cup`:
+  one node, the same instructions. CupIndex() in types/clCrsDisp.h is now
+  written that way; all seven users still match.
+
+So for a register-only difference: compare the `nb=` counts of the long-lived
+nodes in the two traces first, find the node that exists in only one of
+them, and see which statement makes it.
+
 ## A value in "the wrong" saved register: where its local is declared (12-24)
 
 `opt_lifetimes off` marks usually stand for this. Symptom: without the
@@ -9041,7 +9171,8 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
 - car.cpp ItemEffectTable::TickStatus (lane 2, 12-24): the `void *fx`
   local typed `TornadoEffect *` swaps fx and the bus (r30/r31); with
   `fx = (TornadoEffect *)this->owner->tornado.get();`, a cast to its own
-  type as in clMnCardT0, it matches.
+  type as in clMnCardT0, it matches. Both casts are marked fakematch
+  (docs/matching_rules.md section 3: casts only for register allocation).
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
@@ -9281,3 +9412,88 @@ per function, objdump labels a multi-section object wrongly):
   `addi r3,self,16` (the target folds 0x10 into the load offset);
   `&self->entries[k]` and `self->entries + k` give the addi+lwzx form the
   file's comment warns about. GetEntrySubStruct takes the class.
+
+## Reading the colouring trace: a recipe for register-only diffs (12-24 04:30Z, lane 1)
+
+For a function whose diff is only register numbers. Collected from
+MainUpdate (car.cpp), the KartMovement PhysicsStep block, clItemboxCheck
+and the older notes above ("mwcc-debugger", "PCBComm_Process").
+
+1. Trace: `python3 -I tools/mwtrace.py UNIT FN --only COLOR,VREG,PCODE`
+   (FN is the link name). To trace a variant without touching the tree,
+   copy the source elsewhere and call `mwtrace.command(UNIT)`, swap the
+   source argument and `-o`, and run with `MWCC_TRACE=<file>
+   MWCC_TRACE_FN=<FN>` (lane 1's wrappers: mwt.py in
+   /mnt/project-files/lane1/car_genorder/; a whole trial tree for
+   KartMovement works the same way with `cwd` set to the copy).
+2. Map target registers to vregs: `PCODE pre` lines are the code before
+   allocation (f32+/r32+ virtual), `PCODE post` the same code with machine
+   registers. Line them up with the target asm by offsets and opcodes and
+   write down, for each vreg that differs, ours and the target's register.
+3. Read `COLOR` lines top to bottom: that is the colouring order (highest
+   vreg first; high-degree nodes are pushed first). Each node takes the
+   lowest register none of its already coloured neighbours (`nb=`) holds:
+   volatile registers first, otherwise a fresh non-volatile from r31/f31
+   down. The first differing node in this order is the cause; every later
+   difference usually follows from it. Check by hand: with the first node
+   fixed, recompute the next ones from their `nb=` lists.
+4. Where the numbers come from:
+   - named locals of the function: lowest numbers, in reverse declaration
+     order;
+   - arguments and locals of an expanded inline function: `@N` temporaries
+     above every named local, also in reverse declaration order;
+   - everything else (loads, products, CSE and hoisted constants): fresh
+     numbers above those, in the order the code is generated.
+   So a value can move up only by being created later, and a fresh value
+   can never sit below a named one. Declaration order matters only between
+   names of the same kind.
+5. Seen so far:
+   - MainUpdate: ev and sl2 had to colour between obj and id, so id, sl2,
+     ev and obj had to be locals of one inline function (CmuStateBody).
+   - KartMovement PhysicsStep (trial without the size knob): the only real
+     difference is the order of two fresh values, the projected copy's x
+     load (f700) and the dot's z product (f703). 703 is coloured first and
+     takes f3, 700 then f4; the negated dot (@ temporary f104) finds f3
+     free. With 700 above 703, 700 gets f3, 703 f4, and f104 gets f9 by
+     itself, as in the target (its neighbours then hold f0..f8, f11, f12).
+     In `Vec3c projected(n.x, n.y, n.z)` the y and z arguments are named
+     temporaries (f106, f105) and x is a fresh load made at its use.
+   - clItemboxCheck FindWithinRadiusXZ with literals: the hoisted 0.0 gets
+     a fresh number above the named `pz`, so no statement or declaration
+     order can put it between pz and px (eight forms gave the same swap).
+   - ItemAliasSprite::Draw (mark at its DrawPrimarySprites): the target
+     keeps the receiver in r31, coloured before every named local, so it is
+     a temporary above them (the mark's loop variable `last`), not `this`
+     (argument r32, coloured last, r29). An inline returning its argument
+     (`self = DrawPrimarySprite(this)`) or the whole body in an inline taking
+     `self` is copy-propagated back to `this` (94 lines).
+   - clDNStartDino SetEmberPosition (mark at the volatile velocity): in the
+     target vx, vy, vz survive as temporaries numbered below sx, sy, sz, so
+     the scale registers are coloured first (f3, f2, f1) and the velocity
+     loads after them (f4, f3, f2). Read plainly they are copy-propagated
+     into fresh loads, coloured first (26 lines). Not fixed by a multiply
+     helper taking the velocity as an argument (either order) or by passing
+     the three components as arguments of SetEmberPosition (the loads are
+     then hoisted, 32). Copying ember->vel into a local Vec3f member by
+     member at the top keeps the three as surviving values and gives every
+     register of the target, but the three loads then come before the
+     position stores (16 lines); the same member copies placed where the
+     target loads them are propagated again (26). The target's loads sit
+     right after the previous position store with nothing between load and
+     use, so what keeps them named there is still open.
+6. Levers that change numbering, in the order to try: declaration order
+   within one kind; moving a value into or out of an inline helper (named
+   temporary versus fresh); creating a value later in the code (statement
+   order, argument order: by-value arguments that are inline calls are
+   evaluated last argument first); a named block local declared right
+   after the local it must follow (PCBComm_Process).
+## Two classes with one name in one TU: a local class (lane 3, 12-24)
+
+clNameDisp.cpp emits the type info of a ten-slot `clCounterInterface` that
+is not the counter base of types/clCounterInterface.h. Declared as a local
+class inside the function that uses it (ProbeCounter), it no longer needs
+the `#define clCounterInterface FlowFader` fakematch: MWCC writes the plain
+class name into a local class's type-info string and only suffixes the
+symbol names (`__vt__36clCounterInterface$609clNameDisp_cpp`), which the
+unit's json block renames. The same works wherever a unit must emit type
+info for a name that a header already uses for another class.

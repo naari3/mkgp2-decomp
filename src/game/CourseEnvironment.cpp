@@ -438,7 +438,14 @@ extern int g_bboxNodeCount, g_bboxEntryCount;
 }
 void *operator new(size_t);
 
-static inline int IsReverseRound() { return g_reverseRoundFlag != 0; }
+/* The direction of the round, from the reverse flag. As an enum the
+ * conditional and the comparison with it are each turned into 0/1 by the
+ * compiler (`neg; or; srwi` twice in Load), which an int or bool helper
+ * folds into one test (docs/thread_tips.md). */
+enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
+static inline RoundDirection GetRoundDirection() {
+    return g_reverseRoundFlag != 0 ? ROUND_REVERSE : ROUND_FORWARD;
+}
 
 #include "game/types/ScopedTimer.h"
 
@@ -591,18 +598,6 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
 
-/* fakematch (pragma): opt_dead_assignments off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * What the pragma buys is only the reverse flag of the two WarpDashMgr calls:
- * the target turns it into 0/1 twice (`neg; or; srwi` two times). Tried 12-23
- * without the pragma, all fold to one test (3212 bytes for 3236): bool or int
- * or unsigned char helper, `!= 0`, `? true : false`, `== true`, an if/else
- * helper, an inline wrapper with bool parameters. Tried 12-24, same fold:
- * bool helpers nested two and three deep (bool from int from the flag,
- * `!= 0` or `!= false` at each level, through an unsigned char in the
- * middle, an if/return and a `? true : false` at the outer level). */
-#pragma push
-#pragma opt_dead_assignments off
 int CourseEnvironment::Load(int course) {
     const char *strings = "test_course_ph_pos_a_joint";
     ZoneObject *o;
@@ -807,13 +802,12 @@ int CourseEnvironment::Load(int course) {
     DebugPrintf(strings + 0x578);
     PrintRendererStatistics(strings + 0x588, this, ShadowTree_GetJObjCount, 0x88);
     PrintRendererStatistics(strings + 0x5A4, this, ShadowTree_GetDObjCount, 0x18);
-    WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, (unsigned char)IsReverseRound() > 0, 0);
-    if (g_gameMode == GAMEMODE_TA) WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, (unsigned char)IsReverseRound() > 0, 1);
+    WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD, 0);
+    if (g_gameMode == GAMEMODE_TA) WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD, 1);
     ProcessSystemTick(0);
     ShadowAreaMgr_GetOrCreate(CourseVariantTableLookup());
     return 1;
 }
-#pragma pop
 
 void CourseEnvironment::ZeroInit() {
     this->objects = 0; this->secondaryModel = 0;

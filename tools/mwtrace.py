@@ -4,6 +4,7 @@ the compiler's decisions for one function. No emulator, no gdb, ~0.1 s, and
 any number can run in parallel.
 
     python3 tools/mwtrace.py UNIT FN [--only VREG,COALESCE,COLOR,IGNODE,PCODE,SBLOCK,SNODE,SPICK,SSKIP,TEMPNEW] [-o trace.txt]
+                             [--src /tmp/candidate.cpp]   a candidate outside the tree, same command line
 
 Needs `sh tools/install_mweppc.sh --build` (cloud_setup.sh runs it). The unit's
 exact production command line is taken from `ninja -t commands`; GC/1.x and
@@ -101,15 +102,25 @@ def symbolize(exe: str, lines: list[str]) -> list[str]:
     return [l for l in out if not (l.startswith("TEMPNEW ") and " caller=newlabel " in l)]  # label names
 
 
-def trace(unit: str, fn: str, obj_out: str | None = None, env: dict | None = None) -> tuple[list[str], str]:
+def trace(unit: str, fn: str, obj_out: str | None = None, env: dict | None = None,
+          src: str | None = None) -> tuple[list[str], str]:
     """env: extra variables, e.g. {"MWCC_TRACE_RESCHED": "18"} (what-if: the post-RA
-    scheduler schedules block B18 again, as if regalloc had changed it)."""
+    scheduler schedules block B18 again, as if regalloc had changed it).
+    src: compile this file in place of the unit's source (a candidate kept
+    outside the tree), with the unit's command line."""
     cmd, ver, nv = command(unit)
+    if src:
+        real = [k for k, x in enumerate(cmd) if x.startswith(f"src/{unit}.")]
+        if len(real) != 1:
+            sys.exit(f"cannot find the source of {unit} in its command line")
+        cmd[real[0]] = src
     with tempfile.TemporaryDirectory() as d:
         o = cmd.index("-o")
         cmd[o + 1] = obj_out or os.path.join(d, "out.o")
         tf = os.path.join(d, "trace.txt")
         e = dict(os.environ, MWCC_TRACE=tf, MWCC_TRACE_FN=fn, **(env or {}))
+        if src:
+            e.setdefault("MWCC_SJIS", "1")
         r = subprocess.run(cmd, cwd=ROOT, env=e, capture_output=True, text=True)
         if r.returncode:
             sys.exit(r.stdout + r.stderr)
@@ -124,8 +135,9 @@ def main():
     ap.add_argument("fn")
     ap.add_argument("--only", help="comma list of line kinds to keep")
     ap.add_argument("-o", "--out")
+    ap.add_argument("--src", help="trace this candidate source in place of the unit's own file")
     a = ap.parse_args()
-    lines, note = trace(a.unit, a.fn)
+    lines, note = trace(a.unit, a.fn, src=a.src)
     if not lines:
         sys.exit(f"no trace for {a.fn} ({note}); check the mangled name")
     if a.only:

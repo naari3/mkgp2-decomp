@@ -340,3 +340,20 @@ down). Every other function of the unit is the same in both modes.
 Not tried: the whole unit top-down with RotateByYaw and ApplyYaw calling
 Multiply directly, and a form of the two lookups that cannot be expanded
 where UpdateSpeedCap calls them.
+
+## 12-24 04:30Z (lane 1): the colouring trace of the 8 words
+
+Traced on the trial tree (`MWCC_TRACE`, thread_tips "Reading the colouring
+trace"). Only the order of two fresh values is wrong: the projected copy's x
+load (f700, created at the copy) is below the dot's z product (f703). 703 is
+coloured first and takes f3, 700 gets f4, and the negated dot (temporary
+f104, neighbours f0..f8 minus f3, f11, f12) takes f3. With 700 above 703 the
+rest follows: 700 f3, 703 f4, f104 f9, the target. The copy's y and z are the
+constructor's named temporaries (f106, f105); x is fresh. Tried on the trial
+(all 16 lines or worse): the copy written as a loop after or before the dot
+(52), `Set` after a default constructor (16), `Vec3c projected =
+Vec3c(...)` (377), copy constructor from the Vec3 (53), a `const Vec3 &n`
+alias (61), Dot's arguments swapped (20), the dot in a local after the copy
+(16), Dot against the copy (61), a helper taking the normal by value with the
+scale before or after it (75), the scale as an extra constructor argument
+between x and y (53).
