@@ -343,14 +343,12 @@ extern "C" int EffectSteering_InitForViscosity_Uniform(EffectSteering *self, flo
 extern "C" int EffectSteering_InitForViscosity_Uniform(EffectSteering *self, float duration,
                                                         float uniform_value, float value18) {
     clActionViscosity *input;
-    float zero;
     if (!EffectSteering_InitStandard(self, 3, duration)) return 0;
     input = self->viscosity.p;
-    zero = 0.0f;
     input->value = uniform_value;
     input->hi = uniform_value;
     input->lo = uniform_value;
-    input->vel = zero;
+    input->vel = 0.0f;
     input->out = value18;
     return 1;
 }

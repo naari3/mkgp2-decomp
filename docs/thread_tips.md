@@ -7002,6 +7002,13 @@ clFlowChara.cpp, objview/clWCYukinko.cpp. clTPLLoad.cpp's four
   the second `step`, KartItem.cpp four `step`, Scene3D.c `step = 0.8f`,
   clFlowItem.cpp two `k = 0.125f`. These are real: a literal used twice
   through a local is loaded once and kept in a register.
+- The same with the literal assigned in a statement of its own (`float
+  zero; ... zero = 0.0f;`): 11 more in CoinChallenge.cpp,
+  DrawEffectHitFx.c (2), DrawEffectKartFx.c, EffectSteering.c, G2DLoad.cpp
+  (one, half), GabyouItemHeld.cpp, clFlowKart_Init.c,
+  objview/clRBBubble.cpp. DrawEffectSpriteFx.c `zero` at 801 is needed.
+  objview/Item_MameBlock.c (limit, zero) also goes but its port patch
+  stops applying, so it waits like MukadeItem.c. Tool: /tmp/w/try/lit2.py.
 - MukadeItem.c `zero` also goes, but the PC port's patch for that file
   then no longer applies; left for after the next port sync.
 - Scratch tool: /tmp/w/try/lit.py (name pattern as argument, `--write`);

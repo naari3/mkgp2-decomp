@@ -3730,15 +3730,13 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
     case 0: {
-        float zero;
         { int i; for (i = 0; i < 3; ++i) {
             payload->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (payload->children[i])
                 VfxSlot_BindResourceEx(&payload->children[i]->slot, 0x11, 0);
         } }
-        zero = 0.0f;
-        payload->param[0] = zero;
-        effect->slot.alpha = zero;
+        payload->param[0] = 0.0f;
+        effect->slot.alpha = 0.0f;
         effect->slot.visible = 0;
         payload->timers[0] = 0;
         ++effect->state;
