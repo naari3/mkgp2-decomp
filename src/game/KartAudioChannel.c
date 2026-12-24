@@ -367,13 +367,15 @@ static inline unsigned char KartItemAudio_IsVoicedItem(int itemId) {
     return 1;
 }
 
-#define KIA_PLAY_VOICE(self, ofs)                                       \
-    if (self->voicesOn != 0) {                                           \
-        int se = kCharVoiceSeBase[self->charId] + (ofs);                    \
-        isJapanese();                                                   \
-        KartAudio_Play(self, se);                                                               \
-        self->pendingStopSE = -1;                                         \
+static inline void KartAudio_PlayVoice(KartAudioChannel *self, int ofs)
+{
+    if (self->voicesOn != 0) {
+        int se = kCharVoiceSeBase[self->charId] + ofs;
+        isJapanese();
+        KartAudio_Play(self, se);
+        self->pendingStopSE = -1;
     }
+}
 
 
 void KartItemAudio_PlaySEByItemId(KartAudioChannel *self, int itemId) {
@@ -408,29 +410,29 @@ void KartItemAudio_PlaySEByItemId(KartAudioChannel *self, int itemId) {
     case 0x65:
     case 0x69:
     case 0x137:
-        KIA_PLAY_VOICE(self, 0xC);
+        KartAudio_PlayVoice(self, 0xC);
         break;
     case 0x32:
     case 0x33:
     case 0x34:
     case 0x121:
-        KIA_PLAY_VOICE(self, 0x3);
+        KartAudio_PlayVoice(self, 0x3);
         break;
     case 0x3D:
     case 0x3F:
-        KIA_PLAY_VOICE(self, 0xD);
+        KartAudio_PlayVoice(self, 0xD);
         break;
     case 0x64:
-        KIA_PLAY_VOICE(self, 0xE);
+        KartAudio_PlayVoice(self, 0xE);
         break;
     case 0x3E:
     case 0x4F:
     case 0x63:
-        KIA_PLAY_VOICE(self, 0xF);
+        KartAudio_PlayVoice(self, 0xF);
         break;
     case 0x39:
     case 0x3B:
-        KIA_PLAY_VOICE(self, 0x10);
+        KartAudio_PlayVoice(self, 0x10);
         break;
     case 0x53:
         break;
@@ -438,7 +440,7 @@ void KartItemAudio_PlaySEByItemId(KartAudioChannel *self, int itemId) {
     case 0x49:
     case 0x4C:
     default:
-        KIA_PLAY_VOICE(self, 0xE);
+        KartAudio_PlayVoice(self, 0xE);
         break;
     }
 }
