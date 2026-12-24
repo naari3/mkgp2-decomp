@@ -1835,12 +1835,12 @@
     "extabindex_TaruItem_Dispatch_25": "@eti_80023DD4",
     "extab_TaruItem_Tick_HeldAndHoming_25": "@etb_8000B5CC",
     "extabindex_TaruItem_Tick_HeldAndHoming_25": "@eti_80023DC8",
-    "@93": "@etb_8000B5C4",
-    "@94": "@eti_80023DBC",
-    "@242": "@etb_8000B5CC",
-    "@243": "@eti_80023DC8",
-    "@296": "@etb_8000B5D4",
-    "@297": "@eti_80023DD4"
+    "@90": "@etb_8000B5C4",
+    "@91": "@eti_80023DBC",
+    "@239": "@etb_8000B5CC",
+    "@240": "@eti_80023DC8",
+    "@293": "@etb_8000B5D4",
+    "@294": "@eti_80023DD4"
   },
   "src/game/ItemObject_OnchiSpeaker.c": {
     "extab_OnchiSpeaker_State2_Active": "@etb_8000B624",

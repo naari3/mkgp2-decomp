@@ -35,10 +35,7 @@ extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHit
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
-#ifdef __MWERKS__
-extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, int mode);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+#ifndef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
 #include "game/SoundMgr_SE.h"
 #endif

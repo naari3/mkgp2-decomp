@@ -21,9 +21,11 @@ extern void Item_AccelClampVelocity(struct ItemObject *, float accel, float maxv
 extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 #ifdef __MWERKS__
+extern void Item_BounceOffWall(float restitution, float c, struct ItemObject *, Vec normal, int a, int b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
+static inline void Item_BounceOffWall_ByValue(float restitution, float c, ItemObject *self, Vec normal, int a, int b) { Item_BounceOffWall(restitution, c, self, &normal, a, b); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
@@ -44,7 +46,9 @@ extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 struct KartDriver;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ShellPile.h"
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
+extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
@@ -164,10 +168,12 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, ItemWorkCommon *sub)
 
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCallbacks.h"
-#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
+static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int mode) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, mode); }
+#define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
-#include "game/byvalue/Mtx44_Translate.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern int ItemCollision_Check(ItemObject *self);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *, Vec *);
