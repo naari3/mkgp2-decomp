@@ -1628,6 +1628,29 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Local arrays and literals where the PC port has patches (12-24 18:45Z, fable thread)
+
+No function or symbol was renamed; these are source shapes in files that
+mkgp2-pc patches, listed so the patches can be remade at the next sync.
+- src/game/DrawEffectKartFx.c: `BoostOffsets offsets = { { ... } };` is
+  `Vec offsets[11] = { ... };` (same eleven entries in the same order,
+  `offsets.entries[i]` is `offsets[i]`); `RingAngles angles = { 0.0f x 8 };`
+  is `float angles[8] = { ... };` (`angles.value[i]` is `angles[i]`). The
+  typedefs BoostOffsets and RingAngles are gone. `const Vec
+  g_kartTrailOffset` is gone: `Vec off = { 0.0f, 0.0f, 0.0f };` at its
+  one use.
+- src/game/GabyouItemHeld.cpp: `HeldRadii radii = { { ... } };` is
+  `Vec radii[11] = { ... };` (same entries and order, `radii.entry[i]` is
+  `radii[i]`); struct HeldRadii is gone. `float zero` in the held tick is
+  the literal 0.0f.
+- src/game/MukadeItem.c: `float zero = 0.0f;` is the literal.
+- src/game/objview/Item_MameBlock.c: `limit` (1.0f) and `zero` (0.0f) are
+  the literals.
+- Earlier the same day, in files with patches that still applied:
+  src/game/KartItem.cpp and src/game/GabyouItem.cpp (literal locals
+  `limit`, `step`, `minimum`), src/game/clGameBattle.cpp
+  (`g_raceTimeRemaining -= 0.016666668f;` without a temporary).
+
 ## clEzMenu.cpp: stand-in classes removed, a constructor added (12-24, fable thread)
 
 - include/game/types/clIntCounter801F.h is deleted. `Holder801F2724`,

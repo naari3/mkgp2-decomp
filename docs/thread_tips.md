@@ -7034,8 +7034,7 @@ Followed the same day:
   uses `dirs.v[i]`) are plain arrays (`Vec dirs[4] = {...};`): same object
   in DrawEffectItemFx.c (DirTable), DrawEffectSmokeFx.c (RingPair),
   Item_KartPart.c (BurstIdx), Item_NazoNoTamago.c (ItemPickTable),
-  Item_Unibo.c (F3). Also same but held back because the PC port's patch
-  stops applying: DrawEffectKartFx.c (BoostOffsets, RingAngles),
+  Item_Unibo.c (F3), DrawEffectKartFx.c (BoostOffsets, RingAngles),
   GabyouItemHeld.cpp (HeldRadii). Tool: /tmp/w/try/unwrap.py. It leaves a
   wrapper alone when the variable is used whole (passed, assigned,
   `sizeof`) or the struct is used outside local declarations (30 such).
@@ -7083,10 +7082,11 @@ clFlowChara.cpp, objview/clWCYukinko.cpp. clTPLLoad.cpp's four
   DrawEffectHitFx.c (2), DrawEffectKartFx.c, EffectSteering.c, G2DLoad.cpp
   (one, half), GabyouItemHeld.cpp, clFlowKart_Init.c,
   objview/clRBBubble.cpp. DrawEffectSpriteFx.c `zero` at 801 is needed.
-  objview/Item_MameBlock.c (limit, zero) also goes but its port patch
-  stops applying, so it waits like MukadeItem.c. Tool: /tmp/w/try/lit2.py.
-- MukadeItem.c `zero` also goes, but the PC port's patch for that file
-  then no longer applies; left for after the next port sync.
+  objview/Item_MameBlock.c (limit, zero) followed with MukadeItem.c.
+  Tool: /tmp/w/try/lit2.py.
+- MukadeItem.c `zero` went too once the sync thread said patches are
+  remade at every sync (record such changes in
+  docs/notes/function_renames.md; no need to ask first).
 - Scratch tool: /tmp/w/try/lit.py (name pattern as argument, `--write`);
   it substitutes inside the enclosing block and compares section hashes.
 - Names not swept because they read as real constants: step, scale, angle,

@@ -348,7 +348,6 @@ static inline void AdvanceTimers(DrawEffect *effect) {
 
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
-typedef struct BoostOffsets { Vec entries[11]; } BoostOffsets;
 
 extern float KartCharacterParam_GetBoostFxSizeFactor(struct KartDriver *driver);
 
@@ -828,7 +827,6 @@ static inline void SetPosition(void *slot, Vec pos)
 
 extern double atan2(double, double);
 
-typedef struct RingAngles { float value[8]; } RingAngles;
 
 typedef struct RingColor { float value[3]; } RingColor;
 
@@ -1375,15 +1373,15 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
     switch (kind) {
     case 1: case 2: case 3:
         if (enabled) {
-            RingAngles angles = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-            angles.value[0] = BuildOrientationFromYaw(1.2217302f);
-            angles.value[1] = BuildOrientationFromYaw((-1.2217302f));
-            angles.value[2] = BuildOrientationFromYaw(2.356194f);
-            angles.value[3] = BuildOrientationFromYaw(1.9198618f);
-            angles.value[4] = BuildOrientationFromYaw(2.7052598f);
-            angles.value[5] = BuildOrientationFromYaw(3.92699f);
-            angles.value[6] = BuildOrientationFromYaw(3.5779243f);
-            angles.value[7] = BuildOrientationFromYaw(4.3633223f);
+            float angles[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+            angles[0] = BuildOrientationFromYaw(1.2217302f);
+            angles[1] = BuildOrientationFromYaw((-1.2217302f));
+            angles[2] = BuildOrientationFromYaw(2.356194f);
+            angles[3] = BuildOrientationFromYaw(1.9198618f);
+            angles[4] = BuildOrientationFromYaw(2.7052598f);
+            angles[5] = BuildOrientationFromYaw(3.92699f);
+            angles[6] = BuildOrientationFromYaw(3.5779243f);
+            angles[7] = BuildOrientationFromYaw(4.3633223f);
             {
             RingColor color = { 0.5f, 1.0f, 1.6f };
             RingOrder order = { 1, 1 };
@@ -1400,7 +1398,7 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
                 if (effect) {
                     effect->variant = (unsigned char)kind;
                     effect->driver = payload->kart;
-                    effect->param[0] = angles.value[i];
+                    effect->param[0] = angles[i];
                     effect->param[1] = strength;
                     effect->param[2] = color.value[order.value[i]];
                     effect->flags[0] = i >= 2 ? 1 : 0;
@@ -3766,7 +3764,7 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     for (childIndex = 0; childIndex < 3; ++childIndex) {
         Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
         Vec pitch = { -0.17453289f, 0.0f, 0.17453289f };
-        BoostOffsets offsets = { {
+        Vec offsets[11] = {
             { 0.0f, 5.0f, 4.0f },
             { 0.0f, 5.0f, 4.0f },
             { 0.0f, 3.0f, 5.0f },
@@ -3778,11 +3776,11 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
             { 0.0f, 5.0f, 4.0f },
             { 0.0f, 5.0f, 4.0f },
             { 0.0f, 3.0f, 4.0f }
-        } };
+        };
         Vec offset;
         Vec position;
         float matrix[4][4];
-        Vec3_Copy(&offset, &offsets.entries[KartCharacterParam_GetIdentityIndex(payload->driver)]);
+        Vec3_Copy(&offset, &offsets[KartCharacterParam_GetIdentityIndex(payload->driver)]);
         GetSpawnPosition(&position, 0.0f, 0.0f, offset.z);
         Vec3_Scale(effect->scale, &position, &position);
         Vec2_RotateY(&position, &position,
