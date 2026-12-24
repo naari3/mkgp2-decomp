@@ -732,9 +732,6 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.sdata      start:0x806CEFE0 end:0x806CF008
 	.sdata2     start:0x806D3290 end:0x806D33A0
 
-game/autodata/data_803FE8D8.c:
-	.data       start:0x803FE8D8 end:0x803FE918
-
 game/OperationClockState.c:
 	extab       start:0x80009260 end:0x80009280
 	extabindex  start:0x80021D1C end:0x80021D4C
@@ -769,6 +766,7 @@ game/CardPrinterChecker_States.c:
 	extabindex  start:0x80021DF4 end:0x80021E24
 	.text       start:0x8008F074 end:0x8008F4CC
 	.rodata     start:0x803133E0 end:0x803134B0
+	.data       start:0x803FE8D8 end:0x803FE918
 	.sdata2     start:0x806D33A8 end:0x806D33D8
 
 game/CardTaskPrintJob_IsRunning_Thunk.cpp:

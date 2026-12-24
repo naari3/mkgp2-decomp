@@ -5,7 +5,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | autodata unit | objects | unused | users (objects used) |
 |---|---|---|---|
 | data_803F776C | 1 | 1 |  |
-| data_803FE8D8 | 5 | 0 | CardPrinterChecker_States 4, CardPrinterChecker_StartCleaning 1 |
 | data_80491200 | 1 | 1 |  |
 | data_8049B550 | 1 | 1 |  |
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
