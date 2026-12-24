@@ -2,12 +2,12 @@
 #include "game/types/LObjList.h"
 extern "C" {
 void HSD_LObjDeleteCurrentAll(struct HSD_LObj *);
-void HSD_LObjAddCurrent(void*);
-void HSD_LObjRemoveAll(void*);
+void HSD_LObjAddCurrent(struct HSD_LObj *);
+void HSD_LObjRemoveAll(struct HSD_LObj *);
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
 /* The head of the scene's light list (.sbss 0x806D1130). */
-void *g_sceneLights;
+struct HSD_LObj *g_sceneLights;
 
 int LObjList_ApplyForCObj(LObjList* self) {
     if (!self->archive) return 0;
@@ -65,7 +65,7 @@ BuiltinLightDesc g_sceneDefaultLightDesc = {
 };
 extern "C" {
 void* HSD_ArchiveGetPublicAddress(void*, const char*);
-void* HSD_LObjLoadDesc(void*);
+struct HSD_LObj *HSD_LObjLoadDesc(void *);
 
 static inline void LoadSeparateLights(LObjList* self) {
     int i;
