@@ -39,7 +39,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | sdata2_806DA260 | 9 | 0 | DisplayContext 7, clButtonLamp 2 |
 | sdata2_806DA570 | 32 | 0 | NamCamFlow 32 |
 | sdata2_806DA7E0 | 18 | 0 | clMnCardT01 18 |
-| sdata2_806DA848 | 11 | 0 | NamCamFlow 4, MnPromptPair 4, ResultFx 2, CardPrintFlow 1, clMnCardFadeLength 1, clMnCardRenewFadeLength 1 |
 | sdata2_806DACA8 | 11 | 0 | clFlowEntryBT 11 |
 | sdata2_806DB018 | 82 | 0 | clCSSceneAccoladeTA 82 |
 | sdata2_806DB500 | 32 | 0 | clDNStartDino 32 |

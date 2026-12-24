@@ -6911,6 +6911,23 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A block of named constants several units read has a home by link order (12-24, fable thread)
+
+sdata2_806DA848.c held eleven `const int` / `const float` objects that six
+units read and none could own (moving a part to one reader gave a dtk
+link-order cycle). They are not anybody's literals: clMnCardFadeLength.cpp
+copies one of them in a static initialiser, so the value was not visible
+there, which is what an `extern const` defined in another file gives. The
+block sits between clCardErrCheck.cpp's pool and clMnBackTask.cpp's, and
+three units without a .sdata2 of their own have their .text between those
+two (UISeHelpers.c, clMnSetting.cpp, clFloatCntSchedule.cpp). Defined as
+`extern const int name = value;` at the top of clMnSetting.cpp
+(`tools/own_pool_manual.py game/clMnSetting.cpp 0x806DA848 0x806DA878`),
+the block is that unit's .sdata2 and the autodata file is gone. For any
+other shared autodata block: find the units whose .text lies between the
+.text of the pool's two neighbours; one with no .sdata2, or whose pool is
+adjacent, is the home.
+
 ## A pool numbered in two passes, and four more measurements (12-24, fable thread)
 
 Measured with NamCamFlow's flags (`-inline deferred,auto -rostr`), small

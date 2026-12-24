@@ -1608,6 +1608,15 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The menu constants at 0x806DA848 are defined in clMnSetting.cpp (12-24, fable thread)
+
+No symbol changes. `src/game/autodata/sdata2_806DA848.c` is gone; its eleven
+objects (g_mnFadeFrames, lbl_806DA84C..lbl_806DA858, g_countdownFrames,
+g_mnProceedButtons, g_handlePromptX/Y, g_pedalPromptX/Y) are now
+`extern const` definitions at the top of `src/game/clMnSetting.cpp`, with the
+same names, types and values. A port that listed the autodata file in its
+build drops it; the users' `extern` declarations are unchanged.
+
 ## clCGameMR: GoalSegment gets a six-float constructor (12-24, fable thread)
 
 No symbol changes (everything is inline). `src/game/clCGameMR.cpp`:

@@ -579,9 +579,7 @@ thread), sdata2_806D9960 (clFlowCard + clFlowEntry; clFlowCard's keyboard
 pointers are not floats, clFlowEntry's order fails), sdata2_806DA080
 (PlayerData + PlayerDataCard, lane 2's card section), sdata2_806DA260
 (DisplayContext + clButtonLamp: lamp status bits are ints, DisplayContext's
-pool compiles longer), sdata2_806DA848 (prompt positions shared by NamCamFlow,
-MnPromptPair, ResultFx, CardPrintFlow and the clMn fade lengths; moving
-MnPromptPair's part gives a dtk link-order cycle, tried again 12-24),
+pool compiles longer),
 sdata2_806DBFE0 (BattleContinueScene + ContinueScene; ContinueScene's .data
 changes with literals), sdata2_806D5850 (ItemModelTables + the debug menu
 table).
