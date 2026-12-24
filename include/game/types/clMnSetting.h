@@ -7,9 +7,9 @@
  * card's unlock state (clMnCardInfo).
  */
 typedef unsigned char u8;
+#include "game/CupRoundTable.h"
 extern "C" {
 void DebugPrintf(const char *, ...);
-void CupRoundTable_GetInstance(void);
 void JobRunner_GetInstance(void);
 }
 

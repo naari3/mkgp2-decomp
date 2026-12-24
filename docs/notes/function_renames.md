@@ -2304,3 +2304,6 @@ and TaMode_FrameUpdate_private.h use clScreenEffect *.
 2026-12-24 (lane 1): clGameMain.h: GetCourseDataPtr returns the struct BuiltinLightDesc * it is
 defined with; RaceScene_RenderPass.cpp, TaModeInitPrivate.h and Scene_80164614Private.h include
 it instead of void * copies (clCSSceneAttract.cpp keeps its own).
+2026-12-24 (lane 1): CupRoundTable.h declares CupRoundTable_GetInstance (struct CupRoundTable *);
+clEzTop.cpp, clCSSceneNextRace.cpp and types/clMnSetting.h use it instead of void / void *
+copies. Item_MameBlock.c takes ItemTracker_GetTargetKart from ItemTracker.h.

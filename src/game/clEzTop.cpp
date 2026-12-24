@@ -49,7 +49,7 @@ extern PlayerData g_playerData;
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
-void *CupRoundTable_GetInstance(); void JobRunner_GetInstance();
+void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
 void SetTimerModeEnabled(int); void SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
