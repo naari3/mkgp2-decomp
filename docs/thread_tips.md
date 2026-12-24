@@ -1247,6 +1247,28 @@ between the units in splits.txt are not arguments: leave them out.
   connection object, and one block is C++ (`PcbConn::~PcbConn`). The whole
   file is probably one C++ class; unifying it needs the mangled names of all
   its functions in the rename table.
+- Signs that two adjacent units were NOT one file (lane 2, 12-24): the
+  target's .sdata2 holds the same constant twice, once in each unit's run
+  (CardPrinterChecker_States and _Draw both have the int-to-float double
+  0x43300000_80000000; one TU pools it once), or a weak function the first
+  unit emits sits in front of the second unit's functions
+  (`__dt__17clFlowCCInterfaceFv` before FlowCardCheck_hooks.cpp: a unit's
+  weak functions follow all of its own text).
+- Before a join, check for C stand-ins of C++ (`PMF_CALL`, `__ct__...` /
+  `__dt__...` written as C functions, `__ptmf_null`, a view struct with a
+  hand-written `operator=`): joined with `--cpp` they compile but change
+  their code (struct copies, `cmpwi` for `cmplwi` against character
+  literals, return types of prototypes that differ between the old units).
+  Such a group needs the C++ rewrite, not a join. A join that keeps C
+  blocks in a C++ file (or `#pragma cplusplus on` in a C file) and matches
+  is not the original file either.
+- Moving `@N` keys of several old units into the joined one: map each old
+  key through the old unit's tools/at_label_remap.py snapshot (extab by the
+  function the entry covers, data by its bytes) to the joined object's
+  numbering; take the snapshots of every old unit before the join.
+- A unit that matches with `-inline auto` may match with `-inline noauto`
+  too; try that before refusing a join over the flag (the Sci2Card C units
+  did).
 
 ## RsContinue00.cpp: the continue screen (2026-12-04)
 
