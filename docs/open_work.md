@@ -742,17 +742,21 @@ is.
   runtime, `HSD_SaveContext`): `docs/agents/asm_fn_split_20261109.md`.
 - PC-only behaviour, renderer or platform code: that is mkgp2-pc.
 
-## void * redeclarations left (lane 1, 12-24 09:50Z)
+## void * redeclarations left (lane 1, 12-24 09:50Z, updated 11:10Z)
 
-`python3 -I tools/helpers/redecl_void_params.py` counts 229 (1227 at 07:08Z).
-Lane 1's types that stay, with the reason (details in
-docs/notes/function_renames.md, 12-24 lines):
+`python3 -I tools/helpers/redecl_void_params.py` counts 127 at 11:05Z (229 at
+09:50Z, 1227 at 07:08Z). Lane 1's types that stay, with the reason (details
+in docs/notes/function_renames.md, 12-24 lines):
 
 | Type / functions | Count | Why it stays |
 |---|---|---|
-| clCSSceneAttract.cpp locals (TornadoEffect, TextManager, ItemEffectBus, NamCamTexture, FlashOverlay, clCSModel, CObj_*) | ~35 | The unit's order tables (extab_order 94, text_order 96) and view structs; including types/clCSPartsPlayDemo.h already moves the DOL. Do it together with that unit's order work. |
-| clRom / Archive_GetCurrent, clRom_Release | 5 | clNormal3D::archive is void *. |
+| clCSSceneAttract.cpp: RaceCam, RaceCamera, VObj views (clItemBoxManager_Update, SetActiveCamera there), FlashOverlay, NamCamTexture | ~10 | RaceCam's comment: typed as clACamera the unit emits clACamera's inline destructor elsewhere. The clNormal3D, LObjList, TextManager, CObj_*, SprScene, CoinSystem and get_title_name ones are typed since 11:00Z. |
+| csSceneCoinMilage.cpp TexMgr_* / TextRenderer_Draw | 6 | Its TextSprite members passed as `text.tm()` move the DOL (12-24 11:08Z try); a plain cast would only hide the view. |
+| ClSoundVec (clsound_spatial_private.h, ClSound.h) | 1 type | ClSound.h with `struct Vec` clashes on the host with dolphin/mtx.h's anonymous `Vec` typedef (CardCreate_Page.cpp, ClSound.c). |
+| WeatherSystem.cpp SoundMgr_* / ClSound_* | 3 | Including ClSound.h there gives a multiply-defined g_weatherSystem at link; ClSound.h's comment says the unit keeps its own prototypes. |
+| clRom / Archive_GetCurrent, clRom_Release | 5 | Lane 2 types the archive fields of clNormal3D, clCamera and LObjList as clRom * (push 12-24 11:37Z). |
+| PathManager_UpdateAll | (counted) | Callers now use PathManager * as PathManager.h; the definition keeps its UpdateManager view, so the tool still counts them. |
 | CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
-| clLineManager / CourseData_* | 3 | GroundedWaypoint vs Waypoint views, ResolveByKey's second parameter (handed to lane 3). |
-| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot) | ~6 | Debug console with per-function view namespaces. |
+| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot, Archive_GetCurrent) | ~6 | Debug console with per-function view namespaces. |
+| TaMode_FrameUpdate tafu views left | 4 | g_taGhostCursor, g_taGhostFrameCount / g_taGhostFrame and g_taIdleSince* are signedness views (unsigned int vs int / unsigned long). g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
 | SpriteSlotInit, clEnemyThink | 28 + | Postponed (12-24 split). |
