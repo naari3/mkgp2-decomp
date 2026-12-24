@@ -6957,9 +6957,18 @@ adjacent, is the home.
 - Trying it costs one scratch compile: the object's .data and .rodata
   grow by exactly the leftover's size and nothing else moves
   (compare section sizes of the two objects, then run the full build).
+- clKPChara.cpp, same hour: the six zero words behind its tables are the
+  weak table of its base clMapEffectParts (record, 0, four virtuals, no
+  base list), with CLMAPEFFECTPARTS_WEAK_TABLE. Count the words: a table
+  is two words plus one per virtual function.
+- KartAlertPanel.cpp: two class names behind .rodata and nothing in
+  .data. With CLCOUNTERS_INLINE_DTORS the unit writes clCounterInterface's
+  and clFloatCounter's weak tables, base list and destructors; here the
+  linker removes all of them (they are the last objects of .data, with no
+  kept object behind them) and only the names stay. The json keys move:
+  run fix_at_keys and extab_renumber.
 - Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
-  words but no seventh class name in .rodata) and data_80491200
-  (clKPChara.cpp, six zero words).
+  words but no seventh class name in .rodata).
 
 
 src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item

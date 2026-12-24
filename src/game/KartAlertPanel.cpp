@@ -1,3 +1,7 @@
+/* The counters' destructors are inline here: the unit writes weak tables
+ * for clCounterInterface and clFloatCounter, which the linker drops; their
+ * names stay at the end of .rodata (0x803F1048). */
+#define CLCOUNTERS_INLINE_DTORS
 #include "game/types/bitfields.h"
 #include "game/TextRenderer_Draw.h"
 /*
@@ -25,8 +29,6 @@
 
 
 extern "C" {
-/* The last two strings of this unit's .rodata, two counter class names, are
- * still autodata (rodata_803F1048.c): this unit does not emit them. */
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);

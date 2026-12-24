@@ -2434,12 +2434,9 @@ game/mapeffect/clKPChara.cpp:
 	extabindex  start:0x800262E8 end:0x8002633C
 	.text       start:0x8016E1C0 end:0x8016EACC
 	.rodata     start:0x8036D728 end:0x8036D91C
-	.data       start:0x80491150 end:0x80491200
+	.data       start:0x80491150 end:0x80491218
 	.sdata      start:0x806CFA50 end:0x806CFA78
 	.sdata2     start:0x806D8BA8 end:0x806D8BD0
-
-game/autodata/data_80491200.c:
-	.data       start:0x80491200 end:0x80491218
 
 game/DemoVfx.cpp:
 	extab       start:0x80010628 end:0x80010668
@@ -4151,13 +4148,10 @@ game/KartAlertPanel.cpp:
 	extab       start:0x8001EBD4 end:0x8001EC90
 	extabindex  start:0x8002B838 end:0x8002B874
 	.text       start:0x802506F8 end:0x80250F34
-	.rodata     start:0x803F0AD8 end:0x803F1048
+	.rodata     start:0x803F0AD8 end:0x803F1070
 	.data       start:0x804EF0C8 end:0x804EF140
 	.sdata      start:0x806D09E8 end:0x806D09F0
 	.sdata2     start:0x806DC0A8 end:0x806DC0F8
-
-game/autodata/rodata_803F1048.c:
-	.rodata     start:0x803F1048 end:0x803F1070
 
 game/RacePopups.cpp:
 	extab       start:0x8001EC90 end:0x8001EE38

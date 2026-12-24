@@ -36762,7 +36762,6 @@ __vt__20clKPCharaData_MKoopa = .data:0x804911D0; // type:object size:0xC
 sdata_806CF750_data_804911DC = .data:0x804911DC; // type:object size:0xC scope:local
 __vt__22clKPCharaData_NokoPata = .data:0x804911E8; // type:object size:0xC
 __vt__13clKPCharaData = .data:0x804911F4; // type:object size:0xC
-lbl_80491200 = .data:0x80491200; // type:object size:0x18
 g_magicEffectFiles = .data:0x80491218; // type:object size:0xC data:4byte
 g_mapEffectFAModels = .data:0x80491224; // type:object size:0xC data:4byte
 sdata_806CF750_data_80491230 = .data:0x80491230; // type:object size:0xC scope:local

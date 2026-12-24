@@ -690,14 +690,12 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 **.data/.rodata/.sdata objects**:
 - Remnants with no reader, kept for their bytes: data_803F776C (0x14
   zero bytes behind CarBodyDamage.cpp's clDamage table: a five-word weak
-  table, but the unit's .rodata has no seventh class name for it) and
-  data_80491200 (0x18 zero bytes behind clKPChara.cpp's tables). Both are
-  most likely weak tables the linker zero-filled, as data_8049B550 and
-  rodata_8039C600 were: those two went 12-24, clFlowBtPlease.cpp now
-  declares the row classes and clMenuNode with inline virtuals and the
-  compiler writes the tables (docs/thread_tips.md, "Zero words behind a
-  unit's tables"). rodata_803F1048 (the
-  counter class names KartAlertPanel.cpp no longer emits), and the unread entries of rodata_803EFEA0 (17)
+  table, but the unit's .rodata has no seventh class name for it). The
+  other four went 12-24 (data_8049B550, rodata_8039C600, data_80491200,
+  rodata_803F1048): clFlowBtPlease.cpp, clKPChara.cpp and
+  KartAlertPanel.cpp declare the classes with inline virtuals and the
+  compiler writes the weak tables and names (docs/thread_tips.md, "Zero
+  words behind a unit's tables"). Also the unread entries of rodata_803EFEA0 (17)
   and rodata_803F0824 (1).
 - Read by units named after one function, whose original TU is not known
   yet: none left in .sdata since 12-24 (sdata_806CF198 is

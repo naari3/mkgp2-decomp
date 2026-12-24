@@ -1635,6 +1635,12 @@ and its `game/types/DataBuf.h` include went with them.
   0x8049B5C8 and its .rodata at 0x8039C658. No function changed.
 - include/game/types/clMenuNode.h: new switch MENUNODE_WEAK_TABLE
   (Update and Draw declared inline), set by clFlowBtPlease.cpp only.
+- src/game/autodata/data_80491200.c is gone: clKPChara.cpp's .data ends
+  at 0x80491218 (CLMAPEFFECTPARTS_WEAK_TABLE, new switch in
+  include/game/types/clMapEffectParts.h).
+- src/game/autodata/rodata_803F1048.c is gone, lbl_803F1048 and
+  lbl_803F105C with it: KartAlertPanel.cpp defines
+  CLCOUNTERS_INLINE_DTORS and its .rodata ends at 0x803F1070.
 
 
 - src/game/autodata/sdata_806CF198.c is gone: g_taGhostItemUses and
