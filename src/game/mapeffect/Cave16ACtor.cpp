@@ -28,7 +28,7 @@ struct clNormal3D;
 extern void Object_SetColorAlphaOnly(struct clNormal3D *, float a, int);
 #endif
 extern void Object_RenderJObjTree(struct clNormal3D *, int);
-extern void *CObj_GetLineBufferPtr(void *);
+#include "game/CObjLineBuffer.h"
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
@@ -86,7 +86,7 @@ void clDKRain::Update() {
                 SoundMgr_PlaySE(0x3A);
             }
             SoundMgr_SetVolume(0x3A, 0x64);
-            model->Update((CameraFrustum *)CObj_GetLineBufferPtr(cam), (float (*)[4])view);
+            model->Update(CObj_GetLineBufferPtr(cam), (float (*)[4])view);
         }
     }
     if (archive) {
