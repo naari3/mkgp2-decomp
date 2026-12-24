@@ -179,7 +179,6 @@ void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
 void VisualEffectHolder_Dtor(void *p, int flag);
 extern struct KartDriver *g_playerRenderObj;
-extern void *g_raceCamera;
 void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
 void Object_DtorWithGXSync(void *o, int flag);
@@ -1184,11 +1183,8 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
 
 #include "game/types/CourseEnvironment.h"
 
-class RaceCamera {
-public:
-    char data[0x2C];
-    RaceCamera (float a, float b, int w, int h, void *lights);
-};
+#include "game/types/clShadow.h"
+extern clShadow *g_raceCamera;
 
 class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:
@@ -1207,7 +1203,7 @@ public:
     int cardSlot;
     int scriptIdx;
     CourseEnvironment *env;
-    VObj *camera;
+    clShadow *camera;
     HsdObj *lights;
     RaceCam *objs[21];
     LObjList *lists[21];
@@ -2644,7 +2640,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_courseVariantIdx = 0;
     env = new CourseEnvironment;
     lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = (VObj *)new RaceCamera (1000.0f, 0.1f, 0x200, 0x200, lights);
+    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
     SetActiveCamera(0, (int)camera);
     g_raceCamera = camera;
     for (i = 0; i < 11; i++) {
@@ -2768,7 +2764,7 @@ void clCSPartsSales2::Update() {
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
             CObj_GetInterest((clCamera *)this->objs[this->mode], &scissor);
-            SceneRender_SetViewportRect(this->camera, scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
+            this->camera->SetViewport(scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
         }
     }
     while (this->scriptIdx < this->scriptCount) {

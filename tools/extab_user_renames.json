@@ -4461,7 +4461,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SprResFPc": "__ct__9TPLHolderFPCc",
-    "__ct__10RaceCameraFffiiPv": "__ct__8clShadowFffiiP8HSD_LObj",
+    "SetViewport__8clShadowFffffff": "SceneRender_SetViewportRect",
     "__ct__7DemoCamFPv": "__ct__12HomingMarkerFP10KartDriver",
     "__ct__11clLensFlareFPCcPvff": "__ct__11clLensFlareFPCcP8HSD_JObjff",
     "__nwa__FUl": "AllocArray",
