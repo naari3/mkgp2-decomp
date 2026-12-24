@@ -518,7 +518,7 @@ Not in the count: auto_ONKARTHIT_block.h still declares CarObject_HandleObstacle
 
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
 
-55 files, 13,682 bytes ("Data in its own unit" on Pages: 99.4 %). Each one
+55 files, 13,682 bytes; less clCGameDK's 128 bytes since 12-24 03:40Z ("Data in its own unit" on Pages: 99.4 %). Each one
 belongs to the units that read it (users from the built objects' undefined
 symbols; the full table with object counts is
 `docs/notes/autodata_users.md`). Nothing here can
