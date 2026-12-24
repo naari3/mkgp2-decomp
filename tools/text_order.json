@@ -85,6 +85,6 @@
 "Release__Q216clCSSceneAttract15clTaskInterfaceFv",
 "__ct__9LayerListFv",
 "__dt__8SprListCFv",
-"__dt__10SceneListAFv", "ObjList_EraseRange", "ObjList_Erase", "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry", "__ct__10SceneListAFv", "CacheList_EraseRange", "CacheList_Erase", "CacheList_Insert", "__ct__8SprListCFv", "SetSubList_EraseRange", "LList_Insert"
+"__dt__10SceneListAFv", "ObjList_EraseRange", "ObjList_Erase", "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry", "__ct__10SceneListAFv", "CacheList_EraseRange", "CacheList_Erase", "CacheList_Insert", "__ct__8SprListCFv", "SetSubList_EraseRange", "LList_Insert", "__ct__Q23std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>Fv", "__dt__Q210Metrowerks191alloc_ptr<Q33std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>4node,RQ23std76allocator<Q33std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>4node>,Q210Metrowerks12number<Ul,1>>Fv"
 ]
 }

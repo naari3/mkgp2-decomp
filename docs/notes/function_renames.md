@@ -1593,6 +1593,21 @@ clCpopFail's list is a `clCTaskManager` too, so `include/game/FadeLogo.h`
 (`TaskListBase`, `TaskListImpl`, `TaskEntries*`, `FadeLogoScene`) and
 `include/game/types/TaskNode.h`, `TaskIter.h`, `TaskEntriesMid.h` are gone.
 
+## Attract scene list instances (12-24, fable thread)
+
+Two functions moved from `src/game/clCSSceneCardBrowse.cpp` (hand-written C
+copies, removed) to `src/game/clCSSceneAttract.cpp`, where the unit's own
+`std::list<SprInst>` instances are now the linked ones. The unit boundary
+moved from 0x80157EA8 to 0x80157F1C.
+
+| address | old name | new name |
+|---|---|---|
+| 0x80157EA8 | `CardBrowseList_Init` | `__ct__Q23std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>Fv` |
+| 0x80157EC0 | `LGuard_dtor` | `__dt__Q210Metrowerks191alloc_ptr<Q33std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>4node,RQ23std76allocator<Q33std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>4node>,Q210Metrowerks12number<Ul,1>>Fv` |
+
+The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
+and its `game/types/DataBuf.h` include went with them.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

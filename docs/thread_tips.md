@@ -6849,6 +6849,22 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## A hand-written library function at the head of a unit may belong to the unit before it (12-24)
+
+clCSSceneCardBrowse.cpp began with two C functions nobody in the unit called
+(`CardBrowseList_Init`, `LGuard_dtor`), written at the end of the file so
+that deferred generation put them first. They are template instances of the
+unit in front, clCSSceneAttract.cpp, which uses `std::list<SprInst>` and
+emits both itself (its copies were dropped at link time, as duplicates of the
+hand-written ones). Moving the split boundary behind them (text, extab,
+extabindex), deleting the copies, adding the two names to the attract
+unit's entries in tools/text_order.json and tools/extab_order.json and
+running `extab_renumber.py --write` on both units matched at once. Signs to
+look for: a library-shaped function (list or vector code) at one end of a
+unit that the unit never calls, a rename line for the same mangled name in
+the neighbouring unit's block of tools/extab_user_renames.json, and the
+neighbour's own library instances right next to it.
+
 ## The choice panel's vectors use at() (12-24)
 
 `POPUP_SPR` / `POPUP_TXT` in `game/ChoicePanelInline.h` and
