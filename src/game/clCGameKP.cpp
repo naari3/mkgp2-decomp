@@ -121,7 +121,6 @@ void CourseObjectManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
-void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
 #include "game/PreloadEffectResources.h"
 void ProcessSystemTick(int arg);
 void SoundChannels_ClearAll(void);

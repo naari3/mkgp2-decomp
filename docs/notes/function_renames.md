@@ -2226,3 +2226,7 @@ FinalLapBanner would be tafu::FinalLapBanner).
 2026-12-24 (lane 1): new owner header include/game/SpriteAnimParamBlock.h for the two
 C-linkage SpriteAnimHandle functions (SetAnimParamCached, Flush); 8 files use it instead of
 void * copies. ResultFxScene.cpp keeps its own (passes its SpriteRef view).
+2026-12-24 (lane 1): KartAudioChannel.h declares the six exported KartAudioChannel.c functions as
+defined (struct KartAudioChannel *; AudioChannel_DtorWithSeStop takes a short and returns the
+channel, SoundObj_PlaySE_Direct an unsigned int mask); KartAudioChannel.c, clCGameKP.cpp and
+clEnemyThink.cpp include it.
