@@ -188,14 +188,14 @@ void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
 void Object_DtorWithGXSync(void *o, int flag);
 void SceneDrawList_Reset(void);
-void SetCourseScene3D(void *s);
+void SetCourseScene3D(clCamera *s);
 void VfxSlotMgr_Shutdown(void);
 extern struct VObj *g_drawManager;
 void DrawEffect_TickAndCull(void);
 void HSD_LObjDeleteCurrentAll(int a);
 void ItemObjectManager_Render(void);
 void KartDriver_RenderTimed(struct KartDriver *d, int pass, int a);
-void LObjList_ApplyForCObj(void *l);
+int LObjList_ApplyForCObj(struct LObjList *l);
 int Object_RenderJObjTree(clNormal3D *j, int mask);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
@@ -848,7 +848,7 @@ public:
     int mode;
     clNormal3D *stage;
     clACamera *cam;
-    void *lobjs;
+    LObjList *lobjs;
     clNormal3D *scene;
     unsigned char active;
     char pad25[3];
@@ -915,7 +915,7 @@ public:
     float alpha;
     clNormal3D *stage;
     clACamera *cam;
-    void *lobjs;
+    LObjList *lobjs;
     clNormal3D *scene;
     CourseSprTrack *tracks;
     unsigned char bgmOn;
@@ -1219,7 +1219,7 @@ public:
     VObj *camera;
     HsdObj *lights;
     RaceCam *objs[21];
-    void *lists[21];
+    LObjList *lists[21];
     clNormal3D *models[21];
     KartDriver *drivers[11];
     TornadoEffect *effects[11];
@@ -1559,7 +1559,7 @@ inline void clCSPartsExplain::Update() {
         }
     }
     this->cam = (clACamera *)SceneCache_AcquireACamera(this->cache, this->phase);
-    this->lobjs = SceneCache_AcquireModel(this->cache, this->phase);
+    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->cache, this->phase);
     this->scene = (clNormal3D *)SceneCache_AcquireNormal(this->cache, this->phase);
 
     if (this->cam != 0) {
@@ -1937,7 +1937,7 @@ inline void clCSPartsSales::Update() {
         }
     }
     this->cam = (clACamera *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
-    this->lobjs = SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
     this->scene = (clNormal3D *)SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
@@ -2727,7 +2727,7 @@ void clCSPartsSales2::Update() {
                         delete this->objs[k];
                     }
                     if (this->lists[k] != 0) {
-                        delete (LObjList *)this->lists[k];
+                        delete this->lists[k];
                     }
                     if (this->models[k] != 0) {
                         Object_DtorWithGXSync(this->models[k], 1);
@@ -2774,7 +2774,7 @@ void clCSPartsSales2::Update() {
             this->models[this->mode]->SetAnimFrame((float)this->timer);
             clNormal3D_Exec(this->models[this->mode]);
         }
-        SetCourseScene3D(this->objs[this->mode]);
+        SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
             CObj_GetInterest((clCamera *)this->objs[this->mode], &scissor);
             SceneRender_SetViewportRect(this->camera, scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
@@ -2991,7 +2991,7 @@ void clCSPartsSales2::Update() {
 void clCSPartsSales2::Draw() {
     int i;
     if (this->objs[this->mode] != 0) {
-        SetCourseScene3D(this->objs[this->mode]);
+        SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
@@ -3134,7 +3134,7 @@ clCSPartsSales2::~clCSPartsSales2() {
             delete this->objs[i];
         }
         if (this->lists[i] != 0) {
-            delete (LObjList *)this->lists[i];
+            delete this->lists[i];
         }
         if (this->models[i] != 0) {
             Object_DtorWithGXSync(this->models[i], 1);
