@@ -4444,7 +4444,6 @@
     "insert__Q23std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>FQ33std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>19generic_iterator<0>RC7SprInst": "LList_Insert",
     "__dt__8SprSceneFv": "ObjListSetFull_Destroy",
     "G2DNodeDesc_ctor": "__ct__9G2DSpriteFv",
-    "__ct__9TornadoFxFiPvffiif": "__ct__13TornadoEffectFUcP10KartDriverffiUcf",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
