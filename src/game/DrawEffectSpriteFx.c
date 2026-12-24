@@ -12,9 +12,7 @@ C_REGION_END
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
-#include "game/types/DebrisVec.h"
 #include "game/types/DebrisResponder.h"
-#include "game/types/DebrisArray.h"
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -488,7 +486,7 @@ extern void clItemBoxResponder_Rebind(void *responder);
 /* ---- DebrisArrayDraw.c ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
 extern struct clDrawManager *g_drawManager;
-void DebrisArray_DrawForward(DebrisArray*);
+void DebrisArray_DrawForward(DrawEffect *);
 unsigned char clItemBoxResponder_TickDebris(DebrisResponder*);
 void clItemBoxResponder_DebrisArray_Dtor(DebrisResponder*,int);
 static inline void *GetDrawManager() {
@@ -567,21 +565,21 @@ void RisingTextSprite_Update(ItemObject *self);
 
 void SpawnRisingTextAndBurst(DrawEffect *effect);
 
-void DebrisArray_DrawForward(DebrisArray *self);
+void DebrisArray_DrawForward(DrawEffect *self);
 
-void DebrisArray_DrawCb(DebrisArray *self);
+void DebrisArray_DrawCb(DrawEffect *self);
 
 C_REGION_END
 #pragma cplusplus on
-extern "C" void DebrisArray_Update(DebrisArray *self);
+extern "C" void DebrisArray_Update(DrawEffect *self);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void DebrisArray_Update(DebrisArray *self)
+extern "C" void DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
     case 0:
-        self->responder = new DebrisResponder(self->position, self->velocity);
+        self->responder = new DebrisResponder(self->pos, self->vel);
         self->slot.draw = reinterpret_cast<void (*)(VfxSlot *)>(DebrisArray_DrawCb);
         self->slot.drawArg = self;
         ++self->state;
@@ -593,7 +591,7 @@ extern "C" void DebrisArray_Update(DebrisArray *self)
             return;
         }
     }
-    if (self->cleanup) {
+    if (self->finished) {
         delete self->responder;
         DrawEffect_Free(self);
     }
@@ -601,12 +599,12 @@ extern "C" void DebrisArray_Update(DebrisArray *self)
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-void DebrisArray_DrawCb(DebrisArray *self) {
- clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void (*)(void *))DebrisArray_DrawForward,self,self->position.x,self->position.y,self->position.z,0.0f);
+void DebrisArray_DrawCb(DrawEffect *self) {
+ clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void (*)(void *))DebrisArray_DrawForward,self,self->pos.x,self->pos.y,self->pos.z,0.0f);
 }
 
 /* ---- DebrisArray_DrawForward.c ---- */
-void DebrisArray_DrawForward(DebrisArray *self) {
+void DebrisArray_DrawForward(DrawEffect *self) {
     clItemBoxResponder_Rebind(self->responder);
 }
 

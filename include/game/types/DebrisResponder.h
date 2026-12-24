@@ -2,12 +2,12 @@
 #define GAME_TYPES_DEBRISRESPONDER_H
 
 #include "game/types/DebrisBurst.h"
-#include "game/types/DebrisVec.h"
+#include "game/types/Vec.h"
 
 typedef struct DebrisResponder {
     DebrisBurst *debris;
 #ifdef __cplusplus
-    DebrisResponder(DebrisVec, DebrisVec);
+    DebrisResponder(Vec, Vec);
     ~DebrisResponder();
 #endif
 } DebrisResponder;

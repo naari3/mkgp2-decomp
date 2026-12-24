@@ -359,7 +359,7 @@ float HSD_Randf(void);
 }
 
 #include "game/types/Vec3c.h"
-inline void DebrisBurst::Start(const Vec3c &pos, const DebrisVec &direction) {
+inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
     unsigned int i;
     float bz, by, bx, x, y, dz, dy, dx;
     dz = direction.z;
@@ -390,7 +390,7 @@ inline void DebrisBurst::Start(const Vec3c &pos, const DebrisVec &direction) {
         p.age = 0.3f;
     }
 }
-DebrisResponder::DebrisResponder(DebrisVec position, DebrisVec direction)
+DebrisResponder::DebrisResponder(Vec position, Vec direction)
 {
     debris = new DebrisBurst;
     Vec3c pos(position.x, position.y, position.z);
