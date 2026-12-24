@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clCGameMR: GoalSegment gets a six-float constructor (12-24, fable thread)
+
+No symbol changes (everything is inline). `src/game/clCGameMR.cpp`:
+`GoalSegment(float ax, float ay, float az, float bx, float by, float bz)`
+is new and builds the goal line; the file-local `MkVec` helper is gone. The
+unit's labels are literals and `src/game/autodata/sdata2_806D7300.c` is
+removed.
+
 ## TextRow.cpp is cut from clCpop.cpp (12-24, fable thread)
 
 No name changes. `TextRow::TextRow`, `TextRow::~TextRow`, `TextRow_Draw`,

@@ -6911,6 +6911,26 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## Two points whose constants come left to right were built as locals (12-24, fable thread)
+
+clCGameMR's goal line: `new GoalSegment(MkVec(a...), MkVec(b...))` matched
+the code but pooled b's constants first, because struct arguments of a
+constructor are evaluated right to left. The target has a's first, builds
+both points behind the allocation's null check (so inside the constructor)
+and copies each once. That is a constructor taking the six coordinates
+that fills two local points in order and passes them on by value:
+
+    GoalSegment(float ax, float ay, float az, float bx, float by, float bz) {
+        GVec a; GVec b;
+        a.x = ax; ... b.z = bz;
+        Set(a, b);
+    }
+
+Same code, the target's pool order, and the unit owns 0x806D7300..18.
+Scalar arguments are evaluated left to right, so when the order of
+literals says "left to right" and the code says "inside the callee", look
+for a callee that takes the scalars.
+
 ## A pool run with its own 0.0 is another unit (12-24, fable thread)
 
 One object file pools each float value once. clCpop.cpp's pool was owned
