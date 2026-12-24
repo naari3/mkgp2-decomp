@@ -651,7 +651,16 @@ static inline float Wave(const JDCamera *c) {
     return LUT_Sine(0.017453292f * c->t);
 }
 
-/* Multiplying through an inline keeps the two squares from fusing into fmadds. */
+/* fakematch (register allocation): the two squares of the intro camera's
+ * horizontal length go through this two-parameter inline; that puts x * x
+ * in f1 and z * z in f2 as in the target.
+ * natural: JD_sqrtf(d.x * d.x + d.z * d.z).
+ * Measured 12-24: nothing is fused either way (two fmuls and an fadds in
+ * both). The plain expression, the squares in locals, a one-parameter
+ * square helper and a length helper taking the vector by reference or by
+ * pointer all give the same 6 bytes off (z in f1, x * x in f2); the terms
+ * the other way round 8; x and z copied to locals first or passed by value
+ * to a length helper shortens the function by one instruction. */
 static inline float JD_mul(float a, float b) { return a * b; }
 
 static inline void UpdateIntroCamera(JDCamera *cam) {
