@@ -61,8 +61,7 @@ int JyugemuReverseFlag::Tick() {
     if (!g_jyugemuReverseFlagEnabled) return 0;
     if (this->state == 1) {
         if (this->phase > 0.0f) {
-            float step = 0.018f;
-            float phase = this->phase - step;
+            float phase = this->phase - 0.018f;
             this->phase = phase;
             if (phase < 0.0f) this->phase = 0.0f;
         }

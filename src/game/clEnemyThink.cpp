@@ -176,9 +176,10 @@ void KartController_Update(clEnemyThink *self);
 
 /* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
 static inline float Tuned(float v) { return v; }
+static inline float DegToRad(float deg) { return deg * 0.017453292f; }
 extern "C" {
 float clEnemyThink_bss_806D1910 = Tuned(1000000.0f);
-float clEnemyThink_bss_806D1914 = Tuned(0.1134464f);
+float clEnemyThink_bss_806D1914 = DegToRad(6.5f);
 }
 
 /* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and

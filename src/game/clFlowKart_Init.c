@@ -151,7 +151,7 @@ static void SetupDrivers(clFlowKart *self, int character);
 
 clFlowKart::clFlowKart() {
     Vec vector;
-    float z, zero, initialScale;
+    float z, initialScale;
     int character;
     SetSyncTarget(15);
     PreloadResource(0x167f);
@@ -164,7 +164,6 @@ clFlowKart::clFlowKart() {
     scene = new clCamera("cone.dat");
     model = new LObjList("cone.dat", 0);
     initialScale = 20.0f;
-    zero = 0.0f;
     z = 50.0f;
     sprites[0] = 0;
     sprites[1] = 0;
@@ -174,8 +173,8 @@ clFlowKart::clFlowKart() {
     sprites[3] = 0;
     sprites[4] = 0;
     sprites[5] = 0;
-    vector.x = zero;
-    vector.y = zero;
+    vector.x = 0.0f;
+    vector.y = 0.0f;
     vector.z = z;
     CObj_LoadIntoGX(scene, &vector);
     vector.x = 0.0f;

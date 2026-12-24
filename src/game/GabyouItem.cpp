@@ -141,9 +141,8 @@ static inline void MarkFinished(ItemObject *item) {
     item->step = ITEM_STEP_SETUP;
 }
 static inline bool TickDecayLifetime(ItemObject *item, float decay) {
-    float minimum = 0.0f;
     item->sprite.alpha -= decay;
-    if (item->sprite.alpha < minimum) return true;
+    if (item->sprite.alpha < 0.0f) return true;
     return false;
 }
 static void GabyouItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
@@ -214,9 +213,8 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         yaw = Vec3_ToYaw(&item->velocity);
-        float limit = 1.570796f;
         for (;;) {
-            if (FAbs_FloatAsDouble(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < limit)
+            if (FAbs_FloatAsDouble(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < 1.570796f)
                 break;
             Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
         }
@@ -264,9 +262,8 @@ unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {
-    float minimum = 0.0f;
     item->sprite.alpha -= decay;
-    if (item->sprite.alpha < minimum)
+    if (item->sprite.alpha < 0.0f)
         return true;
     return false;
 }

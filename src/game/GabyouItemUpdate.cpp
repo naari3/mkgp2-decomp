@@ -84,9 +84,8 @@ static inline void Retire(ItemObject *item)
 }
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {
-    float minimum = 0.0f;
     item->sprite.alpha -= decay;
-    if (item->sprite.alpha < minimum)
+    if (item->sprite.alpha < 0.0f)
         return true;
     return false;
 }

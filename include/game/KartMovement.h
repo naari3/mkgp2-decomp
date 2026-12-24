@@ -52,7 +52,7 @@ typedef struct KartMovement {
     /* +0x024 */ struct SpeedTable *speedTable; /* indexed by speedClass */
     /* +0x028 */ int numSpeedCurves;
     /* +0x02C */ float wallDamping;
-    /* +0x030 */ unsigned char reverseSteer; /* KartMovement_SetReverse writes it with reverse */
+    /* +0x030 */ unsigned char reverseSteer; /* SetReverse writes it with reverse */
     /* +0x034 */ float unk34;
     /* +0x038 */ float gripLimit;    /* config->gripLimit: the force limit before the kart slides */
     /* +0x03C */ float responseScale;
@@ -136,6 +136,7 @@ typedef struct KartMovement {
     ~KartMovement();
 #endif
 #ifdef __cplusplus
+    void SetReverse(unsigned char v);
     float CalcMaxSpeed(int);  /* the callers pass 1 */
     float CalcCurrentSpeed(int) const;
     float CalcSpeedWithCoinBonus(unsigned char bonus) const;

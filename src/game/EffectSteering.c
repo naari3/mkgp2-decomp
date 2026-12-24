@@ -283,10 +283,9 @@ extern "C" int EffectSteering_InitForShake(EffectSteering *self, float duration,
 void clActionShake::Reset() { /* 0x8005B880 size:0x4C */
     EffectSteering *s;
     /* The shared zero literal can be loaded in the function prologue. */
-    float zero = 0.0f;
-    amp = zero;
+    amp = 0.0f;
     period = 0;
-    accum = zero;
+    accum = 0.0f;
     s = owner;
     s->owner->ResetWheel();
     s->force = 0.0f;
@@ -344,14 +343,12 @@ extern "C" int EffectSteering_InitForViscosity_Uniform(EffectSteering *self, flo
 extern "C" int EffectSteering_InitForViscosity_Uniform(EffectSteering *self, float duration,
                                                         float uniform_value, float value18) {
     clActionViscosity *input;
-    float zero;
     if (!EffectSteering_InitStandard(self, 3, duration)) return 0;
     input = self->viscosity.p;
-    zero = 0.0f;
     input->value = uniform_value;
     input->hi = uniform_value;
     input->lo = uniform_value;
-    input->vel = zero;
+    input->vel = 0.0f;
     input->out = value18;
     return 1;
 }
@@ -488,15 +485,14 @@ void clActionShake::Step() {
     ESSetForce(owner, out);
 }
 void clActionSplit::Step() {
-    float k = 1000.0f;
     EffectSteering *s = owner;
     float speed = s->owner->steerInput;
-    int t = k * speed;
+    int t = 1000.0f * speed;
 
     if (t != 0) {
         int q = 1000 / steps;
         int n = t / q;
-        s->speed = (float)(n * q) / k;
+        s->speed = (float)(n * q) / 1000.0f;
     } else {
         s->speed = 0.0f;
     }

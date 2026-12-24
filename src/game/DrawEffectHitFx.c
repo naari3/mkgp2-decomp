@@ -423,10 +423,8 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
         break;
     }
     if (effect->timers[0] == 0) {
-        float zero;
         effect->param[4] -= 0.033333335f;
-        zero = 0.0f;
-        if (effect->param[4] < zero) effect->param[4] = zero;
+        if (effect->param[4] < 0.0f) effect->param[4] = 0.0f;
     }
     Vec3_Scale(0.95f, &effect->vel, &effect->vel);
     effect->vel.y += 0.01f;
@@ -528,11 +526,10 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
     {
-        float one, anisotropy, scale;
+        float anisotropy, scale;
         anisotropy = effect->param[2];
-        one = 1.0f;
         scale = effect->scale;
-        VfxSlot_SetScaleVec3(&effect->slot, scale * (one + anisotropy), scale * (one - anisotropy), scale);
+        VfxSlot_SetScaleVec3(&effect->slot, scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];

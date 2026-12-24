@@ -809,9 +809,8 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     const float *scale = displayScale;
     clNormal3D_SetAnimLoop(this->normals[this->selection], scale[0], 0, 1.0f, scale[0], scale[1]);
     if (this->alternateNormals[this->selection]) {
-        float fullAlpha = 1.0f;
         float initialTime = 0.0f;
-        clNormal3D_SetAnimLoop(this->alternateNormals[this->selection], fullAlpha, 0, fullAlpha, initialTime, initialTime);
+        clNormal3D_SetAnimLoop(this->alternateNormals[this->selection], 1.0f, 0, 1.0f, initialTime, initialTime);
     }
     this->joint = (HSD_JObj *)ResolveJointByName(this->normals[this->selection], "demo_chara_kart_null_joint");
     Sprite_Destroy(this->stats[0], 1);

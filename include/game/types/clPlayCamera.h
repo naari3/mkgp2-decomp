@@ -2,10 +2,11 @@
 #define GAME_TYPES_CLPLAYCAMERA_H
 
 /* A kart's race camera (playcamera.cpp, ShadowBillboard.c); clCarObject
- * owns one. C code sees it as PlayCamera (types/PlayCamera.h). The
+ * owns one. The
  * constructor takes the character, the kart type and the start slot as
  * owner, viewIndex and scene, and the kart's movement as src.
- * RotateByYaw is defined inline in ShadowBillboard.c. */
+ * RotateByYaw (linked as Camera_RotateByYaw) and the destructor are
+ * defined in ShadowBillboard.c, before the constructor. */
 #include "game/types/Vec3f.h"
 #include "game/types/PCMtxBuf.h"
 
@@ -64,7 +65,7 @@ struct clPlayCamera {
 
     clPlayCamera(int owner, int viewIndex, int scene, struct KartMovement *src, unsigned char active,
                  unsigned char isPlayer, unsigned char coinJumpEnabled, float yaw);
-    ~clPlayCamera(); /* PlayCamera_Dtor in ShadowBillboard.c, still a C function */
+    ~clPlayCamera();
     void RotateByYaw(float yaw);
 };
 

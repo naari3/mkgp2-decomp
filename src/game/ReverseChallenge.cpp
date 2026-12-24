@@ -160,19 +160,18 @@ static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
 {
     float dx = p->x - g_reverseStartQuad.p[1][0];
     float dz = -(p->z - g_reverseStartQuad.p[1][1]);
-    float zero = 0.0f;
-    if (dz * n[0] + dx * n[1] > zero) {
+    if (dz * n[0] + dx * n[1] > 0.0f) {
         return 0;
     }
-    if (dz * n[2] + dx * n[3] > zero) {
+    if (dz * n[2] + dx * n[3] > 0.0f) {
         return 0;
     }
     dx = p->x - g_reverseStartQuad.p[3][0];
     dz = -(p->z - g_reverseStartQuad.p[3][1]);
-    if (dz * n[4] + dx * n[5] > zero) {
+    if (dz * n[4] + dx * n[5] > 0.0f) {
         return 0;
     }
-    if (dz * n[6] + dx * n[7] > zero) {
+    if (dz * n[6] + dx * n[7] > 0.0f) {
         return 0;
     }
     return 1;
@@ -456,11 +455,10 @@ int clCGameWC::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && x41 == 0) {
-        float zero = 0.0f;
-        if (zero <= g_raceTimeRemaining) {
+        if (0.0f <= g_raceTimeRemaining) {
             g_raceTimeRemaining -= 0.016666668f;
-            if (g_raceTimeRemaining < zero) {
-                g_raceTimeRemaining = zero;
+            if (g_raceTimeRemaining < 0.0f) {
+                g_raceTimeRemaining = 0.0f;
                 x41 = 1;
                 KartMovement_ResetOnTimeout(car->GetDriver());
             }

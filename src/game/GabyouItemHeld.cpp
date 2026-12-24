@@ -205,7 +205,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
     Vec initialTranslation;
     Vec currentTranslation;
     float groundY;
-    float zero, decrement, lifetime;
+    float decrement, lifetime;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
@@ -229,9 +229,8 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
     if (context->timers[1] == 0) {
         lifetime = item->sprite.alpha;
         decrement = 0.05f;
-        zero = 0.0f;
         item->sprite.alpha = lifetime - decrement;
-        if (item->sprite.alpha < zero) {
+        if (item->sprite.alpha < 0.0f) {
             item->sprite.animated = 0;
             item->state = ITEM_STATE_DONE;
             item->step = ITEM_STEP_SETUP;

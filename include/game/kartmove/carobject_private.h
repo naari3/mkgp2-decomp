@@ -26,7 +26,7 @@ struct GroundHeight {
 
 /* Where the member names come from:
  *   progress      KartMovement_SetTravelProgress writes it (KartMovement.progress)
- *   reverseSteer  KartMovement_SetReverse writes it together with `reverse`;
+ *   reverseSteer  KartMovement::SetReverse writes it together with `reverse`;
  *                 PhysicsStep flips the turn sign with it
  *   steerTurn     the quantized steering input PhysicsStep stores each step
  *   speedScale    SetSpeedScale__11clCarObjectFf writes it

@@ -160,18 +160,11 @@ extern "C" void VfxSlotMgr_Shutdown() {
     TireSprite_Release();
 }
 
-/* The effect camera and the per-frame slot update. MgrVec is the C++ vector
- * the original copies by value. */
+/* The effect camera and the per-frame slot update. MgrVec is a plain
+ * three-float vector; the update copies both inputs before it rebuilds the
+ * camera (the compiler copies them as words). */
 struct MgrVec {
     float x,y,z;
-    MgrVec() {}
-    MgrVec& operator=(const MgrVec& other) {
-        *(int*)&x=*(const int*)&other.x;
-        *(int*)&y=*(const int*)&other.y;
-        *(int*)&z=*(const int*)&other.z;
-        return *this;
-    }
-    MgrVec(const MgrVec& other) { *(int*)&x=*(const int*)&other.x; *(int*)&y=*(const int*)&other.y; *(int*)&z=*(const int*)&other.z; }
 };
 struct EulerAngles { float x,y,z; };
 struct Camera { Matrix view,inverse; MgrVec position,target; };
@@ -199,19 +192,6 @@ static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
     Vec3_Copy((Vec *)&g_drawEffectCamera.position,(const Vec *)&origin);
     Vec3_Copy((Vec *)&g_drawEffectCamera.target,(const Vec *)&target);
 }
-/* Retain both input vectors while the camera matrices are rebuilt. */
-struct CameraInputs {
-    MgrVec target;
-    MgrVec position;
-    CameraInputs(const MgrVec* positionIn,const MgrVec* targetIn) {
-        position=*positionIn;
-        target=*targetIn;
-    }
-};
-static inline void SetCamera(const MgrVec* position,const MgrVec* target) {
-    CameraInputs inputs(position,target);
-    BuildCamera(inputs.position,inputs.target);
-}
 static inline void UpdateSlots(DrawEffect *slot) {
     int i=0;
     do {
@@ -227,7 +207,9 @@ static inline void UpdateSlots(DrawEffect *slot) {
 }
 extern "C" void VfxSlotMgr_Update(const MgrVec *position,const MgrVec *target) {
     ScopedTimer timer(25);
-    SetCamera(position,target);
+    MgrVec eye=*position;
+    MgrVec lookAt=*target;
+    BuildCamera(eye,lookAt);
     UpdateSlots(g_drawEffectSlots);
 }
 

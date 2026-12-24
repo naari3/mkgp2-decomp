@@ -301,14 +301,12 @@ static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clTractorBeamDamage::Init()
 {
     using namespace unit_ItemState_InitKeyframeBufferAndArm;
-    float one = 1.0f;
-    float zero = 0.0f;
 
-    pos.x = zero;
-    pos.y = zero;
-    pos.z = zero;
-    KeyframeMtx_Identity(&start, zero, one);
-    KeyframeMtx_Identity(&mtx, zero, one);
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    KeyframeMtx_Identity(&start, 0.0f, 1.0f);
+    KeyframeMtx_Identity(&mtx, 0.0f, 1.0f);
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;
@@ -502,18 +500,16 @@ static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clFlyDamage::Init()
 {
     using namespace unit_ItemEffectJump_Init;
-    float one = 1.0f;
-    float zero = 0.0f;
 
-    vel.x = zero;
-    vel.y = zero;
-    vel.z = zero;
-    JumpMtx_Identity(&start, zero, one);
-    JumpMtx_Identity(&mtx, zero, one);
-    JumpMtx_Identity(&rot, zero, one);
-    spin.x = zero;
-    spin.y = zero;
-    spin.z = zero;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
+    JumpMtx_Identity(&start, 0.0f, 1.0f);
+    JumpMtx_Identity(&mtx, 0.0f, 1.0f);
+    JumpMtx_Identity(&rot, 0.0f, 1.0f);
+    spin.x = 0.0f;
+    spin.y = 0.0f;
+    spin.z = 0.0f;
     timer = 0x22;
     owner->kart->SetMaxFallSpeed(35.0f);
 }
@@ -593,17 +589,15 @@ static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clTornadoDamage::Init()
 {
     using namespace unit_ItemEffectQuake_Init;
-    float one = 1.0f;
-    float zero = 0.0f;
 
-    base.x = zero;
-    base.y = zero;
-    base.z = zero;
-    axis.x = zero;
-    axis.y = zero;
-    axis.z = zero;
-    QuakeMtx_Identity(&start, zero, one);
-    QuakeMtx_Identity(&mtx, zero, one);
+    base.x = 0.0f;
+    base.y = 0.0f;
+    base.z = 0.0f;
+    axis.x = 0.0f;
+    axis.y = 0.0f;
+    axis.z = 0.0f;
+    QuakeMtx_Identity(&start, 0.0f, 1.0f);
+    QuakeMtx_Identity(&mtx, 0.0f, 1.0f);
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;
@@ -818,20 +812,18 @@ static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clDamage::Init()
 {
     using namespace unit_ItemEffectImpact_Init;
-    float one = 1.0f;
-    float zero = 0.0f;
 
-    vel.x = zero;
-    vel.y = zero;
-    vel.z = zero;
-    ImpactMtx_Identity(&start, zero, one);
-    ImpactMtx_Identity(&mtx, zero, one);
-    ImpactMtx_Identity(&rot, zero, one);
-    axis.x = zero;
-    axis.y = zero;
-    axis.z = zero;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
+    ImpactMtx_Identity(&start, 0.0f, 1.0f);
+    ImpactMtx_Identity(&mtx, 0.0f, 1.0f);
+    ImpactMtx_Identity(&rot, 0.0f, 1.0f);
+    axis.x = 0.0f;
+    axis.y = 0.0f;
+    axis.z = 0.0f;
     timer = 0;
-    angle = zero;
+    angle = 0.0f;
     count = 0;
 }
 

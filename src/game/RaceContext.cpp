@@ -290,8 +290,8 @@ void RankingTable_Init(RaceContextSlot* slots)
 /* ---- the slot array ---- */
 /* The 128 slots are one object, g_raceContexts (clGame.c). Its destructor
  * and constructor are linked under their old names RaceContextArray_Dtor
- * and RaceContextArray_Init, the slot's under RaceContextSlot_Init
- * (Terrain_FlagsToTypeId.c) and RaceContextSlot_Dtor (below);
+ * and RaceContextArray_Init, the slot's under RaceContextSlot_Init and
+ * RaceContextSlot_Dtor (both at the end of this file);
  * tools/extab_user_renames.json. */
 #include "game/types/RaceContextArray.h"
 #include "game/MemoryManager_Alloc.h"
@@ -388,4 +388,21 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
 /* ---- RaceContextSlot_Dtor.c ---- */
 
 extern "C++" RaceContextSlot::~RaceContextSlot() {}
+
+/* The constructor follows the destructor (it opened the next unit,
+ * Terrain_FlagsToTypeId.c, before: RaceContextArray's constructor calls it
+ * as __ct__15RaceContextSlotFv, linked under RaceContextSlot_Init). */
+extern "C++" RaceContextSlot::RaceContextSlot()
+{
+    type = -1;
+    id = -1;
+    phase = 0;
+    modeTimer = 0;
+    driver = 0;
+    driverIndex = 0;
+    word88 = 0;
+    word8C = 0;
+    target = -1;
+    index94 = -1;
+}
 } /* extern "C" */

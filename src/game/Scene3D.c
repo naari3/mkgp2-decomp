@@ -221,11 +221,10 @@ int CObj_LinePath_Step(struct clCamera *self, float *matrix,
         self->offsetZ = 13.0f * (float)cos((float)radians);
         {
             float behind = 195.0f;
-            float half = 180.0f;
             float step = 0.8f;
             a = behind + self->angle;
             if (a >= 360.0f) a -= 360.0f;
-            self->yaw = half - a;
+            self->yaw = 180.0f - a;
             a = self->angle + step;
         }
         self->angle = a;
@@ -236,12 +235,9 @@ int CObj_LinePath_Step(struct clCamera *self, float *matrix,
     vector.y = y;
     vector.z = z;
     if (self->mode == 1) {
-        float tx = (float)(double)x;
-        float ty = (float)(double)y;
-        float tz = (float)(double)z;
-        vector.x = tx + matrix[3];
-        vector.y = ty + matrix[7];
-        vector.z = tz + matrix[11];
+        vector.x += matrix[3];
+        vector.y += matrix[7];
+        vector.z += matrix[11];
     } else C_MTXMultVec(matrix, &vector, &vector);
     CObj_LoadIntoGX(self, &vector);
 

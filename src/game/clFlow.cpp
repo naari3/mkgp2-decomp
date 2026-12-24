@@ -246,8 +246,7 @@ void FlowCoinDisplay_Show(int);
 
 inline Sprite::Sprite(int a, int b, float x, float y) {
     float scale = 1.0f;
-    float zero = 0.0f;
-    Sprite_CreateWithParams(this, a, b, x, y, scale, scale, zero, zero);
+    Sprite_CreateWithParams(this, a, b, x, y, scale, scale, 0.0f, 0.0f);
 }
 struct CourseInputImpl {
     void *vt;
