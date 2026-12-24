@@ -7235,6 +7235,7 @@
     "@557": "@eti_8002B424"
   },
   "src/game/BootDispatcher.cpp": {
+    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
