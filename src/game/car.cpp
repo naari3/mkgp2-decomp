@@ -247,7 +247,7 @@ extern int ItemObject_GetWorkByte(void *itemObj, int idx);
 #include "game/ItemSelect.h"
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard);
 extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
-extern void KartAudioChannel_PlayColorMatchSE(void *snd, int a, int b, float spd);
+extern void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *snd, int a, int b, float spd);
 extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);
 extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
 extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
@@ -258,7 +258,7 @@ extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
 extern int KartItem_CancelIfNotForced(KartDriver *driver);
 #include "game/KartItemRender.h"
-extern void KartItem_SetVelocity(void *, void *);
+extern void KartItem_SetVelocity(KartDriver *kart, Vec3 *vec);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern int KartMovement_GetCurrentItemId(KartDriver *driver);
 extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active);
