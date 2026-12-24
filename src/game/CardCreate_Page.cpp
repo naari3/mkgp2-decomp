@@ -1681,10 +1681,8 @@ void StrPcb_BeginTimedNeutral(struct StrPcb *pcb);
 int StrPcb_TimerTick(struct StrPcb *pcb);
 int StrPcb_GetReceivedPosData(struct StrPcb *pcb);
 void StrPcb_SetPositionTarget(struct StrPcb *pcb, short pos);
-void JvsInput_SetSteeringCalibration(int raw);
-void JvsInput_SetAccelCalibration(int raw);
-void JvsInput_SetBrakeCalibration(int raw);
 }
+#include "game/types/clInputJAMMA.h"
 
 
 /* ==== game/MonitorTest_Page.cpp (0x80071e1c) ==== */
@@ -1760,7 +1758,6 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 extern "C"{
 extern void DisplayContext_Flush(void *ctx);
 extern void ReleaseResource(int resId);
-extern void DisplayContext_Dtor(struct DisplayContext *ctx, int flag);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
@@ -1856,7 +1853,7 @@ clTestMode::~clTestMode()
     }
     ctx = g_displayContext;
     if (ctx == 0) {
-        DisplayContext_Dtor(ctx, 1);
+        delete ctx;
         g_displayContext = 0;
     }
     PcbComm_Shutdown();
@@ -2479,9 +2476,9 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int arg)
             self->accel = accel;
             self->data->brakeCalib = brake;
             self->brake = brake;
-            JvsInput_SetSteeringCalibration(self->steer);
-            JvsInput_SetAccelCalibration(self->accel);
-            JvsInput_SetBrakeCalibration(self->brake);
+            clInputJAMMA::SetSteeringCalibration(self->steer);
+            clInputJAMMA::SetAccelCalibration(self->accel);
+            clInputJAMMA::SetBrakeCalibration(self->brake);
             self->data->posCalib = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
             StrPcb_SetPositionTarget(StrPcb_GetInstance(), self->data->posCalib);
             Backup_PublishShadowCopy_Inline();

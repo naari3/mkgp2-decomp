@@ -931,6 +931,7 @@
     "@150": "@eti_80020F9C"
   },
   "src/game/clMiyoshiCardCreate.cpp": {
+    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -8110,6 +8111,10 @@
     "@1588": "Sci2Card_RegisterReceiptBuffersCleanup_bss_805AC5E4"
   },
   "src/game/CardCreate_Page.cpp": {
+    "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
+    "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
+    "SetBrakeCalibration__12clInputJAMMAFi": "JvsInput_SetBrakeCalibration",
+    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "@4029": "jumptable_803FDEFC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
