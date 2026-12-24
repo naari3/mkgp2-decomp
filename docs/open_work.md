@@ -690,6 +690,16 @@ is.
   and the SpriteHandle/clNormal3D re-declarations are below 0x801D0000 or
   shared with lane 2's files; lane 2's tools/helpers/redecl_void_params.py
   lists them.
+- SteerMgr::ApplyItemHit(int, char *other) reads the item's velocity at
+  other + 0xB8. As ApplyItemHit(int, ItemObject *) with other->velocity the
+  code is the same, but clEnemyHitPosture.cpp then has to include
+  types/ItemObject.h, which adds objects to the TU and moves its @N extab
+  labels so that the old keys cannot be mapped (remap.sh: MISSING); the
+  mangled name would also change (symbols.txt). Needs ItemObject's
+  velocity reachable without that header, or the keys rebuilt by hand.
+- ThinkBoxCreate's start-phase speed setters read
+  EnemyParam_GetKartSpeedScales() at the byte offset kart * 4, shared with
+  the Read_U32 index; `[kart]` for both changes the code.
 
 ## Not remaining work
 
