@@ -10,15 +10,8 @@
 const YesNoPos lbl_806DAAF8 = { 314.0f, 242.0f };
 const float lbl_806DAB00[2] = { 10.0f, 0.0f };
 const float lbl_806DAB08[2] = { 10.0f, 0.0f };
+#include "game/shared_param_table.h"
 extern "C" {
-extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42]  = {
-    96, 255, 0, 200, 64, 0, 0, 96,
-    255, 0, 96, 255, 0, 96, 255, 0,
-    96, 255, 0, 96, 255, 0, 96, 255,
-    0, 96, 255, 0, 96, 255, 0, 96,
-    255, 0, 96, 255, 0, 96, 255, 0,
-    96, 255
-};
 #pragma pop
 }
 static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) {
@@ -167,7 +160,6 @@ static inline float TextRow(float row, float origin) {
 #include "game/CreditMgr.h"
 extern "C" {
 extern BackupData g_backupData;
-extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42];
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kYesLabelOffsetX[3];
@@ -214,7 +206,6 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42];
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kYesLabelOffsetX[3];
