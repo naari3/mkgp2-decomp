@@ -2396,3 +2396,4 @@ callers stay void *.
 2026-12-24 (lane 1): car.cpp declares ItemObject_GetWorkByte as defined (unsigned char, struct ItemObject *); its two callers cast the void * itemObj.
 2026-12-24 (lane 1): clCSSceneAttract.cpp declares CoinSystem_Init(struct CoinSpawn *, int) returning int and get_title_name(clRankLog *, ...); the void * db local stays (measured in its comment) and is cast at the two calls.
 2026-12-24 (lane 1): LensFlare.cpp takes CObj_GetLineBufferPtr from CObjLineBuffer.h.
+2026-12-24 (lane 1): MiniGame.c declares RoundCupIsCompleted and PlayerData_RecordCupClear with PlayerData *.
