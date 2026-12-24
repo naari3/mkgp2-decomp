@@ -673,7 +673,11 @@ is.
   own name so that the weak constructor and destructor stay where the
   original has them (types/TextSprite.h). Including game/TexMgr.h needs
   `.tm()` at about 30 TextSprite call sites, or TextSprite folded into
-  TextManager with the weak copies checked.
+  TextManager with the weak copies checked. Both tried 12-24: TextSprite
+  members as TextManager make the scene's earlier functions 0x2C bytes
+  longer (the inline constructor), and `.tm()` at the 32 calls costs
+  StateLines a saved register (12 bytes) through the inlined clGetCoinLine
+  constructors.
 - HudManager's part slots are HudPart * (types/HudPart.h), a stand-in for
   clCDispInterface; the As* helpers still go through void *. Replacing
   HudPart needs clCDispInterface's weak-table switch
