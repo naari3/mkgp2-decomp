@@ -8725,7 +8725,11 @@ car.cpp's text order needs no table any more (113 entries gone). What did it:
   order it shows the file layout: under `-sym on` every file that functions
   are generated from gets its own .text, in the order its first function
   (including weak copies the linker drops) was generated, and inside one
-  .text the functions are in generation order. A function whose extab entry
+  .text the functions are in generation order. (The clFloatCntSchedule note
+  above says "first function body read"; here CmuQuat.h is read at car.cpp
+  line 2570, long before car_clCollPlayer.inc, and its .text still comes
+  behind that file's and <vector>'s, so it is the first generated function
+  that counts.) A function whose extab entry
   sits early but whose code comes after the unit's own functions is in
   another file. For car.cpp: RunCollisionSweep's entry follows MainUpdate's,
   ~clCollPlayer's follows ~clCarObject's, but both are coded behind
@@ -8763,3 +8767,31 @@ car.cpp's text order needs no table any more (113 entries gone). What did it:
   be combined with `-sym on`; its docstring's example (clEnemyHitPosture,
   inline copies coded after the deque members but generated before them) is
   the same pattern and worth the same reading.
+
+## car.cpp data order: what the target's tables say (12-24, lane 1)
+
+Still declared (tools/data_order.json). Two readings checked:
+
+- The target writes clCarObject's class data (base list, vtable, RTTI names
+  "clCarObject", "clItemBoxResponder") before MainUpdate's string and the
+  two jump tables, and clCollPlayer's after them. GC/2.6 runs class actions
+  only in CParser_GlobalCleanup(TRUE) at the end of the unit, one action per
+  round, each round followed by the deferred functions
+  (CInline_GenerateDeferredFuncs). Class data in front of function data is
+  therefore what deferred code generation gives: with `-inline deferred`
+  clCarObject's vtable moves in front of clCollPlayer's. But the unit then
+  expands functions defined after their callers (GenericHandler,
+  SelectAndDispatch, TryStartByCategory, Handle, PerFrameStep change; with
+  `deferred,noauto` still five), CmuMainBody is not expanded and the text
+  order falls apart (188 lines). Not followed further. Note the two jump
+  tables belong to ItemEffect_Dispatch (15th function in the target's extab
+  order, just after the key function ApplyIncomingItem) and TickLanes, so
+  the target wrote clCarObject's vtable before the 15th function was
+  generated; class actions are a stack (CParser_NewClassAction pushes),
+  so a deferred unit writes the class pushed last first.
+- Was car.cpp two units in the original? Nothing in the pool says so: its
+  .sdata2 (0x806D26E0..0x806D27F8, still autodata) holds no constant twice
+  (the two 0x43300000 doubles are the signed and unsigned conversion
+  constants) and one "car.cpp" string. MWCC pools equal constants per
+  unit, so a second unit would most likely repeat 0.0f or 1.0f. (Not
+  checked: where a split inside the text run would fall.)
