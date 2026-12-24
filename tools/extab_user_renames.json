@@ -6433,6 +6433,8 @@
     "__dt__10NamCamTextFv": "TextManager_Dtor"
   },
   "src/game/clEzTop.cpp": {
+    "Draw__9CreditHudFv": "CreditHud_Draw",
+    "Update__9CreditHudFv": "CreditHud_Update",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0054",
@@ -8765,6 +8767,8 @@
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CFE98"
   },
   "src/game/RaceHudTransition.cpp": {
+    "Draw__9CreditHudFv": "CreditHud_Draw",
+    "Update__9CreditHudFv": "CreditHud_Update",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@493": "@etb_8001DA54",
@@ -10825,6 +10829,7 @@
     "@134": "@eti_80021E3C"
   },
   "src/game/FlowDispatcher.cpp": {
+    "Draw__9CreditHudFv": "CreditHud_Draw",
     "#preserve_comment": "1",
     "__dt__14FlowDispatcherFv": "FlowDispatcher_Dtor",
     "__nw__FUl": "Alloc",
@@ -11678,6 +11683,7 @@
   },
   "src/game/RaceDigitListErase.cpp": {},
   "src/game/CreditHud.cpp": {
+    "Draw__9CreditHudFv": "CreditHud_Draw",
     "Update__9CreditHudFv": "CreditHud_Update",
     "@5": "@etb_8001A8D4",
     "@6": "@eti_8002A1A0",

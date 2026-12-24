@@ -8,11 +8,8 @@
 #include "game/SpriteHandle.h"
 #include "game/CreditMgr.h"
 
-extern "C" {
-
-void CreditHud_Draw(CreditHud *self) {
-    SpriteAnim_Draw(self->sprite.p);
-}
+void CreditHud::Draw() {
+    SpriteAnim_Draw(sprite.p);
 }
 
 extern "C" {

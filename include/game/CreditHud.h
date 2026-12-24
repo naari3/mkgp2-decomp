@@ -35,6 +35,7 @@ struct CreditHud {
     short *slash;
     CreditHud(int mode);
     ~CreditHud();
+    void Draw();
     void Update();
 };
 

@@ -51,7 +51,6 @@ void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 void JobRunner_GetInstance();
-void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex();
@@ -155,14 +154,14 @@ int clEzTop::Update() {
         scene->Destroy();
         scene = 0;
     }
-    CreditHud_Update(display);
+    display->Update();
     return -2;
 }
 
 void clEzTop::Draw() {
     if (scene) {
         if (!scene->done) scene->Draw();
-        CreditHud_Draw(display);
+        display->Draw();
     }
 }
 
