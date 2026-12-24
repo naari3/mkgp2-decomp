@@ -7029,6 +7029,11 @@ The same `Tuned` is in clEnemyThink.cpp and clEnemyRunInterface.cpp (lane
   in clEnemyThinkBoxVSsvr::Update with the function's `i` (with `record`
   or a new local, with `position.z` or a copy of it); EnmyFaceEffect.cpp
   TransformQuads and DrawQuads with local counters.
+- `const int &` parameters that stay (17:40Z): FlowCardCheck.cpp
+  SetCharaGroupFrame, SetCharaGroup and ClearPage by value change the
+  size of .text (each alone and all three). clLineManager.cpp
+  LoadFileData(..., unsigned long &size) written out in LoadFileTable has
+  the same size but another object.
 - HomingMarker.cpp: `PulsePhase(float sample, float &out)` was not needed.
   Pulse computing on its own parameter, and the lock-on case on its own
   local (`float t = WrapFloat(...); if (t >= 5.0f) t = ...`), give the same
