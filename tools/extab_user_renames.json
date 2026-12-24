@@ -2060,7 +2060,6 @@
   },
   "src/game/clFlowKart_Init.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__ct__8FKDriverFiiPfiii": "__ct__10KartDriverFiiPviii",
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
