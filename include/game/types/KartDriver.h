@@ -144,9 +144,9 @@ struct KartDriver {
     /* 0x36C */ float spinAngle;  /* AnimState_UpdateEquipped spins the held item */
     /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
-    /* 0x378 */ struct KartHelper *rubDisp;  /* clRubDisp, drawn while rubDispId != -1 */
+    /* 0x378 */ struct clRubDisp *rubDisp;  /* drawn while rubDispId != -1 */
     /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
-    /* 0x380 */ struct KartHelper *rubStar;  /* clRubStar */
+    /* 0x380 */ struct clRubStar *rubStar;
 #ifdef __cplusplus
     /* KartDriver_New_Full; start is the start matrix. */
     KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode);

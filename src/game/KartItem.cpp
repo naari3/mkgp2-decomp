@@ -654,17 +654,17 @@ extern struct clCarObject *GetPlayerCarObject(void *item);
 void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
 {
     clCarObject *car = GetPlayerCarObject(item);
-    void *target;
+    clRubStar *target;
 
     if (car != 0) {
         target = car->GetDriver()->rubStar;
         if (target != 0) {
-            ((clRubStar *)target)->OnItem(param, item);
+            target->OnItem(param, item);
         }
     }
     if (item->localPlayer && item->rubDisp != 0) {
         if (item->rubDispId == -1) {
-            ((clRubDisp *)item->rubDisp)->Show(param);
+            item->rubDisp->Show(param);
         }
         item->rubDispId = param;
     }
@@ -2483,8 +2483,8 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         }
         ((clMslDisp *)obj->mslDisp)->Update();
     }
-    if (obj->rubDispId != -1) ((clRubDisp *)obj->rubDisp)->Update();
-    if (obj->rubStar) ((clRubStar *)obj->rubStar)->Update();
+    if (obj->rubDispId != -1) obj->rubDisp->Update();
+    if (obj->rubStar) obj->rubStar->Update();
     return 1;
 }
 
@@ -2828,7 +2828,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
     this->effectState=new EffectState(this);
     this->itemStats=new ItemUseStats(this);
-    if (this->localPlayer!=0) { this->rubDisp=(struct KartHelper *)new clRubDisp(); this->rubStar=(struct KartHelper *)new clRubStar(); }
+    if (this->localPlayer!=0) { this->rubDisp=new clRubDisp(); this->rubStar=new clRubStar(); }
     else { this->rubDisp=0; this->rubStar=0; }
     this->rubDispId=-1;
     return 1;
