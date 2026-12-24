@@ -27,11 +27,11 @@ struct clCSModel;
 /* The intro camera: swings round the start (1), then drifts (4). */
 struct JDCamera {
     int state;
-    void *cobj;
+    clCamera *cobj;
     Vec3 pos;
     Vec3 vel;
     float t;
-    JDCamera(void *s);
+    JDCamera(clCamera *s);
 };
 
 #include "game/types/GoalLinePair.h"
