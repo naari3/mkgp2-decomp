@@ -157,7 +157,7 @@ void clPacnflower::Update() {
 }
 
 extern "C" {
-extern unsigned char Cull_SphereVisible(Vec *p, float radius);
+#include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
 extern void clNormal3D_Exec(struct clNormal3D *model);
 extern void Object_SetJObjPositionVec(struct clNormal3D *model, Vec *p);

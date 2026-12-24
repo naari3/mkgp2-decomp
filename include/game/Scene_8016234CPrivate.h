@@ -8,9 +8,7 @@
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 extern "C" {
-int CreditMgr_GetCreditCount(int);
-int CreditMgr_GetCoinsPerCredit(int);
-void CreditMgr_SetActiveSlot(int);
+#include "game/CreditMgr.h"
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 }

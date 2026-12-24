@@ -7,7 +7,7 @@
  * k<joint>_Tracks and their key arrays k<joint>_Tracks<channel>. The joint and
  * file names are literals in the tables that use them. Names ASSUMED. */
 #include "game/types/TrackKey.h"
-#include "game/types/DinoMotionFile.h"
+#include "game/types/TrackGroup.h"
 
 extern "C" {
 }
@@ -255,7 +255,7 @@ const TrackSet kYIA_startB_b_Tracks = {{0, 0, 0, 0, 0, 0, 0, kYIA_startB_b_Track
 const TrackKey kYIA_startB_a_Tracks7[12] = { { 0, 0, 1.0f }, { 15, 0, 1.0f }, { 30, 0, 0.99f }, { 90, 0, 0.91f }, { 105, 0, 0.9f }, { 120, 0, 0.9f }, { 135, 0, 0.9f }, { 150, 0, 0.91f }, { 210, 0, 0.99f }, { 225, 0, 1.0f }, { 240, 0, 1.0f }, { -1, 0, 0.0f } };
 const TrackSet kYIA_startB_a_Tracks = {{0, 0, 0, 0, 0, 0, 0, kYIA_startB_a_Tracks7, 0}};
 const TrackBinding kYIA_startB_Joints[5] = {{"YIA_startB_a_joint", &kYIA_startB_a_Tracks}, {"YIA_startB_b_joint", &kYIA_startB_b_Tracks}, {"YIA_startB_c_joint", &kYIA_startB_c_Tracks}, {"YIA_startB_s_joint", &kYIA_startB_s_Tracks}, {0, &kNoTracks}};
-const DinoMotionFile kDinoMotionFiles[23] = {
+const TrackGroup kDinoMotionFiles[23] = {
     { "YIA_booB_a.dat", kYIA_booB_a_Joints, kYIA_booB_a_Extra, 0 },
     { "YIA_booB_b.dat", kYIA_booB_b_Joints, kYIA_booB_b_Extra, 0 },
     { "YIA_booB_c.dat", kYIA_booB_c_Joints, kYIA_booB_c_Extra, 0 },
@@ -540,7 +540,7 @@ const TrackSet kDNA_sgate_ra_a_Tracks = {{0, 0, 0, 0, 0, kDNA_sgate_ra_a_Tracks5
 const TrackKey kDNA_sgate_ra_b_Tracks5[4] = { { 0, 0, -30.0f }, { 60, 0, -35.0f }, { 120, 0, -30.0f }, { -1, 0, 0.0f } };
 const TrackSet kDNA_sgate_ra_b_Tracks = {{0, 0, 0, 0, 0, kDNA_sgate_ra_b_Tracks5, 0, 0, 0}};
 const TrackBinding kDNA_startgate_a_Joints[9] = {{"DNA_sgate_la_a_joint", &kDNA_sgate_la_a_Tracks}, {"DNA_sgate_la_b_joint", &kDNA_sgate_la_b_Tracks}, {"DNA_sgate_la_c_joint", &kDNA_sgate_la_c_Tracks}, {"DNA_sgate_la_d_joint", &kDNA_sgate_la_d_Tracks}, {"DNA_sgate_ra_a_joint", &kDNA_sgate_ra_a_Tracks}, {"DNA_sgate_ra_b_joint", &kDNA_sgate_ra_b_Tracks}, {"DNA_sgate_ra_c_joint", &kDNA_sgate_la_c_Tracks}, {"DNA_sgate_ra_d_joint", &kDNA_sgate_la_d_Tracks}, {0, &kNoTracks}};
-const DinoMotionFile kDinoMotionFilesDNA[12] = {
+const TrackGroup kDinoMotionFilesDNA[12] = {
     { "DNA_airship_as.dat", kDNA_airship_as_Joints, 0, 0 },
     { "DNA_dino_al.dat", kDNA_dino_al_Joints, 0, 0 },
     { "DNA_dino_alr.dat", kDNA_dino_alr_Joints, 0, 0 },

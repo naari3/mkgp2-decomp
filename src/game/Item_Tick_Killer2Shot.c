@@ -18,6 +18,8 @@
 
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
+#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
@@ -63,7 +65,6 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec posCopy;
     float speed;
     float mag;
     int collision;
@@ -81,8 +82,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 1.5f;
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 0;
         sub->timers[1] = 3;

@@ -48,7 +48,7 @@ TexWrap g_rainScreenParams[2] = {
 };
 extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
-HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
+#include "sysdolphin/baselib/mobj.h"
 
 static inline void *GetMObj(HSD_DObj *h) {
     if (h != 0) {

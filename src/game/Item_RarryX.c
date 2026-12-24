@@ -16,6 +16,8 @@ extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 #include "game/ItemAlias.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);
 #include "game/DrawEffectSpawn.h"
+static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
+#define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -212,11 +214,7 @@ extern Vec g_rarryXHeldRotation;
 
 static inline void RenderHeld(ItemObject *self)
 {
-    Vec a;
-    Vec b;
-    b = g_rarryXHeldRotation;
-    a = g_rarryXHeldOffset;
-    Item_RenderHandheldByCharacter(self, &a, &b, 2, 0.8f);
+    Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
 }
 
 void Item_Tick_RarryX(ItemObject *self)
@@ -240,11 +238,7 @@ void Item_Tick_RarryX(ItemObject *self)
         switch (self->step) {
         case 0:
             {
-                Vec a;
-                Vec b;
-                b = g_rarryXHeldRotation;
-                a = g_rarryXHeldOffset;
-                Item_RenderHandheldByCharacter(self, &a, &b, 2, 0.8f);
+                Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
             }
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;

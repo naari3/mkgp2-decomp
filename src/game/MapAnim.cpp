@@ -670,7 +670,7 @@ clMapAnimManager::~clMapAnimManager() {
     }
 }
 extern "C" {
-int MapAnim_LoadCupGroup(clMapAnimManager *self, const char *name, int group, clNormal3D *model) {
+int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *model) {
     const TrackGroup *groups;
     switch (g_cupId) {
     case CUP_YI: case CUP_YI_CHALLENGE: groups = kMapAnimGroups_YIA; break;
@@ -678,13 +678,13 @@ int MapAnim_LoadCupGroup(clMapAnimManager *self, const char *name, int group, cl
     default: return 0;
     }
     if (!groups) return 0;
-    return MapAnim_LoadGroup(self, name, group, model, groups);
+    return LoadGroup(name, group, model, groups);
 }
 
 static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, clNormal3D *model);
 static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model);
 
-int MapAnim_LoadGroup(clMapAnimManager *self, const char *name, int group, clNormal3D *model,
+int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model,
                 const TrackGroup *groups) {
     if (!name) return 0;
     if (!model) return 0;
@@ -695,9 +695,9 @@ int MapAnim_LoadGroup(clMapAnimManager *self, const char *name, int group, clNor
         if (strcmp(cursor->name, name) == 0) {
             DebugPrintf("[ clMapAnimManager ] - imamura/MapAnim.cpp %d\n", 0x164);
             DebugPrintf("  %d : %s\n", group, name);
-            AddTracks(self, &groups[index], group, model);
-            AddAnimated(self, groups[index].animated, group, model);
-            MapAnim_AddInstances(self, groups[index].children, group, model);
+            AddTracks(this, &groups[index], group, model);
+            AddAnimated(this, groups[index].animated, group, model);
+            AddInstances(groups[index].children, group, model);
             return 1;
         }
     }
@@ -721,13 +721,13 @@ static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group
     }
 }
 
-void MapAnim_AddInstances(clMapAnimManager *self, const ChildBinding *binding, int group, clNormal3D *model) {
+void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNormal3D *model) {
     clMapAnim *owner;
     const char *const *name;
     const ChildBinding *cursor;
     TaskBucket *bucket;
     if (!binding) return;
-    bucket = &self->buckets[group];
+    bucket = &this->buckets[group];
     cursor = binding;
     for (; cursor->name; ++cursor) {
         HSD_JObj *joint = ResolveJointByName(model, cursor->name);
@@ -782,21 +782,21 @@ void clMapAnimManager::Update() {
     } while (i < 32);
 }
 extern "C" {
-int TaskBucket_UpdateGroup(clMapAnimManager *self, int group) {
-    TaskBucket *bucket = &self->buckets[group];
+unsigned char clMapAnimManager::UpdateGroup(int group) {
+    TaskBucket *bucket = &this->buckets[group];
     if (bucket->empty()) return 0;
     for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) (*it)->Update();
     return 1;
 }
-void TaskBucket_DrawGroup(clMapAnimManager *self, int group) {
-    TaskBucket *bucket = &self->buckets[group];
+void clMapAnimManager::DrawGroup(int group) {
+    TaskBucket *bucket = &this->buckets[group];
     if (!bucket->empty()) {
         for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) (*it)->Draw();
     }
 }
-void TaskBucket_SeekMapAnims(clMapAnimManager *self, int group, int value) {
-    if (group < 0 || (unsigned int)group >= self->buckets[group].size()) return;
-    TaskBucket *bucket = &self->buckets[group];
+void clMapAnimManager::SeekMapAnims(int group, int value) {
+    if (group < 0 || (unsigned int)group >= this->buckets[group].size()) return;
+    TaskBucket *bucket = &this->buckets[group];
     for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) {
         clMapAnim *p = dynamic_cast<clMapAnim *>(*it);
         if (p) p->Seek(value);

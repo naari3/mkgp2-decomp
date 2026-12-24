@@ -5,7 +5,7 @@
 #include "game/types/clMapEffectParts.h"
 extern "C" {
 #include "game/clGame.h"
-unsigned char Cull_SphereVisible(Vec3f *, float);
+#include "game/Cull_SphereInFrustum.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/clNormal3D.h"
 }

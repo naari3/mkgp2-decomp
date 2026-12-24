@@ -145,22 +145,25 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Effect_SmokeRing3_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
+#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
+static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
+#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
+static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
+#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 
 void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
 {
     Vec normal;
-    Vec ground;
-    Vec pos3;
-    Vec prevVel;
-    Vec se1;
-    Vec se2;
-    Vec nc;
-    Vec hitPos;
     Vec vel;
     int landed;
     int res;
@@ -214,8 +217,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
-            ground = self->position;
-            ItemObject_GetGroundTypeAt(&ground, &sub->u18.height, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u18.height, 0);
             sub->u18.height = self->position.y - sub->u18.height;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -296,9 +298,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
             if ((sub->phase == 0 || sub->phase == 1) && res == 3) {
                 sub->approach = 0;
-                prevVel = self->velocity;
-                pos3 = self->position;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &pos3, &prevVel);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 ItemTracker_SetTrackPhase(self, 0);
                 sub->timers[1] = 5;
@@ -307,8 +307,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            se1 = self->position;
-            SoundMgr_PlaySE_Positional(0xCB, &se1, 0);
+            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
@@ -355,8 +354,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
             sub->smoke = 0;
             if ((int)self->hitSource == 1) {
-                se2 = self->position;
-                SoundMgr_PlaySE_Positional(0xCB, &se2, 0);
+                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.2f;
@@ -372,8 +370,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             return;
         }
         if (sub->phase != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
-            nc = normal;
-            Item_BounceOffWall(0.2f, 0.0f, self, &nc, 0xCB, 2);
+            Item_BounceOffWall(0.2f, 0.0f, self, normal, 0xCB, 2);
             if (sub->phase == 0 || sub->phase == 1) {
                 self->subStep = 2;
                 self->mode = 0;
@@ -387,8 +384,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 res = Item_AdvanceFallingDrop(self, 0.0f, &landed, 0);
                 if (landed != 0) {
                     vel = self->velocity;
-                    hitPos = self->position;
-                    DrawEffect_ItemHitBurst_Spawn(&hitPos, &vel, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, vel, 2);
                     self->velocity.x *= 0.8f;
                     self->velocity.y *= -0.3f;
                     self->velocity.z *= 0.8f;
@@ -454,14 +450,11 @@ extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWor
 
 static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
 {
-    Vec ground;
-    Vec probe;
     float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ground = self->position;
-        ItemObject_GetGroundTypeAt(&ground, &sub->groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
         if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -484,8 +477,7 @@ static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
     if (self->mode == 5) {
         return;
     }
-    probe = self->position;
-    if (ItemObject_GetGroundTypeAt(&probe, &groundY, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
         self->position.y = self->position.y + (groundY - sub->groundY);
         sub->groundY = groundY;
     }

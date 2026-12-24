@@ -12,7 +12,7 @@ typedef Vec BurstVec3;
 
 #include "game/DrawEffectSpawn.h"
 extern void Effect_DustScatter_Update(struct DrawEffect *);
-extern void Effect_HitFlash_Update(struct DrawEffect *);
+#include "game/DrawEffectHitFx.h"
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps the two tick functions from auto-inlining this one, which the unit

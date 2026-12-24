@@ -42,6 +42,8 @@ extern void DrawEffect_KartSpark_Update(DrawEffect *self);
 
 
 #include "game/DrawEffectHitFx.h"
+static inline void VfxSlot_SetRotationXYZFromVec_ByValue(void *slot, Vec rot) { VfxSlot_SetRotationXYZFromVec(slot, &rot); }
+#define VfxSlot_SetRotationXYZFromVec VfxSlot_SetRotationXYZFromVec_ByValue
 
 
 static inline void TransformVelocity(Vec *v, float m[4][4])
@@ -378,7 +380,6 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
 void DrawEffect_HitFlash_Update(DrawEffect *self)
 {
     Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case 0:
@@ -396,8 +397,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
         }
         pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
-        rot = self->rot;
-        VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
+        VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot);
         self->param[0] = 0.0f;
         self->state++;
         break;

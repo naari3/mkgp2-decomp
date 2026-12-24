@@ -15,7 +15,13 @@
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
+static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
+#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
@@ -95,11 +101,6 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
-    Vec apPos;
-    Vec apVel;
-    Vec wall;
-    Vec bpos;
-    Vec bvel;
     int landed;
     int hit;
 
@@ -183,9 +184,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             if (hit == 3 && self->subStep == 1) {
                 sub->homing = 0;
-                apVel = self->velocity;
-                apPos = self->position;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 ItemTracker_SetTrackPhase(self, 0);
                 sub->timers[1] = 5;
@@ -233,15 +232,12 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (self->subStep == 1) {
             if (Item_CheckWallCollision(self, &n, 0)) {
-                wall = n;
-                Item_BounceOffWall(0.2f, 0.0f, self, &wall, 0xCB, 2);
+                Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
             if (Item_AdvanceFallingDrop(self, 4.0f, &landed, 0)) {
                 if (landed != 0) {
-                    bvel = self->velocity;
-                    bpos = self->position;
-                    DrawEffect_ItemHitBurst_Spawn(&bpos, &bvel, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                     self->subStep = 2;
                 }

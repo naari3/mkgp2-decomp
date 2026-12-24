@@ -1206,7 +1206,7 @@ extern int g_lastPlayerIndexCrossingCheckpoint, g_goalTriggerPlayerIndex;
 extern unsigned char g_goalFanfareSubState;
 extern OSTime g_goalFanfareStartTime;
 extern struct PathManager *g_raceRankingPathObject;
-extern int Race_CompareKartProgress(struct PathManager *path, int, int);
+#include "game/PathManager.h"
 static inline short Goal_SelectFirst(int character, int id) {
     short *normal = g_charGoalVoices;
     short *special = g_charGoalModeVoices;
@@ -2320,7 +2320,6 @@ extern short Voice_LookupCharacterLine(int character, int id, short variant);
 #define QUEUE_VOICE(id) VoiceQueue_PushSimple((id), 4)
 #define ENTRY_NAME_VOICE(e) Voice_LookupCharacterLine((e)->character, (e)->id, 1)
 extern float VoiceQueue_GetRemainingSeconds(void);
-extern int Race_CompareKartProgress(struct PathManager *path, int a, int b);
 static inline int MidRaceParticipant(RaceEntry *entry) {
     return entry->kart->participantIndex;
 }

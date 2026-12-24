@@ -8,7 +8,7 @@
 #include "game/types/SwitchList.h"
 extern "C" {
 #include "game/clGame.h"
-unsigned char Cull_SphereInFrustum(Vec3f *, float);
+#include "game/Cull_SphereInFrustum.h"
 float PSVECSquareMag(const Vec3f *);
 #include "sysdolphin/baselib/jobj.h"
 

@@ -7017,6 +7017,17 @@ adjacent, is the home.
   ItemObject_GetGroundTypeAt). The helper has to cover every call of the
   function in the file, so one call with a real local makes the whole
   function "differs"; those want a per-call try.
+- Second pass (19:40Z): the order of conversion matters. A function that
+  "differs" alone became identical once the other copies of the same
+  file were gone, because the temporaries take their slots together:
+  ChainShellPair, Kumo, NazoNoTamago, TibikkoGusuri and Killer2Shot
+  matched one function at a time after the first pass, and
+  ChainShellPair, Teresa, Kamen and UsaMimi only with two or three
+  functions converted in one step (GetGroundTypeAt +
+  ComputeYawRelativeApproach + PlaySE_Positional). So try the whole
+  file's set before calling a copy a real local. A named local passed by
+  value to such an inline costs no extra copy (the compiler forwards
+  it); a member read through a pointer does.
 - Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
   `extern "C"` after two type fixes (the `(void *)` cast on
   `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in

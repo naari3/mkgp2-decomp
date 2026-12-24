@@ -51,6 +51,8 @@ extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_BounceOffWall(float k1, float k2, struct ItemObject *self, float *normal, int se, int flag);
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, (float *)&n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 extern int Item_AdvanceProjectileSimple(float k1, float k2, struct ItemObject *self, float *anchor);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
 #ifdef __MWERKS__
@@ -247,7 +249,6 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     Vec localPos;
     Vec localVel;
     Vec sePos;
-    Vec wallVec;
     int collision;
     float speedCap;
     float scaleF;
@@ -433,8 +434,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            wallVec = wallResult;
-            Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0xcb, 2);
+            Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0xcb, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;

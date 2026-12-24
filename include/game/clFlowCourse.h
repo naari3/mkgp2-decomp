@@ -65,6 +65,7 @@ struct clFlowCourse : clFlowProcess {
     virtual void Draw();
     int SetRowState(int index, int state);  /* a course slot's sprite and state */
     int AdvanceRow(int index);
+    void SetCourse(int index);
 };
 
 extern "C" int FlowCourse_GetCup(int);

@@ -36,7 +36,7 @@ HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
-unsigned char Cull_SphereVisible(Vec3f *, float);
+#include "game/Cull_SphereInFrustum.h"
 void PSMTXScale(Mtx, float, float, float);
 void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);

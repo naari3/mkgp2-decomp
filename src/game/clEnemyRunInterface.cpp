@@ -22,6 +22,7 @@
 #include "game/types/KartTuningEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
+#include "game/types/clObjCollChecker.h"
 #include "game/PhysicsGroundPrivate.h"
 #include "game/types/Vec.h"
 #include "game/RivalAvoidanceUnlockPrivate.h"
@@ -1428,7 +1429,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                 position.z = matrix[14];
                 CollisionObject shape(-1, 0);
                 shape.SetBox(&position, &angles, 8.0f, 15.0f, 10.0f);
-                if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, (CollisionObject *)self->collidedObject)) {
+                if (0.0f < g_objCollChecker->CalcPenetration(&shape, (CollisionObject *)self->collidedObject)) {
                     hit = 1;
                     Vec3 previous;
                     set_vector(previous, self->previous.x, self->previous.y, self->previous.z);
