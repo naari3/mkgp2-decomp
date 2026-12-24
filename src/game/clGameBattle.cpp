@@ -656,7 +656,7 @@ void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 #include "game/ItemShowcase.h"
 void race_result_handler(clRankLog *stats, int pos, int running);
-void PathManager_RefreshFinishPositions(void *path);
+void PathManager_RefreshFinishPositions(PathManager *path);
 int CountPeersWithRole(int role);
 int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
