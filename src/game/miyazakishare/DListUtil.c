@@ -13,7 +13,6 @@ C_REGION_BEGIN
 #include "game/types/gx_data.h"
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
-#include "game/types/PObjView.h"
 #include "game/DListBoundsPrivate.h"
 #include "game/types/size_t.h"
 #include <game/dlistutil_extract_private.h>
@@ -882,27 +881,19 @@ extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-int DList_SetSequentialIndices(PObjView *pobj, int attr);
+int DList_SetSequentialIndices(DListPObj *pobj, int attr);
 
-int DList_SetIndices(PObjView *pobj, int attr, unsigned short *indices, int count);
+int DList_SetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count);
 
-int DList_GetIndices(PObjView *pobj, int attr, unsigned short *indices, int count);
+int DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count);
 
-unsigned int DList_CountVertices(PObjView *pobj);
-
-unsigned int DList_CountFaces(PObjView *pobj);
+unsigned int DList_CountVertices(DListPObj *pobj);
 
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius);
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi);
 
 int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max);
-
-int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out);
-
-int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int capacity);
-
-int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity);
 
 int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, DListVec *a, DListVec *b, DListVec *c, DListVec *d);
 
@@ -1056,10 +1047,10 @@ int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
 }
 
 /* Extract world-space faces, reversing winding and alternating strip parity. */
-int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity) {
+int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, SpecialFaceSource *faces, int capacity) {
     unsigned int size;
     DListVec v[4];
-    DListFace *face;
+    SpecialFaceSource *face;
     int primitive;
     int n;
     int collected;
@@ -1099,23 +1090,23 @@ int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int c
                 face = &faces[count];
                 switch (primitive) {
                 case 0x90:
-                    PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->v[2]);
-                    PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->v[1]);
-                    PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->v[0]);
+                    PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->vertices[2]);
+                    PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->vertices[1]);
+                    PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->vertices[0]);
                     collected = 0;
                     face->count = 3;
                     break;
                 case 0x98:
                     if (parity == 0) {
-                        PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->v[2]);
-                        PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->v[1]);
-                        PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->v[0]);
+                        PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->vertices[2]);
+                        PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->vertices[1]);
+                        PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->vertices[0]);
                         face->count = 3;
                         parity = 1;
                     } else {
-                        PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->v[1]);
-                        PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->v[2]);
-                        PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->v[0]);
+                        PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->vertices[1]);
+                        PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->vertices[2]);
+                        PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->vertices[0]);
                         face->count = 3;
                         parity = 0;
                     }
@@ -1124,10 +1115,10 @@ int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int c
                     v[1].x = v[2].x; v[1].y = v[2].y; v[1].z = v[2].z;
                     break;
                 case 0x80:
-                    PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->v[3]);
-                    PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->v[2]);
-                    PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->v[1]);
-                    PSMTXMultVec(FaceMatrix(jobj), &v[3], &face->v[0]);
+                    PSMTXMultVec(FaceMatrix(jobj), &v[0], &face->vertices[3]);
+                    PSMTXMultVec(FaceMatrix(jobj), &v[1], &face->vertices[2]);
+                    PSMTXMultVec(FaceMatrix(jobj), &v[2], &face->vertices[1]);
+                    PSMTXMultVec(FaceMatrix(jobj), &v[3], &face->vertices[0]);
                     collected = 0;
                     face->count = 4;
                     break;
@@ -1213,7 +1204,7 @@ int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int
     }
 }
 
-int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
+unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     /* Scalarizing the strip index gives it a lifetime distinct from the quad index. */
     struct { int index; } strip;
     Vec pos[4];
@@ -1441,7 +1432,7 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
     return 1;
 }
 
-unsigned int DList_CountFaces(PObjView *pobj) {
+unsigned int DList_CountFaces(DListPObj *pobj) {
     unsigned int count;
     unsigned char *p;
     unsigned char *start;
@@ -1490,7 +1481,7 @@ unsigned int DList_CountFaces(PObjView *pobj) {
     return count;
 }
 
-unsigned int DList_CountVertices(PObjView *pobj) {
+unsigned int DList_CountVertices(DListPObj *pobj) {
     unsigned int count;
     unsigned char *p;
     unsigned char *end;
@@ -1520,7 +1511,7 @@ unsigned int DList_CountVertices(PObjView *pobj) {
     return count;
 }
 
-int DList_GetIndices(PObjView *pobj, int attr, unsigned short *indices, int count) {
+int DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
     unsigned char *end;
@@ -1565,7 +1556,7 @@ int DList_GetIndices(PObjView *pobj, int attr, unsigned short *indices, int coun
     return 1;
 }
 
-int DList_SetIndices(PObjView *pobj, int attr, unsigned short *indices, int count) {
+int DList_SetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
     unsigned char *end;
@@ -1610,7 +1601,7 @@ int DList_SetIndices(PObjView *pobj, int attr, unsigned short *indices, int coun
     return 1;
 }
 
-int DList_SetSequentialIndices(PObjView *pobj, int attr) {
+int DList_SetSequentialIndices(DListPObj *pobj, int attr) {
     int idx;
     unsigned char *p;
     unsigned char *end;

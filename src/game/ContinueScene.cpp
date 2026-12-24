@@ -1,30 +1,49 @@
 /*
  * The continue screen of the Grand Prix ("GPContinue", imamura/RsContinue00.cpp
- * by its own debug string), 0x8024D36C..0x8024E344.
+ * by its own debug string), 0x8024CFE8..0x8024E344: the coin counter, the
+ * task (clRsContinueTask) and the scene (clRsContinue00).
  *
  * Built with -inline deferred: the functions are generated in the reverse of
  * this order, and the CoinCounter methods defined first are expanded into
  * the task that follows. The static initializer of g_continueTimerStart is
- * the last function of the file.
- *
- * clRsContinueTask::Update and ::Draw (0x8024D36C..0x8024D764) belong here
- * as well and are still ContinueSceneTick.cpp and ContinueSceneDraw.cpp: see
- * docs/thread_tips.md, "RsContinue00.cpp".
+ * the last function of the file. The scene's table is written ahead of the
+ * functions (its key function is the last one read) and the task's behind
+ * them, which is why the jump table of clRsContinueTask::Update lies
+ * between the two in .data.
  */
 #include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clRsContinueTask.h"
+extern "C" {
+#include "game/SpritePairOwner.h"
+}
+#include "game/FlowScene.h"
+#include "game/singleton.h"
+#include "game/types/clSceneInterface.h"
+#include "game/types/reg_args.h"
+#include "game/RankLog.h"
+#include "game/clGame.h"
 #include "game/ChoicePanelInline.h"
+/* The tables of the shared headers, in the order CardCreditFlow.cpp has
+ * them too. Nothing here reads them; they open the file's .rodata
+ * (0x803EFEA0), and the short texts of the popup tables open its .sdata2. */
+#include "game/speed_curves.h"
+static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/shared_param_table.h"
+#include "game/popup_tables.h"
+
+extern "C" {
+/* "N more coins" / "N00 yen more", by the coin setting. */
+const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
+}
 
 extern "C" {
 extern const int g_countdownFrames;
 extern const int g_continueTimerStart = g_countdownFrames;
 }
 
-/* --- owned .rodata 0x803F0860..0x803F08B4 (tools/own_data.py) --- */
-extern "C" const char ContinueScene_rodata_803F0860[84] = { 71, 80, 67, 111, 110, 116, 105, 110, 117, 101, 32, 58, 32, 37, 100, 44, 32, 105, 109, 97, 109, 117, 114, 97, 47, 82, 115, 67, 111, 110, 116, 105, 110, 117, 101, 48, 48, 46, 99, 112, 112, 32, 45, 32, 37, 100, 10, 0, 99, 108, 89, 84, 97, 115, 107, 77, 97, 110, 97, 103, 101, 114, 60, 99, 108, 77, 110, 84, 97, 115, 107, 73, 110, 116, 101, 114, 102, 97, 99, 101, 62, 0, 0, 0 };
 
 CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     InputState *in;
@@ -48,16 +67,15 @@ void CoinCounter::Show() {
     done = 0;
     param.resource[0] = -1;
     param.resource[1] = 0x1CFE;
-    param.text[0] = lbl_806DC020;
-    param.text[1] = ContinueScene_rodata_803F0848;
-    param.text[2] = lbl_806DC020;
+    param.text[0] = "";
+    param.text[1] = "コインを入れてください";
+    param.text[2] = "";
     param.mode = 0;
     param.state = 0;
     window->Open(&param);
 }
 
 void CoinCounter::Draw() {
-    const char *base = lbl_803EFEA0;
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(slot);
@@ -67,10 +85,10 @@ void CoinCounter::Draw() {
         if (isJapanese() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], credits);
             window->SetText(buf, 1);
-            window->SetText(base + 0x984, 2);
+            window->SetText("入れてください。", 2);
         } else {
-            sprintf(buf, base + 0x998, credits);
-            window->SetText(base + 0x768, 1);
+            sprintf(buf, "more %dcoin(s)", credits);
+            window->SetText("Please insert", 1);
             window->SetText(buf, 2);
         }
         if (credits <= 0 || window->state == 0) {
@@ -97,11 +115,11 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
-    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
-    prompt.p->SetFrontPos(lbl_806DC028, lbl_806DC02C);
-    prompt.p->SetFrontHandlePos(lbl_806DC014, lbl_806DC010);
-    prompt.p->SetBackPos(lbl_806DC030, lbl_806DC010);
-    prompt.p->SetBackHandlePos(lbl_806DC00C, lbl_806DC010);
+    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / 60.0f);
+    prompt.p->SetFrontPos(346.0f, 454.0f);
+    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
+    prompt.p->SetBackPos(193.0f, 450.0f);
+    prompt.p->SetBackHandlePos(244.0f, 450.0f);
     SpritePairOwner_Reset(prompt.p);
 }
 
@@ -146,7 +164,7 @@ void clRsContinueTask::Select() {
     if (timer > 0) {
         timer--;
     }
-    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
+    clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / 60.0f);
     UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
@@ -211,7 +229,7 @@ confirmed:
             bool clear;
             cup = g_cupId;
             clear = 0;
-            DebugPrintf(ContinueScene_rodata_803F0860, ++g_raceCounter, 0x244);
+            DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
             if (!res->done && cup >= 1 && cup <= 8) {
                 unsigned char all = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
                 int m = 3;
@@ -259,4 +277,159 @@ void clRsContinueTask::Confirm() {
         state = 7;
     }
     ItemDisplay_GetOrCreate()->Hide();
+}
+
+void clRsContinueTask::Update() {
+    InputState *in = GetInput();
+    if (in->held == 1) {
+        clButtonLamp *mode = PcbLink_GetInstance();
+        mode->mode[0] = 4;
+    } else {
+        clButtonLamp *mode = PcbLink_GetInstance();
+        mode->mode[0] = 1;
+    }
+    switch (this->state) {
+    case -1: break;
+    case 0: break;
+    case 1:
+        this->fader->Step();
+        if (this->fader->Done()) {
+            int coins = CreditMgr_GetCoinCount(0, -1);
+            if (this->coins != coins) this->timer = g_continueTimerStart + 1;
+            this->coins = coins;
+            this->noCredit = IsNoCredit();
+            this->state = 2;
+            this->prompt.p->FadeIn();
+        }
+        break;
+    case 2: Select(); break;
+    case 3: Cancel(); break;
+    case 4: Confirm(); break;
+    case 5:
+        if (this->counter->done == 1) this->state = 2;
+        break;
+    case 7:
+        ItemMsg_Get()->Reset();
+        this->prompt.p->FadeOut();
+        ChoicePanel_Close(this->detail);
+        this->state = 8;
+        ItemDisplay_GetOrCreate()->Hide();
+        break;
+    case 8:
+        if (this->list->Count() <= 0) {
+            if (detail->Closed() == 1) {
+                this->finishState = 1;
+                this->state = -1;
+            }
+        }
+        break;
+    }
+    this->list->Update();
+    SpritePairOwner_Tick(this->prompt.p);
+    if (this->detail) {
+        if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
+        else {
+            InputState *in = GetInput();
+            ChoicePanel_Update(this->detail, in->dir, 0);
+        }
+    }
+    this->counter->Draw();
+}
+
+void clRsContinueTask::Draw() {
+    list->Draw();
+    prompt.p->Draw();
+    if (detail) ChoicePanel_Draw(detail);
+    if (counter) counter->window->Draw();
+}
+
+
+struct clRsContinue00 : clSceneInterface {
+    virtual ~clRsContinue00();
+    virtual void Destroy();
+    virtual void Update();
+    virtual void Draw();
+    std::auto_ptr<FlowSceneList> list;
+    int result;
+    unsigned char missing;
+    unsigned char align11[3];
+    clRsContinue00();
+};
+
+struct ItemDisplay;
+class clRankLog;
+extern "C" {
+extern clRankLog *g_rankLog;
+extern unsigned char g_continueChosen;
+
+
+void HSD_StateInvalidate(unsigned int);
+
+void CardSession_AbortForService();
+void CardSession_Start(int);
+void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
+void PCBComm_PromoteToClientConfirmed();
+clMnTaskInterface *clRsContinueTaskBT_Create(int);
+}
+static inline clRankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
+
+clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
+{
+    ItemDisplay_GetOrCreate()->Start(0x1ADC);
+    InputState *in = GetInput();
+    in->enabled = 1;
+    in->held = 0;
+    in->edge = 0;
+    CardSession_AbortForService();
+    CardSession_Start(0);
+    if (g_gameMode == GAMEMODE_VS) {
+        SetSyncTarget(0x31);
+        PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
+        PCBComm_PromoteToClientConfirmed();
+        FlowSceneList *target = list.get();
+        target->Add(clRsContinueTaskBT_Create(0), 0x28);
+    } else {
+        FlowSceneList *target = list.get();
+        target->Add(clRsContinueTask_Create(0), 0x28);
+    }
+}
+
+clRsContinue00::~clRsContinue00() {
+    list->KillAll();
+    ItemDisplay_GetOrCreate()->Hide();
+}
+
+extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
+void clRsContinue00::Destroy() { delete this; }
+
+void clRsContinue00::Update() {
+    if (!done) {
+        clMnTaskInterface *task = list->Find(0);
+        if (task) {
+            result = dynamic_cast<clMnCardT0Interface *>(task)->cursor;
+        } else {
+            ItemDisplay_GetOrCreate()->Hide();
+            missing = 1;
+        }
+        if (list->Count() <= 0) {
+            done = 1;
+            ItemDisplay_GetOrCreate()->Hide();
+            clRankLog *log = RoleRankLog();
+            if (log) {
+                if (g_continueChosen == 1) {
+                    TitleStats_ResetRaceStagingState(log);
+                } else {
+                    RankLog_Reset(log);
+                }
+            }
+        }
+        list->Update();
+    }
+}
+
+void clRsContinue00::Draw() {
+    if (!done) {
+        list->Draw();
+        HSD_StateInvalidate(~0U);
+    }
 }

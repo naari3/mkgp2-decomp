@@ -59,7 +59,7 @@ struct clEnemyFace : clCDispInterface {
     float faceScale[8];
     char pad1D4[0x1DC - 0x1D4];
 
-    clEnemyFace(void *path, int param);
+    clEnemyFace(struct PathManager *path, int param);
     virtual ~clEnemyFace();
     virtual void Draw();
     virtual void Enable(int on);

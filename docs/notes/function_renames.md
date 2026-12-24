@@ -1608,6 +1608,20 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The continue screen is one unit, ContinueScene.cpp (12-24, fable thread)
+
+- `src/game/SceneRoleRender.cpp` (clRsContinue00), `ContinueSceneDraw.cpp`
+  and `ContinueSceneTick.cpp` (clRsContinueTask::Draw, ::Update) are gone;
+  their functions are in `src/game/ContinueScene.cpp` with the same names.
+  The struct clRsContinue00 is declared in that file.
+- `src/game/autodata/rodata_803EFEA0.c`, `rodata_803F0824.c`,
+  `rodata_803F08B4.c`, `sdata_806D0970.c` and `sdata2_806DBFE0.c` are gone.
+  `g_continueCreditFormats` is defined in ContinueScene.cpp (`const char *[2]`).
+- No longer source names: lbl_803EFEA0 and the `base + offset` reads,
+  lbl_806DC00C..lbl_806DC030, ContinueScene_rodata_803F0848/_803F0860
+  (string and float literals now), the static inline CounterDraw of
+  ContinueSceneTick.cpp (it was CoinCounter::Draw).
+
 ## The rest of the debug menu's data is defined in DbgMenu.cpp (12-24, fable thread)
 
 - `src/game/autodata/data_8041C7E0.c`, `rodata_8032CB38.c` and
@@ -2438,3 +2452,17 @@ callers stay void *.
 2026-12-24 (lane 1): PlayerData * in CoinMilage.cpp (GetCoinMilage), clFlow.cpp (PlayerData_IsCurrentCupStageCleared) and ContinueScene_private.h (PlayerData_HasReachedRound); Cave16ACtor.cpp takes CObj_GetLineBufferPtr from CObjLineBuffer.h (the CameraFrustum * cast at the call is gone).
 2026-12-24 (lane 1): BananaField.cpp's SpawnEntry { float pos[3]; int extra; } is ItemBoxSpawnEntry (types/ItemBoxSpawnEntry.h, x/y/z/flags); IsSpawnTableTerminator comes from ItemBoxSpawn.h.
 2026-12-24 (lane 1): ShadowBillboard.h declares ShadowBillboard_SetHeightOffset with struct ShadowBillboard * as defined (no unit includes it; car.cpp keeps its clPlayCamera view).
+2026-12-24 (lane 3): miyazakishare/DListUtil.h declares DList_CountFaces, DList_GetPObjWorldQuads, DList_GetWorldQuads and DList_GetWorldFaces with struct HSD_PObj * (the PObjView copy of HSD_PObj is gone). DList_GetPObjWorldQuads returns unsigned char (was int; ShadowAreaMgr's caller masks the result, the definition's code is the same). A face is SpecialFaceSource (DListFace and clKPTrap's GrowFace go); clKPTrap's GrowDObj is HSD_DObj.
+2026-12-24 (lane 3): CourseSel_SetCourse takes the clFlowCourse * (the CourseSel view of its mapIdA / mapIdB / preview fields is gone) and uses preview.Show; clFlowCourse.cpp declares ResCtrl_Clear(ResCtrl *) once at file scope instead of per namespace.
+2026-12-24 (lane 1): types/clEnemyFace.h declares PathManager_GetEntrySubStruct(struct PathManager *, int); clEnemyFace's constructor keeps its void * path (mangled name) and casts at the call.
+2026-12-24 (lane 1): clEnemyFace's constructor and EnemyFace_Create take PathManager * (were void *): __ct__11clEnemyFaceFPvi -> __ct__11clEnemyFaceFP11PathManageri in symbols.txt, extab_user_renames key EnemyFace_Create__FPvi -> EnemyFace_Create__FP11PathManageri.
+2026-12-24 (lane 1): clCGameDK.cpp: NkModel::model is struct clNormal3D * and ResolveJointByName is declared with it. MapAnim.cpp, DistanceSwitch.cpp (SwitchList ctor) and ModelBank / mapobject callers still pass void * through member parameters (mangled names), so clMapAnim.h, mapobject.h and MapSwitchBoundsPrivate.h keep void *.
+2026-12-24 (lane 1): MapAnim.cpp: MapAnim_LoadCupGroup, MapAnim_LoadGroup, MapAnim_AddInstances and the static AddTracks / AddAnimated take clNormal3D *model (extern "C", names unchanged); types/clMapAnim.h and CourseEnvironment.cpp declare them so, and clMapAnim.h's ResolveJointByName takes struct clNormal3D *.
+2026-12-24 (lane 1): SwitchList's constructor takes clNormal3D *root (was void *): __ct__10SwitchListFPv -> __ct__10SwitchListFP10clNormal3D in symbols.txt; mapobject.h and MapSwitchBoundsPrivate.h declare ResolveJointByName with struct clNormal3D *.
+2026-12-24 (lane 1): CourseEnvironment.cpp: ObjectChain_RenderInZRange takes struct clNormal3D *obj, and ObjectChainRenderPrivate.h declares Object_DriveAnimMatrix / Object_RenderJObjTree / Object_GetFirstChildJObj with it. The function sits in the file's C region (#pragma cplusplus off): a forward 'struct clNormal3D;' ahead of the pragma lets the C region use the C++ type; declared only inside the region, MWCC reports the later definition as a redefinition.
+2026-12-24 (lane 1): PCBCheck.c declares PCBCheck_StateSet(TCPListenState *) as defined; g_pcbListener (PcbListener, derived from TCPListenState) converts implicitly.
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taGhostFrameCount and g_taIdleSinceHi / Lo are unsigned long (as TaModeInitPrivate.h) on both compilers; their host-view wrappers are gone.
+2026-12-24 (lane 1): TaGhostFrame is a global struct (defined in TaMode_FrameUpdate.cpp ahead of namespace tafu, out of TaMode_FrameUpdate_private.h); g_taGhostCursor is struct TaGhostFrame * in TaModeInitPrivate.h and tafu, its host-view wrapper is gone.
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taGhostFrame is int (as TaModeInitPrivate.h), host-view wrapper gone; the comparison with the unsigned long count converts it either way.
+2026-12-24 (lane 1): clGame.h declares g_raceCamera as struct clShadow * (as clGame.c defines it). clCGameMR::AddBallToCamera takes clShadow * (no cast inside); with the void * parameter the typed global costs the ctor a register swap (r26 vs r23).
+2026-12-24 (lane 1): clGame.h declares GetStartPosition and RaceSlot_InitSlot returning int (as defined); clGameBattle.cpp takes ten clGame.c functions from clGame.h (owner_header.py use).

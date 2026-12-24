@@ -323,6 +323,12 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
                 own = owned_relocs.get(rel)  # type: ignore[arg-type]
             elif rel is not None and rel in owned_relocs:
                 own = owned_relocs[rel]
+            if own is not None and own not in sdata2_names():
+                # the offset hit a load of a named object in another
+                # section (a .sbss variable read at the same raw offset as
+                # a literal of a function the link discards): a literal is
+                # never exported under such a name
+                own = None
             if (own is not None and r_sym not in seen_sym_idxs
                     and own not in exported_names):
                 exported_names.add(own)

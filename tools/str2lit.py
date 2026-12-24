@@ -13,18 +13,31 @@ offs=struct.unpack('>18I',d[0:72]);addrs=struct.unpack('>18I',d[72:144]);sz=stru
 def rd(a,n):
     for o,ad,s in zip(offs,addrs,sz):
         if ad<=a<ad+s: return d[o+a-ad:o+a-ad+n]
+f=sys.argv[1]
+# A static name can be defined by more than one unit: take the copy inside
+# this unit's sections (config/GNLJ82/splits.txt).
+unit=f[4:] if f.startswith('src/') else f; ranges=[]; cur=None
+for l in open('config/GNLJ82/splits.txt'):
+    if not l.startswith(('\t',' ')): cur=l.strip().rstrip(':')
+    elif cur==unit:
+        m=re.search(r'start:0x(\w+) end:0x(\w+)',l)
+        if m: ranges.append((int(m.group(1),16),int(m.group(2),16)))
 syms={}
 for l in open('config/GNLJ82/symbols.txt'):
     m=re.match(r'(\S+) = \.\w+:0x(\w+); // type:object size:0x(\w+)',l)
-    if m: syms[m.group(1)]=(int(m.group(2),16),int(m.group(3),16))
+    if m: syms.setdefault(m.group(1),[]).append((int(m.group(2),16),int(m.group(3),16)))
 def lit(n):
-    a,s=syms[n]; b=rd(a,s); z=b.index(0); raw=b[:z]
+    c=syms[n]
+    if len(c)>1:
+        c=[x for x in c if any(s<=x[0]<e for s,e in ranges)]
+        if len(c)!=1: sys.exit('%s: %d copies, none or several in %s'%(n,len(syms[n]),unit))
+    a,s=c[0]; b=rd(a,s); z=b.index(0); raw=b[:z]
     try:
         u=raw.decode('cp932')
         if 0x5C not in raw and all(ord(c)>=0x20 for c in u) and '"' not in u: return '"%s"'%u
     except UnicodeDecodeError: pass
     return '"'+''.join(('\\%03o'%c) if c>=0x80 or c<0x20 else ('\\\\' if c==92 else '\\"' if c==34 else chr(c)) for c in raw)+'"'
-f=sys.argv[1]; t=open(f).read()
+t=open(f).read()
 for n in sys.argv[2:]:
     L=lit(n)
     t=re.sub(r'^(?:extern (?:"C" )?)?(?:static )?const (?:unsigned )?char %s\[[^\]]*\](?: __attribute__\(\(aligned\(\d+\)\)\))? = (?:\{[^}]*\}|"(?:[^"\\]|\\.)*");\n'%n,'',t,flags=re.M)

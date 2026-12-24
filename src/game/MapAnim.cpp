@@ -670,7 +670,7 @@ clMapAnimManager::~clMapAnimManager() {
     }
 }
 extern "C" {
-int MapAnim_LoadCupGroup(clMapAnimManager *self, const char *name, int group, void *model) {
+int MapAnim_LoadCupGroup(clMapAnimManager *self, const char *name, int group, clNormal3D *model) {
     const TrackGroup *groups;
     switch (g_cupId) {
     case CUP_YI: case CUP_YI_CHALLENGE: groups = kMapAnimGroups_YIA; break;
@@ -681,10 +681,10 @@ int MapAnim_LoadCupGroup(clMapAnimManager *self, const char *name, int group, vo
     return MapAnim_LoadGroup(self, name, group, model, groups);
 }
 
-static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, void *model);
-static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, void *model);
+static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, clNormal3D *model);
+static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model);
 
-int MapAnim_LoadGroup(clMapAnimManager *self, const char *name, int group, void *model,
+int MapAnim_LoadGroup(clMapAnimManager *self, const char *name, int group, clNormal3D *model,
                 const TrackGroup *groups) {
     if (!name) return 0;
     if (!model) return 0;
@@ -704,7 +704,7 @@ int MapAnim_LoadGroup(clMapAnimManager *self, const char *name, int group, void 
     return 0;
 }
 
-static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, void *model) {
+static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, clNormal3D *model) {
     const TrackBinding *cursor;
     const TrackBinding *first;
     first = entry->tracks;
@@ -721,7 +721,7 @@ static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group
     }
 }
 
-void MapAnim_AddInstances(clMapAnimManager *self, const ChildBinding *binding, int group, void *model) {
+void MapAnim_AddInstances(clMapAnimManager *self, const ChildBinding *binding, int group, clNormal3D *model) {
     clMapAnim *owner;
     const char *const *name;
     const ChildBinding *cursor;
@@ -750,7 +750,7 @@ void MapAnim_AddInstances(clMapAnimManager *self, const ChildBinding *binding, i
     }
 }
 
-static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, void *model) {
+static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model) {
     const char *const *cursor;
     if (!animated) return;
     cursor = animated;

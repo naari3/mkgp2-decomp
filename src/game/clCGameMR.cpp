@@ -396,9 +396,9 @@ struct JointSet {
  * points, then their copies).
  * Float literals in the joint-set loop keep 0.0f from being hoisted into f31.
  */
-inline void clCGameMR::AddBallToCamera(void *cam) {
+inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
-        ((clShadow *)cam)->AddObject(Archive_GetRootJObj(suikaBall->obj));
+        cam->AddObject(Archive_GetRootJObj(suikaBall->obj));
     }
 }
 

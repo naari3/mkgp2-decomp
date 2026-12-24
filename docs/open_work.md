@@ -469,13 +469,15 @@ MapAnim
   `sample` into one expression.
 - **ChoicePanel units (12-24):** ChoicePanelInline.h uses literals now;
   BattleContinueScene, clMnCardT01, clFlowEntryBT, CardCreditFlow,
-  clFlowEntry and resultscene_nm1 own their pools. ContinueScene and
-  clFlowCard are left (docs/thread_tips.md, "ChoicePanelInline.h with
+  clFlowEntry, resultscene_nm1 and ContinueScene own their pools.
+  clFlowCard is left (docs/thread_tips.md, "ChoicePanelInline.h with
   literals").
 - **ContinueScene, CardCreditFlow, clMnCardT01** share one pool shape (244 450
   400, conversion, 193 346 454, 60): the prompt layout calls. ContinueScene
-  also needs "" in .sdata2 (no -rostr today) and gets the weak ChoicePanel
-  constants. MapAnim landed (an ordinary StepTrack after Update).
+  is done (12-24: one file with its scene, task Update and Draw; see
+  docs/thread_tips.md "A unit that reads its strings off another unit's
+  first object is the tail of that file"). MapAnim landed (an ordinary
+  StepTrack after Update).
 - **CardPrintFlow**: its autodata defines named g_nameKeys*Ptr objects.
 - **clEnemyRunInterface**: a dynamic initializer reads lbl_806DA548.
 - **clCardErrCheck**: needs the RTTI string clYTaskManager<clMnTaskInterface>;
@@ -526,10 +528,9 @@ What the 35 left are:
   (EffectKey is a five-word magic-stick key, not CSAnimKey; BubbleParticle is not Ember;
   DKBirdMarker / JDCamera, Debris / KartTireFX, ArrowLayout / RivalAvoidanceCandidate,
   WaterItem / ShadowEntry, Ostrich / clWarpAutoRun likewise), so nothing to fold.
-- SpriteSlot.c SpriteSlotInit: SpriteSlot typing belongs to the third lane.
-  Not a copy (12-23, lane 3): SpriteSlotInit keeps a scale at 0x18 and a position at 0x1C
-  where the merged SpriteSlot has alpha and r, g, b, and a completed flag at 0xA where it
-  has state; folding it needs the merged SpriteSlot split back by user first.
+- SpriteSlot.c SpriteSlotInit: folded into SpriteSlot (lane 2, 12-24 10:07Z). Its
+  "scale" at 0x18 and "position" at 0x1C are the alpha and r, g, b the initialisers set
+  to 1 (Object_SetColorRGBA reads them), and its completed flag at 0xA is SpriteSlot.state.
 - Kept, kartmove/KartMovement.cpp SpeedCurve / SpeedCurveTbl (MovementSettings /
   KartSpeedCurve): the file's views are tied to KartMovement_Dtor matching (see
   docs/thread_tips.md, the reverted KartMovement view unification); fold them together with that.
@@ -586,16 +587,7 @@ first and its conversion constants after them (measured), and
 TextRenderer_DrawEntry, the first function, converts signed first, so the two
 conversion constants were made by a function ahead of it that is not in the
 image; integer zeros for the three LOD arguments change nothing),
-sdata2_806DBFE0 (BattleContinueScene + ContinueScene; ContinueScene's .data
-changes with literals. Looked at 12-24, fable thread: the six short strings
-at the head are read only by the tables in rodata_803EFEA0, ContinueScene
-reads 0x806DC00C..0x806DC038 and BattleContinueScene the last two words.
-`OWN_POOL_RUN=0x806DC00C tools/own_pool.py game/ContinueScene.cpp` compiles
-conversion constant, "", 60, 346, 454, 400, 450, 193, 244 where the target
-has 244, 450, 400, conversion constant, "", 60, 346, 454, 193: the back and
-front handle positions were numbered first and in the other order, and the
-unit's object pools more than the run, so the unit boundaries around
-ContinueSceneDraw/Tick come first).
+sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 
 **.data/.rodata/.sdata objects**:
 - Remnants with no reader, kept for their bytes: data_803F776C,
@@ -620,12 +612,9 @@ ContinueSceneDraw/Tick come first).
   clHidaka_test13 "13:Prx Test2", and DbgScene00_SpriteViewer_Ctor builds
   the menu itself); so are the helpers named after them
   (DbgScene03_TplTest_* work on clHidaka_test02, the map viewer).
-- Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
-  sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
-  ContinueSceneTick). The hand-built type info of RsContinue00 (names,
-  base lists, RTTI records; data_804EEF78 and the rest of sdata_806D0970) is
-  emitted by SceneRoleRender.cpp since 12-24 (RODATA_ALIGN4_TUS in
-  configure.py). What is left waits for ContinueScene's own pool (above).
+- Continue screen: done 12-24. rodata_803EFEA0, rodata_803F0824,
+  rodata_803F08B4, sdata_806D0970 and sdata2_806DBFE0 are ContinueScene.cpp's
+  own sections (shared header tables, string literals, pool).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
@@ -757,7 +746,8 @@ in docs/notes/function_renames.md, 12-24 lines):
 | WeatherSystem.cpp SoundMgr_* / ClSound_* | 3 | Including ClSound.h there gives a multiply-defined g_weatherSystem at link; ClSound.h's comment says the unit keeps its own prototypes. |
 | clRom / Archive_GetCurrent, clRom_Release | 5 | Lane 2 types the archive fields of clNormal3D, clCamera and LObjList as clRom * (push 12-24 11:37Z). |
 | PathManager_UpdateAll | (counted) | Callers now use PathManager * as PathManager.h; the definition keeps its UpdateManager view, so the tool still counts them. |
+| NamCamTexture / NamCamTexture_Restore (clTPLLoad.h void *) | 4 | Each caller passes its own wrapper of the 0x4C-byte texture state: TransitionRenderState<T> (opaque bytes with an inline constructor), NamCamFlow's NamCamByteHolder (deletes it as bytes, so no destructor call), G2DLoad's G2DGXState (out-of-line destructor) and a clCSSceneAttract local. NamCamTexture has a user destructor, so putting it in those places changes what each unit emits; take each wrapper with its unit's order work. |
 | CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
 | clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot, Archive_GetCurrent) | ~6 | Debug console with per-function view namespaces. |
-| TaMode_FrameUpdate tafu views left | 4 | g_taGhostCursor, g_taGhostFrameCount / g_taGhostFrame and g_taIdleSince* are signedness views (unsigned int vs int / unsigned long). g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
+| TaMode_FrameUpdate tadtor views left | 2 | In tadtor g_taShadowLight (HsdRefObj, for the inline unref) and g_screenEffect (Deletable, for the delete). g_taGhostFrame (int), g_taGhostFrameCount and g_taIdleSince* (unsigned long) and g_taGhostCursor (a global TaGhostFrame *) have one type on both compilers since 11:48Z. g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
 | clEnemyThink | | Postponed (12-24 split). SpriteSlotInit is gone (lane 2, 12-24 10:07Z): the initialisers take the SpriteSlot. |

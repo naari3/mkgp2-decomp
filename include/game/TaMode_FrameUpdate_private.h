@@ -4,10 +4,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
-struct TaGhostFrame {
-    float steer, accel, brake;
-    signed char started, item, coins, pad;
-};
 #include "game/types/Vec.h"
 
 #include "game/types/clInputInterface.h"
@@ -100,25 +96,12 @@ extern ::ItemSelectChildSprite *g_taSound;
 extern ::PathManager *g_taPathManager;
 extern ::clCarObject *g_taGhostCar;
 extern ::clShadow *g_raceCamera;
-#ifdef __MWERKS__
-extern TaGhostFrame *g_taGhostCursor;
-#else /* this namespace sees g_taGhostCursor with another type: a view of the same object */
-static TaGhostFrame * &g_taGhostCursor = *(TaGhostFrame * *)&::g_taGhostCursor;
-#endif
-#ifdef __MWERKS__
-extern unsigned int g_taGhostFrameCount, g_taGhostFrame;
-#else /* this namespace sees them with another type: views of the same objects */
-static unsigned int &g_taGhostFrameCount = *(unsigned int *)&::g_taGhostFrameCount;
-static unsigned int &g_taGhostFrame = *(unsigned int *)&::g_taGhostFrame;
-#endif
+extern ::TaGhostFrame *g_taGhostCursor;
+extern unsigned long g_taGhostFrameCount;
+extern int g_taGhostFrame;
 extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
-#ifdef __MWERKS__
-extern unsigned int g_taIdleSinceHi, g_taIdleSinceLo;
-#else /* this namespace sees them with another type: views of the same objects */
-static unsigned int &g_taIdleSinceHi = *(unsigned int *)&::g_taIdleSinceHi;
-static unsigned int &g_taIdleSinceLo = *(unsigned int *)&::g_taIdleSinceLo;
-#endif
+extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
 extern int g_longRoundFlag, g_reverseRoundFlag;
 extern float g_taFinishTime;
 int __ptmf_test(const void *);

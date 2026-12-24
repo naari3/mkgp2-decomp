@@ -5,7 +5,7 @@
 #include "game/types/SwitchList.h"
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
-HSD_JObj *ResolveJointByName(void *, const char *);
+HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3 *, Vec3 *);

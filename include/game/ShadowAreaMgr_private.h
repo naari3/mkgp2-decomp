@@ -74,7 +74,6 @@ extern "C" {
 extern void MemoryManager_TimedFree(void *);
 struct HSD_JObj;
 extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
-extern u8 DList_GetPObjWorldQuads(struct HSD_JObj *, void *, void *);
 extern void Object_DtorWithGXSync(void *, int);
 
 
