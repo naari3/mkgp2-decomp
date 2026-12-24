@@ -150,6 +150,8 @@ extern void Effect_SmokeRing3_Update(struct DrawEffect *);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
+static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
+#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 
 void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
 {
@@ -160,7 +162,6 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
     Vec se1;
     Vec se2;
     Vec nc;
-    Vec hitPos;
     Vec vel;
     int landed;
     int res;
@@ -387,8 +388,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 res = Item_AdvanceFallingDrop(self, 0.0f, &landed, 0);
                 if (landed != 0) {
                     vel = self->velocity;
-                    hitPos = self->position;
-                    DrawEffect_ItemHitBurst_Spawn(&hitPos, &vel, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, vel, 2);
                     self->velocity.x *= 0.8f;
                     self->velocity.y *= -0.3f;
                     self->velocity.z *= 0.8f;

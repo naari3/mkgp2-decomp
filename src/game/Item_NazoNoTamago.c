@@ -16,6 +16,8 @@
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
+static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
+#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
@@ -98,8 +100,6 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     Vec apPos;
     Vec apVel;
     Vec wall;
-    Vec bpos;
-    Vec bvel;
     int landed;
     int hit;
 
@@ -239,9 +239,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             if (Item_AdvanceFallingDrop(self, 4.0f, &landed, 0)) {
                 if (landed != 0) {
-                    bvel = self->velocity;
-                    bpos = self->position;
-                    DrawEffect_ItemHitBurst_Spawn(&bpos, &bvel, 2);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                     self->subStep = 2;
                 }
