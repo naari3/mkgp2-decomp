@@ -621,8 +621,6 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
  * transition and the brake-hold timer every mini-game uses. The timer's
  * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
  * above, which puts the timer in this file. */
-/* They were written in C, like the rest of the challenge code. */
-#pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 #include "game/types/PlayerData.h"
@@ -634,11 +632,11 @@ struct clRankLog;
 extern struct clRankLog *g_rankLog;
 
 #include "game/PlayerDataCard.h"
-extern void PlayerData_RecordCupClear(PlayerData *, int, int, int);
-extern void PlayStats_OnMissionResult_Stub(void);
-extern void Empty_NokoNokoHook(int, int, int);
+extern "C" void PlayerData_RecordCupClear(PlayerData *, int, int, int);
+extern "C" void PlayStats_OnMissionResult_Stub(void);
+extern "C" void Empty_NokoNokoHook(int, int, int);
 
-int NokoNokoChallenge_TransitionToResult(struct clCGame *self) {
+int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
     SetSyncTarget(0x34);
     return 0xD;
 }
@@ -670,10 +668,10 @@ static inline void CheckCard(int round, int cc, int cup) {
         IsCardValid();
     }
 }
-int NokoNokoChallenge_CalcResultText(struct clCGame *self, unsigned char goal, int text) {
+int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7clCGameFUci */
     struct clRankLog *hook = SINGLETON_INSTANCE(g_rankLog);
     int result = 0;
-    int afterFinal = g_roundIndex > 3;
+    int afterFinal = g_roundIndex > 3 ? 1 : 0;
     if (goal) {
         if (CupIndexAt(&g_cupId) >= 0) {
             if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, afterFinal) == 1) {
@@ -713,7 +711,7 @@ const int g_nokoNokoResultSounds[13][2] = {
     { 488, 473 } /* CHARA_MAMETCH */
 };
 
-void NokoNokoChallenge_SaveResult(struct clCGame *game, int coins, unsigned int won) {
+void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameFiUi */
     int characterId = g_characterId;
     if (IsCardValid() == 1) {
         /* With a card, any coin counts as a win: coins > 0. */
@@ -734,14 +732,14 @@ void NokoNokoChallenge_SaveResult(struct clCGame *game, int coins, unsigned int 
     }
 }
 
-unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, unsigned char brake) {
+unsigned char clCGame::HandleBrakeInput(bool brake) { /* HandleBrakeInput__7clCGameFb */
     if (!brake || g_ccClass == CCCLASS_150) {
-        self->brakeHoldTime = 0.0f;
+        this->brakeHoldTime = 0.0f;
         return 0;
     }
-    self->brakeHoldTime += 0.016666668f;
-    if (self->brakeHoldTime >= 4.0f) {
-        self->brakeHoldTime = 4.0f;
+    this->brakeHoldTime += 0.016666668f;
+    if (this->brakeHoldTime >= 4.0f) {
+        this->brakeHoldTime = 4.0f;
         return 1;
     }
     return 0;

@@ -358,7 +358,7 @@ int clCGameWC::Update()
     float brake;
     float steer;
     float a;
-    int holding;
+    bool holding;
 
     if (x40 == 0) {
         x40 = 1;
@@ -374,11 +374,11 @@ int clCGameWC::Update()
         accel = a;
         brake = input->GetBrake();
         steer = input->GetSteering();
-        holding = 0;
+        holding = false;
         if (IsIdleInput(a, brake) && IsRaceStarted()) {
-            holding = 1;
+            holding = true;
         }
-        if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) {
+        if (HandleBrakeInput(holding) == 1) {
             accel = 1.0f;
         }
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(car->GetDriver()));
@@ -487,17 +487,17 @@ int clCGameWC::Update()
             }
             SetCoinCount(coins);
             if (x42) {
-                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), (int)g_raceTimeRemaining);
+                hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(scene, 1);
             } else {
-                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), (int)g_raceTimeRemaining);
+                hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(scene, 1);
             }
-            NokoNokoChallenge_SaveResult(this, coins, x42);
+            SaveResult(coins, x42);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
         } else if (hud->ResultOverlayDone()) {
-            return NokoNokoChallenge_TransitionToResult(this);
+            return TransitionToResult();
         }
         x44++;
     }

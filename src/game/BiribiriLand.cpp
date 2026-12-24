@@ -151,11 +151,7 @@ int MiniGame_GetTimerValue(void);
  * the brake flag is a bool here: this unit passes its condition directly
  * (no mask before the call), the others pass an int. */
 struct clCGame;
-int NokoNokoChallenge_CalcResultText(struct clCGame *self, unsigned char goal, int text);
 CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
-unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, bool brake);
-void NokoNokoChallenge_SaveResult(struct clCGame *self, int coins, unsigned int won);
-int NokoNokoChallenge_TransitionToResult(struct clCGame *self);
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);
@@ -357,7 +353,7 @@ int clCGamePC::Update()
             accelerator = 0.8f;
         }
         brake = input->GetBrake();
-        if (NokoNokoChallenge_HandleBrakeInput(this, accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) == 1) {
+        if (HandleBrakeInput(accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) == 1) {
             accelerator = 1.0f;
         }
         this->car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
@@ -432,17 +428,17 @@ int clCGamePC::Update()
             }
             SetCoinCount(coins);
             if (this->success) {
-                this->hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), (int)g_raceTimeRemaining);
+                this->hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(this->scene, 1);
             } else {
-                this->hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), (int)g_raceTimeRemaining);
+                this->hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(this->scene, 1);
             }
-            NokoNokoChallenge_SaveResult(this, coins, this->success);
+            SaveResult(coins, this->success);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
         } else if (this->hud->ResultOverlayDone()) {
-            return NokoNokoChallenge_TransitionToResult(this);
+            return TransitionToResult();
         }
         this->resultTimer++;
     }

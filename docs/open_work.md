@@ -391,8 +391,8 @@ row; tell the board or the thread before taking another lane's row.
 | 6 | ItemUseStats.c (10 functions on ItemUseStats) | a header type with C++ parts; follows KartItem.cpp | lane 2 |
 | 7 | Terrain.c (5 functions on TerrainStepper) | a header type with C++ parts | lane 2 |
 | 8 | Item.c: KartDriver_GrantItemIfBounded, KartDriver_CancelItem (+2 on KartDriver) | KartDriver is a class (ctor/dtor in symbols.txt); weaker: a free function can take a class too | open |
-| 9 | CoinSystem.c (CoinSystem_RemoveCoins), CalcSoundDirection.c | one function each on KartDriver; weak | open |
-| 10 | MiniGame.c (4 NokoNokoChallenge_* on clCGame), clGame.c (SetCourseScene3D, SetPlayerCarObject), clFlowKart_Init.c (SetupDrivers) | already built as C++ (`-lang=c++`); free functions that take a class | open |
+| 9 | CoinSystem.c (CoinSystem_RemoveCoins), CalcSoundDirection.c | one function each on KartDriver; weak | lane 1 |
+| 10 | MiniGame.c (4 NokoNokoChallenge_* on clCGame), clGame.c (SetCourseScene3D, SetPlayerCarObject), clFlowKart_Init.c (SetupDrivers) | already built as C++ (`-lang=c++`); free functions that take a class | lane 1. Done 12-24: clFlowKart::SetupDrivers; clCGame::HandleBrakeInput(bool), SaveResult, CalcResultText, TransitionToResult (MiniGame.c's C region is C++ now; `afterFinal = g_roundIndex > 3 ? 1 : 0` keeps the C code, and the callers' brake flags are bool) |
 | - | DisplayContext.c (5 functions incl. _Init/_Dtor) | no mangled names, built without exceptions; a C-style object | not a candidate for now |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
