@@ -91,21 +91,7 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   (target: axis 0x1c, colY 0x28, up 0x34, so axis is built last yet has
   the lowest slot); nesting the declarations swaps the slots instead.
   Doing it also means generating CmuQuat's destructor as Quat_Dtor.
-  Text order (lane 1, 12-23): compiled as is, 92 of 113 listed functions
-  are already in target order; what moves is the 14 AIOwn destructors and
-  teSingleton's (target: after StlList_InitEmpty, ours: right after
-  CarObject_Init, the first function that needs them), Quat_Dtor,
-  KartMovement_UpdateBoostVisualBlend, Bitset_MaxSize and the `@12@` thunks.
-  AIOwn has std::auto_ptr's members and throw() specs, but compiling
-  car.cpp with `std::auto_ptr` in its place leaves the destructors where
-  they were; `-inline deferred` reverses the whole unit. Defining
-  `~AIOwn` outside the class template moves the AIOwn destructors to the
-  end of the unit (LIS 95 of 113), but still before the `@12@` thunks;
-  the target has the thunks right after Bitset_MaxSize and the template
-  members (Quat_Dtor, the std::list members, teSingleton, AIOwn) after
-  them, then KartMovement_UpdateBoostVisualBlend. `-sym on`, GC/2.5, 2.7
-  and 3.0a3, and `#pragma def_inline_tfuncs off` / `no_tfuncinline on`
-  change nothing useful (lane 1, 12-23 20:10Z).
+  Text order: solved 12-23 night, see the first lines of this entry.
   ThinkBoxCreate keeps its own CarObject_GetRenderObj declaration: it
   includes include/game/car.h only further down, and the line is context
   in its port patch),
@@ -412,6 +398,24 @@ cobj/texp, OSAudioSystem), and so did the .rodata-offset reads in
 clEnemyRunInterface/DListUtil. The "about 90" figure counted something
 narrower. `git grep -i "fakematch ("` (comments that name a kind in
 parentheses) gives 100, and src/game alone gives 119.
+
+## Order tables and hand-written order left (lane 1, 12-24 00:10Z)
+
+Every unit whose layout still comes from a declaration rather than the
+compiler. Method for all of them: read the target's extab (generation order)
+next to its text order; under `-sym on` each file gets its own .text in the
+order its first function was generated (thread_tips "car.cpp under -sym on").
+
+| Unit | What is declared | Entries |
+|---|---|---|
+| clMnPopup.cpp | data_order .rodata | 3 |
+| clEzMenu.cpp | data_order .data/.rodata/.sdata | 13 |
+| HudFlow, HudResultFlow, HudAlternate, resultscene, clGame.c | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
+| car.cpp | data_order (.data 13, .rodata 11, .sdata 7) | 31 |
+| car.cpp | hand-written extab (`.extab_user`): ApplyImpactImpulseAndRumble, KartItem_Tick, MainUpdate | 3 |
+| car.cpp | extab_order | 95 |
+| KartMovement.cpp | extab_order | 27 |
+| clCSSceneAttract.cpp | extab_order, text_order | 94, 96 |
 
 ## Pool order above 0x801D0000 (lane 1, 12-23)
 

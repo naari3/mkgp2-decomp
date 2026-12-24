@@ -6739,6 +6739,27 @@ literals. Writing them as literals (26 labels, values from the image:
   `extern "C" { }` by some unit: wrap the include in `extern "C++" { }`
   (MWCC does not mind either way; the host compiler does).
 
+## ChoicePanel: every unit sees the two lists as std::vector (12-24)
+
+- `ChoicePanel::sprites` / `labels` are `std::vector<Sprite *>` /
+  `std::vector<TextManager *>` in include/game/types/ChoicePanel.h itself
+  (it includes `<vector>`). Gone: the `CHOICEPANEL_SPRITE_LIST` /
+  `CHOICEPANEL_TEXT_LIST` macros, `ChoicePanelList`, and in
+  resultscene_shared.h `ResultBuf` / `ResultBufMid` / `ResultBuf1` /
+  `ResultBuf2`, `PtrVector_ConstructFill`, `g_resultBufFill` and three
+  unused `PtrVec*` structs. `CHOICEPANEL_PART` is still a macro.
+- The units that used a view (resultscene.cpp, clMnCardT0.cpp,
+  ContinueSceneDraw.cpp, ContinueSceneTick.cpp) never build or destroy a
+  panel, so no code changed; resultscene.cpp became an MslObject for the
+  include. Only the `@N` keys moved (`fix_at_keys.py --place HEAD`, then
+  `extab_renumber.py --write`).
+- The two vector destructors still carry the old symbol names
+  `__dt__10ResultBuf1Fv` / `__dt__10ResultBuf2Fv` (symbols.txt and the
+  mappings in tools/extab_user_renames.json). Renaming them is a symbols
+  change of its own.
+- A quick way to find who still uses a default view: point the default at an
+  undeclared name and run `ninja -k 0`; the failing units are the users.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7959,6 +7980,14 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   (Open/SetPos), `: FKPosition(other) {}` 48/48, a struct assignment 220/184.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
+- RaceVoice `_pN` calls (solved, 12-24): the unit is one TU (one .sdata2
+  pool for 0x801A1798..0x801B70EC with no repeated constants), so there is
+  no unit boundary behind the three marks. It builds with `-inline noauto`
+  instead: every earlier-defined function is then called directly, and only
+  BgmStateTimedOut, compiled in place (its 8.0 before TickItemAttackCall's
+  2.5) and inlined into Race_PerFrameTickAndAudio, sits in `#pragma
+  auto_inline on`. CheckGoalTrigger returns unsigned char (the caller tests
+  `clrlwi.`); its own code is the same.
 - clEzMenu counters (solved): the unit renamed FlowScene.h's counters to
   FlowFader / FlowFaderI and declared them again at the end. One
   declaration now: types/clCounters.h takes its base from
@@ -8687,6 +8716,16 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   `driver->itemBus` change nothing; the body called without the wrapper is
   198; CancelEffects' own declaration order 130; 80 random orders no better
   than 120. `this->owner->CancelEffects()` is not expanded (a call).
+  With HIE_CancelBodyB's declaration order as the one body it is 76:
+  the second expansion (0x26.. group) is then exact; the first swaps every
+  register class (A's order fixes that copy and breaks the other two), and
+  the third (0x141, result unused) swaps only i/tbl (r27/r28) and
+  owner/mediaReq. A hill climb over swaps and moves from B finds nothing
+  below 76. No effect: Handle's own declaration order (70 orders), the type
+  of `ok`, a reference parameter, a lane-taking wrapper, one or two wrapper
+  levels per site, and the real `ItemEffectLane` array (`&tbl->lanes[i]`
+  150, `cursor = tbl->lanes; cursor++` 116). Per-site wrapper depth matters
+  most (body called directly at any site: 146..238).
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
@@ -8696,7 +8735,11 @@ car.cpp's text order needs no table any more (113 entries gone). What did it:
   order it shows the file layout: under `-sym on` every file that functions
   are generated from gets its own .text, in the order its first function
   (including weak copies the linker drops) was generated, and inside one
-  .text the functions are in generation order. A function whose extab entry
+  .text the functions are in generation order. (The clFloatCntSchedule note
+  above says "first function body read"; here CmuQuat.h is read at car.cpp
+  line 2570, long before car_clCollPlayer.inc, and its .text still comes
+  behind that file's and <vector>'s, so it is the first generated function
+  that counts.) A function whose extab entry
   sits early but whose code comes after the unit's own functions is in
   another file. For car.cpp: RunCollisionSweep's entry follows MainUpdate's,
   ~clCollPlayer's follows ~clCarObject's, but both are coded behind
@@ -8734,3 +8777,31 @@ car.cpp's text order needs no table any more (113 entries gone). What did it:
   be combined with `-sym on`; its docstring's example (clEnemyHitPosture,
   inline copies coded after the deque members but generated before them) is
   the same pattern and worth the same reading.
+
+## car.cpp data order: what the target's tables say (12-24, lane 1)
+
+Still declared (tools/data_order.json). Two readings checked:
+
+- The target writes clCarObject's class data (base list, vtable, RTTI names
+  "clCarObject", "clItemBoxResponder") before MainUpdate's string and the
+  two jump tables, and clCollPlayer's after them. GC/2.6 runs class actions
+  only in CParser_GlobalCleanup(TRUE) at the end of the unit, one action per
+  round, each round followed by the deferred functions
+  (CInline_GenerateDeferredFuncs). Class data in front of function data is
+  therefore what deferred code generation gives: with `-inline deferred`
+  clCarObject's vtable moves in front of clCollPlayer's. But the unit then
+  expands functions defined after their callers (GenericHandler,
+  SelectAndDispatch, TryStartByCategory, Handle, PerFrameStep change; with
+  `deferred,noauto` still five), CmuMainBody is not expanded and the text
+  order falls apart (188 lines). Not followed further. Note the two jump
+  tables belong to ItemEffect_Dispatch (15th function in the target's extab
+  order, just after the key function ApplyIncomingItem) and TickLanes, so
+  the target wrote clCarObject's vtable before the 15th function was
+  generated; class actions are a stack (CParser_NewClassAction pushes),
+  so a deferred unit writes the class pushed last first.
+- Was car.cpp two units in the original? Nothing in the pool says so: its
+  .sdata2 (0x806D26E0..0x806D27F8, still autodata) holds no constant twice
+  (the two 0x43300000 doubles are the signed and unsigned conversion
+  constants) and one "car.cpp" string. MWCC pools equal constants per
+  unit, so a second unit would most likely repeat 0.0f or 1.0f. (Not
+  checked: where a split inside the text run would fall.)

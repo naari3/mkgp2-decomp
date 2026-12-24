@@ -14,8 +14,6 @@
 #define CHOICEPANEL_INLINE
 struct Sprite;
 #include "game/types/TextManager.h"
-#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
-#define CHOICEPANEL_TEXT_LIST std::vector<TextManager *>
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/types/SpriteHolder.h"
 #define CHOICEPANEL_PART SpriteHolder

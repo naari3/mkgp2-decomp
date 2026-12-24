@@ -56,8 +56,6 @@ struct FlowPanel;
 struct ChoicePanel;
 
 struct TextManager;
-#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
-#define CHOICEPANEL_TEXT_LIST std::vector<TextManager *>
 #include "game/types/SpriteHolder.h"
 #define CHOICEPANEL_PART SpriteHolder
 #include "game/types/ChoicePanel.h"

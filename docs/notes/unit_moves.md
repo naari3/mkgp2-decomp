@@ -129,3 +129,4 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
   those lines needs its context adjusted. clFlow.cpp also passes
   BGM_SYS_SLT to its clStream/ClSound calls instead of 1.
 - 2026-12-23 lane 3: src/game/Item.c includes "game/GameIds.h" after its first #include (line 2) and names two item-kind comparisons (lines ~505 and ~1910); the port hunk at line 240 only moves by one line.
+- 2026-12-24 lane 3: src/game/voice/RaceVoice.cpp drops the three `_pN` call declarations and their fakematch comments (about 25 lines before line 4327) and wraps BgmStateTimedOut (~line 1138) in `#pragma auto_inline on/reset`; the port hunks at 4327, 4357 and 4406 move up by that much, their own lines are unchanged.

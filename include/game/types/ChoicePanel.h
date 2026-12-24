@@ -11,26 +11,15 @@
  * a frame, a cursor drawn between the buttons that points at the selected
  * one, and two prompt sprites shown once the panel is open.
  *
- * The lists are pointer vectors { capacity, count, data }. A unit may define
- * before the include how it sees them:
- *   CHOICEPANEL_SPRITE_LIST  the button list (default ChoicePanelList);
- *   CHOICEPANEL_TEXT_LIST    the label list (default ChoicePanelList);
+ * A unit may define before the include:
  *   CHOICEPANEL_PART         the frame/cursor/prompt slots (default Sprite *;
  *                            the defining unit uses its owning SpriteHolder).
  */
-struct Sprite;
+#include <vector>
 
-struct ChoicePanelList {
-    unsigned long capacity;
-    unsigned long count;
-    void **data;
-};
-#ifndef CHOICEPANEL_SPRITE_LIST
-#define CHOICEPANEL_SPRITE_LIST ChoicePanelList
-#endif
-#ifndef CHOICEPANEL_TEXT_LIST
-#define CHOICEPANEL_TEXT_LIST ChoicePanelList
-#endif
+struct Sprite;
+struct TextManager;
+
 #ifndef CHOICEPANEL_PART
 #define CHOICEPANEL_PART Sprite *
 #endif
@@ -43,7 +32,7 @@ struct ChoicePanel {
 
     unsigned char active;            /* 0x00 plays the decide sound on confirm */
     char pad1[3];
-    CHOICEPANEL_SPRITE_LIST sprites; /* 0x04 the two buttons */
+    std::vector<Sprite *> sprites;   /* 0x04 the two buttons */
     int state;                       /* 0x10 0 opening, 1 choosing, 2-3 confirming,
                                       * 4 hiding, 5 fading out, 6 closed */
     int shownMode;                   /* 0x14 the mode the art shows; -1 forces a refresh */
@@ -63,7 +52,7 @@ struct ChoicePanel {
     int creditMgr;                   /* 0x48 CreditMgr slot, -1 none */
     unsigned char changed;           /* 0x4C relayout needed */
     char pad4d[3];
-    CHOICEPANEL_TEXT_LIST labels;    /* 0x50 four labels */
+    std::vector<TextManager *> labels; /* 0x50 four labels */
     CHOICEPANEL_PART frame;          /* 0x5C */
     CHOICEPANEL_PART cursor;         /* 0x60 */
     CHOICEPANEL_PART prompt0;        /* 0x64 */
