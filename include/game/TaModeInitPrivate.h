@@ -6,6 +6,7 @@
 #include "game/clEnemyParam.h"
 #include "game/LakituStart.h"
 #include "game/LapBanner.h"
+#include "game/ISESlot.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"

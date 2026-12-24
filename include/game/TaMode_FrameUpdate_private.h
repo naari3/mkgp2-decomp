@@ -55,7 +55,6 @@ unsigned char IsRaceStarted(void);
 float CalcSoundDirection(::KartDriver *render, void *path, float *steer, int flag);
 void CarObject_FrameUpdate(void *car, unsigned int held);
 int GetCoinMilage(PlayerData *playerData);
-void CoinJumpFlasher_Toggle(void *car);
 int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
 void Jyugemu_Flag_Tick(void *flag);
@@ -72,7 +71,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
 #include "game/TransitionEffect.h"
-void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
 void CObj_SetMode(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);

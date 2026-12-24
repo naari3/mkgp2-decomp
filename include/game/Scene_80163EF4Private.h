@@ -38,7 +38,7 @@ void PathManager_UpdateAll(void *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
 #include "game/TransitionEffect.h"
-void CoinJumpFlasher_SetArmed(void *, int);
+#include "game/ISESlot.h"
 
 int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int, int, float, float);

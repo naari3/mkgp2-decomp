@@ -2318,3 +2318,4 @@ extab_user_renames.json); PlayerCar, BLPlayerCar and RCPlayerCar derive from it.
 constructor's parameters (float x, z, yaw; int camArg) differ from clCarObject's (float x,
 y, z; unsigned char camArg), so unifying them changes call sites; CarObject_FrameUpdate's
 callers stay void *.
+2026-12-24 (lane 1): ISESlot.h declares CoinJumpFlasher_SetArmed(struct clCarObject *, unsigned char) and CoinJumpFlasher_Toggle(struct clCarObject *) as defined; the void * copies in three private headers are gone.
