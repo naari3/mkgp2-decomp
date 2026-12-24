@@ -486,7 +486,7 @@ void Object_SetJObjPositionXYZ(clNormal3D *object, float position_x,
 }
 
 
-void Object_SetJObjPositionVec(clNormal3D *object, float *position) {
+void Object_SetJObjPositionVec(clNormal3D *object, Vec *position) {
     HSD_JObj *jobj = object->root;
 
     if (jobj != 0) {
@@ -496,9 +496,9 @@ void Object_SetJObjPositionVec(clNormal3D *object, float *position) {
         if (position == 0) {
             __assert("jobj.h", 0x3AA, "translate");
         }
-        jobj->translate.x = position[0];
-        jobj->translate.y = position[1];
-        jobj->translate.z = position[2];
+        jobj->translate.x = position->x;
+        jobj->translate.y = position->y;
+        jobj->translate.z = position->z;
         if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
