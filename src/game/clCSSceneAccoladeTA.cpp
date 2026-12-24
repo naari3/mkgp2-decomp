@@ -34,7 +34,7 @@ struct TextManager;
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/types/SpriteHolder.h"
 #define CHOICEPANEL_PART SpriteHolder
-#include "game/anon_8021BC44Types.h"
+#include "game/clCSSceneAccoladeTA_types.h"
 #include "game/ChoicePanelInline.h"
 
 // Integer and floating-point arguments occupy independent ABI register banks.

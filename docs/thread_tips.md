@@ -6337,7 +6337,7 @@ function for function with `std::vector`, but as an MSL unit it emits 0x10
 more bytes of .sdata and 0x10C more of .sdata2 than the target and
 tools/fix_at_keys.py cannot follow its `@N` labels (they move by 400 and
 459); it was left on types/PtrVec.h, which TextRow.h and
-anon_8021BC44Types.h (clCSSceneAccoladeTA.cpp) still use.
+clCSSceneAccoladeTA_types.h (clCSSceneAccoladeTA.cpp) still use.
 
 ## VHolder is std::auto_ptr (12-23)
 
@@ -6407,7 +6407,7 @@ Other holders checked the same day (each was a struct with `T *p` and
   CoinWindowHolder (the last two hold a FlowPanel; its destructor's home is
   still named `__dt__15Own<9FlowPanel>Fv` in clFlowCard, reached through a
   key in each unit's block).
-- The `Own<T>` of anon_8021BC44Types.h (clCSSceneAccoladeTA): with auto_ptr
+- The `Own<T>` of clCSSceneAccoladeTA_types.h (clCSSceneAccoladeTA): with auto_ptr
   the constructor differs by 24 bytes at 0x8021C4FC. Left as it is.
 - NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
   NamCamListHolder) compile to the same code as auto_ptr but the unit's
@@ -6688,7 +6688,7 @@ literals. Writing them as literals (26 labels, values from the image:
   the unit. One such line took `-inline deferred` away from clYokome and
   clFloatCntScheduler and showed up as shifted pools two units further on.
 - Left: `include/game/types/PtrVec.h` is still used by
-  include/game/anon_8021BC44Types.h (the AccoladeTA side, which waits for
+  include/game/clCSSceneAccoladeTA_types.h (the AccoladeTA side, which waits for
   the user).
 
 ## SpriteHandle.cpp: C++ throughout; its lists are two global std::list arrays (12-23)
@@ -8814,7 +8814,7 @@ left as `@9001xx` placeholders were set by hand from
 `tools/data_key_check.py`'s FIX lines, because fix_at_keys skips a unit with
 `extern:` keys). `PtrVec_At` stays the linked name of
 `std::__vector_pod<unsigned long>::at` while game/types/PtrVec.h
-(anon_8021BC44Types.h) still calls it.
+(clCSSceneAccoladeTA_types.h) still calls it.
 
 ## After a header change, run host_check over all units (12-24)
 

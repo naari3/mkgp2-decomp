@@ -2902,3 +2902,6 @@ callers stay void *.
 2026-12-24 (lane 2): 5 PathManager.cpp functions are PathManager members (types/PathManager.h); the symbols keep their C names through tools/extab_user_renames.json: Path_LookupMaxProgressOffset = LookupMaxProgressOffset, PathManager_GetEntrySubStruct = GetEntry, PathManager_RefreshFinishPositions = RefreshFinishPositions, Race_CompareKartProgress = CompareKartProgress, Path_ResetCursorForKart = ResetCursorForKart. Callers converted: clCrsDisp, clEnemyFace, clMrrDisp2, RaceScene_RenderPass, clGameBattle, RaceVoice, RivalRun.
 
 2026-12-24 (lane 2): CObj_SetMode is clCamera::SetMode (types/clCamera.h, defined in CObjLineBuffer.cpp); the symbol keeps the C name through tools/extab_user_renames.json, and configure.py adds game/CObjLineBuffer to the plain units that get the rename step (mkgp2-pc's configure.py needs the same line on the next sync).
+
+
+2026-12-24 (lane 3): header include/game/anon_8021BC44Types.h -> include/game/clCSSceneAccoladeTA_types.h, and anon_80224ECC_private.h -> clCSSceneGetRace_private.h (the units they belong to).

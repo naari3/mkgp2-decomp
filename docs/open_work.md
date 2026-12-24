@@ -867,7 +867,7 @@ nearly all `.sdata2` pool constants (they become literals with their pool,
 `own_pool.py`, not names); 63 other address names, of which clMnPopup's
 msgString_ texts and the hand-built RTTI objects stay for the reasons below.
 Named now: g_dnLensflareHideArea, the row type EnemyItemReaction
-(g_enemyItemTable), clCSSceneGetRace_private.h (was anon_80224ECC); lane 1
+(g_enemyItemTable), clCSSceneGetRace_private.h (was anon_80224ECC), clCSSceneAccoladeTA_types.h (was anon_8021BC44Types.h); lane 1
 named g_enemyKartHitRadius and keeps clEnemyHitPosture_bss_806D18D8..1900
 (no reader). No `param_N` or Ghidra locals are left in these units.
 
