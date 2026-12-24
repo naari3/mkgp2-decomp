@@ -235,7 +235,7 @@ extern void GetKartParamBlock();
 extern void InterpolationStep(SpeedInitOwner *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 #include "game/ItemEffectBus.h"
-extern void ItemEffectBus_ClearByTable8(ItemEffectBus *, int);
+extern void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags);
 extern void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *, float, float, float);
 extern void ItemEffectBus_SnapshotAndClearSpawnFlags(struct ItemEffectBus *);
 extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel, float scale, float k);

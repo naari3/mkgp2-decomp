@@ -82,7 +82,7 @@ extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 #include "game/clGame.h"
-extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
+extern int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
 
 static inline float QuantizeBroadcastInput(float value)
 {

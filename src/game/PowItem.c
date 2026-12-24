@@ -67,11 +67,11 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 struct Vec;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
-extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
-extern void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int mode);
-extern void Item_InitLaunchFromKart(float a, float b, struct ItemObject *self, int mode);
-extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
+extern float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 extern float Rand_RangeFloat(float lo, float hi);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

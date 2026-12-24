@@ -301,7 +301,7 @@ Vec3_Add_DestFirst(pos, pos, &step);
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
 extern u8 g_finalLapCoinJumpEnabled;
-extern int ItemAlias_HitRemapLookup(int alias);
+extern int ItemAlias_HitRemapLookup(int srcId);
 extern int ItemAlias_DestToSource(int alias, int zero);
 extern u8 ItemAliasTable_LookupSlotIndex(u8 source);
 void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition,
@@ -627,8 +627,7 @@ extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
 signed char effect, const Vec *normal);
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
 const Vec *normal);
-extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
-Vec *hitPosition, Vec *normal);
+extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
 {
 Vec soundPosition;
@@ -715,8 +714,7 @@ item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
 #include "game/types/Float3.h"
-extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
-Vec *hit, Vec *normal);
+extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 #include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)

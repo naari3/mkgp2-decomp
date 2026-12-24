@@ -14,7 +14,7 @@
 struct Vec;
 extern void Item_BendVelocityByGroundProbe(struct Vec *vel, float *pos, float yaw, float k1, float k2);
 #include "game/ItemObjectManager.h"
-extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
@@ -29,8 +29,8 @@ extern void TwinSpriteOverlay_Update(struct DrawEffect *);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag) { SoundMgr_PlaySE_Positional(se, (float *)&pos, flag); }
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
-extern int Item_CheckWallCollision(ItemObject *self, struct Vec *out, struct Vec *out2);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
+extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 #include "game/clGame.h"
 
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);

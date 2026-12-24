@@ -271,7 +271,7 @@ void SpriteSlot_SetScale(SpriteSlot *, float);
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
-int ItemAlias_HitRemapLookup(int);
+int ItemAlias_HitRemapLookup(int srcId);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 struct DrawEffect;

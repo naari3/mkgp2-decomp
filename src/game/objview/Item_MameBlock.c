@@ -39,7 +39,7 @@ extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
-extern int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
+extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
@@ -254,7 +254,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec a0, void *
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern void ItemTracker_ReleaseLock(ItemObject *);
-extern int Item_CheckWallCollision(ItemObject *, Vec *, int);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
@@ -339,8 +339,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 float g_mameBlockHeldScale = 2.0f;
 #include "game/SpriteSlot.h"
 struct SpriteSlot;
-extern void Item_RenderHandheldByCharacter(ItemObject *, const Vec *, const Vec *, int, float);
-extern void Item_InitLaunchFromKart(float, float, ItemObject *, Vec *);
+extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, const Vec *rotation, int mode, float baseScale);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
 extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);

@@ -137,7 +137,7 @@ extern void DMAChannelManager_Init(void);
 extern void SoundChannels_ClearAll(void);
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
-extern void CardReward_Pick(int a, int b);
+extern int CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
 extern void ItemShowcase_dtor(void *p, int flag);

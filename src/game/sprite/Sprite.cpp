@@ -791,7 +791,7 @@ int SprFile_Relocate(SpriteAnimData *f, short *params) {
 }
 
 extern int g_sprSlotHandles[200];
-extern void SpriteHandle_SetActiveFlag(int h, int flag);
+extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 extern void SpriteHandle_RecomputeCull(int h);
 
 void SprSlot_Commit(void) {

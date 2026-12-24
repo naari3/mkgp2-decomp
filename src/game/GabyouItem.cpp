@@ -52,13 +52,13 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec worl
 struct SpriteSlot;
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *,int);
 ItemObject *ItemObject_AllocGabyou();
-void Item_RenderFlyingFromKart(ItemObject *,void *,int,float,float,float);
+void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
-void Item_InitLaunchFromKart(float, float, ItemObject *, int);
+void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 void Item_AccelClampVelocity(ItemObject *,float,float);
-void Item_HomingScanAndSteer(ItemObject *,float *,int);
+void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 #include "game/ItemAlias.h"
@@ -70,8 +70,8 @@ extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, V
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 struct Vec;
-int Item_CheckWallCollision(ItemObject *,Vec *,struct Vec *);
-int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
+int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
+int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 double sin(double);
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */

@@ -45,9 +45,9 @@ extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 
 extern void clMnPedalSprTask_Close(void *h);
-extern void SpriteHandle_SetScale(int h, float sx, float sy);
+extern void SpriteHandle_SetScale(int h, float x, float y);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
-extern void SpriteHandle_SetActiveFlag(int h, int f);
+extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 extern void SpriteHandle_RecomputeCull(int h);
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
