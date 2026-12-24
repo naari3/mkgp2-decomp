@@ -79,6 +79,7 @@ src/game/nokonoko/BBox_HideAll.c	src/game/nokonoko/BBox_HideAll.cpp
 src/game/voice/RaceVoice.c	src/game/voice/RaceVoice.cpp
 src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
+src/game/StrPcb.c	src/game/Vec3cDtor.c
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)

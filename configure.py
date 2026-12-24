@@ -720,7 +720,7 @@ config.libs = [
             Object(Matching, "game/CollisionFile_FixupPointers.c"),
             Object(Matching, "game/Terrain.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
             Object(Matching, "game/StrPcb_988.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/StrPcb.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/Vec3cDtor.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/StrPcbDevice.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-sym on", "-rostr"]),
             Object(Matching, "game/InputMgr.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/QuadFrame.cpp", extra_cflags=["-Cpp_exceptions on"]),

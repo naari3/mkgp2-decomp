@@ -131,7 +131,7 @@ game/QuadFrame.cpp:
 	.text       start:0x800369C4 end:0x80036E40
 	.sdata2     start:0x806D23B0 end:0x806D23D8
 
-game/StrPcb.c:
+game/Vec3cDtor.c:
 	extab       start:0x80005CA8 end:0x80005CB0
 	extabindex  start:0x8001F8F8 end:0x8001F904
 	.text       start:0x80036E40 end:0x80036E7C
