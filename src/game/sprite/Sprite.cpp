@@ -272,7 +272,14 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
 
 /* fakematch (regalloc): keep the four parent color components live before
  * the draw loop so the sorted layer cursor retains its original register.
- * natural: use the default loop-invariant optimization. */
+ * natural: use the default loop-invariant optimization.
+ * Colouring trace 12-24 (thread_tips "Reading the colouring trace"): without
+ * the pragma the diff is registers only (90 lines). The hoisted address of
+ * `ids` (temporary @797, set up once before the first loop in both builds)
+ * is coloured first and takes r31, where the target gives it r15, coloured
+ * last; layerIndex, count, rr, gg, bb and the arguments then sit one
+ * register lower than in the target. Writing the colour without the
+ * baseColor struct (plain r + f->redOffset) is 168 lines. */
 #ifdef __MWERKS__
 #pragma opt_loop_invariants off
 #endif

@@ -146,8 +146,8 @@ SpeedInitOwner::SpeedInitOwner(clCarObject *p)
     if (active) active->Reset();
     active=0;
     mode=0;
-    void *render=kart->GetDriver();
-    ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
+    KartDriver *render=kart->GetDriver();
+    ItemEffectBus_ClearMask(render->itemBus, 0ULL);
 }
 
 nsEffectSpeed::clActionMueScale::~clActionMueScale() {}

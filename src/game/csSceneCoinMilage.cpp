@@ -930,7 +930,16 @@ void ItemWnd::Open() {
  * colour is merged into one). What is left is the copy: the constant is
  * always propagated into a second li, whether the start is a chained
  * assignment, two statements, initializers, PackColor(0xFF, 0xFF, 0xFF, 0)
- * or set inside a one-pass loop; a signed or long label is worse (65). */
+ * or set inside a one-pass loop; a signed or long label is worse (65).
+ * Later the same day: with the start held in an enum-typed local (`enum
+ * FadeBase { FADE_WHITE = 0xFFFFFF00 }; FadeBase base = FADE_WHITE;` and
+ * both colours set from it) the code as written here needs no
+ * opt_propagation pragma: 6 lines are left, the same 6 as with only
+ * opt_lifetimes on. The trace shows them: when the text colour is
+ * reassigned its new value starts from a fresh `LI -256` and not from a
+ * copy of the old register, so the label's `MR` becomes an `LI` too.
+ * With lifetimes off the text colour stays one register and RLWIMI works
+ * in place on it. */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void ItemWnd::ShowItem() {

@@ -32,7 +32,7 @@ int g_carObjectCount;
 unsigned int g_carObjectList;
 int g_coinSeAlternate;
 signed char g_coinSeAlternateInit;
-unsigned int g_playerCarObject;
+clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
 struct clScreenEffect *g_screenEffect;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
@@ -75,7 +75,7 @@ void clCarObject::PlayCoinMissSE() { /* PlayCoinMissSE__11clCarObjectFv */
 
 void DebugOverlay_KartPhysicsForLocalPlayer(void) {
     if (g_playerCarObject != 0) {
-        DebugOverlay_KartPhysics(((clCarObject *)g_playerCarObject)->movement.get());
+        DebugOverlay_KartPhysics(g_playerCarObject->movement.get());
     }
 }
 #pragma exceptions reset
@@ -1743,7 +1743,11 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi
  * pointer. The index has to be a local of an inline (a front-end temporary, so that the
  * strength-reduced `i * 8` starts as `mr` from it, see docs/regalloc_patterns.md section 113, item 5)
  * while the entry pointer has to be numbered below `mv5`.
- * natural: one inline (or the function itself) owning both `i` and the entry pointer. */
+ * natural: one inline (or the function itself) owning both `i` and the entry pointer.
+ * Measured 12-24: the loop written in Tick with `SpeedTable *e` in the block and `int i`
+ * among Tick's own locals gives 12 lines at every one of the 29 positions (only the
+ * index start differs: the target forms the `i * 8` offset with `li` and copies it into
+ * `i` with `mr`); `int i` in the block next to `e` gives 46 or 54, `for (int i ...)` 54. */
 static inline void TickFindSpeed(KartMovement *mv5, float *best, SpeedTable **pe) {
     int i2;
     *best = 0.0f;
@@ -3008,7 +3012,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     if ((int)g_gameMode != 1) {
         (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->frame = 0;
     }
-    g_playerCarObject = (unsigned int)this;
+    g_playerCarObject = this;
 }
 #undef gCarList
 C_REGION_BEGIN
@@ -3391,7 +3395,14 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  OnFallOff__11clCarObje
  * The natural code is one inline with a single declaration order, called
  * from all three case groups; that gives 172 register-only diff lines.
  * See docs/regalloc_patterns.md (wrapper level puts the inline's `self`
- * temps ahead of every body local). */
+ * temps ahead of every body local).
+ * Colouring trace 12-24 (tools/mwtrace.py, thread_tips "Reading the
+ * colouring trace"): with one inline the three copies' temporaries get the
+ * same numbers and the same registers as with the three (r44..r67 colour
+ * identically); only which local sits on which number differs, and that
+ * number comes from the declaration order alone. So the target's three
+ * expansions had three declaration orders: three functions in the
+ * original, not one called three times. */
 static inline int HIE_CancelBodyA(clCarObject *self) {
     int itemId;
     ItemLaneCursor *cursor;
@@ -4177,10 +4188,7 @@ void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus__15Ite
     float c;
 
     bus = this->owner->driver->itemBus;
-    /* fakematch (permuter): a cast to fx's own type, only for register
-     * allocation (without it fx and the bus trade r30/r31).
-     * natural: fx = this->owner->tornado.get(); */
-    fx = (TornadoEffect *)this->owner->tornado.get();
+    fx = this->owner->tornado.p; /* the member itself: get() here makes fx and the bus trade r30/r31 */
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, 0x200000ULL) == 1 && Flags_Test(fl, 0x4000000000000000ULL) == 1) {

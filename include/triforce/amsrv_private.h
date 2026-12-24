@@ -41,7 +41,12 @@ extern NetResetState* Net_GetResetState(void);
 extern s32 NetSys_Request106(void);
 
 #define BSWAP16(v) ((((v) << 8) & 0xFF00) | (((v) >> 8) & 0xFF))
-#define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))
+/* The same form as amnet_priv.h (each byte masked before it is shifted). It
+ * is more nodes per use than shift-then-mask, and that is visible: a
+ * handler that swaps seven words in a row is long enough for the code
+ * generator to start a new block before the reply header
+ * (AmSrv_ReadMemBlock, AmSrv_WriteMemBlock). */
+#define BSWAP32(v) ((((v) & 0xFFu) << 24) | (((v) & 0xFF00u) << 8) | (((v) & 0xFF0000u) >> 8) | ((v) >> 24))
 
 
 #define REPLY(rsp, req)                                     \

@@ -938,7 +938,19 @@ static inline u32 TEUndef(u8 v, u32 def)
 }
 
 /* fakematch (pragma): opt_propagation off around this function only; without
- * it the target does not come out (tried 12-23). natural: no pragma. */
+ * it the target does not come out (tried 12-23). natural: no pragma.
+ * Measured 12-24 with tools/mwtrace.py: the instructions are the same either
+ * way (256), only the five saved registers move. With the pragma the
+ * function has 35 more temporaries (the copies inside TEUndef stay), the
+ * colouring computes spill costs and takes the saved registers by cost
+ * (desc 105, texp 69, the dst table 11, init_aprev 7, init_cprev 7 =
+ * r31..r27, the target). Without it every cost is 0 and they are taken in
+ * creation order (table, init_aprev, init_cprev, desc, texp). So the
+ * original had enough separate temporaries for the costs to be computed.
+ * Forms of TEUndef that do not get there: a macro or a `?:` (281
+ * instructions), u32/int parameters, a pointer parameter, an enum-typed
+ * result or local (101 to 118 lines, costs still 0); `opt_propagation off`
+ * for the whole file breaks eight other functions. */
 #pragma push
 #pragma opt_propagation off
 void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
