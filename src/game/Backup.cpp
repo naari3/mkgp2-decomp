@@ -8,6 +8,8 @@
  * read it through. */
 
 extern "C" {
+#define BACKUP_OWNER
+#include "game/Backup.h"
 #include "game/Backup_GetMinutesSinceBoot_private.h"
 #include "game/types/CoinCounters.h"
 #include "game/types/HiScoreName.h"

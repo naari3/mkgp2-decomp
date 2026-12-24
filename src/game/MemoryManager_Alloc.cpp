@@ -22,6 +22,7 @@
  * functions the linker dropped. They would stand at the top of this file.
  * They are not reconstructed; their bytes stay in the auto-generated data.
  */
+#include "game/MemoryManager_Alloc.h"
 #include "libc/stddef.h"
 #include "game/types/ScopedTimer.h"
 
