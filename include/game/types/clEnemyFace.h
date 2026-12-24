@@ -75,7 +75,7 @@ void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSpr
 unsigned char IsRaceStarted(void);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void PreloadResource(int id);
-PathEntry *PathManager_GetEntrySubStruct(void *path, int idx);
+PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int idx);
 int GetDisplayBufferIndex(KartDriver *k);
 unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course);
 int FaceEffect_GetNameRes(int kind, int course, int z);
