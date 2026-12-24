@@ -171,7 +171,7 @@ extern Deletable *g_courseData;
 extern class clShadow *g_raceCamera;
 
 void ItemShowcase_dtor(void *p, int flag);
-void Tachometer_Destroy(void);
+#include "game/Tachometer.h"
 void HitMessageOverlay_Destroy(void);
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"

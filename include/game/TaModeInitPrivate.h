@@ -124,7 +124,7 @@ int Item_GetResourceId(int item);
 unsigned char PreloadResource(int id);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
-void Tachometer_Init(void);
+#include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);

@@ -9,11 +9,13 @@
 extern "C" {
 #endif
 
-void Tachometer_Destroy(void);
-void Tachometer_Init(void);
-void Tachometer_RenderDigits(void);
-void Tachometer_SetDisplaySpeedRef(float v);
-void Tachometer_SetMaxSpeedRef(float v);
+int Tachometer_Destroy(void);
+int Tachometer_Init(void);
+int Tachometer_RenderDigits(void);
+int Tachometer_SetCoinCount(int count);
+int Tachometer_SetDisplaySpeedRef(float v);
+int Tachometer_SetMaxSpeedRef(float v);
+int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed);
 
 #ifdef __cplusplus
 }
