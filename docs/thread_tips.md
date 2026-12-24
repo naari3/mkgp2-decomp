@@ -6963,6 +6963,14 @@ names were missing ("clFloatCounter", "clCounterInterface", "clIntCounter");
 constructs the counters, so with inline destructors it emits their weak
 tables) gave the whole .rodata.
 
+clLineManager.cpp, the model of these stand-ins (`PrintLines`, a guessed
+body): its two strings are SetupLines's. SetupLines was declared `inline`,
+so its strings were numbered inside the constructor. As an ordinary member
+defined last it is generated first (strings at the front of the pool), every
+call is still inlined by `-inline auto`, and the linker drops the copy
+nobody calls. An uncalled function with the same strings as an inline one
+in the same file is this case: drop the `inline`.
+
 Method, ten minutes: copy the source without the stand-in, compile it
 (/tmp scratch), compare the two objects' .rodata string by string. Strings
 that only moved point at a helper defined elsewhere in the file; strings

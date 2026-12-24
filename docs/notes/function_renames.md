@@ -1628,6 +1628,12 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clLineManager.cpp without PrintLines (12-24, fable thread)
+
+- `clLineManager::PrintLines` (uncalled, guessed body) is gone.
+- `clLineManager::SetupLines` is an ordinary member (was `inline`): the
+  object has a `SetupLines__13clLineManagerFv` that the linker drops.
+
 ## Scene3D.c is in source order reversed; FlowDispatcher.cpp writes its texts (12-24, fable thread)
 
 - src/game/Scene3D.c: same functions, same names, defined in the reverse

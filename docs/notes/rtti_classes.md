@@ -130,8 +130,9 @@ again (data order base list, vtable, weak base vtable). New rules:
   static, in-class body, default arguments, locals, `-str` flags). A member
   function nobody calls, defined after the constructor, does: it is
   generated first, puts its literals first, and mwld strips its code and
-  exception table. `clLineManager::PrintLines` is that function, body
-  guessed, marked in the source.
+  exception table. 12-24: that function is SetupLines itself, an ordinary
+  (not `inline`) member defined last; `-inline auto` still inlines every
+  call, and the guessed `PrintLines` is gone.
 - **Exception table order is not function order.** The target has the weak
   base destructor's entry right after the constructor's (where the compiler
   generates an inline destructor the constructor needs) while its code is
