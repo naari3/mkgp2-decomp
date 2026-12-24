@@ -74,7 +74,6 @@ void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSpr
 unsigned char IsRaceStarted(void);
 #include "game/KartItem.h"
 #include "game/SpriteHandle.h"
-PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int idx);
 int GetDisplayBufferIndex(KartDriver *k);
 #include "game/FaceEffect.h"
 }

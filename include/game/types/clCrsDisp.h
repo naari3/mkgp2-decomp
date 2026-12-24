@@ -35,7 +35,6 @@ void SpriteHandle_SetCornerAlpha(int sprite, unsigned char a);
 void SpriteLayer_SetResource(int sprite, int res);
 void SpriteHandle_SetRot(int sprite, float s);
 #include "game/clGame.h"
-PathEntry *PathManager_GetEntrySubStruct(PathManager *pm, int i);
 #include "game/KartItem.h"
 }
 

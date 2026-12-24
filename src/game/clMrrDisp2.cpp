@@ -2,6 +2,7 @@
  * (the item-use gauge), 0x80242DEC..0x80245700: one TU, they share one
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
+#include "game/types/PathManager.h"
 #include "game/types/clMrrItem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -420,7 +421,7 @@ void clMrrDisp2::SetPath(PathManager *path) {
         this->path = path;
         KartDriver *kart;
         for (int i = 0; i < 8; ++i) {
-            PathEntry *entry = PathManager_GetEntrySubStruct(path, i);
+            PathEntry *entry = path->GetEntry(i);
             if (!entry || entry->node == -1) continue;
             kart = entry->kart;
             if (!kart) continue;

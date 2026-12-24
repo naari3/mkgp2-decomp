@@ -634,7 +634,7 @@ int clGameSingle::Update()
     if (g_currentSceneState == 0x2D) {
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer <= 0) {
-                PathManager_RefreshFinishPositions(g_pathManager);
+                g_pathManager->RefreshFinishPositions();
                 void *stats = TitleStats();
                 if (stats != 0) {
                     TitleStats_FinalizeRace_WithRankSnapshot(stats);

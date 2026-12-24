@@ -36,7 +36,6 @@ int ReleaseResource(int id);
 int Item_GetResourceId(int);
 }
 extern "C" {
-PathEntry *PathManager_GetEntrySubStruct(PathManager *, int);
 int GetDisplayBufferIndex();
 #include "game/FaceEffect.h"
 }
