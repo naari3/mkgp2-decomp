@@ -54,7 +54,8 @@ extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
 
 /* --- extern decls: callees used only by TickActive --- */
 extern float AngleStepForward_OrSnap(float current, float target, float step);
-extern void DrawEffect_Free(void *effect);
+struct DrawEffect;
+extern void DrawEffect_Free(struct DrawEffect *effect);
 #include "game/DrawEffectCallbacks.h"
 extern DrawEffect *DrawEffect_SpawnDirect(void *factory);
 extern float FAbs_FloatAsDouble(float x);
@@ -63,7 +64,8 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float 
 extern int ItemCollision_Check(struct ItemObject *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
-extern void ItemHit_Dispatch(struct ItemObject *self, int a, void *pos, int b);
+struct Vec;
+extern void ItemHit_Dispatch(struct ItemObject *self, int a, struct Vec *pos, int b);
 extern void Item_BounceOffWall(float f1, float f2, struct ItemObject *self, Vec *normal, int a, int b);
 extern int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, int mode);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);

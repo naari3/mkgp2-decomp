@@ -1,4 +1,8 @@
 #include "game/types/WeatherSystem.h"
+#include "game/WarpZoneQuery.h"
+#include "game/RaceContext.h"
+#include "game/LakituStart.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
 #include "game/KartItem.h"
@@ -660,7 +664,6 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 #include "game/car.h"
-extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -721,8 +724,6 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
-extern void ItemObjectManager_PerFrameUpdate(void *);
-#include "game/LakituStart.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
@@ -881,8 +882,6 @@ extern "C" {
 extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
 extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
 extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);
-extern void *WarpDashMgr_GetInstance(int create);
-extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
@@ -1104,42 +1103,35 @@ static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
     return best;
 }
 
-/* These two zero/150 loads and RIRival's zero stay reads of the pool
- * labels: as literals MWCC schedules the loads earlier, so the pool stays
- * in autodata (sdata2_806D7380.c). */
+/* RIRival's constructor still reads the pool's zero through its label (see
+ * the mark there), so the pool stays in autodata (sdata2_806D7380.c). */
 extern const float lbl_806D738C;
-extern unsigned int lbl_806D73A0;
 
 static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RRVec3 *pos, RRVec3 *relp) {
-    float px;
-    float zero;
-    float pz;
-    float one;
-
-    px = pos->x;
-    zero = lbl_806D738C;
-    pz = pos->z;
-    one = *(const float *)&lbl_806D73A0;
+    /* The position and the two constants are read inside the loop: the
+     * compiler moves all four in front of it, in the target's order (x,
+     * 0.0f, z, 150.0f). Locals for them in front of the loop come out as
+     * x, z and then the constants, in other registers. */
     for (;;) {
         float dot;
         pf->target.x = pts[pf->seg].x;
-        pf->target.y = zero;
+        pf->target.y = 0.0f;
         pf->target.z = pts[pf->seg].z;
         if (pf->seg == last) {
             RRVec3 *c = &pts[pf->seg];
             pf->dir.x = c[0].x - c[-1].x;
-            pf->dir.y = zero;
+            pf->dir.y = 0.0f;
             pf->dir.z = c[0].z - c[-1].z;
         } else {
             RRVec3 *c = &pts[pf->seg];
             pf->dir.x = c[1].x - c[0].x;
-            pf->dir.y = zero;
+            pf->dir.y = 0.0f;
             pf->dir.z = c[1].z - c[0].z;
         }
         Vec3_Normalize(&pf->dir, &pf->dir);
-        relp->x = pf->target.x - px;
-        relp->y = zero;
-        relp->z = pf->target.z - pz;
+        relp->x = pf->target.x - pos->x;
+        relp->y = 0.0f;
+        relp->z = pf->target.z - pos->z;
         dot = Vec3_Dot(relp, &pf->dir);
         if (pf->seg == last) {
             if (dot < pf->endDist) {
@@ -1149,7 +1141,7 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
             }
             return;
         }
-        if (dot < one) {
+        if (dot < 150.0f) {
             pf->seg++;
         } else {
             return;
@@ -1177,7 +1169,6 @@ extern "C++" void RRPathFollower::Update(const RRVec3 *pos) {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern unsigned long OSGetTick(void);
-extern char *RaceContextSlot_GetIfAlive(void *ctx, int slot);
 extern unsigned char Terrain_RaycastWall(RRVec3 *from, RRVec3 *to, RRVec3 *hit, RRVec3 *nrm);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1349,8 +1340,8 @@ extern "C++" void RIRival::Tactics() {
         }
         if (this->item != 0) {
             {
-                char *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), this->raceSlot);
-                *(int *)(slot + 0x90) = 0;
+                RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), this->raceSlot);
+                slot->target = 0;
             }
             if (KartMovement_EquipItem(this->car->GetDriver(), this->item)) {
                 this->aimFrames = this->info->aimFrames;
@@ -1479,7 +1470,6 @@ extern void ClRomTable_PurgeAll();
 #include "game/types/clObjCollChecker.h"
 #include "game/MemoryManager_Alloc.h"
 extern void Path_ResetCursorForKart(void *, int);
-extern void RankingTable_Init(void *);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
@@ -1745,8 +1735,8 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     accelScale = 0.0f;
     render = 0;
     for (i = 0; i < 0x80; i++) {
-        char *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-        if (slot != 0 && *(void **)(slot + 0xB4) == car->GetDriver()) {
+        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        if (slot != 0 && slot->ownerKart == car->GetDriver()) {
             raceSlot = i;
             break;
         }
@@ -1765,7 +1755,13 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * with the speed read ahead of it the speed load leads (6 lines),
          * and with the speed read after it the load waits behind the store
          * (5 lines). Wanted: a form that reads the hold value, then the
-         * speed, then stores, without the volatile read. */
+         * speed, then stores, without the volatile read.
+         * 12-24, the zero: as a literal (`speed > 0.0f`, or `zero = 0.0f`)
+         * its load is issued before the hold store and the compare before
+         * the reload of `info` (4 lines); the target has both after. With
+         * the literal and no volatile, plain statements give hold, zero,
+         * store, ..., speed, compare; an inline taking (hold, boost) or
+         * (boost, hold) loads the speed first. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;

@@ -6911,6 +6911,38 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A pool constant no function order explains (12-24, fable thread)
+
+Measured on small files with a unit's flags (the method: compile a ten-line
+file with the unit's command line and dump .sdata2):
+
+- A literal gets its place in .sdata2 when the instruction that loads it is
+  selected: function by function in generation order (reverse source order
+  under `-inline deferred`), and inside a function in evaluation order.
+  Scalar arguments come left to right. Struct arguments (by value, or
+  temporaries bound to references) come right to left when the callee is a
+  constructor or takes them by value, and left to right for a free inline
+  function taking references. A local that holds a literal and is
+  propagated is numbered at its use; a `const` local likewise; int to
+  float conversion constants come where the conversion is.
+- An `inline` function contributes nothing until a user is generated. A
+  `static` or global function that nothing references is still generated:
+  its literals stay in the pool and the linker removes its code. A weak
+  inline virtual that another unit's copy replaces behaves the same, but it
+  comes with the class's table and leaves the class name in the unit's
+  strings.
+- So when a unit's pool has a constant ahead of the place its only user
+  would put it (Tachometer: RenderDigits' six constants ahead of
+  UpdateDisplaySpeed's; clFlowGpPlease: 255 ahead of 640 and 480 in
+  clFilterNode::Draw), and no order of the functions in the image gives it,
+  a function that is not in the image was generated there. Look first for a
+  weak copy that fits (clSpriteNode::Draw multiplies by 255.0f and is
+  generated right ahead of clFilterNode::Draw: pool exact, code unchanged,
+  but the unit would gain the "nsMenuUtil::clSpriteNode" string it does not
+  have). If none fits, the function was dead-stripped and its body would be
+  a guess: leave the pool in autodata and write the finding in the
+  docs/open_work.md row.
+
 ## A pragma or a mark may be standing in for a literal (12-24, fable thread)
 
 - KartPhysics_GroundedMovement (clEnemyRunInterface.cpp) had `#pragma
@@ -6949,6 +6981,23 @@ SlideIn(int) was that (docs/notes/function_renames.md).
     the call; through an inline taking `path` and `index`, or through a
     pointer or reference to `path[index]`, the product and one of the
     aggregate's initial words exchange r10 and r12.
+- Values that the target loads in front of a loop, in an order no set of
+  locals gives: write them inside the loop and let the compiler move them.
+  RRPathFollower::Update (RivalRun.cpp) loads `pos->x`, 0.0f, `pos->z`,
+  150.0f before its loop, into f28..f31 in that order. Four locals assigned
+  in that order needed the two constants read through labels (as literals
+  they are numbered first and loaded last). With `pos->x`, `0.0f`,
+  `pos->z` and `150.0f` written where the loop uses them, the hoisted
+  temporaries come out in the target's order and registers.
+- Whether a member read moves out of a loop that calls a function depends
+  on the pointer's type: through a pointer to const (`const RRVec3 *pos`)
+  it moves, through a plain pointer it is read again on every pass.
+  clItemboxCheck::FindWithinRadiusXZ had the same four loads (x, 0.0f, z,
+  250000.0f in f28..f31) and locals that could only be ordered with label
+  reads; with the parameter declared `const Vec *pos` and everything
+  written in the loop it matches, which also says what the original
+  signature was. The "x, 0.0f, z, limit" order in front of a loop is the
+  sign to look for.
 - The whole unit then took its pool (0x806DA428..0x806DA54C, 68 reads, the
   autodata file is gone). Every function's code is the target's with the
   labels as literals, no pragma, and two more plain forms: `if (savedStep)`

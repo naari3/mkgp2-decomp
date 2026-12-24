@@ -73,7 +73,8 @@ extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, V
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-int Item_CheckWallCollision(ItemObject *,Vec *,void *);
+struct Vec;
+int Item_CheckWallCollision(ItemObject *,Vec *,struct Vec *);
 int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
 double sin(double);
 int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);

@@ -2,6 +2,7 @@
 #define GAME_RESULTSCENE_SHARED_H
 
 #include "game/types/ConfettiField.h"
+#include "game/SpriteAnimParamBlock.h"
 #include "game/Scene3D.h"
 #include "game/misc3d/Backup_Region.h"
 
@@ -407,7 +408,6 @@ extern int g_characterId;
 extern const char *get_title_name(clRankLog *, int, unsigned char, int, int);
 extern const char *get_title_name_global(clRankLog *);
 extern void SpriteGroup_CreateOrInit(struct SpriteAnimHandle **, const int *, int, float, float);
-extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);

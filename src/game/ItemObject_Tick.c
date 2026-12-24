@@ -1,5 +1,6 @@
 /* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
@@ -775,7 +776,6 @@ extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *e, Vec pos, float scale,
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, alpha); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
-extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
 extern void Effect_ApplyParentToChildPair_DcDe(DrawEffect *e, float m[4][4], float alpha);
 
 static inline float sinf(float x)
@@ -1178,7 +1178,6 @@ extern CameraView g_drawEffectCamera;
 extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 #ifdef __MWERKS__
 extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *e, Vec pos, float scale, float alpha);
 #else
@@ -1406,7 +1405,7 @@ extern const char ItemObject_Tick_DispatchcTo15_rodata_8032E5EC[];
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 #ifdef __MWERKS__
-extern void KartDriver_BuildJoint12EulerTransform(void *slot, void *driver, Vec ofs, Vec rot, float scale);
+extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void KartDriver_BuildJoint12EulerTransform(void *, void *, Vec *, Vec *, float);

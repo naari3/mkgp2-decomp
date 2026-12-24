@@ -27,7 +27,7 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
  * unit used to get from `#pragma auto_inline off`. */
 #define OJAMAFRAME_ASSERT(cond) ((void)0)
 
-extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -141,7 +141,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 extern void *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -170,7 +170,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 1;
         self->sprite.castShadow = 1;
         posCopy = self->position;
-        ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;

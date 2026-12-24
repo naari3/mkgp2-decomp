@@ -232,11 +232,8 @@ static inline float WarpAutoRun_cosf(float x) {
 }
 
 /* --- forward decls --- */
-int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z);
-void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z);
-int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z);
+#include "game/WarpZoneQuery.h"
 void WarpDashMgr_Cleanup(void);
-WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
 WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
 
 } /* extern "C" */

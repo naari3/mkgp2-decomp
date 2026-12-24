@@ -79,7 +79,6 @@ static inline float Length(float value) {
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 extern "C" {
-void KartItemAudio_PlaySEByItemId(KartAudioChannel *, int);
 }
 struct ItemVariants { int items[3]; };
 static inline void ItemVectorLength(float &value) {

@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
@@ -23,7 +24,8 @@ C_REGION_BEGIN
 /* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
 #include "game/types/Vec.h"
 extern void *DrawEffect_SpawnDirect(void *);
-extern void DrawEffect_Free(void *e);
+struct DrawEffect;
+extern void DrawEffect_Free(struct DrawEffect *e);
 struct VfxSlot;
 extern void VfxSlot_BindResource(struct VfxSlot *slot, int res);
 extern void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, int enabled);
@@ -283,9 +285,6 @@ return 0;
 }
 
 /* ==== game/ItemMotion.c (0x800d957c) ==== */
-extern void *WarpDashMgr_GetInstance(unsigned char side);
-extern int WarpZone_FindContaining(void *manager, float x, float y, float z);
-extern int WarpZone_FindContainingOBB(void *manager, float x, float y, float z);
 extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int mode);
 int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
@@ -294,7 +293,7 @@ float gravity)
 Vec nextPosition;
 Vec groundPosition;
 float groundY;
-void *manager;
+struct WarpDashMgr *manager;
 float pitch;
 float speed;
 float inverseLength;
@@ -347,7 +346,7 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
 {
 Vec groundPosition;
 float groundY;
-void *manager;
+struct WarpDashMgr *manager;
 float minimumY;
 if (item == 0) {
 goto null_item;
@@ -388,7 +387,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 Vec nextPosition;
 Vec groundPosition;
 float groundY;
-void *manager;
+struct WarpDashMgr *manager;
 float speed;
 float inverseLength;
 if (item == 0) {
@@ -1419,7 +1418,7 @@ struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const unsigned char *name);
+extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], struct SpriteSlot *slot, const unsigned char *name);
 static inline float Gabyou_HandHeight(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
@@ -1812,7 +1811,7 @@ extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
 extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
-extern int JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
+extern int JointByName_GetWorldPosition(Vec *out, struct SpriteSlot *slot, const char *name);
 extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }
 

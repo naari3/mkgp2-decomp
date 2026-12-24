@@ -11,15 +11,16 @@
 #include "game/ItemEffectBusPrivate.h"
 
 #include "game/ItemTracker.h"
-extern void Item_BendVelocityByGroundProbe(void *vel, float *pos, float yaw, float k1, float k2);
-extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+struct Vec;
+extern void Item_BendVelocityByGroundProbe(struct Vec *vel, float *pos, float yaw, float k1, float k2);
+extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 struct KartDriver;
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, struct KartDriver *b);
+extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, struct KartDriver *b);
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void TwinSpriteOverlay_Update(void);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -28,11 +29,11 @@ extern void TwinSpriteOverlay_Update(void);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag) { SoundMgr_PlaySE_Positional(se, (float *)&pos, flag); }
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
-extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
+extern int Item_CheckWallCollision(ItemObject *self, struct Vec *out, struct Vec *out2);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
 #include "game/clGame.h"
 
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
 
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
@@ -162,7 +163,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 1;
         self->sprite.castShadow = 1;
         posCopy = self->position;
-        ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -268,7 +269,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/SpriteSlot.h"
 extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_PumpShot(ItemObject *self)
@@ -323,7 +324,6 @@ void Item_Tick_PumpShot(ItemObject *self)
 
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
 
-extern void AnimState_SetEnabledTimers(void *anim, float t);
 #include "game/AnimState.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);

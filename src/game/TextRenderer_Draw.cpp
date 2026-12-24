@@ -8,6 +8,7 @@
  * TextRenderer_GetInstance.c and TexMgr.cpp.
  */
 #include "game/TextDraw801F.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
 #include "game/GlyphTable.h"
 

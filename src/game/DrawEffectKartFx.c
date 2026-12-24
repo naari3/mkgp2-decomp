@@ -668,7 +668,8 @@ extern void TireSprite_Queue(void);
 
 
 
-extern float Vec3_DistanceSqrt(const Vec *a, const void *b);
+struct Vec;
+extern float Vec3_DistanceSqrt(const Vec *a, struct Vec *b);
 
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);

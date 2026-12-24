@@ -12,7 +12,7 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 
-extern signed char ItemObject_GetGroundTypeAt(void *, float *outY, int a);
+extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outY, int a);
 
 
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -181,7 +181,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 1;
         self->sprite.castShadow = 1;
         posCopy = self->position;
-        ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;

@@ -19,18 +19,19 @@ extern int Item_AdvanceFallingDrop(struct ItemObject *self, float f, void *a, fl
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, struct KartDriver *kart);
+struct Vec;
+extern void ItemHit_Dispatch(ItemObject *self, int kind, struct Vec *pos, struct KartDriver *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 #include "game/Mtx_TransposeToMtx44.h"
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 #ifdef __MWERKS__
-extern void Item_BendVelocityByGroundProbe(void *vel, Vec pos, float yaw, float a, float b);
+extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BendVelocityByGroundProbe(void *, Vec *, float, float, float);
-static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, float yaw, float a, float b) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, a, b); }
+extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, float);
+static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float a, float b) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, a, b); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
@@ -258,7 +259,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
         }
         for (i = 0; i < 3; i++) {
             if (ITEM(sub, i) != 0) {
-                JointByName_GetLocalMatrix4x3(ITEM(sub, i)->sprite.matrix, &self->sprite, g_bananaTrainJointNames[i]);
+                JointByName_GetLocalMatrix4x3((float (*)[4])ITEM(sub, i)->sprite.matrix, &self->sprite, g_bananaTrainJointNames[i]);
                 Mtx44_GetTranslation_RowMajor(&ITEM(sub, i)->position, ITEM(sub, i)->sprite.matrix);
                 ITEM(sub, i)->sprite.alpha = self->sprite.alpha;
                 ITEM(sub, i)->sprite.animated = self->sprite.animated;

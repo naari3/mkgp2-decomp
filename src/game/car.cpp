@@ -1,4 +1,5 @@
 #include <vector>
+#include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
 #include "game/TornadoEffect.h"
 #include <list>
@@ -311,9 +312,6 @@ extern void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *obj, float x, float y,
 extern void TornadoEffect_TriggerShadowArea(TornadoEffect *obj);
 extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
 extern void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *fx, float scale);
-extern struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
-extern void WarpZone_CalcExitPosition(struct WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
-extern int WarpZone_FindContaining(struct WarpDashMgr *mgr, float x, float y, float z);
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */

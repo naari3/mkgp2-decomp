@@ -393,7 +393,7 @@ Caster_Setup	Setup__6CasterFP8HSD_JObjUc
 NokoNoko_Update	Update__8NokoNokoFv
 NokoNoko_InitEntity	__ct__8NokoNokoFP3Vec
 ZoneTable_FindContaining	FindContaining__9ZoneTableFP4Vec3
-clItemboxCheck_FindWithinRadiusXZ	FindWithinRadiusXZ__14clItemboxCheckFP3Vec
+clItemboxCheck_FindWithinRadiusXZ	FindWithinRadiusXZ__14clItemboxCheckFPC3Vec
 EffectHandle_Draw	Draw__12HomingMarkerFv
 clCSPartsPlatform_IsDone	IsDone__17clCSPartsPlatformFv
 WeatherSystem_Init	__ct__13WeatherSystemFUc
@@ -1608,6 +1608,16 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clItemboxCheck::FindWithinRadiusXZ takes a pointer to const (12-24, fable thread)
+
+- `FindWithinRadiusXZ__14clItemboxCheckFP3Vec` ->
+  `FindWithinRadiusXZ__14clItemboxCheckFPC3Vec` (`int FindWithinRadiusXZ(const
+  Vec *pos)`; the code only matches naturally with the const).
+- `src/game/autodata/sdata2_806D8B00.c` is gone: clItemboxCheck.cpp writes
+  0.0f and 250000.0f (were `lbl_806D8B00`, `lbl_806D8B04`) as literals.
+- RivalRun.cpp no longer reads `lbl_806D73A0`; `lbl_806D738C` is still read by
+  RIRival's constructor.
+
 ## clEnemyRunInterface owns its float pool (12-24, fable thread)
 
 - `src/game/autodata/sdata2_806DA428.c` is gone: clEnemyRunInterface.cpp
@@ -2165,3 +2175,76 @@ sites need (byte-identical in StrPcbDevice.cpp): StrPcb_SetPositionTarget takes 
 StrPcb_DrainInputBuffer takes the (unread) StrPcb *. clButtonLamp's lamp masks are
 unsigned char (the u8 parameters of the status-bit setters). clCGameKP.cpp keeps its own
 declarations: it passes the CoinStrPcb view.
+2026-12-24 (lane 1): include/game/TextRenderer_Draw.h declares the text renderer's functions
+as TextRenderer_Draw.cpp defines them (TexMgr_SetMode/SetAngle/SetPosZ/Init added); 18 files
+include it instead of their own declarations (C linkage, no symbol changes). Left with their
+own declarations, because they pass another view of the text object or a different string
+type through the C-linkage name (an include would be an illegal overload): TexMgr.h and
+TextRenderer.h (included by those users), PCBCheck.c (TexMgr), clCSSceneAttract.cpp (raw
+offset), clFlowChara.cpp (void * format), NamCamFlow.cpp/_private.h (NamCamText, PlayerData
+as the wide string), csSceneCoinMilage.cpp and clCSSceneAccoladeTA.cpp via
+anon_8021BC44Types.h (TextSprite), clFlowCard/clFlowBtPlease/clNameDisp and
+nsMenuUtilStringNode.h (wide strings typed const char *), FlowCardCheckPages_private.h.
+CardChar_ToGlyphCode is not in the header: its callers declare u8 and int parameters.
+2026-12-24 (lane 1): JointByName_GetLocalMatrix4x3 / GetMatrix4x4Transposed / GetWorldPosition
+(SpriteSlot.c, originally JointByName.c) take the SpriteSlot their callers pass instead of the
+local JointByNameView (gone; its model at +4 is SpriteSlot.object), a const char * name, a
+float[4][4] for the transposed matrix and a Vec * for the position. New owner header
+include/game/JointByName.h (SpriteSlot.h includes it); 15 files include it instead of their
+own declarations. Kept: BombItem_Active.c (declares the struct-return form) and Item.c (its own
+SpriteSlot). SpriteSlot.matrix is float[12] although it is a 3x4 matrix (115 uses), so two
+callers cast it to float (*)[4].
+2026-12-24 (lane 1): KartItemRender.h: the four KartItem_* render functions take the
+TornadoEffect * they are defined with. TornadoEffect redeclarations left: clCSSceneAttract.cpp
+passes its TornadoFx view; car.cpp's TornadoEffect_ComposeRenderMatrix (TEMtx is local to
+TornadoEffect.c); TornadoEffect.h's KartBody_SetWarpTransitFlag / SetFullTireStrength /
+SetTerrainTypes keep int parameters (the definitions take unsigned char / unsigned int; the
+callers' codegen follows the header) and its Tick / ApplyItemVisual_Primary arities differ
+from the definitions (open since November, see the mkgp2-pc notes).
+2026-12-24 (lane 1): RaceContext.h: ItemObjectManager_PerFrameUpdate and RankingTable_Init take
+the RaceContextSlot * they are defined with; 10 files include it instead of their own
+declarations, and the void * redeclarations of GetRaceContextPtr say struct RaceContextSlot *
+like clGame.h (including clGame.h itself clashes with those files' other declarations).
+RivalRun.cpp reads RaceContextSlot target / ownerKart instead of byte offsets. Kept: Item.c,
+clEnemyItemDegu.cpp (RaceSlot view), TaMode_FrameUpdate.cpp and its private header
+(declarations inside namespaces tafu / tadtor).
+2026-12-24 (lane 1): AnimState.h declares AnimState.c's functions as defined (struct AnimState *;
+AnimState_Step returns int); DrawEffectSpriteFx.c, ItemObjectManager.cpp, Item_PumpShot.c
+include it. Item_GunyaGummi.c's held-anim local is a struct AnimState * (with the typed
+prototypes a void * local takes the other register order). DbgMenu.cpp keeps its own
+declarations: DbgParticle.anim is unsigned char[0xE8] while the merged AnimState type is 0xF8
+(its d[8] tail is probably d[4]; not checked).
+PathCursor (PathCursor.cpp) not done: its callers pass g_pathSystem and RivalWaypoint views,
+and ThinkBoxCreate.cpp carries a mkgp2-pc patch.
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h no longer declares StrPcb_GetInstance /
+SetStatusBits / ClearStatusBits, GetRaceContextPtr or ItemObjectManager_PerFrameUpdate inside
+namespace tafu (they clashed with StrPcbDevice.h / RaceContext.h, which TaModeInitPrivate.h
+includes first, in the host build); TaMode_FrameUpdate.cpp calls the global ones.
+2026-12-24 (lane 1): ItemEffectBus mask functions: Item_Kumo.c, nsEffectSpeed.h,
+TaModeInitPrivate.h and TaMode_FrameUpdate(_private) use ItemEffectBus.h instead of void *
+copies. Left: clCSSceneAttract.cpp (its own effect views), and ItemEffectBus.h's
+ArmTornadoAndQuery still says what callers saw (u8, two arguments; the definition returns int
+and takes one). Not done, views on both sides: TransitionEffect (the definitions take
+TransitionEffectView, a view of clScreenEffect), texPalette (PaletteView / PaletteEntry),
+clItemBoxManager (the class is defined only in clItemBoxManager.cpp, callers hold VObj /
+Deletable views to delete it), clCarObject arrays held as void * in some callers.
+2026-12-24 (lane 1): LapBanner.h declares the four LapBannerScene_* functions as defined
+(struct FinalLapBanner *, which LapBanner.c calls LapBannerScene; RenderIfActive and
+UpdateAndDriveAnim return int, Dtor added); the Scene_* private headers use it.
+TaMode_FrameUpdate_private.h keeps its void * copies (inside namespace tafu, where
+FinalLapBanner would be tafu::FinalLapBanner).
+2026-12-24 (lane 1): new owner header include/game/SpriteAnimParamBlock.h for the two
+C-linkage SpriteAnimHandle functions (SetAnimParamCached, Flush); 8 files use it instead of
+void * copies. ResultFxScene.cpp keeps its own (passes its SpriteRef view).
+2026-12-24 (lane 1): KartAudioChannel.h declares the six exported KartAudioChannel.c functions as
+defined (struct KartAudioChannel *; AudioChannel_DtorWithSeStop takes a short and returns the
+channel, SoundObj_PlaySE_Direct an unsigned int mask); KartAudioChannel.c, clCGameKP.cpp and
+clEnemyThink.cpp include it.
+2026-12-24 (lane 1): LakituStart.h: Object_RenderJObjIfWithinRange takes the LakituStart * and
+returns int as defined; six files use the header instead of void * copies.
+2026-12-24 (lane 1): new header include/game/WarpZoneQuery.h with WarpDashMgr.cpp's C-linkage
+WarpDashMgr_GetInstance (unsigned char id) and WarpZone_FindContaining / CalcExitPosition /
+FindContainingOBB as defined (struct WarpDashMgr *), for C callers that cannot include the C++
+WarpDashMgr.h; WarpDashMgr.cpp, Item.c, RivalRun.cpp and car.cpp use it. clEnemyThink.cpp
+(postponed type) keeps its void * copies.
+2026-12-24 (lane 2): SpriteSlot.object is a struct clNormal3D * (the slot model).

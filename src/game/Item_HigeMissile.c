@@ -14,7 +14,7 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 #include "game/ItemAlias.h"
 extern void * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
@@ -118,7 +118,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 1;
         self->sprite.castShadow = 1;
         posCopy = self->position;
-        ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -279,7 +279,8 @@ typedef struct Mtx34 { float m[3][4]; } Mtx34;
 extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
-extern void DrawEffect_Free(void *e);
+struct DrawEffect;
+extern void DrawEffect_Free(struct DrawEffect *e);
 
 void Item_Tick_HigeMissile(ItemObject *self)
 {

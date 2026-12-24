@@ -1,4 +1,6 @@
 #include "game/types/reg_args.h"
+#include "game/LapBanner.h"
+#include "game/RaceContext.h"
 #ifndef GAME_SCENE_80163EF4_PRIVATE_H
 #define GAME_SCENE_80163EF4_PRIVATE_H
 
@@ -19,8 +21,7 @@ extern const float g_attractFadeFrames;
 extern const Vec demoZero1, demoZero2;
 extern Vec g_playDemoEye, g_playDemoInterest;
 int BattleRoulette_TickAndGetCounter();
-void *GetRaceContextPtr();
-void ItemObjectManager_PerFrameUpdate(void *);
+struct RaceContextSlot *GetRaceContextPtr(void);
 struct KartDriver;
 float CalcSoundDirection(struct KartDriver *, void *, float *, int);
 int KartMovement_GetCurrentItemId(struct KartDriver *);
@@ -35,7 +36,6 @@ void CollisionMgr_Update(void *);
 void PathManager_UpdateAll(void *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
-void LapBannerScene_UpdateAndDriveAnim(void *);
 void TransitionEffect_Tick(void *);
 void CoinJumpFlasher_SetArmed(void *, int);
 
@@ -47,7 +47,6 @@ void CObj_SetMode(clCamera *, int);
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void KartMovement_ResetOnGoal(struct KartDriver *);
 void KartMovement_ResetOnTimeout(struct KartDriver *);
-void LapBannerScene_TriggerBannerAnim(void *);
 void clItemBoxManager_Update(void *);
 void CoinSystem_TimedUpdate();
 float Saturate_Double(float, float, float);

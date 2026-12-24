@@ -14,11 +14,11 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *ka
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);
+extern void Mtx44_TransformVec3(struct Vec *out, float m[4][4], Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float m[4][4], Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
+extern void Mtx44_TransformVec3(struct Vec *, float m[4][4], Vec *);
+static inline void Mtx44_TransformVec3_ByValue(struct Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
@@ -45,7 +45,8 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float KartCharacterParam_GetVfxBindHeightOffset(struct KartDriver *kart);
 extern int KartDriver_CancelItem(struct KartDriver *kart);
-extern void ItemHit_Dispatch(struct ItemObject *self, int kind, void *pos, struct KartDriver *kart);
+struct Vec;
+extern void ItemHit_Dispatch(struct ItemObject *self, int kind, struct Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);

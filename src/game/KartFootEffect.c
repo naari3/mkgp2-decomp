@@ -19,7 +19,8 @@ static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.
 #include "game/MathLib.h"
 extern CameraView g_drawEffectCamera;
 #include "game/VfxSlot.h"
-extern void DrawEffect_Free(void *);
+struct DrawEffect;
+extern void DrawEffect_Free(struct DrawEffect *);
 #define BANK (self->flags[0])
 #define ROLE (self->flags[1])
 #define SLOT (self->flags[2])

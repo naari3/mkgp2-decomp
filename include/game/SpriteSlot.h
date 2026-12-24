@@ -6,13 +6,12 @@
 
 struct Vec;
 
+#include "game/JointByName.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void JointByName_GetLocalMatrix4x3(float *, void *, const char *);
-void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
-void JointByName_GetWorldPosition(struct Vec *out, void *slot, const char *name);
 void SpriteSlot_InitLoop(void *slot, int id);
 void SpriteSlot_InitNonLoop(void *slot, int animId);
 struct SpriteSlot;

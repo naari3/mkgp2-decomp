@@ -19,7 +19,7 @@ extern DrawEffect *DrawEffect_SpawnDirect(void *);
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 
-extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -113,7 +113,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 #include "game/ItemAlias.h"
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -133,7 +133,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 1;
         self->sprite.castShadow = 1;
         posCopy = self->position;
-        ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;

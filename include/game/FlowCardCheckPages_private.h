@@ -2,6 +2,7 @@
 #define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 
 #include "game/clFlow.h"
+#include "game/SpriteAnimParamBlock.h"
 
 #include "game/sprite/Sprite.h"
 
@@ -71,7 +72,6 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_SetPos(int h, float x, float y);
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **slot, const int *ids, int flag, float x, float y);
-void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *h, int oldParam, int newParam);
 }
 
 #include "game/FlowCardCheckInterface.h"

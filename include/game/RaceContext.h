@@ -10,9 +10,9 @@ struct RaceContextSlot;
 extern "C" {
 #endif
 
-void ItemObjectManager_PerFrameUpdate(void *);
+void ItemObjectManager_PerFrameUpdate(struct RaceContextSlot *slots);
 struct RaceContextSlot *RaceContextSlot_GetIfAlive(struct RaceContextSlot *slots, int idx);
-void RankingTable_Init(void *);
+void RankingTable_Init(struct RaceContextSlot *slots);
 
 #ifdef __cplusplus
 }
