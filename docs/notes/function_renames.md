@@ -2721,3 +2721,5 @@ callers stay void *.
 
 
 2026-12-24 (lane 2): RaceContextSlot_Init moves from Terrain_FlagsToTypeId.c to the end of RaceContext.cpp as RaceContextSlot's constructor (after its destructor; the json key __ct__15RaceContextSlotFv -> RaceContextSlot_Init keeps the name). splits: RaceContext.cpp .text now ends 0x800A51F8, Terrain_FlagsToTypeId.c starts there.
+
+2026-12-24 (lane 2): kartmove/KartMovement_SetReverse.c is joined into kartmove/KartMovement.cpp as KartMovement::SetReverse, its first function (json key SetReverse__12KartMovementFUc -> KartMovement_SetReverse; car.cpp keeps calling the C name).
