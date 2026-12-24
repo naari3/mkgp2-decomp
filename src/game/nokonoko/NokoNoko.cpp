@@ -99,8 +99,7 @@ struct clNormal3D *g_nokonokoModels[4];
 Vec g_nokonokoHitPos;
 
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
-extern unsigned char Terrain_GetGroundHeight(Vec *pos, float *height, int a, int b);
-extern unsigned char Terrain_RaycastWall(Vec *from, Vec *to, Vec *hit, Vec *normal);
+#include "game/Terrain.h"
 extern float Vec3_Dot(Vec *a, Vec *b);
 extern float Vec3_Magnitude(Vec *v);
 extern void Vec3_Normalize(Vec *src, Vec *dst);
