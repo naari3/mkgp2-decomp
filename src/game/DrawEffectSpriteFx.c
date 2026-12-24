@@ -404,6 +404,7 @@ static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b,
 #define PARTICLES(self) ((BurstParticle *)(self)->target)  /* the effect keeps its particle array there */
 extern void HSD_StateInitDirect(int a, int flags);
 #include "game/MemoryManager_Alloc.h"
+#include "game/singleton/DrawManager.h"
 void ParticleBurst_Draw(DrawEffect *self);
 typedef struct PBVec3 {
     float x, y, z;
@@ -716,7 +717,7 @@ void ParticleBurst_Update(DrawEffect *self)
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = {0.0f, 0.0f, 1.0f};
     Mtx44_TransformVec3_ByValue__ParticleBurst(p, &g_drawEffectCamera.world[0][0], p);
-    clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager, (void (*)(void *))ParticleBurst_Draw, self, p.x, p.y, p.z, 0.0f);
+    clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(), (void (*)(void *))ParticleBurst_Draw, self, p.x, p.y, p.z, 0.0f);
 }
 
 void ParticleBurst_Draw(DrawEffect *self) {
@@ -1313,7 +1314,7 @@ void KartPair3ArmUpdate(ItemObject *self)
 void CarrotItemEffect_AddDraw(char *self) {
     Vec3 p = {0.0f, 0.0f, 1.0f};
     Mtx44_TransformVec3_ByValue__CarrotItemEffect_AddDraw(p, &g_drawEffectCamera.world[0][0], p);
-    clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager, (void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
+    clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(), (void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
 
@@ -1670,7 +1671,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
 void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
     Vec3 p = {0.0f, 0.0f, 1.0f};
     Mtx44_TransformVec3_ByValue__TwinSpriteOverlay(p, &g_drawEffectCamera.world[0][0], p);
-    clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager,
+    clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(),
                                     TwinSpriteOverlay_Render, self, p.x, p.y, p.z,
                                     0.0f);
 }

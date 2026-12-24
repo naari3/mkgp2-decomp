@@ -264,6 +264,8 @@ struct RCQuadEdges {
 
 #include "game/types/clCGameWC.h"
 #include "game/BootDispatcher.h"
+#include "game/singleton/ScreenEffect.h"
+#include "game/singleton/DrawManager.h"
 
 clCGameWC::clCGameWC() {
     Vec3 pos;
@@ -464,7 +466,7 @@ int clCGameWC::Update()
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
-    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (x41) {
         if (x44 == 0) {
             int t;
@@ -507,7 +509,7 @@ void clCGameWC::Draw()
 {
     if (x40) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Reset(DrawManager_Get());
             TransparentDraw_SortAndDispatch();
             scene->DebugFlush();
             SceneFog_Apply();
@@ -519,17 +521,17 @@ void clCGameWC::Draw()
             banana->Render();
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_EndFrame_NoOp(DrawManager_Get());
+            clDrawMan_Buckets_Dispatch(DrawManager_Get());
             environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
         HSD_StateInvalidate(0x7f);
     }
 }

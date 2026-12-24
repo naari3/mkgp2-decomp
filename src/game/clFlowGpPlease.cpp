@@ -38,6 +38,7 @@ int GetDisplayBufferIndex(void);
 #include "game/FlowGpPleaseItemInfo.h"
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->SetAlpha(tracks[0].value);
@@ -63,7 +64,7 @@ clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(37);
     active = 0; timer = 0; next = -1;
     SetupBgSprites(0);
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = MenuInput_Get();
     input->enabled = 1; input->held = 0; input->edge = 0;
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = 320.0f; sprite->y = 240.0f;

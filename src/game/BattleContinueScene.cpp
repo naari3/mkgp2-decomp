@@ -76,9 +76,6 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-static inline clRankLog *GetRankLog() {
-    return SINGLETON_INSTANCE(g_rankLog);
-}
 
 static inline void SetPcbMode(int mode) {
     clButtonLamp *m = PcbLink_GetInstance();
@@ -124,6 +121,7 @@ static inline void SetXY(Sprite *s, float x, float y) {
 }
 
 #include "game/ChoicePanelInline.h"
+#include "game/singleton/RankLog.h"
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     float timeLeft;
@@ -267,7 +265,7 @@ void clRsContinueTaskBT::Select() {
             state = 9;
             cursor = 1;
             {
-                clRankLog *log = GetRankLog();
+                clRankLog *log = RankLog_Get();
                 if (log) {
                     TitleStats_ResetRaceStagingState(log);
                 }
@@ -284,7 +282,7 @@ void clRsContinueTaskBT::Select() {
         ChoicePanel_Close(detail);
         state = 9;
         {
-            clRankLog *log = GetRankLog();
+            clRankLog *log = RankLog_Get();
             if (log) {
                 TitleStats_ResetRaceStagingState(log);
             }
@@ -376,7 +374,7 @@ void clRsContinueTaskBT::Update() {
                     state = 8;
                     waitStart = OSGetTime();
                     {
-                        clRankLog *log = GetRankLog();
+                        clRankLog *log = RankLog_Get();
                         if (log) {
                             RankLog_OnRoundComplete(log);
                             TitleStats_ResetRaceStagingState(log);

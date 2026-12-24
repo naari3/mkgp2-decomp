@@ -378,6 +378,8 @@ struct JointSet {
 #include "game/types/clRipple.h"
 #include "game/BootDispatcher.h"
 #include "game/JObjInline.h"
+#include "game/singleton/ScreenEffect.h"
+#include "game/singleton/DrawManager.h"
 
 /*
  * clCGameMR::clCGameMR: the mode's constructor. The goal line is built from
@@ -720,7 +722,7 @@ int clCGameMR::Update()
     this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
     this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
     this->hud->FrameUpdate();
-    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (this->finished != 0) {
         if (this->state == 0) {
             SetCoinCount(this->coins);
@@ -754,7 +756,7 @@ void clCGameMR::Draw()
         return;
     }
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         this->scene->DebugFlush();
         SceneFog_Apply();
@@ -788,16 +790,16 @@ void clCGameMR::Draw()
             DrawCardWalls();
         }
         this->coinBurst->Draw();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         this->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
         this->hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
     this->hud->DrawAll();
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
     HSD_StateInvalidate(0x7f);
 }

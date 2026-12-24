@@ -399,6 +399,7 @@ extern void SetSyncTarget(int id);
 
 #include "game/types/clFlowItem.h"
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 
 static inline void ItemMsg_Destroy(void) {
     if (g_flowCardFader != 0) {
@@ -410,7 +411,7 @@ static inline void ItemMsg_Destroy(void) {
 static inline InputState *GetInput(void) {
     /* inverted-cond spelling: false arm (li 0) lays out first, matching the
      * target's bne-to-value branch shape */
-    return SINGLETON_INSTANCE(g_pInputState);
+    return MenuInput_Get();
 }
 
 /* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
@@ -555,7 +556,7 @@ void RefillChoice::Update() {
         }
         phase = 0;
     } else {
-        InputState *input = SINGLETON_INSTANCE(g_pInputState);
+        InputState *input = MenuInput_Get();
         horizontal = input->dir;
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(this);
@@ -703,7 +704,7 @@ ItemGridState::ItemGridState() {
 }
 
 extern "C" void ItemGrid_Update(ItemGridState *self) {
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = MenuInput_Get();
     switch (self->phase) {
     case 0: break;
     case 1:
@@ -725,7 +726,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
     case 2: {
         float alpha = self->groups[3]->sprite->alpha;
         int textAlpha = (int)(255.0f * alpha);
-        int direction = SINGLETON_INSTANCE(g_pInputState)->dir;
+        int direction = MenuInput_Get()->dir;
         if (self->automatic) {
             alpha = 0.0f;
             direction = 1;
@@ -946,7 +947,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     int m;
     int q;
     if (self->doneFlag == 1) return;
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = MenuInput_Get();
     PlayerData *playerData = &g_playerData;
     switch (self->phase) {
     case 0: break;

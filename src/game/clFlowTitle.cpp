@@ -17,9 +17,6 @@ extern unsigned char g_flowTitleActive;
 #include "game/clGame.h"
 }
 
-static inline InputState *input_state() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
 
 static inline void CreateInputState() {
     InputState *p = (InputState *)Alloc(0x28);
@@ -52,6 +49,7 @@ clJobRunner *clAttract_Create(void);
 
 #include "game/types/clFlowTitle.h"
 #include "game/SpriteHandle.h"
+#include "game/MenuInput.h"
 
 clFlowTitle::clFlowTitle() {
     g_flowTitleActive = 1;
@@ -67,7 +65,7 @@ clFlowTitle::clFlowTitle() {
     g_continueAsBattleGuest = 0;
     g_continueAfterGpClear = 0;
     g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
-    if (input_state()) {
+    if (MenuInput_Get()) {
         StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
         StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
     }
@@ -81,7 +79,7 @@ clFlowTitle::~clFlowTitle() {
     }
     RaceFlow_ResetState_FullColdInit();
     RaceSlot_ResetAll();
-    if (input_state() == 0) {
+    if (MenuInput_Get() == 0) {
         CreateInputState();
     }
     StrPcb_ForceRun_Neutral(StrPcb_GetInstance());

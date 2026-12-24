@@ -222,18 +222,15 @@ void HitMessageOverlay_Destroy(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
+#include "game/singleton/RankLog.h"
+#include "game/singleton/ScreenEffect.h"
+#include "game/singleton/ItemBoxManager.h"
+#include "game/singleton/DrawManager.h"
 }
 
-static inline struct clDrawManager *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
 
-static inline clItemBoxManager *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
 
-static inline struct clScreenEffect *Transition() { return SINGLETON_INSTANCE(g_screenEffect); }
 
-static inline clRankLog *TitleStats(void)
-{
-    return SINGLETON_INSTANCE(g_rankLog);
-}
 
 static inline float QuantizeInput(float v)
 {
@@ -635,7 +632,7 @@ int clGameSingle::Update()
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer <= 0) {
                 g_pathManager->RefreshFinishPositions();
-                void *stats = TitleStats();
+                void *stats = RankLog_Get();
                 if (stats != 0) {
                     TitleStats_FinalizeRace_WithRankSnapshot(stats);
                 }
@@ -709,14 +706,14 @@ int clGameSingle::Update()
         if (JObj_IsForwardDotBelowThreshold(g_carObjects[0]->GetDriver(), &a, &b) == 1) {
             this->jyugemuReverse->SetState(1);
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
-            clRankLog *stats = TitleStats();
+            clRankLog *stats = RankLog_Get();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
             this->jyugemuReverse->SetState(0);
             RaceVoice_ResetOvertakeCountdown(g_carObjects[0]->GetDriver()->raceSlot);
-            clRankLog *stats = TitleStats();
+            clRankLog *stats = RankLog_Get();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
             }
@@ -768,7 +765,7 @@ int clGameSingle::Update()
     this->hud->SetBestLapTime(g_bestLapTime);
     this->hud->SetRacePosition(g_finalRacePosition);
     this->hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
-    TransitionEffect_Tick(Transition());
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         this->hud->ShowFinalLap();
@@ -812,7 +809,7 @@ int clGameSingle::Update()
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_raceEndExitTimer++;
-            stats = TitleStats();
+            stats = RankLog_Get();
             if (stats != 0) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
             }
@@ -823,7 +820,7 @@ int clGameSingle::Update()
             } else {
                 WeatherSystem_OnLap();
             }
-            clRankLog *stats = TitleStats();
+            clRankLog *stats = RankLog_Get();
             if (stats != 0) {
                 stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             }
@@ -837,7 +834,7 @@ int clGameSingle::Update()
     }
 
     this->hud->FrameUpdate();
-    clItemBoxManager_Update(ItemBoxMgr());
+    clItemBoxManager_Update(ItemBoxManager_Get());
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
         g_weatherSystem->Update();
@@ -856,7 +853,7 @@ void clGameSingle::Draw()
         return;
     }
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawMan());
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         this->scene->DebugFlush();
         SceneFog_Apply();
@@ -886,12 +883,12 @@ void clGameSingle::Draw()
         }
         g_carObjects[0]->Render(0);
         CoinRows_DrawTimed();
-        clItemBoxManager_Draw(ItemBoxMgr());
-        clDrawMan_EndFrame_NoOp(DrawMan());
-        clDrawMan_Buckets_Dispatch(DrawMan());
+        clItemBoxManager_Draw(ItemBoxManager_Get());
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         this->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(Transition(), 5);
-        TransitionEffect_RenderPass(Transition(), 3);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 3);
         if (IsRaceStarted() == 1) {
             this->hud->DrawMasked(g_hudPartMask0);
         }
@@ -902,13 +899,13 @@ void clGameSingle::Draw()
         this->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                    g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
         this->hud->DrawMasked(g_hudPartMask12);
-        TransitionEffect_RenderPass(Transition(), 2);
-        TransitionEffect_RenderPass(Transition(), 4);
-        TransitionEffect_RenderPass(Transition(), 6);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 6);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
-    TransitionEffect_RenderPass(Transition(), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
     if (this->overlay != 0) {
         ItemShowcase_Draw(this->overlay);
     }

@@ -706,6 +706,8 @@ struct PlayerDriver : KartDriver {
 #include "game/types/DemoVfx.h"
 #include "game/ItemEffectBus.h"
 #include "game/TornadoEffect.h"
+#include "game/singleton/ScreenEffect.h"
+#include "game/singleton/DrawManager.h"
 
 inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
     effect = 0;
@@ -1694,7 +1696,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         DrawRace();
     } else if (defeated != 0) {
         if (defeatDemo->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Reset(DrawManager_Get());
             TransparentDraw_SortAndDispatch();
             defeatDemo->scene->DebugFlush();
             SceneFog_Apply();
@@ -1704,15 +1706,15 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             Object_RenderJObjTree(demo->effect, 7);
             demoVfx->Draw();
             particles->Draw();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+            clDrawMan_EndFrame_NoOp(DrawManager_Get());
+            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
             defeatDemo->scene->Render();
         }
     } else {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Reset(DrawManager_Get());
             TransparentDraw_SortAndDispatch();
             scene->DebugFlush();
             SceneFog_Apply();
@@ -1721,22 +1723,22 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             env->RenderObjects_Timed();
             env->RenderSubsystemPass2_Timed();
             demoVfx->Draw();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+            clDrawMan_EndFrame_NoOp(DrawManager_Get());
+            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
             scene->Render();
         }
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
     HSD_StateInvalidate(0x7F);
 }
 
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         this->scene->DebugFlush();
         SceneFog_Apply();
@@ -1753,11 +1755,11 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         this->koopa->Draw();
         DrawEffect_TickAndCull();
         this->demoVfx->Draw();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         this->env->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
         this->scene->Render();
     }
 }
@@ -1771,14 +1773,14 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
  * as Draw() has it. */
 extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
     if (self->defeatDemo->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         self->defeatDemo->scene->DebugFlush();
         SceneFog_Apply();
         self->demoVfx->Draw();
         self->particles->Draw();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         self->defeatDemo->scene->Render();
     }
 }

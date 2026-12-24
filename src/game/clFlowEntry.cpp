@@ -32,11 +32,11 @@ struct InputManager *GetInputManager(void);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); int SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
+#include "game/MenuInput.h"
 extern BackupData g_backupData;
 unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
 }
-static inline InputState *input_state() { return SINGLETON_INSTANCE(g_pInputState); }
 
 clFlowEntry::clFlowEntry() {
     SetSyncTarget(7);
@@ -57,8 +57,8 @@ clFlowEntry::clFlowEntry() {
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         clean = 0;
     }
-    if (input_state()) {
-        InputState *input = input_state();
+    if (MenuInput_Get()) {
+        InputState *input = MenuInput_Get();
         input->enabled = 1;
         input->held = 0;
         input->edge = 0;
@@ -78,8 +78,8 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (input_state()) {
-        InputState *input = input_state();
+    if (MenuInput_Get()) {
+        InputState *input = MenuInput_Get();
         input->enabled = 0; input->held = 0; input->edge = 0;
     }
     if (sprite) Sprite_SetAnimParam((Sprite *)sprite, (short)g_entryPeerAnimIds[peers], 0x1B18);

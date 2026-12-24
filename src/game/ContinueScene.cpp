@@ -368,6 +368,7 @@ void HSD_StateInvalidate(unsigned int);
 
 void CardSession_AbortForService();
 #include "game/CardSession.h"
+#include "game/singleton/RankLog.h"
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
 clMnTaskInterface *clRsContinueTaskBT_Create(int);
@@ -414,7 +415,7 @@ void clRsContinue00::Update() {
         if (list->Count() <= 0) {
             done = 1;
             ItemDisplay_GetOrCreate()->Hide();
-            clRankLog *log = SINGLETON_INSTANCE(g_rankLog);
+            clRankLog *log = RankLog_Get();
             if (log) {
                 if (g_continueChosen == 1) {
                     TitleStats_ResetRaceStagingState(log);

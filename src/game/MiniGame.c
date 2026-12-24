@@ -632,6 +632,7 @@ struct clRankLog;
 extern struct clRankLog *g_rankLog;
 
 #include "game/PlayerDataCard.h"
+#include "game/singleton/RankLog.h"
 extern "C" void PlayerData_RecordCupClear(PlayerData *, int, int, int);
 extern "C" void PlayStats_OnMissionResult_Stub(void);
 extern "C" void Empty_NokoNokoHook(int, int, int);
@@ -669,7 +670,7 @@ static inline void CheckCard(int round, int cc, int cup) {
     }
 }
 int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7clCGameFUci */
-    struct clRankLog *hook = SINGLETON_INSTANCE(g_rankLog);
+    struct clRankLog *hook = RankLog_Get();
     int result = 0;
     int afterFinal = g_roundIndex > 3 ? 1 : 0;
     if (goal) {
