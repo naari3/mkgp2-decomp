@@ -1630,7 +1630,7 @@ and its `game/types/DataBuf.h` include went with them.
 
 ## By-value helpers moved to include/game/byvalue/ (12-24 23:05Z, fable thread)
 
-No function was renamed or moved. 65 units under src/game lost their own
+No function was renamed or moved. 60 units under src/game lost their own
 `X_ByValue` helper lines for eleven functions and include
 `game/byvalue/X.h` instead (same helper name, same macro). Of the units
 the port patches, DrawEffectCoinFx.c, DrawEffectKartFx.c,
