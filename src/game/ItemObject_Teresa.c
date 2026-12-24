@@ -444,7 +444,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
  * robbed kart, burst into pieces, tether back to the owner, orbit the kart
  * or fade away. */
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else

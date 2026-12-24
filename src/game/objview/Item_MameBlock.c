@@ -347,7 +347,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 }
 
 float g_mameBlockHeldScale = 2.0f;
-extern void SpriteSlot_InitNonLoop(void *, int);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern void Item_RenderHandheldByCharacter(ItemObject *, const Vec *, const Vec *, int, float);

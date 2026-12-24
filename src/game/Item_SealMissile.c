@@ -871,7 +871,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);

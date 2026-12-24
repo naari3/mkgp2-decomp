@@ -121,7 +121,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
-void SpriteSlot_InitNonLoop(void *, int);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 void Item_DecayVelocityScalar(struct ItemObject *, float);

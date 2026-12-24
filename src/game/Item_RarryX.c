@@ -10,7 +10,7 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 
-extern void SpriteSlot_InitLoop(void *slot, int id);
+extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
@@ -202,7 +202,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }

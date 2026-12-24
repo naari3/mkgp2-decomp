@@ -31,7 +31,7 @@ extern CameraView g_drawEffectCamera;
 void ItemObject_NullTick(ItemObject *);
 ItemObject *ItemObject_AllocFromPool(void (*)(ItemObject *));
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
-void SpriteSlot_InitNonLoop(void *, int);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 void SpriteSlot_Container_Free(ItemObject *);
 #ifdef __MWERKS__
 struct SpriteSlot;

@@ -93,7 +93,7 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 
 extern const FloatTriple g_hornHeldOffset;
 extern const FloatTriple g_hornHeldRotations;
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -1005,7 +1005,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * offset/rotation (kind 0x21 spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-extern void SpriteSlot_InitLoop(void *slot, int id);
+extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 extern void Effect_BindRes31or34_Init(struct DrawEffect *);
 #ifdef __MWERKS__
 extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *e, Vec pos, float scale, float alpha);

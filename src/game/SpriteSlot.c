@@ -489,53 +489,42 @@ C_REGION_END
 void* operator new(size_t);
 void operator delete(void*);
 
-struct SpriteSlotInit {
-    unsigned char active, state, opaque2[2];
-    clNormal3D* object;
-    unsigned char modelIndex;
-    signed char rowIndex;
-    unsigned char completed, opaqueB;
-    float frameOffset, speed;
-    unsigned char looping, opaque15[3];
-    float scale;
-    Vec position;
-};
 extern "C" {
 
-static inline float SpriteSlotInit_GetFrame(SpriteSlotInit *slot)
+static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot)
 {
-    const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->modelIndex].anims[slot->rowIndex];
-    return anim->start + slot->frameOffset;
+    const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->cls].anims[slot->anim];
+    return anim->start + slot->frame;
 }
 
 /* Selects an animation row and a frame offset inside it. Both initialisers
  * inline this with offset 0.0f; the addition survives, which a literal written
  * in place would not. */
-static inline void SpriteSlot_SelectRow(SpriteSlotInit *self, int row, float offset) {
+static inline void SpriteSlot_SelectRow(SpriteSlot *self, int row, float offset) {
     float frame;
-    self->rowIndex = row;
-    frame = offset + g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
-    if (g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end < frame)
-        frame = g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].end;
-    self->completed = 0;
-    self->frameOffset = frame - g_itemDescriptorTable[self->modelIndex].anims[self->rowIndex].start;
+    self->anim = row;
+    frame = offset + g_itemDescriptorTable[self->cls].anims[self->anim].start;
+    if (g_itemDescriptorTable[self->cls].anims[self->anim].end < frame)
+        frame = g_itemDescriptorTable[self->cls].anims[self->anim].end;
+    self->state = 0;
+    self->frame = frame - g_itemDescriptorTable[self->cls].anims[self->anim].start;
 }
 
-void SpriteSlot_InitLoop(SpriteSlotInit* self, unsigned char modelIndex)
+void SpriteSlot_InitLoop(SpriteSlot *self, unsigned char modelIndex)
 {
-    self->active = 0;
-    self->state = 0;
-    self->modelIndex = modelIndex;
+    self->flags = 0;
+    self->mode = 0;
+    self->cls = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     self->object->SetJObjFlagsAll(0x800);
     self->object->SetAnimSpeed(0.0f);
     self->speed = 1.0f;
-    self->looping = 1;
-    self->scale = 1.0f;
-    GetSpawnPosition(&self->position, 1.0f, 1.0f, 1.0f);
+    self->animated = 1;
+    self->alpha = 1.0f;
+    GetSpawnPosition((Vec *)&self->r, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
-        float scaleFrame = SpriteSlotInit_GetFrame(self);
+        float scaleFrame = SpriteSlot_GetRowFrame(self);
         clNormal3D_SetAnimLoop(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
         self->object->SetAnimSpeed(0.0f);
@@ -551,20 +540,20 @@ C_REGION_END
 
 extern "C" {
 
-void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
+void SpriteSlot_InitNonLoop(SpriteSlot *self, unsigned char modelIndex)
 {
-    self->active = 0;
-    self->state = 1;
-    self->modelIndex = modelIndex;
+    self->flags = 0;
+    self->mode = 1;
+    self->cls = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     self->object->SetAnimSpeed(0.0f);
     self->speed = 1.0f;
-    self->looping = 1;
-    self->scale = 1.0f;
-    GetSpawnPosition(&self->position, 1.0f, 1.0f, 1.0f);
+    self->animated = 1;
+    self->alpha = 1.0f;
+    GetSpawnPosition((Vec *)&self->r, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
-        float scaleFrame = SpriteSlotInit_GetFrame(self);
+        float scaleFrame = SpriteSlot_GetRowFrame(self);
         clNormal3D_SetAnimLoop(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
         self->object->SetAnimSpeed(0.0f);

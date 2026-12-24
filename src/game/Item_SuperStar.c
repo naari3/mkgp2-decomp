@@ -91,7 +91,7 @@ static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect
 #endif
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec pos, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(self, &pos, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 #ifdef __MWERKS__

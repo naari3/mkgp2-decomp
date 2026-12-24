@@ -77,7 +77,7 @@ extern void JointByName_GetWorldPosition(Vec *, struct SpriteSlot *, const char 
 static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char *name) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, holder, name); return port_ret; }
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
-extern void SpriteSlot_InitNonLoop(void *, int);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *);
 

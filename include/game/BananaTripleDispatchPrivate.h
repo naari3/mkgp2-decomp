@@ -12,7 +12,7 @@ extern const char g_bananaHitJointName[];
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 struct DrawEffect;
 #include "game/DrawEffectSpawn.h"
-extern void SpriteSlot_InitNonLoop(void *, int);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
