@@ -1,9 +1,10 @@
+#include "game/types/clCamera.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
 extern "C" {
-void *GetCourseScene3D();
+struct clCamera *GetCourseScene3D();
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 #include "game/PCBCheck.h"
@@ -66,7 +67,7 @@ unsigned char LakituStart::UpdateCountdown() {
         if (hold > 0) return 1;
     }
     g_lakituDropStarted = 1;
-    void *cam = GetCourseScene3D();
+    clCamera *cam = GetCourseScene3D();
     if (cam) {
         Vec3f offset, result;
         Vec3f eye, at, dir;
