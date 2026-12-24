@@ -162,7 +162,7 @@ static const IconPos s_iconPos[8] = {
 /* ISESlot (item at 0x18) and its ItemObject (sprite.object at 0x18). The
  * real headers are not included: ItemObject.h brings KartDriver.h, whose
  * Vec3c makes this unit emit a weak Vec3c_Dtor the binary does not have. */
-struct NkModel { char pad[0x18]; void *model; };
+struct NkModel { char pad[0x18]; struct clNormal3D *model; };
 struct NkSlot { char pad[0x18]; NkModel *obj; };
 struct IconSet {
     ResCtrl icons[8];
@@ -209,7 +209,7 @@ void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
 NkSlot *KartItem_GetCurrentISESlot(struct KartDriver *);
-HSD_JObj *ResolveJointByName(void *model, const char *name);
+HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
