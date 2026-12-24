@@ -33,7 +33,7 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 long long OSGetTime(void);
 #include "game/clGame.h"
-float CalcSoundDirection(KartDriver *render, PathManager *path, float *steer, int flag);
+#include "game/CalcSoundDirection.h"
 int GetCoinMilage(PlayerData *playerData);
 void PathManager_UpdateAll(PathManager *path);
 void Jyugemu_Flag_Tick(void *flag);
