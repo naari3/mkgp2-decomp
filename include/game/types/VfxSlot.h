@@ -10,7 +10,7 @@ struct VfxSlot {
     /* 0x000 */ unsigned char active;  /* also: flags */
     /* 0x001 */ unsigned char kind;
     /* 0x002 */ unsigned char pad_002[0x2];
-    /* 0x004 */ void *slot;  /* also: effect, model */
+    /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot_BindResource acquires */
     /* 0x008 */ signed char resource;
     /* 0x009 */ unsigned char pad_009[0x1];
     /* 0x00A */ unsigned char animDone;  /* also: playing */

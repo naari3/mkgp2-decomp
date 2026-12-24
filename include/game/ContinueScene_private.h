@@ -41,20 +41,9 @@ extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
 extern PlayerData g_playerData;
-extern const char lbl_806DC020[4];
-extern const char ContinueScene_rodata_803F0848[];
-extern const char ContinueScene_rodata_803F0860[];
-extern const char lbl_803EFEA0[];
 extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern const float lbl_806DC024;
-extern const float lbl_806DC028;
-extern const float lbl_806DC02C;
-extern const float lbl_806DC030;
-extern const float lbl_806DC014;
-extern const float lbl_806DC010;
-extern const float lbl_806DC00C;
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
@@ -75,7 +64,7 @@ void RankLog_OnRoundComplete(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
-unsigned char PlayerData_HasReachedRound(void *data, int cc, int cup, int mode);
+unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int mode);
 }
 
 static inline clTimerDisp *ItemMsg_Get() {

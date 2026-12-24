@@ -3,8 +3,8 @@
 #include "game/ContinueScene_private.h"
 #include "game/types/clMnCardClasses.h"
 
-// The destructor owns the vtable in ContinueScene.cpp. Draw and Update
-// retain their independently matched compiler settings in separate units.
+// The task of the continue screen (ContinueScene.cpp). The destructor is
+// its key function.
 struct clRsContinueTask : clMnCardT0Interface {
     virtual ~clRsContinueTask();
     virtual void Finish();

@@ -47,7 +47,7 @@ unsigned char IsRaceStarted(void);
 float CalcSoundDirection(::KartDriver *render, ::PathManager *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 int GetDisplayBufferIndex(void);
-void PathManager_UpdateAll(void *path);
+void PathManager_UpdateAll(::PathManager *path);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void ItemObjectManager_Update(void);

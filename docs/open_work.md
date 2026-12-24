@@ -469,13 +469,15 @@ MapAnim
   `sample` into one expression.
 - **ChoicePanel units (12-24):** ChoicePanelInline.h uses literals now;
   BattleContinueScene, clMnCardT01, clFlowEntryBT, CardCreditFlow,
-  clFlowEntry and resultscene_nm1 own their pools. ContinueScene and
-  clFlowCard are left (docs/thread_tips.md, "ChoicePanelInline.h with
+  clFlowEntry, resultscene_nm1 and ContinueScene own their pools.
+  clFlowCard is left (docs/thread_tips.md, "ChoicePanelInline.h with
   literals").
 - **ContinueScene, CardCreditFlow, clMnCardT01** share one pool shape (244 450
   400, conversion, 193 346 454, 60): the prompt layout calls. ContinueScene
-  also needs "" in .sdata2 (no -rostr today) and gets the weak ChoicePanel
-  constants. MapAnim landed (an ordinary StepTrack after Update).
+  is done (12-24: one file with its scene, task Update and Draw; see
+  docs/thread_tips.md "A unit that reads its strings off another unit's
+  first object is the tail of that file"). MapAnim landed (an ordinary
+  StepTrack after Update).
 - **CardPrintFlow**: its autodata defines named g_nameKeys*Ptr objects.
 - **clEnemyRunInterface**: a dynamic initializer reads lbl_806DA548.
 - **clCardErrCheck**: needs the RTTI string clYTaskManager<clMnTaskInterface>;
@@ -586,16 +588,7 @@ first and its conversion constants after them (measured), and
 TextRenderer_DrawEntry, the first function, converts signed first, so the two
 conversion constants were made by a function ahead of it that is not in the
 image; integer zeros for the three LOD arguments change nothing),
-sdata2_806DBFE0 (BattleContinueScene + ContinueScene; ContinueScene's .data
-changes with literals. Looked at 12-24, fable thread: the six short strings
-at the head are read only by the tables in rodata_803EFEA0, ContinueScene
-reads 0x806DC00C..0x806DC038 and BattleContinueScene the last two words.
-`OWN_POOL_RUN=0x806DC00C tools/own_pool.py game/ContinueScene.cpp` compiles
-conversion constant, "", 60, 346, 454, 400, 450, 193, 244 where the target
-has 244, 450, 400, conversion constant, "", 60, 346, 454, 193: the back and
-front handle positions were numbered first and in the other order, and the
-unit's object pools more than the run, so the unit boundaries around
-ContinueSceneDraw/Tick come first).
+sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 
 **.data/.rodata/.sdata objects**:
 - Remnants with no reader, kept for their bytes: data_803F776C,
@@ -620,12 +613,9 @@ ContinueSceneDraw/Tick come first).
   clHidaka_test13 "13:Prx Test2", and DbgScene00_SpriteViewer_Ctor builds
   the menu itself); so are the helpers named after them
   (DbgScene03_TplTest_* work on clHidaka_test02, the map viewer).
-- Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
-  sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
-  ContinueSceneTick). The hand-built type info of RsContinue00 (names,
-  base lists, RTTI records; data_804EEF78 and the rest of sdata_806D0970) is
-  emitted by SceneRoleRender.cpp since 12-24 (RODATA_ALIGN4_TUS in
-  configure.py). What is left waits for ContinueScene's own pool (above).
+- Continue screen: done 12-24. rodata_803EFEA0, rodata_803F0824,
+  rodata_803F08B4, sdata_806D0970 and sdata2_806DBFE0 are ContinueScene.cpp's
+  own sections (shared header tables, string literals, pool).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
@@ -730,9 +720,10 @@ is.
   tag inside its C region, and a struct clNormal3D * there clashes with the
   C++ class defined later.
 - DrawEffect callbacks defined on their own views keep a
-  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: CharaPop12_SpawnAll
-  (void *), TripleBladeRing_Update (the ring's tail from 0xD4 is not
-  DrawEffect's), CelebPop17_Update and DrawEffect_NoopUpdate (void).
+  (DrawEffectCallback) cast at DrawEffect_SpawnDirect: TripleBladeRing_Update
+  (the ring's tail from 0xD4 is not DrawEffect's) and DrawEffect_NoopUpdate
+  (void). CharaPop12_SpawnAll and CelebPop17_Update take the DrawEffect
+  since 12-24 11:30Z (lane 2).
   Item_Tick_Magnet.c still declares TripleBladeRing_SetWorldYaw with
   DrawEffect * for the same reason.
 
@@ -742,17 +733,22 @@ is.
   runtime, `HSD_SaveContext`): `docs/agents/asm_fn_split_20261109.md`.
 - PC-only behaviour, renderer or platform code: that is mkgp2-pc.
 
-## void * redeclarations left (lane 1, 12-24 09:50Z)
+## void * redeclarations left (lane 1, 12-24 09:50Z, updated 11:10Z)
 
-`python3 -I tools/helpers/redecl_void_params.py` counts 229 (1227 at 07:08Z).
-Lane 1's types that stay, with the reason (details in
-docs/notes/function_renames.md, 12-24 lines):
+`python3 -I tools/helpers/redecl_void_params.py` counts 127 at 11:05Z (229 at
+09:50Z, 1227 at 07:08Z). Lane 1's types that stay, with the reason (details
+in docs/notes/function_renames.md, 12-24 lines):
 
 | Type / functions | Count | Why it stays |
 |---|---|---|
-| clCSSceneAttract.cpp locals (TornadoEffect, TextManager, ItemEffectBus, NamCamTexture, FlashOverlay, clCSModel, CObj_*) | ~35 | The unit's order tables (extab_order 94, text_order 96) and view structs; including types/clCSPartsPlayDemo.h already moves the DOL. Do it together with that unit's order work. |
-| clRom / Archive_GetCurrent, clRom_Release | 5 | clNormal3D::archive is void *. |
+| clCSSceneAttract.cpp: RaceCam, RaceCamera, VObj views (clItemBoxManager_Update, SetActiveCamera there), FlashOverlay, NamCamTexture | ~10 | RaceCam's comment: typed as clACamera the unit emits clACamera's inline destructor elsewhere. The clNormal3D, LObjList, TextManager, CObj_*, SprScene, CoinSystem and get_title_name ones are typed since 11:00Z. |
+| csSceneCoinMilage.cpp TexMgr_* / TextRenderer_Draw | 6 | Its TextSprite members passed as `text.tm()` move the DOL (12-24 11:08Z try); a plain cast would only hide the view. |
+| ClSoundVec (clsound_spatial_private.h, ClSound.h) | 1 type | ClSound.h with `struct Vec` clashes on the host with dolphin/mtx.h's anonymous `Vec` typedef (CardCreate_Page.cpp, ClSound.c). |
+| WeatherSystem.cpp SoundMgr_* / ClSound_* | 3 | Including ClSound.h there gives a multiply-defined g_weatherSystem at link; ClSound.h's comment says the unit keeps its own prototypes. |
+| clRom / Archive_GetCurrent, clRom_Release | 5 | Lane 2 types the archive fields of clNormal3D, clCamera and LObjList as clRom * (push 12-24 11:37Z). |
+| PathManager_UpdateAll | (counted) | Callers now use PathManager * as PathManager.h; the definition keeps its UpdateManager view, so the tool still counts them. |
+| NamCamTexture / NamCamTexture_Restore (clTPLLoad.h void *) | 4 | Each caller passes its own wrapper of the 0x4C-byte texture state: TransitionRenderState<T> (opaque bytes with an inline constructor), NamCamFlow's NamCamByteHolder (deletes it as bytes, so no destructor call), G2DLoad's G2DGXState (out-of-line destructor) and a clCSSceneAttract local. NamCamTexture has a user destructor, so putting it in those places changes what each unit emits; take each wrapper with its unit's order work. |
 | CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
-| clLineManager / CourseData_* | 3 | GroundedWaypoint vs Waypoint views, ResolveByKey's second parameter (handed to lane 3). |
-| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot) | ~6 | Debug console with per-function view namespaces. |
-| SpriteSlotInit, clEnemyThink | 28 + | Postponed (12-24 split). |
+| clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot, Archive_GetCurrent) | ~6 | Debug console with per-function view namespaces. |
+| TaMode_FrameUpdate tafu views left | 4 | g_taGhostCursor, g_taGhostFrameCount / g_taGhostFrame and g_taIdleSince* are signedness views (unsigned int vs int / unsigned long). g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
+| clEnemyThink | | Postponed (12-24 split). SpriteSlotInit is gone (lane 2, 12-24 10:07Z): the initialisers take the SpriteSlot. |

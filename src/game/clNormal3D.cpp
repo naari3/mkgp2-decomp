@@ -1435,7 +1435,7 @@ extern "C" int Object_DriveAnimMatrix(clNormal3D *self)
 extern "C" {
 /* Observed Normal3D loading fields and asset-row pointer layout only. */
 
-extern void clModelM_Construct(AnimRow*, void**, HSD_JObj**);
+extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
 extern HSD_JObj* HSD_JObjLoadJoint(void*);
 extern int clNormal3D_FlattenJObjTree(HSD_JObj *, HSD_JObj**, int);
 #include "game/Debug.h"
@@ -1563,7 +1563,7 @@ int clNormal3D_FlattenJObjTree(HSD_JObj* jobj, HSD_JObj** table, int index)
 
 extern "C" {
 
-extern void Object_ReleaseAnimResource_Impl(void *anim_resource);
+extern void Object_ReleaseAnimResource_Impl(struct clRom *archive);
 
 void clNormal3D::ReleaseAnimResource()
 {

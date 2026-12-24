@@ -6928,6 +6928,50 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A unit that reads its strings off another unit's first object is the tail of that file (12-24, fable thread)
+
+ContinueScene.cpp and ContinueSceneTick.cpp read three texts as
+`lbl_803EFEA0 + 0x768 / 0x984 / 0x998`, and 0x803EFEA0 was the start of an
+autodata file two units in front of them, with SceneRoleRender.cpp's .rodata
+in between. The base of such reads is the start of the file's own .rodata, so
+everything from there to the last string is one file: SceneRoleRender.cpp
+(the scene clRsContinue00), ContinueSceneDraw.cpp, ContinueSceneTick.cpp and
+ContinueScene.cpp are imamura/RsContinue00.cpp, now `game/ContinueScene.cpp`.
+
+- Source order is the reverse of .text (-inline deferred): CoinCounter, the
+  task (constructor .. Confirm, Update, Draw), then the scene (constructor,
+  destructor, Create, Destroy, Update, Draw). Every function compiled the
+  same on the first try; the three pieces had been matched under three
+  different flag sets (GC/1.3.2 without deferred for Update and Draw).
+- What had blocked the join on 12-04, "the jump table of Update lies in
+  front of the task's table, a deferred file puts it behind": true for a
+  file with one class. At the end of the file MWCC writes the table of the
+  class queued last, then generates every function, then the tables queued
+  earlier. With the scene in the file its table (key function read last) is
+  the one written first, the jump table comes with Update, and the task's
+  table follows. A jump table between two tables in .data is this picture.
+- .rodata needs nothing by hand: speed_curves.h, a zero vector,
+  shared_param_table.h and popup_tables.h in CardCreditFlow.cpp's order,
+  g_continueCreditFormats behind them (its two texts are written when the
+  initialiser is read), then the literals. "Please insert" at +0x768 is the
+  popup table's text, reused by the literal in CoinCounter::Draw.
+- .sdata2: the popup tables' six short texts, then the file's literals in
+  generation order. The constants only the weak ChoicePanel functions use
+  sit between them in the object and the linker drops them.
+- Three post-processing entries went away with the join (data alignment of
+  ContinueScene and ContinueSceneTick, .rodata alignment of
+  SceneRoleRender): units that need their alignment pinned are a hint that
+  the boundary is inside a file.
+- tools/postprocess_sdata2.py exported a literal of a discarded weak
+  function as `g_continueTimerStart`: the raw offset of its load matched a
+  load of that .sbss variable in the target object. Owned names are now
+  taken only when symbols.txt places them in .sdata2.
+- `extab_padding` holds one fill per gap of the unit's extab, in order: the
+  joined unit has three (`b"\xC7\x02" * 3`).
+- For the json block of a joined unit: keep the function renames and the
+  `__RTTI__` renames, drop every `@N` line (cross-unit `extern:` names are
+  not needed inside one unit) and run `tools/extab_renumber.py --write`.
+
 ## Strings read as base + offset are the unit's own literals (12-24, fable thread)
 
 DbgMenu.cpp read 28 strings as `STR(0x574)` off `g_tplTestStageNames`,

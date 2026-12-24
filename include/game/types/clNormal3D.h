@@ -23,10 +23,10 @@ struct clNormal3D {
                            * when set, the getters use it, not the root joint */
     float (*animMtx)[4];  /* +0x1c: the same, set by SetAnimBinding */
     Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */
-    void *archive;        /* +0x24 */
+    struct clRom *archive;  /* +0x24: the .dat FileLoader_Open loaded */
     AnimRows *sceneData;  /* +0x28: the archive's public symbol */
     HSD_JObj *root;       /* +0x2c */
-    void *model;          /* +0x30 */
+    HSD_JObj *model;      /* +0x30: built by clModelM_Construct; used instead of root when set */
     AnimRow *row;         /* +0x34: the attached animation */
     unsigned char flag_38;        /* +0x38 */
     unsigned char flag_39;        /* +0x39 */

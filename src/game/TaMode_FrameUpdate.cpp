@@ -159,11 +159,6 @@ extern "C" {
 extern char __vt__11clGameWorld[];
 extern struct WeatherSystem *g_weatherSystem;
 extern clCarObject *g_carObjects[];
-#ifdef __MWERKS__
-extern void *g_itemSelects[];
-#else /* this namespace sees g_itemSelects with another type: a view of the same object */
-static void * *const g_itemSelects = (void * *)::g_itemSelects;
-#endif
 extern struct PathManager *g_taPathManager;
 extern clCarObject *g_taGhostCar;
 extern void *g_taGhostFileData;

@@ -30,8 +30,8 @@ struct HSD_JObj;
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char*);
 
 
-void *GetTextureByIdAndLang(int, int);
-void TexMgr_SetTexture(void*, void*, ...);
+const char *GetTextureByIdAndLang(int, int);
+void TexMgr_SetTexture(struct TextManager *, const char *, ...);
 void TexMgr_SetPos(struct TextManager*, float, float);
 int isJapanese();
 }

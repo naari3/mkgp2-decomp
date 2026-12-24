@@ -245,7 +245,7 @@ void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); int FlowTimer_Set(float);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
-unsigned char PlayerData_IsCurrentCupStageCleared(void *);
+unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
 void FlowCoinDisplay_Show(int);
 }
 

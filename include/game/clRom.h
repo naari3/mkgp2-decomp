@@ -9,12 +9,13 @@
 extern "C" {
 #endif
 
-void* Archive_GetCurrent(void*);
+struct clRom;
+void* Archive_GetCurrent(struct clRom *);
 int *DVDFile_LoadSync(char *path);
 struct clRom *FileLoader_Open(const char *path);
 void SetResourceLoadingFlag(int);
 void clRom_PurgeAll(void);
-void clRom_Release(void*);
+void clRom_Release(struct clRom *);
 
 #ifdef __cplusplus
 }

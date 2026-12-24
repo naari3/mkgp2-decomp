@@ -24,7 +24,7 @@ extern Vec g_playDemoEye, g_playDemoInterest;
 int BattleRoulette_TickAndGetCounter();
 struct RaceContextSlot *GetRaceContextPtr(void);
 struct KartDriver;
-float CalcSoundDirection(struct KartDriver *, void *, float *, int);
+float CalcSoundDirection(struct KartDriver *, struct PathManager *, float *, int);
 int KartMovement_GetCurrentItemId(struct KartDriver *);
 unsigned char IsRaceStarted();
 #include "game/car.h"
@@ -34,7 +34,7 @@ Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *, Vec *, Vec *);
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
-void PathManager_UpdateAll(void *);
+void PathManager_UpdateAll(struct PathManager *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
 #include "game/TransitionEffect.h"
