@@ -2647,56 +2647,69 @@ static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *
     CmuMtxFromQuat(b, &q);
     CmuMtxMul(a, b, t, row);
 }
-/* fakematch (hand): the whole body is one always-inline function, its locals
- * are declared in reverse (bus last), the row pointer is created before the
- * matrix is filled and handed to the multiply by value, and the quaternion
- * lives in a nested inline. Every local is then a compiler temporary: they
- * get their registers in the target's order (guard r30, obj/ev/sl2 r27,
- * id r26, row r26), and the copy `row = row` between two temporaries is
- * coalesced away, which makes the compiler schedule that block a second
- * time after register allocation (the order of the seven adds).
- * natural: unknown; most likely the original is built from nested inline
- * member functions (guard update, item hit, matrix copy and operator*),
- * which yields the same temporaries. */
-#pragma push
-#pragma always_inline on
-static inline void CmuMainBody(clCarObject *self, void *arg) {
+/* RunCollisionSweep is generated here, before MainUpdate, so that its file's
+ * .text and <vector>'s (its std::vector<bool>) are created before CmuQuat.h's
+ * (MainUpdate's pending Quat_Dtor). The target generated it right after
+ * MainUpdate (its extab entry follows MainUpdate's), so the extab order is
+ * still declared (tools/extab_order.json). */
+#include "src/game/car_clCollPlayer.inc"
+/* fakematch (hand): MainUpdate expands CmuStateBody and CmuUpright only
+ * under `inline_max_size(2000)` (1600 is too small); the body is otherwise
+ * written as it reads. The registers need CmuStateBody's locals in this
+ * order (id, sl2, ev, obj, ...): an inline function's locals become
+ * temporaries in reverse declaration order, the colouring takes the highest
+ * vreg first, and the target's order is bus, slot, guard, obj, ev, sl2, id,
+ * row (docs/thread_tips.md "car.cpp generation order: one list, no
+ * contradiction"). CmuUpright keeps the row pointer created before the
+ * matrix is filled and hands it to CmuRotateByAxis by value: the copy
+ * between two temporaries is coalesced away, which makes the compiler
+ * schedule that block a second time after register allocation (the order
+ * of the seven adds).
+ * natural: unknown; the limit says CmuStateBody is one inline function of
+ * more than 1600 estimated nodes (it calls ItemEffectTable::Apply, which
+ * the target does not expand, so in the original Apply is either not inline
+ * or not visible there). */
+static inline void CmuUpright(clCarObject *self) {
+    float t[16]; CmuMtx b; CmuMtx a2;
+    KartMovement *mv = self->movement.p;
+    const float *row = a2.f;
+    a2.f[0] = mv->previous[0][0];
+    a2.f[1] = mv->previous[0][1];
+    a2.f[2] = mv->previous[0][2];
+    a2.f[3] = mv->previous[0][3];
+    a2.f[4] = mv->previous[1][0];
+    a2.f[5] = mv->previous[1][1];
+    a2.f[6] = mv->previous[1][2];
+    a2.f[7] = mv->previous[1][3];
+    a2.f[8] = mv->previous[2][0];
+    a2.f[9] = mv->previous[2][1];
+    a2.f[10] = mv->previous[2][2];
+    a2.f[11] = mv->previous[2][3];
+    a2.f[12] = mv->previous[3][0];
+    a2.f[13] = mv->previous[3][1];
+    a2.f[14] = mv->previous[3][2];
+    a2.f[15] = mv->previous[3][3];
+    if (a2.f[5] < (float)cos(0.7853981852531433)) {
+        Vec3c axis;
+        Vec3c colY;
+        Vec3c up;
+        PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
+        PfsVecSet(&up, 0.0f, 1.0f, 0.0f);
+        PfsVecSet(&colY, a2.f[4], a2.f[5], a2.f[6]);
+        CmuVecCross(&axis, &colY, &up);
+        PfsVecNormalize(&axis);
+        CmuRotateByAxis(&a2, &b, t, row, &axis);
+        self->movement.p->SetRotation(a2.f);
+    }
+}
+static inline void CmuStateBody(clCarObject *self, ItemEffectBus *bus) {
     int id;
     ItemSecondaryLane *sl2;
     int ev;
     clCarObject *obj;
     int state;
     ItemStateBlock *guard;
-    ItemSecondaryLane *slot;
-    ItemEffectBus *bus;
 
-    bus = self->driver->itemBus;
-    ItemEffectBus_SnapshotAndFullReset(bus);
-    (self)->ProcessWarp();
-    if (self->coinCount < self->driver->coins) {
-        TornadoEffect_StartWarpTransit(self->tornado.p);
-    }
-    self->coinCount = self->driver->coins;
-    self->steerInput = EffectSpeed_TickAndGet(self->steering.p);
-    self->steerInput = Saturate_Double(self->steerInput, -1.0f, 1.0f);
-    EffectSpeed_TickTimer(self->speed.p);
-    if (self->itemHitCooldown > 0 || ItemStateGuard_IsActive(self->stateBlock->guard.p) == 1) {
-        if (self->itemHitCooldown > 0) {
-            self->itemHitCooldown--;
-        }
-        ItemEffectBus_OrMask(bus, 0x0080000000000000ULL);
-    } else {
-        ItemEffectBus_ClearMask(bus, 0x0080000000000000ULL);
-    }
-    if (self->kartHitCooldown > 0) {
-        self->kartHitCooldown--;
-        ItemEffectBus_OrMask(bus, 0x0040000000000000ULL);
-    } else {
-        ItemEffectBus_ClearMask(bus, 0x0040000000000000ULL);
-    }
-    if (self->wallHitCooldown > 0) {
-        self->wallHitCooldown--;
-    }
     guard = self->stateBlock.p;
     if (guard->curItemId < 0) {
         state = 0;
@@ -2757,75 +2770,81 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         }
         break;
     }
-    case 0: {
-        float t[16]; CmuMtx b; CmuMtx a2;
-        KartMovement *mv = self->movement.p;
-        const float *row = a2.f;
-        a2.f[0] = mv->previous[0][0];
-        a2.f[1] = mv->previous[0][1];
-        a2.f[2] = mv->previous[0][2];
-        a2.f[3] = mv->previous[0][3];
-        a2.f[4] = mv->previous[1][0];
-        a2.f[5] = mv->previous[1][1];
-        a2.f[6] = mv->previous[1][2];
-        a2.f[7] = mv->previous[1][3];
-        a2.f[8] = mv->previous[2][0];
-        a2.f[9] = mv->previous[2][1];
-        a2.f[10] = mv->previous[2][2];
-        a2.f[11] = mv->previous[2][3];
-        a2.f[12] = mv->previous[3][0];
-        a2.f[13] = mv->previous[3][1];
-        a2.f[14] = mv->previous[3][2];
-        a2.f[15] = mv->previous[3][3];
-        if (a2.f[5] < (float)cos(0.7853981852531433)) {
-            Vec3c axis;
-            Vec3c colY;
-            Vec3c up;
-            PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
-            PfsVecSet(&up, 0.0f, 1.0f, 0.0f);
-            PfsVecSet(&colY, a2.f[4], a2.f[5], a2.f[6]);
-            CmuVecCross(&axis, &colY, &up);
-            PfsVecNormalize(&axis);
-            CmuRotateByAxis(&a2, &b, t, row, &axis);
-
-            self->movement.p->SetRotation(a2.f);
-
-        }
+    case 0:
+        CmuUpright(self);
         break;
-    }
     default:
         ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
         break;
     }
-    (self->effectTable.p)->TickLanes();
+}
+/* MainUpdate's own table is the hand-written one (exceptions off inside the
+ * body); Quat_Dtor, generated after it when the next definition starts, gets
+ * its compiler entry because exceptions are on again there. */
+#pragma push
+#pragma inline_max_size(2000)
+void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
+#pragma exceptions off
+    ItemEffectBus *bus;
+    ItemSecondaryLane *slot;
+
+    bus = this->driver->itemBus;
+    ItemEffectBus_SnapshotAndFullReset(bus);
+    this->ProcessWarp();
+    if (this->coinCount < this->driver->coins) {
+        TornadoEffect_StartWarpTransit(this->tornado.p);
+    }
+    this->coinCount = this->driver->coins;
+    this->steerInput = EffectSpeed_TickAndGet(this->steering.p);
+    this->steerInput = Saturate_Double(this->steerInput, -1.0f, 1.0f);
+    EffectSpeed_TickTimer(this->speed.p);
+    if (this->itemHitCooldown > 0 || ItemStateGuard_IsActive(this->stateBlock->guard.p) == 1) {
+        if (this->itemHitCooldown > 0) {
+            this->itemHitCooldown--;
+        }
+        ItemEffectBus_OrMask(bus, 0x0080000000000000ULL);
+    } else {
+        ItemEffectBus_ClearMask(bus, 0x0080000000000000ULL);
+    }
+    if (this->kartHitCooldown > 0) {
+        this->kartHitCooldown--;
+        ItemEffectBus_OrMask(bus, 0x0040000000000000ULL);
+    } else {
+        ItemEffectBus_ClearMask(bus, 0x0040000000000000ULL);
+    }
+    if (this->wallHitCooldown > 0) {
+        this->wallHitCooldown--;
+    }
+    CmuStateBody(this, bus);
+    (this->effectTable.p)->TickLanes();
     {
-        slot = self->secondary.p;
+        slot = this->secondary.p;
         CmuSlotTick(slot);
     }
-    (self)->UpdateCoinBonus();
-    self->input.p->PushSample(0, self->steerInput, self->accelInput, self->brakeInput);
-    self->input.p->TickAndDetectAndClear();
-    if (self->raceStarted == 1) {
-        if (self->input.p->GetDetectedFlag() == 1) {
-            if ((self->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
-                SoundObj_PlaySE(self->audio.p, 1);
-                if (self->movement.p->TryJump(1.0f) != 0) {
+    this->UpdateCoinBonus();
+    this->input.p->PushSample(0, this->steerInput, this->accelInput, this->brakeInput);
+    this->input.p->TickAndDetectAndClear();
+    if (this->raceStarted == 1) {
+        if (this->input.p->GetDetectedFlag() == 1) {
+            if ((this->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
+                SoundObj_PlaySE(this->audio.p, 1);
+                if (this->movement.p->TryJump(1.0f) != 0) {
                     void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
-                        TitleStats_IncTotalRaces(t, self->kartSlot);
+                        TitleStats_IncTotalRaces(t, this->kartSlot);
                     }
-                    SoundObj_PlaySE_Direct(self->audio.p, 0x56);
-                    SetAnimSpin(self->driver.p);
-                    TornadoEffect_SuppressTireEffect(self->tornado.p);
-                    self->hopping = 1;
+                    SoundObj_PlaySE_Direct(this->audio.p, 0x56);
+                    SetAnimSpin(this->driver.p);
+                    TornadoEffect_SuppressTireEffect(this->tornado.p);
+                    this->hopping = 1;
                 }
-            } else if (self->isPlayer != 0) {
-                SoundObj_PlaySE_Direct(self->audio.p, 0x9e);
+            } else if (this->isPlayer != 0) {
+                SoundObj_PlaySE_Direct(this->audio.p, 0x9e);
             }
         }
     }
-    (self)->PerFrameStep(arg);
-    (self)->Tick();
+    this->PerFrameStep(arg);
+    this->Tick();
     InputMgr_GetPlayer(GetInputManager(), 0);
     {
         clCollPlayer *m;
@@ -2833,22 +2852,6 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         m->RunCollisionSweep();
     }
     ItemEffectBus_TickTornadoCooldown(bus);
-}
-#pragma pop
-/* RunCollisionSweep is generated here, before MainUpdate, so that its file's
- * .text and <vector>'s (its std::vector<bool>) are created before CmuQuat.h's
- * (MainUpdate's pending Quat_Dtor). The target generated it right after
- * MainUpdate (its extab entry follows MainUpdate's), so the extab order is
- * still declared (tools/extab_order.json). */
-#include "src/game/car_clCollPlayer.inc"
-#pragma push
-#pragma always_inline on
-/* MainUpdate's own table is the hand-written one (exceptions off inside the
- * body); Quat_Dtor, generated after it when the next definition starts, gets
- * its compiler entry because exceptions are on again there. */
-void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
-#pragma exceptions off
-    CmuMainBody(this, arg);
 }
 #pragma exceptions reset
 #pragma pop

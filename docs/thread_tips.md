@@ -9168,42 +9168,33 @@ per function, objdump labels a multi-section object wrongly):
   ApplyBoost (45) is generated much later. An inline helper with
   ApplyBoost's body, defined before the include and called by Handle,
   GenericHandler and ApplyBoost, gives both handlers the target's calls.
-- Blocker: MainUpdate. Its fakematch (CmuMainBody under `always_inline`)
-  expands every inline function in reach, so ItemEffectTable::Apply and
-  TickLanes go into MainUpdate (the target calls them). With
+- Blocker (before 04:00Z): MainUpdate. Its old fakematch (CmuMainBody under
+  `always_inline`) expanded every inline function in reach, so
+  ItemEffectTable::Apply and TickLanes went into MainUpdate (the target
+  calls them). With
   `inline_max_size` in place of `always_inline` CmuMainBody is expanded at
   20000 and up, and Apply with it. So the order can only move after
   MainUpdate is written naturally, which is also what the three
   hand-written extab entries (ApplyImpact, Tick, MainUpdate: their Vec3c /
   CmuQuat locals) wait for. Until then the extab_order and data order
   tables and the pool stay as they are.
-- MainUpdate written naturally (12-24 03:30Z): an ordinary member function
-  with the body inline in it (no CmuMainBody, no `always_inline`) and three
-  small inline helpers comes to one register of the target
-  (/mnt/project-files/lane1/car_genorder/mainupdate_natural_car24.cpp, a
-  whole car.cpp on main 2ff54b614; fdiff 34 lines, 8 of them relocation
-  noise). The helpers: CmuUpright(self), the `case 0` block, with its
-  locals in the old order (t, b, a2; axis, colY, up) and the old
-  CmuRotateByAxis(&a2, &b, t, row, &axis); CmuGuardUpdate(guard), which
-  returns 0/1/2; and CmuGuardClear(guard), which it calls. MainUpdate needs
-  `inline_max_size(1500)` and `inline_max_total_size(100000)` to expand
-  CmuUpright (700 and 1000 are too small). What is left: ev and sl2 get r26
-  and the target gives them r27.
-- Why, from the colouring trace (`python3 tools/mwtrace.py`, COLOR and
-  VREG; a copy that compiles a file outside the tree is mwt.py in the same
-  folder). A node takes the lowest register that is already in use and free
-  of its neighbours, and nodes are coloured from the highest vreg down. An
-  inline function's locals become temporaries in reverse declaration order,
-  above all named locals. The target's order is bus, slot, guard, obj, ev,
-  sl2, id, row: exactly the order of CmuMainBody's locals declared in
-  reverse. ev and sl2 have to be coloured after obj (r27 is in use by then)
-  and before id (r26 is not yet). With helpers ev and sl2 are named locals
-  and come last, or temporaries of a helper of their own and come first
-  (r30). So the fakematch's one inline body is not arbitrary. id, sl2, ev
-  and obj are locals of one inline function, in that order. Not tried: one
-  inline function holding the guard update and the hit start (the code that
-  holds id, obj, ev and sl2) with those four locals declared id, sl2, ev,
-  obj.
+- MainUpdate without `always_inline` (12-24 04:00Z, on main): MainUpdate is
+  an ordinary member function again; it expands two inline helpers,
+  CmuStateBody (the guard update and the switch on its result, locals
+  declared id, sl2, ev, obj, state, guard) and CmuUpright (the `case 0`
+  block, locals t, b, a2; axis, colY, up; the old CmuRotateByAxis with
+  the row pointer by value), under `#pragma inline_max_size(2000)` (1600
+  is too small; the mark stays for that knob). How the order was found,
+  from the colouring trace (`python3 tools/mwtrace.py UNIT FN --only
+  COLOR,VREG`; mwt.py in /mnt/project-files/lane1/car_genorder/ compiles
+  a copy outside the tree): a node takes the lowest register already in
+  use that none of its neighbours holds, nodes are coloured from the
+  highest vreg down, and an inline function's locals become temporaries in
+  reverse declaration order, above all named locals. The target colours
+  bus, slot, guard, obj, ev, sl2, id, row, so ev and sl2 must come after
+  obj (r27 already in use) and before id (r26 not yet): id, sl2, ev and
+  obj are locals of one inline function. With smaller helpers (guard
+  update and guard clear only) everything but ev/sl2 matched.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 
