@@ -705,19 +705,9 @@ static inline void ArmNormalizeCopy(Vec3c* v, const Vec3c* src) {
 }
 
 // Axis normalization uses zero consistently for the degenerate-vector checks.
-static inline float ArmAxisRoot(float x) {
-    volatile float y;
-    if(x>0.0f) {
-        double guess=__frsqrte(x);
-        guess=0.5*guess*(3.0-x*(guess*guess));
-        guess=0.5*guess*(3.0-x*(guess*guess));
-        guess=0.5*guess*(3.0-x*(guess*guess));
-        y=(float)(x*guess); return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 static inline void ArmAxisNormalize(Vec3c* v) {
-    float length=ArmAxisRoot(v->z*v->z+(v->x*v->x+v->y*v->y));
+    float length=MathInline_sqrtf(v->z*v->z+(v->x*v->x+v->y*v->y));
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
     else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }

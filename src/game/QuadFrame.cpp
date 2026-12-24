@@ -45,18 +45,7 @@ extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float 
                              (QuadVector *)(corners + 9), frame, height);
 }
 
-static inline float quadRoot(float x) {
-    volatile float result;
-    if (x > 0.0f) {
-        double g = __frsqrte(x);
-        g = 0.5 * g * (3.0 - x * (g * g));
-        g = 0.5 * g * (3.0 - x * (g * g));
-        g = 0.5 * g * (3.0 - x * (g * g));
-        result = (float)(x * g);
-        return result;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 static inline QuadVector midpoint(const QuadVector *p, const QuadVector *q, float half) {
     const QuadVector &a = *p;
@@ -71,7 +60,7 @@ static inline float length(const QuadVector &v) {
     float yy = v.y * v.y;
     float zz = v.z * v.z;
     float xy = xx + yy;
-    return quadRoot(zz + xy);
+    return MathInline_sqrtf(zz + xy);
 }
 
 static inline QuadVector &normalize(QuadVector &v) {

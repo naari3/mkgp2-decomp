@@ -52,18 +52,7 @@ extern double cos(double);
 extern void DebugTextOutput(int, const char *, ...);
 /* Inlined camera setters mirror CObjViewport.c's defensive wrappers. */
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
-static inline float LinePath_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 
 /* Both status callees copy three words into the second argument. */
@@ -259,7 +248,7 @@ int CObj_LinePath_Step(struct clCamera *self, float *matrix,
     if (self->recording == 1 && self->pointCount > 10) {
         float dz = matrix[11] - self->points[1][2];
         float dx = matrix[3] - self->points[1][0];
-        float distance = LinePath_sqrtf(dx * dx + dz * dz);
+        float distance = MathInline_sqrtf(dx * dx + dz * dz);
         if (distance < 100.0f) {
             int i;
             DebugTextOutput(1, "stLine2 line_no1[] = {\n");
@@ -274,7 +263,7 @@ int CObj_LinePath_Step(struct clCamera *self, float *matrix,
     if (self->recording == 1) {
         float dx = matrix[3] - self->points[self->pointCount - 1][0];
         float dz = matrix[11] - self->points[self->pointCount - 1][2];
-        float distance = LinePath_sqrtf(dx * dx + dz * dz);
+        float distance = MathInline_sqrtf(dx * dx + dz * dz);
         if (self->pointCount < 1024 && distance >= 100.0f) {
             self->points[self->pointCount][0] = matrix[3];
             self->points[self->pointCount][1] = matrix[7];

@@ -516,17 +516,7 @@ void clMrrDisp2::UpdateFaces() {
     }
 }
 
-static inline float Root(float x) {
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - guess * guess * x);
-        guess = 0.5 * guess * (3.0 - guess * guess * x);
-        guess = 0.5 * guess * (3.0 - guess * guess * x);
-        volatile float result = (float)(x * guess);
-        x = result;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 struct RivalVector {
     float x,y,z;
     RivalVector(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -553,7 +543,7 @@ struct RivalVector {
     }
     ~RivalVector() {}
     void Sub(const RivalVector &v) { x -= v.x; y -= v.y; z -= v.z; }
-    float Length() const { float xx=x*x; float yy=y*y; float zz=z*z; float xy=xx+yy; return Root(zz+xy); }
+    float Length() const { float xx=x*x; float yy=y*y; float zz=z*z; float xy=xx+yy; return MathInline_sqrtf(zz+xy); }
     float Dot(const RivalVector &v) const { float xx=x*v.x; float yy=y*v.y; float zz=z*v.z; float xy=xx+yy; return zz+xy; }
 };
 static inline float AngleSin(double angle) { return (float)sin(angle); }

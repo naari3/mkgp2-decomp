@@ -1661,18 +1661,7 @@ float Car_Vec3CrossInPlace(Vec3 *a, const Vec3 *b) {
 }
 
 
-static inline float Car_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 float Car_Vec3Length(const Vec3 *v) {
     volatile float y;
