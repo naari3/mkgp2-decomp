@@ -9532,6 +9532,11 @@ per function, objdump labels a multi-section object wrongly):
   `addi r3,self,16` (the target folds 0x10 into the load offset);
   `&self->entries[k]` and `self->entries + k` give the addi+lwzx form the
   file's comment warns about. GetEntrySubStruct takes the class.
+- clNormal3D_Exec `opt_lifetimes off` mark (lane 2, 12-24, quick look):
+  without the pragma 120 lines off, registers only. mwtrace COLOR: one
+  extra vreg appears without the pragma (every number above ~34 moves up
+  by one) and the first node coloured differently is the inline temporary
+  @1255 (r30 -> r29); the pass cursors then follow. Not tried further.
 - car.cpp g_carObjectList stays `unsigned int`, read through the
   `gCarList` cast macro: typed `clCollPlayer *` (with the macro gone) the
   DOL no longer matches and 126 @N keys move, with the class declared
