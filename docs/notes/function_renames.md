@@ -1628,6 +1628,15 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Inlines replacing written-out blocks (12-24 21:40Z, fable thread)
+
+No function was renamed or moved. New inline `DrawEffect_TickTimers` in
+include/game/DrawEffectAccess.h, called by DrawEffectCallbacks.c,
+DrawEffectSmokeFx.c, DrawEffectKartFx.c (patched by the port: the hunks
+still apply), DrawEffectBurstFx.c, DrawEffectSpriteFx.c and
+DrawEffectItemFx.c. KartItem.cpp (patched by the port: the hunks still
+apply) calls its own `ClearCurrentItem` at four more places.
+
 ## By-value helpers shared by both compilers (12-24 21:15Z, fable thread)
 
 No renames. In 30 units the `#ifdef __MWERKS__` / `#else` pairs around a
