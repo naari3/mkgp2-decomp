@@ -33,7 +33,7 @@ unsigned int g_carObjectList;
 int g_coinSeAlternate;
 signed char g_coinSeAlternateInit;
 unsigned int g_playerCarObject;
-void *g_screenEffect;
+struct clScreenEffect *g_screenEffect;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
 
@@ -4030,16 +4030,16 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned cha
                     TornadoEffect_SetColorY(owner->tornado.p, lbl_806D2700);
                     break;
                 case 1: {
-                    void *cam;
-                    if ((cam = (void *)g_screenEffect) == 0) {
+                    clScreenEffect *cam;
+                    if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
                     CameraEffect_Apply(cam, f44, 1);
                     break;
                 }
                 case 2: {
-                    void *cam;
-                    if ((cam = (void *)g_screenEffect) == 0) {
+                    clScreenEffect *cam;
+                    if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
                     CameraEffect_Apply(cam, f44, 3);
@@ -4205,16 +4205,16 @@ void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemE
                                         TornadoEffect_SetColorY(own2->tornado.get(), lbl_806D2700);
                                         break;
                                     case 1: {
-                                        void *cam;
-                                        if ((cam = (void *)g_screenEffect) == 0) {
+                                        clScreenEffect *cam;
+                                        if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
                                         CameraEffect_Apply(cam, f44, 1);
                                         break;
                                     }
                                     case 2: {
-                                        void *cam;
-                                        if ((cam = (void *)g_screenEffect) == 0) {
+                                        clScreenEffect *cam;
+                                        if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
                                         CameraEffect_Apply(cam, f44, 3);
