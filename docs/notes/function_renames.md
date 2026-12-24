@@ -2435,5 +2435,4 @@ callers stay void *.
 2026-12-24 (lane 1): clCSSceneAttract.cpp declares TexMgr_SetTexture / SetScale / SetPos and TextRenderer_Draw with struct TextManager *; the second text of arr is &arr[1] in place of (char *)arr + 0x230.
 2026-12-24 (lane 1): clFlowChara.cpp declares GetTextureByIdAndLang returning const char * and TexMgr_SetTexture(struct TextManager *, const char *, ...).
 2026-12-24 (lane 1): clFlowKart_Init.c declares LObjList_ApplyForCObj(struct LObjList *) returning int, as LObjList.h.
-2026-12-24 (lane 1): clEnemyThink.cpp declares Terrain_GetGroundHeightWithPenetration with Vec * for the point and the normal (int * colour kept).
 2026-12-24 (lane 1): PlayerData * in CoinMilage.cpp (GetCoinMilage), clFlow.cpp (PlayerData_IsCurrentCupStageCleared) and ContinueScene_private.h (PlayerData_HasReachedRound); Cave16ACtor.cpp takes CObj_GetLineBufferPtr from CObjLineBuffer.h (the CameraFrustum * cast at the call is gone).
