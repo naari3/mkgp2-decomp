@@ -719,7 +719,14 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
         /* fakematch (hand): natural code is `&CoinTable[tmp.coinSetting]`. Read
            through a cast, the second load is not a frontend CSE temp but a
            backend one numbered after the src[4..7] loads (regfix diag).
-           Retried 12-23 with CoinTable defined in this file: same. */
+           Retried 12-23 with CoinTable defined in this file: same.
+           12-24 (lane 1): plainly the src[4..7] loads and the coinSetting
+           reload trade r0/r3 (22 diff lines). A const block local `{ const u8 s =
+           tmp.coinSetting; if (s != 0) { t = &CoinTable[s]; ... } }` (the
+           const-local view, thread_tips 12-24) gives every register but
+           adds a `clrlwi r0,r0,24` before the index (one word longer). The
+           same without const, or as int/u32/u16, gives 22 again; s
+           inside the if 22, `src[3]` for s 29, a const entry pointer 28. */
         t = &CoinTable[*(u8 *)&tmp.coinSetting];
         tmp.coinMul[0] = t->mul0;
         if (tmp.separate == 0 && t->perCredit != 1) {
