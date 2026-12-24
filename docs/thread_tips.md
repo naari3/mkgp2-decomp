@@ -7037,6 +7037,21 @@ adjacent, is the home.
   trick by itself): ThinkBoxCreate's `Decrement(int timer, int &result)`;
   returning the value instead, in five forms, makes the unit 16 bytes
   shorter.
+- **Item.c's `goto null_item`** (two drop functions returning the null
+  pointer they were given): the body inside `if (item != 0) { ... }`
+  followed by `return (int)item;` is the same object, and so is the body
+  with no return at all after the block (what the original probably had).
+  `return 0;` in either place is two instructions longer. The explicit
+  return was kept so that the host build has a defined value.
+- **clRBShootingStar::Update, measured, not changed** (392 lines): plain
+  indexed loops (`p = &o->matrices[i]`, `updateParticle(&o->particles[k])`)
+  are 13 lines off, all registers: the target sets the matrix loop's
+  counter and byte offset with two `li` (ours `li` and `mr`), so the byte
+  offset is a variable of its own there, while the particle loop is the
+  other way round. The helper as it is but with the counter and offset as
+  its own locals instead of reference parameters: 2 lines. The loop
+  written into Update: 116. A find-free-particle inline that returns the
+  pointer is worse than the one with a reference result (64 against 51).
 - **Still to look at with the same lens:** helpers that take scalar
   references used as loop counters or results (`grep -rnE "^static inline
   [A-Za-z_0-9 \*]+\([^)]*(int|float|short|char|long) *&[a-z]" src/game`,
