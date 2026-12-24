@@ -650,7 +650,7 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | car.cpp | data_order (.data 13, .rodata 11, .sdata 7) | 31 |
 | car.cpp | hand-written extab (`.extab_user`): KartItem_Tick, MainUpdate (ApplyImpactImpulseAndRumble's is compiler-made since 12-24 18:00Z) | 2 |
 | car.cpp | extab_order | 95 |
-| KartMovement.cpp | extab_order | 27 |
+| KartMovement.cpp | extab_order (lane 1, 12-24 21:20Z: without it the weak Vec3c / Quat destructors come right after their first users, the target has them last; declaring the three destructors in class and defining them inline at the end of the file under `#pragma defer_codegen on` keeps them out of line, so eight functions grow; the free math helpers then also come out in another order) | 27 |
 | clCSSceneAttract.cpp | extab_order, text_order | 94, 96 |
 
 ## Pool order above 0x801D0000 (lane 1, 12-23)
