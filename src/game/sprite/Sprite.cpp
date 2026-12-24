@@ -279,7 +279,14 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
  * is coloured first and takes r31, where the target gives it r15, coloured
  * last; layerIndex, count, rr, gg, bb and the arguments then sit one
  * register lower than in the target. Writing the colour without the
- * baseColor struct (plain r + f->redOffset) is 168 lines. */
+ * baseColor struct (plain r + f->redOffset) is 168 lines.
+ * tools/helpers/coalesced_degree.py (thread_tips "Saved registers handed
+ * out by cost"): without the pragma the function has 122 nodes and the
+ * colouring computes spill costs (s 401, rr 168, count 153, @797 43, ...),
+ * so the saved registers go by cost; with it, 106 nodes, every cost 0, and
+ * they go by number, as in the target. The long-lived values have only
+ * 12 + 1 or 2 fixed neighbours in both, so it is not the merged-copy limit:
+ * the 16 extra nodes come from the loop-invariant pass itself. */
 #ifdef __MWERKS__
 #pragma opt_loop_invariants off
 #endif
