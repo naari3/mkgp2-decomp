@@ -79,7 +79,7 @@ void InputMgr_GetPlayer(struct InputManager *, int);
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
+void LObjList_ApplyForCObj(void*);
 void KartDriver_RenderTimed(KartDriver*,int,int);
 
 void SpriteHandle_DrawOnce(void*,int);
