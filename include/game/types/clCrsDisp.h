@@ -49,8 +49,8 @@ float *KartDriver_GetKartRootMtx(KartDriver *kart);
 }
 
 static inline int CupIndex() {
-    int cup = g_cupId;
-    if (cup >= 9) {
+    int cup;
+    if ((cup = g_cupId) >= 9) {
         cup -= 8;
     }
     return cup;

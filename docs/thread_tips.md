@@ -6849,6 +6849,37 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## Every saved register one off: one temporary too many (12-24)
+
+Symptom: all instructions right, the saved registers permuted through the
+whole function, and an `opt_common_subs off` pragma "fixes" it. In the
+clCrsDisp destructor the target has `this` r30, cursor r29, counter r28,
+hidden delete flag r27; without the pragma the flag came first (r30).
+
+Read it from the colouring trace, also for a candidate outside the tree:
+
+    python3 tools/mwtrace.py game/clCrsDisp __dt__9clCrsDispFv --only COLOR,VREG [--src /tmp/cand.cpp]
+
+- A node with **28 or more neighbours** (`nb=` on its COLOR line, machine
+  registers included; 28 = the registers that can be handed out when r31 is
+  the frame pointer) is coloured before all others, lowest vreg first. The
+  rest are coloured from the highest vreg down.
+- `this` and the hidden flag live through the whole function, so they
+  neighbour every other value. One temporary more or less moves one of them
+  across the limit, and the whole order turns over. Here the flag had 27
+  neighbours in the target form and 28 in the natural one.
+- The extra node was a common-subexpression temporary (`TEMPNEW ...
+  outer=` names the pass; `PCODE pre` shows its uses). `int cup = g_cupId;
+  if (cup >= 9) cup -= 8;` is first rewritten to use `g_cupId` three times
+  and then shares the load in a new temporary next to `cup`: two nodes.
+  `int cup; if ((cup = g_cupId) >= 9) cup -= 8;` loads straight into `cup`:
+  one node, the same instructions. CupIndex() in types/clCrsDisp.h is now
+  written that way; all seven users still match.
+
+So for a register-only difference: compare the `nb=` counts of the long-lived
+nodes in the two traces first, find the node that exists in only one of
+them, and see which statement makes it.
+
 ## A value in "the wrong" saved register: where its local is declared (12-24)
 
 `opt_lifetimes off` marks usually stand for this. Symptom: without the
