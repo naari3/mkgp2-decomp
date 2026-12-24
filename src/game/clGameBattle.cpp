@@ -153,14 +153,12 @@ extern "C" {
 extern BackupData g_backupData;
 extern class clCarObject *g_carObjects[4];
 extern int g_carPathIds[];
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
-extern int g_itemChoiceMode, g_battleLoadDone;
+extern int g_battleLoadDone;
 extern unsigned char g_vsRandSeed[4];
-extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap, g_kartStartSlot;
+extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
-extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
-extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
+extern int g_raceFrameCounterLo2digits;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
@@ -481,7 +479,7 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
-extern int g_currentSceneState, g_battleLoadDone;
+extern int g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 
 void ItemShowcase_dtor(void *, int);

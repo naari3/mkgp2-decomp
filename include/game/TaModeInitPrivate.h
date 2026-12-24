@@ -135,7 +135,7 @@ int TEXPalette_GetTotalLoadedSize(void);
 #include "game/ItemSelectChildSprite.h"
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
 extern "C" {
-extern int g_taRandSeed, g_characterId, g_taKartSlot, g_taGhostFrame, g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown;
+extern int g_taRandSeed, g_taKartSlot, g_taGhostFrame, g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern class clCarObject *g_taGhostCar;
 extern PathManager *g_taPathManager;

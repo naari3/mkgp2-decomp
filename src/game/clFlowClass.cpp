@@ -373,7 +373,6 @@ void clFlowClass::Draw() {
 /* ---- clFlowClass::TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/FlowScene.h"
 extern "C" {
-extern int g_ccClass, g_gameMode;
 void SpriteHandle_Destroy(int);
 int clFlowClass::TickConfirm() {
     AnimIds selected = {{13, 3, 8}};

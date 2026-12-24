@@ -38,7 +38,6 @@ void DebugPrintf(const char *, ...);
 Mtx *KartDriver_GetKartRootMtx(KartDriver *k);
 void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
 float PSVECSquareMag(const Vec3 *v);
-extern int g_longRoundFlag, g_reverseRoundFlag;
 }
 
 /* Model, culling radius, height and scale of each kind. */

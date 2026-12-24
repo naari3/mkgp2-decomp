@@ -607,7 +607,6 @@ void LandingGrid::Update() {
 
 
 extern "C" {
-extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern const float g_jumpDistanceHudPos[14];
 
