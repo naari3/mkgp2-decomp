@@ -38,7 +38,7 @@ void Object_DtorWithGXSync(clNormal3D *m, int flag);
 void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-void clNormal3D_Exec(clNormal3D *m);
+int clNormal3D_Exec(struct clNormal3D *self);
 void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void PSMTXScale(Mtx m, float x, float y, float z);

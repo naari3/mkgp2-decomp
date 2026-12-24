@@ -27,7 +27,7 @@ typedef float Mtx[3][4];
 
 extern "C" {
 #include "game/Cull_SphereInFrustum.h"
-void clNormal3D_Exec(struct clNormal3D *);
+int clNormal3D_Exec(struct clNormal3D *self);
 void Object_SetJObjPositionVec(struct clNormal3D *, const Vec3f *);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);

@@ -125,7 +125,7 @@ inline void NokoNoko::TurnBack() {
 
 extern struct clNormal3D *g_nokonokoModels[];
 #include "game/Cull_SphereInFrustum.h"
-extern void clNormal3D_Exec(struct clNormal3D *obj);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 struct HSD_JObj;
 extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
 extern void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, struct HSD_JObj *src, struct HSD_JObj *dst, float t, struct HSD_JObj *base);

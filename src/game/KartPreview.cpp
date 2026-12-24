@@ -24,7 +24,7 @@ extern void Object_SetJObjRotationX(struct clNormal3D *obj, float r);
 extern void Object_SetJObjRotationY(struct clNormal3D *obj, float r);
 extern void Object_SetJObjScaleXYZ(struct clNormal3D *obj, float x, float y, float z);
 #include "game/PreviewLight.h"
-extern int clNormal3D_Exec(struct clNormal3D *obj);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 

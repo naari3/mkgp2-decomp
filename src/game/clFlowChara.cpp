@@ -209,7 +209,7 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 
 
 
-int clNormal3D_Exec(clNormal3D*);
+int clNormal3D_Exec(struct clNormal3D *self);
 int Object_DriveAnimMatrix(clNormal3D*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);

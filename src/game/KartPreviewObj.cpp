@@ -57,7 +57,7 @@ void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *part, int flag);
 void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, struct HSD_JObj *a, struct HSD_JObj *b, float t, struct HSD_JObj *c);
 void Object_StartAnim(struct clNormal3D *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
-void clNormal3D_Exec(struct clNormal3D *obj);
+int clNormal3D_Exec(struct clNormal3D *self);
 extern float g_kartSteerStep;
 }
 

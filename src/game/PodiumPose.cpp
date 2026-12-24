@@ -70,7 +70,7 @@ extern void Object_DtorWithGXSync(void *model, int flag);
 extern void Object_SetJObjScaleXYZ(struct clNormal3D *model, float x, float y, float z);
 extern void Object_SetJObjPositionVec(struct clNormal3D *model, Vec3 *pos);
 extern void JObj_SetRotationQuat(struct clNormal3D *model, float x, float y, float z);
-extern void clNormal3D_Exec(struct clNormal3D *model);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 extern float Sinf_LUT_Wrap(float deg);
 extern int sprintf(char *buf, const char *fmt, ...);

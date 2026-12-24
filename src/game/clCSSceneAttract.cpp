@@ -159,7 +159,7 @@ void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e,
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/TextRenderer_Draw.h"
 extern void JObj_Hide();
-void clNormal3D_Exec(clNormal3D *o);
+int clNormal3D_Exec(struct clNormal3D *self);
 void KartDriver_Dtor(void *p, int flag);
 void VisualEffectHolder_Dtor(void *p, int flag);
 void ClRomTable_PurgeAll(void);

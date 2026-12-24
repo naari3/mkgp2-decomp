@@ -386,7 +386,7 @@ void SpriteSlot_Render(void *object)
 /* Advance a sprite slot through its model animation and apply the frame. */
 
 extern void Object_StartAnim(struct clNormal3D *m, float a, float b, float c);
-extern void clNormal3D_Exec(struct clNormal3D *m);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 extern void Object_DriveAnimMatrix(struct clNormal3D *m);
 
 static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot)

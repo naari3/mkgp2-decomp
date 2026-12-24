@@ -1981,7 +1981,7 @@ void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
-void clNormal3D_Exec(clNormal3D *);
+int clNormal3D_Exec(struct clNormal3D *self);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */

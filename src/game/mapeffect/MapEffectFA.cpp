@@ -244,7 +244,7 @@ void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
-void clNormal3D_Exec(clNormal3D *);
+int clNormal3D_Exec(struct clNormal3D *self);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "sysdolphin/baselib/jobj.h"
 }

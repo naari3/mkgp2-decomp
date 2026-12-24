@@ -48,7 +48,7 @@ extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern double atan2(double, double);
-extern void clNormal3D_Exec(struct clNormal3D *);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 extern void Object_DriveAnimMatrix(struct clNormal3D *);
 extern void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
