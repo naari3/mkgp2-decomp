@@ -767,6 +767,8 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 - Continue screen: done 12-24. rodata_803EFEA0, rodata_803F0824,
   rodata_803F08B4, sdata_806D0970 and sdata2_806DBFE0 are ContinueScene.cpp's
   own sections (shared header tables, string literals, pool).
+- rodata_803BFEF8 ("MnCardSys.cpp" and the weak template's type name) is
+  clCardErrCheck.cpp's since 12-24 (lane 2; thread_tips, "clCardErrCheck.cpp is MnCardSys.cpp").
 - rodata_803BFF40 (the card menu timeouts) is UISeHelpers.c's since 12-24:
   it opens the .rodata after clCardErrCheck's, 8-aligned (lane 2).
 - Others with one reader but outside its unit's range: rodata_802E9828
@@ -779,7 +781,7 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   .rodata: it is defined `const` in another file. By link order that file
   is one of the data-less units between clRom.cpp and StrPcbDevice.cpp:
   CollisionFile_FixupPointers.c, StrPcb_988.c, QuadFrame.cpp, StrPcb.c;
-  nothing yet says which), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
+  nothing yet says which),
   rodata_803F1C9C (MWRTTI bad_cast
   strings, runtime library).
 

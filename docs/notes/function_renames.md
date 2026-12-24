@@ -2701,3 +2701,5 @@ callers stay void *.
 2026-12-24 (lane 2): CardCreate_Page.cpp: CardRwStatus_DrawUnlinked -> CardRwStatus_Draw (local, dropped by the linker; no symbol in main.dol). The ten card pages call it in place of their own DrawText of "   %02d   %02d   %02d". mkgp2-pc port/patches/src/game/CardCreate_Page.cpp.patch wraps the old declaration line in a C region; the declaration now reads `void CardRwStatus_Draw(TestPage *self, int a, int b, int c);` under a new comment.
 
 2026-12-24 (lane 2): csSceneCoinMilage.cpp: CoinMilage_FadeInUnlinked -> CoinMilage_FadeIn (dropped by the linker; no symbol in main.dol). Update's case 7 calls it in place of `nodes.at(0)->tracks[0].Set(0.0f, 1.0f, 0.033333335f)`.
+
+2026-12-24 (lane 2): clCardErrCheck.cpp: g_mnCardSysSourceFile is gone; its two DebugPrintf calls pass the literal "MnCardSys.cpp", and the template type name after it is the compiler's (kept by an active: key). Autodata rodata_803BFEF8.c removed; clCardErrCheck owns .rodata from 0x803BFEF8. symbols.txt still names 0x803BFEF8 g_mnCardSysSourceFile (size 0x34).
