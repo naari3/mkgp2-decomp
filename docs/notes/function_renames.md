@@ -1628,6 +1628,13 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## LavaSplash.cpp: clLavaFalls and clLavaLake (12-24, fable thread)
+
+- `clLavaSplash::UnusedResources` is gone (also from clLavaSplash.h).
+- New in the file: `struct clLavaFalls` and `struct clLavaLake`
+  (clMapEffectParts, one `clNormal3D *model`, constructor and destructor;
+  members ASSUMED, still marked). The linker drops all of it.
+
 ## clLineManager.cpp without PrintLines (12-24, fable thread)
 
 - `clLineManager::PrintLines` (uncalled, guessed body) is gone.

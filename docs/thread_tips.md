@@ -6971,6 +6971,14 @@ call is still inlined by `-inline auto`, and the linker drops the copy
 nobody calls. An uncalled function with the same strings as an inline one
 in the same file is this case: drop the `inline`.
 
+LavaSplash.cpp: the four trailing strings are two files and two type names
+of classes nothing creates. Written as those classes (out-of-line
+constructor that loads the file, out-of-line destructor as key function,
+defined ahead of clLavaSplash's functions) the pool is the target's, with
+no print function; the declaration order of the two classes makes no
+difference, the order of their constructors does. The mark stays there
+because the members are guesses.
+
 Method, ten minutes: copy the source without the stand-in, compile it
 (/tmp scratch), compare the two objects' .rodata string by string. Strings
 that only moved point at a helper defined elsewhere in the file; strings
