@@ -19,14 +19,10 @@ const unsigned int kConfettiColors[6] = {
 extern float g_randTable64[];
 extern float g_randTable48[];
 #include "game/OrthoCam.h"
-extern void *PreviewLight_Get(void);
+#include "game/PreviewLight.h"
 
-extern void PreviewLight_Apply(void *rt);
 
-extern void PreviewLight_Deactivate(void *rt);
 
-extern void PreviewLight_Release(void);
-extern int PreviewLight_Acquire(void);
 
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInitDirect(int a, int b);

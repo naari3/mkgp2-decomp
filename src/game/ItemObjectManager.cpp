@@ -7,8 +7,6 @@
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 extern "C" {
-#pragma push
-#pragma use_lmw_stmw on
 /* ---- ItemObject::CheckKartCollision.c ---- */
 /* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull.
  * The kart is a vertical cone of height 60*scale whose radius blends from
@@ -242,7 +240,6 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
-#pragma pop
 
 /* ---- ItemObjectManager_Controls.c ---- */
 /* Item pool rendering, frame updates and explicit resource cleanup. */
@@ -436,7 +433,6 @@ extern void ItemHitRegistry_PruneStale(void);
 extern int JointByName_GetWorldPosition(Vec *out, void *sprite, const char *joint);
 extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
 
-#pragma use_lmw_stmw on
 void ItemObjectManager::TickActiveItems()
 {
     ItemObject *a;

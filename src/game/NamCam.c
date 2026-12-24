@@ -1,7 +1,6 @@
 /* Written last function first and built with -inline deferred: the functions
  * come out in address order and the strings in the order the target has.
  * See docs/thread_tips.md. */
-#pragma exceptions on
 /*
  * AcError_LogIfError, 0x8004895C..0x80048BEC: prints the result of an
  * ac socket call and, for -1, the socket's last error. Owns its jump table

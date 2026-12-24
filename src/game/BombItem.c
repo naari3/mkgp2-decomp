@@ -22,7 +22,6 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) 
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
-#pragma exceptions on
 void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 {
     DrawEffect *glow;

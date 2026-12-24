@@ -54,7 +54,6 @@ extern void DrawEffect_Cb_UVScroll_Tick();
 extern const Vec g_onchiSpeakerKartOffset;
 extern const char g_onchiSpeakerJointName[];
 
-#pragma exceptions on
 
 static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *state)
 {

@@ -1004,8 +1004,6 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /* Return the first quad, accepting quads and four vertices of a strip. */
 int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
                   DListVec *a, DListVec *b, DListVec *c, DListVec *d) {
@@ -1056,10 +1054,7 @@ int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 /* Extract world-space faces, reversing winding and alternating strip parity. */
 int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int capacity) {
     unsigned int size;
@@ -1145,10 +1140,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int c
     }
     return count;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int capacity) {
     Vec pos[4];
     unsigned char *end;
@@ -1220,10 +1212,7 @@ int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int
         return count;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     /* Scalarizing the strip index gives it a lifetime distinct from the quad index. */
     struct { int index; } strip;
@@ -1317,10 +1306,7 @@ int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 #ifndef __MWERKS__ /* MWCC takes the implicit declaration */
 unsigned int HSD_JObjGetFlags(HSD_JObj *jobj);
 #endif
@@ -1358,10 +1344,7 @@ advance:
     }
     return 1;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
     /* fakematch: reads its zero vector at offsets into the TU's
      * hand-ordered .rodata block instead of naming the objects there.
@@ -1401,10 +1384,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
     }
     return 1;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius) {
     /* fakematch: reads its zero vector initialisers at offsets into the TU's
      * hand-ordered .rodata block instead of naming the objects there.
@@ -1460,7 +1440,6 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
     if (radius) *radius=r;
     return 1;
 }
-#pragma pop
 
 unsigned int DList_CountFaces(PObjView *pobj) {
     unsigned int count;
@@ -1541,8 +1520,6 @@ unsigned int DList_CountVertices(PObjView *pobj) {
     return count;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 int DList_GetIndices(PObjView *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
@@ -1587,10 +1564,7 @@ int DList_GetIndices(PObjView *pobj, int attr, unsigned short *indices, int coun
     }
     return 1;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 int DList_SetIndices(PObjView *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
@@ -1635,7 +1609,6 @@ int DList_SetIndices(PObjView *pobj, int attr, unsigned short *indices, int coun
     }
     return 1;
 }
-#pragma pop
 
 int DList_SetSequentialIndices(PObjView *pobj, int attr) {
     int idx;
@@ -1680,8 +1653,6 @@ int DList_SetSequentialIndices(PObjView *pobj, int attr) {
 
 C_REGION_END
 #pragma cplusplus on
-#pragma push
-#pragma use_lmw_stmw on
 
 /* Shift the texture matrices of one texture object, of a display-object
  * list, and of a whole joint tree.
@@ -1721,11 +1692,9 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
     }
 }
 
-#pragma pop
 
 /* ---- MObjBuffer (0x80182684..0x80182A5C) ---- */
 #pragma push
-#pragma use_lmw_stmw on
 #pragma cplusplus on
 /* JObj material-buffer setters: JObjTree_SetMObjBuffers walks a JObj tree recursively,
  * JObj_SetMObjBuffers sets every DObj's MObj buffer with MObj_SetBuffer. The calls are
@@ -1810,8 +1779,6 @@ C_REGION_END
  * CW auto-emit the singleton extab + extabindex entries (one each).
  */
 
-#pragma push
-#pragma use_lmw_stmw on
 
 /* The AdjustColorMObj material class (an HSD_MObj subclass with a constant
  * colour of its own) and the helpers that install it and set its alpha over
@@ -1906,7 +1873,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list
     return tev;
 }
 
-#pragma pop
 
 void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *out, float t) {
     Vec3f dir;
@@ -2007,8 +1973,6 @@ void DebugDraw_Line(Vec3f *p0, Vec3f *p1, unsigned char r, unsigned char g, unsi
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g,
                  unsigned char b, unsigned char a, unsigned char zalways) {
     void *cobj;
@@ -2048,7 +2012,6 @@ void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r,
         HSD_StateInvalidate(0x7e);
     }
 }
-#pragma pop
 
 void DebugDraw_ScreenFill(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];

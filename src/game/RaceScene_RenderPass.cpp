@@ -220,7 +220,8 @@ int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"
 
 extern int g_currentSceneState;
-extern struct RankLog *g_rankLog;
+class clRankLog;
+extern clRankLog *g_rankLog;
 #include "game/types/clScreenEffect.h"
 extern Deletable *g_itemBoxManager;
 Vec g_raceCamEye;
@@ -296,7 +297,7 @@ static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); 
 
 static inline void *Transition() { return SINGLETON_INSTANCE(g_screenEffect); }
 
-static inline void *TitleStats(void)
+static inline clRankLog *TitleStats(void)
 {
     return SINGLETON_INSTANCE(g_rankLog);
 }
@@ -775,14 +776,14 @@ int clGameSingle::Update()
         if (JObj_IsForwardDotBelowThreshold(g_carObjects[0]->GetDriver(), &a, &b) == 1) {
             Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 1);
             RaceVoice_TickOvertakeTimer(((KartDriver *)g_carObjects[0]->GetDriver())->raceSlot);
-            void *stats = TitleStats();
+            clRankLog *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
             Jyugemu_ReverseFlag_SetState(this->jyugemuReverse, 0);
             RaceVoice_ResetOvertakeCountdown(((KartDriver *)g_carObjects[0]->GetDriver())->raceSlot);
-            void *stats = TitleStats();
+            clRankLog *stats = TitleStats();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
             }
@@ -842,7 +843,7 @@ int clGameSingle::Update()
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            void *stats;
+            clRankLog *stats;
 
             if (g_finalLapCoinJumpEnabled == 1) {
                 CoinJumpFlasher_Toggle(g_carObjects[0]);
@@ -889,7 +890,7 @@ int clGameSingle::Update()
             } else {
                 WeatherSystem_OnLap();
             }
-            void *stats = TitleStats();
+            clRankLog *stats = TitleStats();
             if (stats != 0) {
                 TitleTracker_ResetPerRound(stats, GetDisplayBufferIndex(), g_currentLap - 1);
             }

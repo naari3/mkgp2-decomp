@@ -4,7 +4,6 @@
  * and either starts the read/write state machine or a cleaning cycle.
  */
 #include "game/mapeffect/WeatherSystem.h"
-#pragma exceptions on
 extern "C" {
 #include "game/types/PlayerData.h"
 

@@ -45,8 +45,6 @@ static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
 }
 
 #pragma exceptions on
-#pragma push
-#pragma use_lmw_stmw on
 int CObj_UpdatePerspParam(struct clCamera *self, float farPlane)
 {
     float aspect;
@@ -91,7 +89,6 @@ void CObj_ProjectPoint(struct clCamera *self, float *outX, float *outY,
     PSMTXMultVec(*matrix, &point, &transformed);
     *outZ = transformed.z;
 }
-#pragma pop
 
 void CObj_UnprojectPoint(struct clCamera *self, float x, float y, float z,
                          float *outX, float *outY, float *outZ) {
@@ -162,8 +159,6 @@ int CObj_SetWorldMatrix(struct clCamera *self, const void *matrix) {
 }
 
 /* ---- clCamera.c ---- */
-#pragma push
-#pragma use_lmw_stmw on
 typedef struct LinePoint { float x, y, z; } LinePoint;
 
 extern void C_MTXMultVec(const float *, const LinePoint *, LinePoint *);
@@ -265,7 +260,6 @@ int CObj_LinePath_Step(struct clCamera *self, float *matrix,
     }
     return 1;
 }
-#pragma pop
 
 
 /* Both status callees copy three words into the second argument. */

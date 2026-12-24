@@ -15,11 +15,11 @@ void operator delete(void *p) throw();
 
 #include "game/types/FlowPanel.h"
 
-struct RankLog;
+class clRankLog;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 #include "game/RoundResult.h"
 #include "game/FlowPanel.h"
 #include "game/PlayStats.h"
@@ -29,7 +29,7 @@ static inline InputState *GetInput() {
     return SINGLETON_INSTANCE(g_pInputState);
 }
 
-static inline RankLog *GetRankLog() {
+static inline clRankLog *GetRankLog() {
     return SINGLETON_INSTANCE(g_rankLog);
 }
 

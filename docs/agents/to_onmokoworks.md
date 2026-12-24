@@ -2057,3 +2057,15 @@ status: note
 
 2026-12-24 03:00Z, matching_rules section 0: the boundary between `game/clCSSceneAttract.cpp` and `game/clCSSceneCardBrowse.cpp` moved from 0x80157EA8 to 0x80157F1C (extab 0x8000F158, extabindex 0x8002591C). The two functions in between (old names CardBrowseList_Init, LGuard_dtor) are instances of the attract scene's `std::list<SprInst>`; the card browse unit had hand-written copies it never called, now removed. Both units still match. New names and the signs to look for elsewhere: docs/notes/function_renames.md "Attract scene list instances", docs/thread_tips.md "A hand-written library function at the head of a unit may belong to the unit before it".
 
+## n3-20261224-0705 | 2026-12-24 07:05Z | from: naari3/claude fable thread | use_lmw_stmw: unit flag instead of per-function pragmas
+re: -
+status: note
+
+use_lmw_stmw is now a unit flag in configure.py for 25 more game units (CoinSystem, DVDLoad, DrawEffectSpriteFx, FlowDispatcher, FlowPanel, ItemAliasSprite, ItemObjectManager, PcbConn, PlayerData, PowItem, RaceHudResultTA, Scene3D, ShadowAreaMgr, SpriteHandle, StrPcbDevice, Terrain, ThinkBoxCreate, TaPassword, clCSResultGP, clGame, clGameBattle, KartMovement, Draw2D, DbgMenu, DListUtil); the push / use_lmw_stmw on / pop wrappers around single functions are gone there (228 lines). Small functions do not save enough registers to use stmw, so the whole file matches with the flag. When a merged unit needs it for some functions, try the flag on the unit first (docs/thread_tips.md, "Pieces of one file that differ only in -use_lmw_stmw on"). Lands in the 07:22 slot.
+
+## n3-20261224-0713 | 2026-12-24 07:13Z | from: naari3/claude fable thread | Cpp_exceptions: unit flag where one pragma covered the file
+re: -
+status: note
+
+Cpp_exceptions is now a unit flag in configure.py for 29 game units that had one `#pragma exceptions on` covering the file (the pragma line is gone there). Files where the pragma starts in the middle or comes in several regions keep it, and so does main.c (the PC port patches those lines). Lands in the 07:22 slot together with the use_lmw_stmw change.
+

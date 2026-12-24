@@ -32,8 +32,7 @@ void PreloadResource(int id);
 void ReleaseResource(int id);
 #include "game/texPalette.h"
 #include "game/MemoryManager_Alloc.h"
-int EnemyItemTable_Get(void);
-int EnemyItemTable_GetPosture(int ctx, int item);
+#include "game/EnemyItemTable.h"
 }
 
 #include "game/types/Vec3.h"

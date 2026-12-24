@@ -126,7 +126,6 @@ extern "C" int ShadowAreaMgr_QueryPoint(const ShadowAreaMgr *self, float x, floa
     return 0;
 }
 
-#pragma use_lmw_stmw on
 int clShadowManager::BuildFromArchive(void *archive)
 {
     u8 buf[0x120];
@@ -162,7 +161,6 @@ int clShadowManager::BuildFromArchive(void *archive)
     return count;
 }
 
-#pragma use_lmw_stmw reset
 
 clShadowManager::clShadowManager(void *archive)
 {

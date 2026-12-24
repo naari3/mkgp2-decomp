@@ -1020,7 +1020,6 @@ void Backup_PublishShadowCopy_Inline(void);
 /* ==== game/NetDiag_CounterPage.c (0x80067f74) ==== */
 
 
-#pragma use_lmw_stmw on
 
 extern "C"{
 
@@ -4989,7 +4988,6 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int arg)
     return 1;
 }
 }
-#pragma use_lmw_stmw off
 extern "C" {
 
 int Bookkeeping_CharacterPage(TestPage *self, int phase, int arg)

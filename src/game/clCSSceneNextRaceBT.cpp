@@ -137,7 +137,7 @@ void clCSSceneNextRaceBT::Update() {
                 g_continueAsBattleGuest = 0;
             }
             waiter->BeginClose();
-            RankLog *log = GetRankLog();
+            clRankLog *log = GetRankLog();
             if (log) {
                 RankLog_OnRoundComplete(log);
                 TitleStats_ResetRaceStagingState(log);

@@ -28,6 +28,7 @@ extern "C" {
 #endif
 
 }
+class clRankLog;
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/TaMode_FrameUpdate_private.h"
@@ -529,7 +530,7 @@ int clGameTimeAttack::Update()
             if (KartMovement_GetCurrentItemId(render) != -1) {
                 if (!(tafu::g_carObjects[0])->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
-                        void *stats = TitleStats();
+                        clRankLog *stats = TitleStats();
                         if (stats) RankLog_OnPlayerVictory(stats, tafu::GetDisplayBufferIndex(), 0);
                         (tafu::g_carObjects[0])->ApplyBoost(5, 3.0f);
                         --tafu::g_taBoostItemsLeft;
@@ -688,7 +689,7 @@ int clGameTimeAttack::Update()
                     }
                 }
             } else if (tafu::g_ccClass == 1 && rank < 3) (&tafu::g_playerData)->IncStreak();
-            void *stats = TitleStats();
+            clRankLog *stats = TitleStats();
             if (stats) {
                 RankLog_SetRaceResult(stats, tafu::GetDisplayBufferIndex(), tafu::g_finalRacePosition, (int)tafu::g_raceTimeRemaining);
                 TitleStats_CaptureRoundContext(stats, rank, tafu::g_totalRaceTime);
@@ -706,7 +707,7 @@ int clGameTimeAttack::Update()
                 WeatherSystem_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(lapBanner);
             } else WeatherSystem_OnLap();
-            void *stats = TitleStats();
+            clRankLog *stats = TitleStats();
             if (stats) TitleTracker_ResetPerRound(stats, tafu::GetDisplayBufferIndex(), tafu::g_currentLap - 1);
             tafu::g_lapChangePending = 0;
         }

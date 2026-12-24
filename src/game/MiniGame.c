@@ -635,7 +635,8 @@ C_REGION_BEGIN
 #include "game/singleton.h"
 
 extern PlayerData g_playerData;
-extern void *g_rankLog[2];
+struct clRankLog;
+extern struct clRankLog *g_rankLog;
 
 extern unsigned char RoundCupIsCompleted(void *, int, int, int);
 extern void PlayerData_RecordCupClear(void *, int, int, int);
@@ -675,7 +676,7 @@ static inline void CheckCard(int round, int cc, int cup) {
     }
 }
 int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
-    void *hook = SINGLETON_INSTANCE(g_rankLog[0]);
+    struct clRankLog *hook = SINGLETON_INSTANCE(g_rankLog);
     int result = 0;
     int afterFinal = g_roundIndex > 3;
     if (goal) {

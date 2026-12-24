@@ -250,8 +250,6 @@ static inline void PowItem_DropChildren(ItemWorkCommon *sub)
     sub->child = 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
 {
     int hit;
@@ -609,7 +607,6 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
 }
-#pragma pop
 
 void PowItem_Update(ItemObject *self)
 {

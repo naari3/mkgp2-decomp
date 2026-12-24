@@ -77,14 +77,15 @@ void *GetRaceContextPtr(void);
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/car.h"
-void KartMovement_EquipItem(void *obj, int item);
+void KartMovement_EquipItem(KartDriver *driver, int item);
 void SetPlayerCarObject(struct clCarObject *car);
 const char **GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
-void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-void Scene3D_SetupProjection(void *scene, float a, float b);
-void SetCourseScene3D(void *scene);
+struct clCamera;
+void Scene3D_GetCameraPos(clCamera *scene, float *a, float *b);
+void Scene3D_SetupProjection(clCamera *scene, float a, float b);
+void SetCourseScene3D(clCamera *scene);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
@@ -111,7 +112,7 @@ inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destro
 #include "game/types/WeatherSystem.h"
 #include "game/types/clCSModel.h"
 
-inline JDCamera::JDCamera(void *s) {
+inline JDCamera::JDCamera(clCamera *s) {
     state = 0;
     cobj = s;
     pos.x = pos.y = pos.z = t = 0.0f;
@@ -443,7 +444,7 @@ clCGameDN::~clCGameDN() {
 
 extern "C" {
 
-float *KartDriver_GetKartRootMtx(void *r);
+float *KartDriver_GetKartRootMtx(KartDriver *driver);
 
 }
 
@@ -631,9 +632,9 @@ extern WeatherSystem *g_weatherSystem;
 extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
 
-int CObj_GetInterest(void *, Vec3 *);
-int CObj_GetEyePosition(void *, Vec3 *);
-int CObj_LoadIntoGX(void *, Vec3 *);
+int CObj_GetInterest(clCamera *, Vec3 *);
+int CObj_GetEyePosition(clCamera *, Vec3 *);
+int CObj_LoadIntoGX(clCamera *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
 unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
@@ -944,16 +945,16 @@ void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
 unsigned char Input_IsItemButtonPressed(int buttons);
-unsigned char RenderObj_UseItem(void *ro, int a, int b);
-float KartMovement_GetVelocityMagnitude(void *ro);
-float *KartMovement_GetVelocityPtr(void *ro);
+unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
+float KartMovement_GetVelocityMagnitude(KartDriver *driver);
+float *KartMovement_GetVelocityPtr(KartDriver *driver);
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
 unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
 struct CoinStep { int threshold; int coins; };
 struct CoinTable { CoinStep *steps; };
 CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
-void KartMovement_PhysicsStep(void *km, float a, float b, float c, int flag);
+void KartMovement_PhysicsStep(KartMovement *km, float a, float b, float c, int flag);
 }
 
 static inline float WrapAngle(float a) {
@@ -1065,7 +1066,7 @@ void clCGameDN::HandlePhysics() {
             this->speed += 0.02f;
         }
     } else if (this->state == 4) {
-        void *ro;
+        KartDriver *ro;
 
         goalSteer = 0.0f;
         ro = this->car->GetDriver();
@@ -1115,14 +1116,14 @@ static inline unsigned char InStartZone(float *mtx) {
 }
 
 static inline unsigned char IsLeaving(clCGameDN *self) {
-    void *ro = self->car->GetDriver();
+    KartDriver *ro = self->car->GetDriver();
     GoalLine *goal = self->lines[0];
 
     return InStartZone(KartDriver_GetKartRootMtx(ro)) == 0 ? 1 : (Vec3_Dot(KartMovement_GetVelocityPtr(ro), &goal->normal) < 0.0f ? 1 : 0);
 }
 
 static inline void CheckTakeoff(clCGameDN *self) {
-    void *ro;
+    KartDriver *ro;
     GoalLine *goal;
 
     if (self->pastGoal == 0) {
@@ -1173,7 +1174,7 @@ void clCGameDN::UpdateGameplay() {
             }
         } else {
             {
-            void *ro;
+            KartDriver *ro;
             GoalLine *goal;
         
             if (this->pastGoal == 0) {
@@ -1200,7 +1201,7 @@ void clCGameDN::UpdateGameplay() {
             this->state = 0;
         }
         {
-    void *ro;
+    KartDriver *ro;
     GoalLine *goal;
 
     if (this->pastGoal == 0) {
@@ -1226,7 +1227,7 @@ void clCGameDN::UpdateGameplay() {
         AddDistance(this);
         break;
     case 3: {
-        void *ro = this->car->GetDriver();
+        KartDriver *ro = this->car->GetDriver();
         GoalLine *goal = this->lines[1];
 
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {

@@ -28,12 +28,12 @@ struct Scene {
     virtual void Draw();
 };
 
-struct GMPlayerRecord;
+class clRankLog;
 
 extern "C" {
 extern void CardRegister_Session_Tick(void);
 extern void RankLog_UpdatePerFrame(void *);
-extern struct RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
 extern void HSD_FObjForceLinearInterp(int);
@@ -42,8 +42,8 @@ extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
 extern void *ChallengeDemo_Create(void);
-extern void RankLog_InitStartRace(GMPlayerRecord *rec);
-extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);
+extern void RankLog_InitStartRace(clRankLog *rec);
+extern void PlayerData_RefreshDerivedStats(clRankLog *rec);
 extern void card_force_backup_now(void);
 #include "game/clDrawManager.h"
 extern void PlayStats_AccumulateCcClassPlay(void);
@@ -109,7 +109,7 @@ public:
 };
 
 /* Same singleton accessor as TitleNameHud and ContinueScene. */
-static inline void *GetRankLog() {
+static inline clRankLog *GetRankLog() {
     return SINGLETON_INSTANCE(g_rankLog);
 }
 
@@ -155,7 +155,7 @@ clGameMain::~clGameMain() {
  * record, saves the backup, and creates the BtMode / TaMode / RaceScene
  * child for the current game mode. */
 extern "C" void *GameMode_DispatchSceneInit(void) {
-    GMPlayerRecord *rec;
+    clRankLog *rec;
 
     RoundResult_Destroy();
     RoundResult_GetInstance();
@@ -170,7 +170,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     case CUP_DN_CHALLENGE:
         return ChallengeDemo_Create();
     }
-    rec = SINGLETON_INSTANCE((GMPlayerRecord *)g_rankLog);
+    rec = SINGLETON_INSTANCE(g_rankLog);
     if (rec != 0) {
         RankLog_InitStartRace(rec);
         PlayerData_RefreshDerivedStats(rec);

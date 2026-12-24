@@ -27,7 +27,8 @@ extern "C" {
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_characterId;
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
-extern struct RankLog *g_rankLog;
+class clRankLog;
+extern clRankLog *g_rankLog;
 
 #include "game/clGame.h"
 unsigned char IsSyncReached();
@@ -182,7 +183,7 @@ static inline void SetTrack(FadeTrack *t, float from, float to, float speed) {
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
     p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
 }
-static inline void *RankingTitleSource() {
+static inline clRankLog *RankingTitleSource() {
     return SINGLETON_INSTANCE(g_rankLog);
 }
 static inline bool RankingIsLongRound() {
@@ -465,7 +466,7 @@ clFlowBtPlease::clFlowBtPlease() {
             const char *name = RankingCharacterName(character);
             if (slot->hdr.bytes.status.cardUse) name = (const char *)slot->info.name;
             int number = slot->info.wins;
-            void *titleSource = RankingTitleSource();
+            clRankLog *titleSource = RankingTitleSource();
             const char *title = get_title_name(titleSource, slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
             if (!IsCardValid()) title = "\201@";
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(

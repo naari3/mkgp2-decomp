@@ -46,7 +46,6 @@ extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
 extern PlayerData g_playerData;
-void __dt__21ItemSelectChildSpriteFv(ItemSelectChildSprite *, int);
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
@@ -202,9 +201,9 @@ clEzTopInterface::clEzTopInterface() {
 }
 
 clEzTopForText::~clEzTopForText() {
-    __dt__21ItemSelectChildSpriteFv(widgets[2], 1);
-    __dt__21ItemSelectChildSpriteFv(widgets[1], 1);
-    __dt__21ItemSelectChildSpriteFv(widgets[0], 1);
+    delete widgets[2];
+    delete widgets[1];
+    delete widgets[0];
     JobRunner_Destroy();
     CupRoundTable_Destroy();
     g_ccClass = cc;

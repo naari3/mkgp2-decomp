@@ -47,7 +47,8 @@ extern int g_reverseRoundFlag;
 extern const float kTaRankingSlideX[2][3];
 extern int g_cupId;
 extern int g_longRoundFlag;
-extern struct RankLog *g_rankLog;
+class clRankLog;
+extern clRankLog *g_rankLog;
 extern const short kTaRankingCourseAnims[][2];
 
 }
@@ -222,7 +223,7 @@ void clCSPartsTARanking::Show() {
     int row;
     float y;
     int rank;
-    struct RankLog *mgr;
+    clRankLog *mgr;
 
     if (this->visible == 1)
         return;

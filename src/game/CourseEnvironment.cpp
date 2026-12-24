@@ -1,8 +1,6 @@
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/ObjectChainRenderPrivate.h"
 #include "game/GameIds.h"
 #include "game/JObjInline.h"
@@ -135,14 +133,12 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
         }
     }
 }
-#pragma pop
 C_REGION_END
 #pragma cplusplus reset
 
 #pragma cplusplus on
 #include "game/SceneFog.h"
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/types/text_word.h"
 #include "game/types/size_t.h"
 #include "game/CourseEnvironmentPrivate.h"

@@ -175,7 +175,7 @@ void clRsContinueTask::Select() {
             g_continueChosen = 0;
             state = 7;
             {
-                RankLog *log = GetRankLog();
+                clRankLog *log = GetRankLog();
                 if (log) {
                     TitleStats_ResetRaceStagingState(log);
                 }
@@ -192,7 +192,7 @@ void clRsContinueTask::Select() {
             ChoicePanel_Close(detail);
         }
         {
-            RankLog *log = GetRankLog();
+            clRankLog *log = GetRankLog();
             if (log) {
                 TitleStats_ResetRaceStagingState(log);
             }
@@ -232,7 +232,7 @@ confirmed:
     }
     state = 7;
     {
-        RankLog *log = GetRankLog();
+        clRankLog *log = GetRankLog();
         if (log) {
             RankLog_OnRoundComplete(log);
             TitleStats_ResetRaceStagingState(log);

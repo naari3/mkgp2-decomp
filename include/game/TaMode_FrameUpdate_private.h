@@ -14,7 +14,7 @@ struct TaGhostFrame {
 
 extern "C" {
 extern int g_sceneTransitionTimer;
-extern void *g_rankLog;
+extern clRankLog *g_rankLog; /* the includer declares clRankLog outside namespace tafu */
 extern void *g_screenEffect;
 extern void *g_itemBoxManager;
 extern unsigned char g_raceEnded;
@@ -81,16 +81,16 @@ void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
 void CObj_SetMode(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
-void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
+void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
 void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
-void TitleTracker_ResetPerRound(void *stats, int display, int lap);
+void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
 }
 
-static inline void *TitleStats(void)
+static inline clRankLog *TitleStats(void)
 {
     return SINGLETON_INSTANCE(g_rankLog);
 }
@@ -153,7 +153,7 @@ int __ptmf_test(const void *);
 int KartMovement_GetCurrentItemId(::KartDriver *);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(::KartDriver *, int, int);
-void RankLog_OnPlayerVictory(void *, int, int);
+void RankLog_OnPlayerVictory(clRankLog *, int, int);
 #ifdef __MWERKS__
 void KartMovement_EquipItem(::KartDriver *, int);
 #else /* this namespace declares KartMovement_EquipItem with other types: a view of the same object */
@@ -173,7 +173,7 @@ void SceneRender_SetViewportRect(void *, float, float, float, float, float, floa
 int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
 
 void PlayStats_IncTaBestRecord(void);
-void TitleStats_CaptureRoundContext(void *, int, float);
+void TitleStats_CaptureRoundContext(clRankLog *, int, float);
 void TitleStats_FinalizeRace_PlayCountThenTitle(void *);
 }
 #endif

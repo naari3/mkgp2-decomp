@@ -13,7 +13,6 @@ ClRomEntry g_clRomTable[40];
 int strcmp(const char *a, const char *b);
 }
 
-#pragma exceptions on
 
 static inline void ClRomTable_PurgeEntries(int &count, int &i)
 {

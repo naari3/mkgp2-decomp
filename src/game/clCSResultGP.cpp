@@ -39,7 +39,6 @@ void clCSResultGP::Draw() {
     }
 }
 
-#pragma use_lmw_stmw on
 void clCSResultGP::Update() {
     int i;
     if (this->countText != 0 && this->countText->finishState >= 2) {
@@ -172,7 +171,6 @@ void clCSResultGP::Update() {
     }
     this->t += 1.0f;
 }
-#pragma use_lmw_stmw reset
 
 clCSResultGP::~clCSResultGP() {
     int i;

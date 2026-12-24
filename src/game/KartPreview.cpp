@@ -23,9 +23,7 @@ extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern int PreviewLight_Apply(RenderTargetHolder *h);
-extern void PreviewLight_Deactivate(RenderTargetHolder *h);
-extern RenderTargetHolder *PreviewLight_Get(void);
+#include "game/PreviewLight.h"
 extern int clNormal3D_Exec(void *obj);
 extern int clNormal3D_SetAnimLoop(void *obj, float frame, void *anim, float a, float b, float c);
 }
@@ -36,8 +34,6 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 extern void Object_SetJObjRotationZ(clNormal3D *obj, float r);
 extern void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
-extern int PreviewLight_Acquire(void);
-extern void PreviewLight_Release(void);
 }
 
 void *operator new(size_t size);

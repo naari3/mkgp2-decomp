@@ -92,8 +92,9 @@ void SpritePairOwner_Reset(SpritePairOwner *ind);
 void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
 void TexMgr_SetScale(TextManager *text, float sx, float sy);
 int GetCoinMilage(void *pd);
-const char *get_title_name_global(void *mgr);
-extern void *g_rankLog;
+class clRankLog;
+const char *get_title_name_global(clRankLog *mgr);
+extern clRankLog *g_rankLog;
 }
 
 class clFlowCCBattle;

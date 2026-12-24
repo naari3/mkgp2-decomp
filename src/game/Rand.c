@@ -6,7 +6,6 @@ extern void srand(int seed);
 /* Rand_SetSeedDebug reseeds only while this is set (.sdata). */
 unsigned char g_randSeedDebugEnable = 1;
 
-#pragma exceptions on
 unsigned short Rand15(void) {
     return rand();
 }

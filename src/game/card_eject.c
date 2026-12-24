@@ -22,7 +22,6 @@ extern unsigned int Sci2Card_BuildPacket(Sci2Card *card, unsigned char *outBuf,
                                          unsigned char subCmd, unsigned char *data,
                                          int dataLen);
 
-#pragma exceptions on
 unsigned int card_eject(Sci2Card *self) {
     if (self->m_state != 0) {
         return 0;

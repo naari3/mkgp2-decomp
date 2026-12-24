@@ -9,7 +9,6 @@ extern unsigned char Sci2Card_BuildPacket(Sci2Card *card, unsigned char *outBuf,
                                           unsigned char subCmd, unsigned char *data,
                                           int dataLen);
 
-#pragma exceptions on
 unsigned char Sci2Card_ForceFailState(Sci2Card *card)
 {
     if (card->m_state != 0) {

@@ -55,7 +55,6 @@ extern float g_heartCarryPhaseStep;
 extern float g_heartCarryRollAmp;
 extern float g_heartCarryBobAmp;
 
-#pragma exceptions on
 
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
