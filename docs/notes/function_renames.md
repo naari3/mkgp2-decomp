@@ -1608,6 +1608,17 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## Card check pages: SlideIn and SlideOut take no argument (12-24, fable thread)
+
+`clFlowCCInterface::SlideIn(int)` and `SlideOut(int)` and their overrides in
+clFlowCCDate, clFlowCCItem, clFlowCCCharaItem, clFlowCCGP and clFlowCCBattle
+are now `SlideIn()` and `SlideOut()`; the eight symbols end in `Fv` instead
+of `Fi`. The int was a guess from the `li r4, 18` ahead of the call in
+clFlowCardCheck::Update; no body reads it, and with a real argument the
+compiler loads the 18 twice. `include/game/FlowCardCheckUnlock_private.h`
+(a second copy of the interface) is gone; include
+`game/FlowCardCheckInterface.h`.
+
 ## Menu input direction (12-24, fable thread)
 
 | What | Before | After |

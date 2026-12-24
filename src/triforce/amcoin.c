@@ -726,7 +726,13 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
            const-local view, thread_tips 12-24) gives every register but
            adds a `clrlwi r0,r0,24` before the index (one word longer). The
            same without const, or as int/u32/u16, gives 22 again; s
-           inside the if 22, `src[3]` for s 29, a const entry pointer 28. */
+           inside the if 22, `src[3]` for s 29, a const entry pointer 28.
+           12-24 (fable thread), all 11 lines (the setting in r3 and the src bytes in r0,
+           the target has them the other way round): the index as an int,
+           u8, const u8 or enum-typed local, `CoinTable + i`, a `u8 *` local
+           to the member, an inline getter taking the index or the config.
+           A getter for the member used in the test and the index loads it
+           twice (49 lines). */
         t = &CoinTable[*(u8 *)&tmp.coinSetting];
         tmp.coinMul[0] = t->mul0;
         if (tmp.separate == 0 && t->perCredit != 1) {

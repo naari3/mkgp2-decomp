@@ -542,7 +542,10 @@ struct RivalVector {
      * every register (6 lines left: the x load is scheduled first and the
      * y/z stores follow the assigns). Other assign orders give 16 to 20.
      * Same shape as KartMovement_PhysicsStep (docs/wip/
-     * kartmovement_header_trial) and the CarBodyDamage arm copy. */
+     * kartmovement_header_trial) and the CarBodyDamage arm copy.
+     * Also 12 lines: a by-value or const float & three-argument Set (from
+     * the default ctor or inside the copy ctor); `offset = offset - end *
+     * amount` through temporaries drops the stored copy (333). */
     RivalVector(float a, float b, float c, float scale) : x(a), y(b), z(c) {
         x = a * scale;
         y = b * scale;

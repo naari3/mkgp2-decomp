@@ -38,11 +38,11 @@ struct SpriteBox;
 #include "game/types/clTimerDisp.h"
 
 
-struct RankLog;
+class clRankLog;
 
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
-extern RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
@@ -67,8 +67,8 @@ void SpritePairOwner_Reset(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
-void TitleStats_ResetRaceStagingState(RankLog *log);
-void RankLog_OnRoundComplete(RankLog *log);
+void TitleStats_ResetRaceStagingState(clRankLog *log);
+void RankLog_OnRoundComplete(clRankLog *log);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 void ResCtrl_Clear(ResCtrl *rc);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
@@ -85,8 +85,8 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-static inline RankLog *GetRankLog() {
-    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
+static inline clRankLog *GetRankLog() {
+    return g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
 }
 
 static inline void SetPcbMode(int mode) {

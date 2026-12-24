@@ -37,7 +37,7 @@ struct clCSPartsAppearGhost : clCSPartsMsgWindow {
 
 #include "game/types/TaEntry.h"
 
-inline void *StrTitle_GetInstance() {
+inline clRankLog *StrTitle_GetInstance() {
     if (g_rankLog == 0) {
         return 0;
     }
@@ -193,7 +193,7 @@ void clCSResultTA::Update() {
         break;
     case 3: {
         TaEntry *e;
-        void *p;
+        clRankLog *p;
         self->timer += 1.0f;
         DrawScreenFill(self->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         t = self->timer;

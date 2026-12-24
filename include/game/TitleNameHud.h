@@ -18,17 +18,17 @@
 /* Stack TextManager built by TexMgr_Init; glyph codes start at +0x24. */
 #include "game/types/TextManager.h"
 
-struct RankLog;
+class clRankLog;
 
 extern "C" {
-extern RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 }
 
-static inline RankLog *GetRankLog() {
-    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
+static inline clRankLog *GetRankLog() {
+    return g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
 }
 
 #include "game/types/HudPart.h"

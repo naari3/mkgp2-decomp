@@ -6897,6 +6897,30 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## An index sum held in its own local is not folded into the displacement (12-24)
+
+`a.c[i + 1]` with an int `i` folds the + 1 into the load's displacement
+(`slwi; add; lhz 0x2A`). The target of NameEntry::Draw has `addi; slwi;
+addi 0x28; lhzx`. A cast of the index to unsigned long gave that, and so
+does plain code: `int cell = i + 1; ch = name.c[cell];` (an unsigned local
+does too). An unsigned constant in the expression (`i + 1U`) does not (48
+lines). Try this before a cast when the target keeps an index sum apart.
+
+When a guessed parameter makes the compiler load a constant twice
+(`li r5, 18` for a store and `li r4, 18` for the argument) and no body reads
+the parameter, the parameter is probably not there: the card check pages'
+SlideIn(int) was that (docs/notes/function_renames.md).
+
+## A compare written the way the compiler folds it hides the natural form (12-24)
+
+__OSInitAudioSystem had `if ((u32)(x) + 0x7FAC0000U != 0x4348) {}` with an
+empty body in release builds and needed a statement with no effect
+(`reg16 != 0x81800;`) to give reg16 its register. The source compare is
+`if (((reg16 << 16) | __DSPRegs[3]) != 0x80544348) { assert }`: an int
+expression against an unsigned constant, no cast. That matches with nothing
+added. When a source line has the shape of the generated code (`x + K != C`
+taken from a decompiler), write the constant back as `C - K` first.
+
 ## An enum-typed field read into an enum local keeps the load where it is written (12-24)
 
 coin_wait.hpp CoinWait_TickChoice had `#pragma opt_propagation off` so
@@ -8998,7 +9022,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   GetPositionPtr (clEnemyThink reads them as its KCMatrix / AIPosition
   views), Wall/KartCollisionCheck (in namespaces with their own helpers),
   EnemyRun_GetWaypointIndex (a second copy of GetWaypointIndex).
-  ThinkBoxCreate's AIKart is still a copy of clEnemyThink.
+  ThinkBoxCreate's AIKart copy is gone (12-24, lane 3): the class is
+  include/game/types/clEnemyThink.h and Read_U32 holds clEnemyThink *.
 - clMrrDisp2_SetPath: now a member (12-24, lane 1); RivalPath was the
   PathManager.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
@@ -9659,3 +9684,19 @@ class name into a local class's type-info string and only suffixes the
 symbol names (`__vt__36clCounterInterface$609clNameDisp_cpp`), which the
 unit's json block renames. The same works wherever a unit must emit type
 info for a name that a header already uses for another class.
+
+## g_rankLog is the clRankLog singleton (lane 2, 12-24)
+
+`g_rankLog` is `teSingleton<clRankLog>::ms_instance` (RankLog.cpp's json
+block names it). Every unit now declares it as `clRankLog *` and the
+title-tracker functions of RankLog.cpp take a `clRankLog *`; the old names
+RankLog, TitleDB and GMPlayerRecord for the same object are gone. C files
+use `struct clRankLog`. TaMode_FrameUpdate.cpp includes its private header
+inside `namespace tafu`, so the forward declaration sits in the .cpp before
+the namespace; a `class clRankLog;` inside the header would make a second
+type, `tafu::clRankLog`.
+
+Left as it is: `void *db` in clCSPartsRanking::Update (clCSSceneAttract.cpp).
+With a `clRankLog *` local the target's copy after the null check
+(`lwz r0` / `li r0,0` / `mr r30,r0`) goes away; the void * conversion is what
+makes that copy, so get_title_name and TaDrawTitle keep a void * there.

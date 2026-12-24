@@ -74,7 +74,14 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **slot, const int *ids, int flag,
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *h, int oldParam, int newParam);
 }
 
-#include "game/FlowCardCheckUnlock_private.h"
+#include "game/FlowCardCheckInterface.h"
+
+inline clFlowCCInterface::~clFlowCCInterface() {}
+
+struct SpritePairOwner;
+#include "game/types/clFlowProcess.h"
+
+#include "game/types/clFlowCardCheck.h"
 
 
 extern "C" const Vec2 g_cardCheckTitlePos;
@@ -85,8 +92,9 @@ void SpritePairOwner_Reset(SpritePairOwner *ind);
 void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
 void TexMgr_SetScale(TextManager *text, float sx, float sy);
 int GetCoinMilage(void *pd);
-const char *get_title_name_global(void *mgr);
-extern void *g_rankLog;
+class clRankLog;
+const char *get_title_name_global(clRankLog *mgr);
+extern clRankLog *g_rankLog;
 }
 
 class clFlowCCBattle;

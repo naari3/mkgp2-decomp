@@ -11,8 +11,8 @@ public:
     virtual int Update() = 0;
     virtual void Draw() = 0;
     virtual void Unk14() = 0;
-    virtual void SlideIn(int t);
-    virtual void SlideOut(int t);
+    virtual void SlideIn();
+    virtual void SlideOut();
     virtual void OnShown();
     virtual void OnHidden();
 
@@ -28,12 +28,12 @@ public:
         inTimer = t;
         active = 1;
         dir = 1;
-        SlideIn(t);
+        SlideIn();
     }
     void Close(int t) {
         outTimer = t;
         dir = 0;
-        SlideOut(t);
+        SlideOut();
     }
     unsigned char IsIdle() {
         unsigned char r = 0;

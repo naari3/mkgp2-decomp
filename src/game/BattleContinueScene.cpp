@@ -49,13 +49,13 @@ extern const int g_battleContinueCountdownFrames = g_countdownFrames;
 }
 
 struct ItemDisplay;
-struct RankLog;
+class clRankLog;
 
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
-extern RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 #include "game/CreditMgr.h"
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
@@ -76,7 +76,7 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-static inline RankLog *GetRankLog() {
+static inline clRankLog *GetRankLog() {
     return SINGLETON_INSTANCE(g_rankLog);
 }
 
@@ -267,7 +267,7 @@ void clRsContinueTaskBT::Select() {
             state = 9;
             cursor = 1;
             {
-                RankLog *log = GetRankLog();
+                clRankLog *log = GetRankLog();
                 if (log) {
                     TitleStats_ResetRaceStagingState(log);
                 }
@@ -284,7 +284,7 @@ void clRsContinueTaskBT::Select() {
         ChoicePanel_Close(detail);
         state = 9;
         {
-            RankLog *log = GetRankLog();
+            clRankLog *log = GetRankLog();
             if (log) {
                 TitleStats_ResetRaceStagingState(log);
             }
@@ -376,7 +376,7 @@ void clRsContinueTaskBT::Update() {
                     state = 8;
                     waitStart = OSGetTime();
                     {
-                        RankLog *log = GetRankLog();
+                        clRankLog *log = GetRankLog();
                         if (log) {
                             RankLog_OnRoundComplete(log);
                             TitleStats_ResetRaceStagingState(log);

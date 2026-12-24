@@ -20,9 +20,9 @@ struct clRsContinue00 : clSceneInterface {
 };
 
 struct ItemDisplay;
-struct RankLog;
+class clRankLog;
 extern "C" {
-extern RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 extern unsigned char g_continueChosen;
 
 
@@ -35,7 +35,7 @@ void PCBComm_PromoteToClientConfirmed();
 clMnTaskInterface *clRsContinueTaskBT_Create(int);
 clMnTaskInterface *clRsContinueTask_Create(int);
 }
-static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
+static inline clRankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
 
 void clRsContinue00::Draw() {
     if (!done) {
@@ -56,7 +56,7 @@ void clRsContinue00::Update() {
         if (list->Count() <= 0) {
             done = 1;
             ItemDisplay_GetOrCreate()->Hide();
-            RankLog *log = RoleRankLog();
+            clRankLog *log = RoleRankLog();
             if (log) {
                 if (g_continueChosen == 1) {
                     TitleStats_ResetRaceStagingState(log);

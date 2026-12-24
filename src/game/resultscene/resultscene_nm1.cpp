@@ -18,7 +18,7 @@ int has_title_changed(void) {
     int a;
     int c;
     int b;
-    void *t = TitleTracker_Get();
+    clRankLog *t = TitleTracker_Get();
     if (!t || !get_title_result(t, &a, &b, &c)) return 0;
     if (a == 0) return 0;
     if (a == g_playerData.title && b == g_playerData.titleParam && c == g_playerData.titleName) return 0;
@@ -68,7 +68,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     alpha = 0.0f;
     detail = 0;
     if (!g_playerData.title) hasTitle = 0;
-    void *tracker = TitleTracker_Get();
+    clRankLog *tracker = TitleTracker_Get();
     if (tracker) get_title_result(tracker, &title, &rank, &character);
     InitRumbleController(1);
     PreloadResource(0x1ad9);

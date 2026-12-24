@@ -60,9 +60,9 @@ extern const char *Item_GetLocalizedName(int);
 
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
-struct RankLog;
-const char *get_title_name_global(RankLog *log);
-extern unsigned int g_rankLog;
+class clRankLog;
+const char *get_title_name_global(clRankLog *log);
+extern clRankLog *g_rankLog;
 
 }
 
@@ -164,7 +164,7 @@ static inline unsigned int Item_NameSprite(int n)
 
 /* ---- formerly OptionMenuDraw.cpp ---- */
 struct OptionDrawPoint { float x, y; };
-static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; return (*pp == 0 ? 0 : *pp); }
+static inline clRankLog *GetRankLog() { return g_rankLog == 0 ? 0 : g_rankLog; }
 
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
@@ -359,7 +359,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     nameX=388.0f+x;
     Draw2D_WTextF1Alpha(layer,nameX,152.0f+y,alpha,this->player->name);
     Draw2D_TextF0Alpha(layer,imageX,188.0f+y,alpha,GetTextureByIdAndLang(0x45,-1));
-    RankLog *global=GetRankLog();
+    clRankLog *global=GetRankLog();
     title="";
     if (global) title=get_title_name_global(global);
     if (isJapanese()==1)

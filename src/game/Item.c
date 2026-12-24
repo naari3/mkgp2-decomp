@@ -2083,13 +2083,14 @@ static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
 extern "C" {
 void ItemHit_CommonKnockdown(void *owner, int slot);
 signed char ItemClass_GetCategory(int kind);
-void RankLog_OnOpponentDefeated(void *log, int team, int flag);
-extern void *g_rankLog;
+struct clRankLog;
+void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
+extern struct clRankLog *g_rankLog;
 }
 
-static inline void *RankLog_Get(void)
+static inline struct clRankLog *RankLog_Get(void)
 {
-    void *log = g_rankLog;
+    struct clRankLog *log = g_rankLog;
     if (log == 0) {
         log = 0;
     }
@@ -2118,7 +2119,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         int ownerTeam;
         KartDriver *owner;
         int team;
-        void *log;
+        struct clRankLog *log;
 
         if (item->common.active && item->common.hitCooldown == 0) {
             break;
@@ -2160,11 +2161,11 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 #include "game/VfxSlot.h"
 
 extern "C" {
-extern void *g_rankLog;
+extern struct clRankLog *g_rankLog;
 
 #include "game/RaceContext.h"
 extern signed char ItemClass_GetCategory(int idx);
-extern void RankLog_OnOpponentDefeated(void *log, int team, int flag);
+extern void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
 }
 
 static inline void Timer_Tick(unsigned int *t)
@@ -2258,7 +2259,7 @@ static inline int ItemCollision_Classify(KartDriver *kart)
     return 1;
 }
 
-static inline void *RankLog_GetReloaded(void)
+static inline struct clRankLog *RankLog_GetReloaded(void)
 {
     if (g_rankLog == 0) {
         return 0;
@@ -2274,7 +2275,7 @@ static inline int ItemCollision_GetTeam(KartDriver *kart)
 static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 {
     ItemWorkCommon *w = &self->common;
-    void *log = RankLog_GetReloaded();
+    struct clRankLog *log = RankLog_GetReloaded();
 
     if (log != 0 && team >= 0 && team <= 3) {
         int t = w->driver->slot;

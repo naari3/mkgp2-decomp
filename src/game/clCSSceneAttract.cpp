@@ -143,13 +143,14 @@ void StrPcb_ResetCommands_NeutralDefault(void *pcb);
 void StrPcb_ResetCommands_Zero(void *pcb, int arg);
 void TEXBindPaletteEntry_RGB(void *pal, void *out, int idx);
 void TEXLoadPalette_Retry(void **out, char *name);
-void TitleTracker_OnAttract_Stub(struct TitleDB *db);
+class clRankLog;
+void TitleTracker_OnAttract_Stub(clRankLog *db);
 unsigned char VBlankValue_Get(void);
 void Frame_SetClearColor(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
-extern struct TitleDB *g_rankLog;
+extern clRankLog *g_rankLog;
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
 void CreditMgr_SetActiveSlot(int slot);
@@ -2395,7 +2396,7 @@ inline void clCSPartsRanking::Update() {
     float now;
     int i;
     const char *name;
-    void *db;
+    void *db; /* the title tracker; as a clRankLog * the target's extra copy (mr r30,r0) after the null check goes away */
     int course;
     float slideL;
     float slideR;
@@ -3728,7 +3729,7 @@ void clCSSceneAttract::Update() {
             if (g_attractStatusEntries[index].kind >= 15) {
                 index = 1;
                 firstLoop = 0;
-                TitleDB *db = SINGLETON_INSTANCE(g_rankLog);
+                clRankLog *db = SINGLETON_INSTANCE(g_rankLog);
                 if (db != 0) {
                     TitleTracker_OnAttract_Stub(db);
                 }

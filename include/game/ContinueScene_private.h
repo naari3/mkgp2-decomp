@@ -26,7 +26,7 @@
 
 
 struct ItemDisplay;
-struct RankLog;
+class clRankLog;
 
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
@@ -35,7 +35,7 @@ extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 extern unsigned char g_continueAfterGpClear;
 extern int g_raceCounter;
-extern RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
@@ -70,8 +70,8 @@ void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 
 
 void UiSE_CountdownTick(int t);
-void TitleStats_ResetRaceStagingState(RankLog *log);
-void RankLog_OnRoundComplete(RankLog *log);
+void TitleStats_ResetRaceStagingState(clRankLog *log);
+void RankLog_OnRoundComplete(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
@@ -82,8 +82,8 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-static inline RankLog *GetRankLog() {
-    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
+static inline clRankLog *GetRankLog() {
+    return g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
 }
 
 static inline bool IsNoCredit() {
