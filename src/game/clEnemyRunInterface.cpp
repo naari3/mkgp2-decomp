@@ -676,7 +676,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
 
 /* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
 extern "C" {
-extern struct PathManager *g_pathSystem;
+#include "game/ThinkBoxCreate.h"
 extern AIPairRecord g_aiPairRecords[8];
 extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
 PathEntry *PathManager_GetEntrySubStruct(PathManager *self, int kartIndex);

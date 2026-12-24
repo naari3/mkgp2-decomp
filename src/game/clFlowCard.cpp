@@ -68,7 +68,7 @@ struct TextManager;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 extern const float lbl_806D9A24;
 extern const float lbl_806D9A28;
 extern const float lbl_806D9A2C;

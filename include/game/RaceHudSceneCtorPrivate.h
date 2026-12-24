@@ -23,7 +23,7 @@ extern void *clMenuInput_data_803FDF28[],*clMenuInput_vtable_803FDF40[];
 #include "game/MemoryManager_Alloc.h"
 void FlashFx_GetInstance();
 
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 }
 static inline void CreateHudInput() {
     InputImpl *p=(InputImpl *)Alloc(0x28);

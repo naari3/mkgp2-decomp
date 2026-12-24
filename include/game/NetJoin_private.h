@@ -41,7 +41,7 @@ struct SpriteBox;
 class clRankLog;
 
 extern "C" {
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 extern clRankLog *g_rankLog;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;

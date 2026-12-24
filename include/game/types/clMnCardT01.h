@@ -17,7 +17,7 @@ struct ChoicePanel;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 #include "game/UISeHelpers.h"
 extern const char *g_noCardWarningText[][3];
 #include "game/BootDispatcher.h"

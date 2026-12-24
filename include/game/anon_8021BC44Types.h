@@ -198,7 +198,7 @@ extern char lbl_806DB088[4];
 extern char lbl_806DB138[8];
 extern TaEntry g_taRaceRecord;
 extern PlayerData g_playerData;
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 #include "game/types/FlashFx.h"
 extern float g_totalRaceTime;
 #include "game/clGame.h"
