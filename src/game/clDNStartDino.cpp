@@ -1271,7 +1271,10 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
      * locals for the products) changes nothing; one expression per
      * component gives 22. `half` as the literal 0.5f instead of the extern
      * (fable's literal view) makes it worse, with or without the direct reads
-     * (12-24). */
+     * (12-24). The scale as a by-value Vec3f parameter of an inline, or as
+     * a local `Vec3f scale = g_emberScale` scaled in place, puts the copy
+     * on the stack (148 lines); the velocity through a `float *` gives
+     * the same 13 (12-24 20:35Z). */
     const volatile Vec3f &velocity = ember->vel;
     vx = velocity.x;
     px = position->x;

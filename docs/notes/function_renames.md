@@ -2803,3 +2803,11 @@ callers stay void *.
 2026-12-24 (lane 2): clRom.cpp: Archive_GetCurrent -> GetCurrent__5clRomFv, the member clRom::GetCurrent just before the destructor (json there and in SceneDrawList, clNormal3D, LObjList, which call archive->GetCurrent()). Scene3D.c and clMiyazaki.cpp (its `void *` views) keep the C name, which game/clRom.h still declares.
 
 2026-12-24 (lane 2): DbgMenu.cpp: DbgScene03_TplTest_PollInput / _SelectStage / _UpdateCamera -> PollInput / SelectStage / UpdateCamera__15clHidaka_test02Fv, members that clHidaka_test02::Update calls (json).
+
+2026-12-24 (lane 2): ItemStateGuard.cpp: ItemStateGuard_PruneIfDeadAndReport -> PruneIfDeadAndReport__12C7ItemOwnersFv (returns unsigned char now; same code) and ItemStateGuard_IsActive -> IsActive__12C7ItemOwnersFv are C7ItemOwners members (json there and in car.cpp, whose 13 calls are `guard->IsActive()`). ItemStateGuard.cpp gets extab_padding=b"" in configure.py so its renames run.
+
+2026-12-24 (lane 2): Sci2CardRW.h: clFlowCard.cpp takes the card reader declarations from it (14 local copies gone), and Sci2Card_BuildRetryReceiptLine.c includes its own header (SCI2CARDRW_OWNER hides the users' `unsigned int` view of g_cardSaveStartTick, a Stopwatch there). card_send_ping_cmd_init / card_send_read_cmd_init are declared with the definition's unsigned char return (no caller reads it). Left: clMiyoshiCardCreate.cpp keeps its `void ()` declarations because its debug menu table holds them as void (*)() pointers; CardCreate_Page.cpp (parked) and clCSSceneAttract.cpp (avoided) keep theirs.
+
+2026-12-24 (lane 2): ItemStateGuard.cpp is joined into the start of CarBodyDamage.cpp (C7ItemOwners::PruneIfDeadAndReport / IsActive, 0x80052F20..0x80052FB0, right before the old start of that file, which has the class; the file is in address order). Splits, configure and json follow; CarBodyDamage's @N keys renumbered.
+
+2026-12-24 (lane 2): no renames. g_pathSystem is declared in include/game/ThinkBoxCreate.h (clEnemyThink, clEnemyRunInterface take it), g_flowCardFader in the new include/game/clFlowItem.h (RaceHudTransition, CardSetupFlowDraw, BattleContinueScene, clFlowCard and six private headers take it; ContinueScene_private.h keeps its own line).

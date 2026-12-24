@@ -761,7 +761,9 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
  * computing it make no difference; a `Vec *right` local of the function,
  * wherever it is declared, costs one instruction and renumbers the
  * function; a helper with its own index or one helper call per child
- * renumbers it as well. */
+ * renumbers it as well. The ends as two separate Vec locals passed as
+ * `&left, &right` (no array) lose the saved register that holds &ends[1]
+ * and renumber the function (444 lines, 12-24 20:30Z). */
 static inline void Chain_UpdateChildren(DrawEffectLinks *c, const Vec *pos, float matrix[4][4],
                                         Vec ends[2], int *index)
 {

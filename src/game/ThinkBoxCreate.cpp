@@ -133,7 +133,7 @@ void operator delete(void *) throw();
 #include "game/types/clEnemyThink.h"
 extern "C"{
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
-extern struct PathManager *g_pathSystem;
+#include "game/ThinkBoxCreate.h"
 extern void *g_aiCollisionMgr;
 struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
 void *PathFollower_EnsureGlobalAlloc();

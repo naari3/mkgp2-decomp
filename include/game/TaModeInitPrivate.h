@@ -63,7 +63,7 @@ extern const float lbl_806D47E0;
 extern const float lbl_806D47EC;
 extern const float lbl_806D47F4;
 
-extern int *HSD_RandSeedPtr;
+#include "sysdolphin/baselib/random.h"
 extern int g_raceSceneContextSwitch;
 extern int g_frameCounter;
 extern int g_vsPeerLap;

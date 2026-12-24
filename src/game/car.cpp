@@ -109,7 +109,6 @@ struct ItemStateBlock {
 
 class clRankLog;
 extern clRankLog *g_rankLog;
-extern unsigned char ItemStateGuard_IsActive(C7ItemOwners *guard);
 extern unsigned char KartMovement_CanReceiveItem(KartDriver *, int);
 struct ItemSecondaryLane;
 extern unsigned char RenderObj_UseItem(KartDriver *, unsigned char, unsigned char);
@@ -148,7 +147,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (has_flag(this->driver->itemBus, 0x40000000) == 1) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(this->stateBlock->guard.get()) == 1) {
+    if (this->stateBlock->guard.get()->IsActive() == 1) {
         return 0;
     }
     if (item == 0x7D) {
@@ -245,7 +244,6 @@ extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int 
 extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 extern unsigned char ItemObject_GetWorkByte(struct ItemObject *itemObj, int idx);
 #include "game/ItemSelect.h"
-extern unsigned char ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard);
 struct Matrix44;
 extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
 extern void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *snd, int a, int b, float spd);
@@ -1222,7 +1220,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     blocked = 0;
     if (this->autoRun.p->HasZone() == 1) {
         blocked = 1;
-    } else if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 1) {
+    } else if (this->stateBlock.p->guard.p->IsActive() == 1) {
         blocked = 1;
     } else if ((unsigned char)(this->effectTable.p->run14 > 0) == 1) {
         blocked = 1;
@@ -1400,7 +1398,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     if (this->autoRun.p->HasZone() == 1) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 1) {
+    if (this->stateBlock.p->guard.p->IsActive() == 1) {
         return 0;
     }
     if ((unsigned char)(this->effectTable.p->run14 > 0) == 1) {
@@ -1905,7 +1903,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         if (mv3->jumping == 0 && mv3->airborne == 0) {
             KartMovement *mv4;
 
-            if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 0) {
+            if (this->stateBlock.p->guard.p->IsActive() == 0) {
                 TornadoEffect_SetTerrainTypes(this->tornado.p, s.col2c4, s.col2c8);
             }
             {
@@ -1929,7 +1927,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
                 TornadoEffect_SetTireStrengthAndRate(this->tornado.p, 0.0f, 1.0f);
             }
         } else {
-            if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 1) {
+            if (this->stateBlock.p->guard.p->IsActive() == 1) {
                 TornadoEffect_SetTerrainTypes(this->tornado.p, 0, 0);
             }
             MediaBoard_PollCompletion(this->audio.p, 0.0f);
@@ -2658,7 +2656,7 @@ static inline void CmuStateBody(clCarObject *self, ItemEffectBus *bus) {
     guard = self->stateBlock.p;
     if (guard->curItemId < 0) {
         state = 0;
-    } else if (ItemStateGuard_PruneIfDeadAndReport(guard->guard.p) == 0) {
+    } else if (guard->guard.p->PruneIfDeadAndReport() == 0) {
         ShadowBillboard_SetHoldMode(guard->owner->camera.p, 0);
         {
             id = guard->curItemId;
@@ -2743,7 +2741,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  C
     this->steerInput = EffectSpeed_TickAndGet(this->steering.p);
     this->steerInput = Saturate_Double(this->steerInput, -1.0f, 1.0f);
     EffectSpeed_TickTimer(this->speed.p);
-    if (this->itemHitCooldown > 0 || ItemStateGuard_IsActive(this->stateBlock->guard.p) == 1) {
+    if (this->itemHitCooldown > 0 || this->stateBlock->guard.p->IsActive() == 1) {
         if (this->itemHitCooldown > 0) {
             this->itemHitCooldown--;
         }
@@ -3039,7 +3037,7 @@ void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size
     float sel;
     unsigned char b;
 
-    if (ItemStateGuard_IsActive(this->stateBlock->guard.get()) == 1) {
+    if (this->stateBlock->guard.get()->IsActive() == 1) {
         ShadowBillboard_StepSimple(this->camera.get(), lineCam, worldObj);
     } else {
         mv = this->movement.get();
@@ -3238,7 +3236,7 @@ int clCarObject::CancelEffects() { /* 0x8004F340 size:0x110  CancelEffects__11cl
 }
 
 unsigned char clCarObject::ApplyBoost(int id, float amount) { /* 0x8004F450 size:0xA4  ApplyBoost__11clCarObjectFif */
-    if (ItemStateGuard_IsActive(this->stateBlock->guard.get()) == 1) {
+    if (this->stateBlock->guard.get()->IsActive() == 1) {
         return 0;
     }
     SoundObj_PlaySE(this->audio.get(), 0x5);
@@ -3573,7 +3571,7 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17
     if (!found) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(this->owner->stateBlock.p->guard.p) == 1) {
+    if (this->owner->stateBlock.p->guard.p->IsActive() == 1) {
         return 1;
     }
     found2 = 0;
@@ -3738,7 +3736,7 @@ int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int duration) { /
     unsigned int n;
     ItemEffectDesc *desc;
 
-    if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) == 0 &&
+    if (owner->stateBlock->guard.get()->IsActive() == 0 &&
         run14 <= 0 && itemId == 0x17) {
         owner->ApplyBoost(5, lbl_806D26F0);
         return 2;
@@ -3746,7 +3744,7 @@ int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int duration) { /
     desc = (ItemEffectDesc *)sItemEffectDescs;
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
-            if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) == 1 ||
+            if (owner->stateBlock->guard.get()->IsActive() == 1 ||
                 run14 > 0) {
                 return 2;
             }
@@ -4281,7 +4279,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     if (isPrimary == 0) {
         return desc->itemId;
     }
-    if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) != 1) {
+    if (owner->stateBlock->guard.get()->IsActive() != 1) {
         SoundObj_PlaySE(owner->audio.get(), 5);
         SoundObj_PlaySE_Direct(owner->audio.get(), 0x55);
         owner->fade.get()->Apply(5, lbl_806D26F0);

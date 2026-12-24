@@ -1,3 +1,5 @@
+#define SCI2CARDRW_OWNER
+#include "game/Sci2CardRW.h"
 extern "C" {
 #include "game/types/text_word.h"
 #include "game/GameIds.h"
@@ -704,7 +706,6 @@ static inline unsigned char Receipt_Advance_p2(void) {
 #include "game/PlayerDataCard.h"
 extern unsigned char card_send_track_data(Sci2Card *card, void *data, int size, int flags);
 extern unsigned char card_eject(Sci2Card *card);
-extern unsigned char card_eject_state_machine(void);
 extern int g_cardCmdSubStep;
 extern int g_cardRwSubState;
 extern int g_cardCmdStep;
@@ -1087,7 +1088,6 @@ extern "C" {
 
 /* ==== game/CardReadCommand.c (0x8009755c) ==== */
 extern unsigned int OSGetTick(void);
-extern unsigned char card_rw_state_machine(void);
 extern unsigned char card_read_state_machine(void);
 extern unsigned char Sci2Card_SendCmdOptions(Sci2Card *card, unsigned char read,
 unsigned char option);

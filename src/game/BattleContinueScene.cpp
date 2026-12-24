@@ -52,7 +52,7 @@ struct ItemDisplay;
 class clRankLog;
 
 extern "C" {
-extern clTimerDisp *g_flowCardFader;
+#include "game/clFlowItem.h"
 #include "game/clFlow.h"
 extern clRankLog *g_rankLog;
 #include "game/CreditMgr.h"

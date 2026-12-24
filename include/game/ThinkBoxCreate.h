@@ -20,4 +20,15 @@ int PseudoRandom_NextIndex(void);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct PathManager;
+extern struct PathManager *g_pathSystem;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_THINKBOXCREATE_H */

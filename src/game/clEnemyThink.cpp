@@ -154,7 +154,7 @@ unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #include "game/Profiler.h"
 }
 extern "C" {
-extern PathManager *g_pathSystem;
+#include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/PathManager.h"
 int GetStartPosition(int, float *, float *, float *);
