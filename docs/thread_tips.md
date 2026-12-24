@@ -7007,8 +7007,14 @@ adjacent, is the home.
   linker removes all of them (they are the last objects of .data, with no
   kept object behind them) and only the names stay. The json keys move:
   run fix_at_keys and extab_renumber.
-- Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
-  words but no seventh class name in .rodata).
+- data_803F776C (0x14 zero bytes behind CarBodyDamage.cpp's tables) was
+  not a table at all: the next unit, KartItemRender.cpp, holds a GX
+  texture image, which is 32-byte aligned; that makes the unit's .data
+  start on a 32-byte boundary (0x803F7780) and the linker pads. With
+  `__attribute__((aligned(32)))` on g_kartItemFlashImage the autodata
+  file and the unit's entry in DATA_ALIGN4_TUS (configure.py) both go.
+  Before reading zero bytes between two units as an object, look at the
+  next unit's start address and at what it holds.
 - When the linker zero-fills a dropped weak table and when it removes it
   (12-24 14:31Z): it depends on the object, not on the table. An object
   whose code addresses .data through the section anchor has a local

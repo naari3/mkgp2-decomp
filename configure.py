@@ -1663,11 +1663,9 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
 # .comment section is dropped and .data alignment pinned to 4. Text/data bytes
 # and relocations stay native.
 DATA_ALIGN4_TUS = [
-    "game/autodata/data_803F776C",
     "game/PreloadEffectResources",
     "sysdolphin/baselib/mobj",
     "game/ItemUseStats",
-    "game/KartItemRender",
 ]
 
 

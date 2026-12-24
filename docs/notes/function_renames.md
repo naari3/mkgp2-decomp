@@ -1628,6 +1628,11 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## KartItemRender.cpp's image is 32-aligned (12-24, fable thread)
+
+- src/game/autodata/data_803F776C.c and lbl_803F776C are gone; nothing
+  was renamed. g_kartItemFlashImage carries `aligned(32)`.
+
 ## ItemSelectChoiceInit.cpp is the head of clFlowItem.cpp (12-24, fable thread)
 
 - src/game/ItemSelectChoiceInit.cpp is gone: `RefillChoice::RefillChoice()`

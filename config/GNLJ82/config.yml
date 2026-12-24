@@ -30,7 +30,6 @@ globalize_symbols: true
 # Objects nothing references that the original link kept, because they were
 # part of a unit's string pool or data (see the autodata file of each).
 force_active:
-- lbl_803F776C  # src/game/autodata/data_803F776C.c
 - kCardPackMessages  # src/game/CardSaveData_Parser.cpp (card pack messages)
 - lbl_8030E618  # src/game/CardCreate_Page.cpp
 - lbl_80332650  # src/game/SpriteHandle.cpp (debug texts)

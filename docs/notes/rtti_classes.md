@@ -2394,7 +2394,9 @@ compiler emits all six tables, base lists, RTTI records and names.
   with clDamageAction first); the target has the derived classes in the
   opposite order and, in `.data`, clDamageAction's table between Tornado
   and clDamage. Same stack-order effect as clIntCounter.
-- `autodata/data_803F776C.c` (the zero tail + KartItem_FlushRender's image
+- (12-24: `autodata/data_803F776C.c` is gone; the zero bytes are padding
+  in front of KartItemRender.cpp's 32-aligned image.) Earlier note:
+  `autodata/data_803F776C.c` (the zero tail + KartItem_FlushRender's image
   descriptor) starts on a 4-byte boundary: added to `DATA_ALIGN4_TUS`.
 - Layouts (2026-12-03, lane 1): the Init bodies and the arming helpers
   (BossGrab, the TryArm functions, ExplosionTumble_Init, TornadoLift,
