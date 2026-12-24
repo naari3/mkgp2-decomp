@@ -317,7 +317,10 @@ CoinSystem.c g_coinChallengeBonusPending at the end of its .sbss. Left:
 g_dvdLoadCallback (0x806D2238) lies between wobj.c and class.c, and no
 unit between them uses it; the unnamed .bss gaps 0x8067E288 and
 0x80699218 are read by nothing; Debug_BBA, __global_destructor_chain and
-errno belong to the runtime libraries.
+errno belong to the runtime libraries. The race timers 0x806D1328..0x806D1358 (g_raceHud ..
+g_lapChangePending) sit between Rand.c's and clGameMain.cpp's .sbss, two
+units that are next to each other in text and each hold one 8-byte slot,
+so no unit in text order is left to define them.
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
 
