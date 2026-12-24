@@ -10741,8 +10741,8 @@
     "@173": "@eti_8001F3C4",
     "@177": "@etb_800056B8",
     "@178": "@eti_8001F3DC",
-    "@204": "@etb_800056C0",
-    "@205": "@eti_8001F3D0"
+    "@205": "@etb_800056C0",
+    "@206": "@eti_8001F3D0"
   },
   "src/game/Terrain.c": {
     "__dt__14TerrainStepperFv": "TerrainStepper_Dtor",

@@ -90,7 +90,7 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
         if (index == -1) {
             int next = self->currentIndex + 1;
             int count = self->count;
-            FlowEntry *entries = self->entries;
+            const FlowEntry *entries = self->entries;
             for (;;) {
                 next %= count;
                 if (entries[next].create) {
@@ -416,7 +416,7 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 
 #include "game/types/FlowDispatcher.h"
 
-inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
+inline FlowDispatcher::FlowDispatcher(const FlowEntry *t, int s) {
     entries = t;
     currentIndex = s;
     DebugPrintf(kFlowDebugText);
@@ -445,7 +445,7 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }
 
-extern "C" FlowDispatcher *FlowDispatcher_Create(FlowEntry *table, int start) {
+extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
         g_flowDispatcher = new FlowDispatcher(table, start);
     }

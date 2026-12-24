@@ -29,16 +29,17 @@
 
 extern void BootDispatcher(void *scratch);
 extern void DeadCounters_PostBootReset(void);
-extern void *FlowDispatcher_Create(void *p, int mode);
+#include "game/types/FlowEntry.h"
+extern struct FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int mode);
 extern void MainGameLoop(REG_ARGS1(void *scene));
 extern void FlowDispatcher_Dtor(void *scene, int flag);
 
-extern void *g_sceneDefs[];
+extern const FlowEntry g_sceneDefs[];
 
 #pragma exceptions on
 void main(void) {
     unsigned char bootScratch[16];
-    void *scene;
+    struct FlowDispatcher *scene;
     int mode;
 
     BootDispatcher(bootScratch);

@@ -14,7 +14,7 @@
 
 typedef struct FlowDispatcher FlowDispatcher;
 struct FlowDispatcher {
-    FlowEntry *entries;     /* 0x00 */
+    const FlowEntry *entries;     /* 0x00 */
     int currentIndex;       /* 0x04 -4: the sequence menu */
     FlowObject *current;    /* 0x08 */
     int count;              /* 0x0C rows in entries */
@@ -24,7 +24,7 @@ struct FlowDispatcher {
     float total[3];         /* 0x24 */
     int frames;             /* 0x30 */
     int cleanupTag;         /* 0x34 */
-    inline FlowDispatcher(FlowEntry *table, int start);
+    inline FlowDispatcher(const FlowEntry *table, int start);
     ~FlowDispatcher();
 };
 
