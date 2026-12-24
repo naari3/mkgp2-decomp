@@ -36,7 +36,16 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
         default: self->out[1] = 0; break;
         }
         on = 0; off = 0;
-        /* Select exactly one mask for each output before applying both masks. */
+        /* fakematch (branch layout): each output adds its bit to one of the
+         * two masks; the gotos keep that an if/else with one test.
+         * natural: if (self->out[0]) on |= g_lamp0StatusBit;
+         *          else off |= g_lamp0StatusBit;   (and the same for out[1])
+         * Tried 12-24 (target 150 lines): the plain if/else is compiled as
+         * two tests of the same byte, one per mask, with a `clrlwi` after
+         * each `or` (154 lines); the same with the test inverted or `!= 0`
+         * and braces (156), with the masks declared on two lines (154),
+         * as a switch on the byte (152), and as `(out ? on : off) |= bit`
+         * (155). */
         if (!self->out[0]) goto output0_off;
         on |= g_lamp0StatusBit;
         goto output0_done;
