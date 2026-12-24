@@ -653,7 +653,6 @@ typedef ResourceSlot ResEntry;
 
 #include "game/types/Vec3.h"
 
-#include "game/types/LNode.h"
 
 
 
