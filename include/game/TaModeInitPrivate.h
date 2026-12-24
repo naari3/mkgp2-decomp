@@ -142,7 +142,7 @@ void KartItem_SetPlayerName(struct KartDriver *renderObj, PlayerData *playerData
 void KartItem_SetRankIcon(struct KartDriver *renderObj, int displayIdx);
 void SetPlayerCarObject(struct clCarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
-const char **GetKartModelNameEntry(int charId, int variant);
+struct KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 float RaceScene_GetPerspFovyForCup(void);
 unsigned char *GetKartSlotKartVariant(int slot);
 

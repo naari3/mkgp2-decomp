@@ -1,3 +1,4 @@
+#include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
@@ -82,7 +83,7 @@ int GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/car.h"
 void KartMovement_EquipItem(KartDriver *driver, int item);
 void SetPlayerCarObject(struct clCarObject *car);
-const char **GetKartModelNameEntry(int chara, int arg);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
@@ -341,7 +342,7 @@ clCGameDN::clCGameDN() {
     SetPlayerCarObject(car);
     g_playerRenderObj = car->GetDriver();
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*car->GetMovement());
     introCam = new JDCamera(scene);

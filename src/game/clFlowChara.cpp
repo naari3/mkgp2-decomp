@@ -2,6 +2,7 @@
  * .text 0x801C3470..0x801C53A0, .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4.
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
+#include "game/types/KartModelFiles.h"
 #include "game/clFlow.h"
 #include "game/LObjList.h"
 #include "game/GameIds.h"
@@ -204,7 +205,7 @@ void MemoryManager_TimedFree(void *p);
 #include "game/clRom.h"
 extern "C" {
 extern signed char g_flowHintFade, g_flowHintVariant;
-const char** GetKartModelNameEntry(int, int);
+struct KartModelFiles *GetKartModelNameEntry(int, int);
 void PSMTXScale(CharaMatrix*, float, float, float);
 void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);
@@ -447,7 +448,7 @@ int clFlowChara::Update()
         if (self->frame >= 15 && self->frame <= 27) {
             int visual = self->frame - 15;
             if (self->variants[self->GetFrameIdxFromVisualIdx(visual)] >= 1)
-                FileLoader_Open(*GetKartModelNameEntry(self->GetFrameIdxFromVisualIdx(visual), 2));
+                FileLoader_Open(GetKartModelNameEntry(self->GetFrameIdxFromVisualIdx(visual), 2)->full);
             else FileLoader_Open(demoModels[visual]);
         }
         if (self->frame == 28) {

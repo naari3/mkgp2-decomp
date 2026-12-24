@@ -1,3 +1,4 @@
+#include "game/types/KartModelFiles.h"
 #include "game/types/EffectHandle.h"
 #include "game/Scene3D.h"
 #include "game/ClRomTable_PurgeAll.h"
@@ -114,7 +115,7 @@ extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 void CourseObjectManager_Init(void);
-const char **GetKartModelNameEntry(int chara, int arg);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int arg);
 int GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"
@@ -1007,7 +1008,7 @@ clCGameKP::clCGameKP() {
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
     rival = new KartPreview(g_characterId, kartMtx);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     hud = new HudManager(0);

@@ -79,7 +79,7 @@ struct KartDriver;
 void KartItem_SetPlayerName(struct KartDriver *, PlayerData *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
-const char **GetKartModelNameEntry(int, int);
+struct KartModelFiles *GetKartModelNameEntry(int, int);
 float RaceScene_GetPerspFovyForCup();
 
 void CourseBgm_Load();
