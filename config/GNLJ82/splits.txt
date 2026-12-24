@@ -3378,6 +3378,7 @@ game/clMnCardT0.cpp:
 	.rodata     start:0x803BFB90 end:0x803BFC50
 	.data       start:0x804EBD68 end:0x804EBE90
 	.sdata      start:0x806D00C0 end:0x806D0120
+	.sbss       start:0x806D19B8 end:0x806D19C0
 
 game/clMnCardT00.cpp:
 	extab       start:0x80017914 end:0x8001795C
@@ -3425,6 +3426,7 @@ game/clMnCardErr.cpp:
 	.rodata     start:0x803BFE48 end:0x803BFEF8
 	.data       start:0x804EC0B0 end:0x804EC0E8
 	.sdata      start:0x806D0198 end:0x806D01B0
+	.sbss       start:0x806D19D0 end:0x806D19D8
 	.sdata2     start:0x806DA830 end:0x806DA840
 
 game/autodata/rodata_803BFEF8.c:

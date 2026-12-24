@@ -261,8 +261,9 @@ CardCreditFlow. Left there, with the reason:
   (0x806D1980, storage 0x806D19A0): 0x1C bytes between the pointer and
   its storage that no unit names.
 - g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
-  slot. g_cardMenuStep (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
-  Action (clCardErrCheck, deferred clMnCardErr): more than one user.
+  slot. (g_cardMenuStep is clMnCardT0's and g_cardErrorCode / Action
+  clMnCardErr's since 12-24: each is the first user after the .sbss
+  neighbour in text order.)
   (g_cc150RaceCount shares RoundResult's 8-byte slot, so RoundResult.cpp
   defines it since 12-22.)
 - NamCamFlow's delay and guard (0x806D1960): looks like a function-local

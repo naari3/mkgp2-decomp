@@ -10,7 +10,7 @@
 #include "game/types/clMnPedalTasks.h"
 
 extern "C" {
-extern int g_cardMenuStep;
+int g_cardMenuStep;
 void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); unsigned char PreloadResource(int);
 void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void CardName_ReleaseTexture();
