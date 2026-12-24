@@ -12,7 +12,14 @@ static inline u8* AcSocket_GetStagingBuffer(s32 n, u32* off) {
 #ifdef __MWERKS__
     /* fakematch (permuter): CW encodes a data member pointer as its byte
      * offset plus one. A local member pointer retains the zero-displacement add.
-     * natural: calculate the board address of the IP field by its byte offset. */
+     * natural: calculate the board address of the IP field by its byte offset.
+     * Tried 12-24, all lose the `addi rN, rM, 0` (one instruction short in
+     * all five users): `State.bufOff + n` with n = 0 from the caller or a
+     * local, `&req->address[n]`, `req->address + n`, `&req->address`,
+     * `&p[n]` through a u8 pointer, `&req[n]`, offsetof and the
+     * `&((T *)0)->address` forms. Without `opt_lifetimes off` in the four
+     * users this form leaves acBind, acConnect and acInetAddr 2 lines
+     * off each and acModifyMyIPaddr 15. */
     typedef u8 (AcIPRequest::*AddressField)[0x40];
     AddressField address = &AcIPRequest::address;
     *off = (u32)&(((AcIPRequest*)State.bufOff)->*address)[n];
