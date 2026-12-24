@@ -1700,8 +1700,6 @@ static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 }
 typedef struct TestPage TestPage;
 
-#pragma cplusplus off
-C_REGION_BEGIN
 
 static inline unsigned int GameSetting_Flag(unsigned int value)
 {
@@ -1709,10 +1707,8 @@ static inline unsigned int GameSetting_Flag(unsigned int value)
 }
 
 
-C_REGION_END
 
 /* ==== game/GameTestTopMenu_Page.cpp (0x80073878) ==== */
-#pragma cplusplus on
 extern "C"{
 
 
@@ -2661,8 +2657,6 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int arg)
     }
     return 1;
 }
-#pragma cplusplus off
-C_REGION_BEGIN
 
 
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v)
@@ -2736,8 +2730,6 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
         HSD_StateInvalidate(0x7F);
     }
 }
-C_REGION_END
-#pragma cplusplus on
 
 
 extern "C" int CameraTest_Page(TestPage *self, int phase, int arg)
@@ -5230,8 +5222,6 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int arg)
     }
     return 1;
 }
-#pragma cplusplus off
-C_REGION_BEGIN
 
 
 int UI_PageDispatcher(TestPage *self, int phase)
@@ -5362,8 +5352,6 @@ void CardRwStatus_Draw(TestPage *self, int a, int b, int c)
     DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
 }
 #pragma pop
-C_REGION_END
-#pragma cplusplus on
 extern "C" {
 
 
