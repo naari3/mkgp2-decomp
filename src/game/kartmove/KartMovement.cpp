@@ -124,7 +124,6 @@ static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
     for (int i = 0; i < 16; i++) ((float *)a)[i] = out[i];
 }
 
-extern const double lbl_806D96F0;
 
 static inline void TransformVector(Vec3c *v, const Matrix44 *m) {
     float x = v->x, y = v->y, z = v->z;
@@ -941,7 +940,6 @@ static inline double QuatW(const MovementQuat *q) { return q->w; }
 
 
 
-extern const double lbl_806D96F0;
 static inline void QSet(MovementQuat *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
 extern "C" float LUT_Sine(float);
 extern "C" float LUT_Cosine(float);
@@ -1439,7 +1437,6 @@ extern "C" {
 #include "game/types/SuspParam.h"
 /* g_suspParams, lbl_806D96D0/96D4 and lbl_806D973C are declared above. */
 extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D9728;
-extern const double lbl_806D96F0;
 }
 
 static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {

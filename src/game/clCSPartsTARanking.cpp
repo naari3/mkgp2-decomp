@@ -59,7 +59,6 @@ extern const short kTaRankingCourseAnims[][2];
 
 #include "game/types/Sprite.h"
 extern "C" {
-extern const short g_taRankingColumnNodes[];
 }
 
 inline Cursor::Cursor() {
