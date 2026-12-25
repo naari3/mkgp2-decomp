@@ -238,13 +238,10 @@ extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
 extern void GXSetCullMode(int a);
-extern void GXSetViewport(float x, float y, float w, float h, float n, float f);
+#include "dolphin/gx/GXTransform.h"
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
-extern void GXSetProjection(float m[4][4], int type);
 extern void GXSetScissor(int x, int y, int w, int h);
 extern void C_MTXLookAt(float m[3][4], Vec3 *eye, Vec3 *up, Vec3 *at);
-extern void GXLoadPosMtxImm(float m[3][4], int id);
-extern void GXSetCurrentMtx(int id);
 extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
 extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int a);
