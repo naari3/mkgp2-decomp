@@ -225,7 +225,9 @@ unsigned char clPlaneHitManager::Raycast(
      * locals (`Vec3f *d = &ray.delta`, `Vec3c *e = ray.endpoints`), the
      * endpoints by Vec3c::Set or member-wise and `ray.delta = *to` first:
      * 384 each (one read of `from`); assigning `*from` to a Vec3c builds a
-     * temporary, 456. */
+     * temporary, 456. 12-25 (lane 2, the fable thread's const forms):
+     * plain `const Vec3f &` for both references 49 lines, `const Vec3f
+     * *const` locals bound to them 33, only `to` non-volatile 8. */
     const volatile Vec3f &sampledEnd = *to;
     const volatile Vec3f &sampledStart = *from;
     endZ = to->z;
