@@ -857,7 +857,7 @@ typedef struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
     unsigned char pad02[0x2];
-    int kind; /* 0x04 */
+    int lastItem; /* 0x04: the item the kart used last (RaceVoice_OnItemUse), -1 none */
     int rank; /* 0x08 */
     int state; /* 0x0C */
     struct KartDriver *driver; /* 0x10 */
@@ -1372,7 +1372,7 @@ void RaceVoice_TickHitVictimCall(void) {
     if (!pushed && g_currentVoiceStreamHandle == -1) {
         for (i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].present) {
-                if (g_raceEntryArray[g_goalFanfarePlayerIndex].kind == ITEM_STAR)
+                if (g_raceEntryArray[g_goalFanfarePlayerIndex].lastItem == ITEM_STAR)
                     pushed = VoiceQueue_Push(0x228, -1, 0, 1);
                 if (g_raceEntryArray[g_goalFanfarePlayerIndex].rank == 1)
                     pushed = VoiceQueue_Push(0x225, -1, 0, 1);
@@ -2943,7 +2943,7 @@ unsigned char VoiceEvent_PushRace(void) {
             return 1;
         }
     }
-    if (g_raceEntryArray[g_currentRaceEventPlayer].present && g_raceEntryArray[g_currentRaceEventPlayer].kind != ITEM_SUPER_STAR) {
+    if (g_raceEntryArray[g_currentRaceEventPlayer].present && g_raceEntryArray[g_currentRaceEventPlayer].lastItem != ITEM_SUPER_STAR) {
         if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
             VoiceQueue_PushInline(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
             VoiceQueue_PushInline(0x24F, -1, 0, 1);
@@ -4194,7 +4194,7 @@ static inline short ItemVoiceCharacterForEntry(RaceVoiceData *data, const RaceEn
 static inline RaceEntry *MarkItemEntry(int kart, int item) {
     RaceEntry *active;
     (active = &g_raceEntryArray[kart])->present = 1;
-    active->kind = item;
+    active->lastItem = item;
     return active;
 }
 static inline void FindNearestVoiceKart(int *chosen) {
@@ -4748,7 +4748,7 @@ int Race_PerFrameTickAndAudio(void) {
                 entry->lastX = matrix[3];
                 entry->lastZ = matrix[11];
                 entry->present = 0;
-                entry->kind = -1;
+                entry->lastItem = -1;
                 entry->rank = 0;
                 entry->state = 0;
                 entry->homingTarget = 0;
@@ -4946,7 +4946,7 @@ int VoiceSystem_Init(void) {
         entry->rival = 0;
         entry->pending = -76;
         entry->player = -1;
-        entry->kind = -1;
+        entry->lastItem = -1;
         entry->hits = 0;
         entry->distance = 0;
         g_voiceRivalNearFlags[i] = 0;
