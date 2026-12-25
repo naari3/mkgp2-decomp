@@ -1714,38 +1714,68 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi
     TornadoEffect_SubmitRender(this->tornado.get());
 }
 
-/* fakematch (hand): `e` is a local of KartItem_Tick that this inline writes through a
- * pointer. The index has to be a local of an inline (a front-end temporary, so that the
- * strength-reduced `i * 8` starts as `mr` from it, see docs/regalloc_patterns.md section 113, item 5)
- * while the entry pointer has to be numbered below `mv5`.
- * natural: one inline (or the function itself) owning both `i` and the entry pointer.
- * Measured 12-24: the loop written in Tick with `SpeedTable *e` in the block and `int i`
- * among Tick's own locals gives 12 lines at every one of the 29 positions (only the
- * index start differs: the target forms the `i * 8` offset with `li` and copies it into
- * `i` with `mr`); `int i` in the block next to `e` gives 46 or 54, `for (int i ...)` 54.
- * 12-25: the inline owning both (returning the speed, or writing it through a pointer
- * or a reference), with the table as a pointer local assigned in the condition, as a
- * reference named at the top of the loop body, or spelled out each time: all differ. */
-static inline void TickFindSpeed(KartMovement *mv5, float *best, SpeedTable **pe) {
-    int i2;
-    *best = 0.0f;
-    for (i2 = 0; i2 < (*pe = &mv5->speedTable[mv5->speedClass])->count; i2++) {
-        if ((float)__fabs((*pe)->pts[i2].key - (*pe)->maxProgress) < 1.0f) {
-            *best = mv5->speedTable[mv5->speedClass].pts[i2].speed;
+static inline void TickVecSet(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
+/* Returns the length the vector had. */
+static inline float TickNormalize(float *v) {
+    float len = KartItem_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    if (len <= 0.0f) {
+        v[0] = v[1] = v[2] = 0.0f;
+        return 0.0f;
+    }
+    float inv = 1.0f / len;
+    v[0] *= inv; v[1] *= inv; v[2] *= inv;
+    return len;
+}
+/* The speed at the top of the current speed table: the entry whose key is
+ * the table's maximum progress. */
+static inline float TickTopSpeed(clCarObject *self) {
+    KartMovement *mv = self->movement.p;
+    float speed = 0.0f;
+    for (int i = 0; i < mv->speedTable[mv->speedClass].count; i++) {
+        if ((float)__fabs(mv->speedTable[mv->speedClass].pts[i].key - mv->speedTable[mv->speedClass].maxProgress) < 1.0f) {
+            speed = mv->speedTable[mv->speedClass].pts[i].speed;
             break;
         }
     }
+    return speed;
 }
-static inline void TickVecSet(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
-/* fakematch (hand): VF() marks the sqrtf result slot (s.sqD), which the target
- * reloads straight after writing. natural: sqrtf() from the SDK header; as an
- * inline call the result takes an extra register (+0x14) or a second return
- * path (+8), and a block-local volatile moves the TU's constants. */
-#define VF(x) (*(volatile float *)&(x))
+static inline float TickEngineVolume(clCarObject *self) {
+    unsigned char gate;
+    float drift;
+    float vol;
+    float best;
+    KartMovement *mv;
+
+    gate = self->raceStarted;
+    drift = self->engineVolume;
+    mv = self->movement.p;
+    if (gate == 1) {
+        if (mv->airborne == 1 && self->airTime > 0.06666667f) {
+            drift *= 1.1f;
+            vol = Saturate_Double(drift * (mv->progress / mv->speedTable[mv->speedClass].maxProgress),
+                                  0.0f, drift);
+        } else if (mv->capped == 1) {
+            best = TickTopSpeed(self);
+            if (mv->clamp == 1) {
+                if (best >= 55.555557f) {
+                    best = 55.555557f;
+                }
+            }
+            vol = Saturate_Double(drift * (self->movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)),
+                                  0.0f, drift);
+        } else {
+            float rr2 = mv->progress / mv->speedTable[mv->speedClass].maxProgress - 0.1f;
+            vol = Saturate_Double(rr2 * drift, 0.0f, drift);
+        }
+    } else {
+        float rr = mv->progress / mv->speedTable[mv->speedClass].maxProgress;
+        vol = Saturate_Double(rr * drift, 0.0f, drift);
+    }
+    return vol;
+}
 #pragma exceptions off
 void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
     struct {
-        float sqD;          /* sp+0x8: sqrtf slot */
         int col2c8;         /* sp+0xc */
         int col2c4;         /* sp+0x10 */
         float row[3];       /* sp+0x14 */
@@ -1753,30 +1783,17 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         float m[16];        /* sp+0x2c */
     } s;
     float *mtx;             /* r30: movement->mtx98 */
-    double guess;
     float vx;
     float vy;
     float vz;
-    float spd;
     float spdJ;
     float ratio;
-    float ty;
-    float tx;
-    float tz;
-    float py;
-    float px;
-    float sum;
-    float pz;
     float u2;
     float u1;
     float u0;
     float o2;
     float o1;
     float o0;
-    float drift;            /* f31 */
-    float best;             /* f28 */
-    float vol;
-    unsigned char gate;
     unsigned char cond;
     unsigned char b;
     int mode;
@@ -1794,14 +1811,6 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         for (i = 0; i < 16; i++) {
             s.m[i] = 0.0f;
         }
-        ty = (float)(double)s.vel[1];
-        tx = (float)(double)s.vel[0];
-        tz = (float)(double)s.vel[2];
-        py = ty * ty;
-        px = tx * tx;
-        sum = px + py;
-        pz = tz * tz;
-        spd = pz + sum;
         s.m[0] = s.m[5] = s.m[10] = s.m[15] = 1.0f;
         s.m[0] = vm[0];
         s.m[4] = vm[1];
@@ -1815,27 +1824,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         s.m[6] = vm[9];
         s.m[10] = vm[10];
         s.m[14] = vm[11];
-        if (spd > 0.0f) {
-            guess = __frsqrte(spd);
-            guess = 0.5 * guess * (3.0 - spd * (guess * guess));
-            guess = 0.5 * guess * (3.0 - spd * (guess * guess));
-            guess = 0.5 * guess * (3.0 - spd * (guess * guess));
-            VF(s.sqD) = (float)(spd * guess);
-            spd = VF(s.sqD);
-        }
-        spdJ = 0.0f;
-        if (spd <= spdJ) {
-            s.vel[2] = spdJ;
-            s.vel[1] = spdJ;
-            s.vel[0] = spdJ;
-        } else {
-            float inv;
-            spdJ = spd;
-            inv = 1.0f / spd;
-            s.vel[0] = s.vel[0] * inv;
-            s.vel[1] = s.vel[1] * inv;
-            s.vel[2] = s.vel[2] * inv;
-        }
+        spdJ = TickNormalize(s.vel);
         ratio = spdJ / 220.0f;
         vx = s.vel[0];
         vy = s.vel[1];
@@ -1947,38 +1936,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
             }
         }
     }
-    {
-        KartMovement *mv5;
-
-        gate = this->raceStarted;
-        drift = this->engineVolume;
-        mv5 = this->movement.p;
-        if (gate == 1) {
-            if (mv5->airborne == 1 && this->airTime > 0.06666667f) {
-                drift *= 1.1f;
-                vol = Saturate_Double(drift * (mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress),
-                                      0.0f, drift);
-            } else if (mv5->capped == 1) {
-                SpeedTable *e;
-
-                TickFindSpeed(mv5, &best, &e);
-                if (mv5->clamp == 1) {
-                    if (best >= 55.555557f) {
-                        best = 55.555557f;
-                    }
-                }
-                vol = Saturate_Double(drift * (this->movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)),
-                                      0.0f, drift);
-            } else {
-                float rr2 = mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress - 0.1f;
-                vol = Saturate_Double(rr2 * drift, 0.0f, drift);
-            }
-        } else {
-            float rr = mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress;
-            vol = Saturate_Double(rr * drift, 0.0f, drift);
-        }
-        SoundCtrl_SetVolume(this->audio.p, vol);
-    }
+    SoundCtrl_SetVolume(this->audio.p, TickEngineVolume(this));
     st = this->tornado.p->wheelScaleChange;
     mode = -1;
     if (st != 0) {
@@ -2006,7 +1964,6 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
     SoundVolumePan_Update(this->audio.p);
 }
 #pragma exceptions reset
-#undef VF
 
 
 C_REGION_END
