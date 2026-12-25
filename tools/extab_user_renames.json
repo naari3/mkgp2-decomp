@@ -9698,9 +9698,6 @@
   "src/game/clEnemyItemDegu.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "SetTarget__15clEnemyItemDeguFUi": "x10",
-    "@125": "lbl_803BD800",
-    "@127": "lbl_803BD810",
-    "@126": "lbl_804E4B38",
     "@140": "@etb_80016A80",
     "@141": "@eti_80028958",
     "@164": "@etb_80016A88",
@@ -9714,7 +9711,10 @@
     "@206": "@etb_80016AA8",
     "@207": "@eti_80028994",
     "@218": "@etb_80016AB0",
-    "@219": "@eti_800289A0"
+    "@219": "@eti_800289A0",
+    "@125": "lbl_803BD800",
+    "@127": "lbl_803BD810",
+    "@126": "lbl_804E4B38"
   },
   "src/game/mapobject/clMiyazaki.cpp": {
     "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
