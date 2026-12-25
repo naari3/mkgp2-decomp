@@ -48,6 +48,7 @@ extern "C" {
 #endif
 void DrawEffect_SetFlagsByte(DrawEffect *self, unsigned char variant);
 void DrawEffect_Free(DrawEffect *self);
+void DrawEffect_NoopUpdate(DrawEffect *self);
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx);
 DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);

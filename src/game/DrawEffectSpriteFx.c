@@ -202,7 +202,7 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(const float
 #endif
 extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
                                             float x, float y, float z, float bias);
-extern void DrawEffect_NoopUpdate(void);
+extern void DrawEffect_NoopUpdate(struct DrawEffect *self);
 extern struct clCamera *g_courseScene3D;
 extern struct clDrawManager *g_drawManager;
 extern CameraView g_drawEffectCamera;
@@ -361,7 +361,7 @@ extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
 extern struct clDrawManager *g_drawManager;               /* draw manager instance */
 /* sdata2 literal pool constants */
 extern double sin(double x); /* sin */
-extern void DrawEffect_NoopUpdate(void); /* draw-effect factory descriptor */
+extern void DrawEffect_NoopUpdate(struct DrawEffect *self); /* draw-effect factory descriptor */
 /* ---- ParticleBurst.c ---- */
 /*
  * ParticleBurst @ 0x800B4164..0x800B4804.
@@ -785,8 +785,8 @@ void ParticleBurst_Draw(DrawEffect *self) {
 void TripleBladeRing_Update(TripleBladeRing *self)
 {
     if (self->initFlag == 0) {
-        self->slotA = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
-        self->slotB = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        self->slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        self->slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         VfxSlot_BindResource(&self->slotA->slot, 0x90);
         VfxSlot_BindResource(&self->slotB->slot, 0x91);
         self->slotA->slot.visible = 0;
@@ -1592,8 +1592,8 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
     switch (self->state) {
     case 0:
         self->slot.active = 1;
-        self->children[0] = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
-        self->children[1] = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        self->children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        self->children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         VfxSlot_BindResource(&self->children[1]->slot, 0x94);
         self->children[0]->slot.visible = 0;
         self->children[1]->slot.visible = 0;

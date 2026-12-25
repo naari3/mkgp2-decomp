@@ -7,7 +7,7 @@
 extern CameraView g_drawEffectCamera;
 
 
-extern void DrawEffect_NoopUpdate(DrawEffect *self);
+#include "game/DrawEffectPool.h"
 
 
 

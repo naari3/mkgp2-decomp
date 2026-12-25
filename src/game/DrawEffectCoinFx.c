@@ -19,7 +19,7 @@ extern double atan2(double, double);
 
 
 
-extern void DrawEffect_NoopUpdate(DrawEffect *self);
+#include "game/DrawEffectPool.h"
 
 
 
