@@ -185,9 +185,7 @@ extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float 
 extern float Vec3_HorizontalYawTo(Vec3 *from, Vec3 *to);
 extern float Vec3_PitchTo(Vec3 *from, Vec3 *to);
 struct cLNormal3DWrap_Slot;
-extern void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *slot);
-extern void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, Mtx34 *m);
-extern void cLNormal3DWrap_Slot_SetRotationQuat(struct cLNormal3DWrap_Slot *slot, float x, float y, float z, float w);
+#include "game/cLNormal3DWrap.h"
 extern void PSMTXMultVec(void *m, Vec3 *src, Vec3 *dst);
 extern void Mtx44_TransformVec3(Vec3 *, const float *, Vec3 *);
 /* The callee takes the struct by value here: block-scope prototype. */
