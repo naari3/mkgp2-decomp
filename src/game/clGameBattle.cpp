@@ -600,7 +600,7 @@ unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
 #include "game/DrawEffectPool.h"
-void Rand_SetSeedDebug(int seed);
+#include "game/Rand.h"
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
 void PcbSlot_ResetScratchAreas(void);
 void CommBroadcast_ClearTable(void);
