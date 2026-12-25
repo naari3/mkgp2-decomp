@@ -1657,10 +1657,7 @@ static inline unsigned char MonitorTest_IsSettled(void)
 extern "C"{
 
 #include "game/Backup.h"
-/* PCBCheck.h cannot be included here: it declares PcbSlot_GetByIndex as
- * unsigned char *, types/PcbLinkSlot.h (which this file uses) as PcbLinkSlot *. */
-unsigned char PcbSlot_IsReadyByIndex(int);
-int PcbSync_CountJoinedPcbs(void);
+#include "game/PCBCheck.h"
 void VBlankValue_Set(int);
 void ServiceEnable_Set(int);
 }
@@ -1705,9 +1702,6 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
-/* PCBCheck.h's functions as this page calls them (see the PcbSlot note above) */
-extern void PcbComm_Shutdown(void);
-extern void PCBComm_Init(void);
 #include "game/TCPConn.h"
 extern unsigned int AmJvs_GetBaseStatus(void);
 
