@@ -7147,7 +7147,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - `Scene_DrawTransparentAndFog(&scene)` (game/SceneDrawInline.h, 11 units)
   is a template over the camera type: the scenes' camera members have
   different types, and a template is the one way to take the member by
-  address for all of them. clCGameKP's three copies stay: folded, its Draw
+  address for all of them. clCGameKP keeps the copy on defeatDemo->scene: folded, its Draw
   changes in main.dol (3 words) while the object's .text compares equal,
   so check the linked dol, not only the object.
 - 06:50Z: `RaceGame_StartWithCamera(&shadow)` (template, 7 units),
