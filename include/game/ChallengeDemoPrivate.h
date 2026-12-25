@@ -4,9 +4,6 @@
 #include "game/DemoKartScene.h"
 
 /* Deleting dispatch slot shared by scene and draw-manager objects. */
-struct DemoDeleteView {
-    virtual void Destroy(int);
-};
 struct DemoMode {
     void *vtable;
     unsigned char first;

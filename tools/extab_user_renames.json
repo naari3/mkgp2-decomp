@@ -9368,14 +9368,14 @@
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@701": "@etb_8000A1EC",
-    "@702": "@eti_80022868",
-    "@736": "@etb_8000A1F4",
-    "@737": "@eti_80022874",
-    "@841": "@etb_8000A1FC",
-    "@842": "@eti_80022880",
-    "@878": "@etb_8000A204",
-    "@879": "@eti_8002288C"
+    "@702": "@etb_8000A1EC",
+    "@703": "@eti_80022868",
+    "@737": "@etb_8000A1F4",
+    "@738": "@eti_80022874",
+    "@842": "@etb_8000A1FC",
+    "@843": "@eti_80022880",
+    "@879": "@etb_8000A204",
+    "@880": "@eti_8002288C"
   },
   "src/game/clCGameDemoWC/Dtor.cpp": {
     "__dt__10KartDriverFv": "KartDriver_Dtor",
