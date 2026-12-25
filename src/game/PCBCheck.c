@@ -152,11 +152,7 @@ C_REGION_BEGIN
 #include "game/types/PcbLinkSlot.h"
 extern TCPConn* g_pcbOutgoingConns[];
 #include "game/TCPListenPoll.h"
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
-extern void TCPConn_Close(TCPConn*);
-extern int TCPConn_Reset(TCPConn*);
-extern void TCPConn_Init(TCPConn*, int, int, unsigned int);
+#include "game/PcbConn.h"
 #include "game/PcbListener.h"
 
 static inline void PCBCheck_ClearSlotData(PcbLinkSlot* slot, int index)
@@ -246,7 +242,7 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
         slot->primary = g_pcbOutgoingConns[id - 1];
         slot->secondary = 0;
         TCPConn_Close(slot->primary);
-        TCPConn_Init(slot->primary, i + 1, -1, 0);
+        TCPConn_Init(slot->primary, i + 1, -1, TCPCONN_SEND);
     }
     PCBCheck_ClearSlotData(slot, i);
 }
@@ -334,11 +330,6 @@ unsigned char g_pcbHostSnapshots[2][0x1C];
 #pragma cplusplus reset
 C_REGION_BEGIN
 #include "game/types/mem_fns.h"
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-extern int TCPConn_PollRecvComplete(TCPConn*);
-extern unsigned short TCPConn_PeekRxMessage(TCPConn*, unsigned short*, unsigned char**);
-extern unsigned char TCPConn_ConsumeRxMessage(TCPConn*);
-extern int TCPConn_PollRecv(TCPConn*);
 
 static inline void PCBCheck_NextPeer(PcbLinkSlot** slot,
                                      unsigned char** output,
@@ -448,12 +439,6 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
 }
 
 extern void PCBComm_BuildBroadcastSlot(void);
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-extern int PcbConn_TryReceiveAck(TCPConn *connection);
-extern int TCPConn_EnqueueMessage(TCPConn *connection, unsigned short type,
-                                 unsigned short length, const void *data);
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-extern int TCPConn_PollSend(TCPConn *connection);
 
 static inline unsigned char *Payload(unsigned char *packet, unsigned long headerSize)
 {
@@ -1636,8 +1621,6 @@ int SyncSlot_ApplyCourseChoice(void) {
 
 
 #include "game/Profiler.h"
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-extern const char *PcbConn_GetStateName(TCPConn *conn);
 #include "game/DVDLoad.h"
 
 #define PCB_SLOT_SCENE(s) PCB_HDR_SCENE((s)->hdr.word)
@@ -1779,19 +1762,12 @@ struct Sync {
 };
 extern "C" {
 #include "game/Backup.h"
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-void TCPConn_Close(TCPConn *);
-void TCPConn_Init(TCPConn *, int, int, u32);
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-int PcbConn_RecycleIfOver(TCPConn *);
 int PCBCheck_ProcessLinks(void);
 int PCBComm_UpdateSyncPhase1(void);
 int PCBComm_UpdateSyncPhase5(void);
 int PCBComm_ComputeSyncState(void);
 int PCBComm_SendToAllPeers(void);
 int PCBCheck_RecvLinkData(u8);
-/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
-TCPConn *PcbConn_Close(TCPConn *, short);
 }
 #include "game/types/ScopedTimer.h"
 #ifdef __MWERKS__
@@ -1881,7 +1857,7 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
                     *secondary = g_in[i];
                     int socket = PcbListener_TakeAcceptedSocket(g_pcbListener);
                     PcbLinkFlags *flags = (PcbLinkFlags *)((u8 *)g_slots + offsetof(PcbLinkSlot, flags) + off);
-                    TCPConn_Init(*secondary, PCB_FLAGS_ID(*flags, half), socket, 1);
+                    TCPConn_Init(*secondary, PCB_FLAGS_ID(*flags, half), socket, TCPCONN_RECV);
                     accepted = 1;
                     break;
                 }
@@ -2027,7 +2003,7 @@ extern "C" int PCBComm_Init(void)
                 slot->primary = g_out[id - 1];
                 slot->secondary = 0;
                 TCPConn_Close(slot->primary);
-                TCPConn_Init(slot->primary, i + 1, -1, 0);
+                TCPConn_Init(slot->primary, i + 1, -1, TCPCONN_SEND);
             }
             ResetScratch(slot, i);
         }

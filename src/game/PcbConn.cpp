@@ -272,7 +272,7 @@ int TCPConn_PollSend(TCPConn *self)
  */
 
 
-int TCPConn_ConsumeRxMessage(TCPConn *conn) {
+unsigned char TCPConn_ConsumeRxMessage(TCPConn *conn) {
     unsigned int avail;
     unsigned short *msgPtr;
 
@@ -311,7 +311,7 @@ static inline unsigned short *TCPConn_PeekHeader(TCPConn *conn)
     return msgPtr;
 }
 
-unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType, void **out_payload) {
+unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType, unsigned char **out_payload) {
     unsigned short *msgPtr;
 
     if (conn->mode != TCPCONN_RECV) {
@@ -325,7 +325,7 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
         *out_msgType = *msgPtr;
     }
     if (out_payload) {
-        *out_payload = msgPtr + 2;
+        *out_payload = (unsigned char *)(msgPtr + 2);  /* past the type and length halfwords */
     }
     return msgPtr[1] - 4;
 }
