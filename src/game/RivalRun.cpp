@@ -1581,7 +1581,7 @@ extern void CourseObjectManager_Init();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "sysdolphin/baselib/lobj.h"
-extern void SoundChannels_ClearAll();
+#include "sound/SoundChannels.h"
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_totalLaps;

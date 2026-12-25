@@ -134,7 +134,7 @@ extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
 #include "game/BootDispatcher.h"
 extern void DrawManager_GetOrCreate(void);
 #include "game/SceneDrawList.h"
-extern void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 extern int CardReward_Pick(int a, int b);

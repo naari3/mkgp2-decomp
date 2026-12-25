@@ -66,7 +66,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"

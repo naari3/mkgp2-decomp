@@ -551,7 +551,7 @@ clCGamePC::~clCGamePC()
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
 
 extern "C" {
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"

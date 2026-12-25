@@ -157,7 +157,7 @@ extern HudManager *g_raceHud;
 #include "game/clGame.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clLineManager.h"
 #include "sysdolphin/baselib/lobj.h"

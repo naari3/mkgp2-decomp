@@ -173,7 +173,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/clLineManager.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/BootDispatcher.h"
-void SoundChannels_ClearAll();
+#include "sound/SoundChannels.h"
 void CourseObjectManager_Init();
 #include "game/RaceContext.h"
 #include "game/CoinSystem.h"

@@ -188,7 +188,7 @@ extern "C" {
 #include "game/clGameMain.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/lobj.h"
-extern void SoundChannels_ClearAll();
+#include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 extern void Vec3_Normalize(void *src, void *dst);
 
