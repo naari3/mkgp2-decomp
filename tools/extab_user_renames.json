@@ -1015,11 +1015,11 @@
     "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@543": "lbl_803580C8",
-    "@544": "sdata_806CF1C0_data_8048E458",
-    "@545": "lbl_803580D4",
-    "@546": "lbl_806D7318",
-    "@547": "sdata_806CF1C0_data_8048E44C"
+    "@567": "lbl_803580C8",
+    "@568": "sdata_806CF1C0_data_8048E458",
+    "@569": "lbl_803580D4",
+    "@570": "lbl_806D7318",
+    "@571": "sdata_806CF1C0_data_8048E44C"
   },
   "src/game/CardSave_Tick_PollCleaningResult.c": {
     "@126": "@etb_80009490",
@@ -5009,8 +5009,8 @@
     "@1454": "@eti_800249E0",
     "@1457": "@etb_8000C688",
     "@1458": "@eti_80024A10",
-    "@1430": "lbl_803566E4",
-    "@1431": "lbl_803566F4"
+    "@1459": "lbl_803566E4",
+    "@1460": "lbl_803566F4"
   },
   "src/game/clCGameKP.cpp": {
     "SetMode__8clCameraFUc": "CObj_SetMode",
@@ -6518,18 +6518,19 @@
     "@207": "@etb_8000A0CC",
     "@208": "@eti_8002276C",
     "@211": "@etb_8000A0E8",
-    "@212": "lbl_80328B7C",
+    "@212": "@eti_80022790",
     "@217": "@etb_8000A0F0",
     "@218": "@eti_80022778",
     "@242": "@etb_8000A0F8",
     "@243": "@eti_80022784",
-    "@106": "lbl_80328ABC",
-    "@108": "lbl_80328ACC",
-    "@107": "sdata_806CF1C0_data_80419DA4",
-    "@119": "lbl_80328AE8",
-    "@120": "lbl_80328AF4",
-    "@176": "lbl_80328B38",
-    "@177": "lbl_80328B58"
+    "@241": "lbl_80328B7C",
+    "@135": "lbl_80328ABC",
+    "@137": "lbl_80328ACC",
+    "@136": "sdata_806CF1C0_data_80419DA4",
+    "@148": "lbl_80328AE8",
+    "@149": "lbl_80328AF4",
+    "@205": "lbl_80328B38",
+    "@206": "lbl_80328B58"
   },
   "src/game/clMenuInput.cpp": {
     "__nw__FUl": "Alloc",
