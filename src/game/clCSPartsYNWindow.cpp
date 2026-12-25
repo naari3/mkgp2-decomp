@@ -16,10 +16,8 @@ C_REGION_END
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
-void UiSE_CountdownTick(int n);
-void UiSE_SelectChange(void);
+#include "game/UISeHelpers.h"
 extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
-extern void UiSE_Decide2(void);
 extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *c, float x, float y);
 extern clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 /* The yes and no buttons: where they rest, their colours when picked and

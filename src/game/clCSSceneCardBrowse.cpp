@@ -44,11 +44,8 @@ int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
 unsigned char clStream_IsPlaying(int ch);
 int ClSound_GetBgmVolume(void);
-void UiSE_CountdownTick(int t);
-void UiSE_Decide2(void);
-void UiSE_SelectChange(void);
+#include "game/UISeHelpers.h"
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
-void UiSE_CursorMove(void);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);

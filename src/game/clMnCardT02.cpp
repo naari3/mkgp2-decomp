@@ -25,11 +25,9 @@ int YesNo_Finish(void);
 int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"
-void UiSE_Decide2();
-void UiSE_SelectChange();
+#include "game/UISeHelpers.h"
 void clMnSetting_Destroy();
 struct clMnSetting *clMnSetting_GetInstance();
-void UiSE_CountdownTick(int);
 int YesNo_Close(void);
 unsigned char YesNo_IsOpen();
 }
