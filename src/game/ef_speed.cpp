@@ -47,7 +47,7 @@ static inline void RestartTimer(SpeedInitOwner *o, int frames) {
     o->running = 1;
 }
 static inline bool Start(SpeedInitOwner *o, int mode, SpeedInitAction *const *holder, float sec) {
-    if (o->mode != 0) {
+    if (o->mode != SPEEDFX_NONE) {
         return false;
     }
     o->mode = mode;
@@ -75,7 +75,7 @@ bool nsEffectSpeed::clActionMueScale::Process() {
 
 /* 0x80065558 */
 extern "C" bool EffectSpeed_ApplySpeedScale(SpeedInitOwner *o, float sec, float value) {
-    if (!Start(o, 1, (SpeedInitAction *const *)&o->scale.p, sec)) {
+    if (!Start(o, SPEEDFX_SPEED_SCALE, (SpeedInitAction *const *)&o->scale.p, sec)) {
         return false;
     }
     SpeedInitScale *a = o->scale.p;
@@ -87,7 +87,7 @@ extern "C" bool EffectSpeed_ApplySpeedScale(SpeedInitOwner *o, float sec, float 
 
 /* 0x80065458 */
 extern "C" bool InterpolationStep(SpeedInitOwner *o, float sec, float value) {
-    if (!Start(o, 2, (SpeedInitAction *const *)&o->mue.p, sec)) {
+    if (!Start(o, SPEEDFX_GRIP_SCALE, (SpeedInitAction *const *)&o->mue.p, sec)) {
         return false;
     }
     SpeedInitMue *a = o->mue.p;
@@ -99,7 +99,7 @@ extern "C" bool InterpolationStep(SpeedInitOwner *o, float sec, float value) {
 
 /* 0x8006533C */
 extern "C" bool EffectSpeed_TickTimer(SpeedInitOwner *o) {
-    if (o->mode == 0) {
+    if (o->mode == SPEEDFX_NONE) {
         return false;
     }
     if (!Ramp(o) || !o->active->Process()) {
@@ -113,7 +113,7 @@ extern "C" bool EffectSpeed_TickTimer(SpeedInitOwner *o) {
 extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o) {
     if (o->active) o->active->Reset();
     o->active = 0;
-    o->mode = 0;
+    o->mode = SPEEDFX_NONE;
     KartDriver *render = o->kart->GetDriver();
     ItemEffectBus_ClearMask(render->itemBus, 0ULL);
 }
@@ -146,7 +146,7 @@ SpeedInitOwner::SpeedInitOwner(clCarObject *p)
    mue(new(g_efSpeedSourceFile,0x96) SpeedInitMue(this)) {
     if (active) active->Reset();
     active=0;
-    mode=0;
+    mode=SPEEDFX_NONE;
     KartDriver *render=kart->GetDriver();
     ItemEffectBus_ClearMask(render->itemBus, 0ULL);
 }
