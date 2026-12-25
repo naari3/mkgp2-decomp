@@ -7,6 +7,21 @@
 #include "game/types/CoinTable.h"
 struct clCGame;
 
+/* What MiniGame_GetCourseData returns for the DK course (clCGameDK, ResultFx)
+ * and for the KP course (clCGameKP). */
+typedef struct DKCourseData {
+    float nokoSpeed;  /* NokoNoko_Init */
+    int targetCount;  /* icons to collect, also shown on the result */
+} DKCourseData;
+
+typedef struct KPCourseData {
+    int shellWait;                /* 0x00 */
+    float speed;                  /* 0x04 */
+    int koopaWaitMin;             /* 0x08: BossKoopa's wait range */
+    int koopaWaitMax;             /* 0x0C */
+    unsigned char loseShellOnHit; /* 0x10 */
+} KPCourseData;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

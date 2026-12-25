@@ -64,20 +64,9 @@ extern const MiniGameStep g_miniGameCoinStepsD5[];
 
 /* .rodata 0x80355078..0x80355840: the timer, card and coin tables the lookups
  * below index. */
-/* Per-course parameter records (member types read off the values, not from
- * code): DK a float and a count, KP five words with a flag byte last, RB
- * thirteen words. */
-typedef struct MiniGameKPParams {
-    int i_00;
-    float f_04;
-    int i_08[2];
-    unsigned char flag;
-} MiniGameKPParams;
-typedef struct MiniGameDKParams {
-    float f_00;
-    int i_04;
-} MiniGameDKParams;
-
+/* Per-course parameter records. DK and KP are typed by their readers
+ * (DKCourseData, KPCourseData in game/MiniGame.h); RB's thirteen words are
+ * typed only from the values. */
 typedef struct MiniGameRBParams {
     int i_00;
     float f_04[4];
@@ -113,7 +102,7 @@ const float g_mgCardMR_cc2h0[6] = {
 const float g_mgCardMR_cc2h1[6] = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
-const MiniGameDKParams g_mgCardDK[6] = {
+const DKCourseData g_mgCardDK[6] = {
     { 0.5f, 15 },
     { 1.0f, 15 },
     { 0.5f, 15 },
@@ -121,12 +110,12 @@ const MiniGameDKParams g_mgCardDK[6] = {
     { 0.5f, 15 },
     { 1.0f, 15 }
 };
-const MiniGameKPParams g_mgCardKP_cc0h0 = { 0, 6.0f, { 70, 120 }, 0 };
-const MiniGameKPParams g_mgCardKP_cc0h1 = { 0, 5.0f, { 60, 120 }, 0 };
-const MiniGameKPParams g_mgCardKP_cc1h0 = { 0, 6.0f, { 50, 120 }, 0 };
-const MiniGameKPParams g_mgCardKP_cc1h1 = { 0, 5.0f, { 40, 120 }, 0 };
-const MiniGameKPParams g_mgCardKP_cc2h0 = { 0, 6.0f, { 50, 120 }, 1 };
-const MiniGameKPParams g_mgCardKP_cc2h1 = { 0, 5.0f, { 40, 120 }, 1 };
+const KPCourseData g_mgCardKP_cc0h0 = { 0, 6.0f, 70, 120, 0 };
+const KPCourseData g_mgCardKP_cc0h1 = { 0, 5.0f, 60, 120, 0 };
+const KPCourseData g_mgCardKP_cc1h0 = { 0, 6.0f, 50, 120, 0 };
+const KPCourseData g_mgCardKP_cc1h1 = { 0, 5.0f, 40, 120, 0 };
+const KPCourseData g_mgCardKP_cc2h0 = { 0, 6.0f, 50, 120, 1 };
+const KPCourseData g_mgCardKP_cc2h1 = { 0, 5.0f, 40, 120, 1 };
 const MiniGameRBParams g_mgCardRB_cc0h0 = { 0, { 3.0f, 0.8f, 0.85f, 0.95f }, { 60, 60, 1, 2, 3, 2, 1, 3 } };
 const MiniGameRBParams g_mgCardRB_cc0h1 = { 0, { 4.5f, 0.9f, 1.0f, 1.0f }, { 30, 30, 1, 3, 2, 2, 1, 3 } };
 const MiniGameRBParams g_mgCardRB_cc1h0 = { 0, { 3.0f, 0.9f, 1.0f, 1.0f }, { 45, 30, 1, 2, 3, 2, 1, 3 } };
@@ -263,7 +252,7 @@ const float g_mgCourseMR_cc2h0[6] = {
 const float g_mgCourseMR_cc2h1[6] = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
-const MiniGameDKParams g_mgCourseDK[6] = {
+const DKCourseData g_mgCourseDK[6] = {
     { 0.5f, 15 },
     { 1.0f, 15 },
     { 0.5f, 15 },
@@ -271,12 +260,12 @@ const MiniGameDKParams g_mgCourseDK[6] = {
     { 0.5f, 15 },
     { 1.0f, 15 }
 };
-const MiniGameKPParams g_mgCourseKP_cc0h0 = { 0, 6.0f, { 70, 120 }, 0 };
-const MiniGameKPParams g_mgCourseKP_cc0h1 = { 0, 5.0f, { 60, 120 }, 0 };
-const MiniGameKPParams g_mgCourseKP_cc1h0 = { 0, 6.0f, { 50, 120 }, 0 };
-const MiniGameKPParams g_mgCourseKP_cc1h1 = { 0, 5.0f, { 40, 120 }, 0 };
-const MiniGameKPParams g_mgCourseKP_cc2h0 = { 0, 6.0f, { 50, 120 }, 1 };
-const MiniGameKPParams g_mgCourseKP_cc2h1 = { 0, 5.0f, { 40, 120 }, 1 };
+const KPCourseData g_mgCourseKP_cc0h0 = { 0, 6.0f, 70, 120, 0 };
+const KPCourseData g_mgCourseKP_cc0h1 = { 0, 5.0f, 60, 120, 0 };
+const KPCourseData g_mgCourseKP_cc1h0 = { 0, 6.0f, 50, 120, 0 };
+const KPCourseData g_mgCourseKP_cc1h1 = { 0, 5.0f, 40, 120, 0 };
+const KPCourseData g_mgCourseKP_cc2h0 = { 0, 6.0f, 50, 120, 1 };
+const KPCourseData g_mgCourseKP_cc2h1 = { 0, 5.0f, 40, 120, 1 };
 const MiniGameRBParams g_mgCourseRB_cc0h0 = { 0, { 3.0f, 0.65f, 0.75f, 0.85f }, { 180, 60, 1, 2, 3, 3, 1, 2 } };
 const MiniGameRBParams g_mgCourseRB_cc0h1 = { 0, { 4.5f, 0.7f, 0.75f, 0.92f }, { 90, 60, 1, 3, 2, 1, 3, 2 } };
 const MiniGameRBParams g_mgCourseRB_cc1h0 = { 0, { 3.0f, 0.75f, 0.95f, 0.95f }, { 90, 60, 1, 2, 3, 2, 3, 1 } };

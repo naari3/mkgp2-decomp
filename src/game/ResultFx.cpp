@@ -397,9 +397,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
             t2.SetTexture(Course_GetTexture(cup, 2, -1));
             break;
         case CUP_DK: {
-            const float *cd = MiniGame_GetCourseData();
+            const DKCourseData *cd = (const DKCourseData *)MiniGame_GetCourseData();
             if (cd) {
-                n = ((const int *)cd)[1];
+                n = cd->targetCount;
             } else {
                 n = 15;
             }

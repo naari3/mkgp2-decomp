@@ -3306,3 +3306,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (fable thread): the lamp status bits belong to clButtonLamp.cpp, not clAdjustment.cpp: g_lamp0StatusBit / g_lamp1StatusBit -> file-local s_lamp0StatusBit / s_lamp1StatusBit, and .sdata2 0x806DA260..0x806DA268 moves with them. StatusOutput_Update needs no gotos any more.
 2026-12-25 (lane 1): CHARA_* case labels in the per-character switches of Item.c (KartCharacterParam etc.) and DrawEffectKartFx.
 2026-12-25 (lane 1): clCGameKP KPCourseData koopaA/koopaB are koopaWaitMin/koopaWaitMax; s_defaultCourse is a KPCourseData (KPDefaultCourse removed).
+2026-12-25 (lane 1): DKCourseData {nokoSpeed, targetCount} and KPCourseData (moved from clCGameKP.cpp) live in game/MiniGame.h; MiniGame.c's MiniGameDKParams/MiniGameKPParams are those types; clCGameDK and ResultFx read the DK record through it.
