@@ -40,4 +40,14 @@ struct PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int in
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern unsigned char g_playDemoActive;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_PATHMANAGER_H */
