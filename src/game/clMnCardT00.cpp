@@ -10,6 +10,8 @@
 #include "game/clMnCardT00.h"
 #include "game/clMnSetting.h"
 extern "C" {
+/* a .sbss byte no source file defines yet (symbols.txt only); its two users
+   (this file and DemoFlow_ResetTwoFlags.c) declare it */
 extern unsigned char g_yesNoHideButtonText;
 #include "game/clMnYesNoWindow.h"
 int CardErr_CheckCleaning(int, int);
