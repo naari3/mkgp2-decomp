@@ -7,6 +7,7 @@
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/ItemEffectBusInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/CameraView.h"
 #include "game/DrawEffectWheelPairState.h"
@@ -257,17 +258,6 @@ static inline float sinf(float x)
     return sin(x);
 }
 
-static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
-{
-    unsigned char result;
-
-    if ((st->mask & mask) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
 
 
 
@@ -4214,7 +4204,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
     {
         ItemEffectBus *st = d->driver->itemBus;
         int active = 0;
-        if (has_flag(st, 8ULL)) {
+        if (ItemEffectBus_HasFlag(st, 8ULL)) {
             active = 1;
         }
         if (st->mask & 0x10ULL) {
