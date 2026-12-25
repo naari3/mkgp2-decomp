@@ -64,7 +64,7 @@ extern unsigned char BtMode_Init_bss_806D130C;
 clGameBattle::clGameBattle()
 {
     g_gameMode = GAMEMODE_VS;
-    SetSyncTarget(0x2a);
+    SetSyncTarget(SYNC_RACE_ENTER);
     RaceSlot_ResetAll();
     g_spawnedKartCount = 4;
     ItemUse_ResetAllKartUseSlots();
@@ -476,7 +476,7 @@ void HitMessageOverlay_Destroy(void); /* game/HitMessageOverlay.h with the defin
 clGameBattle::~clGameBattle() {
     VoiceSystem_Shutdown();
     g_battleLoadDone = 0;
-    if (g_currentSceneState != 0x2a) {
+    if (g_currentSceneState != SYNC_RACE_ENTER) {
         if (g_weatherSystem) {
             delete g_weatherSystem;
             g_weatherSystem = 0;
@@ -673,21 +673,21 @@ int clGameBattle::Update()
     long long now;
     clRankLog *stats;
 
-    if (g_currentSceneState == 0x2A) {
+    if (g_currentSceneState == SYNC_RACE_ENTER) {
         if (IsSyncReached()) {
             SyncSlot_ApplyCourseChoice();
             VSMode_Init(this);
-            SetSyncTarget(0x2B);
+            SetSyncTarget(SYNC_RACE_WAIT);
             DebugPrintf("---RACE WAIT -----------------------------------\n");
         }
         return -2;
     }
-    if (g_currentSceneState == 0x2B) {
+    if (g_currentSceneState == SYNC_RACE_WAIT) {
         if (IsSyncReached()) {
             VsSeedRandom();
             PcbSlot_ResetScratchAreas();
             CommBroadcast_ClearTable();
-            SetSyncTarget(0x2C);
+            SetSyncTarget(SYNC_RACE_RUN);
             PlayStats_IncVsPlay();
             PlayStats_IncVsPeerCount();
             VoiceQueue_Clear(0);
@@ -781,7 +781,7 @@ int clGameBattle::Update()
         finalObject = 0;
     }
 
-    if (g_currentSceneState == 0x2D) {
+    if (g_currentSceneState == SYNC_RACE_EXIT) {
         if (IsSyncReached()) {
             DebugPrintf("---RANKING -------------------------------------\n");
             stats = RankLog_Get();
@@ -799,7 +799,7 @@ int clGameBattle::Update()
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer == 0) {
                 g_vsPathManager->RefreshFinishPositions();
-                SetSyncTarget(0x2D);
+                SetSyncTarget(SYNC_RACE_EXIT);
             }
         } else {
             g_sceneTransitionTimer = 0xB4;

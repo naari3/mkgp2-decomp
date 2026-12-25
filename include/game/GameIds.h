@@ -95,6 +95,18 @@ enum FlowStep {
     FLOW_ENTRY_BT = 49
 };
 
+/* The sync targets of a race scene (SetSyncTarget / g_currentSceneState),
+ * after the flow's own steps: the race scene was entered (VS: the peers
+ * then apply the course choice), the course is loaded and the peers wait
+ * for each other ("RACE WAIT"), the race runs (VS: seeded and counted in
+ * the play stats), and the race is over and the scene is being left. */
+enum RaceSyncStep {
+    SYNC_RACE_ENTER = 0x2A,
+    SYNC_RACE_WAIT = 0x2B,
+    SYNC_RACE_RUN = 0x2C,
+    SYNC_RACE_EXIT = 0x2D
+};
+
 /* Item ids (ItemObject::kind), named after the debug names in
  * g_itemClassTable (ItemClassTable.c). Ids whose name there is "***" or
  * missing have no constant. */
