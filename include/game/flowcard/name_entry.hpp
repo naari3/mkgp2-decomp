@@ -363,11 +363,11 @@ inline void NameEntry::Update() {
                 mode = board.TakeAction();
                 BuildKeys();
                 break;
-            case 4:
+            case KeyBoard::ACTION_BACK:
                 name.Back();
                 UiSE_Backspace();
                 break;
-            case 5:
+            case KeyBoard::ACTION_END:
                 Commit();
                 break;
             }
