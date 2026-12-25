@@ -391,7 +391,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
         }
         Item_DecayVelocityScalar(item,2.0f);
         switch(ItemCollision_Check(item)) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->kind),0);
             ItemHit_Dispatch(item,0,0,0);
             context->target=ItemTracker_GetTargetKart(item);

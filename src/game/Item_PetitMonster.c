@@ -166,22 +166,22 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 5.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 sub->directHit = 1;
             } else {
                 sub->directHit = 0;
             }
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             apVel = self->velocity;
             apPos = self->position;
@@ -189,11 +189,11 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[2] = 5;
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

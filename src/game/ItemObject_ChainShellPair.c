@@ -256,17 +256,17 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         Item_DecayVelocityScalar(self, 1.0f);
         res = ItemCollision_Check(self);
         switch (res) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (res == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (res == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 3:
-            if (res == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (res == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if ((sub->phase == 0 || sub->phase == 1) && res == 3) {
+            if ((sub->phase == 0 || sub->phase == 1) && res == ITEMCOLL_DEFLECTED) {
                 sub->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 Item_FlyFreeFor(self, &sub->timers[1], 5);
@@ -283,14 +283,14 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             } else {
                 sub->rebound = 0;
             }
-            if (res == 1) {
+            if (res == ITEMCOLL_HIT) {
                 sub->phase = 1;
             } else {
                 sub->phase = 0;
             }
             Item_React(self, 0);
             return;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
@@ -298,7 +298,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             sub->smoke = 0;
             Item_React(self, 3);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

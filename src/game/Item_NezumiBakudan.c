@@ -111,26 +111,26 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     Item_DecayVelocityScalar(self, 3.0f);
     hit = ItemCollision_Check(self);
     switch (hit) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                     self->subStep == 2 ? 1 : 0);
-    case 2:
-        if (hit == 2) {
+    case ITEMCOLL_BLOCKED:
+        if (hit == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         }
-        if (hit == 1) {
+        if (hit == ITEMCOLL_HIT) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
         w->yaw = BuildOrientationFromYaw(3.141592f + w->yaw);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }

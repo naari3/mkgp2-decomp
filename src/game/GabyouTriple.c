@@ -291,13 +291,13 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 1.5f);
     hit = ItemCollision_Check(self);
     switch (hit) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                     !!(self->subStep == 3 ? 1 : 0));
         /* fall through */
-    case 2:
-    case 3:
-        if (self->subStep != 3 && hit == 3) {
+    case ITEMCOLL_BLOCKED:
+    case ITEMCOLL_DEFLECTED:
+        if (self->subStep != 3 && hit == ITEMCOLL_DEFLECTED) {
             sub->counter = 0;
             velCopy = self->velocity;
             posCopy4 = self->position;
@@ -306,7 +306,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         }
-        if (hit == 1) {
+        if (hit == ITEMCOLL_HIT) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         Item_HitOffKeepTarget(self, &sub->target);
@@ -314,12 +314,12 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 4:
+    case ITEMCOLL_HELD:
         Item_HitOffKeepTarget(self, &sub->target);
         DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, ITEM_REACT_TETHER);
         return;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }

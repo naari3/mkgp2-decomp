@@ -186,7 +186,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         Item_DecayVelocityScalar(item, 3.0f);
         collision = ItemCollision_Check(item);
         switch (collision) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->kind), 0);
         }

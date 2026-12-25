@@ -459,7 +459,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         Item_DecayVelocityScalar(item, 1.0f);
         switch (ItemCollision_Check(item)) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             short alias = ItemAlias_HitRemapLookup(item->kind);
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias, 0);
             work->target = ItemTracker_GetTargetKart(item);

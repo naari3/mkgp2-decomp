@@ -165,30 +165,30 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 4:
-            if (hit == 4) {
+        case ITEMCOLL_HELD:
+            if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 sub->u00.directHit = 1;
             } else {
                 sub->u00.directHit = 0;
             }
-            if (hit != 4) {
+            if (hit != ITEMCOLL_HELD) {
                 Item_React(self, ITEM_REACT_HIT_KART);
             } else {
                 Item_React(self, ITEM_REACT_TETHER);
             }
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
             apVel = self->velocity;
@@ -196,7 +196,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

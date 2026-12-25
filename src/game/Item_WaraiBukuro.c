@@ -416,31 +416,31 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         Item_DecayVelocityScalar(self, 1.0f);
         switch (ItemCollision_Check(self)) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, &self->position, 0);
             Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             Item_HitOffKeepTarget(self, &w->target);
             Item_PopUp(self, 0.2f);
             Item_React(self, ITEM_REACT_BLOCKED);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

@@ -278,19 +278,19 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             /* fall through */
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             /* fall through */
-        case 3:
-            if (hit == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (self->subStep != 4 && hit == 3) {
+            if (self->subStep != 4 && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
                 velA = self->velocity;
                 posA = self->position;
@@ -298,7 +298,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
@@ -311,12 +311,12 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             PowItem_DropChildren(sub);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             PowItem_DropChildren(sub);
             Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -326,26 +326,26 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (sub->child != 0) {
             hit2 = ItemCollision_Check(sub->child);
             switch (hit2) {
-            case 1:
+            case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 1);
                 /* fall through */
-            case 2:
-                if (hit2 == 2) {
+            case ITEMCOLL_BLOCKED:
+                if (hit2 == ITEMCOLL_BLOCKED) {
                     RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
-            case 3:
-                if (hit2 == 3) {
+            case ITEMCOLL_DEFLECTED:
+                if (hit2 == ITEMCOLL_DEFLECTED) {
                     RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
-            case 4:
-                if (hit2 == 4) {
+            case ITEMCOLL_HELD:
+                if (hit2 == ITEMCOLL_HELD) {
                     RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
-            case 5:
-                if (hit2 == 1) {
+            case ITEMCOLL_NO_HIT:
+                if (hit2 == ITEMCOLL_HIT) {
                     ItemHit_Dispatch(sub->child, 0, &self->position, 0);
                 }
                 ItemTracker_SetTrackPhase(sub->child, 0);

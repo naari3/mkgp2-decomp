@@ -86,11 +86,11 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         ITEM(sub, i)->sprite.animated = self->sprite.animated;
         hit = ItemCollision_Check(ITEM(sub, i));
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->hitKart = ItemTracker_GetTargetKart(ITEM(sub, i));
@@ -112,12 +112,12 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             ItemEffectBus_OrMask(sub->driver->itemBus, 0x0400000000000000ULL);
             self->state = ITEM_STATE_DONE;
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             ItemTracker_SetTrackPhase(ITEM(sub, i), 0);
             WORK(ITEM(sub, i))->timers[0] = 5;
             break;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(ITEM(sub, i), 1);
             break;
         }

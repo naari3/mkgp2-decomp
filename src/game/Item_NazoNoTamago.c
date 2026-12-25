@@ -140,7 +140,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             int alias;
             int last;
             last = self->subStep == 2;

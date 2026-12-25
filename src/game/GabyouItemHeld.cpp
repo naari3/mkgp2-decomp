@@ -357,7 +357,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         }
         collision = ItemCollision_Check(item);
         switch (collision) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->kind), 0);
         }

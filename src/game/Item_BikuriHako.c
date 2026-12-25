@@ -82,7 +82,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
-    case 1:
+    case ITEMCOLL_HIT:
         lastHit = self->subStep == 2;
         alias = ItemAlias_HitRemapLookup(self->kind);
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
@@ -90,17 +90,17 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         Item_Stop(self);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 2:
+    case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_BLOCKED);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }

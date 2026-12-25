@@ -46,14 +46,14 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
     case ITEM_STATE_ACTIVE:
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 0:
+        case ITEMCOLL_NONE:
             break;
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-            if (hit == 1) {
+        case ITEMCOLL_HIT:
+        case ITEMCOLL_BLOCKED:
+        case ITEMCOLL_DEFLECTED:
+        case ITEMCOLL_HELD:
+        case ITEMCOLL_NO_HIT:
+            if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
@@ -138,31 +138,31 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         }
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
-        case 3:
-            if (hit == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
-        case 4:
-            if (hit == 1) {
+        case ITEMCOLL_HELD:
+            if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &w->target);
             Item_ApplyHitImpulse(self);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-            if (hit != 4) {
+            if (hit != ITEMCOLL_HELD) {
                 Item_React(self, ITEM_REACT_HIT_KART);
             } else {
                 Item_React(self, ITEM_REACT_TETHER);
             }
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

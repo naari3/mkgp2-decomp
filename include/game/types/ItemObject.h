@@ -84,13 +84,25 @@ enum ItemState {
     ITEM_STATE_DONE = 3
 };
 
+/* ItemCollision_Check's result (Item.c): how the item met a kart this
+ * frame. 4 is handled by many items (they tether to the kart) but
+ * ItemCollision_Check never returns it. */
+enum ItemCollisionResult {
+    ITEMCOLL_NONE = 0,
+    ITEMCOLL_HIT = 1,       /* hit the kart; the hit is reported */
+    ITEMCOLL_BLOCKED = 2,   /* the kart is protected (or has finished) */
+    ITEMCOLL_DEFLECTED = 3, /* item bus bit 0x400: the item glances off */
+    ITEMCOLL_HELD = 4,
+    ITEMCOLL_NO_HIT = 5     /* contact without a kart, or item bus bit 0x80 */
+};
+
 /* ItemObject::mode in ITEM_STATE_REACT: what the item reacts to, set with
  * Item_React by the item's own active tick. The same value means the same
  * cause in every item; what each item does then is its own. */
 enum ItemReaction {
-    ITEM_REACT_HIT_KART = 0, /* ItemCollision_Check 1 (hit a kart), often 2 too */
-    ITEM_REACT_BLOCKED = 1,  /* ItemCollision_Check 2: the kart was protected */
-    ITEM_REACT_TETHER = 3,   /* ItemCollision_Check 4: held at the kart (*_TetherToKart) */
+    ITEM_REACT_HIT_KART = 0, /* ITEMCOLL_HIT, often ITEMCOLL_BLOCKED too */
+    ITEM_REACT_BLOCKED = 1,  /* ITEMCOLL_BLOCKED */
+    ITEM_REACT_TETHER = 3,   /* ITEMCOLL_HELD: held at the kart (*_TetherToKart) */
     ITEM_REACT_ITEM_HIT = 4, /* hit by another item (hitSource 1) */
     ITEM_REACT_TIMEOUT = 5,  /* the item's life timer ran out */
     ITEM_REACT_PUSHED = 6,   /* hit with another hitSource; orbits back (*_OrbitBack) */

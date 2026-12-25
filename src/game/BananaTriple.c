@@ -424,21 +424,21 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         }
         result = ItemCollision_Check(self);
         switch (result) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                         self->subStep == 3 ? 1 : 0);
             /* fallthrough */
-        case 2:
-            if (result == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (result == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             /* fallthrough */
-        case 3:
-            if (result == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (result == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            if (self->subStep != 3 && result == 3) {
+            if (self->subStep != 3 && result == ITEMCOLL_DEFLECTED) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -452,19 +452,19 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             } else {
                 w->landed = 0;
             }
-            if (result == 1) {
+            if (result == ITEMCOLL_HIT) {
                 w->directHit = 1;
             } else {
                 w->directHit = 0;
             }
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             BananaTriple_SetIdleAnim(self);
             Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

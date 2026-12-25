@@ -208,25 +208,25 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 
     hit = ItemCollision_Check(self);
     switch (hit) {
-    case 0:
+    case ITEMCOLL_NONE:
         break;
-    case 1:
-    case 2:
+    case ITEMCOLL_HIT:
+    case ITEMCOLL_BLOCKED:
         Item_HitOffKeepTarget(self, &w->target);
-        if (hit == 1) {
+        if (hit == ITEMCOLL_HIT) {
             w->directHit = 1;
         } else {
             w->directHit = 0;
         }
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         w->approach = 0;
         Item_ComputeYawRelativeApproach_ByValue(&self->velocity, ItemTracker_GetTargetKart(self),
                                         self->position, self->velocity);
         Item_FlyFreeFor(self, &w->timers[1], 5);
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
@@ -281,22 +281,22 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     Item_DecayVelocityScalar(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
-    case 2:
-        if (collision == 2) {
+    case ITEMCOLL_BLOCKED:
+        if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         Item_HitOffKeepTarget(self, &sub->target);
-        if (collision == 1) {
+        if (collision == ITEMCOLL_HIT) {
             sub->directHit = 1;
         } else {
             sub->directHit = 0;
         }
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->approach = 0;
         localVel = self->velocity;
@@ -305,7 +305,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
                                         &localPos, &localVel);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }

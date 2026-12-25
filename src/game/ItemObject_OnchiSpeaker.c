@@ -340,7 +340,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         Item_DecayVelocityScalar(item, 3.0f);
         switch (ItemCollision_Check(item)) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             short hit = ItemAlias_HitRemapLookup(item->kind);
             RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit, 0);
             state->target = ItemTracker_GetTargetKart(item);

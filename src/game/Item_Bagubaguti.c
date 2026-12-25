@@ -99,14 +99,14 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     }
     collision = ItemCollision_Check(self);
     switch (collision) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
-    case 2:
-        if (collision == 2) {
+    case ITEMCOLL_BLOCKED:
+        if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
-        if (collision == 1) {
+        if (collision == ITEMCOLL_HIT) {
             KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
             ItemHit_Dispatch(self, 0, 0, 0);
         }
@@ -114,13 +114,13 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[1] = 5;
         sub->timers[1] = 30;
         break;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->u14.angle = BuildOrientationFromYaw(3.141592f + sub->u14.angle);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
