@@ -1426,7 +1426,7 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
-extern void VfxSlotMgr_Shutdown();
+extern void VfxSlotMgr_Shutdown(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
 
 /* --- extern decls: sda21-referenced data --- */
 extern class clLineManager *g_courseData;
@@ -1530,7 +1530,7 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
-extern void CourseObjectManager_Init();
+extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "sysdolphin/baselib/lobj.h"
