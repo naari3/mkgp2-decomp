@@ -12638,3 +12638,19 @@ of these objects address them from one register anyway.
 - When naming a loop bound, keep the comparison operator: `cup < 9` and
   `cup <= CUP_DN` (8) compile differently (PlayerData::Construct); write
   `cup < CUP_DN + 1`.
+
+## A cursor that is advanced by hand hides the target of a store
+
+When two expansions of the same arithmetic keep their loads apart until the
+backend merges them, and addresses used later (`&left`, `&normal`) are formed
+ahead of the arithmetic, look for `*dst++ = ...` in the shared function. The
+front end follows a pointer that is assigned once back to its variable, and
+then merges the loads of both expansions itself; a pointer that moves is not
+followed, so every store through it may change any float, and the merging is
+left to the backend, which knows the stack slots. In clEnemyThink.cpp
+`TransformPoint(mat, x, y, z, out)` with `out->x = ...` was 96 lines off in
+2600 forms and needed two one-pass loops; with `*dst++` three times it matches,
+with nothing else changed, and the variables of the inlined function are its
+own again. The sign to look for: a loop over the three components came within
+8 lines (only the operand order differed, which plain statements keep and a
+loop does not). `++dst` as a statement of its own is not the same (82 lines).
