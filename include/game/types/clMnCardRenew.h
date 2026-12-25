@@ -6,6 +6,22 @@
 #include "game/FlowScene.h"
 struct CoinCounter; struct ChoicePanel; struct FlowPanel; struct SpritePairOwner;
 struct clMnCardRenew : clMnCardT0Interface {
+    /* state: the "SCN_*" debug names where the Update case prints one. */
+    enum State {
+        STATE_INTRO,          /* the renew (or rewrite) explanation */
+        STATE_INTRO_WAIT,
+        STATE_RECEIPT_NOTICE, /* the receipt test is on: say so and eject */
+        STATE_OPEN_CHOICE,
+        STATE_START,          /* SCN_START */
+        STATE_MAIN,           /* SCN_MAIN: the yes / no choice */
+        STATE_NO,
+        STATE_YES,
+        STATE_WAIT_PROMPT,
+        STATE_EJECT,          /* SCN_EJECT */
+        STATE_CREATE,         /* SCN_CREATE */
+        STATE_FINISH,         /* SCN_FINISH */
+        STATE_CLOSE
+    };
     int resumeState,mode,delay,coins;
     unsigned char first; char pad39[3]; int slot;
     unsigned char changing,unavailable; char pad42[2]; int inputDelay;
