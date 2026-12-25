@@ -875,6 +875,8 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
 
 #include "game/RaceGameSetup.h"
 
+#include "game/SceneDrawInline.h"
+
 clCGameKP::clCGameKP() {
     float x, y, z;
 
@@ -1699,9 +1701,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     } else {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawManager_Get());
-            TransparentDraw_SortAndDispatch();
-            scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&scene);
             rival->Draw();
             Object_RenderJObjIfWithinRange(lakitu);
             env->RenderObjects_Timed();
@@ -1722,9 +1722,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&this->scene);
         KartItem_DispatchEffectRenderByState(this->tornado);
         this->rival->Draw();
         KartItem_EndRenderOverride(this->tornado);
