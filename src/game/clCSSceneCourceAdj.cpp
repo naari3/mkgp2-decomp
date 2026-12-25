@@ -31,7 +31,7 @@ float g_adjModelX;
 float g_adjModelZ;
 ViewerVec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(const char *, float);
-void HSD_CObjSetEyePosition(void *, const ViewerVec *);
+#include "sysdolphin/baselib/cobj.h"
 }
 // The viewer owns this shared course-model and adjustment-step table.
 extern "C" const CourseAdjModelEntry g_adjCourseModels[14] = {
@@ -71,9 +71,7 @@ extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSScen
 void clCSSceneCourceAdj::Destroy() { delete this; }
 extern "C" {
 
-void HSD_CObjSetInterest(void *, const ViewerVec *);
 void HSD_CObjSetRoll(void *, float);
-float HSD_CObjGetFov(void *);
 }
 
 extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {

@@ -70,8 +70,7 @@ extern void GXSetTevOrder(int stage, int coord, int map, int color);
 extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, unsigned char frac);
 extern void GXSetVtxDesc(int attr, int type);
 extern void GXSetZMode(unsigned char compare, int func, unsigned char update);
-extern void *HSD_CObjGetCurrent(void);
-extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
+#include "sysdolphin/baselib/cobj.h"
 extern void HSD_StateInvalidate(int state);
 #include "game/SpriteGroupCreate.h"
 #include "game/car.h"
