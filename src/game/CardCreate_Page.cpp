@@ -1605,8 +1605,6 @@ extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
 extern struct FlashVectors lbl_8030E598_p27;
-extern signed char g_flashUpAngleInit;
-extern float g_flashUpAngle;
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v);
 
 C_REGION_END

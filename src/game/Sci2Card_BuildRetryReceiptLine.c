@@ -109,18 +109,11 @@ extern unsigned char Sci2Card_IsCommandDone(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
 extern int Sci2Card_BuildRetryReceiptLine(int line);
 #include "game/Sci2Card_PrintReceipt.h"
-extern int g_cardPrintErrorCode;
 extern int g_registerReceiptStep;
-extern int g_cardCmdRetriesLeft;
 extern int g_receiptPartAtSave;
 extern int g_cardReceiptMode;
-extern int g_cardUnpackStatus;
 extern int g_cardReceiptLine;
-extern unsigned char g_cardCmdResult;
-extern unsigned char g_abortReceiptPending;
 extern unsigned char g_registerReceiptPending;
-extern unsigned char g_cardCmdBusy;
-extern unsigned char g_cardReceiptRetry;
 extern int g_receiptHighlightLine;
 static inline void Sci2Card_SetFailCode(void) {
     Sci2Card *card = Sci2Card_Singleton_Get();
@@ -262,7 +255,6 @@ extern void Sci2Card_SendCmdRegister(Sci2Card *, char *, unsigned char, unsigned
 
 extern const char *g_receiptDigitGlyphs[];
 extern const char *g_receiptRetryTitle[2];
-extern unsigned char g_cardSaveRewrite;
 extern char g_receiptNumberText[7];
 typedef struct RetryReceiptFormat {
     const char *format;
@@ -708,11 +700,6 @@ static inline unsigned char Receipt_Advance_p2(void) {
 #include "game/PlayerDataCard.h"
 extern unsigned char card_send_track_data(Sci2Card *card, void *data, int size, int flags);
 extern unsigned char card_eject(Sci2Card *card);
-extern int g_cardCmdSubStep;
-extern int g_cardRwSubState;
-extern int g_cardCmdStep;
-extern unsigned char g_cardEjected;
-extern unsigned char g_receiptSkipHeader;
 extern unsigned char g_cardTrackBuf[];
 unsigned char Sci2Card_WriteTrackData_PollState(void) {
     Sci2Card *card;
@@ -1150,7 +1137,6 @@ unsigned char card_send_read_cmd_init(void) {
 } /* extern "C" */
 #pragma inline_max_size(10000)
 extern "C" {
-extern unsigned char g_cardInReader;
 extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 #include "game/clGame.h"
@@ -1624,7 +1610,6 @@ void card_force_backup_now(void)
 extern "C" {
 
 /* ==== game/Sci2Card_FlagReceiptTestEnable.c (0x800991d8) ==== */
-extern unsigned char g_cardReceiptTestFlag;
 void Sci2Card_FlagReceiptTestEnable(void) {
     g_cardReceiptTestFlag = 1;
 }

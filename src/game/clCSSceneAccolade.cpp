@@ -49,7 +49,6 @@ struct InputManager;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
-extern int g_gameMode;
 /* SpritePairOwner.h pulls in <memory> through FlowScene.h, and this unit
  * builds without the MSL C++ headers. */
 void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
