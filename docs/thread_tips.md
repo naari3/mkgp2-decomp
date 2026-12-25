@@ -7340,6 +7340,16 @@ lost their volatile this way (12-25). When a mark says "the volatile read keeps 
 load first" or "gives one more edge", try this before anything else, and look
 for a natural sum or adjustment behind it.
 
+## A pointer local to a struct on the stack is read separately from the struct
+
+`{ CoinConfig* cfg = &tmp; if (cfg->coinSetting != 0) { t = &CoinTable[cfg->coinSetting]; ... } }`
+reads the member again where `tmp.coinSetting` is taken as the value already
+loaded, and the reload is numbered after the other loads. It replaced a
+`*(u8 *)&tmp.coinSetting` stand-in in `AmCoin_ApplyConfigBytes`. The same
+member access through an inline helper's parameter does not do it (the
+parameter is replaced by `&tmp`); through a local copy of that parameter it
+does. A pointer declared inside the `if`, after the test, does not either.
+
 ## A constant read from memory may be this file's own `static const`
 
 A one-byte or float constant that is loaded from `.sdata2` instead of being

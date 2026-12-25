@@ -715,39 +715,17 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     tmp.coinMul[1] = src[5];
     tmp.bonusDiv = src[6];
     tmp.coinsPerCredit = src[7];
-    if (tmp.coinSetting != 0) {
-        /* fakematch (hand): natural code is `&CoinTable[tmp.coinSetting]`. Read
-           through a cast, the second load is not a frontend CSE temp but a
-           backend one numbered after the src[4..7] loads (regfix diag).
-           Retried 12-23 with CoinTable defined in this file: same.
-           12-24 (lane 1): plainly the src[4..7] loads and the coinSetting
-           reload trade r0/r3 (22 diff lines). A const block local `{ const u8 s =
-           tmp.coinSetting; if (s != 0) { t = &CoinTable[s]; ... } }` (the
-           const-local view, thread_tips 12-24) gives every register but
-           adds a `clrlwi r0,r0,24` before the index (one word longer). The
-           same without const, or as int/u32/u16, gives 22 again; s
-           inside the if 22, `src[3]` for s 29, a const entry pointer 28.
-           12-24 (fable thread), all 11 lines (the setting in r3 and the src bytes in r0,
-           the target has them the other way round): the index as an int,
-           u8, const u8 or enum-typed local, `CoinTable + i`, a `u8 *` local
-           to the member, an inline getter taking the index or the config.
-           A getter for the member used in the test and the index loads it
-           twice (49 lines). A block local for the test and the index also
-           matches when its initializer has a conversion node of its own:
-           `u32 s = (u8)tmp.coinSetting;` or `u32 s = tmp.coinSetting & 0xFF;`
-           (const or not). Without the node (`const u32 s = tmp.coinSetting`,
-           unsigned long, u16, an enum type, `(u32)`, unary plus) 11 lines;
-           `const s32 s = (u8)...` 1 line. So what the target needs is a
-           read the frontend does not take for the member itself. The
-           whole test and lookup as an inline helper on `&tmp` (with or
-           without the setting passed in) is 11 lines again. */
-        t = &CoinTable[*(u8 *)&tmp.coinSetting];
-        tmp.coinMul[0] = t->mul0;
-        if (tmp.separate == 0 && t->perCredit != 1) {
-            tmp.coinMul[1] = t->mul1;
+    {
+        CoinConfig* cfg = &tmp;
+        if (cfg->coinSetting != 0) {
+            t = &CoinTable[cfg->coinSetting];
+            cfg->coinMul[0] = t->mul0;
+            if (cfg->separate == 0 && t->perCredit != 1) {
+                cfg->coinMul[1] = t->mul1;
+            }
+            cfg->bonusDiv = t->bonusDiv;
+            cfg->coinsPerCredit = t->perCredit;
         }
-        tmp.bonusDiv = t->bonusDiv;
-        tmp.coinsPerCredit = t->perCredit;
     }
     tmp.startCost[0] = src[8];
     tmp.startCost[1] = src[9];
