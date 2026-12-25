@@ -85,18 +85,7 @@ void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(float *, float);
 #include "sysdolphin/baselib/jobj.h"
 }
-static inline HSD_JObj *Child(HSD_JObj *j) {
-    if (j == 0) {
-        return 0;
-    }
-    return j->child;
-}
-static inline HSD_JObj *Next(HSD_JObj *j) {
-    if (j == 0) {
-        return 0;
-    }
-    return j->next;
-}
+#include "game/JObjTree.h"
 static inline void Check(HSD_JObj *j, int line) {
     if (!j) __assert("jobj.h", line, "jobj");
 }
@@ -135,8 +124,8 @@ void clKPThunder::Draw() {
     for (int i=0; i<5; i++) {
         CourseSpark *spark = &this->sparks[i];
         if (spark->active) {
-            HSD_JObj *j = Child(this->root);
-            for (int n=0; n<spark->index; n++) j=Next(j);
+            HSD_JObj *j = JObjChild(this->root);
+            for (int n=0; n<spark->index; n++) j=JObjNext(j);
             Check(j, 0x3E4);
             float pos[3];
             pos[0]=j->translate.x; pos[1]=j->translate.y; pos[2]=j->translate.z;

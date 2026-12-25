@@ -7086,6 +7086,15 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Joint tree accessors with an early return: game/JObjTree.h (12-25 03:10Z, fable thread)
+
+`JObjNext` / `JObjChild` written as `if (jobj == 0) return 0; return
+jobj->next;` were copied under four names in clDNFlash's private header,
+clKPThunder, clKPTrap, clNormal3D and objview/clPCFruit. They are now one
+pair in `game/JObjTree.h`, same object everywhere. The `?:` spelling of
+`game/JObjNav.h` does not match in these units (tried 12-25), so the two
+headers stay apart.
+
 ## HSD unref copies: game/HsdRefInline.h (12-25 02:45Z, fable thread)
 
 Five units had their own spelling of sysdolphin's ref_DEC and unref

@@ -48,19 +48,8 @@ HSD_JObj *JObj_GetNext(HSD_JObj *jobj);
 HSD_JObj *JObj_GetChild(HSD_JObj *jobj);
 DObjView *DObj_GetNext(DObjView *dobj);
 
-static inline HSD_JObj *jobj_next(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->next;
-}
+#include "game/JObjTree.h"
 
-static inline HSD_JObj *jobj_child(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->child;
-}
 
 static inline DObjView *dobj_next(DObjView *dobj) {
     DObjView *n;
@@ -101,11 +90,11 @@ void JObjTree_TranslateAndMul(clNormal3D *self, float x, float y, HSD_JObj *jobj
                 }
             }
         }
-        if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && jobj_child(jobj) != 0) {
-            JObjTree_TranslateAndMul(self, x, y, jobj_child(jobj));
+        if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
+            JObjTree_TranslateAndMul(self, x, y, JObjChild(jobj));
         }
-        if (jobj_next(jobj) != 0) {
-            JObjTree_TranslateAndMul(self, x, y, jobj_next(jobj));
+        if (JObjNext(jobj) != 0) {
+            JObjTree_TranslateAndMul(self, x, y, JObjNext(jobj));
         }
     } else {
         int i;
@@ -159,10 +148,10 @@ static inline void SetFlags_L2(clNormal3D *self, unsigned int flags, HSD_JObj *j
     for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = dobj_next(dobj)) {
         dobj->mobj->rendermode |= flags;
     }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && jobj_child(jobj) != 0) {
+    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
         SetFlags_L3(self, flags, JObj_GetChild(jobj));
     }
-    if (jobj_next(jobj) != 0) {
+    if (JObjNext(jobj) != 0) {
         SetFlags_L3(self, flags, JObj_GetNext(jobj));
     }
 }
@@ -177,11 +166,11 @@ void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
     for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = dobj_next(dobj)) {
         dobj->mobj->rendermode |= flags;
     }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && jobj_child(jobj) != 0) {
-        SetFlags_L2(this, flags, jobj_child(jobj));
+    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
+        SetFlags_L2(this, flags, JObjChild(jobj));
     }
-    if (jobj_next(jobj) != 0) {
-        SetFlags_L2(this, flags, jobj_next(jobj));
+    if (JObjNext(jobj) != 0) {
+        SetFlags_L2(this, flags, JObjNext(jobj));
     }
 }
 

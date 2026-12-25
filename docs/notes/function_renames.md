@@ -1661,6 +1661,14 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## game/JObjTree.h (12-25 03:10Z, fable thread)
+
+New header with the inlines `JObjNext` and `JObjChild` (moved out of
+DNFlash_private.h). File-local copies gone: clKPThunder.cpp `Next`/`Child`,
+clKPTrap.cpp `HSD_JObjGetNext`/`HSD_JObjGetChild`, clNormal3D.cpp
+`jobj_next`/`jobj_child`, objview/clPCFruit.cpp `JObjGetNext`/`JObjGetChild`.
+No linked function renamed or moved.
+
 ## game/HsdRefInline.h (12-25 02:45Z, fable thread)
 
 New header with the inlines `HsdRef_Dec(HsdRefObj *)` and

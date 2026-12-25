@@ -5760,12 +5760,6 @@
     "@1349": "global:lbl_803C4BEC"
   },
   "src/game/clDNFlash.cpp": {
-    "@233": "sdata_806D0540_data_804EE068",
-    "@232": "lbl_803D081C",
-    "@234": "lbl_803D0828",
-    "@366": "lbl_803D083C",
-    "@447": "lbl_803D085C",
-    "@448": "lbl_803D087C",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5784,7 +5778,13 @@
     "@464": "@etb_8001BC08",
     "@465": "@eti_8002A764",
     "@494": "@etb_8001BC10",
-    "@495": "@eti_8002A770"
+    "@495": "@eti_8002A770",
+    "@233": "sdata_806D0540_data_804EE068",
+    "@232": "lbl_803D081C",
+    "@234": "lbl_803D0828",
+    "@366": "lbl_803D083C",
+    "@447": "lbl_803D085C",
+    "@448": "lbl_803D087C"
   },
   "src/game/ItemDisplay.cpp": {
     "Draw__6SpriteFv": "SpriteAnim_Draw",
@@ -7356,6 +7356,14 @@
   },
   "src/game/clKPThunder.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+    "@240": "@etb_800106EC",
+    "@241": "@eti_800263C0",
+    "@276": "@etb_800106F4",
+    "@277": "@eti_800263CC",
+    "@287": "@etb_800106FC",
+    "@288": "@eti_800263D8",
+    "@335": "@etb_80010704",
+    "@336": "@eti_800263E4",
     "@131": "lbl_8036E118",
     "@133": "lbl_8036E124",
     "@132": "sdata_806CF750_data_80491258",
@@ -7366,15 +7374,7 @@
     "@331": "lbl_8036E19C",
     "@332": "lbl_8036E1BC",
     "@333": "lbl_8036E1DC",
-    "@334": "lbl_8036E1FC",
-    "@277": "@eti_800263CC",
-    "@240": "@etb_800106EC",
-    "@241": "@eti_800263C0",
-    "@276": "@etb_800106F4",
-    "@287": "@etb_800106FC",
-    "@288": "@eti_800263D8",
-    "@335": "@etb_80010704",
-    "@336": "@eti_800263E4"
+    "@334": "lbl_8036E1FC"
   },
   "src/game/HudFlow.cpp": {
     "__nw__FUl": "Alloc",
@@ -8780,12 +8780,12 @@
     "@269": "@eti_80026408",
     "@344": "@etb_80010774",
     "@345": "@eti_80026414",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
     "@162": "lbl_8036E654",
     "@164": "lbl_8036E660",
     "@163": "sdata_806CF750_data_80491280",
-    "@267": "lbl_8036E674",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "@267": "lbl_8036E674"
   },
   "src/game/objview/clMRAirShip.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
