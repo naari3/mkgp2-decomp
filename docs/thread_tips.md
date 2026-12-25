@@ -7292,6 +7292,35 @@ Six locals are about a minute with four workers.
 Reads repeated after a store through a pointer mean a helper took that input
 as a non-const pointer, even where the function's own parameter is const.
 
+## A copy and an operation merged into one stand-in: try them as two helpers
+
+CarBodyDamage.cpp had a marked helper that copied a vector and stored a cross
+product over the copy, because "copy, then Cross in place" never matched. It
+matches with a copy helper that reads the source into locals in the order z,
+y, x and stores x, y, z, followed by the ordinary three-argument
+`CrossVector(&axis, &v, &axis)`. The two-argument in-place version of the same
+cross product does not match, nor do the copy constructor, `Set` or
+member-wise copies. So vary the copy and the operation separately, and give
+the operation its out, a, b form even when out is one of the inputs.
+clMrrDisp2::CalcCenter matches with the same z, y, x copy helper and a plain
+in-place scale, inside a helper that takes the direction as a non-const
+pointer or reference (`SubtractScaled(&offset, &end, amount)`). With a const
+parameter, or with the same statements written in the function on the local
+itself, 2 to 12 lines remain. Two files wanting the same copy helper suggests
+that the original shared one; try it wherever a vector copy is off by
+registers.
+
+## `T *const` parameters keep the stores that `T *` parameters lose
+
+`static inline void Get(const Bus *b, float *x, float *y, float *z)` called
+with the addresses of three locals leaves no trace: the locals live in
+registers. When the target stores the values to the stack and never reads them
+back, declare the parameters `float *const x` (in C) or make them references
+(in C++, where a reference is such a pointer): the stores stay, and the locals
+lie in descending order (x highest). The same goes for `T *const p = &local;`
+in the function itself. TornadoEffect_ComposeRenderMatrix matches this way; it
+had a marked z/y/x struct before.
+
 ## A local assigned twice is not folded into its use
 
 MWCC puts a single-assignment local back into the expression that uses it, so
@@ -7310,6 +7339,16 @@ NamCam_TickCountdown and the read of the hold frames in RIRival's constructor
 lost their volatile this way (12-25). When a mark says "the volatile read keeps the
 load first" or "gives one more edge", try this before anything else, and look
 for a natural sum or adjustment behind it.
+
+## A pointer local to a struct on the stack is read separately from the struct
+
+`{ CoinConfig* cfg = &tmp; if (cfg->coinSetting != 0) { t = &CoinTable[cfg->coinSetting]; ... } }`
+reads the member again where `tmp.coinSetting` is taken as the value already
+loaded, and the reload is numbered after the other loads. It replaced a
+`*(u8 *)&tmp.coinSetting` stand-in in `AmCoin_ApplyConfigBytes`. The same
+member access through an inline helper's parameter does not do it (the
+parameter is replaced by `&tmp`); through a local copy of that parameter it
+does. A pointer declared inside the `if`, after the test, does not either.
 
 ## A constant read from memory may be this file's own `static const`
 
@@ -12300,3 +12339,6 @@ of these objects address them from one register anyway.
   (CardTaskManager::Tick `linger <= 0 ? BOOTRUN_DONE : BOOTRUN_RUNNING`
   broke the unit's data match). Cast both arms to int, or keep the
   literals. Plain `return ENUM;` and compares are unaffected.
+- When naming a loop bound, keep the comparison operator: `cup < 9` and
+  `cup <= CUP_DN` (8) compile differently (PlayerData::Construct); write
+  `cup < CUP_DN + 1`.

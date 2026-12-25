@@ -118,7 +118,7 @@ int NamCam_Init(void)
     g_namCam->sock.family = 2;
     g_namCam->sock.port = 0x50;
     g_namCam->sock.addr = acInetAddr(PcbIdToIpString(0));
-    g_namCam->sock.state = 0;
+    g_namCam->sock.state = NAMCAM_SOCK_CLOSE;
     g_namCam->sock.step = 0;
     g_namCam->sock.unused12[0] = 0;
     g_namCam->sock.unused12[1] = 0;
@@ -143,7 +143,7 @@ int NamCam_End(void)
     }
     g_namCam->sock.countdown = 0x78;
     ok = 1;
-    while (g_namCam->sock.state != 0) {
+    while (g_namCam->sock.state != NAMCAM_SOCK_CLOSE) {
         Frame_PostDrawOverlay();
         NamCam_GetImageHandle(&handle1, 0);
         Frame_UpdatePerFrameState();
@@ -155,7 +155,7 @@ int NamCam_End(void)
     }
     if (ok == 1) {
         g_namCam->sock.countdown = 0x78;
-        while (g_namCam->sock.state == 0) {
+        while (g_namCam->sock.state == NAMCAM_SOCK_CLOSE) {
             Frame_PostDrawOverlay();
             NamCam_GetImageHandle(&handle2, 0);
             Frame_UpdatePerFrameState();
@@ -187,13 +187,13 @@ int NamCam_TickShutdownCountdown(void)
     }
     switch (g_namCam->sock.shutdownState) {
     case 0:
-        if (g_namCam->sock.state == 0) {
+        if (g_namCam->sock.state == NAMCAM_SOCK_CLOSE) {
             g_namCam->sock.shutdownState = 1;
             g_namCam->sock.countdown = 0x78;
         }
         break;
     case 1:
-        if (g_namCam->sock.state == 1) {
+        if (g_namCam->sock.state == NAMCAM_SOCK_OPEN) {
             MemoryManager_TimedFree(g_namCam);
             g_namCam = 0;
             return 1;
@@ -213,7 +213,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
         g_namCamInitialized = 1;
     }
     switch (NAMCAM_CONN->state) {
-    case 0:
+    case NAMCAM_SOCK_CLOSE:
         NAMCAM_CONN->timeout = 60;
         NAMCAM_CONN->ready = 0;
         if (NAMCAM_CONN->socket >= 0) {
@@ -224,39 +224,39 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             return 0;
         }
         memset(g_namCam->frame, 0, NAMCAM_BUFFER_SIZE);
-        NAMCAM_CONN->state = 1;
+        NAMCAM_CONN->state = NAMCAM_SOCK_OPEN;
         break;
-    case 1:
+    case NAMCAM_SOCK_OPEN:
         NAMCAM_CONN->socket = acSocket(2, 1, 0);
         if (NAMCAM_CONN->socket < 0) {
             NAMCAM_CONN->retry = 60;
             DebugPrintf("ERROR Socket : %d \n", NAMCAM_CONN->socket);
             AcError_LogIfError(0, NAMCAM_CONN->socket);
-            NAMCAM_CONN->state = 0;
+            NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
             return 0;
         }
         acSetTimeOuts(NAMCAM_CONN->socket, 2000, 2000, 2000);
-        NAMCAM_CONN->state = 2;
+        NAMCAM_CONN->state = NAMCAM_SOCK_CONNECT;
         if (acConnect(NAMCAM_CONN->socket, NAMCAM_CONN, 0x10) < 0) {
             DebugPrintf("error connect\n");
             for (;;) {
             }
         }
         break;
-    case 2:
+    case NAMCAM_SOCK_CONNECT:
         if (acPollResponse(NAMCAM_CONN->socket) == 1) {
             n = acReadResponse(NAMCAM_CONN->socket);
             if (n < 0) {
                 DebugPrintf("ERROR Connect: %d\n", n);
                 AcError_LogIfError(NAMCAM_CONN->socket, n);
-                NAMCAM_CONN->state = 0;
+                NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
                 return 0;
             }
-            NAMCAM_CONN->state = 3;
+            NAMCAM_CONN->state = NAMCAM_SOCK_SEND;
             NAMCAM_CONN->step = 0;
         }
         break;
-    case 3:
+    case NAMCAM_SOCK_SEND:
         switch (NAMCAM_CONN->step) {
         case 0:
             NAMCAM_CONN->sent = 0;
@@ -297,7 +297,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             if (n < 0) {
                 DebugPrintf("ERROR Send   : %d\n", n);
                 AcError_LogIfError(NAMCAM_CONN->socket, n);
-                NAMCAM_CONN->state = 0;
+                NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
                 return 0;
             }
             NAMCAM_CONN->sent += n;
@@ -305,12 +305,12 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                 NAMCAM_CONN->step = 1;
                 return 0;
             }
-            NAMCAM_CONN->state = 4;
+            NAMCAM_CONN->state = NAMCAM_SOCK_RECV;
             NAMCAM_CONN->step = 0;
             break;
         }
         break;
-    case 4:
+    case NAMCAM_SOCK_RECV:
         switch (NAMCAM_CONN->step) {
         case 0:
             NAMCAM_CONN->received = 0;
@@ -327,7 +327,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                 NAMCAM_CONN->timeout--;
                 if (NAMCAM_CONN->timeout < 0) {
                     NAMCAM_CONN->socket = -1;
-                    NAMCAM_CONN->state = 0;
+                    NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
                 }
                 return 0;
             }
@@ -344,7 +344,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             if (n < 0) {
                 DebugPrintf("ERROR ReceiveErr: %d\n", n);
                 AcError_LogIfError(NAMCAM_CONN->socket, n);
-                NAMCAM_CONN->state = 0;
+                NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
                 return 0;
             }
             if (n > 0) {
@@ -364,7 +364,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                     }
                     (*outData)++;
                     NAMCAM_CONN->ready = 1;
-                    NAMCAM_CONN->state = 0;
+                    NAMCAM_CONN->state = NAMCAM_SOCK_CLOSE;
                     if (outSize != 0) {
                         *outSize = NAMCAM_CONN->received;
                         if (*outSize > NAMCAM_BUFFER_SIZE) {
@@ -375,7 +375,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                     }
                     return 1;
                 }
-                work->sock.state = 0;
+                work->sock.state = NAMCAM_SOCK_CLOSE;
                 return 0;
             }
         }
@@ -489,20 +489,20 @@ int NamCam_LoadImage(void *imageData, int imageId, void *pParams) {
 void AcError_LogIfError(int sock, int result)
 {
     switch (result) {
-    case -1:
+    case AC_MEDIACMD_ERR:
         DebugPrintf("失敗(ｴﾗｰ終了) \n");
         break;
-    case -2:
+    case AC_MEDIACMD_ERR_CANNOT_OPEN:
         DebugPrintf("失敗(送信できなかったor引数異常or通信条件違反) \n");
         break;
-    case -3:
+    case AC_MEDIACMD_ERR_NOT_SUPPORTED:
         DebugPrintf("成功(未対応ｺﾏﾝﾄﾞ) \n");
         break;
-    case -4:
+    case AC_MEDIACMD_ERR_ARG:
         DebugPrintf("失敗(引数異常) \n");
         break;
     }
-    if (result == -1) {
+    if (result == AC_MEDIACMD_ERR) {
         switch (acGetLastError(sock)) {
         case -1:
             DebugPrintf("失敗(ｴﾗｰ終了) \n");

@@ -170,13 +170,28 @@ extern int ReleaseResource(int id);
 #include "game/types/clRaceCountNum.h"
 
 struct clCSPartsGetTitle : clCTaskInterface {
+    /* Update's steps: the title appears (rumble), stays for 300 frames or a
+     * button; without a held title it fades out and saves; with one it asks
+     * whether to swap (a timed choice), closes the panel and fades out. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_RUMBLE = 1,
+        STATE_SHOWN = 2,
+        STATE_FADE_OUT = 3,
+        STATE_SAVE = 4,
+        STATE_ASK_IN = 5,
+        STATE_ASK = 6,
+        STATE_ASK_CLOSE = 7,
+        STATE_ASK_FADE_OUT = 8,
+        STATE_DONE = 99
+    };
     clCSPartsGetTitle(int a, int b);
     virtual void Draw();
     virtual void Update();
     virtual ~clCSPartsGetTitle();
     virtual void Finish();
     int mode;
-    int state;
+    int state;  /* enum State */
     float timer;
     unsigned char flag;
     char pad1d[3];
@@ -443,7 +458,12 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
          * function; it need not be in the panel code at all. In SetRect a
          * local for the first label (pointer or reference) is forwarded
          * and adds none; `panel = new ChoicePanel; s->detail = panel;
-         * panel->SetRect()` changes the code (no reload). */
+         * panel->SetRect()` changes the code (no reload).
+         * Tried 12-25 with SetRect, about 3100 forms, none below the same
+         * 9 words: Update's colour, pressed, v, y and a locals; helpers for
+         * the mode, accept, closed and new-panel steps; twelve forms of the
+         * timer display's accessor and six of the input's; SetRect built
+         * from one helper per sprite and per label. */
         float x = (const volatile float &)d->ax;
         float dx = (const volatile float &)d->offs[0][0];
         float y = (const volatile float &)d->ay;

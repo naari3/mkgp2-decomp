@@ -882,7 +882,10 @@ static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &ma
      * r4 first and r5, r6 last, table in r5 (41 lines, same length). The
      * same with the point in a `Vec *` or `Vec *const` local; with
      * `ground` and `color`, `color` alone, or `normal` too as locals of
-     * this function instead of parameters (41 to 53 lines). */
+     * this function instead of parameters (41 to 53 lines).
+     * 12-25 (fable thread): the query as an inline helper, for one or both
+     * points, with the parameters as references, pointers or constant
+     * pointers and the colour returned or stored: 46 lines at best. */
     for (int i = 0; i < 1; ++i) {
         if (Terrain_GetGroundHeightWithPenetration(&left + i, &ground, &normal, &color, 10.0f)) c0 = color;
     }

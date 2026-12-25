@@ -15,9 +15,20 @@ struct clCSModel;
 
 class clCSResultChallenge : public clCTaskInterface {
 public:
+    /* Update's steps: the result counter, the record coin rising, the HUD
+     * set (step), the wait before the record (Bowser challenge win), the
+     * wait before the end, done. */
+    enum State {
+        STATE_COUNT = 0,
+        STATE_RECORD = 1,
+        STATE_HUD = 2,
+        STATE_INTRO_WAIT = 3,
+        STATE_EXIT_WAIT = 4,
+        STATE_DONE = 5
+    };
     unsigned char active;
     int layer;
-    int state;
+    int state;  /* enum State */
     float t;
     int mode;
     PtrHolder coinModel;

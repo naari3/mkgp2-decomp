@@ -5,7 +5,14 @@
 
 
 struct clCSPartsMsgWindow : clCSPartsInerface {
-    int state;
+    /* The window pops open, stays until a button or 180 frames, closes. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_SHOWN = 1,
+        STATE_CLOSE = 2,
+        STATE_DONE = 3
+    };
+    int state;  /* enum State */
     float t;
     float px, py;
     float sx, sy;

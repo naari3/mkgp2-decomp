@@ -1835,11 +1835,11 @@ void clTestMode::Draw()
 }
 extern "C" {
 
-int GameTestTopMenu_Page(TestPage *self, int mode, int startCursor)
+int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *player;
     int selected;
-    if (mode == 1) {
+    if (phase == TESTPHASE_INPUT) {
         player = InputMgr_GetPlayer(GetInputManager(), 0);
         if (player->IsPressed(0x800)) {
             signed char rwAvailable = (signed char)self->data->cardRwAvailable;
@@ -1868,7 +1868,7 @@ int GameTestTopMenu_Page(TestPage *self, int mode, int startCursor)
             UI_PageDispatcher(self, TESTPHASE_ENTER);
         }
     }
-    if (mode == 2) {
+    if (phase == TESTPHASE_DRAW) {
         if (self->variant == 2) {
             selected = self->pageCursor;
             if (selected > 4) {
@@ -4889,13 +4889,13 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 }
 extern "C" {
 
-int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int startCursor)
+int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
 {
     PlayStats *s;
-    if (mode == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 0;
     }
-    if (mode == 1) {
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
         if (player->IsPressed(0x800)) {
             self->blink = 0x1F;
@@ -4912,7 +4912,7 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int startCursor)
             }
         }
     }
-    if (mode == 2) {
+    if (phase == TESTPHASE_DRAW) {
         s = &self->data->stats;
         if (self->variant == 0) {
             DrawMenu(self, g_bookkeepingStaffGhostItems);

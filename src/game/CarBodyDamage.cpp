@@ -351,6 +351,25 @@ int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity
 }
 }
 
+static inline void CopyVector(Vec3 *out, const Vec3 *v) {
+    float z = v->z;
+    float y = v->y;
+    float x = v->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+/* out = a x b; out may be a or b. */
+static inline void CrossVector(Vec3 *out, const Vec3 *a, const Vec3 *b) {
+    float x, y, z;
+    x = a->y * b->z - a->z * b->y;
+    y = a->z * b->x - a->x * b->z;
+    z = a->x * b->y - a->y * b->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
 /* 0x800532D4..0x8005399C (was ExplosionTumble_Init.cpp) */
 namespace unit_ExplosionTumble_Init {
 
@@ -440,25 +459,6 @@ static inline void SetVector(Vec3c *out, float x, float y, float z) {
     out->y = y;
     out->z = z;
 }
-/* out = a x b, with out first set to b. The copies of b are locals declared
- * after the results, so they are coloured first (x, y, z = f5, f6, f7) and
- * the results after them (docs/regalloc_patterns.md, "Cross product through
- * a base pointer"). */
-static inline void CrossCopy(const Vec3 *a, const Vec3 *b, Vec3 *out) {
-    float tx, ty, tz;
-    float z = b->z;
-    float y = b->y;
-    float x = b->x;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-    tx = a->y * z - a->z * y;
-    ty = a->z * x - a->x * z;
-    tz = a->x * y - a->y * x;
-    out->x = tx;
-    out->y = ty;
-    out->z = tz;
-}
 extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose) {
     self->Init();
     self->vel=*position;
@@ -474,10 +474,8 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     Subtract(&v,&up);
     Normalize(&v);
     Vec3c axis;
-    /* The helper takes Vec3c's base Vec3: through Vec3c itself its
-     * results are forwarded into the stores and the block is scheduled and
-     * coloured differently. */
-    CrossCopy(&up, &v, &axis);
+    CopyVector(&axis, &v);
+    CrossVector(&axis, &up, &axis);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if(length2>0.0f) { Normalize(&axis); self->spin=axis; }
     else SetVector(&self->spin, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
@@ -707,26 +705,6 @@ static inline void ArmAxisNormalize(Vec3c* v) {
     Normalize(v);
 }
 
-/* fakematch (register allocation): the copy of `src` and the cross product share one inline and
- * the copied components are locals declared z,y,x after the results. The vectors are seen through
- * Vec3c's base Vec3 (through Vec3c itself the results are forwarded into the stores).
- * natural: Vec3c axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp;
- * 99.72% also with the base-class Vec3c, x and z of the copy swap f5/f7).
- * See docs/regalloc_patterns.md section 105.
- * Colouring trace 12-24 (thread_tips "Reading the colouring trace"), with the natural
- * `ArmCross(&axis, &v)` (a = b x a): the target creates the copy's loads z, y, x (z gets
- * the lowest number, is coloured last and takes f7 because the x result already holds f4)
- * but stores them x, y, z, so up.x dies early and the z result reuses its f5.
- * `Vec3c axis = up` copies words (51 lines); `Vec3c axis(up.x, up.y, up.z)`, member
- * assignments x, y, z or `ArmSet(&axis, ...)` create and store x, y, z (32); member
- * assignments z, y, x create and store z, y, x (32). */
-static inline void ArmCrossCopy(Vec3* out, const Vec3* o, const Vec3* src) {
-    float tx, ty, tz;
-    float z=src->z; float y=src->y; float x=src->x;
-    out->x=x; out->y=y; out->z=z;
-    tx=o->y*z-o->z*y; ty=o->z*x-o->x*z; tz=o->x*y-o->y*x;
-    out->x=tx; out->y=ty; out->z=tz;
-}
 static inline void ArmSet(Vec3c* v,float x,float y,float z){v->x=x;v->y=y;v->z=z;}
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
@@ -783,7 +761,8 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     v.z = self->vel.z;
     Normalize(&v);
     Vec3c axis;
-    ArmCrossCopy(&axis,&v,&up);
+    CopyVector(&axis,&up);
+    CrossVector(&axis,&v,&axis);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if(length2>0.0f) { ArmAxisNormalize(&axis); self->axis=axis; }
     else ArmSet(&self->axis,self->start.m[0][0],self->start.m[0][1],self->start.m[0][2]);

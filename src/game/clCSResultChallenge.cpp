@@ -295,7 +295,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 }
 
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
-    : clCTaskInterface(id), active(act), layer(ly), state(0), t(0.0f), mode(md),
+    : clCTaskInterface(id), active(act), layer(ly), state(STATE_COUNT), t(0.0f), mode(md),
       coinModel(new clCSModel((void *)"mario_coin.dat", 0)), sparkModel(new clCSModel((void *)"k_kira13.dat", 1)),
       confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
@@ -333,34 +333,34 @@ clCSResultChallenge::~clCSResultChallenge() {
 void clCSResultChallenge::Update() {
     int i;
     switch (this->state) {
-    case 0:
+    case STATE_COUNT:
         if (this->counter->CanUpdate() == 1) {
             this->counter->Update();
         }
         if (this->counter->finishState >= 2) {
             this->t = 0.0f;
-            this->state = 1;
+            this->state = STATE_RECORD;
             if (g_cupId == CUP_KP_CHALLENGE && this->active == 1) {
-                this->state = 3;
+                this->state = STATE_INTRO_WAIT;
             }
             if (!IsCardValid()) {
-                this->state = 4;
+                this->state = STATE_EXIT_WAIT;
             }
         }
         break;
-    case 3:
+    case STATE_INTRO_WAIT:
         Record_WaitIntro(this);
         break;
-    case 1:
+    case STATE_RECORD:
         Record_Rise(this);
         break;
-    case 2:
+    case STATE_HUD:
         TickHud();
         break;
-    case 4:
+    case STATE_EXIT_WAIT:
         Record_WaitExit(this);
         break;
-    case 5:
+    case STATE_DONE:
         this->finishState = 1;
         return;
     }
@@ -390,7 +390,7 @@ void clCSResultChallenge::Draw() {
     rc.Show(320.0f, 240.0f, 1.0f);
     SpriteHandle_DrawOnce(&rc, this->layer);
     SpriteHandle_DrawSingleLayer(this->layer);
-    if (this->state == 0 && this->counter->CanDraw() == 1) {
+    if (this->state == STATE_COUNT && this->counter->CanDraw() == 1) {
         this->counter->Draw();
     }
     if (IsCardValid() == 1 && this->active == 1) {
@@ -422,7 +422,7 @@ static void Record_Rise(clCSResultChallenge *self) {
         self->glow += 3;
     } else {
         self->t = 0.0f;
-        self->state = 2;
+        self->state = clCSResultChallenge::STATE_HUD;
     }
 }
 
@@ -575,7 +575,7 @@ void clCSResultChallenge::TickHud() {
     this->step.p->Update();
     if (this->step.p->state == 5) {
         this->t = 0.0f;
-        this->state = 4;
+        this->state = STATE_EXIT_WAIT;
     }
 }
 #pragma auto_inline reset
@@ -602,7 +602,7 @@ extern "C" void clCSResultChallenge_Load(void) {
 
 static void Record_WaitIntro(clCSResultChallenge *self) {
     if (self->t >= 160.0f) {
-        self->state = 1;
+        self->state = clCSResultChallenge::STATE_RECORD;
         self->t = 0.0f;
     }
 }
@@ -610,7 +610,7 @@ static void Record_WaitIntro(clCSResultChallenge *self) {
 static void Record_WaitExit(clCSResultChallenge *self) {
     if (self->t >= 180.0f) {
         self->t = 0.0f;
-        self->state = 5;
+        self->state = clCSResultChallenge::STATE_DONE;
     }
 }
 

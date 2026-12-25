@@ -252,10 +252,18 @@ int CreditMgr_ResetState(void) {
     return 1;
 }
 
+/* CreditMgr_PollInsertAndPlay: what came in since the last poll. A coin
+ * that completes a credit counts as a credit (the credit sound plays). */
+enum InsertEvent {
+    INSERT_NONE = 0,
+    INSERT_COIN = 1,
+    INSERT_CREDIT = 2
+};
+
 void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     CoinCounters cnt;
     BackupData *cfg;
-    int event = 0;
+    int event = INSERT_NONE;
     unsigned char sound = 1;
     int coins;
     int per;
@@ -270,34 +278,34 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     AmCoin_GetStats(&cnt);
     while (cfg->coinsSeen != cnt.totalCoins) {
         PlayStats_IncCoinInserted();
-        event = 1;
+        event = INSERT_COIN;
         cfg->coinsSeen++;
     }
     while (cfg->creditsSeen != cnt.serviceCredits) {
         PlayStats_IncServiceCredit();
-        event = 2;
+        event = INSERT_CREDIT;
         cfg->creditsSeen++;
     }
     if (silent) {
         return;
     }
-    if (event == 1) {
+    if (event == INSERT_COIN) {
         coins = CreditMgr_GetCoinCount(1);
         per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
         if (per == -1) {
-            event = 2;
+            event = INSERT_CREDIT;
         } else if (coins % per == 0) {
-            event = 2;
+            event = INSERT_CREDIT;
         }
     }
-    if (sound && event > 0) {
-        if (event == 1) {
+    if (sound && event > INSERT_NONE) {
+        if (event == INSERT_COIN) {
             SoundMgr_Play(1);
-        } else if (event == 2) {
+        } else if (event == INSERT_CREDIT) {
             SoundMgr_Play(2);
         }
     }
-    if (event != 0) {
+    if (event != INSERT_NONE) {
         PlayStats_PublishCoinCreditShadow();
     }
 }

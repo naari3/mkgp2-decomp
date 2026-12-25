@@ -1,3 +1,4 @@
+#include "game/FlowPanelMsg.h"
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/singleton.h"
@@ -74,7 +75,7 @@ void clCSSceneNextRaceGP::Update() {
         if (time >= 30.0f) {
             time = 0.0f;
             state = STATE_MESSAGE;
-            clFlowKart_SetupTextLayout(panel, 0xD);
+            clFlowKart_SetupTextLayout(panel, FLOWMSG_PICTURE_18D1);
         }
         break;
     case STATE_MESSAGE:

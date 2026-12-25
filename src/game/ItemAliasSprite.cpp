@@ -39,7 +39,10 @@ static inline void DrawPrimarySprite(ItemAliasSprite *self) {
  * body or only the alias half in an inline taking the receiver, and the
  * primary draw as a member of another type reached by a cast. The receiver
  * needs to be a value made after the two locals, as the range helper's
- * `last` is. */
+ * `last` is.
+ * 12-25 (fable thread): 1200 more forms (types and double assignments of
+ * colour, show and the final flag, constant pointer and reference
+ * receivers): 92 lines, the same three registers. */
 static inline ItemAliasSprite *DrawPrimarySprites(ItemAliasSprite *sprites, int count) {
     ItemAliasSprite *last = 0;
     while (count-- > 0) {

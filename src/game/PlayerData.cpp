@@ -318,10 +318,10 @@ static inline int Resolve(PlayerData *p, int idx) {
     return id;
 }
 
-/* The same lookup as Resolve above, reading the extra flags as bytes of
- * the card record. */
+/* The same lookup as Resolve above, for callers that pass the record as
+ * bytes. */
 static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && self[r->flagIdx + 0x121] == 1) {
+    if (r->baseId == id && ((PlayerData *)self)->extraFlags[r->flagIdx] == 1) {
         return r->resultId;
     }
     return -1;
@@ -403,7 +403,7 @@ static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
 #include "game/types/UnlockRemap.h"
 
 static inline int HeldRemap(unsigned char *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && self[r->flagIdx + 0x121] == 1) {
+    if (r->baseId == id && ((PlayerData *)self)->extraFlags[r->flagIdx] == 1) {
         return r->resultId;
     }
     return -1;
@@ -514,7 +514,7 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     this->selected[1] = -1;
     this->selected[2] = -1;
     this->country = isJapanese();
-    this->playsLeft = 50;
+    this->playsLeft = PLAYERDATA_CARD_PLAYS;
     this->update = 0;
     this->volume = 2;
     memset(this, 0, 12);
@@ -579,23 +579,26 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     return p;
 }
 
-/* count, clears100, clears150: cups cleared per class (1 the normal rounds,
- * 2 also the URA rounds), 50cc first; every cleared round grants its reward
- * item. The 50cc parameter is reused as the loop's count (a local of its own
- * gets other registers). */
+/* The card-create pages' rows (clMiyoshiCardCreate's labels). count,
+ * clears100, clears150: cups cleared per class (1 the normal rounds, 2 also
+ * the URA rounds), 50cc first; every cleared round grants its reward item.
+ * The 50cc parameter is reused as the loop's count (a local of its own gets
+ * other registers). used: no plays left; gold: all three gold items, else
+ * each by chance; locTest: a location test card (no plays, no rewards);
+ * mileage: the coin mileage, granting its milestone items. */
 void PlayerData::Construct(int character, int count, int clears100, int clears150,
-    unsigned char freePlay, unsigned char allRare, unsigned char special,
-    int wins, int coins, unsigned char allItems) {
+    unsigned char used, unsigned char gold, unsigned char locTest,
+    int wins, int mileage, unsigned char allItems) {
     strcpy((char *)this->name, g_defaultPlayerNames[character][isJapanese()]);
     this->wins = wins;
-    this->coinMilage = coins;
-    this->special = special;
-    if (freePlay == 1) this->playsLeft = 0;
-    if (special == 1) this->playsLeft = 0;
+    this->coinMilage = mileage;
+    this->special = locTest;
+    if (used == 1) this->playsLeft = 0;
+    if (locTest == 1) this->playsLeft = 0;
     if (this->special != 1) {
         int modes[3] = { count, clears100, clears150 };
         int cc;
-        int mode;
+        int pass;
         int cup;
         int round;
         int i;
@@ -603,18 +606,18 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
             count = modes[cc];
             if (count > 0) {
                 g_ccClass = cc;
-                for (mode = 0; mode < count; mode++) {
-                    for (cup = 1; cup < 9; cup++) {
+                for (pass = 0; pass < count; pass++) {
+                    for (cup = CUP_MR; cup < CUP_DN + 1; cup++) {
                         g_cupId = cup;
                         for (round = 0; round < 4; round++) {
                             int r = round;
-                            if (mode == 1) r = round + 4;
+                            if (pass == 1) r = round + 4;
                             g_roundIndex = r;
                             CardReward_RollRandomItem();
                             CardReward_Pick(cup, round);
                             GrantItem(CardReward_GetItem(), 1);
                         }
-                        this->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
+                        this->cupRank[cc][cup - CUP_MR] = pass == 0 ? (int)CUPRANK_CLEARED : (int)CUPRANK_URA_CLEARED;
                     }
                 }
             }
@@ -623,7 +626,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
             for (i = 14; i <= 59; i++) this->unlockFlags[i] = 1;
             for (i = 3; i <= 48; i++) this->extraFlags[i] = 1;
         }
-        if (allRare == 1) {
+        if (gold == 1) {
             this->extraFlags[0] = 1;
             this->extraFlags[1] = 1;
             this->extraFlags[2] = 1;
@@ -634,10 +637,10 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
         }
         {
             int maximum;
-            int mileage;
+            int coin;
             maximum = -1;
-            for (mileage = 0; mileage < coins; mileage++) {
-                int index = CoinMilestone_FindIndex(mileage);
+            for (coin = 0; coin < mileage; coin++) {
+                int index = CoinMilestone_FindIndex(coin);
                 if (index < 0) {
                     DebugPrintf("MilageMax!! - game/card2.cpp %d\n", 0x219);
                     return;
@@ -660,7 +663,7 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (self[i + 0xA8] == 1) {
+        if (self[i + 0xA8] == 1) { /* unlockFlags[i]; the member form computes the address in another order */
             int item = ResolveHeld(self, i);
             unsigned char found = 0;
             if (aliases == 0) {
@@ -776,15 +779,15 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
         int cc = g_ccClass;
         if (cup >= CUP_MR_CHALLENGE && cup <= CUP_DN_CHALLENGE) normalized = cup - 8;
         if (mode == 0) {
-            if (CupRank(&old, cc, normalized) < 5) {
+            if (CupRank(&old, cc, normalized) < CUPRANK_CLEARED) {
                 RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
             }
-            if (self->cupRank[cc][normalized - 1] < 5) self->cupRank[cc][normalized - 1] = 5;
+            if (self->cupRank[cc][normalized - 1] < CUPRANK_CLEARED) self->cupRank[cc][normalized - 1] = CUPRANK_CLEARED;
         } else {
-            if (CupRank(&old, cc, normalized) < 10) {
+            if (CupRank(&old, cc, normalized) < CUPRANK_URA_CLEARED) {
                 RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
             }
-            if (self->cupRank[cc][normalized - 1] < 10) self->cupRank[cc][normalized - 1] = 10;
+            if (self->cupRank[cc][normalized - 1] < CUPRANK_URA_CLEARED) self->cupRank[cc][normalized - 1] = CUPRANK_URA_CLEARED;
         }
     }
 }

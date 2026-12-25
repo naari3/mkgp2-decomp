@@ -38,6 +38,7 @@ extern int vsprintf(char *, const char *, va_list);
 extern unsigned long strlen(const char *s);
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
+#include "game/CardRwResult.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
 
@@ -65,7 +66,7 @@ extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
     int x;
     const char *label;
 
-    if (code != 0) {
+    if (code != PRINTERSTAT_OK) {
         code--;
         x = (24 - strlen(g_printerErrorLabels[code][isJapanese()][0])) * 4 + 232;
         label = g_printerErrorLabels[code][isJapanese()][0];
@@ -79,18 +80,18 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
     struct Sci2Card *card = Sci2Card_Singleton_Get();
 
     if (Sci2Card_IsReplyOk(card) == 1) {
-        return 0;
+        return PRINTERSTAT_OK;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {
-        return 1;
+        return PRINTERSTAT_LINK;
     }
     if (Sci2Card_IsWriteError(card) == 1) {
-        return 2;
+        return PRINTERSTAT_WRITE;
     }
     if (Sci2Card_IsCardJam(card) == 1) {
-        return 3;
+        return PRINTERSTAT_JAM;
     }
-    return Sci2Card_IsPrinterError(card) == 1 ? 4 : 5;
+    return Sci2Card_IsPrinterError(card) == 1 ? (int)PRINTERSTAT_PRINTER : (int)PRINTERSTAT_SYSTEM;
 }
 
 extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3)

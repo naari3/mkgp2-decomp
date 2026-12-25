@@ -520,35 +520,28 @@ struct RivalVector {
     float x,y,z;
     RivalVector(float a, float b, float c) : x(a), y(b), z(c) {}
     RivalVector(const RivalVector &v) : x(v.x), y(v.y), z(v.z) {}
-    /* fakematch (projection copy): keeping the inputs live through the copy
-     * gives GC/1.3.2 the target load order and FPRs for the scaled vector.
-     * natural: copy end, then scale its components in place.
-     * 12-24 (lane 1, colouring trace): `RivalVector projection(end);
-     * projection.Scale(amount);` (x *= s ...) differs only in end.y and
-     * end.z trading f6/f7 (12 diff lines); as `= end`, with x = x * s, with the
-     * products in locals or with a 3-float ctor, the same. The target needs
-     * the copy's loads created x, z, y: member assigns in that order give
-     * every register (6 lines left: the x load is scheduled first and the
-     * y/z stores follow the assigns). Other assign orders give 16 to 20.
-     * Same shape as KartMovement_PhysicsStep (docs/wip/
-     * kartmovement_header_trial) and the CarBodyDamage arm copy.
-     * Also 12 lines: a by-value or const float & three-argument Set (from
-     * the default ctor or inside the copy ctor); `offset = offset - end *
-     * amount` through temporaries drops the stored copy (333).
-     * 12-25 (lane 1): tools/helpers/formclimb.py over 1556 forms (const
-     * reference / const pointer / by-value helpers for the scale, the offset
-     * copy and the amount, statement order, three Length forms): best 12
-     * lines, the same f6/f7 swap. */
-    RivalVector(float a, float b, float c, float scale) : x(a), y(b), z(c) {
-        x = a * scale;
-        y = b * scale;
-        z = c * scale;
-    }
+    RivalVector() {}
     ~RivalVector() {}
     void Sub(const RivalVector &v) { x -= v.x; y -= v.y; z -= v.z; }
+    void Scale(float s) { x *= s; y *= s; z *= s; }
     float Length() const { float xx=x*x; float yy=y*y; float zz=z*z; float xy=xx+yy; return MathInline_sqrtf(zz+xy); }
     float Dot(const RivalVector &v) const { float xx=x*v.x; float yy=y*v.y; float zz=z*v.z; float xy=xx+yy; return zz+xy; }
 };
+static inline void CopyVector(RivalVector *out, const RivalVector *v) {
+    float z = v->z;
+    float y = v->y;
+    float x = v->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+/* out -= direction * amount */
+static inline void SubtractScaled(RivalVector *out, RivalVector *direction, float amount) {
+    RivalVector scaled;
+    CopyVector(&scaled, direction);
+    scaled.Scale(amount);
+    out->Sub(scaled);
+}
 static inline float AngleSin(double angle) { return (float)sin(angle); }
 static inline float AngleCos(double angle) { return (float)cos(angle); }
 static inline float RotatedAngle(float ax, float az, float bx, float bz, double angle) {
@@ -582,8 +575,7 @@ float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     point.Sub(start);
     RivalVector offset(point);
     float amount = point.Dot(end) / (end.Length() * end.Length());
-    RivalVector projection(end.x, end.y, end.z, amount);
-    offset.Sub(projection);
+    SubtractScaled(&offset, &end, amount);
     float distance = offset.Length();
     if (side < 0.0f) distance = -distance;
     return distance;

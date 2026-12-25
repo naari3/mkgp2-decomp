@@ -1,3 +1,4 @@
+#include "game/FlowPanelMsg.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 /*
@@ -85,7 +86,7 @@ void clCSSceneChangeSingle::Update() {
     bool pressed = MenuInput_Get()->held == 1;
     switch (state) {
     case STATE_INTRO:
-        clFlowKart_SetupTextLayout(panel, 0xf);
+        clFlowKart_SetupTextLayout(panel, FLOWMSG_NO_CHALLENGER);
         panel->showBg = 0;
         state = STATE_MESSAGE;
         break;

@@ -464,8 +464,8 @@ clCGameYI::clCGameYI() {
     Scene3D_GetCameraPos(scene,&projectionX,&projectionZ);
     projectionX+=10.0f; Scene3D_SetupProjection(scene,projectionX,projectionZ);
     hud=new HudManager(0);
-    hud->RegisterOverlay(6, 0); hud->RegisterOverlay(17, 0);
-    hud->RegisterOverlay(18, 0); hud->RegisterOverlay(14, 0);
+    hud->RegisterOverlay(HUD_TIMER, 0); hud->RegisterOverlay(HUD_UNUSED_17, 0);
+    hud->RegisterOverlay(HUD_UNUSED_18, 0); hud->RegisterOverlay(HUD_UNUSED_14, 0);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();

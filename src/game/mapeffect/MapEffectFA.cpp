@@ -93,7 +93,7 @@ MapEffectFA::MapEffectFA() {
     radius = 1.5f;
     active = 0;
     released = 0;
-    state = 0;
+    state = STATE_IDLE;
     phase = 0.0f;
     yaw = 0.0f;
     int i;
@@ -142,19 +142,19 @@ unsigned char SoundMgr_PlaySE(int);
 void MapEffectFA::Update() {
     if (g_mapEffectFASharedModel == 0) return;
     switch (this->state) {
-    case 0:
+    case STATE_IDLE:
         if (!this->active) return;
-        this->state = 1;
+        this->state = STATE_APPEAR;
         this->phase = 0.0f;
         this->timer = 0.0f;
         this->alpha = 0.0f;
         break;
-    case 1:
+    case STATE_APPEAR:
         this->timer += 1.0f;
         this->alpha = LUT_Sin12Bit(3.0f * this->timer);
         this->phase = 80.0f * this->alpha;
         if (this->timer >= 30.0f) {
-            this->state = 3;
+            this->state = STATE_CAST;
             this->phase = 161.0f;
             this->alpha = 1.0f;
             for (int i = 0; i < 6; i++) {
@@ -162,11 +162,11 @@ void MapEffectFA::Update() {
             }
         }
         break;
-    case 2:
+    case STATE_LOOP:
         this->phase += 1.0f;
         if (this->phase > 160.0f) this->phase = 81.0f;
         break;
-    case 3:
+    case STATE_CAST:
         this->phase += 1.0f;
         if (this->phase <= 240.0f) {
             if (this->active && this->phase >= 210.0f) {
@@ -174,15 +174,15 @@ void MapEffectFA::Update() {
                 this->active = 0;
             }
         } else {
-            this->state = 4;
+            this->state = STATE_FADE_OUT;
             this->phase = 241.0f;
         }
         break;
-    case 4:
+    case STATE_FADE_OUT:
         this->phase += 1.0f;
         this->alpha = 1.0f - LUT_Sin12Bit(1.8367347f * (this->phase - 241.0f));
         if (this->phase > 290.0f) {
-            this->state = 0;
+            this->state = STATE_IDLE;
             this->alpha = 0.0f;
         }
         break;
@@ -195,7 +195,7 @@ void MapEffectFA::Update() {
         Vec3_Subtract(&camera, &this->position, &delta);
         this->yaw = atan2(delta.x, delta.z);
     }
-    if (this->state == 3 && this->phase > 30.0f && !this->soundPlayed) {
+    if (this->state == STATE_CAST && this->phase > 30.0f && !this->soundPlayed) {
         if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {
             if (SoundMgr_PlaySE(0x35)) this->soundPlayed = 1;
         }
@@ -253,7 +253,7 @@ static inline void Dirty(HSD_JObj *j) {
     if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
 void MapEffectFA::Draw() {
-    if (this->state == 0) return;
+    if (this->state == STATE_IDLE) return;
     Object_SetJObjPositionVec(g_mapEffectFASharedModel, &this->position);
     Object_SetJObjRotationY(g_mapEffectFASharedModel, this->yaw);
     Object_SetJObjScaleXYZ(g_mapEffectFASharedModel, this->radius, this->radius, this->radius);

@@ -1,3 +1,4 @@
+#include "game/FlowPanelMsg.h"
 #include "game/ChoicePanelClass.h"
 #include "game/NetJoin_private.h"
 #include "game/ChoicePanelInline.h"
@@ -229,7 +230,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     waiter = new clCSPartsContPlayerBT;
     waiter->SetLayer(1);
     panel = new FlowPanel;
-    clFlowKart_SetupTextLayout(panel, 0xE);
+    clFlowKart_SetupTextLayout(panel, FLOWMSG_PICTURE_18CF);
     panel->SetPos(320.0f, 180.0f);
     panel->autoClose = 0;
     panel->SetLayer(1);

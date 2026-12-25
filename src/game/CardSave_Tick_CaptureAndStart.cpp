@@ -101,7 +101,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 g_cardPrintErrorCode = CARDRW_PENDING;
                 g_cardCmdBusy = 1;
                 g_cardCmdResult = 0;
-                g_cardCmdRetriesLeft = 5;
+                g_cardCmdRetriesLeft = CARDCMD_RETRIES;
                 if (!ServiceLatch_CheckTriggered()) {
                     g_cardPrintErrorCode = CARDRW_OK;
                 } else {
@@ -124,7 +124,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 CardBackupSnapshot *bk = &g_backupData;
                 CardPlayerSnapshot *dst;
                 g_playerData.inventory.update = 0;
-                g_playerData.inventory.playsLeft = 50;
+                g_playerData.inventory.playsLeft = 50; /* PLAYERDATA_CARD_PLAYS */
                 dst = (CardPlayerSnapshot *)((char *)&bk->captured + 0x2C);
                 bk->captured = 1;
                 {
@@ -146,7 +146,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
-            g_cardCmdRetriesLeft = 5;
+            g_cardCmdRetriesLeft = CARDCMD_RETRIES;
             g_cardCmdResult = Sci2Card_SendCmdCleaning(Sci2Card_Singleton_Get());
             g_cardCmdSubStep = CARDCMD_CLEANING;
             break;

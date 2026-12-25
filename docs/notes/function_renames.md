@@ -3335,5 +3335,11 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): clFlowCourse uses lane 3's CourseBanner::State (STATE_FADE_IN / SHOWN / FADE_OUT / HIDDEN) for the banner state.
 2026-12-25 (lane 1): clCSSceneAccolade::State (STATE_FADE_IN .. STATE_DONE, 19 steps of Update) for its state.
 2026-12-25 (lane 1): clCSResultTA::State (STATE_RANK .. STATE_DONE) in game/types/clCSResultTA.h for its state.
+2026-12-25 (lane 1): clCSResultChallenge::State (STATE_COUNT .. STATE_DONE) in game/types/clCSResultChallenge.h for its state.
+2026-12-25 (lane 1): clCSPartsMsgWindow::State (OPEN, SHOWN, CLOSE, DONE) and MapEffectFA::State (IDLE, APPEAR, LOOP, CAST, FADE_OUT) for their state words.
+2026-12-25 (lane 1): ItemSelect::state -> usesLeft (uses of the held item, 1 or 3; ITEMSELECT_USES_PENDING (-2) while the roulette spins), in game/types/ItemSelect.h.
+2026-12-25 (lane 1): NamCam.c AcError_LogIfError reads the media command result by name (lane 2's AcMediaCmdResult).
+2026-12-25 (lane 1): clCSPartsGetTitle::State (STATE_OPEN .. STATE_ASK_FADE_OUT, STATE_DONE = 99) in game/resultscene_shared.h for the get-title panel's state.
+2026-12-25 (lane 1): NamCamSocket::state is enum NamCamSockState (NAMCAM_SOCK_CLOSE, OPEN, CONNECT, SEND, RECV) in game/types/NamCamSocket.h.; clDKOstrich: Ostrich::State (WAIT, RUN, GONE).
 2026-12-25 (lane 1): item ticks: the remaining two-case step switches (setup, then run) use ITEM_STEP_SETUP / ITEM_STEP_RUN (28 switches in 16 files).; Item_MameBlock and Item.c (homing target match, Item_AdvanceTrackedHomingState) use ITEM_STATE_* for item states.
 2026-12-25 (lane 2): g_receiptErrorSource is g_receiptPartAtSave: it holds the receipt part still to print at the card save (enum ReceiptPart in game/CardRwResult.h, also the values of g_cardReceiptMode), not an error source.

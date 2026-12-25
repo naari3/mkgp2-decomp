@@ -14,7 +14,7 @@ unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         if (!ServiceLatch_CheckTriggered()) {
             g_cardPrintErrorCode = CARDRW_OK;
         } else {
