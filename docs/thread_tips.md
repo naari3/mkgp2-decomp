@@ -7187,6 +7187,12 @@ line alone had been hopeless (up to 516 forms).
 - KartMovement_AddHorizontalImpulse: set, length, normalize, dot, add-along,
   add and scale. No volatile, no macro; literals instead of the pool's
   extern constants (they change the order of the loads).
+- car.cpp ItemStateBlock::Projectile and Trap: "copy the velocity, copy it
+  again" was one function that hands out the kart's velocity through a local
+  Vec3. The local's stack slot below the caller's vector said so.
+- KartMovement PhysicsStep, the ground projection: the dot takes two const
+  pointers, and its negation is a local set before the normal is copied.
+  With reference parameters, or the dot after the copy, 16 lines are left.
 - csSceneCoinMilage ShowItem: both colours start from a const local and
   PackColor takes its alpha as unsigned char; two pragmas gone.
 
@@ -7235,6 +7241,8 @@ const pointer / const reference / value for parameters and locals):
 | PCBCheck phase table | 108 | none |
 | DListUtil ShiftWindow (C and C++) | 224 | none |
 | ClSound SoundQueue_Push | 324 | 84 lines |
+| KartMovement_Init without the unroll limit: product as a function, a member, with the source pointer passed in | 4600 | 20 lines: the row pointer is set after the two trig calls (r7), the target has it before them (r30) |
+| clDNStartDino Hinoko::Spawn: the step per component as an inline (value, reference and pointer parameters) | 3800 | 12 lines: the product takes the velocity's register, not the scale's |
 | EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
 | PhysicsState HasCollisionFlag switch | 30 | none |
 | clDNStartDino SetEmberPosition | 72 | none |

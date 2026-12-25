@@ -12,7 +12,9 @@ The tree's build object is the target, so start from a tree that matches.
 From a start it tries every single change in parallel, takes the best, walks
 sideways on ties and restarts at random. Prints each improvement; 0 means the
 function has every instruction of the target (relocation names are not
-compared: build the unit and main.dol afterwards). See docs/thread_tips.md,
+compared: build the unit and main.dol afterwards). When the build renames the
+function after compiling (tools/extab_user_renames.json), pass the compiler's
+name as rawfn. See docs/thread_tips.md,
 "Write the surroundings as functions first"."""
 import difflib, glob, os, random, re, subprocess, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -20,12 +22,12 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
 
 
-def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formclimb'):
+def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formclimb', rawfn=None):
     unit, ext = src[4:].rsplit('.', 1)
     cmd = subprocess.run(['ninja', '-t', 'commands', 'build/GNLJ82/src/%s.o' % unit], cwd=ROOT,
                          capture_output=True, text=True).stdout.strip().split('\n')[-1].split(' && ')[0]
 
-    def dis(obj):
+    def dis(obj, fn=fn):
         t = subprocess.run([ROOT + '/build/binutils/powerpc-eabi-objdump', '-d', '--no-show-raw-insn',
                             '--disassemble=' + fn, obj], capture_output=True, text=True).stdout
         m = (re.match(r'\s*[0-9a-f]+:\s+(.*)', l) for l in t.split('\n'))
@@ -42,9 +44,11 @@ def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formc
         c = re.sub(r' -c src/\S+', ' -c ' + q, c).replace(' -MMD', '')
         p = subprocess.run(['bash', '-c', c], capture_output=True, text=True, cwd=ROOT)
         o = glob.glob(d + '/*.o')
-        return dis(o[0]) if o else (p.stdout + p.stderr)[80:330]
+        return dis(o[0], rawfn or fn) if o else (p.stdout + p.stderr)[80:330]
 
     target = dis('%s/build/GNLJ82/src/%s.o' % (ROOT, unit))
+    if not target:
+        raise SystemExit('%s is not in the build object' % fn)
     ids, lock, cache, end = list(range(workers)), threading.Lock(), {}, time.time() + secs
 
     def score(cfg):
@@ -72,6 +76,8 @@ def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formc
     rnd, best, starts = random.Random(seed), None, list(starts)
     with ThreadPoolExecutor(workers) as ex:
         while time.time() < end and not (best and best[0] == 0):
+            if not starts and all(len(v) == 1 for v in dim.values()):
+                break
             cur = dict(starts.pop(0)) if starts else {k: rnd.choice(v) for k, v in dim.items()}
             sc = score(cur)[0]
             if best is None or sc < best[0]:
@@ -79,6 +85,8 @@ def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formc
                 print(*best, flush=True)
             while time.time() < end and sc:
                 near = [dict(cur, **{k: o}) for k, v in dim.items() for o in v if o != cur[k]]
+                if not near:
+                    break
                 got = [x[0] for x in ex.map(score, near)]
                 m = min(got)
                 if m < best[0]:
