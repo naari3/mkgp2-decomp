@@ -1,5 +1,18 @@
 /* ItemStateBlock: the items that take the kart over for a while (explosion,
  * trap, projectile, boss grab, tornado). Included by car.cpp. */
+/* The row of an item in one of the tables, or -1. */
+template <class T>
+int ItemTable_Find(const T *tbl, int count, int itemId) {
+    int i;
+    for (i = 0; i < count; i++) {
+        if (tbl->id == itemId) {
+            return i;
+        }
+        tbl++;
+    }
+    return -1;
+}
+
 static inline void ItemVecSet(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
 
 inline int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  TryStart__14ItemStateBlockFiPv */
@@ -29,20 +42,18 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
         }
         ShadowBillboard_SetFixedPosition(bb2, &vg);
     }
-    if (self->owner->isPlayer != 0) {
-        StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
-    }
+    self->owner->ShakeWheel();
     {
         KartMovement *m4 = self->owner->movement.get();
-        m4->velocity.x = lbl_806D26EC;
-        m4->velocity.y = lbl_806D26EC;
-        m4->velocity.z = lbl_806D26EC;
-        m4->fallVelocity.x = lbl_806D26EC;
-        m4->fallVelocity.y = lbl_806D26EC;
-        m4->fallVelocity.z = lbl_806D26EC;
-        m4->movementOffset.x = lbl_806D26EC;
-        m4->movementOffset.y = lbl_806D26EC;
-        m4->movementOffset.z = lbl_806D26EC;
+        m4->velocity.x = 0.0f;
+        m4->velocity.y = 0.0f;
+        m4->velocity.z = 0.0f;
+        m4->fallVelocity.x = 0.0f;
+        m4->fallVelocity.y = 0.0f;
+        m4->fallVelocity.z = 0.0f;
+        m4->movementOffset.x = 0.0f;
+        m4->movementOffset.y = 0.0f;
+        m4->movementOffset.z = 0.0f;
     }
     self->activeId = sBossGrabItems[idx].valB;
     self->activeFlag = sBossGrabItems[idx].valC;
@@ -50,7 +61,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
 inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 size:0x344  TryStartByCategory__14ItemStateBlockFiPv */
     int idx;
 
-    idx = ItemTable_FindProjectileItem((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
+    idx = ItemTable_Find(sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
             return 2;
@@ -65,7 +76,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
         this->Projectile(idx, arg);
         return 0;
     }
-    idx = ItemTable_FindTrapItem((ItemCatEntry24 *)sTrapItems, 0xb, itemId);
+    idx = ItemTable_Find(sTrapItems, 0xb, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
             return 2;
@@ -74,7 +85,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
         this->Trap(idx, arg);
         return 0;
     }
-    idx = ItemTable_FindExplosionItem((ItemCatEntry12 *)sExplosionItems, 0x9, itemId);
+    idx = ItemTable_Find(sExplosionItems, 0x9, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
             return 2;
@@ -83,7 +94,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
         this->Explosion(idx, arg);
         return 0;
     }
-    idx = ItemTable_FindTornadoItem((ItemCatEntry12 *)sTornadoItems, 0x1, itemId);
+    idx = ItemTable_Find(sTornadoItems, 0x1, itemId);
     if (idx >= 0) {
         clPlayCamera *bb;
 
@@ -92,20 +103,18 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
         }
         this->curItemId = itemId;
         ItemEffect_TornadoLift(this->guard.get(), this->owner->movement->orientation[0]);
-        if (this->owner->isPlayer != 0) {
-            StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
-        }
+        this->owner->ShakeWheel();
         {
             KartMovement *m = this->owner->movement.get();
-            m->velocity.x = lbl_806D26EC;
-            m->velocity.y = lbl_806D26EC;
-            m->velocity.z = lbl_806D26EC;
-            m->fallVelocity.x = lbl_806D26EC;
-            m->fallVelocity.y = lbl_806D26EC;
-            m->fallVelocity.z = lbl_806D26EC;
-            m->movementOffset.x = lbl_806D26EC;
-            m->movementOffset.y = lbl_806D26EC;
-            m->movementOffset.z = lbl_806D26EC;
+            m->velocity.x = 0.0f;
+            m->velocity.y = 0.0f;
+            m->velocity.z = 0.0f;
+            m->fallVelocity.x = 0.0f;
+            m->fallVelocity.y = 0.0f;
+            m->fallVelocity.z = 0.0f;
+            m->movementOffset.x = 0.0f;
+            m->movementOffset.y = 0.0f;
+            m->movementOffset.z = 0.0f;
         }
         bb = this->owner->camera.get();
         ShadowBillboard_SetHoldMode(bb, 2);
@@ -125,7 +134,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
         this->activeFlag = sTornadoItems[idx].valB;
         return 0;
     }
-    idx = ItemTable_FindBossGrabItem((ItemCatEntry16 *)sBossGrabItems, 0x1, itemId);
+    idx = ItemTable_Find(sBossGrabItems, 0x1, itemId);
     if (idx >= 0) {
         if (this->curItemId >= 0) {
             return 2;
@@ -141,11 +150,11 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
  * consts referenced via lbl externs so no local rodata is emitted. */
 static inline float ItemEffect_sqrtf(float x) {
     volatile float y;
-    if (x > lbl_806D26EC) {
+    if (x > 0.0f) {
         double guess = __frsqrte(x);
-        guess = lbl_806D2720 * guess * (lbl_806D2728 - x * (guess * guess));
-        guess = lbl_806D2720 * guess * (lbl_806D2728 - x * (guess * guess));
-        guess = lbl_806D2720 * guess * (lbl_806D2728 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
         y = (float)(x * guess);
         return y;
     }
@@ -178,14 +187,11 @@ static inline void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
  * cleanup range starts there as in the target's table. */
 inline void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  Explosion__14ItemStateBlockFiPCv */
     const ItemObject *obj = (const ItemObject *)arg;
-    Vec3c a; /* sp+0x24 */
+    Vec3c a(0.0f, 20.0f, 0.0f); /* sp+0x24 */
     Vec3c d; /* sp+0x18 */
     clPlayCamera *bb;
     float vx, mag, vy, vz;
 
-    a.y = lbl_806D271C;
-    a.x = lbl_806D26EC;
-    a.z = lbl_806D26EC;
     vx = obj->velocity.x;
     vy = obj->velocity.y;
     vz = obj->velocity.z;
@@ -193,29 +199,27 @@ inline void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 
     d.y = vy;
     d.z = vz;
     mag = ItemEffect_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
-    if (mag <= lbl_806D26EC) {
-        d.x = d.y = d.z = lbl_806D26EC;
+    if (mag <= 0.0f) {
+        d.x = d.y = d.z = 0.0f;
     } else {
-        float inv = lbl_806D26FC / mag;
+        float inv = 1.0f / mag;
         d.x = d.x * inv;
         d.y = d.y * inv;
         d.z = d.z * inv;
     }
     ItemStateSlotC_TryArm(this->guard.get(), &a, &d, (struct Matrix44 *)this->owner->movement->orientation[0]);
-    if (this->owner->isPlayer != 0) {
-        StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
-    }
+    this->owner->ShakeWheel();
     {
         KartMovement *m = this->owner->movement.get();
-        m->velocity.x = lbl_806D26EC;
-        m->velocity.y = lbl_806D26EC;
-        m->velocity.z = lbl_806D26EC;
-        m->fallVelocity.x = lbl_806D26EC;
-        m->fallVelocity.y = lbl_806D26EC;
-        m->fallVelocity.z = lbl_806D26EC;
-        m->movementOffset.x = lbl_806D26EC;
-        m->movementOffset.y = lbl_806D26EC;
-        m->movementOffset.z = lbl_806D26EC;
+        m->velocity.x = 0.0f;
+        m->velocity.y = 0.0f;
+        m->velocity.z = 0.0f;
+        m->fallVelocity.x = 0.0f;
+        m->fallVelocity.y = 0.0f;
+        m->fallVelocity.z = 0.0f;
+        m->movementOffset.x = 0.0f;
+        m->movementOffset.y = 0.0f;
+        m->movementOffset.z = 0.0f;
     }
     bb = this->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb, 3);
@@ -238,7 +242,7 @@ inline void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 
  * (literal 1/60, multiplier through Proj_scale, id/flag pair copied as a struct). */
 static inline void Proj_scale(float *v, float k) { v[0] = v[0] * k; v[1] = v[1] * k; v[2] = v[2] * k; }
 inline void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  Trap__14ItemStateBlockFiPv */
-    float scale = lbl_806D26FC;
+    float scale = 1.0f;
     int i;
     if (arg != 0) {
         ItemObject *o = (ItemObject *)arg;
@@ -263,7 +267,7 @@ inline void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C 
                 float t1 = pr[1] * pd[1];
                 float sum = t0 + t1;
                 float t2 = pr[2] * pd[2];
-                if (t2 + sum < lbl_806D26EC) scale = -1.0f;
+                if (t2 + sum < 0.0f) scale = -1.0f;
             }
         }
         scale *= sTrapItems[idx].scaleB;

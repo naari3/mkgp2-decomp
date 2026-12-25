@@ -1,30 +1,5 @@
 /* ItemSecondaryLane::Handle and ItemEffectTable: what an item does to the kart
- * that uses it or is hit by it. Included by car.cpp twice (see there). */
-#ifndef CAR_ITEM_APPLY_FUNCTIONS
-/* ApplyBoost__11clCarObjectFif's text again, expanded in
- * ItemSecondaryLane::Handle and ItemEffectTable::GenericHandler. */
-static inline unsigned char Car_ApplyBoost(clCarObject *self, int id, float amount) {
-    if (self->stateBlock->guard.get()->IsActive() == 1) {
-        return 0;
-    }
-    SoundObj_PlaySE(self->audio.get(), 0x5);
-    SoundObj_PlaySE_Direct(self->audio.get(), 0x55);
-    self->fade.get()->Apply(id, amount);
-    self->boosting = 1;
-    self->engineVolume = lbl_806D26F4;
-    return 1;
-}
-
-/* CancelEffects__11clCarObjectFv's text again, expanded three times in
- * Handle__17ItemSecondaryLaneFi. */
-static inline int HIE_Cancel(clCarObject *self) {
-    self->stateBlock->ClearActive();
-    self->effectTable->Clear();
-    ItemEffectBus_ClearMask(self->driver.p->itemBus, 0xFFFFFFFFFFFFFFFFULL);
-    SoundObj_PlaySE_Direct(self->audio.p, 0x64);
-    return 1;
-}
-
+ * that uses it or is hit by it. Included by car.cpp. */
 static inline unsigned char HIE_IsRunKind(ItemEffectTable *tbl) {
     if (tbl->run18 == 0x98) {
         return 1;
@@ -72,26 +47,26 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     if (this->itemId >= 0) {
         this->Clear();
     }
-    this->blend = lbl_806D26EC;
+    this->blend = 0.0f;
     switch (itemId) {
     case 0x17:
-        ok = Car_ApplyBoost(this->owner, 5, lbl_806D26F0);
+        ok = this->owner->ApplyBoost(5, 3.0f);
         break;
     case 0x24: case 0x15: case 0x1F: case 0x1E: case 0x20: case 0x16: case 0x10: case 0x0E: case 0x28:
-        this->blend = *(float *)&lbl_806D26F8;
-        ok = HIE_Cancel(this->owner);
+        this->blend = 6.0f;
+        ok = this->owner->CancelEffects();
         break;
     case 0x26: case 0x25: case 0x0C: case 0x14: case 0x0D: case 0x11: case 0x18: case 0x13: case 0x27: case 0x0F: case 0x8B: case 0x91:
-        this->blend = lbl_806D2700;
-        ok = HIE_Cancel(this->owner);
+        this->blend = 0.5f;
+        ok = this->owner->CancelEffects();
         break;
     case 0x19:
         this->blend = 8.0f;
-        this->owner->movement.p->scale = lbl_806D2708;
+        this->owner->movement.p->scale = 1.5f;
         break;
     case 0x141:
-        HIE_Cancel(this->owner);
-        ok = Car_ApplyBoost(this->owner, 6, lbl_806D26F0);
+        this->owner->CancelEffects();
+        ok = this->owner->ApplyBoost(6, 3.0f);
         break;
     case 0x1B:
         this->blend = 8.0f;
@@ -100,40 +75,40 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         this->blend = 8.0f;
         break;
     case 0x142:
-        ok = Car_ApplyBoost(this->owner, 6, lbl_806D26F0);
+        ok = this->owner->ApplyBoost(6, 3.0f);
         break;
     case 0x21:
-        this->blend = *(float *)&lbl_806D270C;
+        this->blend = 5.0f;
         break;
     case 0x1C:
         this->blend = 8.0f;
         break;
     case 0x1D:
-        this->blend = *(float *)&lbl_806D270C;
+        this->blend = 5.0f;
         break;
     case 0x23:
-        this->blend = *(float *)&lbl_806D270C;
+        this->blend = 5.0f;
         break;
     case 0x22:
-        this->blend = *(float *)&lbl_806D2710;
+        this->blend = 7.0f;
         break;
     case 0x52:
-        this->blend = lbl_806D2714;
+        this->blend = 10.0f;
         break;
     case 0x99:
-        this->blend = lbl_806D2714;
+        this->blend = 10.0f;
         break;
     case 0x9A:
-        this->blend = lbl_806D2714;
+        this->blend = 10.0f;
         break;
     case 0x8C:
-        this->blend = *(float *)&lbl_806D270C;
+        this->blend = 5.0f;
         break;
     case 0x9D:
-        this->blend = lbl_806D2714;
+        this->blend = 10.0f;
         break;
     case 0x9B:
-        this->blend = lbl_806D2714;
+        this->blend = 10.0f;
         break;
     default:
         return 0;
@@ -183,7 +158,8 @@ static inline int RemapItem(int itemId, void *itemObj) {
     return itemId;
 }
 static inline int FindIgnored(int id) {
-    const int *p = &lbl_806D26E0[1];
+    static const int kIgnored[1] = {62};
+    const int *p = &kIgnored[1];
     int n = 1;
     while (p--, n-- > 0) {
         if (id == *p) return id;
@@ -213,7 +189,7 @@ inline int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int durati
 
     if (owner->stateBlock->guard.get()->IsActive() == 0 &&
         run14 <= 0 && itemId == ITEM_DASH_KINOKO) {
-        Car_ApplyBoost(owner, 5, lbl_806D26F0);
+        owner->ApplyBoost(5, 3.0f);
         return 2;
     }
     desc = (ItemEffectDesc *)sItemEffectDescs;
@@ -248,13 +224,13 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
         ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, id);
         EffectState_ReleaseAndClear(effectState);
         MediaBoard_SendAndCheck(mediaReq);
-        ShadowBillboard_SetHeightOffset(owner->camera.get(), lbl_806D26EC);
+        ShadowBillboard_SetHeightOffset(owner->camera.get(), 0.0f);
         lane->itemId = -1;
         lane->itemKind = -1;
         lane->state8 = 0;
         lane->stateC = 0;
         lane->state10 = 0;
-        lane->blend = lbl_806D26FC;
+        lane->blend = 1.0f;
     }
     this->intensity10 *= -1.0f;
     ItemEffect_Dispatch(lane, this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, duration, this->intensity10);
@@ -301,46 +277,34 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     float t1 = pd[1] * pr[1];
                     float sum = t0 + t1;
                     float t2 = pd[2] * pr[2];
-                    if (t2 + sum < lbl_806D26EC) {
+                    if (t2 + sum < 0.0f) {
                         lane->blend = -1.0f;
                     } else {
-                        lane->blend = lbl_806D26FC;
+                        lane->blend = 1.0f;
                     }
                 }
             }
         } else {
             lane->blend = intensity;
         }
-        if (lane->blend > lbl_806D26EC) {
+        if (lane->blend > 0.0f) {
             lane->mode = 1;
         } else {
             lane->mode = 2;
         }
     } else {
         lane->mode = 0;
-        lane->blend = lbl_806D26FC;
+        lane->blend = 1.0f;
     }
 
     if (lane->desc->strPcbKind8 == 1) {
         KartMovement *mov;
-        float sp;
 
-        if (owner->isPlayer != 0) {
-            StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
-        }
+        owner->ShakeWheel();
         mov = owner->movement.p;
-        mov->velocity.x = mov->velocity.x * lbl_806D2718;
-        mov->velocity.y = mov->velocity.y * lbl_806D2718;
-        mov->velocity.z = mov->velocity.z * lbl_806D2718;
-        {
-            float ref;
-            sp = lbl_806D2718 * mov->progress;
-            ref = mov->speedTable[mov->speedClass].maxProgress;
-            if (sp > ref) sp = ref;
-            mov->progress = sp;
-        }
+        Car_ScaleSpeed(mov, 0.35f);
         if (owner->itemHitCooldown <= 0) {
-            KartMovement_PitchUpAndLift(owner->movement.p, lbl_806D26EC, lbl_806D26EC, lbl_806D26EC);
+            KartMovement_PitchUpAndLift(owner->movement.p, 0.0f, 0.0f, 0.0f);
             owner->itemHitCooldown = 0x2d;
         }
     } else {
@@ -409,7 +373,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 switch (camk) {
                 case 3:
                     ShadowBillboard_TriggerSpinFlash(owner->camera.p);
-                    TornadoEffect_SetColorY(owner->tornado.p, lbl_806D2700);
+                    TornadoEffect_SetColorY(owner->tornado.p, 0.5f);
                     break;
                 case 1: {
                     clScreenEffect *cam;
@@ -446,15 +410,15 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
             switch (d6->impactKind48) {
             case 1: {
                 KartMovement *mv2 = owner->movement.p;
-                mv2->velocity.x = lbl_806D26EC;
-                mv2->velocity.y = lbl_806D26EC;
-                mv2->velocity.z = lbl_806D26EC;
-                mv2->fallVelocity.x = lbl_806D26EC;
-                mv2->fallVelocity.y = lbl_806D26EC;
-                mv2->fallVelocity.z = lbl_806D26EC;
-                mv2->movementOffset.x = lbl_806D26EC;
-                mv2->movementOffset.y = lbl_806D26EC;
-                mv2->movementOffset.z = lbl_806D26EC;
+                mv2->velocity.x = 0.0f;
+                mv2->velocity.y = 0.0f;
+                mv2->velocity.z = 0.0f;
+                mv2->fallVelocity.x = 0.0f;
+                mv2->fallVelocity.y = 0.0f;
+                mv2->fallVelocity.z = 0.0f;
+                mv2->movementOffset.x = 0.0f;
+                mv2->movementOffset.y = 0.0f;
+                mv2->movementOffset.z = 0.0f;
                 (owner)->ApplyImpact(1, ((ItemObject *)io2)->position.x, ((ItemObject *)io2)->position.y, ((ItemObject *)io2)->position.z);
                 break;
             }
@@ -507,13 +471,13 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                 ItemEffectBus_ApplyItemEventClear(own->driver->itemBus, id);
                 EffectState_ReleaseAndClear(est);
                 MediaBoard_SendAndCheck(mreq);
-                ShadowBillboard_SetHeightOffset(own->camera.get(), lbl_806D26EC);
+                ShadowBillboard_SetHeightOffset(own->camera.get(), 0.0f);
                 cursor->itemId = -1;
                 cursor->timer = -1;
                 cursor->desc = 0;
                 cursor->itemObj = 0;
                 cursor->mode = 0;
-                cursor->blend = lbl_806D26FC;
+                cursor->blend = 1.0f;
             }
             {
                 int n = i - 1;
@@ -584,7 +548,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     switch (camk) {
                                     case 3:
                                         ShadowBillboard_TriggerSpinFlash(own2->camera.get());
-                                        TornadoEffect_SetColorY(own2->tornado.get(), lbl_806D2700);
+                                        TornadoEffect_SetColorY(own2->tornado.get(), 0.5f);
                                         break;
                                     case 1: {
                                         clScreenEffect *cam;
@@ -707,10 +671,48 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
     }
 }
 
-#else
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
+    if (isPrimary == 0) {
+        return desc->itemId;
+    }
+    if (owner->stateBlock->guard.get()->IsActive() != 1) {
+        SoundObj_PlaySE(owner->audio.get(), 5);
+        SoundObj_PlaySE_Direct(owner->audio.get(), 0x55);
+        owner->fade.get()->Apply(5, 3.0f);
+        owner->boosting = 1;
+        owner->engineVolume = 0.858f;
+    }
+    /* target falls off without a return value on this path (r3 garbage) */
+}
+
+int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
+    if (isPrimary == 0) {
+        return desc->itemId;
+    }
+    if ((unsigned char)ItemObject_GetWorkByte((struct ItemObject *)itemObj, 0) == 0) {
+        TornadoEffect_SetColorY(owner->tornado.get(), 0.01f);
+        EffectSpeed_ApplySpeedScale((struct SpeedInitOwner *)mediaReq, 0.1f, 0.6f);
+    } else {
+        KartMovement *mov;
+
+        mov = owner->movement.get();
+        mov->velocity.x = 0.0f;
+        mov->velocity.y = 0.0f;
+        mov->velocity.z = 0.0f;
+        mov->fallVelocity.x = 0.0f;
+        mov->fallVelocity.y = 0.0f;
+        mov->fallVelocity.z = 0.0f;
+        mov->movementOffset.x = 0.0f;
+        mov->movementOffset.y = 0.0f;
+        mov->movementOffset.z = 0.0f;
+        (owner)->ApplyImpact(1, ((ItemObject *)itemObj)->position.x, ((ItemObject *)itemObj)->position.y, ((ItemObject *)itemObj)->position.z);
+    }
+    return desc->itemId;
+}
+
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
-        if (owner->movement.get()->TryJump(lbl_806D26FC) != 0) {
+        if (owner->movement.get()->TryJump(1.0f) != 0) {
             clRankLog *stats;
 
             if ((stats = g_rankLog) == 0) {
@@ -724,44 +726,3 @@ int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObjec
     }
     return desc->itemId;
 }
-
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
-    if (isPrimary == 0) {
-        return desc->itemId;
-    }
-    if ((unsigned char)ItemObject_GetWorkByte((struct ItemObject *)itemObj, 0) == 0) {
-        TornadoEffect_SetColorY(owner->tornado.get(), lbl_806D27EC);
-        EffectSpeed_ApplySpeedScale((struct SpeedInitOwner *)mediaReq, lbl_806D26E8, lbl_806D2738);
-    } else {
-        KartMovement *mov;
-
-        mov = owner->movement.get();
-        mov->velocity.x = lbl_806D26EC;
-        mov->velocity.y = lbl_806D26EC;
-        mov->velocity.z = lbl_806D26EC;
-        mov->fallVelocity.x = lbl_806D26EC;
-        mov->fallVelocity.y = lbl_806D26EC;
-        mov->fallVelocity.z = lbl_806D26EC;
-        mov->movementOffset.x = lbl_806D26EC;
-        mov->movementOffset.y = lbl_806D26EC;
-        mov->movementOffset.z = lbl_806D26EC;
-        (owner)->ApplyImpact(1, ((ItemObject *)itemObj)->position.x, ((ItemObject *)itemObj)->position.y, ((ItemObject *)itemObj)->position.z);
-    }
-    return desc->itemId;
-}
-
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
-    if (isPrimary == 0) {
-        return desc->itemId;
-    }
-    if (owner->stateBlock->guard.get()->IsActive() != 1) {
-        SoundObj_PlaySE(owner->audio.get(), 5);
-        SoundObj_PlaySE_Direct(owner->audio.get(), 0x55);
-        owner->fade.get()->Apply(5, lbl_806D26F0);
-        owner->boosting = 1;
-        owner->engineVolume = lbl_806D26F4;
-    }
-    /* target falls off without a return value on this path (r3 garbage) */
-}
-
-#endif

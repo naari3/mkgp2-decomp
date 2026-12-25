@@ -67,37 +67,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   (text order of clTaskInterface's five members only; the extab order entry
   and `noauto` are gone since 12-25; thread_tips "clCSSceneAttract: the
   exception tables in order"),
-  car.cpp (data order only: the .data / .rodata / .sdata entry in
-  tools/data_order.json; the extab order entry and the last two hand-written
-  tables are gone since 12-25, thread_tips "car.cpp: tables in the original
-  order"; the text order needs none since 12-23, thread_tips "car.cpp
-  under -sym on"; since 12-23 the unit is car.cpp
-  again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
-  functions members; an MslObject using the real std::vector<bool> and
-  std::list, see docs/notes/msl_cpp.md. Six functions still carry a
-  hand-written extab entry (Collide, ApplyImpact, Tick, PerFrameStep,
-  MainUpdate, FrameUpdate); the ItemStateBlock group gets its tables from
-  the compiler since 12-23 (thread_tips "Hand-written extab back to the
-  compiler"). ApplyImpact's one Vec3c (sp+0x2c, the slot of `d`) is alive
-  only from the EffectState_HasContent return to StrPcb_StartPulse, so it
-  is a copy made inside that block; `Vec3c fwd(mtx[0..2])` there grows the
-  function by 12 bytes. Tick's Vec3c sits at sp+0x14 above the sqrtf
-  slot and the two terrain ints (sp+0x8..0x10): a block-scoped Vec3c gets
-  the right range but the lowest slot, a function-scope one the right slot
-  but a range to the end, and block-local ints go to registers. MainUpdate
-  gets the right range and slots with the quaternion as a local of an
-  inline that also makes the KartMovement_SetRotation call and the three
-  vectors in the `if` block, but its table lists the vectors in reverse
-  (target: axis 0x1c, colY 0x28, up 0x34, so axis is built last yet has
-  the lowest slot); nesting the declarations swaps the slots instead.
-  Doing it also means generating CmuQuat's destructor as Quat_Dtor.
-  Text order: solved 12-23 night, see the first lines of this entry.
-  Fable's rule on ordinary helpers checked 12-24 14:15Z: Apply as an
-  ordinary function in view of MainUpdate blocks CmuStateBody the same way,
-  thread_tips "car.cpp generation order".
-  ThinkBoxCreate keeps its own CarObject_GetRenderObj declaration: it
-  includes include/game/car.h only further down, and the line is context
-  in its port patch),
+  car.cpp is off this list since 12-25: no declared order, no hand-written
+  table, no named pool constant (thread_tips "car.cpp: the source runs
+  backwards").
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals). Looked at again 12-24 14:10Z (lane 1)
   with fable's rule (a non-inline helper's literals are numbered where it is
@@ -150,7 +122,7 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | hand-written extern data declarations in a source file | 304 | 249 | 55 | 74 | 110 | 106 | 71 | 0 | 17 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, KartMovement.cpp 15, clMnYesNoWindow.cpp 10 |
 | type defined again in another file | 35 | 35 | 0 | 17 | 0 | 2 | 0 | 0 | 33 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
 | code-generation and inlining pragmas | 33 | 32 | 1 | 26 | 9 | 2 | 5 | 2 | 15 | THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2, DebuggerDriver.c 2 |
-| order tables (text / data entries; no extab order is declared any more, 12-25) | 120 | 120 | 0 | 5 | 13 | 98 | 4 | 0 | 0 | clCSSceneAttract.cpp 98, car.cpp 13, clEzMenu.cpp 6, clMnPopup.cpp 3 |
+| order tables (text / data entries; no extab order is declared any more, 12-25) | 107 | 107 | 0 | 5 | 0 | 98 | 4 | 0 | 0 | clCSSceneAttract.cpp 98, clEzMenu.cpp 6, clMnPopup.cpp 3 |
 | fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, NamCamFlow.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
 
 Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 16:20Z: 263, 410
@@ -772,8 +744,7 @@ By area: src/game 119, include 12, triforce 9, sysdolphin 2, thp 2, dolphin 1.
 Most marks: car.cpp 12, clEnemyRunInterface 6, clEnemyThink 5,
 KartMovement 5, NamCamFlow 4, DListUtil 4, acsocket 4.
 Not in the 145: the reorder tables, tools/text_order.json (clCSSceneAttract;
-96 entries) and tools/data_order.json (car.cpp, clMnPopup, clEzMenu;
-21 entries). Pages lists them apart. tools/extab_order.json is empty since
+96 entries) and tools/data_order.json (clMnPopup, clEzMenu). Pages lists them apart. tools/extab_order.json is empty since
 12-25.
 
 The count was 122 at 04:52Z and has gone up, not down, during 12-23:
@@ -795,7 +766,6 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | clMnPopup.cpp | data_order .rodata | 3 |
 | clEzMenu.cpp | data_order .data/.rodata/.sdata | 13 |
 | HudFlow, HudResultFlow, HudAlternate, resultscene, clGame.c | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
-| car.cpp | data_order (.data 13, .rodata 11, .sdata 7) | 31 |
 | clCSSceneAttract.cpp | text_order | 98 |
 
 ## Pool order above 0x801D0000 (lane 1, 12-23)
@@ -912,7 +882,6 @@ boundaries.
 | autodata | Unit | Why it stays |
 |---|---|---|
 | sdata2_806D2380 | Terrain.c | the `const volatile float &` sentinel read needs an object, not a literal |
-| sdata2_806D26E0 | car.cpp | generation order: the item-effect handlers' constants open the target's pool (thread_tips "car.cpp data order"); the four non-float entries are a local `static const int` and three constants no code reads |
 | sdata2_806D4E48 | Tachometer.c | only the six constants of Tachometer_RenderDigits are left (0.5, 1.6, 612, 443, 559, 427 at 0x806D4E48..0x806D4E60); the unit owns the rest of its pool from 0x806D4E60 since 12-24. The six sit in front of the literals of UpdateDisplaySpeed, which is generated first (its exception table is the unit's first), in the order RenderDigits reads them, and are read with direct loads. Tried 12-24 (fable thread): file-scope `const float` objects defined at the top give the place, but C folds a const float whose value is visible, so RenderDigits reads fresh literals and the pool has the six twice; three 8-byte const objects (`float[2]`, `{x, y}`) give the pool exactly but their second members are read through `li rN, sym@sda21`; `-sym on` with RenderDigits' file included first gives text and pool but the exception tables come out in the wrong order. What fits all of it: objects that RenderDigits sees only as `extern` declarations and that are defined ahead of UpdateDisplaySpeed, so in another object file linked in front, or a function that is not in the image. Measured 12-24 13:25Z: the whole body as an ordinary function defined ahead of UpdateDisplaySpeed gives the pool exactly (0.5 1.6 612 443 559 427 1.08 15 0 ...), but nothing expands a 230-instruction function into Tachometer_RenderDigits: with `-inline noauto` it is a call, with `-inline auto` too (and Init changes), and with the `inline` keyword the literals are numbered in the caller again. So the six belong to a second, dropped copy of that code, not to a helper |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess |
 | sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`). Tried 12-24 14:05Z (lane 1) in the RIRival constructor (RivalRun.cpp, `fast = driftBoost > 0`), each compared with the target: the comparison as an ordinary non-inline helper `int RR_IsPositive(float)` defined in front (fable's rule), the plain `if (courseInfo->driftBoost > 0.0f)`, `driftBoost` read into a local first, the two loads in their own block, the two stores moved into both branches, and a `bool` kept in a local. The target interleaves the two loads with the `holdFrames`/`itemCooldown` copies, `driftBoost` first and 0.0 second; every natural form loads 0.0 first and `driftBoost` only after the copies (with the copies in the branches they are duplicated). Only the volatile reads give that order, so the pool stays here |

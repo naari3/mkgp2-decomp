@@ -130,6 +130,9 @@ public:
     void Render(int);
     void UpdateCoinBonus();
     void ProcessWarp();
+    void ShakeWheel();
+    void StartDrift();
+    void EndDrift();
     int HandleObstacleHit(ObstacleHitEvent *evt);
     void GetVelocity(Vec3 *out);
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
