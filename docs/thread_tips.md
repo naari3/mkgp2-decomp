@@ -7154,6 +7154,7 @@ const pointer / const reference / value for parameters and locals):
 | car.cpp TickFindSpeed | 260 | 44 lines |
 | PhysicsState HasCollisionFlag switch | 30 | none |
 | clDNStartDino SetEmberPosition | 72 | none |
+| CardCreate_Page SwitchTest_Page, no pragma | 1800 | 12 lines, registers only: three raw locals (the accelerator one is `phase`), clamped, then `int steer = ds / 64;` and so on in the same block. The divisions stay in place, but raw and divided steer and brake get two registers each where the target has one |
 
 `tools/helpers/rekey.py SRC...` carries a unit's `@N` keys over such an edit
 when fix_at_keys.py skips the unit: it compiles HEAD's source and the tree's
