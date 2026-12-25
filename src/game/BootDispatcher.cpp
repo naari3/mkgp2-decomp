@@ -26,13 +26,12 @@ extern "C" {
 #include "game/Profiler.h"
 #include "game/types/CardTaskManager.h"
 void BootStateStruct_RefreshIfDue();
-unsigned int PPCMfhid0();
-void PPCMthid0(unsigned int);
+#include "dolphin/base/PPCArch.h"
 void AmBoot_GetSavedRegion(void *);
 int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 void *AmBoot_GetRenderMode(int);
-void AmCoin_SetCreditMax(int);
+#include "triforce/amcoin.h"
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
@@ -64,7 +63,7 @@ void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);
 void GXCopyTex(void *, int);
 void GXDrawDone();
-void ZProbe_SampleAll();
+#include "game/types/ZProbe.h"
 void HSD_VICopyXFBAsync(int);
 void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
@@ -87,7 +86,7 @@ void Backup_Shutdown();
 void AcLib_Shutdown();
 void AmBoot_Reboot(int,void *);
 void *DVDGetFSTLocation();
-void AcSock_CloseAll();
+#include "triforce/acsocket.h"
 void AmSrv_LinkARequest106();
 void BootPCBCheck_Init();
 void BootPCBCheck_Display();

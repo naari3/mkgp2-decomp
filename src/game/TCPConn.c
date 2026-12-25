@@ -14,7 +14,7 @@ extern int g_channelAddrRanges[4][2]; /* start, end */
 extern MediaBuffer g_mediaBuffers[6];
 int g_globalTimer;
 
-extern int acGetLastError(unsigned int socket);
+#include "triforce/acsocket.h"
 extern void *memset(void *dst, int c, unsigned int n);
 #include "game/MemoryManager_Alloc.h"
 
