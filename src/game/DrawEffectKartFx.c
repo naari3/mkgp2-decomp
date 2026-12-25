@@ -413,7 +413,6 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
 
 
 
-typedef struct BurnOwner { unsigned char pad00[0xE4]; Vec velocity; unsigned char padF0[0x18]; float speed; } BurnOwner;
 
 typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } BurnChildCursor;
 
@@ -2787,7 +2786,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
 void KartFx_BurnoutChargeTick(DrawEffect *e) {
     float root[4][4], matrix[4][4];
     Vec rotated, offset, world;
-    BurnOwner *owner=(BurnOwner *)e->children[0];
+    KartFxState *owner=KartFx_StateOf(e->children[0]);  /* the kart effect controller */
     int charging=0;
     Vec *camera;
     BurnChildCursor *cursor;
@@ -2883,9 +2882,9 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         e->charge.t=BuildOrientationFromYaw(0.087266445f+e->charge.t);
         if(e->variant==0) e->charge.scale=0.02f*(float)sin(e->charge.t)+1.0f;
         if(e->variant==0) {
-            if(0.5f<=owner->speed) {
+            if(0.5f<=owner->charge) {
                 float f;
-                Vec2_RotateY(&rotated,&owner->velocity,-Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(e->driver)));
+                Vec2_RotateY(&rotated,&owner->travel,-Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(e->driver)));
                 f=rotated.x/10.0f;
                 if(f<-1.0f) f=-1.0f;
                 if(1.0f<f) f=1.0f;
@@ -2901,7 +2900,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         if(e->children[1]) { e->children[1]->slot.alpha-=0.1f; if(e->children[1]->slot.alpha<0.0f) e->children[1]->slot.alpha=0.0f; }
         if(e->children[3]) { e->children[3]->slot.alpha-=0.1f; if(e->children[3]->slot.alpha<0.0f) e->children[3]->slot.alpha=0.0f; }
         if(e->children[4]) {
-            if(charging && 0.5f<=owner->speed) {
+            if(charging && 0.5f<=owner->charge) {
                 e->children[4]->slot.alpha+=0.1f;
                 if(1.0f<e->children[4]->slot.alpha) e->children[4]->slot.alpha=1.0f;
             } else {
@@ -2958,7 +2957,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     scale=scale*factor;
     e->scale=scale;
     if(e->variant!=0) {
-        float f=Vec3_Magnitude_Wrapper(&owner->velocity)/100.0f;
+        float f=Vec3_Magnitude_Wrapper(&owner->travel)/100.0f;
         if(0.033333335f<f) f=0.033333335f;
         if(f<0.001f) f=0.001f;
         VfxSlot_SetUVScroll(&e->slot,f,0.0f);
