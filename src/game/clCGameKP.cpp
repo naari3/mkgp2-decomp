@@ -45,6 +45,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/KartItemRender.h"
+/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
@@ -70,6 +71,7 @@ struct InputManager;
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
+/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
 extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);
@@ -86,7 +88,7 @@ extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
 extern float Saturate_Double(float, float, float);
-extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
+extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *); /* SDK; dolphin headers need MSL C */
 extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float g_koopaFlameScaleMin;
 extern float g_koopaFlameScaleRange;
@@ -112,10 +114,10 @@ struct CoinStrPcb {
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
 #include "game/clMenuInput.h"
-extern unsigned long OSGetTick(void);
+extern unsigned long OSGetTick(void); /* SDK; dolphin headers need MSL C */
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
-extern void PSMTXIdentity(float (*)[4]);
+extern void PSMTXIdentity(float (*)[4]); /* SDK; dolphin headers need MSL C */
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
 #include "game/CoinInputConst.h"

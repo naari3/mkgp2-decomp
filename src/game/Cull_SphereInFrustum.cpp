@@ -33,8 +33,8 @@ float *g_cullFrustum;
 Occluder *g_occluders;
 Occluder *g_activeOccluders;
 Vec3f g_cullViewCenter;
-void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst);
-void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
+void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst); /* SDK; dolphin headers need MSL C */
+void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb); /* SDK; dolphin headers need MSL C */
 #include "game/PathCursor.h"
 #include "game/MemoryManager_Alloc.h"
 

@@ -58,8 +58,9 @@ extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "dolphin/gx/GXGeometry.h"
-extern void GXLoadPosMtxImm(void *mtx, unsigned int id);
+extern void GXLoadPosMtxImm(void *mtx, unsigned int id); /* SDK; dolphin headers need MSL C */
 #include "dolphin/gx/GXPixel.h"
+/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
 extern void GXSetChanCtrl(int chan, unsigned char enable, int amb, int mat, unsigned int lights, int diff, int attn);
 extern void GXSetCullMode(int mode);
 extern void GXSetCurrentMtx(unsigned int id);

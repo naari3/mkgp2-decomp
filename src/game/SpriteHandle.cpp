@@ -33,8 +33,8 @@ extern int ResourceTable_GetSlotIndex(int id);
 extern int ResourceTable_GetGroupKey(int id);
 extern int ResourceTable_GetChainNextId(int id);
 #include "game/texPalette.h"
-extern void GXLoadTlut(GXTlutObj *obj, unsigned int name);
-extern void GXLoadTexObj(GXTexObj *obj, int map);
+extern void GXLoadTlut(GXTlutObj *obj, unsigned int name); /* SDK; dolphin headers need MSL C */
+extern void GXLoadTexObj(GXTexObj *obj, int map); /* SDK; dolphin headers need MSL C */
 
 extern ResourceSlot g_spriteResSlots[600];
 
@@ -129,13 +129,13 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
 
 #include "game/types/GXTlutObj.h"
 
-extern void GXInitTlutObj(GXTlutObj *obj, void *lut, unsigned int fmt, unsigned short n);
+extern void GXInitTlutObj(GXTlutObj *obj, void *lut, unsigned int fmt, unsigned short n); /* SDK; dolphin headers need MSL C */
 extern void GXInitTexObj(GXTexObj *obj, void *image, unsigned short w, unsigned short h, unsigned int fmt,
-                         unsigned int wrapS, unsigned int wrapT, unsigned char mipmap);
+                         unsigned int wrapS, unsigned int wrapT, unsigned char mipmap); /* SDK; dolphin headers need MSL C */
 extern void GXInitTexObjCI(GXTexObj *obj, void *image, unsigned short w, unsigned short h, unsigned int fmt,
-                           unsigned int wrapS, unsigned int wrapT, unsigned char mipmap, unsigned int tlut);
+                           unsigned int wrapS, unsigned int wrapT, unsigned char mipmap, unsigned int tlut); /* SDK; dolphin headers need MSL C */
 extern void GXInitTexObjLOD(GXTexObj *obj, unsigned int minFilt, unsigned int magFilt, float minLOD, float maxLOD,
-                            float lodBias, unsigned char clamp, unsigned char edgeLOD, unsigned int aniso);
+                            float lodBias, unsigned char clamp, unsigned char edgeLOD, unsigned int aniso); /* SDK; dolphin headers need MSL C */
 
 #include "game/types/TEXHeader.h"
 
@@ -280,6 +280,7 @@ ResourceSlot::ResourceSlot() {
  */
 }
 extern "C" {
+/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
 void GXBegin(int type, int vtxfmt, unsigned short nverts);
 void GXClearVtxDesc(void);
 void GXSetAlphaCompare(int comp0, unsigned char ref0, int op, int comp1, unsigned char ref1);
@@ -290,6 +291,7 @@ void GXSetNumChans(unsigned char n);
 void GXSetNumTevStages(unsigned char n);
 void GXSetNumTexGens(unsigned char n);
 #include "dolphin/gx/GXTransform.h"
+/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
 void GXSetScissor(unsigned int left, unsigned int top, unsigned int wd, unsigned int ht);
 void GXSetTevAlphaIn(int stage, int a, int b, int c, int d);
 void GXSetTevAlphaOp(int stage, int op, int bias, int scale, unsigned char clamp, int reg);
@@ -652,12 +654,12 @@ typedef ResourceSlot ResEntry;
 
 extern "C" {
 void SpriteHandle_DrawLayer(int type);
-void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
-void C_MTXOrtho(float (*)[4], float, float, float, float, float, float);
-void GXGetCullMode(int *);
-void GXGetProjectionv(float *);
-void GXGetScissor(unsigned int *, unsigned int *, unsigned int *, unsigned int *);
-void GXGetViewportv(float *);
+void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *); /* SDK; dolphin headers need MSL C */
+void C_MTXOrtho(float (*)[4], float, float, float, float, float, float); /* SDK; dolphin headers need MSL C */
+void GXGetCullMode(int *); /* SDK; dolphin headers need MSL C */
+void GXGetProjectionv(float *); /* SDK; dolphin headers need MSL C */
+void GXGetScissor(unsigned int *, unsigned int *, unsigned int *, unsigned int *); /* SDK; dolphin headers need MSL C */
+void GXGetViewportv(float *); /* SDK; dolphin headers need MSL C */
 extern unsigned int g_spriteCachedTexSlots[];
 extern ResEntry g_spriteResSlots[600];
 extern int g_spriteResRefCounts[600];

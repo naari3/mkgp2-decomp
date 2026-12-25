@@ -62,7 +62,7 @@ typedef float Mtx[3][4];
 #include "sysdolphin/baselib/debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-extern void PSMTXCopy(const Mtx src, Mtx dst);
+extern void PSMTXCopy(const Mtx src, Mtx dst); /* SDK; dolphin headers need MSL C */
 extern void Mtx_TransposeToMtx44(float *dst, const Mtx src);
 
 #include "game/JObjInline.h"
@@ -135,8 +135,8 @@ static inline void Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransfor
 #define Mtx44_Translate Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/singleton/DrawManager.h"
-extern void PSMTXScale(float m[3][4], float x, float y, float z);
-extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
+extern void PSMTXScale(float m[3][4], float x, float y, float z); /* SDK; dolphin headers need MSL C */
+extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]); /* SDK; dolphin headers need MSL C */
 
 void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, struct KartDriver *driver, const Vec *offset,
                                            const Vec *euler, float scale)
