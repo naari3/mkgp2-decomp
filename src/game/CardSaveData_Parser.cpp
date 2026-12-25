@@ -731,7 +731,12 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
      * two move more): `unsigned int i`, an explicit `return;`, byte17F
      * cleared before byte198, the 0x30 loop through an `unsigned char *` cast;
      * returning the gpResult pointer (PlayerData::Reset's form) makes the
-     * zero r4 and still restores before LR. */
+     * zero r4 and still restores before LR.
+     * 12-25 (lane 2, tools/helpers/formclimb.py, 6912 forms): const `data`
+     * and `applyVolume`, the 0x30 loop as int / unsigned / byte pointer /
+     * flat index, the name loop as memset, getItemList by i / j / unsigned j,
+     * the first memset moved, the last three stores reordered, `!= 0` for
+     * applyVolume, an explicit return: none below these 2 lines. */
     if (i == sizeof(data->gpResult) * 2) {
         return;
     }

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
@@ -166,15 +167,13 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOff(self);
-        Item_React(self, 5);
+        Item_HitOffAndReact(self, 5);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOff(self);
-    Item_React(self, 5);
+    Item_HitOffAndReact(self, 5);
 }
 
 
@@ -212,8 +211,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
                 GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
             }
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-        Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
+        Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
         Item_NextStep(self);
         break;
     case 2:
@@ -310,7 +308,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);

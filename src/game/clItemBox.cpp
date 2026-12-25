@@ -227,7 +227,7 @@ void clItemBox::Draw()
  * 1.5x the hit direction, with a random scale and spin. */
 
 extern "C" {
-extern float HSD_Randf(void);
+#include "sysdolphin/baselib/random.h"
 #include "game/StrPcbDevice.h"
 }
 
@@ -354,7 +354,6 @@ BoxParticle::BoxParticle() : age(0.0f)
 }
 
 extern "C" {
-float HSD_Randf(void);
 }
 
 #include "game/types/Vec3c.h"

@@ -205,7 +205,11 @@ static inline unsigned char ShufflePacked(unsigned int seed) {
      * 12-25 (lane 1): tools/helpers/formclimb.py over 300 forms (schedule
      * as unsigned char / int / `const unsigned int &`, the row through a const
      * table pointer, by-value and const-reference helpers, the swap loop as
-     * an inline, index or pointer walks): best 10 lines (the natural form). */
+     * an inline, index or pointer walks): best 10 lines (the natural form).
+     * 12-25 (lane 2, tools/helpers/formclimb.py, 240 forms): schedule as
+     * unsigned char / unsigned / int, the row through an inline taking int,
+     * unsigned, `const int &` or the table, a const row pointer, the swap loop
+     * indexed, tmp as int, the modulo in an inline: none below 10 lines. */
     {
         uintptr_t address = SwapRowOffset(schedule);
         address += (uintptr_t)g_taPasswordSwaps;

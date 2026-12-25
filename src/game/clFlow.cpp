@@ -143,7 +143,7 @@ extern PlayerData g_playerData;
 void __dt__21ItemSelectChildSpriteFv(MenuWidget *, int);
 void JobRunner_Destroy();
 void CupRoundTable_Destroy();
-void DisplayBuffers_Reset();
+#include "game/DisplayBuffer.h"
 int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);

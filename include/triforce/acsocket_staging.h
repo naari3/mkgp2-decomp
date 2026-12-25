@@ -26,7 +26,10 @@ static inline u8* AcSocket_GetStagingBuffer(s32 n, u32* off) {
      * and all four are 1 line off without the pragma: `add rN, rN, r0`
      * where the target has `add rN, r0, rN`. The base in a local read
      * before the helper, the offset as a `u8 *` with its own helper, and a
-     * helper that returns the offset (7 lines) do not turn the operands. */
+     * helper that returns the offset (7 lines) do not turn the operands.
+     * 12-25: 5200 helper forms (index by value, pointer, reference or local,
+     * five integer types) and 80 zero-valued index expressions: none keeps
+     * the add of 0, the closest is acInetAddr 5 lines off. */
     typedef u8 (AcIPRequest::*AddressField)[0x40];
     AddressField address = &AcIPRequest::address;
     *off = (u32)&(((AcIPRequest*)State.bufOff)->*address)[n];

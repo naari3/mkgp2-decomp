@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemLaunchInline.h"
 #include "game/Item.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -172,8 +174,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
                 case 1:
                     self->sprite.animated = 1;
                     sub->launch = 0;
-                    SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                    Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+                    Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
                     Item_NextStep(self);
                     break;
                 case 2:
@@ -202,7 +203,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
@@ -149,8 +150,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case 0:
             Item_StartSpriteAnim(self, 2);
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            Item_BeginFadeIn(self);
+            Item_ShowFadingIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, -0.6108651f, 1.0f, self, 1);
@@ -159,8 +159,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -244,7 +243,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 self->velocity.y = 0.0f;
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
@@ -260,19 +259,16 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAE, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_HitOff(self);
-            Item_React(self, 7);
+            Item_HitOffAndReact(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) &&
             self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }
@@ -324,7 +320,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

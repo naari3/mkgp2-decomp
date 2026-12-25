@@ -223,8 +223,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-            Item_PopUp(item, 0.2f);
+            Item_KnockUp(item, 0.2f);
             Item_React(item, 4);
             return;
         }
@@ -244,8 +243,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, 0.087266445f);
             }
         } else {
-            Item_HitOff(item);
-            Item_React(item, 9);
+            Item_HitOffAndReact(item, 9);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(item, context->timers[0], 0)) {
@@ -260,7 +258,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 /* ---- GabyouItemUpdate.cpp ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 extern "C" {
-void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
+#include "game/ShellPile.h"
 
 void GabyouItem_Update(ItemObject *item)
 {
@@ -315,7 +313,7 @@ void GabyouItem_Update(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     if (context->u00.matrixEnabled != 0) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);

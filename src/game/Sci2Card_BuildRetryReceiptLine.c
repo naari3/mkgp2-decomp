@@ -416,7 +416,7 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
 
 extern const char *g_receiptDigitGlyphs[26];
 struct clRankLog;
-extern struct clRankLog *g_rankLog;
+#include "game/singleton/RankLog.h"
 
 extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsigned char);
 extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -422,8 +423,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             case 1:
                 item->sprite.animated = 1;
                 work->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, item, &work->anchor);
+                Item_DetachAndLaunch(item, 5.0f, 0.0f, &work->anchor);
                 Item_NextStep(item);
                 return;
             case 2:
@@ -469,8 +469,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias, 0);
             work->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
-            Item_HitOff(item);
-            Item_React(item, 0);
+            Item_HitOffAndReact(item, 0);
             return;
         }
         case 2:
@@ -506,8 +505,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             if (item->hitSource == 1) {
-                Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                Item_PopUp(item, 0.2f);
+                Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);
                 Item_React(item, 4);
@@ -537,13 +535,11 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
-            Item_HitOff(item);
-            Item_React(item, 9);
+            Item_HitOffAndReact(item, 9);
             return;
         }
         if (work->timers[0] == 0 && item->subStep == 2) {
-            Item_HitOff(item);
-            Item_React(item, 5);
+            Item_HitOffAndReact(item, 5);
         }
         break;
     }
@@ -615,7 +611,7 @@ void StarItem_Tick(ItemObject *item)
         return;
     }
 
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     {
         Vec pos, rot;
         Item_PlaceSprite(item);

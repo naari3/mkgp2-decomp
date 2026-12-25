@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteAnim.h"
@@ -61,8 +62,7 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 2);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
@@ -636,8 +636,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->anchor);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -719,8 +718,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                Item_PopUp(self, 0.2f);
+                Item_KnockUp(self, 0.2f);
                 self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_React(self, 4);
@@ -741,13 +739,11 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u14.height) && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (w->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }
@@ -822,7 +818,7 @@ void Item_Tick_SealMissile(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

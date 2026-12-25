@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/JointByName.h"
@@ -69,8 +71,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 1);
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
@@ -88,8 +89,7 @@ static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 1);
         sub->u14.groundY = 0.0f;
         sub->tetherScale = self->scale;
@@ -118,8 +118,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
 
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 2);
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
@@ -273,8 +272,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             case 1:
                 sub->launch = 0;
                 self->sprite.flags &= ~2;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -317,8 +315,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
             sub->target = ItemTracker_GetTargetKart(self);
             ItemHit_Dispatch(self, 0, 0, 0);
-            Item_HitOff(self);
-            Item_React(self, 0);
+            Item_HitOffAndReact(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -360,13 +357,11 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }
@@ -435,7 +430,7 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

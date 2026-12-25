@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/DossunWork.h"
@@ -26,8 +28,7 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->groundY = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
@@ -194,7 +195,7 @@ static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
 {
     self->hitState = ITEMHIT_OFF;
     SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-    Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+    Item_ApplyHitImpulse(self);
     self->velocity.y = 3.0f;
     self->velocity.x *= 0.1f;
     self->velocity.z *= 0.1f;
@@ -271,7 +272,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             self->velocity.y = 3.0f;
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
@@ -345,8 +346,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                     self->subStep = 2;
                     self->mode = 0;
                 } else {
-                    Item_HitOff(self);
-                    Item_React(self, 0);
+                    Item_HitOffAndReact(self, 0);
                     return;
                 }
                 return;
@@ -483,7 +483,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (w->buildMtx) {
         float m[4][4];
         Matrix4_Identity(m);

@@ -139,9 +139,7 @@ extern void DrawManager_GetOrCreate(void);
 extern int CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
-extern void ItemShowcase_dtor(void *p, int flag);
-extern void ItemShowcase_Draw(void *p);
-extern unsigned char ItemShowcase_Update(void *p);
+#include "game/ItemShowcase.h"
 
 #include "game/types/AnimEntry.h"
 /* The test scenes' tables, in the order they are laid out. */

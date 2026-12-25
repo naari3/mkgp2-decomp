@@ -334,7 +334,6 @@ void CourseObjectManager_Init();
 void* GetCourseDataPtr();
 #include "sysdolphin/baselib/lobj.h"
 struct CICar;
-int MiniGame_GetTimerValue();
 void PreloadEffectResources(int);
 
 void CourseObjects_Activate();

@@ -659,7 +659,6 @@ extern "C" {
 extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 struct clRankLog;
-extern struct clRankLog *g_rankLog;
 extern int g_coinsCollectedBySlot[4];
 #include "game/SpriteGroupCreate.h"
 CoinSpawn *GetCoinSpawnTable(void);

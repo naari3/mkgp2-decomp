@@ -28,7 +28,7 @@ void PSMTXIdentity(float m[3][4]);
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
 
-void HSD_MtxGetTranslate(void *src, float *out);
+#include "sysdolphin/baselib/mtx.h"
 void HSD_TObjSetUVMtx(float (*m)[4]);
 }
 

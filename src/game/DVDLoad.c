@@ -83,7 +83,7 @@ typedef struct Archive {
 extern int DVDOpen(const char *path, DVDFileInfo *info);
 extern int DVDClose(DVDFileInfo *info);
 extern unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage);
-extern void *HSD_MemAlloc(u32 size);
+#include "sysdolphin/baselib/memory.h"
 #include "sysdolphin/baselib/archive.h"
 extern void *memcpy(void *dst, const void *src, u32 n);
 extern void *memset(void *dst, int c, u32 n);

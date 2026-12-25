@@ -10,7 +10,6 @@ extern "C" {
 extern int g_gameMode, g_pendingEnding, g_cc150RaceCount;
 extern unsigned char g_gameOverReturned;
 class clRankLog;
-extern clRankLog *g_rankLog;
 struct InputManager;
 #include "game/InputMgr.h"
 void SpriteHandle_DrawAllLayersThunk2();

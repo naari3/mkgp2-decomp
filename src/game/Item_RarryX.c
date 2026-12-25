@@ -1,5 +1,6 @@
 /* ---- Item_RarryX.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
@@ -171,7 +172,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
     ItemObject_TickTimer((unsigned int *)(&w->timers[1]));

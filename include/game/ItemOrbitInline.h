@@ -3,17 +3,24 @@
 
 /* The setup steps of an item that circles back round the kart that hit
  * it or flies back to its owner. In their own header so that only their
- * users carry the inlines. */
+ * users carry the inlines. Item_StopNoShadow is also the first step of
+ * other reactions. */
 
 #include "game/types/ItemObject.h"
 #include "game/MathLib.h"
+
+/* Stop the item where it is and hide its shadow. */
+static inline void Item_StopNoShadow(ItemObject *item)
+{
+    GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+    item->sprite.castShadow = 0;
+}
 
 /* Stop the item, hide its shadow and keep its offset from the kart that
  * hit it in `anchor`. */
 static inline void Item_BeginOrbitHitter(ItemObject *item, Vec *anchor)
 {
-    GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-    item->sprite.castShadow = 0;
+    Item_StopNoShadow(item);
     Vec3_Subtract_DestFirst(anchor, &item->position, &item->hitBy->position);
 }
 
@@ -21,8 +28,7 @@ static inline void Item_BeginOrbitHitter(ItemObject *item, Vec *anchor)
  * hand: no progress yet, at the item's present scale. */
 static inline void Item_BeginReturnToOwner(ItemObject *item, float *tether, float *tetherScale)
 {
-    GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-    item->sprite.castShadow = 0;
+    Item_StopNoShadow(item);
     *tether = 0.0f;
     *tetherScale = item->scale;
 }

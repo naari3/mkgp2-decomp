@@ -32,7 +32,7 @@ int strcmp(const char *a, const char *b);
 #include "game/Debug.h"
 #include "game/Profiler.h"
 void HSD_ArchiveFree(void *archive);
-void HSD_Free(void *block);
+#include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive);
 void SpecialFaceMesh_AddFace(SpecialFaceMesh *mesh, SpecialFaceSource *face);
 

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/GameIds.h"
@@ -177,8 +178,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
     case 3:
         switch (item->subStep) {
         case 0:
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-            item->sprite.castShadow = 0;
+            Item_StopNoShadow(item);
             state->u14.groundY = 0.0f;
             state->u18.lift = item->scale;
             item->subStep++;
@@ -218,8 +218,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
-            Item_BeginFadeIn(item);
+            Item_ShowFadingIn(item);
             item->subStep++;
         case 1:
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
@@ -236,8 +235,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             case 1:
                 item->sprite.animated = 1;
                 state->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, item, &state->anchor);
+                Item_DetachAndLaunch(item, 5.0f, 0.0f, &state->anchor);
                 Item_NextStep(item);
                 break;
             case 2:
@@ -292,8 +290,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             if (item->hitSource == 1) {
                 Vec pos = item->position;
                 SoundMgr_PlaySE_Positional(0x86, pos, 0);
-                Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                Item_PopUp(item, 0.1f);
+                Item_KnockUp(item, 0.1f);
                 Item_React(item, 4);
             } else {
                 Item_React(item, 6);
@@ -394,7 +391,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     {
         Vec pos;
         Vec rotation = item->rotation;

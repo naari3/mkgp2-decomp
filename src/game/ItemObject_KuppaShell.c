@@ -1,4 +1,7 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemLaunchInline.h"
+#include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -70,8 +73,7 @@ static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->tether = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
@@ -140,8 +142,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            Item_BeginFadeIn(self);
+            Item_ShowFadingIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);
@@ -150,8 +151,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, -0.17453289f, self, &w->launchPos);
+                Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &w->launchPos);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -334,7 +334,7 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

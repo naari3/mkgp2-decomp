@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
@@ -153,7 +154,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &w->target);
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             if (hit != 4) {
                 Item_React(self, 0);
@@ -168,7 +169,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Vec3_Scale(0.2f, &self->velocity, &self->velocity);
                 Item_React(self, 4);
                 return;
@@ -224,7 +225,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (EFFECT) {
         Vec3_Copy(&EFFECT->pos, &self->position);
     }

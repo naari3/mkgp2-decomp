@@ -25,8 +25,7 @@ void Item_Tick_Magnet(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x94);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        Item_BeginFadeIn(self);
+        Item_ShowFadingIn(self);
         w->fx = DrawEffect_SpawnDirect((DrawEffectCallback)TripleBladeRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:

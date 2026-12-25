@@ -198,7 +198,7 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 
 
 
-void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
+#include "game/clCSOrgKartModel.h"
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
 void __assert(const char*, int, const char*);
 #include "sysdolphin/baselib/jobj.h"

@@ -1,5 +1,7 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/DrawEffectFreeInline.h"
@@ -159,8 +161,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 2);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
@@ -178,8 +179,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 2);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         sub->u14.grow = 0.0f;
         sub->tetherScale = self->scale;
         self->step++;
@@ -210,8 +210,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     switch (self->step) {
     case 0:
         Item_StartSpriteAnim(self, 3);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         sub->u14.grow = 0.0f;
         sub->timers[0] = 1800;
         sub->timers[1] = 0;
@@ -491,8 +490,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->offset);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->offset);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -586,13 +584,11 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) &&
             self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }
@@ -670,7 +666,7 @@ void Item_Tick_Kumo(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);

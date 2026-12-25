@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/GameIds.h"
@@ -165,8 +166,7 @@ static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&w->launchPos, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
@@ -183,8 +183,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->groundY = 0.0f;
         w->spin = self->scale;
         self->step++;
@@ -397,8 +396,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                Item_PopUp(self, 0.1f);
+                Item_KnockUp(self, 0.1f);
                 GreenShell_StopRollSE(w);
                 Item_React(self, 4);
                 return;
@@ -515,7 +513,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (w->eff != 0) {
         Vec3_Copy(&w->eff->pos, &self->position);
         w->eff->scale = 0.7f * self->scale;

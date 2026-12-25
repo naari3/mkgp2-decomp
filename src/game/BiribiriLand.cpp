@@ -141,13 +141,12 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
-int MiniGame_GetTimerValue(void);
+#include "game/MiniGame.h"
 #include "game/types/CoinTable.h"
 /* MiniGame.c's challenge helpers, as MiniGame.h declares them, except that
  * the brake flag is a bool here: this unit passes its condition directly
  * (no mask before the call), the others pass an int. */
 struct clCGame;
-CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);

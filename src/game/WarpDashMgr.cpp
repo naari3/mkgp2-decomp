@@ -372,7 +372,14 @@ clWarpAutoRun::~clWarpAutoRun() {}
  * GC/2.6, 1.3.2, 2.0, 2.5 and 2.7 alike. 2026-12-23: also with an
  * initializer list, the zero as a local or an inline's parameter, and all
  * 120 statement orders that start with `state`; the 603 model on the whole
- * file breaks six other functions (docs/thread_tips.md). */
+ * file breaks six other functions (docs/thread_tips.md).
+ * 2026-12-25: the plain body matches without the pragma as soon as any
+ * unused intrinsic result stands anywhere in it (`float d = __fabs(0.0f);`
+ * or `int d = __cntlzw(id);`): removing the dead instruction makes the
+ * compiler schedule the function a second time. So the original most likely
+ * had something here that leaves no code; what it was is not known. No
+ * match in 300000 forms without such a value (member constructors, base
+ * classes, helpers, loops over `vel`, unused locals). */
 #pragma push
 #pragma scheduling 603
 clWarpAutoRun::clWarpAutoRun(bool id) {

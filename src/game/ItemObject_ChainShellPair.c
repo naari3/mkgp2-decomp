@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
@@ -31,8 +33,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 3);
         Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
@@ -50,8 +51,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 3);
         sub->groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
@@ -176,8 +176,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->u34.anchor);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->u34.anchor);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -319,8 +318,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             sub->smoke = 0;
             if ((int)self->hitSource == 1) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                Item_PopUp(self, 0.2f);
+                Item_KnockUp(self, 0.2f);
                 Item_React(self, 4);
             } else {
                 Item_React(self, 6);
@@ -355,8 +353,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 }
             }
             if (res == 0 && sub->phase != 0) {
-                Item_HitOff(self);
-                Item_React(self, 9);
+                Item_HitOffAndReact(self, 9);
                 return;
             }
         }
@@ -506,7 +503,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     JointByName_GetMatrix4x4Transposed(m, &self->sprite, sChainJointName);
