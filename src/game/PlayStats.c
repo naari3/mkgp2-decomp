@@ -433,7 +433,7 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 #include "game/types/PlayStats.h"
 
 
-int DailyClock_GetCurrentSeconds(void *clock);
+#include "game/OperationClockState.h"
 #include "game/Backup.h"
 void PlayStats_AccumulateFinishByRank(void);
 

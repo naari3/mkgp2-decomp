@@ -71,10 +71,7 @@ extern void AmCoin_GetStats(CoinCounters *out);
 #include "game/types/mem_fns.h"
 extern unsigned int wcslen(const wchar *s);
 #include "game/PlayStats.h"
-extern void OperationClockState_CommitDelta(OperationClockState *state);
-extern void OperationClockState_RefreshCurrent(OperationClockState *state);
-extern void OperationClockState_Reset(OperationClockState *state);
-extern void OperationClockState_StartTick(OperationClockState *state);
+#include "game/OperationClockState.h"
 extern unsigned char PcbSync_AlwaysZero_Stub(void);
 
 /* Applies the IP address of PCB `id` (0: this cabinet) to the network
