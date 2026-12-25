@@ -144,13 +144,6 @@ extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, int mode, float r, 
 extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, float r, float g, float b, unsigned char now);
 #define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
 #endif
-extern void TornadoEffect_SetColorY(TornadoEffect *fx, float y); /* StopCarObjectSE forwards its own float argument (f1 is left alone) */
-extern void TornadoEffect_SetSpinAngle(TornadoEffect *, float);
-extern void TornadoEffect_SetTargetLean(TornadoEffect *, float);
-extern void TornadoEffect_SetSecondaryVisualState(TornadoEffect *, int, int);
-extern void TornadoEffect_SetSteer(TornadoEffect *obj, float v);
-extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
-extern void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *fx, float scale);
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */

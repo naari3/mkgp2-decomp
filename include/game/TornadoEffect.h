@@ -24,6 +24,13 @@ void TornadoEffect_SetTireStrengthAndRate(struct TornadoEffect *obj, float a, fl
 void TornadoEffect_SubmitRender(struct TornadoEffect *fx);
 void TornadoEffect_Tick(struct TornadoEffect *obj, int score);
 void TornadoEffect_SetMatrixRow0_5c(struct TornadoEffect *e, float x, float y, float z);
+void TornadoEffect_SetColorY(struct TornadoEffect *e, float y);
+void TornadoEffect_SetSecondaryVisualState(struct TornadoEffect *e, int v, unsigned char reset);
+void TornadoEffect_SetSpinAngle(struct TornadoEffect *e, float v);
+void TornadoEffect_SetSteer(struct TornadoEffect *e, float v);
+void TornadoEffect_SetTargetLean(struct TornadoEffect *e, float v);
+void TornadoEffect_StartWarpTransit(struct TornadoEffect *e);
+void TornadoEffect_TriggerWheelScaleAnim(struct TornadoEffect *e, float v);
 void TornadoEffect_SetModelMatrix(struct TornadoEffect *e, const float *m);
 
 #ifdef __cplusplus
