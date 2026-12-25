@@ -1739,7 +1739,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
     }
     dash = this->autoRun.get()->ProcessAutoRun(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
                                    this->movement->yaw);
-    if (dash == 1) {
+    if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
         KartMovement *m = this->movement.get();
         m->velocity.x = 0.0f;
@@ -1759,7 +1759,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
         this->accelInput = 1.0f;
         this->brakeInput = 0.0f;
         KartBody_SetWarpTransitFlag(this->tornado.get(), 1);
-    } else if (dash == 2) {
+    } else if (dash == WARPRUN_ENDED) {
         KartBody_SetWarpTransitFlag(this->tornado.get(), 0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);
