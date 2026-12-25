@@ -89,6 +89,10 @@ int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
+/* Not from CourseTables.h and TextRenderer_Draw.h: this unit's texts are
+ * TextSprites (types/TextSprite.h), which the header's TexMgr_* do not take,
+ * and it reads Item_GetDisplayXform's result as a KartPose (the header says
+ * ShowXform *). */
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
 void *TextRenderer_GetInstance(void);
@@ -117,7 +121,7 @@ int ItemUnlockGrid_FindRow(int id);
 void AddCoinMilage(PlayerData *pd, int coins);
 }
 
-KartPose *Item_GetDisplayXform(int id);
+KartPose *Item_GetDisplayXform(int id); /* see the note above (CourseTables.h) */
 
 /* Coin mileage display poses and diagnostic resource pool. */
 /* Three zero floats next to the table in .rodata. Nothing reads them
