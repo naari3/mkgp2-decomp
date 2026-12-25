@@ -10,6 +10,8 @@
  * the end of the pool as in the target. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/miyazakishare/DListUtil.h"
+#include "game/DrawManagerFrame.h"
+#include "game/DemoKartScene.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/DemoVfx.h"
 #include "game/GameIds.h"
@@ -82,12 +84,7 @@ clCGameDemoKP::clCGameDemoKP() {
     }
     boneFrame = 0.0f;
     boneSpeed = 0.0f;
-    SetResourceLoadingFlag(0);
-    DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    DemoScene_InitManagers();
     scene = new clACamera(g_demoKPDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_demoKPDatName, 0);
@@ -139,14 +136,7 @@ clCGameDemoKP::~clCGameDemoKP() {
     delete tornado;
     delete driver;
     delete vfx;
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
+    DemoScene_ReleaseManagers();
 }
 
 int clCGameDemoKP::Update() {
@@ -289,8 +279,7 @@ void clCGameDemoKP::Draw()
         DrawEffect_TickAndCull();
         Object_RenderJObjTree(effect, 7);
         vfx->Draw();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         unsigned char alpha = 0;
         float frame = time;
         if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));

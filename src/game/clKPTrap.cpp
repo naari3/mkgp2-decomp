@@ -11,7 +11,7 @@ int HSD_GetNbBits(unsigned int);
 #include "game/MemoryManager_Alloc.h"
 int sprintf(char *, const char *, ...);
 #include "game/clNormal3D.h"
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 void __assert(const char *, int, const char *);
 }
 
@@ -35,8 +35,6 @@ static inline Vec3f *GetPosition(HSD_JObj *j) {
 }
 
 extern "C" {
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 extern int g_totalLaps;
 extern class clPlaneHitManager *g_specialFaceMesh;
 #include "game/clGame.h"

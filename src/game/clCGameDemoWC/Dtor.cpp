@@ -1,6 +1,7 @@
 /* This unit emits the weak copy of clACamera's destructor. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/DemoKartScene.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
@@ -27,12 +28,7 @@ clCGameDemoWC::clCGameDemoWC()
     tornado = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    SetResourceLoadingFlag(0);
-    DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    DemoScene_InitManagers();
     scene = new clACamera(g_challengeMapWCFile, (-1.0f), 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapWCFile, 0);
@@ -124,8 +120,7 @@ void clCGameDemoWC::Draw()
         this->blossom->Draw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         alpha = 0;
         frame = this->frame;
         if (frame < 30.0f)
@@ -149,14 +144,7 @@ clCGameDemoWC::~clCGameDemoWC()
     delete blossom;
     delete tornado;
     delete driver;
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
+    DemoScene_ReleaseManagers();
 }
 
 /* Empty debug hooks (called from clEzMenu with arguments); the original

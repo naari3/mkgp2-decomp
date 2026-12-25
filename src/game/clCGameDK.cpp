@@ -1,5 +1,6 @@
 
 #include "game/SceneFog.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
@@ -72,7 +73,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
-int KartMovement_EquipItem(struct KartDriver *kart, int item);
+#include "game/KartItem.h"
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
 #include "game/clNormal3D.h"
@@ -149,11 +150,11 @@ static const IconPos s_iconPos[8] = {
 #include "game/types/Vec3c.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/HSD_JObj.h"
-/* ISESlot (item at 0x18) and its ItemObject (sprite.object at 0x18). The
- * real headers are not included: ItemObject.h brings KartDriver.h, whose
- * Vec3c makes this unit emit a weak Vec3c_Dtor the binary does not have. */
+#include "game/types/ISESlot.h"
+/* The ISESlot's ItemObject, seen only up to sprite.object (0x18): ItemObject.h
+ * brings KartDriver.h, whose Vec3c makes this unit emit a weak Vec3c_Dtor the
+ * binary does not have. */
 struct NkModel { char pad[0x18]; struct clNormal3D *model; };
-struct NkSlot { char pad[0x18]; NkModel *obj; };
 struct IconSet {
     ResCtrl icons[8];
     unsigned char exiting;
@@ -189,15 +190,11 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
 struct InputManager;
 #include "game/InputMgr.h"
-float *KartDriver_GetKartRootMtx(struct KartDriver *);
 #include "game/ChallengeGoalCamera.h"
-unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);
-unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 #include "game/LakituStart.h"
 void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-NkSlot *KartItem_GetCurrentISESlot(struct KartDriver *);
 void __assert(const char *file, int line, const char *expr);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 float Vec3_Dot(Vec *a, Vec *b);
@@ -206,8 +203,6 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSlotMgr_Update(&position, &target); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #include "game/CoinMilage.h"
-void KartMovement_ResetOnGoal(struct KartDriver *);
-void KartMovement_ResetOnTimeout(struct KartDriver *);
 #include "game/CObjLineBuffer.h"
 }
 
@@ -546,8 +541,8 @@ int clCGameDK::Update()
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
 
     {
-        NkSlot *slot = KartItem_GetCurrentISESlot(car->GetDriver());
-        NkModel *obj = slot != 0 ? slot->obj : 0;
+        ISESlot *slot = KartItem_GetCurrentISESlot(car->GetDriver());
+        NkModel *obj = slot != 0 ? (NkModel *)slot->item : 0;
         if (obj != 0 && obj->model != 0) {
             HSD_JObj *joint = ResolveJointByName(obj->model, "item_center_joint");
             if (joint != 0) {
@@ -683,8 +678,7 @@ void clCGameDK::Draw()
         ItemObjectManager_Render();
         water->Draw();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         input->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
         TransitionEffect_RenderPass(ScreenEffect_Get(), 4);

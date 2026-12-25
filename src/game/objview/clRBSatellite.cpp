@@ -10,6 +10,7 @@
  * RTTI, base list and vtable.
  */
 #include "game/types/clMapEffectParts.h"
+#include "game/JObjTree.h"
 #include "game/types/HSD_JObj.h"
 
 extern "C" {
@@ -47,15 +48,7 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
     }
 }
 
-static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {
-    if (jobj == 0) return 0;
-    return jobj->child;
-}
 
-static inline HSD_JObj *HSD_JObjGetNext(HSD_JObj *jobj) {
-    if (jobj == 0) return 0;
-    return jobj->next;
-}
 
 #include "game/types/clRBSatellite.h"
 
@@ -69,7 +62,7 @@ void clRBSatellite::Update() {
     HSD_JObj *j;
     angle += 0.005f;
     if (angle >= 6.2831855f) angle -= 6.2831855f;
-    for (j = HSD_JObjGetChild(root); j != 0; j = HSD_JObjGetNext(j)) {
+    for (j = JObjChild(root); j != 0; j = JObjNext(j)) {
         HSD_JObjSetRotationY(j, angle);
     }
 }

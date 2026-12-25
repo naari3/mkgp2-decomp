@@ -80,9 +80,7 @@ extern const char lbl_806DB574[7];
 extern const char lbl_806DB57C[5];
 void __assert(const char *file, int line, const char *cond);
 #include "game/Debug.h"
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 }

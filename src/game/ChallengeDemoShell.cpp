@@ -4,6 +4,7 @@
  * frames listed in sShellHitFrames.
  */
 #include "game/DemoKartScene.h"
+#include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
@@ -13,8 +14,7 @@ extern "C" {
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 int sprintf(char *s, const char *format, ...);
-int KartMovement_EquipItem(struct KartDriver *kart, int item);
-unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
+#include "game/KartItem.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 }
@@ -34,12 +34,7 @@ clCGameDemoDK::clCGameDemoDK() {
     tornado = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    SetResourceLoadingFlag(0);
-    DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    DemoScene_InitManagers();
     scene = new clACamera(g_challengeDemoDKFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeDemoDKFile, 0);
@@ -71,14 +66,7 @@ clCGameDemoDK::~clCGameDemoDK() {
     delete shells;
     delete tornado;
     delete driver;
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
+    DemoScene_ReleaseManagers();
 }
 
 int clCGameDemoDK::Update() {
@@ -173,8 +161,7 @@ void clCGameDemoDK::Draw() {
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
         }
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

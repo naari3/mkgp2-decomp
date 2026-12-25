@@ -41,12 +41,9 @@ extern "C" {
 void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void HSD_JObjSetFlags(HSD_JObj *, int);
+#include "sysdolphin/baselib/jobj.h"
 #include "game/MemoryManager_Alloc.h"
 int sprintf(char *, const char *, ...);
-void HSD_JObjSetFlagsAll(HSD_JObj *, int);
-void HSD_JObjClearFlags(HSD_JObj *, int);
 void Vec3_Subtract(Vec3f *, const Vec3f *, Vec3f *);
 float PSVECSquareMag(Vec3f *);
 }

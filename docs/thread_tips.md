@@ -7079,14 +7079,35 @@ before), then tools/fix_at_keys.py on the users and a full link:
   VfxSlot_SetPositionFromVec(&e->slot, &pos);` pairs now call the unit's
   own VfxSlot_SetPositionFromVec_ByValue.
 - Also 03:30Z: `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h),
-  18 places in the demo and map effect units (clCGameMR and
-  ReverseChallenge have two more); `Item_AccelForClass(item, cap50, cap)`
+  20 places in the demo, cup game and map effect units; `Item_AccelForClass(item, cap50, cap)`
   (game/ItemMotionInline.h), 15 of 15; the effects' four written-out
   `if (t[n]) --t[n];` are ItemObject_TickTimers (13 of 13). Tried and
   not taken: the 15 leftover `step++; subStep = 0;` (Item_NextStep) and
   the 13 `animated = 0; state = DONE; step = 0;` (Item_Finish) in
   HandOverItem, Dossun, SealMissile, PetitMonster, StarItem, BossGaraga,
   HanakusoBakudan, OjamaFrame and UsaMimi: every one changes the object.
+- `DemoScene_InitManagers()` / `DemoScene_ReleaseManagers()`
+  (game/DemoKartScene.h): the six manager calls a demo constructor starts
+  with and the eight statements its destructor ends with, in all eight
+  demo units. The race scene destructors (clCGameDK/KP, CoinChallenge and
+  nine more) end with a longer run of the same kind, but it differs from
+  unit to unit after its first four statements (only DK, KP and
+  CoinChallenge share fifteen lines), so it is left written out.
+- `DrawManager_FlushFrame()` (game/DrawManagerFrame.h): EndFrame_NoOp and
+  Buckets_Dispatch on the draw manager, 22 places in 17 units.
+- game/JObjTree.h's JObjChild / JObjNext replace the file-local copies
+  in clRBShootingStar, clPCGrass and clRBSatellite; clRBBubble's copies
+  stay (its text changes with the header).
+- Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
+  (53 places in 16 HUD units). As an inline taking the handle, every
+  place changes: the handle (`sprites[i]`) is read once instead of twice.
+- Not foldable either: the `#ifdef __MWERKS__` by-value extern blocks of
+  Item_ProbeLateralGroundPitch / Item_ProbeForwardGroundPitch /
+  Item_RenderHandheldByCharacter in eleven item units. Replaced by the
+  game/byvalue/ header (whose helper copies the Vec and passes its
+  address), every one of those units changes: under MWCC these units
+  pass the struct by value to the extern directly, and that is the code
+  the target has.
 - A new inline header should declare the few functions it calls rather
   than include their owner header: many item units keep by-value
   declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
@@ -7109,6 +7130,32 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Write the surroundings as functions first (12-25 04:15Z, fable thread)
+
+Five marks on one statement or one helper went away only when the code
+around it was written as small inline functions. Trying forms of the marked
+line alone had been hopeless (up to 516 forms).
+
+- car.cpp Tick, `VF(s.sqD)`: the length, the divide and the zero case as one
+  inline returning the length. The `(float)(double)` casts on the velocity
+  were part of the same workaround.
+- car.cpp Tick, TickFindSpeed: the whole engine volume block is one inline
+  and the search another, both taking the car. With the block in Tick, 12 to
+  44 lines were left; with the block an inline and the search inside it, 16.
+- car.cpp MainUpdate, CmuVecCross: the up vector is a copy of the axis just
+  set (`PfsVecCopy(&up, &axis)`), not a second `Set(0, 1, 0)`. A value stored
+  and read back through a second copy keeps its `frsp`: a
+  `(float)(double)` in a mark is a sign of a vector copied from a vector.
+- KartMovement_AddHorizontalImpulse: set, length, normalize, dot, add-along,
+  add and scale. No volatile, no macro; literals instead of the pool's
+  extern constants (they change the order of the loads).
+- csSceneCoinMilage ShowItem: both colours start from a const local and
+  PackColor takes its alpha as unsigned char; two pragmas gone.
+
+`tools/helpers/formclimb.py` does the search: list the choices (parameter
+kinds, sum order, helper or in place, early return or not), and it climbs
+from a start. The impulse function took 93 builds, 25 seconds.
+
 ## Const references, const pointers and value helpers: eight more marks (12-25 03:45Z, fable thread)
 
 What each mark turned into; try these before a pragma or a volatile:
@@ -7140,7 +7187,6 @@ const pointer / const reference / value for parameters and locals):
 
 | mark | forms | best |
 | --- | --- | --- |
-| KartMovement ApplyHorizontalForce | 516 | 34 lines |
 | KartMovement ProjectOntoGround | 760 | 16 lines, registers only |
 | Terrain_GetGroundHeightWithPenetration | 3700 | 4 lines without any volatile; 2 with only the sentinel volatile (z and the grid reload swapped) |
 | clEnemyThink left point query | 425 | 37 lines |
@@ -7151,7 +7197,7 @@ const pointer / const reference / value for parameters and locals):
 | PCBCheck phase table | 108 | none |
 | DListUtil ShiftWindow (C and C++) | 224 | none |
 | ClSound SoundQueue_Push | 324 | 84 lines |
-| car.cpp TickFindSpeed | 260 | 44 lines |
+| EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
 | PhysicsState HasCollisionFlag switch | 30 | none |
 | clDNStartDino SetEmberPosition | 72 | none |
 | BootDispatcher.cpp without its file-wide pragma | 226 | 19 lines, all in BootDispatcher(): `BackupData *const calibration` gives the kept config address; the error block's constants (`li r4, 1` before `li r0, 99`) and one `srwi` against `rlwinm` in the camera option stay |

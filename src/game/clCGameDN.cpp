@@ -1,4 +1,5 @@
 #include "game/LUT_Trig.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
@@ -70,7 +71,7 @@ extern float g_raceTimeRemaining;
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
-int KartMovement_EquipItem(struct KartDriver *kart, int item);
+#include "game/KartItem.h"
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
@@ -427,7 +428,6 @@ clCGameDN::~clCGameDN() {
 
 extern "C" {
 
-float *KartDriver_GetKartRootMtx(KartDriver *driver);
 
 }
 
@@ -621,8 +621,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #include "game/CoinMilage.h"
 int MiniGame_GetTargetDistance();
 
-void KartMovement_ResetOnGoal(KartDriver *driver);
-void KartMovement_ResetOnTimeout(KartDriver *driver);
 #include "game/CObjLineBuffer.h"
 }
 
@@ -853,8 +851,7 @@ void clCGameDN::Draw() {
             env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(DrawManager_Get());
-            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            DrawManager_FlushFrame();
             env->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
@@ -886,9 +883,6 @@ extern "C" {
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 #include "game/InputMgr.h"
-unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
-float KartMovement_GetVelocityMagnitude(KartDriver *driver);
-float *KartMovement_GetVelocityPtr(KartDriver *driver);
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
 void KartMovement_PhysicsStep(KartMovement *km, float a, float b, float c, int flag);
@@ -1011,12 +1005,12 @@ void clCGameDN::HandlePhysics() {
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
-                if (KartMovement_GetVelocityPtr(this->car->GetDriver())[2] > 0.0f) {
+                if (KartMovement_GetVelocityPtr(this->car->GetDriver())->z > 0.0f) {
                     goalSteer = 0.0f;
                 }
             } else {
                 goalSteer = -0.0f;
-                if (KartMovement_GetVelocityPtr(this->car->GetDriver())[2] < 0.0f) {
+                if (KartMovement_GetVelocityPtr(this->car->GetDriver())->z < 0.0f) {
                     goalSteer = 0.0f;
                 }
             }

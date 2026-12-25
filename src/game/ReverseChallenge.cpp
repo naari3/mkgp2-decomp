@@ -1,5 +1,7 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/MtxTranslationInline.h"
+#include "game/DrawManagerFrame.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
@@ -397,9 +399,7 @@ int clCGameWC::Update()
     environment->UpdateAndCullZones_Timed();
     {
         float (*m)[4] = (float (*)[4])KartDriver_GetKartRootMtx(car->GetDriver());
-        cur.x = m[0][3];
-        cur.y = m[1][3];
-        cur.z = m[2][3];
+        Mtx_GetTranslation(&cur, m);
         Vec3_Subtract(&cur, &prevPos, &delta);
         prevPos.x = cur.x;
         prevPos.y = cur.y;
@@ -497,8 +497,7 @@ void clCGameWC::Draw()
             banana->Render();
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(DrawManager_Get());
-            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 4);

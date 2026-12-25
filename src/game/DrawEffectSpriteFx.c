@@ -213,8 +213,7 @@ static inline void Mtx44_TransformVec3_ByValue__KartBurstShard_SpawnSet(Vec *out
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 /* ---- CarrotItemEffect_Render.c ---- */
-extern void *HSD_CObjGetCurrent(void);
-extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
+#include "sysdolphin/baselib/cobj.h"
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInvalidate(int state);
 extern void GXLoadPosMtxImm(void *mtx, int id);

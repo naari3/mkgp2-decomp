@@ -338,7 +338,7 @@ void SoundChannels_ClearAll();
 void ItemObjectManager_Init();
 void CourseObjectManager_Init();
 void* GetCourseDataPtr();
-HSD_LObj* HSD_LObjLoadDesc(void*);
+#include "sysdolphin/baselib/lobj.h"
 struct CICar;
 int MiniGame_GetTimerValue();
 void PreloadEffectResources(int);

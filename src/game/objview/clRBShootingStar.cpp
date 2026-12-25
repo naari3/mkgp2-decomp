@@ -1,4 +1,5 @@
 #include "game/objview/part_render_private.h"
+#include "game/JObjTree.h"
 #include "game/miyazakishare/DListUtil.h"
 extern "C" {
 #include "game/clNormal3D.h"
@@ -25,8 +26,6 @@ const Vec3f kShootingStarPoints[12] = {
     { -650.0f, -724.0f, 0.0f }
 };
 
-static inline HSD_JObj *child(HSD_JObj *p) { if (p == 0) return 0; return p->child; }
-static inline HSD_JObj *next(HSD_JObj *p) { if (p == 0) return 0; return p->next; }
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBShootingStar\n");
     model = 0; billboard = 0; count = 0; matrices = 0; particles = 0;
@@ -34,14 +33,14 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     HSD_JObj *joint = ResolveJointByName(root, "RB_road_rb_star_joint");
     count = 0;
     HSD_JObj *j;
-    for (j = child(joint); j; j = next(j)) count++;
+    for (j = JObjChild(joint); j; j = JObjNext(j)) count++;
     if (count == 0) return;
     model = new clNormal3D(g_shootingStarModelName, 0);
     clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = (ShootingStar *)AllocArray(count * sizeof(ShootingStar));
     int i;
-    for (i = 0, j = child(joint); i < count && j; i++, j = next(j)) {
+    for (i = 0, j = JObjChild(joint); i < count && j; i++, j = JObjNext(j)) {
         matrices[i].age = (-1.0f);
         matrices[i].joint = j;
     }

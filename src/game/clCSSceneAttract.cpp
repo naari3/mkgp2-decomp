@@ -22,6 +22,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
@@ -170,7 +171,7 @@ void SceneDrawList_Reset(void);
 void SetCourseScene3D(clCamera *s);
 void VfxSlotMgr_Shutdown(void);
 void DrawEffect_TickAndCull(void);
-void HSD_LObjDeleteCurrentAll(int a);
+#include "sysdolphin/baselib/lobj.h"
 void ItemObjectManager_Render(void);
 void KartDriver_RenderTimed(struct KartDriver *d, int pass, int a);
 int LObjList_ApplyForCObj(struct LObjList *l);
@@ -209,7 +210,6 @@ extern void DMAChannelManager_Init();
 struct clRom;
 extern clRom *FileLoader_Open(const char *path);
 extern void *GetCourseDataPtr();
-extern void *HSD_LObjLoadDesc(void *desc);
 extern void C_MTXLookAt(float m[3][4], const struct Vec *eye, const struct Vec *up, const struct Vec *target);
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXBegin(int prim, int fmt, unsigned short n);
@@ -1447,8 +1447,7 @@ inline void clCSPartsExplain::Draw() {
         Object_RenderJObjTree(this->scene, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         if (this->t < 300.0f) {
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         }
@@ -1767,8 +1766,7 @@ inline void clCSPartsSales::Draw() {
         Object_RenderJObjTree(this->scene, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         if (this->flare != 0) {
             this->flare->Draw();
         }
@@ -2984,8 +2982,7 @@ void clCSPartsSales2::Draw() {
             }
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(DrawManager_Get());
-            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            DrawManager_FlushFrame();
             this->objs[this->mode]->End();
             HSD_LObjDeleteCurrentAll(0);
         }

@@ -39,9 +39,6 @@ extern "C" {
 
 extern PlayerData g_playerData;
 void CoinCounter_Show(void *);
-void UiSE_CountdownTick(int);
-void UiSE_SelectChange();
-void UiSE_Decide2();
 
 #include "game/card_save_trigger.h"
 void clFlowKart_SetupTextLayout(FlowPanel *, int);

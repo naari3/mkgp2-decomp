@@ -104,7 +104,7 @@ void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
 void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
 void KartDriver_RenderTimed(KartDriver *driver, int a, int b);
-void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
+int RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
 void VisualEffectHolder_Dtor(TornadoEffect *t, int del);
 void DrawEffect_TickAndCull(void);
@@ -129,6 +129,34 @@ static inline float DemoClamp(float v, float lo, float hi) {
         return hi;
     }
     return v;
+}
+
+/* The managers a demo scene starts from: no resource loading in
+ * progress, the draw manager, the DMA and sound channels, and empty item
+ * and course object managers. */
+static inline void DemoScene_InitManagers(void)
+{
+    SetResourceLoadingFlag(0);
+    DrawManager_GetOrCreate();
+    DMAChannelManager_Init();
+    SoundChannels_ClearAll();
+    ItemObjectManager_Init();
+    CourseObjectManager_Init();
+}
+
+/* What a demo scene's destructor gives back at the end: the item
+ * objects, VFX slots, ROM tables, draw list and draw manager, then any
+ * ROM resources still held. */
+static inline void DemoScene_ReleaseManagers(void)
+{
+    ItemObjectManager_Reset();
+    VfxSlotMgr_Shutdown();
+    ClRomTable_PurgeAll();
+    SceneDrawList_Reset();
+    delete g_drawManager;
+    g_drawManager = 0;
+    SetResourceLoadingFlag(0);
+    clRom_PurgeAll();
 }
 
 #endif

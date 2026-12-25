@@ -1,5 +1,6 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/KartModelFiles.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/WeatherSystem.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
@@ -195,8 +196,7 @@ void DemoRace::Draw() {
             g_carObjects[0]->Render(0);
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxManager_Get());
-            clDrawMan_EndFrame_NoOp(DrawManager_Get());
-            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            DrawManager_FlushFrame();
             this->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 3);

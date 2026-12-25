@@ -2,9 +2,7 @@
 #include "game/LObjList.h"
 #include "game/types/LObjList.h"
 extern "C" {
-void HSD_LObjDeleteCurrentAll(struct HSD_LObj *);
-void HSD_LObjAddCurrent(struct HSD_LObj *);
-void HSD_LObjRemoveAll(struct HSD_LObj *);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clRom.h"
 #include "game/types/clRom.h"
 #include "game/MemoryManager_Alloc.h"
@@ -67,7 +65,6 @@ BuiltinLightDesc g_sceneDefaultLightDesc = {
 };
 extern "C" {
 void* HSD_ArchiveGetPublicAddress(void*, const char*);
-struct HSD_LObj *HSD_LObjLoadDesc(void *);
 
 static inline void LoadSeparateLights(LObjList* self) {
     int i;

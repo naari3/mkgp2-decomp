@@ -48,10 +48,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
-extern int SoundMgr_CountActiveSEInstances(int se);
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
