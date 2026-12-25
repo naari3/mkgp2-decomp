@@ -3,25 +3,6 @@
     ".rodata": ["lbl_803C2528", "lbl_803C2548", "lbl_803C2558"]
   },
   "src/game/clEzMenu.cpp": {
-    ".data": [
-      "data_804E5248_data_804E5248",
-      "__vt__8clEzMenu",
-      "data_804E5248_data_804E5278",
-      "__vt__12clIntCounter",
-      "__vt__18clCounterInterface",
-      "__vt__16clSceneInterface"
-    ],
-    ".rodata": [
-      "lbl_803BDED8",
-      "lbl_803BDEE4",
-      "lbl_803BDEF8",
-      "lbl_803BDF0C"
-    ],
-    ".sdata": [
-      "__RTTI__16clSceneInterface",
-      "__RTTI__8clEzMenu",
-      "clCounterInterface_RTTI_806D0000",
-      "__RTTI__12clIntCounter"
-    ]
+    ".data": ["data_804E5248_data_804E5278", "__vt__12clIntCounter", "__vt__18clCounterInterface"]
   }
 }
