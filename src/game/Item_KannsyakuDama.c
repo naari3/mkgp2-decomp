@@ -125,8 +125,8 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         KartDriver_TransformWorldToLocalY0(&self->position, &local, sub->driver);
         bend = self->position;
         Item_BendVelocityByGroundProbe(&self->velocity, &bend, Vec3_ToYaw(&sub->dir), 5.0f,
-                                       g_kannsyakuDamaPieceBends[self->variant].a);
-        Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].b);
+                                       g_kannsyakuDamaPieceBends[self->variant].pitch);
+        Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].yaw);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         Item_HitOnWithShadow(self);
         sub->timers[0] = 900;
