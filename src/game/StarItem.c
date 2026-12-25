@@ -385,7 +385,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 
 /* --- function index (1 fns, .text 0x800FE1EC..0x800FEA94) ---
  * [  0] 0x800FE1EC size:0x8A8   global StarItem_FlightAndLockOnTick
