@@ -3414,7 +3414,7 @@
     "SendCmdSpace__8Sci2CardFv": "Sci2Card_SendCmdSpace",
     "SendCmdRetry__8Sci2CardFUc": "Sci2Card_SendCmdRetry",
     "GetResponseStatus__8Sci2CardFPUcPUcPUc": "Sci2Card_GetResponseStatus",
-    "IsStatus3Zero__8Sci2CardFv": "Sci2Card_IsStatus3Zero",
+    "IsCommandDone__8Sci2CardFv": "Sci2Card_IsCommandDone",
     "IsNoCard__8Sci2CardFv": "Sci2Card_IsNoCard",
     "IsCardInside__8Sci2CardFv": "Sci2Card_IsCardInside",
     "IsCardEmpty__8Sci2CardFv": "Sci2Card_IsCardEmpty",

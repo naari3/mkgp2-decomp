@@ -55,7 +55,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
                 Sci2Card_SetFailCode();
                 return 1;
             }
-            if (Sci2Card_IsStatus3Zero(card) == 1) {
+            if (Sci2Card_IsCommandDone(card) == 1) {
                 g_printFontPage++;
             }
             g_cardCmdStep = 2;

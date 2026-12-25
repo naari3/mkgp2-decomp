@@ -67,7 +67,7 @@ Sci2Card::Sci2Card()
     m_rxBuf = (unsigned char *)AllocArray(0x102);
     memset(m_rxBuf, 0, 0x102);
     m_rxLen = 0;
-    m_state = 0;
+    m_state = SCI2CARD_IDLE;
     m_sendDelay = 0;
     m_replyTimeout = 0;
 }
@@ -176,14 +176,14 @@ void Sci2Card::Tick()
     int i;
 
     const int state = m_state;
-    if (state == 0 || state == 5) {
+    if (state == SCI2CARD_IDLE || state == SCI2CARD_HALTED) {
         return;
     }
     if (m_retry < 0) {
         return;
     }
     switch (state) {
-    case 1:
+    case SCI2CARD_SEND:
         if (m_sendDelay-- > 0) {
             return;
         }
@@ -194,24 +194,24 @@ void Sci2Card::Tick()
             ResolveTxBuffer(p, size);
             SendRawRef(size, p);
         }
-        SetState(2);
+        SetState(SCI2CARD_WAIT_ACK);
         break;
-    case 2:
+    case SCI2CARD_WAIT_ACK:
         if (RecvByteCount(&c, counts.ack) == 0) {
             if (c == 6) {
-                SetState(3);
+                SetState(SCI2CARD_SEND_ENQ);
             } else {
-                SetState(1);
+                SetState(SCI2CARD_SEND);
                 m_retry--;
             }
         } else {
             if (m_replyTimeout-- > 0) {
                 return;
             }
-            Retry(1);
+            Retry(SCI2CARD_SEND);
         }
         break;
-    case 3:
+    case SCI2CARD_SEND_ENQ:
         if (m_sendDelay-- > 0) {
             return;
         }
@@ -222,27 +222,27 @@ void Sci2Card::Tick()
         ResolveTxBuffer(data, len);
         p = data;
         SendRawRef(len, p);
-        SetState(4);
+        SetState(SCI2CARD_RECV);
         break;
-    case 4:
+    case SCI2CARD_RECV:
         r = ReceiveRef(i, counts.available, command.available);
         if (r == 2) {
             if (!(m_status[1] == 0x30 && m_status[2] == 0x33)) {
-                SetState(0);
+                SetState(SCI2CARD_IDLE);
             }
         } else if (r == 1) {
             if (m_replyTimeout-- > 0) {
                 return;
             }
-            Retry(3);
+            Retry(SCI2CARD_SEND_ENQ);
         } else if (r == 3) {
             ClearRx();
-            Retry(3);
+            Retry(SCI2CARD_SEND_ENQ);
         } else if (r == 0) {
             if (m_replyTimeout-- > 0) {
                 return;
             }
-            Retry(3);
+            Retry(SCI2CARD_SEND_ENQ);
         }
         break;
     }
@@ -266,7 +266,7 @@ unsigned char Sci2Card::SendCmdPrint(int len, const void *text)
 {
     unsigned char *buf;
 
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     if (len < 1 || len > 150) {
@@ -298,7 +298,7 @@ unsigned char Sci2Card::SendCmdLedSet(int last, int first)
 {
     unsigned char data[2];
 
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     if (first < 1 || first > 23) {
@@ -326,7 +326,7 @@ unsigned char Sci2Card::SendCmdRegister(const char *name, unsigned char kind, un
     unsigned char *buf;
     unsigned char ok;
 
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     len = strlen(name) + 3;
@@ -361,7 +361,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
 {
     unsigned char *pkt;
 
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     if (len <= 0 || len > 0x45) {
@@ -398,11 +398,11 @@ void Sci2Card::GetResponsePayload(void *payload)
  * frame were sent and the reader had to be asked again. */
 unsigned char Sci2Card::ForceFailState()
 {
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     StartCommand();
-    m_state = 3;
+    m_state = SCI2CARD_SEND_ENQ;
     return 1;
 }
 
@@ -410,7 +410,7 @@ unsigned char Sci2Card::SendCmdOptions(unsigned char a, unsigned char b)
 {
     unsigned char data[3];
 
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     data[0] = (a == 1) ? '0' : '2';
@@ -429,7 +429,7 @@ unsigned char Sci2Card::SendCmdOptions(unsigned char a, unsigned char b)
 
 unsigned char Sci2Card::SendCmdCleaning()
 {
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     if (BuildPacket(m_txBuf, &m_txLen, 2, 0xB0, 0, 0) == 1) {
@@ -441,7 +441,7 @@ unsigned char Sci2Card::SendCmdCleaning()
 
 unsigned int Sci2Card::Eject()
 {
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     if (BuildPacket(m_txBuf, &m_txLen, 2, 0x80, 0, 0) == 1) {
@@ -453,7 +453,7 @@ unsigned int Sci2Card::Eject()
 
 unsigned char Sci2Card::SendCmdSpace()
 {
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     if (BuildPacket(m_txBuf, &m_txLen, 2, 0x20, 0, 0) == 1) {
@@ -467,7 +467,7 @@ unsigned char Sci2Card::SendCmdRetry(unsigned char flag)
 {
     unsigned char data;
 
-    if (m_state != 0) {
+    if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
     data = '0';
@@ -496,7 +496,8 @@ unsigned char Sci2Card::GetResponseStatus(unsigned char *status1, unsigned char 
 /* The reply's three status bytes are ASCII digits and letters. The tests
  * compare them with integer values (written as hex here): with character
  * literals C++ compares signed (`cmpwi`) where the target has `cmplwi`. */
-unsigned char Sci2Card::IsStatus3Zero()
+/* status 3 '0': the command finished ('3' is busy: Tick asks again) */
+unsigned char Sci2Card::IsCommandDone()
 {
     return m_status[2] == 0x30;
 }
@@ -586,7 +587,7 @@ unsigned char Sci2Card::IsIdleOrExhausted()
     if (m_retry < 0) {
         return 1;
     }
-    if (m_state != 5 && m_state != 0) {
+    if (m_state != SCI2CARD_HALTED && m_state != SCI2CARD_IDLE) {
         return 0;
     }
     return 1;

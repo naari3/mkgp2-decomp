@@ -22,7 +22,7 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
             Sci2Card_SetFailCode();
             return 1;
         }
-        if (Sci2Card_IsStatus3Zero(card) == 1) {
+        if (Sci2Card_IsCommandDone(card) == 1) {
             if (Receipt_Advance() == 1) {
                 g_cardCmdBusy = 0;
                 g_cardPrintErrorCode = CARDRW_OK;

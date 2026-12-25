@@ -54,7 +54,7 @@ int CardSave_Tick_PollCleaningResult(void)
         g_cardCmdSubStep = 5;
         return 1;
     }
-    if (Sci2Card_IsStatus3Zero(card) == 1) {
+    if (Sci2Card_IsCommandDone(card) == 1) {
         g_cardCmdBusy = 0;
         g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;

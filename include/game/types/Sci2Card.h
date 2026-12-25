@@ -13,6 +13,16 @@
 struct Sci2Port;
 #endif
 
+/* Sci2Card::m_state, the steps of one command exchange (Sci2Card::Tick). */
+enum Sci2CardState {
+    SCI2CARD_IDLE = 0,      /* no command running; the senders accept one */
+    SCI2CARD_SEND = 1,      /* send the queued frame */
+    SCI2CARD_WAIT_ACK = 2,  /* wait for ACK (0x06); anything else resends */
+    SCI2CARD_SEND_ENQ = 3,  /* ask for the reply (ENQ, 0x05) */
+    SCI2CARD_RECV = 4,      /* read the reply; status "03" (busy) asks again */
+    SCI2CARD_HALTED = 5     /* treated as idle; nothing sets it */
+};
+
 typedef struct Sci2Card {
 #ifdef __cplusplus
     Sci2Card();
@@ -36,7 +46,7 @@ typedef struct Sci2Card {
     unsigned char SendCmdRetry(unsigned char flag);
     unsigned char GetResponseStatus(unsigned char *status1, unsigned char *status2,
                                     unsigned char *status3);
-    unsigned char IsStatus3Zero();
+    unsigned char IsCommandDone();
     unsigned char IsNoCard();
     unsigned char IsCardInside();
     unsigned char IsCardEmpty();
@@ -65,7 +75,7 @@ typedef struct Sci2Card {
      * is a guess). */
     inline void StartCommand()
     {
-        m_state = 1;
+        m_state = SCI2CARD_SEND;
         ClearRx();
         m_retry = 8;
     }

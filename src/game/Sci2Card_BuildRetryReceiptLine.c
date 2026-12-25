@@ -104,7 +104,7 @@ extern unsigned char Sci2Card_IsPrinterError(Sci2Card *card);
 extern unsigned char Sci2Card_IsSystemError(Sci2Card *card);
 extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
 #include "game/BootDispatcher.h"
-extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
+extern unsigned char Sci2Card_IsCommandDone(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
 extern int Sci2Card_BuildRetryReceiptLine(int line);
 #include "game/Sci2Card_PrintReceipt.h"
@@ -238,7 +238,7 @@ static inline unsigned char Receipt_PollState(void) {
             Sci2Card_SetFailCode();
             return 1;
         }
-        if (Sci2Card_IsStatus3Zero(card) == 1) {
+        if (Sci2Card_IsCommandDone(card) == 1) {
             if (Receipt_Advance() == 1) {
                 g_cardCmdBusy = 0;
                 g_cardPrintErrorCode = CARDRW_OK;
@@ -868,7 +868,7 @@ static inline unsigned char CardSM_ReceiptPoll(void)
             Sci2Card_SetFailCode_p2();
             return 1;
         }
-        if (Sci2Card_IsStatus3Zero(card) == 1) {
+        if (Sci2Card_IsCommandDone(card) == 1) {
             if (Receipt_Advance_p2() == 1) {
                 g_cardCmdBusy = 0;
                 g_cardPrintErrorCode = CARDRW_OK;

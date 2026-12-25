@@ -119,6 +119,7 @@ Sci2Card_IsStatus2One	Sci2Card_IsCardUnusable
 Sci2Card_IsStatus1Zero	Sci2Card_IsNoCard
 Sci2Card_IsStatus1OneTwoThree	Sci2Card_IsCardInside
 Sci2Card_IsStatus1OneTwoThree_p12	Sci2Card_IsCardInside_p12
+Sci2Card_IsStatus3Zero	Sci2Card_IsCommandDone
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
