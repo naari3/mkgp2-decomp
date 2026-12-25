@@ -1,6 +1,6 @@
 # old	new	why (names chosen by reading the users; python3 tools/data_names.py apply --manual)
 lbl_8041AC24	g_itemDescriptorTable	ItemDescriptor[] indexed by item kind/class (radius, anims): ItemCollision_Check, SpriteSlot anim lookups
-lbl_8041CBA8	g_itemClassTable	ItemClassEntry[] returned by GetItemDataEntry; ItemClass_GetFlagByte0/1, alias slots copied by ItemTable_PopulateAliasedSlots
+lbl_8041CBA8	g_itemClassTable	ItemClassEntry[] returned by GetItemDataEntry; ItemClass_IsSelectable / GetCategory, alias slots copied by ItemTable_PopulateAliasedSlots
 lbl_805DF468	g_drawEffectSlots	slot pool of DrawEffect_Spawn*/DrawEffect_TickAndCull
 lbl_80638300	g_itemObjectManager	the ItemObject pool (0x1EC each) plus manager fields: ItemObjectManager_*, ItemObject_AllocFromPool
 lbl_805A5EA0	g_operationClock	OperationClockState used by OperationClock_Commit/GetLifetimeSeconds
