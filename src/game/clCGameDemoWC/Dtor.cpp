@@ -7,9 +7,7 @@
 extern "C" {
 const char *g_challengeMapWCFile = "WC_challenge_map.dat";
 const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
-void KartItem_CancelAndQueueDefault(KartDriver *);
-void SetAnimWallHitA(KartDriver *);
-void SetAnimWallHitB(KartDriver *);
+#include "game/KartItem.h"
 }
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"

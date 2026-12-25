@@ -36,7 +36,6 @@ extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, fl
 static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
-extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 
 #define ITEM(sub, i) ((sub)->items[i])
 #define WORK(o) ((ItemWorkCommon *)(o)->work)

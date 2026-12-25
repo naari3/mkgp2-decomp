@@ -4670,7 +4670,7 @@ void PlayerData_ResetForFlow(void)
 
 
 /* ==== PlayerData_GetUnlockedItemIdByIndex_U8.c ==== */
-extern int PlayerData_ResolveUnlockedIdByIndex(void *playerData, int index);
+#include "game/PlayerData.h"
 
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 {

@@ -32,7 +32,7 @@ extern "C" /* Local ABI views, recovered from the complete dispatch disassembly.
 struct Matrix4 { float m[4][4]; };
 extern "C" {
 #include "game/ItemAlias.h"
-void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
+#include "game/DrawEffectCoinFx.h"
 void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -54,10 +54,8 @@ static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffec
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 #ifdef __MWERKS__
-void Effect_TwoChildRotate_FromPhase150(DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_TwoChildRotate_FromPhase150(DrawEffect *, Vec *, float, float);
 static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *effect, Vec position, float scale, float alpha) { Effect_TwoChildRotate_FromPhase150(effect, &position, scale, alpha); }
 #define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
 #endif

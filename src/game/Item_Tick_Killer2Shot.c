@@ -27,7 +27,7 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
-extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
@@ -149,7 +149,6 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
-extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, void *m);
 extern char g_itemCenterJointName[];
 
 void Item_Tick_Killer2Shot(ItemObject *self)

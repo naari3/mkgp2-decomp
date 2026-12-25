@@ -35,7 +35,7 @@ void *AmBoot_GetRenderMode(int);
 void AmCoin_SetCreditMax(int);
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
-void AcLib_Update();
+#include "game/acLib.h"
 void SceneFlow_InitCleanupList();
 void SceneFlow_SetCleanupTag(int);
 void *OSGetArenaHi();

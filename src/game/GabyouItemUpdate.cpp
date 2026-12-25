@@ -23,8 +23,7 @@ void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject
 struct KartDriver;
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-int ItemHitRegistry_AddEntry(ItemObject *);
-unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
+#include "game/ItemHitRegistry.h"
 void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);

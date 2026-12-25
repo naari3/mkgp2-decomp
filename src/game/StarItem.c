@@ -15,7 +15,7 @@
 typedef Vec BurstVec3;
 
 #include "game/DrawEffectSpawn.h"
-extern void Effect_DustScatter_Update(struct DrawEffect *);
+#include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it

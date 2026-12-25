@@ -40,7 +40,7 @@ extern void HSD_FObjForceLinearInterp(int);
 extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
-extern void *ChallengeDemo_Create(void);
+#include "game/ChallengeDemo_Create.h"
 extern void PlayerData_RefreshDerivedStats(clRankLog *rec);
 extern void card_force_backup_now(void);
 #include "game/clDrawManager.h"
