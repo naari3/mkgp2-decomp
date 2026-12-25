@@ -1,4 +1,5 @@
 #include "game/clGame.h"
+#include "game/GameIds.h"
 /*
  * The course path data singleton @ 0x801DC510..0x801DC630: the empty path
  * debug draw, the path lookup for the current round, and the release and
@@ -34,7 +35,7 @@ void *PathData_GetByContext(void *self, int variant) {
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
 
-    if (cup < 1 || cup >= 9) {
+    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         return kDummyOnePointPath;
     }
     if (longRound < 0 || longRound >= 2) {
