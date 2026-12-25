@@ -75,7 +75,7 @@ typedef struct HSDObj {
 
 
 #include "game/clRom.h"
-void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
+#include "sysdolphin/baselib/archive.h"
 HSDObj *HSD_CObjLoadDesc(void *desc);
 float HSD_CObjGetNear(HSDObj *cobj);
 float HSD_CObjGetFar(HSDObj *cobj);

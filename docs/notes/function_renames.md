@@ -3166,3 +3166,4 @@ callers stay void *.
 2026-12-25 (lane 1): src/sysdolphin/baselib/tobj.c: 2 file(s) include sysdolphin/baselib/tobj.h instead of their own copies of its functions' declarations (car.cpp, clCSSceneAttract.cpp).
 2026-12-25 (lane 1): src/sysdolphin/baselib/initialize.c: 2 file(s) include sysdolphin/baselib/initialize.h instead of their own copies of its functions' declarations (BootDispatcher.cpp, shadow.cpp).
 2026-12-25 (lane 1): src/sysdolphin/baselib/class.c: 1 file(s) include sysdolphin/baselib/class.h instead of their own copies of its functions' declarations (DListUtil.c).
+2026-12-25 (lane 1): src/sysdolphin/baselib/archive.c: 4 file(s) include sysdolphin/baselib/archive.h instead of their own copies of its functions' declarations (DVDLoad.c, LObjList.cpp, Scene3D.c, clNormal3D.cpp).
