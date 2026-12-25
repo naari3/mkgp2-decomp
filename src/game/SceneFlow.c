@@ -13,7 +13,7 @@ typedef struct SceneCleanupNode {
 SceneCleanupNode g_sceneCleanupTail;
 SceneCleanupNode g_sceneCleanupHead;
 int g_sceneFlowCleanupTag;
-extern unsigned char g_playDemoActive;
+#include "game/PathManager.h"
 
 int SceneFlow_DefaultGetZero(void) {
     return 0;

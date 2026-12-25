@@ -7536,10 +7536,40 @@ instructions alone, before and after register allocation. In a longer block
 a register move always goes before `addi` and `li` when nothing depends on
 it. A target with `addi; addi; mr; li` therefore had a block border in the
 middle that is gone from the final code: a test whose compare and branch were
-both removed after the blocks were last merged. CardData_InitDefaults showed
-one such test (a finished unrolled loop's counter compared with its end).
-Open in clRipple's MorphNode constructor; DrawEffectKartFx has the same sign.
+both removed after the blocks were last merged. That test is a finished
+unrolled loop's counter compared with its end: see the next section. It was
+the case in CardData_InitDefaults, clRipple's MorphNode constructor and
+DrawEffectKartFx's EffectItemChainIndicator_Tick.
 `-opt noschedule` on a copy of the unit shows the source order at once.
+
+## Statements repeated for [0] and [1] were a loop (12-25 12:15Z, fable thread)
+
+Three marks that thousands of register and order variants had not moved went
+away at the first attempt when a pair of statements became a short loop. MWCC
+unrolls the loop completely, so the code looks the same as the pair, but the
+loop adds a hoisted address, a counter and a block border that change
+numbering and scheduling of the code around it.
+
+- DList_GetPObjWorldQuads: `pos[0] = pos[1]; pos[1] = pos[2];` component by
+  component is `for (i = 0; i < 2; ++i) { pos[i].x = pos[i + 1].x; ... }`. One
+  load came straight from the stack (`20(r1)`) and its neighbours through a
+  register: that is the first pass of an unrolled loop. A struct around the
+  index, two address locals and a pointer cast went with the mark.
+- EffectItemChainIndicator_Tick: ends[0] into matrix column 2 and ends[1] into
+  column 3 is a loop over the two ends. Sign: `addi rA, r1, N` ahead of a
+  register move in front of the enclosing loop.
+- MorphNode::MorphNode: the last step (`handles[i]->verts = copy[i]; ...` for
+  both sides) is a loop. The effect was far away: the main loop, 60
+  instructions earlier, then matches with everything indexed by `i`, without
+  any cursor. Writing the clears or the null checks as loops changes nothing.
+
+So when a function handles 2 to 4 equal things anywhere, write each such run
+as a loop, one run at a time and in combinations (`int` counter, own
+variable), before looking at the marked statement itself. Did not help:
+clNormal3D (1500 forms of its helpers), clEnemyThink's two rear contacts
+(1008), clDNStartDino's ember position (72, component loops), clGame's
+constructor (another 750, 56 lines at best with an `unsigned int` counter in
+the slot loop: what is left is which copy of the pool address each field uses).
 
 ## The whole loop in one inline, indexed on the global (12-25 11:50Z, fable thread)
 
@@ -9563,7 +9593,7 @@ value fetched through an inline.
 Scheduler ranks seen in traces (pre-RA tiebreak, lower first): MR 0, STW 1,
 ADDI / OR 2, LWZ 3, LI 4. A plain copy `a = b` between two locals is
 therefore issued before address computations and constants of the same
-block whatever the statement order (clRipple's MorphNode cursor mark).
+block whatever the statement order.
 
 ## Saved registers handed out by cost: count the merged copies (12-24)
 

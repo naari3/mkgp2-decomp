@@ -9,10 +9,9 @@
 #include "game/types/clCamera.h"
 #include "game/types/clNormal3D.h"
 extern "C" {
-void SpriteHandle_ResetAll();
+#include "game/SpriteHandle.h"
 void GXDrawDone();
 #include "game/clNormal3D.h"
-void SpriteHandle_DrawAllLayersThunk2();
 void HSD_StateInvalidate(int);
 }
 #include "game/Scene_8015B790_private.h"

@@ -39,4 +39,16 @@ int isJapanese(void);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern float g_flashUpAngle;
+extern signed char g_flashUpAngleInit;
+extern unsigned char g_memoryManagerReady;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_BOOTDISPATCHER_H */

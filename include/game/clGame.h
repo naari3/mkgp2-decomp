@@ -120,4 +120,22 @@ extern "C++" { class clGame; }
 extern "C" clGame *g_clGameInstance;
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct clCamera;
+extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
+extern unsigned char g_attractKind13Seen;
+extern int g_battleLoadDone;
+extern unsigned char g_cardUse;
+extern int g_courseObjectLap;
+extern struct clCamera *g_courseScene3D;
+extern unsigned char g_lakituDropStarted;
+extern int g_raceFrameCounterLo2digits;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLGAME_H */

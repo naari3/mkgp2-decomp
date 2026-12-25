@@ -71,12 +71,7 @@ struct ItemPose {
     float scale;
 };
 
-/* One unlockable item of the coin mileage table. */
-struct MilageItem {
-    int coins;
-    int type;
-    int id;
-};
+#include "game/CoinMilestone.h"
 
 struct Int5 {
     int v[5];
@@ -111,29 +106,13 @@ void TexMgr_Apply(void *mgr);
 #include "game/CardSession.h"
 void CardSession_AbortForService(void);
 #include "game/CardReward.h"
-int GetCoinMilageBeforeRace(void);
-int GetExtraBattleBonus(void);
-int GetBattleBonus(void);
-int GetPositionBonus(void);
-int GetWinBonus(void);
-int GetBaseCoins(void);
-int CoinMilestone_PopUnlocked(void);
-void CheckEarnedCoinMilestones(PlayerData *pd);
-short CoinTicket_GetAnimId(int i);
-const char *CoinTicket_GetText(int id);
-int CoinMilestone_GetChara(int id);
-int CoinMilestone_GetTicket(int id);
 int CoinMilestone_FindIndex(int coins);
-MilageItem *CoinMilestone_Get(int index);
 #include "game/clCSOrgKartModel.h"
 int ItemUnlockGrid_FindRow(int id);
 #include "game/ItemTables.h"
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
-void AddCoinsFromExtraStage(void);
-void CalcEarnedCoins(void);
-int GetEarnedCoins(void);
-int GetCoinCount(void);
+#include "game/CoinMilage.h"
 #include "game/PlayerData.h"
 void AddCoinMilage(PlayerData *pd, int coins);
 }
@@ -323,7 +302,7 @@ struct ItemWnd {
     int state;
     int timer;
     int sub;
-    MilageItem *entry;
+    CoinMilestone *entry;
     int itemId;
     clCSModel *kart;
     clCSOrgKartModel *item;
@@ -350,7 +329,7 @@ struct ItemWnd {
             item = 0;
         }
     }
-    void Setup(int n, MilageItem *e);
+    void Setup(int n, CoinMilestone *e);
     void Update();
     void Open();
     void ShowKart();
@@ -1103,10 +1082,10 @@ void ItemWnd::ShowTicket() {
         }
         spr[1] = new Sprite(0x1B3, 1, 0);
         spr[1]->SetPos(320.0f, 258.0f);
-        spr[1]->SetAnimParam(0xC3F, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->id)));
+        spr[1]->SetAnimParam(0xC3F, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
-        SetTicketText(this, CoinTicket_GetText(entry->id));
+        SetTicketText(this, CoinTicket_GetText(entry->param));
         TexMgr_ApplyAlign(&texts[0]);
         TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x60, -1));
         TexMgr_ApplyAlign(&texts[1]);
@@ -1165,7 +1144,7 @@ void ItemWnd::ShowOther() {
             spr[1] = 0;
         }
         ResCtrl_Clear(&label);
-        const char *name = Chara_GetName(CoinMilestone_GetChara(entry->id), -1);
+        const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param), -1);
         if (entry->type == 3) {
             TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x61, -1), name);
             TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x62, -1));
@@ -1901,7 +1880,7 @@ void clCSSceneCoinMilage::StateSum() {
     }
     sum->value = counter;
 }
-void ItemWnd::Setup(int n, MilageItem *e) {
+void ItemWnd::Setup(int n, CoinMilestone *e) {
     if (e != 0) {
         coins = n;
         entry = e;
@@ -1938,7 +1917,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
             TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 2));
             TexMgr_Apply(&tmp);
         } else if (e->type == 3 || e->type == 4) {
-            int k = CoinMilestone_GetChara(entry->id);
+            int k = CoinMilestone_GetChara(entry->param);
             if (item) {
                 delete item;
                 item = 0;
@@ -1956,9 +1935,9 @@ void clCSSceneCoinMilage::StateItems() {
     if (wnd->state == ItemWnd::STATE_IDLE) {
         unsigned char end = 0;
         if (itemIndex != CoinMilestone_FindIndex(milage)) {
-            MilageItem *e = CoinMilestone_Get(itemIndex);
+            CoinMilestone *e = CoinMilestone_Get(itemIndex);
             if (e != 0) {
-                wnd->Setup(e->coins, e);
+                wnd->Setup(e->threshold, e);
                 itemIndex++;
                 SoundMgr_Play(0x22);
             } else {
@@ -2022,7 +2001,7 @@ void clCSSceneCoinMilage::StateNext() {
         int i = CoinMilestone_FindIndex(milage);
         if (i >= 0) {
             unsigned char found = 0;
-            MilageItem *e;
+            CoinMilestone *e;
             for (;;) {
                 e = CoinMilestone_Get(i);
                 if (e == 0) {
@@ -2039,8 +2018,8 @@ void clCSSceneCoinMilage::StateNext() {
                 i++;
             }
             if (found == 1) {
-                DebugPrintf("Next coin is %d, num : %d, afterCoin : %d\n", e->coins - milage, e->coins, milage);
-                next->Start(e->coins - milage);
+                DebugPrintf("Next coin is %d, num : %d, afterCoin : %d\n", e->threshold - milage, e->threshold, milage);
+                next->Start(e->threshold - milage);
             }
         }
     }

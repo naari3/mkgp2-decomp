@@ -45,7 +45,7 @@ unsigned char clStream_IsPlaying(int ch);
 int ClSound_GetBgmVolume(void);
 #include "game/UISeHelpers.h"
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
-const char *GetTextureByIdAndLang(unsigned int id, int lang);
+#include "game/GetTextureByIdAndLang.h"
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
@@ -54,7 +54,7 @@ extern ItemColor *ItemClass_GetColor(int);
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
 class clRankLog;
-const char *get_title_name_global(clRankLog *log);
+#include "game/RankLog.h"
 
 }
 

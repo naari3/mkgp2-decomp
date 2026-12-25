@@ -51,7 +51,7 @@ extern "C" {
 struct HSD_JObj;
 struct HSD_JObj;
 float Vec3_Magnitude(float *v);
-extern float g_kartSteerStep;
+#include "game/KartJointData.h"
 }
 
 int KartPreview::Update(float target) {
@@ -311,16 +311,6 @@ extern "C++" KartPreview::~KartPreview()
 
 
 extern "C" {
-extern char *chara_mario_hand_fin_joint[];
-extern char *chara_mario_hand_goo_joint[];
-extern char *chara_mario_hand_pa_joint[];
-extern char *chara_mario_r_hand_null_joint[];
-extern char *mario_cart_body_joint[];
-extern char *mario_cart_engine_joint[];
-extern char *mario_cart_tire_fl_joint[];
-extern char *mario_cart_tire_fr_joint[];
-extern char *mario_cart_tire_rl_joint[];
-extern char *mario_cart_tire_rr_joint[];
 }
 
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {

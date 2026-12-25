@@ -4478,7 +4478,13 @@ clGame::clGame() {
      * a do-while from 0 all differ the same way. int/long flips of the 18
      * names the constructor reaches (typeclimb.py, 12348 sets): no change.
      * 12-25: another 550 forms (field order, slot by reference or pointer,
-     * counter types) do not improve on the plain loop's shape. */
+     * counter types) do not improve on the plain loop's shape.
+     * 12-25 12:15Z: with `for (unsigned int i = 0; i < 7; ++i)` the first
+     * store and all registers are right; 56 lines are left, all of them
+     * which copy of the pool address is used (the target takes r6, left
+     * from SetDefaultCourseParams' loop, for every field that loop writes
+     * and r25 for unused0C; here everything goes through r25). 4000 forms
+     * of the two loops and of the others here: 56 at best. */
     g_raceKartSlots[0].driverId = 6;
     g_raceKartSlots[slot].charId = 1;
     g_raceKartSlots[slot].unused08 = 1;
@@ -4579,7 +4585,7 @@ void ProcessSystemTick(const char *msg) {
  * first call also resets the ranking table. */
 
 
-extern unsigned char g_cardUse;
+#include "game/ItemSelectAllowedPrivate.h"
 extern unsigned char clGame_bss_806D12AE;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];

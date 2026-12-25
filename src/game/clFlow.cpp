@@ -140,18 +140,17 @@ void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
 #include "game/ItemSelectChildSprite.h"
 extern "C"{
-void JobRunner_Destroy();
-void CupRoundTable_Destroy();
+#include "game/clYokome.h"
+#include "game/CupRoundTable.h"
 #include "game/DisplayBuffer.h"
 int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
-void CupRoundTable_GetInstance();
 void JobRunner_GetInstance();
-void SetTableVariant(int);
+#include "game/AIItemSlot.h"
 void SpriteHandle_ResetAll();
 #include "game/clRom.h"
-void __dt__11clJobRunnerFv(void *, int);
+#include "game/ObjectBase.h"
 }
 #include "game/FlowScene.h"
 /* The flow scenes (each defined in its own unit), seen here only to be
@@ -458,7 +457,7 @@ void GXDrawDone();
 void SpriteHandle_ResetAll();
 
 int FlowTimer_UpdateDigits();
-int CreditMgr_GetCoinsPerCredit(int);
+#include "game/CreditMgr.h"
 extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, g_flowCoinPlayer;
 extern signed char g_flowHintFade;
 extern signed char g_flowCaptionState;
@@ -1150,7 +1149,6 @@ extern "C" {
 extern Sprite *g_flowCoinSprite;
 extern int g_flowCoinPlayer;
 extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
-int CreditMgr_GetCoinsPerCredit(int);
 }
 
 extern "C" void FlowCoinDisplay_Show(int player) {

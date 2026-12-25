@@ -41,7 +41,7 @@ int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 #include "game/MenuInputEnable.h"
 
 int clFlowEntryBT::Step() {
-    SetSyncTarget(0x32);
+    SetSyncTarget(FLOW_ENTRY_BT + 1);
     if (waiting) {
         if (PcbSync_CountPeersAtSyncTargetPair_0_or_1() == 0) {
             delete dialog;
@@ -197,7 +197,7 @@ clFlowEntryBT::~clFlowEntryBT() {
 }
 
 clFlowEntryBT::clFlowEntryBT() {
-    SetSyncTarget(0x32);
+    SetSyncTarget(FLOW_ENTRY_BT + 1);
     SetLocalPcbRole(5);
     waiting = 1;
     startTime = OSGetTime();

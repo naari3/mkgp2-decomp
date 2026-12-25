@@ -1010,22 +1010,7 @@ static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
 
 
 #include "game/ItemClassTable.h"
-extern float g_kartAnimUseItemSpeed;
-extern float g_kartAnimUseItemBlendIn;
-extern float g_kartAnimUseItemBlendOut;
-extern float g_kartAnimUseItemWeight;
-extern float g_kartAnimUseCat0BSpeed;
-extern float g_kartAnimUseCat0BBlendIn;
-extern float g_kartAnimUseCat0BBlendOut;
-extern float g_kartAnimUseCat0BWeight;
-extern float g_kartAnimUseCat01Speed;
-extern float g_kartAnimUseCat01BlendIn;
-extern float g_kartAnimUseCat01BlendOut;
-extern float g_kartAnimUseCat01Weight;
-extern float g_kartAnimUseCat09Speed;
-extern float g_kartAnimUseCat09BlendIn;
-extern float g_kartAnimUseCat09BlendOut;
-extern float g_kartAnimUseCat09Weight;
+#include "game/KartJointData.h"
 /* 0x8003E41C (game/SetAnimState.c): every kart view below passes its kart. */
 void SetAnimState(void *self, int state, int param, unsigned char loop,
 float speed, float blendIn, float blendOut, float weight);
@@ -1212,10 +1197,6 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
     return 1;
 }
 
-extern float g_kartAnimHoldShellSpeed;
-extern float g_kartAnimHoldShellBlendIn;
-extern float g_kartAnimHoldShellBlendOut;
-extern float g_kartAnimHoldShellWeight;
 static inline int GetItemKind(int id) {
     return ItemClass_LookupBounded(id)->category;
 }
@@ -1346,18 +1327,6 @@ int KartMovement_GetCurrentItemId(KartDriver *km) {
 }
 
 #include "game/types/CharacterData.h"
-extern float g_kartAnimJumpSpeed;
-extern float g_kartAnimJumpBlendIn;
-extern float g_kartAnimJumpBlendOut;
-extern float g_kartAnimJumpWeight;
-extern float g_kartAnimWallHitSpeed;
-extern float g_kartAnimWallHitBlendIn;
-extern float g_kartAnimWallHitBlendOut;
-extern float g_kartAnimWallHitWeight;
-extern float g_kartAnimKnockdownSpeed;
-extern float g_kartAnimKnockdownBlendIn;
-extern float g_kartAnimKnockdownBlendOut;
-extern float g_kartAnimKnockdownWeight;
 CharacterData *GetCharacterDataEntry(int id);
 
 void KartMovement_ResetOnTimeout(KartDriver *kart) {
@@ -1474,18 +1443,6 @@ typedef int s32;
 #include "game/types/HSD_JObj.h"
 struct ItemEffectBus;
 struct KartHelper;
-extern float g_kartAnimFireballHitSpeed;
-extern float g_kartAnimFireballHitBlendIn;
-extern float g_kartAnimFireballHitBlendOut;
-extern float g_kartAnimFireballHitWeight;
-extern float g_kartAnimHitSideSpeed;
-extern float g_kartAnimHitSideBlendIn;
-extern float g_kartAnimHitSideBlendOut;
-extern float g_kartAnimHitSideWeight;
-extern float g_kartAnimHitFrontSpeed;
-extern float g_kartAnimHitFrontBlendIn;
-extern float g_kartAnimHitFrontBlendOut;
-extern float g_kartAnimHitFrontWeight;
 
 int KartReaction_Front(KartDriver *self) {
     if (self->animLoop == 0) {
@@ -1980,7 +1937,6 @@ void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *);
 float (*CObj_GetViewMatrix_Cached(struct clCamera *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
-#include "game/KartJointData.h"
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
 static inline unsigned char MatrixDirty(HSD_JObj *joint) {
@@ -2397,16 +2353,6 @@ JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 }
 extern "C"{
 extern int g_kartStartSlot; extern clShadow *g_raceCamera;
-extern const char *chara_mario_head_null_joint[];
-extern const char *mario_cart_ground_fl_joint[];
-extern const char *mario_cart_ground_fr_joint[];
-extern const char *mario_cart_ground_rl_joint[];
-extern const char *mario_cart_ground_rr_joint[];
-extern const char *mario_cart_info_null_joint[];
-extern const char *mario_cart_muffler_l_joint[];
-extern const char *mario_cart_muffler_r_joint[];
-extern const char *mario_cart_position_joint[];
-extern const char *mario_cart_teresa_null_joint[];
 
 }
 extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float (*matrix)[4], int slot, int unused, int mode) {
