@@ -247,7 +247,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
@@ -374,7 +374,7 @@ void Item_Tick_Kamen(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);

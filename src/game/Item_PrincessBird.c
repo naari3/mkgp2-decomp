@@ -243,7 +243,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 self->velocity.y = 0.0f;
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
@@ -320,7 +320,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

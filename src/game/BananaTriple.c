@@ -477,7 +477,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
             if ((int)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Item_PopUp(self, 0.1f);
                 Item_React(self, 4);
                 return;
@@ -614,7 +614,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         SpriteSlot_Container_Free(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     if (state->applyTransform) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);

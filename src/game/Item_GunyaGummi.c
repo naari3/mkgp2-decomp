@@ -318,7 +318,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             Item_PopUp(self, 0.05f);
             sePos = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
@@ -488,7 +488,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

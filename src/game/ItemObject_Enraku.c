@@ -345,7 +345,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (w->eff != 0) {

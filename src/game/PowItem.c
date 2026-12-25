@@ -378,7 +378,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
              * each of the 28 declaration positions it is 61 lines or more. */
             sub->child = (ItemObject *)(long)(j = 0);
             if (self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Item_PopUp(self, 0.2f);
                 posD = self->position;
                 SoundMgr_PlaySE_Positional(0x8e, &posD, 0);
@@ -565,7 +565,7 @@ void PowItem_Update(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (sub->u00.matrixEnabled != 0) {
         Matrix4_Identity(mtx);
         Mtx44_Scale_Uniform(self->scale, mtx, mtx);

@@ -462,7 +462,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Item_PopUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_StartSpriteAnim(self, 0);
@@ -568,7 +568,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     scale = sScaleInit;
     if (self->sprite.anim == 1) {

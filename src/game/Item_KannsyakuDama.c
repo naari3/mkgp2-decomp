@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
@@ -308,7 +309,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);

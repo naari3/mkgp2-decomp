@@ -381,7 +381,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Item_PopUp(self, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
@@ -456,7 +456,7 @@ void Item_Tick_BossGaraga(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

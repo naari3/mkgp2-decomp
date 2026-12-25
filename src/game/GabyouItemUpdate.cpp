@@ -223,7 +223,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
+            Item_ApplyHitImpulse(item);
             Item_PopUp(item, 0.2f);
             Item_React(item, 4);
             return;
@@ -314,7 +314,7 @@ void GabyouItem_Update(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     if (context->u00.matrixEnabled != 0) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);

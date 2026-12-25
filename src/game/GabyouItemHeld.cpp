@@ -672,7 +672,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
     switch (item->kind) {

@@ -430,7 +430,7 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

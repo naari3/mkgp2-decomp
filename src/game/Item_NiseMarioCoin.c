@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/Item.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
@@ -287,7 +288,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

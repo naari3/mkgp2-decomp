@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
@@ -280,7 +281,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if (self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
@@ -411,7 +412,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     transformRot = self->rotation;
     transformPos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &transformPos, &transformRot, self->scale);

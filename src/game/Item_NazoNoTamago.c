@@ -315,7 +315,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     {
         Vec pos;
         Vec rot;

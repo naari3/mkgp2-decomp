@@ -1,5 +1,6 @@
 /* ---- Item_BikuuriBall.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
@@ -225,7 +226,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);

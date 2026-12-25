@@ -1,4 +1,5 @@
 #include "game/types/BoomerangWork.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
@@ -293,7 +294,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                     w->sub->hitState = ITEMHIT_OFF;
                 }
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 self->velocity.y = 1.0f;
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
@@ -431,7 +432,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 w->sub->hitState = ITEMHIT_OFF;
             }
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             self->velocity.y = 1.0f;
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
@@ -552,7 +553,7 @@ void BoomerangItem_Tick(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (w->thrown != 0) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);

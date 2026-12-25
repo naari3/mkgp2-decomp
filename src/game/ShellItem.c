@@ -359,7 +359,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((int)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Item_PopUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
                 Item_React(self, 4);
@@ -444,7 +444,7 @@ void ShellItem_Update(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;

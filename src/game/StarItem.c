@@ -505,7 +505,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             if (item->hitSource == 1) {
-                Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
+                Item_ApplyHitImpulse(item);
                 Item_PopUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);
@@ -612,7 +612,7 @@ void StarItem_Tick(ItemObject *item)
         return;
     }
 
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     {
         Vec pos, rot;
         Item_PlaceSprite(item);

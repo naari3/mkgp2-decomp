@@ -318,7 +318,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             sub->smoke = 0;
             if ((int)self->hitSource == 1) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Item_PopUp(self, 0.2f);
                 Item_React(self, 4);
             } else {
@@ -504,7 +504,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     JointByName_GetMatrix4x4Transposed(m, &self->sprite, sChainJointName);

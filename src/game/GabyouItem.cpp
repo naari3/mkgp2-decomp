@@ -5,6 +5,7 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
@@ -556,7 +557,7 @@ void GabyouItem_Tick(ItemObject *item) {
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     if (context->timers[0] != 0) --context->timers[0];
     if (context->timers[1] != 0) --context->timers[1];

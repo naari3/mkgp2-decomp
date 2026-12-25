@@ -290,7 +290,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             if (item->hitSource == 1) {
                 Vec pos = item->position;
                 SoundMgr_PlaySE_Positional(0x86, pos, 0);
-                Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
+                Item_ApplyHitImpulse(item);
                 Item_PopUp(item, 0.1f);
                 Item_React(item, 4);
             } else {
@@ -392,7 +392,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     {
         Vec pos;
         Vec rotation = item->rotation;

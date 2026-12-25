@@ -13,10 +13,23 @@ extern "C" {
 extern int g_ccClass;
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
 float Vec3_ToYaw(const Vec *v);
+void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 void ItemTracker_SetTrackPhase(struct ItemObject *self, int phase);
 #ifdef __cplusplus
 }
 #endif
+
+/* Move the item by one frame of its velocity. */
+static inline void Item_Move(ItemObject *item)
+{
+    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+}
+
+/* Add the push of the hit that struck the item to its velocity. */
+static inline void Item_ApplyHitImpulse(ItemObject *item)
+{
+    Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
+}
 
 /* Throw the item up (it was hit): a fixed upward speed, and the ground
  * speed cut to `keep` of what it was. */

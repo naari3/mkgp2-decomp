@@ -207,7 +207,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (sub->u00.flag != 0) {
         Matrix4_Identity(m44);
         Mtx44_Scale_Uniform(self->scale, m44, m44);
@@ -333,7 +333,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         DrawEffect_FreeAndClear(&sub->fx);
         if (self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             Item_PopUp(self, 0.2f);
             Item_React(self, 4);
             return;

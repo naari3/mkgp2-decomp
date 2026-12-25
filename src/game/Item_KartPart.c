@@ -432,7 +432,7 @@ void Item_Tick_KartPart(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (w->applyTransform) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);

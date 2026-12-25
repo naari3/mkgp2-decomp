@@ -275,7 +275,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+                Item_ApplyHitImpulse(self);
                 Item_PopUp(self, 0.2f);
                 Item_React(self, 4);
                 return;
@@ -452,7 +452,7 @@ void Item_Tick_FireBall(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     w->frame = BuildOrientationFromYaw(0.10471973f + w->frame);
     s = 0.15f * (float)sin(w->frame) + 1.0f;
     if (w->applyTransform == 0) {

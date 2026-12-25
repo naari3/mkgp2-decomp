@@ -375,7 +375,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             Item_HitOff(item);
             if (item->hitSource == 1) {
                 PlayImpactSound(item);
-                Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
+                Item_ApplyHitImpulse(item);
                 Item_PopUp(item, 0.2f);
                 Item_React(item, 4);
             } else {
@@ -451,7 +451,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
     if (*(signed char *)&item->sprite.animated) {
