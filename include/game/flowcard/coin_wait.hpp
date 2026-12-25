@@ -82,8 +82,8 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
             self->state = CoinWait::STATE_SAVE;
             self->timeLeft = lbl_806D9AB0;
             FlowTimer_Set(lbl_806D9AB0);
-            if (PlayerData_HasItem(&g_playerData, 0x33, 0) == 1 || PlayerData_HasItem(&g_playerData, 0x3A, 0) == 1 ||
-                PlayerData_HasItem(&g_playerData, 0x3F, 0) == 1) {
+            if (PlayerData_HasItem(&g_playerData, ITEM_GOLD_BANANA, 0) == 1 || PlayerData_HasItem(&g_playerData, ITEM_GOLD_TARAI, 0) == 1 ||
+                PlayerData_HasItem(&g_playerData, ITEM_GOLD_KOURA, 0) == 1) {
                 clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_GOLD_ITEM);
             } else {
                 clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_BASIC_ITEM);
@@ -110,17 +110,17 @@ extern "C" inline void CoinWait_TickCardSave(CoinWait *self) {
             CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_BUY);
             break;
         case CARDRW_CARD_EMPTY:
-            self->SetError(0, 0x9F);
+            self->SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
             break;
         case CARDRW_ERR_EJECT_JAM:
         case CARDRW_ERR_SYSTEM:
-            self->SetError(55, 0x9C);
+            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            self->SetError(53, 0x9A);
+            self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            self->SetError(51, 0x9B);
+            self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_ERR_PRINTER:
             break;

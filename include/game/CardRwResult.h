@@ -78,4 +78,24 @@ enum ReceiptPart {
     RECEIPT_FULL = 3     /* lines 0-9 */
 };
 
+/* The error number the card screens show as E51..E55 (g_cardErrorCode,
+ * the card flow's errCode), and the caption texture shown with it. */
+enum CardErrorNo {
+    CARDERRNO_NONE = 0,
+    CARDERRNO_CARD_EMPTY = 1, /* CARDRW_CARD_EMPTY (clCardErrCheck) */
+    CARDERRNO_LINK = 51,    /* CARDRW_ERR_LINK */
+    CARDERRNO_WRITE = 52,   /* CARDRW_ERR_WRITE */
+    CARDERRNO_JAM = 53,     /* CARDRW_ERR_JAM, CARDRW_ERR_EJECT_JAM */
+    CARDERRNO_PRINTER = 54, /* CARDRW_ERR_PRINTER */
+    CARDERRNO_SYSTEM = 55   /* CARDRW_ERR_SYSTEM */
+};
+enum CardErrorTex {
+    CARDERRTEX_JAM = 0x9A,
+    CARDERRTEX_LINK = 0x9B,
+    CARDERRTEX_SYSTEM = 0x9C,
+    CARDERRTEX_WRITE = 0x9D,
+    CARDERRTEX_PRINTER = 0x9E,
+    CARDERRTEX_CARD_EMPTY = 0x9F /* shown with no number */
+};
+
 #endif /* GAME_CARDRWRESULT_H */

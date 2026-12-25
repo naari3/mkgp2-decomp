@@ -191,18 +191,18 @@ static inline bool CardEntry_EjectDone(CardEntry *self) {
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
         break;
     case CARDRW_CARD_EMPTY:
-        self->errTex = GetTextureByIdAndLang(0x9F, -1);
+        self->errTex = GetTextureByIdAndLang(CARDERRTEX_CARD_EMPTY, -1);
         self->state = CardEntry::STATE_ERROR;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
-        self->SetError(55, 0x9C);
+        self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         break;
     case CARDRW_ERR_JAM:
-        self->SetError(53, 0x9A);
+        self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
         break;
     case CARDRW_ERR_LINK:
-        self->SetError(51, 0x9B);
+        self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
         break;
     case CARDRW_OK:
         return false;
