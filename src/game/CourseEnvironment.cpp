@@ -9,6 +9,7 @@ C_REGION_BEGIN
 #include "game/ObjectChainRenderPrivate.h"
 #include "game/GameIds.h"
 #include "game/JObjInline.h"
+#include "game/JObjEvalInline.h"
 /* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
  * in front of the "jobj.h" strings, but ObjectChain_RenderInZRange reaches
  * the strings first. Something generated in front of it used 0.0f; its name
@@ -17,126 +18,31 @@ void ObjectChain_Unused(float *out) {
     *out = 0.0f;
 }
 
-/* fakematch (hand-expanded inlining): the four nested copies are the
- * compiler's own expansion of the function into itself, written out.
- * natural: the body once, the matrix through the jobj.h inline
- * (JObj_EvalIfDirtyAndGetMtxPtr as `inline`), and at the end
- *     HSD_JObj *next = Object_GetFirstChildJObj(obj, node);
- *     if (next) ObjectChain_RenderInZRange(cam, arg, next, obj, hi, lo);
- * That gives the same 265 instructions and the same inlining depth at every
- * level (assert + dirty test inline, then JObj_NeedsEval, JObj_EvalIfDirty,
- * JObj_EvalIfDirtyAndGetMtxPtr called), with r27 and r28 swapped between
- * `node` and the matrix pointer in the outermost level only (20 lines).
- * Reassigning `node` instead of `next` saves r26 as well (64 lines); the
- * order of the declarations, C or C++, and the accessor's return form do not
- * move the outer pair. Any extra node (`!= 0`, `const`) costs one level.
- * 12-24, colouring trace of the natural form: the saved registers go obj,
- * arg, cam, then the inner levels' temporaries (three take r28, two r27),
- * then the outer `mtx` (r27, the lowest one handed out that its neighbours
- * leave free), `next`, and `node` last (r28). For the target the outer
- * matrix pointer has to be coloured while only r28 is handed out, that is
- * ahead of the inner temporaries, so it is numbered above them here: a
- * named local of the outermost level cannot be. Tried without effect: the
- * pointer as a const local, the function compiled as C++, `next` const.
- * `node->mtx` read directly after an inline setup (no pointer local) and
- * the accessor repeated at each use change the size (267, 207, 311
- * instructions). */
+/* Renders a joint chain: every joint whose depth from the camera is in
+ * [lo, hi], then its first child. The compiler expands the function into
+ * itself four levels deep; the accessor has to return the matrix as a
+ * `float (*)[4]` (as jobj.h does) and hold no cast, or the register numbers
+ * of the outermost level change. */
 void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi, float lo) {
-    {
-        ChainMtx *mtx;
-        Vec pos;
-        if (!node) __assert("jobj.h", 0x47c, "jobj");
-        if (node && HSD_JObjMtxIsDirty(node)) HSD_JObjSetupMatrixSub(node);
-        mtx = (ChainMtx *)((char *)node + 0x44);
-        if (hi >= 0.0f) {
-            pos.x = (*mtx)[0][3] - cam->eye.x;
-            pos.y = (*mtx)[1][3] - cam->eye.y;
-            pos.z = (*mtx)[2][3] - cam->eye.z;
-            PSMTXMultVec(cam->view, &pos, &pos);
-        } else {
-            pos.z = hi - 1.0f;
-            lo = hi - 2.0f;
-        }
-        if (lo <= pos.z && pos.z <= hi) {
-            Object_BindMatrixSource(obj, *mtx, 0);
-            Object_DriveAnimMatrix(obj);
-            Object_RenderJObjTree(obj, 7);
-        }
-        node = Object_GetFirstChildJObj(obj, node);
-        if (node) {
-            {
-                ChainMtx *mtx;
-                Vec pos;
-                if (!node) __assert("jobj.h", 0x47c, "jobj");
-                if (node && JObj_NeedsEval(node)) HSD_JObjSetupMatrixSub(node);
-                mtx = (ChainMtx *)((char *)node + 0x44);
-                if (hi >= 0.0f) {
-                    pos.x = (*mtx)[0][3] - cam->eye.x;
-                    pos.y = (*mtx)[1][3] - cam->eye.y;
-                    pos.z = (*mtx)[2][3] - cam->eye.z;
-                    PSMTXMultVec(cam->view, &pos, &pos);
-                } else {
-                    pos.z = hi - 1.0f;
-                    lo = hi - 2.0f;
-                }
-                if (lo <= pos.z && pos.z <= hi) {
-                    Object_BindMatrixSource(obj, *mtx, 0);
-                    Object_DriveAnimMatrix(obj);
-                    Object_RenderJObjTree(obj, 7);
-                }
-                node = Object_GetFirstChildJObj(obj, node);
-                if (node) {
-                    {
-                        ChainMtx *mtx;
-                        Vec pos;
-                        if (!node) __assert("jobj.h", 0x47c, "jobj");
-                        JObj_EvalIfDirty(node);
-                        mtx = (ChainMtx *)((char *)node + 0x44);
-                        if (hi >= 0.0f) {
-                            pos.x = (*mtx)[0][3] - cam->eye.x;
-                            pos.y = (*mtx)[1][3] - cam->eye.y;
-                            pos.z = (*mtx)[2][3] - cam->eye.z;
-                            PSMTXMultVec(cam->view, &pos, &pos);
-                        } else {
-                            pos.z = hi - 1.0f;
-                            lo = hi - 2.0f;
-                        }
-                        if (lo <= pos.z && pos.z <= hi) {
-                            Object_BindMatrixSource(obj, *mtx, 0);
-                            Object_DriveAnimMatrix(obj);
-                            Object_RenderJObjTree(obj, 7);
-                        }
-                        node = Object_GetFirstChildJObj(obj, node);
-                        if (node) {
-                            {
-                                ChainMtx *mtx;
-                                Vec pos;
-                                mtx = (ChainMtx *)JObj_EvalIfDirtyAndGetMtxPtr(node);
-                                if (hi >= 0.0f) {
-                                    pos.x = (*mtx)[0][3] - cam->eye.x;
-                                    pos.y = (*mtx)[1][3] - cam->eye.y;
-                                    pos.z = (*mtx)[2][3] - cam->eye.z;
-                                    PSMTXMultVec(cam->view, &pos, &pos);
-                                } else {
-                                    pos.z = hi - 1.0f;
-                                    lo = hi - 2.0f;
-                                }
-                                if (lo <= pos.z && pos.z <= hi) {
-                                    Object_BindMatrixSource(obj, *mtx, 0);
-                                    Object_DriveAnimMatrix(obj);
-                                    Object_RenderJObjTree(obj, 7);
-                                }
-                                node = Object_GetFirstChildJObj(obj, node);
-                                if (node) {
-                                    ObjectChain_RenderInZRange(cam, arg, node, obj, hi, lo);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+    HSD_JObj *next;
+    Vec pos;
+    float (*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);
+    if (hi >= 0.0f) {
+        pos.x = mtx[0][3] - cam->eye.x;
+        pos.y = mtx[1][3] - cam->eye.y;
+        pos.z = mtx[2][3] - cam->eye.z;
+        PSMTXMultVec(cam->view, &pos, &pos);
+    } else {
+        pos.z = hi - 1.0f;
+        lo = hi - 2.0f;
     }
+    if (lo <= pos.z && pos.z <= hi) {
+        Object_BindMatrixSource(obj, mtx, 0);
+        Object_DriveAnimMatrix(obj);
+        Object_RenderJObjTree(obj, 7);
+    }
+    next = Object_GetFirstChildJObj(obj, node);
+    if (next) ObjectChain_RenderInZRange(cam, arg, next, obj, hi, lo);
 }
 C_REGION_END
 #pragma cplusplus reset
@@ -449,8 +355,6 @@ static inline RoundDirection GetRoundDirection() {
 }
 
 #include "game/types/ScopedTimer.h"
-
-#include "game/JObjEvalInline.h"
 
 extern "C" {
 void CourseEnvironment::RenderSubsystemPass4_Timed() {

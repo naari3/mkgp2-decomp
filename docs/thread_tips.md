@@ -7086,6 +7086,33 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## A cast on a local decides its register in self-inlined recursion (12-25 03:15Z, fable thread)
+
+ObjectChain_RenderInZRange (CourseEnvironment.cpp) was written out four
+times by hand; the natural recursion gave the same instructions with
+r27/r28 swapped in the outermost level. Two things fixed it, and the mark
+is gone:
+
+- `ChainMtx *mtx = (ChainMtx *)accessor(node);` swaps the registers,
+  `float (*mtx)[4] = accessor(node);` with an accessor that returns
+  `float (*)[4]` does not. The cast (also an implicit one from `void *`)
+  is one more value. When a natural form is off by one register pair, try
+  removing every cast around the value, by typing the callee.
+- The accessors have to be `inline` in a header included before the user:
+  under -sym on their out-of-line copies then land after the file's own
+  text. `return joint->mtx;` against `return (char *)joint + 0x44;` moves
+  the depth at which the compiler stops inlining by one level, as does
+  `if (a || !b) return; f();` against `if (a && b) f();`. The sysdolphin
+  spelling of all three (jobj.h) is the one that matches.
+
+Note: secdump.py differs for this unit only through symbol binding
+(weak/global) and names; compare .text and main.dol.
+
+Same day, no luck: clEnemyRunInterface.cpp SetScaledWallVector, 16 forms
+(push vector by copy constructor, assignment, base-class assignment or
+three-argument constructor, scaled in place member by member or through
+Set, with and without the same form for the corner offset).
+
 ## Joint tree accessors with an early return: game/JObjTree.h (12-25 03:10Z, fable thread)
 
 `JObjNext` / `JObjChild` written as `if (jobj == 0) return 0; return

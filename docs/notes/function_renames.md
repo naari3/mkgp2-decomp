@@ -1661,6 +1661,15 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## CourseEnvironment.cpp accessors (12-25 03:15Z, fable thread)
+
+`JObj_EvalIfDirtyAndGetMtxPtr` (now returns `float (*)[4]`),
+`JObj_EvalIfDirty` and `JObj_NeedsEval` are `inline` in
+`game/JObjEvalInline.h`, included at the top of CourseEnvironment.cpp; their
+externs are gone from ObjectChainRenderPrivate.h. Names and addresses of the
+out-of-line copies are unchanged. ObjectChain_RenderInZRange is one
+recursive body.
+
 ## game/JObjTree.h (12-25 03:10Z, fable thread)
 
 New header with the inlines `JObjNext` and `JObjChild` (moved out of
