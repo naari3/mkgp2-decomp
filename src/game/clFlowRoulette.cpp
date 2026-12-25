@@ -464,9 +464,11 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     this->groups[slot]->sprite->Preload();
     this->groups[slot]->SetKey(0x13B9, Item_GetIconSprite(item, 0));
     n = Item_GetOverlayIcon(item);
-    this->groups[slot]->SetKey(0x1E1D, n < 0 ? -1 : n + 0x1E1D);
+    n = n < 0 ? -1 : n + 0x1E1D;
+    this->groups[slot]->SetKey(0x1E1D, n);
     n = Item_GetTier(item);
-    this->groups[slot]->SetKey(0x17A4, n < 0 ? -1 : n + 0x17A3);
+    n = n < 0 ? -1 : n + 0x17A3;
+    this->groups[slot]->SetKey(0x17A4, n);
 
     for (i = 0; i < 4; i++) {
         this->textures[slot][i]->color = 0xFFFFFF00;
