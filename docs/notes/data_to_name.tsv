@@ -8,8 +8,8 @@ CourseEnvironment_rodata_802EB440	.rodata	0x90	3	0	src/game/CourseEnvironment_ta
 sHandledEffectItems	.rodata	0x98	1	0	src/game/car.cpp
 KartItem_PerFrameStep_rodata_802ED9F4	.rodata	0xc	1	0	src/game/car.cpp
 CardSaveData_Parser_rodata_80315378	.rodata	0x3fc	1	0	include/game/CardChecksumPoolPrivate.h
-CardSaveData_Parser_rodata_8031587C	.rodata	0xb0	1	0	include/game/CardChecksumPoolPrivate.h
-CardSaveData_Parser_rodata_8031592C	.rodata	0x18	1	0	include/game/CardChecksumPoolPrivate.h
+sItemPoolNormalAlias	.rodata	0xb0	1	0	include/game/CardChecksumPoolPrivate.h
+sItemPoolNamcoAlias	.rodata	0x18	1	0	include/game/CardChecksumPoolPrivate.h
 RankLog_rodata_8032697C	.rodata	0x30	0	0	src/game/RankLog_titles.inc
 DbgMenu_rodata_8032D270	.rodata	0x20	0	0	src/game/autodata/rodata_8032D098.c
 GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8	.rodata	0x3fc	1	0	src/game/Item.c src/game/autodata/rodata_8032D9C8.c
@@ -65,8 +65,8 @@ DebugOverlay_KartPhysics_rodata_8037DD78	.rodata	0x50	0	0	src/game/kartmove/Debu
 clFlowCard_rodata_80399870	.rodata	0x124	0	0	src/game/clFlowCard.cpp
 lbl_8039C600	.rodata	0x58	0	1	src/game/autodata/rodata_8039C600.c
 PlayerData_GrantItem_rodata_8039C718	.rodata	0x3fc	4	0	include/game/PlayerData_GrantItemPrivate.h src/game/PlayerData.cpp src/game/PlayerDataCard.cpp
-PlayerData_GrantItem_rodata_8039CC1C	.rodata	0xb0	1	0	src/game/PlayerData.cpp
-PlayerData_GrantItem_rodata_8039CCCC	.rodata	0x18	1	0	src/game/PlayerData.cpp
+g_grantItemPoolNormalAlias	.rodata	0xb0	1	0	src/game/PlayerData.cpp
+g_grantItemPoolNamcoAlias	.rodata	0x18	1	0	src/game/PlayerData.cpp
 lbl_8039E9A0	.rodata	0xc	0	0	src/game/clFlowKart_Init.c
 AI_CalcLapSpeedBonus_rodata_8039FD90	.rodata	0x438	0	0	include/game/AI_CalcLapSpeedBonus_pool.h
 clMnSelYes_DrawCredits_rodata_803C25A8	.rodata	0xa8	1	0	src/game/clMnYesNoWindow.cpp

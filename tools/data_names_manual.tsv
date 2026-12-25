@@ -76,3 +76,7 @@ clFlowCard_bss_806D1868	g_flowCardKeysLowerDakutenPtr	name entry keyboard copy i
 clFlowCard_bss_806D186C	g_flowCardKeysLowerHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
 clFlowBtPlease_data_806CFE88	clMenuNode_RTTI_806CFE88	type_info record whose name is "nsMenuUtil::clMenuNode"
 data_8049B530_data_806CFEC0	clFlowProcess_RTTI_806CFEC0	type_info record pointing at the "clFlowProcess" string, clFlowKart_Init
+PlayerData_GrantItem_rodata_8039CC1C	g_grantItemPoolNormalAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
+PlayerData_GrantItem_rodata_8039CCCC	g_grantItemPoolNamcoAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
+CardSaveData_Parser_rodata_8031587C	sItemPoolNormalAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
+CardSaveData_Parser_rodata_8031592C	sItemPoolNamcoAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
