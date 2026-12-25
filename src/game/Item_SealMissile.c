@@ -634,10 +634,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->anchor);
-                Item_NextStep(self);
+                Item_Throw(self, &w->launch, 5.0f, 0.0f, &w->anchor);
                 break;
             case 2:
                 Item_Discard(self, &w->launch);

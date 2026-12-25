@@ -315,10 +315,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
             case 2:
                 Item_Discard(self, &sub->launch);

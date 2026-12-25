@@ -160,10 +160,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
-                Item_NextStep(self);
+                Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);
                 break;
             case 2:
                 w->launch = 0;

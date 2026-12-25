@@ -421,10 +421,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             else item->sprite.animated = 1;
             switch (work->launch) {
             case 1:
-                item->sprite.animated = 1;
-                work->launch = 0;
-                Item_DetachAndLaunch(item, 5.0f, 0.0f, &work->anchor);
-                Item_NextStep(item);
+                Item_Throw(item, &work->launch, 5.0f, 0.0f, &work->anchor);
                 return;
             case 2:
                 Item_Discard(item, &work->launch);

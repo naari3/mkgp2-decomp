@@ -310,10 +310,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             else item->sprite.animated = 1;
             switch (state->launch) {
             case 1:
-                item->sprite.animated = 1;
-                state->launch = 0;
-                Item_DetachAndLaunch(item, 5.0f, 0.0f, &state->anchor);
-                Item_NextStep(item);
+                Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
             case 2:
                 Item_Discard(item, &state->launch);

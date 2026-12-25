@@ -5,6 +5,7 @@
  * only its users carry the inline. */
 
 #include "game/types/ItemObject.h"
+#include "game/ItemStateInline.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,6 +22,16 @@ static inline void Item_DetachAndLaunch(ItemObject *item, float distance, float 
 {
     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
     Item_InitLaunchFromKart(distance, bend, item, origin);
+}
+
+/* The holder chose to throw: show the sprite, clear the request
+ * (`*launch`), launch the item and go on to the next step. */
+static inline void Item_Throw(ItemObject *item, signed char *launch, float distance, float bend, const Vec *origin)
+{
+    item->sprite.animated = 1;
+    *launch = 0;
+    Item_DetachAndLaunch(item, distance, bend, origin);
+    Item_NextStep(item);
 }
 
 #endif /* GAME_ITEMLAUNCHINLINE_H */

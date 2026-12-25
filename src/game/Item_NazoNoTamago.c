@@ -112,10 +112,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
                 break;
             case 2:
                 Item_Discard(self, &sub->launch);
