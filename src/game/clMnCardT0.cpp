@@ -11,7 +11,7 @@
 
 extern "C" {
 int g_cardMenuStep;
-void SetSyncTarget(int);
+#include "game/clGame.h"
 void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int);
 void clMnPopupManager_Load(int);
