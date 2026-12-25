@@ -45,7 +45,7 @@ void CoinCounter_Show(void *);
 void clFlowKart_SetupTextLayout(FlowPanel *, int);
 }
 static inline unsigned char IsCreditOnly() {
-    if (CreditMgr_GetPlayState(0) == 3) return 1;
+    if (CreditMgr_GetPlayState(0) == PLAYSTATE_FREE_PLAY) return 1;
     if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_BUY) == 0) return 1;
     return 0;
 }
@@ -218,7 +218,7 @@ void clMnCardT01::Update() {
             if (this->coins != coins) this->timer = g_cardMenuRetryTimeouts[1] + 1;
             this->coins = coins;
             unsigned char credit;
-            if (CreditMgr_GetPlayState(0) == 3) credit = 1;
+            if (CreditMgr_GetPlayState(0) == PLAYSTATE_FREE_PLAY) credit = 1;
             else if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_BUY) == 0) credit = 1;
             else credit = 0;
             this->creditOnly = credit;

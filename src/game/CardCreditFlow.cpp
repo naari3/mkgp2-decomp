@@ -251,7 +251,7 @@ void clMnCardRenew::Update() {
             if(this->coins!=coins) this->timer=1201;
             this->coins=coins;
             unsigned char noCredit;
-            if(CreditMgr_GetPlayState(0)==3) noCredit=1;
+            if(CreditMgr_GetPlayState(0)==PLAYSTATE_FREE_PLAY) noCredit=1;
             else if(CreditMgr_GetCreditCount(this->slot)==0) noCredit=1; else noCredit=0;
             this->unavailable=noCredit;
             this->state=STATE_MAIN;

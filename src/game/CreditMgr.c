@@ -302,27 +302,27 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     }
 }
 
-int CreditMgr_GetPlayState(int alt) {
-    int state = 2;
-    unsigned int s;
+int CreditMgr_GetPlayState(int slot) {
+    int state = PLAYSTATE_CAN_START;
+    unsigned int canStart;
 
     if (AmCoin_GetCreditString(0) != 0) {
-        int k = 0;
-        if (alt == 1) {
-            k = 1;
+        int game = 0;
+        if (slot == CREDIT_SLOT_NEXT_RACE) {
+            game = 1;
         }
-        s = AmCoin_CanStart(0, k);
-        if (s == 0) {
-            state = 0;
+        canStart = AmCoin_CanStart(0, game);
+        if (canStart == 0) {
+            state = PLAYSTATE_NO_COIN;
         }
-        if (s == 1) {
-            state = 1;
+        if (canStart == 1) {
+            state = PLAYSTATE_PARTIAL;
         }
-        if (s == 2) {
-            state = 2;
+        if (canStart == 2) {
+            state = PLAYSTATE_CAN_START;
         }
     } else {
-        state = 3;
+        state = PLAYSTATE_FREE_PLAY;
     }
     return state;
 }

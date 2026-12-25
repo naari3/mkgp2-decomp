@@ -32,7 +32,7 @@ unsigned char YesNo_IsOpen();
 }
 
 static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
-    if (CreditMgr_GetPlayState(0) == 3) return 1;
+    if (CreditMgr_GetPlayState(0) == PLAYSTATE_FREE_PLAY) return 1;
     if (CreditMgr_GetCreditCount(self->slot) == 0) return 1;
     return 0;
 }

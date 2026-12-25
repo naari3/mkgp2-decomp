@@ -7,6 +7,8 @@
 
 /* Credit slots: what a credit is spent on (each has its own start cost;
  * the test menu can make the card slots free). */
+#include "game/CreditPlayState.h"
+
 enum CreditSlot {
     CREDIT_SLOT_ACTIVE = -1,      /* the slot CreditMgr_SetActiveSlot chose */
     CREDIT_SLOT_GAME = 0,
