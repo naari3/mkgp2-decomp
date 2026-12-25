@@ -4,7 +4,7 @@
  * @note Address: 0x800BDDB8
  * @note Size: 0x38
  */
-ASM void TRK_flush_cache(u32 param_1, int param_2)
+ASM void TRK_flush_cache(u32 addr, int length)
 {
 #ifdef __MWERKS__ // clang-format off
 	nofralloc

@@ -1038,11 +1038,11 @@ int __wpformatter(void* (*write_proc)(void*, const wchar_t*, size_t),
 
 static int __wStringWrite(wString* dst, const void* data, size_t len) {
     const __OutStrCtrl* osc = data;
-    size_t cur_len = dst->field_0x8;
-    size_t var_r7 = dst->field_0x4;
-    size_t write_cnt = cur_len + len <= var_r7 ? len : var_r7 - cur_len;
+    size_t cur_len = dst->length;
+    size_t capacity = dst->capacity;
+    size_t write_cnt = cur_len + len <= capacity ? len : capacity - cur_len;
     wmemcpy(dst->buffer + cur_len, (const wchar_t*)osc, write_cnt);
-    dst->field_0x8 += write_cnt;
+    dst->length += write_cnt;
 }
 
 int vswprintf(wchar_t* s, size_t n, const wchar_t* format, va_list arg) {

@@ -10,9 +10,9 @@
 
 // static int __DBInterface;
 
-struct DBInterface {
-	u8 filler0[4];
-	u32 unk4;
+struct DBInterface { /* the first two fields of dolphin/db/DBInterface.h's */
+	u32 bPresent;
+	u32 exceptionMask;
 };
 
 static struct DBInterface* __DBInterface;

@@ -24,7 +24,7 @@ extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
 #include "game/SpriteGroupCreate.h"
 #include "sysdolphin/baselib/fobj.h"
-void clEnemyParam_Release();
+void clEnemyParam_Release(); /* clEnemyParam.h is a C++ header; this C unit cannot include it */
 #include "game/types/CoinTable.h"
 
 /* The four end markers (.sdata2 0x806D6E18..0x806D6E38). Copying one into the

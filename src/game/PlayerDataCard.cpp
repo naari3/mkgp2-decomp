@@ -523,7 +523,7 @@ unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     return 0;
 }
 
-int PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
+unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
     int need;
     int cc;
     int cup;

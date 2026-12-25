@@ -264,8 +264,7 @@ void SpriteSlot_SetScale(struct SpriteSlot *slot, float s); /* with SpriteSlot.h
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 struct DrawEffect;
-void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
-void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
+void Effect_TwoChild_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
 
 static inline void Recover(ItemObject *item, int kind)
 {

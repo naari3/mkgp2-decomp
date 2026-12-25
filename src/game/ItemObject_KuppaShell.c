@@ -38,8 +38,8 @@ struct Vec;
 #include "game/byvalue/Item_BounceOffWall.h"
 #ifndef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
-#include "game/SoundMgr_SE.h"
 #endif
+#include "game/SoundMgr_SE.h"
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

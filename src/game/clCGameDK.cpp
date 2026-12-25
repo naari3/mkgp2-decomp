@@ -84,17 +84,11 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern void Vec3c_Dtor();
+extern void Vec3c_Dtor(); /* the out-of-line Vec3c destructor (see the note further down) */
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/MemoryManager_Alloc.h"
-void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
-void __dt__7ResCtrlFv(void);
-extern void *__vt__9clCGameDK[];
-extern void __construct_array();
-extern unsigned int ResCtrl_Init[];
-extern void *__vt__15clCGameCoinBase[];
-extern void *__vt__13clCGameDKCoin[];
-extern void __dt__15clCGameCoinBaseFv();
+void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count); /* runtime helper (Runtime.PPCEABI.H/NMWException.cpp), no game header */
+void __dt__7ResCtrlFv(void); /* ~ResCtrl by its linker name: ResCtrlDtor.h defines the body, which CreditMgr.c owns */
 #include "game/Terrain.h"
 
 #pragma section R ".extab_user"

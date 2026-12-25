@@ -242,7 +242,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     box->Cull();
     text = new TextSprite;
     text->font = 1;
-    ((TextManager *)text)->SetTexture(GetTextureByIdAndLang(0x74, -1));
+    ((TextManager *)text)->SetTexture(GetTextureByIdAndLang(0x74, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     (text->tm())->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
     prompt->SetFrontPos(170.0f, 450.0f);

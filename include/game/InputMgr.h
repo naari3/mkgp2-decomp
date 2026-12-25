@@ -31,4 +31,19 @@ struct InputManager *GetInputManager(void);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void InputMgr_Init(void);
+void InputMgr_Shutdown(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_INPUTMGR_H */

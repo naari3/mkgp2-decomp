@@ -19,7 +19,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
 
-extern void VfxLaughInner_Tick(struct DrawEffect *);
+extern void VfxLaughInner_Tick(struct DrawEffect *); /* VfxLaugh.c has no header */
 struct SpriteSlot;
 #ifdef __MWERKS__ /* the host calls wrap the pointer form */
 #define SPRITESLOT_TRANSFORM_BY_VALUE
@@ -487,7 +487,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 
 #ifdef __MWERKS__
 struct DrawEffect;
-extern void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
+extern void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha); /* VfxLaugh.c has no header */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxLaugh_Tick(struct DrawEffect *, Vec *, unsigned char, float, float);

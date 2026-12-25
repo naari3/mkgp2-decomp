@@ -44,4 +44,21 @@ void Object_ReleaseAnimResource_Impl(struct clRom *p);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/DObjView.h"
+#include "game/types/HSD_JObj.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int Collision_RegisterSpecialFaces(void);
+unsigned int clRom_GetActiveCount(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLROM_H */

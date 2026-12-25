@@ -631,10 +631,11 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 #endif
 #define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
+/* DrawEffectCallbacks.c reads no second argument (void *unused); this file passes the velocity */
 extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
 signed char effect, const Vec *normal);
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
-const Vec *normal);
+const Vec *normal); /* MathLib.c defines it on Vec3f */
 #include "game/ItemObjectManager.h"
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
 {
@@ -1989,8 +1990,8 @@ extern "C" {
  * clashes with this file's (int, int) view. */
 extern int ItemAlias_SourceToDest(unsigned char id);
 #include "game/types/mem_fns.h"
-extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
-extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
+extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag); /* with HitMessageOverlay.h in place of this copy the unit does not build the same (it returns int and takes unsigned char) */
+extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls); /* KartVariantBindings.cpp defines it as (KartDriver *, int, int) and has no header */
 }
 
 static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)

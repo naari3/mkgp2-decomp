@@ -67,10 +67,7 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   (since 12-23 real std::lists and every function matches; one extab
   position left, ~clTaskInterface, and with `-sym on` the text is right
   except the order of clTaskInterface's five members; thread_tips
-  "clCSSceneAttract with real std::list"), KartMovement (extab order; a trial without the size knob has text and
-  extab order right and only PhysicsStep 8 words off,
-  `docs/wip/kartmovement_header_trial/README.md`),
-  car.cpp (data and extab order: one consistent generation order; MainUpdate
+  "clCSSceneAttract with real std::list"), car.cpp (data and extab order: one consistent generation order; MainUpdate
   has no always_inline any more, but its inline CmuStateBody and an inline
   ItemEffectTable::Apply do not go together, thread_tips "car.cpp generation
   order: one list, no contradiction"; the text order needs no table since
@@ -134,7 +131,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 
 ## C. Source restoration
 
-`python3 -I tools/restoration.py left`, 2026-12-25 14:20Z (lanes 1-3 moving prototypes into owner headers since 11:40Z), over every tracked
+`python3 -I tools/restoration.py left`, 2026-12-25 16:20Z (lanes 1-3 moving prototypes into owner headers since 11:40Z), over every tracked
 source (libraries too; autodata and MSL headers left out). "With a reason"
 means a comment on the line or just above it (for declarations: on their
 own line or above their block); order table entries count as explained when docs/open_work.md names
@@ -146,19 +143,19 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | Kind | Count | With a reason | Without | Files | Below 0x80140000 | 0x80140000-0x801D0000 | 0x801D0000 and up | Shared game headers | Outside src/game | Most in |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | fn_ address names of functions (in code) | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | Scene_80163C68Private.h 1 |
-| lbl_ address names of data that needs a name (in code) | 49 | 8 | 41 | 9 | 10 | 2 | 3 | 7 | 27 | chorus_fx.c 25, Sci2Card_BuildRetryReceiptLine.c 7, clCSSceneAccoladeTA_rodata.inc 6, BootDispatcher.cpp 3, clCSSceneAccolade.cpp 2 |
+| lbl_ address names of data that needs a name (in code) | 49 | 10 | 39 | 9 | 10 | 2 | 3 | 7 | 27 | chorus_fx.c 25, Sci2Card_BuildRetryReceiptLine.c 7, clCSSceneAccoladeTA_rodata.inc 6, BootDispatcher.cpp 3, clCSSceneAccolade.cpp 2 |
 | lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original) | 1632 | 1632 | 0 | 63 | 317 | 348 | 392 | 557 | 18 | car.cpp 237, KartMovement.cpp 227, clCSSceneAccoladeTA.cpp 126, clDNStartDino.cpp 93, clFlowCard.cpp 82 |
-| unk / field_ members | 44 | 22 | 22 | 14 | 1 | 11 | 0 | 15 | 17 | stdio.h 13, KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, carobject_private.h 2 |
-| reads and writes by byte offset | 56 | 13 | 43 | 11 | 0 | 0 | 2 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9, displayfunc.c 5, os.h 3 |
-| hand-written function prototypes in a source file | 2738 | 888 | 1850 | 358 | 1574 | 538 | 315 | 92 | 219 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, ItemClassTable.c 78, Item.c 76 |
-| hand-written extern data declarations in a source file | 426 | 196 | 230 | 112 | 185 | 121 | 91 | 0 | 29 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, DbgMenu.cpp 18, PlayerData.cpp 18 |
-| type defined again in another file | 38 | 27 | 11 | 18 | 0 | 2 | 0 | 0 | 36 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, MWRTTI.cpp 2 |
-| code-generation and inlining pragmas | 44 | 28 | 16 | 33 | 12 | 3 | 6 | 2 | 21 | GXPerf.c 5, THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2 |
+| unk / field_ members | 43 | 22 | 21 | 13 | 1 | 11 | 0 | 15 | 16 | stdio.h 13, KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, carobject_private.h 2 |
+| reads and writes by byte offset | 54 | 54 | 0 | 10 | 0 | 0 | 0 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9, displayfunc.c 5, os.h 3 |
+| hand-written function prototypes in a source file | 2079 | 1297 | 782 | 288 | 1012 | 496 | 263 | 92 | 216 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, ItemClassTable.c 78, runtime.c 72 |
+| hand-written extern data declarations in a source file | 304 | 249 | 55 | 74 | 110 | 106 | 71 | 0 | 17 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, KartMovement.cpp 15, clMnYesNoWindow.cpp 10 |
+| type defined again in another file | 35 | 35 | 0 | 17 | 0 | 2 | 0 | 0 | 33 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
+| code-generation and inlining pragmas | 33 | 32 | 1 | 26 | 9 | 2 | 5 | 2 | 15 | THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2, DebuggerDriver.c 2 |
 | order tables (text / data / extab entries) | 336 | 336 | 0 | 5 | 108 | 219 | 9 | 0 | 0 | clCSSceneAttract.cpp 192, car.cpp 108, KartMovement.cpp 27, clEzMenu.cpp 6, clMnPopup.cpp 3 |
-| fakematch marks (comments) | 49 | 49 | 0 | 37 | 14 | 10 | 20 | 2 | 3 | clCSSceneAccoladeTA.cpp 3, clNormal3D.cpp 3, NamCamFlow.cpp 2, RivalRun.cpp 2, Terrain.c 2 |
+| fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, NamCamFlow.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
 
-Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 14:20Z: 315, 410
-at 12:00Z): SDK, C library and sysdolphin functions carry a one-line reason
+Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 16:20Z: 263, 410
+at 12:00Z; none without a reason outside the fable thread's and lane 2's units): SDK, C library and sysdolphin functions carry a one-line reason
 where they stay (the SDK headers include libc/stdio.h and friends, which need
 the MSL headers that game units are built without; adding `-i` for MSL to a
 unit is a configure.py change per unit, untried). operator new/delete come
@@ -184,7 +181,15 @@ take C users.
 The lbl_ names of compiler-made data stay by rule (no name in the original).
 The lbl_ names of real data outside src/game are musyx chorus_fx.c's asm
 labels (original asm, 25). Offsets outside src/game are the SDK's own
-register and heap arithmetic (alloc.c, GXFifo.c, __gx.h).
+register and heap arithmetic (alloc.c, GXFifo.c, __gx.h), each with a
+comment. Outside src/game every hand prototype and pragma has a reason
+(12-25 16:00Z, lane 3): each one was checked by building without it or with
+the header that has the name. What stays is mostly SDK headers that pull
+libc/stdio.h (MSL's <stdarg.h>), the AM library's headers typing its
+functions on other structs, C math declarations whose removal changes the
+image, and zlib's own declarations; the pragmas that changed nothing
+(GXPerf's scheduling, __ppc_eabi_init's peephole) are gone. tools/host_check.py
+covers game units only (library units fail it unchanged).
 
 `python3 -I tools/restoration.py`, 2026-12-23 07:00Z (updated rows dated):
 
@@ -205,7 +210,7 @@ register and heap arithmetic (alloc.c, GXFifo.c, __gx.h).
 | `extern` data declared by hand in more than one file | 12 names in 8 owners (933 local lines, 12-25 07:10Z; 45 in 12 on 12-24 12:45Z) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (158 local copies of what an included header already says, in 58 units, 12-25 07:10Z; in lane 1's range the rest need another prototype than the header's). clGame.c (28) is lane 1's. Left on 12-24 by lane 2 because the users disagree on the type: g_drawManager (TornadoEffect.c: clCSSceneAttract says `VObj *` and deletes it, DbgMenu `DbgModel *`), g_screenEffect (car.cpp: TaMode_FrameUpdate `Deletable *`), g_courseData (PathCursor.cpp: `Deletable *` / `void *`; PathCursor.h also clashes with clEnemyRunInterface's Vec3_Normalize), __OSCurrHeap (`volatile` in NamCam and the SDK). Lines that declare several names (`extern float a[], b[];`) are not seen by the tool; clFlowCourse's g_flowHint lines stay because it re-exports them from a namespace. The card command state (once sdata_806CF0D0.c) is Sci2Card_BuildRetryReceiptLine.c's since 12-24. dup_decls in the card units: clFlowCard.cpp keeps 32 of its 33 copies because the headers that make them are included further down, after the first users; Sci2Card.cpp, Sci2Card_SendCmds.c (memset), PlayerData.cpp and Sci2Card_BuildRetryReceiptLine.c do not build or do not match without theirs (not looked into further). Lane 2, 12-24 15:15Z: removed in 15 card, menu and race units and in StrPcbDevice (33) and RivalRun (dup_decls 274 before, 191 after); left: clFlowCard (all 32 are used above the include), clCGameDK (its copies take void * where the headers take HSD_JObj * and other types), BattleContinueScene, JyugemuReverseFlag, Sci2Card.cpp, CarBodyDamage, clNormal3D, GameMode_TitleSelect (no single name builds and matches), LapBanner.c's __assert (the host build needs it). Lane 3, 12-24 20:40Z (data_header survey then 18 names in 10 owners): new include/game/clFlowItem.h (g_flowCardFader) in 11 users, new include/sysdolphin/baselib/random.h (HSD_RandSeedPtr) in 2, ThinkBoxCreate.h (g_pathSystem) in clEnemyThink/clEnemyRunInterface, clMnSetting.h in ContinueScene; clMnCardT00/T02 and BattleContinueScene keep their own g_countdownFrames/g_mnProceedButtons (other types or a clashing local type). |
 | Marked fakematches | 63 comments in 48 files (12-25 11:40Z; 140 in 76 on 12-23) | see "Fakematch marks" below |
 | Units reordered after compiling | text 2 units / 209 functions (car, clCSSceneAttract; STLContainer needs none since it uses the real std::map, 12-23); data 3 units / 19 symbols (auto_ONKARTHIT_block, clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
-| Units with a declared extab order | 3 (auto_ONKARTHIT_block, clCSSceneAttract, KartMovement) | not counted as fakematch; parked |
+| Units with a declared extab order | 2 (car.cpp, clCSSceneAttract) | not counted as fakematch; parked |
 | Code-generation pragmas | 13 in src/game by restoration.py (12-25 11:40Z), 48 in 37 files over all sources with inlining pragmas (`left`); 41 in 32 on 12-23 | the unmarked 13 are file settings (BootDispatcher, clRecDisp, CollisionFile, ItemSelectAllowed, clCSOrgKartModel) or in parked units (Sci2Card, CardCreate_Page) plus Backup, CardSaveData_Parser, VolumeCalibration and two `on` lines in csSceneCoinMilage |
 | Units still NonMatching | 0 | |
 
@@ -260,6 +265,29 @@ include moved the unit's @N: when extab_renumber says stale with 0 RISKY,
 - Headers that declare memset without `extern "C"` (Scene_80164614Private.h,
   ServiceButtonPrivate.h, StrPcbLifetimePrivate.h, acLib_private.h) make
   mem_fns.h ambiguous on the host in C++ units that include both.
+
+Lane 2, 12-25 16:50Z, 0x800D0000..0x80140000: no hand-written prototype or
+data extern without a reason is left there (461 at 15:40Z). How:
+- Caller-view switches in the owner headers: Item.h `ITEM_PROBE_BY_VALUE`,
+  `ITEM_BEND_BY_VALUE`, `ITEM_RENDER_BY_VALUE`, `ITEM_LOCALY0_BY_VALUE`,
+  `ITEM_NEAREST_BY_VALUE`; SpriteSlot.h `SPRITESLOT_TRANSFORM_BY_VALUE`;
+  SoundMgr_SE.h `SOUNDMGR_PLAYSE_POS_PTR`. A unit that wraps such a call for
+  the host (`Foo_ByValue`, port_abi.md) defines the switch under
+  `__MWERKS__` only, and includes the header ahead of any game/byvalue/*.h
+  (their macros rename the header's names).
+- New shared headers: baselib/state.h, baselib/debug.h (`__assert`),
+  game/types/str_fns.h (sprintf, strlen); cobj.h and fobj.h gained the
+  functions game units called.
+- Calls that passed `&v.x` or `(float *)&v` where Item.h takes `Vec *` now
+  pass `&v` (same image).
+- Removing a local prototype from a C unit without the header in place
+  still builds (implicit declaration) and can even keep the image when the
+  function returns int: check that the header is included above the first
+  call, not only the SHA.
+- What stays has a comment saying why: by-value MWCC views of pointer
+  definitions, scalar-type views whose definition types change the code
+  (SpriteHandle's ResourceTable_* tried), owner headers that do not build
+  the same (each pair tried with owner_header.py use --any/--loose/strict).
 
 ## mkgp2-pc patches made unnecessary from here (lane 3, 12-24)
 
@@ -771,7 +799,6 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | car.cpp | data_order (.data 13, .rodata 11, .sdata 7) | 31 |
 | car.cpp | hand-written extab (`.extab_user`): KartItem_Tick, MainUpdate (ApplyImpactImpulseAndRumble's is compiler-made since 12-24 18:00Z) | 2 |
 | car.cpp | extab_order | 95 |
-| KartMovement.cpp | extab_order (lane 1, 12-24 21:20Z: without it the weak Vec3c / Quat destructors come right after their first users, the target has them last; declaring the three destructors in class and defining them inline at the end of the file under `#pragma defer_codegen on` keeps them out of line, so eight functions grow; the free math helpers then also come out in another order) | 27 |
 | clCSSceneAttract.cpp | extab_order, text_order | 94, 96 |
 
 ## Pool order above 0x801D0000 (lane 1, 12-23)
@@ -892,7 +919,7 @@ boundaries.
 | sdata2_806D4E48 | Tachometer.c | only the six constants of Tachometer_RenderDigits are left (0.5, 1.6, 612, 443, 559, 427 at 0x806D4E48..0x806D4E60); the unit owns the rest of its pool from 0x806D4E60 since 12-24. The six sit in front of the literals of UpdateDisplaySpeed, which is generated first (its exception table is the unit's first), in the order RenderDigits reads them, and are read with direct loads. Tried 12-24 (fable thread): file-scope `const float` objects defined at the top give the place, but C folds a const float whose value is visible, so RenderDigits reads fresh literals and the pool has the six twice; three 8-byte const objects (`float[2]`, `{x, y}`) give the pool exactly but their second members are read through `li rN, sym@sda21`; `-sym on` with RenderDigits' file included first gives text and pool but the exception tables come out in the wrong order. What fits all of it: objects that RenderDigits sees only as `extern` declarations and that are defined ahead of UpdateDisplaySpeed, so in another object file linked in front, or a function that is not in the image. Measured 12-24 13:25Z: the whole body as an ordinary function defined ahead of UpdateDisplaySpeed gives the pool exactly (0.5 1.6 612 443 559 427 1.08 15 0 ...), but nothing expands a 230-instruction function into Tachometer_RenderDigits: with `-inline noauto` it is a call, with `-inline auto` too (and Init changes), and with the `inline` keyword the literals are numbered in the caller again. So the six belong to a second, dropped copy of that code, not to a helper |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess |
 | sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`). Tried 12-24 14:05Z (lane 1) in the RIRival constructor (RivalRun.cpp, `fast = driftBoost > 0`), each compared with the target: the comparison as an ordinary non-inline helper `int RR_IsPositive(float)` defined in front (fable's rule), the plain `if (courseInfo->driftBoost > 0.0f)`, `driftBoost` read into a local first, the two loads in their own block, the two stores moved into both branches, and a `bool` kept in a local. The target interleaves the two loads with the `holdFrames`/`itemCooldown` copies, `driftBoost` first and 0.0 second; every natural form loads 0.0 first and `driftBoost` only after the copies (with the copies in the branches they are duplicated). Only the volatile reads give that order, so the pool stays here |
-| sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
+| sdata2_806D96D0 | KartMovement | the source has plain literals since 12-25; the compiler's pool equals the target's except that 10.0 and 0.1 (0x6C / 0x70) are swapped, so the named pool stays |
 | sdata2_806DA570 | NamCamFlow | the pool was numbered in two passes, and the first belongs to code that is not in the image. Measured 12-24 (fable thread): the `(int)lbl` reads no longer block it (four `float` locals with the literal values keep the run-time conversion and give the same code), and `OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/NamCamFlow.cpp` writes every label as a literal (the unit's object also reads 0x806DA84C..0x806DA85C, so the run has to be named). The compiled pool then follows the functions from the last to the first, as `-inline deferred` does: capture rectangle, 640, 480, 320, 240, 1.0, 0.0, 160, 0.25, 1.1, ... The target has, behind the two position pairs: 640, 480, 320, 240, 1.0 (read by Update), 160 (DrawPrompt), 144 (DrawLabels), 0.0, the int conversion constant (only NamCamImage::Draw, the unit's first function), 0.75 (DrawLabels, which reads it before 144), the string and 1.25 (constructor); then a second pass in the same last-to-first order with what is left: capture rectangle (Update), 0.25, 1.1, 108, 180, 532 (TickCountdown), 0.85, 1.5 (clEzNamCamCount::Update), 16, 12, 305, 140, 0.8, 1.0667, 120 (NamCamImage::Draw). Strings, named `const float`, function-local `static const float` and the conversion constant are all numbered when code is generated (measured), and literal arguments of inline setters are numbered with their caller, so the first pass is functions generated ahead of clEzNamCam2::Update: defined behind it in the file and removed by the linker (my reading: an earlier version of the screen, clEzNamCam2 being the second). Only guessed stand-ins would reproduce it; not written. Second look 12-24 16:35Z (fable thread, `OWN_POOL_KEEP=1` leaves the literal form to look at): the unit's .text is in the reverse of the source order, so the numbering order is the address order (clEzNamCam2::Draw, Update, DrawPrompt, TickCountdown, DrawLabels, ..., the constructor, then the header sections with clEzNamCamCount::Update and NamCamImage::Draw). Read as one pass in that order the target differs from our pool in four places only: Update does not number the capture rectangle or 0.0 (it reads both), TickCountdown numbers nothing (it reads 0.0 four times, 0.25, 1.1, 108, 180, 532), 0.0 and the conversion constant come between DrawLabels' 144 and its 0.75, and the capture rectangle and TickCountdown's five values come behind the constructor's 1.25, where only ~clNamcamMenuInterface and functions the linker dropped are generated. The tail (0.85, 1.5, then NamCamImage::Draw's seven) is ordinary. Tried, each with the pool printed: the capture helper as an ordinary function defined in front of the constructor (Update still expands it, same size, and numbers the rectangle first); the helper in a header of its own (no change); integer zeros in the GXInitTexObjLOD call (folded at parse, no change); dead `(float)player` code between the two DrawLabels calls (leaves nothing); the rectangle as function-local `static const float` (folded, Update 0x40 shorter). 640, 480, 320, 240, 1.0 stand together in eight units' pools (the full-screen sprite calls), so that group is not special to this unit Third look (12-24 16:15Z): the capture rectangle as named constants. `static const float` is folded to ints and leaves the pool; `extern const float` defined before the helper keeps only 100.75, at the pool front; declared before and defined after the functions keeps all four at the pool front and makes Update 0x40 longer (run-time conversion). None puts them after the constructor's 1.25. |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |

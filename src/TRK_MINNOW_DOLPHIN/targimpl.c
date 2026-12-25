@@ -1017,7 +1017,7 @@ asm void __TRK_set_MSR(register u32 v)
  * @note Size: 0x3C
  */
 #ifdef __MWERKS__ // clang-format off
-static asm void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 param_4, register u32 param_5)
+static asm void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 dstMsr, register u32 srcMsr)
 {
 	#define msr		r8
 	#define byte	r9
@@ -1031,12 +1031,12 @@ static asm void TRK_ppc_memcpy(register void* dest, register const void* src, re
 		cmpw count, n
 		beq out_loop
 
-		mtmsr param_5
+		mtmsr srcMsr
 		sync
 
 		lbzx byte, count, src
 
-		mtmsr param_4
+		mtmsr dstMsr
 		sync
 
 		stbx byte, count, dest
