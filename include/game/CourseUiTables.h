@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-short Course_GetPreviewAnimId(int, int, int);
+short Course_GetPreviewAnimId(int cup, int round, int second);
 float Course_GetRecordCursorX(int cup, int longRound);
 short Cup_GetPanelSpriteId(int);
 short GetCourseShortIdByCupAndMirror(int, int);
