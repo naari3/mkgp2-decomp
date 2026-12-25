@@ -180,13 +180,12 @@ struct clNormal3D;
 }
 
 void clWCBlossom::Draw() {
-    clWCBlossom *o = this;
-    GXChannel ch(Archive_GetRootJObj(o->model), HSD_JObjGetDObj(Archive_GetRootJObj(o->model)), 0x40000000, 1);
+    GXChannel ch(Archive_GetRootJObj(model), HSD_JObjGetDObj(Archive_GetRootJObj(model)), 0x40000000, 1);
     BlossomPetal *e;
     Mtx tmp;
     Mtx m;
 
-    for (e = o->particles; e < o->particles + 70; e++) {
+    for (e = particles; e < particles + 70; e++) {
         if (-1.0f != e->age && Cull_SphereVisible(&e->position, 6.0f)) {
             PSMTXScale(m, 0.6f, 0.6f, 0.6f);
             PSMTXRotRad(tmp, 'Z', e->rotation.z);
@@ -198,7 +197,7 @@ void clWCBlossom::Draw() {
             m[0][3] = e->position.x;
             m[1][3] = e->position.y;
             m[2][3] = e->position.z;
-            Object_SetColorAlphaOnly(o->model, e->alpha, 0);
+            Object_SetColorAlphaOnly(model, e->alpha, 0);
             ch.PushTransform(m);
         }
     }

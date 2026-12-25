@@ -20,8 +20,8 @@ void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right);
 void Matrix4_Copy(float *destination, float *source);
 void Mtx44_TransformVec3(Vec3f *out, float m[4][4], const Vec3f *v);
 
-extern float Vec3_Magnitude(const Vec3f *v);
-extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
+extern float Vec3_Magnitude(const Vec3f *v); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale); /* SDK; dolphin headers need MSL C */
 extern void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
 
 static inline void Vec3_NormalizeInline(Vec3f *out, Vec3f v)
@@ -67,7 +67,7 @@ static inline float Angle_Abs(float a)
 
 #include "game/types/math_fns.h"
 
-extern float PSVECSquareDistance(const Vec3f *a, const Vec3f *b);
+extern float PSVECSquareDistance(const Vec3f *a, const Vec3f *b); /* SDK; dolphin headers need MSL C */
 
 /* Native reconstruction of the target X/Y/Z composition and translation.
  * Keep the LUT assignments in target order; these follow Matrix4RotXY/Z. */
@@ -138,7 +138,7 @@ static inline void C7_FillZ(float rotation[4][4], float angle)
     rotation[1][1] = sine;
 }
 
-extern void PSMTX44Identity(float dst[4][4]);
+extern void PSMTX44Identity(float dst[4][4]); /* SDK; dolphin headers need MSL C */
 
 static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4])
 {
@@ -166,7 +166,7 @@ static inline void Mtx44_Xform(Vec3f *out, float m[4][4], Vec3f v)
 
 typedef float Mtx[3][4];
 
-extern void PSMTXCopy(const Mtx src, Mtx dst);
+extern void PSMTXCopy(const Mtx src, Mtx dst); /* SDK; dolphin headers need MSL C */
 
 /* Measure the transformed +Z vector after removing the matrix translation. */
 
@@ -206,8 +206,8 @@ static inline void GetAngles(const Vec3f *d, float *pitch, float *yaw)
 
 typedef float Mtx44[4][4];
 
-extern void PSMTX44Copy(Mtx44 src, Mtx44 dst);
-extern void PSMTX44Identity(Mtx44 m);
+extern void PSMTX44Copy(Mtx44 src, Mtx44 dst); /* SDK; dolphin headers need MSL C */
+extern void PSMTX44Identity(Mtx44 m); /* SDK; dolphin headers need MSL C */
 
 #define SWAPF(a, b) \
     {               \
@@ -236,9 +236,9 @@ static inline float Vec3_sqrtf(float x) {
     return x;
 }
 
-extern void PSVECScale(const Vec3 *src, Vec3 *dst, float scale);
+extern void PSVECScale(const Vec3 *src, Vec3 *dst, float scale); /* SDK; dolphin headers need MSL C */
 
-extern void PSVECAdd(float *a, float *b, float *dst);
+extern void PSVECAdd(float *a, float *b, float *dst); /* SDK; dolphin headers need MSL C */
 
 #include "game/Rand.h"
 

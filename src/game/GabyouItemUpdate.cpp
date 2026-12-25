@@ -19,19 +19,15 @@
  * Ghidra was unavailable. Views are local and describe observed fields only.
  */
 extern "C" {
-void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_PROBE_BY_VALUE
+#endif
+#include "game/Item.h"
 struct KartDriver;
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
-void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #include "game/ItemHitRegistry.h"
-void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-void Item_DecayVelocityScalar(struct ItemObject *, float);
-int ItemCollision_Check(ItemObject *);
 #include "game/ItemAlias.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
@@ -39,33 +35,24 @@ int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPositio
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, signed char strength) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, strength); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
-#ifdef __MWERKS__
-float Item_ProbeForwardGroundPitch(Vec, float, float, float);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
-#ifdef __MWERKS__
-float Item_ProbeLateralGroundPitch(Vec, float, float, float);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-void ItemObject_DecrementCategoryBudget(struct ItemObject *);
 
 }
 /* Observed Gabyou item fields; no unobserved layout is asserted. */
 extern "C" {
-int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {
     item->sprite.alpha -= decay;

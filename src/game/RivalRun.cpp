@@ -657,7 +657,7 @@ extern void DrawEffect_TickAndCull();
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
-extern void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -860,8 +860,8 @@ extern "C" {
 #include "game/ItemEffectBus.h"
 #include "game/StrPcbDevice.h"
 extern float Vec3_Dot(const Vec *a, const Vec *b);
-extern void Vec3_Normalize(const Vec *v, Vec *out);
-extern void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
+extern void Vec3_Normalize(const Vec *v, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 

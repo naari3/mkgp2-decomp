@@ -1296,22 +1296,19 @@ inline void clCSSceneAttract::clTaskInterface::Update() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
 inline void clCSPartsNamcam::Draw() {
-    clCSPartsNamcam *self = this;
     SpriteHandle_DrawSingleLayer(0);
-    if (self->cam != 0) {
-        FlashFadeOverlay_Draw(self->cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
+    if (cam != 0) {
+        FlashFadeOverlay_Draw(cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
     }
     SpriteHandle_DrawSingleLayer(1);
-    if (self->alpha > 0.0f) {
-        DrawColoredQuad(0, 0, 0, (int)(255.0f * self->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
+    if (alpha > 0.0f) {
+        DrawColoredQuad(0, 0, 0, (int)(255.0f * alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
 }
 inline unsigned char clCSPartsNamcam::IsDone() {
-    clCSPartsNamcam *o = this;
-    return o->state == 9;
+    return state == 9;
 }
 inline void clCSPartsNamcam::Update() {
-    clCSPartsNamcam *self = this;
     float x;
     float y1;
     float y2;
@@ -1321,18 +1318,18 @@ inline void clCSPartsNamcam::Update() {
     unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
     void *handle;
 
-    if (self->state == 9) {
+    if (state == 9) {
         return;
     }
-    if (self->scroll <= 149.0f) {
-        x = 317.0f - 438.0f * (self->scroll / 149.0f);
+    if (scroll <= 149.0f) {
+        x = 317.0f - 438.0f * (scroll / 149.0f);
     } else {
-        x = 758.0f - 438.0f * ((self->scroll - 150.0f) / 149.0f);
+        x = 758.0f - 438.0f * ((scroll - 150.0f) / 149.0f);
     }
-    u = self->scroll / 299.0f;
+    u = scroll / 299.0f;
     y1 = 758.0f - 879.0f * u;
     y2 = 876.0f - 1120.0f * u;
-    if (self->japanese == 1) {
+    if (japanese == 1) {
         Draw2D_Sprite(0, 320.0f, 240.0f, 0x72, 0);
         Draw2D_Sprite(0, x, 95.0f, 0x71, 1);
         Draw2D_Sprite(0, y1, 288.0f, 0x71, 1);
@@ -1344,56 +1341,55 @@ inline void clCSPartsNamcam::Update() {
         Draw2D_SpriteRotated(0, y2, 411.0f, -1.570796f, 0x7, 0);
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, 0x55C, 0);
-    if (self->noCam) {
+    if (noCam) {
         Draw2D_Sprite(1, 320.0f, 160.0f, 0x50D, 0);
     }
-    cam = self->cam;
+    cam = this->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
         }
     }
-    self->scroll += 1.0f;
-    if (self->scroll >= 300.0f) {
-        self->scroll = 0.0f;
+    scroll += 1.0f;
+    if (scroll >= 300.0f) {
+        scroll = 0.0f;
     }
     fade = g_attractFadeFrames;
-    switch (self->state) {
+    switch (state) {
     case 0:
-        self->t += 1.0f;
-        if (self->t < fade) {
-            self->alpha = Saturate_Double(1.0f - self->t / fade, 0.0f, 1.0f);
+        t += 1.0f;
+        if (t < fade) {
+            alpha = Saturate_Double(1.0f - t / fade, 0.0f, 1.0f);
         } else {
-            self->alpha = 0.0f;
+            alpha = 0.0f;
         }
-        if (self->t >= 600.0f) {
+        if (t >= 600.0f) {
             SetSyncTarget(5);
-            self->state = 1;
-            self->t = 0.0f;
+            state = 1;
+            t = 0.0f;
         }
         break;
     case 1:
-        self->alpha = 0.0f;
+        alpha = 0.0f;
         if (PcbSync_AllKartsInValidSelectState()) {
-            self->state = 2;
-            self->t = 0.0f;
+            state = 2;
+            t = 0.0f;
         }
         break;
     case 2:
-        self->t += 1.0f;
-        self->alpha = Saturate_Double(self->t / fade, 0.0f, 1.0f);
-        if (self->t >= fade) {
-            self->state = 9;
+        t += 1.0f;
+        alpha = Saturate_Double(t / fade, 0.0f, 1.0f);
+        if (t >= fade) {
+            state = 9;
         }
         break;
     }
 }
 inline clCSPartsNamcam::~clCSPartsNamcam() {
-    clCSPartsNamcam *self = this;
-    if (self->cam != 0) {
-        self->cam->Stop();
-        delete self->cam;
+    if (cam != 0) {
+        cam->Stop();
+        delete cam;
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -3306,43 +3302,42 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     }
 }
 void clCSPartsNamcam2::Update() {
-    clCSPartsNamcam2 *self = this;
     float fade;
     NamCamCapture *cam;
     char info[0xC];
     void *handle;
 
-    if (self->state == 9) {
+    if (state == 9) {
         return;
     }
     Draw2D_Sprite(0, 320.0f, 240.0f, 0x1499, 0);
     Draw2D_Sprite(5, 97.0f, 284.0f, 0x149B, 0);
     Draw2D_Sprite(5, 544.0f, 284.0f, 0x149C, 0);
-    if (self->logo) {
+    if (logo) {
         Draw2D_Sprite(6, 320.0f, 160.0f, 0x50D, 0);
     }
     SprSlot_ClearAll();
-    if (self->sprA != 0) {
-        Sprite_AdvanceAnim(self->sprA, 0.0165f);
+    if (sprA != 0) {
+        Sprite_AdvanceAnim(sprA, 0.0165f);
     }
-    if (self->sprA != 0) {
-        SpriteAnim_Draw(self->sprA);
+    if (sprA != 0) {
+        SpriteAnim_Draw(sprA);
     }
-    if (self->sprB != 0) {
-        self->scroll += 4.0f;
-        if (640.0f + self->width < self->scroll) {
-            self->scroll = 0.0f;
+    if (sprB != 0) {
+        scroll += 4.0f;
+        if (640.0f + width < scroll) {
+            scroll = 0.0f;
         }
         {
             float ofs = 0.0f;
-            float left = 640.0f + self->width - self->scroll - self->width;
-            self->sprB->SetPos(left + ofs, 409.0f);
-            self->sprB->rot = ofs;
+            float left = 640.0f + width - scroll - width;
+            sprB->SetPos(left + ofs, 409.0f);
+            sprB->rot = ofs;
         }
-        Sprite_AdvanceAnim(self->sprB, 0.0165f);
-        SpriteAnim_Draw(self->sprB);
+        Sprite_AdvanceAnim(sprB, 0.0165f);
+        SpriteAnim_Draw(sprB);
     }
-    cam = self->cam;
+    cam = this->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
@@ -3350,42 +3345,42 @@ void clCSPartsNamcam2::Update() {
         }
     }
     fade = g_attractFadeFrames;
-    switch (self->state) {
+    switch (state) {
     case 0:
-        self->t += 1.0f;
-        if (self->t < fade) {
-            self->alpha = Saturate_Double(1.0f - self->t / fade, 0.0f, 1.0f);
+        t += 1.0f;
+        if (t < fade) {
+            alpha = Saturate_Double(1.0f - t / fade, 0.0f, 1.0f);
         } else {
-            self->alpha = 0.0f;
+            alpha = 0.0f;
         }
-        if (self->t >= 600.0f) {
+        if (t >= 600.0f) {
             SetSyncTarget(5);
-            self->state = 1;
-            self->t = 0.0f;
+            state = 1;
+            t = 0.0f;
         }
         break;
     case 1:
-        self->alpha = 0.0f;
+        alpha = 0.0f;
         if (PcbSync_AllKartsInValidSelectState()) {
-            self->state = 2;
-            self->t = 0.0f;
+            state = 2;
+            t = 0.0f;
         }
         break;
     case 2:
-        self->t += 1.0f;
-        self->alpha = Saturate_Double(self->t / fade, 0.0f, 1.0f);
-        if (self->t >= fade) {
-            self->state = 9;
+        t += 1.0f;
+        alpha = Saturate_Double(t / fade, 0.0f, 1.0f);
+        if (t >= fade) {
+            state = 9;
         }
         break;
     }
-    if (0.0f < self->alpha) {
+    if (0.0f < alpha) {
         ResCtrl c;
         ResCtrl_Clear(&c);
         c.mode = 2;
         c.Show(320.0f, 240.0f, 1.0f);
         c.SetSize(640.0f, 480.0f);
-        c.SetColor((unsigned char)(255.0f * self->alpha));
+        c.SetColor((unsigned char)(255.0f * alpha));
         SpriteHandle_DrawOnce(&c, 7);
     }
 }
@@ -3403,10 +3398,9 @@ extern "C" void clCSPartsNamcam2_DroppedFunc(float *o) {
     o[6] = 16.0f;
 }
 void clCSPartsNamcam2::Draw() {
-    clCSPartsNamcam2 *self = this;
     SpriteHandle_DrawSingleLayer(0);
-    if (self->cam != 0) {
-        FlashFadeOverlay_Draw(self->cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
+    if (cam != 0) {
+        FlashFadeOverlay_Draw(cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
     }
     SpriteHandle_DrawSingleLayer(4);
     SpriteHandle_DrawSingleLayer(5);
@@ -3416,16 +3410,15 @@ void clCSPartsNamcam2::Release() {
     delete this;
 }
 clCSPartsNamcam2::~clCSPartsNamcam2() {
-    clCSPartsNamcam2 *self = this;
-    if (self->cam != 0) {
-        self->cam->Stop();
-        delete self->cam;
+    if (cam != 0) {
+        cam->Stop();
+        delete cam;
     }
-    if (self->sprA != 0) {
-        Sprite_Destroy(self->sprA, 1);
+    if (sprA != 0) {
+        Sprite_Destroy(sprA, 1);
     }
-    if (self->sprB != 0) {
-        Sprite_Destroy(self->sprB, 1);
+    if (sprB != 0) {
+        Sprite_Destroy(sprB, 1);
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();

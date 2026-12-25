@@ -5124,12 +5124,20 @@ extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startC
 }
 
 
+/* The dispatcher calls this page like the others, so it has more than the 30
+ * statements up to which the unit's automatic inlining expands a function;
+ * with the date's fields read in the DrawText call it has 22. */
 extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
 {
+    OSTime now;
     OSCalendarTime t;
+    int year, month, day, hour, minute, second;
+    const char *weekday;
+    InputPlayer *pl;
     void *boot;
     if (phase == TESTPHASE_INPUT) {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x1000)) {
+        pl = InputMgr_GetPlayer(GetInputManager(), 0);
+        if (pl->IsPressed(0x1000)) {
             self->next = TESTPAGE_TOP;
         }
     }
@@ -5139,9 +5147,17 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
             const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
             const char *variants[3] = {"JPN", "ENG(A)", "ENG"};
             boot = BootStateStruct_Get();
-            OSTicksToCalendarTime(OSGetTime(), &t);
-            DrawText(self->text, 0xB6, 0x48, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", t.year, t.mon + 1, t.mday,
-                days[t.wday], t.hour, t.min, t.sec);
+            now = OSGetTime();
+            OSTicksToCalendarTime(now, &t);
+            year = t.year;
+            month = t.mon + 1;
+            day = t.mday;
+            weekday = days[t.wday];
+            hour = t.hour;
+            minute = t.min;
+            second = t.sec;
+            DrawText(self->text, 0xB6, 0x48, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", year, month, day,
+                weekday, hour, minute, second);
             if (boot != 0) {
                 if (self->variant == 0) {
                     DrawText(self->text, 0xB6, 0x60, 7, 1.0f, "MK2100-1-NA-MPR0-A36");
@@ -5270,28 +5286,14 @@ int UI_PageDispatcher(TestPage *self, int phase)
     return 0;
 }
 
-/* fakematch (pragma): auto_inline on for this one helper. Its format string
- * has its pool slot right after CardRW_ErrorDisplay's messages, ahead of
- * every page that prints it: an ordinary function defined here has its own
- * turn there under -inline deferred (docs/thread_tips.md, "Literals out of
- * order inside one function"), and the ten pages expand it. The unit is
- * -inline deferred,noauto, which leaves the calls as `bl`; `inline` expands
- * them but numbers the string inside each page; the whole unit with
- * auto inlining does not match (12-24, lane 2): one function is in the way,
- * SystemInfo_UI, which then goes into UI_PageDispatcher. It would stay a call
- * with 31 statements (it has 22) or an estimate over 512 (it has 309); every
- * other function already comes out right with `-inline deferred,auto`
- * (12-25; TestPage_DrawItems as a macro adds 6 statements but changes 22
- * pages). This replaces an uncalled
- * stand-in that only held the string.
- * natural: the same function without the pragma. */
-#pragma push
-#pragma auto_inline on
+/* Its format string has its pool slot right after CardRW_ErrorDisplay's
+ * messages, ahead of every page that prints it: an ordinary function defined
+ * here has its own turn there under -inline deferred, and the ten pages
+ * expand it. */
 void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3)
 {
     DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", status1, status2, status3);
 }
-#pragma pop
 extern "C" {
 
 

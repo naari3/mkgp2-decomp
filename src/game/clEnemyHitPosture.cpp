@@ -25,6 +25,7 @@
 
 extern "C" {
 
+/* MathLib.c defines it on float *; MathLib.h does not declare it */
 void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);
 
 #include "game/EnemyItemTable.h"

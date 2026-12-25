@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+/* util.c; no sysdolphin header declares it */
 s32 HSD_GetNbBits(u32 x);
 
 #include "memory.h"

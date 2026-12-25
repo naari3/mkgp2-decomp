@@ -9,10 +9,12 @@
 
 #include "debug.h"
 
+/* MSL's float.h declares these int[]; this unit reads them as float */
 extern float __float_epsilon[];
 #undef FLT_EPSILON
 #define FLT_EPSILON (*__float_epsilon)
-extern float __float_min[];
+extern float __float_min[]; /* as __float_epsilon above */
+/* <math.h> above declares the math functions too, but the image changes without these local declarations (checked 12-25). The _savegpr/_restgpr pair is the runtime's (runtime.c). */
 double sin(double);
 void _savegpr_27();
 void _restgpr_27();
@@ -20,6 +22,7 @@ double atan2(double, double);
 double asin(double);
 double acos(double);
 #include "dolphin/mtx.h"
+/* as above */
 double cos(double);
 
 #define EPSILON 0.0000000001f

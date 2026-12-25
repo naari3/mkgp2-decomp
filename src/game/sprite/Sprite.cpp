@@ -342,88 +342,79 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
 }
 
 extern "C++" const char * Sprite::GetName() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return "No-Flash";
     }
-    return s->name;
+    return name;
 }
 
 extern "C++" unsigned char Sprite::IsPlaying() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    if (s->loop == 0 && s->time >= s->data->length) {
+    if (loop == 0 && time >= data->length) {
         return 0;
     }
     return 1;
 }
 
 extern "C++" float Sprite::GetLength() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0.0f;
     }
-    return s->data->length;
+    return data->length;
 }
 
 extern "C++" float Sprite::GetTime() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0.0f;
     }
-    return s->time;
+    return time;
 }
 
 extern "C++" int Sprite::SeekEnd() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    s->time = s->data->length;
+    time = data->length;
     return 1;
 }
 
 extern "C++" int Sprite::SetAnimTime(float t) {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    if (t >= s->data->length) {
+    if (t >= data->length) {
         return 0;
     }
-    s->time = t;
+    time = t;
     return 1;
 }
 
 extern "C++" unsigned char Sprite::IsLooping() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    return s->loop;
+    return loop;
 }
 
 extern "C++" int Sprite::SetFlag(int flag) {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    s->loop = flag;
+    loop = flag;
     return 1;
 }
 
 extern "C++" unsigned char Sprite::Sample(int wanted, SpriteAnimSample *out) {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
     if (out == 0) {
         return 0;
     }
-    return SpriteAnim_SampleTree(s, s->data->frames, 0, 0, 0, 0, wanted, out,
-                       s->x, s->y, s->scaleX, s->scaleY, s->rot, s->alpha);
+    return SpriteAnim_SampleTree(this, data->frames, 0, 0, 0, 0, wanted, out,
+                       x, y, scaleX, scaleY, rot, alpha);
 }
 
 static inline void SpriteAnim_Rotate(float *matrix, float angle) {
@@ -443,60 +434,56 @@ static inline void SpriteAnim_Scale(float *matrix, float sx, float sy) {
 }
 
 extern "C++" int Sprite::Draw() {
-    SpriteAnim *s = this;
     float matrix[6];
     float transform[6];
     float x;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
     matrix[0] = 1.0f; matrix[1] = 0.0f; matrix[2] = 0.0f;
     matrix[3] = 0.0f; matrix[4] = 1.0f; matrix[5] = 0.0f;
-    x = s->x;
+    x = this->x;
     transform[0] = 1.0f; transform[1] = 0.0f; transform[2] = x;
-    transform[3] = 0.0f; transform[4] = 1.0f; transform[5] = s->y;
+    transform[3] = 0.0f; transform[4] = 1.0f; transform[5] = y;
     SpriteAnim_Concat(matrix, matrix, transform);
-    SpriteAnim_Rotate(matrix, s->rot);
-    SpriteAnim_Scale(matrix, s->scaleX, s->scaleY);
-    SpriteAnim_DrawFrames(s, s->data->frames, matrix, 0, 0, 0, 0, s->alpha);
+    SpriteAnim_Rotate(matrix, rot);
+    SpriteAnim_Scale(matrix, scaleX, scaleY);
+    SpriteAnim_DrawFrames(this, data->frames, matrix, 0, 0, 0, 0, alpha);
     return 1;
 }
 
 extern "C++" unsigned char Sprite::IsRunning() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    if (s->loop == 0 && s->time >= s->data->length) {
+    if (loop == 0 && time >= data->length) {
         return 0;
     }
     return 1;
 }
 
 extern "C++" unsigned char Sprite::AdvanceAnim(float dt) {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    if (s->loop == 0) {
-        if (s->time >= s->data->length) {
-            s->time = s->data->length;
+    if (loop == 0) {
+        if (time >= data->length) {
+            time = data->length;
             return 0;
         }
-        s->time += dt;
+        time += dt;
     } else {
-        s->time += dt;
-        if (s->time >= s->data->length) {
-            s->time -= s->data->length;
+        time += dt;
+        if (time >= data->length) {
+            time -= data->length;
         }
     }
     return 1;
 }
 
 extern "C++" short * Sprite::FindParam(short key) {
-    SpriteAnim *s = this;
     int i;
-    SpriteAnimData *d = s->data;
+    SpriteAnimData *d = data;
     if (d == 0) {
         return 0;
     }
@@ -541,38 +528,35 @@ static inline int Remap_(int id) {
 }
 
 extern "C++" void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
-    SpriteAnim *s = this;
-    if (s->data != 0) {
-        SpriteAnimData_Free(s->data);
-        s->data = 0;
-        s->name = 0;
+    if (data != 0) {
+        SpriteAnimData_Free(data);
+        data = 0;
+        name = 0;
     }
-    if (s->data == 0 && id < 0x1ec) {
-        s->name = g_spriteAnimNames[Remap_(id)];
-        if (s->name != 0) {
-            s->data = SpriteAnimData_Load(s->name, preload, params);
-            if (s->data != 0) {
-                s->time = 0.0f;
-                s->loop = 0;
+    if (data == 0 && id < 0x1ec) {
+        name = g_spriteAnimNames[Remap_(id)];
+        if (name != 0) {
+            data = SpriteAnimData_Load(name, preload, params);
+            if (data != 0) {
+                time = 0.0f;
+                loop = 0;
             }
         }
     }
 }
 
 extern "C++" int Sprite::Release() {
-    SpriteAnim *s = this;
-    if (s->data == 0) {
+    if (data == 0) {
         return 0;
     }
-    SpriteAnimData_Free(s->data);
-    s->data = 0;
-    s->name = 0;
+    SpriteAnimData_Free(data);
+    data = 0;
+    name = 0;
     return 1;
 }
 
 extern "C++" int Sprite::Preload() {
-    SpriteAnim *s = this;
-    SpriteAnimData *d = s->data;
+    SpriteAnimData *d = data;
     if (d != 0) {
         return 0;
     }
@@ -580,24 +564,23 @@ extern "C++" int Sprite::Preload() {
 }
 
 extern "C++" unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
-    SpriteAnim *s = this;
-    if (s->data != 0) {
+    if (data != 0) {
         return 0;
     }
     if (id >= 0x1ec) {
         return 0;
     }
     id = Remap_(id);
-    s->name = g_spriteAnimNames[id];
-    if (s->name == 0) {
+    name = g_spriteAnimNames[id];
+    if (name == 0) {
         return 0;
     }
-    s->data = SpriteAnimData_Load(s->name, preload, params);
-    if (s->data == 0) {
+    data = SpriteAnimData_Load(name, preload, params);
+    if (data == 0) {
         return 0;
     }
-    s->time = 0.0f;
-    s->loop = 0;
+    time = 0.0f;
+    loop = 0;
     return 1;
 }
 

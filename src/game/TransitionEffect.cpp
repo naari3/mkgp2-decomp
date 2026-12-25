@@ -21,7 +21,6 @@
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/clTPLLoad.h"
-extern void *__vt__14clScreenEffect[];
 }
 
 #include "game/types/clScreenEffect.h"

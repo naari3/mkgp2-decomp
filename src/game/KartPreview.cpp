@@ -230,13 +230,12 @@ int clCSModel::Exec() {
 }
 
 void clCSModel::Draw() {
-    clCSModel *p = this;
-    if (p->model && OrthoCam_GetView() && PreviewLight_Get()) {
-        OrthoCam_GetView()->ShiftFrustum(p->x, p->y);
+    if (model && OrthoCam_GetView() && PreviewLight_Get()) {
+        OrthoCam_GetView()->ShiftFrustum(x, y);
         if (OrthoCam_GetView()->Begin()) {
             PreviewLight_Apply(PreviewLight_Get());
             OrthoCam_GetView()->SetupLights();
-            Object_RenderJObjTree(p->model, 7);
+            Object_RenderJObjTree(model, 7);
             OrthoCam_GetView()->End();
             PreviewLight_Deactivate(PreviewLight_Get());
         }
@@ -315,7 +314,7 @@ extern "C" {
 #include "game/RenderTargetSingleton.h"
 
 #include "sysdolphin/baselib/lobj.h"
-extern void __assert(char *file, int line, char *expr);
+#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
 #include "game/clGame.h"
@@ -346,7 +345,7 @@ typedef struct KPStrings {
     char hidden[20][0x18];     /* 0x180 */
 } KPStrings;
 
-extern int sprintf(char *buf, const char *fmt, ...);
+#include "game/types/str_fns.h"
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned). The ctor addresses everything
  * from the section start, so the tables it reads are statics. */
@@ -526,28 +525,27 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
 }
 
 clCSKartModel::~clCSKartModel() {
-    clCSKartModel *p = this;
     int i;
     {
-        if (p->kart) {
-            Object_DtorWithGXSync(p->kart, 1);
+        if (kart) {
+            Object_DtorWithGXSync(kart, 1);
         }
-        if (p->tires) {
-            Object_DtorWithGXSync(p->tires, 1);
+        if (tires) {
+            Object_DtorWithGXSync(tires, 1);
         }
-        if (p->driver) {
-            Object_DtorWithGXSync(p->driver, 1);
+        if (driver) {
+            Object_DtorWithGXSync(driver, 1);
         }
-        if (p->bonePose) {
-            Object_DtorWithGXSync(p->bonePose, 1);
+        if (bonePose) {
+            Object_DtorWithGXSync(bonePose, 1);
         }
         for (i = 0; i < 4; i++) {
-            if (p->anims[i]) {
-                Object_DtorWithGXSync(p->anims[i], 1);
+            if (anims[i]) {
+                Object_DtorWithGXSync(anims[i], 1);
             }
         }
-        if (p->ponytail) {
-            Object_DtorWithGXSync(p->ponytail, 1);
+        if (ponytail) {
+            Object_DtorWithGXSync(ponytail, 1);
         }
         OrthoCam_Release();
         PreviewLight_Release();
@@ -607,8 +605,7 @@ void clCSKartModel::Animate() {
 }
 
 void clCSKartModel::Draw() {
-    clCSKartModel *p = this;
-    if (p->kart == 0 || p->driver == 0) {
+    if (kart == 0 || driver == 0) {
         return;
     }
     if (OrthoCam_GetView() == 0) {
@@ -617,19 +614,19 @@ void clCSKartModel::Draw() {
     if (PreviewLight_Get() == 0) {
         return;
     }
-    OrthoCam_GetView()->ShiftFrustum(p->view_x, p->view_y);
+    OrthoCam_GetView()->ShiftFrustum(view_x, view_y);
     if (!OrthoCam_GetView()->Begin()) {
         return;
     }
     PreviewLight_Apply(PreviewLight_Get());
     OrthoCam_GetView()->SetupLights();
-    Object_RenderJObjTree(p->kart, 7);
-    Object_RenderJObjTree(p->tires, 7);
-    Object_RenderJObjTree(p->driver, 7);
-    if (p->ponytail != 0 && p->ponytailJoint != 0) {
-        p->ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(p->ponytailJoint), 0);
-        Object_DriveAnimMatrix(p->ponytail);
-        Object_RenderJObjTree(p->ponytail, 7);
+    Object_RenderJObjTree(kart, 7);
+    Object_RenderJObjTree(tires, 7);
+    Object_RenderJObjTree(driver, 7);
+    if (ponytail != 0 && ponytailJoint != 0) {
+        ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint), 0);
+        Object_DriveAnimMatrix(ponytail);
+        Object_RenderJObjTree(ponytail, 7);
     }
     OrthoCam_GetView()->End();
     PreviewLight_Deactivate(PreviewLight_Get());

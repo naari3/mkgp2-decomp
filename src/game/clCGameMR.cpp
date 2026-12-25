@@ -58,21 +58,22 @@ extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "dolphin/gx/GXGeometry.h"
-extern void GXLoadPosMtxImm(void *mtx, unsigned int id);
+extern void GXLoadPosMtxImm(void *mtx, unsigned int id); /* SDK; dolphin headers need MSL C */
 #include "dolphin/gx/GXPixel.h"
+/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
 extern void GXSetChanCtrl(int chan, unsigned char enable, int amb, int mat, unsigned int lights, int diff, int attn);
 extern void GXSetCullMode(int mode);
 extern void GXSetCurrentMtx(unsigned int id);
 extern void GXSetNumChans(unsigned char n);
 #include "dolphin/gx/GXTev.h"
 #include "sysdolphin/baselib/cobj.h"
-extern void HSD_StateInvalidate(int state);
+#include "sysdolphin/baselib/state.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/car.h"
 #include "game/LakituStart.h"
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
-extern void __assert(const char *file, int line, const char *cond);
+#include "sysdolphin/baselib/debug.h"
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
@@ -89,7 +90,7 @@ struct InputManager;
 #include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
 #include "game/PathCursor.h"
-extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
+extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Update(&eye, &at); }

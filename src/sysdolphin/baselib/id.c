@@ -4,6 +4,7 @@ typedef u32 HSD_IDKey;
 
 #define NULL ((void*)0)
 
+/* id.c includes no header at all: its types and the functions it calls (debug.c, MSL, objalloc.c) are declared here as it uses them */
 extern void __assert(const char* file, int line, const char* cond);
 extern void* memset(void* dest, int ch, unsigned long count);
 
@@ -22,6 +23,7 @@ typedef struct _HSD_ObjAllocData {
     struct _HSD_ObjAllocData* next;
 } HSD_ObjAllocData;
 
+/* objalloc.c's functions; id.c includes no header (see above). */
 void HSD_ObjAllocInit(HSD_ObjAllocData* data, u32 size, u32 align);
 void* HSD_ObjAlloc(HSD_ObjAllocData* data);
 void HSD_ObjFree(HSD_ObjAllocData* data, void* obj);

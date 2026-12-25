@@ -12,6 +12,7 @@ struct internal_state      {int dummy;}; /* for buggy compilers */
 #endif
 
 #ifndef STDC
+/* zlib's own declarations of the C library functions it uses, as zlib ships zutil.c. */
 extern void exit OF((int));
 #endif
 
@@ -293,6 +294,7 @@ void  zcfree (voidpf opaque, voidpf ptr)
 #ifndef MY_ZCALLOC /* Any system without a special alloc function */
 
 #ifndef STDC
+/* as above */
 extern voidp  malloc OF((uInt size));
 extern voidp  calloc OF((uInt items, uInt size));
 extern void   free   OF((voidpf ptr));

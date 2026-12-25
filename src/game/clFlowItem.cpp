@@ -93,7 +93,7 @@ extern unsigned char g_roundItemChoices[3];
 clTimerDisp *g_flowCardFader;
 #include "game/ItemTables.h"
 unsigned char ItemUnlock_Contains(int);
-int ItemUnlock_FindColumn(int);
+#include "game/ItemUnlockGrid.h"
 #include "game/PlayerData.h"
 
 #include "game/SpriteGroupCreate.h"

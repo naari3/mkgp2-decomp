@@ -178,18 +178,17 @@ static inline void UpdateParticle(YukinkoParticle *p) {
             }
 }
 void clWCYukinko::Update() {
-    Owner *o = this;
     YukinkoParticle *p;
     int i;
     YukinkoEntry *entry;
     Vec3f eye, pos, diff;
     float nearestDist, distance;
-    if (o->count != 0) {
+    if (count != 0) {
         CObj_GetEyePosition(GetCourseScene3D(), &eye);
         nearestDist = (-1.0f);
         Vec3f nearest = {0.0f, 0.0f, 0.0f};
-        for (i = 0; i < o->count; i++) {
-            entry = &o->items[i];
+        for (i = 0; i < count; i++) {
+            entry = &items[i];
             Object_GetJObjPositionVec(entry->model, &pos);
             Vec3_Subtract(&eye, &pos, &diff);
             distance = PSVECSquareMag(&diff);
@@ -202,16 +201,16 @@ void clWCYukinko::Update() {
                 entry->delay--;
             } else {
                 if (entry->sourceJoint != 0 && distance < 2250000.0f) {
-                    p = FindFree(o);
-                    if (p != 0) Spawn(o, p, entry->sourceJoint);
+                    p = FindFree(this);
+                    if (p != 0) Spawn(this, p, entry->sourceJoint);
                 }
-                entry->delay = (int)(5.0f * NextDelay(o)) + 2;
+                entry->delay = (int)(5.0f * NextDelay(this)) + 2;
             }
         }
         if (!SoundMgr_IsActive(0x2D)) SoundMgr_PlaySE(0x2D);
         SoundMgr_SetPos(0x2D, &nearest);
         for (i = 0; i < 60; i++) {
-            UpdateParticle(&o->particles[i]);
+            UpdateParticle(&particles[i]);
         }
     }
 }
@@ -235,16 +234,15 @@ static inline void DrawParticles(Owner *o, float (*view)[4], int& i) {
 }
 
 void clWCYukinko::Draw() {
-    Owner *o = this;
     int i;
     float (*view)[4];
     YukinkoEntry *items;
     Vec3f pos;
     Vec3f projected;
-    if (o->count != 0) {
+    if (count != 0) {
         view = CObj_GetProjMatrix_Cached(GetCourseScene3D());
-        for (i = 0; i < o->count; i++) {
-            items = o->items;
+        for (i = 0; i < count; i++) {
+            items = this->items;
             Object_GetJObjPositionVec(items[i].model, &pos);
             pos.y += 40.0f;
             if (Cull_SphereVisibleEx(&pos, &projected, 100.0f)) {
@@ -254,6 +252,6 @@ void clWCYukinko::Draw() {
                 Object_RenderJObjTree(items[i].model, 7);
             }
         }
-        DrawParticles(o, view, i);
+        DrawParticles(this, view, i);
     }
 }

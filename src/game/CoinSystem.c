@@ -34,7 +34,7 @@ int g_coinSparkYIdx;
 
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
-void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
+void PSVECAdd(const Vec *a, const Vec *b, Vec *ab); /* SDK; dolphin headers need MSL C */
 #include "game/types/math_fns.h"
 void CourseObjects_Activate(void);
 void CoinRows_CollectAll(void);
@@ -206,11 +206,11 @@ unsigned char g_coinChallengeBonusPending[8];
 #include "game/clGame.h"
 int g_coinsCollectedBySlot[4];
 
-extern void Vec3_Subtract(Vec *a, Vec *b, Vec *dst);
-extern void Vec3_Normalize(Vec *src, Vec *dst);
-extern void PSMTXRotRad(Mtx m, char axis, float rad);
-extern void PSMTXMultVec(Mtx m, Vec *src, Vec *dst);
-extern void PSVECScale(Vec *src, Vec *dst, float scale);
+extern void Vec3_Subtract(Vec *a, Vec *b, Vec *dst); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void Vec3_Normalize(Vec *src, Vec *dst); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void PSMTXRotRad(Mtx m, char axis, float rad); /* SDK; dolphin headers need MSL C */
+extern void PSMTXMultVec(Mtx m, Vec *src, Vec *dst); /* SDK; dolphin headers need MSL C */
+extern void PSVECScale(Vec *src, Vec *dst, float scale); /* SDK; dolphin headers need MSL C */
 extern float PSVECSquareMag(Vec *v);
 
 #define COIN_HOMING_BIT 0x400000000000ULL

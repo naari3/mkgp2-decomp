@@ -9,33 +9,27 @@
 #include "game/types/Vec.h"
 
 #include "game/SpriteSlot.h"
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_NEAREST_BY_VALUE
+#endif
+#include "game/Item.h"
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
-#ifdef __MWERKS__
-extern void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, float, float);
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 #include "game/types/math_fns.h"
-#ifdef __MWERKS__
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern float KartFxParam_GetConst1p5(void *kart);
-extern float KartCharacterParam_GetVfxBindHeightOffset(struct KartDriver *kart);
-extern int KartDriver_CancelItem(struct KartDriver *kart);
 struct Vec;
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemSpriteInline.h"
@@ -248,7 +242,6 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
 #include "game/ItemStateInline.h"
 
 extern void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 
 void HandOverItem_Tick(ItemObject *self)
 {

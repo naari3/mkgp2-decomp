@@ -34,7 +34,7 @@ const CollisionTypeEntry g_collisionFileNames[14] = {
 int g_collisionFileCount;
 #include "game/OSAlloc_Game.h"
 #include "game/DVDLoad.h"
-extern void *CollisionFile_FixupPointers(void *);
+#include "game/CollisionFile_FixupPointers.h"
 
 }
 

@@ -89,6 +89,7 @@ typedef struct THPDecDesc {
 } THPDecDesc;
 
 #define NULL ((void*)0)
+/* SDK functions as this unit calls them: the SDK headers pull libc/stdio.h, which needs MSL's <stdarg.h>, not on this unit's path (checked 12-25). */
 void* memset(void* dst, int c, unsigned long n);
 
 #define OSRoundUp32B(x) (((u32) (x) + 32 - 1) & ~(32 - 1))
@@ -108,6 +109,7 @@ static const f64 __THPAANScaleFactor[8] = {
 };
 
 
+/* as above */
 void PPCMtmmcr0(u32 val);
 void PPCMtmmcr1(u32 val);
 u32 PPCMfpmc1(void);

@@ -71,6 +71,7 @@ extern float g_raceTimeRemaining;
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 #include "game/KartItem.h"
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
@@ -869,6 +870,7 @@ struct InputManager;
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
+/* KartMovement.cpp defines it on its MovementInit view with an unsigned char flag, and KartMovement.h does not declare it; this unit steps its own KartMovement copy */
 void KartMovement_PhysicsStep(KartMovement *km, float steering, float throttle, float brake, int flag);
 }
 

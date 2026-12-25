@@ -42,9 +42,10 @@ int SyncSlot_ApplyCourseChoice(void); /* both as PCBCheck.h has them; that heade
 #include "game/SpriteGroupCreate.h"
 #include "game/RankLog.h"
 #include "game/FaceEffect.h"
+/* KartItem.c functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
 void RenderObj_ItemStateMachine_Timed(KartDriver *, int, float, float);
-#include "game/LObjList.h"
 void KartDriver_RenderTimed(KartDriver *, int, int);
+#include "game/LObjList.h"
 }
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"

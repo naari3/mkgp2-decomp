@@ -1,3 +1,4 @@
+#define SPRITEHANDLE_ALPHA_INT /* SpritePairOwner.h below declares the int form */
 #include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
@@ -55,9 +56,9 @@ extern "C" {
 #include "game/clFlowItem.h"
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
-void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
-void SpritePairOwner_Reset(SpritePairOwner *p);
-void SpritePairOwner_Tick(SpritePairOwner *p);
+}
+#include "game/SpritePairOwner.h"
+extern "C" {
 #include "game/TimerDisp.h"
 #include "game/clFloatCntScheduler.h"
 

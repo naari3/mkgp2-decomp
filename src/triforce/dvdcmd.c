@@ -4,6 +4,7 @@
 
 typedef BOOL (*IssueCommand)(s32 prio, DVDCommandBlock* block);
 
+/* the DVD library's private function (src/dolphin/dvd/__dvd.h, outside this unit's include path) */
 extern void* __DVDGetIssueCommandAddr(void);
 extern OSThreadQueue __DVDThreadQueue;
 

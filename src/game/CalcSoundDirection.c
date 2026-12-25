@@ -15,6 +15,7 @@ int g_courseBgmLeadingZeroWords;  /* .sbss: leading empty entries */
 #include "game/PathManager.h"
 extern RivalWaypoint *Path_LookupMaxProgressOffset(struct PathManager *path, int index, int depth);
 #include "game/KartItem.h"
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
 #include "game/types/math_fns.h"

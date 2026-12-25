@@ -151,11 +151,12 @@ C_REGION_BEGIN
 #include "game/types/PcbLinkSlot.h"
 extern TCPConn* g_pcbOutgoingConns[];
 #include "game/TCPListenPoll.h"
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
 extern void TCPConn_Close(TCPConn*);
 extern int TCPConn_Reset(TCPConn*);
 extern void TCPConn_Init(TCPConn*, int, int, unsigned int);
-extern int PCBCheck_StateSet(TCPListenState *);
+#include "game/PcbListener.h"
 
 static inline void PCBCheck_ClearSlotData(PcbLinkSlot* slot, int index)
 {
@@ -332,6 +333,7 @@ unsigned char g_pcbHostSnapshots[2][0x1C];
 #pragma cplusplus reset
 C_REGION_BEGIN
 #include "game/types/mem_fns.h"
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 extern int TCPConn_PollRecvComplete(TCPConn*);
 extern unsigned short TCPConn_PeekRxMessage(TCPConn*, unsigned short*, unsigned char**);
 extern unsigned char TCPConn_ConsumeRxMessage(TCPConn*);
@@ -445,9 +447,11 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
 }
 
 extern void PCBComm_BuildBroadcastSlot(void);
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 extern int PcbConn_TryReceiveAck(TCPConn *connection);
 extern int TCPConn_EnqueueMessage(TCPConn *connection, unsigned short type,
                                  unsigned short length, const void *data);
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 extern int TCPConn_PollSend(TCPConn *connection);
 
 static inline unsigned char *Payload(unsigned char *packet, unsigned long headerSize)
@@ -1631,7 +1635,7 @@ int SyncSlot_ApplyCourseChoice(void) {
 
 
 #include "game/Profiler.h"
-extern const char *PcbListener_GetStateName(TCPListenState *listener);
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 extern const char *PcbConn_GetStateName(TCPConn *conn);
 #include "game/DVDLoad.h"
 
@@ -1714,6 +1718,7 @@ C_REGION_END
 
 extern "C" {
 
+/* kept local: with game/TextRenderer_Draw.h in place of the local copies this unit does not build */
 extern void TexMgr_SetTexture(TexMgr *tex, const char *name, ...);
 extern void TexMgr_SetPos(TexMgr *tex, float x, float y);
 extern void *TextRenderer_GetInstance(void);
@@ -1773,11 +1778,11 @@ struct Sync {
 };
 extern "C" {
 long long OSGetTime(void);
-u8 TCPListen_Poll(TCPListenState *, u8);
 #include "game/Backup.h"
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 void TCPConn_Close(TCPConn *);
 void TCPConn_Init(TCPConn *, int, int, u32);
-int PcbListener_TakeAcceptedSocket(TCPListenState *);
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 int PcbConn_RecycleIfOver(TCPConn *);
 int PCBCheck_ProcessLinks(void);
 int PCBComm_UpdateSyncPhase1(void);
@@ -1785,6 +1790,7 @@ int PCBComm_UpdateSyncPhase5(void);
 int PCBComm_ComputeSyncState(void);
 int PCBComm_SendToAllPeers(void);
 int PCBCheck_RecvLinkData(u8);
+/* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 TCPConn *PcbConn_Close(TCPConn *, short);
 }
 #include "game/types/ScopedTimer.h"
@@ -1908,7 +1914,10 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
              * the loop by five helpers; the copy's scene, role or slot as
              * locals: the same 2 lines at best. A second scheduling pass
              * (thread_tips "A dead instruction schedules the function
-             * twice") changes nothing. */
+             * twice") changes nothing.
+             * 12-25, 930 more (pointers advanced by hand, locals changed by
+             * their own value, both globals in the loop, split loops): one
+             * pair is still swapped. */
             *(phases = g_pcbSyncPhasePerPcb) = 0;
             for (i = 1; i < 4; ++i) {
                 CopySyncHeader(sync, slots, i);

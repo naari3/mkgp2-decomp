@@ -130,18 +130,17 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
 extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-#ifdef __MWERKS__
-extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale);
-#else
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_RENDER_BY_VALUE
+#endif
+#include "game/Item.h"
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, float);
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale) { Item_RenderHandheldByCharacter(self, &ofs, &rot, mode, baseScale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 #include "game/types/mem_fns.h"
 struct KartDriver;
-extern void Item_PropagateHitToDriversInRadius(void *item, struct KartDriver *driver);
 extern float KartCharacterParam_GetKinopioBoostBonus(struct KartDriver *driver);
 
 void ItemObject_TickHornBlastShockwave(ItemObject *self)
@@ -403,7 +402,6 @@ extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern float KartFxParam_GetConst1p5(void *driver);
 
 void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
 {
@@ -488,7 +486,6 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
  * the three child bananas, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 
-extern float KartFxParam_GetConst1p5(void *kart);
 
 void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w)
 {
@@ -1141,7 +1138,6 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/types/DrawEffect.h"
 extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(struct DrawEffect *);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode);
 #ifdef __MWERKS__
 extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
@@ -1557,8 +1553,6 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 #include "game/DrawEffectItemFx.h"
-extern int ItemCollision_Check(ItemObject *self);
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
 #endif

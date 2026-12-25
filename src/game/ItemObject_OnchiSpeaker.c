@@ -34,10 +34,11 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-#ifdef __MWERKS__
-#else
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
@@ -46,7 +47,6 @@ static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3
 
 extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
 extern void DrawEffect_Cb_UVScroll_Tick();
-extern const Vec g_onchiSpeakerKartOffset;
 #include "game/BananaTriple.h"
 
 
@@ -258,7 +258,6 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern int ItemAlias_HitRemapLookup(int srcId);
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
@@ -403,16 +402,11 @@ extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec
 static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(struct DrawEffect *self, Vec origin, float speed, float alpha) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(self, &origin, speed, alpha); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
 {
     OnchiSpeakerTickState *state = (OnchiSpeakerTickState *)item->work;

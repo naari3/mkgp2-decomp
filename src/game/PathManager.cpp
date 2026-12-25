@@ -133,11 +133,10 @@ void *Path_LookupCheckpointOffset(PathManager *self, int kartIndex, int offsetDe
 
 extern "C++" void *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 {
-    PathManager *self = this;
     int iv;
     int total;
 
-    if (PathManager_HasPathLoaded(&self->cursor) == 0) {
+    if (PathManager_HasPathLoaded(&cursor) == 0) {
         return 0;
     }
     if (kartIndex < 0) {
@@ -147,31 +146,30 @@ extern "C++" void *PathManager::LookupMaxProgressOffset(int kartIndex, int offse
         return 0;
     }
     {
-        PathSlot *slot = (PathSlot *)self;
+        PathSlot *slot = (PathSlot *)this;
         slot += kartIndex;
         iv = slot->maxProgress + offsetDelta;
     }
     if (offsetDelta >= 0) {
         for (;;) {
-            total = Path_GetTotalCount(&self->cursor);
+            total = Path_GetTotalCount(&cursor);
             if (iv < total) break;
-            total = Path_GetTotalCount(&self->cursor);
+            total = Path_GetTotalCount(&cursor);
             iv -= total;
         }
     } else {
         for (;;) {
             if (iv >= 0) break;
-            total = Path_GetTotalCount(&self->cursor);
+            total = Path_GetTotalCount(&cursor);
             iv += total;
         }
     }
-    return Path_GetWaypointPtr(&self->cursor, iv);
+    return Path_GetWaypointPtr(&cursor, iv);
 }
 
 extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
 {
-    PathManager *self = this;
-    if (PathManager_HasPathLoaded(&self->cursor) == 0) {
+    if (PathManager_HasPathLoaded(&cursor) == 0) {
         return 0;
     }
     if (kartIndex < 0) {
@@ -180,7 +178,7 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
     if (kartIndex >= 8) {
         return 0;
     }
-    return &self->entries[kartIndex];
+    return &entries[kartIndex];
 }
 
 /*
@@ -200,13 +198,12 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
 
 extern "C++" void PathManager::RefreshFinishPositions()
 {
-    PathManager *self = this;
     int playerIdx;
 
     playerIdx = 0;
     do {
-        if (self->entries[playerIdx].node >= 0) {
-            self->entries[playerIdx].rank = KartItem_GetOrAssignId(self->entries[playerIdx].kart);
+        if (entries[playerIdx].node >= 0) {
+            entries[playerIdx].rank = KartItem_GetOrAssignId(entries[playerIdx].kart);
         }
         playerIdx++;
     } while (playerIdx < 8);
@@ -525,7 +522,6 @@ extern int abs(int x);
 /* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
 extern "C++" int PathManager::CompareKartProgress(int a, int b)
 {
-    PathManager *self = this;
     int lapA;
     int lapB;
     int nodeA;
@@ -534,10 +530,10 @@ extern "C++" int PathManager::CompareKartProgress(int a, int b)
     if (a == b) {
         return -1;
     }
-    lapA = self->entries[a].lap + 1;
-    nodeA = self->entries[a].node;
-    lapB = self->entries[b].lap + 1;
-    nodeB = self->entries[b].node;
+    lapA = entries[a].lap + 1;
+    nodeA = entries[a].node;
+    lapB = entries[b].lap + 1;
+    nodeB = entries[b].node;
     if (lapA == 0) {
         lapA = 0;
         nodeA = 0;
@@ -546,21 +542,20 @@ extern "C++" int PathManager::CompareKartProgress(int a, int b)
         lapB = 0;
         nodeB = 0;
     }
-    if (self->entries[a].maxProgress > Path_GetTotalCount(&self->cursor) - 10 && nodeA < 10) {
-        nodeA += Path_GetTotalCount(&self->cursor);
+    if (entries[a].maxProgress > Path_GetTotalCount(&cursor) - 10 && nodeA < 10) {
+        nodeA += Path_GetTotalCount(&cursor);
     }
-    if (self->entries[b].maxProgress > Path_GetTotalCount(&self->cursor) - 10 && nodeB < 10) {
-        nodeB += Path_GetTotalCount(&self->cursor);
+    if (entries[b].maxProgress > Path_GetTotalCount(&cursor) - 10 && nodeB < 10) {
+        nodeB += Path_GetTotalCount(&cursor);
     }
-    return abs(nodeA + lapA * Path_GetTotalCount(&self->cursor)) - abs(nodeB + lapB * Path_GetTotalCount(&self->cursor));
+    return abs(nodeA + lapA * Path_GetTotalCount(&cursor)) - abs(nodeB + lapB * Path_GetTotalCount(&cursor));
 }
 
 /* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
 extern "C++" void PathManager::ResetCursorForKart(int kart)
 {
-    PathManager *self = this;
-    if (PathManager_HasPathLoaded(&self->cursor) && kart >= 0 && kart < 8) {
-        self->entries[kart].node = -1;
+    if (PathManager_HasPathLoaded(&cursor) && kart >= 0 && kart < 8) {
+        entries[kart].node = -1;
     }
 }
 

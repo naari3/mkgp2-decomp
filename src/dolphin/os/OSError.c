@@ -106,6 +106,7 @@ OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler) {
     return oldHandler;
 }
 
+/* The OS globals at fixed addresses in low memory, not symbols that a unit defines. */
 volatile OSContext* __OSFPUContext AT_ADDRESS(OS_BASE_CACHED | 0x00D8);
 
 void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar) {

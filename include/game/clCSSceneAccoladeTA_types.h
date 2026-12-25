@@ -256,27 +256,6 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-static inline void SetXY(Sprite *s, float x, float y) {
-    s->x = x;
-    s->y = y;
-}
-
-#ifndef CHOICEPANEL_INLINE
-inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
-    ax = x0;
-    ay = y0;
-    bx = x1;
-    by = y1;
-    SetXY((Sprite *)*PtrVec_At(&sprites, 0), ax, ay);
-    SetXY((Sprite *)*PtrVec_At(&sprites, 1), bx, by);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 0), ax + offs[0][0], ay + offs[0][1]);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 1), ax + offs[1][0], ay + offs[1][1]);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 2), bx + offs[2][0], by + offs[2][1]);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 3), bx + offs[3][0], by + offs[3][1]);
-    SetXY(cursor, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
-}
-#endif
-
 /* NameEntry's sprite owner. clFlowCard.cpp uses std::auto_ptr<Sprite>; here
  * the inlined ~NameEntry needs Own<Sprite>: with auto_ptr the destructor's
  * extab gets one more exception-spec region (+0xc) than the target. */

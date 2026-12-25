@@ -7,6 +7,7 @@ typedef unsigned char u8;
 #include "game/clYokome.h"
 extern "C" {
 #include "game/CupRoundTable.h"
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void wcsncpy(void *, const void *, int);
 #include "game/MenuInput.h"
 }

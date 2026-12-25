@@ -10,6 +10,7 @@ extern void DBPrintf(char*, ...);
 
 #define HID2 920
 
+/* The OS globals at fixed addresses in low memory, not symbols that a unit defines. */
 volatile OSContext* __OSCurrentContext AT_ADDRESS(OS_BASE_CACHED | 0x00D4);
 volatile OSContext* __OSFPUContext AT_ADDRESS(OS_BASE_CACHED | 0x00D8);
 

@@ -765,7 +765,6 @@ char *get_title_name(clRankLog *self, int title, unsigned char count, int unused
 
 extern "C++" void clRankLog::initStartRace()
 {
-    clRankLog *self = this;
     DebugPrintf("clRanklog::initStartRace\n");
     g_raceResult = -1;
     g_totalScore = 0;
@@ -810,7 +809,6 @@ extern "C++" void clRankLog::initStartRace()
 
 extern "C++" void clRankLog::Reset()
 {
-    clRankLog *self = this;
     DebugPrintf("clRanklog::Reset\n");
     g_roundCount = 0;
     g_prevRaceResult = -1;
@@ -829,7 +827,6 @@ extern "C++" void clRankLog::Reset()
 
 extern "C++" void clRankLog::ResetRaceStagingState()
 {
-    clRankLog *self = this;
     g_titleResultDetermined = 0;
     g_stagingTitleId = 0;
     g_titleParam = 0;
@@ -894,7 +891,6 @@ void Empty_NokoNokoHook(int hook, int value, int text)
 
 extern "C++" void clRankLog::CaptureRoundContext(int v, float f)
 {
-    clRankLog *self = this;
     g_titleRoundRank = v;
     g_titleRoundTime = f;
     g_titleRoundCup = g_cupId - 1;
@@ -916,7 +912,6 @@ void RankLog_OnRoundComplete(void)
 
 extern "C++" void clRankLog::IncTotalRaces(int slot)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_totalRaces++;
     }
@@ -924,7 +919,6 @@ extern "C++" void clRankLog::IncTotalRaces(int slot)
 
 extern "C++" void clRankLog::MarkAllCoursesClearedIfDistance(int slot, float dist)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         if (dist >= 5.0f) {
             g_allCoursesCleared = 1;
@@ -934,7 +928,6 @@ extern "C++" void clRankLog::MarkAllCoursesClearedIfDistance(int slot, float dis
 
 extern "C++" void clRankLog::OnItemBoxHit(int slot)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_itemboxHitPending = 1;
     }
@@ -942,7 +935,6 @@ extern "C++" void clRankLog::OnItemBoxHit(int slot)
 
 extern "C++" void clRankLog::IncCurrentRaceScore(int slot)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_currentRaceScore++;
     }
@@ -950,7 +942,6 @@ extern "C++" void clRankLog::IncCurrentRaceScore(int slot)
 
 extern "C++" void clRankLog::OnPlayerVictory(int slot, int kind)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_prevRaceScore++;
         if (kind == 5) {
@@ -961,7 +952,6 @@ extern "C++" void clRankLog::OnPlayerVictory(int slot, int kind)
 
 extern "C++" void clRankLog::OnOpponentDefeated(int slot, int kind)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_opponentDefeatCount++;
         if (kind == 5) {
@@ -976,7 +966,6 @@ extern "C++" void clRankLog::OnOpponentDefeated(int slot, int kind)
 
 extern "C++" void clRankLog::IncPerfectCount(int slot)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_perfectCount++;
     }
@@ -984,7 +973,6 @@ extern "C++" void clRankLog::IncPerfectCount(int slot)
 
 extern "C++" void clRankLog::OnHit(int slot)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_hitCount++;
     }
@@ -992,7 +980,6 @@ extern "C++" void clRankLog::OnHit(int slot)
 
 extern "C++" void clRankLog::OnMatchEnd(int slot, const KartDriver *a, const KartDriver *b)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         int ka;
         int kb;
@@ -1007,7 +994,6 @@ extern "C++" void clRankLog::OnMatchEnd(int slot, const KartDriver *a, const Kar
 
 extern "C++" void clRankLog::OnPlayerDefeated(int slot)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         g_defeatCount++;
     }
@@ -1028,7 +1014,6 @@ void TitleStats_AccumDistanceCounter(clRankLog *self, int slot, unsigned char mo
 
 extern "C++" void clRankLog::UpdateTechnicalFlag(int v)
 {
-    clRankLog *self = this;
     g_technicalSection = v;
     if (v > 0) {
         g_technicalTitleGrade = 2;
@@ -1037,7 +1022,6 @@ extern "C++" void clRankLog::UpdateTechnicalFlag(int v)
 
 extern "C++" void clRankLog::ResetPerRound(int slot, int newRound)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         if (newRound == 1 && g_technicalSection > 0) {
             if (RoundResult_GetInstance()->coinGoal == RoundResult_GetInstance()->coins) {
@@ -1051,7 +1035,6 @@ extern "C++" void clRankLog::ResetPerRound(int slot, int newRound)
 
 extern "C++" void clRankLog::SetRaceResult(int slot, int result, int score)
 {
-    clRankLog *self = this;
     if (IsLocalSlot(slot) == 1) {
         if (g_technicalSection > 0 && g_technicalSection == g_rankLogPrevSection) {
             g_technicalTitleGrade = 1;

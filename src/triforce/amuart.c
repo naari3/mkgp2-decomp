@@ -6,6 +6,7 @@
 
 #include <triforce/amuart_private.h>
 
+/* jvsio.c's ring functions as this unit sees them: jvsio_access.h returns the rings as JvsRing *, this unit walks them as its JvsPort (checked 12-25). */
 extern u8 JvsRing_GetByte(u8 ch);
 extern u16 JvsRing_Count(u8 ch);
 extern void JvsRing_Init(u8 ch, u8* buf, u16 size);

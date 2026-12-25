@@ -80,12 +80,14 @@ typedef struct Archive {
     u32 flags;            /* 0x40 */
 } Archive;
 
+/* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern int DVDOpen(const char *path, DVDFileInfo *info);
 extern int DVDClose(DVDFileInfo *info);
 extern unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage);
 #include "sysdolphin/baselib/memory.h"
 #include "sysdolphin/baselib/archive.h"
 #include "game/types/mem_fns.h"
+/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 extern u32 strlen(const char *s);
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 
@@ -224,6 +226,7 @@ typedef long long s64;
 #define OSTicksToMicroseconds(ticks) ((ticks) * 8 / (OS_TIMER_CLOCK / 125000))
 
 extern int DVDReadAsyncPrio(void *info, void *buf, long len, long offset, void *cb, long prio);
+/* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern long DVDGetCommandBlockStatus(void *block);
 extern u32 OSGetTick(void);
 extern s64 OSGetTime(void);

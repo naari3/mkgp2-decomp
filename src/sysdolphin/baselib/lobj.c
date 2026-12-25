@@ -254,6 +254,7 @@ void HSD_LObjSetup(HSD_LObj* lobj, GXColor color, f32 shininess)
     }
 }
 
+/* MSL's float.h has it; no header this unit includes declares it */
 extern int __float_epsilon[];
 #define LOBJ_FLT_EPSILON (*(float*) __float_epsilon)
 

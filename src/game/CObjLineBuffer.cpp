@@ -29,8 +29,7 @@ unsigned char IsDisplayModeEnabled(int mode)
  * which C units could still call. */
 int clCamera::SetMode(unsigned char value)
 {
-    clCamera *self = this;
-    self->mode = value;
+    mode = value;
     return 1;
 }
 

@@ -15,6 +15,7 @@ void __assert(const char *, int, const char *);
 #include "game/KartItem.h"
 #include "game/clGame.h"
 void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
+/* game/PathCursor.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 void Vec3_Normalize(Vec3 *, Vec3 *);
 #include "game/types/math_fns.h"
 }

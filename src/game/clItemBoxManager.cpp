@@ -16,11 +16,8 @@
 #include "game/types/clItemBoxResponder.h"
 
 extern "C" {
-void clItemBoxResponder_CmdGetWorldPos(clItemBoxResponder *responder, float *x, float *y, float *z);
-void clItemBoxManager_Bind(int index);
-void clItemBoxManager_UnbindCurrent(void);
-void clItemBoxManager_TeardownAssets(void);
-void clItemBoxManager_LoadAssets(void);
+#include "game/clItemBoxResponder.h"
+#include "game/clItemBox.h"
 }
 #include "game/types/ScopedTimer.h"
 

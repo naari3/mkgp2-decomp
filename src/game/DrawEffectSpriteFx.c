@@ -120,6 +120,7 @@ const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 
 
 C_REGION_END
 #pragma cplusplus on
+/* kept local: with game/SpriteHandle.h in place of the local copies this unit does not build */
 extern "C" void ResCtrl_Clear(ResCtrl *);
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *,int);
 extern "C" void SpriteHandle_Destroy(void *);
@@ -128,6 +129,7 @@ extern "C" void SpriteHandle_RecomputeCull(void *);
 
 /* ---- VfxBannerSequence_Tick.c ---- */
 
+/* kept local: with game/SpriteHandle.h in place of the local copies this unit does not build */
 extern "C" void ResCtrl_Clear(ResCtrl *rc);
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *rc, int layer);
 extern "C" void SpriteHandle_SetActiveFlag(void *h, int on);
@@ -160,8 +162,10 @@ void CharaPop12_Update(ItemObject *self);
 #else
 static inline void SpriteSlot_SetTransform_ByValue__CharaPop12_Update(struct SpriteSlot *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #endif
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue__CharaPop12_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -185,14 +189,16 @@ typedef struct TwinOffsets {
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 #include "game/Scene3D.h"
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float z);
 extern float Vec3_HorizontalYawTo(Vec3 *from, Vec3 *to);
 extern float Vec3_PitchTo(Vec3 *from, Vec3 *to);
-struct cLNormal3DWrap_Slot;
+struct cLNormal3DWrap_Slot; /* game/cLNormal3DWrap.h builds the same image here, but breaks the host build of this unit (host_check) */
 extern void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *slot);
 extern void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, Mtx34 *m);
 extern void cLNormal3DWrap_Slot_SetRotationQuat(struct cLNormal3DWrap_Slot *slot, float x, float y, float z, float w);
 extern void PSMTXMultVec(void *m, Vec3 *src, Vec3 *dst);
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern void Mtx44_TransformVec3(Vec3 *, const float *, Vec3 *);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -206,36 +212,46 @@ extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *
 #include "game/DrawEffectPool.h"
 #include "game/singleton/DrawManager.h"
 #include "game/DrawEffectPool.h"
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 static inline void Mtx44_TransformVec3_ByValue__KartBurstShard_SpawnSet(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&in); }
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 /* ---- CarrotItemEffect_Render.c ---- */
 #include "sysdolphin/baselib/cobj.h"
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInvalidate(int state);
+/* kept local: with dolphin/gx/GXTransform.h in place of the local copies this unit does not build */
 extern void GXLoadPosMtxImm(void *mtx, int id);
 extern void GXSetCurrentMtx(int id);
+/* dolphin/gx/GXTev.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 extern void GXSetAlphaCompare(int comp0, int ref0, int op, int comp1, int ref1);
 extern void GXSetChanCtrl(int chan, int enable, int amb, int mat, int lights, int diff, int attn);
+/* dolphin/gx/GXPixel.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 extern void GXSetZMode(int enable, int func, int update);
 extern void GXSetBlendMode(int type, int src, int dst, int op);
+/* dolphin/gx/GXGeometry.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 extern void GXSetNumTexGens(int n);
 extern void GXSetTexCoordGen2(int dst, int func, int src, int mtx, int normalize, int ptmtx);
 extern void GXSetNumChans(int n);
+/* dolphin/gx/GXTev.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 extern void GXSetNumTevStages(int n);
 extern void GXSetTevOrder(int stage, int coord, int map, int color);
 extern void GXSetTevOp(int stage, int mode);
+/* dolphin/gx/GXGeometry.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int attr, int type);
 extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, int frac);
 extern void GXBegin(int prim, int fmt, int n);
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Render(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #include "game/FaceEffect.h"
+/* kept local: with game/SpriteHandle.h in place of the local copies this unit does not build */
 extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 static inline void Mtx44_TransformVec3_ByValue__CarrotItemEffect_Render(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&v); }
 #define GXWGFifo (*(volatile WGPipeWord *)0xCC008000)
@@ -321,6 +337,7 @@ typedef struct Carrots {
 #else
 static inline void SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, pos, ch); }
 #endif
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern float Rand_RangeFloatMax(float max);
 #include "game/types/math_fns.h"
 /* ---- EffectActor_BindKartTargetPair.c ---- */
@@ -332,6 +349,7 @@ typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
 #include "game/ResourceTable_GetFlagsByte.h"
 extern unsigned int __cvt_fp2unsigned(float f);
 static inline void Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&v); }
+/* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern float FAbs_FloatAsDouble(float x);
 static inline int Ribbon_GetKind(int id)
 {
@@ -435,12 +453,10 @@ static inline void ScreenToWorld(Vec *out, Vec screen)
     Vec3_Copy(out, &v);
 }
 struct DebrisResponder;
-extern void clItemBoxResponder_Rebind(struct DebrisResponder *responder);
+#include "game/clItemBox.h"
 /* ---- DebrisArrayDraw.c ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
 void DebrisArray_DrawForward(DrawEffect *);
-unsigned char clItemBoxResponder_TickDebris(DebrisResponder*);
-void clItemBoxResponder_DebrisArray_Dtor(DebrisResponder*,int);
 static inline void *GetDrawManager() {
  void *p;
  if ((p = g_drawManager) == 0) p = 0;
@@ -1433,7 +1449,7 @@ void CarrotItemEffect_Update(ItemObject *self)
     Item_HideDuringCoinJump(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
-        SpriteSlot_Container_Free((ItemObject *)self);
+        SpriteSlot_Container_Free(self);
         return;
     }
 
@@ -1895,7 +1911,7 @@ void CharaPop12_SpawnAll(DrawEffect *effect)
         ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop12_Update);
         if (obj != 0) {
             obj->variant = i;
-            CharaPop12_Update((ItemObject *)obj);
+            CharaPop12_Update(obj);
         }
     }
     DrawEffect_Free(effect);

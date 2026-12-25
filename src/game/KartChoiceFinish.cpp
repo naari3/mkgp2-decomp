@@ -24,9 +24,10 @@ void ResEntry_ReleaseAll();
 #include "game/types/clRankLog.h"
 #include "game/singleton/RankLog.h"
 #include "game/MenuInputEnable.h"
+/* clGame.c functions, declared here because this file does not include clGame.h (GetDisplayBufferIndex below) */
 void SetSyncTarget(int);
 void ProcessSystemTick(const char *msg);
-void PlayStats_EndPlaySession();
+#include "game/PlayStats.h"
 signed char GetDisplayBufferIndex(); /* clGame.h says int, but the caller takes the byte without a sign extension of its own, so this file keeps its own declarations instead of clGame.h */
 void *GetDisplayContext(int);
 #include "game/types/mem_fns.h"

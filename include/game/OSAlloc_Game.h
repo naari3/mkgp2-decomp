@@ -15,4 +15,19 @@ void MemoryHeap_GetStats(int heap, long *total, long *largest, long *count);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps);
+unsigned int TEXPalette_GetTotalLoadedSize(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_OSALLOC_GAME_H */

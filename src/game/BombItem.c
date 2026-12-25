@@ -21,7 +21,10 @@ const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 #include "game/ItemObjectManager.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemDispose.h"
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_PROBE_BY_VALUE
+#endif
+#include "game/Item.h"
 
 void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 {
@@ -90,8 +93,6 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
  * centre, a wall splash where a wall cuts the reach short, and two ground
  * shockwave rings, each tilted to the ground and faded with the distance. */
 
-extern float KartFxParam_GetConst1p5(void *driver);
-extern void Item_PropagateHitToDriversInRadius(ItemObject *self, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to, Vec *hit, Vec *normal) { return ItemObject_RaycastWallStub(&from, &to, hit, normal); }
 #define ItemObject_RaycastWallStub ItemObject_RaycastWallStub_ByValue
@@ -101,19 +102,13 @@ static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to,
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
@@ -382,7 +377,6 @@ typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
 extern void BombExplosion_InitOrDestroy(ItemObject *self);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int flag);
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t);
 
 void BombItem_Tick(ItemObject *self)

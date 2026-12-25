@@ -114,6 +114,7 @@ void HSD_AObjStopAnim(HSD_AObj* aobj, void* obj, HSD_ObjUpdateFunc func)
     aobj->flags |= AOBJ_NO_ANIM;
 }
 
+/* C library function: no header this unit includes declares it, and an implicit declaration changes the image (checked 12-25) */
 extern double fmod(double, double);
 
 static inline f32 getLoopedFrame(HSD_AObj* aobj)

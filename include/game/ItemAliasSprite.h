@@ -3,6 +3,7 @@
 #include "game/SpritePairOwner.h"
 #include "game/types/ItemDescriptor.h"
 #include "game/ItemAlias.h"
+#include "game/ItemUnlockGrid.h"
 struct ItemAliasSprite {
     int style, layer;
     float x,y,scaleX,scaleY;

@@ -213,7 +213,10 @@ static inline unsigned char ShufflePacked(unsigned int seed) {
      * indexed, tmp as int, the modulo in an inline: none below 10 lines.
      * 12-25 (fable thread): the row pointer or the schedule assigned twice,
      * the row picked by a helper through a reference or pointer, the pointer
-     * advanced from the first row, six loops: 10 lines again. */
+     * advanced from the first row, six loops: 10 lines again. Same cause as
+     * clCSSceneCourceAdj.cpp's `entry`: natural forms give the result's
+     * register to the table address, the target gives it to the scaled
+     * index. */
     {
         uintptr_t address = SwapRowOffset(schedule);
         address += (uintptr_t)g_taPasswordSwaps;

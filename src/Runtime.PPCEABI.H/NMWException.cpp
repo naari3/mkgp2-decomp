@@ -4,6 +4,7 @@
 #define ARRAY_HEADER_SIZE 16
 
 extern "C" {
+/* MSL's; no header this unit includes declares it */
 extern void abort();
 }
 

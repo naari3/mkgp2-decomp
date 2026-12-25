@@ -4,6 +4,7 @@
 #include "__os.h"
 #include "__dvd.h"
 
+/* Values at fixed addresses (the boot region and the OS globals), not symbols that a unit defines. */
 extern volatile u32 BOOT_REGION_START AT_ADDRESS(0x812FDFF0);
 extern volatile u32 BOOT_REGION_END AT_ADDRESS(0x812FDFEC);
 extern volatile u8 g_unk_800030E2 AT_ADDRESS(0x800030E2);

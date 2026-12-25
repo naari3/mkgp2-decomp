@@ -14,9 +14,9 @@ TDrawSlot g_transparentDrawSlots[32];
 unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 #include "game/clRom.h"
 #include "game/types/clRom.h"
+/* kept local: with sysdolphin/baselib/archive.h in place of the local copies this unit does not build */
 BuiltinSceneDesc* HSD_ArchiveGetPublicAddress(void*, const char*);
-void TransparentDraw_InitEntry(TDrawEntry *, BuiltinLightDesc *);
-void TransparentDraw_DestroyEntry(void*, int);
+#include "game/TransparentDraw.h"
 }
 static inline TDrawSlot* FindSlot() {
     for (int i=0;i<32;i++) {
