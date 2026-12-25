@@ -40,3 +40,13 @@ parameters are scale, rot, trans and parentScale (the HSD_JObj SRT inputs).
 - OSFont.c Decode's r7/r25: the SDK's own DWARF names.
 - ai.c temp0/temp1, dolphin mtx/mtx44 temp names: the public SDK decomp's.
 - musyx chorus_fx.c labels: original asm.
+
+## JVS protocol (include/triforce/jvs_protocol.h)
+
+Command, framing and feature-code bytes from the public JVS (JAMMA Video
+Standard) specification. Each command's sender in jvsio.c was already named
+after it (JvsReq_Reset = 0xF0, JvsReq_SetAddress = 0xF1, JvsReq_FeatureCheck
+= 0x14, ...), and the reply decoder stores each reply into the matching
+node field (sw, coin, analog, ...), which agrees with the spec. The outer
+switch in JvsRx_DecodeReplies is the Triforce baseboard's own packet type,
+not JVS, and keeps its numbers.

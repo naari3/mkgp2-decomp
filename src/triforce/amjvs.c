@@ -2,6 +2,7 @@
 /* A file setting: the unit is built with an unroll budget of 16 instructions. */
 #pragma opt_unroll_instr_count 16
 #include "triforce/amjvs.h"
+#include "triforce/jvs_protocol.h"
 
 JvsMgr g_amJvs;
 /* MWCC emits small data in reverse order of definition. */
@@ -365,8 +366,8 @@ static inline void UpdateErrorStats(BOOL filter) {
     if (Jvs_GetEventCount() != 0) {
         for (n = Jvs_GetEventCount(); n > 0; n--) {
             ev = Jvs_PopEvent();
-            if (!filter || !((ev.node == 0 && ev.cmd == 0xF0 && (ev.err & 8)) ||
-                             (ev.node == 0 && ev.cmd == 0xF1 && (ev.err & 8)) || (ev.cmd == 0x15 && (ev.err & 0x40))))
+            if (!filter || !((ev.node == 0 && ev.cmd == JVS_CMD_RESET && (ev.err & 8)) ||
+                             (ev.node == 0 && ev.cmd == JVS_CMD_SET_ADDRESS && (ev.err & 8)) || (ev.cmd == JVS_CMD_MAIN_BOARD_ID && (ev.err & 0x40))))
             {
                 st = &Mgr.node[ev.node].err;
                 st->total++;
