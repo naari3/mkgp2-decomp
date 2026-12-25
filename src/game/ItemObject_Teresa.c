@@ -231,10 +231,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     Vec3_Scale(0.9f, &self->velocity, &self->velocity);
     if (sub->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-        }
+        Item_FadeOut(self, 0.05f);
     }
 }
 

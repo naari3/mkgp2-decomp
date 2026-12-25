@@ -109,10 +109,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
         break;
     }
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    self->sprite.alpha -= 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        Item_Finish(self);
-    }
+    Item_FadeOut(self, 0.1f);
 }
 
 static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
@@ -129,10 +126,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
     self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
     Item_DecayVelocityScalar(self, 2.0f);
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-        }
+        Item_FadeOut(self, 0.05f);
     }
 }
 
@@ -327,10 +321,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
                 break;
             }
             Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                Item_Finish(self);
-            }
+            Item_FadeOut(self, 0.1f);
             break;
         }
         break;

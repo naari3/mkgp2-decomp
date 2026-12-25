@@ -15,6 +15,15 @@ static inline void Item_Finish(ItemObject *item)
     item->step = ITEM_STEP_SETUP;
 }
 
+/* Fade the sprite out by `step`; once it is gone, end the object. */
+static inline void Item_FadeOut(ItemObject *item, float step)
+{
+    item->sprite.alpha -= step;
+    if (item->sprite.alpha < 0.0f) {
+        Item_Finish(item);
+    }
+}
+
 /* A held item that is let go of without being used: clear the pending
  * launch request (`*launch`, the holder's throw / drop / discard choice)
  * and end the object. */
