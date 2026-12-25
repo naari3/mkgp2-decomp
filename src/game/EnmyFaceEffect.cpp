@@ -1027,66 +1027,33 @@ static inline void FillTopFaceUV(float *uv, const float *rect) {
     uv[4]=right; uv[5]=top; uv[6]=left; uv[7]=top;
 }
 
-/* Keep each vertex attribute write together; snapshot displacement after GXBegin. */
-static inline void WriteFaceVertex(FaceDrawVec *p, float *uv, float x, float z, unsigned int color) {
-    FIFO.f32=x+p->x; FIFO.f32=p->y; FIFO.f32=z+p->z;
-    FIFO.u32=color; FIFO.f32=uv[0]; FIFO.f32=uv[1];
-}
-static inline void WriteFaceVertexPlain(FaceDrawVec *p, float *uv, unsigned int color) {
-    FIFO.f32=p->x; FIFO.f32=p->y; FIFO.f32=p->z;
-    FIFO.u32=color; FIFO.f32=uv[0]; FIFO.f32=uv[1];
-}
 static inline void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(0x80,0,4);
     float z, x; x=offset->x; z=offset->z;
-    float f, u, v;
-    u = uv[0]; v = uv[1];
-    f = p[0].x; f = x + f; FIFO.f32=f;
-    f = p[0].y; FIFO.f32=f;
-    f = p[0].z; f = z + f; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
-    u = uv[2]; v = uv[3];
-    f = p[1].x; f = x + f; FIFO.f32=f;
-    f = p[1].y; FIFO.f32=f;
-    f = p[1].z; f = z + f; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
-    u = uv[4]; v = uv[5];
-    f = p[2].x; f = x + f; FIFO.f32=f;
-    f = p[2].y; FIFO.f32=f;
-    f = p[2].z; f = z + f; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
-    u = uv[6]; v = uv[7];
-    f = p[3].x; f = x + f; FIFO.f32=f;
-    f = p[3].y; FIFO.f32=f;
-    f = p[3].z; f = z + f; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
+    float f;
+    for (int k=0;k<4;++k) {
+        f = x + p[k].x; FIFO.f32=f;
+        f = p[k].y; FIFO.f32=f;
+        f = z + p[k].z; FIFO.f32=f;
+        FIFO.u32=color;
+        f = uv[k*2]; FIFO.f32=f;
+        f = uv[k*2+1]; FIFO.f32=f;
+    }
 }
 static inline void DrawFaceQuadCached(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     DrawFaceQuad(p,uv,offset,color);
 }
 static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(0x80,0,4);
-    float f, u, v;
-    u = uv[0]; v = uv[1];
-    f = p[0].x; FIFO.f32=f;
-    f = p[0].y; FIFO.f32=f;
-    f = p[0].z; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
-    u = uv[2]; v = uv[3];
-    f = p[1].x; FIFO.f32=f;
-    f = p[1].y; FIFO.f32=f;
-    f = p[1].z; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
-    u = uv[4]; v = uv[5];
-    f = p[2].x; FIFO.f32=f;
-    f = p[2].y; FIFO.f32=f;
-    f = p[2].z; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
-    u = uv[6]; v = uv[7];
-    f = p[3].x; FIFO.f32=f;
-    f = p[3].y; FIFO.f32=f;
-    f = p[3].z; FIFO.f32=f;
-    FIFO.u32=color; FIFO.f32=u; FIFO.f32=v;
+    float f;
+    for (int k=0;k<4;++k) {
+        f = p[k].x; FIFO.f32=f;
+        f = p[k].y; FIFO.f32=f;
+        f = p[k].z; FIFO.f32=f;
+        FIFO.u32=color;
+        f = uv[k*2]; FIFO.f32=f;
+        f = uv[k*2+1]; FIFO.f32=f;
+    }
 }
 
 static inline void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
@@ -1101,8 +1068,7 @@ static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase,
     FaceDrawVec *dstRow=vertexBase;
     int matrixOffset;
     for (i=0, matrixOffset=0;i<2;++i) {
-        int rowOffset=matrixOffset+offsetof(clEFacePolyEffect,mtx);
-        PSMTXCopy(*(FaceMtx *)((unsigned long)self->effect+rowOffset),copy);
+        PSMTXCopy(((clEFacePolyEffect *)((char *)self->effect+matrixOffset))->mtx[0],copy);
         Vec3c localOffset(self->effect->riseOffset);
         copy[0][3]+=localOffset.x; copy[1][3]+=localOffset.y; copy[2][3]+=localOffset.z;
         PSMTXConcat(scale,copy,temporary);
@@ -1121,20 +1087,16 @@ void clEFacePoly::Draw() {
     DrawPoly();
 }
 
-/* The quad writers reuse `f`, `u`, `v` for every vertex and the target keeps
-   one register per variable (v f0, u f1, f f2, x f3, z f4 = declaration order
-   z, x, f, u, v), with the next u/v loaded right after the previous one is
-   stored: live ranges are not split and the copies are not propagated. */
-/* fakematch (pragma): opt_lifetimes off opt_propagation off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * Measured 12-24 (lane 3): without both pragmas 644 lines differ, with only
- * opt_lifetimes off 160, with only opt_propagation off 476.
- * 12-25 17:30Z (lane 3): the quad writers reading u/v and the vertices
- * through cursors advanced by hand (`u = *uv++;`, `f = p->x; ... ++p;`)
- * do not stand in for either pragma: 676 lines without them. */
+/* The quad writers are loops over the four vertices, unrolled by the compiler,
+ * with one float for every value written.
+ * fakematch (pragma): opt_lifetimes off only around this function. Without it
+ * the code is the same except which saved registers are used (423 diff lines):
+ * `kind` and the two loop counters are split per use, and only an unsplit
+ * `kind` has enough neighbours to be coloured ahead of `this`. The whole file
+ * also matches with it. Tried 12-25: `kind` by reference, in two variables,
+ * declared at the top, assigned in the condition; the counters local. */
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 void clEFacePoly::DrawPoly() {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
