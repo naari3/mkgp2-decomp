@@ -479,11 +479,11 @@ void Item_Tick_KartPart(ItemObject *self)
     }
     if (w->fx != 0) {
         if (self->kind == ITEM_DEKATIBI_TIYA) {
-            w->fx->param[0] = w->frame / 140.0f;
+            w->fx->ramp.t = w->frame / 140.0f;
         } else {
-            w->fx->param[0] += 0.007142857f;
-            if (1.0f < w->fx->param[0]) {
-                w->fx->param[0] -= 1.0f;
+            w->fx->ramp.t += 0.007142857f;
+            if (1.0f < w->fx->ramp.t) {
+                w->fx->ramp.t -= 1.0f;
             }
         }
         if (self->sprite.animated) {
