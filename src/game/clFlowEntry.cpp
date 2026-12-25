@@ -146,7 +146,7 @@ int clFlowEntry::Update() {
         if (PCBComm_ConfirmHostLobby() == 1) {
             if (g_localPcbRole) { g_gameMode = GAMEMODE_VS; SetTimerModeEnabled(1); }
             else { g_gameMode = GAMEMODE_GP; SetTimerModeEnabled(0); }
-            this->next = 9;
+            this->next = FLOW_CARD;
         }
         return this->next;
     }
@@ -206,7 +206,7 @@ int clFlowEntry::Poll() {
             g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);
             SetLocalPcbRole(0);
-            this->next = 9;
+            this->next = FLOW_CARD;
         }
     } else if (pad->GetPressed(0x2000) != 0) {
         SetRumbleMode(0, 1, 1);
