@@ -32,7 +32,7 @@ struct Scene {
 class clRankLog;
 
 extern "C" {
-extern void CardRegister_Session_Tick(void);
+#include "game/CardRegister_Session_Tick.h"
 struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
 #include "sysdolphin/baselib/fobj.h"

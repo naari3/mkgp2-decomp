@@ -11,6 +11,7 @@ extern "C" {
 
 unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
+void Sci2Card_FlagReceiptTestEnable(void);
 
 #ifdef __cplusplus
 }

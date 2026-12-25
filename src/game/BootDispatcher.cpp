@@ -51,11 +51,10 @@ void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GX
 #include "game/Backup.h"
 #include "game/PlayStats.h"
 void RaceContext_EnsureSingleton(void);
-void Sci2Card_FlagReceiptTestEnable(void);
+#include "game/Sci2Card_BuildRetryReceiptLine.h"
 #include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"
-void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int); /* sysdolphin/baselib/video.h with the definition's declaration did not replace this here (tried 12-25) */
 #include "game/TextRenderer_Draw.h"
 void SpriteHandle_InitSystem(void);
@@ -73,8 +72,8 @@ void HSD_VICopyXFBAsync(int); /* sysdolphin/baselib/video.h with the definition'
 void HSD_VIDrawDoneXFBAll(); /* sysdolphin/baselib/video.h with the definition's declaration did not replace this here (tried 12-25) */
 /* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 void GXInvalidateTexAll();
+#define SCI2CARD_GETORCREATE_ARG
 #include "game/Sci2Card.h"
-void Sci2Card_Tick(struct Sci2Card *);
 #include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
@@ -84,7 +83,6 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/clGame.h"
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
-void Sci2Card_Shutdown(void);
 void AmBoot_Reboot(int,void *); /* triforce/amboot.h with the definition's declaration did not replace this here (tried 12-25) */
 void *DVDGetFSTLocation(); /* with dolphin/dvd.h the code changes */
 #include "triforce/acsocket.h"

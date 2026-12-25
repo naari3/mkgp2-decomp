@@ -325,6 +325,7 @@ extern TitleCheckFn g_otherModeTitleChecks[1];
 unsigned char TitleCheck_AlwaysFalse(void);
 TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
 TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
+#define PLAYERDATA_GETSTREAK_SCHAR
 #include "game/PlayerDataCard.h"
 
 int DetermineNameId(int score, int chara);
@@ -479,7 +480,6 @@ static inline int CupSlot(int cup)
 
 #include "game/CoinSystem.h"
 #include "game/PlayerData.h"
-extern signed char PlayerData_GetStreak(PlayerData *p);
 
 #include "game/types/Int4.h"
 
