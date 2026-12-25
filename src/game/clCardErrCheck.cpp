@@ -164,7 +164,7 @@ extern "C" int CardErr_CheckRead(int code) {
         g_cardErrorAction = 1;
         break;
     case CARDRW_CARD_USED_UP:
-        if (Sci2Card_GetUnpackStatusCode() == 6) g_cardErrorAction = 2;
+        if (Sci2Card_GetUnpackStatusCode() == CARDREAD_UPDATE_PENDING) g_cardErrorAction = 2;
         break;
     case CARDRW_ERR_UNUSABLE_CARD:
         g_cardErrorAction = 3;

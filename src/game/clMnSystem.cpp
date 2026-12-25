@@ -4,6 +4,7 @@
  * clMnSystem is private, so its RTTI is absent from the public base list while
  * MWCC still emits its deleting-destructor adjustment. */
 #include "game/singleton.h"
+#include "game/CardRwResult.h"
 #include "game/GameIds.h"
 #include "game/types/clMnSystem.h"
 #include "game/MenuInputEnable.h"
@@ -402,7 +403,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             state = 0xB;
             break;
         case 1:
-            if (Sci2Card_GetUnpackStatusCode() == 2 || Sci2Card_GetUnpackStatusCode() == 4) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_RENEWED) {
                 state = 5;
             } else {
                 state = 2;
@@ -410,7 +411,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             break;
         case 2:
             pd->variant = clMnSetting_GetInstance()->chara;
-            if (Sci2Card_GetUnpackStatusCode() == 1) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
                 state = 3;
             } else if (g_playerData.camera == 0) {
                 state = 0;
@@ -555,8 +556,8 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 1:
-            if (Sci2Card_GetUnpackStatusCode() == 2 || Sci2Card_GetUnpackStatusCode() == 4 ||
-                Sci2Card_GetUnpackStatusCode() == 5) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_RENEWED ||
+                Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 state = 4;
             } else {
                 state = 2;
@@ -564,7 +565,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 2:
             pd->variant = clMnSetting_GetInstance()->chara;
-            if (Sci2Card_GetUnpackStatusCode() == 1) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
                 state = 3;
             } else {
                 state = 4;

@@ -928,7 +928,7 @@ int clFlowCard::Update() {
             coin = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
-            if (Sci2Card_GetUnpackStatusCode() == 1) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
                 name = new NameEntry(IsAsciiKeyboard());
                 sprites->show = 0;
                 state = 2;

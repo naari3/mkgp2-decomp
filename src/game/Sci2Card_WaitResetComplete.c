@@ -17,7 +17,7 @@ unsigned char Sci2Card_WaitResetComplete(void)
         return 0;
     }
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
-        g_cardUnpackStatus = 0;
+        g_cardUnpackStatus = CARDREAD_NONE;
         g_cardInReader = 1;
         g_cardCmdBusy = 0;
         g_cardPrintErrorCode = CARDRW_OK;

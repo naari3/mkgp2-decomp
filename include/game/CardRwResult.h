@@ -21,4 +21,15 @@ enum CardRwResult {
     CARDRW_ERR_SYSTEM = 106        /* E55 CARD R/W SYSTEM ERROR */
 };
 
+/* g_cardUnpackStatus (Sci2Card_GetUnpackStatusCode): what the last card
+ * read or write left in g_playerData. */
+enum CardReadStatus {
+    CARDREAD_NONE = 0,
+    CARDREAD_NEW_CARD = 1,       /* a new card was written (card_save_trigger(0)) */
+    CARDREAD_VALID = 2,          /* read, plays left and no unfinished update */
+    CARDREAD_RENEWED = 4,        /* the card was renewed (card_save_trigger(1)) */
+    CARDREAD_NO_PLAYS = 5,       /* read, but no plays left: offer a renewal */
+    CARDREAD_UPDATE_PENDING = 6  /* read, but its last update did not finish */
+};
+
 #endif /* GAME_CARDRWRESULT_H */
