@@ -158,7 +158,7 @@ int clCGameDemoDN::Update() {
 
 void clCGameDemoDN::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(GetDrawMan());
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         SceneFog_Apply();
@@ -172,8 +172,8 @@ void clCGameDemoDN::Draw() {
         KartDriver_RenderTimed(driver, 0, 1);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(GetDrawMan());
-        clDrawMan_Buckets_Dispatch(GetDrawMan());
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

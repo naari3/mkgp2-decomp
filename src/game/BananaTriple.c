@@ -282,6 +282,8 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, V
 #endif
 
 #include "game/clGame.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {
@@ -332,8 +334,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             self->subStep = 0;
             break;
         }
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
         /* fallthrough */
     case ITEM_STEP_RUN:
         switch (self->subStep) {
@@ -369,8 +370,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 w->launch = 0;
                 w->applyTransform = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
@@ -384,9 +384,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         switch (self->subStep) {
         case 0:
             self->sprite.animated = 1;
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN,
@@ -460,8 +458,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 break;
             }
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
             if (self->subStep == 1) {
                 w->landed = 1;
@@ -473,19 +470,14 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             } else {
                 w->directHit = 0;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -495,22 +487,17 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
             if ((int)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (self->subStep != 3 && Item_CheckWallCollision(self, &n, 0)) {
@@ -557,17 +544,13 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, 0.087266445f);
         }
         if (result == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (self->subStep == 3 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             chained = w->chained;
             if (chained != 0) {
                 chained->step = 1;
@@ -623,8 +606,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
             break;
         }
         if (item->kind == ITEM_GOLD_BANANA) state->chained = (ItemObject *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         BananaTriple_Tick_HeldAndHoming_32to36(item, state);
         break;

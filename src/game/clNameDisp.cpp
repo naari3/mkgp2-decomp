@@ -34,7 +34,7 @@ extern PlayerData g_playerData;
 void CardName_ReleaseTexture();
 int TextRenderer_GetInstance();
 void TextRenderer_Draw(int, TextManager *, int);
-void TexMgr_Apply(TextManager *);
+void TexMgr_Apply(void *mgr);
 }
 
 static const char *internationalLabels[13] = {

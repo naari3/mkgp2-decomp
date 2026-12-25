@@ -269,6 +269,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
 #include "game/types/HandOverWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemStateInline.h"
 
 extern void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -282,8 +283,7 @@ void HandOverItem_Tick(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x53);
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HandOverItem_HandToHandTick(self, sub);
         break;

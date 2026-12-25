@@ -15,6 +15,8 @@
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
 extern double sin(double);
 extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 extern const float g_mukadeHeadHeights[];
@@ -64,8 +66,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         if (item->kind == ITEM_TARAI) state->u00.count = 1;
         else state->u00.count = 3;
-        item->step++;
-        item->subStep = 0;
+        Item_NextStep(item);
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
@@ -215,8 +216,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             item->subStep = 0;
             break;
         }
-        item->step++;
-        item->subStep = 0;
+        Item_NextStep(item);
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
@@ -241,8 +241,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
                 state->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &state->anchor);
-                item->step++;
-                item->subStep = 0;
+                Item_NextStep(item);
                 break;
             case 2:
                 state->launch = 0;
@@ -288,9 +287,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         }
         if (state->target != 0) {
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 0;
+            Item_React(item, 0);
             break;
         }
         if (item->hitState == ITEMHIT_HIT) {
@@ -302,13 +299,9 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
                 item->velocity.y = 2.0f;
                 item->velocity.x *= 0.1f;
                 item->velocity.z *= 0.1f;
-                item->state = ITEM_STATE_REACT;
-                item->step = ITEM_STEP_SETUP;
-                item->mode = 4;
+                Item_React(item, 4);
             } else {
-                item->state = ITEM_STATE_REACT;
-                item->step = ITEM_STEP_SETUP;
-                item->mode = 6;
+                Item_React(item, 6);
             }
             break;
         }
@@ -316,23 +309,17 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
             item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 7;
+            Item_React(item, 7);
             break;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 9;
+            Item_React(item, 9);
             break;
         }
         if (state->timers[0] == 0) {
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 5;
+            Item_React(item, 5);
         }
         break;
     }
@@ -383,8 +370,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
         item->hitPriority = 3;
         item->hitState = ITEMHIT_OFF;
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         MukadeItem_TickHeldOrSnake_3839(item, state);
         break;
@@ -411,8 +397,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

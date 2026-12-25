@@ -92,6 +92,7 @@ static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
+#include "game/ItemStateInline.h"
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
@@ -122,13 +123,11 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_REACT);
         break;
     case 2:
         sub->launch = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_DONE);
         break;
     }
 }
@@ -144,8 +143,7 @@ void Item_Tick_SuperStar(ItemObject *self)
         self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HeldTick(self, sub, offsets);
         break;

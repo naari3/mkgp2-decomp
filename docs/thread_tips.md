@@ -485,7 +485,7 @@ pipeline breaks and make each run exactly 26 statements.
 
 ## Automation helpers (2026-11-08, "Find automatable steps" thread)
 - `bash tools/helpers/land.sh [--queue ID] [--dry-run] [--clean]`: run with your change COMMITTED. Fetch + rebase on origin/main, build, check ninja rc AND `main.dol: OK`, print totals + per-changed-TU function %, push to main (retry; re-rebase on races), `queue.py done ID`. On SHA failure it runs extab_renumber on changed TUs and prints the first differing DOL bytes. It does not touch claims: close your issue yourself.
-- `python3 tools/extab_renumber.py src/game/Foo.cpp [--write]` (main 1a1b08d): fixes the `@N -> @etb_/@eti_` keys of one TU after literals/decls shift the numbers. `--all-changed` checks every TU changed vs origin/main. RISKY = an old @N now names a .sdata2 literal (broke main.dol in b853d71). Only --write TUs you hold the claim for.
+- `python3 tools/extab_renumber.py src/game/Foo.cpp [--write]` (main 1a1b08d): fixes the `@N -> @etb_/@eti_` keys of one TU after literals/decls shift the numbers. `--all-changed` checks every TU changed vs origin/main. RISKY = an old @N now names a .sdata2 literal (broke main.dol in b853d71). Only --write TUs you hold the claim for. `--all-changed` does not see a TU whose included header (or .inc) changed: after a header edit, run it over every TU that has `@et` keys (12-25 lane 1 found 7 such TUs stale on main, ChallengeGoalCamera RISKY; the list: TUs of tools/extab_user_renames.json that still exist, about one minute for all 407).
 - `python3 -I tools/helpers/flipcheck.py [--claims titles.txt] [--try]`: NonMatching TUs whose functions are all 100% (skips TUs with inline asm); --try flips each in configure.py, builds, reports, reverts. Also prints `queue.py done` commands for open queue items already at 100%. First run flipped fn_801046C4 (5f96fe9).
 - main 7858633 (PR #2906, merged 2026-11-08): ninja tracks tools/extab_user_renames.json / extab_order.json (per-TU slices, restat) and the postprocess scripts. The `rm -rf build/GNLJ82/src` clean step is no longer needed; the first build after pulling rebuilds everything once.
 
@@ -7040,6 +7040,55 @@ adjacent, is the home.
 - A written-out run of member stores that repeats across a family of
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
+
+## Item hit inlines (12-25 01:10Z, fable thread)
+
+- game/ItemHitInline.h: `Item_HitOff(item)` is
+  `ItemTracker_ReleaseLock(item); item->hitState = ITEMHIT_OFF;` (257 of
+  258 places take it), `Item_HitOn(item)` is
+  `ItemTracker_AcquireLock(item); ItemTracker_SetTrackPhase(item, 1);
+  item->hitState = ITEMHIT_ACTIVE;` (all 42). The header includes
+  game/ItemTracker.h; every unit's own prototypes agreed with it.
+- An inline that contains calls is as safe to try as one with only
+  stores: the calls stay calls, nothing else moves.
+- `Item_Dispose(item)` (game/ItemDispose.h) is
+  `ItemObject_DecrementCategoryBudget(item);
+  SpriteSlot_Container_Free(item);`, what each item tick does in
+  ITEM_STATE_DONE: 66 of 67 places take it (one in BananaTriple.c
+  differs). The header declares the two functions itself, with the owner
+  headers' prototypes, so that units need not take Item.h for it.
+- Not done, from the same scan:
+  `x->sprite.animated = 1; x->sprite.alpha = 0.0f;` (47),
+  `x->hitState = ITEMHIT_OFF; Item_SetState(x, ITEM_STATE_ACTIVE);`
+  (39), the input enable/disable triple `enabled = N; held = 0; edge =
+  0;` (33 in about 16 menu units; three files have a `SetInput` inline
+  for it).
+
+## Item state inlines (12-25 01:05Z, fable thread)
+
+- game/ItemStateInline.h: `Item_SetState(item, state)` (`state = X;
+  step = ITEM_STEP_SETUP;`), `Item_React(item, mode)` (SetState to
+  ITEM_STATE_REACT, then `mode = N`), `Item_NextStep(item)` (`step++;
+  subStep = 0;`). Tried unit by unit, all places first and one by one
+  when the unit differed: 361 of 384 state/step pairs, all 277
+  react-plus-mode runs made from them, 76 of 89 step/subStep pairs give
+  the same object. The parameters are `int`; the fields are signed
+  char.
+- Left written out (differ with the inline): state/step pairs in
+  Item_HanakusoBakudan.c 3, Item_OjamaFrame.c 12, Item_UsaMimi.c 4,
+  TaruItem.c 4; step/subStep pairs in HandOverItem.c 3,
+  ItemObject_Dossun.c 3, Item_SealMissile.c 4 and one each in
+  Item_BossGaraga.c, Item_PetitMonster.c, StarItem.c. The same units
+  kept places out of Item_Finish; whatever those functions have in
+  common (a pending load of the object pointer, another base register)
+  was not looked into.
+- Next candidates from the pair scan (same object in both statements,
+  counted after this pass): `ItemTracker_ReleaseLock(x); x->hitState =
+  ITEMHIT_OFF;` 251 times in 48 units; `ItemObject_DecrementCategoryBudget(x);
+  SpriteSlot_Container_Free(x);` 66; `ItemTracker_AcquireLock(x);
+  ItemTracker_SetTrackPhase(x, 1); x->hitState = ITEMHIT_ACTIVE;
+  x->sprite.castShadow = 1;` about 42; `x->sprite.animated = 1;
+  x->sprite.alpha = 0.0f;` 47.
 
 ## Item_Finish, second round (12-25 00:45Z, fable thread)
 

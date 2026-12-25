@@ -168,7 +168,7 @@ DemoRace::~DemoRace() {
 void DemoRace::Draw() {
     if (this->done != 1 && this->ready) {
         if (this->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(GetDrawMan());
+            clDrawMan_Buckets_Reset(DrawManager_Get());
             TransparentDraw_SortAndDispatch();
             this->scene->DebugFlush();
             SceneFog_Apply();
@@ -194,8 +194,8 @@ void DemoRace::Draw() {
             g_carObjects[0]->Render(0);
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxManager_Get());
-            clDrawMan_EndFrame_NoOp(GetDrawMan());
-            clDrawMan_Buckets_Dispatch(GetDrawMan());
+            clDrawMan_EndFrame_NoOp(DrawManager_Get());
+            clDrawMan_Buckets_Dispatch(DrawManager_Get());
             this->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 3);

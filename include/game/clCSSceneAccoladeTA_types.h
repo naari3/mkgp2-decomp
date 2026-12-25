@@ -213,7 +213,7 @@ void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 short Course_GetPreviewAnimId(int cup, int round, int idx);
 float Course_GetRecordCursorX(int cup, int lng);
 void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);
-void TexMgr_Apply(TextSprite *t);
+void TexMgr_Apply(void *mgr);
 
 
 

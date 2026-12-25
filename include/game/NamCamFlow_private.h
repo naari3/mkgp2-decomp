@@ -9,7 +9,7 @@
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
 extern "C" const float lbl_806DA59C, lbl_806DA5C4, lbl_806DA5C8;
-extern "C" void PreloadResource(int);
+extern "C" unsigned char PreloadResource(int id);
 
 /* Private views of the camera capture flow, inferred from target accesses. */
 #include "game/MemoryManager_Alloc.h"

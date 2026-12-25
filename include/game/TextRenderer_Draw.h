@@ -9,7 +9,7 @@ struct TextManager;
 extern "C" {
 #endif
 
-void TexMgr_Apply(void *arg);
+void TexMgr_Apply(void *mgr);
 void TexMgr_ApplyAlign(struct TextManager *label);
 void TexMgr_SetAlign(struct TextManager *text, int align);
 void TexMgr_SetMode(struct TextManager *text, int mode);

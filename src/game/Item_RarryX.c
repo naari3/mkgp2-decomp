@@ -14,10 +14,13 @@ extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
-extern void SpriteSlot_Container_Free(ItemObject *self);
+#include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -69,15 +72,12 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         w->active = 1;
         self->hitPriority = 1;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         ItemHitRegistry_AddEntry(self);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
@@ -104,40 +104,28 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 0;
+            Item_HitOff(self);
+            Item_React(self, 0);
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_HitOff(self);
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
             } else {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 6;
+                Item_React(self, 6);
             }
         } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             SoundMgr_PlaySE_Positional(0x87, self->position, 0);
             SpriteSlot_Container_Free(self);
         }
@@ -200,7 +188,6 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 extern Vec g_rarryXHeldOffset;
@@ -226,8 +213,7 @@ void Item_Tick_RarryX(ItemObject *self)
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.0f;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
@@ -275,8 +261,7 @@ void Item_Tick_RarryX(ItemObject *self)
                     }
                     w->u00.directHit++;
                     if (w->u00.directHit >= 3) {
-                        self->state = ITEM_STATE_DONE;
-                        self->step = 0;
+                        Item_SetState(self, ITEM_STATE_DONE);
                     } else {
                         w->timers[0] = 30;
                     }
@@ -289,8 +274,7 @@ void Item_Tick_RarryX(ItemObject *self)
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     for (i = 0; i < 4; i++) {

@@ -31,6 +31,7 @@ extern double sin(double x);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/RaceContext.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
@@ -176,8 +177,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
                 Mtx44_Inverse_GaussJordan(m, m);
                 Mtx44_TransformVec3(&sub->anchor, m, self->position);
             }
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             break;
         case 2:
             sub->launch = 0;
@@ -197,8 +197,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
         SpriteSlot_InitNonLoop(&self->sprite, g_heartCompoundAnimId);
         self->sprite.flags = 4;
         sub->fx = DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

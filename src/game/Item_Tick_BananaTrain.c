@@ -23,6 +23,7 @@ struct Vec;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 #include "game/Mtx_TransposeToMtx44.h"
+#include "game/ItemStateInline.h"
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -281,13 +282,11 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
                                                    self->rotation.y, 5.0f, -0.5235987f);
                 }
             }
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             break;
         case 2:
             sub->launch = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
             break;
         }
         break;
@@ -318,8 +317,7 @@ void Item_Tick_BananaTrain(ItemObject *self)
                 ITEM(sub, i)->hitState = ITEMHIT_OFF;
             }
         }
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

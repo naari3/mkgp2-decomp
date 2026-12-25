@@ -11,6 +11,7 @@
 
 extern void DrawEffect_Cb_KartVfx4B_StubInit(struct DrawEffect *);
 #include "game/byvalue/Mtx44_TransformVec3.h"
+#include "game/ItemStateInline.h"
 extern void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *e, float m[3][4]);
 
 void KartImpactRingItem_Update(ItemObject *self)
@@ -25,8 +26,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         if (w->fx != 0) {
             w->fx->driver = w->driver;
         }
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE: {
         float m[4][4];
         float m34[3][4];
@@ -49,8 +49,7 @@ void KartImpactRingItem_Update(ItemObject *self)
             w->timers[0] = 0;
         }
         if (w->timers[0] == 0) {
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_SetState(self, ITEM_STATE_DONE);
         }
         break;
     }
