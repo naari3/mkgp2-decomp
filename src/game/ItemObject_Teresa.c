@@ -21,7 +21,7 @@
  * is not in the stolen state its lifetime is cut short. */
 
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

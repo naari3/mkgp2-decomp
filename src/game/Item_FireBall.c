@@ -65,8 +65,8 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
 }
 
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemObjectManager.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemAlias.h"

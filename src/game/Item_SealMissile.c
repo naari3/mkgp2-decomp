@@ -27,7 +27,7 @@ extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
 extern void Vec3_Lerp(void *dst, Vec a, Vec b, float t);
 #else
@@ -40,7 +40,7 @@ extern float Vec3_HorizontalYawTo(struct Vec *a, struct Vec *b);
 extern float Vec3_PitchTo(struct Vec *a, struct Vec *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern float Vec3_DistanceSqrt(struct Vec *a, struct Vec *b);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float FAbs_FloatAsDouble(float x);

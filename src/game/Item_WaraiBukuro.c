@@ -17,7 +17,7 @@
 extern void VfxLaughInner_Tick(struct DrawEffect *);
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/SoundMgr_SE.h"
 extern double sin(double);
@@ -378,7 +378,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
     }
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"

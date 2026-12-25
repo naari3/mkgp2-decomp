@@ -21,7 +21,7 @@
 
 
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
@@ -139,7 +139,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemHitRegistry.h"
 extern void Effect_SmokeRing3_Update(struct DrawEffect *);

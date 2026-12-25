@@ -5,10 +5,10 @@ extern void DbgScene_CopyMatrix3x4Transpose();
 
 
 extern void Mtx_TransposeToMtx44();
-extern void SpriteSlot_InitNonLoop();
-extern void SpriteSlot_SetJointVisibilityByName();
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
-extern void SpriteSlot_TickAnim();
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 
 #pragma exceptions on
 void TornadoItem_HoldTick(ItemObject *self)

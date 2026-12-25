@@ -31,7 +31,7 @@ extern CameraView g_drawEffectCamera;
 void ItemObject_NullTick(ItemObject *);
 ItemObject *ItemObject_AllocFromPool(void (*)(ItemObject *));
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
-void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 void SpriteSlot_Container_Free(ItemObject *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -42,7 +42,7 @@ extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-void SpriteSlot_TickAnim(struct SpriteSlot *);
+void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
 #ifdef __MWERKS__
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
@@ -262,9 +262,9 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
 #include "game/ItemEffectBus.h"
 #include "game/clGame.h"
 extern "C" {
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
+void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, signed char, float);
-void SpriteSlot_SetScale(SpriteSlot *, float);
+void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
