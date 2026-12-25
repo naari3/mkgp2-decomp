@@ -7,8 +7,18 @@
 #include "game/types/CoinTable.h"
 struct clCGame;
 
-/* What MiniGame_GetCourseData returns for the DK course (clCGameDK, ResultFx)
- * and for the KP course (clCGameKP). */
+/* What MiniGame_GetCourseData returns for the MR course (clCGameMR: the
+ * watermelon ball's physics, SuikaBallObj::SetParams), for the DK course
+ * (clCGameDK, ResultFx) and for the KP course (clCGameKP). */
+typedef struct MRCourseData {
+    float inner;
+    float outer;
+    float restitution;
+    float gravity;
+    float airDrag;
+    float groundDrag;
+} MRCourseData;
+
 typedef struct DKCourseData {
     float nokoSpeed;  /* NokoNoko_Init */
     int targetCount;  /* icons to collect, also shown on the result */

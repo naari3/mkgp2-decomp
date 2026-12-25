@@ -65,7 +65,7 @@ extern const MiniGameStep g_miniGameCoinStepsD5[];
 /* .rodata 0x80355078..0x80355840: the timer, card and coin tables the lookups
  * below index. */
 /* Per-course parameter records, typed by their readers (DKCourseData,
- * KPCourseData, RIRivalInfo in game/MiniGame.h). */
+ * KPCourseData, RIRivalInfo, MRCourseData in game/MiniGame.h). */
 
 
 const int g_mgTimeLimitCard[8][3][2] = {
@@ -78,22 +78,22 @@ const int g_mgTimeLimitCard[8][3][2] = {
     { { 60, 50 }, { 60, 50 }, { 60, 50 } },
     { { 30, 30 }, { 30, 30 }, { 30, 30 } }
 };
-const float g_mgCardMR_cc0h0[6] = {
+const MRCourseData g_mgCardMR_cc0h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
-const float g_mgCardMR_cc0h1[6] = {
+const MRCourseData g_mgCardMR_cc0h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
-const float g_mgCardMR_cc1h0[6] = {
+const MRCourseData g_mgCardMR_cc1h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
-const float g_mgCardMR_cc1h1[6] = {
+const MRCourseData g_mgCardMR_cc1h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
-const float g_mgCardMR_cc2h0[6] = {
+const MRCourseData g_mgCardMR_cc2h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
-const float g_mgCardMR_cc2h1[6] = {
+const MRCourseData g_mgCardMR_cc2h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
 const DKCourseData g_mgCardDK[6] = {
@@ -223,27 +223,27 @@ const int g_mgTimeLimit[8][3][2] = {
     { { 30, 30 }, { 30, 30 }, { 30, 30 } }
 };
 /* element type read off the values (all floats), not from code */
-const float g_mgCourseMR_cc0h0[6] = {
+const MRCourseData g_mgCourseMR_cc0h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
 /* element type read off the values (all floats), not from code */
-const float g_mgCourseMR_cc0h1[6] = {
+const MRCourseData g_mgCourseMR_cc0h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
 /* element type read off the values (all floats), not from code */
-const float g_mgCourseMR_cc1h0[6] = {
+const MRCourseData g_mgCourseMR_cc1h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
 /* element type read off the values (all floats), not from code */
-const float g_mgCourseMR_cc1h1[6] = {
+const MRCourseData g_mgCourseMR_cc1h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
 /* element type read off the values (all floats), not from code */
-const float g_mgCourseMR_cc2h0[6] = {
+const MRCourseData g_mgCourseMR_cc2h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
 /* element type read off the values (all floats), not from code */
-const float g_mgCourseMR_cc2h1[6] = {
+const MRCourseData g_mgCourseMR_cc2h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
 const DKCourseData g_mgCourseDK[6] = {
@@ -405,9 +405,9 @@ union CoinTable *g_nokoNokoCoinTables[8][3][2] = {
 };
 const float *g_miniGameCourseData[8][3][2] = {
     {
-        { g_mgCourseMR_cc0h0, g_mgCourseMR_cc0h1 },
-        { g_mgCourseMR_cc1h0, g_mgCourseMR_cc1h1 },
-        { g_mgCourseMR_cc2h0, g_mgCourseMR_cc2h1 },
+        { (const float *)&g_mgCourseMR_cc0h0, (const float *)&g_mgCourseMR_cc0h1 },
+        { (const float *)&g_mgCourseMR_cc1h0, (const float *)&g_mgCourseMR_cc1h1 },
+        { (const float *)&g_mgCourseMR_cc2h0, (const float *)&g_mgCourseMR_cc2h1 },
     },
     {
         { (const float *)&g_mgCourseDK[0], (const float *)&g_mgCourseDK[1] },

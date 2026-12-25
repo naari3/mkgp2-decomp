@@ -10,7 +10,7 @@ struct clCGameMR : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameMR();
-    const float *courseData;
+    const struct MRCourseData *courseData;
     struct clCarObject *car;
     LakituStart *lakitu;
     CourseEnvironment *environment;
