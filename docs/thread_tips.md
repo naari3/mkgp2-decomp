@@ -7265,6 +7265,17 @@ register swaps, and those went away with an inline getter for the item bus and
 the rotation matrix set in one inline (`TE_MtxRotationZ`). So: index first,
 then try declaration orders and small getters for what is left.
 
+## Two returns in blocks of their own: a predicate helper stood in between
+
+`return done ? -4 : -2;` and the plain `if` let the compiler hoist one of the
+two `li r3` above the compare. When the target keeps each `li` in its own
+block, put the test in an inline predicate written with two returns
+(`if (state->status != 3) return false; return true;`) and test that:
+`if (IsDone(state)) return -4; return -2;`. The helper folds away, but the
+returns stay apart (clMiyoshi::Update, a goto before). The same predicate as
+one expression (`return state->status == 3;`) or with a result variable does
+not do it. The same goes for a mark that keeps an `if/else` apart with gotos.
+
 ## A constant read from memory may be this file's own `static const`
 
 A one-byte or float constant that is loaded from `.sdata2` instead of being
