@@ -101,7 +101,7 @@ extern char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
 #include "game/BootDispatcher.h"
 extern int sprintf(char *buf, const char *fmt, ...);
-extern void *memset(void *p, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 #include "game/MemoryManager_Alloc.h"
 
 typedef struct TitleEntry {

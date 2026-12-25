@@ -3,6 +3,7 @@
 extern void Backup_PublishShadowCopy_Inline();
 
 #include "game/Sci2CardRW.h"
+#include "game/Sci2Card_WaitResetComplete.h"
 #include "game/types/BackupData.h"
 
 #include "game/Sci2CardFailCode.h"

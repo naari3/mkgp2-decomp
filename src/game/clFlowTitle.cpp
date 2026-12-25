@@ -8,8 +8,7 @@
 #include "game/types/clJobRunner.h"
 
 extern "C" {
-extern void *teSingleton_clMenuInput_vtable_803FDF28[];
-extern void *clMenuInput_vtable_803FDF40[];
+#include "game/clMenuInput.h"
 extern unsigned char g_flowTitleActive;
 #include "game/MemoryManager_Alloc.h"
 #include "game/clGame.h"

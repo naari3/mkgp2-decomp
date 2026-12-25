@@ -24,7 +24,7 @@
 
 
 
-extern double sin(double x);
+#include "game/types/math_fns.h"
 
 extern void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
 
@@ -41,7 +41,6 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 
 
 
-double sin(double);
 
 
 
@@ -72,7 +71,6 @@ double sin(double);
 
 
 
-extern double cos(double x);
 
 
 #define CH (d->children[i])
@@ -139,14 +137,12 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectLinks *group, Vec *de
 
 
 
-extern double sin(double);
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 
 
 
 
-extern double sin(double angle);
 
 void EffectVfx88_DustHelix_Tick(DrawEffect *self);
 void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float scale, float alpha);

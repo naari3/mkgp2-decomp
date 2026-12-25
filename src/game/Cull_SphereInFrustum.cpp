@@ -40,7 +40,7 @@ void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
 
 #include "sysdolphin/baselib/jobj.h"
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *corner0, Vec3f *corner1, Vec3f *corner2, Vec3f *corner3);
-double tan(double);
+#include "game/types/math_fns.h"
 void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);
@@ -260,8 +260,7 @@ extern "C" void Occluder_FreeAll(void)
     g_activeOccluders = 0;
 }
 
-void *operator new(size_t size);
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 inline Occluder::Occluder(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d)
 {

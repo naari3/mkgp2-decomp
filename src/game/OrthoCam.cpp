@@ -34,8 +34,7 @@ unsigned int g_orthoCamRefCount;
 CamView *g_orthoCamView;
 
 #include "sysdolphin/baselib/cobj.h"
-extern double atan(double);
-extern double tan(double);
+#include "game/types/math_fns.h"
 extern void HSD_CObjSetFrustum(void *cobj, float a, float b, float c, float d);
 #include "sysdolphin/baselib/lobj.h"
 #include "game/MemoryManager_Alloc.h"
@@ -121,8 +120,7 @@ void OrthoCam_Release(void) {
 
 } /* extern "C" */
 
-void *operator new(size_t size);
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 struct OrthoCamObj {
     unsigned char active;

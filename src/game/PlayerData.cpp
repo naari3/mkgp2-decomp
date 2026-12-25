@@ -428,6 +428,8 @@ static inline int ResolveHeld(unsigned char *self, int idx) {
     return id;
 }
 
+/* ItemAlias.h declares the list as unsigned char *; this unit passes its
+   signed item lists, so it keeps the signed view. */
 extern int ItemAlias_DestToSource(int, signed char *);
 
 #include "game/CoinMilestone.h"
@@ -470,6 +472,8 @@ extern const char *g_defaultPlayerNames[13][2] = {
     "ｍａｍｅ"
 };
 #include "game/BootDispatcher.h"
+/* C library functions: MSL's <string.h> and <stdlib.h> are not on the game
+   units' include path. */
 extern char *strcpy(char *, const char *);
 extern int rand(void);
 extern const char *g_defaultPlayerNames[][2];
@@ -900,16 +904,7 @@ int GetCoinMilage(PlayerData *p) {
  * just before PlayerDataCard's pool (autodata/sdata2_806DA080.c); the tables
  * may belong to one unit with PlayerDataCard.cpp, but PlayerData_AllCupsCleared3rd
  * between them is built with another compiler. */
-extern char g_cardTagVersion[];
-extern char g_cardTagCountry[];
-extern char g_cardTagRemain[];
-extern char g_cardTagUpdate[];
-extern char g_cardTagName[];
-extern char g_cardTagTitle[];
-extern char g_cardTagVolume[];
-extern char g_cardTagWins[];
-extern char g_cardTagLose[];
-extern char g_cardTagMissGp[];
+#include "game/CardFieldTags.h"
 #include "game/types/BitpackEntry.h"
 BitpackEntry g_cardVersionBitFields[3] = {
     { "APP-CODE", 8, 3, 0 },

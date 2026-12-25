@@ -5,7 +5,7 @@
 #include "game/ItemBoxSpawn.h"
 #include "game/types/size_t.h"
 
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 
 extern "C" clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry) {
     if (entry->flags & 1) {

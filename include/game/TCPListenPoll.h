@@ -26,5 +26,5 @@ typedef struct TCPListenState {
 } TCPListenState;
 #include "triforce/acsocket.h"
 extern int TCPConn_LogError(int, int, const char *);
-extern void *memset(void *, int, unsigned long);
+#include "game/types/mem_fns.h"
 #endif

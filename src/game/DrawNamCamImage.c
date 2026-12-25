@@ -1,6 +1,6 @@
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
-extern double tan(double);
+#include "game/types/math_fns.h"
 extern void HSD_StateInvalidate(unsigned int);
 #define PIPE (*(volatile float *)0xCC008000)
 

@@ -205,8 +205,7 @@ void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
 void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);
 #include "game/Terrain.h"
 void __assert(const char *file, int line, const char *expr);
-double cos(double x);
-double sin(double x);
+#include "game/types/math_fns.h"
 
 /* --- extern decls: sda21-referenced data --- */
 unsigned int g_pcCourseCamCount = 0x42;

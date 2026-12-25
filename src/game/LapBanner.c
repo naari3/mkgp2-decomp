@@ -45,7 +45,7 @@ struct HSD_JObj;
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
-extern double atan2(double, double);
+#include "game/types/math_fns.h"
 #include "game/MemoryManager_Alloc.h"
 
 /* The functions stand in reverse address order: the file is built with
@@ -123,8 +123,7 @@ C_REGION_END
 #include "game/types/size_t.h"
 #include "game/BootDispatcher.h"
 #include "game/KartItem.h"
-void *operator new(size_t size);
-void operator delete(void *ptr);
+#include "game/types/operator_new.h"
 
 
 extern "C" {

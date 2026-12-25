@@ -10,8 +10,7 @@
 #include "game/clMenuInput.h"
 #include "game/types/size_t.h"
 
-void *operator new(size_t);
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 extern "C" {
 void ServiceButtonExtra_Set(unsigned char value);

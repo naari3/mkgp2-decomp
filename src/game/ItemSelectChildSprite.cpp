@@ -10,8 +10,10 @@
 extern "C" {
 #include "game/clFloatCntScheduler.h"
 #include "game/ItemTables.h"
-int ReleaseResource(int id);
 }
+#define SPRITEHANDLE_ALPHA_INT
+#define SPRITEHANDLE_RGB_INT
+#include "game/SpriteHandle.h"
 
 /* Original shared animation curves and child layout pool at 0x803E5878. */
 extern const float childScales[3] = {1.0f, 0.7f, 0.9f};

@@ -71,7 +71,7 @@ typedef struct NamCamFdSet {
 #define NAMCAM_FD_BIT(fd) NAMCAM_SWAP32((unsigned int)1 << ((fd) & 31))
 
 extern void AcError_LogIfError(int sock, int err);
-extern void *memset(void *dst, int c, unsigned int n);
+#include "game/types/mem_fns.h"
 
 
 

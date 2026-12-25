@@ -34,8 +34,7 @@ extern "C" {
 #include "game/car.h"
 class clPlaneHitManager;
 #include "game/clPlaneHitManager.h"
-double cos(double);
-double sin(double);
+#include "game/types/math_fns.h"
 }
 
 #include "game/Matrix44Inline.h"
@@ -249,8 +248,6 @@ unsigned char C7ItemOwners::IsActive() {
 /* Declarations for the functions below (some are called before their
  * definitions). */
 extern "C" {
-extern double sin(double);
-extern double cos(double);
 #include "game/ItemEffectBus.h"
 }
 
@@ -373,8 +370,6 @@ static inline void CrossVector(Vec3 *out, const Vec3 *a, const Vec3 *b) {
 namespace unit_ExplosionTumble_Init {
 
 extern "C" {
-extern double sin(double);
-extern double cos(double);
 }
 struct C7Quat { float x,y,z,w; ~C7Quat() {} };
 static inline void Normalize(Vec3c* v) {

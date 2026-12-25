@@ -128,7 +128,7 @@ float Terrain_GetSlipFactor(unsigned int flags)
  * word ("ROAD_ISIDATAMI_..."). In cup 2 a bit-0x80 surface reads as 0x40
  * and the slip bits are remapped. */
 char g_terrainDebugString[0x400];
-extern void *memset(void *dst, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 extern char *strcat(char *dst, const char *src);
 
 static inline void Terrain_PatchHiInPlace(unsigned int *flags)

@@ -2,6 +2,7 @@
 
 extern int g_receiptPartAtSave;
 #include "game/Sci2CardRW.h"
+#include "game/CardPrintJob_KickFontTransfer.h"
 
 static inline void CardPrintJob_ResetCommand(void)
 {

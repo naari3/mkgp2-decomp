@@ -10,7 +10,7 @@ typedef struct { const char *joints[3]; } StarJoints;
 
 
 
-extern double sin(double x);
+#include "game/types/math_fns.h"
 
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
@@ -20,7 +20,6 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { Vfx
 #include "game/DrawEffectPool.h"
 
 
-double sin(double);
 
 
 /* rear-wheel joint table {2, 3} */
@@ -53,12 +52,10 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectLinks *gro
     DrawEffect_Free(effect);
 }
 
-extern double sin(double);
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 extern const char lbl_8032A890[];
 
-extern double sin(double angle);
 
 void Effect_HitFlash_Update(DrawEffect *effect);
 void Effect_ExplosionPiece_Update(DrawEffect *effect);

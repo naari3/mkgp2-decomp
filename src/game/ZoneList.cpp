@@ -22,9 +22,8 @@ extern float Vec3_Dot(const Vec3 *a, const Vec3 *b);
 extern void *clCSSceneAttract_Create(void);
 }
 
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 
-void operator delete(void *p);
 
 void ZoneVolume::Draw() {
 }

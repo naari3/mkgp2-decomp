@@ -189,7 +189,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern double sin(double);
+#include "game/types/math_fns.h"
 
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 {

@@ -17,8 +17,7 @@
 extern "C" {
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
-extern double cos(double);
-extern double sin(double);
+#include "game/types/math_fns.h"
 
 
 #include "game/types/Vec3f.h"

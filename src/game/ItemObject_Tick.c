@@ -139,7 +139,7 @@ extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, floa
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale) { Item_RenderHandheldByCharacter(self, &ofs, &rot, mode, baseScale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
-extern void *memcpy(void *dst, const void *src, unsigned long n);
+#include "game/types/mem_fns.h"
 struct KartDriver;
 extern void Item_PropagateHitToDriversInRadius(void *item, struct KartDriver *driver);
 extern float KartCharacterParam_GetKinopioBoostBonus(struct KartDriver *driver);
@@ -741,7 +741,7 @@ extern void Effect_SparkSprayCompound_Init(struct DrawEffect *);
 #ifdef __MWERKS__ /* elsewhere DrawEffectCoinFx.h declares it */
 extern void Effect_BindRes25_Init(struct DrawEffect *);
 #endif
-extern double sin(double x);
+#include "game/types/math_fns.h"
 extern void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *sub);

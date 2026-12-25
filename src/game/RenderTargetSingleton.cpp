@@ -88,8 +88,7 @@ void PreviewLight_Release(void) {
 
 }
 
-void *operator new(size_t size);
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 inline RenderTargetHolder::RenderTargetHolder() {
     active = 0;

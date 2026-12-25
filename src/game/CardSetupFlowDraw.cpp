@@ -152,6 +152,7 @@ struct SetupReceipt { int phase; char pad[0x1C]; unsigned char accepted; char ta
 #include "game/types/clMnCardRenew.h"
 #include "game/clMnBackTask.h"
 extern "C" {
+/* the C++ runtime's dynamic_cast helper: no header on the game units' path declares it */
 void *__dynamic_cast(void *, int, const void *, const void *, int);
 #include "game/clMnPopup.h"
 #include "game/PlayStats.h"
@@ -201,8 +202,8 @@ void clRsCard::Draw() {
 }
 
 extern "C" {
-
-
+/* clFlowCard.h declares these on struct CardEntry; this file drives the
+   entry through its SetupReceipt view, so it keeps its own declarations. */
 void CardEntry_Draw(SetupReceipt *);
 }
 void clRsCard::Update() {
@@ -249,6 +250,7 @@ void clRsCard::Update() {
 
 
 extern "C" {
+/* SetupReceipt views of clFlowCard.h's CardEntry functions (see above) */
 void CardEntry_Update(SetupReceipt *);
 void __dt__9CardEntryFv(SetupReceipt *, int);
 }

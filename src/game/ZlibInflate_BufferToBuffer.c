@@ -5,8 +5,7 @@
 extern unsigned char g_zlibInBuf[0x6000];  /* input staging buffer */
 extern unsigned char g_zlibOutBuf[0x6000];  /* output staging buffer */
 
-extern void *memset(void *dst, int c, unsigned long n);
-extern void *memcpy(void *dst, const void *src, unsigned long n);
+#include "game/types/mem_fns.h"
 
 void *ZlibInflate_BufferToBuffer(const unsigned char *src, void *dst, int srcLen)
 {

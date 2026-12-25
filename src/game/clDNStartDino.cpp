@@ -644,7 +644,8 @@ extern const TrackBinding kDNA_startgate_a_Joints[];
 extern const float kEmberScaleBase[];
 extern const float kGateShowArea[];
 extern const float kFireShowArea[];
-extern const char *const kDNStartDino_waterfallAnimated[]; /* the waterfall joint name list (.sdata2) */
+/* the waterfall joint name list (.sdata2) */
+extern const char *const kDNStartDino_waterfallAnimated[];
 
 #include "game/speed_curves.h"
 #include "game/clGame.h"

@@ -18,7 +18,6 @@ extern "C" {
 void HSD_DObjSetFlags(HSD_DObj *,int);
 void __assert(char *,int,char *);
 }
-/* the runtime's operators; no shared header declares them */
 #include "game/types/operator_new.h"
 
 typedef float Mtx[3][4];

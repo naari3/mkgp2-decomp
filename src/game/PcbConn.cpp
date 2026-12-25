@@ -23,8 +23,7 @@ const char *PcbConn_GetStateName(TCPConn *self)
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
 extern int TCPConn_LogError(int result, int socket, const char *operation);
-extern void *memcpy(void *destination, const void *source, unsigned long length);
-extern void *memset(void *destination, int fill, unsigned long length);
+#include "game/types/mem_fns.h"
 
 int TCPConn_PollRecvComplete(TCPConn *self)
 {

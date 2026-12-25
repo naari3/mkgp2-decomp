@@ -9,7 +9,7 @@ extern "C" {
 #endif
 extern ItemObjectManager g_itemObjectManager;
 extern int g_itemPoolCursor;
-void *memset(void *, int, size_t);
+#include "game/types/mem_fns.h"
 void SpriteSlot_Destroy(SpriteSlot *slot);
 #ifdef __cplusplus
 }

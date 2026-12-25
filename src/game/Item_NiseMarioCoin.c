@@ -33,7 +33,7 @@ extern "C" {
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
-extern double sin(double);
+#include "game/types/math_fns.h"
 
 }
 
@@ -180,7 +180,6 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 #pragma cplusplus reset
 #endif
 
-extern double sin(double);
 
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 {

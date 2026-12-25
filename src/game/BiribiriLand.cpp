@@ -155,7 +155,7 @@ void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-void *memset(void *p, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"

@@ -56,7 +56,6 @@ extern double atan2(double, double);
 }
 
 #include "game/types/size_t.h"
-/* SDK and C library prototypes; see the note above */
 #include "game/types/operator_new.h"
 
 static const char *sModelName = "DKA_bbird.dat";

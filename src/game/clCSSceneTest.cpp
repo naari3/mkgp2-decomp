@@ -21,10 +21,10 @@
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 
+#include "game/types/operator_new.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
@@ -34,7 +34,7 @@ class clRankLog;
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
 void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);
-unsigned char PlayerData_AllCupsCleared3rd(PlayerData *, int);
+#include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/clGame.h"
 /* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int state);

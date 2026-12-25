@@ -144,9 +144,6 @@ extern "C"{
 #include "game/clYokome.h"
 #include "game/CupRoundTable.h"
 #include "game/DisplayBuffer.h"
-int GetTableVariant();
-MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
-void JobRunner_GetInstance();
 #include "game/AIItemSlot.h"
 /* the int views SpritePairOwner.h and ItemAliasSprite.h already give here */
 #define SPRITEHANDLE_ALPHA_INT
@@ -186,7 +183,6 @@ struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); 
 extern "C"{
 #include "game/StrPcbDevice.h"
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
-extern void *__vt__6clFlow[];
 /* The flow's zero data (.sbss 0x806D17F0..0x806D1860), in address order;
  * the continue flags are read by the continue scenes and the HUD. */
 unsigned char g_continueChosen;
@@ -239,8 +235,9 @@ extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
 #include "game/PCBCheck.h"
-void SyncSlot_Reset();
 int FlowTimer_Set(float);
+/* PlayerDataCard.cpp defines it returning int; the flow tests a byte
+ * (with the int view the unit no longer matches). */
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
 void FlowCoinDisplay_Show(int);
 }
@@ -369,7 +366,6 @@ clFlow::clFlow() {
 
 /* ==== game/fn_801B9740.cpp (0x801b9740) ==== */
 extern "C"{
-extern void *__vt__6clFlow[];
 extern unsigned char g_flowBgmStarted;
 extern unsigned char g_flowActive;
 extern int g_flowBannerState;
@@ -450,6 +446,7 @@ extern float g_screenFadeY, g_flowHintAlpha;
 #include "game/SpriteBrowser_private.h"
 }
 extern "C"{
+/* types/CoinInput.h defines it inline; the flow calls it out of line */
 void CGameCoin_ProcessInput(InputState *);
 #include "game/CardSession.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
@@ -1097,6 +1094,7 @@ typedef struct CountdownSprites {
 } CountdownSprites;
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle, g_flowTimerSecond;
 extern float g_flowTimerShown, g_flowTimerValue;
+/* MSL's <math.h> is not on the game units' include path */
 extern double modf(double, double *);
 
 int FlowTimer_UpdateDigits(void) {

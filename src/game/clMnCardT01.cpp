@@ -18,8 +18,8 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 int CardErr_CheckSaveAlt(int);
 #include "game/CreditMgr.h"
-int MsgPopup_GetCurrent();
-void CoinCounter_Draw(void *);
+#include "game/clMnPopup.h"
+#include "game/ContinueScene.h"
 }
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
@@ -40,7 +40,6 @@ static inline void UpdateKart(FlowPanel *kart) {
 extern "C" {
 #include "game/UISeHelpers.h"
 
-void CoinCounter_Show(void *);
 
 #include "game/card_save_trigger.h"
 #include "game/FlowPanel.h"
@@ -279,7 +278,6 @@ void clMnCardT01::Update() {
     SpritePairOwner_Tick(this->prompt.p);
 }
 
-extern "C" { void CoinCounter_Update(void *); }
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
     if (counter) CoinCounter_Update(counter);

@@ -85,8 +85,7 @@ extern int DVDClose(DVDFileInfo *info);
 extern unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage);
 #include "sysdolphin/baselib/memory.h"
 #include "sysdolphin/baselib/archive.h"
-extern void *memcpy(void *dst, const void *src, u32 n);
-extern void *memset(void *dst, int c, u32 n);
+#include "game/types/mem_fns.h"
 extern u32 strlen(const char *s);
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 

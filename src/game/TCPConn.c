@@ -15,7 +15,7 @@ extern MediaBuffer g_mediaBuffers[6];
 int g_globalTimer;
 
 #include "triforce/acsocket.h"
-extern void *memset(void *dst, int c, unsigned int n);
+#include "game/types/mem_fns.h"
 #include "game/MemoryManager_Alloc.h"
 
 int TCPConn_LogError(int result, unsigned int socket, const char *context) {

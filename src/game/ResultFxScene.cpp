@@ -31,7 +31,7 @@ extern "C" {
 
 extern "C" {
 
-extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
+#include "game/PlayerData_AllCupsCleared3rd.h"
 }
 
 static const int s_unk_80360538[3] = {0, 0, 0};

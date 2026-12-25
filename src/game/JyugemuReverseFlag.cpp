@@ -16,8 +16,7 @@ void __assert(const char *, int, const char *);
 #include "game/clGame.h"
 void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 void Vec3_Normalize(Vec3 *, Vec3 *);
-double sin(double);
-double atan2(double, double);
+#include "game/types/math_fns.h"
 }
 
 

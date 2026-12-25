@@ -14,7 +14,7 @@
 
 
 
-extern double atan2(double, double);
+#include "game/types/math_fns.h"
 
 
 
@@ -39,7 +39,6 @@ extern double atan2(double, double);
 
 
 
-double atan2(double, double);
 
 #include "game/byvalue/Mtx44_TransformVec3.h"
 

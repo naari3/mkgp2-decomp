@@ -24,6 +24,7 @@ static const DebugVtxFmt sDebugVtxFmt[] = {
 };
 
 typedef struct DebugTexObj { unsigned int words[8]; } DebugTexObj;
+/* SDK functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 extern char *OSGetFontTexture(const char *, void **, int *, int *, int *);
 extern void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 extern void GXInitTexObjLOD(void *, int, int, float, float, float, unsigned char, unsigned char, int);

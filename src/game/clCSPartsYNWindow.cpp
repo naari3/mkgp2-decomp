@@ -34,6 +34,7 @@ extern const float g_ynWindowBurstDirs[2][2] = {
     { 320.0f - g_ynWindowButtonOffsets[0][0], 262.0f - g_ynWindowButtonOffsets[0][1] },
     { 320.0f - g_ynWindowButtonOffsets[1][0], 262.0f - g_ynWindowButtonOffsets[1][1] }
 };
+/* MSL's <stdio.h> is not on the game units' include path */
 int vsprintf(char *buf, const char *fmt, va_list ap);
 class clCSPartsYNWindow;
 

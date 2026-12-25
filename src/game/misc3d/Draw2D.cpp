@@ -10,6 +10,7 @@
 /* Immediate-mode 2D helpers: clock digits, a screen fill, sprites and printf-style text. */
 
 extern "C" {
+/* MSL's <stdio.h> and <wchar.h> are not on the game units' include path */
 int vsprintf(char *, const char *, va_list);
 int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
 #include "game/SpriteHandle.h"

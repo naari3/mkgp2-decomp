@@ -620,7 +620,7 @@ void PlayStats_CopyStatsBlock(PlayStatsBlock *dst, const PlayStatsBlock *src)
 
 /* ---- PlayStats_Clear.c ---- */
 /* ---- PlayStats_Clear.c ---- */
-extern void *memset(void *dst, int value, unsigned int size);
+#include "game/types/mem_fns.h"
 
 #include "game/types/PlayStats.h"
 
