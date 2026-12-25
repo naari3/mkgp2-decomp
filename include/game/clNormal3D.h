@@ -6,6 +6,9 @@
 
 struct HSD_JObj;
 struct clNormal3D;
+#ifndef _DOLPHIN_MTX_H_
+#include "game/types/Vec.h"
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -22,12 +25,12 @@ void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 int Object_ClearAnimBinding(struct clNormal3D *self);
 int Object_DriveAnimMatrix(struct clNormal3D *self);
 void Object_DtorWithGXSync(void *, int);
-int Object_GetJObjPositionVec(struct clNormal3D *object, void *position); /* a Vec */
+int Object_GetJObjPositionVec(struct clNormal3D *object, Vec *position);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
 void Object_SetColorRGBA(struct clNormal3D *obj, void *model, float r, float g, float b, float a);
 int Object_StartAnim(struct clNormal3D *obj, float frame, float speed, float endFrame);
-void Object_SetJObjPositionVec(struct clNormal3D *object, void *position); /* a Vec */
+void Object_SetJObjPositionVec(struct clNormal3D *object, Vec *position);
 void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjRotationX(struct clNormal3D *obj, float v);
 void Object_SetJObjRotationY(struct clNormal3D *, float);

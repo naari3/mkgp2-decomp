@@ -9,14 +9,9 @@ void operator delete(void *);
 extern "C" {
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
-void Object_DtorWithGXSync(void *, int);
+#include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-void Object_SetJObjRotationX(struct clNormal3D *, float);
-void Object_SetJObjRotationY(struct clNormal3D *, float);
-void Object_SetJObjRotationZ(struct clNormal3D *, float);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 double atan2(double, double);
 }
 

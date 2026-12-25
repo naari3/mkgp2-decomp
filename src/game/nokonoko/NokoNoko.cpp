@@ -125,14 +125,8 @@ inline void NokoNoko::TurnBack() {
 
 extern struct clNormal3D *g_nokonokoModels[];
 #include "game/Cull_SphereInFrustum.h"
-extern int clNormal3D_Exec(struct clNormal3D *self);
+#include "game/clNormal3D.h"
 struct HSD_JObj;
-extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
-extern void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-extern void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-extern void Object_SetJObjRotationY(struct clNormal3D *obj, float v);
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 /* ASSUMED: one NokoNoko is drawn by a static function that NokoNoko_Render
  * expands; its stand-alone copy is generated first and dropped by the
@@ -564,7 +558,6 @@ void NokoNoko_UpdateAll(void) {
 extern struct clNormal3D *g_nokonokoModels[4];
 extern unsigned int OSGetTick(void);
 #include "game/MemoryManager_Alloc.h"
-extern void Object_DtorWithGXSync(void *obj, int flag);
 
 void NokoNoko_Shutdown(void) {
     int i;
@@ -610,8 +603,6 @@ extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
 unsigned int OSGetTick(void);
 unsigned char IsSpawnTableTerminator(const SpawnRow *);
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 }
 static inline void DestroyNormals() {
     clNormal3D **cursor = g_nokonokoModels;

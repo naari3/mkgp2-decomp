@@ -66,8 +66,7 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
     return 0;
 }
 
-void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
-void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
+#include "game/clNormal3D.h"
 
 
 /* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
@@ -186,8 +185,6 @@ static inline void ClearCurrentItem(KartDriver *kart)
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-extern int Object_BindMatrixSource(clNormal3D *self, float (*mtx)[4], HSD_JObj *jobj);
-extern void Object_DriveAnimMatrix(clNormal3D *obj);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void ItemObject_WritePositionTo(ItemObject *item, const Vec *position);
 static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
@@ -1884,11 +1881,9 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 extern struct clCamera *GetCourseScene3D(void);
-extern int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
@@ -1979,15 +1974,11 @@ extern "C"{
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
-HSD_JObj *Archive_GetRootJObj(clNormal3D *);
-void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
-int clNormal3D_Exec(struct clNormal3D *self);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *);
-void Object_StartAnim(clNormal3D *, float, float, float);
 float (*CObj_GetViewMatrix_Cached(struct clCamera *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
 #include "game/KartJointData.h"
@@ -2401,11 +2392,9 @@ KartModelFiles *GetKartModelNameEntry(int,int);
 struct RaceContextSlot *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);
-HSD_JObj *ResolveJointByName(clNormal3D*,const char*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 extern "C"{
 extern int g_kartStartSlot; extern clShadow *g_raceCamera;

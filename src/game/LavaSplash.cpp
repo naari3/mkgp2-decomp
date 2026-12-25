@@ -27,20 +27,15 @@ extern "C" {
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double sin(double);
 double cos(double);
-void Object_DtorWithGXSync(void *, int);
+#include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
 int sprintf(char *, const char *, ...);
-struct HSD_JObj *ResolveJointByName(struct clNormal3D *, char *);
-HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/Cull_SphereInFrustum.h"
 void PSMTXScale(Mtx, float, float, float);
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing

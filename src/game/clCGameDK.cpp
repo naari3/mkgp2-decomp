@@ -75,9 +75,8 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 int KartMovement_EquipItem(struct KartDriver *kart, int item);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
-struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *o);
+#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-void Object_SetJObjScaleXYZ(struct clNormal3D *o, float x, float y, float z);
 
 #include "game/CourseEnvironment.h"
 void HSD_StateInvalidate(int mask);
@@ -95,11 +94,6 @@ extern unsigned int ResCtrl_Init[];
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameDKCoin[];
 extern void __dt__15clCGameCoinBaseFv();
-struct HSD_JObj *Object_GetFirstChildJObj(struct clNormal3D *o, struct HSD_JObj *target);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-void Object_SetJObjRotationY(struct clNormal3D *o, float r);
 #include "game/Terrain.h"
 
 #pragma section R ".extab_user"
@@ -204,7 +198,6 @@ void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
 NkSlot *KartItem_GetCurrentISESlot(struct KartDriver *);
-HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 float Vec3_Dot(Vec *a, Vec *b);

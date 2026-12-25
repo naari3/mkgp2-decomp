@@ -9,11 +9,9 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/Debug.h"
-int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
+#include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void __assert(char *, int, char *);
-void Object_SetJObjRotationY(clNormal3D *, float);
 }
 
 #include "game/JObjInline.h"
