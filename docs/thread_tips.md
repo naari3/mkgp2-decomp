@@ -7091,7 +7091,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   Vec3_ToYaw(&o->velocity); ItemTracker_SetTrackPhase(o, 0);` (27), the
   scene teardown runs (ItemObjectManager_Reset / VfxSlotMgr_Shutdown /
   ClRomTable_PurgeAll ...), and the card command resets (lane 2's units).
-  The first two are done in the second round below.
+  The Item_HitOn one is done in the second round below.
 
 The TripleHolder form (entries named as references at the top of the loop
 body) was tried on the marks of TireSprite::DrawTireVertices (the float
