@@ -92,13 +92,6 @@ clFlowClass::clFlowClass() {
     EndScreenFade(0);
 }
 
-extern "C" {
-
-
-
-
-
-}
 clFlowClass::~clFlowClass() {
         EndScreenFade(1);
         if (MenuInput_Get()) {
