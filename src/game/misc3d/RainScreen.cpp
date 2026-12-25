@@ -12,6 +12,7 @@ struct HSD_MObj;
 #include "game/types/RainScreen.h"
 
 extern "C" {
+/* baselib/dobj.h would redefine types/HSD_DObj.h */
 extern void HSD_DObjClearFlags(void *, unsigned int);
 extern void HSD_DObjSetFlags(void *, unsigned int);
 #include "game/clNormal3D.h"

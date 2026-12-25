@@ -171,7 +171,7 @@ typedef struct HSD_DObj HSD_DObj;
 #include "game/types/GXChannel.h"
 
 extern "C" {
-extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 /* SDK and C library prototypes; see the note above */
 extern void PSMTXScale(Mtx m, float x, float y, float z);
