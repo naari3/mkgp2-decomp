@@ -746,11 +746,14 @@ extern void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork
 extern void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub);
+#ifndef __MWERKS__ /* before the macros below rename its declarations */
+#include "game/DrawEffectCoinFx.h"
+#endif
 #ifdef __MWERKS__
 extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *, Vec *, float, float);
+extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *, const Vec *, float, float);
 static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(effect, &pos, scale, alpha); }
 #define Effect_TwoChildPlace_AndForward_E4 Effect_TwoChildPlace_AndForward_E4_ByValue
 #endif
@@ -758,7 +761,6 @@ static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *eff
 extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/DrawEffectCoinFx.h"
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(effect, &pos, scale, alpha); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
@@ -986,7 +988,7 @@ extern void Effect_BindRes31or34_Init(struct DrawEffect *);
 extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *, Vec *, float, float);
+extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *, const Vec *, float, float);
 static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(effect, &pos, scale, alpha); }
 #define Effect_ApplyUvScrollAlong_E4 Effect_ApplyUvScrollAlong_E4_ByValue
 #endif
