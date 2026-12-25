@@ -10717,11 +10717,6 @@
     "@916": "@eti_8002B268"
   },
   "src/game/clRecDisp.cpp": {
-    "@519": "g_raceDigitMap",
-    "@735": "lbl_804EEA80",
-    "@734": "lbl_803EF828",
-    "@736": "lbl_803EF834",
-    "@921": "jumptable_804EEAA4",
     "__dt__Q23std28list<f,Q23std12allocator<f>>Fv": "__dt__9DigitListFv",
     "__dt__Q23std38__list_deleter<f,Q23std12allocator<f>>Fv": "__dt__13DigitListBaseFv",
     "erase__Q23std38__list_deleter<f,Q23std12allocator<f>>FQ33std38__list_deleter<f,Q23std12allocator<f>>19generic_iterator<0>Q33std38__list_deleter<f,Q23std12allocator<f>>19generic_iterator<0>": "DigitListBase_Erase",
@@ -10763,7 +10758,12 @@
     "@1715": "@etb_8001DA44",
     "@1716": "@eti_8002B304",
     "@1724": "@etb_8001DA4C",
-    "@1725": "@eti_8002B310"
+    "@1725": "@eti_8002B310",
+    "@519": "g_raceDigitMap",
+    "@735": "lbl_804EEA80",
+    "@734": "lbl_803EF828",
+    "@736": "lbl_803EF834",
+    "@921": "jumptable_804EEAA4"
   },
   "src/game/clItemBox.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
