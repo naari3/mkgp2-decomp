@@ -120,7 +120,7 @@ void operator delete(void *p);
 
 extern "C" {
 void HSD_CObjEndCurrent(void *);
-void HSD_LObjSetupInit(HSDObj *);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/Cull_SphereInFrustum.h"
 int HSD_CObjSetCurrent(HSDObj *);
 }

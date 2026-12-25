@@ -12,7 +12,7 @@ extern "C" {
 const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
 #include "game/TornadoEffect.h"
-void SetAnimSpin(KartDriver *kart);
+#include "game/KartItem.h"
 }
 
 #include "game/types/clCGameDemoPC.h"

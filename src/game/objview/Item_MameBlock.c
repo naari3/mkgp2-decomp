@@ -153,7 +153,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             result = KartItem_QueryEffectStateFromIse(state->target);
             KartItem_ApplyEffectToTarget(self, state->target, result);
             switch (result) {
-            case 1:
+            case ITEMCOLL_HIT:
                 result = ItemAlias_HitRemapLookup(self->kind);
                 RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), result, 0);
                 ItemHit_Dispatch(self, 0, &self->position, state->target);
@@ -165,13 +165,13 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                     effect->driver = state->target;
                 }
                 break;
-            case 2:
+            case ITEMCOLL_BLOCKED:
                 RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(self));
-            case 3:
-                if (result == 3) RaceVoice_OnItemResult3(state->driver, ItemTracker_GetTargetKart(self));
+            case ITEMCOLL_DEFLECTED:
+                if (result == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 break;
-            case 5:
+            case ITEMCOLL_NO_HIT:
                 Item_SetStep(self, 2);
                 state->u00.count = 1;
                 state->u14.groundY = state->u1C.gravity;

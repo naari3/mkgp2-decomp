@@ -119,7 +119,7 @@ void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
 #include "game/clGame.h"
-void PlayStats_IncCardRewrite(void);
+#include "game/PlayStats.h"
 
 #include "game/Sci2CardRW.h"
 }

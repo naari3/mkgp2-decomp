@@ -165,7 +165,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);

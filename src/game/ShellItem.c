@@ -334,7 +334,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
             localVel = self->velocity;
             localPos = self->position;

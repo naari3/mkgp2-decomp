@@ -178,7 +178,6 @@ extern void Vec3_Normalize(void *src, void *dst);
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
-extern unsigned int __vt__7clCGame[];
 
 /* --- function index (1 fns, .text 0x800AD910..0x800ADDA0) ---
  * [  0] 0x800AD910 size:0x490   global clCGameWC::clCGameWC

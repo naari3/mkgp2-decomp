@@ -20,4 +20,32 @@ void SetCoinCount(int);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/PlayerData.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void AddCoinsFromExtraStage(void);
+void CheckEarnedCoinMilestones(PlayerData *pd);
+int CoinMilestone_GetChara(int id);
+int CoinMilestone_GetTicket(int id);
+int CoinMilestone_PopUnlocked(void);
+short CoinTicket_GetAnimId(int i);
+const char *CoinTicket_GetText(int id);
+int GetBaseCoins(void);
+int GetBattleBonus(void);
+int GetCoinMilageBeforeRace(void);
+int GetEarnedCoins(void);
+int GetExtraBattleBonus(void);
+int GetPositionBonus(void);
+int GetWinBonus(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_COINMILAGE_H */

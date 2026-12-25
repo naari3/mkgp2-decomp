@@ -534,7 +534,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             }
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
@@ -549,7 +549,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             }
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);

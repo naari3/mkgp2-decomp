@@ -147,7 +147,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HIT) {

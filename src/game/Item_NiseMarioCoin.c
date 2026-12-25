@@ -129,7 +129,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;

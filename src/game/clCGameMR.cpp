@@ -57,21 +57,14 @@ typedef clCGameMR SuikaBall;
 extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
-extern void GXBegin(int type, int fmt, unsigned short n);
-extern void GXClearVtxDesc(void);
+#include "dolphin/gx/GXGeometry.h"
 extern void GXLoadPosMtxImm(void *mtx, unsigned int id);
-extern void GXSetBlendMode(int type, int src, int dst, int op);
+#include "dolphin/gx/GXPixel.h"
 extern void GXSetChanCtrl(int chan, unsigned char enable, int amb, int mat, unsigned int lights, int diff, int attn);
 extern void GXSetCullMode(int mode);
 extern void GXSetCurrentMtx(unsigned int id);
 extern void GXSetNumChans(unsigned char n);
-extern void GXSetNumTevStages(unsigned char n);
-extern void GXSetNumTexGens(unsigned char n);
-extern void GXSetTevOp(int stage, int mode);
-extern void GXSetTevOrder(int stage, int coord, int map, int color);
-extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, unsigned char frac);
-extern void GXSetVtxDesc(int attr, int type);
-extern void GXSetZMode(unsigned char compare, int func, unsigned char update);
+#include "dolphin/gx/GXTev.h"
 #include "sysdolphin/baselib/cobj.h"
 extern void HSD_StateInvalidate(int state);
 #include "game/SpriteGroupCreate.h"

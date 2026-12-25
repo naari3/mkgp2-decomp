@@ -106,7 +106,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) {
-                RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (collision == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
@@ -120,7 +120,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);

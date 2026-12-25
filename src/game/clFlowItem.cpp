@@ -1139,7 +1139,7 @@ clFlowItem::clFlowItem() {
     this->bgSpr[1] = 0;
     this->itemSelection = new ItemSelectState;
     this->itemGrid = new ItemGridState;
-    SetSyncTarget(0x22);
+    SetSyncTarget(FLOW_ITEM + 1);
     if (GetInput() != 0) {
         InputState *in = GetInput();
         in->enabled = 1;

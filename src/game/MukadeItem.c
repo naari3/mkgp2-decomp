@@ -124,14 +124,14 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
             case 2:
                 RaceVoice_OnItemBlocked(state->driver, state->target);
             case 3:
-                if (effect == 3) RaceVoice_OnItemResult3(state->driver, state->target);
+                if (effect == 3) RaceVoice_OnItemDeflected(state->driver, state->target);
                 {
                     Vec pos = item->position;
                     SoundMgr_PlaySE_Positional(0x85, pos, 0);
                 }
                 break;
             case 4:
-                RaceVoice_OnItemResult4(state->driver, state->target);
+                RaceVoice_OnItemHeld(state->driver, state->target);
                 Item_SetStep(item, 3);
                 return;
             case 5:

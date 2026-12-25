@@ -91,7 +91,6 @@ float KartMovement::CalcSpeedWithCoinBonus(unsigned char bonus) const {
 #include "game/kartmove/carobject_private.h"
 #include "game/kartmove/speed_private.h"
 
-extern const float lbl_806D96D0, lbl_806D96D4;
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
 
 static inline void Identity(Matrix44 *a) {
@@ -124,7 +123,6 @@ static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
     for (int i = 0; i < 16; i++) ((float *)a)[i] = out[i];
 }
 
-extern const double lbl_806D96F0;
 
 static inline void TransformVector(Vec3c *v, const Matrix44 *m) {
     float x = v->x, y = v->y, z = v->z;
@@ -326,7 +324,6 @@ void KartMovement::SetTravelProgress(float p) {
 /* ---- KartMovement_TryJump ---- */
 extern "C" {
 #include "game/types/Vec3.h"
-extern const float lbl_806D9700;
 
 static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
@@ -379,7 +376,6 @@ struct LiftQuat {
     ~LiftQuat() {}
 };
 
-extern const float lbl_806D9704;
 
 
 
@@ -928,7 +924,6 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
 #include "game/kartmove/rotation_private.h"
 #include "game/kartmove/speed_private.h"
 
-extern const float lbl_806D96D0, lbl_806D96D4;
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
 
 
@@ -941,7 +936,6 @@ static inline double QuatW(const MovementQuat *q) { return q->w; }
 
 
 
-extern const double lbl_806D96F0;
 static inline void QSet(MovementQuat *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
 extern "C" float LUT_Sine(float);
 extern "C" float LUT_Cosine(float);
@@ -1046,7 +1040,6 @@ void KartMovement::SyncPrevMatrices() {
 /* ---- KartMovement_PhysicsStep ---- */
 #include "game/kartmove/carobject_private.h"
 
-extern const float lbl_806D96D0, lbl_806D96D4, lbl_806D9704;
 extern const float lbl_806D973C, lbl_806D9740, lbl_806D974C;
 extern const float lbl_806D9750, lbl_806D9754, lbl_806D9758, lbl_806D975C;
 extern const float lbl_806D9760, lbl_806D9764, lbl_806D9768, lbl_806D976C;
@@ -1439,7 +1432,6 @@ extern "C" {
 #include "game/types/SuspParam.h"
 /* g_suspParams, lbl_806D96D0/96D4 and lbl_806D973C are declared above. */
 extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D9728;
-extern const double lbl_806D96F0;
 }
 
 static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {

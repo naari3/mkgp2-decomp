@@ -264,7 +264,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
         case ITEMCOLL_DEFLECTED:
             if (res == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if ((sub->phase == 0 || sub->phase == 1) && res == ITEMCOLL_DEFLECTED) {
                 sub->approach = 0;

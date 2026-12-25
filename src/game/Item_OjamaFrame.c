@@ -199,7 +199,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 1;
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);

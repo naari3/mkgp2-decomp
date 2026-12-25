@@ -449,7 +449,7 @@ extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 extern signed char g_flowHintVariant;
 extern signed char g_screenFadeLevel;
 extern float g_screenFadeY, g_flowHintAlpha;
-void SpriteHandle_DrawAllLayersThunk1();
+#include "game/SpriteBrowser_private.h"
 }
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
@@ -690,7 +690,6 @@ extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 extern signed char g_flowHintVariant;
 extern signed char g_screenFadeLevel;
 extern float g_screenFadeY, g_flowHintAlpha;
-void SpriteHandle_DrawAllLayersThunk1();
 }
 void clFlow::Draw() {
     if (g_flowBgSprite) g_flowBgSprite->Draw();

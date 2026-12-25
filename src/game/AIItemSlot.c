@@ -22,7 +22,7 @@ void AIItemSlot_SetPosition(int idx, const void *src) {
 /* ---- AIItemSlot_ResetAll.c ---- */
 #include "game/types/AIItemSlot.h"
 
-extern int g_tableVariant;
+#include "game/clEnemyParam.h"
 
 void AIItemSlot_UpdateAll(void) {
 }

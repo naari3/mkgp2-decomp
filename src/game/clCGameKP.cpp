@@ -51,7 +51,7 @@ extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
-extern void SceneFog_Apply(void);
+#include "game/SceneFog.h"
 extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;

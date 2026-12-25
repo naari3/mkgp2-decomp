@@ -4,7 +4,6 @@
 #include "game/singleton/ItemBoxManager.h"
 
 extern "C" {
-extern struct clItemBoxManager *g_itemBoxManager;
 void clItemBoxManager_UnregisterResponder(struct clItemBoxManager *, clItemBoxResponder *);
 void clItemBoxManager_RegisterResponder(struct clItemBoxManager *, clItemBoxResponder *);
 }

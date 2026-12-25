@@ -41,8 +41,7 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     VfxSpritePopup_TickType0,
     0
 };
-void VfxSlot_Release(VfxSlot *slot);
-void VfxSlot_TickAnim(VfxSlot *slot, int visible);
+#include "game/VfxSlot.h"
 #include "game/Mtx_TransposeToMtx44.h"
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw);
 signed char Cull_SphereVisibleEx(Vec *sphere, float *viewPos, float radius);

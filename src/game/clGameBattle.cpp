@@ -603,7 +603,7 @@ void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
 struct InputManager;
 #include "game/InputMgr.h"
-int GetCoinMilage(PlayerData *playerData);
+#include "game/PlayerData.h"
 #include "game/ISESlot.h"
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);

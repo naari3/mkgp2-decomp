@@ -479,7 +479,7 @@ static inline int CupSlot(int cup)
 
 
 extern int g_coinsCollectedBySlot[4];
-extern int GetCoinMilage(PlayerData *p);
+#include "game/PlayerData.h"
 extern signed char PlayerData_GetStreak(PlayerData *p);
 
 #include "game/types/Int4.h"

@@ -15,7 +15,7 @@
 typedef Vec BurstVec3;
 
 #include "game/DrawEffectSpawn.h"
-extern void Effect_DustScatter_Update(struct DrawEffect *);
+#include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
@@ -478,7 +478,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case 3:
-            RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(item));
             work->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             Item_FlyFreeFor(item, &work->timers[1], 5);

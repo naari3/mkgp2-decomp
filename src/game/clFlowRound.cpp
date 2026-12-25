@@ -35,8 +35,7 @@ void operator delete(void *p);
 extern "C" {
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
-unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
-unsigned char RoundIsUnlocked(PlayerData *data, int round);
+#include "game/PlayerDataCard.h"
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/MemoryManager_Alloc.h"

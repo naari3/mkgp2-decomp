@@ -15,7 +15,7 @@ void clAdjustment::Draw() {
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-extern void *resourceIds[];
+#include "game/clAdjustment.h"
 }
 
 void clAdjustment::Update() {

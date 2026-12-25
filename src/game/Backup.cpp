@@ -34,7 +34,6 @@ PcbIpEntry g_pcbIpTable[4] = {
     { "192.168.29.153", "192.168.29.107" }
 };
 #include "game/Debug.h"
-extern unsigned int AcSock_InetAddr(const char *ip);
 
 typedef wchar_t wchar;
 

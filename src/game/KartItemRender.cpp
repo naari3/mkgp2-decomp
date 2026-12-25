@@ -576,7 +576,7 @@ extern void GXSetTevColorIn(int stage, int a, int b, int c, int d);
 extern void GXSetTevColorOp(int stage, int op, int bias, int scale, unsigned char clamp, int reg);
 extern void GXSetTevSwapModeTable(int id, int r, int g, int b, int a);
 extern void GXSetTevSwapMode(int stage, int sel, int swap);
-extern void HSD_MObjSetTevStageCallback(int arg);
+#include "sysdolphin/baselib/mobj.h"
 struct DrawEffect;
 extern void DrawEffect_ReleaseCallbackResources(struct DrawEffect *drawEffect);
 extern void HSD_MObjClearOverride(void);

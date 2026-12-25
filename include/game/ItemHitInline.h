@@ -14,7 +14,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int RaceVoice_OnItemResult4(struct KartDriver *kart, struct KartDriver *target);
+int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
 #ifdef __cplusplus
 }
 #endif
@@ -69,7 +69,7 @@ static inline void Item_HitOffKeepTarget(ItemObject *item, struct KartDriver **t
  * hitting. */
 static inline void Item_ReportHitKeepTarget(ItemObject *item, struct KartDriver **driver, struct KartDriver **target)
 {
-    RaceVoice_OnItemResult4(*driver, ItemTracker_GetTargetKart(item));
+    RaceVoice_OnItemHeld(*driver, ItemTracker_GetTargetKart(item));
     Item_HitOffKeepTarget(item, target);
 }
 

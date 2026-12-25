@@ -77,4 +77,15 @@ float clEnemyParam4Player_GetTrailGap(struct clEnemyParam4Player *);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern int g_tableVariant;
+extern char kAIKartSpeedScales[];
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLENEMYPARAM_H */
