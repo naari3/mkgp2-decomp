@@ -1824,7 +1824,7 @@ inline void clCSPartsSales::Update() {
         return;
     }
     if (!this->bgmOn) {
-        if (ClSound_PlayBgmStream(0, 0)) {
+        if (ClSound_PlayBgmStream(BGM_DEMO, 0)) {
             this->bgmOn = 1;
         }
     }
@@ -2038,8 +2038,8 @@ inline SprScene::~SprScene() {
 inline clCSPartsSales::~clCSPartsSales() {
     int i;
     SetCourseScene3D(0);
-    if (clStream_IsPlaying(0)) {
-        clStream_stop(0);
+    if (clStream_IsPlaying(BGM_DEMO)) {
+        clStream_stop(BGM_DEMO);
     }
     for (i = 0; i < 6; i++) {
         VisualEffectHolder_Dtor(this->effects[i], 1);
