@@ -1494,7 +1494,7 @@ typedef struct { float v; float k; } CurveKey;
 typedef struct { float k; float v; } CurveKeyKV;
 
 extern "C" {
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 int Curve_EvalCatmullRomInverse(CurveKeyKV *keys, int n, float t, float *out);
 int Curve_EvalCatmullRom(CurveKey *keys, int n, float t, float *out);
 }

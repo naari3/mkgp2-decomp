@@ -78,7 +78,7 @@ void BananaField::CheckCollision(float (*kart)[4], Vec3 *delta) {
 
 } /* extern "C" */
 extern "C" {
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 #include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
