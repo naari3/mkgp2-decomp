@@ -79,8 +79,8 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
-extern void Vec3_Normalize(Vec3 *, Vec3 *);
-extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
+extern void Vec3_Normalize(Vec3 *, Vec3 *); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"

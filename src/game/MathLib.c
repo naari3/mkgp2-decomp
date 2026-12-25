@@ -20,7 +20,7 @@ void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right);
 void Matrix4_Copy(float *destination, float *source);
 void Mtx44_TransformVec3(Vec3f *out, float m[4][4], const Vec3f *v);
 
-extern float Vec3_Magnitude(const Vec3f *v);
+extern float Vec3_Magnitude(const Vec3f *v); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale); /* SDK; dolphin headers need MSL C */
 extern void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
 

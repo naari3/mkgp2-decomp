@@ -50,7 +50,7 @@ void KartPreview::Draw() {
 extern "C" {
 struct HSD_JObj;
 struct HSD_JObj;
-float Vec3_Magnitude(float *v);
+float Vec3_Magnitude(float *v); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 #include "game/KartJointData.h"
 }
 

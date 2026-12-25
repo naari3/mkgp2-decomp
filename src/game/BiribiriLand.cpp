@@ -150,7 +150,7 @@ struct clCGame;
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
+void Vec3_Subtract(Vec *a, Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }

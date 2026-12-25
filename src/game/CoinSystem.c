@@ -206,8 +206,8 @@ unsigned char g_coinChallengeBonusPending[8];
 #include "game/clGame.h"
 int g_coinsCollectedBySlot[4];
 
-extern void Vec3_Subtract(Vec *a, Vec *b, Vec *dst);
-extern void Vec3_Normalize(Vec *src, Vec *dst);
+extern void Vec3_Subtract(Vec *a, Vec *b, Vec *dst); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void Vec3_Normalize(Vec *src, Vec *dst); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 extern void PSMTXRotRad(Mtx m, char axis, float rad); /* SDK; dolphin headers need MSL C */
 extern void PSMTXMultVec(Mtx m, Vec *src, Vec *dst); /* SDK; dolphin headers need MSL C */
 extern void PSVECScale(Vec *src, Vec *dst, float scale); /* SDK; dolphin headers need MSL C */
