@@ -95,7 +95,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     case 0:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         w->timers[0] = 900;
         w->timers[1] = 0;
@@ -128,7 +128,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -146,9 +146,9 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     if (w->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((signed char)self->hitState == 2) {
+    if ((signed char)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
             self->state = ITEM_STATE_REACT;
@@ -185,7 +185,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
@@ -266,7 +266,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x82);
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;

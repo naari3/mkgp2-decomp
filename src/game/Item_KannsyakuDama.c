@@ -138,7 +138,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         sub->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
@@ -179,7 +179,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         }
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         bias = self->position;
         Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -191,7 +191,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 3;
@@ -204,9 +204,9 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((signed char)self->hitState == 2) {
+    if ((signed char)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if ((signed char)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
@@ -246,7 +246,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
@@ -255,7 +255,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     }
     if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
@@ -285,7 +285,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, g_kannsyakuDamaSpriteAnims[self->variant]);
         sub->active = 1;
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:

@@ -327,7 +327,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->groundY = self->position.y - w->groundY;
@@ -387,7 +387,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             }
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -408,7 +408,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GreenShell_StopRollSE(w);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -421,9 +421,9 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         if (w->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
@@ -449,7 +449,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 Item_BounceOffWall(0.8f, 0.0f, self, n, 0xCB, 2);
             } else {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
                 GreenShell_StopRollSE(w);
                 self->state = ITEM_STATE_REACT;
@@ -460,7 +460,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         }
         if (!Item_AdvanceProjectileGravity(self, &w->groundY, 7.0f, 1.0f, -0.2f)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GreenShell_StopRollSE(w);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -469,7 +469,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GreenShell_StopRollSE(w);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -513,7 +513,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
             break;
         }
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (self->kind == ITEM_GOLD_KOURA) {
             w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         }

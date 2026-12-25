@@ -164,7 +164,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             sub->timers[0] = 10;
             sub->timers[1] = 0;
@@ -189,7 +189,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
@@ -206,7 +206,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
@@ -218,9 +218,9 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
@@ -234,7 +234,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -244,7 +244,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
@@ -253,7 +253,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
@@ -261,7 +261,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (sub->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
@@ -292,7 +292,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 8, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:

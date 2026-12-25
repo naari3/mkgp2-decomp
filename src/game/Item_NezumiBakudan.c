@@ -75,7 +75,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     case 0:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -121,7 +121,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -140,9 +140,9 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     if (w->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((signed char)self->hitState == 2) {
+    if ((signed char)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
             self->state = ITEM_STATE_REACT;
@@ -165,7 +165,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if (w->fx != 0) {
             w->fx->finished = 1;
@@ -206,7 +206,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x8F);
         self->sprite.flags = 4;
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;

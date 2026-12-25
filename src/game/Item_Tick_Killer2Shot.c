@@ -71,7 +71,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->sprite.castShadow = 1;
         Item_SpawnGroundExplosionAndFX(self);
         speed = (g_ccClass == CCCLASS_50) ? 3e+01f : 4e+01f;
@@ -105,7 +105,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         }
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (collision == 1) {
             sub->u00.directHit = 1;
         } else {
@@ -135,12 +135,12 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if (sub->timers[1] == 0 && (signed char)self->hitState == 0) {
-        self->hitState = 1;
+    if (sub->timers[1] == 0 && (signed char)self->hitState == ITEMHIT_OFF) {
+        self->hitState = ITEMHIT_ACTIVE;
     }
-    if ((int)self->hitState == 2) {
+    if ((int)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -149,7 +149,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -158,7 +158,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 9;
@@ -190,7 +190,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x6B);
         self->sprite.flags = 4;
         self->hitPriority = 4;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:

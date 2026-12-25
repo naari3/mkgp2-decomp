@@ -205,7 +205,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
@@ -298,7 +298,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
@@ -322,7 +322,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
@@ -338,9 +338,9 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((int)self->hitState == 2) {
+        if ((int)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
@@ -390,7 +390,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
             if (res == 0 && sub->phase != 0) {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
@@ -400,7 +400,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         if (sub->phase == 3) {
             if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 if (sub->smoke != 0) {
                     ((DrawEffect *)sub->smoke)->finished = 1;
                 }
@@ -512,7 +512,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:

@@ -378,7 +378,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
         case 0:
             ItemTracker_AcquireLock(item);
             ItemTracker_SetTrackPhase(item,1);
-            item->hitState=1;
+            item->hitState=ITEMHIT_ACTIVE;
             item->sprite.castShadow=1;
             ItemObject_GetGroundTypeAt(item->position,&context->u14.groundY,0);
             context->u14.groundY=item->position.y-context->u14.groundY;
@@ -404,7 +404,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             ItemHit_Dispatch(item,0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
-            item->hitState=0;
+            item->hitState=ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             PARTICLES(0,0.0f)
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
@@ -419,7 +419,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             RaceVoice_OnItemBlocked(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
-            item->hitState=0;
+            item->hitState=ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             item->velocity.y=2.0f;
             item->velocity.x*=0.2f;
@@ -438,16 +438,16 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             RaceVoice_OnItemResult4(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
-            item->hitState=0;
+            item->hitState=ITEMHIT_OFF;
             Gabyou_React(item, 3);
             return;
         case 5: ItemTracker_SetTrackPhase(item,1); break;
         }
         if(context->timers[2]==0) ItemTracker_SetTrackPhase(item,1);
-        if(item->hitState==2) {
+        if(item->hitState==ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(item);
             i=0;
-            item->hitState=0;
+            item->hitState=ITEMHIT_OFF;
             if(item->hitSource==1) {
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
                 PARTICLES(0,0.0f)
@@ -466,7 +466,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             GetSpawnPosition(&item->velocity,0.0f,0.0f,0.0f);
             if(item->subStep==1 || item->subStep==2) {
                 ItemTracker_ReleaseLock(item);
-                item->hitState=0;
+                item->hitState=ITEMHIT_OFF;
                 context->u14.groundY=Vec3_ToYaw(&wall);
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
                 angle=context->u14.groundY;
@@ -523,7 +523,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 item->velocity.y=0.0f;
                 if(Vec3_Magnitude_Wrapper(&item->velocity)<0.3f) {
                     ItemTracker_ReleaseLock(item);
-                    item->hitState=0;
+                    item->hitState=ITEMHIT_OFF;
                     GetSpawnPosition(&item->velocity,0.0f,0.0f,0.0f);
                     Gabyou_React(item, 8);
                     return;
@@ -531,7 +531,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 break;
             }
         }
-        if(!alive) {ItemTracker_ReleaseLock(item); item->hitState=0; Gabyou_React(item, 9);}
+        if(!alive) {ItemTracker_ReleaseLock(item); item->hitState=ITEMHIT_OFF; Gabyou_React(item, 9);}
         break;
     }
 }
@@ -542,7 +542,7 @@ void GabyouItem_Tick(ItemObject *item) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x51);
         item->hitPriority = 2;
-        item->hitState = 0;
+        item->hitState = ITEMHIT_OFF;
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:

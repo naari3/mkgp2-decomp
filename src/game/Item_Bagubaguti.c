@@ -135,7 +135,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
             sub->seCh = -1;
         }
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
     }
@@ -154,7 +154,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x87);
         self->hitPriority = 0;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;

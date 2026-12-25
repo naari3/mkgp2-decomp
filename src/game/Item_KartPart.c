@@ -278,7 +278,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
@@ -313,7 +313,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             }
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -336,7 +336,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
@@ -348,9 +348,9 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if (w->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
@@ -364,7 +364,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -373,7 +373,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
@@ -381,7 +381,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         }
         if (w->timers[0] == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
@@ -426,7 +426,7 @@ void Item_Tick_KartPart(ItemObject *self)
         w->applyTransform = 1;
         self->sprite.flags = 4;
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
         w->fx = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
         if (w->fx != 0) {

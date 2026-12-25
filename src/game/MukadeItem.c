@@ -265,7 +265,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
     case 2:
         switch (item->subStep) {
         case 0:
-            item->hitState = 1;
+            item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
             {
                 Vec pos = item->position;
@@ -294,14 +294,14 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
                 Vec3_ToYaw(&item->velocity), 0.785398f, 30.0f);
         }
         if (state->target != 0) {
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;
             item->mode = 0;
             break;
         }
-        if (item->hitState == 2) {
-            item->hitState = 0;
+        if (item->hitState == ITEMHIT_HIT) {
+            item->hitState = ITEMHIT_OFF;
             if (item->hitSource == 1) {
                 Vec pos = item->position;
                 SoundMgr_PlaySE_Positional(0x86, pos, 0);
@@ -320,7 +320,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         if (Item_CheckWallCollision(item, &wall, 0)) {
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
             item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
             item->state = ITEM_STATE_REACT;
@@ -329,14 +329,14 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;
             item->mode = 9;
             break;
         }
         if (state->timers[0] == 0) {
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;
             item->mode = 5;
@@ -391,7 +391,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         if (item->kind == ITEM_TARAI) SpriteSlot_InitNonLoop(&item->sprite, 0x3d);
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
         item->hitPriority = 3;
-        item->hitState = 0;
+        item->hitState = ITEMHIT_OFF;
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:

@@ -456,7 +456,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case 0:
             ItemTracker_AcquireLock(item);
             ItemTracker_SetTrackPhase(item, 1);
-            item->hitState = 1;
+            item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
             groundPos = item->position;
             ItemObject_GetGroundTypeAt(&groundPos, &work->u14.groundY, 0);
@@ -489,7 +489,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             work->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;
             item->mode = 0;
@@ -499,7 +499,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             item->velocity.y = 2.0f;
             item->velocity.x *= 0.1f;
             item->velocity.z *= 0.1f;
@@ -523,7 +523,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemResult4(work->driver, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
@@ -534,9 +534,9 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case 5: ItemTracker_SetTrackPhase(item, 1); break;
         }
         if (work->timers[1] == 0) ItemTracker_SetTrackPhase(item, 1);
-        if (item->hitState == 2) {
+        if (item->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
@@ -561,7 +561,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
             unsigned char *effect;
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - 0.3f), &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
@@ -582,7 +582,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;
             item->mode = 9;
@@ -590,7 +590,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         }
         if (work->timers[0] == 0 && item->subStep == 2) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;
             item->mode = 5;
@@ -628,7 +628,7 @@ void StarItem_Tick(ItemObject *item)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x54);
         item->hitPriority = 2;
-        item->hitState = 0;
+        item->hitState = ITEMHIT_OFF;
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:

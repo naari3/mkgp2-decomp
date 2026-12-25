@@ -181,7 +181,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -221,7 +221,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
             self->mode = 0;
@@ -230,7 +230,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
             self->mode = 3;
@@ -242,9 +242,9 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         if (w->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 self->state = ITEM_STATE_REACT;
                 self->step = ITEM_STEP_SETUP;
@@ -272,7 +272,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 }
             } else {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
                 self->step = ITEM_STEP_SETUP;
                 self->mode = 9;
@@ -281,7 +281,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         }
         if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (w->fx[0] != 0) {
                 w->fx[0]->finished = 1;
             }
@@ -307,7 +307,7 @@ void BombItem_Update(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x4D);
         item->sprite.flags = 4;
         item->hitPriority = 3;
-        item->hitState = 0;
+        item->hitState = ITEMHIT_OFF;
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
         /* fall through */

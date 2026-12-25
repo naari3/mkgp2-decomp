@@ -274,9 +274,9 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             if (w->sub != 0) {
-                w->sub->hitState = 1;
+                w->sub->hitState = ITEMHIT_ACTIVE;
             }
             self->sprite.castShadow = 1;
             self->subStep++;
@@ -286,17 +286,17 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             Item_DecayVelocityScalar(self, 4.5f);
             kicked = 0;
-            if ((signed char)self->hitState == 2) {
+            if ((signed char)self->hitState == ITEMHIT_HIT) {
                 kicked = 1;
             }
-            if (w->sub != 0 && (signed char)w->sub->hitState == 2) {
+            if (w->sub != 0 && (signed char)w->sub->hitState == ITEMHIT_HIT) {
                 Vec3_Copy(&self->hitImpulse, &w->sub->hitImpulse);
                 kicked = 1;
             }
             if (kicked) {
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 if (w->sub != 0) {
-                    w->sub->hitState = 0;
+                    w->sub->hitState = ITEMHIT_OFF;
                 }
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
@@ -320,9 +320,9 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                     self->subStep = 0;
                 }
             } else {
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 if (w->sub != 0) {
-                    w->sub->hitState = 0;
+                    w->sub->hitState = ITEMHIT_OFF;
                 }
                 self->state = ITEM_STATE_REACT;
                 self->step = ITEM_STEP_SETUP;
@@ -390,12 +390,12 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
         case 4:
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
             if (w->sub != 0) {
-                w->sub->hitState = 0;
+                w->sub->hitState = ITEMHIT_OFF;
             }
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -423,9 +423,9 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             case 4:
                 w->target = ItemTracker_GetTargetKart(w->sub);
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 ItemTracker_ReleaseLock(w->sub);
-                w->sub->hitState = 0;
+                w->sub->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
                 self->step = ITEM_STEP_SETUP;
                 self->mode = 3;
@@ -433,21 +433,21 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             }
         }
         kicked = 0;
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             kicked = 1;
         }
-        if (w->sub != 0 && (signed char)w->sub->hitState == 2) {
+        if (w->sub != 0 && (signed char)w->sub->hitState == ITEMHIT_HIT) {
             Vec3_Copy(&self->hitImpulse, &w->sub->hitImpulse);
             kicked = 1;
         }
         if (kicked) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
             if (w->sub != 0) {
-                w->sub->hitState = 0;
+                w->sub->hitState = ITEMHIT_OFF;
             }
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
@@ -461,12 +461,12 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
         }
         if (self->subStep == 2 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
             if (w->sub != 0) {
-                w->sub->hitState = 0;
+                w->sub->hitState = ITEMHIT_OFF;
             }
             SpriteSlot_Container_Free(w->sub);
             w->sub = 0;
@@ -516,7 +516,7 @@ void BoomerangItem_Tick(ItemObject *self)
         w->thrown = 1;
         self->sprite.flags = 4;
         self->hitPriority = 4;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         w->sub = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (w->sub != 0) {
             w->sub->boomerang.shellColor = w->shellColor;
@@ -529,7 +529,7 @@ void BoomerangItem_Tick(ItemObject *self)
             w->sub->common.ownerSlot = w->owner.slot;
             w->sub->common.driver = w->driver;
             w->sub->hitPriority = 4;
-            w->sub->hitState = 0;
+            w->sub->hitState = ITEMHIT_OFF;
         }
         w->pace = 1.0f;
         self->state = ITEM_STATE_ACTIVE;
