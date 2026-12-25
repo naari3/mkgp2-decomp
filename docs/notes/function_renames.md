@@ -3140,3 +3140,4 @@ callers stay void *.
 2026-12-25 (lane 1): YesNo_Close: 2 declaration(s) now take the definition's form `int YesNo_Close(void)` (all of them).
 2026-12-25 (lane 1): WeatherSystem_PickVariant: 1 declaration(s) now take the definition's form `unsigned char WeatherSystem_PickVariant(int forcedId)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneCardBrowse.cpp.
 2026-12-25 (lane 1): SoundMgr_SetPos: 2 declaration(s) now take the definition's form `int SoundMgr_SetPos(unsigned int id, const void *pos)` (all of them).
+2026-12-25 (lane 1): Resource_LoadTexUV: 1 declaration(s) now take the definition's form `unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)`; kept as they were (the definition's form changes their code or does not compile there): DrawEffectSpriteFx.c.

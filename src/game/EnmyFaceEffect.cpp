@@ -974,7 +974,7 @@ void PSMTXCopy(const float (*)[4],FaceMtx);
 void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
-unsigned char Resource_LoadTexUV(int,float *,float *);
+unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2);
 #include "game/clNormal3D.h"
 }
 
