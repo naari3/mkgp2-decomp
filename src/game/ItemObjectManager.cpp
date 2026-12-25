@@ -313,9 +313,9 @@ extern "C" {
 
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Item.h"
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
+static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
+static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 static inline void Mtx44_Translate_ByValue(float (*dst)[4], float (*src)[4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue

@@ -155,7 +155,7 @@ extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, fl
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
+static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 #ifdef __MWERKS__
@@ -163,7 +163,7 @@ extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, fl
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
+static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern int ItemCollision_Check(ItemObject *self);

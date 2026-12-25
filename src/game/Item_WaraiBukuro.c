@@ -497,7 +497,7 @@ extern void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visibl
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxLaugh_Tick(struct DrawEffect *, Vec *, unsigned char, float, float);
-static inline void VfxLaugh_Tick_ByValue(struct DrawEffect *e, Vec pos, unsigned char visible, float scale, float alpha) { VfxLaugh_Tick(e, &pos, visible, scale, alpha); }
+static inline void VfxLaugh_Tick_ByValue(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha) { VfxLaugh_Tick(self, &pos, visible, scale, alpha); }
 #define VfxLaugh_Tick VfxLaugh_Tick_ByValue
 #endif
 

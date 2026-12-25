@@ -136,7 +136,7 @@ extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, i
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, float);
-static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int c, float d) { Item_RenderHandheldByCharacter(self, &ofs, &rot, c, d); }
+static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale) { Item_RenderHandheldByCharacter(self, &ofs, &rot, mode, baseScale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 extern void *memcpy(void *dst, const void *src, unsigned long n);
@@ -277,7 +277,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int an
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);
-static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
+static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec *pos);
@@ -751,7 +751,7 @@ extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, floa
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *, Vec *, float, float);
-static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(e, &pos, scale, alpha); }
+static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(effect, &pos, scale, alpha); }
 #define Effect_TwoChildPlace_AndForward_E4 Effect_TwoChildPlace_AndForward_E4_ByValue
 #endif
 #ifdef __MWERKS__
@@ -759,7 +759,7 @@ extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float s
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCoinFx.h"
-static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, alpha); }
+static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(effect, &pos, scale, alpha); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
 extern void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float m[4][4], float alpha);
@@ -987,7 +987,7 @@ extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scal
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *, Vec *, float, float);
-static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(e, &pos, scale, alpha); }
+static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(effect, &pos, scale, alpha); }
 #define Effect_ApplyUvScrollAlong_E4 Effect_ApplyUvScrollAlong_E4_ByValue
 #endif
 
@@ -1144,7 +1144,7 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw,
 extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(e, &pos, scale, alpha); }
+static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(effect, &pos, scale, alpha); }
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif
 #include "game/byvalue/Mtx44_Translate.h"

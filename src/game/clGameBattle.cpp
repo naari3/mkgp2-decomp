@@ -633,7 +633,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/CourseEnvironment.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(VsVec *, VsVec *);
-static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Update(&a, &b); }
+static inline void VfxSlotMgr_Update_ByValue(VsVec position, VsVec target) { VfxSlotMgr_Update(&position, &target); }
 #undef VfxSlotMgr_Update
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 CommRingEntry *RingBuffer_GetEntryHead(void);

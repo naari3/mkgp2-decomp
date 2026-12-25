@@ -19,7 +19,7 @@ extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float s
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *, Vec *, float, float);
-static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float yaw) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, yaw); }
+static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *effect, Vec pos, float scale, float yaw) { Effect_BuildYawPitchScaleMtx_48(effect, &pos, scale, yaw); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
 /* The unit's initialised small data (.sdata 0x806CF428..0x806CF440). */

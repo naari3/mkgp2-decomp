@@ -171,7 +171,7 @@ extern "C" {
 void Vec3_ToYawPitch(const MgrVec*,float*,float*);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec*,EulerAngles*);
-static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles e) { Mtx44_FromEulerXYZTrans(m,&v,&e); }
+static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles angles) { Mtx44_FromEulerXYZTrans(m,&v,&angles); }
 #define Mtx44_FromEulerXYZTrans Mtx44_FromEulerXYZTrans_ByValue
 DrawEffect g_drawEffectSlots[0x200];
 }

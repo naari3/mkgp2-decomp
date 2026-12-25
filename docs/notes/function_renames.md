@@ -3312,3 +3312,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): TripleBladeRing's fields from +0xCC are one member fx (TripleBladeRingFx); Draw no longer casts &self->slotA.
 2026-12-25 (lane 1): clFlowCourse course_sel reads g_cupMapIds as the short[8][2] it is (CupNames view removed).
 2026-12-25 (lane 1): parameter names of 130 local and header prototypes in the low range (placeholders a/b/c, arg, p0 ...) copied from their definitions (tool: positional, only placeholder names replaced); Matrix4_Multiply's DrawEffectAccess.h prototype had its out parameter last and now reads (out, left, right).
+2026-12-25 (lane 1): 37 more _ByValue wrappers in the low range take their parameter names from the wrapped function.
