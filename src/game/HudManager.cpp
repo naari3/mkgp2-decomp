@@ -73,7 +73,6 @@ static inline clCrsDisp *AsCrsDisp(void *p) { return dynamic_cast<clCrsDisp *>((
 extern "C" {
 #include "game/TitleNameHudUpdate.h"
 #include "game/Sci2CardRW.h"
-void SpriteHandle_DrawLayerMask(unsigned int mask);
 }
 
 HudPart *HudManager::CreatePart(int idx, unsigned char force) {
