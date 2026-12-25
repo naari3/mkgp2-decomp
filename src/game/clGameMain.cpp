@@ -33,8 +33,6 @@ class clRankLog;
 
 extern "C" {
 extern void CardRegister_Session_Tick(void);
-/* kept local: with game/RankLog.h in place of the local copies this unit does not build */
-extern void RankLog_UpdatePerFrame(void *);
 struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
 #include "sysdolphin/baselib/fobj.h"
@@ -42,8 +40,7 @@ extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
 #include "game/ChallengeDemo_Create.h"
-/* kept local: with game/RankLog.h in place of the local copies this unit does not build */
-extern void PlayerData_RefreshDerivedStats(clRankLog *rec);
+#include "game/RankLog.h"
 #include "game/Sci2CardRW.h"
 #include "game/clDrawManager.h"
 #include "game/PlayStats.h"
@@ -120,16 +117,16 @@ void clGameMain::Draw() {
 
 int clGameMain::Update() {
     int ret;
-    void *dat;
+    clRankLog *log;
     if (scene == 0) {
         return 0;
     }
     CardRegister_Session_Tick();
     SprSlot_ClearAll();
     ret = scene->Update();
-    dat = RankLog_Get();
-    if (dat != 0) {
-        RankLog_UpdatePerFrame(dat);
+    log = RankLog_Get();
+    if (log != 0) {
+        RankLog_UpdatePerFrame(log);
     }
     return ret;
 }
