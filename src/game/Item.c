@@ -1331,7 +1331,7 @@ for (i = 0; i < 0x100; i++) {
 ItemObject *item = &g_itemObjectManager.slots[i];
 if (item->inUse && item->released == 0 && item != self) {
 unsigned char kind = item->kind;
-if ((unsigned char)(kind - 0x2E) <= 2 || kind == 0x31) {
+if ((unsigned char)(kind - ITEM_JIGEN_BAKUDAN_SMALL) <= ITEM_HANDLE_KIN - ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_MEMAI_KIN) {
 ItemWorkCommon *homing = &item->common;
 if ((int)(unsigned char)item->state == ITEM_STATE_ACTIVE && homing->target == target &&
 homing->u00.flag != 0) {
@@ -2381,21 +2381,21 @@ static inline int ItemCollision_Classify(KartDriver *kart)
     ItemEffectBus *st = kart->itemBus;
 
     if (ItemCollision_HasFlag(st, 0x0080000000000000ULL)) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (st->mask & 0x0100000000000000ULL) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (st->mask & 0x40) {
-        return 2;
+        return ITEMCOLL_BLOCKED;
     }
     if (st->mask & 0x400) {
-        return 3;
+        return ITEMCOLL_DEFLECTED;
     }
     if (st->mask & 0x80) {
-        return 5;
+        return ITEMCOLL_NO_HIT;
     }
-    return 1;
+    return ITEMCOLL_HIT;
 }
 
 static inline struct clRankLog *RankLog_GetReloaded(void)
@@ -2449,31 +2449,31 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     int team;
 
     if (self == 0) {
-        return 0;
+        return ITEMCOLL_NONE;
     }
     w = &self->common;
     DrawEffect_TickTimer(&w->hitCooldown);
     if (!ItemCollision_IsContactActive(self)) {
-        return 0;
+        return ITEMCOLL_NONE;
     }
     kart = ItemHit_GetContactKart(self);
     if (kart == 0) {
-        return 5;
+        return ITEMCOLL_NO_HIT;
     }
     result = ItemCollision_Classify(kart);
     st = kart->itemBus;
     if (self != 0 && kart != 0) {
         switch (result) {
-        case 2:
+        case ITEMCOLL_BLOCKED:
             if (st->mask & 0x40) {
                 SoundMgr_PlaySE_PositionalCopy(0xD4, self->position, 0);
             }
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             if (st != 0) {
                 ItemEffectBus_OrMask(st, 0x8000000000000000ULL);
             }
             break;
-        case 1:
+        case ITEMCOLL_HIT:
             if (w->active == 0 || w->hitCooldown != 0) {
                 if (w->driver != 0) {
                     team = ItemCollision_GetTeam(w->driver);
@@ -2489,7 +2489,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     }
     if (kart->goalReached != 0) {
         if (ItemCollision_IsRacer(kart)) {
-            return 2;
+            return ITEMCOLL_BLOCKED;
         }
     }
     return result;

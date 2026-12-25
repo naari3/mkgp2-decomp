@@ -145,7 +145,7 @@ void SharedRef::Draw() {
     float x;
     float y;
 
-    if (id == -1) {
+    if (id == PHASE_OFF) {
         return;
     }
     if (pos.z > 0.0f) {
@@ -282,9 +282,9 @@ static inline float Pulse(float v) {
     return v;
 }
 void SharedRef::Update() {
-    if (id == -1) return;
+    if (id == PHASE_OFF) return;
     switch (id) {
-    case 0: {
+    case PHASE_APPEAR: {
         if (this->t < 10.0f) {
             float t = Clamp(this->t / 10.0f);
             subs[0].Set(32.0f * t, 0.0f, kColorCyan, t);
@@ -297,18 +297,18 @@ void SharedRef::Update() {
             subs[2].Set(22.0f * t + 42.0f, 0.0f, kColorWhite, 1.0f - t);
         }
         subs[3].on = 0; subs[4].on = 0;
-        if (++this->t >= 15.0f) { this->t = 0.0f; id = 1; }
+        if (++this->t >= 15.0f) { this->t = 0.0f; id = PHASE_SEARCH; }
         break;
     }
-    case 1: {
+    case PHASE_SEARCH: {
         float t = Pulse(this->t);
         subs[0].Set(32.0f, 0.0f, kColorCyan, t);
         subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
         subs[2].on = 0; subs[3].on = 0; subs[4].on = 0;
-        if (++this->t >= 30.0f) { if (active) id = 2; this->t = 0.0f; }
+        if (++this->t >= 30.0f) { if (active) id = PHASE_LOCKING; this->t = 0.0f; }
         break;
     }
-    case 2: {
+    case PHASE_LOCKING: {
         if (this->t < 15.0f) {
             float t = WrapFloat(this->t, 0.0f, 10.0f);
             if (t >= 5.0f) t = 1.0f - (t - 5.0f) / 5.0f;
@@ -335,10 +335,10 @@ void SharedRef::Update() {
             if (t > 0.0f) subs[4].Set(800.0f * t, 0.7853982f * t, kColorRed, t);
             else subs[4].on = 0;
         }
-        if (++this->t >= 30.0f) { id = 3; this->t = 0.0f; }
+        if (++this->t >= 30.0f) { id = PHASE_LOCKED; this->t = 0.0f; }
         break;
     }
-    case 3: {
+    case PHASE_LOCKED: {
         float t = WrapFloat(this->t, 0.0f, 10.0f);
         if (t < 5.0f) {
             t = Clamp(t / 5.0f);
@@ -369,7 +369,7 @@ void SharedRef::Update() {
         if (++this->t >= 60.0f) this->t = 0.0f;
         break;
     }
-    case 4: {
+    case PHASE_RELEASE: {
         float t = Clamp(this->t / 10.0f);
         subs[0].Blend(32.0f, 0.0f, kColorCyan, 1.0f, t);
         subs[1].Blend(42.0f, 0.0f, kColorCyan, 1.0f, t);
@@ -381,7 +381,7 @@ void SharedRef::Update() {
         t = Clamp(this->t / 5.0f);
         subs[2].Fade(120.0f, 0.0f, kColorWhite, t);
         subs[4].on = 0;
-        if (++this->t >= 10.0f) { id = 1; this->t = 0.0f; }
+        if (++this->t >= 10.0f) { id = PHASE_SEARCH; this->t = 0.0f; }
         break;
     }
     }
@@ -405,8 +405,8 @@ void SharedRef::Update() {
 inline void SharedRef::SetActive(unsigned char on) {
     if (active != on) {
         active = on;
-        if (active == 0 && (id == 2 || id == 3)) {
-            id = 4;
+        if (active == 0 && (id == PHASE_LOCKING || id == PHASE_LOCKED)) {
+            id = PHASE_RELEASE;
             t = 0.0f;
         }
     }
@@ -414,8 +414,8 @@ inline void SharedRef::SetActive(unsigned char on) {
 
 
 inline void SharedRef::Arm() {
-    if (id == -1) {
-        id = 0;
+    if (id == PHASE_OFF) {
+        id = PHASE_APPEAR;
         t = 0.0f;
         active = 0;
     }
@@ -428,7 +428,7 @@ inline SharedRef::SharedRef() {
         g_homingSharedEffect = new SharedEffect();
     }
     g_homingSharedEffectRefs++;
-    id = -1;
+    id = PHASE_OFF;
     t = 0.0f;
     active = 0;
     pos.x = 0.0f;
@@ -473,16 +473,16 @@ void EffectHandle::SetPosition(Vec3f *pos) {
 }
 
 void EffectHandle::Reset() {
-    if (ref->id != -1) {
-        ref->id = -1;
+    if (ref->id != SharedRef::PHASE_OFF) {
+        ref->id = SharedRef::PHASE_OFF;
     }
 }
 
 int EffectHandle::Arm() {
     SharedRef *st = ref;
 
-    if (st->id == -1) {
-        st->id = 0;
+    if (st->id == SharedRef::PHASE_OFF) {
+        st->id = SharedRef::PHASE_APPEAR;
         st->t = 0.0f;
         st->active = 0;
     }
@@ -534,12 +534,12 @@ void HomingMarker::Update() {
     }
     state = this->ref->id;
     switch (state) {
-    case 0:
+    case SharedRef::PHASE_APPEAR:
         this->cur.x = 320.0f;
         this->cur.y = 220.0f;
         this->cur.z = 0.0f;
         break;
-    case 1:
+    case SharedRef::PHASE_SEARCH:
         if (this->kart) {
             this->blend += 0.033333335f;
             if (this->blend > 1.0f) {
@@ -573,8 +573,8 @@ void HomingMarker::Update() {
             this->cur.y = kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase) + this->cur.y;
         }
         break;
-    case 2:
-    case 3:
+    case SharedRef::PHASE_LOCKING:
+    case SharedRef::PHASE_LOCKED:
         this->cur.x = this->target.x;
         this->cur.y = this->target.y;
         this->cur.z = this->target.z;
@@ -583,7 +583,7 @@ void HomingMarker::Update() {
     this->ref->SetPos(this->cur.x, this->cur.y, this->cur.z);
     this->ref->Update();
     if (this->driver->localPlayer) {
-        if (state == 3) {
+        if (state == SharedRef::PHASE_LOCKED) {
             if (!SoundMgr_IsActive(0x6B)) {
                 SoundMgr_PlaySE(0x6B);
             }
@@ -603,12 +603,12 @@ void HomingMarker::SetTarget(void *kart) { /* SetTarget__12HomingMarkerFPv takes
 }
 
 unsigned char HomingMarker::IsLockedOn() {
-    return this->ref->id == 3;
+    return this->ref->id == SharedRef::PHASE_LOCKED;
 }
 
 void HomingMarker::Stop() {
-    if (this->ref->id != -1) {
-        this->ref->id = -1;
+    if (this->ref->id != SharedRef::PHASE_OFF) {
+        this->ref->id = SharedRef::PHASE_OFF;
     }
     if (this->driver->localPlayer) {
         SoundMgr_Stop(0x6B);
@@ -616,7 +616,7 @@ void HomingMarker::Stop() {
 }
 
 int HomingMarker::Start() {
-    if (this->ref->id == -1) {
+    if (this->ref->id == SharedRef::PHASE_OFF) {
         this->phase = 0.0f;
         this->blend = 0.0f;
         this->ref->SetActive(0);

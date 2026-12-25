@@ -15,7 +15,18 @@ struct SpriteAnimHandle;
 
 class clCSPartsConquer : public clCSPartsInerface {
 public:
-    int state;
+    /* state: the won cup's trophy grows in, spins once, shrinks into its
+     * slot, the slot is stamped, and everything fades out. */
+    enum State {
+        STATE_DONE = -1,
+        STATE_GROW = 0,
+        STATE_SPIN = 1,
+        STATE_TO_SLOT = 2,
+        STATE_STAMP = 3,
+        STATE_FADE = 4,
+        STATE_DONE_6 = 6 /* never set; Stop and IsDone treat it as done */
+    };
+    int state; /* State */
     float t;
     int cupTextId;          /* cup + 0x9A4, never read */
     int slot;               /* the cup's place in s_cupOrder, -1 if none */

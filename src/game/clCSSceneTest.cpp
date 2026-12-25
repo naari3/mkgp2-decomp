@@ -476,6 +476,22 @@ public:
 
 class clCSSceneTest : public clSceneInterface {
 public:
+    /* kind: the test scene's id (the debug menu's selection), named after
+     * the panel it shows. */
+    enum Kind {
+        KIND_RESULT_GP = 0,
+        KIND_RESULT_TA = 1,       /* inserts a time record first */
+        KIND_RESULT_CHALLENGE = 2, /* value != 0: set the cup ranks instead */
+        KIND_SPRITE = 3,
+        KIND_TITLE = 4,
+        KIND_GET_ITEM = 5,
+        KIND_RANK = 6,
+        KIND_PARTS_0 = 7,         /* clCSPartsTest(0) on course value + 1 */
+        KIND_PARTS_1 = 8,
+        KIND_PARTS_2 = 9,
+        KIND_PARTS_3 = 10,
+        KIND_RESULT_TA_REPEAT = 11 /* the TA result again each time it closes */
+    };
     unsigned char active;
     unsigned int kind;
     clCTaskInterface *panel;
@@ -500,17 +516,17 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
     panel = 0;
     kind = id;
     switch (kind) {
-    case 0:
+    case KIND_RESULT_GP:
         panel = new clCSResultGP(0, 0);
         break;
-    case 1:
+    case KIND_RESULT_TA:
         TaRecord_InsertResult(g_playerData.name, 0, 0, 0, g_characterId, 0.0f);
         panel = new clCSResultTA(0, 0);
         break;
-    case 2:
+    case KIND_RESULT_CHALLENGE:
         if (!value) panel = new clCSResultChallenge(0, 0, 1, 0);
         else {
-            int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? 10 : 5;
+            int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? (int)CUPRANK_URA_CLEARED : (int)CUPRANK_CLEARED;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 8; j++) {
                     if ((unsigned int)j < value) g_playerData.cupRank[i][j] = count;
@@ -519,18 +535,18 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
             }
         }
         break;
-    case 3: panel = new clCSPartsSpriteTest; break;
-    case 4: panel = new clCSPartsTitleTest; break;
-    case 5: panel = new clCSPartsGetItemTest; break;
-    case 6: panel = new clCSPartsRankTest; break;
-    case 7:
+    case KIND_SPRITE: panel = new clCSPartsSpriteTest; break;
+    case KIND_TITLE: panel = new clCSPartsTitleTest; break;
+    case KIND_GET_ITEM: panel = new clCSPartsGetItemTest; break;
+    case KIND_RANK: panel = new clCSPartsRankTest; break;
+    case KIND_PARTS_0:
         SetCourseParams(value + 1, 0, 0, 0);
         panel = new clCSPartsTest(0);
         break;
-    case 8: panel = new clCSPartsTest(1); break;
-    case 9: panel = new clCSPartsTest(2); break;
-    case 10: panel = new clCSPartsTest(3); break;
-    case 11: panel = new clCSResultTA(0, 0); break;
+    case KIND_PARTS_1: panel = new clCSPartsTest(1); break;
+    case KIND_PARTS_2: panel = new clCSPartsTest(2); break;
+    case KIND_PARTS_3: panel = new clCSPartsTest(3); break;
+    case KIND_RESULT_TA_REPEAT: panel = new clCSResultTA(0, 0); break;
     default:
         done = 1;
         return;
@@ -547,7 +563,7 @@ clCSSceneTest::~clCSSceneTest() {
 void clCSSceneTest::Update() {
     if (done != 0) return;
     if (active == 0) active = 1;
-    if (kind == 11) {
+    if (kind == KIND_RESULT_TA_REPEAT) {
         if (panel == 0) panel = new clCSResultTA(0, 0);
         if (panel == 0) return;
         if (panel->finishState >= 2) {
@@ -574,7 +590,7 @@ void clCSSceneTest::Draw() {
     if (done != 0) return;
     if (active == 0) return;
     switch (kind) {
-    case 0:
+    case KIND_RESULT_GP:
         if (panel->CanDraw()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
@@ -582,14 +598,14 @@ void clCSSceneTest::Draw() {
             SpriteHandle_DrawSingleLayer(1);
         }
         break;
-    case 2:
+    case KIND_RESULT_CHALLENGE:
         if (panel->CanDraw()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
             SpriteHandle_DrawSingleLayer(1);
         }
         break;
-    case 5:
+    case KIND_GET_ITEM:
         if (panel->CanDraw()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
@@ -597,7 +613,7 @@ void clCSSceneTest::Draw() {
             SpriteHandle_DrawSingleLayer(1);
         }
         break;
-    case 11:
+    case KIND_RESULT_TA_REPEAT:
         if (panel != 0 && panel->CanDraw()) {
             panel->Draw();
         }

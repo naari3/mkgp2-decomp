@@ -7,9 +7,19 @@ struct StreamInfo;
 
 /* Merged from 10 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
+/* ClStream::state, stepped by the stream tick (ClStream.cpp). */
+enum ClStreamState {
+    CLSTREAM_IDLE = 0,
+    CLSTREAM_OPEN = 1,    /* read the stream header */
+    CLSTREAM_PREFILL = 2, /* fill the ring before starting (both halves of a pair) */
+    CLSTREAM_START = 3,   /* set the mix and activate the voice */
+    CLSTREAM_PLAY = 4,    /* refill played buffers, apply fades and changes */
+    CLSTREAM_STOP = 5     /* deactivate and close */
+};
+
 typedef struct ClStream ClStream;
 struct ClStream {
-    /* 0x000 */ unsigned char state;
+    /* 0x000 */ unsigned char state; /* ClStreamState */
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ struct ClStream *pair;
     /* 0x008 */ struct ClStream *pair2;

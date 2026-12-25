@@ -219,7 +219,7 @@ int clFlowNamcam::Update() {
     }
     if (complete != 0) {
         background->AdvanceAnim(0.0165f);
-        SetSyncTarget(0x14);
+        SetSyncTarget(FLOW_NAMCAM + 1);
         if (syncWait == 0) {
             if (IsSyncReached() != 0) {
                 syncWait = 8;
@@ -229,7 +229,7 @@ int clFlowNamcam::Update() {
                 if (captured != 0) {
                     ResetIOPorts();
                 }
-                next = 0x19;
+                next = FLOW_COURSE_BT;
             }
         }
         return next;

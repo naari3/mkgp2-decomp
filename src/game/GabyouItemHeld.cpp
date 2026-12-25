@@ -357,7 +357,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         }
         collision = ItemCollision_Check(item);
         switch (collision) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->kind), 0);
         }
@@ -382,7 +382,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            if ((int)item->hitSource == 1) {
+            if ((int)item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(item);
                 Recover(item, 4);
                 return;
@@ -558,7 +558,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
                     }
                     SoundMgr_PlaySE_Positional(0x98, item->position, 0);
                 }
-                if ((int)item->sprite.state == 1) {
+                if ((int)item->sprite.state == SPRITE_ANIM_DONE) {
                     SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 2, 0.0f);
                     SpriteSlot_SetScale(&item->sprite, 1.0f);
                 }

@@ -5,6 +5,15 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 struct clNormal3D;
 typedef struct SpriteSlot SpriteSlot;
+
+/* SpriteSlot::state, set by SpriteSlot_TickAnim when the frame reaches the
+ * end of the animation row: a row whose `loop` is 0 goes to WRAP and starts
+ * over on the next tick, any other row stops at its end (DONE). */
+enum SpriteAnimState {
+    SPRITE_ANIM_PLAYING = 0,
+    SPRITE_ANIM_DONE = 1,
+    SPRITE_ANIM_WRAP = 2
+};
 struct SpriteSlot {
     /* 0x000 */ unsigned char flags;
     /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot_InitLoop, 1 = SpriteSlot_InitNonLoop */
@@ -12,7 +21,7 @@ struct SpriteSlot {
     /* 0x004 */ struct clNormal3D *object;  /* the model */
     /* 0x008 */ unsigned char cls;
     /* 0x009 */ signed char anim;
-    /* 0x00A */ signed char state;
+    /* 0x00A */ signed char state;  /* SpriteAnimState */
     /* 0x00B */ unsigned char pad_00B[0x1];
     /* 0x00C */ float frame;
     /* 0x010 */ float speed;  /* also: scale */

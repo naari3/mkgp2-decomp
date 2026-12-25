@@ -92,35 +92,35 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     self->rotation.x = Vec3_ToPitch(&self->velocity);
     collision = ItemCollision_Check(self);
     switch (collision) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
-    case 2:
-        if (collision == 2) {
+    case ITEMCOLL_BLOCKED:
+        if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
-    case 4:
-        if (collision == 4) {
+    case ITEMCOLL_HELD:
+        if (collision == ITEMCOLL_HELD) {
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
         }
         Item_HitOffKeepTarget(self, &sub->target);
-        if (collision == 1) {
+        if (collision == ITEMCOLL_HIT) {
             sub->u00.directHit = 1;
         } else {
             sub->u00.directHit = 0;
         }
-        if (collision != 4) {
-            Item_React(self, 0);
+        if (collision != ITEMCOLL_HELD) {
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         }
-        Item_React(self, 3);
+        Item_React(self, ITEM_REACT_TETHER);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[0], 5);
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
@@ -132,16 +132,16 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
-        Item_React(self, 4);
+        Item_React(self, ITEM_REACT_ITEM_HIT);
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         Item_HitOffAndStop(self);
-        Item_React(self, 7);
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOffAndReact(self, 9);
+        Item_HitOffAndReact(self, ITEM_REACT_FELL);
     }
 }
 
@@ -173,7 +173,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
@@ -200,10 +200,10 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                 Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
             }
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_Killer2Shot_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
@@ -212,7 +212,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
             }
             Item_Finish(self);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
@@ -221,7 +221,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
             }
             Item_Finish(self);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_Killer2Shot_Fade(self, sub);
             break;
         }

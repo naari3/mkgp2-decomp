@@ -25,6 +25,13 @@ enum ItemHitState {
     ITEMHIT_HIT = 2
 };
 
+/* ItemObject::hitSource: what the ItemObjectManager pair tests found the
+ * item hit. */
+enum ItemHitSource {
+    ITEMHIT_SRC_ITEM = 1, /* another item */
+    ITEMHIT_SRC_KART = 2  /* a kart's collision cone (CheckKartCollision) */
+};
+
 struct ItemObject {
     /* 0x000 */ signed char inUse;
     /* 0x001 */ unsigned char pad_001[0x3];
@@ -38,7 +45,7 @@ struct ItemObject {
     /* 0x080 */ unsigned char pad_080[0xC];
     /* 0x08C */ signed char hitPriority;  /* the lower one is pushed away */
     /* 0x08D */ signed char hitState;  /* ITEMHIT_* */
-    /* 0x08E */ char hitSource;  /* 1 = another item, 2 = a kart */
+    /* 0x08E */ char hitSource;  /* ItemHitSource */
     /* 0x08F */ unsigned char pad_08F[0x1];
     /* 0x090 */ Vec hitImpulse;
     /* 0x09C */ ItemObject *hitBy;
@@ -49,7 +56,7 @@ struct ItemObject {
     /* 0x0C8 */ signed char state;
     /* 0x0C9 */ signed char step;
     /* 0x0CA */ signed char subStep;
-    /* 0x0CB */ signed char mode;
+    /* 0x0CB */ signed char mode;  /* ItemReaction in ITEM_STATE_REACT */
     /* 0x0CC */ Vec center;  /* collision / culling sphere */
     /* 0x0D8 */ float radius;
     /* 0x0DC */ signed char visible;  /* set by the manager each frame */
@@ -82,6 +89,33 @@ enum ItemState {
     ITEM_STATE_ACTIVE = 1,
     ITEM_STATE_REACT = 2,
     ITEM_STATE_DONE = 3
+};
+
+/* ItemCollision_Check's result (Item.c): how the item met a kart this
+ * frame. 4 is handled by many items (they tether to the kart) but
+ * ItemCollision_Check never returns it. */
+enum ItemCollisionResult {
+    ITEMCOLL_NONE = 0,
+    ITEMCOLL_HIT = 1,       /* hit the kart; the hit is reported */
+    ITEMCOLL_BLOCKED = 2,   /* the kart is protected (or has finished) */
+    ITEMCOLL_DEFLECTED = 3, /* item bus bit 0x400: the item glances off */
+    ITEMCOLL_HELD = 4,
+    ITEMCOLL_NO_HIT = 5     /* contact without a kart, or item bus bit 0x80 */
+};
+
+/* ItemObject::mode in ITEM_STATE_REACT: what the item reacts to, set with
+ * Item_React by the item's own active tick. The same value means the same
+ * cause in every item; what each item does then is its own. */
+enum ItemReaction {
+    ITEM_REACT_HIT_KART = 0, /* ITEMCOLL_HIT, often ITEMCOLL_BLOCKED too */
+    ITEM_REACT_BLOCKED = 1,  /* ITEMCOLL_BLOCKED */
+    ITEM_REACT_TETHER = 3,   /* ITEMCOLL_HELD: held at the kart (*_TetherToKart) */
+    ITEM_REACT_ITEM_HIT = 4, /* hit by another item (ITEMHIT_SRC_ITEM) */
+    ITEM_REACT_TIMEOUT = 5,  /* the item's life timer ran out */
+    ITEM_REACT_PUSHED = 6,   /* pushed by a kart (ITEMHIT_SRC_KART); orbits back (*_OrbitBack) */
+    ITEM_REACT_WALL = 7,     /* hit a wall with no bounces left */
+    ITEM_REACT_LANDED = 8,   /* a dropped item came to rest on the ground */
+    ITEM_REACT_FELL = 9      /* left the ground (no floor below) */
 };
 
 /* The first two values of an item's step and subStep: most item ticks open

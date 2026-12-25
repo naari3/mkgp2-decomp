@@ -342,30 +342,30 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemMove(&self->position);
         Item_DecayVelocityScalar(self, 3.0f);
         switch (ItemCollision_Check(self)) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, 0, 0);
             Item_HitOffKeepTarget(self, &sub->target);
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.2f);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_React(self, 1);
+            Item_React(self, ITEM_REACT_BLOCKED);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -374,28 +374,28 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(0.1f, 1.0f, self, n, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_HitOffAndReact(self, 7);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -418,28 +418,28 @@ void Item_Tick_BossGaraga(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_BossGaraga_SeekTarget(self, sub);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Item_BossGaraga_StickAndFade(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_BossGaraga_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_BossGaraga_StickAndFade(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_BossGaraga_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_BossGaraga_StickAndFade(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_BossGaraga_StickAndFade(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_BossGaraga_StickAndFade(self, sub);
             break;
         }

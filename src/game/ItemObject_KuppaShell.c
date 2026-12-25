@@ -181,29 +181,29 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         Item_DecayVelocityScalar(self, 8.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
             break;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[2] = 5;
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -213,7 +213,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -225,7 +225,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             } else {
                 Item_HitOffAndStop(self);
                 KuppaShell_StopRollSE(w);
-                Item_React(self, 7);
+                Item_React(self, ITEM_REACT_WALL);
                 return;
             }
         }
@@ -248,13 +248,13 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         } else {
             Item_HitOff(self);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
             Item_HitOff(self);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 5);
+            Item_React(self, ITEM_REACT_TIMEOUT);
             return;
         }
         if (w->seCh < 0) {
@@ -304,21 +304,21 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 3:
+        case ITEM_REACT_TETHER:
             KuppaShell_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             ShellPile_Spawn(self, w);
             Item_Finish(self);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             ShellPile_Spawn(self, w);
             Item_Finish(self);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             KuppaShell_RollFade(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             KuppaShell_RollFade(self, w);
             break;
         }

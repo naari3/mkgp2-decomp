@@ -121,28 +121,28 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
-    case 2:
-        if (collision == 2) {
+    case ITEMCOLL_BLOCKED:
+        if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         Item_HitOffKeepTarget(self, &sub->target);
-        if (collision == 1) {
+        if (collision == ITEMCOLL_HIT) {
             sub->u00.directHit = 1;
         } else {
             sub->u00.directHit = 0;
         }
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
@@ -151,27 +151,27 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if ((int)self->hitSource == 1) {
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         Item_HitOffAndStop(self);
-        Item_React(self, 7);
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOffAndReact(self, 5);
+        Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, 5);
+    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
 
@@ -261,7 +261,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
@@ -281,16 +281,16 @@ void Item_Tick_HigeMissile(ItemObject *self)
                 Item_Explode(self, sub);
             }
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_Explode(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_HigeMissile_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_Explode(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_TickFall(self, sub, &f5a, &f5b);
             break;
         }

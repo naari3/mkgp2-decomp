@@ -184,7 +184,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             SoundMgr_PlaySE_Positional(0xAE, &snd1, 0);
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 1);
                 self->subStep++;
             }
@@ -198,37 +198,37 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 4:
-            if (hit == 4) {
+        case ITEMCOLL_HELD:
+            if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 sub->u00.directHit = 1;
             } else {
                 sub->u00.directHit = 0;
             }
-            if (hit != 4) {
-                Item_React(self, 0);
+            if (hit != ITEMCOLL_HELD) {
+                Item_React(self, ITEM_REACT_HIT_KART);
             } else {
-                Item_React(self, 3);
+                Item_React(self, ITEM_REACT_TETHER);
             }
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -237,7 +237,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_ApplyHitImpulse(self);
                 self->velocity.y = 0.0f;
                 self->velocity.x *= 0.2f;
@@ -245,25 +245,25 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 snd2 = self->position;
                 SoundMgr_PlaySE_Positional(0xAE, &snd2, 0);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAE, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_HitOffAndReact(self, 7);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) &&
             self->subStep == 2) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -287,25 +287,25 @@ void Item_Tick_PrincessBird(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_PrincessBird_HitRebound(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_PrincessBird_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_PrincessBird_HitRebound(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_PrincessBird_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_PrincessBird_HitRebound(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_PrincessBird_HitRebound(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_PrincessBird_HitRebound(self, sub);
             break;
         }

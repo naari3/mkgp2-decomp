@@ -127,10 +127,10 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
         SoundMgr_PlaySE_Positional(0x88, &se1, 0);
         self->step++;
     case 1:
-        if (self->sprite.state == 1) {
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 3);
         }
-        if (sub->timers[0] == 0 && self->sprite.state == 2) {
+        if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
             se2 = self->position;
             SoundMgr_PlaySE_Positional(0x88, &se2, 0);
             Item_StartSpriteAnim(self, 4);
@@ -247,7 +247,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             self->rotation.y = Vec3_HorizontalYawTo(&self->position, &kartPos);
             self->scale = 1.0f;
             self->sprite.alpha = 1.0f;
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         }
         Item_NextStep(self);
@@ -292,7 +292,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             sub->timers[1] = 0;
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 1);
                 self->subStep++;
             }
@@ -306,29 +306,29 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         Item_DecayVelocityScalar(self, 1.0f);
         switch (ItemCollision_Check(self)) {
-        case 1:
+        case ITEMCOLL_HIT:
             alias = ItemAlias_HitRemapLookup(self->kind);
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
             sub->target = ItemTracker_GetTargetKart(self);
             ItemHit_Dispatch(self, 0, 0, 0);
-            Item_HitOffAndReact(self, 0);
+            Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             Item_HitOffKeepTarget(self, &sub->target);
-            Item_React(self, 1);
+            Item_React(self, ITEM_REACT_BLOCKED);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -337,24 +337,24 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
-            if ((int)self->hitSource == 1) {
-                Item_React(self, 4);
+            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(self, 6);
+                Item_React(self, ITEM_REACT_PUSHED);
             }
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             Item_HitOffAndStop(self);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -391,28 +391,28 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             ItemObject_Teresa_TrackToKart_Sub(self, sub);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Teresa_Burst(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Teresa_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Teresa_Burst(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Teresa_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Teresa_Burst(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Teresa_Fade(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Teresa_Fade(self, sub);
             break;
         }

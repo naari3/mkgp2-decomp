@@ -6,6 +6,7 @@
 #include "game/types/Sprite.h"
 #include "game/types/CupSide.h"
 #include "game/types/clFlowProcess.h"
+#include "game/types/FlowTileState.h"
 
 /* One cup icon: its animation state machine (TickSlot). */
 struct CupSlot {
@@ -31,6 +32,14 @@ struct CupIcon {
 
 class clFlowCup : public clFlowProcess {
 public:
+    /* state: Update's steps; `advance` moves to the next one. */
+    enum State {
+        STATE_OPEN = 0,      /* the cup tiles come in */
+        STATE_SELECT = 1,
+        STATE_DECIDED = 2,
+        STATE_CLOSE = 3,
+        STATE_PAGE_TURN = 4  /* switch between the two cup pages, then STATE_SELECT */
+    };
     int round;
     int nextScene;
     int state;

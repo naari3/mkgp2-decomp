@@ -149,34 +149,34 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.y += -0.05f;
         collision = ItemCollision_Check(self);
         switch (collision) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         (short)ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (collision == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 4:
-            if (collision == 4) {
+        case ITEMCOLL_HELD:
+            if (collision == ITEMCOLL_HELD) {
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (collision == 1) {
+            if (collision == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (collision != 4) {
-                Item_React(self, 0);
+            if (collision != ITEMCOLL_HELD) {
+                Item_React(self, ITEM_REACT_HIT_KART);
                 return;
             }
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[0] = 5;
             break;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -185,26 +185,26 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((int)self->hitSource == 1) {
+            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(self);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             Item_Stop(self);
-            Item_HitOffAndReact(self, 7);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
                 Item_Stop(self);
-                Item_HitOffAndReact(self, 8);
+                Item_HitOffAndReact(self, ITEM_REACT_LANDED);
             }
         } else {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
         }
         break;
     }
@@ -226,25 +226,25 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Hanakuso_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Hanakuso_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
-        case 8:
+        case ITEM_REACT_LANDED:
             Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         }

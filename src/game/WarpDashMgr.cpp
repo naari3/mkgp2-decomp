@@ -365,33 +365,29 @@ extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, u
 
 clWarpAutoRun::~clWarpAutoRun() {}
 
-/* fakematch (scheduling 603): the target keeps the zero-float load between
- * the two r0 constants (`li r0,0; lfs; stw; li r0,-1`); the default model
- * loads both integers first, in r5 and r0. Natural code: the same body
- * without the pragma. Retried 2026-12-04: the natural body differs under
- * GC/2.6, 1.3.2, 2.0, 2.5 and 2.7 alike. 2026-12-23: also with an
- * initializer list, the zero as a local or an inline's parameter, and all
- * 120 statement orders that start with `state`; the 603 model on the whole
- * file breaks six other functions (docs/thread_tips.md).
- * 2026-12-25: the plain body matches without the pragma as soon as any
- * unused intrinsic result stands anywhere in it (`float d = __fabs(0.0f);`
- * or `int d = __cntlzw(id);`): removing the dead instruction makes the
- * compiler schedule the function a second time. So the original most likely
- * had something here that leaves no code; what it was is not known. No
- * match in 300000 forms without such a value (member constructors, base
- * classes, helpers, loops over `vel`, unused locals). */
-#pragma push
-#pragma scheduling 603
+/* fakematch (scheduling): the index is added to a zero, a local assigned
+ * twice. The zero is dead once the addition is folded, and removing it makes
+ * the compiler schedule the function a second time; the target needs that
+ * (`li r0,0; lfs; stw; li r0,-1`, where one pass loads both integers first).
+ * natural: `mgrId = id;`, 6 lines off under GC/2.6, 1.3.2, 2.0, 2.5 and 2.7
+ * alike. `|=` for `+=` matches too, so does an inline that counts this way;
+ * a bool or unsigned char local does not (6 lines), nor does `id != 0` (16)
+ * or `if (id) index++` (18). Any unused intrinsic result
+ * (`float d = __fabs(0.0f);`) also matches, and so does `#pragma scheduling
+ * 603` on this function alone (on the whole file it breaks six others).
+ * No match in 300000 forms without a value of this kind (2026-12-25: member
+ * constructors, base classes, helpers, loops over `vel`, unused locals). */
 clWarpAutoRun::clWarpAutoRun(bool id) {
+    int index = 0;
+    index += id;
     state = 0;
     zone = -1;
     timer = 0.0f;
-    mgrId = id;
+    mgrId = index;
     vel.x = 0.0f;
     vel.y = 0.0f;
     vel.z = 0.0f;
 }
-#pragma pop
 
 int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
     WarpDashMgr *mgr;

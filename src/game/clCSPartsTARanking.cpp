@@ -24,6 +24,11 @@ typedef nsMenuUtil::clSpriteNode PanelIcon;
 typedef std::vector<PanelItem *> EntryVec;
 struct Sprite;
 struct Cursor {
+    /* state: the highlight fades in, or fades out and turns off. */
+    enum Fade {
+        FADE_IN = 0,
+        FADE_OUT = 1
+    };
     Cursor();
     ~Cursor() { Sprite_Destroy(sprite, 1); }
     Sprite *sprite;
@@ -58,7 +63,7 @@ extern const short g_taRankingColumnNodes[];
 }
 
 inline Cursor::Cursor() {
-    on = 0; state = 0; timer = 0;
+    on = 0; state = FADE_IN; timer = 0;
     sprite = new Sprite(0x9e, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
 }
 #include "game/CSParts.h"
@@ -160,7 +165,7 @@ extern "C++" void nsMenuUtil::clMenuNode::Draw() {}
 
 extern "C++" nsMenuUtil::clSpriteNode::~clSpriteNode() {}
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(0), done(0), cursor(new Cursor)
+extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), cursor(new Cursor)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -176,7 +181,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0),
     delete s;
 }
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(0), done(0), cursor(new Cursor)
+extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), cursor(new Cursor)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -307,12 +312,12 @@ extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
 }
 
 extern "C++" void clCSPartsTARanking::Start() {
-    this->state = 1;
+    this->state = STATE_OPEN;
     this->timer = 0.0f;
 }
 
 extern "C++" void clCSPartsTARanking::Close() {
-    this->state = 3;
+    this->state = STATE_CLOSE;
     this->timer = 0.0f;
     PanelItem *e;
     e = this->vec.at(0x17d);
@@ -322,17 +327,17 @@ extern "C++" void clCSPartsTARanking::Close() {
     e = this->vec.at(0x17f);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     Cursor *c = this->cursor.get();
-    if (c->on && c->state != 1) {
-        c->state = 1;
+    if (c->on && c->state != Cursor::FADE_OUT) {
+        c->state = Cursor::FADE_OUT;
         c->timer = 0;
     }
 }
 
 extern "C++" void clCSPartsTARanking::Update() {
-    if (this->state != 0 && this->visible) {
+    if (this->state != STATE_HIDDEN && this->visible) {
         int row = IsCardValid() == 1 ? 0 : 1;
         switch (this->state) {
-        case 1:
+        case STATE_OPEN:
             for (int i = 0; i < 10; i++) {
                 if ((int)this->timer == i * 2) {
                     int off = i * 0x26;
@@ -344,18 +349,18 @@ extern "C++" void clCSPartsTARanking::Update() {
             }
             if (this->timer >= 45.0f) {
                 this->timer = 0.0f;
-                this->state = 2;
+                this->state = STATE_SHOWN;
                 if (g_reverseRoundFlag == 1) {
                     Cursor *c = this->cursor.get();
-                    if (c->on != 1 || c->state != 0) {
+                    if (c->on != 1 || c->state != Cursor::FADE_IN) {
                         c->on = 1;
-                        c->state = 0;
+                        c->state = Cursor::FADE_IN;
                         c->timer = 0;
                     }
                 }
             }
             break;
-        case 3:
+        case STATE_CLOSE:
             SetRumbleOutput(0, 0);
             for (int i = 0; i < 10; i++) {
                 if ((int)this->timer == i * 2) {
@@ -368,7 +373,7 @@ extern "C++" void clCSPartsTARanking::Update() {
             }
             if (this->timer >= 35.0f) {
                 this->timer = 0.0f;
-                this->state = 0;
+                this->state = STATE_HIDDEN;
                 this->done = 1;
             }
             break;
@@ -381,15 +386,15 @@ extern "C++" void clCSPartsTARanking::Update() {
         if (c->on) {
             if (c->timer <= 8) {
                 float a;
-                if (c->state == 0) {
+                if (c->state == Cursor::FADE_IN) {
                     a = (float)c->timer / 8.0f;
                 } else {
                     a = 1.0f - (float)c->timer / 8.0f;
                 }
                 c->sprite->alpha = a;
-                if (c->timer++ == 8 && c->state != 0) {
+                if (c->timer++ == 8 && c->state != Cursor::FADE_IN) {
                     c->on = 0;
-                    c->state = 0;
+                    c->state = Cursor::FADE_IN;
                 }
             }
             c->sprite->AdvanceAnim(0.0165f);
@@ -398,7 +403,7 @@ extern "C++" void clCSPartsTARanking::Update() {
 }
 
 extern "C++" void clCSPartsTARanking::Draw() {
-    if (this->state != 0 && this->visible) {
+    if (this->state != STATE_HIDDEN && this->visible) {
         for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
             DrawItem(*it);
         }

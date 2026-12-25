@@ -285,15 +285,15 @@ int PCBCheck_ProcessLinks(void)
         if (slot->primary != 0) {
             if (TCPConn_Poll(slot->primary, 1) == 1) slot->flags.byte.sendUp = 1;
             else slot->flags.byte.sendUp = 0;
-            if (slot->primary->state == 0) recover = 1;
+            if (slot->primary->state == PCBCONN_CUTTING) recover = 1;
         }
         if (slot->secondary != 0) {
             if (TCPConn_Poll(slot->secondary, 1) == 1) slot->flags.byte.recvUp = 1;
             else slot->flags.byte.recvUp = 0;
-            if (slot->secondary->state == 0) recover = 1;
+            if (slot->secondary->state == PCBCONN_CUTTING) recover = 1;
             slot->timeout = 0;
         } else {
-            if (slot->primary != 0 && slot->primary->state == 6) {
+            if (slot->primary != 0 && slot->primary->state == PCBCONN_ACTIVE) {
                 if (++slot->timeout > 180) recover = 1;
             } else slot->timeout = 0;
         }
@@ -1929,7 +1929,13 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
              * Slot zero outside the loop with `phases[0] = 0` or the global
              * stored first: 3 lines. The store before the copy, the global
              * indexed in the loop, a walking pointer and the pointer set
-             * after the loop are all further off (22 to 172). */
+             * after the loop are all further off (22 to 172).
+             * 12-25, 2300 forms: the pointer set in the loop or in a helper
+             * with the header copy, or assigned twice; the global stored in
+             * the loop by five helpers; the copy's scene, role or slot as
+             * locals: the same 2 lines at best. A second scheduling pass
+             * (thread_tips "A dead instruction schedules the function
+             * twice") changes nothing. */
             *(phases = g_pcbSyncPhasePerPcb) = 0;
             for (i = 1; i < 4; ++i) {
                 CopySyncHeader(sync, slots, i);

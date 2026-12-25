@@ -520,7 +520,7 @@ void WeatherSystem::Update() {
                 break;
             }
             break;
-        case WBGM_FINISH: case 6:
+        case WBGM_FINISH: case WBGM_FINISH_ON:
             switch (this->phase) {
             case 0:
                 if (this->mode==WBGM_FINISH_ON) { if ((unsigned char)SoundMgr_Play(0x1c)) this->phase++; }

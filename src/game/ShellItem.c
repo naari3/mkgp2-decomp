@@ -317,23 +317,23 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 2.0f);
         collision = ItemCollision_Check(self);
         switch (collision) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         (short)ItemAlias_HitRemapLookup(self->kind), 0);
             /* fallthrough */
-        case 2:
-            if (collision == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (collision == 1) {
+            if (collision == ITEMCOLL_HIT) {
                 sub->u00.directHit = 1;
             } else {
                 sub->u00.directHit = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
             localVel = self->velocity;
@@ -342,11 +342,11 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                                             (float *)&localPos, (float *)&localVel);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -355,32 +355,32 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((int)self->hitSource == 1) {
+            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0xcb, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
             Item_HitOff(self);
             self->sprite.castShadow = 0;
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] != 0) {
             return;
         }
-        Item_HitOffAndReact(self, 5);
+        Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         return;
     }
 }
@@ -409,25 +409,25 @@ void ShellItem_Update(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             ShellItem_TickReboundOrCarry(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             ShellItem_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             ShellItem_TickHitResolve(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             ShellItem_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             ShellItem_TickHitResolve(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             ShellItem_TickHitResolve(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             ShellItem_TickHitResolve(self, sub);
             break;
         }

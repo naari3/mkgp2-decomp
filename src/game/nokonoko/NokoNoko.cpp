@@ -41,20 +41,20 @@ const Vec kNokoNokoPath[21] = {
 };
 /* Rows: state, model, frames, speed, turn per frame. */
 const NokoKind kNokoKindsCircle[3] = {
-    { 3, 2, 600, 0.4f, 0.010471974f },
-    { 3, 2, 600, 0.4f, -0.010471974f },
-    { -1, 0, 0, 0.0f, 0.0f }
+    { NOKO_RUN, NOKO_MODEL_RUN, 600, 0.4f, 0.010471974f },
+    { NOKO_RUN, NOKO_MODEL_RUN, 600, 0.4f, -0.010471974f },
+    { NOKO_STATE_END, NOKO_MODEL_STAND, 0, 0.0f, 0.0f }
 };
 const NokoKind kNokoKindsWalkTurn[3] = {
-    { 2, 1, 300, 0.2f, 0.0f },
-    { 1, 1, 120, 0.0f, 0.026179934f },
-    { -1, 0, 0, 0.0f, 0.0f }
+    { NOKO_WALK, NOKO_MODEL_WALK, 300, 0.2f, 0.0f },
+    { NOKO_TURN, NOKO_MODEL_WALK, 120, 0.0f, 0.026179934f },
+    { NOKO_STATE_END, NOKO_MODEL_STAND, 0, 0.0f, 0.0f }
 };
 const NokoKind kNokoKindsRunPauseTurn[4] = {
-    { 3, 2, 300, 0.4f, 0.0f },
-    { 0, 0, 120, 0.0f, 0.0f },
-    { 1, 1, 120, 0.0f, 0.026179934f },
-    { -1, 0, 0, 0.0f, 0.0f }
+    { NOKO_RUN, NOKO_MODEL_RUN, 300, 0.4f, 0.0f },
+    { NOKO_STAND, NOKO_MODEL_STAND, 120, 0.0f, 0.0f },
+    { NOKO_TURN, NOKO_MODEL_WALK, 120, 0.0f, 0.026179934f },
+    { NOKO_STATE_END, NOKO_MODEL_STAND, 0, 0.0f, 0.0f }
 };
 
 /* .data */
@@ -116,8 +116,8 @@ inline void NokoNoko::SetModel(int model) {
 inline void NokoNoko::TurnBack() {
     SetModel(1);
     this->kindIndex = -1;
-    this->state = 1;
-    this->model = 1;
+    this->state = NOKO_TURN;
+    this->model = NOKO_MODEL_WALK;
     this->timer = 0x78;
     this->speed = 0.0f;
     this->radius = 0.026179934f;
@@ -133,7 +133,7 @@ struct HSD_JObj;
  * linker. That is why the pool starts with 15, 1 and 60 (the cull radius
  * and the fade of the knocked-out shell), not with Update's 0. */
 void NokoNoko::Draw() {
-    if (this->model == -1) {
+    if (this->model == NOKO_MODEL_NONE) {
         return;
     }
     if (!Cull_SphereVisible(&this->pos, 15.0f)) {
@@ -141,12 +141,12 @@ void NokoNoko::Draw() {
     }
     g_nokonokoModels[this->model]->SetAnimFrame(this->frame);
     clNormal3D_Exec(g_nokonokoModels[this->model]);
-    if (this->model2 != -1) {
+    if (this->model2 != NOKO_MODEL_NONE) {
         g_nokonokoModels[this->model2]->SetAnimFrame(this->frame2);
         clNormal3D_Exec(g_nokonokoModels[this->model2]);
         ObjectTree_BlendOrCopy_Timed(g_nokonokoModels[this->model], Archive_GetRootJObj(g_nokonokoModels[this->model2]), Archive_GetRootJObj(g_nokonokoModels[this->model]), this->blend, Archive_GetRootJObj(g_nokonokoModels[this->model]));
     }
-    if (this->model == 3) {
+    if (this->model == NOKO_MODEL_KNOCKED) {
         Object_SetColorAlphaOnly(g_nokonokoModels[this->model], 1.0f - this->frame / 60.0f, 0);
     }
     Object_SetJObjPositionVec(g_nokonokoModels[this->model], &this->pos);
@@ -169,7 +169,7 @@ void NokoNoko::Update() {
     x0 = this->pos.x;
     y0 = this->pos.y;
     z0 = this->pos.z;
-    if (this->state < 4) {
+    if (this->state < NOKO_KNOCKED) {
         this->yaw += this->radius;
         if (this->yaw < 0.0f) {
             this->yaw += 6.283184f;
@@ -193,7 +193,7 @@ void NokoNoko::Update() {
             if (this->kindIndex < 0) {
                 this->kindIndex = 0;
             }
-            if (g_nokoNokoKindTables[this->kindTable][this->kindIndex].state == -1) {
+            if (g_nokoNokoKindTables[this->kindTable][this->kindIndex].state == NOKO_STATE_END) {
                 this->kindIndex = 0;
             }
             SetModel(g_nokoNokoKindTables[this->kindTable][this->kindIndex].model);
@@ -218,7 +218,7 @@ void NokoNoko::Update() {
                     }
                 }
             }
-            if (g_nokonokoHitRadius > 0.0f && (this->state == 2 || this->state == 3)) {
+            if (g_nokonokoHitRadius > 0.0f && (this->state == NOKO_WALK || this->state == NOKO_RUN)) {
                 Vec3_Subtract(&g_nokonokoHitPos, &this->pos, &d);
                 if (Vec3_Magnitude(&d) < 1.5f * (8.5f + g_nokonokoHitRadius)) {
                     Vec3_Normalize(&d, &d);
@@ -231,14 +231,14 @@ void NokoNoko::Update() {
                 }
             }
         }
-    } else if (this->state == 4) {
+    } else if (this->state == NOKO_KNOCKED) {
         this->pos.x -= 2.0f * LookupSin(this->yaw);
         this->pos.y += 1.5f - 0.05f * this->frame;
         this->pos.z -= 2.0f * LookupCos(this->yaw);
         f = (this->frame += 1.0f);
         if (f >= 60.0f) {
-            this->state = 5;
-            this->model = -1;
+            this->state = NOKO_GONE;
+            this->model = NOKO_MODEL_NONE;
         }
     }
     {
@@ -283,16 +283,16 @@ void NokoNoko::Update() {
     }
     }
     }
-    if (hitWall && this->state < 4) {
+    if (hitWall && this->state < NOKO_KNOCKED) {
         TurnBack();
     }
     if (Terrain_GetGroundHeight(&this->pos, &h, 0, 0) && this->pos.y < h) {
         this->pos.y = h;
     }
-    if (this->model2 != -1) {
+    if (this->model2 != NOKO_MODEL_NONE) {
         this->blend += 0.1f;
         if (this->blend >= 1.0f) {
-            this->model2 = -1;
+            this->model2 = NOKO_MODEL_NONE;
             this->blend = 0.0f;
             this->frame2 = 0.0f;
         }
@@ -342,7 +342,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     this->pos.x = pos->x;
     this->pos.y = pos->y;
     this->pos.z = pos->z;
-    this->model2 = -1;
+    this->model2 = NOKO_MODEL_NONE;
     this->blend = 0.0f;
     this->frame2 = 0.0f;
     if (g_nokonokoRandIndex >= 0x40) {
@@ -405,7 +405,7 @@ int NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     }
     best = 0;
     for (n = g_nokonokoHead; n != 0; n = n->next) {
-        if (n->state < 4) {
+        if (n->state < NOKO_KNOCKED) {
             Vec3_Subtract(pos, &n->pos, &diff);
             if (best == 0) {
                 best = n;
@@ -434,7 +434,7 @@ int NokoNoko_FindNearest(const Vec *pos, Vec *out) {
 inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
     Vec d;
 
-    if (this->state >= 4) {
+    if (this->state >= NOKO_KNOCKED) {
         return 0;
     }
     d.x = pos->x - this->pos.x;
@@ -452,8 +452,8 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         d.z = this->pos.z;
         d.y += 10.0f;
         DrawEffect_SpawnWithDescriptor(2, d);
-        this->state = 4;
-        this->model = 3;
+        this->state = NOKO_KNOCKED;
+        this->model = NOKO_MODEL_KNOCKED;
         this->frame = 0.0f;
         this->speed = 0.0f;
         this->radius = 0.0f;
@@ -505,7 +505,7 @@ int NokoNoko_CountDefeated(void) {
     }
     count = 0;
     for (p = g_nokonokoHead; p != 0; p = p->next) {
-        if (p->state >= 4) {
+        if (p->state >= NOKO_KNOCKED) {
             count = count + 1;
         }
     }
@@ -534,9 +534,9 @@ void NokoNoko_StopAllAlive(void) {
     }
     p = g_nokonokoHead;
     for (; p != 0; p = p->next) {
-        if (p->state < 4) {
-            p->state = 0;
-            p->model = 0;
+        if (p->state < NOKO_KNOCKED) {
+            p->state = NOKO_STAND;
+            p->model = NOKO_MODEL_STAND;
             p->timer = -1;
             p->speed = 0.0f;
             p->radius = 0.0f;

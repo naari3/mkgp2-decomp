@@ -173,7 +173,10 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
      * 12-25 (fable thread): 2900 more forms (every declaration order of the
      * two offsets and two sums, compound sums, helpers by value, reference
      * and pointer, the table as a reference): 24 lines at best, all with
-     * the V sum in f3 and the U offset in f0. */
+     * the V sum in f3 and the U offset in f0.
+ * 12-25 (lane 3): the dead-instruction probe (`__fabs(0.0f)` or
+ * `__cntlzw(0)` before, inside or after the indexed loop, 28 forms) does
+ * not react: still 24 lines. */
     const char *vertex = reinterpret_cast<const char *>(s);
     for (int i = 0; i < 4; ++i) {
         float uOffset = uv[0];

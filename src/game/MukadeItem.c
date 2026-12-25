@@ -282,7 +282,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         }
         if (item->hitState == ITEMHIT_HIT) {
             item->hitState = ITEMHIT_OFF;
-            if (item->hitSource == 1) {
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Vec pos = item->position;
                 SoundMgr_PlaySE_Positional(0x86, pos, 0);
                 Item_KnockUp(item, 0.1f);

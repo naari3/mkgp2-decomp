@@ -502,7 +502,12 @@ extern void *memset(void *, int, unsigned long);
  * direct g_allCupsComplete[n] = 0 stores. Returning the loop's base pointer adds a
  * `mr r3, base` to the last block; register allocation coalesces and deletes it,
  * which makes MWCC schedule that block again after allocation and gives the
- * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96. */
+ * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96.
+ * 12-25 (lane 3): the natural void function with the three direct stores
+ * matches when an unused intrinsic ends it (`int d = __cntlzw(0);`, the
+ * "dead instruction" probe of docs/thread_tips.md), header changed to void
+ * too. So the original had a statement there that leaves no code; which
+ * one is not known, so the mark stays. */
 unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     int i;
     unsigned char *p;

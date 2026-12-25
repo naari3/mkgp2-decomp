@@ -1074,6 +1074,13 @@ static inline void PrepareRotations(clNormal3D *self) {
          * the two halves in helpers of their own, the clear loop index gets
          * r28 where the target has r29 (4 words; other splits 8 to 73 words,
          * docs/thread_tips.md).
+         * 12-25: the counter's estimate is always over the limit (it calls
+         * itself), so no leaner body here or there helps (340 forms): the call
+         * has to stand in Object_DriveAnimAndSkin. Closest of 6000 forms with
+         * it there (3 words: the clear loop's byte offset in r28 for r27): the
+         * allocation and SaveRotations in one helper, then in the else branch
+         * ClearRotationFlags with its own index and offset, and
+         * RestoreRotations behind one more inline level.
          * natural: self->jointCount = clNormal3D_CountJObjs(self, self->root, 0); */
         int (*count)(clNormal3D *, HSD_JObj *, int) = clNormal3D_CountJObjs;
         self->jointCount=count(self,self->root,0);

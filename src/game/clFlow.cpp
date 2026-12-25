@@ -482,64 +482,64 @@ int clFlow::Update() {
         SpriteHandle_ResetAll();
         clRom_PurgeAll();
         switch (next) {
-        case 2:
+        case FLOW_TITLE:
             child = new clFlowTitle;
             break;
-        case 7:
+        case FLOW_ENTRY:
             child = new clFlowEntry;
             break;
-        case 6:
+        case FLOW_FIGURE:
             child = new clFlowFigure;
             break;
-        case 49:
+        case FLOW_ENTRY_BT:
             child = new clFlowEntryBT;
             break;
-        case 48:
+        case FLOW_FIGURE_BT:
             child = new clFlowFigureBT;
             break;
-        case 9:
+        case FLOW_CARD:
             child = new clFlowCard;
             break;
-        case 11:
+        case FLOW_CLASS:
             child = new clFlowClass;
             break;
-        case 13:
+        case FLOW_CHARA:
             child = new clFlowChara;
             break;
-        case 15:
+        case FLOW_KART:
             child = new clFlowKart;
             break;
-        case 19:
+        case FLOW_NAMCAM:
             child = new clFlowNamcam;
             break;
-        case 21:
+        case FLOW_CUP:
             child = new clFlowCup;
             break;
-        case 27:
+        case FLOW_ROUND:
             child = new clFlowRound;
             break;
-        case 23:
+        case FLOW_COURSE:
             child = new clFlowCourse;
             break;
-        case 25:
+        case FLOW_COURSE_BT:
             child = new clFlowCourse;
             break;
-        case 34:
+        case FLOW_ROULETTE:
             child = new clFlowRoulette;
             break;
-        case 33:
+        case FLOW_ITEM:
             child = new clFlowItem;
             break;
-        case 37:
+        case FLOW_GP_PLEASE:
             child = new clFlowGpPlease;
             break;
-        case 38:
+        case FLOW_TA_PLEASE:
             child = new clFlowTaPlease;
             break;
-        case 39:
+        case FLOW_BT_PLEASE:
             child = new clFlowBtPlease;
             break;
-        case 42: finished = 1; break;
+        case FLOW_FINISHED: finished = 1; break;
         case 0:
         case 1:
         default: break;

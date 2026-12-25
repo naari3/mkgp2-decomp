@@ -290,7 +290,11 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
  * 12-25 (lane 2, tools/helpers/formclimb.py, 384 forms without the pragma:
  * ids/sorted order, walk and baseColor as structs or locals or the
  * parameters, unsigned i/j, `id` local or not, const s/frames/matrix, rank
- * cleared outside): none below the plain 104 lines. */
+ * cleared outside): none below the plain 104 lines.
+ * 12-25 (fable thread, 960 forms): collecting the layers, sorting them and
+ * ranking one of them as inline functions, the colour parameters as short:
+ * none below 104. With the pragma on the whole file SpriteAnim_SampleTree
+ * differs (126 lines), so it is not a setting of the file. */
 #ifdef __MWERKS__
 #pragma opt_loop_invariants off
 #endif

@@ -96,7 +96,12 @@ struct MorphNode {
          * 12-25: everything indexed with the handle, the size and the
          * node's first array named as references at the top of the loop
          * body (every subset and order, through `n` or `this`, 32 forms;
-         * the form that fixed clCSSceneAccolade's TripleHolder) differs. */
+         * the form that fixed clCSSceneAccolade's TripleHolder) differs.
+         * 12-25 (fable thread), 4000 forms: the cursor or a copy of it
+         * assigned twice, started from zero with `|=`, `+=` or `^=`, or taken
+         * from an inline; an empty statement, folded branch, label or empty
+         * inline before it; a dead instruction for a second scheduling
+         * pass: the copy goes first in all of them (2 lines). */
         cur=(MorphNode *)((uintptr_t)n | (uintptr_t)(void *)n);
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
             cur->original[0]=(*h)->verts;

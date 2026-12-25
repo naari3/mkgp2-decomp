@@ -395,7 +395,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, 0.017453289f);
         }
         switch (ItemCollision_Check(self)) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             if (w->landed == 0) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
@@ -406,9 +406,9 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 ItemTracker_SetTrackPhase(self, 1);
             }
             break;
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             if (ItemCollision_Check(self) == 3) {
                 RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
@@ -418,11 +418,11 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 w->stopped = 1;
             }
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             Item_React(self, 3);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

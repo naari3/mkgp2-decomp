@@ -17,7 +17,7 @@ const char *PcbListener_GetStateName(TCPListenState *self)
 
 int PcbListener_TakeAcceptedSocket(TCPListenState* self)
 {
-    if (self->state != 6) {
+    if (self->state != PCBCONN_ACTIVE) {
         return -1;
     }
     return self->acceptedSocket;
@@ -28,12 +28,12 @@ int PCBCheck_StateSet(TCPListenState* self)
     if (self->socket < 0) {
         return 0;
     }
-    if (self->state == 6) {
+    if (self->state == PCBCONN_ACTIVE) {
         self->pending = 0;
-        self->state = 5;
-    } else if (self->state == 9) {
+        self->state = PCBCONN_ACCEPT;
+    } else if (self->state == PCBCONN_WAIT) {
         self->pending = 0;
-        self->state = 2;
+        self->state = PCBCONN_OPEN;
     }
     return 1;
 }
@@ -49,7 +49,7 @@ int PCBCheck_StateSet(TCPListenState* self)
 static unsigned char acceptListener(TCPListenState *self)
 {
     if (self->socket < 0) return 0;
-    if (self->state == 6) return 1;
+    if (self->state == PCBCONN_ACTIVE) return 1;
     if (self->pending == 0) {
         memset(&self->acceptedLength, 0, 16);
         acAccept(self->socket, &self->acceptedLength, (unsigned int *)&self->addressSize);
@@ -61,10 +61,10 @@ static unsigned char acceptListener(TCPListenState *self)
             if (self->acceptedSocket < 0) {
                 TCPConn_LogError(self->acceptedSocket, self->socket, "accept");
                 self->pending = 0;
-                if (++self->retries > self->timeout) self->state = 1;
+                if (++self->retries > self->timeout) self->state = PCBCONN_CLOSE;
                 return 0;
             }
-            self->state = 6;
+            self->state = PCBCONN_ACTIVE;
             ++self->pending;
             return 1;
         }
@@ -78,7 +78,7 @@ static unsigned char listenListener(TCPListenState *self)
     result = acListen(self->socket, 5);
     if (result < 0) {
         TCPConn_LogError(result, self->socket, "listen");
-        self->state = 1;
+        self->state = PCBCONN_CLOSE;
         return 0;
     }
     self->retries = 0;
@@ -91,7 +91,7 @@ static unsigned char bindListener(TCPListenState *self)
     result = acBind(self->socket, &self->addressLength, 16);
     if (result < 0) {
         TCPConn_LogError(result, self->socket, "bind");
-        self->state = 1;
+        self->state = PCBCONN_CLOSE;
         return 0;
     }
     return 1;
@@ -109,7 +109,7 @@ static unsigned char closeListener(TCPListenState *self)
     if (++self->portCycle > 8) self->portCycle = 0;
     self->port = 5000 + self->portCycle;
     self->socket = -1;
-    self->state = 2;
+    self->state = PCBCONN_OPEN;
     self->pending = 0;
     return 1;
 }
@@ -133,25 +133,25 @@ unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause)
 {
     if (pause == 1) return 0;
     switch (self->state) {
-    case 9: return 0;
-    case 6: return 1;
-    case 0: return 0;
-    case 8:
-        if (closeListener(self) == 1) self->state = 9;
+    case PCBCONN_WAIT: return 0;
+    case PCBCONN_ACTIVE: return 1;
+    case PCBCONN_CUTTING: return 0;
+    case PCBCONN_CONNECT_WAIT:
+        if (closeListener(self) == 1) self->state = PCBCONN_WAIT;
         else return 0;
-    case 1:
-        if (closeListener(self) == 1) self->state = 2;
+    case PCBCONN_CLOSE:
+        if (closeListener(self) == 1) self->state = PCBCONN_OPEN;
         else return 0;
-    case 2:
-        if (openListener(self) == 1) self->state = 3;
+    case PCBCONN_OPEN:
+        if (openListener(self) == 1) self->state = PCBCONN_BIND;
         else return 0;
-    case 3:
-        if (bindListener(self) == 1) self->state = 4;
+    case PCBCONN_BIND:
+        if (bindListener(self) == 1) self->state = PCBCONN_LISTEN;
         else return 0;
-    case 4:
-        if (listenListener(self) == 1) self->state = 5;
+    case PCBCONN_LISTEN:
+        if (listenListener(self) == 1) self->state = PCBCONN_ACCEPT;
         else return 0;
-    case 5:
+    case PCBCONN_ACCEPT:
         if (acceptListener(self) == 1) return 1;
     }
     return 0;
@@ -182,14 +182,14 @@ inline void PcbListener::closeSocket()
         }
         port = 5000 + portCycle;
         socket = -1;
-        state = 2;
+        state = PCBCONN_OPEN;
         pending = 0;
     }
 }
 
 PcbListener::~PcbListener()
 {
-    if (state == 5) {
+    if (state == PCBCONN_ACCEPT) {
         g_backupData.listenSocket = socket;
         Backup_PublishShadowCopy_Inline();
     }
@@ -200,7 +200,7 @@ PcbListener::PcbListener()
 {
     socket = -1;
     retries = 0;
-    state = 2;
+    state = PCBCONN_OPEN;
     pending = 0;
     timeout = 6000;
     acceptedSocket = -1;
@@ -212,7 +212,7 @@ PcbListener::PcbListener()
     address = 0;
     if (g_backupData.listenSocket != -1) {
         socket = g_backupData.listenSocket;
-        state = 5;
+        state = PCBCONN_ACCEPT;
         pending = 0;
         timeout = 0;
         g_backupData.listenSocket = -1;
