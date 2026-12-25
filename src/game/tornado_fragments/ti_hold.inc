@@ -5,9 +5,9 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 
 extern void Mtx_TransposeToMtx44();
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 
 #pragma exceptions on

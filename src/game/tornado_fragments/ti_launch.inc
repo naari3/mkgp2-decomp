@@ -1,6 +1,6 @@
 #include "game/Item.h"
 extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
 
 #pragma exceptions on
