@@ -20,6 +20,7 @@ int CreditMgr_GetCoinCount(int a, int b);
 int CreditMgr_GetCoinsPerCredit(int);
 int CreditMgr_GetCreditCount(int slot);
 int CreditMgr_GetPlayState(int slot);
+int CreditMgr_PollAcceptor(void);
 #ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_SetActiveSlot(int slot)` */
 void CreditMgr_SetActiveSlot(int slot);
 #endif
