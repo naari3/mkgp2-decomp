@@ -15,7 +15,7 @@
 
 
 #include "game/types/Entry1C.h"
-#include "game/types/Entry10.h"
+#include "game/types/ItemClassColor.h"
 
 /* One row of the course texture tables: an id and five texture names. */
 typedef struct CourseTexRow {
@@ -250,11 +250,11 @@ const int g_cupSpriteResources[8][2][4] = {
     { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } },
     { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } }
 };
-const Entry10 g_itemClassColors[4] = {
-    { { 1065353216, 1056964608, 1056964608, 1065353216 } },
-    { { 1056964608, 1056964608, 1065353216, 1065353216 } },
-    { { 1056964608, 1065353216, 1056964608, 1065353216 } },
-    { { 1065353216, 1065353216, 1056964608, 1065353216 } }
+const ItemClassColor g_itemClassColors[4] = {
+    { 1.0f, 0.5f, 0.5f, 1.0f },
+    { 0.5f, 0.5f, 1.0f, 1.0f },
+    { 0.5f, 1.0f, 0.5f, 1.0f },
+    { 1.0f, 1.0f, 0.5f, 1.0f }
 };
 const Entry1C g_itemDisplayXforms[277] = {
     { { 0, 0, 0, 0, 0, 0, 1065353216 } },
@@ -552,11 +552,11 @@ Entry1C *Item_GetDisplayXform(int id) {
     return (Entry1C *)g_itemDisplayXformDefault;
 }
 
-Entry10 *ItemClass_GetColor(int id) {
+ItemClassColor *ItemClass_GetColor(int id) {
     if (id < 0 || id >= 4) {
         return 0;
     }
-    return (Entry10 *)&g_itemClassColors[id];
+    return (ItemClassColor *)&g_itemClassColors[id];
 }
 
 int Cup_GetSpriteResource(int course, int kind, int variant) {

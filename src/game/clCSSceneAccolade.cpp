@@ -58,6 +58,7 @@ extern void HSD_StateInvalidate(int n);
 #include "game/FaceEffect.h"
 #include "game/ItemTables.h"
 #include "game/CourseTables.h"
+#include "game/types/ItemClassColor.h"
 #include "game/types/ShowXform.h"
 extern const char *g_accoladeWinnerText[4];
 #include "game/clRom.h"
@@ -757,7 +758,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
         idA = -1;
     }
     idB = b >= 0 ? b + 0x1E1D : -1;
-    float *col = ItemClass_GetColor(a);
+    ItemClassColor *col = ItemClass_GetColor(a);
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
     Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, 0x14E8, 0);
@@ -769,7 +770,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
     Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetTextureByIdAndLang(0x4D, -1));
     if (col != 0) {
-        Draw2D_TextF0RGBA(0, 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha, Item_GetLocalizedName(item));
+        Draw2D_TextF0RGBA(0, 224.0f, 362.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
     } else {
         Draw2D_TextF0Alpha(0, 224.0f, 362.0f, alpha, Item_GetLocalizedName(item));
     }
@@ -790,7 +791,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
 }
 void clCSSceneAccolade::DrawPrize(float alpha) {
     int item = this->item;
-    float *col = ItemClass_GetColor(Item_GetTier(item));
+    ItemClassColor *col = ItemClass_GetColor(Item_GetTier(item));
     TextManager tm;
     void *ctx;
     RankSlot *slot;
@@ -803,21 +804,21 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
     if (!isJapanese()) {
         if (col != 0) {
-            Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col[0], col[1], col[2], col[3] * alpha, Item_GetLocalizedName(item));
+            Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
         } else {
             Draw2D_TextF1Alpha(0, 287.0f, 395.0f, alpha, Item_GetLocalizedName(item));
         }
     } else {
         tm.SetTexture(Item_GetLocalizedName(item));
         if (col != 0) {
-            unsigned char r = (int)(255.0f * col[0]);
-            unsigned char g = (int)(255.0f * col[1]);
-            unsigned char b = (int)(255.0f * col[2]);
-            float ka = 255.0f * col[3];
+            unsigned char r = (int)(255.0f * col->r);
+            unsigned char g = (int)(255.0f * col->g);
+            unsigned char b = (int)(255.0f * col->b);
+            float ka = 255.0f * col->a;
             unsigned char a = (int)(ka * alpha);
             tm.color = ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
         } else {
-            float ka = 255.0f * col[3];
+            float ka = 255.0f * col->a;
             tm.color = 0xFFFFFF00 | (unsigned char)(int)(ka * alpha);
         }
         tm.font = 1;

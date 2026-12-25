@@ -5,6 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct ShowXform;
+struct ItemClassColor;
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,9 +15,7 @@ int Chara_GetIconId(int chara);
 const char *Chara_GetName(int id, int lang);
 int Cup_GetModelResource(int cup, int mode);
 const char *Cup_GetName(int id, int lang);
-#ifndef COURSETABLES_OWNER /* the callers' view; CourseTables.c defines it differently */
-float *ItemClass_GetColor(int id);
-#endif
+struct ItemClassColor *ItemClass_GetColor(int id);
 #ifndef COURSETABLES_OWNER /* the callers' view; CourseTables.c defines it differently */
 struct ShowXform *Item_GetDisplayXform(int item);
 #endif

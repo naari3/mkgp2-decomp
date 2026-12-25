@@ -43,11 +43,12 @@ char *get_title_name(clRankLog *, int, unsigned char, int, int);
 void GXDrawDone();
 void PreviewModel_ClearLists();
 #include "game/ItemTables.h"
+#include "game/types/ItemClassColor.h"
 /* CourseTables.h functions; that header is not included because it declares
  * Item_GetDisplayXform on ShowXform, and this file copies those records as
  * ParamEntry words (below). */
+struct ItemClassColor *ItemClass_GetColor(int);
 char *Chara_GetName(int, int);
-float *ItemClass_GetColor(int);
 int Cup_GetModelResource(int, int);
 }
 struct clCSModel;
@@ -256,7 +257,7 @@ public:
         int overlay;
         int icon8;
         int iconC;
-        float *params;
+        ItemClassColor *params;
         if (quit == 1) { finishState = 1; return; }
         if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() > 0.7f) {
             if (repeat < 0) repeat = 0;
@@ -356,7 +357,7 @@ public:
             Draw2D_TextF1RGBA(layer, 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f, "新しいアイテムを獲得しました！！");
             if (params) {
                 const char *name = Item_GetLocalizedName(item);
-                Draw2D_TextF1ScaledRGBA(layer, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3], name);
+                Draw2D_TextF1ScaledRGBA(layer, 224.0f, 362.0f, 0.66f, 0.66f, params->r, params->g, params->b, params->a, name);
             }
             Draw2D_TextF0RGBA(layer, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 0));
             Draw2D_TextF0RGBA(layer, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 1));

@@ -48,11 +48,11 @@ void SetSyncTarget(int id);
 #include "game/GetTextureByIdAndLang.h"
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
-struct ItemColor;
+#include "game/types/ItemClassColor.h"
 /* CourseTables.h returns float * here and KartPreview.h queues a clCSModel *;
- * the browser uses its own ItemColor and void * views, so it cannot include
+ * the browser uses its own void * views, so it cannot include
  * either header (Chara_GetName and the PreviewModel list calls below too). */
-extern ItemColor *ItemClass_GetColor(int);
+extern ItemClassColor *ItemClass_GetColor(int);
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
 class clRankLog;
@@ -134,12 +134,6 @@ static inline void DrawDigits(int layer, signed char *digits, float x, float y, 
     }
 }
 
-struct ItemColor {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 static inline int Item_IsSpecial(int id)
 {
@@ -506,7 +500,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         int nameId = Item_GetOverlayIcon(id);
         int kind = Item_GetTier(id);
         int spr = Item_NameSprite(nameId);
-        ItemColor *col = ItemClass_GetColor(kind);
+        ItemClassColor *col = ItemClass_GetColor(kind);
         this->extraItem->SetLayer(layer);
         this->extraItem->SetPos(599.0f + x, 356.0f + y);
         this->extraItem->alpha = alpha;
