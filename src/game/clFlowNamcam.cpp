@@ -49,7 +49,6 @@ void GXTexModeSync(void);
 void DrawNamCamImage(void *ctx, void *tex, int w, int height, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 #include "game/CardCreate_Page.h"
 #include "game/PCBCheck.h"
-void ResetIOPorts(void);
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
 #include "game/PlayerData.h"
