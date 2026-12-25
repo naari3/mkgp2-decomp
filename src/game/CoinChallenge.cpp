@@ -535,8 +535,8 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
             SpriteHandle_SetPos(*cursor, accelerator * sprites->slide + positions[0], positions[1]);
     }
     {
-        for (i = 0; i < 9; ++i, sprites = (CoinIcons *)((char *)sprites + 4))
-            SpriteHandle_RecomputeCull(sprites->icons[0]);
+        for (i = 0; i < 9; ++i)
+            SpriteHandle_RecomputeCull(sprites->icons[i]);
     }
 sprites_done:
     return;
