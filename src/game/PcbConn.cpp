@@ -22,7 +22,7 @@ const char *PcbConn_GetStateName(TCPConn *self)
 /* Observed receive fields only; no complete TCPConn layout is claimed. */
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
-extern int TCPConn_LogError(int result, int socket, const char *operation);
+#include "game/TCPListenPoll.h"
 #include "game/types/mem_fns.h"
 
 int TCPConn_PollRecvComplete(TCPConn *self)

@@ -40,7 +40,7 @@ extern int g_currentLap;
 #include "game/ItemSelect.h"
 #include "game/types/ItemSelect.h"
 #include "game/ItemShowcase.h"
-void HSD_StateInvalidate(int mask);
+#include "sysdolphin/baselib/state.h"
 }
 
 static inline struct clDrawManager *DrawMan(void)

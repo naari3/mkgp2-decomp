@@ -341,7 +341,7 @@ void clPlaneHitManager_Create(struct FaceSourceGroup *, int);
 void Collision_RegisterSpecialFaces();
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
 #include "game/Cull_SphereInFrustum.h"
-unsigned long long OSGetTime();
+#include "game/os_time.h"
 #include "game/Debug.h"
 /* kept local: with game/ShadowTree.h in place of the local copies this unit does not build */
 int ShadowTree_GetJObjCount(void *);

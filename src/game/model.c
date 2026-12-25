@@ -26,7 +26,7 @@ extern void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shap
 extern void HSD_JObjAddChild(void *, void *);
 #include "sysdolphin/baselib/texp.h"
 extern void HSD_TExpOrder(HSD_TExp *, int, int);
-extern void __assert(const char *file, int line, const char *cond);
+#include "sysdolphin/baselib/debug.h"
 
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
 void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list);

@@ -159,7 +159,7 @@ static inline void RestoreScreenChannel()
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle);
 
 extern "C" {
-void HSD_StateInvalidate(unsigned long);
+#include "sysdolphin/baselib/state.h"
 }
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *);
 

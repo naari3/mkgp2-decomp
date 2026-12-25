@@ -41,8 +41,7 @@ typedef enum PObjSetupFlag {
 /* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
 extern const PObjSetupFlag g_lightingSetupFlags;
 
-/* dolphin/mtx.h clashes with this unit's own u32 */
-extern void PSMTXCopy(Mtx src, Mtx dst);
+#include "game/types/mtx_fns.h"
 extern u32 PSMTXInvXpose(Mtx src, Mtx dst);
 extern void HSD_JObjMakePositionMtx(HSD_JObj *jobj, MtxPtr vmtx, Mtx pmtx);
 extern void HSD_LObjSetupSpecularInit(Mtx pmtx);
@@ -152,12 +151,12 @@ typedef struct TECnst {
 } TECnst;
 
 
-extern void __assert(const char *file, int line, const char *cond);
+#include "sysdolphin/baselib/debug.h"
 extern void GXPixModeSync(void);
 /* dolphin/gx/GXTev.h clashes with this unit's own u32 */
 extern void GXSetTevColor(int id, GXColor color);
 extern void GXSetTevKColor(int id, GXColor color);
-extern void HSD_StateInvalidate(int state);
+#include "sysdolphin/baselib/state.h"
 int g_tevKColorIds[4] = { 0, 1, 2, 3 }; /* GX_KCOLOR0..3 */
 
 /* --- function index (1 fns, .text 0x8007D2AC..0x8007D7BC) ---

@@ -34,7 +34,7 @@ int snprintf(char *, unsigned long, const char *, ...);
 #include "game/OSAlloc_Game.h"
 }
 
-void *operator new(size_t size, char *tag);
+#include "game/types/operator_new.h"
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);
 
 void *operator new(size_t size)

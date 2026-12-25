@@ -163,7 +163,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
 /* ---- RaceContextSlot.c ---- */
 #include "game/types/RaceContextSlot.h"
 
-extern float* ItemObject_GetPositionPtr(struct ItemObject* item);
+#include "game/ItemObjectAccess.h"
 
 int RaceContextSlot_Free(RaceContextSlot* slots, int index)
 {

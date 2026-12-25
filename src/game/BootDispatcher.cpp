@@ -42,7 +42,7 @@ void SceneFlow_InitCleanupList();
 #include "game/SceneFlow.h"
 void *OSGetArenaHi();
 void *OSGetArenaLo();
-void *OSInitAlloc(void *, void *, int); /* game/OSAlloc_Game.h has the same declaration, but with it included this unit builds a different image */
+#include "dolphin/os/OSAlloc.h"
 void OSSetArenaLo(void *);
 void HSD_SetInitParameter(int, ...);
 void HSD_InitComponent(void *);

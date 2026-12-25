@@ -77,7 +77,7 @@ extern "C" {
 
 #include "game/DrawEffectPoolFns.h"
 #include "game/TransitionEffect.h"
-void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 }
 
 

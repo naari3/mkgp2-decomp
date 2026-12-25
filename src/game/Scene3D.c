@@ -41,7 +41,7 @@ extern void GXProject(float x, float y, float z, const Matrix3x4 mtx, const floa
 /* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXMultVec(const void *matrix, const void *source, void *destination);
 extern void PSMTXCopy(const void *source, void *destination);
-extern void __assert(const char *, int, const char *);
+#include "sysdolphin/baselib/debug.h"
 
 static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
 {

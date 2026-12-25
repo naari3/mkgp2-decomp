@@ -17,7 +17,7 @@ float g_dvdLastReadSec;
 unsigned long g_dvdLastReadTick; /* tick of the last read */
 unsigned long g_dvdLastReadPage; /* last read end sector (>> 10) */
 #include "sysdolphin/baselib/mobj.h"
-extern void HSD_StateInvalidate(int state);
+#include "sysdolphin/baselib/state.h"
 
 void DVDLoad_DrawDoneCallback(int result)
 {
@@ -87,8 +87,7 @@ extern unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len
 #include "sysdolphin/baselib/memory.h"
 #include "sysdolphin/baselib/archive.h"
 #include "game/types/mem_fns.h"
-/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
-extern u32 strlen(const char *s);
+#include "game/types/str_fns.h"
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 
 #define ROUND32(x) (((x) + 0x1F) & ~0x1F)
