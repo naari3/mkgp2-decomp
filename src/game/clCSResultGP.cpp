@@ -24,7 +24,7 @@ void clCSResultGP::DrawModels() {
     if (this->on) {
         int i;
         for (i = 0; i < 6; i++) {
-            if (this->e[i].count > 1) {
+            if (this->e[i].phase > clCSResultGPEntry::PHASE_WAIT) {
                 this->e[i].obj->Draw();
             }
         }
@@ -48,8 +48,8 @@ void clCSResultGP::Update() {
     if (this->on) {
         for (i = 0; i < 6; i++) {
             RankSlot *slot = RankSlot_GetByIndex(i);
-            if (slot->character >= 0 && this->e[i].count == 0) {
-                this->e[i].count = 1;
+            if (slot->character >= 0 && this->e[i].phase == clCSResultGPEntry::PHASE_NONE) {
+                this->e[i].phase = clCSResultGPEntry::PHASE_WAIT;
                 this->e[i].obj = new clCSKartModel(slot->character, 1);
                 if (slot->active) {
                     this->e[i].obj->SetScale(0.014f, 0.014f, 0.014f);
@@ -69,7 +69,7 @@ void clCSResultGP::Update() {
                 float sy;
                 float sx;
                 float off;
-                if (this->e[i].count == 0) {
+                if (this->e[i].phase == clCSResultGPEntry::PHASE_NONE) {
                     continue;
                 }
                 slot = RankSlot_GetByIndex(i);
@@ -80,24 +80,24 @@ void clCSResultGP::Update() {
                 if (i > this->highlight) {
                     off = 25.0f;
                 }
-                switch (this->e[i].count) {
-                case 1:
+                switch (this->e[i].phase) {
+                case clCSResultGPEntry::PHASE_WAIT:
                     if (i == 0) {
-                        this->e[i].count++;
+                        this->e[i].phase++;
                         this->e[i].t = 0.0f;
-                    } else if (this->e[i - 1].count == 2) {
+                    } else if (this->e[i - 1].phase == clCSResultGPEntry::PHASE_DRIVE_IN) {
                         if (-18.0f * this->e[i - 1].t + 718.0f < 510.0f) {
-                            this->e[i].count++;
+                            this->e[i].phase++;
                             this->e[i].t = 0.0f;
                         }
-                    } else if (this->e[i - 1].count > 2) {
-                        this->e[i].count++;
+                    } else if (this->e[i - 1].phase > clCSResultGPEntry::PHASE_DRIVE_IN) {
+                        this->e[i].phase++;
                         this->e[i].t = 0.0f;
                     }
                     x = 718.0f;
                     y = 350.0f;
                     break;
-                case 2:
+                case clCSResultGPEntry::PHASE_DRIVE_IN:
                     this->e[i].t += 1.0f;
                     x = -18.0f * this->e[i].t + 718.0f;
                     y = 350.0f + LUT_Sin12Bit(45.0f * this->e[i].t);
@@ -105,11 +105,11 @@ void clCSResultGP::Update() {
                     sx = -1.570796f;
                     if (x < off + g_resultGPSlotX[i]) {
                         x = off + g_resultGPSlotX[i];
-                        this->e[i].count++;
+                        this->e[i].phase++;
                         this->e[i].t = 0.0f;
                     }
                     break;
-                case 3: {
+                case clCSResultGPEntry::PHASE_RANK: {
                     float s;
                     this->e[i].t += 1.0f;
                     x = off + g_resultGPSlotX[i];
@@ -123,7 +123,7 @@ void clCSResultGP::Update() {
                     }
                     Draw2D_SpriteScaled(this->layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
                     if (this->e[i].t >= 10.0f) {
-                        this->e[i].count++;
+                        this->e[i].phase++;
                         this->e[i].t = 0.0f;
                         if (i == 0) {
                             this->e[i].obj->PlayWinAnim();
@@ -133,7 +133,7 @@ void clCSResultGP::Update() {
                     }
                     break;
                 }
-                case 4: {
+                case clCSResultGPEntry::PHASE_STAND: {
                     float nx;
                     this->e[i].t += 1.0f;
                     y = 350.0f;
@@ -191,7 +191,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     gauge->Start();
     f28 = 0;
     for (i = 0; i < 6; i++) {
-        e[i].count = 0;
+        e[i].phase = clCSResultGPEntry::PHASE_NONE;
         e[i].t = 0.0f;
         e[i].obj = 0;
     }
