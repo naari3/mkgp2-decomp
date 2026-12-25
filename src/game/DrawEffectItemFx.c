@@ -17,6 +17,7 @@
 
 
 #include "game/DrawEffectPool.h"
+#include "game/types/ItemObject.h"
 
 
 
@@ -759,7 +760,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
     case 4:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            Vec3_Subtract_DestFirst(&self->offset, &self->pos, V_(self->target, 0xA0));
+            Vec3_Subtract_DestFirst(&self->offset, &self->pos, &self->item->position);
             self->timers[0] = 30;
             self->step++;
         case DRAWEFFECT_STATE_RUN:
@@ -772,7 +773,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
                 return;
             }
         }
-        Vec3_Add_DestFirst(&self->pos, V_(self->target, 0xA0), &self->offset);
+        Vec3_Add_DestFirst(&self->pos, &self->item->position, &self->offset);
         break;
     }
 

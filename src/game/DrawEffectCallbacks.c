@@ -5,6 +5,7 @@
 #include "game/ItemObjectManager.h"
 
 #include "game/DrawEffectPool.h"
+#include "game/types/ItemObject.h"
 
 
 struct ItemObject;
@@ -604,7 +605,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, V_(self->target, 0xA0), &self->offset);
+    Vec3_Add_DestFirst(&self->pos, &self->item->position, &self->offset);
     self->scale = self->scaled.base * self->scaled.grow;
     {
         Vec pos = self->pos;
@@ -666,7 +667,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, V_(self->target, 0xA0), &self->offset);
+    Vec3_Add_DestFirst(&self->pos, &self->item->position, &self->offset);
     self->scale = self->scaled.base * self->scaled.grow;
     {
         Vec pos = self->pos;
