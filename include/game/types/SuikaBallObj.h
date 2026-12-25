@@ -14,7 +14,9 @@ struct SuikaBallObj {
     /* 0x004 */ float scale;
     /* 0x008 */ float mtx[3][4];
     /* 0x038 */ Vec3 pos;
-    /* 0x044 */ float f44[7];
+    /* 0x044 */ Vec3 velocity;  /* SuikaBallPhysics (SuikaBallObj_UpdatePhysics) */
+    /* 0x050 */ float spin;
+    /* 0x054 */ Vec3 spinAxis;
     /* 0x060 */ unsigned char hit;
     /* 0x061 */ unsigned char goal;
     /* 0x062 */ unsigned char pad_062[0x2];
