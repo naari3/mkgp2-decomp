@@ -7280,6 +7280,18 @@ returns stay apart (clMiyoshi::Update, a goto before). The same predicate as
 one expression (`return state->status == 3;`) or with a result variable does
 not do it. The same goes for a mark that keeps an `if/else` apart with gotos.
 
+## Same instructions, other registers: sweep every declaration order
+
+clPlaneHitManager::Raycast needed volatile reads until 12-25. Without them the
+instructions were right and only FPR numbers differed, for all of a hill climb
+of 5500 forms. What solved it was fixing the load order to the target's and
+then compiling all 720 declaration orders of the six locals loaded there: one
+of them matched. A climb moves one position at a time and does not reach it.
+Six locals are about a minute with four workers.
+
+Reads repeated after a store through a pointer mean a helper took that input
+as a non-const pointer, even where the function's own parameter is const.
+
 ## A local assigned twice is not folded into its use
 
 MWCC puts a single-assignment local back into the expression that uses it, so
