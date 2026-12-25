@@ -337,8 +337,8 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 #include "game/types/KartHelper.h"
 
 
-/* kept local: with game/clGame.h in place of the local copies this unit does not build */
-unsigned char Input_IsItemButtonPressed(void *input);
+/* game/clGame.h declares this the same way, but it clashes here with this unit's view of RankSlot_AppendOrUpdate (name as void *; clGame.c reads it through a five-short struct, and a plain pointer there changes clGame.c's code) */
+unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
@@ -351,17 +351,17 @@ unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, un
  * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
 
-int ItemHandler_Star(KartDriver *kart, void *input)
+int ItemHandler_Star(KartDriver *kart, int buttons)
 {
     KARTITEM_ASSERT(kart != 0);
-    KARTITEM_ASSERT(input != 0);
+    KARTITEM_ASSERT(buttons != 0);
     KARTITEM_ASSERT(kart->starTime >= 0.0f);
     KARTITEM_ASSERT(kart->itemResult >= 0);
     KARTITEM_ASSERT(kart->starLocked <= 1);
     if (kart->starLocked == 1) {
         return;
     }
-    if (Input_IsItemButtonPressed(input)) {
+    if (Input_IsItemButtonPressed(buttons)) {
         RenderObj_UseItem(kart, 0, 0);
     }
     if (kart->itemResult > 10000) {
@@ -2213,7 +2213,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
     if (obj->throwBack == 1)
         RenderObj_CleanupItem(obj, 6);
     else if (obj->currentItemId == ITEM_KLAXON)
-        ItemHandler_Star(obj, (void *)input);
+        ItemHandler_Star(obj, input);
     else if (obj->currentState == KARTANIM_BIYOYONPUNCH && obj->currentItemId == ITEM_BIYOYON_PUNCH)
         ItemHandler_Shell(obj);
     else if (obj->currentState == KARTANIM_ITEM_EAT && obj->currentItemId == ITEM_NINNIKU)
