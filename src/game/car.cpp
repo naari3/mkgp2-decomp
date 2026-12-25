@@ -269,7 +269,7 @@ extern void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct Kar
 extern void RankLog_OnPlayerDefeated(clRankLog *, int);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
-extern unsigned char ShadowAreaMgr_QueryPoint(class clShadowManager *mgr, float x, float y, float z);
+#include "game/ShadowAreaMgr.h"
 extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
 extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);
 extern void ShadowBillboard_SetHeightOffset(clPlayCamera *bb, float v);

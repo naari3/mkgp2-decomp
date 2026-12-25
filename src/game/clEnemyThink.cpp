@@ -148,7 +148,7 @@ KCMatrix *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *);
 AIPosition *PhysicsState_GetPositionPtr(clEnemyRunInterface *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
 void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *,float,float,float),TornadoEffect_SetModelMatrix(TornadoEffect *,const KCMatrix *);
-unsigned char ShadowAreaMgr_QueryPoint(const class clShadowManager *,float,float,float);
+#include "game/ShadowAreaMgr.h"
 unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #include "game/Profiler.h"
 }
