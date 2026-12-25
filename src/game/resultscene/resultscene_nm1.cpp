@@ -7,6 +7,7 @@ struct TextManager;
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
+#include "game/resultscene/resultscene_nm1.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/SpriteAnimHandle_private.h"
 #include "src/game/resultscene/resultscene_gettitle_rodata.inc"

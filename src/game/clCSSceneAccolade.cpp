@@ -63,13 +63,11 @@ extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
 void PlayerData_ApplyItemUnlockById(int id);
 struct GtSync *SyncSlot_GetRecv(void);
-struct clSceneInterface;
-clSceneInterface *clCSSceneGetTitle_Create(void);
+#include "game/resultscene/resultscene_nm1.h"
 
 int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
-int has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it
  * straight into its callee-saved register. */
 extern long g_ccClass;
