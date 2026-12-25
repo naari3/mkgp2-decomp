@@ -107,13 +107,12 @@ static inline clRankLog *rank_log(void) {
 #include "game/Debug.h"
 #include "game/ef_speed.h"
 #include "game/EffectSteering.h"
-extern unsigned char EffectState_HasContent(EffectSteering *effectState);
 #include "game/clGame.h"
 struct InputManager;
 extern void GetKartParamBlock(); /* defined returning the block's address as an unsigned int; the constructor calls it through a cast */
 #include "game/cmd.h"
 #include "game/InputMgr.h"
-extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
+extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel); /* KartAudioChannel.c defines it returning int; this unit reads a byte */
 #include "game/ItemEffectBus.h"
 /* CarBodyDamage.cpp defines the ItemEffect* arming functions on C7ItemOwners,
  * Vec3c and FxMatrix (BossGrab's third argument an int); this unit passes the
@@ -127,13 +126,13 @@ extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 struct Matrix44;
 extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
 #include "game/KartItemRender.h"
-extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
+extern unsigned char KartItem_Stub_Returns0(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
 extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active); /* KartMovement.cpp's MovementInit view differs (see KartMovement_SetReverse) */
 extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw); /* KartMovement.cpp's MovementInit view differs (see KartMovement_SetReverse) */
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
-extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
+extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard); /* the clPlayCamera view of ShadowBillboard.c, as above; defined returning int */
 /* ShadowBillboard.c, seen as this unit's clPlayCamera: game/ShadowBillboard.h takes a ShadowBillboard * (and Tick a LineCam *), which this unit does not build with */
 extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);
 extern void ShadowBillboard_SetHeightOffset(clPlayCamera *bb, float v);
@@ -156,7 +155,6 @@ extern void __dt__15CollisionObjectFv(void *, int);
 extern void KartMovement_PitchUpAndLift(KartMovement *mv, float, float, float); /* KartMovement.cpp's MovementInit view differs (see KartMovement_SetReverse) */
 extern void __ct__15CollisionObjectFii(void *, int, int);
 #include "libc/string.h"
-extern double cos(double x);
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
 #include "sysdolphin/baselib/fobj.h"
