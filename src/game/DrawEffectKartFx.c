@@ -1052,8 +1052,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
     if (self->timers[0] == 0) {
         self->param[1] -= 0.15f;
         if (self->param[1] <= 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
     }
@@ -2149,8 +2148,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
     case 1:
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
         self->param[1] += self->param[2];
@@ -3782,8 +3780,7 @@ void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     }
     GrowToLimit(&effect->param[0], 0.3f, 1.0f);
     if (Decay(&effect->slot.alpha, 0.1f)) {
-        effect->slot.visible = 0;
-        DrawEffect_Free(effect);
+        DrawEffect_HideAndFree(effect);
         return;
     }
     Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->driver, 15));
@@ -4154,8 +4151,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
     if (effect->timers[0] == 0) {
         effect->slot.alpha -= 0.05f;
         if (effect->slot.alpha < 0.0f) {
-            effect->slot.visible = 0;
-            DrawEffect_Free(effect);
+            DrawEffect_HideAndFree(effect);
             return;
         }
     } else {
@@ -4848,8 +4844,7 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
     }
 
     if ((int)self->slot.animDone == 1) {
-        self->slot.visible = 0;
-        DrawEffect_Free(self);
+        DrawEffect_HideAndFree(self);
         return;
     }
 

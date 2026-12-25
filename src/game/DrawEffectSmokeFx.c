@@ -786,8 +786,7 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
     case 3:
         self->slot.alpha -= 0.05f;
         if (self->slot.alpha < 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
         break;

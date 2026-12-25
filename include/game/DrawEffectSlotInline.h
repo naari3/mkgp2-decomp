@@ -14,6 +14,7 @@ extern "C" {
 void VfxSlot_SetRotationZ(float angle, struct VfxSlot *slot);
 void VfxSlot_SetScaleUniform(float scale, struct VfxSlot *slot);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
+void DrawEffect_Free(struct DrawEffect *e);
 #ifdef __cplusplus
 }
 #endif
@@ -31,6 +32,13 @@ static inline void DrawEffect_HideDuringCoinJump(DrawEffect *e, struct KartDrive
 {
     if (FinalLapCoinJump_CheckActiveForObject(kart)) e->slot.visible = 0;
     else e->slot.visible = 1;
+}
+
+/* Hide the effect's slot and give the effect back to the pool. */
+static inline void DrawEffect_HideAndFree(DrawEffect *e)
+{
+    e->slot.visible = 0;
+    DrawEffect_Free(e);
 }
 
 #endif /* GAME_DRAWEFFECTSLOTINLINE_H */

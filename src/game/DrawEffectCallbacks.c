@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/ItemObjectManager.h"
@@ -540,8 +541,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
         if (self->timers[0] == 0) {
             self->slot.alpha -= 1.0f / self->param[2];
             if (self->slot.alpha < 0.0f) {
-                self->slot.visible = 0;
-                DrawEffect_Free(self);
+                DrawEffect_HideAndFree(self);
                 return;
             }
         }
@@ -600,8 +600,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         self->param[1] += 0.1f;
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
     }
@@ -663,8 +662,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
     if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
         self->slot.alpha -= 0.2f;
         if (self->slot.alpha < 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
     }
