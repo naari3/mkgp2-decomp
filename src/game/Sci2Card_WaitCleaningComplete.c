@@ -19,7 +19,7 @@ unsigned char Sci2Card_WaitCleaningComplete(void)
     }
     if (Sci2Card_IsReplyOk(card) == 1) {
         g_cardPrintErrorCode = CARDRW_OK;
-        g_backupData.printCount = 0;
+        g_backupData.card.printCount = 0;
         Backup_PublishShadowCopy(&g_backupData);
         Backup_PublishShadowCopy_Inline();
         g_cardCmdBusy = 0;

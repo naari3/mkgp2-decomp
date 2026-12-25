@@ -70,18 +70,17 @@ struct clMnCardT0 : clMnTaskInterface {
 
 #include "game/types/clInputInterface.h"
 #include "game/clMnLabel.h"
+#include "game/clMnBackTask.h"
 extern "C" {
 #include "game/clMnSetting.h"
 struct InputManager;
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 
-void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
 void *clMnCardT01_Create(int);
 #include "game/BootDispatcher.h"
-clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 void *clMnCardT00_Create(int);
 }
 
@@ -193,10 +192,10 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     switch (self->state) {
     case STATE_OPEN: Start(); break;
     case STATE_NOTICE:
-        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 0; }
+        if (input->IsPressed(g_mnProceedButtons[0])) { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 0; }
         else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 1; }
         self->fade->Step();
-        if (input->IsPressed(g_mnProceedButtons) || self->fade->frame >= self->fade->duration) {
+        if (input->IsPressed(g_mnProceedButtons[0]) || self->fade->frame >= self->fade->duration) {
             MsgPopup_Close();
             self->state = STATE_CLOSE;
         }

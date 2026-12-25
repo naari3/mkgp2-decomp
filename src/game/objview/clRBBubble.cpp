@@ -40,8 +40,12 @@ struct HSD_CObj;
 extern "C" {
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
+/* SDK and sysdolphin prototypes on the game-side types this file uses:
+ * baselib/dobj.h redefines types/HSD_DObj.h, and dolphin/mtx.h needs the
+ * MSL C headers, which this unit builds without. */
 void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 #include "sysdolphin/baselib/mobj.h"
+/* as above */
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
@@ -50,9 +54,11 @@ HSD_CObj *HSD_CObjGetCurrent(void);
 Mtx *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *cobj);
 void PSMTXCopy(const Mtx src, Mtx dst);
 #include "game/Cull_SphereInFrustum.h"
+/* as above */
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 #include "game/clGame.h"
+/* as above */
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 void __assert(char *, int, char *);

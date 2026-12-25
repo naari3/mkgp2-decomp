@@ -11,6 +11,20 @@ typedef struct BackupScheduleSlot {
     signed char hour, minute;
 } BackupScheduleSlot;
 
+/* What the backup keeps for the card reader and printer. One struct: the test
+ * pages copy it whole (TestPage::keptCard), and the capture code addresses
+ * `player` from it (CardBackup_Capture). Padding stays unnamed so that a
+ * copy leaves it out. */
+typedef struct CardBackup {
+    /* 0x000 */ unsigned char captured; /* the player record below is a capture */
+    /* 0x004 */ OSCalendarTime savedAt; /* when the player record was captured (Backup.cpp) */
+    /* 0x02C */ PlayerData player;
+    /* 0x208 */ int printCount; /* cards written since the last cleaning, capped at 200; the boot printer check asks for cleaning at 100 */
+    /* 0x20C */ unsigned char receiptTest; /* set when the printer cleaning or reset failed; boot turns the receipt test back on (g_cardReceiptTestFlag) */
+} CardBackup;
+
+typedef char CardBackup_size_check[sizeof(CardBackup) == 0x210 ? 1 : -1];
+
 /* The backup record g_backupData (working copy; g_backupShadowCopy is the
  * published copy, 0x6A20 bytes). 0x20..0x64 are the test mode settings:
  * the names follow the GAME OPTIONS page (CardCreate_Page.cpp,
@@ -58,13 +72,7 @@ typedef struct BackupData {
     /* 0x052 */ unsigned char freeCardRewrite; /* the same for a card rewrite (credit slot 4); no test menu line sets it */
     /* 0x053 */ BackupScheduleSlot schedule[7]; /* per weekday (ServiceMode_UpdateScheduleGate) */
     unsigned char pad061[3];
-    /* 0x064 */ unsigned char captured; /* the player record below is a capture */
-    unsigned char pad065[3];
-    /* 0x068 */ OSCalendarTime savedAt; /* when the player record was captured (Backup.cpp) */
-    /* 0x090 */ PlayerData player;
-    /* 0x26C */ int printCount; /* cards written since the last cleaning, capped at 200; the boot printer check asks for cleaning at 100 */
-    /* 0x270 */ unsigned char receiptTest; /* set when the printer cleaning or reset failed; boot turns the receipt test back on (g_cardReceiptTestFlag) */
-    unsigned char pad271[3];
+    /* 0x064 */ CardBackup card;
     /* 0x274 */ PlayStats stats; /* g_playStats as last saved (PlayStats_CopyStatsBlock) */
     /* 0x4E0 */ HiScoreName names[2][9][2][2][10];
     /* 0x31E0 */ float times[2][9][2][2][50];

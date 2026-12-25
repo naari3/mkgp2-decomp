@@ -72,4 +72,24 @@ extern struct clLineManager *g_courseData;
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/PathCursor.h"
+struct Waypoint;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int PathIndex_AdvanceCircular(struct PathCursor *path, int delta);
+int Path_CountWaypointsAndSnapGround(struct Waypoint *list);
+int Path_GetCurrentIndex(struct PathCursor *path);
+int Path_GetTotalCount(struct PathCursor *path);
+struct Waypoint *Path_GetWaypointPtr(struct PathCursor *path, int index);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

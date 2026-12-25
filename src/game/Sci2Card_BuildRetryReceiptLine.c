@@ -806,7 +806,7 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
 /* ==== card write and print state machines (0x80096034..0x8009755C) ==== */
 } /* extern "C" */
 extern "C" {
-#include "game/types/BackupData.h"
+#include "game/CardBackupCapture.h"
 #include "game/Backup.h"
 
 
@@ -929,16 +929,16 @@ static inline void CardSM_SaveWrittenPlayer(BackupData *backup, PlayerData *play
     player->locTestCard = 0;
     player->update = 0;
     player->playsLeft = PLAYERDATA_CARD_PLAYS;
-    backup->captured = 1;
-    backup->player = *player;
+    backup->card.captured = 1;
+    backup->card.player = *player;
     card_backup();
 }
 
 static inline void CardSM_CountReceipt(BackupData *backup)
 {
-    ++backup->printCount;
-    if (backup->printCount > 200) {
-        backup->printCount = 200;
+    ++backup->card.printCount;
+    if (backup->card.printCount > 200) {
+        backup->card.printCount = 200;
     }
     Backup_PublishShadowCopy_Inline();
 }
@@ -1151,72 +1151,9 @@ extern unsigned char g_cardInReader;
 extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);
-/* The player data as this function's copies show it
- * (docs/regalloc_patterns.md sections 122 and 128):
- * - words 0/4/8 and 0x18C/0x190/0x194 are 12-byte structs: they are moved as
- *   blocks (destination address first, source read through a freshly made
- *   &g_playerData), every other scalar is its own statement of the implicit
- *   operator=;
- * - the conditions read the same typed object so that they reuse the bytes
- *   the copy loaded;
- * - the cast on the snapshot destination keeps it in a pointer temporary.
- * The base classes only exist so that the first copy can be written in
- * pieces (see the fakematch note in the function). */
-#pragma pack(push, 1)
-/* PlayerData::cupRank occupies six words at 0x1BA. */
-#include "game/types/CardPackedWords.h"
-#pragma pack(pop)
-#pragma pack(push, 4)
-struct CardReadT3 { unsigned int a, b, c; };
-struct CardReadHead { CardReadT3 t; };
-struct CardReadRest {
-    unsigned char volume;
-    unsigned char lastGetItem;
-    unsigned short wins;
-    unsigned short losses;
-    unsigned int raceTime;
-    unsigned char cup;
-    unsigned char longRound;
-    unsigned char reverse;
-    unsigned int ccClass, character, kart, word028, word02C;
-    unsigned int word030, word034, word038, word03C;
-    unsigned int word040, word044, word048, word04C, word050;
-    unsigned int word054, word058, word05C, word060, word064;
-};
-struct CardReadH8 { unsigned int v[8]; };
-struct CardReadRec {
-    unsigned int rec[16];
-};
-struct CardReadArr {
-    unsigned char unlockFlags[PLAYERDATA_ITEM_COUNT];
-};
-struct CardReadArr2 {
-    unsigned char extraFlags[PLAYERDATA_EXTRA_COUNT];
-};
-struct CardReadInv {
-    CardReadT3 t18C;
-    signed char playsLeft; unsigned char update, missGp, title, titleParam;
-    unsigned char camera, live, volumeFlag, locTestCard;
-    unsigned int country;
-    unsigned char allItems;
-    unsigned int playCount;
-    unsigned char special, titleName;
-    unsigned int coinMilage;
-    unsigned char variant, kartVariant;
-    struct CardPackedWords cupRank;
-    unsigned int lastClearCupClass;
-    unsigned char lastClearCupUra, cardState, streak;
-};
-struct CardReadPlayer : CardReadHead, CardReadRest, CardReadRec, CardReadArr, CardReadArr2, CardReadInv {};
-#pragma pack(pop)
-typedef char CheckCardReadPlayer[sizeof(CardReadPlayer) == 0x1DC ? 1 : -1];
-
-extern CardReadPlayer g_playerData_p23;
-extern CardReadPlayer SetCourseParams_bss_805D275C_p23;
 static inline void CardSM_Snapshot(void)
 {
-    g_backupData.captured = 1;
-    *(CardReadPlayer *)&g_backupData.player = g_playerData_p23;
+    CardBackup_Capture(&g_backupData.card, &g_playerData);
     card_backup();
 }
 
@@ -1245,21 +1182,9 @@ unsigned char card_read_state_machine(void)
             g_cardInReader = 1;
             memset(g_cardTrackBuf, 0, CARD_TRACK_BYTES);
             Sci2Card_GetResponsePayload(card, g_cardTrackBuf);
-            if (PlayerData_LoadFromCard(&g_playerData_p23, g_cardTrackBuf, 1) == 1) {
-                /* fakematch (hand): the copy is written base by base, and the 16
-                 * record words go through `rs` in two halves. `rs` has two uses, so
-                 * its address is made in a statement of its own; those three raw
-                 * instructions push the block past 100 and the code generator starts
-                 * a new block exactly at the record words, as in the target
-                 * (docs/regalloc_patterns.md 128).
-                 * natural: g_playerDataBackup = g_playerData; */
-                (CardReadHead &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
-                (CardReadRest &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
-                { const unsigned int *rs = g_playerData_p23.rec; *(CardReadH8 *)&SetCourseParams_bss_805D275C_p23.rec[0] = *(const CardReadH8 *)rs; *(CardReadH8 *)&SetCourseParams_bss_805D275C_p23.rec[8] = *(const CardReadH8 *)(rs + 8); }
-                (CardReadArr &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
-                (CardReadArr2 &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
-                (CardReadInv &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
-                if (g_playerData_p23.playsLeft > 0 && g_playerData_p23.update == 0) {
+            if (PlayerData_LoadFromCard(&g_playerData, g_cardTrackBuf, 1) == 1) {
+                g_playerDataBackup = g_playerData;
+                if (g_playerData.playsLeft > 0 && g_playerData.update == 0) {
                     g_cardUnpackStatus = CARDREAD_VALID;
                     g_cardCmdBusy = 0;
                     g_cardPrintErrorCode = CARDRW_OK;
@@ -1269,8 +1194,8 @@ unsigned char card_read_state_machine(void)
                     g_cardCmdBusy = 0;
                     g_cardPrintErrorCode = CARDRW_CARD_USED_UP;
                     g_cardReceiptRetry = 0;
-                    if (g_playerData_p23.update == 1) {
-                        g_playerData_p23.playsLeft = 0;
+                    if (g_playerData.update == 1) {
+                        g_playerData.playsLeft = 0;
                         g_cardUnpackStatus = CARDREAD_UPDATE_PENDING;
                     } else {
                         g_cardUnpackStatus = CARDREAD_NO_PLAYS;
@@ -1686,8 +1611,8 @@ int card_rw_get_substate(void) {
 extern "C"{
 void card_force_backup_now(void)
 {
-    PlayerData *dst = &g_backupData.player;
-    g_backupData.captured = 1;
+    PlayerData *dst = &g_backupData.card.player;
+    g_backupData.card.captured = 1;
     *dst = g_playerData;
     card_backup();
 }

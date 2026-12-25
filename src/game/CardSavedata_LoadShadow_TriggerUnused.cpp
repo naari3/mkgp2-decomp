@@ -7,7 +7,7 @@ unsigned int OSGetTick(void);
 unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
 {
     /* Restore the saved fields, including both unlock flag arrays. */
-    PlayerData *source = &g_backupData.player;
+    PlayerData *source = &g_backupData.card.player;
     g_playerData = *source;
     if (g_abortReceiptPending != 1) {
         g_cardSaveStartTick = OSGetTick();

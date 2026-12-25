@@ -244,7 +244,7 @@ def main():
         inc = '#include "%s"' % hdr.split("include/", 1)[1]
         out = []
         for i, l in enumerate(lines):
-            if i == min(drop) and inc not in lines:
+            if i == min(drop) and inc not in lines[:i]:
                 out.append(inc)          # where the first local copy was: before its users
             if i not in drop:
                 out.append(l)

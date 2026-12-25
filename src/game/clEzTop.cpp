@@ -39,6 +39,9 @@ static inline void SetWidgetPosition(ItemSelectChildSprite *w, float x, float y)
 #include "game/CreditHud.h"
 
 extern "C" {
+/* Not from clGame.h: the race setup below writes g_raceCounter twice in a row, which
+ * the compiler keeps only with the volatile below, and clGame.h declares it
+ * plain (its other users need that). */
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
 extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
 extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;

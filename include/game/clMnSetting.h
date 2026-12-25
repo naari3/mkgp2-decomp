@@ -4,14 +4,18 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct InputPlayer;
+#ifdef __cplusplus
+class clInputInterface;
+#else
+typedef struct clInputInterface clInputInterface;
+#endif
 struct clMnSetting;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-int MenuInput_GetDir(void);
+int MenuInput_GetDir(clInputInterface *input);
 struct clMnSetting *clMnSetting_GetInstance(void);
 
 #ifdef __cplusplus
@@ -25,7 +29,7 @@ extern "C" {
 #endif
 extern const int g_countdownFrames;
 extern const int g_mnFadeFrames;
-extern const int g_mnProceedButtons;
+extern const int g_mnProceedButtons[2];
 #ifdef __cplusplus
 }
 #endif

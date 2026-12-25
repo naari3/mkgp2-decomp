@@ -60,4 +60,31 @@ extern unsigned char g_pcbLinkError;
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+struct CommCpuSlot;
+struct CommKartSlot;
+struct CommRingEntry;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned char CommBroadcast_ScanForMySyncMatch(void);
+void CommBroadcast_SetKartRankNibble(int kart, int rank);
+float PcbSyncTable_LookupValueByState(int state);
+int PcbSyncTable_MyFlagIsSet(void);
+int PcbSync_AlwaysZero_Stub(void);
+int PcbSync_CountJoinedPcbs(void);
+int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
+int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
+void *RingBuffer_GetEntryHead(void);
+void *RingBuffer_GetKartSlot(int kartIdx);
+void *RingBuffer_GetRankSlot(int kartIdx);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_PCBCHECK_H */

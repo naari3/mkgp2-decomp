@@ -321,8 +321,6 @@ extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, 
 extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
 extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *);
-extern void SpriteSlot_Container_Free(ItemObject *);
 void Item_Tick_MameBlock(ItemObject *self) {
     /* Preserve the by-value vector copies used by these pointer ABIs. */
     Vec transformPos;

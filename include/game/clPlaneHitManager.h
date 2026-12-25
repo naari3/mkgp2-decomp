@@ -4,16 +4,29 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+#include "game/types/Vec3.h"
+
 struct SpecialFaceSource;
-struct Vec3f;
+struct clPlaneHitManager;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-unsigned char clPlaneHitManager_AddFace(class clPlaneHitManager *, const struct SpecialFaceSource *);
-unsigned char clPlaneHitManager_RaycastThunk(clPlaneHitManager *mesh, struct Vec3f *from, struct Vec3f *to, struct Vec3f *hit, struct Vec3f *normal);
+unsigned char clPlaneHitManager_AddFace(struct clPlaneHitManager *, const struct SpecialFaceSource *);
+unsigned char clPlaneHitManager_RaycastThunk(struct clPlaneHitManager *mesh, const Vec3 *from, const Vec3 *to, Vec3 *hit, Vec3 *normal);
 
+#ifdef __cplusplus
+}
+#endif
+
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct clPlaneHitManager;
+extern struct clPlaneHitManager *g_specialFaceMesh;
 #ifdef __cplusplus
 }
 #endif

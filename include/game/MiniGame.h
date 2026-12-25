@@ -72,4 +72,18 @@ extern unsigned int __vt__7clCGame[];
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *MiniGame_CreateByCourseid(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_MINIGAME_H */

@@ -3,11 +3,16 @@
 
 /* The text renderer's functions (TextRenderer_Draw.cpp), as defined there. */
 
+#include "game/types/CharEntry.h"
+
 struct TextManager;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/* The card character table (TextRenderer_Draw.cpp .data): card code, Shift-JIS code, glyph sprites. */
+extern CharEntry g_glyphTable[];
 
 void TexMgr_Apply(void *mgr);
 void TexMgr_ApplyAlign(struct TextManager *label);

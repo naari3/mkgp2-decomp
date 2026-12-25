@@ -16,6 +16,8 @@ inline ModelPair::~ModelPair() {
 }
 
 extern "C" {
+/* destroyLog further down: a literal in the inline destructor would go to
+ * the start of the string pool, and the target has it after the model names. */
 extern const char lbl_803BFB08[];
 #include "game/Debug.h"
 }

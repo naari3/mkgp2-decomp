@@ -6,7 +6,7 @@
 extern "C" {
 #include "game/types/FlashFx.h"
 #include "game/clFlow.h"
-void card_force_backup_now();
+#include "game/Sci2CardRW.h"
 void CardSession_AbortForService();
 
 

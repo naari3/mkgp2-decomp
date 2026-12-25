@@ -2,9 +2,8 @@
 #define TEXT_DRAW_801F_H
 #include "game/FlowScene.h"
 #include "game/types/TextManager.h"
-#include "game/types/CharEntry.h"
+#include "game/TextRenderer_Draw.h"
 extern "C" {
-extern CharEntry g_glyphTable[];
 #include "game/SpriteHandle.h"
 double sin(double);
 double cos(double);

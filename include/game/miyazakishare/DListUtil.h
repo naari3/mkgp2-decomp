@@ -56,6 +56,9 @@ unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *
 int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
 unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr);
 /* Debug. */
+void DebugDraw_Quad(struct Vec *p0, struct Vec *p1, struct Vec *p2, struct Vec *p3, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
+void DebugDraw_Line(struct Vec *p0, struct Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
+void DebugDraw_Point(struct Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
 #ifdef __cplusplus
