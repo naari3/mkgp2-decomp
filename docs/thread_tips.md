@@ -7086,6 +7086,16 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## `T *const` on an inline's parameter adds the conversion a cast adds (12-25 03:15Z, fable thread)
+
+clEnemyParam's FindBonus needed `(const AILapRule *)table` on an array that
+already has that element type, which looked like nonsense and was a mark.
+Declaring the inline's parameter `const AILapRule *const table` gives the
+same object with no cast at the call: the argument's type then differs from
+the parameter's by the top-level const, so the call converts it. Try this
+(and the opposite, dropping a const) wherever a same-type cast on an
+argument of an inline is needed.
+
 ## A cast on a local decides its register in self-inlined recursion (12-25 03:15Z, fable thread)
 
 ObjectChain_RenderInZRange (CourseEnvironment.cpp) was written out four
