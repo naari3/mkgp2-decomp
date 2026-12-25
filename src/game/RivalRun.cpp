@@ -1523,6 +1523,8 @@ static inline void RRDestroyRival(RIRival *rival)
     }
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameRB::~clCGameRB()
 {
     {
@@ -1546,15 +1548,7 @@ clCGameRB::~clCGameRB()
         delete environment;
         delete hud;
         delete participants;
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_courseData;

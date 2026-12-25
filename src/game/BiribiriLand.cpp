@@ -509,6 +509,8 @@ static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles)
     }
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGamePC::~clCGamePC()
 {
     {
@@ -531,15 +533,7 @@ clCGamePC::~clCGamePC()
         BiribiriDestroyObstacles(this->obstacles);
         if (this->goal)
             MemoryManager_TimedFree(this->goal);
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;

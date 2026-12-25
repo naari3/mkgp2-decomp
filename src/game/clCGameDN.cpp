@@ -365,6 +365,8 @@ clCGameDN::clCGameDN() {
     SetRumbleOutput(1, 1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameDN::~clCGameDN() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
@@ -405,15 +407,7 @@ clCGameDN::~clCGameDN() {
     if (lines[0] != 0) {
         delete lines[0];
     }
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    RankingTable_Init(GetRaceContextPtr());
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
-    SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
+    RaceGame_ReleaseManagers();
     SpriteHandle_ResetAll();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();

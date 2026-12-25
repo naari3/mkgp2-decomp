@@ -486,6 +486,8 @@ clCGameYI::clCGameYI() {
     SetResourceLoadingFlag(1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameYI::~clCGameYI() {
     if (g_weatherSystem != 0) {
         delete g_weatherSystem;
@@ -508,15 +510,7 @@ clCGameYI::~clCGameYI() {
     delete icons;
     delete hud;
     CoinSystem_Shutdown();
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    RankingTable_Init(GetRaceContextPtr());
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
-    SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
+    RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     delete g_drawManager;

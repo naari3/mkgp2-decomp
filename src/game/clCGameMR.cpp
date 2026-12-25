@@ -491,6 +491,8 @@ clCGameMR::clCGameMR() {
     SetResourceLoadingFlag(1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameMR::~clCGameMR()
 {
         delete this->coinBurst;
@@ -538,15 +540,7 @@ clCGameMR::~clCGameMR()
             }
             MemoryManager_Free(this->slots);
         }
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;
