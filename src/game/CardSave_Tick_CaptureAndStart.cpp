@@ -124,7 +124,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 CardBackupSnapshot *bk = &g_backupData;
                 CardPlayerSnapshot *dst;
                 g_playerData.inventory.update = 0;
-                g_playerData.inventory.playsLeft = 50;
+                g_playerData.inventory.playsLeft = 50; /* PLAYERDATA_CARD_PLAYS */
                 dst = (CardPlayerSnapshot *)((char *)&bk->captured + 0x2C);
                 bk->captured = 1;
                 {

@@ -928,7 +928,7 @@ static inline void CardSM_SaveWrittenPlayer(BackupData *backup, PlayerData *play
 {
     player->locTestCard = 0;
     player->update = 0;
-    player->playsLeft = 50;
+    player->playsLeft = PLAYERDATA_CARD_PLAYS;
     backup->captured = 1;
     backup->player = *player;
     card_backup();

@@ -514,7 +514,7 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     this->selected[1] = -1;
     this->selected[2] = -1;
     this->country = isJapanese();
-    this->playsLeft = 50;
+    this->playsLeft = PLAYERDATA_CARD_PLAYS;
     this->update = 0;
     this->volume = 2;
     memset(this, 0, 12);

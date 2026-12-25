@@ -11,7 +11,8 @@
 enum PlayerDataSize {
     PLAYERDATA_ITEM_COUNT = 0x79,  /* unlockFlags entries, the card's item list */
     PLAYERDATA_EXTRA_COUNT = 0x69, /* extraFlags entries (GET-ITEM-LIST) */
-    PLAYERDATA_NO_LAST_ITEM = 0x7F /* lastGetItem with no item */
+    PLAYERDATA_NO_LAST_ITEM = 0x7F, /* lastGetItem with no item */
+    PLAYERDATA_CARD_PLAYS = 50     /* playsLeft of a newly written card */
 };
 
 /* PlayerData::cardState: the card's format version, read from the card
