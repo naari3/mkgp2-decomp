@@ -23,12 +23,7 @@
 typedef float Mtx[3][4];
 
 extern "C" {
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-void PSMTXIdentity(Mtx m);
-void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXTrans(Mtx m, float x, float y, float z);
-void PSMTXRotRad(Mtx m, char axis, float rad);
+#include "game/types/mtx_fns.h"
 #include "game/LUT_Trig.h"
 #include "game/SpriteHandle.h"
 #include "game/texPalette.h"
@@ -952,12 +947,6 @@ void HSD_StateInvalidate(int);
 #include "game/clGame.h"
 /* The same for these (see above). */
 void HSD_CObjGetViewingMtx(void *,FaceMtx);
-void PSMTXScale(FaceMtx,float,float,float);
-void PSMTXTrans(FaceMtx,float,float,float);
-void PSMTXCopy(const float (*)[4],FaceMtx);
-void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
-void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
-void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
 #include "game/clNormal3D.h"
 }
 
