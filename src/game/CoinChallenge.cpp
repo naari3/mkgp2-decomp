@@ -450,9 +450,7 @@ static inline clItemBoxManager *PresentOrNull(clItemBoxManager *p) {
 
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
-    DrawManager_GetOrCreate(); SetResourceLoadingFlag(0); DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate(); SoundChannels_ClearAll(); ItemObjectManager_Init();
-    CourseObjectManager_Init(); SetReverseRoundFlag(0);
+    RaceGame_InitManagers(); SetReverseRoundFlag(0);
     env=new CourseEnvironment;
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);

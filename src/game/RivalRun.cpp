@@ -1618,13 +1618,7 @@ clCGameRB::clCGameRB() {
     won = 0;
     resultFrames = 0;
     course = (void *)MiniGame_GetCourseData();
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     SetReverseRoundFlag(0);
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(6, 0, 0);
