@@ -38,12 +38,7 @@ clCGameDemoRB::clCGameDemoRB() {
     tornado = 0;
     PSMTXIdentity(matrix);
     joint = 0;
-    SetResourceLoadingFlag(0);
-    DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    DemoScene_InitManagers();
     scene = new clACamera(g_challengeMapFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapFile, 0);
@@ -80,14 +75,7 @@ clCGameDemoRB::~clCGameDemoRB() {
     delete obj;
     delete tornado;
     delete driver;
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
+    DemoScene_ReleaseManagers();
 }
 
 int clCGameDemoRB::Update() {
