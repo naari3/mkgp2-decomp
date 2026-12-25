@@ -30,7 +30,7 @@ extern "C" {
 #include "game/Debug.h"
 int snprintf(char *, unsigned long, const char *, ...);
 
-extern unsigned char g_memoryManagerReady;
+#include "game/BootDispatcher.h"
 #include "game/OSAlloc_Game.h"
 }
 
