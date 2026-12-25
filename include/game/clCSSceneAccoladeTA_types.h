@@ -415,6 +415,34 @@ struct CoinContinue {
 #include "game/ColorPack.h"
 
 struct clCSSceneAccoladeTA : clSceneInterface {
+    /* state: Update's steps; Draw shows the title, coin and record windows
+     * over their IN..OUT ranges. */
+    enum State {
+        STATE_FADE_IN = 0,
+        STATE_RESULT_IN = 1,
+        STATE_RESULT = 2,          /* until a press or the time runs out */
+        STATE_RESULT_OUT = 3,
+        STATE_BANNER_IN = 4,       /* new record: RecordBanner */
+        STATE_BANNER = 5,
+        STATE_BANNER_OUT = 6,
+        STATE_NAME_ENTRY_START = 7,
+        STATE_NAME_ENTRY = 8,      /* NameEntry, into the record table */
+        STATE_NAME_ENTERED = 9,
+        STATE_RECORD_IN = 10,      /* the record table */
+        STATE_RECORD = 11,
+        STATE_RECORD_OUT = 12,
+        STATE_FADE_OUT = 13,
+        STATE_COURSE_RESET = 14,
+        STATE_REVEAL = 15,
+        STATE_TITLE_IN = 16,       /* a new title */
+        STATE_TITLE = 17,
+        STATE_TITLE_OUT = 18,
+        STATE_COIN_IN = 19,        /* CoinContinue with the password */
+        STATE_COIN = 20,
+        STATE_COIN_OUT = 21,
+        STATE_FINISH = 22,
+        STATE_DONE = 23
+    };
     int state;
     float timer;
     float x10;
