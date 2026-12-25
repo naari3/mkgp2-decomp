@@ -468,7 +468,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         counter = 0;
         if (mode == 6) {
             state = STATE_PEN;
-            sub = PEN_SETUP;
+            penStep = PEN_SETUP;
             penX = 0.0f;
             penY = 0.0f;
             penRot = 0.0f;
@@ -509,12 +509,12 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         }
         break;
     case STATE_PEN:
-        switch (sub) {
+        switch (penStep) {
         case PEN_SETUP:
             penX = 0.0f;
             penY = 1.1333333f;
             penRot = -20.0f;
-            sub = PEN_SWING_IN;
+            penStep = PEN_SWING_IN;
             counter = 0;
             penAlpha = 1.0f;
             break;
@@ -523,7 +523,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             penY += 0.012000021f;
             if (penRot >= 200.0f) {
                 penRot = 200.0f;
-                sub = PEN_SCRIBBLE;
+                penStep = PEN_SCRIBBLE;
                 counter = 0;
                 if (SoundMgr_IsActive(0xD3) == 1) {
                     SoundMgr_Stop(0xD3);
@@ -535,7 +535,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             penX = ((1.4f * (30.0f * Cosf_LUT_Wrap(7.0f * counter)) + 320.0f) - 320.0f) / 160.0f;
             penY -= 0.0046666465f;
             if (++counter >= 120) {
-                sub = PEN_FILL;
+                penStep = PEN_FILL;
                 counter = 0;
             }
             break;
@@ -544,7 +544,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             if (alpha >= 1.0f) {
                 penAlpha = 1.0f;
                 alpha = 1.0f;
-                sub = PEN_LEAVE;
+                penStep = PEN_LEAVE;
             }
             break;
         case PEN_LEAVE:
@@ -577,7 +577,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         state = STATE_IDLE;
         mode = -1;
         counter = 0;
-        sub = PEN_SETUP;
+        penStep = PEN_SETUP;
         glow = 0.0f;
         alpha = 0.0f;
         break;

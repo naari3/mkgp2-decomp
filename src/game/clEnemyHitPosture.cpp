@@ -756,7 +756,7 @@ float DriveBehavior::GetSpeedFactor() {
 }
 
 unsigned char DriveBehavior::ShouldSpin() {
-    return this->flag28;
+    return this->spin;
 }
 
 void DriveBehavior::QueueItemReaction(int wp) {
@@ -857,7 +857,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
         break;
     }
     case 12:
-        if (!this->flag28) this->flag28 = 1;
+        if (!this->spin) this->spin = 1;
         break;
     default:
         this->direction = 0;
@@ -865,7 +865,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
         this->flag15 = 0;
         this->speedScale = 0.0f;
         this->acceleration = g_enemyDriveType34Accel;
-        if (this->flag28) this->flag28 = 0;
+        if (this->spin) this->spin = 0;
         break;
     }
     this->speedScale = speed;

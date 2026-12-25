@@ -372,19 +372,19 @@ void clEFacePolyEffect::Update() {
     case TYPE_KAMEN:
         switch (state) {
         case 0:
-            RiseStart(vF0);
-            vF0.x = 0.0f;
+            RiseStart(riseOffset);
+            riseOffset.x = 0.0f;
             alpha = 1.0f;
             state = 1;
             timer = 0;
             break;
         case 1:
-            RiseStep(vF0);
+            RiseStep(riseOffset);
             if (++timer >= 40) {
                 state = 2;
                 timer = 0;
-                vF0.y = 0.0f;
-                vF0.z = 0.0f;
+                riseOffset.y = 0.0f;
+                riseOffset.z = 0.0f;
             }
             break;
         case 2:
@@ -1103,7 +1103,7 @@ static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase,
     for (i=0, matrixOffset=0;i<2;++i) {
         int rowOffset=matrixOffset+offsetof(clEFacePolyEffect,mtx);
         PSMTXCopy(*(FaceMtx *)((unsigned long)self->effect+rowOffset),copy);
-        Vec3c localOffset(self->effect->vF0);
+        Vec3c localOffset(self->effect->riseOffset);
         copy[0][3]+=localOffset.x; copy[1][3]+=localOffset.y; copy[2][3]+=localOffset.z;
         PSMTXConcat(scale,copy,temporary);
         PSMTXConcat(translation,temporary,temporary);
