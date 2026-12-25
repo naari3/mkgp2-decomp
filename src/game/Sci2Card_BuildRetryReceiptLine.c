@@ -422,7 +422,7 @@ extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsign
 extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 extern char *Sci2Card_GetReceiptStringEntry(int);
 extern int GetCoinMilage(PlayerData *);
-extern char *get_title_name_global(struct clRankLog *);
+#include "game/RankLog.h"
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
 static inline struct clRankLog *Receipt_TitleTracker(void) {
