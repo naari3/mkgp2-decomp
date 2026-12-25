@@ -19,9 +19,16 @@ extern const short g_taRankingColumnNodes[];
 }
 
 struct clCSPartsTARanking : clCSPartsInerface {
+    /* state: Start slides the rows in, Close slides them out and sets done. */
+    enum State {
+        STATE_HIDDEN = 0,
+        STATE_OPEN = 1,
+        STATE_SHOWN = 2,
+        STATE_CLOSE = 3
+    };
     unsigned char visible;
     float timer;
-    int state;
+    int state; /* State */
     unsigned char done;
     float xs[0x26];
     std::vector<nsMenuUtil::clMenuNode *> vec;
