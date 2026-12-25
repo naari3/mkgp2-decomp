@@ -7302,8 +7302,13 @@ y, x and stores x, y, z, followed by the ordinary three-argument
 cross product does not match, nor do the copy constructor, `Set` or
 member-wise copies. So vary the copy and the operation separately, and give
 the operation its out, a, b form even when out is one of the inputs.
-clMrrDisp2::CalcCenter: the copy followed by a scale that reads the *source*
-(`Scale(&projection, &end, amount)`) goes from 12 lines to 2.
+clMrrDisp2::CalcCenter matches with the same z, y, x copy helper and a plain
+in-place scale, inside a helper that takes the direction as a non-const
+pointer or reference (`SubtractScaled(&offset, &end, amount)`). With a const
+parameter, or with the same statements written in the function on the local
+itself, 2 to 12 lines remain. Two files wanting the same copy helper suggests
+that the original shared one; try it wherever a vector copy is off by
+registers.
 
 ## A local assigned twice is not folded into its use
 
