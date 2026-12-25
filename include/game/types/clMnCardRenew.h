@@ -23,6 +23,18 @@ struct clMnCardRenew : clMnCardT0Interface {
         STATE_CLOSE,
         STATE_DONE = -1
     };
+    /* subState of the eject and create steps (one numbering for both). */
+    enum Sub {
+        SUB_EJECT_START,  /* show "take your card" and start the eject */
+        SUB_EJECTING,
+        SUB_EJECT_FADE,
+        SUB_EJECT_CLOSE,  /* wait for the text to close */
+        SUB_SAVE_START,   /* start the card write */
+        SUB_SAVING,
+        SUB_SAVE_FADE,
+        SUB_FINISH,
+        SUB_FINISHED
+    };
     int resumeState,mode,delay,coins;
     unsigned char first; char pad39[3]; int slot;
     unsigned char changing,unavailable; char pad42[2]; int inputDelay;
