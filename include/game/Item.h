@@ -27,13 +27,17 @@ int Item_AdvanceTrackedHomingState(struct ItemObject *item, Vec *velocity, float
 void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float speed, float pitch);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, struct ItemObject *self, const Vec *normal, unsigned int sound, signed char effect);
 int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, Vec *outHitPosition);
+#ifndef ITEM_VECS_BY_VALUE /* set by a unit that declares these two with the vectors by value */
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, const Vec *position, const Vec *direction);
+#endif
 void Item_DecayVelocityScalar(struct ItemObject *self, float k);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);
 void Item_InitLaunchFromKart(float distance, float bend, struct ItemObject *self, const Vec *origin);
 int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 void Item_PrepareHitRebound(struct ItemObject *self, Vec *rebound, Vec *oldPosition, unsigned int *state);
+#ifndef ITEM_VECS_BY_VALUE
 float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
+#endif
 float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 void Item_PropagateHitToDriversInRadius(struct ItemObject *self, struct KartDriver *kart);
 void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, const void *offset, const void *euler, int mode, float scale);

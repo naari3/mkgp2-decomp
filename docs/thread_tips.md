@@ -7508,13 +7508,34 @@ So look for runs of equal stores into a two-dimensional array before trying
 statement orders. clCab::Update (loads and compares in the first block) and
 clWarpAutoRun's constructor do not react to nested loops (270 forms).
 
+## `copy = self->position; F(&copy)` is a by-value vector (12-25 11:45Z, fable thread)
+
+MWCC passes `Vec pos` by value as the address of a copy that the caller
+makes. Source that writes this copy by hand has the same instructions, but
+the named copies are locals of the caller and change the numbering. In
+PowItem_TickActive 6000 forms with named copies kept a mark (an extra `li`,
+or 8 lines of register numbers); with every copy written as a by-value
+argument, and the two effect bursts as one function `(Vec pos, void *target)`,
+the plain `sub->child = 0;` matches at the first attempt.
+
+- Signs: `velX = self->velocity; posX = self->position; F(..., &posX, &velX)`.
+  The copies are made last argument first, and each call has its own slots.
+- Remove ALL hand-made copies of the function at once. Named locals sit above
+  the compiler's temporaries, so a mixture has other stack offsets.
+- The helpers of include/game/byvalue/ mostly do. For
+  Item_ComputeYawRelativeApproach and Item_ProbeForwardGroundPitch (a call as
+  another argument, a result used in an expression) the inline swaps `self`
+  and `sub`; there the prototype itself has to take `Vec`. PowItem.c shows
+  how (ITEM_VECS_BY_VALUE).
+- A mark on a register in a function with such copies: do this first.
+
 ## The remaining marks by cause (12-25 11:45Z, fable thread)
 
 One mark can fit two rows; it is listed where the last difference is.
 
 | Cause | Marks |
 |---|---|
-| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), PCBCheck (page), RivalRun (search helper), Terrain (height), ThinkBoxCreate (2), TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), PowItem, clGame |
+| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), PCBCheck (page), RivalRun (search helper), Terrain (height), ThinkBoxCreate (2), TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), clGame |
 | Instruction order inside a block | DrawEffectKartFx, clRipple (both: the cursor copy comes after the stack addresses), NamCamFlow (label), PCBCheck (record copy), RivalRun (rubber band), Terrain (penetration pairs) |
 | A statement that leaves no code (second scheduling pass) | WarpDashMgr, VolumeCalibration, KartMovement |
 | Block cut inside a long structure copy | CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine |

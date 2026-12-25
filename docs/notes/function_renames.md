@@ -3344,3 +3344,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): item ticks: the remaining two-case step switches (setup, then run) use ITEM_STEP_SETUP / ITEM_STEP_RUN (28 switches in 16 files).; Item_MameBlock and Item.c (homing target match, Item_AdvanceTrackedHomingState) use ITEM_STATE_* for item states.
 2026-12-25 (lane 2): g_receiptErrorSource is g_receiptPartAtSave: it holds the receipt part still to print at the card save (enum ReceiptPart in game/CardRwResult.h, also the values of g_cardReceiptMode), not an error source.
 2026-12-25 (fable): PlayerData::Reset returns void (it returned a loop pointer only for the match); the rank and result clears in PlayerData::Reset and CardData_InitDefaults are nested loops.
+2026-12-25 (fable): PowItem.c passes its vectors by value; PowItem_SpawnTargetFlash is the kart-bound burst (was written out twice in PowItem_TickActive). Item.h leaves out two prototypes under ITEM_VECS_BY_VALUE.
