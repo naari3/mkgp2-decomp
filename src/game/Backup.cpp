@@ -284,7 +284,7 @@ struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRo
     return (struct TaEntry *)&g_backupData.d.names[cc - 1][cup][longRound][reverse][index];
 }
 
-void *TaRecord_GetEntry_Current(int index) {
+struct TaEntry *TaRecord_GetEntry_Current(int index) {
     int cc = g_ccClass;
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
@@ -295,7 +295,7 @@ void *TaRecord_GetEntry_Current(int index) {
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
-    return &g_backupData.d.names[cc - 1][cup][longRound][reverse][index];
+    return (struct TaEntry *)&g_backupData.d.names[cc - 1][cup][longRound][reverse][index];
 }
 
 float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse) {

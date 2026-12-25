@@ -15,6 +15,7 @@ void Backup_PublishShadowCopy(void);
 int Backup_PublishShadowCopy_Inline(void);
 void OperationClock_Commit(void);
 unsigned int PcbIdToIp_GetCached(int id);
+struct TaEntry *TaRecord_GetEntry_Current(int index);
 struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse);
 float TaRecord_GetTime_Current(int row);
 void card_backup(void);
