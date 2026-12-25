@@ -51,6 +51,7 @@ struct FireFuncs {
 };
 
 extern "C" {
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void __assert(const char *file, int line, const char *cond);
 #include "sysdolphin/baselib/jobj.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
