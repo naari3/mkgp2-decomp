@@ -1,5 +1,6 @@
 /* Triforce system manager: brings up backup data, JVS, coin and the media
  * board, then runs the board link state machine once per frame. */
+#include "triforce/amsys.h"
 #include <dolphin.h>
 #include "triforce/amexi.h"
 #include "triforce/jvsio_access.h"
@@ -38,23 +39,6 @@ typedef struct AmBackup {
     /* 0x0B0 */ AmNetCfg netCfg;
     /* 0x0C0 */ u8 padC0[0x134];
 } AmBackup;
-
-typedef struct AmInfo {
-    /* 0x00 */ u8 region[2];
-    /* 0x02 */ u8 jvsVer[2];
-    /* 0x04 */ u8 jvsCmdVer[2];
-    /* 0x06 */ u8 mbVer[2];
-    /* 0x08 */ u8 gameId[8];
-    /* 0x10 */ u8 commVer;
-    /* 0x12 */ u16 boardId;
-    /* 0x14 */ u8 netVer[2];
-    /* 0x16 */ u8 pad16[2];
-    /* 0x18 */ char serial[0x14];
-    /* 0x2C */ char mbSerial[0x14];
-    /* 0x40 */ u8 date[8];
-    /* 0x48 */ char netSerial[0x14];
-    /* 0x5C */ u8 pad5C[0x84];
-} AmInfo;
 
 typedef struct AmFirm {
     /* 0x0 */ u32 size;

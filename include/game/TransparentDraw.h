@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 int TransparentDraw_SortAndDispatch(void);
+int TransparentDraw_RemoveByOwner(int owner);
 
 #ifdef __cplusplus
 }

@@ -93,8 +93,8 @@ clCSScenePlayDemo::~clCSScenePlayDemo() {
 
 void clCSScenePlayDemo::Destroy() { delete this; }
 
-extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(void *desc, void *record) {
-    return new clCSScenePlayDemo(desc, record);
+extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(int demo, int record) {
+    return new clCSScenePlayDemo(demo, record);
 }
 
 DemoRace::~DemoRace() {
@@ -332,8 +332,8 @@ unsigned char DemoRace::Tick() {
     return 0;
 }
 
-DemoRace::DemoRace(void *desc, int record) {
-    int index = (int)desc;
+DemoRace::DemoRace(int demo, int record) {
+    int index = demo;
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
     EnemyItemDegu_ResetItemCycle();

@@ -88,11 +88,8 @@ int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void Object_DtorWithGXSync(void *n, int del);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
-struct clRom;
-int SceneDrawList_RegisterArchive(struct clRom *archive, int layer);
-void SceneDrawList_Reset(void);
-void TransparentDraw_RemoveByOwner(int handle);
-void TransparentDraw_SortAndDispatch(void);
+#include "game/SceneDrawList.h"
+#include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
 void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);

@@ -6,6 +6,10 @@ unsigned long strlen(const char *);
 #include "game/MemoryManager_Alloc.h"
 /* miyazakiconsole.cpp: printf-style text at a console cell */
 void DbgConsole_Printf(int x, int y, const char *fmt, ...);
+void DbgConsole_Init(void);
+void DbgConsole_Free(void);
+void DbgConsole_Clear(void);
+void DbgConsole_Flush(void);
 }
 
 /* What a menu's callback is called for (msg), from DbgMenu_Update,
@@ -86,34 +90,5 @@ struct Menu {
     void Draw(int x, int y, unsigned char dim);
     void DeleteChildren();
 };
-
-/* The member functions below are ordinary (non-inline) definitions in
- * miyazakiconsole/DbgMenu.cpp, which defines MENU_DTOR_OUTLINE; clMiyazaki.cpp
- * still sees them as inline. */
-#ifndef MENU_DTOR_OUTLINE
-inline MenuItem::~MenuItem() {}
-
-inline void Menu::Clear() {
-    if (head != 0) {
-        MenuItem *p = head;
-        while (p != 0) {
-            MenuItem *next = p->next;
-            delete p;
-            p = next;
-        }
-    }
-    head = 0;
-    tail = 0;
-    count = 0;
-    cursor = 0;
-}
-
-inline Menu::~Menu() {
-    if (callback != 0) {
-        callback(2, user, cursor, 1, 0);
-    }
-    Clear();
-}
-#endif
 
 #endif

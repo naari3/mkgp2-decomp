@@ -4432,7 +4432,7 @@ extern "C" {
 #include "game/RankLog.h"
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 void *memset(void *, int, unsigned long);
-extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
+extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 }

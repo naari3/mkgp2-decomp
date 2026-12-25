@@ -11,9 +11,9 @@ struct clCSPartsPlayDemo : clCSSceneAttract::clTaskInterface {
     virtual unsigned char IsDone();
     DemoRace *loader;
     unsigned char done;
-    clCSPartsPlayDemo(void *desc) {
+    clCSPartsPlayDemo(int demo) {
         done = 0;
-        loader = new DemoRace(desc, 0);
+        loader = new DemoRace(demo, 0);
         if (loader == 0) done = 1;
     }
 };

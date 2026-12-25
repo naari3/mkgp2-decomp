@@ -57,10 +57,6 @@
  * reels); defined below with clCamera. */
 class clACamera;
 
-struct GXColorB {
-    unsigned char r, g, b, a;
-};
-
 #include "game/types/Vec3f.h"
 
 #include <dolphin/gx/GXVert.h>
@@ -97,100 +93,74 @@ struct ListPos {
 #include "game/SpriteGroupCreate.h"
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void Frame_PostDrawOverlay(void);
-void Frame_UpdatePerFrameState(void);
-extern void CourseObjectManager_Init();
-extern void DrawManager_GetOrCreate();
-void *AllocArray(unsigned long);
-extern void ItemObjectManager_Init();
-extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
-void MemoryManager_Free(void *p);
-extern void PSMTXIdentity(float (*m)[4]);
-void PreloadEffectResources(int id);
-void PreloadItemResources(int id);
-struct HSD_JObj *ResolveJointByName(clNormal3D *root, const char *name);
-void SetResourceLoadingFlag(int on);
-extern void SoundChannels_ClearAll();
+#include "game/BootDispatcher.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/clDrawManager.h"
+#include "game/ItemObjectManager.h"
+#include "game/KartItem.h"
+#include "game/types/mtx_fns.h"
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
+#include "game/clNormal3D.h"
+#include "game/clRom.h"
+#include "sound/SoundChannels.h"
 #include "game/TornadoEffect.h"
 #include "game/KartItemRender.h"
 extern void __construct_array();
-extern void __ct__10clNormal3DFPCcUc();
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
+#include "game/types/clScreenEffect.h"
 #include "game/SpriteHandle.h"
 void *SceneCache_AcquireModel(class SprScene *set, int id);
 void *SceneCache_AcquireACamera(class SprScene *set, int id);
-char *AmSys_GetInfo(void);
+#include "triforce/amsys.h"
 int isJapanese(void);
 #include "game/clGame.h"
-extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
-extern void HSD_StateInvalidate(int mask);
+#include "game/CreditMgr.h"
+#include "sysdolphin/baselib/state.h"
 #include "game/PCBCheck.h"
-float Saturate_Double(float x, float lo, float hi);
 extern unsigned char Sci2Card_GetReceiptTestFlag(void);
 extern unsigned char ServiceEnable_Get(void);
-extern void ServiceMode_UpdateScheduleGate(void);
+#include "game/Backup.h"
 extern unsigned char ServiceValue_Get(void);
-int CreditMgr_GetCreditCount(int slot);
-void GXDrawDone(void);
+#include <dolphin/gx/GXEnum.h>
+#include <dolphin/gx/GXStruct.h>
+#include <dolphin/gx/GXCull.h>
+#include <dolphin/gx/GXGeometry.h>
+#include <dolphin/gx/GXLighting.h>
+#include <dolphin/gx/GXManage.h>
+#include <dolphin/gx/GXPixel.h>
+#include <dolphin/gx/GXTev.h>
+#include <dolphin/gx/GXTexture.h>
+#include <dolphin/gx/GXTransform.h>
 unsigned char GetVBlankFlag(void);
 #include "game/NamCam.h"
-void OperationClock_Commit(void);
-void RumbleUpdate(void);
-extern void SetSyncTarget(int target);
+#include "game/Rumble.h"
 #include "game/texPalette.h"
 class clRankLog;
-void TitleTracker_OnAttract_Stub(clRankLog *db);
+#include "game/RankLog.h"
 unsigned char VBlankValue_Get(void);
-void Frame_SetClearColor(int a, int b, int c, int d);
-void SetRumbleOutput(int ch, int on);
-extern clRankLog *g_rankLog;
+#include "game/singleton/RankLog.h"
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
-void CreditMgr_SetActiveSlot(int slot);
-void clRom_PurgeAll(void);
-void DestroyRumbleController(void);
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
-void InitRumbleController(int on);
-extern bool g_noCreditAtTitle;
 extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
-void OverlayText(int layer, int x, int line, const char *fmt, ...);
+#include "game/Profiler.h"
 extern const char *g_attractKindNames[];
-void FlashFadeOverlay_Draw(void *self, float x0, float y0, float x1, float y1, float u, float v);
+#include "game/CardCreate_Page.h"
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/TextRenderer_Draw.h"
-extern void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
-int clNormal3D_Exec(struct clNormal3D *self);
-void KartDriver_Dtor(void *p, int flag);
-void VisualEffectHolder_Dtor(void *p, int flag);
-void ClRomTable_PurgeAll(void);
-void ItemObjectManager_Reset(void);
-void Object_DtorWithGXSync(void *o, int flag);
-void SceneDrawList_Reset(void);
-void SetCourseScene3D(clCamera *s);
-void VfxSlotMgr_Shutdown(void);
-void DrawEffect_TickAndCull(void);
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/SceneDrawList.h"
+#include "game/DrawEffectPool.h"
 #include "sysdolphin/baselib/lobj.h"
-void ItemObjectManager_Render(void);
-void KartDriver_RenderTimed(struct KartDriver *driver, int pass, int context);
-int LObjList_ApplyForCObj(struct LObjList *l);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-void TransparentDraw_SortAndDispatch(void);
-void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
-void clDrawMan_Buckets_Reset(clDrawManager *dm);
-void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
+#include "game/LObjList.h"
+#include "game/TransparentDraw.h"
 #include "sysdolphin/baselib/tobj.h"
-int CObj_GetInterest(clCamera *cam, void *out);
-int CObj_GetEyePosition(clCamera *cam, void *out);
-void *DrawEffect_SpawnByType(unsigned char type);
+#include "game/Scene3D.h"
 #include "game/ItemEffectBus.h"
-void ItemObjectManager_Update(void);
-void *KartDriver_GetJointByIdx(void *drv, int idx);
 #include "game/MathLib.h"
-void PSMTXCopy(const void *src, void *dst);
-void RenderObj_ItemStateMachine_Timed(struct KartDriver *obj, int input, float steering, float spin);
-void SceneRender_SetViewportRect(void *cam, float a, float b, float c, float d, float e, float f);
+#include "game/shadow.h"
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(struct Vec eye, struct Vec target);
 #else
@@ -204,45 +174,16 @@ void __assert(char *file, int line, char *expr);
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
 extern unsigned int g_drawEffectTypeCallbacks[];
-extern void DMAChannelManager_Init();
 struct clRom;
-extern clRom *FileLoader_Open(const char *path);
-extern void *GetCourseDataPtr();
+#include "game/clGameMain.h"
 extern void C_MTXLookAt(float m[3][4], const struct Vec *eye, const struct Vec *up, const struct Vec *target);
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
-extern void GXBegin(int prim, int fmt, unsigned short n);
-extern void GXClearVtxDesc(void);
-extern void GXLoadPosMtxImm(float m[3][4], unsigned long id);
-extern void GXSetBlendMode(int type, int src, int dst, int op);
-extern void GXSetChanCtrl(int chan, unsigned char enable, int amb, int mat, unsigned long lights, int diff, int attn);
-extern void GXSetChanMatColor(int chan, struct GXColorB color);
-extern void GXSetCurrentMtx(unsigned long id);
-extern void GXSetNumChans(unsigned char n);
-extern void GXSetNumTevStages(unsigned char n);
-extern void GXSetNumTexGens(unsigned char n);
-extern void GXSetProjection(float m[4][4], int type);
-extern void GXSetScissor(unsigned long x, unsigned long y, unsigned long w, unsigned long h);
-extern void GXSetTevOp(int stage, int mode);
-extern void GXSetTevOrder(int stage, int coord, int map, int color);
-extern void GXSetViewport(float x, float y, float w, float h, float n, float f);
-extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, unsigned char frac);
-extern void GXSetVtxDesc(int attr, int type);
-extern void GXSetZCompLoc(unsigned char before);
-extern void GXSetZMode(unsigned char enable, int func, unsigned char update);
-struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int course, int longRound, int reverse);
-float TaRecord_GetTime_Indexed(int index, int cc, int course, int longRound, int reverse);
-int Chara_GetIconId(int chr);
-const char *get_title_name(clRankLog *db, int title, int variant, int chr, int name);
-extern void GXLoadTexObj(void *obj, int id);
-extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
-extern void NamCamTexture_Restore(void *p);
+#include "game/CourseTables.h"
+#include "game/clTPLLoad.h"
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
 void G2DNodeDesc_ctor(void *d);
-void HSD_JObjClearFlagsAll(void *j, int flags);
-void HSD_JObjDispAll(void *j, int a, int b, int c);
-void HSD_JObjSetFlagsAll(void *j, int flags);
+#include "sysdolphin/baselib/jobj.h"
 #include "game/CoinSystem.h"
-void PSMTXTrans(void *m, float x, float y, float z);
 #include "game/types/clCSModel.h"
 
 struct PairPos {
@@ -572,10 +513,7 @@ extern const char *g_attractKindNames[15] = {
 extern "C" {
 int CreditMgr_GetCreditCount(int);
 void CreditMgr_SetActiveSlot(int);
-void SetLocalPcbRole(int);
-void SetResourceLoadingFlag(int);
-void *clCSPartsPlayDemo_Create(void *);
-extern bool g_noCreditAtTitle;
+#include "game/clCSPartsPlayDemo.h"
 
 }
 
@@ -814,7 +752,7 @@ public:
     float phaseT;
     float blink;
     clCSPartsKart *objs[2];
-    void *jobjs[2];
+    HSD_JObj *jobjs[2];
     unsigned char hidden[2];
     char pad46[2];
     DemoCam *marker;
@@ -883,7 +821,7 @@ public:
     KartDriver *drivers[6];
     TornadoEffect *effects[6];
     float mtx[6][3][4];
-    void *jobjs[6];
+    HSD_JObj *jobjs[6];
     unsigned char hidden[6];
     char pad1A2[2];
     int color;
@@ -918,7 +856,7 @@ public:
         } else {
             TEXLoadPalette_Retry(&palette, (char *)"at_sp_nintendo_j.tpl");
         }
-        TEXBindPaletteEntry_RGB(palette, texObj, 0);
+        TEXBindPaletteEntry_RGB(palette, &texObj, 0);
         if ((int)g_currentSceneState != 5) {
             SetSyncTarget(4);
         }
@@ -929,7 +867,7 @@ public:
     unsigned char alpha;
     char padD[3];
     TEXPalette *palette;
-    char texObj[0x20];
+    GXTexObj texObj;
     NamCamTexture tex;
 };
 
@@ -949,14 +887,14 @@ public:
         } else {
             TEXLoadPalette_Retry(&palette, (char *)"at_sp_namco.tpl");
         }
-        TEXBindPaletteEntry_RGB(palette, texObj, 0);
+        TEXBindPaletteEntry_RGB(palette, &texObj, 0);
     }
     int state;
     float t;
     unsigned char alpha;
     char padD[3];
     TEXPalette *palette;
-    char texObj[0x20];
+    GXTexObj texObj;
     NamCamTexture tex;
 };
 
@@ -1241,9 +1179,9 @@ inline void VObjPair::Update() {
     }
 }
 
-static inline void *JObjGetMtxPtr(void *j) {
-    HSD_JObjSetupMatrix((HSD_JObj *)j);
-    return (char *)j + 0x44;
+static inline float (*JObjGetMtxPtr(HSD_JObj *j))[4] {
+    HSD_JObjSetupMatrix(j);
+    return j->mtx;
 }
 
 
@@ -1266,7 +1204,7 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
 }
 
 
-static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
+static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
     PSMTXCopy(m, o->mtx);
     o->pos[0] = o->mtx[0][3];
     o->pos[1] = o->mtx[1][3];
@@ -1440,7 +1378,7 @@ inline unsigned char clCSPartsExplain::IsDone() {
 inline void clCSPartsExplain::Update() {
     int i;
     unsigned int n;
-    void *jobj;
+    HSD_JObj *jobj;
     float t;
     float fade;
     float s;
@@ -1483,8 +1421,8 @@ inline void clCSPartsExplain::Update() {
         this->jobjs[i] = ResolveJointByName(this->scene, (char *)g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
-            HSD_JObjSetupMatrix((HSD_JObj *)jobj);
-            VObjD_SetMtx(this->objs[i], ((HSD_JObj *)jobj)->mtx);
+            HSD_JObjSetupMatrix(jobj);
+            VObjD_SetMtx(this->objs[i], jobj->mtx);
             if (this->hidden[i]) {
                 TornadoEffect_ResumeTireEffect(this->objs[i]->effect, 0.0f);
                 TireEffect_ResetSpin(this->objs[i]->effect, 0.0f, 1.0f);
@@ -2088,36 +2026,36 @@ inline void clCSPartsNintendo::Draw() {
 
     NamCamTexture_ctor(&tex);
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
-    GXSetZMode(0, 7, 1);
+    GXSetZMode(0, GX_ALWAYS, 1);
     GXSetZCompLoc(0);
-    GXSetBlendMode(1, 4, 5, 0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
-    GXSetProjection(proj, 1);
+    GXSetProjection(proj, GX_ORTHOGRAPHIC);
     Vec3f eye = kNintendoCamEye;
     Vec3f up = kNintendoCamUp;
     Vec3f target = kNintendoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
-    GXSetCurrentMtx(0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
+    GXSetCurrentMtx(GX_PNMTX0);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetNumTevStages(1);
     GXSetNumChans(1);
-    GXSetTevOp(0, 1);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-    GXColorB color = kNintendoLogoColor;
+    GXSetTevOp(GX_TEVSTAGE0, GX_DECAL);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+    GXColor color = kNintendoLogoColor;
     color.a = alpha;
-    GXSetChanMatColor(4, color);
-    GXLoadTexObj(texObj, 0);
+    GXSetChanMatColor(GX_COLOR0A0, color);
+    GXLoadTexObj(&texObj, GX_TEXMAP0);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
-    GXSetVtxDesc(13, 1);
-    GXSetVtxAttrFmt(0, 13, 1, 4, 0);
-    GXBegin(0x80, 0, 4);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     {
         float left = 117.0f;
         float top = 154.0f;
@@ -2170,36 +2108,36 @@ inline void clCSPartsNamco::Draw() {
 
     NamCamTexture_ctor(&tex);
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
-    GXSetZMode(0, 7, 1);
+    GXSetZMode(0, GX_ALWAYS, 1);
     GXSetZCompLoc(0);
-    GXSetBlendMode(1, 4, 5, 0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
-    GXSetProjection(proj, 1);
+    GXSetProjection(proj, GX_ORTHOGRAPHIC);
     Vec3f eye = kNamcoCamEye;
     Vec3f up = kNamcoCamUp;
     Vec3f target = kNamcoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
-    GXSetCurrentMtx(0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
+    GXSetCurrentMtx(GX_PNMTX0);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetNumTevStages(1);
     GXSetNumChans(1);
-    GXSetTevOp(0, 1);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-    GXColorB color = kNamcoLogoColor;
+    GXSetTevOp(GX_TEVSTAGE0, GX_DECAL);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+    GXColor color = kNamcoLogoColor;
     color.a = alpha;
-    GXSetChanMatColor(4, color);
-    GXLoadTexObj(texObj, 0);
+    GXSetChanMatColor(GX_COLOR0A0, color);
+    GXLoadTexObj(&texObj, GX_TEXMAP0);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
-    GXSetVtxDesc(13, 1);
-    GXSetVtxAttrFmt(0, 13, 1, 4, 0);
-    GXBegin(0x80, 0, 4);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     {
         float left = 117.0f;
         float top = 154.0f;
@@ -2446,35 +2384,35 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     float proj[4][4];
     float view[3][4];
 
-    GXSetZMode(0, 7, 1);
+    GXSetZMode(0, GX_ALWAYS, 1);
     GXSetZCompLoc(0);
-    GXSetBlendMode(1, 4, 5, 0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
-    GXSetProjection(proj, 1);
+    GXSetProjection(proj, GX_ORTHOGRAPHIC);
     Vec3f eye = kTitleCamEye;
     Vec3f up = kTitleCamUp;
     Vec3f target = kTitleCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
-    GXSetCurrentMtx(0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
+    GXSetCurrentMtx(GX_PNMTX0);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
     GXSetNumChans(1);
-    GXSetTevOp(0, 4);
-    GXSetTevOrder(0, 0xFF, 0xFF, 4);
-    GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-    GXColorB color = {0, 0, 0, 0};
+    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+    GXColor color = {0, 0, 0, 0};
     color.r = r;
     color.g = g;
     color.b = b;
     color.a = a;
-    GXSetChanMatColor(4, color);
+    GXSetChanMatColor(GX_COLOR0A0, color);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
-    GXBegin(0x80, 0, 4);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition2f32(x, y);
     GXPosition2f32(x + w, y);
     GXPosition2f32(x + w, y + h);
@@ -2725,10 +2663,10 @@ void clCSPartsSales2::Update() {
             if (eff != 0) {
                 Vec pos = *(const Vec *)&kSales2ZeroPos;
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
-                    void *jobj = ResolveJointByName(this->models[this->mode], (char *)this->script[this->scriptIdx].joint);
+                    HSD_JObj *jobj = ResolveJointByName(this->models[this->mode], (char *)this->script[this->scriptIdx].joint);
                     if (jobj != 0) {
-                        HSD_JObjSetupMatrix((HSD_JObj *)jobj);
-                        Mtx44_GetTranslation_RowMajor(&pos, ((HSD_JObj *)jobj)->mtx);
+                        HSD_JObjSetupMatrix(jobj);
+                        Mtx44_GetTranslation_RowMajor(&pos, jobj->mtx);
                         Vec3_Copy(&((DrawEffect *)eff)->pos, &pos);
                     }
                 }
@@ -2786,7 +2724,7 @@ void clCSPartsSales2::Update() {
         Vec to;
         for (i = 0; i < 11; i++) {
             if (this->drivers[i] != 0) {
-                void *jobj = 0;
+                HSD_JObj *jobj = 0;
                 if (this->models[this->mode] != 0) {
                     jobj = ResolveJointByName(this->models[this->mode], (char *)g_salesKarts[i].joint);
                 }
@@ -2797,8 +2735,8 @@ void clCSPartsSales2::Update() {
                     int col;
                     Mtx44_GetTranslation_RowMajor(&from, this->mtx[i]);
                     yaw0 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
-                    HSD_JObjSetupMatrix((HSD_JObj *)jobj);
-                    PSMTXCopy(((HSD_JObj *)jobj)->mtx, this->mtx[i]);
+                    HSD_JObjSetupMatrix(jobj);
+                    PSMTXCopy(jobj->mtx, this->mtx[i]);
                     Mtx44_GetTranslation_RowMajor(&to, this->mtx[i]);
                     yaw1 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
                     dist = Vec3_DistanceSqrt(&from, &to);
@@ -3171,7 +3109,7 @@ extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode) {
 }
 clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     TextPanelIds ids = TextPanelSpriteIds();
-    char *info;
+    AmInfo *info;
 
     SpriteHandle_ResetAll();
     done = 0;
@@ -3188,8 +3126,8 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     text[0].font = 0;
     text[1].font = 0;
     info = AmSys_GetInfo();
-    TexMgr_SetTexture(&text[0], "MAIN  BD ID %s", info + 0x18);
-    TexMgr_SetTexture(&text[1], "MEDIA BD ID %s", info + 0x2C);
+    TexMgr_SetTexture(&text[0], "MAIN  BD ID %s", info->serial);
+    TexMgr_SetTexture(&text[1], "MEDIA BD ID %s", info->mbSerial);
     state = st;
     timer = 0;
     switch (st) {
@@ -3660,7 +3598,7 @@ void clCSSceneAttract::Update() {
             scene = new clCSPartsNamcam;
             break;
         case 8:
-            scene = (clTaskInterface *)clCSPartsPlayDemo_Create((void *)demoIndex);
+            scene = (clTaskInterface *)clCSPartsPlayDemo_Create(demoIndex);
             if (++demoIndex >= 4) {
                 demoIndex = 0;
             }
@@ -3748,7 +3686,7 @@ clCSPartsSales::clCSPartsSales(int a)
 {
     unsigned int j;
     int i;
-    char *font;
+    AmInfo *info;
 
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
@@ -3812,9 +3750,9 @@ clCSPartsSales::clCSPartsSales(int a)
     arr = new TextManager[2];
     arr[0].font = 0;
     arr[1].font = 0;
-    font = AmSys_GetInfo();
-    TexMgr_SetTexture(&arr[0], "MAIN  BD ID %s", font + 0x18);
-    TexMgr_SetTexture(&arr[1], "MEDIA BD ID %s", font + 0x2C);
+    info = AmSys_GetInfo();
+    TexMgr_SetTexture(&arr[0], "MAIN  BD ID %s", info->serial);
+    TexMgr_SetTexture(&arr[1], "MEDIA BD ID %s", info->mbSerial);
     list = new SprScene;
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {
@@ -4022,7 +3960,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
         scene = new clCSPartsNamcam2;
         break;
     case 5:
-        scene = (clTaskInterface *)clCSPartsPlayDemo_Create(arg);
+        scene = (clTaskInterface *)clCSPartsPlayDemo_Create((int)arg);
         break;
     case 6:
         scene = clCSPartsExplain_Create();

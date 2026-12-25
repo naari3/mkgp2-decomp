@@ -37,7 +37,9 @@ unsigned char CreditMgr_TryConfirmPlay(int slot);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern unsigned char g_noCreditAtTitle;
+#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c is C, which has no bool, and defines an unsigned char */
+extern bool g_noCreditAtTitle;
+#endif
 #ifdef __cplusplus
 }
 #endif
