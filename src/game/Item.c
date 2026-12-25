@@ -1979,7 +1979,7 @@ C_REGION_END
 #include "game/types/RaceContextSlot.h"
 
 extern "C" {
-extern ItemClassRow g_itemClassTable[];
+#include "game/ItemClassTable.h"
 extern unsigned char g_finalLapCoinJumpEnabled;
 
 extern int ItemAlias_SourceToDest(unsigned char id);

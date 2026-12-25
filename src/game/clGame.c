@@ -4585,7 +4585,7 @@ void ProcessSystemTick(const char *msg) {
  * first call also resets the ranking table. */
 
 
-extern unsigned char g_cardUse;
+#include "game/ItemSelectAllowedPrivate.h"
 extern unsigned char clGame_bss_806D12AE;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
