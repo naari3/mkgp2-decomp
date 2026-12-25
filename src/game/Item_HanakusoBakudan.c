@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemPlaceSprite.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -196,19 +197,16 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            Item_HitOff(self);
-            Item_React(self, 7);
+            Item_HitOffAndReact(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                Item_HitOff(self);
-                Item_React(self, 8);
+                Item_HitOffAndReact(self, 8);
             }
         } else {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
         }
         break;
     }
@@ -258,7 +256,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

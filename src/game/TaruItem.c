@@ -410,7 +410,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     if (state->u00.matrixEnabled) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);

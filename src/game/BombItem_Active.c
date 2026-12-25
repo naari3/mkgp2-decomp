@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
@@ -151,8 +152,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+                Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -203,8 +203,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            Item_HitOff(self);
-            Item_React(self, 0);
+            Item_HitOffAndReact(self, 0);
             return;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
@@ -241,8 +240,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                     }
                 }
             } else {
-                Item_HitOff(self);
-                Item_React(self, 9);
+                Item_HitOffAndReact(self, 9);
                 return;
             }
         }
@@ -321,7 +319,7 @@ void BombItem_Update(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     rotation = item->rotation;
     position = item->position;
     SpriteSlot_SetTransform(&item->sprite, &position, &rotation, item->scale);

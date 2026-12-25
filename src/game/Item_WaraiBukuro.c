@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
@@ -78,8 +79,7 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&w->offset, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         Item_StartSpriteAnim(self, 0);
@@ -142,8 +142,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
     }
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->fx = (void *)DrawEffect_SpawnDirect(VfxLaughInner_Tick);
         w->timers[1] = 10;
         Item_NextStep(self);
@@ -395,8 +394,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->offset);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->offset);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -464,8 +462,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                Item_PopUp(self, 0.2f);
+                Item_KnockUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_StartSpriteAnim(self, 0);
                 Item_React(self, 4);
@@ -481,13 +478,11 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->u14.groundY)) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }
@@ -572,7 +567,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     scale = sScaleInit;
     if (self->sprite.anim == 1) {

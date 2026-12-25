@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -128,8 +129,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            Item_BeginFadeIn(self);
+            Item_ShowFadingIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(0.5f, 2.8797927f, 1.6666666f, self, 1);
@@ -138,8 +138,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -208,8 +207,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                Item_PopUp(self, 0.1f);
+                Item_KnockUp(self, 0.1f);
                 se = self->position;
                 SoundMgr_PlaySE_Positional(0xCB, se, 0);
                 Item_React(self, 4);
@@ -220,18 +218,15 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(0.1f, 2.0f, self, n, 0xCB, 2);
-            Item_HitOff(self);
-            Item_React(self, 7);
+            Item_HitOffAndReact(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (sub->timers[1] == 0) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }
@@ -342,7 +337,7 @@ void Item_Tick_PetitMonster(ItemObject *self)
         }
         sub->timers[0] = 30;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);

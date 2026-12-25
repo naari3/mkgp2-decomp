@@ -7,6 +7,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemTracker.h"
 #include "game/types/ItemObject.h"
@@ -81,8 +82,7 @@ static void PowItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
                                 &self->hitBy->position);
         sub->timers[0] = 0x1e;
@@ -104,8 +104,7 @@ static void PowItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         sub->u14.groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
@@ -379,8 +378,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
              * each of the 28 declaration positions it is 61 lines or more. */
             sub->child = (ItemObject *)(long)(j = 0);
             if (self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                Item_PopUp(self, 0.2f);
+                Item_KnockUp(self, 0.2f);
                 posD = self->position;
                 SoundMgr_PlaySE_Positional(0x8e, &posD, 0);
                 posE = self->position;
@@ -566,7 +564,7 @@ void PowItem_Update(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     if (sub->u00.matrixEnabled != 0) {
         Matrix4_Identity(mtx);
         Mtx44_Scale_Uniform(self->scale, mtx, mtx);

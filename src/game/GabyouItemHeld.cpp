@@ -92,8 +92,7 @@ static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         context->u14.angle = 0.0f;
         context->u18.tetherScale = item->scale;
         ++item->step;
@@ -673,7 +672,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
     switch (item->kind) {

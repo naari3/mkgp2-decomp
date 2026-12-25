@@ -12,6 +12,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -179,8 +180,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            Item_BeginFadeIn(self);
+            Item_ShowFadingIn(self);
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
         case 1:
@@ -190,8 +190,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, (-0.17453289f), self, &sub->anchor);
+                Item_DetachAndLaunch(self, 5.0f, (-0.17453289f), &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
@@ -383,7 +382,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);

@@ -101,7 +101,12 @@ void clCab::Draw()
  * out blocks give accel r4 / brake r5 / steer r3 / temp r0.
  * Without the pragma, 9 words off in every form tried: member function, free
  * function with a `self` parameter, the volume half or the pad half (or
- * both) in an inline helper, a block-local copy of `this` (12-23). */
+ * both) in an inline helper, a block-local copy of `this` (12-23).
+ * 12-25: matches without the pragma when the function begins with (or has
+ * after the four loads) an unused intrinsic result, `float d =
+ * __fabs(0.0f);`: the dead instruction gives a second scheduling pass, as
+ * in clWarpAutoRun's constructor. 90 other statements without code (unused
+ * locals, casts, empty loops and branches, temporaries) do not. */
 #pragma scheduling 603
 int clCab::Update()
 {

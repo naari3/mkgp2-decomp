@@ -1240,7 +1240,7 @@ the class data only has to come last, which it does. Flags as before plus
   slot.** The old autodata array was 9 words; the vtable is 8
   (`symbols.txt` size changed to 0x20, else dtk refuses a split ending
   inside it). 0x804EDD50 starts the time-attack result unit: its first
-  object `clCSSceneAccoladeTA_data_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
+  object `g_accoladeKanaMarkTables` is the 12-word array that `fn_8021ED1C.cpp` (the
   `.ctors` entry of that unit) fills at start-up.
 - The table `g_contPlayerIconKeyByState` (values of sprite key 0x157A per icon state) is
   defined in the unit; with `-rostr` it lands in front of the two names as
@@ -2329,7 +2329,7 @@ RankingCtorTables_801D286C.h are gone.
   three zero tables, six more zero words) and `autodata/rodata_8039C600.c`
   (the three names and a zero word). Nothing references them, so
   `config/GNLJ82/config.yml` lists both under `force_active` (the first use
-  of that key). The clMenuNode record is renamed `global:clFlowBtPlease_data_806CFE88` so
+  of that key). The clMenuNode record is renamed `global:clMenuNode_RTTI_806CFE88` so
   the base lists can point at it. A real inline definition would need our
   mwld to zero-fill dropped weak tables instead of removing them, and the
   records would still come out of a GC/1.3.2 compile.

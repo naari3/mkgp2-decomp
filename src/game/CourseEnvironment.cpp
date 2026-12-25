@@ -318,7 +318,13 @@ void PSMTXCopy(void *, void *);
 void Occluder_FreeAll();
 #include "game/clGame.h"
 void TransparentDraw_RemoveByOwner(void *);
-extern CourseSubsystem *g_specialFaceMesh;
+/* The special-face manager (game/types/clPlaneHitManager.h) as far as this
+ * unit uses it: the header needs <vector>, which this unit cannot include. */
+class clPlaneHitManager {
+public:
+    virtual ~clPlaneHitManager();
+};
+extern clPlaneHitManager *g_specialFaceMesh;
 void WarpDashMgr_Cleanup();
 void ShadowAreaMgr_Destroy();
 const char **GetJointNameTable();
@@ -770,7 +776,7 @@ CourseEnvironment::~CourseEnvironment() {
     ProcessSystemTick(0);
     TransparentDraw_RemoveByOwner(this->archiveRegistration);
     delete this->archive; this->archive = 0;
-    if (g_specialFaceMesh) g_specialFaceMesh->Destroy(1);
+    delete g_specialFaceMesh;
     g_specialFaceMesh = 0;
     WarpDashMgr_Cleanup(); ShadowAreaMgr_Destroy();
     ProcessSystemTick(0);

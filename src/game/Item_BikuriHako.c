@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
@@ -181,8 +183,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         case 0:
             switch (self->subStep) {
             case 0:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                Item_BeginFadeIn(self);
+                Item_ShowFadingIn(self);
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
@@ -191,8 +192,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 case 1:
                     self->sprite.animated = 1;
                     sub->launch = 0;
-                    SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                    Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+                    Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
                     Item_NextStep(self);
                     break;
                 case 2:
@@ -263,7 +263,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
@@ -75,8 +76,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->tether = 0.0f;
         w->tetherScale = self->scale;
         Enraku_KillSmoke(w);
@@ -162,8 +162,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+                Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
                 Item_NextStep(self);
                 break;
             case 2:
@@ -201,8 +200,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            Item_HitOff(self);
-            Item_React(self, 0);
+            Item_HitOffAndReact(self, 0);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -245,13 +243,11 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
                 return;
             }
         } else {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }
@@ -349,7 +345,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (w->eff != 0) {

@@ -1,5 +1,6 @@
 /* ---- Item_GunyaGummi.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
@@ -317,8 +318,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-            Item_PopUp(self, 0.05f);
+            Item_KnockUp(self, 0.05f);
             sePos = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
             Item_React(self, 4);
@@ -338,15 +338,13 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOff(self);
-        Item_React(self, 9);
+        Item_HitOffAndReact(self, 9);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOff(self);
-    Item_React(self, 5);
+    Item_HitOffAndReact(self, 5);
 }
 
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
@@ -414,8 +412,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
                 AnimStatePool_Free(w->anim);
             }
             w->anim = 0;
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-            Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
+            Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->anchor);
             Item_NextStep(self);
             return;
         case 2:
@@ -490,7 +487,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

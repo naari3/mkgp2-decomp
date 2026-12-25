@@ -1,5 +1,7 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/GameIds.h"
@@ -68,8 +70,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
 static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&state->anchor, &self->position, &self->hitBy->position);
         state->timers[0] = 30;
         self->step++;
@@ -280,7 +281,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if (self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
+            Item_ApplyHitImpulse(self);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
@@ -349,8 +350,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         case 0:
             switch (self->subStep) {
             case 0:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                Item_BeginFadeIn(self);
+                Item_ShowFadingIn(self);
                 self->subStep++;
                 break;
             case 1:
@@ -412,7 +412,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     transformRot = self->rotation;
     transformPos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &transformPos, &transformRot, self->scale);

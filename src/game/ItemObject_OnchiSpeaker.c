@@ -1,5 +1,7 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/ItemLaunchInline.h"
+#include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
@@ -52,8 +54,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *stat
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         Item_StartSpriteAnim(item, 0);
         Vec3_Subtract_DestFirst(&state->delta, &item->position, &item->hitBy->position);
         state->timer = 30;
@@ -71,8 +72,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, OnchiSpeakerTickState *s
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         Item_StartSpriteAnim(item, 0);
         state->height = 0.0f;
         state->lift = item->scale;
@@ -107,8 +107,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(item, 2);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-            item->sprite.castShadow = 0;
+            Item_StopNoShadow(item);
             state->u14.t = 0.0f;
             state->u18.angle = 0.0f;
             state->timers[0] = 1800;
@@ -314,8 +313,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             case 1:
                 item->sprite.animated = 1;
                 state->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, item, &state->anchor);
+                Item_DetachAndLaunch(item, 5.0f, 0.0f, &state->anchor);
                 Item_NextStep(item);
                 break;
             case 2:
@@ -352,8 +350,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit, 0);
             state->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
-            Item_HitOff(item);
-            Item_React(item, 0);
+            Item_HitOffAndReact(item, 0);
             return;
         }
         case 2:
@@ -378,8 +375,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             Item_HitOff(item);
             if (item->hitSource == 1) {
                 PlayImpactSound(item);
-                Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                Item_PopUp(item, 0.2f);
+                Item_KnockUp(item, 0.2f);
                 Item_React(item, 4);
             } else {
                 Item_React(item, 6);
@@ -393,13 +389,11 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
-            Item_HitOff(item);
-            Item_React(item, 9);
+            Item_HitOffAndReact(item, 9);
             return;
         }
         if (state->timers[0] == 0) {
-            Item_HitOff(item);
-            Item_React(item, 5);
+            Item_HitOffAndReact(item, 5);
         }
         break;
     }
@@ -456,7 +450,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
         Item_Dispose(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
+    Item_Move(item);
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
     if (*(signed char *)&item->sprite.animated) {

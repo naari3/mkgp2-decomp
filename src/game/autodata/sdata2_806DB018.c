@@ -16,35 +16,35 @@ extern char g_accoladeKeysLower[];
 
 
 /* decl: unsigned int */
-void *const lbl_806DB018[1] = {
+void *const g_accoladeKeysHiraganaPtr[1] = {
     (void *)&g_accoladeKeysHiragana
 };
 /* decl: unsigned int */
-void *const lbl_806DB01C[1] = {
+void *const g_accoladeKeysHiraganaDakutenPtr[1] = {
     (void *)&g_accoladeKeysHiraganaDakuten
 };
 /* decl: unsigned int */
-void *const lbl_806DB020[1] = {
+void *const g_accoladeKeysHiraganaHandakutenPtr[1] = {
     (void *)&g_accoladeKeysHiraganaHandakuten
 };
 /* decl: unsigned int */
-void *const lbl_806DB024[1] = {
+void *const g_accoladeKeysKatakanaPtr[1] = {
     (void *)&g_accoladeKeysKatakana
 };
 /* decl: unsigned int */
-void *const lbl_806DB028[1] = {
+void *const g_accoladeKeysKatakanaDakutenPtr[1] = {
     (void *)&g_accoladeKeysKatakanaDakuten
 };
 /* decl: unsigned int */
-void *const lbl_806DB02C[1] = {
+void *const g_accoladeKeysKatakanaHandakutenPtr[1] = {
     (void *)&g_accoladeKeysKatakanaHandakuten
 };
 /* decl: unsigned int */
-void *const lbl_806DB030[1] = {
+void *const g_accoladeKeysUpperPtr[1] = {
     (void *)&g_accoladeKeysUpper
 };
 /* decl: unsigned int */
-void *const lbl_806DB034[1] = {
+void *const g_accoladeKeysLowerPtr[1] = {
     (void *)&g_accoladeKeysLower
 };
 /* decl: float */

@@ -16,7 +16,7 @@ void operator delete(void *ptr);
 
 #include "game/types/SpecialFaceSource.h"
 
-struct SpecialFaceMesh;
+class clPlaneHitManager;
 
 extern "C" {
 clRom *g_romListHead;
@@ -24,7 +24,7 @@ clRom *g_romListTail;
 int g_romActiveCount;     /* live count */
 int g_romActiveCountPeak; /* peak count */
 unsigned char g_resourceLoadingFlag;
-extern SpecialFaceMesh *g_specialFaceMesh;
+extern clPlaneHitManager *g_specialFaceMesh;
 extern CollisionGlobals g_collisionData;
 int strcmp(const char *a, const char *b);
 #include "game/DVDLoad.h"
@@ -34,7 +34,7 @@ int strcmp(const char *a, const char *b);
 void HSD_ArchiveFree(void *archive);
 #include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive);
-void SpecialFaceMesh_AddFace(SpecialFaceMesh *mesh, SpecialFaceSource *face);
+void SpecialFaceMesh_AddFace(clPlaneHitManager *mesh, SpecialFaceSource *face);
 
 HSD_JObj *JObj_GetNext(HSD_JObj *self)
 {
@@ -202,9 +202,9 @@ extern "C" void Object_ReleaseAnimResource_Impl(clRom *p)
     p->archive = data;
 }
 
-static inline SpecialFaceMesh *SpecialFaceMesh_Get(void)
+static inline clPlaneHitManager *SpecialFaceMesh_Get(void)
 {
-    SpecialFaceMesh *m = g_specialFaceMesh;
+    clPlaneHitManager *m = g_specialFaceMesh;
     if (m == 0) {
         return 0;
     }
@@ -213,7 +213,7 @@ static inline SpecialFaceMesh *SpecialFaceMesh_Get(void)
 
 extern "C" int Collision_RegisterSpecialFaces(void)
 {
-    SpecialFaceMesh *mesh;
+    clPlaneHitManager *mesh;
     TerrainGrid *cd;
     int count;
     int i;

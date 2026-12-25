@@ -8,8 +8,8 @@ CourseEnvironment_rodata_802EB440	.rodata	0x90	3	0	src/game/CourseEnvironment_ta
 sHandledEffectItems	.rodata	0x98	1	0	src/game/car.cpp
 KartItem_PerFrameStep_rodata_802ED9F4	.rodata	0xc	1	0	src/game/car.cpp
 CardSaveData_Parser_rodata_80315378	.rodata	0x3fc	1	0	include/game/CardChecksumPoolPrivate.h
-CardSaveData_Parser_rodata_8031587C	.rodata	0xb0	1	0	include/game/CardChecksumPoolPrivate.h
-CardSaveData_Parser_rodata_8031592C	.rodata	0x18	1	0	include/game/CardChecksumPoolPrivate.h
+sItemPoolNormalAlias	.rodata	0xb0	1	0	include/game/CardChecksumPoolPrivate.h
+sItemPoolNamcoAlias	.rodata	0x18	1	0	include/game/CardChecksumPoolPrivate.h
 RankLog_rodata_8032697C	.rodata	0x30	0	0	src/game/RankLog_titles.inc
 DbgMenu_rodata_8032D270	.rodata	0x20	0	0	src/game/autodata/rodata_8032D098.c
 GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8	.rodata	0x3fc	1	0	src/game/Item.c src/game/autodata/rodata_8032D9C8.c
@@ -65,8 +65,8 @@ DebugOverlay_KartPhysics_rodata_8037DD78	.rodata	0x50	0	0	src/game/kartmove/Debu
 clFlowCard_rodata_80399870	.rodata	0x124	0	0	src/game/clFlowCard.cpp
 lbl_8039C600	.rodata	0x58	0	1	src/game/autodata/rodata_8039C600.c
 PlayerData_GrantItem_rodata_8039C718	.rodata	0x3fc	4	0	include/game/PlayerData_GrantItemPrivate.h src/game/PlayerData.cpp src/game/PlayerDataCard.cpp
-PlayerData_GrantItem_rodata_8039CC1C	.rodata	0xb0	1	0	src/game/PlayerData.cpp
-PlayerData_GrantItem_rodata_8039CCCC	.rodata	0x18	1	0	src/game/PlayerData.cpp
+g_grantItemPoolNormalAlias	.rodata	0xb0	1	0	src/game/PlayerData.cpp
+g_grantItemPoolNamcoAlias	.rodata	0x18	1	0	src/game/PlayerData.cpp
 lbl_8039E9A0	.rodata	0xc	0	0	src/game/clFlowKart_Init.c
 AI_CalcLapSpeedBonus_rodata_8039FD90	.rodata	0x438	0	0	include/game/AI_CalcLapSpeedBonus_pool.h
 clMnSelYes_DrawCredits_rodata_803C25A8	.rodata	0xa8	1	0	src/game/clMnYesNoWindow.cpp
@@ -165,7 +165,7 @@ clEzMenu_data_804E4D30	.data	0x20	0	0	include/game/types/clEzMenu.h
 clEzMenu_data_804E5050	.data	0xa8	2	0	include/game/types/clEzMenu.h src/game/clEzMenu.cpp
 clEzMenu_data_804E51A0	.data	0xa8	2	0	include/game/types/clEzMenu.h src/game/clEzMenu.cpp
 clTimeupDisp_data_804ECAC0	.data	0x14	0	0	include/game/FadeLogo.h
-clCSSceneAccoladeTA_data_804EDD50	.data	0x30	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKanaMarkTables	.data	0x30	0	0	src/game/clCSSceneAccoladeTA.cpp
 clCSSceneGetRace_data_804EDF08	.data	0xc	0	0	src/game/clCSSceneGetRace.cpp
 clRsContinue00_Update_data_804EEF78	.data	0xc	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
 clRsContinue00_Update_data_804EEF84	.data	0x14	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
@@ -181,10 +181,10 @@ GameModeBase_RTTI_806CF1A0	.sdata	0x8	0	0	src/game/autodata/sdata_806CF198.c
 RankLog_data_806CF228	.sdata	0x8	0	0	src/game/RankLog.cpp
 ShadowAreaMgr_data_806CF248	.sdata	0x8	0	0	src/game/RankLog.cpp
 data_8041A4F8_data_806CF324	.sdata	0x8	2	0	src/game/autodata/data_8041C7E0.c src/game/autodata/sdata_806CF2F8.c
-clFlowBtPlease_data_806CFE88	.sdata	0x8	3	0	src/game/PlayerData.cpp src/game/autodata/data_8049B550.c
+clMenuNode_RTTI_806CFE88	.sdata	0x8	3	0	src/game/PlayerData.cpp src/game/autodata/data_8049B550.c
 clJobRunner_RTTI_806CFE98	.sdata	0x8	0	0	src/game/PlayerData.cpp
 clJobRunner_RTTI_806CFEAC	.sdata	0x8	0	0	src/game/PlayerData.cpp
-data_8049B530_data_806CFEC0	.sdata	0x8	0	0	src/game/PlayerData.cpp
+clFlowProcess_RTTI_806CFEC0	.sdata	0x8	0	0	src/game/PlayerData.cpp
 clFlowProcess_RTTI_806CFED8	.sdata	0x8	0	0	src/game/PlayerData.cpp
 clSceneInterface_RTTI_806D0054	.sdata	0x8	0	0	include/game/MenuModeLane_private.h
 FlowTask_RTTI_806D02A0	.sdata	0x8	0	0	src/game/clMnYesNoWindow.cpp
@@ -205,11 +205,11 @@ VSMode_Init_bss_806D1304	.sbss	0x4	0	1	src/game/clGameBattle.cpp
 VSMode_Init_bss_806D1308	.sbss	0x4	0	1	src/game/clGameBattle.cpp
 BtMode_Init_bss_806D130C	.sbss	0x1	0	1	src/game/clGameBattle.cpp
 DemoFlow_ResetTwoFlags_bss_806D14A4	.sbss	0x4	0	1	src/game/DemoFlow_ResetTwoFlags.c
-clFlowCard_bss_806D1860	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clFlowCard_bss_806D1864	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clFlowCard_bss_806D1868	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clFlowCard_bss_806D186C	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clCSSceneAccoladeTA_bss_806D1A68	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
-clCSSceneAccoladeTA_bss_806D1A6C	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
-clCSSceneAccoladeTA_bss_806D1A70	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
-clCSSceneAccoladeTA_bss_806D1A74	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_flowCardKeysUpperDakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_flowCardKeysUpperHandakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_flowCardKeysLowerDakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_flowCardKeysLowerHandakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_accoladeKeysUpperDakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKeysUpperHandakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKeysLowerDakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKeysLowerHandakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp

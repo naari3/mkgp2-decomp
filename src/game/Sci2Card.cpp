@@ -29,11 +29,12 @@ int AmUart_GetRxCount(int ch, int *count);
 unsigned char AmUart_GetByte(int ch);
 
 /* Two named doubles that Sci2Port's inline constructor converts to bytes at
- * run time (lfd + fctiwz). They are declared here without a value so that
+ * run time (lfd + fctiwz): the UART divisor for 9600 baud, 16423200 /
+ * (16 * 9600) = 106.921875, and the same over 256 for its high byte. They are declared here without a value so that
  * the constructor cannot fold them; the definitions follow the singleton
  * pointer, which is their place in this file's .sdata2. */
-extern const double lbl_806D2EC0;
-extern const double lbl_806D2EC8;
+extern const double kSci2BaudDivisor;
+extern const double kSci2BaudDivisorHigh;
 
 }
 
@@ -42,8 +43,8 @@ extern const double lbl_806D2EC8;
 /* The singleton pointer opens this file's .sdata2: it is const (written
  * through a cast, see s_card below). */
 extern "C" Sci2Card *const g_sci2CardInstance = 0;
-const double lbl_806D2EC0 = 106.921875;
-const double lbl_806D2EC8 = 0.41766357421875;
+const double kSci2BaudDivisor = 106.921875;
+const double kSci2BaudDivisorHigh = 0.41766357421875;
 
 void Sci2Card::AllocAndOpenSci2()
 {

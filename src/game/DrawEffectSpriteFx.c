@@ -1,4 +1,5 @@
 #include <dolphin/gx/GXEnum.h>
+#include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
 #include "game/AnimState.h"
@@ -1777,7 +1778,7 @@ void KartAttachedSpin_Update(ItemObject *self)
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
         Vec3_Copy((&w->anchor), &kartPos);
     }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     SpriteSlot_SetTransform_ByValue__KartAttachedSpin_Update(&self->sprite, self->position, self->rotation, self->scale);
     if ((w->timers[0]) != 0) (w->timers[0])--;
     if ((w->timers[1]) != 0) (w->timers[1])--;
@@ -1874,7 +1875,7 @@ void CharaPop12_Update(ItemObject *self)
         return;
     }
     self->velocity.y += (-0.1f);
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    Item_Move(self);
     self->rotation.x = BuildOrientationFromYaw(self->rotation.x + (w->vel.x));
     self->rotation.y = BuildOrientationFromYaw(self->rotation.y + (w->vel.y));
     self->rotation.z = BuildOrientationFromYaw(self->rotation.z + (w->vel.z));
