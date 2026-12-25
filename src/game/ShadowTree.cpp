@@ -316,11 +316,11 @@ void Caster::Cull() {
 
 extern "C" {
 
-int ShadowTree_GetJObjCount(void) {
+int ShadowTree_GetJObjCount(void *renderer) {
     return g_shadowJObjCount;
 }
 
-int ShadowTree_GetDObjCount(void) {
+int ShadowTree_GetDObjCount(void *renderer) {
     return g_shadowDObjCount;
 }
 }
