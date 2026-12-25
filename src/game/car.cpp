@@ -44,7 +44,7 @@ int g_coinAlternatingSe[2] = { 7, 8 };
 extern void KartMovement_SetReverse(KartMovement *, int);
 #include "game/KartAudioChannel.h"
 #include "game/WrapInRange.h"
-extern void DebugOverlay_KartPhysics(KartMovement *physics);
+extern void DebugOverlay_KartPhysics(KartMovement *physics); /* kartmove/DebugOverlay_KartPhysics.cpp has no header */
 
 /* ---- was UseItem__11clCarObjectFif.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
 #include "game/types/C7ItemOwners.h"
@@ -124,7 +124,7 @@ extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 #include "game/ItemTracker.h"
 #include "game/ItemSelect.h"
 struct Matrix44;
-extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
+extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose); /* CarBodyDamage.cpp defines it with an FxMatrix pose */
 #include "game/KartItemRender.h"
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
 extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active); /* KartMovement.cpp's MovementInit view differs (see KartMovement_SetReverse) */
@@ -149,6 +149,8 @@ extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, int mode, float r, 
 extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, float r, float g, float b, unsigned char now);
 #define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
 #endif
+/* the runtime's __unexpected (no game header) and CollisionObject's
+ * constructor and destructor by their link names */
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
@@ -158,9 +160,9 @@ extern void __ct__15CollisionObjectFii(void *, int, int);
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
 #include "sysdolphin/baselib/fobj.h"
-extern void HSD_MtxGetRotation(void *, void *);
+extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
 #include "sysdolphin/baselib/random.h"
-extern int HSD_Randi(int range);
+extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_lakituDropStarted;
@@ -168,7 +170,7 @@ extern unsigned char g_lakituDropStarted;
 #include "game/types/clObjCollChecker.h"
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"
-extern class clShadowManager *g_shadowAreaMgr;
+extern class clShadowManager *g_shadowAreaMgr; /* no source unit defines it yet */
 
 /* the unit's first .data object (0x803F75D0) */
 short CarObject_HandleItemEffect_data_803F75D0[14] = {
@@ -392,6 +394,7 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 extern "C" {
 float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
 unsigned char CarObject_GetDrift(clCarObject *self, float *outTime);
+/* defined further down in this unit */
 void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -585,7 +588,7 @@ static const unsigned int sNoReflectItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_UNIBO, ITEM_PUMP, ITEM_MAGNET,
 };
 
-void *Quat_Dtor(void *self, short flag);
+void *Quat_Dtor(void *self, short flag); /* CmuQuat's out-of-line destructor (game/types/CmuQuat.h) by its link name */
 }
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 

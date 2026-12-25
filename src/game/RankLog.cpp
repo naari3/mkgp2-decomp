@@ -322,12 +322,15 @@ int g_prevPrevRaceResult = -1;
 int g_rankLogPrevZone = -1;
 extern TitleCheckFn g_bonusCupTitleChecks[1];
 extern TitleCheckFn g_otherModeTitleChecks[1];
+/* TitleCheck_AlwaysFalse and the checks below are defined further down, in
+ * RankLog_titlecheck.inc; these tables and accessors come first. */
 unsigned char TitleCheck_AlwaysFalse(void);
 TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
 TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
 #define PLAYERDATA_GETSTREAK_SCHAR
 #include "game/PlayerDataCard.h"
 
+/* defined in RankLog_titlecheck.inc, further down */
 int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);

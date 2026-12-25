@@ -233,7 +233,6 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 #include "game/DrawEffectHitFx.h"
 
 
-extern float KartCharacterParam_GetFxSizeFactor(struct KartDriver *driver);
 
 
 
@@ -323,7 +322,6 @@ static inline void GrowToLimit(float *value, float step, float limit) {
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 
-extern float KartCharacterParam_GetBoostFxSizeFactor(struct KartDriver *driver);
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
