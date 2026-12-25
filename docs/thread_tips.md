@@ -7041,6 +7041,18 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## Item_SetStep; adding an inline to a users-only header is fine (12-25 02:05Z, fable thread)
+
+`item->step = n; item->subStep = 0;` is `Item_SetStep(item, n)` in
+`game/ItemStateInline.h` at 17 of its 29 places; the other 12
+(BananaTriple 3, ItemObject_ChainShellPair 3, Item_PrincessBird 3,
+Item_BossGaraga, Item_ItemFuuinMisile, StarItem) give a different object
+and stay written out. Adding this fourth inline to ItemStateInline.h
+(59 users, none of them a header) moved @N keys in 39 units and
+`fix_at_keys.py` on all users brought main.dol back to identical in one
+pass. So the MenuInput.h failure below is about a header that other
+headers include, not about the number of users.
+
 ## Item_BeginFadeIn (12-25 02:00Z, fable thread)
 
 `item->sprite.animated = 1; item->sprite.alpha = 0.0f;` is written the same

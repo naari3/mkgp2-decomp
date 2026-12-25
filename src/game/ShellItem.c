@@ -130,8 +130,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         Vec3_AddNormalizedXZ(self, &sub->vel.x, sub->anchor);
         if (sub->timers[0] == 0) {
-            self->step = 2;
-            self->subStep = 0;
+            Item_SetStep(self, 2);
         }
         break;
     case 2:
@@ -247,8 +246,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
-            self->step = 2;
-            self->subStep = 0;
+            Item_SetStep(self, 2);
             return;
         }
         self->step = (unsigned char)self->step + 1;

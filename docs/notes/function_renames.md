@@ -1661,6 +1661,13 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Item_SetStep (12-25 02:05Z, fable thread)
+
+New inline `Item_SetStep(ItemObject *item, int step)` (`step = n; subStep =
+0;`) in `include/game/ItemStateInline.h`, used at 17 places in 11 item
+units. No function renamed or moved. Units the port patches (GabyouItem.cpp,
+GabyouItemHeld.cpp, MukadeItem.c): failing hunk counts unchanged.
+
 ## Item_BeginFadeIn (12-25 02:00Z, fable thread)
 
 New header `include/game/ItemSpriteInline.h` with the inline

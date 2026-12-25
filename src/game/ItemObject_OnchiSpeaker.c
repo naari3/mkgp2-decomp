@@ -177,8 +177,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
             if (input->mask & 0x00010000ULL) {
                 DrawEffect_Free(state->effect);
                 state->effect = 0;
-                item->step = 2;
-                item->subStep = 0;
+                Item_SetStep(item, 2);
             }
         }
         break;

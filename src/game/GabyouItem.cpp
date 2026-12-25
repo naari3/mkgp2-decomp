@@ -329,8 +329,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             item->scale=2.0f;
             item->sprite.alpha=1.0f;
             item->sprite.animated=1;
-            item->step=2;
-            item->subStep=0;
+            Item_SetStep(item, 2);
             return;
         }
         ++item->step;

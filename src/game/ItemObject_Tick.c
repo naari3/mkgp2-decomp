@@ -183,8 +183,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.alpha = 0.0f;
                     if (w->blast != 0) {
-                        self->step = 1;
-                        self->subStep = 0;
+                        Item_SetStep(self, 1);
                     } else {
                         if (w->sePlaying != 0) {
                             SoundMgr_StopSE_OrSpecial(0xBF, 0);

@@ -298,8 +298,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             if (ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0)) {
-                self->step = 3;
-                self->subStep = 0;
+                Item_SetStep(self, 3);
             } else {
                 self->hitState = ITEMHIT_OFF;
                 Item_React(self, 9);

@@ -271,8 +271,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 1;
-            self->step = 2;
-            self->subStep = 0;
+            Item_SetStep(self, 2);
             break;
         }
         Item_NextStep(self);

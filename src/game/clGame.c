@@ -4485,7 +4485,9 @@ clGame::clGame() {
      * or `->driverId` before the loop from 0 (one store too many); the
      * character id as a second counter or as the index with `[id - 1]`
      * (73 lines or longer); a walking pointer (three instructions
-     * longer). */
+     * longer). 12-25: the five stores as an inline taking the index or
+     * the slot pointer, called from the plain loop (and for slot 7), and
+     * a do-while from 0 all differ the same way. */
     g_raceKartSlots[0].driverId = 6;
     g_raceKartSlots[slot].charId = 1;
     g_raceKartSlots[slot].unused08 = 1;

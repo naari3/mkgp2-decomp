@@ -370,7 +370,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             if (collision == 4) RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            if (collision == 1) { item->step = 3; item->subStep = 0; return; }
+            if (collision == 1) { Item_SetStep(item, 3); return; }
             if (collision == 2) { Recover(item, 1); return; }
             Recover(item, 3);
             return;

@@ -31,8 +31,7 @@ extern const Vec g_mukadeBindRotation;
 /* Enter the retreat phase with the requested number of remaining tethers. */
 static inline void MukadeItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
 {
-    item->step = 2;
-    item->subStep = 0;
+    Item_SetStep(item, 2);
     state->u00.count = count;
 }
 
@@ -133,8 +132,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
                 break;
             case 4:
                 RaceVoice_OnItemResult4(state->driver, state->target);
-                item->step = 3;
-                item->subStep = 0;
+                Item_SetStep(item, 3);
                 return;
             case 5:
                 MukadeItem_BeginRetreat(item, state, 1);
@@ -213,8 +211,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             item->scale = 3.0f;
             item->sprite.alpha = 1.0f;
             item->sprite.animated = 1;
-            item->step = 2;
-            item->subStep = 0;
+            Item_SetStep(item, 2);
             break;
         }
         Item_NextStep(item);

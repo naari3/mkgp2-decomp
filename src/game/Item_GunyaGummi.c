@@ -345,8 +345,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         sePos2 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
-        self->step = 2;
-        self->subStep = 0;
+        Item_SetStep(self, 2);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
