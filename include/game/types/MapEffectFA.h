@@ -13,11 +13,20 @@ struct MapEffectPart {
     float time, x, scale, y;
 };
 struct MapEffectFA {
+    /* Idle until active, the appear fade, the cast (it releases at phase
+     * 210, the sound plays once), the fade out; LOOP is never entered. */
+    enum State {
+        STATE_IDLE = 0,
+        STATE_APPEAR = 1,
+        STATE_LOOP = 2,
+        STATE_CAST = 3,
+        STATE_FADE_OUT = 4
+    };
     Vec3f position;
     float radius;
     unsigned char active, released;
     char pad12[2];
-    int state;
+    int state;  /* enum State */
     float timer, phase, alpha, yaw;
     unsigned char soundPlayed;
     char pad29[3];
