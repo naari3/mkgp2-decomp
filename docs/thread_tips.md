@@ -12814,6 +12814,27 @@ The section below is the state before this; its "Left" item is solved.
   in the file), but the vtables get key functions and come out after
   clCSPartsNamcam2's, where the image has them before.
 
+## clFlowCard owns its pool: put everything back as literals at once (12-25 17:40Z)
+
+autodata/sdata2_806D9988.c (73 objects) is gone. Earlier tries moved the pool in
+as named objects and failed on the values the compiler makes itself. What
+worked was the opposite, in one step for the unit and all its .hpp files:
+
+- every float, double and short string became a literal, including the empty
+  string (`errTex("")`) and the short captions in the tables; literals in a
+  table are numbered where the table is, literals in functions in generation
+  order;
+- objects that the code really indexes or points at (the eight keyboard
+  pointers, the three two-element caption arrays) are `const` definitions at
+  the place their address says: behind the caption tables, in front of the
+  first function that is generated;
+- then compare the raw .sdata2 with the image. Values that only we have come
+  from weak functions the linker drops (ChoicePanel, std::sqrtf) and drop with
+  them; only the order of the rest counts.
+
+The data keys in tools/extab_user_renames.json have to be renumbered
+afterwards (literals take `@N` numbers), or tools/data_key_check.py lists them.
+
 ## car.cpp: the source runs backwards (12-25)
 
 car.cpp needed 95 extab order entries, 31 data order entries, two

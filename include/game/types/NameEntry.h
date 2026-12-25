@@ -5,8 +5,8 @@
  * screen itself (game/clFlowCard.cpp has the members, in
  * game/flowcard/name_entry.hpp; clCSSceneAccoladeTA.cpp creates one).
  * Declare before including: OwnedSprite (std::auto_ptr<Sprite>), FadeObj
- * (nsMenuUtil::clMenuNode), lbl_806D9A74 (0.0f), and for the inline
- * destructor SetInput, g_flowCardFader and SetRumbleOutput. */
+ * (nsMenuUtil::clMenuNode), and for the inline destructor SetInput,
+ * g_flowCardFader and SetRumbleOutput. */
 #include "game/types/KeyBoard.h"
 
 extern "C" int Glyph_GetLargeResource(unsigned short code);
@@ -27,7 +27,7 @@ struct NameKey {
         lit = 1;
         blink = 0;
         sel = 1;
-        t = lbl_806D9A74;
+        t = 0.0f;
     }
     void Deselect() {
         lit = 0;
@@ -36,8 +36,8 @@ struct NameKey {
     NameKey(short px, short py, unsigned short c) : x(px), y(py), code(c), res(0x2B00), lit(0) {
         blink = 1;
         sel = 0;
-        t = lbl_806D9A74;
-        t2 = lbl_806D9A74;
+        t = 0.0f;
+        t2 = 0.0f;
         if (code == 9) {
             res = 0x2B00;
         } else if (code == 0x8140) {

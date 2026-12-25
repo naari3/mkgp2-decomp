@@ -2853,9 +2853,6 @@ game/clFlowEntry.cpp:
 	.sdata      start:0x806CFD80 end:0x806CFD90
 	.sdata2     start:0x806D9960 end:0x806D9988
 
-game/autodata/sdata2_806D9988.c:
-	.sdata2     start:0x806D9988 end:0x806D9AF0
-
 game/clFlowCard.cpp:
 	extab       start:0x800131A4 end:0x80013D9C
 	extabindex  start:0x80027A04 end:0x80027D10
@@ -2866,6 +2863,7 @@ game/clFlowCard.cpp:
 	.bss        start:0x806792B8 end:0x806792D8
 	.sdata      start:0x806CFD90 end:0x806CFDB0
 	.sbss       start:0x806D1860 end:0x806D1878
+	.sdata2     start:0x806D9988 end:0x806D9AF0
 
 game/clFlowClass.cpp:
 	extab       start:0x80013D9C end:0x80013E64

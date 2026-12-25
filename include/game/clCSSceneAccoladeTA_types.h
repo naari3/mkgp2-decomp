@@ -334,7 +334,6 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 /* After clMenuNode is complete: ~NameEntry deletes its nodes through the
  * virtual destructor. */
-extern "C" const float lbl_806D9A74;
 #include "game/types/NameEntry.h"
 
 struct FadeText : FadeObj {

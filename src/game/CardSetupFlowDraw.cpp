@@ -103,7 +103,6 @@ static inline void SetInput(unsigned char enabled) {
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef PrintOwn<Sprite> OwnedSprite;
-extern "C" const float lbl_806D9A74;
 #include "game/types/NameEntry.h"
 struct clRsCard : clSceneInterface {
     /* Steps of the card setup: read the card, then ask whether to save

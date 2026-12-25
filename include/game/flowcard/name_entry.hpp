@@ -8,13 +8,13 @@
 
 /* ASSUMED place: the target has this constructor at the end of this
  * header's .text, behind NameEntry's constructor. */
-inline FadeTrack::FadeTrack() : speed(lbl_806D9A74), t(lbl_806D9A74) {}
+inline FadeTrack::FadeTrack() : speed(0.0f), t(0.0f) {}
 
 inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(STATE_OPEN), mode((unsigned char)ascii == 1 ? 0 : 2),
-      col(0), row(0), timeLeft(lbl_806D9A7C) {
+      col(0), row(0), timeLeft(99.0f) {
     Sprite *f = frame.get();
-    f->x = lbl_806D9A2C;
-    f->y = lbl_806D9A80;
+    f->x = 320.0f;
+    f->y = 311.0f;
     FlowGuide_Open(0x1AD8);
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 15; j++) {
@@ -28,54 +28,54 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     {
         s = new Sprite(0x3F, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A84;
-        s->y = lbl_806D9A40;
-        s->scaleX = lbl_806D9A88;
-        s->scaleY = lbl_806D9A88;
+        s->x = 600.0f;
+        s->y = 300.0f;
+        s->scaleX = 0.9f;
+        s->scaleY = 0.9f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
         s = new Sprite(0x4A, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A90;
-        s->y = lbl_806D9A48;
+        s->x = 147.0f;
+        s->y = 450.0f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
         s = new Sprite(0x75, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A94;
-        s->y = lbl_806D9A98;
+        s->x = 269.0f;
+        s->y = 454.0f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
         s = new Sprite(0x74, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A9C;
-        s->y = lbl_806D9A98;
+        s->x = 407.0f;
+        s->y = 454.0f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
-        r = new ResNode(lbl_806D9AA0, lbl_806D9AA4, 0x1875, 7, 30);
-        r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        r = new ResNode(195.0f, 452.0f, 0x1875, 7, 30);
+        r->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(r);
     }
     {
-        r = new ResNode(lbl_806D9AA8, lbl_806D9AA4, 0x1873, 7, 30);
-        r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        r = new ResNode(329.0f, 452.0f, 0x1873, 7, 30);
+        r->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(r);
     }
     {
-        r = new ResNode(lbl_806D9AAC, lbl_806D9AA4, 0x1874, 7, 30);
-        r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        r = new ResNode(459.0f, 452.0f, 0x1874, 7, 30);
+        r->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(r);
     }
 }
@@ -271,7 +271,7 @@ inline void NameEntry::Update() {
     int r;
     bool wrap;
     if (state == STATE_OPEN) {
-        if ((frame.get())->AdvanceAnim(lbl_806D9A70) == 1) {
+        if ((frame.get())->AdvanceAnim(0.0165f) == 1) {
             return;
         }
         SetInput(1);
@@ -459,7 +459,7 @@ inline void NameEntry::Draw() {
         } else {
             rc.resId = Glyph_GetAltResource(0x8151);
         }
-        rc.Show(0xB0 + i * 0x48, lbl_806D9A4C, lbl_806D9A34);
+        rc.Show(0xB0 + i * 0x48, 128.0f, 1.0f);
         if (i == name.pos) {
             rc.SetColor(0xE0E020FF);
         }

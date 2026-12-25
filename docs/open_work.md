@@ -455,7 +455,6 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 |---|---|---|---|
 | 1 | CardSetupFlowDraw.cpp + CardPrintFlow.cpp | `__sinit_CardPrintFlow_cpp`; contiguous text/extab; clRsCardT1 split across both; shared .sdata2 | lane 3 got it to three open points; lane 2 12-24 13:45Z solved the float order, (2) weak list extab and (3) RTTI names left (section "Card units" below) |
 | 2 | clMnCardT0 + clMnCardT00 + clMnCardT01 (0x801F9F04..0x801FC614) | autodata rodata_803BFF40 read by all three | lane 2 12-24: not one file. Each class has its own file name and its own -inline / exceptions flags, and the table is not theirs: it starts 8-aligned after clCardErrCheck's .rodata, so it opens the .rodata of the next unit in text order, UISeHelpers.c, which now defines g_cardMenuTimeouts and g_cardMenuRetryTimeouts (autodata file removed) |
-| 3 | clFlowEntry + clFlowCard (0x801BA1A4..0x801C1F88) | autodata sdata2_806D9960 read by both (9 + 73 objects) | no longer a reason: clFlowEntry owns .sdata2 0x806D9960..0x806D9988 since 509ea64c8 (ChoicePanelInline.h), so the two match as separate files; clFlowCard's own pool stays parked |
 | 4 | Sci2Card_PollAndAdvanceState .. Sci2Card_PrintReceipt (20 units, 0x80091FD4..0x80094D80) + Sci2Card_BuildRetryReceiptLine | none of the 20 has data; all read the card state that Sci2Card_BuildRetryReceiptLine defines (.sbss 0x806D1210.., .sdata 0x806CF0D0..) | lane 2, tried 12-24 13:50Z with `join_units.py --cpp` (4 copies of Sci2Card_SetFailCode duplicate Sci2CardReceipt.h, removed): 17 of the 20 units keep their code; three do not: CardSave_Tick needs CardSave_Tick_CaptureAndStart to return int (C units saw no prototype) while its definition returns unsigned char; CardSave_Tick_CaptureAndStart's snapshot copy fakematch (its own CardPlayerSnapshot / CardBackupSnapshot views of g_playerData / g_backupData) cannot keep its view types next to PlayerData and gets a different copy when reached through a cast; CardRegister_Session_Tick swaps r30/r31 in the inlined Receipt_PollState once it is C++. WaitResetComplete's `Backup_PublishShadowCopy_Inline(&g_backupData)` has to lose the argument in C++ (same code). No shared data: the evidence stays weak; not landed. 12-24 18:00Z (lane 2), C++ evidence per unit: none of the 21 functions takes an object (all are `(void)` but card_save_trigger(mode) and PrintReceipt_StartFlow(mode, header, retry)); they work on the .sbss/.sdata card globals that Sci2Card_BuildRetryReceiptLine.c defines and reach the reader only through Sci2Card_Singleton_Get(). No mangled names, vtables or constructors. Every unit has extab, but that follows from `-Cpp_exceptions on`: the 17 .c units make the same extab as C. Three units need the C++ compiler (CardSavedata_LoadShadow_TriggerUnused, CardSave_Tick_CaptureAndStart, card_save_trigger: the PlayerData copy is a class copy assignment); they are already .cpp with their functions in `extern "C"`. So there is no class to restore here: the 17 stay C and the three keep their C names. Whether the 20 were one C++ file is still open (the three blockers above), and nothing in the code settles it. 12-24 18:55Z (lane 2), one C file? `tools/join_units.py` without `--cpp` (the three .cpp units in `#pragma cplusplus on` blocks): the four Sci2Card_SetFailCode copies are the header's (Sci2CardReceipt.h), then the join stops on CardSave_Tick_CaptureAndStart's CardPlayerSnapshot / CardBackupSnapshot views of g_playerData / g_backupData, the same blocker as the C++ join. Nothing else ties the 20 together: no data, no string, no static function that is not the header's, and their extab padding differs (CardSave_Tick `""`, the next two `"\x00\x00"`, configure.py). So no evidence either way; they stay 20 units |
 | 5 | CardPrinterChecker_States .. CardPrinterChecker_Draw (6 units, 0x8008F074..0x8008FA2C) | StartCleaning reads States' state constants; three of the six have no data; the state constants are C++ pointers to members, so the file was probably C++ | lane 2, tried 12-24 with tools/join_units.py (States' `-str reuse,readonly` is `-rostr`): every function keeps its size, but .text grows by 0x40 (the static CardPrinterChecker_DrawTitle, 0x70, is still emitted) and extab by 0x20 (the extab keys of the joined units were not moved yet); not landed. 12-24 13:57Z: CardPrinterChecker_Draw.cpp is a file of its own: its .sdata2 repeats the int-to-float constant 0x43300000_80000000 that States' .sdata2 already holds, and one file pools it once. The other five (States, IsRunning_Thunk, IsSuccess, StartCleaning, InitStateVector) join as C with a `#pragma cplusplus on` block and main.dol stays the same (with `--cpp` the CardPrinterStatePtr copies change), but they are C stand-ins for C++ (PMF_CALL, `__dt__10PrintStateFv` and `__ct__10PrintStateFv` written as C functions, `__ptmf_null`), so the join would not be the original file either; not landed. The real merge is a C++ rewrite with a PrintState class and pointers to members. Landed 12-24 (lane 2): the five are one C++ file, src/game/PrintState.cpp (class in include/game/types/PrintState.h), built `-Cpp_exceptions on -rostr -inline deferred` and written ctor first (deferred emits in reverse, which gives the target's text and the .data order of the five state constants). The constants are the compiler's own pointer-to-member constants, one per assignment: the error path is an inline Fail() shared by the three waiting states, so it makes one constant where the C had three stores of g_printerCheckerStates. The title drawing is a plain global function the linker drops (DrawTitle). clCardPrinterChecker calls the methods. No marks were left on these units. CardPrinterChecker_Draw.cpp stays its own file: none of its functions takes a PrintState (they draw text and status labels) |
 | 6 | CardSaveData_Parser + Items + CardData_InitDefaults (0x8008FA2C..0x80090FF0) | Items reads Parser's .rodata tables (g_cardSlotItems, g_ownedItemAliasRows) and has no data | landed 12-24 (lane 2): one file, CardSaveData_Parser.cpp. Items uses the header's tables (g_ownedItemAliasRows read as AliasRow rows), CardData_InitDefaults drops its BootDispatcher.h include (isJapanese is unsigned in this file) |
@@ -628,25 +627,11 @@ used to force an order.
   and the target has no "clYTaskManager<clMnTaskInterface>" name in this
   unit, which the inline clMnTaskManager constructor brings (the base
   vtable it stores).
-- **The caption strings at the head of sdata2_806D9988.c (clFlowCard) and
-  sdata2_806DBFE0.c (ContinueScene)** are the same six (" ", "%d00円",
-  "作る", "する", "しない", "Please"), each at its pool's start: a header of
-  `static const char` captions that both files include. Taking them needs
-  the pools first, and own_pool.py refuses both (12-24 12:05Z): clFlowCard's
-  run holds the g_flowCardKeys*Ptr pointers (not a float, double or ASCII
-  string), and ContinueScene's .data changes with the literals.
-  clFlowCard's floats 640, 480, 320, 240, 1.0, -2, 270, 300, "E%d" are the
-  error panel's in the order DrawError uses them, the order the
-  CardPrintFlow merge above produces but its target does not.
-  Measured 12-24 20:45Z (lane 2): with the whole pool moved into
-  clFlowCard.cpp as named objects in address order, the unit compiles but
-  twelve values (1.0, 0.0, 0.5, -1, 20, 255, 0.25, 1/60, 0.05, 0.025, pi and
-  the int-to-float constant) are also the compiler's own literals, so they
-  have to be literals; and the unit then also emits std::sqrtf's weak
-  _half / _three statics at the pool's start and nine unnamed literals
-  after the named objects. The 8 keyboard pointers and the three caption
-  arrays sit between 8-aligned doubles, so own_pool.py cannot start the
-  run behind them either.
+- **The caption strings at the head of sdata2_806DBFE0.c (ContinueScene)**
+  (" ", "%d00円", "作る", "する", "しない", "Please") are the short literals of
+  the caption tables, as in clFlowCard.cpp, which owns its pool since 12-25
+  17:40Z (plain literals, the eight g_flowCardKeys*Ptr pointers and the three
+  caption arrays defined in place: thread_tips "clFlowCard owns its pool").
 - **PlayerDataCard's .sdata2 strings**: they are this pool's tail, so they
   come with the merge above; as their own unit the order cannot match.
 - **clMnCardT01 (.sdata2 0x806DA7E4..0x806DA830)**: with the labels as
@@ -786,8 +771,7 @@ MapAnim
 - **ChoicePanel units (12-24):** ChoicePanelInline.h uses literals now;
   BattleContinueScene, clMnCardT01, clFlowEntryBT, CardCreditFlow,
   clFlowEntry, resultscene_nm1 and ContinueScene own their pools.
-  clFlowCard is left (docs/thread_tips.md, "ChoicePanelInline.h with
-  literals").
+  clFlowCard followed on 12-25.
 - **ContinueScene, CardCreditFlow, clMnCardT01** share one pool shape (244 450
   400, conversion, 193 346 454, 60): the prompt layout calls. ContinueScene
   is done (12-24: one file with its scene, task Update and Draw; see
