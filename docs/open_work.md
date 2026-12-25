@@ -178,7 +178,7 @@ covers game units only (library units fail it unchanged).
 | Marked fakematches | 63 comments in 48 files (12-25 11:40Z; 140 in 76 on 12-23) | see "Fakematch marks" below |
 | Units reordered after compiling | text 0 (clCSSceneAttract was the last, 12-25 17:35Z); extab 0; data 2 units / 6 symbols (clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
 | Units with a declared extab order | 0 since 12-25 (KartMovement, clCSSceneAttract and car.cpp were the last three) | done |
-| Code-generation pragmas | 13 in src/game by restoration.py (12-25 11:40Z), 48 in 37 files over all sources with inlining pragmas (`left`); 41 in 32 on 12-23 | the unmarked 13 are file settings (BootDispatcher, clRecDisp, CollisionFile, ItemSelectAllowed, clCSOrgKartModel) or in parked units (Sci2Card, CardCreate_Page) plus Backup, CardSaveData_Parser and VolumeCalibration. Units still built `-inline noauto`: 6 (12-25 18:49Z), see docs/thread_tips.md "Leaving `-inline noauto`" |
+| Code-generation pragmas | 13 in src/game by restoration.py (12-25 11:40Z), 48 in 37 files over all sources with inlining pragmas (`left`); 41 in 32 on 12-23 | the unmarked 13 are file settings (BootDispatcher, clRecDisp, CollisionFile, ItemSelectAllowed, clCSOrgKartModel) or in parked units (Sci2Card, CardCreate_Page) plus Backup, CardSaveData_Parser and VolumeCalibration. Units still built `-inline noauto`: 5 game units (12-25 19:15Z: AnimState, Sci2Card, clInputJAMMA, clMnPopup, cLNormal3DWrap), see docs/thread_tips.md "Leaving `-inline noauto`" |
 | Units still NonMatching | 0 | |
 
 Fakematch marks on 12-25 00:45Z, counted as Pages counts them (`tools/restoration.py`): 105 comments in 63 files. Split for the retry after 12-24's shared inlines, members and declaration types: lane 2 takes the card / PlayerData / Item / Sprite files and the ones its own changes touched (Sprite.cpp, clPlaneHitManager, ItemAliasSprite, PowItem, TireSprite, ItemViewer, DrawEffectKartFx, CardSave_Tick_CaptureAndStart, CardSaveData_Parser, CarBodyDamage, PlayerData, Sci2Card_BuildRetryReceiptLine, Sci2Card.h, clMiyoshiCardCreate, TaPassword, bitpack.c, Backup, clMrrDisp2, RivalRun, ThinkBoxCreate, NamCamFlow); the fable thread the rest. Guessed stand-ins (StrippedHeaderFunction.h, csSceneCoinMilage, CardCreate_Page) stay marked. First retry on lane 2's side (12-25 00:55Z): the natural form written in the mark still differs for ItemAliasSprite::Draw (DrawPrimarySprite(this)), NamCamFlow (both coordinates straight from the table; UiSE_TimeVoice(self->timer)) and PowItem (`sub->child = 0; j = 0;`), with today's member calls and declaration types in place. The others on this side are register or block-shape marks inside vector, copy or card-record code that the 12-24 changes did not reach (CarBodyDamage, clMrrDisp2 RivalVector, Sci2Card / CardSave record copies, TaPassword, clMiyoshiCardCreate, PlayerData), and Sprite.cpp and Backup.cpp are pragma marks (fable thread). Second pass (01:30Z), per function with a scorer that compiles the unit and diffs one function against the target asm: clPlaneHitManager::Raycast X bound natural 18 lines, 12 after a hill climb over the float declaration order (firstX / minX trade f2 and f0; written in the mark); TireSprite_Draw indexed loop 24 to 54 lines over six spellings of the two texture sums (in the mark). DrawEffectKartFx Chain_UpdateChildren, RivalRun's two RR_FindNearest copies and speed read, ThinkBoxCreate and NamCamFlow 311 are instruction-order or saved-register marks whose 12-24 notes already list the forms tried; nothing from 12-24 (members, declaration types, shared inlines) reaches the code under them.
@@ -844,6 +844,32 @@ Not in the count: auto_ONKARTHIT_block.h still declares CarObject_HandleObstacle
 `struct BiribiriHitInfo *`; the type is ItemObject (owned unit, left as is).
 
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
+
+**State 12-25 19:00Z (lane 3), biggest first.** 10 files, 1,417 bytes, 264
+objects. Users are taken from the built objects' undefined symbols.
+
+| autodata | Objects | Bytes | Read by | Range / lane | Why it stays |
+|---|---:|---:|---|---|---|
+| sdata2_806D51BC + sdata2_806D52E0 | 129 | 544 | DrawEffectKartFx | below 0x80140000, lane 1 | literal order: eight constants sit where no function of the unit numbers them (table below) |
+| sdata2_806DB500 | 32 | 140 | clDNStartDino | 0x801D0000 and up, lane 3 | owning it changes Hinoko::Spawn's registers |
+| sdata2_806DA570 | 32 | 144 | NamCamFlow | lane 3 | the pool was numbered in two passes, and the first one belongs to code that is not in the image (table below) |
+| sdata2_806D7380 | 22 | 92 | RivalRun | lane 1 | a `const volatile float` read of 0.0 orders two loads (table below) |
+| sdata2_806DA080 | 21 | 139 | PlayerData 18, PlayerDataCard 13 | lane 2 | two units read one pool |
+| rodata_8032D270 | 15 | 256 | DbgMenu | lane 1 | "clHidaka_test99": a class name with no class in the image (its comment) |
+| sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
+| rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment) |
+| rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
+
+Named pools still written as `lbl_` objects in their own unit (`restoration.py
+left`, "compiler-made data"): 586 in 41 files, every one with a reason next
+to it. The biggest: clDNStartDino.cpp 93, resultscene_shared.h 80,
+PlayerData.cpp 61, NamCamFlow.cpp 60 (+ NamCamFlow_private.h 22,
+NamCamFlow_missing_private.h 14), Terrain.c 27, clCSSceneAttract 51 (.inc 26
++ .cpp 25), ItemEffectBus.c 25, C7Mtx44Inline.h 19, Scene_8016234CPrivate.h
+18, cobj_constants.c 13, BootDispatcher.cpp 13, DListUtil.c 12,
+clMnYesNoWindow.cpp 11.
+
+The older notes follow.
 
 55 files, 13,682 bytes; less clCGameDK's 128 bytes since 12-24 03:40Z ("Data in its own unit" on Pages: 99.4 %). Each one
 belongs to the units that read it (users from the built objects' undefined

@@ -13011,10 +13011,32 @@ To work on a unit: build it `auto`, list the functions that differ, and use
 that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
 what is known:
 
-- cLNormal3DWrap.cpp: in address order without deferred every function matches
-  (also without the auto_inline pragma), but the two class name strings swap.
-- clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
-  reach 507 at most.
+- clCTaskManager.cpp: built `-inline deferred,auto` since 12-25 (lane 3). The
+  inner loop of Sort written with postfix increments (`for (b++; b != tasks.end();
+  b++)`) takes Sort's estimate from 455 to 514 (a postfix `operator++` copies the
+  iterator, and the copy constructor counts); the code is the same, so Update
+  keeps the call. Postfix on `--last` or on `a` changes the code.
+- clMnPopup.cpp: the same Sort wording works, but the unit is reversed source
+  (`-inline deferred`), and with automatic inlining the clMnPopup constructor
+  and clMnPopupCoin::Update expand MsgPopup_GetText and MsgPopup_GetBadge
+  (estimates 79 and 23, a few statements each), which the target calls. Plain
+  `-inline auto` without deferred breaks the order. Still noauto.
+  Its three data-order entries (the two class-name strings): the compiled
+  order is "clMnPopupManager::load()", base name, derived name under
+  deferred,noauto, plain auto and plain noauto alike, and dropping the
+  explicit `clMnTaskManager() {}` changes nothing; the target has the
+  derived name before the base name (lane 3, 12-25).
+- cLNormal3DWrap.cpp (lane 3, 12-25): in address order with plain `-inline
+  auto` and no pragma, text and data match but the two class-name strings
+  come out base first ("clNodeManager<char *, clNormal3D *>", then
+  "clNormal3DNodeManager"); the target has the derived name first. The names
+  are made in code-generation order: with the constructor defined first the
+  derived name comes first (the constructor needs its own type first), with
+  the destructor first the base name. The target places the destructor
+  (0x8008909C) ahead of the constructor (0x800891CC), so only a reversed
+  generation order (`deferred`) gives both, and `deferred,auto` expands
+  ModelHandle's one-line members. Still `noauto,deferred` with the
+  `auto_inline on` line for the map members.
 - AnimState.c: AnimState_New is the constructor `AnimState::AnimState(void *)`
   and AnimStatePool_Alloc is `new AnimState(data)` with it expanded
   (PoolAnimState is the same constructor written twice); the class is 0xE8 bytes
