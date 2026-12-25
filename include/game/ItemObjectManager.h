@@ -24,4 +24,19 @@ void SpriteSlot_Container_Free(struct ItemObject *self);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+struct Vec;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned char ItemObject_RaycastWallStub(struct Vec *from, struct Vec *to, struct Vec *outPos, struct Vec *outNormal);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_ITEMOBJECTMANAGER_H */

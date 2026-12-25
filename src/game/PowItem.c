@@ -15,7 +15,7 @@
 #include "game/SpriteSlot.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
+#include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(float *out, float *mtx);
 extern void Vec3_Subtract_DestFirst(float *dst, float *a, float *b);
@@ -43,7 +43,6 @@ static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self,
 #define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
 #endif
 extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
-extern void SpriteSlot_Container_Free(struct ItemObject *self);
 extern void Matrix4_Identity(float *mtx);
 extern void Mtx44_Scale_Uniform(float scale, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);

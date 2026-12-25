@@ -37,7 +37,7 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
+#include "game/ItemObjectManager.h"
 
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -181,8 +181,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 1.5f);
 }
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
-extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
@@ -290,7 +288,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern CameraView g_drawEffectCamera;
 

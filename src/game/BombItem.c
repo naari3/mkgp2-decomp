@@ -16,11 +16,10 @@ extern void Effect_KartWaveGlow_Update(struct DrawEffect *);
 const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 
 #include "game/SoundMgr_SE.h"
-extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
+#include "game/ItemObjectManager.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemDispose.h"
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 {
@@ -92,7 +91,6 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Item_PropagateHitToDriversInRadius(ItemObject *self, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to, Vec *hit, Vec *normal) { return ItemObject_RaycastWallStub(&from, &to, hit, normal); }
 #define ItemObject_RaycastWallStub ItemObject_RaycastWallStub_ByValue
 extern double atan2(double y, double x);
@@ -385,7 +383,6 @@ typedef float Mtx34[3][4];
 
 extern void BombExplosion_InitOrDestroy(ItemObject *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t);
 
 void BombItem_Tick(ItemObject *self)
