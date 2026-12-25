@@ -1257,7 +1257,7 @@ void Item_PropagateHitToAllDrivers(HitItem *item, KartDriver *excluded)
             classification = HitDriver_Classify((const KartDriver *)driver);
             switch (classification) {
             case 1:
-                ItemHit_Dispatch((ItemObject *)item, 0, &item->position, (KartDriver *)driver);
+                ItemHit_Dispatch((ItemObject *)item, 0, &item->position, driver);
                 break;
             case 2:
                 if (driver->itemBus != 0) {
@@ -1304,7 +1304,7 @@ void Item_PropagateHitToDriversInRadius(HitItem *item, KartDriver *excluded)
                 classification = HitDriver_Classify((const KartDriver *)driver);
                 switch (classification) {
                 case 1:
-                    ItemHit_Dispatch((ItemObject *)item, 0, &position, (KartDriver *)driver);
+                    ItemHit_Dispatch((ItemObject *)item, 0, &position, driver);
                     break;
                 case 2:
                     if (driver->itemBus != 0) {

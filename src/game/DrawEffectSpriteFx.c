@@ -1433,7 +1433,7 @@ void CarrotItemEffect_Update(ItemObject *self)
     Item_HideDuringCoinJump(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
-        SpriteSlot_Container_Free((ItemObject *)self);
+        SpriteSlot_Container_Free(self);
         return;
     }
 
@@ -1895,7 +1895,7 @@ void CharaPop12_SpawnAll(DrawEffect *effect)
         ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop12_Update);
         if (obj != 0) {
             obj->variant = i;
-            CharaPop12_Update((ItemObject *)obj);
+            CharaPop12_Update(obj);
         }
     }
     DrawEffect_Free(effect);
