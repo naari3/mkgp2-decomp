@@ -9,7 +9,7 @@ unsigned char Sci2Card_BeginCleaning(void)
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     g_cardCmdResult = Sci2Card_SendCmdCleaning(Sci2Card_Singleton_Get());
     return g_cardCmdResult;
 }

@@ -8,7 +8,7 @@ static inline void CardPrintJob_ResetCommand(void)
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
 }
 
 /* 0x800948D4: start the font transfer of a print job. */

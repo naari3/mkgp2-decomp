@@ -194,7 +194,7 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     if (!ServiceLatch_CheckTriggered()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -202,7 +202,7 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     g_cardReceiptLine = 0;
     g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
@@ -741,7 +741,7 @@ unsigned char Sci2Card_WriteTrackData_StartFlow(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -772,7 +772,7 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         if (!ServiceLatch_CheckTriggered()) {
             g_cardPrintErrorCode = CARDRW_OK;
         } else {
@@ -816,7 +816,7 @@ static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned 
     if (!ServiceLatch_CheckTriggered()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -824,7 +824,7 @@ static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned 
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     g_cardReceiptLine = 0;
     g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
@@ -886,7 +886,7 @@ static inline void CardSM_WriteStart(void)
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return;
@@ -1049,7 +1049,7 @@ unsigned char card_rw_state_machine(void)
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         if (!ServiceLatch_CheckTriggered()) {
             g_cardPrintErrorCode = CARDRW_OK;
         } else {
@@ -1104,7 +1104,7 @@ unsigned char card_rw_kick_state_machine(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -1131,7 +1131,7 @@ unsigned char card_send_read_cmd_init(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
     } else {
@@ -1300,7 +1300,7 @@ unsigned char card_send_read_cmd_init_dup_unused(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -1325,7 +1325,7 @@ static inline unsigned char CardPing_Begin(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -1442,7 +1442,7 @@ unsigned char card_send_ping_cmd_init(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -1475,7 +1475,7 @@ static inline unsigned char CardCleaning_Begin(void) {
     if (!ServiceLatch_CheckTriggered()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         g_cardInReader = 0;
         g_cardUnpackStatus = CARDREAD_NONE;
         g_cardPrintErrorCode = CARDRW_OK;
@@ -1491,7 +1491,7 @@ static inline unsigned char CardCleaning_Begin(void) {
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         Sci2Card_ForceFailState(card);
     }
     return 1;
@@ -1557,7 +1557,7 @@ unsigned char card_send_cleaning_cmd_init(void) {
     if (!ServiceLatch_CheckTriggered()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         g_cardInReader = 0;
         g_cardUnpackStatus = CARDREAD_NONE;
         g_cardPrintErrorCode = CARDRW_OK;
@@ -1573,7 +1573,7 @@ unsigned char card_send_cleaning_cmd_init(void) {
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
-        g_cardCmdRetriesLeft = 5;
+        g_cardCmdRetriesLeft = CARDCMD_RETRIES;
         Sci2Card_ForceFailState(card);
     }
     return 1;
@@ -1589,7 +1589,7 @@ static inline unsigned char CardEject_Begin(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -1662,7 +1662,7 @@ unsigned char card_eject_init(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;

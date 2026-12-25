@@ -101,7 +101,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 g_cardPrintErrorCode = CARDRW_PENDING;
                 g_cardCmdBusy = 1;
                 g_cardCmdResult = 0;
-                g_cardCmdRetriesLeft = 5;
+                g_cardCmdRetriesLeft = CARDCMD_RETRIES;
                 if (!ServiceLatch_CheckTriggered()) {
                     g_cardPrintErrorCode = CARDRW_OK;
                 } else {
@@ -146,7 +146,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
-            g_cardCmdRetriesLeft = 5;
+            g_cardCmdRetriesLeft = CARDCMD_RETRIES;
             g_cardCmdResult = Sci2Card_SendCmdCleaning(Sci2Card_Singleton_Get());
             g_cardCmdSubStep = CARDCMD_CLEANING;
             break;

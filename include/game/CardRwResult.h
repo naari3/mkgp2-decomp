@@ -66,6 +66,12 @@ enum CardRwSubState {
     CARDRWSUB_EJECTED = 2
 };
 
+/* g_cardCmdRetriesLeft at the start of a card command: the link retries
+ * before the command gives up. */
+enum CardCmdRetries {
+    CARDCMD_RETRIES = 5
+};
+
 /* g_cardSaveStep: which half of the card save CardSave_Tick runs. */
 enum CardSaveStep {
     CARDSAVE_START = 0,   /* CardSave_Tick_CaptureAndStart: snapshot the player and start the write */
