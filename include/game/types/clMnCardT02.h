@@ -5,6 +5,7 @@ struct clMnCardT02 : clMnCardT0Interface {
     /* The same steps as clMnCardRenew's (game/types/clMnCardRenew.h) with
      * popups: renew or rewrite the card in the reader, or eject it. */
     enum State {
+        STATE_CLOSED = -1,    /* finished, or given up on a link / device error */
         STATE_INTRO,
         STATE_INTRO_WAIT,
         STATE_RECEIPT_NOTICE, /* the receipt test is on: say so and eject */
@@ -17,6 +18,18 @@ struct clMnCardT02 : clMnCardT0Interface {
         STATE_SAVE,
         STATE_FINISH,
         STATE_CLOSE
+    };
+    /* subState in STATE_EJECT (Eject) and STATE_SAVE (Save). */
+    enum Step {
+        STEP_EJECT_START,     /* once no popup is up: "Take card." and eject */
+        STEP_EJECTING,
+        STEP_EJECTED,         /* until a press or the fade */
+        STEP_EJECT_POPUP,     /* the popup closes */
+        STEP_SAVE_START,      /* once no popup is up: rewrite the card */
+        STEP_SAVING,
+        STEP_SAVED,           /* until a press or the fade */
+        STEP_END,
+        STEP_FINISHED
     };
     virtual ~clMnCardT02();
     virtual void Finish() { delete this; }
