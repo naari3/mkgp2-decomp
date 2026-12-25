@@ -52,58 +52,49 @@ void ISESlot::Launch() {
     }
 }
 
-static inline int remap_item(int id) {
-    int result = id;
-
-    if (id == ITEM_TRIPLE_SHELL) {
-        result = ITEM_MIDORI_KOURA;
-    } else if (id == ITEM_TRIPLE_BANANA) {
-        result = ITEM_BANANA;
-    } else if (id == ITEM_TRIPLE_KINOKO) {
-        result = ITEM_DASH_KINOKO;
-    } else if (id == ITEM_TRIPLE_PIE) {
-        result = ITEM_PIE;
-    } else if (id == ITEM_TRIPLE_TARAI) {
-        result = ITEM_TARAI;
-    } else if (id == ITEM_TRIPLE_ENMAKU) {
-        result = ITEM_ENRAKU;
-    } else if (id == ITEM_TRIPLE_TERESA) {
-        result = ITEM_TERESA;
-    } else if (id == ITEM_TRIPLE_GABYOU) {
-        result = ITEM_GABYOU;
-    } else if (id == ITEM_TRIPLE_KAKUKAKU_TIYA) {
-        result = ITEM_KAKUKAKU_TIYA;
-    } else if (id == ITEM_TRIPLE_HARISENBON) {
-        result = ITEM_HARISENBON;
-    } else if (id == ITEM_TRIPLE_RAKUGAKI_PEN) {
-        result = ITEM_RAKUGAKI_PEN;
-    } else if (id == ITEM_TRIPLE_TATUMAKI) {
-        result = ITEM_TATUMAKI;
-    } else if (id == ITEM_TRIPLE_KURO_KOURA) {
-        result = ITEM_BLACK_KOURA;
-    }
-    return result;
-}
-
-/* The unit is built with -inline noauto (configure.py): only functions
- * declared inline (remap_item) are expanded, so ISESlot::FrameUpdate keeps
- * its call to this one. */
+/* The item chain stands in the function: that makes it long enough (over 30
+ * statements) for the compiler to keep it as a call in FrameUpdate. */
 extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     int itemId;
+    int result;
 
     slot->timer += 1.0f;
     if (slot->timer <= 10.0f) {
         return;
     }
     itemId = slot->typeId;
-    {
-        int id = remap_item(itemId);
-
-        slot->timer = 0.0f;
-        slot->item = ItemObject_SpawnWithAlias(id, 0xFF);
-        ItemObject_SetOwner(slot->item, slot->kartIdx, slot->owner);
-        slot->subState++;
+    result = itemId;
+    if (itemId == ITEM_TRIPLE_SHELL) {
+        result = ITEM_MIDORI_KOURA;
+    } else if (itemId == ITEM_TRIPLE_BANANA) {
+        result = ITEM_BANANA;
+    } else if (itemId == ITEM_TRIPLE_KINOKO) {
+        result = ITEM_DASH_KINOKO;
+    } else if (itemId == ITEM_TRIPLE_PIE) {
+        result = ITEM_PIE;
+    } else if (itemId == ITEM_TRIPLE_TARAI) {
+        result = ITEM_TARAI;
+    } else if (itemId == ITEM_TRIPLE_ENMAKU) {
+        result = ITEM_ENRAKU;
+    } else if (itemId == ITEM_TRIPLE_TERESA) {
+        result = ITEM_TERESA;
+    } else if (itemId == ITEM_TRIPLE_GABYOU) {
+        result = ITEM_GABYOU;
+    } else if (itemId == ITEM_TRIPLE_KAKUKAKU_TIYA) {
+        result = ITEM_KAKUKAKU_TIYA;
+    } else if (itemId == ITEM_TRIPLE_HARISENBON) {
+        result = ITEM_HARISENBON;
+    } else if (itemId == ITEM_TRIPLE_RAKUGAKI_PEN) {
+        result = ITEM_RAKUGAKI_PEN;
+    } else if (itemId == ITEM_TRIPLE_TATUMAKI) {
+        result = ITEM_TATUMAKI;
+    } else if (itemId == ITEM_TRIPLE_KURO_KOURA) {
+        result = ITEM_BLACK_KOURA;
     }
+    slot->timer = 0.0f;
+    slot->item = ItemObject_SpawnWithAlias(result, 0xFF);
+    ItemObject_SetOwner(slot->item, slot->kartIdx, slot->owner);
+    slot->subState++;
 }
 
 

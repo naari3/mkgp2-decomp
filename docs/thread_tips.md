@@ -12952,6 +12952,13 @@ A small function that the target keeps as a call therefore fails one of two test
   (`clStartNum::SetVisible`), csSceneCoinMilage (`NextWnd::SetDigits`,
   `ItemWnd::LoadItem`).
 
+A third reason: without `-inline deferred` a function defined after its caller
+cannot be expanded. clPCGrass.cpp was written backwards with `-inline deferred`;
+in address order, without it, Float_Abs comes after Update and stays a call.
+And a chain that looked like a helper can be what makes the caller long:
+ISESlot's `remap_item` stands in ItemSpawner_TimedRemapAndSpawn (over 30
+statements), so FrameUpdate calls that one.
+
 To work on a unit: build it `auto`, list the functions that differ, and use
 `tools/inltrace.py` for the statement count and the estimate of each callee
 that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
@@ -12966,3 +12973,10 @@ what is known:
   registers differ (r31 for r30).
 - clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
   reach 507 at most.
+- AnimState.c: AnimState_New is the constructor `AnimState::AnimState(void *)`
+  and AnimStatePool_Alloc is `new AnimState(data)` with it expanded
+  (PoolAnimState is the same constructor written twice); the class is 0xE8 bytes
+  (`d[4]`). That needs AnimState_Init to have over 30 statements, so the entry
+  walk stands in it; written so, Init's shared zero register differs.
+- clInputJAMMA.cpp: in address order without deferred everything matches except
+  that the two class name strings come last in .rodata, not first.
