@@ -266,9 +266,7 @@ struct CardBuy {
 
 extern "C" {
 extern const char lbl_806D9AB4[4];
-int CreditMgr_GetCoinCount(int a, int b);
-void CreditMgr_SetActiveSlot(int slot);
-int CreditMgr_TryConfirmPlay(int mode);
+#include "game/CreditMgr.h"
 #include "game/card_save_trigger.h"
 unsigned char CardSave_Tick(void);
 int CardRW_GetSubState(void);

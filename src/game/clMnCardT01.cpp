@@ -14,9 +14,7 @@ extern "C" {
 unsigned char CardSave_Tick();
 int Sci2Card_GetPrintErrorCode();
 int CardErr_CheckSaveAlt(int);
-int CreditMgr_GetPlayState(int);
-int CreditMgr_GetCreditCount(int);
-void CreditMgr_TryConfirmPlay(int);
+#include "game/CreditMgr.h"
 int MsgPopup_GetCurrent();
 void CoinCounter_Draw(void *);
 }
@@ -40,8 +38,6 @@ extern "C" {
 #include "game/UISeHelpers.h"
 
 extern PlayerData g_playerData;
-int CreditMgr_GetCoinCount(int, int);
-int CreditMgr_GetPlayState(int);
 void CoinCounter_Show(void *);
 void UiSE_CountdownTick(int);
 void UiSE_SelectChange();
