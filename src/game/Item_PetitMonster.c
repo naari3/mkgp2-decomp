@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -21,9 +23,7 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[1] = 30;
         self->step++;
     case ITEM_STEP_RUN:
@@ -224,9 +224,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.1f;
-                self->velocity.z *= 0.1f;
+                Item_PopUp(self, 0.1f);
                 se = self->position;
                 SoundMgr_PlaySE_Positional(0xCB, se, 0);
                 Item_React(self, 4);
@@ -363,9 +361,6 @@ void Item_Tick_PetitMonster(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 

@@ -322,7 +322,10 @@ typedef struct AILapRule {
 } AILapRule;
 #include "game/AI_CalcLapSpeedBonus_pool.h"
 extern int g_roundIndex, g_cupId, g_gameMode, g_ccClass;
-static inline unsigned char FindBonus(signed char cc, const AILapRule *table, signed char round,
+/* `table` is a const pointer: the array passed for the common rules is then
+ * converted at the call, which makes that copy read the bonus through an
+ * index with the member offset added (`addi; lfsx`), as the target does. */
+static inline unsigned char FindBonus(signed char cc, const AILapRule *const table, signed char round,
                                      int kart, signed char laps, int difference, signed char rank, float *bonus) {
     int i = 0;
     for (; table[i].cc != -100; ++i) {
@@ -363,20 +366,7 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
             FindBonus(g_ccClass, kAILapBonusRuleTable_RaceFallback[variant][course][round], round, kart, laps, difference, rank, &bonus);
         }
     } else {
-        /* fakematch (hand): the common table goes through a cast of its own
-         * type. With the cast the bonus read folds the member offset into
-         * the index (`addi rI, rI, 0x10; lfsx f1, rBase, rI`) as the target
-         * does for this copy only; without it the offset is the load's
-         * displacement (docs/regalloc_patterns.md section 135).
-         * natural: unknown; probably the table's declared type differs from
-         * the parameter's, so that the call converts it.
-         * Without the cast, 2 words off in every form tried 12-23: the plain
-         * name, `&x[0]`, `x + 0`, an inline getter, the table as `[1][5]`
-         * or unsized or `extern const`. Through a pointer constant or an
-         * array reference the function changes size. 12-24: the table as
-         * the array member of an unnamed struct is 2 words off as well; a
-         * const or plain local holding the table 53 to 55 lines. */
-        if (!FindBonus(g_ccClass, (const AILapRule *)kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
+        if (!FindBonus(g_ccClass, kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
             int course = cup - 1;
             FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);
         }

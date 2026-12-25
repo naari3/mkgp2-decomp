@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
@@ -29,9 +30,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:
@@ -133,6 +132,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 
@@ -298,8 +298,6 @@ extern void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_Tick_PrincessBird(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -307,8 +305,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
         break;
@@ -342,12 +339,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    Item_PlaceSprite(self);
+    ItemObject_TickTimers(sub->timers);
 }
 

@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/MathLib.h"
@@ -137,9 +139,7 @@ static void StarItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&work->anchor, &item->position, &item->hitBy->position);
+        Item_BeginOrbitHitter(item, &work->anchor);
         work->timers[0] = 30;
         item->step++;
     case ITEM_STEP_RUN:
@@ -380,6 +380,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -482,9 +483,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            item->velocity.y = 2.0f;
-            item->velocity.x *= 0.1f;
-            item->velocity.z *= 0.1f;
+            Item_PopUp(item, 0.1f);
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
@@ -518,9 +517,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             if (item->hitSource == 1) {
                 Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                item->velocity.y = 2.0f;
-                item->velocity.x *= 0.2f;
-                item->velocity.z *= 0.2f;
+                Item_PopUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);
                 Item_React(item, 4);
@@ -591,8 +588,7 @@ void StarItem_Tick(ItemObject *item)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x54);
         item->hitPriority = 2;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         StarItem_FlightAndLockOnTick(item, work);
         break;
@@ -632,9 +628,7 @@ void StarItem_Tick(ItemObject *item)
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
     {
         Vec pos, rot;
-        rot = item->rotation;
-        pos = item->position;
-        SpriteSlot_SetTransform(&item->sprite, &pos, &rot, item->scale);
+        Item_PlaceSprite(item);
     }
     if (work->timers[0] != 0) {
         work->timers[0]--;

@@ -169,13 +169,7 @@ extern const float kYesLabelOffsetX[3];
 extern const float kYesLabelOffsetY[3];
 }
 
-static inline float LocalX(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleX + (button->x + button->slideX);
-}
 
-static inline float LocalY(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleY + (button->y + button->slideY);
-}
 
 static inline float SlidingX(const clMnYesNoInterface *button, float offset, float slide) {
     return button->scaleX * (offset + slide) + (button->x + button->slideX);
@@ -190,8 +184,8 @@ static inline void DrawBackground(clMnSelYes *button) {
     c.resId = 0x72F;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
-    float px = LocalX(button, lbl_806DAB00[0]);
-    float py = LocalY(button, lbl_806DAB08[0]);
+    float px = SpriteX(button, lbl_806DAB00[0]);
+    float py = SpriteY(button, lbl_806DAB08[0]);
     c.Show(px, py, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
     ResCtrl_Clear(&c);
@@ -199,7 +193,7 @@ static inline void DrawBackground(clMnSelYes *button) {
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px2 = SlidingX(button, lbl_806DAB00[1], f);
-    float py2 = LocalY(button, lbl_806DAB08[1]);
+    float py2 = SpriteY(button, lbl_806DAB08[1]);
     c.Show(px2, py2, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
 }

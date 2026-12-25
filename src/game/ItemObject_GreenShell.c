@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -405,9 +406,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.1f;
-                self->velocity.z *= 0.1f;
+                Item_PopUp(self, 0.1f);
                 GreenShell_StopRollSE(w);
                 Item_React(self, 4);
                 return;

@@ -1,4 +1,8 @@
+#define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/MathLib.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
@@ -18,12 +22,8 @@
 #include "game/clGame.h"
 
 
-extern float BuildOrientationFromYaw(float);
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSpawn.h"
-extern void GetSpawnPosition(Vec *, float, float, float);
-extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
-extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -33,18 +33,12 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-extern void Vec2_RotateY(Vec *, Vec *, float);
-extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
-extern float Vec3_HorizontalYawTo(Vec *, Vec *);
 #ifdef __MWERKS__
-extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(Vec *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern double sin(double);
 
 extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
@@ -141,8 +135,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
             item->sprite.alpha -= 0.05f;
             if (item->sprite.alpha < 0.0f) {
                 item->sprite.animated = 0;
-                DrawEffect_Free(state->effect);
-                state->effect = 0;
+                DrawEffect_FreeAndClear(&state->effect);
                 Item_SetState(item, ITEM_STATE_DONE);
                 break;
             }
@@ -175,8 +168,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
                 state->timers[0] = 0;
             }
             if (input->mask & 0x00010000ULL) {
-                DrawEffect_Free(state->effect);
-                state->effect = 0;
+                DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }
         }
@@ -209,7 +201,6 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
 }
 
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-extern void Vec3_Copy(Vec *, Vec *);
 void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 {
     Vec initialRoot;
@@ -274,7 +265,6 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern int ItemAlias_HitRemapLookup(int srcId);
-extern float Vec3_ToYaw(Vec *);
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -378,9 +368,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
             state->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            item->velocity.y = 2.0f;
-            item->velocity.x *= 0.1f;
-            item->velocity.z *= 0.1f;
+            Item_PopUp(item, 0.1f);
             Item_React(item, 1);
             return;
         case 3:
@@ -402,9 +390,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             if (item->hitSource == 1) {
                 PlayImpactSound(item);
                 Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                item->velocity.y = 2.0f;
-                item->velocity.x *= 0.2f;
-                item->velocity.z *= 0.2f;
+                Item_PopUp(item, 0.2f);
                 Item_React(item, 4);
             } else {
                 Item_React(item, 6);
@@ -457,8 +443,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x40);
         item->sprite.flags = 4;
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         OnchiSpeaker_State1_Held(item, (void *)state);
         break;

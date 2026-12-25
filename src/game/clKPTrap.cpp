@@ -43,19 +43,8 @@ extern class clPlaneHitManager *g_specialFaceMesh;
 #include "game/KartItem.h"
 unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
 }
-static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->child;
-}
+#include "game/JObjTree.h"
 
-static inline HSD_JObj *HSD_JObjGetNext(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->next;
-}
 
 static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
     unsigned int flags;
@@ -246,7 +235,7 @@ void clKPTrap::Draw() {
         e = &entries[i];
 
         if (e->state >= 2) {
-            for (jobj = HSD_JObjGetChild(e->jobj); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
+            for (jobj = JObjChild(e->jobj); jobj != 0; jobj = JObjNext(jobj)) {
                 HSD_JObjSetScaleY(jobj, e->scale);
             }
             HSD_JObjDispAll(e->jobj, 0, 7, 0);

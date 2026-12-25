@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
@@ -47,9 +48,7 @@ static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         sub->u18.scaleRatio = self->scale / sub->u14.size;
         self->step++;
@@ -391,9 +390,6 @@ void Item_Tick_Pooka(ItemObject *self)
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_left_reg_chn2_joint", s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_light_reg_chn3_joint", s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_tail_chn1_joint", s, s, s);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 

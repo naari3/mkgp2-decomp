@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
 #include "game/types/BombWork.h"
 #include "game/types/DrawEffect.h"
@@ -72,9 +73,7 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&work->anchor, &item->position, &item->hitBy->position);
+        Item_BeginOrbitHitter(item, &work->anchor);
         work->timers[0] = 30;
         item->step++;
         /* fall through */
@@ -283,8 +282,7 @@ void BombItem_Update(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x4D);
         item->sprite.flags = 4;
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         BombItem_TickActive(item, (BombWork *)work);

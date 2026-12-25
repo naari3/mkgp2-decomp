@@ -11,19 +11,8 @@ void __assert(const char *, int, const char *);
 }
 #include "game/types/clPCFruit.h"
 #include "game/clNormal3D.h"
-static inline HSD_JObj *JObjGetChild(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->child;
-}
+#include "game/JObjTree.h"
 
-static inline HSD_JObj *JObjGetNext(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->next;
-}
 
 #include "game/JObjInline.h"
 
@@ -54,7 +43,7 @@ void clPCFruit::Update() {
     if (model == 0 || joint == 0) {
         return;
     }
-    for (jobj = JObjGetChild(joint); jobj != 0; jobj = JObjGetNext(jobj)) {
+    for (jobj = JObjChild(joint); jobj != 0; jobj = JObjNext(jobj)) {
         JObjAddRotationZ(jobj, 0.034906585f);
     }
 }
@@ -65,7 +54,7 @@ void clPCFruit::Draw() {
     if (model == 0 || joint == 0) {
         return;
     }
-    for (jobj = JObjGetChild(joint); jobj != 0; jobj = JObjGetNext(jobj)) {
+    for (jobj = JObjChild(joint); jobj != 0; jobj = JObjNext(jobj)) {
         HSD_JObjGetTranslation(jobj, &v);
         if (Cull_SphereVisible(&v, 200.0f)) {
             model->RenderJObjEx(jobj, 7);

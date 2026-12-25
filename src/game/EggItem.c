@@ -26,8 +26,6 @@
 
 /* --- extern decls: callees --- */
 extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
-static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
-#define GetSpawnPosition GetSpawnPosition_Reordered
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
@@ -53,7 +51,7 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     int code;
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.tether = 0.0f;
         sub->u18.tetherScale = self->scale;
@@ -288,7 +286,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             EggItem_StopRollSE(sub);
             Item_React(self, 4);
             return;
@@ -302,7 +300,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0xcb, 3);
             } else {
                 Item_HitOff(self);
-                GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 EggItem_StopRollSE(sub);
                 Item_React(self, 7);
                 return;
@@ -370,8 +368,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggJointName, JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggShardJointName, JOBJ_HIDDEN, 1);
         self->hitPriority = 4;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         EggItem_Tick_HeldAndHoming_3B3C(self, sub);

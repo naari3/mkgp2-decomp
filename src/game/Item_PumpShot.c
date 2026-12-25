@@ -1,5 +1,6 @@
 /* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -12,7 +13,7 @@
 
 #include "game/ItemTracker.h"
 struct Vec;
-extern void Item_BendVelocityByGroundProbe(struct Vec *vel, float *pos, float yaw, float k1, float k2);
+extern void Item_BendVelocityByGroundProbe(struct Vec *vel, const struct Vec *pos, float yaw, float k1, float k2);
 #include "game/ItemObjectManager.h"
 extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
@@ -102,9 +103,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
                 e->target = (unsigned char *)self->hitBy;
             }
         }
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
     }
@@ -156,7 +155,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         bendPos = self->position;
-        Item_BendVelocityByGroundProbe(&self->velocity, (float *)&bendPos, self->rotation.y, speedCap, 0.0f);
+        Item_BendVelocityByGroundProbe(&self->velocity, &bendPos, self->rotation.y, speedCap, 0.0f);
         Item_HitOn(self);
         self->sprite.castShadow = 1;
         posCopy = self->position;
@@ -296,10 +295,7 @@ void Item_Tick_PumpShot(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
@@ -655,10 +651,7 @@ void Item_Tick_Pump(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */

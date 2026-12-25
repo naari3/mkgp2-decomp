@@ -35,4 +35,11 @@ static inline void Item_SetStep(ItemObject *item, int step)
     item->subStep = 0;
 }
 
+/* Leave the setup state: hits off for now, then the active state. */
+static inline void Item_StartActive(ItemObject *item)
+{
+    item->hitState = ITEMHIT_OFF;
+    Item_SetState(item, ITEM_STATE_ACTIVE);
+}
+
 #endif /* GAME_ITEMSTATEINLINE_H */

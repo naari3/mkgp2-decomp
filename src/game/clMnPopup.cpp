@@ -744,49 +744,41 @@ extern "C" int MsgPopup_Finish(void) {
     return 0;
 }
 
-/* fakematch: reading the field through `*(int *)&` keeps the early
- * `li -1; blr` exit apart (it used to be a volatile read; the old unit used
- * `#pragma peephole off`, which -inline deferred does not honour per
- * function). `(int)` and a pointer local do not. natural: if (!list)
- * return -1; return g_popupState.cur; */
+/* The state is read through a const pointer: by name the compiler folds the
+ * early `li -1; blr` exit into the other return (docs/thread_tips.md, "A
+ * const pointer local"). */
 extern "C" int MsgPopup_GetCurrent(void) {
     if (g_popupTasks == 0) {
         return -1;
     }
-    return *(int *)&g_popupState.cur;
+    const MsgPopupState *const state = &g_popupState;
+    return state->cur;
 }
 
-/* fakematch (permuter): keeping the pending queue pointer and the open flag
- * in the caller gives r6 for the base, r4 for pending and r5 for the flag.
- * natural: read the queue by name and keep the flag in the open helper.
+/* fakematch (permuter): the open flag is held here and passed by reference,
+ * which gives r4 for pending and r5 for the flag.
+ * natural: keep the flag in the open helper. Then the two registers are
+ * swapped (14 lines): the helper's flag is an inline local, numbered above
+ * the CSE temp of the pending load and coloured first; only a flag declared
+ * in the caller is coloured after it (colouring trace 12-24).
  * The two queued helpers call Find directly (not through TaskFind):
  * through the inline the result is copied (`mr. r0,r3` instead of
- * `cmplwi r3,0`) in this function. opt_propagation is honoured per
- * function under -inline deferred (peephole is not, see MsgPopup_GetCurrent).
- * 12-24 (lane 1, colouring trace; counts are lines beyond the 29 SDA lines a
- * matching build shows in a .o diff): the natural form (queue by name, flag
- * in the open helper, with or without the pragma) is 14: pending r5 and the
- * flag r4, swapped. The helper's flag is an inline local, so it gets a
- * higher vreg than the CSE temp of the pending load and is coloured first;
- * only a flag declared in the caller (lowest vregs) is coloured after it.
- * Flag in the caller, queue by name, no pragma: 12 (pending right, the
- * queue base r5 and the flag r6 swapped). The tree's form without the
- * pragma: 45. Not the spill-cost case of thread_tips (every cost is 0;
- * 58 nodes with 14 merged copies against 41 and 6). */
-#pragma push
-#pragma opt_propagation off
+ * `cmplwi r3,0`) in this function.
+ * 12-25: the function needed opt_propagation off until `st` and `req` were
+ * declared const; 90 forms tried, none with the flag in the helper or the
+ * queue read by name matches. */
 extern "C" void clMnPopupManager_Update(void) {
     clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
     if (t == 0) {
         g_popupState.cur = -1;
     }
     bool open;
-    MsgPopupState *st = &g_popupState;
+    MsgPopupState *const st = &g_popupState;
     if (st->pending != -1) {
         if (t) {
             CloseMsgPopupQueued();
         } else {
-            long req = st->pending;
+            const int req = st->pending;
             st->pending = -1;
             OpenMsgPopupQueued(req, st, open);
         }
@@ -795,7 +787,6 @@ extern "C" void clMnPopupManager_Update(void) {
         g_popupTasks->Update();
     }
 }
-#pragma pop
 
 extern "C" void clMnPopupManager_Draw(void) {
     if (g_popupTasks) {

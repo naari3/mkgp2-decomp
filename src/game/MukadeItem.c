@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
+#include "game/ItemMotionInline.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/SpriteSlot.h"
@@ -39,9 +41,7 @@ static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
+        Item_BeginOrbitHitter(item, &state->anchor);
         state->timers[0] = 30;
         item->step++;
     case ITEM_STEP_RUN:
@@ -293,9 +293,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
                 Vec pos = item->position;
                 SoundMgr_PlaySE_Positional(0x86, pos, 0);
                 Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                item->velocity.y = 2.0f;
-                item->velocity.x *= 0.1f;
-                item->velocity.z *= 0.1f;
+                Item_PopUp(item, 0.1f);
                 Item_React(item, 4);
             } else {
                 Item_React(item, 6);
@@ -366,8 +364,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         if (item->kind == ITEM_TARAI) SpriteSlot_InitNonLoop(&item->sprite, 0x3d);
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         MukadeItem_TickHeldOrSnake_3839(item, state);
         break;

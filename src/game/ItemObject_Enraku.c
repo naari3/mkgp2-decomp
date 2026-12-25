@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -56,9 +57,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &w->anchor);
         w->timers[0] = 30;
         Enraku_KillSmoke(w);
         self->step++;
@@ -300,8 +299,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x44);
         self->sprite.flags = 4;
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Enraku_State1_Held(self, w);
         break;
@@ -371,9 +369,6 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, 0.0f);
         }
     }
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    ItemObject_TickTimers(w->timers);
 }
 

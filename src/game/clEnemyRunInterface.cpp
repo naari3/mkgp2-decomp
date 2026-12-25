@@ -13,6 +13,8 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
+#define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/MathLib.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
@@ -304,24 +306,14 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
-void GetSpawnPosition(Vec3 *, float,float,float);
-void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
-void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec2_RotateY(Vec3 *, const Vec3 *, float);
 #include "game/clLineManager.h"
 int PathIndex_AdvanceCircular(PathCursor *path, int delta);
-float Vec3_DistanceSqrt(const Vec3 *, const Vec3 *);
 #ifdef __MWERKS__
-void Vec3_Lerp(Vec3 *, Vec3, Vec3, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(Vec3 *, Vec3 *, Vec3 *, float);
 static inline void Vec3_Lerp_ByValue(Vec3 *out, Vec3 a, Vec3 b, float t) { Vec3_Lerp(out, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-float Vec3_HorizontalYawTo(const Vec3 *, const Vec3 *);
-void Vec3_Copy(Vec3 *, const Vec3 *);
 float EnemyParam_GetSlipScalePercent();
 }
 
@@ -1106,12 +1098,6 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
     original = rotation;
 }
 
-static inline void ScaleGroundCorner(Vec3c &corner, float scale)
-{
-    corner.x *= scale;
-    corner.y *= scale;
-    corner.z *= scale;
-}
 
 extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *position,
                            PhysicsGroundMatrix *orientation, float yaw)
@@ -1137,7 +1123,7 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
         const Vec3 *src = &g_enemyRunGroundCorners[corner];
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
-        ScaleGroundCorner(scaled, self->scale);
+        ScaleTransit(scaled, self->scale);
         self->corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         self->corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         self->corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
@@ -1351,11 +1337,6 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
 
 /* 0x801ECB88..0x801ED0E8 (was PhysicsState_KartCollisionCheck.cpp) */
 
-static inline void WrapHitRadians(float &yaw)
-{
-    while (3.1415927f <= yaw) yaw -= 6.2831855f;
-    while (yaw < -3.1415927f) yaw += 6.2831855f;
-}
 
 static inline void WrapHitDegrees(float &yaw)
 {
@@ -1366,7 +1347,7 @@ static inline void WrapHitDegrees(float &yaw)
 static inline float RelativeHitYaw(float yaw, float heading)
 {
     yaw -= heading;
-    WrapHitRadians(yaw);
+    groundedAngle(yaw);
     yaw = 57.29578f * yaw;
     WrapHitDegrees(yaw);
     return yaw;

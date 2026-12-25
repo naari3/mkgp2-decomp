@@ -1000,10 +1000,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         }
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds
@@ -1382,10 +1379,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers((unsigned int *)w->timers);
 }
 
 /* ItemObject_Tick_DispatchcTo15 (0x800E2CF0): handheld item kinds

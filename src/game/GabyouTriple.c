@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/GameIds.h"
@@ -27,38 +29,18 @@ typedef float Mtx44[4][4];
 
 
 
-extern void Mtx44_GetTranslation_RowMajor(struct Vec *, void *);
-extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern void Vec3_Copy(void *, void *);
-extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
-extern float Vec3_ToYaw(const Vec *v);
-extern void GetSpawnPosition(Vec *v, float x, float y, float z);
+#include "game/MathLib.h"
 struct ItemObject;
-extern void Item_DecayVelocityScalar(struct ItemObject *item, float scalar);
-extern float BuildOrientationFromYaw(float yaw);
-extern float FAbs_FloatAsDouble(float x);
+#include "game/Item.h"
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *object);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern int ItemCollision_Check(struct ItemObject *self);
 #include "game/ItemAlias.h"
-extern void Item_ComputeYawRelativeApproach(Vec *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
-extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
-extern float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
-extern float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
-extern float AngleStepForward_OrSnap(float current, float target, float step);
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
  * PowerPC both travel in the same register, elsewhere they do not. */
 #ifdef __MWERKS__
-extern float AngleStepTowards_Shortest(float current, double target, float step);
 #else
-extern float AngleStepTowards_Shortest(float current, float target, float step);
 #endif
 extern double atan(double x);
 extern double sin(double x);
@@ -67,21 +49,6 @@ extern double sin(double x);
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 extern void EffectVfx7F_PulseFan_Tick(struct DrawEffect *);
-extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *time);
-#ifdef __MWERKS__
-extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *anchor, float a, float b, int timer);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_OrbitAnchorKart(struct ItemObject *, Vec *, int, float, float);
-static inline int Item_OrbitAnchorKart_Reordered(void *self, Vec *anchor, float a, float b, int timer) { return Item_OrbitAnchorKart(self, anchor, timer, a, b); }
-#define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
-#endif
-extern void Matrix4_Identity(Mtx44 m);
-extern void Mtx44_Scale_Uniform(float scale, Mtx44 dst, const Mtx44 src);
-extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
-extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
-extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -105,13 +72,8 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
  * gabyou. When released (launch == 1) it launches three
  * ItemObject objects in a spread and frees itself. */
 
-extern ItemObject *ItemObject_AllocGabyou(void);
-extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
-extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
 struct Vec;
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-extern void Vec2_RotateY(struct Vec *dst, struct Vec *src, float a);
 
 void GabyouTripleParent_Update(ItemObject *self)
 {
@@ -211,8 +173,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.flag = 1;
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouTripleChild_TickActive(self, sub);
@@ -240,8 +201,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
@@ -289,8 +249,8 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     int hit;
     float groundY;
     float slope;
-    double dpitch;
-    double dpitchL;
+    float dpitch;
+    float dpitchL;
     Vec wallNormal;
     Vec sum;
     Vec posCopy4;
@@ -359,15 +319,13 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         sub->target = ItemTracker_GetTargetKart(self);
         Item_HitOff(self);
         self->velocity.y = 2.0f;
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 0);
         return;
     case 4:
         sub->target = ItemTracker_GetTargetKart(self);
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 3);
         return;
     case 5:
@@ -379,13 +337,10 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         if (self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_PopUp(self, 0.2f);
             Item_React(self, 4);
             return;
         }
@@ -453,17 +408,14 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
     } else {
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 9);
         return;
     }
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
+        DrawEffect_FreeAndClear(&sub->fx);
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
@@ -576,8 +528,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_DecayVelocityScalar(self, 1.5f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, 0.26179934f, 0.26179934f,
-                             sub->timers[0]) != 0) {
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
 }

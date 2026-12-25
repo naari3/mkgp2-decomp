@@ -7041,6 +7041,164 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## More written-out runs folded into inlines (12-25 03:00Z, lane 3, after the fable thread)
+
+Found with a plain scan of runs of two to four statements that repeat in
+three or more files, with the leading object variable taken as a
+placeholder. Each site was tried alone, compiled, and kept only when the
+unit's .text bytes stayed the same (objcopy -j .text against the build
+before), then tools/fix_at_keys.py on the users and a full link:
+
+- `DrawEffect_UpdateSlotRotScale(e)` (game/DrawEffectSlotInline.h):
+  VfxSlot_SetRotationZ + VfxSlot_SetScaleUniform on the effect's slot, 25
+  of 33 places. The other 8 (SmokeFx 1, KartFx 1, CoinFx 5, ItemFx 1)
+  give a shorter object through the inline: the pointer expression
+  (`group->children[i]`) is read once instead of per statement.
+- `DrawEffect_FreeAndClear(&p)` (game/DrawEffectFreeInline.h), 25 of 25.
+- `Item_StartActive(item)` (game/ItemStateInline.h): hits off, then
+  Item_SetState(ITEM_STATE_ACTIVE), 39 of 39.
+- `Item_PopUp(item, keep)` (game/ItemMotionInline.h): velocity.y = 2.0f and
+  the ground speed scaled, 26 of 26 outside tornado_fragments/*.inc.
+- `ItemObject_TickTimers(work->timers)` (game/ItemTimer.h), 31 of 31, and
+  1 of the 10 places written with `(unsigned int *)` casts.
+- `Item_BeginOrbitHitter(item, &work->anchor)` (game/ItemOrbitInline.h):
+  zero velocity, shadow off, offset from hitBy, 29 of 31.
+- `Item_PlaceSprite(item)` (game/ItemPlaceSprite.h): rot/pos copies and
+  SpriteSlot_SetTransform, 15 of 28; elsewhere the inline's own locals
+  move the frame. The caller's pos/rot locals can then be deleted. It is
+  not in ItemSpriteInline.h because game/SpriteSlot.h clashes with the
+  by-value SpriteSlot_SetTransform declarations of GabyouItemHeld and
+  others.
+- Not folded: the file-local `VfxSlot_SetPositionFromVec_ByValue` copies
+  in DrawEffectHitFx, SmokeFx, KartFx and ItemFx: game/byvalue's header
+  `#define`s the plain name to the by-value one, and these units also
+  call the pointer form.
+- Also repeated, not tried yet: `Item_HitOn(o);
+  o->sprite.castShadow = 1;` (37), `o->rotation.y =
+  Vec3_ToYaw(&o->velocity); ItemTracker_SetTrackPhase(o, 0);` (27), the
+  scene teardown runs (ItemObjectManager_Reset / VfxSlotMgr_Shutdown /
+  ClRomTable_PurgeAll ...), and the card command resets (lane 2's units).
+
+The TripleHolder form (entries named as references at the top of the loop
+body) was tried on the marks of TireSprite::DrawTireVertices (the float
+registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
+(no loop of arrays: named rows change nothing, 48 or 51 words) and
+DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
+= &ec[1]` first in the body leaves the same two swapped instructions). It
+helps only where the difference is the order of several cursors.
+## A const pointer local instead of a pragma or an odd cast (12-25 03:20Z, fable thread)
+
+`T *const p = &global;` is not the same to the compiler as `T *p = &global;`:
+the const local is not propagated away. Two cases in clMnPopup.cpp:
+
+- MsgPopup_GetCurrent needed `*(int *)&g_popupState.cur` to keep an early
+  `li -1; blr` apart. `const MsgPopupState *const state = &g_popupState;
+  return state->cur;` gives the same; a plain pointer local, a reference
+  and a member getter do not.
+- clMnPopupManager_Update needed `#pragma opt_propagation off`. With
+  `MsgPopupState *const st` and `const int req` the pragma goes.
+
+So before keeping an opt_propagation / opt_lifetimes pragma, or a cast that
+looks like a no-op, try const on each local of the function (pointer
+locals first). No luck with it in clEnemyThink's row copies.
+
+## `T *const` on an inline's parameter adds the conversion a cast adds (12-25 03:15Z, fable thread)
+
+clEnemyParam's FindBonus needed `(const AILapRule *)table` on an array that
+already has that element type, which looked like nonsense and was a mark.
+Declaring the inline's parameter `const AILapRule *const table` gives the
+same object with no cast at the call: the argument's type then differs from
+the parameter's by the top-level const, so the call converts it. Try this
+(and the opposite, dropping a const) wherever a same-type cast on an
+argument of an inline is needed.
+
+## A cast on a local decides its register in self-inlined recursion (12-25 03:15Z, fable thread)
+
+ObjectChain_RenderInZRange (CourseEnvironment.cpp) was written out four
+times by hand; the natural recursion gave the same instructions with
+r27/r28 swapped in the outermost level. Two things fixed it, and the mark
+is gone:
+
+- `ChainMtx *mtx = (ChainMtx *)accessor(node);` swaps the registers,
+  `float (*mtx)[4] = accessor(node);` with an accessor that returns
+  `float (*)[4]` does not. The cast (also an implicit one from `void *`)
+  is one more value. When a natural form is off by one register pair, try
+  removing every cast around the value, by typing the callee.
+- The accessors have to be `inline` in a header included before the user:
+  under -sym on their out-of-line copies then land after the file's own
+  text. `return joint->mtx;` against `return (char *)joint + 0x44;` moves
+  the depth at which the compiler stops inlining by one level, as does
+  `if (a || !b) return; f();` against `if (a && b) f();`. The sysdolphin
+  spelling of all three (jobj.h) is the one that matches.
+
+Note: secdump.py differs for this unit only through symbol binding
+(weak/global) and names; compare .text and main.dol.
+
+Same day, no luck: clEnemyRunInterface.cpp SetScaledWallVector, 16 forms
+(push vector by copy constructor, assignment, base-class assignment or
+three-argument constructor, scaled in place member by member or through
+Set, with and without the same form for the corner offset).
+
+## Joint tree accessors with an early return: game/JObjTree.h (12-25 03:10Z, fable thread)
+
+`JObjNext` / `JObjChild` written as `if (jobj == 0) return 0; return
+jobj->next;` were copied under four names in clDNFlash's private header,
+clKPThunder, clKPTrap, clNormal3D and objview/clPCFruit. They are now one
+pair in `game/JObjTree.h`, same object everywhere. The `?:` spelling of
+`game/JObjNav.h` does not match in these units (tried 12-25), so the two
+headers stay apart.
+
+## HSD unref copies: game/HsdRefInline.h (12-25 02:45Z, fable thread)
+
+Five units had their own spelling of sysdolphin's ref_DEC and unref
+(HsdRef_Dec/HsdRef_Unref, HSDObj_RefDec/Release/Unref, RCLightRefDec/
+Delete/Unref; with an `unsigned char` or an `int` flag, with or without a
+separate destroy helper). One canonical pair in `game/HsdRefInline.h`
+gives the same object in all five (RaceScene_RenderPass, TaMode_FrameUpdate,
+clCGameMR, OrthoCam, ReverseChallenge), so the spelling differences were
+never needed. Left: RivalRun.cpp's RRLight* copy (lane 2's file), and the
+second type for the same head, HsdObj with RefDec/ObjUnref in
+game/types/HsdObj.h (clCSSceneAttract, Scene3D, SceneFog, clCGameDK/KP/DN,
+CoinChallenge): HsdObj and HsdRefObj should become one type.
+
+## File-local inlines with equal bodies (12-25 02:40Z, fable thread)
+
+`python3 tools/helpers/samebody.py` (per file, inlines whose bodies are
+equal once the parameters are renamed) lists 29 groups in src/game.
+Folded into one inline each, same object: RaceVoice.cpp (Countdown_Push +
+RaceEvent_Push -> VoiceQueue_PushInline; ClipPlayed -> RaceVoice_ClipPlayed,
+now a plain index), clEnemyRunInterface.cpp (WrapHitRadians ->
+groundedAngle, ScaleGroundCorner -> ScaleTransit), clFlowCup.cpp (SetXY ->
+SetPos), clMnYesNoWindow.cpp (LocalX/LocalY -> SpriteX/SpriteY). Not
+foldable: different parameter types behind the same text (KartMovement
+Curve*KV, Cull_SphereInFrustum, clFlowCourse, clEnemyParam), a different
+object (EnmyFaceEffect MakeMtxVec, TransitionEffect cameras, TextRow
+PackColorB). clEzMenu.cpp DrawFirstSprites -> DrawSprites6 gives the same
+section hashes in the object but main.dol then differs in ~clEzMenu and
+.sdata even after fix_at_keys: left as it is (the unit's dropped
+constructor mark depends on what is generated where). The card, PlayerData
+and Sci2Card groups are lane 2's.
+
+## Lookup variants made per call site often fold into the indexed loop (12-25 02:30Z, fable thread)
+
+RaceVoice.cpp had seven copies of one table lookup (ItemVoice,
+EventItemVoice, EventItemVoiceIdx, EventItemVoiceWalk, ItemVoiceAttack801B,
+ItemVoiceAttackRef801B, plus two "advance" helpers), each written with a
+hand-walked pointer and a counter in a slightly different way to match
+one call site. Written the plain way,
+
+    for (i = 0; g_voiceItemMap[i].item != -1; i++)
+        if (item == g_voiceItemMap[i].item) ...
+
+one inline `ItemVoice(item, response)` gives the same object at 10 of the
+14 call sites; the other 4 (a second lookup right after a successful
+test) need the walking form over the caller's cursor (`ItemVoiceWalk`,
+one copy, reference parameter). The same indexed `for` replaced the
+walked pointer in CourseData_ResolveByKey (clLineManager.cpp). Worth
+trying wherever a unit has helpers that differ only by a suffix (801B,
+Idx, Ref, Walk): find them with
+`grep -n "static inline .*\(801[0-9A-F]\|Idx\|Ref\|Walk\)(" src/game`.
+
 ## Cursor registers in a loop over several arrays: name the entries as references first (12-25 02:10Z, fable thread)
 
 A loop that indexes several arrays with one counter (`parts[i]`,

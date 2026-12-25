@@ -27,7 +27,7 @@ extern DListVtxEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
-extern void DList_SetupVtxLayout(DListVtxDesc *);
+extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 #include "sysdolphin/baselib/jobj.h"

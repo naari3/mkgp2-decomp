@@ -1722,7 +1722,10 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi
  * Measured 12-24: the loop written in Tick with `SpeedTable *e` in the block and `int i`
  * among Tick's own locals gives 12 lines at every one of the 29 positions (only the
  * index start differs: the target forms the `i * 8` offset with `li` and copies it into
- * `i` with `mr`); `int i` in the block next to `e` gives 46 or 54, `for (int i ...)` 54. */
+ * `i` with `mr`); `int i` in the block next to `e` gives 46 or 54, `for (int i ...)` 54.
+ * 12-25: the inline owning both (returning the speed, or writing it through a pointer
+ * or a reference), with the table as a pointer local assigned in the condition, as a
+ * reference named at the top of the loop body, or spelled out each time: all differ. */
 static inline void TickFindSpeed(KartMovement *mv5, float *best, SpeedTable **pe) {
     int i2;
     *best = 0.0f;

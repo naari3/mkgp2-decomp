@@ -5,6 +5,7 @@
  * explosion item (0x67) in front of the kart once the countdown runs out and
  * frees the bomb.  All four item timers tick down every frame. */
 #include "game/types/Vec.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 
 #include "game/types/DrawEffect.h"
@@ -358,11 +359,9 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         if (work->launch) {
-            DrawEffect_Free(work->fx[0]);
-            work->fx[0] = 0;
+            DrawEffect_FreeAndClear(&work->fx[0]);
             for (i = 1; i < 4; i++) {
-                DrawEffect_Free(work->fx[i]);
-                work->fx[i] = 0;
+                DrawEffect_FreeAndClear(&work->fx[i]);
             }
             SpriteSlot_Container_Free(self);
         }

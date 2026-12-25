@@ -11,7 +11,7 @@ struct clMnSetting;
 extern "C" {
 #endif
 
-int MenuInput_GetDir(struct InputPlayer *input);
+int MenuInput_GetDir(void);
 struct clMnSetting *clMnSetting_GetInstance(void);
 
 #ifdef __cplusplus

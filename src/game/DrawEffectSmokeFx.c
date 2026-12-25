@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/types/SmokeVec.h"
@@ -222,8 +223,7 @@ void Effect_SmokeRing3_Update(DrawEffect *effect) {
     }
     if (effect->finished) {
         for (i = 0; i < 3; ++i) {
-            DrawEffect_Free(group->children[i]);
-            group->children[i] = 0;
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
         DrawEffect_Free(effect);
         return;
@@ -302,8 +302,7 @@ void Effect_KartAuraCompound_Update(DrawEffect *effect) {
             break;
         case 2:
             for (i = 0; i < 6; ++i) {
-                DrawEffect_Free(group->children[i]);
-                group->children[i] = 0;
+                DrawEffect_FreeAndClear(&group->children[i]);
             }
             DrawEffect_Free(effect);
             break;
@@ -518,8 +517,7 @@ void Effect_SmokeCloud_Update(DrawEffect *e)
     }
     if (e->finished) {
         for (i = 0; i < 8; i++) {
-            DrawEffect_Free(set->children[i]);
-            set->children[i] = 0;
+            DrawEffect_FreeAndClear(&set->children[i]);
         }
         DrawEffect_Free(e);
     } else {
@@ -833,8 +831,7 @@ void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
     case 1:
         if (self->finished) {
             for (i = 0; i < 3; i++) {
-                DrawEffect_Free(work->children[i]);
-                work->children[i] = 0;
+                DrawEffect_FreeAndClear(&work->children[i]);
             }
             DrawEffect_Free(self);
         }
