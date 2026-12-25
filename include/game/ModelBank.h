@@ -5,14 +5,17 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
+struct ItemModelSet;
+struct ModelBank;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void ItemModelSet_Destroy(void);
-void ItemModelSet_GetInstance(void);
+struct ItemModelSet *ItemModelSet_GetInstance(void);
 void ModelBank_Destroy(void);
-void ModelBank_GetInstance(void);
+struct ModelBank *ModelBank_GetInstance(void);
 
 #ifdef __cplusplus
 }
