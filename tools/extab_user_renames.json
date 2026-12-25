@@ -10263,17 +10263,17 @@
   "src/game/ZoneList_Attract.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@8": "@etb_8000BE44",
-    "@9": "@eti_8002483C",
-    "@20": "@etb_8000BE4C",
-    "@21": "@eti_80024848",
-    "@31": "@etb_8000BE54",
-    "@32": "@eti_80024854",
-    "@41": "@etb_8000BE5C",
-    "@42": "@eti_80024860",
-    "@43": "global:lbl_803558E8",
-    "@44": "global:sdata_806CF1C0_data_8048E1C0",
-    "@45": "global:lbl_803558F4"
+    "@10": "@etb_8000BE44",
+    "@11": "@eti_8002483C",
+    "@22": "@etb_8000BE4C",
+    "@23": "@eti_80024848",
+    "@33": "@etb_8000BE54",
+    "@34": "@eti_80024854",
+    "@43": "@etb_8000BE5C",
+    "@44": "@eti_80024860",
+    "@45": "global:lbl_803558E8",
+    "@46": "global:sdata_806CF1C0_data_8048E1C0",
+    "@47": "global:lbl_803558F4"
   },
   "src/game/CardSaveData_Parser.cpp": {
     "cardPool_80315378": "global:CardSaveData_Parser_rodata_80315378",
