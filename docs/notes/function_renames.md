@@ -3142,3 +3142,4 @@ callers stay void *.
 2026-12-25 (lane 1): SoundMgr_SetPos: 2 declaration(s) now take the definition's form `int SoundMgr_SetPos(unsigned int id, const void *pos)` (all of them).
 2026-12-25 (lane 1): Resource_LoadTexUV: 1 declaration(s) now take the definition's form `unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)`; kept as they were (the definition's form changes their code or does not compile there): DrawEffectSpriteFx.c.
 2026-12-25 (lane 1): MenuInput_GetDir: 1 declaration(s) now take the definition's form `int MenuInput_GetDir(void)`; kept as they were (the definition's form changes their code or does not compile there): clMnCardT00.cpp, clMnCardT02.cpp.
+2026-12-25 (lane 1): DList_SetupVtxLayout: 3 declaration(s) now take the definition's form `void DList_SetupVtxLayout(VtxDesc *verts)` (all of them).
