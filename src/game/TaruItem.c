@@ -184,8 +184,7 @@ extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, 
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
 
-extern Vec g_taruHeldOffset;
-extern Vec g_taruHeldRotation;
+#include "game/BananaTriple.h"
 
 static inline void TaruItem_StopRollSE(ItemWorkCommon *sub)
 {
@@ -366,7 +365,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);
-extern char g_taruJointName[], g_taruShardJointName[];
 void TaruItem_Dispatch_25(ItemObject *item)
 {
     ItemWorkCommon *state = (ItemWorkCommon *)item->work;

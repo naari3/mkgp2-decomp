@@ -22,29 +22,19 @@ static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
 static const Vec sHeldOffsetKind34 = { -2.0f, 1.0f, 0.0f };
 static const Vec sHeldRotationKind34 = { -2.356194f, 0.0f, -1.570796f };
 const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
-const Vec g_taruHeldOffset[1] = {
-    { 1.0f, 1.5f, 0.0f }
-};
-const Vec g_taruHeldRotation[1] = {
-    { 0.0f, -0.785398f, 0.0f }
-};
+const Vec g_taruHeldOffset = { 1.0f, 1.5f, 0.0f };
+const Vec g_taruHeldRotation = { 0.0f, -0.785398f, 0.0f };
 const char g_taruJointName[] = "item_taru_joint";
 const char g_taruShardJointName[] = "item_hahen_taru_joint";
 const char g_goroEggJointName[] = "item_goro_egg_joint";
 const char g_goroEggShardJointName[] = "item_goro_egg_hahen_joint";
-const Vec g_mukadeBindOffset[1] = {
-    { 0.0f, 0.0f, -0.8f }
-};
-const Vec g_mukadeBindRotation[1] = {
-    { 1.9198618f, 0.0f, 0.0f }
-};
+const Vec g_mukadeBindOffset = { 0.0f, 0.0f, -0.8f };
+const Vec g_mukadeBindRotation = { 1.9198618f, 0.0f, 0.0f };
 /* Mukade: how far above the head joint it rides, by character (11 used). */
 const float g_mukadeHeadHeights[12] = {
     2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f, 0.0f
 };
-const Vec g_onchiSpeakerKartOffset[1] = {
-    { 0.0f, 20.0f, 15.0f }
-};
+const Vec g_onchiSpeakerKartOffset = { 0.0f, 20.0f, 15.0f };
 const char g_onchiSpeakerJointName[] = "item_speaker2_joint";
 const Vec g_enrakuHeldOffset[1] = {
     { 0.0f, 1.0f, 0.0f }

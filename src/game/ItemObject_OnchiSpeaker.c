@@ -47,7 +47,6 @@ static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3
 
 extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
 extern void DrawEffect_Cb_UVScroll_Tick();
-extern const Vec g_onchiSpeakerKartOffset;
 #include "game/BananaTriple.h"
 
 

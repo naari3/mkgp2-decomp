@@ -28,8 +28,6 @@
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
-extern const Vec g_mukadeBindOffset;
-extern const Vec g_mukadeBindRotation;
 
 /* Enter the retreat phase with the requested number of remaining tethers. */
 static inline void MukadeItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)

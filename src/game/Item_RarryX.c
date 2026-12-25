@@ -181,8 +181,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
 
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
-extern Vec g_rarryXHeldOffset;
-extern Vec g_rarryXHeldRotation;
+#include "game/Item_WaraiBukuro.h"
 
 static inline void RenderHeld(ItemObject *self)
 {
