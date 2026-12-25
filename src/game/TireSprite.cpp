@@ -176,7 +176,10 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
      * the V sum in f3 and the U offset in f0.
  * 12-25 (lane 3): the dead-instruction probe (`__fabs(0.0f)` or
  * `__cntlzw(0)` before, inside or after the indexed loop, 28 forms) does
- * not react: still 24 lines. */
+ * not react: still 24 lines.
+ * 12-25 17:10Z (lane 3): the offsets read through a cursor advanced by
+ * hand (`*uv++`, `*off++`) with the indexed positions: 58 lines; `uv += 2`
+ * after indexed tv/tu: 52. */
     const char *vertex = reinterpret_cast<const char *>(s);
     for (int i = 0; i < 4; ++i) {
         float uOffset = uv[0];
