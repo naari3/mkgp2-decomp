@@ -53,19 +53,7 @@ extern double atan2(double, double);
  * RenderIfActive, UpdateAndDriveAnim, destructor, constructor). The
  * constructor's scale template is made when it is read, so it stands in
  * front of every string of the file. */
-static inline void update_matrix(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char skip;
-
-    flags = jobj->flags;
-    skip = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        skip = 1;
-    }
-    if (!skip) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
+#include "game/JObjMtxDirty.h"
 
 static inline void advance_timer(LapBannerScene *self) {
     self->timer += 1.0f;
@@ -80,7 +68,7 @@ static inline void set_mtx_dirty(HSD_JObj *jobj) {
         if (jobj == 0) {
             __assert("jobj.h", 0x25D, "jobj");
         }
-        update_matrix(jobj);
+        JObj_SetMtxDirtyUnchecked(jobj);
     }
 }
 

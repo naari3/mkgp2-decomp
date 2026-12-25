@@ -261,19 +261,7 @@ void clNormal3D::SetJObjFlagsAll(unsigned int flags) {
 }
 
 
-static inline void update_matrix(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char skip;
-
-    flags = jobj->flags;
-    skip = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        skip = 1;
-    }
-    if (!skip) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
+#include "game/JObjMtxDirty.h"
 
 void JObj_SetRotationQuat(clNormal3D *object, float x, float y, float z) {
     HSD_JObj *jobj = object->root;
@@ -295,7 +283,7 @@ void JObj_SetRotationQuat(clNormal3D *object, float x, float y, float z) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -316,7 +304,7 @@ void Object_SetJObjRotationZ(clNormal3D *object, float rotation) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -336,7 +324,7 @@ void Object_SetJObjRotationY(clNormal3D *object, float rotation) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -356,7 +344,7 @@ void Object_SetJObjRotationX(clNormal3D *object, float rotation) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -376,7 +364,7 @@ void Object_SetJObjScaleXYZ(clNormal3D *object, float scale_x, float scale_y,
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -398,7 +386,7 @@ void clNormal3D::SetJObjScaleVec(float *scale) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -415,7 +403,7 @@ void clNormal3D::SetJObjPositionZ(float value) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -432,7 +420,7 @@ void clNormal3D::SetJObjPositionY(float position) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -449,7 +437,7 @@ void clNormal3D::SetJObjPositionX(float position) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -469,7 +457,7 @@ void Object_SetJObjPositionXYZ(clNormal3D *object, float position_x,
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -492,7 +480,7 @@ void Object_SetJObjPositionVec(clNormal3D *object, const Vec *position) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
