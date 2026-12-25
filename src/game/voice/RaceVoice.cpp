@@ -856,7 +856,7 @@ struct CarObject;
 typedef struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
-    unsigned char pad02[0x2];
+    unsigned char unused02[0x2]; /* cleared with the entry, never read */
     int lastItem; /* 0x04: the item the kart used last (RaceVoice_OnItemUse), -1 none */
     int rank; /* 0x08 */
     int state; /* 0x0C */
@@ -4957,8 +4957,8 @@ int VoiceSystem_Init(void) {
         entry->overtaken = 0;
         entry->silent = 0;
         entry->present = 0;
-        entry->pad02[1] = 0;
-        entry->pad02[0] = 0;
+        entry->unused02[1] = 0;
+        entry->unused02[0] = 0;
         entry->announced = 0;
     }
     {

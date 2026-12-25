@@ -120,8 +120,8 @@ int NamCam_Init(void)
     g_namCam->sock.addr = acInetAddr(PcbIdToIpString(0));
     g_namCam->sock.state = 0;
     g_namCam->sock.step = 0;
-    g_namCam->sock.pad12[0] = 0;
-    g_namCam->sock.pad12[1] = 0;
+    g_namCam->sock.unused12[0] = 0;
+    g_namCam->sock.unused12[1] = 0;
     g_namCam->sock.socket = -1;
     g_namCam->sock.ready = 0;
     g_namCam->sock.retry = 0;
