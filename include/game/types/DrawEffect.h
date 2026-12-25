@@ -76,6 +76,15 @@ struct DrawEffect {
             float x, y;  /* added to rot.x / rot.y each frame */
         } spin;  /* rotating sparkle */
         struct {
+            float step;  /* added to rot.z each frame */
+        } roll;  /* spin burst */
+        struct {
+            float yaw;  /* turned a step each frame */
+        } turn;  /* resource 0x25 (Effect_BuildYawPitchScaleMtx_48) */
+        struct {
+            float t;  /* grows a step each frame; the scale follows it */
+        } ramp;  /* kart trail resource 0x3A */
+        struct {
             float base;       /* scale = base * grow */
             float fadeStep;   /* alpha lost per frame when fading */
             float peakAlpha;  /* alpha it fades in to */

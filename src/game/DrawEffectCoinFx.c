@@ -225,7 +225,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
   Mtx44_Inverse_GaussJordan(inverse,root);
   Mtx44_TransformVec3_ByValue(&effect->offset,inverse,effect->pos);
   effect->slot.alpha=1.0f;
-  effect->param[0]=0.0f;
+  effect->ramp.t=0.0f;
   effect->timers[0]=10;
   ++effect->state;
   break;
@@ -242,8 +242,8 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
   effect->rot.z=Item_ProbeLateralGroundPitch_ByValue(effect->pos,0.0f,10.0f,0.0f);
   effect->pos.y+=5.0f;
  }
- effect->param[0]+=0.1f;
- effect->scale=45.0f*effect->param[0];
+ effect->ramp.t+=0.1f;
+ effect->scale=45.0f*effect->ramp.t;
  Matrix4_Identity(matrix);
  Matrix4_PreMultiplyRotX((-1.570796f), matrix, matrix);
  Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
@@ -418,7 +418,7 @@ void Effect_BindRes25_Init(DrawEffect *effect) {
     case 0:
         VfxSlot_BindResource(&effect->slot, 0x25);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
-        effect->param[0] = 0.0f;
+        effect->turn.yaw = 0.0f;
         effect->slot.visible = 0;
         ++effect->state;
         break;
@@ -444,11 +444,11 @@ void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, const Vec *position, fl
         effect->scale = 0.5f * scale;
         effect->slot.alpha = alpha;
         effect->slot.visible = 1;
-        effect->param[0] = BuildOrientationFromYaw(0.10471973f + effect->param[0]);
+        effect->turn.yaw = BuildOrientationFromYaw(0.10471973f + effect->turn.yaw);
         yaw = BuildOrientationFromYaw((-0.5235987f) + Vec3_HorizontalYawTo(&effect->pos, camera));
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotY(effect->param[0], matrix, matrix);
+        Matrix4_PreMultiplyRotY(effect->turn.yaw, matrix, matrix);
         Matrix4_PreMultiplyRotX(0.5235987f, matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
         Mtx44_Translate_ByValue(matrix, matrix, effect->pos);
@@ -668,7 +668,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         case 0x3F: VfxSlot_BindResourceEx(&effect->slot, g_spinBurstResIdsB[Rand_RangeIntMax(4)], 0); break;
         }
         effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        effect->param[0] = 0.017453289f * Rand_RangeFloat((-20.0f), 20.0f);
+        effect->roll.step = 0.017453289f * Rand_RangeFloat((-20.0f), 20.0f);
         effect->timers[0] = Rand_RangeInt(0, 15);
         if (effect->driver) {
             Vec root;
@@ -684,7 +684,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         effect->slot.alpha -= 0.03f;
         if (effect->slot.alpha < 0.0f) { DrawEffect_Free(effect); return; }
     }
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->param[0]);
+    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->roll.step);
     effect->vel.y -= 0.1f;
     if (!effect->driver) {
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
@@ -723,8 +723,8 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
             if(!effect->flags[0]) VfxSlot_BindResourceEx(&effect->slot,0x52,0);
             else VfxSlot_BindResourceEx(&effect->slot,0x53,0);
         }
-        effect->param[0]=0.4f*Rand_RangeFloat(0.7f,1.3f);
-        effect->param[1]=1.0f;
+        effect->scaled.base=0.4f*Rand_RangeFloat(0.7f,1.3f);
+        effect->scaled.grow=1.0f;
         effect->timers[0]=30;
         if(effect->driver) Mtx44_GetTranslation_RowMajor(&effect->kartPos,KartDriver_GetKartRootMtx(effect->driver));
         ++effect->state;
@@ -733,8 +733,8 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
     case 1: break;
     }
     if(!effect->timers[0]) {
-        effect->param[1] -= 0.05f;
-        if(effect->param[1] < 0.0f) { DrawEffect_Free(effect); return; }
+        effect->scaled.grow -= 0.05f;
+        if(effect->scaled.grow < 0.0f) { DrawEffect_Free(effect); return; }
     }
     effect->vel.y += (-0.05f);
     effect->vel.x *= 0.99f;
@@ -755,7 +755,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
         Vec3_Subtract_DestFirst(&worldDelta,&worldDelta,&g_drawEffectCamera.eye);
         Vec3_Add_DestFirst(&effect->pos,&effect->offset,&worldDelta);
     }
-    effect->scale=effect->param[0]*effect->param[1];
+    effect->scale=effect->scaled.base*effect->scaled.grow;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot,effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     if(effect->timers[0]) --effect->timers[0];
