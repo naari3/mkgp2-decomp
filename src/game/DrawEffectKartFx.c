@@ -2031,7 +2031,7 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
 {
     float root[4][4];
     float scale[4][4];
-    unsigned char *item;
+    DrawEffect *controller;  /* the kart effect controller (KartFx_MasterTick) */
     int active;
 
     switch (self->state) {
@@ -2052,9 +2052,10 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
         break;
     }
 
-    item = self->child;
+    controller = self->children[0];
     active = 0;
-    if (item != 0 && (int)item[0xD4] == 4 && (int)item[0xD5] == 4 && 2.0f <= *(float *)(item + 0xF0)) {
+    if (controller != 0 && KartFx_StateOf(controller)->state[0] == 4 &&
+        KartFx_StateOf(controller)->state[1] == 4 && 2.0f <= KartFx_StateOf(controller)->speed) {
         active = 1;
     }
     if (active && !self->flags[0]) {
@@ -2399,7 +2400,8 @@ void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
 
     if (self->child != 0) {
         float speed;
-        if ((int)self->child[0xD4] == 6 || (int)self->child[0xD5] == 6) {
+        if (KartFx_StateOf(self->children[0])->state[0] == 6 ||
+            KartFx_StateOf(self->children[0])->state[1] == 6) {
             self->slot.alpha += 0.1f;
             if (1.0f < self->slot.alpha) {
                 self->slot.alpha = 1.0f;
@@ -2412,7 +2414,7 @@ void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
                 self->slot.visible = 0;
             }
         }
-        speed = Vec3_Magnitude_Wrapper((Vec *)(self->child + 0xE4)) / 3.0f;
+        speed = Vec3_Magnitude_Wrapper(&KartFx_StateOf(self->children[0])->travel) / 3.0f;
         if (speed < 0.0f) {
             speed = 0.0f;
         }
