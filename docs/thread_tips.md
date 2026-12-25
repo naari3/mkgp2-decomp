@@ -7065,10 +7065,23 @@ before), then tools/fix_at_keys.py on the users and a full link:
   zero velocity, shadow off, offset from hitBy, 29 of 31.
 - `Item_PlaceSprite(item)` (game/ItemPlaceSprite.h): rot/pos copies and
   SpriteSlot_SetTransform, 15 of 28; elsewhere the inline's own locals
-  move the frame. The caller's pos/rot locals can then be deleted. It is
-  not in ItemSpriteInline.h because game/SpriteSlot.h clashes with the
-  by-value SpriteSlot_SetTransform declarations of GabyouItemHeld and
-  others.
+  move the frame (retried with the header declaring only
+  SpriteSlot_SetTransform: the same 13). The caller's pos/rot locals can
+  then be deleted.
+- Second round (03:30Z): `Item_HitOffKeepTarget(item, &work->target)` and
+  `Item_HitOnWithShadow(item)` (game/ItemHitInline.h), 67 of 67 and 41 of
+  41; `Item_HideDuringCoinJump(item, kart)` (game/ItemSpriteInline.h), the
+  if/else on FinalLapCoinJump_CheckActiveForObject that sets
+  sprite.animated, 70 of 82; its slot.visible twin
+  `DrawEffect_HideDuringCoinJump` (game/DrawEffectSlotInline.h), 20 of 20;
+  `Item_StartSpriteAnim(item, anim)` (game/ItemSpriteAnim.h), 76 of 83; and
+  in SmokeFx, KartFx and ItemFx 17 `pos = e->pos;
+  VfxSlot_SetPositionFromVec(&e->slot, &pos);` pairs now call the unit's
+  own VfxSlot_SetPositionFromVec_ByValue.
+- A new inline header should declare the few functions it calls rather
+  than include their owner header: many item units keep by-value
+  declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
+  and the first try of ItemSpriteAnim.h failed in 9 units for that alone.
 - Not folded: the file-local `VfxSlot_SetPositionFromVec_ByValue` copies
   in DrawEffectHitFx, SmokeFx, KartFx and ItemFx: game/byvalue's header
   `#define`s the plain name to the by-value one, and these units also
@@ -7078,6 +7091,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   Vec3_ToYaw(&o->velocity); ItemTracker_SetTrackPhase(o, 0);` (27), the
   scene teardown runs (ItemObjectManager_Reset / VfxSlotMgr_Shutdown /
   ClRomTable_PurgeAll ...), and the card command resets (lane 2's units).
+  The first two are done in the second round below.
 
 The TripleHolder form (entries named as references at the top of the loop
 body) was tried on the marks of TireSprite::DrawTireVertices (the float
