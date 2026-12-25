@@ -169,7 +169,7 @@ int CardReward_Pick(int cup, int round) {
     int result = 0;
     int row = cup - 1;
     int cls = g_ccClass;
-    int cc = cls == 2 ? 2 : 0;
+    int cc = cls == CCCLASS_150 ? 2 : 0;
     cc += round >= 4 ? 1 : 0;
     switch (cc) {
     case 0:
