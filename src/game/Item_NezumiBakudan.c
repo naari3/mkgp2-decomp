@@ -121,8 +121,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        Item_HitOff(self);
-        Item_Stop(self);
+        Item_HitOffAndStop(self);
         Item_React(self, 0);
         return;
     case 3:
@@ -139,8 +138,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
-        Item_Stop(self);
+        Item_HitOffAndStop(self);
         if ((signed char)self->hitSource == 1) {
             Item_React(self, 4);
             return;
@@ -157,8 +155,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->velocity.y = 0.0f;
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-        Item_HitOff(self);
-        Item_Stop(self);
+        Item_HitOffAndStop(self);
         if (w->fx != 0) {
             w->fx->finished = 1;
         }

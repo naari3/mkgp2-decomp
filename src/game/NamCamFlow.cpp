@@ -329,7 +329,9 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
      * reference, with a copy of its parameter), inline wrappers around
      * GetInputManager or InputMgr_GetPlayer (the result goes straight on),
      * a local for the manager, a second task local, the new object kept in
-     * a local before Add. */
+     * a local before Add. 12-25 (lane 1): int/long flips of the 10 names
+     * the function reaches, headers included (typeclimb.py, 1024 sets): no
+     * change. */
     int timer = (const volatile int &)self->timer;
     UiSE_TimeVoice(timer);
     bool finish = false;

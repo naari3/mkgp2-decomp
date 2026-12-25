@@ -336,8 +336,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_Stop(self);
+            Item_HitOffAndStop(self);
             if ((int)self->hitSource == 1) {
                 Item_React(self, 4);
             } else {
@@ -346,8 +345,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
-            Item_HitOff(self);
-            Item_Stop(self);
+            Item_HitOffAndStop(self);
             Item_React(self, 7);
             return;
         }

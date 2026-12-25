@@ -501,12 +501,14 @@ unsigned char Sci2Card::IsStatus3Zero()
     return m_status[2] == 0x30;
 }
 
-unsigned char Sci2Card::IsStatus1Zero()
+/* status 1 '0': no card in the reader */
+unsigned char Sci2Card::IsNoCard()
 {
     return m_status[0] == 0x30;
 }
 
-unsigned char Sci2Card::IsStatus1OneTwoThree()
+/* status 1 '1'..'3': a card is in the reader */
+unsigned char Sci2Card::IsCardInside()
 {
     if (m_status[0] == 0x31 || m_status[0] == 0x32 || m_status[0] == 0x33) {
         return 1;
@@ -514,32 +516,38 @@ unsigned char Sci2Card::IsStatus1OneTwoThree()
     return 0;
 }
 
-unsigned char Sci2Card::IsStatus3Five()
+/* status 3 '5': error 2, CARD R/W CARD EMPTY */
+unsigned char Sci2Card::IsCardEmpty()
 {
     return m_status[2] == 0x35;
 }
 
-unsigned char Sci2Card::IsStatus2A()
+/* status 2 'A': error 106, E55 CARD R/W SYSTEM ERROR */
+unsigned char Sci2Card::IsSystemError()
 {
     return m_status[1] == 0x41;
 }
 
-unsigned char Sci2Card::IsStatus2Five()
+/* status 2 '5': error 105, E54 CARD R/W PRINTER ERROR */
+unsigned char Sci2Card::IsPrinterError()
 {
     return m_status[1] == 0x35;
 }
 
-unsigned char Sci2Card::IsStatus2Three()
+/* status 2 '3': error 104, E53 CARD R/W CARD JAM ERROR */
+unsigned char Sci2Card::IsCardJam()
 {
     return m_status[1] == 0x33;
 }
 
-unsigned char Sci2Card::IsStatus2One()
+/* status 2 '1': error 103, THIS CARD CAN NOT BE USED */
+unsigned char Sci2Card::IsCardUnusable()
 {
     return m_status[1] == 0x31;
 }
 
-unsigned char Sci2Card::IsStatus2Two()
+/* status 2 '2': error 102, E52 CARD R/W DATA WRITE ERROR */
+unsigned char Sci2Card::IsWriteError()
 {
     return m_status[1] == 0x32;
 }

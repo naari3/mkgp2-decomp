@@ -84,13 +84,13 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
     if (Sci2Card_IsRetryExhausted(card) == 1) {
         return 1;
     }
-    if (Sci2Card_IsStatus2Two(card) == 1) {
+    if (Sci2Card_IsWriteError(card) == 1) {
         return 2;
     }
-    if (Sci2Card_IsStatus2Three(card) == 1) {
+    if (Sci2Card_IsCardJam(card) == 1) {
         return 3;
     }
-    return Sci2Card_IsStatus2Five(card) == 1 ? 4 : 5;
+    return Sci2Card_IsPrinterError(card) == 1 ? 4 : 5;
 }
 
 extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3)

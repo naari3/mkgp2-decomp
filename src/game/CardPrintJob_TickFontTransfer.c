@@ -15,10 +15,10 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     void *payload;
 
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -41,7 +41,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     case 2:
         if (payload == 0) {
             g_cardCmdBusy = 0;
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
             g_cardReceiptRetry = 0;
             return 1;
         }

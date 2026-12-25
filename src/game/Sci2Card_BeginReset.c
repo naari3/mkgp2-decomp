@@ -7,7 +7,7 @@ extern unsigned char Sci2Card_SendCmdReset(Sci2Card *self);
 /* 0x80092D04: start a reset command and remember whether it was sent. */
 unsigned char Sci2Card_BeginReset(void)
 {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;

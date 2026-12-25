@@ -446,8 +446,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             if (w->sub != 0) {
                 w->sub->hitState = ITEMHIT_OFF;
             }
-            SpriteSlot_Container_Free(w->sub);
-            w->sub = 0;
+            Item_FreeAndClear(&w->sub);
             SpriteSlot_Container_Free(self);
         }
         break;
@@ -547,8 +546,7 @@ void BoomerangItem_Tick(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        SpriteSlot_Container_Free(w->sub);
-        w->sub = 0;
+        Item_FreeAndClear(&w->sub);
         Item_Dispose(self);
         return;
     }

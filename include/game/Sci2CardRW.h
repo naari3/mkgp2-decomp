@@ -5,6 +5,8 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
+#include "game/CardRwResult.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -58,6 +60,14 @@ extern unsigned char g_cardInReader;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardReceiptTestFlag;
 extern int g_cardUnpackStatus;
+extern int g_cardRwSubState;
+extern unsigned char g_cardEjected;
+extern unsigned char g_abortReceiptPending;
+extern int g_cardSaveStep;
+extern int g_cardCmdSubStep;
+extern unsigned char g_cardSaveMode;
+extern unsigned char g_cardSaveCleaning;
+extern unsigned char g_receiptSkipHeader;
 #ifdef __cplusplus
 }
 #endif

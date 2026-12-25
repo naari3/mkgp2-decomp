@@ -1,8 +1,6 @@
 #include "game/CardLoadShadowMatchPrivate.h"
 #include "game/BootDispatcher.h"
 extern "C" {
-extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
-extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 
@@ -13,12 +11,12 @@ unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
     g_playerData = *source;
     if (g_abortReceiptPending != 1) {
         g_cardSaveStartTick = OSGetTick();
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
         if (!ServiceLatch_CheckTriggered()) {
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
         } else {
             g_cardEjected = 0;
             g_cardCmdStep = 0;

@@ -125,8 +125,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        Item_HitOff(self);
-        Item_Stop(self);
+        Item_HitOffAndStop(self);
         Item_React(self, 0);
         return;
     case 3:
@@ -142,8 +141,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
-        Item_Stop(self);
+        Item_HitOffAndStop(self);
         if ((signed char)self->hitSource == 1) {
             Item_React(self, 4);
             return;
@@ -174,8 +172,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->rotation.y -= 6.283184f;
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-        Item_HitOff(self);
-        Item_Stop(self);
+        Item_HitOffAndStop(self);
         Item_Dispose(self);
     }
 }

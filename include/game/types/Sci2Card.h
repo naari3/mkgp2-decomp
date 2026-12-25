@@ -37,14 +37,14 @@ typedef struct Sci2Card {
     unsigned char GetResponseStatus(unsigned char *status1, unsigned char *status2,
                                     unsigned char *status3);
     unsigned char IsStatus3Zero();
-    unsigned char IsStatus1Zero();
-    unsigned char IsStatus1OneTwoThree();
-    unsigned char IsStatus3Five();
-    unsigned char IsStatus2A();
-    unsigned char IsStatus2Five();
-    unsigned char IsStatus2Three();
-    unsigned char IsStatus2One();
-    unsigned char IsStatus2Two();
+    unsigned char IsNoCard();
+    unsigned char IsCardInside();
+    unsigned char IsCardEmpty();
+    unsigned char IsSystemError();
+    unsigned char IsPrinterError();
+    unsigned char IsCardJam();
+    unsigned char IsCardUnusable();
+    unsigned char IsWriteError();
     unsigned char IsRetryExhausted();
     unsigned char IsStatusOk02();
     unsigned char IsStatusOkNonTerm();

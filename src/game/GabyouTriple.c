@@ -146,8 +146,7 @@ void GabyouTripleParent_Update(ItemObject *self)
                 SpriteSlot_Container_Free(sub->items[i]);
                 sub->items[i] = 0;
             }
-            SpriteSlot_Container_Free(sub->held);
-            sub->held = 0;
+            Item_FreeAndClear(&sub->held);
             SpriteSlot_Container_Free(self);
         }
         break;
