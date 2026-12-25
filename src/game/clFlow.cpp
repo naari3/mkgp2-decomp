@@ -240,12 +240,10 @@ extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 void PcbLink_Destroy();
 void SpriteHandle_ResetAll();
 void clRom_PurgeAll();
-void PcbSlot_ResetScratchAreas();
-void CommBroadcast_ClearTable();
+#include "game/PCBCheck.h"
 void SyncSlot_Reset();
 unsigned char PreloadResource(int);
 int FlowTimer_Set(float);
-int CountPeersWithRole(int);
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
 void FlowCoinDisplay_Show(int);
 }

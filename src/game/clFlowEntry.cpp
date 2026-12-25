@@ -23,20 +23,25 @@ extern int g_gameMode, g_localPcbRole;
 #include "game/Sci2CardRW.h"
 int CountPeersWithRole(int);
 
-float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
+float PcbSyncTable_GetMyValue();
+void FlowTimer_Set(float);
 
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
-void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); int SetTimerModeEnabled(int);
+void SetSyncTarget(int);
+unsigned char PCBComm_ConfirmHostLobby();
+int SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
 extern BackupData g_backupData;
-unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
-void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
+unsigned char ServiceEnable_Get();
+unsigned char ServiceValue_Get();
+void SetLocalPcbRole(int);
+int SetupBgSprites(unsigned char);
 }
 
 clFlowEntry::clFlowEntry() {
