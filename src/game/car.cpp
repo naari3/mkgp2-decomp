@@ -303,7 +303,7 @@ extern double sin(double x);
 #include "sysdolphin/baselib/tobj.h"
 extern void HSD_FObjForceLinearInterp(int);
 extern void HSD_MtxGetRotation(void *, void *);
-extern float HSD_Randf(void);
+#include "sysdolphin/baselib/random.h"
 extern int HSD_Randi(int range);
 extern void *memset(void *, int, unsigned long);
 extern unsigned long strlen(const char *);
