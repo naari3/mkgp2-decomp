@@ -77,7 +77,28 @@ public:
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
-    int state, state2;
+    /* row: the debug menu line the cursor is on, named after its label
+     * in Draw; repeatDelay: frames until a held button steps an item row
+     * again */
+    enum Row {
+        ROW_STAGE = 0,
+        ROW_STAGE_TYPE = 1,
+        ROW_DIRECTION = 2,
+        ROW_TIME_ZONE = 3,
+        ROW_PLAY_CHARA = 4,
+        ROW_KART_TYPE = 5,
+        ROW_GAME_MODE = 6,
+        ROW_ENEMY_MAX = 7,
+        ROW_TIME_COUNT = 8,
+        ROW_ROUND = 9,
+        ROW_CLASS = 10,
+        ROW_JUMP_TYPE = 11,
+        ROW_ENEMY_LEVEL = 12,
+        ROW_ITEM_0 = 13,
+        ROW_ITEM_1 = 14,
+        ROW_ITEM_2 = 15
+    };
+    int row, repeatDelay;
     ItemSelectChildSprite *widgets[3];
 };
 
@@ -210,8 +231,8 @@ clEzTopForText::~clEzTopForText() {
 }
 
 clEzTopForText::clEzTopForText() {
-    state2 = 0;
-    CupRoundTable_GetInstance(); JobRunner_GetInstance(); state = 0;
+    repeatDelay = 0;
+    CupRoundTable_GetInstance(); JobRunner_GetInstance(); row = ROW_STAGE;
     widgets[0] = new ItemSelectChildSprite(0); widgets[1] = new ItemSelectChildSprite(0); widgets[2] = new ItemSelectChildSprite(0);
     SetWidgetPosition(widgets[0], 140.0f, 210.0f);
     SetWidgetPosition(widgets[1], 240.0f, 210.0f);
@@ -249,62 +270,62 @@ bool EzBrakePressed(InputPlayer *player);
 void clEzTopForText::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     unsigned char pressed = input->IsPressed(1);
-    switch (this->state) {
-    case 0:
+    switch (this->row) {
+    case ROW_STAGE:
         if (pressed == 1) {
             this->cup++;
             this->cup = WrapInRange(this->cup, 0, 16);
         }
         break;
-    case 1:
+    case ROW_STAGE_TYPE:
         if (pressed == 1) {
             this->longRound++;
             this->longRound = WrapInRange(this->longRound, 0, 1);
         }
         break;
-    case 2:
+    case ROW_DIRECTION:
         if (pressed == 1) {
             this->reverse++;
             this->reverse = WrapInRange(this->reverse, 0, 1);
         }
         break;
-    case 3:
+    case ROW_TIME_ZONE:
         if (pressed == 1) {
             this->variant++;
             this->variant = WrapInRange(this->variant, 0, 3);
         }
         break;
-    case 4:
+    case ROW_PLAY_CHARA:
         if (pressed == 1) {
             this->character++;
             this->character = WrapInRange(this->character, 0, 12);
         }
         break;
-    case 5:
+    case ROW_KART_TYPE:
         if (pressed == 1) {
             this->kart++;
             this->kart = WrapInRange(this->kart, 0, 3);
         }
         break;
-    case 6:
+    case ROW_GAME_MODE:
         if (pressed == 1) {
             this->mode++;
             this->mode = WrapInRange(this->mode, 0, 2);
         }
         break;
-    case 7:
+    case ROW_ENEMY_MAX:
         if (pressed == 1) {
             this->itemCount++;
             this->itemCount = WrapInRange(this->itemCount, 0, 7);
         }
         break;
-    case 8:
+    case ROW_TIME_COUNT:
         if (pressed == 1) {
             if (this->gate == 0) this->gate = 1;
             else this->gate = 0;
         }
         break;
-    case 9:
+    case ROW_ROUND:
         if (pressed == 1) {
             if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(1) == 1) {
                 this->roundIndex++;
@@ -317,19 +338,19 @@ void clEzTopForText::Update() {
             }
         }
         break;
-    case 10:
+    case ROW_CLASS:
         if (pressed == 1) {
             this->cc++;
             this->cc = WrapInRange(this->cc, 0, 2);
         }
         break;
-    case 11:
+    case ROW_JUMP_TYPE:
         if (pressed == 1) {
             this->jumpMode++;
             this->jumpMode = WrapInRange(this->jumpMode, JUMP_INPUT_ACCEL_AND_BRAKE, JUMP_INPUT_DOUBLE_ACCEL);
         }
         break;
-    case 13: {
+    case ROW_ITEM_0: {
         bool backward;
         unsigned char held;
         unsigned char down;
@@ -338,11 +359,11 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) this->state2 = 0;
+        if (down == 1) this->repeatDelay = 0;
         if (held == 1) {
-            if (this->state2 > 0) this->state2--;
+            if (this->repeatDelay > 0) this->repeatDelay--;
             else {
-                this->state2 = 10;
+                this->repeatDelay = 10;
                 do {
                     if (backward) {
                         this->items[0]--;
@@ -356,7 +377,7 @@ void clEzTopForText::Update() {
         }
         break;
     }
-    case 14: {
+    case ROW_ITEM_1: {
         bool backward;
         unsigned char held;
         unsigned char down;
@@ -365,11 +386,11 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) this->state2 = 0;
+        if (down == 1) this->repeatDelay = 0;
         if (held == 1) {
-            if (this->state2 > 0) this->state2--;
+            if (this->repeatDelay > 0) this->repeatDelay--;
             else {
-                this->state2 = 10;
+                this->repeatDelay = 10;
                 do {
                     if (backward) {
                         this->items[1]--;
@@ -383,7 +404,7 @@ void clEzTopForText::Update() {
         }
         break;
     }
-    case 15: {
+    case ROW_ITEM_2: {
         bool backward;
         unsigned char held;
         unsigned char down;
@@ -392,11 +413,11 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) this->state2 = 0;
+        if (down == 1) this->repeatDelay = 0;
         if (held == 1) {
-            if (this->state2 > 0) this->state2--;
+            if (this->repeatDelay > 0) this->repeatDelay--;
             else {
-                this->state2 = 10;
+                this->repeatDelay = 10;
                 do {
                     if (backward) {
                         this->items[2]--;
@@ -410,7 +431,7 @@ void clEzTopForText::Update() {
         }
         break;
     }
-    case 12:
+    case ROW_ENEMY_LEVEL:
         if (pressed == 1) {
             this->selection++;
             if (this->selection > 2) this->selection = 0;
@@ -424,16 +445,16 @@ void clEzTopForText::Update() {
     this->widgets[1]->Update(1);
     this->widgets[2]->Update(1);
     if (!input->IsHeld(1)) {
-        if (input->IsPressed(0x40) == 1) this->state--;
-        else if (input->IsPressed(0x80) == 1) this->state++;
-        else if (input->IsPressed(0x800)) this->state++;
+        if (input->IsPressed(0x40) == 1) this->row--;
+        else if (input->IsPressed(0x80) == 1) this->row++;
+        else if (input->IsPressed(0x800)) this->row++;
     }
-    this->state = WrapInRange(this->state, 0, 15);
+    this->row = WrapInRange(this->row, ROW_STAGE, ROW_ITEM_2);
     if (input->IsPressed(0x400) == 1) this->done = 1;
 }
 
 void clEzTopForText::Draw() {
-    OverlayText(2, 0, this->state, ">>");
+    OverlayText(2, 0, this->row, ">>");
     OverlayText(2, 3, 0, "stage       : %02d : %s", this->cup, DebugOverlay_GetCupLabel(this->cup));
     OverlayText(2, 3, 1, "stage type  : %02d : %s", this->longRound, DebugOverlay_GetLongRoundLabel(this->longRound));
     OverlayText(2, 3, 2, "direction   : %02d : %s", this->reverse, kEzDirectionNames[this->reverse]);
