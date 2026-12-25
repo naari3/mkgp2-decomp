@@ -10,6 +10,8 @@ extern "C" {
 #endif
 
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags);
+float Terrain_GetTractionFactor(unsigned int flags);
+float Terrain_GetSlipFactor(unsigned int flags);
 
 #ifdef __cplusplus
 }
