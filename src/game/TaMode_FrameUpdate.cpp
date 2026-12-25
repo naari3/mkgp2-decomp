@@ -161,7 +161,7 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 #include "game/types/HsdRefObj.h"
 
 extern "C" {
-extern char __vt__11clGameWorld[];
+#include "game/clGameBattle.h"
 extern struct WeatherSystem *g_weatherSystem;
 #include "game/clGameMain.h"
 /* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
