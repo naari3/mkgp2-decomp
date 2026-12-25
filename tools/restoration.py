@@ -608,6 +608,9 @@ def _has_reason(lines, i, before=3, block=False):
     """A comment on the line itself or in the few lines above it; with
     block, above the run of declarations the line belongs to."""
     if block:
+        own = lines[i] if i < len(lines) else ''
+        if '//' in own or '/*' in own:
+            return True     # a comment on the declaration's own line
         while i > 0 and lines[i - 1].rstrip().endswith(';') and not lines[i - 1].startswith((' ', '\t')):
             i -= 1
     for j in range(max(0, i - before), min(len(lines), i + 1)):
