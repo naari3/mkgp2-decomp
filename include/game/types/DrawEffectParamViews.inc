@@ -68,3 +68,24 @@
             float spin;     /* added to rot.z each frame */
             float homing;   /* rate for Item_AdvanceTrackedHomingState */
         } hitBurst;  /* hit flash (Effect_HitFlash_Update) */
+        struct {
+            float time;  /* 0 to 11 in half steps; picks the dust curve stage */
+        } clock;  /* four-puff dust burst group (Effect_DustBurst4) */
+        struct {
+            float reach;  /* how far from the cloud centre the puff may drift */
+            float fade;   /* 1 down to 0, times the cloud's alpha */
+        } puff;  /* smoke cloud sub-puffs */
+        struct {
+            float t;        /* 0 to 1 over 36 frames */
+            float spinDir;  /* +1 or -1 */
+            float size;
+        } pulseFan;  /* resource 0x7F pulse fan */
+        struct {
+            float t;           /* 0 to 1, grow-in and shrink-out phase */
+            float startScale;  /* scale when the shrink-out began */
+        } splash;  /* resource 0x4E text splash */
+        struct {
+            float spinX;  /* added to rot.x each frame */
+            float spinY;  /* added to rot.y each frame */
+            float fall;   /* fall speed factor */
+        } tumble;  /* resource 0x88 dust helix */
