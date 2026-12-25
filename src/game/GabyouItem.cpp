@@ -51,7 +51,6 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec worl
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 struct SpriteSlot;
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemAlias.h"
 #include "game/DrawEffectHitFx.h"
@@ -99,12 +98,12 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
-void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-#ifdef __MWERKS__
-void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
 #include "game/SpriteSlot.h"
+#ifndef __MWERKS__
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
