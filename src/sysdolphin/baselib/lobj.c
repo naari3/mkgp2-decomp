@@ -1047,9 +1047,6 @@ void LObjAmnesia(HSD_ClassInfo* info)
     HSD_OBJECT_PARENT_INFO(&hsdLObj)->amnesia(info);
 }
 
-extern int LObjLoad(HSD_LObj*, HSD_LightDesc*);
-extern void LObjRelease(HSD_Class*);
-extern void LObjAmnesia(HSD_ClassInfo*);
 
 void LObjInfoInit(void)
 {

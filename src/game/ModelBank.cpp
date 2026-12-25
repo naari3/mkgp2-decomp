@@ -246,7 +246,6 @@ inline ItemModelSet::ItemModelSet() {
     }
     DebugPrintf("Create item model...\n");
 }
-extern "C" ItemModelSet *g_itemModelSet;
 extern "C" ItemModelSet *ItemModelSet_GetInstance() {
     if (!g_itemModelSet) g_itemModelSet = new ItemModelSet;
     return g_itemModelSet;

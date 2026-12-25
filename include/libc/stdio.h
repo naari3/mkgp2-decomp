@@ -3,29 +3,13 @@
 
 #include <stdarg.h>
 
-/* MSL's FILE as the SDK headers carry it. No unit in this tree reads its
- * fields, so they keep placeholder names; making the type incomplete changes
- * the image, though (checked 12-25), so the layout stays. */
+/* MSL's FILE, kept at its size and alignment (0x48 bytes, word aligned):
+ * no unit in this tree reads its fields, but making the type incomplete
+ * changes the image (checked 12-25). The SDK headers' copy of the field
+ * layout does not agree with MSL's file_struc.h, so neither is written out. */
 typedef struct
 {
-    int unk0;
-    unsigned short unk4b0:7;
-    unsigned short unk4b7:3;
-    unsigned short unk4b10:2;
-    unsigned short unk4b12:1;
-    unsigned char filler6[0x14-0x6];
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    unsigned char filler2C[0x30-0x2C];
-    int unk30;
-    unsigned char filler34[0x3C-0x34];
-    int (*unk3C)();
-    unsigned char filler40[4];
-    int unk44;
+    int words[0x48 / 4];
 } FILE;
 
 #ifdef __cplusplus
