@@ -65,7 +65,9 @@ public:
     unsigned char showArrowLeft;
     unsigned char showArrowRight;
     float pairAlpha;
-    unsigned char mode;   /* 1: the second cup page (every cup cleared in 3rd or better) */
+    /* mode: the cup page shown; the second needs every cup cleared in 3rd or better. */
+    enum Page { PAGE_FIRST, PAGE_SECOND };
+    unsigned char mode;
     float frameSlideX;
     float cupSlideX;
     Sprite *icons[9];

@@ -187,7 +187,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     sePlaying = 0;
     cooldown = 0;
     state = STATE_WAIT_KART;
-    x4c = 0;
+    phase = 0;
     timer = 0;
     x54 = 0.0f;
     hidden = 0;
@@ -546,7 +546,7 @@ void clDNBress::Update() {
         Tick();
         if (timer == 0) {
             timer = 0;
-            x4c = 0;
+            phase = 0;
             clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
             anim->SeekMapAnims(0, 0);
         } else if (timer == lbl_806DB3E8[type]) {
@@ -562,7 +562,7 @@ void clDNBress::Update() {
             }
         } else if (timer >= g_dnBressPhaseFrames[0][type]) {
             state = STATE_BREATHE;
-            x4c = 1;
+            phase = 1;
             timer = 0;
             anim->SeekMapAnims(0, g_dnBressPhaseFrames[0][type]);
             break;
@@ -576,7 +576,7 @@ void clDNBress::Update() {
         anim->Update();
         Tick();
         if (timer == 0) {
-            x4c = 2;
+            phase = 2;
         } else if (timer >= g_dnBressPhaseFrames[2][type]) {
             state = STATE_REST;
             timer = 0;

@@ -29,8 +29,8 @@ clStartGo::clStartGo(int layer_, int id_)
         sprites[0] = SpriteHandle_CreateDefault(&rc, layer);
         rc.mode = 3;
         sprites[1] = SpriteHandle_CreateDefault(&rc, layer);
-        SpriteHandle_SetActiveFlag(sprites[0], 0);
-        SpriteHandle_SetActiveFlag(sprites[1], 0);
+        SetVisible(0, 0);
+        SetVisible(1, 0);
     }
 }
 
@@ -60,8 +60,8 @@ void clStartGo::Update() {
         float s = (float)scale->Value();
         s *= 3.90625e-05f;
         SpriteHandle_SetScale(sprites[0], s, s);
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
-        SpriteHandle_SetActiveFlag(sprites[1], 0);
+        SetVisible(0, 1);
+        SetVisible(1, 0);
         scale->Step();
         if (scale->Done()) {
             scale->Set(0x7F, 0, 5);
@@ -70,8 +70,8 @@ void clStartGo::Update() {
         break;
     }
     case STATE_FLASH:
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
-        SpriteHandle_SetActiveFlag(sprites[1], 1);
+        SetVisible(0, 1);
+        SetVisible(1, 1);
         SpriteHandle_SetCornerAlpha(sprites[1], scale->Value());
         scale->Step();
         if (scale->Done()) {
@@ -86,8 +86,8 @@ void clStartGo::Update() {
         s *= 3.90625e-05f;
         SpriteHandle_SetCornerAlpha(sprites[0], fade2->Value());
         SpriteHandle_SetScale(sprites[0], s, s);
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
-        SpriteHandle_SetActiveFlag(sprites[1], 0);
+        SetVisible(0, 1);
+        SetVisible(1, 0);
         scale->Step();
         fade2->Step();
         if (fade2->Done()) {
@@ -95,7 +95,7 @@ void clStartGo::Update() {
             fade2->Set(0, 0, 1);
             state = STATE_DONE;
             for (i = 0; i < 2; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
+                SetVisible(i, 0);
             }
         }
         break;

@@ -13,6 +13,4 @@ typedef float Mtx44[4][4];
 
 #include "game/types/DisplayContext.h"
 
-extern const float lbl_806DA278, lbl_806DA27C, lbl_806DA280;
-extern const float lbl_806DA284, lbl_806DA288;
 #endif

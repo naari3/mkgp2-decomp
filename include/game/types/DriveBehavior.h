@@ -57,7 +57,7 @@ public:
     float acceleration;
     float speedFactor;
     float phase;
-    unsigned char flag28;
+    unsigned char spin;      /* ShouldSpin; set by waypoint type 12 */
     unsigned char pad29[7];
     DriveMtx mtx;
     std::deque<DriveStep> queue;

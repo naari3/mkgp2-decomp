@@ -1,33 +1,5 @@
 #include "game/GameIds.h"
 /* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
-extern void SpriteHandle_RecomputeCull(int h);
-extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-extern void SpriteLayer_SetResource(int h, int res);
-
-extern void SpriteHandle_SetScale(int h, float sx, float sy);
-
-extern void SpriteHandle_SetPos(int h, float x, float y);
-
-/* --- extern decls: sda21-referenced data --- */
-extern float g_tachometer_maxSpeedRef;
-extern float g_tachometer_offsetX;
-extern float g_tachometer_offsetY;
-extern float g_tachometer_slideX;
-extern int g_gameMode;
-extern float g_tachometer_displaySpeed;
-extern unsigned char g_tachometer_isInitialized;
-extern unsigned char g_tachUnit;
-extern const float lbl_806D4E48;
-extern const float lbl_806D4E4C;
-extern const float lbl_806D4E50;
-extern const float lbl_806D4E54;
-extern const float lbl_806D4E58;
-extern const float lbl_806D4E5C;
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-extern int g_tachGlyphRes[38][2];
-extern unsigned int g_tachSprites[];
-
 /* --- function index (1 fns, .text 0x800AB324..0x800AB6BC) ---
  * [  0] 0x800AB324 size:0x398   global Tachometer_RenderDigits
  */
@@ -55,14 +27,7 @@ int Tachometer_RenderDigits(void) {
         return 0;
     }
     if (g_gameMode != GAMEMODE_VS) {
-        float v;
-        if (g_tachUnit == 1) {
-            v = g_tachometer_displaySpeed * lbl_806D4E48;
-        } else {
-            float q = g_tachometer_displaySpeed / lbl_806D4E4C;
-            v = q * lbl_806D4E48;
-        }
-        speed = v;
+        speed = Tach_GetDigitSpeed();
 
         x1 = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
         y1 = g_tachometer_offsetY + s_tachPos[2].y;
@@ -82,12 +47,7 @@ int Tachometer_RenderDigits(void) {
         SpriteHandle_SetPos(g_tachSprites[4], x3, y3);
         SpriteHandle_SetActiveFlag(g_tachSprites[4], 1);
 
-        SpriteHandle_SetPos(g_tachSprites[0], lbl_806D4E50 + g_tachometer_offsetX - g_tachometer_slideX,
-                    lbl_806D4E54 + g_tachometer_offsetY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
-        SpriteHandle_SetPos(g_tachSprites[1], lbl_806D4E58 + g_tachometer_offsetX - g_tachometer_slideX,
-                    lbl_806D4E5C + g_tachometer_offsetY);
-        SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
+        Tach_PlaceFrame();
         for (i = 0; i < 5; i++) {
             SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_maxSpeedRef, g_tachometer_maxSpeedRef);
             SpriteHandle_RecomputeCull(g_tachSprites[i]);

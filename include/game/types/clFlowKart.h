@@ -18,6 +18,10 @@ public:
     virtual ~clFlowKart();
     virtual int Update();
     virtual void Draw();
+    /* state: Update's steps, advanced by one through pending: the panel
+     * opens, the player picks, the karts and sprites go 50 frames later, a
+     * last wait, then Update returns result. */
+    enum State { STATE_OPEN, STATE_SELECT, STATE_CLOSE, STATE_WAIT, STATE_DONE };
     int selection, result, state;
     unsigned char pending, pad11[3];
     int frame;

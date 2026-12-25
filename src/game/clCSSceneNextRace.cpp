@@ -179,6 +179,9 @@ struct clCSSceneNextRace : clSceneInterface {
     int padC;
     unsigned char active;
     unsigned char pad11[3];
+    /* phase: the title slides in, the credit fades in, the yes/no window
+     * asks, everything slides out, then done. */
+    enum Phase { PHASE_TITLE_IN, PHASE_CREDIT_IN, PHASE_ASK, PHASE_LEAVE, PHASE_DONE = 99 };
     int phase;
     float timer;
     unsigned char service;
@@ -202,7 +205,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     void *p;
     panel = 0;
     active = 0;
-    phase = 0;
+    phase = PHASE_TITLE_IN;
     timer = 0.0f;
     service = 1;
     if (!ServiceEnable_Get() || ServiceValue_Get() == 1) service = 0;
@@ -257,20 +260,20 @@ static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
 void clCSSceneNextRace::Update() {
     float t;
     if (done) return;
-    if (phase == 99) { done = 1; return; }
+    if (phase == PHASE_DONE) { done = 1; return; }
     switch (phase) {
-    case 0:
+    case PHASE_TITLE_IN:
         Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, 0x8a9, 0);
-        if (timer >= 30.0f) { phase = 1; timer = 0.0f; }
+        if (timer >= 30.0f) { phase = PHASE_CREDIT_IN; timer = 0.0f; }
         break;
-    case 1:
+    case PHASE_CREDIT_IN:
         {
             t = timer / 30.0f;
             DrawCredit162(this, t);
         }
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (timer >= 30.0f) {
-            phase = 2;
+            phase = PHASE_ASK;
             timer = 0.0f;
             if (!panel) {
                 SetRumbleOutput(0, 1);
@@ -278,21 +281,21 @@ void clCSSceneNextRace::Update() {
             }
         }
         break;
-    case 2:
+    case PHASE_ASK:
         {
             DrawCredit162(this, 1.0f);
         }
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (panel) {
             panel->Update();
-            if (panel->finished) { phase = 3; timer = 0.0f; }
-        } else { phase = 3; timer = 0.0f; }
+            if (panel->finished) { phase = PHASE_LEAVE; timer = 0.0f; }
+        } else { phase = PHASE_LEAVE; timer = 0.0f; }
         break;
-    case 3: {
+    case PHASE_LEAVE: {
         t = timer / 30.0f;
         DrawCredit162(this, 1.0f - t);
         Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, 0x8a9, 0);
-        if (timer >= 30.0f) { phase = 99; timer = 0.0f; }
+        if (timer >= 30.0f) { phase = PHASE_DONE; timer = 0.0f; }
         break;
     }
     }

@@ -44,7 +44,7 @@ public:
     PathManager *path;                    /* 0x78 */
     int pathId, kartId, characterId, arg7;
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
-    unsigned char flag94;                 /* 0x94: set when an item box hits */
+    unsigned char itemBoxHit;                 /* 0x94: set when an item box hits */
     int restoreTimer;                     /* 0x98 */
     int restoreItem;                      /* 0x9C */
     int cooldown;                         /* 0xA0 */
