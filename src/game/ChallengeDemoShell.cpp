@@ -13,7 +13,7 @@ const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 int sprintf(char *s, const char *format, ...);
 void KartMovement_EquipItem(KartDriver *driver, int item);
-unsigned char RenderObj_UseItem(KartDriver *driver, unsigned char a, unsigned char b);
+int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 }

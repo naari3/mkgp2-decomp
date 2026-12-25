@@ -199,7 +199,7 @@ struct InputManager *GetInputManager(void);
 float *KartDriver_GetKartRootMtx(struct KartDriver *);
 #include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(struct KartDriver *, int);
-void RenderObj_UseItem(struct KartDriver *, int, int);
+int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 #include "game/LakituStart.h"
 void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
