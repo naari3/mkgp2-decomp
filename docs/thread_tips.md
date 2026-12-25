@@ -7078,6 +7078,15 @@ before), then tools/fix_at_keys.py on the users and a full link:
   in SmokeFx, KartFx and ItemFx 17 `pos = e->pos;
   VfxSlot_SetPositionFromVec(&e->slot, &pos);` pairs now call the unit's
   own VfxSlot_SetPositionFromVec_ByValue.
+- Also 03:30Z: `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h),
+  18 places in the demo and map effect units (clCGameMR and
+  ReverseChallenge have two more); `Item_AccelForClass(item, cap50, cap)`
+  (game/ItemMotionInline.h), 15 of 15; the effects' four written-out
+  `if (t[n]) --t[n];` are ItemObject_TickTimers (13 of 13). Tried and
+  not taken: the 15 leftover `step++; subStep = 0;` (Item_NextStep) and
+  the 13 `animated = 0; state = DONE; step = 0;` (Item_Finish) in
+  HandOverItem, Dossun, SealMissile, PetitMonster, StarItem, BossGaraga,
+  HanakusoBakudan, OjamaFrame and UsaMimi: every one changes the object.
 - A new inline header should declare the few functions it calls rather
   than include their owner header: many item units keep by-value
   declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
