@@ -3,6 +3,7 @@
 
 #include "game/types/Vec.h"
 #include "game/types/VfxSlot.h"
+#include "game/types/DrawEffectParams.h"
 
 struct KartDriver;
 struct AnimState;
