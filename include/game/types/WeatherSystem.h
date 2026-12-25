@@ -25,7 +25,7 @@ typedef struct WeatherSystem {
     WeatherSystem(unsigned char kind);
     ~WeatherSystem();
     void Update();
-    void Command(unsigned int cmd, int arg);
+    void Command(unsigned int cmd, int on);
 #endif
 } WeatherSystem;
 
