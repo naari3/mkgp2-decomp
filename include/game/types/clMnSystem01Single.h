@@ -21,14 +21,13 @@
 
 #include "game/types/InputState.h"
 
+#include "game/clMnLabel.h"
 extern "C" {
 #include "game/clGame.h"
 extern int g_cardMode;
 void card_force_backup_now(void);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
 void clMnSetting_SetCup(clMnSetting *mgr, int cup);
-int clMnLabel_Select(int sel);
-void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int layer);
 int clMnLabel_Add(int cur);
