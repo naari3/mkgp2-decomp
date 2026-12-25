@@ -187,7 +187,7 @@ clFlowFigureBT::~clFlowFigureBT() {
 }
 
 clFlowFigureBT::clFlowFigureBT() {
-    SetSyncTarget(0x30);
+    SetSyncTarget(FLOW_FIGURE_BT);
     role = PcbSync_AnyPeerAtState5();
     SetLocalPcbRole(role);
     PreloadResource(0x1B4C);

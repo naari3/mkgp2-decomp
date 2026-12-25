@@ -15,6 +15,7 @@
  * literals are not in its pool.
  */
 #include <list>
+#include "game/GameIds.h"
 #include "game/Scene3D.h"
 #include "game/sprite/Sprite.h"
 /* The target passes the value as a const short here (it changes register
@@ -417,7 +418,7 @@ clFlowBtPlease::clFlowBtPlease() {
     CObj_LoadIntoGX(world, pos);
     pos[0] = 0.0f; pos[1] = 0.0f; pos[2] = 0.0f;
     CObj_ApplyViewport(world, pos);
-    SetSyncTarget(0x27);
+    SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);
     state = -1;
     Sprite *sprite = new Sprite(0x14F, 1, 0);
