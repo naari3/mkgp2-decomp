@@ -694,8 +694,10 @@ def left_numbers(root=ROOT):
                     if '=' in m.group(1):
                         continue    # a definition
                     v = re.search(r'(\w+)\s*(?:\[[^\]]*\]\s*)*;', m.group(1))
-                    if v and re.search(r'^[^;\n]*\b' + re.escape(v.group(1)) + r'\s*(?:\[[^\]]*\]\s*)*=', t, re.M):
-                        continue    # data this file defines further down
+                    if v and (re.search(r'^[^;\n]*\b' + re.escape(v.group(1)) + r'\s*(?:\[[^\]]*\]\s*)*=', t, re.M)
+                              or re.search(r'^(?!extern\b)[A-Za-z_][\w \t\*]*\b' + re.escape(v.group(1))
+                                           + r'\s*(?:\[[^\]]*\]\s*)*;', t, re.M)):
+                        continue    # data this file defines further down (with or without an initialiser)
                 add('hand_protos' if fn else 'hand_data', f, 1, _has_reason(lines, lineof(m.start()), 2, block=True))
         if not f.startswith(('include/game/types/',)):
             for m in TYPEDEF.finditer(t):
