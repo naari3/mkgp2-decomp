@@ -453,12 +453,10 @@ static inline void ScreenToWorld(Vec *out, Vec screen)
     Vec3_Copy(out, &v);
 }
 struct DebrisResponder;
-extern void clItemBoxResponder_Rebind(struct DebrisResponder *responder);
+#include "game/clItemBox.h"
 /* ---- DebrisArrayDraw.c ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
 void DebrisArray_DrawForward(DrawEffect *);
-unsigned char clItemBoxResponder_TickDebris(DebrisResponder*);
-void clItemBoxResponder_DebrisArray_Dtor(DebrisResponder*,int);
 static inline void *GetDrawManager() {
  void *p;
  if ((p = g_drawManager) == 0) p = 0;
