@@ -42,7 +42,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/ItemPlaceSprite.h"
 extern void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int item, unsigned char force);
 
-extern ItemObject g_itemObjectManager[];
+#include "game/ItemObjectPool.h"
 const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
 
 static inline float LerpF(float a, float b, float t)
@@ -109,7 +109,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             sub->u14.angle = -1.570796f;
             sub->blend = 0.0f;
             for (i = 0; i < 0x100; i++) {
-                it = &g_itemObjectManager[i];
+                it = &g_itemObjectManager.slots[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;
                     if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == 2 && it->subStep == 1) {
