@@ -1669,7 +1669,9 @@ RaceScene_RenderPass.cpp, TaMode_FrameUpdate.cpp, clCGameMR.cpp
 (`HsdRef_Dec`, `HsdObj_Destroy`, `HsdRef_Unref`), OrthoCam.cpp
 (`HSDObj_RefDec`, `HSDObj_Release`, `HSDObj_Unref` -> `HsdRef_Unref`) and
 ReverseChallenge.cpp (`RCLightRefDec`, `RCLightDelete`, `RCLightUnref` ->
-`HsdRef_Unref`). No linked function renamed or moved.
+`HsdRef_Unref`). No linked function renamed or moved. clCSSceneAttract.cpp:
+file-local `RaceRefDec`/`RaceObjUnref` removed, `ObjUnref` of
+game/types/HsdObj.h is called (not patched by the port).
 
 ## Equal file-local inlines folded (12-25 02:40Z, fable thread)
 

@@ -1062,26 +1062,6 @@ public:
 
 typedef void (*JObjHideFn)(void *, void *, int);
 
-static inline int RaceRefDec(HsdObj *o) {
-    int ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return o->ref-- == 0;
-}
-
-static inline void RaceObjUnref(HsdObj *o) {
-    if (o == 0) {
-        return;
-    }
-    if (RaceRefDec(o)) {
-        if (o != 0) {
-            o->info->release(o);
-            o->info->destroy(o);
-        }
-    }
-}
-
 static inline void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
@@ -3172,7 +3152,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
             delete self->camera;
         }
         if (self->lights != 0) {
-            RaceObjUnref(self->lights);
+            ObjUnref(self->lights);
         }
         self->camera = 0;
         self->lights = 0;
