@@ -62,7 +62,7 @@ int CardSave_Tick_PollCleaningResult(void)
             return 1;
         }
         g_cardInReader = 1;
-        g_cardUnpackStatus = g_cardSaveRewrite == 1 ? 4 : 1;
+        g_cardUnpackStatus = g_cardSaveRewrite == 1 ? (int)CARDREAD_REWRITTEN : (int)CARDREAD_NEW_CARD;
         g_cardSaveRewrite = 0;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
         g_cardSaveCleaning = 1;
