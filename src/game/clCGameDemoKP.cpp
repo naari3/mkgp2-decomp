@@ -10,6 +10,7 @@
  * the end of the pool as in the target. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/miyazakishare/DListUtil.h"
+#include "game/MtxTranslationInline.h"
 #include "game/types/DemoVfx.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
@@ -205,9 +206,7 @@ int clCGameDemoKP::Update() {
         } else {
             float (*m)[4] = HSD_JObjGetMtxPtr(joint);
             Vec pos;
-            pos.x = m[0][3];
-            pos.y = m[1][3];
-            pos.z = m[2][3];
+            Mtx_GetTranslation(&pos, m);
             pos.y += -265.0f;
             pos.z += -28.0f;
             HSD_JObjSetTranslate(effectJoints[2], &pos);
@@ -241,16 +240,12 @@ int clCGameDemoKP::Update() {
     HSD_JObjSetRotationY(bones[3], boneFrame);
     HSD_JObjSetRotationY(bones[4], boneSpeed);
     Vec prev;
-    prev.x = matrix[0][3];
-    prev.y = matrix[1][3];
-    prev.z = matrix[2][3];
+    Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
     PSMTXConcat(HSD_JObjGetMtxPtr(anchor), matrix, matrix);
     Vec cur;
-    cur.x = matrix[0][3];
-    cur.y = matrix[1][3];
-    cur.z = matrix[2][3];
+    Mtx_GetTranslation(&cur, matrix);
     Vec d;
     Vec3_Subtract(&cur, &prev, &d);
     float dist = Vec3_Magnitude(&d);

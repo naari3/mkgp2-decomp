@@ -3,6 +3,7 @@
  * challenge object model (MH_challenge_obj.dat).
  */
 #include "game/DemoKartScene.h"
+#include "game/MtxTranslationInline.h"
 #include "game/types/clCGameDemoMR.h"
 #include "game/JObjInline.h"
 
@@ -89,18 +90,14 @@ int clCGameDemoMR::Update() {
     obj->SetAnimFrame(time);
     clNormal3D_Exec(obj);
     Vec prev;
-    prev.x = matrix[0][3];
-    prev.y = matrix[1][3];
-    prev.z = matrix[2][3];
+    Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
     HSD_JObj *j = joint;
     HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
-    cur.x = matrix[0][3];
-    cur.y = matrix[1][3];
-    cur.z = matrix[2][3];
+    Mtx_GetTranslation(&cur, matrix);
     Vec d;
     Vec3_Subtract(&cur, &prev, &d);
     float dist = Vec3_Magnitude(&d);

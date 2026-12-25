@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
+#include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/ItemObjectManager.h"
@@ -269,9 +270,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             obj = ItemObject_SpawnWithAlias(id, alias);
             jobj = kart->bazookaItemJoint;
             muzzleMtx = jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
-            pos.x = muzzleMtx[0][3];
-            pos.y = muzzleMtx[1][3];
-            pos.z = muzzleMtx[2][3];
+            Mtx_GetTranslation(&pos, muzzleMtx);
             dir.x = m[0][2];
             dir.y = 0.0f;
             dir.z = m[2][2];

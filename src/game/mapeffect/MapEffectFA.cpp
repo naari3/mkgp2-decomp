@@ -2,6 +2,7 @@
  * functions in reverse source order (target: draw, update, destructor,
  * constructor). */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
 #include "game/EffectFA_private.h"
 
@@ -262,9 +263,7 @@ void MapEffectFA::Draw() {
     Object_RenderJObjTree(g_mapEffectFASharedModel, 7);
     float (*matrix)[4] = HSD_JObjGetMtxPtr(g_mapEffectFASharedJoint);
     Vec3f position;
-    position.x = matrix[0][3];
-    position.y = matrix[1][3];
-    position.z = matrix[2][3];
+    Mtx_GetTranslation(&position, matrix);
     for (int i = 0; i < 6; i++) {
         MapEffectPart *p = &this->parts[i];
         if (p->joint && !(p->x <= 0.0f)) {
