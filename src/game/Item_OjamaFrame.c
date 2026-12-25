@@ -216,7 +216,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if ((int)self->hitSource == 1) {
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;

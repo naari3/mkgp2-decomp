@@ -449,7 +449,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_StartSpriteAnim(self, 0);

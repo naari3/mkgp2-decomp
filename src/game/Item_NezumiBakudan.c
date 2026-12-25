@@ -139,7 +139,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
-        if ((signed char)self->hitSource == 1) {
+        if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }

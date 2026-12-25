@@ -216,7 +216,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if ((int)self->hitSource == 1) {
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_KnockUp(self, 0.1f);
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);

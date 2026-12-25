@@ -368,7 +368,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         if (state->timers[1] == 0) ItemTracker_SetTrackPhase(item, 1);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            if (item->hitSource == 1) {
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 PlayImpactSound(item);
                 Item_KnockUp(item, 0.2f);
                 Item_React(item, ITEM_REACT_ITEM_HIT);

@@ -498,7 +498,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
-            if (item->hitSource == 1) {
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);

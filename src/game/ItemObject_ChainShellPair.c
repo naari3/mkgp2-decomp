@@ -311,7 +311,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
             sub->smoke = 0;
-            if ((int)self->hitSource == 1) {
+            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_KnockUp(self, 0.2f);
                 Item_React(self, 4);

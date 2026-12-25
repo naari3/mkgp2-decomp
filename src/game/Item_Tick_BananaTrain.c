@@ -132,7 +132,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         if ((signed char)ITEM(sub, i)->hitState == ITEMHIT_HIT) {
             for (j = 0; j < 3; j++) {
                 if (ITEM(sub, j) != 0) {
-                    if ((signed char)ITEM(sub, i)->hitSource == 1) {
+                    if ((signed char)ITEM(sub, i)->hitSource == ITEMHIT_SRC_ITEM) {
                         n = ItemObject_AllocFromPool(KartAttachedSpin_Update);
                         if (n != 0) {
                             Vec3_Copy(&n->position, &ITEM(sub, j)->position);

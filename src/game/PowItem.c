@@ -374,7 +374,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
              * r0, not j's r26); with `for (j = 0; ...)` below and `int j` at
              * each of the 28 declaration positions it is 61 lines or more. */
             sub->child = (ItemObject *)(long)(j = 0);
-            if (self->hitSource == 1) {
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 posD = self->position;
                 SoundMgr_PlaySE_Positional(0x8e, &posD, 0);

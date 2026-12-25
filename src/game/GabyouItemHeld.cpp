@@ -382,7 +382,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            if ((int)item->hitSource == 1) {
+            if ((int)item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(item);
                 Recover(item, 4);
                 return;

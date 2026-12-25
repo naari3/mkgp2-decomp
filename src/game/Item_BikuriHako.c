@@ -109,7 +109,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
-        if ((int)self->hitSource == 1) {
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }

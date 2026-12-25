@@ -329,7 +329,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         DrawEffect_FreeAndClear(&sub->fx);
-        if (self->hitSource == 1) {
+        if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_KnockUp(self, 0.2f);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
