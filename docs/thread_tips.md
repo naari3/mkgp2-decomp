@@ -7130,6 +7130,32 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Write the surroundings as functions first (12-25 04:15Z, fable thread)
+
+Five marks on one statement or one helper went away only when the code
+around it was written as small inline functions. Trying forms of the marked
+line alone had been hopeless (up to 516 forms).
+
+- car.cpp Tick, `VF(s.sqD)`: the length, the divide and the zero case as one
+  inline returning the length. The `(float)(double)` casts on the velocity
+  were part of the same workaround.
+- car.cpp Tick, TickFindSpeed: the whole engine volume block is one inline
+  and the search another, both taking the car. With the block in Tick, 12 to
+  44 lines were left; with the block an inline and the search inside it, 16.
+- car.cpp MainUpdate, CmuVecCross: the up vector is a copy of the axis just
+  set (`PfsVecCopy(&up, &axis)`), not a second `Set(0, 1, 0)`. A value stored
+  and read back through a second copy keeps its `frsp`: a
+  `(float)(double)` in a mark is a sign of a vector copied from a vector.
+- KartMovement_AddHorizontalImpulse: set, length, normalize, dot, add-along,
+  add and scale. No volatile, no macro; literals instead of the pool's
+  extern constants (they change the order of the loads).
+- csSceneCoinMilage ShowItem: both colours start from a const local and
+  PackColor takes its alpha as unsigned char; two pragmas gone.
+
+`tools/helpers/formclimb.py` does the search: list the choices (parameter
+kinds, sum order, helper or in place, early return or not), and it climbs
+from a start. The impulse function took 93 builds, 25 seconds.
+
 ## Const references, const pointers and value helpers: eight more marks (12-25 03:45Z, fable thread)
 
 What each mark turned into; try these before a pragma or a volatile:
@@ -7161,7 +7187,6 @@ const pointer / const reference / value for parameters and locals):
 
 | mark | forms | best |
 | --- | --- | --- |
-| KartMovement ApplyHorizontalForce | 516 | 34 lines |
 | KartMovement ProjectOntoGround | 760 | 16 lines, registers only |
 | Terrain_GetGroundHeightWithPenetration | 3700 | 4 lines without any volatile; 2 with only the sentinel volatile (z and the grid reload swapped) |
 | clEnemyThink left point query | 425 | 37 lines |
@@ -7172,7 +7197,7 @@ const pointer / const reference / value for parameters and locals):
 | PCBCheck phase table | 108 | none |
 | DListUtil ShiftWindow (C and C++) | 224 | none |
 | ClSound SoundQueue_Push | 324 | 84 lines |
-| car.cpp TickFindSpeed | 260 | 44 lines |
+| EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
 | PhysicsState HasCollisionFlag switch | 30 | none |
 | clDNStartDino SetEmberPosition | 72 | none |
 | BootDispatcher.cpp without its file-wide pragma | 226 | 19 lines, all in BootDispatcher(): `BackupData *const calibration` gives the kept config address; the error block's constants (`li r4, 1` before `li r0, 99`) and one `srwi` against `rlwinm` in the camera option stay |
