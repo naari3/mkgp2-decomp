@@ -114,7 +114,6 @@ extern "C" {
 /* ---- CardCharTable.c ---- */
 #include "game/types/CharEntry.h"
 
-extern CharEntry g_glyphTable[];
 CharEntry g_cardCharSjisTable[815] = {
 {0x0,0x8140,0,0,0},
 {0x1,0x82A0,0,0,0},
@@ -959,7 +958,6 @@ unsigned short CardChar_ToGlyphCode(unsigned short c) {
 
 /* ---- CardCharLookup.c ---- */
 #include "game/types/CharEntry.h"
-extern CharEntry g_glyphTable[];
 unsigned short wchar_to_card_char(const unsigned short *text) {
     unsigned short result = 0;
     int i;

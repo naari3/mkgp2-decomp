@@ -512,8 +512,6 @@ static DSPTaskInfo dsp_task ATTRIBUTE_ALIGN(32);
 static u16 dram_image[4096] ATTRIBUTE_ALIGN(32);
 
 #if MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 0) || MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 2)
-extern u8 *aramBase;
-extern u32 aramSize;
 /* Tentative definitions: a C unit emits them last, in reverse order. */
 static SND_SOME_CALLBACK userCallback;
 static u8 salAIBufferIndex;
@@ -723,7 +721,5 @@ void hwIRQEnterCritical() { OSDisableInterrupts(); }
 void hwIRQLeaveCritical() { OSEnableInterrupts(); }
 
 #if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 0) && MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 2)
-extern u32 aramSize;
-extern u8 *aramBase;
 #endif
 #endif

@@ -360,8 +360,7 @@ struct clRsContinue00 : clSceneInterface {
 struct ItemDisplay;
 class clRankLog;
 extern "C" {
-extern clRankLog *g_rankLog;
-extern unsigned char g_continueChosen;
+#include "game/clFlow.h"
 
 
 void HSD_StateInvalidate(unsigned int);
