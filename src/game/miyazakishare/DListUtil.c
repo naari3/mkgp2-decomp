@@ -846,7 +846,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi);
 
 int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max);
 
-int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, DListVec *a, DListVec *b, DListVec *c, DListVec *d);
+int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, DListVec *corner0, DListVec *corner1, DListVec *corner2, DListVec *corner3);
 
 
 
@@ -943,13 +943,13 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
 
 /* Return the first quad, accepting quads and four vertices of a strip. */
 int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
-                  DListVec *a, DListVec *b, DListVec *c, DListVec *d) {
+                  DListVec *corner0, DListVec *corner1, DListVec *corner2, DListVec *corner3) {
     DListVec v[4];
     unsigned int collected;
     unsigned char *display, *p, *end;
     unsigned int size, primitive, n, i;
     if (!jobj || !pobj) return 0;
-    if (!a || !b || !c || !d) return 0;
+    if (!corner0 || !corner1 || !corner2 || !corner3) return 0;
     display = pobj->display;
     end = display + pobj->n_display * 32;
     p = display;
@@ -973,16 +973,16 @@ int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
         if (collected == 4) {
             switch (primitive) {
             case 0x80:
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], a);
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], b);
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], c);
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], d);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], corner0);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], corner1);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], corner2);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], corner3);
                 return 1;
             case 0x98:
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], a);
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], b);
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], d);
-                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], c);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], corner0);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[1], corner1);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[2], corner3);
+                PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[3], corner2);
                 return 1;
             case 0x90: case 0xa0: case 0xa8: case 0xb0: case 0xb8: break;
             }
