@@ -1,5 +1,3 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /*
  * clCSSceneAccoladeTA: the time attack result scene (lap time, rank, record
  * name entry, then the coin continue panel).
@@ -10,8 +8,9 @@
  * clSceneInterface (the dynamic_cast in the constructor, made while
  * parsing), then clCSSceneAccoladeTA (the class action at the end of the
  * file, before any deferred code is generated), then the code's literals in
- * generation order (two marked fakematch functions supply the literals of
- * functions the linker dropped).
+ * generation order. The literals no code of this unit seems to use belong to
+ * the name entry of game/flowcard/name_entry.hpp, which clFlowCard.cpp
+ * shares: its weak copies made here are dropped by the linker.
  *
  * CoinContinue's members are inline functions of game/CoinContinueInline.h
  * and RecordBanner::Update is inline in this file; with `-sym on` each is
@@ -23,6 +22,11 @@
  * are dropped by the linker. FadeTrack's inline constructor (0x8021ED0C)
  * is emitted after them as in the target.
  */
+/* The head of .rodata: tables of shared headers, in this order. Nothing here
+ * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */
+#include "game/speed_curves.h"
+#include "game/shared_param_table.h"
+static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include <vector>
@@ -39,29 +43,23 @@ struct TextManager;
 
 // Integer and floating-point arguments occupy independent ABI register banks.
 void DrawResultSprite(int layer, float x, float y, float alpha, int resource, int flags);
-#include "src/game/clCSSceneAccoladeTA_rodata.inc"
-
-/* Start-up values (the unit's static initializer, 0x8021ED1C). The array is
- * the first object of the unit's .data. This unit has its own copy of the
- * name entry keyboard that clFlowCard.cpp uses (g_flowCardKeys*,
- * g_kanaMarkTables): the eight key rows, the four mark-row pointers that only
- * the initializer sets, and the per-mode {chars, dakuten, handakuten} table. */
-extern "C" {
-extern const unsigned int g_accoladeKeysHiraganaPtr, g_accoladeKeysHiraganaDakutenPtr;
-extern const unsigned int g_accoladeKeysHiraganaHandakutenPtr, g_accoladeKeysKatakanaPtr;
-extern const unsigned int g_accoladeKeysKatakanaDakutenPtr, g_accoladeKeysKatakanaHandakutenPtr;
-extern const unsigned int g_accoladeKeysUpperPtr, g_accoladeKeysLowerPtr;
-unsigned int g_accoladeKeysUpperDakutenPtr = g_accoladeKeysUpperPtr;
-unsigned int g_accoladeKeysUpperHandakutenPtr = g_accoladeKeysUpperPtr;
-unsigned int g_accoladeKeysLowerDakutenPtr = g_accoladeKeysLowerPtr;
-unsigned int g_accoladeKeysLowerHandakutenPtr = g_accoladeKeysLowerPtr;
-unsigned int g_accoladeKanaMarkTables[12] = {
-    g_accoladeKeysHiraganaPtr, g_accoladeKeysHiraganaDakutenPtr, g_accoladeKeysHiraganaHandakutenPtr,
-    g_accoladeKeysKatakanaPtr, g_accoladeKeysKatakanaDakutenPtr, g_accoladeKeysKatakanaHandakutenPtr,
-    g_accoladeKeysUpperPtr, g_accoladeKeysUpperPtr, g_accoladeKeysUpperPtr,
-    g_accoladeKeysLowerPtr, g_accoladeKeysLowerPtr, g_accoladeKeysLowerPtr,
+/* Shared tables nothing here reads. */
+#include "game/popup_tables.h"
+/* The cup and course title sprites, the values of CSPartsResultStage.cpp's
+ * kStageCupSprites and kStageCourseSprites (normal cups, challenge cups). */
+static const int sCupTitleRes[8] = { 0x16EE, 0x16F0, 0x1705, 0x1706, 0x1707, 0x1708, 0x16ED, 0x16EF };
+static const int sCourseTitleRes[2][8][2] = {
+    { { 0x1A7A, 0x1A7B }, { 0x1A7E, 0x1A7F }, { 0x1A80, 0x1A81 }, { 0x1A82, 0x1A83 },
+      { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } },
+    { { 0x1A7A, 0x1A7B }, { 0x1A7E, 0x1A7F }, { 0x1A80, 0x1A81 }, { 0x1A82, 0x1A83 },
+      { 0x1A84, 0x1A85 }, { 0x1A86, 0x1A87 }, { 0x1A78, 0x1A79 }, { 0x1A7C, 0x1A7D } }
 };
-}
+static const float s_partX[9] = { 165.0f, 206.0f, 243.0f, 274.0f, 315.0f, 361.0f, 399.0f, 440.0f, 483.0f };
+static const short s_courseRes[8][2] = { { 0x1AB6, 0x1AB7 }, { 0x1ABA, 0x1ABB }, { 0x1AC4, 0x1AC5 }, { 0x1AC6, 0x1AC7 }, { 0x1AC8, 0x1AC9 }, { 0x1ACA, 0x1ACB }, { 0x1AB4, 0x1AB5 }, { 0x1AB8, 0x1AB9 } };
+static const float s_rowY[3] = { 244.0f, 278.0f, 312.0f };
+/* The lap and value columns, by isJapanese(). */
+static const float kLapX[2] = { 76.0f, 52.0f };
+static const float kValueX[2] = { 384.0f, 432.0f };
 
 TaEntry g_taRaceRecord; /* the time attack run just finished */
 
@@ -94,24 +92,6 @@ static inline int TA_cc() { return g_ccClass; }
 static inline int TA_kart() { return g_kartVariant; }
 static inline int TA_chara() { return g_characterId; }
 
-/* fakematch: this function is never called and the linker strips it; it only
- * puts the start of the unit's string pool tail in place (generated last,
- * since the definitions are in reverse order). The rest of the tail (the
- * vector and exception texts) now comes from the real std::vector of
- * CoinContinue.
- * natural: the original instantiated the nsMenuUtil row classes with inline
- * members (clSpriteNode, clStringNode = FadeText) here, and name_entry.hpp's
- * inline NameEntry constructor (KeyBoard::groups(5), whose vector init throws
- * "vector length error"; see game/clFlowCard.cpp); their weak copies were
- * dropped by the linker and only the pooled names and texts stayed. Needs
- * name_entry.hpp shared with clFlowCard and inline row classes. */
-void AccoladeTA_PoolTail() {
-    DebugPrintf("nsMenuUtil::clSpriteNode");
-    DebugPrintf("nsMenuUtil::clMenuNode");
-    DebugPrintf("nsMenuUtil::clStringNode");
-    std::vector<FadeObj *> sized(5);
-}
-
 #include "game/CoinContinueInline.h"
 extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) {
     return new clCSSceneAccoladeTA;
@@ -123,7 +103,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
     Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, 0x152F, 0);
-    DrawResultSprite(1, lbl_806DB158, lbl_806DB0A4, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
+    DrawResultSprite(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
     DrawResultSprite(1, 173.0f, 132.0f, alpha, 0x1530, 0);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
@@ -136,8 +116,8 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     }
     Draw2D_SpriteScaledAlpha(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
     Draw2D_SpriteScaledAlpha(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
-    const float *lx = &lbl_806DB064[isJapanese()];
-    const float *vx = &lbl_806DB06C[isJapanese()];
+    const float *lx = &kLapX[isJapanese()];
+    const float *vx = &kValueX[isJapanese()];
     if (rank >= 0) {
         if (rank < 10) {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse,
@@ -198,15 +178,15 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
 }
 RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0), state(0), timer(0), done(0) {
 
-    rows[0].SetPos(lbl_806DB128, lbl_806DB12C);
-    rows[1].SetPos(lbl_806DB128, lbl_806DB130);
+    rows[0].SetPos(290.0f, 178.0f);
+    rows[1].SetPos(290.0f, 209.0f);
     if (isJapanese() == 1) {
-        TextRow_AddText(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, lbl_806DB134);
-        TextRow_AddText(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, -2.0f);
+        TextRow_AddText(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, -2.0f);
     } else {
-        TextRow_AddText(&rows[0], "スタッフゴースト", 0xE0, 0x20, 0x20, lbl_806DB134);
-        TextRow_AddText(&rows[0], lbl_806DB138, 0xFF, 0xFF, 0xFF, lbl_806DB134);
-        TextRow_AddText(&rows[1], "するようになりました！", 0xFF, 0xFF, 0xFF, lbl_806DB134);
+        TextRow_AddText(&rows[0], "スタッフゴースト", 0xE0, 0x20, 0x20, -2.0f);
+        TextRow_AddText(&rows[0], "が出現", 0xFF, 0xFF, 0xFF, -2.0f);
+        TextRow_AddText(&rows[1], "するようになりました！", 0xFF, 0xFF, 0xFF, -2.0f);
     }
     for (int i = 0; i < 2; i++) {
         rows[i].SetVisible(1);
@@ -214,22 +194,22 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
         TextRow_SetAlpha(&rows[i], 0);
         TextRow_Layout(&rows[i]);
     }
-    flash->SetPos(lbl_806DB09C, lbl_806DB140);
+    flash->SetPos(320.0f, 230.0f);
     flash->layer = 5;
     ResCtrl rc;
     rc.resId = 0x192A;
-    rc.Show(lbl_806DB09C, lbl_806DB140, lbl_806DB07C);
+    rc.Show(320.0f, 230.0f, 1.0f);
     label = new SpriteBox(&rc, 6);
     label->SetActive(0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x1D08;
-    rc.Show(lbl_806DB144, lbl_806DB148, lbl_806DB07C);
+    rc.Show(190.0f, 228.0f, 1.0f);
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);
     ResCtrl_Clear(&rc);
     rc.mode = 2;
-    rc.SetSize(lbl_806DB0AC, lbl_806DB0B0);
-    rc.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
+    rc.SetSize(640.0f, 480.0f);
+    rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0);
     back = new SpriteBox(&rc, 5);
 }
@@ -237,7 +217,7 @@ inline void RecordBanner::Update() {
     InputState *in = GetInput();
     switch (state) {
     case 0: {
-        int a = lbl_806DB0B8 * (timer / lbl_806DB0EC);
+        int a = 128.0f * (timer / 6.0f);
         if (a >= 128) {
             a = 128;
         }
@@ -253,7 +233,7 @@ inline void RecordBanner::Update() {
     }
     case 1:
         if (timer <= 10) {
-            int a = lbl_806DB0A8 * (timer / lbl_806DB0F0);
+            int a = 255.0f * (timer / 10.0f);
             TextRow_SetAlpha(&rows[0], a);
             TextRow_SetAlpha(&rows[1], a);
         }
@@ -267,11 +247,11 @@ inline void RecordBanner::Update() {
         break;
     case 2: {
         if (timer <= 10) {
-            int a = lbl_806DB0A8 * (lbl_806DB07C - timer / lbl_806DB0F0);
+            int a = 255.0f * (1.0f - timer / 10.0f);
             TextRow_SetAlpha(&rows[0], a);
             TextRow_SetAlpha(&rows[1], a);
         }
-        int a = lbl_806DB0B8 * (lbl_806DB07C - timer / lbl_806DB0EC);
+        int a = 128.0f * (1.0f - timer / 6.0f);
         if (a < 0) {
             a = 0;
         }
@@ -289,21 +269,8 @@ inline void RecordBanner::Update() {
     label->Cull();
     glow->Cull();
     back->Cull();
-    (flash.get())->AdvanceAnim(lbl_806DB0E4);
+    (flash.get())->AdvanceAnim(0.0165f);
     timer++;
-}
-/* fakematch: never called, stripped by the linker; generated right after
- * clCSSceneAccoladeTA::Update to put two literals of the pool in place.
- * natural: a name_entry.hpp inline that Update used out of line (weak copy
- * dropped by the linker) printed "NameCheck %s\n" and asserted in
- * "name_entry.hpp". */
-void AccoladeTA_NameEntryLiterals() {
-    DebugPrintf("NameCheck %s\n");
-    DebugPrintf("name_entry.hpp");
-}
-
-static inline int IsAsciiKeyboard() {
-    return isJapanese() == 0 ? 1 : 0;
 }
 
 void clCSSceneAccoladeTA::Update() {
@@ -321,9 +288,9 @@ void clCSSceneAccoladeTA::Update() {
     }
     switch (state) {
     case STATE_FADE_IN:
-        fade = lbl_806DB07C - timer / lbl_806DB0D0;
-        if (timer >= lbl_806DB0D0) {
-            timer = lbl_806DB074;
+        fade = 1.0f - timer / 40.0f;
+        if (timer >= 40.0f) {
+            timer = 0.0f;
             state = STATE_RESULT_IN;
             SetRumbleOutput(0, 1);
             if (g_reverseRoundFlag == 1) {
@@ -332,18 +299,18 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case STATE_RESULT_IN:
-        DrawResult(timer / lbl_806DB0D0);
-        if (timer >= lbl_806DB0D0) {
-            timer = lbl_806DB074;
+        DrawResult(timer / 40.0f);
+        if (timer >= 40.0f) {
+            timer = 0.0f;
             state = STATE_RESULT;
             prompt.p->FadeIn();
         }
         break;
     case STATE_RESULT:
-        DrawResult(lbl_806DB07C);
-        if (timer >= lbl_806DB0D4 || pressed) {
+        DrawResult(1.0f);
+        if (timer >= 300.0f || pressed) {
             prompt.p->FadeOut();
-            timer = lbl_806DB074;
+            timer = 0.0f;
             if (showBanner == 1) {
                 state = STATE_BANNER_IN;
             } else {
@@ -355,9 +322,9 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case STATE_RESULT_OUT:
-        DrawResult(lbl_806DB07C - timer / lbl_806DB0D0);
-        if (timer >= lbl_806DB0D0) {
-            timer = lbl_806DB074;
+        DrawResult(1.0f - timer / 40.0f);
+        if (timer >= 40.0f) {
+            timer = 0.0f;
             if (rank >= 0 && rank < 10) {
                 if (noRecord == 1) {
                     state = STATE_RECORD_IN;
@@ -373,23 +340,23 @@ void clCSSceneAccoladeTA::Update() {
         if (banner == 0) {
             banner = new RecordBanner;
         }
-        DrawResult(lbl_806DB07C);
-        if (timer >= lbl_806DB0D0) {
-            timer = lbl_806DB074;
+        DrawResult(1.0f);
+        if (timer >= 40.0f) {
+            timer = 0.0f;
             state = STATE_BANNER;
         }
         break;
     case STATE_BANNER:
-        DrawResult(lbl_806DB07C);
+        DrawResult(1.0f);
         if (banner->done) {
-            timer = lbl_806DB074;
+            timer = 0.0f;
             state = STATE_BANNER_OUT;
         }
         break;
     case STATE_BANNER_OUT:
-        DrawResult(lbl_806DB07C);
-        if (timer >= lbl_806DB0D0) {
-            timer = lbl_806DB074;
+        DrawResult(1.0f);
+        if (timer >= 40.0f) {
+            timer = 0.0f;
             if (banner != 0) {
                 delete banner;
                 banner = 0;
@@ -414,7 +381,7 @@ void clCSSceneAccoladeTA::Update() {
         entry->Update();
         if (entry->IsDone() == 1) {
             unsigned short buf[5];
-            wcsncpy(buf, entry->name.c + 1, 5);
+            CopyCardWide(buf, entry->name.c + 1, 5);
             unsigned short *p = buf;
             StripNameSpaces(p);
             name.c[0] = *p;
@@ -434,23 +401,23 @@ void clCSSceneAccoladeTA::Update() {
             rec->c[5] = name.c[5];
             SetInput(1);
             state = STATE_NAME_ENTERED;
-            timer = lbl_806DB074;
+            timer = 0.0f;
         }
         break;
     case STATE_NAME_ENTERED:
-        timer = lbl_806DB074;
+        timer = 0.0f;
         state = STATE_RECORD_IN;
         break;
     case STATE_RECORD_IN:
         record->Show();
-        timer = lbl_806DB074;
+        timer = 0.0f;
         state = STATE_RECORD;
         break;
     case STATE_RECORD:
         record->Update();
-        if (timer >= lbl_806DB0D8 || (timer >= lbl_806DB0DC && pressed)) {
+        if (timer >= 600.0f || (timer >= 45.0f && pressed)) {
             record->Close();
-            timer = lbl_806DB074;
+            timer = 0.0f;
             state = STATE_RECORD_OUT;
         }
         break;
@@ -458,20 +425,20 @@ void clCSSceneAccoladeTA::Update() {
         record->Update();
         if (record->done == 1) {
             state = STATE_FADE_OUT;
-            timer = lbl_806DB074;
+            timer = 0.0f;
         }
         break;
     case STATE_FADE_OUT:
-        fade = timer / lbl_806DB0E0;
-        if (timer >= lbl_806DB0E0) {
-            timer = lbl_806DB074;
-            fade = lbl_806DB07C;
+        fade = timer / 30.0f;
+        if (timer >= 30.0f) {
+            timer = 0.0f;
+            fade = 1.0f;
             state = STATE_COURSE_RESET;
         }
         break;
     case STATE_COURSE_RESET:
-        course.p->alpha = lbl_806DB074;
-        timer = lbl_806DB074;
+        course.p->alpha = 0.0f;
+        timer = 0.0f;
         state = STATE_REVEAL;
         if (has_title_changed() == 1 || noRecord != 0) {
             state = STATE_REVEAL;
@@ -481,10 +448,10 @@ void clCSSceneAccoladeTA::Update() {
         g_flashFx->Show();
         break;
     case STATE_REVEAL:
-        fade = lbl_806DB07C - timer / lbl_806DB0D0;
-        if (timer >= lbl_806DB0D0) {
-            timer = lbl_806DB074;
-            fade = lbl_806DB074;
+        fade = 1.0f - timer / 40.0f;
+        if (timer >= 40.0f) {
+            timer = 0.0f;
+            fade = 0.0f;
             if (has_title_changed() == 1) {
                 state = STATE_TITLE_IN;
             } else if (noRecord != 0) {
@@ -495,33 +462,33 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case STATE_TITLE_IN:
-        if (timer <= lbl_806DB07C) {
+        if (timer <= 1.0f) {
             SetRumbleOutput(0, 0);
         }
         title->Update();
-        if (timer >= lbl_806DB0E0) {
+        if (timer >= 30.0f) {
             state = STATE_TITLE;
-            timer = lbl_806DB074;
+            timer = 0.0f;
         }
         break;
     case STATE_TITLE:
         title->Update();
         if (title->done == 1) {
             state = STATE_TITLE_OUT;
-            timer = lbl_806DB074;
+            timer = 0.0f;
             SetRumbleOutput(0, 1);
         }
         break;
     case STATE_TITLE_OUT:
         title->Update();
-        if (timer >= lbl_806DB0E0) {
+        if (timer >= 30.0f) {
             if (noRecord != 0) {
                 state = STATE_COIN_IN;
             } else {
                 state = STATE_FINISH;
             }
-            timer = lbl_806DB074;
-            fade = lbl_806DB07C;
+            timer = 0.0f;
+            fade = 1.0f;
             g_flashFx->Show();
         }
         break;
@@ -541,27 +508,27 @@ void clCSSceneAccoladeTA::Update() {
             DebugPrintf("password : %s\n", TaPassword_GetText());
             coin = new CoinContinue;
         }
-        if (fade > lbl_806DB074) {
-            fade = lbl_806DB07C - timer / lbl_806DB0E0;
+        if (fade > 0.0f) {
+            fade = 1.0f - timer / 30.0f;
         }
         coin->Update();
-        if (timer >= lbl_806DB0E0) {
+        if (timer >= 30.0f) {
             state = STATE_COIN;
-            timer = lbl_806DB074;
+            timer = 0.0f;
         }
         break;
     case STATE_COIN:
         coin->Update();
         if (coin->state == 3) {
             state = STATE_COIN_OUT;
-            timer = lbl_806DB074;
+            timer = 0.0f;
         }
         break;
     case STATE_COIN_OUT:
-        fade = timer / lbl_806DB0E0;
-        if (timer >= lbl_806DB0E0) {
+        fade = timer / 30.0f;
+        if (timer >= 30.0f) {
             state = STATE_FINISH;
-            timer = lbl_806DB074;
+            timer = 0.0f;
         }
         break;
     case STATE_FINISH:
@@ -573,31 +540,31 @@ void clCSSceneAccoladeTA::Update() {
     if (banner != 0) {
         banner->Update();
     }
-    timer += lbl_806DB07C;
-    course.p->AdvanceAnim(lbl_806DB0E4);
+    timer += 1.0f;
+    course.p->AdvanceAnim(0.0165f);
     SpritePairOwner_Tick(prompt.p);
     RumbleUpdate();
     Blink *b = blink.p;
     if (b->active) {
         if (b->t <= 8) {
-            float a = b->closing == 0 ? b->t * lbl_806DB0E8
-                                      : lbl_806DB07C - b->t * lbl_806DB0E8;
+            float a = b->closing == 0 ? b->t / 8.0f
+                                      : 1.0f - b->t / 8.0f;
             b->spr->alpha = a;
             if (b->t++ == 8 && b->closing) {
                 b->active = 0;
                 b->closing = 0;
             }
         }
-        b->spr->AdvanceAnim(lbl_806DB0E4);
+        b->spr->AdvanceAnim(0.0165f);
     }
 }
 void clCSSceneAccoladeTA::Draw() {
     {
         ResCtrl bg;
-        unsigned int c = lbl_806DB0A8 * fade;
+        unsigned int c = 255.0f * fade;
         bg.mode = 2;
-        bg.SetSize(lbl_806DB0AC, lbl_806DB0B0);
-        bg.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
+        bg.SetSize(640.0f, 480.0f);
+        bg.Show(320.0f, 240.0f, 1.0f);
         bg.SetColor(c);
         SpriteHandle_DrawOnce(&bg, 7);
     }
@@ -605,10 +572,10 @@ void clCSSceneAccoladeTA::Draw() {
         course.p->Draw();
         {
             ResCtrl band;
-            unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
+            unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course.p->alpha));
             band.mode = 2;
-            band.SetSize(lbl_806DB0AC, lbl_806DB0B0);
-            band.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);
+            band.SetSize(640.0f, 480.0f);
+            band.Show(320.0f, 240.0f, 1.0f);
             band.SetColor(c2);
             SpriteHandle_DrawOnce(&band, 0);
         }
@@ -636,7 +603,7 @@ void clCSSceneAccoladeTA::Draw() {
     }
 }
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
-    : state(STATE_FADE_IN), timer(lbl_806DB074), x18(0), noRecord(0), rank(-1), showBanner(0), time(lbl_806DB074), best(lbl_806DB078), fade(lbl_806DB07C),
+    : state(STATE_FADE_IN), timer(0.0f), x18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f), fade(1.0f),
       credit(0), record(0), banner(0), title(0), coin(0), entry(0), prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)),
       course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();
@@ -650,9 +617,9 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     name.c[4] = 0;
     name.c[5] = 0;
     best = time;
-    g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId, lbl_806DB084 * g_totalRaceTime);
+    g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId, 1000.0f * g_totalRaceTime);
     if (TaPassword_GetText() != 0) {
-        DebugPrintf(lbl_806DB088, TaPassword_GetText());
+        DebugPrintf("%s\n", TaPassword_GetText());
         unsigned short buf[5];
         TaPassword_GetName(buf);
         for (int i = 0; i < 5; i++) {
@@ -676,18 +643,18 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->firstClear;
     SpritePairOwner_Reset(prompt.p);
-    prompt.p->SetFrontPos(lbl_806DB08C, lbl_806DB090);
-    prompt.p->SetFrontHandlePos(lbl_806DB094, lbl_806DB098);
+    prompt.p->SetFrontPos(286.0f, 454.0f);
+    prompt.p->SetFrontHandlePos(345.0f, 450.0f);
     entry = 0;
     course.p->layer = 0;
-    course.p->SetPos(lbl_806DB09C, lbl_806DB0A0);
+    course.p->SetPos(320.0f, 240.0f);
     SetCourseAnim(course.p, 0xA9C, 0);
     SetCourseAnim(course.p, 0xA9D, 1);
     course.p->Preload();
-    course.p->alpha = lbl_806DB07C;
+    course.p->alpha = 1.0f;
     blink.p->spr->layer = 5;
     blink.p->spr->x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
-    blink.p->spr->y = lbl_806DB0A4;
+    blink.p->spr->y = 32.0f;
     SetInput(1);
 }
 clCSSceneAccoladeTA::~clCSSceneAccoladeTA() {

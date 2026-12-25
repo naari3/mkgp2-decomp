@@ -1,20 +1,206 @@
 #ifndef GAME_FLOWCARD_NAME_ENTRY_HPP
 #define GAME_FLOWCARD_NAME_ENTRY_HPP
 
-/* NameEntry: the name entry screen (the original header; NameEntry::Commit's assert names it). Members are inline: the target has
- * them in a .text group of their own behind clFlowCard's (a header's section
- * under -sym on), each generated behind its first user. Included by
- * game/clFlowCard.cpp after the class definitions. */
+/* NameEntry: the name entry screen (the original header; NameEntry::Commit's
+ * assert names it). clFlowCard.cpp and clCSSceneAccoladeTA.cpp include it: both
+ * have its tables, and the linker keeps the first unit's copies of the inline
+ * members. Under -sym on they are in a .text group of their own behind
+ * clFlowCard's, each generated behind its first user.
+ *
+ * The includer sets up the sprite and menu node classes first
+ * (OwnedSprite, FadeObj; flowcard/menu_input.hpp). */
+#include "game/BootDispatcher.h"
+#include "game/clFlow.h"
+#include "game/Rumble.h"
+#include "game/UISeHelpers.h"
+#include "game/GlyphLookup.h"
+#include "game/types/size_t.h"
+#include "game/types/sjis_word.h"
+#include "game/types/KeyBoard.h"
+#include "game/flowcard/name_tables.h"
 
+inline int KeyBoard::PeekAction() {
+    if (shift == 0) {
+        return ACTION_NONE;
+    }
+    if (group == GROUP_BACK) {
+        return ACTION_BACK;
+    }
+    if (group == GROUP_END) {
+        return ACTION_END;
+    }
+    return g_keyboardPageTargets[page][group];
+}
+
+inline int KeyBoard::TakeAction() {
+    if (shift == 0) {
+        return ACTION_NONE;
+    }
+    shift = 0;
+    if (group == GROUP_BACK) {
+        return ACTION_BACK;
+    }
+    if (group == GROUP_END) {
+        return ACTION_END;
+    }
+    return page = g_keyboardPageTargets[page][group];
+}
+
+inline void KeyBoard::RestoreLayout() {
+    for (int i = 0; i < groups.size(); i++) {
+        groups.at(i) = g_keyboardDefaultGroups[i];
+    }
+}
+
+
+typedef nsMenuUtil::clSpriteNode ResNode;
+
+#include "game/types/NameEntry.h"
+
+static inline int FindCol(const KeyGroup &kg, int dir) {
+    if (dir == 0) {
+        return -1;
+    }
+    if (dir < 0) {
+        for (int i = 0; i < 4; i++) {
+            if (kg.cols[i] != 100) {
+                return kg.cols[i];
+            }
+        }
+    } else if (dir > 0) {
+        for (int i = 3; i > 0; i--) {
+            if (kg.cols[i] != 100) {
+                return kg.cols[i];
+            }
+        }
+    }
+    return -1;
+}
+
+static inline int PickCol(const KeyGroup &kg, const int &col) {
+    for (int i = 0; i < 4; i++) {
+        if (kg.cols[i] == col) {
+            return col;
+        }
+    }
+    return kg.cols[0];
+}
+
+static inline int IsAsciiKeyboard() {
+    return isJapanese() == 0 ? 1 : 0;
+}
+
+struct KanaOut {
+    unsigned short c;
+};
+
+static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out) {
+    int type = -1;
+    if (ch == 0x814A) {
+        type = 0;
+    }
+    if (ch == 0x818B) {
+        type = 1;
+    }
+    if (prev == 0x8162 && type < 0) {
+        *(unsigned short *)out = ch;
+        return 1;
+    }
+    if (type < 0) {
+        *(unsigned short *)out = ch;
+        return 1;
+    }
+    for (int t = 0; t < 4; t++) {
+        for (int i = 0; i < 60; i++) {
+            if (prev == SJIS_WORD(&g_kanaMarkTables[t].chars[i]) && SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]) != 0x8140) {
+                *(unsigned short *)out = SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]);
+                return 0;
+            }
+        }
+    }
+    return -1;
+}
+
+extern "C" {
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
+double sin(double x);
+}
+
+static inline float CardSinF(float x) {
+    return sin(x);
+}
+
+static inline void DrawKeyGroup(KeyBoard &board, int g) {
+    int res;
+    if (g < 3) {
+        res = g_keyboardPageKeySprites[g_keyboardPageTargets[board.page][g]];
+    } else {
+        res = g + 0x190D;
+    }
+    int sel = g == board.group ? 1 : 0;
+    KeyGroup &kg = board.groups.at(g);
+    int n = (bool)sel == true ? 1 : 0;
+    {
+        ResCtrl rc;
+        rc.resId = kg.img[n].res;
+        rc.Show(kg.img[n].x, kg.img[n].y, 1.0f);
+        SpriteHandle_DrawOnce(&rc, 7);
+    }
+    {
+        ResCtrl lc;
+        lc.resId = res;
+        lc.Show(kg.label.x, kg.label.y, 1.0f);
+        SpriteHandle_DrawOnce(&lc, 7);
+    }
+}
+
+static inline void DrawKeyGroups(KeyBoard &board) {
+    int g = 0;
+    if (board.ascii == 0) {
+        g = 2;
+    }
+    for (; (unsigned long)g < (unsigned long)board.groups.size(); g++) {
+        DrawKeyGroup(board, g);
+    }
+}
+
+extern "C" {
+/* The game library copies 16-bit code units on every host. Keep its C symbol
+ * separate from the host CRT's wchar_t overload in this C++ file. */
+#ifdef __MWERKS__
+#define CopyCardWide wcsncpy
+/* MSL's wcsncpy (its <wchar.h> is not on the game units' include path) */
+unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n);
+#elif defined(_MSC_VER) && !defined(__clang__)
+#if defined(_M_IX86)
+#pragma comment(linker, "/alternatename:_CopyCardWide=_wcsncpy")
+#else
+#pragma comment(linker, "/alternatename:CopyCardWide=wcsncpy")
+#endif
+#else
+#define CARD_SYMBOL_TEXT_(x) #x
+#define CARD_SYMBOL_TEXT(x) CARD_SYMBOL_TEXT_(x)
+/* the same function bound to the host CRT's wcsncpy symbol */
+unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n)
+    __asm__(CARD_SYMBOL_TEXT(__USER_LABEL_PREFIX__) "wcsncpy");
+#undef CARD_SYMBOL_TEXT
+#undef CARD_SYMBOL_TEXT_
+#endif
+}
+
+#ifdef FADETRACK_EXTERN_CTOR
 /* ASSUMED place: the target has this constructor at the end of this
  * header's .text, behind NameEntry's constructor. */
-inline FadeTrack::FadeTrack() : speed(lbl_806D9A74), t(lbl_806D9A74) {}
+inline FadeTrack::FadeTrack() : speed(0.0f), t(0.0f) {}
+#endif
 
 inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(STATE_OPEN), mode((unsigned char)ascii == 1 ? 0 : 2),
-      col(0), row(0), timeLeft(lbl_806D9A7C) {
+      col(0), row(0), timeLeft(99.0f) {
     Sprite *f = frame.get();
-    f->x = lbl_806D9A2C;
-    f->y = lbl_806D9A80;
+    f->x = 320.0f;
+    f->y = 311.0f;
     FlowGuide_Open(0x1AD8);
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 15; j++) {
@@ -28,54 +214,54 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     {
         s = new Sprite(0x3F, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A84;
-        s->y = lbl_806D9A40;
-        s->scaleX = lbl_806D9A88;
-        s->scaleY = lbl_806D9A88;
+        s->x = 600.0f;
+        s->y = 300.0f;
+        s->scaleX = 0.9f;
+        s->scaleY = 0.9f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
         s = new Sprite(0x4A, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A90;
-        s->y = lbl_806D9A48;
+        s->x = 147.0f;
+        s->y = 450.0f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
         s = new Sprite(0x75, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A94;
-        s->y = lbl_806D9A98;
+        s->x = 269.0f;
+        s->y = 454.0f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
         s = new Sprite(0x74, 1, 0);
         s->SetFlag(1);
-        s->x = lbl_806D9A9C;
-        s->y = lbl_806D9A98;
+        s->x = 407.0f;
+        s->y = 454.0f;
         o = new FadeObj(s, 30);
-        o->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        o->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(o);
     }
     {
-        r = new ResNode(lbl_806D9AA0, lbl_806D9AA4, 0x1875, 7, 30);
-        r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        r = new ResNode(195.0f, 452.0f, 0x1875, 7, 30);
+        r->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(r);
     }
     {
-        r = new ResNode(lbl_806D9AA8, lbl_806D9AA4, 0x1873, 7, 30);
-        r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        r = new ResNode(329.0f, 452.0f, 0x1873, 7, 30);
+        r->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(r);
     }
     {
-        r = new ResNode(lbl_806D9AAC, lbl_806D9AA4, 0x1874, 7, 30);
-        r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
+        r = new ResNode(459.0f, 452.0f, 0x1874, 7, 30);
+        r->tracks[0].Set(0.0f, 1.0f, 0.1f);
         nodes.push_back(r);
     }
 }
@@ -271,7 +457,7 @@ inline void NameEntry::Update() {
     int r;
     bool wrap;
     if (state == STATE_OPEN) {
-        if ((frame.get())->AdvanceAnim(lbl_806D9A70) == 1) {
+        if ((frame.get())->AdvanceAnim(0.0165f) == 1) {
             return;
         }
         SetInput(1);
@@ -459,7 +645,7 @@ inline void NameEntry::Draw() {
         } else {
             rc.resId = Glyph_GetAltResource(0x8151);
         }
-        rc.Show(0xB0 + i * 0x48, lbl_806D9A4C, lbl_806D9A34);
+        rc.Show(0xB0 + i * 0x48, 128.0f, 1.0f);
         if (i == name.pos) {
             rc.SetColor(0xE0E020FF);
         }

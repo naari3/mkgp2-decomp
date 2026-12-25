@@ -10,6 +10,8 @@ static const double i2fMagic = 4503601774854144.0;
 
 #ifdef __MWERKS__
 // clang-format off
+/* mcrxr copies the carry out of posLo += pitchLo into cr0 eq: the
+   *_carry paths are the samples where posHi steps on. */
 static asm void do_src1(_SND_CHORUS_SRCINFO* src) {
   nofralloc  
 
@@ -71,7 +73,7 @@ static asm void do_src1(_SND_CHORUS_SRCINFO* src) {
   
   li r9, 0xa0
   mtctr r9
-lbl_803B6D5C:
+src1_loop:
   rlwinm r10, r4, 7, 0x15, 0x1b
 
   addc r4, r4, r6
@@ -82,7 +84,7 @@ lbl_803B6D5C:
 
   lfs f5, 0(r10)
 
-  beq lbl_803B6DA4
+  beq src1_carry
 
   lfs f6, 4(r10)
 
@@ -104,12 +106,12 @@ lbl_803B6D5C:
 
   stfiwx f10, r26, r30
 
-  bdnz lbl_803B6D5C
+  bdnz src1_loop
   
-  b lbl_803B6E10
+  b src1_store_old
 
 
-lbl_803B6DA4:
+src1_carry:
   addi r5, r5, 1
 
   lfs f6, 4(r10)
@@ -134,15 +136,15 @@ lbl_803B6DA4:
   
   fmr f3, f4
   
-  bne+ lbl_803B6DDC
+  bne+ src1_no_wrap
   mr r5, r7
   
-lbl_803B6DDC:
+src1_no_wrap:
   fmadds f10, f4, f8, f10
 
   slwi r9, r5, 2
 
-  bdz lbl_803B6E08
+  bdz src1_last
 
   lwzx r10, r9, r31
   
@@ -158,15 +160,15 @@ lbl_803B6DDC:
   
   fsubs f4, f4, f9
   
-  b lbl_803B6D5C
+  b src1_loop
 
 
-lbl_803B6E08:
+src1_last:
   fctiwz f10, f10
   stfiwx f10, r26, r30
 
 
-lbl_803B6E10:
+src1_store_old:
   lwz r9, 8(r3)
   
   fctiwz f1, f1
@@ -289,7 +291,7 @@ static asm void do_src2(register _SND_CHORUS_SRCINFO* src) {
 
   li r9, 0xa0;
   mtctr r9;
-lbl_803B6EF4:
+src2_loop:
   rlwinm r10, posLoV, 7, 0x15, 0x1b;
 
   addc posLoV, posLoV, pitchLoV;
@@ -302,7 +304,7 @@ lbl_803B6EF4:
 
   lfs f5, 0(r10);
 
-  beq lbl_803B6F70;
+  beq src2_carry;
 
   lfs f6, 4(r10);
 
@@ -326,15 +328,15 @@ lbl_803B6EF4:
 
   fmr f3, f4;
 
-  bne + lbl_803B6F44;
+  bne + src2_no_wrap;
   mr posHiV, targetV;
 
-lbl_803B6F44:
+src2_no_wrap:
   fmadds f10, f4, f8, f10;
 
   slwi r9, posHiV, 2;
 
-  bdz lbl_803B6FF4;
+  bdz src2_store_old;
 
   lwzx r10, r9, smpBasePtr;
 
@@ -350,18 +352,18 @@ lbl_803B6F44:
 
   fsubs f4, f4, f9;
 
-  b lbl_803B6EF4;
+  b src2_loop;
 
-lbl_803B6F70:
+src2_carry:
 
   cmpw posHiV, triggerV;
 
   lfs f6, 4(r10);
 
-  bne + lbl_803B6F80;
+  bne + src2_carry_no_wrap1;
   mr posHiV, targetV;
 
-lbl_803B6F80:
+src2_carry_no_wrap1:
 
   slwi r11, posHiV, 2;
   addi posHiV, posHiV, 1;
@@ -393,16 +395,16 @@ lbl_803B6F80:
 
   fsubs f3, f3, f9;
 
-  bne + lbl_803B6FC8;
+  bne + src2_carry_no_wrap2;
   mr posHiV, targetV;
 
-lbl_803B6FC8:
+src2_carry_no_wrap2:
 
   fmadds f10, f4, f8, f10;
 
   slwi r9, posHiV, 2;
 
-  bdz lbl_803B6FF4;
+  bdz src2_store_old;
 
   lwzx r10, r9, smpBasePtr;
 
@@ -416,9 +418,9 @@ lbl_803B6FC8:
   lfd f4, 8(sp);
   fsubs f4, f4, f9;
 
-  b lbl_803B6EF4;
+  b src2_loop;
 
-lbl_803B6FF4:
+src2_store_old:
 
   fctiwz f10, f10;
   stfiwx f10, r26, destPtr;

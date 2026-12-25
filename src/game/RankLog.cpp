@@ -331,9 +331,9 @@ int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
 #include "game/os_time.h"
-extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td);
+extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td); /* dolphin/os.h needs MSL's stdarg.h, not on the game units' include path */
 #include "game/Backup.h"
-extern int wcscmp(const void *a, const void *b);
+extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 
 int DateTitle_GetMonthSeasonIndex(void);
 

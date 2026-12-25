@@ -46,7 +46,7 @@ void clEnemyItemDegu::Tick() {
                 grantedItem = pendingItem;
                 obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
                 if (obj->targetSlot != 0) {
-                    obj->targetSlot->index94 = 0;
+                    obj->targetSlot->lockedBy = 0;
                     link = obj->targetSlot;
                     if (link->lockCount > 0) {
                         link->lockCount--;
@@ -151,7 +151,7 @@ void clEnemyItemDegu::Update()
             src->targetSlot = dst;
             src->targetKart = dst->ownerKart;
             src->targetDist = Vec3_Distance(&b, &a);
-            dst->index94 = selfId;
+            dst->lockedBy = selfId;
             dst->lockCount++;
             if (RenderObj_UseItem(k, 0, 0)) {
                 state = STATE_USED;

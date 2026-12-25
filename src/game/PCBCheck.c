@@ -79,7 +79,7 @@ struct InputManager;
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
 #include "game/QuantizeInput.h"
-extern int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
+extern int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc); /* with game/PlayerData_AllCupsCleared3rd.h the code changes */
 
 
 void PCBComm_BuildBroadcastSlot(void)

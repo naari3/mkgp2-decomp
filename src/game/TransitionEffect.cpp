@@ -45,7 +45,7 @@ extern "C" {
 #include "game/clGame.h"
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/clNormal3D.h"
-GXTexObj *BackupBuffer_InitAsTexture(void);
+GXTexObj *BackupBuffer_InitAsTexture(void); /* game/BootDispatcher.h with the definition's declaration did not replace this here (tried 12-25) */
 }
 #include "game/types/TransitionTextureVertex.h"
 #include "game/StrPcbDevice.h"

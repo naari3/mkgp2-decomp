@@ -1302,7 +1302,6 @@ alpha:
     tev->a_range = r > 0x100;
 }
 
-void CalcRange(HSD_TETev* tev);
 
 int HSD_TExpSimplify(HSD_TExp* texp_)
 {

@@ -30,7 +30,7 @@ struct clEzMenu : clSceneInterface {
     };
     clEzMenu(); /* dropped by the linker, see clEzMenu.cpp */
     virtual ~clEzMenu();
-    virtual void Destroy();
+    virtual void Destroy() { delete this; }
     virtual void Update();
     virtual void Draw();
     /* Three additional null vtable slots in the target; original names unknown. */
@@ -72,7 +72,6 @@ struct clEzMenu : clSceneInterface {
 /* Defined in this header (not the .cpp), as the original: with -sym on
  * it goes to this header's .text section, after the .cpp's functions,
  * while being generated first. */
-void clEzMenu::Destroy() { delete this; }
 PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
 extern "C" {

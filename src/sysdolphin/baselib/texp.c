@@ -791,9 +791,6 @@ int AssignAlphaKonst(HSD_TETev* tev, int idx, HSD_TExpRes* res)
     return -1;
 }
 
-extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
-extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
-extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern GXTevAlphaArg alpha_reg_args[4];
 
 static int AssignAlphaReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
@@ -924,9 +921,6 @@ int TExpAssignReg(HSD_TExp* texp, HSD_TExpRes* res)
     return 0;
 }
 
-extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
-extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
-extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
 
 /* The parameter is a u32, so `r = v` is a plain copy. The optimizer leaves
  * a same-type copy of an inline's parameter for the register allocator to

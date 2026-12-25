@@ -446,7 +446,7 @@ clFlowBtPlease::clFlowBtPlease() {
     trackOwner = entry;
     SetTrack(&trackOwner->tracks[0], 0.0f, 1.0f, 0.1f);
     list.push_back(entry);
-    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(320.0f, 110.0f, Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
+    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(320.0f, 110.0f, (const unsigned short *)Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
     text->layer = 5;
     list.push_back(text);
     entry = new nsMenuUtil::clFilterNode(10, 60, 40, 10, 1);

@@ -1128,7 +1128,10 @@ void clEFacePoly::Draw() {
 /* fakematch (pragma): opt_lifetimes off opt_propagation off only around this function; the target
  * does not come out without it. natural: the same code without the pragma.
  * Measured 12-24 (lane 3): without both pragmas 644 lines differ, with only
- * opt_lifetimes off 160, with only opt_propagation off 476. */
+ * opt_lifetimes off 160, with only opt_propagation off 476.
+ * 12-25 17:30Z (lane 3): the quad writers reading u/v and the vertices
+ * through cursors advanced by hand (`u = *uv++;`, `f = p->x; ... ++p;`)
+ * do not stand in for either pragma: 676 lines without them. */
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off

@@ -6735,7 +6735,7 @@ void *TaMode_GetDemoCameraBookend(void)
  */
 #include "game/NameCheck_ScanBanned_private.h"
 
-extern NameCode *wcscpy(NameCode *, const NameCode *);
+extern NameCode *wcscpy(NameCode *, const NameCode *); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/Debug.h"
 extern unsigned int wcslen(const unsigned short *);
 extern unsigned char NameCheck_ScanBannedWords(unsigned short *);

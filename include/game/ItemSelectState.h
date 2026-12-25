@@ -8,6 +8,14 @@ struct ItemSelectState {
     u32 sprites[5];
     u32 itemSprites[66];
     TextManager *auxBuffer;
+    /* phase: SLIDE_IN brings the item table in (ItemSel_Begin), DIM_IN and
+     * DIM_OUT fade the overlay sprite, PICK takes three items, and PICKED
+     * sets doneFlag 90 frames later; WAIT does nothing. resultCode counts
+     * the frames of the phase. */
+    enum Phase {
+        PHASE_IDLE, PHASE_SLIDE_IN, PHASE_WAIT, PHASE_DIM_IN, PHASE_DIM_OUT,
+        PHASE_PICK, PHASE_PICKED
+    };
     int fadeAlpha,slotIndex,resultCode,phase;
     unsigned char doneFlag,shownFlag,pad15a[2];
     struct Slot { int col, row, item; } slots[3];

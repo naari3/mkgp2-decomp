@@ -28,7 +28,7 @@
 
 extern "C" {
 #include "game/Debug.h"
-int snprintf(char *, unsigned long, const char *, ...);
+int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs MSL's ansi_files.h, not on the game units' include path */
 
 #include "game/BootDispatcher.h"
 #include "game/OSAlloc_Game.h"

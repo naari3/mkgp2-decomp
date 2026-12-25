@@ -19,8 +19,8 @@ unsigned int g_texPaletteTotalLoadedSize;
 #include "game/texconfig.h"
 
 #include "game/types/str_fns.h"
-int DVDOpen(const char *, DVDFileInfo *);
-void DVDClose(DVDFileInfo *);
+int DVDOpen(const char *, DVDFileInfo *); /* dolphin/dvd.h needs MSL's stdarg.h, not on the game units' include path */
+void DVDClose(DVDFileInfo *); /* dolphin/dvd.h needs MSL's stdarg.h, not on the game units' include path */
 #include "game/DVDLoad.h"
 unsigned char DVDLoad_ReadChunkHandle(DVDFileInfo *, void *, unsigned int, unsigned int, int);
 void ZlibInflate_BufferToBuffer(void *, void *, unsigned int); /* defined as void *(const unsigned char *, void *, int); this unit calls it with these types */

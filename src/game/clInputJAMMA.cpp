@@ -15,14 +15,14 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
 #include "game/MemoryManager_Alloc.h"
-int AmJvs_GetBaseStatus(void);
-int AmJvs_GetNodeCount(void);
-int AmJvs_GetSwitchInfo(int node, unsigned char *players, unsigned char *width);
-int AmJvs_GetAnalogInfo(int node, unsigned char *channels, unsigned char *width);
-int AmJvs_GetCoinSlotCount(int node, unsigned char *counters);
-int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte);
-int AmJvs_GetAnalog(int node, unsigned char channel);
-int AmJvs_GetCoin(int node, unsigned char counter);
+int AmJvs_GetBaseStatus(void); /* triforce/amjvs.h declares it with other types than this unit uses */
+int AmJvs_GetNodeCount(void); /* triforce/amjvs.h declares it with other types than this unit uses */
+int AmJvs_GetSwitchInfo(int node, unsigned char *players, unsigned char *width); /* triforce/amjvs.h declares it with other types than this unit uses */
+int AmJvs_GetAnalogInfo(int node, unsigned char *channels, unsigned char *width); /* triforce/amjvs.h declares it with other types than this unit uses */
+int AmJvs_GetCoinSlotCount(int node, unsigned char *counters); /* triforce/amjvs.h declares it with other types than this unit uses */
+int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte); /* triforce/amjvs.h declares it with other types than this unit uses */
+int AmJvs_GetAnalog(int node, unsigned char channel); /* triforce/amjvs.h declares it with other types than this unit uses */
+int AmJvs_GetCoin(int node, unsigned char counter); /* triforce/amjvs.h declares it with other types than this unit uses */
 #include "triforce/amuart.h"
 unsigned short g_jvsOperatorBits[16];
 volatile unsigned short g_jvsPlayerButtons[16];

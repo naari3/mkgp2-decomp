@@ -7,8 +7,8 @@
  * game/clFlowCard.cpp after the class definitions. */
 
 inline CoinWait::CoinWait()
-    : panel(new ChoicePanel(1, 0, 4)), state(STATE_CHOICE), timeLeft(lbl_806D9AB8), coins(CreditMgr_GetCoinCount(0, -1)),
-      errTex(lbl_806D9AB4), errCode(0), credit(new CoinCounter(2)), msg(new FlowPanel()) {
+    : panel(new ChoicePanel(1, 0, 4)), state(STATE_CHOICE), timeLeft(20.0f), coins(CreditMgr_GetCoinCount(0, -1)),
+      errTex(""), errCode(0), credit(new CoinCounter(2)), msg(new FlowPanel()) {
     msg->showBg = 1;
     msg.p->SetLayer(5);
     CreditMgr_SetActiveSlot(CREDIT_SLOT_CARD_BUY);
@@ -18,12 +18,12 @@ inline CoinWait::CoinWait()
         msg->autoClose = 1;
         clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
-        timeLeft = lbl_806D9AB0;
+        timeLeft = -1.0f;
     } else if (Sci2Card_GetReceiptTestFlag() == 1) {
         msg->autoClose = 1;
         clFlowKart_SetupTextLayout(msg.p, FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;
-        timeLeft = lbl_806D9AB0;
+        timeLeft = -1.0f;
     } else {
         msg->autoClose = 0;
         FlowGuide_Open(0x1AD5);
@@ -33,7 +33,7 @@ inline CoinWait::CoinWait()
 
 extern "C" inline void CoinWait_ShowReceiptTest(CoinWait *self) {
     self->state = CoinWait::STATE_NOTICE;
-    self->timeLeft = lbl_806D9AB0;
+    self->timeLeft = -1.0f;
     clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_NO_NEW_CARDS);
     self->msg->autoClose = 1;
     ChoicePanel_Choose(self->panel.p, 1, 0);
@@ -64,7 +64,7 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (self->coins != coins) {
-        self->timeLeft = lbl_806D9AB8;
+        self->timeLeft = 20.0f;
     }
     self->coins = coins;
     if (self->panel->Choice() == 1) {
@@ -80,8 +80,8 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
         } else {
             card_save_trigger(0);
             self->state = CoinWait::STATE_SAVE;
-            self->timeLeft = lbl_806D9AB0;
-            FlowTimer_Set(lbl_806D9AB0);
+            self->timeLeft = -1.0f;
+            FlowTimer_Set(-1.0f);
             if (PlayerData_HasItem(&g_playerData, ITEM_GOLD_BANANA, 0) == 1 || PlayerData_HasItem(&g_playerData, ITEM_GOLD_TARAI, 0) == 1 ||
                 PlayerData_HasItem(&g_playerData, ITEM_GOLD_KOURA, 0) == 1) {
                 clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_GOLD_ITEM);
@@ -91,12 +91,12 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
             return;
         }
     }
-    self->timeLeft -= lbl_806D9A78;
-    if (self->timeLeft < lbl_806D9A74) {
-        self->timeLeft = lbl_806D9ABC;
+    self->timeLeft -= 0.016666668f;
+    if (self->timeLeft < 0.0f) {
+        self->timeLeft = -0.1f;
     }
     FlowTimer_Set(self->timeLeft);
-    if (self->timeLeft <= lbl_806D9A74) {
+    if (self->timeLeft <= 0.0f) {
         ChoicePanel_Choose(self->panel.p, 1, 1);
         CoinWait_Finish(self);
     }
@@ -134,9 +134,9 @@ extern "C" inline void CoinWait_Finish(CoinWait *self) {
     if (self->msg->state != 0) {
         self->msg.p->Close();
     }
-    self->timeLeft = lbl_806D9AB0;
+    self->timeLeft = -1.0f;
     FlowGuide_Close();
-    FlowTimer_Set(lbl_806D9AB0);
+    FlowTimer_Set(-1.0f);
     SetRumbleOutput(0, 0);
 }
 
@@ -185,7 +185,7 @@ extern "C" inline void CoinWait_Update(CoinWait *self) {
 }
 
 inline CoinWait::~CoinWait() {
-    FlowTimer_Set(lbl_806D9AB0);
+    FlowTimer_Set(-1.0f);
 }
 
 extern "C" inline void CoinWait_Draw(CoinWait *self) {

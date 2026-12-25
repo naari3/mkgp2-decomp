@@ -11,28 +11,28 @@
  * Select and the constructor behind Update.
  */
 inline CoinContinue::CoinContinue()
-    : state(0), timer(lbl_806DB0FC), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 5)) {
+    : state(0), timer(20.0f), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 5)) {
     SetInput(1);
     ChoicePanel *popup = detail.p;
-    popup->SetRect(lbl_806DB100, lbl_806DB104, lbl_806DB108, lbl_806DB104);
+    popup->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
     ItemDisplay_GetOrCreate()->Start(0x1AE8);
-    prompt.p->SetFrontPos(lbl_806DB110, lbl_806DB090);
-    prompt.p->SetFrontHandlePos(lbl_806DB0CC, lbl_806DB098);
-    prompt.p->SetBackPos(lbl_806DB114, lbl_806DB098);
-    prompt.p->SetBackHandlePos(lbl_806DB0C8, lbl_806DB098);
+    prompt.p->SetFrontPos(346.0f, 454.0f);
+    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
+    prompt.p->SetBackPos(193.0f, 450.0f);
+    prompt.p->SetBackHandlePos(244.0f, 450.0f);
     SpritePairOwner_Reset(prompt.p);
     prompt.p->FadeIn();
-    FadeObj *o = new FadeText((const unsigned short *)GetTextureByIdAndLang(0x75, -1), lbl_806DB118);
-    o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
-    ((FadeText *)o)->layer = 5;
-    ((FadeText *)o)->scale = lbl_806DB11C;
-    ((FadeText *)o)->SetSpacing(lbl_806DB120);
+    FadeObj *o = new TextNode(320.0f, 92.0f, (const unsigned short *)GetTextureByIdAndLang(0x75, -1), 20);
+    o->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    ((TextNode *)o)->layer = 5;
+    ((TextNode *)o)->scale = 0.9f;
+    ((TextNode *)o)->SetSpacing(-3.0f);
     objs.push_back(o);
-    o = new FadeText((const char *)TaPassword_GetText(), lbl_806DB124);
-    o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
-    ((FadeText *)o)->layer = 5;
-    ((FadeText *)o)->scale = lbl_806DB11C;
-    ((FadeText *)o)->SetSpacing(lbl_806DB120);
+    o = new TextNode(320.0f, 120.0f, (const char *)TaPassword_GetText(), 20);
+    o->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
+    ((TextNode *)o)->layer = 5;
+    ((TextNode *)o)->scale = 0.9f;
+    ((TextNode *)o)->SetSpacing(-3.0f);
     objs.push_back(o);
     TextSprite tmp;
     tmp.font = 1;
@@ -80,16 +80,16 @@ inline void CoinContinue::Update() {
         if (detail.p->state == 6) {
             ItemDisplay_GetOrCreate()->Hide();
             FadeObj *o = objs.at(0);
-            o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
+            o->tracks[0].Set(1.0f, 0.0f, 0.06666667f);
             o = objs.at(1);
-            o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
+            o->tracks[0].Set(1.0f, 0.0f, 0.06666667f);
             state = 3;
         }
         break;
     case 3:
         break;
     }
-    ItemMsg_Get()->SetTime(timer);
+    GetFader()->SetTime(timer);
     if (state != 1) {
         ChoicePanel_Update(detail.p, 0, 0);
     }

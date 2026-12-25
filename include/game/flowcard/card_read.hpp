@@ -7,14 +7,14 @@
  * game/clFlowCard.cpp after the class definitions. */
 
 inline CardRead::CardRead(unsigned char m)
-    : mode(m), panel(new ChoicePanel(1, 0, 1)), state(STATE_OPEN), retries(g_gameMode == GAMEMODE_VS ? 2 : 3), timeLeft(lbl_806D9AB8),
+    : mode(m), panel(new ChoicePanel(1, 0, 1)), state(STATE_OPEN), retries(g_gameMode == GAMEMODE_VS ? 2 : 3), timeLeft(20.0f),
       msg(new FlowPanel()) {
     newCard = 0;
     readOk = 0;
     prompted = 0;
     skip = 0;
     pinged = 0;
-    errTex = lbl_806D9AB4;
+    errTex = "";
     errCode = 0;
     pingFails = 0;
     msg->showBg = 1;
@@ -23,7 +23,7 @@ inline CardRead::CardRead(unsigned char m)
         msg->autoClose = 1;
         clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
-        timeLeft = lbl_806D9AB0;
+        timeLeft = -1.0f;
         next = STATE_DONE;
         skip = 1;
     } else {
@@ -82,9 +82,9 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
     }
     if (self->msg->state == 0) {
         ChoicePanel_Update(self->panel.p, dir, press);
-        self->timeLeft -= lbl_806D9A78;
-        if (self->timeLeft < lbl_806D9A74) {
-            self->timeLeft = lbl_806D9AB0;
+        self->timeLeft -= 0.016666668f;
+        if (self->timeLeft < 0.0f) {
+            self->timeLeft = -1.0f;
         }
         if (press == 1) {
             SetRumbleMode(0, 1, 1);
@@ -92,7 +92,7 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
     } else {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    if (self->panel->Choice() == 1 || self->timeLeft <= lbl_806D9A74) {
+    if (self->panel->Choice() == 1 || self->timeLeft <= 0.0f) {
         ChoicePanel_Choose(self->panel.p, 1, 1);
         self->state = CardRead::STATE_CLEAN_THEN_PING;
         return;
@@ -102,12 +102,12 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
         if (GetInput()) {
             SetInput(1);
         }
-        if (self->timeLeft > lbl_806D9A74 && self->msg->state == 0) {
+        if (self->timeLeft > 0.0f && self->msg->state == 0) {
             clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_INSERT_CARD);
             SetInput(1);
             if (self->prompted == 0) {
                 self->prompted = 1;
-                self->timeLeft = lbl_806D9AB8;
+                self->timeLeft = 20.0f;
             }
         }
     }
@@ -271,7 +271,7 @@ extern "C" inline void CardRead_TickEject(CardRead *self) {
                 self->msg.p->Close();
                 self->msg->autoClose = 1;
                 self->state = CardRead::STATE_CLEANING;
-                self->timeLeft = lbl_806D9AB8;
+                self->timeLeft = 20.0f;
             }
             break;
         case CARDRW_CARD_INSIDE:
@@ -290,8 +290,8 @@ extern "C" inline void CardRead_TickEject(CardRead *self) {
 }
 
 extern "C" inline void CardRead_Finish(CardRead *self) {
-    self->timeLeft = lbl_806D9AB0;
-    FlowTimer_Set(lbl_806D9AB0);
+    self->timeLeft = -1.0f;
+    FlowTimer_Set(-1.0f);
     self->state = CardRead::STATE_FINISH;
     ChoicePanel_Close(self->panel.p);
     if (g_cardUse == 0) {
@@ -355,7 +355,7 @@ extern "C" inline void CardRead_Update(CardRead *self) {
 }
 
 inline CardRead::~CardRead() {
-    FlowTimer_Set(lbl_806D9AB0);
+    FlowTimer_Set(-1.0f);
 }
 
 extern "C" inline void CardRead_Draw(CardRead *self) {

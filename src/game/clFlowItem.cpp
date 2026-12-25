@@ -461,12 +461,12 @@ static inline void ItemSel_Begin(ItemSelectState *sel) {
     SpriteGroup_CreateOrInit(&sel->groups[0], &sFlowItemSelGroup0Id, 0, 322.0f, 290.0f);
     GroupSprite(sel->groups[0])->layer = 5;
     sel->resultCode = 0;
-    sel->phase = 1;
+    sel->phase = ItemSelectState::PHASE_SLIDE_IN;
 }
 static inline void ItemSel_Ready(ItemSelectState *sel) {
     SpriteHandle_SetActiveFlag(sel->sprites[4], 1);
     sel->resultCode = 0;
-    sel->phase = 3;
+    sel->phase = ItemSelectState::PHASE_DIM_IN;
 }
 
 /* Function definitions in reverse address order: under -inline deferred
@@ -844,7 +844,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
 
 ItemSelectState::ItemSelectState() {
 
- iconArray=0;auxBuffer=0;fadeAlpha=0;slotIndex=0;resultCode=0;phase=0;doneFlag=0;shownFlag=0;
+ iconArray=0;auxBuffer=0;fadeAlpha=0;slotIndex=0;resultCode=0;phase=PHASE_IDLE;doneFlag=0;shownFlag=0;
  for(int i=0;i<9;i++)groups[i]=0;
  for(int i=0;i<66;i++)itemSprites[i]=-1;
  for(int i=0;i<5;i++)sprites[i]=-1;
@@ -933,9 +933,9 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     InputState *input = MenuInput_Get();
     PlayerData *playerData = &g_playerData;
     switch (self->phase) {
-    case 0: break;
-    case 2: break;
-    case 1: {
+    case ItemSelectState::PHASE_IDLE: break;
+    case ItemSelectState::PHASE_WAIT: break;
+    case ItemSelectState::PHASE_SLIDE_IN: {
         if (self->resultCode >= 8 && self->resultCode <= 15) {
             float fade = (self->resultCode - 8) / 7.0f;
             if (fade < 0.0f) fade = 0.0f;
@@ -964,25 +964,25 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
         }
         if (self->resultCode >= 25) {
             self->shownFlag = 1;
-            self->phase = 2;
+            self->phase = ItemSelectState::PHASE_WAIT;
         }
         break;
     }
-    case 3:
+    case ItemSelectState::PHASE_DIM_IN:
         self->fadeAlpha = 128.0f * (self->resultCode / 5.0f);
-        if (self->resultCode >= 5) self->phase = 2;
+        if (self->resultCode >= 5) self->phase = ItemSelectState::PHASE_WAIT;
         SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->fadeAlpha);
         break;
-    case 4:
+    case ItemSelectState::PHASE_DIM_OUT:
         self->fadeAlpha = 128.0f * (1.0f - self->resultCode / 5.0f);
         if (self->resultCode >= 5) {
             self->fadeAlpha = 0;
-            self->phase = 5;
+            self->phase = ItemSelectState::PHASE_PICK;
             SpriteHandle_SetActiveFlag(self->sprites[4], 0);
         }
         SpriteHandle_SetCornerAlpha(self->sprites[4], (unsigned char)self->fadeAlpha);
         break;
-    case 5: {
+    case ItemSelectState::PHASE_PICK: {
         if (input->held == 1) {
             RefillChoice *choice = self->iconArray;
             if (choice->selected == 0 && choice->done == 1) {
@@ -1009,12 +1009,12 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
             }
         }
         if (self->slotIndex > 2) {
-            self->phase = 6;
+            self->phase = ItemSelectState::PHASE_PICKED;
             self->resultCode = 0;
         }
         break;
     }
-    case 6:
+    case ItemSelectState::PHASE_PICKED:
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         if (self->resultCode == 90) self->doneFlag = 1;
         break;
@@ -1071,7 +1071,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     choice->phase = 0;
     choice->active = 1;
     self->resultCode = 0;
-    self->phase = 4;
+    self->phase = ItemSelectState::PHASE_DIM_OUT;
     SpriteGroup_CreateOrInit(&self->groups[1], &sItemSelectGroup1Id, 0, 0.0f, 192.0f);
     SpriteGroup_CreateOrInit(&self->groups[2], &sItemSelectGroup2Id, 0, 532.0f, 306.0f);
     SpriteGroup_CreateOrInit(&self->groups[6], &sItemSelectGroup6Id, 0, 316.0f, 118.0f);

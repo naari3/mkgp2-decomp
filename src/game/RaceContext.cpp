@@ -182,7 +182,7 @@ int RaceContextSlot_Free(RaceContextSlot* slots, int index)
         slot->word88 = 0;
         slot->word8C = 0;
         slot->target = -1;
-        slot->index94 = -1;
+        slot->lockedBy = -1;
     }
     return -1;
 }
@@ -272,7 +272,7 @@ static inline void Slot_Clear(RaceContextSlot* slot)
     slot->word88 = 0;
     slot->word8C = 0;
     slot->target = -1;
-    slot->index94 = -1;
+    slot->lockedBy = -1;
 }
 
 void RankingTable_Init(RaceContextSlot* slots)
@@ -365,7 +365,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     if (angle < -halfAngle || halfAngle < angle) {
         return 0;
     }
-    if (target->type >= 0 && target->type <= 3 && target->index94 == selfIndex) {
+    if (target->type >= 0 && target->type <= 3 && target->lockedBy == selfIndex) {
         self->target = targetIndex;
         self->targetDist = 0.0f;
         target->lockCount++;
@@ -400,6 +400,6 @@ extern "C++" RaceContextSlot::RaceContextSlot()
     word88 = 0;
     word8C = 0;
     target = -1;
-    index94 = -1;
+    lockedBy = -1;
 }
 } /* extern "C" */
