@@ -12,7 +12,7 @@
 extern "C" {
 int g_cardMenuStep;
 #include "game/clGame.h"
-void *TextRenderer_GetInstance();
+#include "game/TextRenderer_Draw.h"
 void clMnYesNoManager_Load(int);
 void clMnPopupManager_Load(int);
 #include "game/SpriteHandle.h"

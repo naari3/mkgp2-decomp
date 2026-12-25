@@ -175,8 +175,6 @@ extern "C" {
 
 
 
-void* TextRenderer_GetInstance();
-void TextRenderer_Draw(void*,TextManager*,int);
 }
 
 /* ------------------------------------------------------------------ */

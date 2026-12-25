@@ -104,7 +104,7 @@ extern PlayerData g_playerData;
 
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
-void TexMgr_SetTextureW(TextManager *t, const char *s, ...);
+#include "game/TextRenderer_Draw.h"
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
