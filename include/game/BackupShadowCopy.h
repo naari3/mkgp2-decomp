@@ -18,12 +18,12 @@ typedef struct BackupBytes4 {
 
 #pragma options align=packed
 typedef struct BackupWords {
-    unsigned char b00;
+    unsigned char version;
     unsigned char pad01[3];
-    unsigned int w04;
+    unsigned int listenSocket;
     unsigned int w08;
-    unsigned int w0c;
-    unsigned int w10;
+    unsigned int coinsSeen;
+    unsigned int creditsSeen;
     unsigned char pad14[4];
     OSTime time; /* 0x18: OSGetTime() at last publish */
     unsigned int w20;
@@ -39,8 +39,8 @@ typedef struct BackupWords {
     unsigned int brakeCalib; /* 0x3C */
     unsigned int accelCalib; /* 0x40 */
     unsigned int w44;
-    unsigned int w48;
-    unsigned int w4c;
+    unsigned int namCamOffsetY;
+    unsigned int namCamOffsetX;
     unsigned short h50;
     unsigned char b52;
     unsigned int w53;
@@ -68,13 +68,13 @@ struct BackupWords26C { unsigned int words[0x9B]; };
 struct BackupWords2D00 { unsigned int words[0xB40]; };
 struct BackupWords3840 { unsigned int words[0xE10]; };
 struct FrameBackup {
-    unsigned char byte00;
-    unsigned int word04, word08, word0C, word10, word14;
+    unsigned char version;
+    unsigned int listenSocket, word08, coinsSeen, creditsSeen, word14;
     unsigned long long qw18;
     unsigned int word20, word24;
     unsigned short half28;
     struct BackupPacked8 packed2A;
-    unsigned int word34, word38, word3C, word40, word44, word48, word4C;
+    unsigned int word34, word38, word3C, word40, word44, namCamOffsetY, namCamOffsetX;
     unsigned short half50;
     struct BackupPacked15 packed52;
     struct BackupWords210 block64;
@@ -100,11 +100,11 @@ extern int BackupWriteSlot1(unsigned int chan, void *data);
 
 /* Field-by-field publish of the working copy (alignment holes skipped). */
 static inline void Backup_CopyToPublished(void) {
-    g_backupShadowCopy.w.b00 = g_backupData.w.b00;
-    g_backupShadowCopy.w.w04 = g_backupData.w.w04;
+    g_backupShadowCopy.w.version = g_backupData.w.version;
+    g_backupShadowCopy.w.listenSocket = g_backupData.w.listenSocket;
     g_backupShadowCopy.w.w08 = g_backupData.w.w08;
-    g_backupShadowCopy.w.w0c = g_backupData.w.w0c;
-    g_backupShadowCopy.w.w10 = g_backupData.w.w10;
+    g_backupShadowCopy.w.coinsSeen = g_backupData.w.coinsSeen;
+    g_backupShadowCopy.w.creditsSeen = g_backupData.w.creditsSeen;
     g_backupShadowCopy.w.time = g_backupData.w.time;
     g_backupShadowCopy.w.w20 = g_backupData.w.w20;
     g_backupShadowCopy.w.w24 = g_backupData.w.w24;
@@ -118,8 +118,8 @@ static inline void Backup_CopyToPublished(void) {
     g_backupShadowCopy.w.brakeCalib = g_backupData.w.brakeCalib;
     g_backupShadowCopy.w.accelCalib = g_backupData.w.accelCalib;
     g_backupShadowCopy.w.w44 = g_backupData.w.w44;
-    g_backupShadowCopy.w.w48 = g_backupData.w.w48;
-    g_backupShadowCopy.w.w4c = g_backupData.w.w4c;
+    g_backupShadowCopy.w.namCamOffsetY = g_backupData.w.namCamOffsetY;
+    g_backupShadowCopy.w.namCamOffsetX = g_backupData.w.namCamOffsetX;
     g_backupShadowCopy.w.h50 = g_backupData.w.h50;
     g_backupShadowCopy.w.b52 = g_backupData.w.b52;
     g_backupShadowCopy.w.w53 = g_backupData.w.w53;

@@ -549,11 +549,11 @@ int Backup_PublishShadowCopy_Inline(void) {
 static inline void FrameBackup_Copy(void)
 {
     {
-        unsigned char byte00 = g_backupData.f.byte00;
-        unsigned int word04 = g_backupData.f.word04;
+        unsigned char version = g_backupData.f.version;
+        unsigned int listenSocket = g_backupData.f.listenSocket;
         unsigned int word08 = g_backupData.f.word08;
-        unsigned int word0C = g_backupData.f.word0C;
-        unsigned int word10 = g_backupData.f.word10;
+        unsigned int coinsSeen = g_backupData.f.coinsSeen;
+        unsigned int creditsSeen = g_backupData.f.creditsSeen;
         unsigned long long qw18 = g_backupData.f.qw18;
         unsigned int word20 = g_backupData.f.word20;
         unsigned int word24 = g_backupData.f.word24;
@@ -567,19 +567,19 @@ static inline void FrameBackup_Copy(void)
         unsigned int word3C = g_backupData.f.word3C;
         unsigned int word40 = g_backupData.f.word40;
         unsigned int word44 = g_backupData.f.word44;
-        unsigned int word48 = g_backupData.f.word48;
-        unsigned int word4C = g_backupData.f.word4C;
+        unsigned int namCamOffsetY = g_backupData.f.namCamOffsetY;
+        unsigned int namCamOffsetX = g_backupData.f.namCamOffsetX;
         unsigned short half50 = g_backupData.f.half50;
         unsigned char byte52 = g_backupData.f.packed52.byte52;
         unsigned int word53 = g_backupData.f.packed52.word53;
         unsigned int word57 = g_backupData.f.packed52.word57;
         unsigned int word5B = g_backupData.f.packed52.word5B;
         unsigned short half5F = g_backupData.f.packed52.half5F;
-        g_backupShadowCopy.f.byte00 = byte00;
-        g_backupShadowCopy.f.word04 = word04;
+        g_backupShadowCopy.f.version = version;
+        g_backupShadowCopy.f.listenSocket = listenSocket;
         g_backupShadowCopy.f.word08 = word08;
-        g_backupShadowCopy.f.word0C = word0C;
-        g_backupShadowCopy.f.word10 = word10;
+        g_backupShadowCopy.f.coinsSeen = coinsSeen;
+        g_backupShadowCopy.f.creditsSeen = creditsSeen;
         g_backupShadowCopy.f.qw18 = qw18;
         g_backupShadowCopy.f.word20 = word20;
         g_backupShadowCopy.f.word24 = word24;
@@ -593,8 +593,8 @@ static inline void FrameBackup_Copy(void)
         g_backupShadowCopy.f.word3C = word3C;
         g_backupShadowCopy.f.word40 = word40;
         g_backupShadowCopy.f.word44 = word44;
-        g_backupShadowCopy.f.word48 = word48;
-        g_backupShadowCopy.f.word4C = word4C;
+        g_backupShadowCopy.f.namCamOffsetY = namCamOffsetY;
+        g_backupShadowCopy.f.namCamOffsetX = namCamOffsetX;
         g_backupShadowCopy.f.half50 = half50;
         g_backupShadowCopy.f.packed52.byte52 = byte52;
         g_backupShadowCopy.f.packed52.word53 = word53;
