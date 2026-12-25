@@ -28,7 +28,7 @@ void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 float Mtx44_GetYawOfPosZ(float m[4][4]);
 float Mtx44_GetYawOfPosZ_Padded(void *mtx);
-float Mtx44_GetZAxisScale(float m[4][4]);
+float Mtx44_GetZAxisScale(float src[4][4]);
 void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
