@@ -42,8 +42,7 @@ static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &state->anchor);
-        state->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &state->anchor, &state->timers[0], 30);
         item->step++;
     case ITEM_STEP_RUN:
     default:

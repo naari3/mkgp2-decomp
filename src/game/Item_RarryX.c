@@ -151,8 +151,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         case 6:
             switch (self->step) {
             case ITEM_STEP_SETUP:
-                Item_BeginOrbitHitter(self, &w->anchor);
-                w->timers[0] = 30;
+                Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
                 self->step++;
             case ITEM_STEP_RUN:
                 break;

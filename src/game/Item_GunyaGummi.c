@@ -27,8 +27,7 @@ static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;

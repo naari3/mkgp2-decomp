@@ -141,8 +141,7 @@ static void StarItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &work->anchor);
-        work->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &work->anchor, &work->timers[0], 30);
         item->step++;
     case ITEM_STEP_RUN:
         break;

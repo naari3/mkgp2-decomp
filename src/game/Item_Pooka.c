@@ -50,8 +50,7 @@ static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         sub->u18.scaleRatio = self->scale / sub->u14.size;
         self->step++;
     case ITEM_STEP_RUN:

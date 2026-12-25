@@ -69,8 +69,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &context->anchor);
-        context->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
         ++item->step;
         break;
     case ITEM_STEP_RUN: break;

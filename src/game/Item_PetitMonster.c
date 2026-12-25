@@ -24,8 +24,7 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[1] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[1], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
