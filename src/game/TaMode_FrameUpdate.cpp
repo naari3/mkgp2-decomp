@@ -187,7 +187,7 @@ extern class clShadow *g_raceCamera;
 
 #include "game/ItemShowcase.h"
 #include "game/Tachometer.h"
-void HitMessageOverlay_Destroy(void);
+void HitMessageOverlay_Destroy(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"

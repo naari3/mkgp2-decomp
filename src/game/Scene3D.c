@@ -22,7 +22,7 @@ typedef float Matrix3x4[3][4];
 #include "game/types/HSD_CObj.h"
 
 extern int HSD_CObjGetProjectionType(void *);
-extern float HSD_CObjGetAspect(void *);
+extern float HSD_CObjGetAspect(void *); /* sysdolphin/baselib/cobj.h with the definition's declaration did not replace this here (tried 12-25) */
 /* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 extern float HSD_CObjGetFov(void *);
 extern void HSD_CObjGetPerspective(void *cobj, float *fov, float *aspect);

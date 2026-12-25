@@ -25,7 +25,7 @@ extern void *HSD_JObjLoadJoint(void *);
 extern void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shapeAnim);
 extern void HSD_JObjAddChild(void *, void *);
 #include "sysdolphin/baselib/texp.h"
-extern void HSD_TExpOrder(HSD_TExp *, int, int);
+extern void HSD_TExpOrder(HSD_TExp *, int, int); /* sysdolphin/baselib/texp.h with the definition's declaration did not replace this here (tried 12-25) */
 #include "sysdolphin/baselib/debug.h"
 
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
