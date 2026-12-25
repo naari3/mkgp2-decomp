@@ -7087,6 +7087,13 @@ before), then tools/fix_at_keys.py on the users and a full link:
   the 13 `animated = 0; state = DONE; step = 0;` (Item_Finish) in
   HandOverItem, Dossun, SealMissile, PetitMonster, StarItem, BossGaraga,
   HanakusoBakudan, OjamaFrame and UsaMimi: every one changes the object.
+- `DemoScene_InitManagers()` / `DemoScene_ReleaseManagers()`
+  (game/DemoKartScene.h): the six manager calls a demo constructor starts
+  with and the eight statements its destructor ends with, in all eight
+  demo units. The race scene destructors (clCGameDK/KP, CoinChallenge and
+  nine more) end with a longer run of the same kind, but it differs from
+  unit to unit after its first four statements (only DK, KP and
+  CoinChallenge share fifteen lines), so it is left written out.
 - A new inline header should declare the few functions it calls rather
   than include their owner header: many item units keep by-value
   declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
