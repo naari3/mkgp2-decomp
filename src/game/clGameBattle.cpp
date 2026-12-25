@@ -160,8 +160,7 @@ extern HSD_LObj *g_vsShadowLight;
 extern HudManager* g_raceHud;
 extern PathManager* g_vsPathManager;
 
-/* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-unsigned char* SyncSlot_GetHostSend(void);
+#include "game/PCBCheck.h"
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
@@ -177,8 +176,6 @@ unsigned char* SyncSlot_GetHostSend(void);
 /* kept local: with game/KartItem.h in place of the local copies this unit does not build */
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
-/* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-void CommBroadcast_SetKartRankNibble(int, int);
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 
@@ -589,30 +586,17 @@ extern int g_vsFramesSinceFinish;
 extern unsigned char g_lapChangePending;
 #include "game/clEzTop.h"
 
-/* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-unsigned char IsSyncReached(void);
-void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
 #include "game/DrawEffectPool.h"
 #include "game/Rand.h"
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
-/* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-void PcbSlot_ResetScratchAreas(void);
-void CommBroadcast_ClearTable(void);
 #include "game/PlayStats.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
 #include "game/ISESlot.h"
-/* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
-/* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-void PCBComm_Process(int receive, int send);
-unsigned char CommBroadcast_ScanForMySyncMatch(void);
-int CountPeersWithRole(int role);
-CommCpuSlot *RingBuffer_GetRankSlot(int n);
 #include "game/AIItemSlot.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
@@ -630,8 +614,6 @@ extern void VfxSlotMgr_Update(VsVec *, VsVec *);
 static inline void VfxSlotMgr_Update_ByValue(VsVec position, VsVec target) { VfxSlotMgr_Update(&position, &target); }
 #undef VfxSlotMgr_Update
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-/* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-CommRingEntry *RingBuffer_GetEntryHead(void);
 void HitMessageOverlay_FrameUpdate(void);
 
 #include "game/CObjLineBuffer.h"

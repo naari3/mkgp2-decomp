@@ -1270,31 +1270,31 @@ void PcbSlot_ResetScratchAreas(void)
  */
 
 
-void *RingBuffer_GetRankSlot(int kartIdx) {
+struct CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx) {
     if (kartIdx < 0 || kartIdx >= 4) {
-        return (void *)0;
+        return (struct CommCpuSlot *)0;
     }
     if (g_isCommHost == 1) {
-        return g_ringBufferBase + kartIdx * 0x18 + 0xa0;
+        return (struct CommCpuSlot *)(g_ringBufferBase + kartIdx * 0x18 + 0xa0);
     }
-    return g_ringBufferBase + g_ringReadIdx * 0xdc + kartIdx * 0x18 + 0xa0;
+    return (struct CommCpuSlot *)(g_ringBufferBase + g_ringReadIdx * 0xdc + kartIdx * 0x18 + 0xa0);
 }
 
-void *RingBuffer_GetEntryHead(void) {
+struct CommRingEntry *RingBuffer_GetEntryHead(void) {
     if (g_isCommHost == 1) {
-        return &g_ringBufferBase[0];
+        return (struct CommRingEntry *)&g_ringBufferBase[0];
     }
-    return &g_ringBufferBase[g_ringReadIdx * 0xdc];
+    return (struct CommRingEntry *)&g_ringBufferBase[g_ringReadIdx * 0xdc];
 }
 
-void *RingBuffer_GetKartSlot(int kartIdx) {
+struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx) {
     if (kartIdx < 0 || kartIdx >= 4) {
-        return (void *)0;
+        return (struct CommKartSlot *)0;
     }
     if (g_isCommHost == 1) {
-        return &g_ringBufferBase[kartIdx * 0x28];
+        return (struct CommKartSlot *)&g_ringBufferBase[kartIdx * 0x28];
     }
-    return &g_ringBufferBase[g_ringReadIdx * 0xdc] + kartIdx * 0x28;
+    return (struct CommKartSlot *)(&g_ringBufferBase[g_ringReadIdx * 0xdc] + kartIdx * 0x28);
 }
 #undef g_ringBufferBase
 
