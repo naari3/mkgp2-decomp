@@ -5281,7 +5281,12 @@ int UI_PageDispatcher(TestPage *self, int phase)
  * order inside one function"), and the ten pages expand it. The unit is
  * -inline deferred,noauto, which leaves the calls as `bl`; `inline` expands
  * them but numbers the string inside each page; the whole unit with
- * auto inlining does not match (12-24, lane 2). This replaces an uncalled
+ * auto inlining does not match (12-24, lane 2): one function is in the way,
+ * SystemInfo_UI, which then goes into UI_PageDispatcher. It would stay a call
+ * with 31 statements (it has 22) or an estimate over 512 (it has 309); every
+ * other function already comes out right with `-inline deferred,auto`
+ * (12-25; TestPage_DrawItems as a macro adds 6 statements but changes 22
+ * pages). This replaces an uncalled
  * stand-in that only held the string.
  * natural: the same function without the pragma. */
 #pragma push
