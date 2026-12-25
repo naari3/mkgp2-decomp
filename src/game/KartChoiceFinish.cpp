@@ -7,7 +7,8 @@
 #include "game/types/clInputInterface.h"
 #include "game/RankLog.h"
 extern "C" {
-extern int g_gameMode, g_pendingEnding, g_cc150RaceCount;
+#include "game/RoundResult.h"
+extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
 class clRankLog;
 struct InputManager;
