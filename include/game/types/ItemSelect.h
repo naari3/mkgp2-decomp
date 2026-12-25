@@ -5,12 +5,16 @@
  * race scenes create it). Slot 3 is also the direct-give staging slot. */
 struct KartDriver;
 typedef struct ItemSlot { int itemId; int uses; } ItemSlot;
+/* ItemSelect::usesLeft during a spin: set from the item once the roulette stops. */
+#define ITEMSELECT_USES_PENDING (-2)
 typedef struct ItemSelect {
     int kart;                 /* 0x00 the kart's start slot */
     ItemSlot slots[10];       /* 0x04 */
     int slot, lastSlot, result; /* 0x54 */
     unsigned char spinning, active, pad62[2]; /* 0x60 */
-    int timer, pad_68, state, queuedItem, pad_74; /* 0x64 */
+    int timer, pad_68;
+    int usesLeft;             /* 0x6C uses of the held item (1, or 3 for a triple); ITEMSELECT_USES_PENDING while it spins */
+    int queuedItem, pad_74;   /* 0x70 */
     struct ItemSelectChildSprite *hud; /* 0x78 */
     unsigned char playSE, pad7d[3]; /* 0x7C: the player's roulette (sound, button lights) */
     int cooldown;             /* 0x80 */
