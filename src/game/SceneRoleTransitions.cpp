@@ -8,7 +8,7 @@ extern "C" {
 #include "game/types/FlashFx.h"
 #include "game/clFlow.h"
 #include "game/Sci2CardRW.h"
-void CardSession_AbortForService();
+#include "game/CardSession.h"
 
 
 #include "game/BootDispatcher.h"

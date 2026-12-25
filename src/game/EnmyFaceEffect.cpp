@@ -927,7 +927,7 @@ typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/types/at_address.h"
 #include "game/ResourceTable_GetFlagsByte.h"
-volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000);
+volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000); /* the GX write-gather port, as the SDK names it, seen through this unit's union */
 #define FIFO GXWGFifo
 extern "C" {
 /* SDK and sysdolphin functions as this unit calls them: the SDK headers need

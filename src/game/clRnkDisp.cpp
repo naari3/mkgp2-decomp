@@ -4,7 +4,7 @@
 extern "C" {
 #include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
-void SpriteHandle_SetRot(int,float);
+#include "game/SpriteHandle.h"
 
 }
 #include "game/types/clRnkDisp.h"

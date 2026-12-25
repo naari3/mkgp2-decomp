@@ -9,7 +9,7 @@ void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_R
 void CupRoundTable_Destroy(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
 void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
 void FlashFx_Destroy(); void PreviewLight_Release(); void CardName_ReleaseTexture(); void TaPassword_ClearSavedText();
-void PlayStats_TickActiveSessionSeconds();
+#include "game/PlayStats.h"
 }
 extern "C" clResult *clResult_Create() { return new clResult; }
 clResult::~clResult() {

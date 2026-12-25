@@ -19,6 +19,7 @@ unsigned char IsSyncReached(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 int PCBComm_Init(void);
 int PCBComm_PackAndTriggerCardSnapshot(void);
+int PCBComm_PromoteToClientConfirmed(void);
 #ifndef PCBCHECK_OWNER
 /* The callers pass ints; the definition takes two unsigned chars. */
 int PCBComm_Process(int receive, int send);

@@ -109,16 +109,14 @@ void TexMgr_Apply(void *mgr);
 
 
 #include "game/CardSession.h"
-void CardSession_AbortForService(void);
 #include "game/CardReward.h"
 #include "game/clCSOrgKartModel.h"
-int ItemUnlockGrid_FindRow(int id);
+#include "game/ItemUnlockGrid.h"
 #include "game/ItemTables.h"
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CoinMilage.h"
 #include "game/PlayerData.h"
-void AddCoinMilage(PlayerData *pd, int coins);
 }
 
 KartPose *Item_GetDisplayXform(int id); /* see the note above (CourseTables.h) */
