@@ -343,7 +343,6 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
 
 extern "C" {
 class clRankLog;
-extern clRankLog *g_rankLog;
 extern unsigned char get_title_result(clRankLog *t, int *a, int *b, int *c);
 
 #include "game/singleton/RankLog.h"

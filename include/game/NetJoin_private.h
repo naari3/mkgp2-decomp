@@ -42,7 +42,6 @@ class clRankLog;
 
 extern "C" {
 #include "game/clFlowItem.h"
-extern clRankLog *g_rankLog;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the

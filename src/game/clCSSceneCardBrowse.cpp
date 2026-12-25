@@ -56,7 +56,6 @@ const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
 class clRankLog;
 const char *get_title_name_global(clRankLog *log);
-extern clRankLog *g_rankLog;
 
 }
 
