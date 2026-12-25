@@ -147,12 +147,10 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 extern class clCarObject *g_carObjects[4];
-extern int g_battleLoadDone;
 extern unsigned char g_vsRandSeed[4];
 extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
-extern int g_raceFrameCounterLo2digits;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
@@ -465,7 +463,6 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
-extern int g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 
 #include "game/ItemShowcase.h"

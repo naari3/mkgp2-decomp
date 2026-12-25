@@ -299,7 +299,7 @@ Vec3_Add_DestFirst(pos, pos, &step);
 
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
-extern u8 g_finalLapCoinJumpEnabled;
+#include "game/clGame.h"
 extern int ItemAlias_HitRemapLookup(int srcId);
 extern int ItemAlias_DestToSource(int alias, int zero);
 extern u8 ItemAliasTable_LookupSlotIndex(u8 source);
@@ -713,7 +713,6 @@ item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
 #include "game/types/Float3.h"
-#include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {
@@ -1816,7 +1815,6 @@ struct ItemEffectBus;
 struct KartHelper;
 struct clNormal3D;
 struct TireFX;
-extern unsigned char g_finalLapCoinJumpEnabled;
 int FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
 {
 int active;
@@ -1980,7 +1978,6 @@ C_REGION_END
 
 extern "C" {
 #include "game/ItemClassTable.h"
-extern unsigned char g_finalLapCoinJumpEnabled;
 
 extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
