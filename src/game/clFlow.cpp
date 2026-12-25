@@ -451,6 +451,9 @@ extern float g_screenFadeY, g_flowHintAlpha;
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
 void CardSession_Step();
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void GXDrawDone();
 
 int FlowTimer_UpdateDigits();

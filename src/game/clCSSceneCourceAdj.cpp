@@ -10,6 +10,9 @@
 #include "game/types/clNormal3D.h"
 extern "C" {
 #include "game/SpriteHandle.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void GXDrawDone();
 #include "game/clNormal3D.h"
 void HSD_StateInvalidate(int);

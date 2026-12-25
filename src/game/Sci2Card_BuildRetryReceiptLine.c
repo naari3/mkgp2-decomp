@@ -250,6 +250,9 @@ static inline unsigned char Receipt_PollState(void) {
     }
     return 0;
 }
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern void *memset(void *, int, unsigned long);
 extern int sprintf(char *, const char *, ...);
 extern char *strcat(char *, const char *);

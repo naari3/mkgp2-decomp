@@ -4,6 +4,9 @@
 #include "game/types/clMRPukupuku.h"
 #include "game/types/Path.h"
 #include "game/types/size_t.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
@@ -12,6 +15,7 @@ extern "C" {
 #include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
+/* SDK and C library prototypes; see the note above */
 double atan2(double, double);
 }
 

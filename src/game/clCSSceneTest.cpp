@@ -21,6 +21,9 @@
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void operator delete(void *) throw();
 
 extern "C" {
@@ -35,6 +38,7 @@ unsigned char PlayerData_AllCupsCleared3rd(PlayerData *, int);
 #include "game/clGame.h"
 void HSD_StateInvalidate(int state);
 char *get_title_name(clRankLog *, int, unsigned char, int, int);
+/* SDK and C library prototypes; see the note above */
 void GXDrawDone();
 void PreviewModel_ClearLists();
 #include "game/ItemTables.h"
