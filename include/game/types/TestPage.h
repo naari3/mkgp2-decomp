@@ -27,6 +27,50 @@ typedef struct MenuItem {
     const char *text;
 } MenuItem;
 
+/* The phase UI_PageDispatcher passes to a page. */
+enum TestPhase {
+    TESTPHASE_ENTER = 0,
+    TESTPHASE_INPUT = 1,
+    TESTPHASE_DRAW = 2
+};
+
+/* TestPage::next: the pages, by the handler UI_PageDispatcher calls. */
+enum TestPageId {
+    TESTPAGE_TOP = 0,
+    TESTPAGE_GAME_SETTING = 1,
+    TESTPAGE_MONITOR = 2,
+    TESTPAGE_LAMP = 3,
+    TESTPAGE_SPEAKER = 4,
+    TESTPAGE_CARDRW_TOP = 5,
+    TESTPAGE_CABINET_SETTING = 6,
+    TESTPAGE_CLOCK = 7,
+    TESTPAGE_OPERATION_TIME = 8,
+    TESTPAGE_BACKUP_INIT = 9,
+    TESTPAGE_SYSTEM_INFO = 10,
+    TESTPAGE_HANDLE_INIT = 11,
+    TESTPAGE_SWITCH = 12,
+    TESTPAGE_LAMP_INDIV = 13,
+    TESTPAGE_CAMERA = 14,
+    TESTPAGE_CARDRW_CLEANING = 15,
+    TESTPAGE_CARDRW_READ_WRITE = 16,
+    TESTPAGE_CARDRW_DISPENSE = 17,
+    TESTPAGE_CARDRW_PRINT = 18,
+    TESTPAGE_CARD_DATA_CHECK = 19,
+    TESTPAGE_CARD_DATA_TRANSFER = 20,
+    TESTPAGE_CARDRW_DATA_REPAIR = 21,
+    TESTPAGE_CARDRW_REPRINT = 22,
+    TESTPAGE_CARDRW_HARDWARE_INIT = 23,
+    TESTPAGE_CARDRW_RENEW = 24,
+    TESTPAGE_CARD_CREATE = 25,
+    TESTPAGE_BOOK_CARD = 26,
+    TESTPAGE_BOOK_GRANDPRIX = 27,
+    TESTPAGE_BOOK_VERSUS = 28,
+    TESTPAGE_BOOK_TIMEATTACK = 29,
+    TESTPAGE_BOOK_STAFF_GHOST = 30,
+    TESTPAGE_BOOK_CHARACTER = 31,
+    TESTPAGE_NONE = 32             /* handled, draws nothing */
+};
+
 typedef struct TestPage {
     void *vtbl; /* 0x00 */
     int isJapanese; /* 0x04 */
