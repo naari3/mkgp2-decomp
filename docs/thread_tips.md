@@ -12155,3 +12155,17 @@ declare it `__attribute__((aligned(32)))` and start its unit's split at the
 gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
 later by its storage in the same unit, align the storage (CupRoundTable,
 clYokome). Check with `objdump -h` that the section says `2**5`.
+
+## Order of a unit's .rodata under `-inline deferred -rostr` (lane 1, 2026-12-25, DListUtil)
+
+Measured on DListUtil.c (GC/2.6): constants for initialised locals and
+function-local statics are made while the function is parsed (source
+order); string literals are made when the function is compiled, and with
+`-inline deferred` the file is compiled from the bottom up (the .text order),
+so literals come out in .text order; a literal inside a static inline is
+made at the first compiled use. File-scope objects come out where they are
+defined. So a pool "vectors, named strings, literals" is: initialised locals
+in the functions, the named strings defined after the last function, the
+rest as literals. A pointer into the pool passed around by hand (`messages
++ 0x3c`) was the TU's own base register: functions that touch three or more
+of these objects address them from one register anyway.
