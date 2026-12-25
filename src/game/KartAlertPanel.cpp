@@ -2,6 +2,8 @@
  * for clCounterInterface and clFloatCounter, which the linker drops; their
  * names stay at the end of .rodata (0x803F1048). */
 #define CLCOUNTERS_INLINE_DTORS
+#define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
+#define SPRITEHANDLE_ACTIVE_UCHAR
 #include "game/types/bitfields.h"
 #include "game/TextRenderer_Draw.h"
 /*
@@ -29,13 +31,7 @@
 
 extern "C" {
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int h);
-void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-void SpriteHandle_RecomputeCull(int h);
-void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
-void SpriteLayer_SetResource(int h, int id);
-void ResCtrl_Clear(ResCtrl *ctrl);
+#include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
 #include "game/Debug.h"
@@ -74,15 +70,7 @@ static inline bool HasFlag(KartDriver *k, unsigned long long mask) {
     return (k->itemBus->mask & mask) != 0;
 }
 
-static inline unsigned char TestFlag(KartDriver *k, unsigned long long mask) {
-    unsigned char r;
-    if ((k->itemBus->mask & mask) == 0) {
-        r = 0;
-    } else {
-        r = 1;
-    }
-    return r;
-}
+#include "game/ItemEffectBusInline.h"
 
 #include "game/types/clRubStar.h"
 
@@ -193,7 +181,7 @@ void clRubStar::Refresh() {
     int i;
     for (i = 0; i < 6; i++) {
         k = RaceSlot_GetDriverPtr(i);
-        if (k && TestFlag(k, 0x800000000000ULL) == 1) {
+        if (k && ItemEffectBus_HasFlag(k->itemBus, 0x800000000000ULL) == 1) {
             found = 1;
             break;
         }

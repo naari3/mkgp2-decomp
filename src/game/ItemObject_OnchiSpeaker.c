@@ -279,8 +279,7 @@ static inline void DeflectSpeaker(ItemObject *item, ItemWorkCommon *state)
     vel = item->velocity;
     pos = item->position;
     Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &pos, &vel);
-    item->rotation.y = Vec3_ToYaw(&item->velocity);
-    ItemTracker_SetTrackPhase(item, 0);
+    Item_FaceVelocityOffTrack(item);
     state->timers[1] = 5;
 }
 

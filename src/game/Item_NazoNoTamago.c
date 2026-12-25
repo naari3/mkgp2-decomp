@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/Item.h"
@@ -52,10 +53,7 @@ static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        sub->u14.tether = 0.0f;
-        sub->u18.tetherScale = self->scale;
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -169,8 +167,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             if (hit == 3 && self->subStep == 1) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-                ItemTracker_SetTrackPhase(self, 0);
+                Item_FaceVelocityOffTrack(self);
                 sub->timers[1] = 5;
                 break;
             }

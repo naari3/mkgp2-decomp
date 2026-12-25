@@ -268,7 +268,6 @@ extern "C" CoinSpawn *g_coinChallengeCoinSets[3][2] = {
 };
 
 #include "game/types/Vec3.h"
-struct SpriteHandle;
 
 #include "game/types/HsdObj.h"
 
@@ -301,8 +300,8 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
-void SpriteHandle_DrawSingleLayer(int);
 void HSD_StateInvalidate(int);
+#include "game/SpriteHandle.h"
 
 /* Update */
 #include "game/clGame.h"
@@ -312,25 +311,20 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
-void SpriteLayer_SetResource(void *, int);
 #include "game/SpriteGroupCreate.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-void SpriteHandle_SetPos(void *, float, float);
-void SpriteHandle_RecomputeCull(void *);
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"
 
 /* destructor */
 #include "game/BootDispatcher.h"
-void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
-void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 
 /* constructor */
@@ -360,7 +354,7 @@ struct CICar {
 
 /* Coin counter sprites: [4] tens digit, [5] ones digit. */
 struct CoinIcons {
-    SpriteHandle *icons[9];
+    int icons[9];
     unsigned char exiting;
     float slide;
     CoinIcons(int goal);
@@ -389,9 +383,6 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/ItemObjectManager.h"
 #include "game/singleton/ScreenEffect.h"
 extern "C" {
-unsigned char PreloadResource(int id);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
 }
 
 /* Last in .text (0x802151C8), so first under -inline deferred. */
@@ -402,43 +393,43 @@ CoinIcons::CoinIcons(int n) {
     ResCtrl rc;
     rc.resId = 0x14B9;
     rc.Show(g_coinChallengeHudPos[0], g_coinChallengeHudPos[1], 1.0f);
-    icons[0] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[0] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C6;
     rc.Show(g_coinChallengeHudPos[2], g_coinChallengeHudPos[3], 1.0f);
-    icons[1] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[1] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C8;
     rc.Show(g_coinChallengeHudPos[4], g_coinChallengeHudPos[5], 1.0f);
-    icons[2] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[2] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C5;
     rc.Show(g_coinChallengeHudPos[6], g_coinChallengeHudPos[7], 1.0f);
-    icons[3] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[3] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14BA;
     rc.Show(g_coinChallengeHudPos[8], g_coinChallengeHudPos[9], 1.0f);
-    icons[4] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[4] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14BA;
     rc.Show(g_coinChallengeHudPos[10], g_coinChallengeHudPos[11], 1.0f);
-    icons[5] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[5] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C4;
     float s = 0.8f;
     rc.Show(g_coinChallengeHudPos[12], g_coinChallengeHudPos[13], 1.0f);
     rc.SetScale(s);
-    icons[6] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[6] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = n / 10 + 0x14BA;
     rc.Show(g_coinChallengeHudPos[14], g_coinChallengeHudPos[15], 1.0f);
     rc.SetScale(0.6f);
-    icons[7] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[7] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = n % 10 + 0x14BA;
     rc.Show(g_coinChallengeHudPos[16], g_coinChallengeHudPos[17], 1.0f);
     rc.SetScale(0.6f);
-    icons[8] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[8] = SpriteHandle_CreateDefault(&rc, 0);
     exiting = 0;
     slide = 0.0f;
 }
@@ -456,6 +447,8 @@ static inline clItemBoxManager *PresentOrNull(clItemBoxManager *p) {
     return p;
 }
 
+#include "game/RaceGameSetup.h"
+
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     DrawManager_GetOrCreate(); SetResourceLoadingFlag(0); DMAChannelManager_Init();
@@ -464,8 +457,7 @@ clCGameYI::clCGameYI() {
     env=new CourseEnvironment;
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
-    SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; clItemBoxManager_GetOrCreate(0);
+    SetActiveCamera(0,shadow); g_raceCamera=shadow; RaceGame_StartRace();
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabled=0;
     {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}
@@ -495,6 +487,8 @@ clCGameYI::clCGameYI() {
     SetResourceLoadingFlag(1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameYI::~clCGameYI() {
     if (g_weatherSystem != 0) {
         delete g_weatherSystem;
@@ -517,15 +511,7 @@ clCGameYI::~clCGameYI() {
     delete icons;
     delete hud;
     CoinSystem_Shutdown();
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    RankingTable_Init(GetRaceContextPtr());
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
-    SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
+    RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     delete g_drawManager;
@@ -543,7 +529,7 @@ static inline void SetCoinIcons(CoinIcons *sprites, int shown) {
 }
 
 static inline void UpdateCoinIcons(CoinIcons *sprites) {
-    SpriteHandle **cursor;
+    int *cursor;
     int i;
     if (sprites->exiting != 0) {
         if (sprites->slide >= 1.0f) goto sprites_done;
@@ -562,9 +548,7 @@ sprites_done:
     return;
 }
 
-static inline bool IsIdleInput(float accelerator, float brake) {
-    return accelerator < 0.1f && brake < 0.1f;
-}
+#include "game/ChallengeInput.h"
 
 int clCGameYI::Update() {
     int before;
@@ -580,7 +564,7 @@ int clCGameYI::Update() {
         else accelerator = 0.8f;
         brake = input->GetBrake();
         bool holding = false;
-        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = true;
+        if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) holding = true;
         if (HandleBrakeInput(holding) == 1) accelerator = 1.0f;
         car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         car->FrameUpdate(0);

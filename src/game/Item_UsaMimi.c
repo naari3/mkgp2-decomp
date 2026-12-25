@@ -81,8 +81,8 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern void CarrotItemEffect_Update(void);
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
+extern void CarrotItemEffect_Update(ItemObject *self);
+extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
@@ -205,8 +205,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
-        self->rotation.y = Vec3_ToYaw(&self->velocity);
-        ItemTracker_SetTrackPhase(self, 0);
+        Item_FaceVelocityOffTrack(self);
         sub->timers[1] = 5;
         break;
     case 5:

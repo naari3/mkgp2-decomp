@@ -1,5 +1,6 @@
 /* ---- ItemObject_NullTick.c ---- */
-void ItemObject_NullTick(void) {
+struct ItemObject;
+void ItemObject_NullTick(struct ItemObject *self) {
 }
 
 /* ---- ItemAlias.c ---- */
@@ -122,23 +123,7 @@ ItemClassRow *GetItemDataEntry(int id)
 
 extern void *memcpy(void *dst, const void *src, size_t n);
 
-static inline int ItemAlias_FindSource(int id, signed char *found)
-{
-    int i;
-
-    for (i = 0; i < 155; i++) {
-        if (id == g_itemAliasTable[i].flags) {
-            if (found) {
-                *found = 1;
-            }
-            return g_itemAliasTable[i].source;
-        }
-    }
-    if (found) {
-        *found = 0;
-    }
-    return id;
-}
+#include "game/ItemAliasInline.h"
 
 void ItemTable_PopulateAliasedSlots(void)
 {

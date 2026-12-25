@@ -365,6 +365,8 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
 
 
 
+#include "game/RaceGameSetup.h"
+
 clCGameDK::clCGameDK() {
     float x, z;
     float camA, camB;
@@ -383,10 +385,7 @@ clCGameDK::clCGameDK() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     GetStartPosition(0, &x, 0, &z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
     {
@@ -439,6 +438,8 @@ clCGameDK::clCGameDK() {
     SetResourceLoadingFlag(1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameDK::~clCGameDK()
 {
         if (g_weatherSystem != 0) {
@@ -469,15 +470,7 @@ clCGameDK::~clCGameDK()
         }
         delete hud;
         NokoNoko_Shutdown();
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;

@@ -27,7 +27,7 @@ typedef union TornadoFlightWork {
 
 #define TORNADO_WORK(item) ((TornadoFlightWork *)(void *)&(item)->common)
 
-extern ItemObject *ItemObject_AllocFromPool();
+#include "game/ItemObjectManager.h"
 
 /* HoldTick addresses the five joint names relative to the start of this pool. */
 #include "game/speed_curves.h"

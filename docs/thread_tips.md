@@ -7098,6 +7098,44 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - game/JObjTree.h's JObjChild / JObjNext replace the file-local copies
   in clRBShootingStar, clPCGrass and clRBSatellite; clRBBubble's copies
   stay (its text changes with the header).
+- 04:20Z: `Item_BeginReturnToOwner(item, &w->u14.tether, &w->u18.tetherScale)`
+  (game/ItemOrbitInline.h), 18 of 18; `DrawEffect_HideAndFree(e)`
+  (game/DrawEffectSlotInline.h), 11 of 11; `ItemEffectBus_HasFlag`
+  (game/ItemEffectBusInline.h) for the has_flag copies of DrawEffectKartFx
+  and ItemObject_Teresa (car.cpp has a third).
+- 04:30Z: `Item_FaceVelocityOffTrack(item)` (game/ItemMotionInline.h), 32
+  places; one header each for the file-local copies of `IsIdleInput`
+  (game/ChallengeInput.h `Input_IsIdle`), `SetPos` on a Sprite
+  (game/SpritePosInline.h `Sprite_SetPos`), `PackColor` with int arguments
+  (game/ColorPack.h `Color_PackRGBA`), `ItemAlias_FindSource`
+  (game/ItemAliasInline.h) and `DegToRad` (game/DegToRad.h);
+  ItemEffectBus_HasFlag also took RaceVoice's HasFlag and KartAlertPanel's
+  TestFlag; clCSSceneAttract uses game/JObjInline.h.
+- The clCGame* scenes share `RaceGame_ReleaseManagers()`
+  (game/RaceGameTeardown.h, 8 units) and `RaceGame_StartRace()`
+  (game/RaceGameSetup.h, 7 units). The units declare the called functions
+  with different types (int or void returns, unsigned char or int
+  flags), so these headers declare nothing and are included after the
+  unit's declarations, just before the function that uses them. Passing
+  the camera to fold `SetActiveCamera(0, shadow); g_raceCamera = shadow;`
+  as well changes every unit (the member is read again after the call).
+- Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
+  clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
+  second inline in game/RaceGameTeardown.h. Each unit's .text and section
+  sizes stay, but main.dol changes (161 misplaced data keys), even with
+  the inline only defined and not called.
+- Left: clDNStartDino's jobj inlines assert with the lbl_806DB574 strings
+  of an autodata unit (a literal adds a string); mapeffect's
+  JObjSetupMatrix has no assert; Draw2D's PackColor takes unsigned char;
+  the two `Item_TickFallFade` copies use different fields; WrapAngle,
+  Clamp, Lerp, InRect and Dot copies differ in shape.
+- The file-local `int GetChara() { return g_characterId; }` (clCGameDK,
+  clCGameMR, clCGameDN), `KartVariant_Get` (TaMode_FrameUpdate) and
+  `TA_kart` / `TA_chara` (clCSSceneAccoladeTA) are not removable: with
+  the global read in place of the call each unit changes (in
+  clCSSceneAccoladeTA the .text bytes stay but 34 words of the link
+  differ). Compare the linked main.dol, not only the object's .text,
+  before keeping a change.
 - Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
   (53 places in 16 HUD units). As an inline taking the handle, every
   place changes: the handle (`sprites[i]`) is read once instead of twice.
@@ -7149,6 +7187,12 @@ line alone had been hopeless (up to 516 forms).
 - KartMovement_AddHorizontalImpulse: set, length, normalize, dot, add-along,
   add and scale. No volatile, no macro; literals instead of the pool's
   extern constants (they change the order of the loads).
+- car.cpp ItemStateBlock::Projectile and Trap: "copy the velocity, copy it
+  again" was one function that hands out the kart's velocity through a local
+  Vec3. The local's stack slot below the caller's vector said so.
+- KartMovement PhysicsStep, the ground projection: the dot takes two const
+  pointers, and its negation is a local set before the normal is copied.
+  With reference parameters, or the dot after the copy, 16 lines are left.
 - csSceneCoinMilage ShowItem: both colours start from a const local and
   PackColor takes its alpha as unsigned char; two pragmas gone.
 
@@ -7197,6 +7241,8 @@ const pointer / const reference / value for parameters and locals):
 | PCBCheck phase table | 108 | none |
 | DListUtil ShiftWindow (C and C++) | 224 | none |
 | ClSound SoundQueue_Push | 324 | 84 lines |
+| KartMovement_Init without the unroll limit: product as a function, a member, with the source pointer passed in | 4600 | 20 lines: the row pointer is set after the two trig calls (r7), the target has it before them (r30) |
+| clDNStartDino Hinoko::Spawn: the step per component as an inline (value, reference and pointer parameters) | 3800 | 12 lines: the product takes the velocity's register, not the scale's |
 | EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
 | PhysicsState HasCollisionFlag switch | 30 | none |
 | clDNStartDino SetEmberPosition | 72 | none |

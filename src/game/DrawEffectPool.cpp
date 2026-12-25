@@ -48,7 +48,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw);
 signed char Cull_SphereVisibleEx(Vec *sphere, float *viewPos, float radius);
 
 /* Callback of an effect that only holds a model for its owner. */
-void DrawEffect_NoopUpdate(void)
+void DrawEffect_NoopUpdate(DrawEffect *self)
 {
 }
 

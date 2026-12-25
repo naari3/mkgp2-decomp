@@ -141,7 +141,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
-extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
+#include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
@@ -267,7 +267,6 @@ extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/ItemSpriteInline.h"
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern CameraView g_drawEffectCamera;
 

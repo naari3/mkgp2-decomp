@@ -64,7 +64,7 @@ BuiltinLightDesc g_sceneDefaultLightDesc = {
     0, &g_sceneFillLightDesc, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF }, 0, 0, 0
 };
 extern "C" {
-void* HSD_ArchiveGetPublicAddress(void*, const char*);
+#include "sysdolphin/baselib/archive.h"
 
 static inline void LoadSeparateLights(LObjList* self) {
     int i;

@@ -298,8 +298,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 velA = self->velocity;
                 posA = self->position;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &posA, &velA);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-                ItemTracker_SetTrackPhase(self, 0);
+                Item_FaceVelocityOffTrack(self);
                 sub->timers[2] = 5;
                 break;
             }

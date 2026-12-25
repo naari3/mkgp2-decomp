@@ -95,7 +95,7 @@ extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
 static inline float Tuned(float v) { return v; }
-static inline float DegToRad(float deg) { return deg * 0.017453292f; }
+#include "game/DegToRad.h"
 static inline void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;

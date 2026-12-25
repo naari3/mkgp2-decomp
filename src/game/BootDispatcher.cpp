@@ -58,8 +58,7 @@ void HSD_VISetBlack(int);
 void SpriteHandle_InitSystem();
 
 
-void HSD_StartRender(int);
-void HSD_EndRender();
+#include "sysdolphin/baselib/initialize.h"
 unsigned int GXGetTexBufferSize(int,int,int,int,int);
 void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);

@@ -116,16 +116,7 @@ struct ItemSecondaryLane;
 #include "game/ItemAlias.h"
 extern void RankLog_OnPlayerVictory(clRankLog *, int, int);
 
-static inline unsigned char has_flag(ItemEffectBus *flags, unsigned long long mask) {
-    unsigned char result;
-
-    if ((flags->mask & mask) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
+#include "game/ItemEffectBusInline.h"
 
 static inline clRankLog *rank_log(void) {
     clRankLog *log = g_rankLog;
@@ -145,7 +136,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (this->autoRun.get()->HasZone() == 1) {
         return 0;
     }
-    if (has_flag(this->driver->itemBus, 0x40000000) == 1) {
+    if (ItemEffectBus_HasFlag(this->driver->itemBus, 0x40000000) == 1) {
         return 0;
     }
     if (this->stateBlock->guard.get()->IsActive() == 1) {
@@ -309,8 +300,7 @@ extern void __ct__15CollisionObjectFii(void *, int, int);
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
 extern double sin(double x);
-extern void HSD_TObjSetReflectionOffset(float x, float y);
-extern void HSD_TObjClearReflectionOffset();
+#include "sysdolphin/baselib/tobj.h"
 extern void HSD_FObjForceLinearInterp(int);
 extern void HSD_MtxGetRotation(void *, void *);
 extern float HSD_Randf(void);

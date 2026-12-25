@@ -35,7 +35,7 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { Vfx
 
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 
-extern void DrawEffect_NoopUpdate(DrawEffect *self);
+#include "game/DrawEffectPool.h"
 
 double atan2(double, double);
 
@@ -415,8 +415,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
     if (self->timers[0] == 0) {
         self->slot.alpha -= 0.05f;
         if (self->slot.alpha < 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
     }
@@ -769,8 +768,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
             self->param[0] -= 0.05f;
             if (self->param[0] < 0.0f) {
-                self->slot.visible = 0;
-                DrawEffect_Free(self);
+                DrawEffect_HideAndFree(self);
                 return;
             }
         }

@@ -608,15 +608,10 @@ void *g_savedMObjDefaultClass;
 }
 extern "C" const char lbl_80376FC4[];
 extern "C" const char AdjustColorMObj_InitClass_rodata_80376FD8[];
-extern "C" int hsdObjIsDescendantOf(void *obj, void *info);
+#include "sysdolphin/baselib/class.h"
 #include "sysdolphin/baselib/mobj.h"
-extern "C" void hsdInitClassInfo(MObjClassView *, MObjClassView *, const char *, const char *, unsigned int, unsigned int);
-extern "C" void *HSD_TExpCnst(void *val, int comp, int ctype, void **list);
-extern "C" void *HSD_TExpTev(void **list);
-extern "C" void HSD_TExpColorOp(void *tev, int a, int b, int c, int d);
-extern "C" void HSD_TExpColorIn(void *tev, int a, void *b, int c, void *d, int e, void *f, int g, void *h);
-extern "C" void HSD_TExpAlphaOp(void *tev, int a, int b, int c, int d);
-extern "C" void HSD_TExpAlphaIn(void *tev, int a, void *b, int c, void *d, int e, void *f, int g, void *h);
+#include "sysdolphin/baselib/texp.h"
+typedef struct HSD_TExp HSD_TExp;
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list);
 /* The two DObj getters are ordinary functions, the first two of the file:
@@ -1816,10 +1811,10 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
 }
 
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list) {
-    void *t = hsdMObj.setupTev(mobj, arg, list);
-    void *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, list);
-    void *c2 = HSD_TExpCnst(&mobj->ext.color[3], 6, 0, list);
-    void *tev = HSD_TExpTev(list);
+    HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, arg, list);
+    HSD_TExp *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, (HSD_TExp **)list);
+    HSD_TExp *c2 = HSD_TExpCnst(&mobj->ext.color[3], 6, 0, (HSD_TExp **)list);
+    HSD_TExp *tev = HSD_TExpTev((HSD_TExp **)list);
     HSD_TExpColorOp(tev, 0, 0, 0, 1);
     HSD_TExpColorIn(tev, 1, t, 7, 0, 5, c2, 1, c1);
     HSD_TExpAlphaOp(tev, 1, 0, 0, 1);

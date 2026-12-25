@@ -1267,7 +1267,7 @@ extern "C" int clNormal3D_SetAnimLoop(clNormal3D *self, float frame,
 
 
 #include "game/clRom.h"
-extern "C" void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
+#include "sysdolphin/baselib/archive.h"
 extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *jobj);
 
 extern "C" HSD_JObj *ResolveJointByName(clNormal3D *owner, const char *name) {

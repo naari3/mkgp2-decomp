@@ -57,10 +57,7 @@ static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *su
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        sub->u14.tether = 0.0f;
-        sub->u18.tetherScale = self->scale;
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -320,7 +317,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimers(sub->timers);
 }
 
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
+extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
 extern char g_kansakuPurpleJointName[];
 
 void Item_Tick_KannsyakuDama(ItemObject *self)
@@ -352,7 +349,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
             self->sprite.animated = 1;
             if (w->launch == 1) {
                 for (i = 0; i < 5; i++) {
-                    o = ItemObject_AllocFromPool((void (*)())Item_KannsyakuDama_PieceTick);
+                    o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         o->variant = (signed char)i;
                         *(unsigned char *)&o->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */

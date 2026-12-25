@@ -509,6 +509,8 @@ static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles)
     }
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGamePC::~clCGamePC()
 {
     {
@@ -531,15 +533,7 @@ clCGamePC::~clCGamePC()
         BiribiriDestroyObstacles(this->obstacles);
         if (this->goal)
             MemoryManager_TimedFree(this->goal);
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;
@@ -605,6 +599,8 @@ struct BLObstacles {
     }
 };
 
+#include "game/RaceGameSetup.h"
+
 clCGamePC::clCGamePC() {
     Vec pos;
     float camA, camB;
@@ -639,10 +635,7 @@ clCGamePC::clCGamePC() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = (clCarObject *)new BLPlayerCar(&pos, g_characterId);
     car->SetPosition(&pos);

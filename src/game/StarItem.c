@@ -156,10 +156,7 @@ static void StarItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        work->u14.tether = 0.0f;
-        work->u18.tetherScale = item->scale;
+        Item_BeginReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale);
         item->step++;
     case ITEM_STEP_RUN:
         break;
@@ -490,8 +487,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(item));
             work->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
-            item->rotation.y = Vec3_ToYaw(&item->velocity);
-            ItemTracker_SetTrackPhase(item, 0);
+            Item_FaceVelocityOffTrack(item);
             work->timers[1] = 5;
             break;
         case 4:
