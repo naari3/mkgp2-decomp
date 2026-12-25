@@ -94,14 +94,13 @@ static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect
 #endif
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
 #include "game/ItemStateInline.h"
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
 #include "game/SpriteSlot.h"
+#ifndef __MWERKS__
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
