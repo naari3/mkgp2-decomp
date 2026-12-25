@@ -18,7 +18,6 @@
 extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern void Effect_SmokeCloud_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
@@ -272,13 +271,11 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
  * cloud effect follows the item's "enraku_smoke" joint. */
 
 extern const char g_enrakuEffectJointName[];
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/SpriteSlot.h"
