@@ -96,6 +96,7 @@ typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];
 extern "C" {
 #endif
 extern PlayerData g_playerData;
+extern PlayerData g_playerDataBackup; /* a saved copy of g_playerData */
 #ifdef __cplusplus
 }
 #endif

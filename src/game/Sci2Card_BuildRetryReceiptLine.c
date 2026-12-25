@@ -1148,7 +1148,6 @@ unsigned char card_send_read_cmd_init(void) {
 #pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char g_cardInReader;
-extern PlayerData g_playerDataBackup;
 extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);

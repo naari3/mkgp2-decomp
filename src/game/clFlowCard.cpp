@@ -99,7 +99,6 @@ extern const float g_cardEntryCaptionScale[2];
 extern const float g_cardEntryCaptionX[2];
 extern const float g_cardEntryCaptionSpacing[2];
 extern const char lbl_806D9A44[4];
-extern PlayerData g_playerDataBackup;
 
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
