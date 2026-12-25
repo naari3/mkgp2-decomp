@@ -1090,7 +1090,7 @@ game/clCGameDemoWC/Dtor.cpp:
 	.sdata      start:0x806CF2C8 end:0x806CF2F8
 	.sdata2     start:0x806D4F90 end:0x806D4FC8
 
-game/AnimState.c:
+game/AnimState.cpp:
 	extab       start:0x8000A468 end:0x8000A4B0
 	extabindex  start:0x800228E0 end:0x80022934
 	.text       start:0x800AE724 end:0x800AF4F8

@@ -13012,6 +13012,14 @@ removed two named doubles: `16423200.0 / (16 * baud)` with baud = 9600 folds to
 106.921875, but its conversion to int is no longer folded at that point and
 stays as lfd + fctiwz.
 
+AnimState.cpp (was AnimState.c): AnimState_New is the constructor
+`AnimState::AnimState(void *)` and AnimStatePool_Alloc is `new AnimState(data)`
+(a hand copy of the class stood in for it; 0xE8 bytes, a member of DbgMenu's
+Particle: `Particle::Particle() : anim(0)`). With the entry walk in Init itself (over 30 statements) its zero
+came out in two registers; `e = &entries[++k]` with k = 0 declared after the
+two signed char counters shares it. The order of the zero templates in .sbss2
+(Init's before Step's) said that the file is deferred and written in reverse.
+
 PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
 (GrantMilageItem) is not expanded either; its lines stand in Construct.
 
@@ -13046,10 +13054,5 @@ what is known:
   generation order (`deferred`) gives both, and `deferred,auto` expands
   ModelHandle's one-line members. Still `noauto,deferred` with the
   `auto_inline on` line for the map members.
-- AnimState.c: AnimState_New is the constructor `AnimState::AnimState(void *)`
-  and AnimStatePool_Alloc is `new AnimState(data)` with it expanded
-  (PoolAnimState is the same constructor written twice); the class is 0xE8 bytes
-  (`d[4]`). That needs AnimState_Init to have over 30 statements, so the entry
-  walk stands in it; written so, Init's shared zero register differs.
 - clInputJAMMA.cpp: in address order without deferred everything matches except
   that the two class name strings come last in .rodata, not first.

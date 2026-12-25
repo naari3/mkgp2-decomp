@@ -28,7 +28,11 @@ struct AnimState {
     /* 0x048 */ AnimVec3 pos[4];  /* also: a */
     /* 0x078 */ AnimVec3 rot[4];  /* also: b */
     /* 0x0A8 */ AnimVec3 scale[4];  /* also: c */
-    /* 0x0D8 */ float d[8];
+    /* 0x0D8 */ float d[4];
+
+#ifdef __cplusplus
+    AnimState(void *entries);
+#endif
 };
 
 #endif /* GAME_TYPES_ANIMSTATE_H */

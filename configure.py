@@ -656,7 +656,7 @@ config.libs = [
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemClassTable.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/ItemModelTables.c", extra_cflags=["-rostr"]),
-            Object(Matching, "game/AnimState.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline noauto"]),  #g2
+            Object(Matching, "game/AnimState.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto"]),  #g2
             Object(Matching, "game/ItemRes_LookupDatPathByKey.c", extra_cflags=["-rostr"]),  #g2
             Object(Matching, "game/MathLib.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/VfxLaugh.c", extra_cflags=["-Cpp_exceptions on"]),  #g2

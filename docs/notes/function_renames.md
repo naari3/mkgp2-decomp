@@ -3378,3 +3378,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 3): clMnYesNoWindow.cpp data: lbl_806DAAF8 -> g_yesNoArrowStartPos, lbl_806DAB00 -> g_yesNoButtonSpriteX, lbl_806DAB08 -> g_yesNoButtonSpriteY (symbols.txt too).
 2026-12-25 (lane 3): FlowPanel.cpp: g_flowPanelTextScale / Advance / AdvanceJP / ScaleJP are literals now, read in FlowPanel_GetTextStyle (an ordinary function with no symbol in main.dol, defined last and expanded into the constructor).
 2026-12-25 (fable thread): Sci2Port's constructor takes (baud, dataBits, parity, stopBits); kSci2BaudDivisor/kSci2BaudDivisorHigh are gone (computed in Sci2Port::SetSpeed).
+2026-12-25 (fable thread): AnimState.c is AnimState.cpp; AnimState_New is `AnimState::AnimState(void *)` (`__ct__9AnimStateFPv`), Particle::anim is an AnimState, PoolAnimState is gone, sizeof(AnimState) 0xE8 (d[4]). clFlowNamcam.cpp: Confirm in one piece (no ConfirmTick), DrawNamCamFrame holds the frame edges (FLOAT_NAMCAM_* are gone).
