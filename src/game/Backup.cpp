@@ -613,20 +613,17 @@ inline void FrameBackup::CaptureCalibration(const unsigned short *bits) {
     this->word3C = bits[6];
 }
 
-/* fakematch (pragma): common subexpression elimination is off for this one
- * function. The target forms the record's address once for the two
- * calibration stores and the BackupWriteSlot1 argument, in r4, and forms
- * it again after the call for the inlined copy. natural: no pragma.
- * Tried 12-24 without it (all about 132 lines, one instruction short):
- * the plain body (the address is kept in r31 across the call and the copy
- * reads through it); the calibration through a `FrameBackup *` local that
- * is also the call's argument; the write in an inline of its own. */
-#pragma push
-#pragma opt_common_subs off
+/* The operator bits and the record's frame block are held in const pointers:
+ * the target forms the record's address once for the two calibration stores
+ * and the BackupWriteSlot1 argument, and again after the call for the
+ * inlined copy (12-25, after the fable thread's const forms; this replaced
+ * `#pragma opt_common_subs off`). */
 void FrameUpdate(void)
 {
     if (g_backupWriteDelay != 0 && --g_backupWriteDelay <= 0) {
-        g_backupData.f.CaptureCalibration((const unsigned short *)g_jvsOperatorBits);
+        const unsigned short *const bits = (const unsigned short *)g_jvsOperatorBits;
+        FrameBackup *const frame = &g_backupData.f;
+        frame->CaptureCalibration(bits);
         if (g_backupAvailable != 0 && g_backupBusy == 0) {
             BackupWriteSlot1(0, &g_backupData);
             FrameBackup_Copy();
@@ -635,7 +632,6 @@ void FrameUpdate(void)
     if (g_bootCountdownFrames > 0) --g_bootCountdownFrames;
     ++g_frameCounter;
 }
-#pragma pop
 
 /* Commits the operation clock and play-time stats on shutdown. */
 void Backup_Shutdown(void)
