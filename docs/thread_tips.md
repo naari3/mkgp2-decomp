@@ -7571,6 +7571,26 @@ clNormal3D (1500 forms of its helpers), clEnemyThink's two rear contacts
 constructor (another 750, 56 lines at best with an `unsigned int` counter in
 the slot loop: what is left is which copy of the pool address each field uses).
 
+## A struct copy in pieces: use the real type, and look for a struct in the struct (12-25 12:40Z, fable thread)
+
+card_read_state_machine and CardSave_Tick_CaptureAndStart copied the player
+record through private views with one scalar per word, cut by hand into bases
+and halves. Both are a plain assignment once the types are right:
+
+- With the real PlayerData (byte tables `[2][8][4]`, `unsigned short name[6]`,
+  `int selected[3]`) the copy costs the right number of raw instructions per
+  statement, so the code generator starts its blocks where the target does.
+  Test the header's own type first; a view that only has the right size and
+  the right loads is not equivalent.
+- `addi r31, r28, 0x90` kept as a register of its own, with other stores as
+  `0x90+k(r28)`: the member sits in a struct inside the struct. g_backupData
+  0x64..0x274 is one struct (CardBackup: captured, savedAt, player, printCount,
+  receiptTest). The confirmation came from elsewhere: two test pages copied the
+  same five fields one by one through word casts, and `self->keptCard =
+  backup->card;` matches there at once.
+- So a run of field copies in declaration order between two objects, or casts
+  to `struct { unsigned int words[N]; }`, is a struct assignment to look for.
+
 ## The whole loop in one inline, indexed on the global (12-25 11:50Z, fable thread)
 
 AISystem's destructor needed `#pragma opt_propagation off` and byte offsets,
