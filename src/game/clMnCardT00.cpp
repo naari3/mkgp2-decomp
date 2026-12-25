@@ -35,7 +35,7 @@ int MenuInput_GetDir(InputPlayer *input);
 
 clMnCardT00::~clMnCardT00() {}
 
-extern "C" clMnCardT00 *clMnCardT00_Create(int arg) { return new clMnCardT00(arg); }
+extern "C" clMnCardT00 *clMnCardT00_Create(int id) { return new clMnCardT00(id); }
 
 void clMnCardT00::Finish() { delete this; }
 

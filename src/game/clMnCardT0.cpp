@@ -187,8 +187,8 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
 
 void clMnCardT0::Update() { clMnCardT0 *self = this;
 
-    int n4;
-    clMnTaskInterface *p4;
+    int saveTimer;
+    clMnTaskInterface *saveTask;
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     switch (self->state) {
     case STATE_OPEN: Start(); break;
@@ -213,13 +213,13 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         break;
     case STATE_READ: Advance(); break;
     case STATE_SAVE: {
-        p4 = self->seq->Find(TASK_SAVE);
-        if (p4) self->result = dynamic_cast<clMnCardT01 *>(p4)->cursor;
-        n4 = 0;
-        if (p4) n4 = dynamic_cast<clMnCardT01 *>(p4)->timer;
+        saveTask = self->seq->Find(TASK_SAVE);
+        if (saveTask) self->result = dynamic_cast<clMnCardT01 *>(saveTask)->cursor;
+        saveTimer = 0;
+        if (saveTask) saveTimer = dynamic_cast<clMnCardT01 *>(saveTask)->timer;
         clMnTaskInterface *q = self->seq->Find(TASK_TIMER);
-        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), n4);
-        if (!p4) self->state = STATE_CLOSE;
+        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), saveTimer);
+        if (!saveTask) self->state = STATE_CLOSE;
         break;
     }
     case STATE_RENEW: {

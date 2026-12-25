@@ -61,7 +61,7 @@ struct clMnCardT01 : clMnCardT0Interface {
     ChoicePanel *detail;
     std::auto_ptr<FlowPanel> window;
     CoinPromptHolder prompt;
-    clMnCardT01(int);
+    clMnCardT01(int id);
     virtual ~clMnCardT01();
     virtual void Finish();
     virtual void Update();

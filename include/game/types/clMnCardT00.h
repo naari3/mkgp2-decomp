@@ -20,7 +20,7 @@ struct clMnCardT00 : clMnCardT0Interface {
         STATE_FINISH,
         STATE_CLOSE
     };
-    clMnCardT00(int arg) : clMnCardT0Interface(arg), resumeState(STATE_CLEAN), retries(0), reading(0), flash(0) {
+    clMnCardT00(int id) : clMnCardT0Interface(id), resumeState(STATE_CLEAN), retries(0), reading(0), flash(0) {
         state = 0; subState = 0; timer = g_cardMenuTimeouts[0] + 1;
     }
     virtual ~clMnCardT00();

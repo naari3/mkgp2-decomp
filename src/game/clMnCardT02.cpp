@@ -37,9 +37,9 @@ static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
     return 0;
 }
 
-clMnCardT02::clMnCardT02(int arg, int base) : clMnCardT0Interface(base) {
+clMnCardT02::clMnCardT02(int mode_, int id) : clMnCardT0Interface(id) {
     resumeState = STATE_MAIN;
-    arg2C = arg;
+    mode = mode_;
     waitTimer = 0;
     coins = CreditMgr_GetCoinCount(0, -1);
     firstTry = 1;
@@ -228,14 +228,14 @@ void clMnCardT02::Update() {
         if (input->IsPressed(g_mnProceedButtons)) this->lightTimer = 10;
         if (this->lightTimer > 0) {
             --this->lightTimer;
-            { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 4; }
+            { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 4; }
         } else {
-            { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
+            { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
         }
     }
     switch (state) {
     case STATE_INTRO:
-        if (this->arg2C == 1) {
+        if (this->mode == 1) {
             if (!g_playerData.legacyCard) {
                 this->slot = CREDIT_SLOT_CARD_RENEW;
                 MsgPopup_Open(6);
@@ -257,8 +257,8 @@ void clMnCardT02::Update() {
         this->state = STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
-        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
-        else { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
+        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
+        else { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
         this->fader->Step();
         if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
             if (Sci2Card_GetReceiptTestFlag()) {
@@ -273,8 +273,8 @@ void clMnCardT02::Update() {
         }
         break;
     case STATE_RECEIPT_NOTICE:
-        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
-        else { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
+        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
+        else { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
         this->fader->Step();
         if (this->waitTimer != 0) --this->waitTimer;
         else if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
@@ -332,7 +332,7 @@ void clMnCardT02::Update() {
         }
         break;
     case STATE_EJECT:
-        { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
+        { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
         Eject();
         break;
     case STATE_SAVE:
