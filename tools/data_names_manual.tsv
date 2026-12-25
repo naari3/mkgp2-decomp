@@ -82,3 +82,6 @@ CardSaveData_Parser_rodata_8031587C	sItemPoolNormalAlias	alias ids (g_itemAliasT
 CardSaveData_Parser_rodata_8031592C	sItemPoolNamcoAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
 lbl_806D2EC0	kSci2BaudDivisor	Sci2Port 9600 baud UART divisor (16423200/(16*9600)), low/high byte
 lbl_806D2EC8	kSci2BaudDivisorHigh	Sci2Port 9600 baud UART divisor (16423200/(16*9600)), low/high byte
+lbl_806CEE10	teSingleton_clCollPlayer_RTTI_806CEE10	teSingleton<T> type_info record (tools/extab_user_renames.json __RTTI__ key)
+RankLog_data_806CF228	teSingleton_clRankLog_RTTI_806CF228	teSingleton<T> type_info record (tools/extab_user_renames.json __RTTI__ key)
+ShadowAreaMgr_data_806CF248	teSingleton_clShadowManager_RTTI_806CF248	teSingleton<T> type_info record (tools/extab_user_renames.json __RTTI__ key)

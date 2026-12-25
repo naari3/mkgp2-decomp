@@ -31,7 +31,7 @@
     ".sdata": [
       "__RTTI__18clItemBoxResponder",
       "__RTTI__11clCarObject",
-      "lbl_806CEE10",
+      "teSingleton_clCollPlayer_RTTI_806CEE10",
       "__RTTI__12clCollPlayer",
       "__RTTI__Q23std9exception",
       "__RTTI__Q23std11logic_error",

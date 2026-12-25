@@ -178,8 +178,8 @@ DMAChannelManager_Init_data_806CEF20	.sdata	0x4	0	1	src/game/SceneDrawList.cpp
 SetCourseParams_data_806CF10C	.sdata	0x4	0	2	src/game/clGame.c
 BtMode_Init_data_806CF14C	.sdata	0x4	0	1	src/game/clGameBattle.cpp
 GameModeBase_RTTI_806CF1A0	.sdata	0x8	0	0	src/game/autodata/sdata_806CF198.c
-RankLog_data_806CF228	.sdata	0x8	0	0	src/game/RankLog.cpp
-ShadowAreaMgr_data_806CF248	.sdata	0x8	0	0	src/game/RankLog.cpp
+teSingleton_clRankLog_RTTI_806CF228	.sdata	0x8	0	0	src/game/RankLog.cpp
+teSingleton_clShadowManager_RTTI_806CF248	.sdata	0x8	0	0	src/game/RankLog.cpp
 data_8041A4F8_data_806CF324	.sdata	0x8	2	0	src/game/autodata/data_8041C7E0.c src/game/autodata/sdata_806CF2F8.c
 clMenuNode_RTTI_806CFE88	.sdata	0x8	3	0	src/game/PlayerData.cpp src/game/autodata/data_8049B550.c
 clJobRunner_RTTI_806CFE98	.sdata	0x8	0	0	src/game/PlayerData.cpp
