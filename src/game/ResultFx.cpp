@@ -45,8 +45,8 @@ extern void clMnPedalSprTask_Close(void *self);
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/types/BackupData.h"
-extern const float g_pedalPromptX, g_pedalPromptY;
 }
+#include "game/clMnSetting.h"
 
 /* Sprite group ids of the trophy and its two halves (ResultFxScene.cpp reads
  * them too). */

@@ -31,6 +31,8 @@ extern "C" {
 extern const int g_countdownFrames;
 extern const int g_mnFadeFrames;
 extern const int g_mnProceedButtons[2];
+extern const float g_pedalPromptX;
+extern const float g_pedalPromptY;
 #ifdef __cplusplus
 }
 #endif
