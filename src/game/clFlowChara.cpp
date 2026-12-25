@@ -552,7 +552,7 @@ int clFlowChara::Update()
         break;
     case STATE_CLOSE:
         if (self->frame == 14) {
-            if (self->result == 15) FlowCaption_Decide(soundCopy.ids[self->selection]);
+            if (self->result == FLOW_KART) FlowCaption_Decide(soundCopy.ids[self->selection]);
             else FlowCaption_Close(soundCopy.ids[self->selection]);
             delete self->owner;
             delete self->lightList;

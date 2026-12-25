@@ -399,12 +399,12 @@ int clFlowKart::HandleConfirm() {
         }
         if (!flag) {
             if (g_gameMode == GAMEMODE_GP) {
-                result = 0x15;
+                result = FLOW_CUP;
             } else {
-                result = 0x17;
+                result = FLOW_COURSE;
             }
         } else {
-            result = 0x13;
+            result = FLOW_NAMCAM;
         }
         timeLeft = (-1.0f);
         PlayDecideSE();
