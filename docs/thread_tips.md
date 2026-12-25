@@ -7215,6 +7215,26 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Smart pointers: `->` or `get()`, not `.p`
+
+Reading an `AIOwn`/`auto_ptr` member as `this->table.p` numbers the pointer
+value ahead of the arguments of an inline function called with it, so the
+expansion gets other registers and looks as if it needed its own text. In
+car.cpp three hand-made copies of "take the running item off the kart"
+(each under a fakematch mark) became one member function,
+`ItemEffectTable::Clear`, as soon as the callers wrote
+`this->effectTable->Clear()`. Things that went with it:
+
+- the smart pointers inside the inline function itself keep `.p` there;
+- a value read through one more pointer (`driver->itemBus`,
+  `table->run18`) had to come from a small getter when the caller also
+  expands other inline functions;
+- `id = a < 0 ? obj->kind : a;` instead of the `if`/`else` put the id and the
+  next value in the target's registers.
+
+An unmarked file that writes the same block out several times is worth the
+same try: the two hit handlers lost about 120 lines.
+
 ## Score every caller of a helper at once
 
 `SoundMgr_Play` had a mark for a cursor passed into two helpers, and
