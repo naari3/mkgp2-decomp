@@ -319,7 +319,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     if (publish == 1 && result == 1) {
         self->volumeFlag = 1;
         g_cardHasUra = 1;
-        SetCardVolumeFlagByte(self->volumeFlag);
+        SetCardUse(self->volumeFlag);
     }
     return result;
 }

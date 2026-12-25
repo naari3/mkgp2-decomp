@@ -52,7 +52,7 @@ void DrawEffect_NoopUpdate(DrawEffect *self)
 {
 }
 
-void DrawEffect_SetFlagsByte(DrawEffect *self, unsigned char variant)
+void DrawEffect_SetVariant(DrawEffect *self, unsigned char variant)
 {
     if (self != 0) {
         self->variant = variant;

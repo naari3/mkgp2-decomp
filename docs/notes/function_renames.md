@@ -108,6 +108,8 @@ SpecialFaceMesh_Raycast	clPlaneHitManager_Raycast
 SpecialFaceMesh_RaycastThunk	clPlaneHitManager_RaycastThunk
 SpecialFaceMesh_AddFace	clPlaneHitManager_AddFace
 ItemClass_GetFlagByte0	ItemClass_IsSelectable
+SetCardVolumeFlagByte	SetCardUse
+DrawEffect_SetFlagsByte	DrawEffect_SetVariant
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only

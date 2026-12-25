@@ -548,7 +548,7 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     this->titleParam = 255;
     this->titleName = 0;
     this->volumeFlag = 0;
-    if (updateVolume == 1) SetCardVolumeFlagByte(this->volumeFlag);
+    if (updateVolume == 1) SetCardUse(this->volumeFlag);
     this->cupRank[0][0] = 0;
     this->cupRank[0][1] = 0;
     this->cupRank[0][2] = 0;
@@ -804,7 +804,7 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
         }
     }
     this->volumeFlag = 1;
-    SetCardVolumeFlagByte(this->volumeFlag);
+    SetCardUse(this->volumeFlag);
     if (unused == 0) {
         return;
     }

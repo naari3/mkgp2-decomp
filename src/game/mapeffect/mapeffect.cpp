@@ -34,7 +34,7 @@ extern "C" {
 void __assert(const char *, int, const char *);
 #include "sysdolphin/baselib/jobj.h"
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
-void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
+void DrawEffect_SetVariant(DrawEffect *, unsigned char);
 unsigned char SoundMgr_PlaySE(int id);
 unsigned char SoundMgr_IsActive(unsigned int id);
 int SoundMgr_Stop(unsigned int id);
@@ -659,15 +659,15 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int arg) {
 
     p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SetFlagsByte(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 0);
+        DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 0);
     }
     p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_fire_a_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SetFlagsByte(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 1);
+        DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 1);
     }
     p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_fire_b_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SetFlagsByte(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 2);
+        DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 2);
     }
     p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {

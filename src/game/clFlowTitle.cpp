@@ -55,7 +55,7 @@ clFlowTitle::clFlowTitle() {
     SetLocalPcbRole(0);
     g_playConfirmed = 0;
     PlayerData_ResetForFlow();
-    SetCardVolumeFlagByte(0);
+    SetCardUse(0);
     g_continueChosen = 0;
     g_continueAsBattleGuest = 0;
     g_continueAfterGpClear = 0;
