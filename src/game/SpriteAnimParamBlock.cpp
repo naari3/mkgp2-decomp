@@ -116,13 +116,12 @@ void SpriteAnimHandle::Reload(int arg) {
 
 extern "C" void SpriteAnimHandle_Flush(SpriteAnimHandle *self) {
     if (self->sprite) {
-        SpriteAnimHandle *cursor;
         int i;
-        for (i = 0, cursor = self; i < 50; ++i, cursor = (SpriteAnimHandle *)((char *)cursor + 2)) {
-            if (cursor->keys[0] == -1) break;
-            if (cursor->params[0] != cursor->keys[0]) {
-                Sprite_SetAnimParam(self->sprite, cursor->params[0], cursor->keys[0]);
-                cursor->params[0] = cursor->keys[0];
+        for (i = 0; i < 50; ++i) {
+            if (self->keys[i] == -1) break;
+            if (self->params[i] != self->keys[i]) {
+                Sprite_SetAnimParam(self->sprite, self->params[i], self->keys[i]);
+                self->params[i] = self->keys[i];
             }
         }
         self->sprite->Release();
