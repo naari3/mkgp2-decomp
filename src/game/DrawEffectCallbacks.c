@@ -386,31 +386,31 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x1B, 0);
         switch (self->flags[0]) {
         case 1:
-            self->param[1] = 1.5f;
+            self->flash.size = 1.5f;
             break;
         case 2:
-            self->param[1] = 3.0f;
+            self->flash.size = 3.0f;
             break;
         case 3:
-            self->param[1] = 4.5f;
+            self->flash.size = 4.5f;
             break;
         }
         pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
         VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot);
-        self->param[0] = 0.0f;
+        self->flash.t = 0.0f;
         self->state++;
         break;
     case 1:
         break;
     }
-    self->param[0] += 0.1f;
-    if (1.0f < self->param[0]) {
+    self->flash.t += 0.1f;
+    if (1.0f < self->flash.t) {
         DrawEffect_Free(self);
         return;
     }
-    self->slot.alpha = 1.0f - self->param[0];
-    self->scale = 2.0f * (self->param[0] * self->param[1]);
+    self->slot.alpha = 1.0f - self->flash.t;
+    self->scale = 2.0f * (self->flash.t * self->flash.size);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
 }
 
@@ -442,19 +442,19 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
         }
         switch (self->flags[0]) {
         case 1:
-            self->param[0] = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
+            self->scaled.base = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 2:
-            self->param[0] = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
+            self->scaled.base = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 3:
-            self->param[0] = 3.0f * Rand_RangeFloat(0.8f, 1.2f);
+            self->scaled.base = 3.0f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         }
         if ((int)(unsigned char)self->flags[1] == 5) {
-            self->param[0] *= 0.5f;
+            self->scaled.base *= 0.5f;
         }
-        self->param[1] = 1.0f;
+        self->scaled.grow = 1.0f;
         switch (self->flags[0]) {
         case 1:
             self->timers[0] = 5;
@@ -473,14 +473,14 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
 
     self->vel.y -= 0.09f;
     if (self->timers[0] == 0) {
-        self->param[1] -= 0.2f;
-        if (self->param[1] < 0.0f) {
+        self->scaled.grow -= 0.2f;
+        if (self->scaled.grow < 0.0f) {
             DrawEffect_Free(self);
             return;
         }
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-    self->scale = self->param[0] * self->param[1];
+    self->scale = self->scaled.base * self->scaled.grow;
     {
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
@@ -515,38 +515,38 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
         self->slot.alpha = 1.0f;
         switch (self->flags[0]) {
         case 1:
-            self->param[0] = Rand_RangeFloat(0.8f, 1.2f);
+            self->scaledFade.base = Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 2:
-            self->param[0] = Rand_RangeFloat(0.8f, 1.2f);
+            self->scaledFade.base = Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 3:
-            self->param[0] = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
+            self->scaledFade.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         }
-        self->param[1] = 1.0f;
+        self->scaledFade.grow = 1.0f;
         switch (self->flags[0]) {
         case 1:
-            self->param[2] = 10.0f;
+            self->scaledFade.fadeFrames = 10.0f;
             break;
         case 2:
-            self->param[2] = 20.0f;
+            self->scaledFade.fadeFrames = 20.0f;
             break;
         case 3:
-            self->param[2] = 40.0f;
+            self->scaledFade.fadeFrames = 40.0f;
             break;
         }
         self->state++;
     case 2:
         if (self->timers[0] == 0) {
-            self->slot.alpha -= 1.0f / self->param[2];
+            self->slot.alpha -= 1.0f / self->scaledFade.fadeFrames;
             if (self->slot.alpha < 0.0f) {
                 DrawEffect_HideAndFree(self);
                 return;
             }
         }
-        self->param[1] += 0.1f;
-        self->scale = self->param[0] * self->param[1];
+        self->scaledFade.grow += 0.1f;
+        self->scale = self->scaledFade.base * self->scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         {
             Vec pos = self->pos;
@@ -585,8 +585,8 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         }
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
-        self->param[0] = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
-        self->param[1] = 1.0f;
+        self->scaled.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
+        self->scaled.grow = 1.0f;
         self->offset.x = Rand_RangeFloat((-10.0f), 10.0f);
         self->offset.y = (-5.0f);
         self->offset.z = Rand_RangeFloat((-10.0f), 10.0f);
@@ -597,7 +597,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
     }
 
     if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
-        self->param[1] += 0.1f;
+        self->scaled.grow += 0.1f;
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
             DrawEffect_HideAndFree(self);
@@ -605,7 +605,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         }
     }
     Vec3_Add_DestFirst(&self->pos, V_(self->target, 0xA0), &self->offset);
-    self->scale = self->param[0] * self->param[1];
+    self->scale = self->scaled.base * self->scaled.grow;
     {
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
@@ -645,11 +645,11 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
             self->slot.alpha = 0.4f;
         }
         if ((int)(unsigned char)self->flags[0] == 4) {
-            self->param[0] = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
+            self->scaled.base = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
         } else {
-            self->param[0] = Rand_RangeFloat(0.5f, 1.5f);
+            self->scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         }
-        self->param[1] = 1.0f;
+        self->scaled.grow = 1.0f;
         self->offset.x = Rand_RangeFloat((-10.0f), 10.0f);
         self->offset.y = (-5.0f);
         self->offset.z = Rand_RangeFloat((-10.0f), 10.0f);
@@ -667,7 +667,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
         }
     }
     Vec3_Add_DestFirst(&self->pos, V_(self->target, 0xA0), &self->offset);
-    self->scale = self->param[0] * self->param[1];
+    self->scale = self->scaled.base * self->scaled.grow;
     {
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);

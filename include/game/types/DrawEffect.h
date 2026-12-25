@@ -59,6 +59,28 @@ struct DrawEffect {
             float time;       /* frames x 2/3 since the spawn */
             float keyOffset;  /* added to the key times (footBase) */
         } foot;  /* KartFootEffect */
+        struct {
+            float base;  /* scale = base * grow */
+            float grow;
+        } scaled;  /* spark descend, flat burst, spark tiers, dust ring */
+        struct {
+            float base;        /* scale = base * grow */
+            float grow;
+            float fadeFrames;  /* frames the alpha takes to fade out */
+        } scaledFade;  /* timed smoke ring */
+        struct {
+            float t;     /* 0 to 1 over the flash; alpha is 1 - t */
+            float size;  /* scale = 2 * t * size */
+        } flash;  /* hit flash */
+        struct {
+            float x, y;  /* added to rot.x / rot.y each frame */
+        } spin;  /* rotating sparkle */
+        struct {
+            float base;       /* scale = base * grow */
+            float fadeStep;   /* alpha lost per frame when fading */
+            float peakAlpha;  /* alpha it fades in to */
+            float grow;
+        } sparkle;  /* sparkle spray */
     };
     /* 0x168 */ unsigned char pad_168[0x8];
     /* 0x170 */ union {
