@@ -227,7 +227,6 @@ void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 #include "game/PCBCheck.h"
 unsigned char ServiceButton_Handler(void);
-void Profiler_ResetWriteIndex(void);
 struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
