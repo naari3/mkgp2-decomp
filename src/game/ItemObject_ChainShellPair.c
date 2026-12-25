@@ -239,9 +239,9 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 sub->timers[0] = 900;
                 sub->phase = 3;
                 ItemHitRegistry_AddEntry(self);
-                sub->smoke = (void *)DrawEffect_SpawnDirect(Effect_SmokeRing3_Update);
+                sub->smoke = DrawEffect_SpawnDirect(Effect_SmokeRing3_Update);
                 if (sub->smoke != 0) {
-                    Vec3_Copy((Vec *)(sub->smoke + 0x8C), &self->position);
+                    Vec3_Copy(&sub->smoke->pos, &self->position);
                 }
                 self->mode++;
             case 1:
@@ -275,7 +275,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             Item_HitOffKeepTarget(self, &sub->target);
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             if (sub->smoke != 0) {
-                ((DrawEffect *)sub->smoke)->finished = 1;
+                sub->smoke->finished = 1;
             }
             sub->smoke = 0;
             if (sub->phase == 0 || sub->phase == 1) {
@@ -293,7 +293,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             if (sub->smoke != 0) {
-                ((DrawEffect *)sub->smoke)->finished = 1;
+                sub->smoke->finished = 1;
             }
             sub->smoke = 0;
             Item_React(self, 3);
@@ -308,7 +308,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (sub->smoke != 0) {
-                ((DrawEffect *)sub->smoke)->finished = 1;
+                sub->smoke->finished = 1;
             }
             sub->smoke = 0;
             if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -356,7 +356,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
                 Item_HitOff(self);
                 if (sub->smoke != 0) {
-                    ((DrawEffect *)sub->smoke)->finished = 1;
+                    sub->smoke->finished = 1;
                 }
                 sub->smoke = 0;
                 Item_SetState(self, ITEM_STATE_DONE);

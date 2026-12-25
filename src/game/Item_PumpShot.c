@@ -496,9 +496,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
             it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
-            ((ItemWorkCommon *)it->work)->owner = sub->owner;
-            ((ItemWorkCommon *)it->work)->driver = sub->driver;
-            ((ItemWorkCommon *)it->work)->homing = sub->target;
+            it->common.owner = sub->owner;
+            it->common.driver = sub->driver;
+            it->common.homing = sub->target;
         }
         if (self->sprite.animated) {
             it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
