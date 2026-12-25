@@ -3,7 +3,7 @@
 
 extern "C" {
 extern char *Terrain_FlagsToDebugString(int flags);
-void OverlayText(int layer, int x, int y, const char *fmt, ...);
+#include "game/Profiler.h"
 
 #include "game/KartMovement.h"
 

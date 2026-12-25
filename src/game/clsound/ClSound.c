@@ -1530,8 +1530,7 @@ void clSound_setSystemVolume(unsigned char v) {
 }
 
 extern int sprintf(char *, const char *, ...);
-extern void OverlayText_SetColor(int);
-extern void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 static inline void DrawSoundEvents(void) {
     SoundEvent *event;
     int row;

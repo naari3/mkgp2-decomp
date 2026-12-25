@@ -130,7 +130,7 @@ extern "C" {
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
+#include "game/Profiler.h"
 #include "game/BootDispatcher.h"
 extern void DrawManager_GetOrCreate(void);
 #include "game/SceneDrawList.h"
