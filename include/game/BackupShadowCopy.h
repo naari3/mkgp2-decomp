@@ -70,11 +70,11 @@ struct BackupWords3840 { unsigned int words[0xE10]; };
 struct FrameBackup {
     unsigned char version;
     unsigned int listenSocket, word08, coinsSeen, creditsSeen, word14;
-    unsigned long long qw18;
+    unsigned long long time;
     unsigned int word20, word24;
     unsigned short half28;
     struct BackupPacked8 packed2A;
-    unsigned int word34, word38, word3C, word40, word44, namCamOffsetY, namCamOffsetX;
+    unsigned int steerCalib, posCalib, brakeCalib, accelCalib, word44, namCamOffsetY, namCamOffsetX;
     unsigned short half50;
     struct BackupPacked15 packed52;
     struct BackupWords210 block64;

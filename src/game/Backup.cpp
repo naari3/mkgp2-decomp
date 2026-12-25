@@ -554,7 +554,7 @@ static inline void FrameBackup_Copy(void)
         unsigned int word08 = g_backupData.f.word08;
         unsigned int coinsSeen = g_backupData.f.coinsSeen;
         unsigned int creditsSeen = g_backupData.f.creditsSeen;
-        unsigned long long qw18 = g_backupData.f.qw18;
+        unsigned long long time = g_backupData.f.time;
         unsigned int word20 = g_backupData.f.word20;
         unsigned int word24 = g_backupData.f.word24;
         unsigned short half28 = g_backupData.f.half28;
@@ -562,10 +562,10 @@ static inline void FrameBackup_Copy(void)
         unsigned int word2B = g_backupData.f.packed2A.word2B;
         unsigned short half2F = g_backupData.f.packed2A.half2F;
         unsigned char byte31 = g_backupData.f.packed2A.byte31;
-        unsigned int word34 = g_backupData.f.word34;
-        unsigned int word38 = g_backupData.f.word38;
-        unsigned int word3C = g_backupData.f.word3C;
-        unsigned int word40 = g_backupData.f.word40;
+        unsigned int steerCalib = g_backupData.f.steerCalib;
+        unsigned int posCalib = g_backupData.f.posCalib;
+        unsigned int brakeCalib = g_backupData.f.brakeCalib;
+        unsigned int accelCalib = g_backupData.f.accelCalib;
         unsigned int word44 = g_backupData.f.word44;
         unsigned int namCamOffsetY = g_backupData.f.namCamOffsetY;
         unsigned int namCamOffsetX = g_backupData.f.namCamOffsetX;
@@ -580,7 +580,7 @@ static inline void FrameBackup_Copy(void)
         g_backupShadowCopy.f.word08 = word08;
         g_backupShadowCopy.f.coinsSeen = coinsSeen;
         g_backupShadowCopy.f.creditsSeen = creditsSeen;
-        g_backupShadowCopy.f.qw18 = qw18;
+        g_backupShadowCopy.f.time = time;
         g_backupShadowCopy.f.word20 = word20;
         g_backupShadowCopy.f.word24 = word24;
         g_backupShadowCopy.f.half28 = half28;
@@ -588,10 +588,10 @@ static inline void FrameBackup_Copy(void)
         g_backupShadowCopy.f.packed2A.word2B = word2B;
         g_backupShadowCopy.f.packed2A.half2F = half2F;
         g_backupShadowCopy.f.packed2A.byte31 = byte31;
-        g_backupShadowCopy.f.word34 = word34;
-        g_backupShadowCopy.f.word38 = word38;
-        g_backupShadowCopy.f.word3C = word3C;
-        g_backupShadowCopy.f.word40 = word40;
+        g_backupShadowCopy.f.steerCalib = steerCalib;
+        g_backupShadowCopy.f.posCalib = posCalib;
+        g_backupShadowCopy.f.brakeCalib = brakeCalib;
+        g_backupShadowCopy.f.accelCalib = accelCalib;
         g_backupShadowCopy.f.word44 = word44;
         g_backupShadowCopy.f.namCamOffsetY = namCamOffsetY;
         g_backupShadowCopy.f.namCamOffsetX = namCamOffsetX;
@@ -608,9 +608,10 @@ static inline void FrameBackup_Copy(void)
     g_backupShadowCopy.f.block31E0 = g_backupData.f.block31E0;
 }
 
+/* Words 5 and 6 of the operator bits are the accelerator and brake calibration. */
 inline void FrameBackup::CaptureCalibration(const unsigned short *bits) {
-    this->word40 = bits[5];
-    this->word3C = bits[6];
+    this->accelCalib = bits[5];
+    this->brakeCalib = bits[6];
 }
 
 /* The operator bits and the record's frame block are held in const pointers:
