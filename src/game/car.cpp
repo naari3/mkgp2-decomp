@@ -116,16 +116,7 @@ struct ItemSecondaryLane;
 #include "game/ItemAlias.h"
 extern void RankLog_OnPlayerVictory(clRankLog *, int, int);
 
-static inline unsigned char has_flag(ItemEffectBus *flags, unsigned long long mask) {
-    unsigned char result;
-
-    if ((flags->mask & mask) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
+#include "game/ItemEffectBusInline.h"
 
 static inline clRankLog *rank_log(void) {
     clRankLog *log = g_rankLog;
@@ -145,7 +136,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (this->autoRun.get()->HasZone() == 1) {
         return 0;
     }
-    if (has_flag(this->driver->itemBus, 0x40000000) == 1) {
+    if (ItemEffectBus_HasFlag(this->driver->itemBus, 0x40000000) == 1) {
         return 0;
     }
     if (this->stateBlock->guard.get()->IsActive() == 1) {
@@ -312,7 +303,7 @@ extern double sin(double x);
 #include "sysdolphin/baselib/tobj.h"
 extern void HSD_FObjForceLinearInterp(int);
 extern void HSD_MtxGetRotation(void *, void *);
-extern float HSD_Randf(void);
+#include "sysdolphin/baselib/random.h"
 extern int HSD_Randi(int range);
 extern void *memset(void *, int, unsigned long);
 extern unsigned long strlen(const char *);
@@ -2535,7 +2526,15 @@ static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *
  * natural: unknown; the limit says CmuStateBody is one inline function of
  * more than 1600 estimated nodes (it calls ItemEffectTable::Apply, which
  * the target does not expand, so in the original Apply is either not inline
- * or not visible there). */
+ * or not visible there).
+ * Measured 12-25: without the pragma everything expands when each function
+ * stays under the 512 estimate: a guard step returning 0/1/2 with the item
+ * drop as its own inline, the hit start one level deeper, and CmuUpright's
+ * text in MainUpdate itself with the previous orientation copied by an
+ * inline. 8 lines are then left with the row cursor taken by reference (only
+ * the order of three adds: no copy is coalesced away), or 20 with the copy
+ * function returning the row pointer (the order is right, the cursor is
+ * r27 where the target has r26, coloured after the item id). */
 static inline void CmuUpright(clCarObject *self) {
     float t[16]; CmuMtx b; CmuMtx a2;
     KartMovement *mv = self->movement.p;

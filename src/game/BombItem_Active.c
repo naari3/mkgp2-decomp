@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
 #include "game/types/BombWork.h"
@@ -90,10 +91,7 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        work->u14.tether = 0.0f;
-        work->u18.tetherScale = item->scale;
+        Item_BeginReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale);
         item->step++;
         /* fall through */
     case ITEM_STEP_RUN:
@@ -198,8 +196,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 3 && self->subStep == 1) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-                ItemTracker_SetTrackPhase(self, 0);
+                Item_FaceVelocityOffTrack(self);
                 w->timers[1] = 5;
                 break;
             }
@@ -210,8 +207,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             Item_React(self, 0);
             return;
         case 4:
-            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &w->target);
+            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             Item_React(self, 3);
             return;
         case 5:

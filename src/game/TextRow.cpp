@@ -25,9 +25,7 @@ static inline void SetAlign(TextManager *t, int mode) {
     t->SetAlign(mode);
 }
 
-static inline unsigned int PackColor(int r, int g, int b, int a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
-}
+#include "game/ColorPack.h"
 
 static inline float Advance(TextManager *t, float gap) {
     float delta = gap - t->cursorX;
@@ -66,7 +64,7 @@ extern "C" void TextRow_AddText(TextRow *row, const char *text, unsigned char r,
     row->dirty = 1;
     TextManager *t = new TextManager;
     SetText(t, text);
-    t->color = PackColor(r, g, b, row->alpha);
+    t->color = Color_PackRGBA(r, g, b, row->alpha);
     SetPos(t, row->x, row->y);
     t->SetScale(row->sx, row->sy);
     t->font = row->font;

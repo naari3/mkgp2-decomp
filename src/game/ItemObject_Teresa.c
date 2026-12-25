@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
@@ -10,6 +11,7 @@
 #include "game/types/TeresaWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/ItemEffectBusInline.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -33,17 +35,6 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemFinish.h"
 
-static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
-{
-    unsigned char result;
-
-    if ((st->mask & mask) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
 
 
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
@@ -166,7 +157,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     }
     if (sub->target != 0 && sub->timers[2] == 0) {
         ItemEffectBus *st = sub->target->itemBus;
-        if (has_flag(st, 0x10000ULL)) {
+        if (ItemEffectBus_HasFlag(st, 0x10000ULL)) {
             JointByName_GetWorldPosition(&jpos, &self->sprite, "teresa_4_center_joint");
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
@@ -338,13 +329,11 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            ItemTracker_SetTrackPhase(self, 0);
+            Item_FaceVelocityOffTrack(self);
             sub->timers[1] = 5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             Item_React(self, 3);
             return;
         case 5:

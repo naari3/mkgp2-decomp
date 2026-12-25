@@ -66,10 +66,7 @@ static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        sub->u14.tether = 0.0f;
-        sub->u18.tetherScale = self->scale;
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -368,13 +365,11 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            ItemTracker_SetTrackPhase(self, 0);
+            Item_FaceVelocityOffTrack(self);
             sub->timers[1] = 5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             Item_React(self, 3);
             return;
         case 5:

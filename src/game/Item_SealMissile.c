@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
@@ -82,10 +83,7 @@ static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        w->u14.tether = 0.0f;
-        w->u18.tetherScale = self->scale;
+        Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -704,13 +702,11 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            ItemTracker_SetTrackPhase(self, 0);
+            Item_FaceVelocityOffTrack(self);
             w->timers[1] = 5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &w->target);
+            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             Item_React(self, 3);
             return;
         case 5:

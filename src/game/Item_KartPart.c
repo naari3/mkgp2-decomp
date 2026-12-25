@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
@@ -309,13 +310,11 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            ItemTracker_SetTrackPhase(self, 0);
+            Item_FaceVelocityOffTrack(self);
             w->timers[1] = 5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &w->target);
+            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             Item_React(self, 3);
             return;
         case 5:

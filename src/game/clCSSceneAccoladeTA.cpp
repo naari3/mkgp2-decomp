@@ -598,7 +598,7 @@ void clCSSceneAccoladeTA::Draw() {
         course.p->Draw();
         {
             ResCtrl band;
-            unsigned int c2 = PackColor(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
+            unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(lbl_806DB0B4 * course.p->alpha));
             band.mode = 2;
             band.SetSize(lbl_806DB0AC, lbl_806DB0B0);
             band.Show(lbl_806DB09C, lbl_806DB0A0, lbl_806DB07C);

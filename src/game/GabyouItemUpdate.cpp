@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
@@ -84,10 +85,7 @@ static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        context->u14.tether = 0.0f;
-        context->u18.tetherScale = item->scale;
+        Item_BeginReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale);
         ++item->step;
         break;
     case ITEM_STEP_RUN:
@@ -203,8 +201,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
                     ItemTracker_GetTargetKart(item), item->position, item->velocity);
-                item->rotation.y = Vec3_ToYaw(&item->velocity);
-                ItemTracker_SetTrackPhase(item, 0);
+                Item_FaceVelocityOffTrack(item);
                 context->timers[1] = 5;
                 break;
             } else {
@@ -215,8 +212,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 return;
             }
         case 4:
-            RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
-            Item_HitOffKeepTarget(item, &context->target);
+            Item_ReportHitKeepTarget(item, &context->driver, &context->target);
             Item_React(item, 3);
             return;
         case 5:
@@ -264,7 +260,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 /* ---- GabyouItemUpdate.cpp ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 extern "C" {
-void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
+#include "game/ShellPile.h"
 
 void GabyouItem_Update(ItemObject *item)
 {

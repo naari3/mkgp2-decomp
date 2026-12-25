@@ -1100,39 +1100,11 @@ static inline void ProjectAdd(Vec3 &v, const Vec3 &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
 
-static inline float ProjectionDot(float zProduct, const Vec3 &delta, const Vec3 &normal) {
-    float xProduct = delta.x * normal.x;
-    float yProduct = delta.y * normal.y;
-    return zProduct + (xProduct + yProduct);
-}
-
-static inline void ProjectOntoGround(Vec3c &delta, MovementInit *k,
-                                     float x, float y, float z, float normalY, float normalZ) {
-    delta.Set(x, y, z);
-    delta.x = x - k->supportPoint.x;
-    delta.y = y - k->supportPoint.y;
-    delta.z = z - k->supportPoint.z;
-
-    /* fakematch (permuter): MWCC takes a second normal-Z sample for the dot
-     * product and assigns the product before it loads the copy's X component.
-     * natural: copy the normal and scale it by -Dot(delta, normal).
-     * Measured 12-24: written in PhysicsStep as `Vec3c delta(pos); Sub(delta,
-     * supportPoint); Vec3c projected(normal.x, normal.y, normal.z);
-     * ProjectScale(projected, -Dot(delta, normal)); ProjectAdd(projected,
-     * pos); Copy(supportPoint, projected);` the function has every
-     * instruction of the target in the target's order, the second read of
-     * the normal included; 8 lines differ, all float register numbers (the
-     * copy's X in f4 and the Z product in f3 where the target has f3 and
-     * f4; the negated dot in f3 where the target takes f9). The dot or its
-     * negation in a named local after the copy changes nothing, before the
-     * copy it is 3 instructions shorter; Z multiplied first in the dot and
-     * inline accessors for the three vectors change nothing. */
-    float zProduct;
-    Vec3c projected((zProduct = delta.z * *(const volatile float *)&k->supportNormal.z,
-                       k->supportNormal.x), normalY, normalZ);
-    ProjectScale(projected, -ProjectionDot(zProduct, delta, k->supportNormal));
-    ProjectAdd(projected, k->pos);
-    Copy(k->supportPoint, projected);
+static inline float ProjectionDot(const Vec3 *const a, const Vec3 *const b) {
+    float x = a->x * b->x;
+    float y = a->y * b->y;
+    float z = a->z * b->z;
+    return z + (x + y);
 }
 
 static inline void ApplyLift(MovementInit *k, float lift) {
@@ -1420,9 +1392,15 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     float offset = lbl_806D96D0;
     offset *= lbl_806D97A8;
     k->previous.m[3][1] = k->previous.m[3][1] - offset;
+    /* The support point follows the car over the ground plane through it. */
     {
-        Vec3c delta;
-        ProjectOntoGround(delta, k, k->pos.x, k->pos.y, k->pos.z, k->supportNormal.y, k->supportNormal.z);
+        Vec3c delta(k->pos.x, k->pos.y, k->pos.z);
+        Sub(delta, k->supportPoint);
+        float height = -ProjectionDot(&delta, &k->supportNormal);
+        Vec3c projected(k->supportNormal.x, k->supportNormal.y, k->supportNormal.z);
+        ProjectScale(projected, height);
+        ProjectAdd(projected, k->pos);
+        Copy(k->supportPoint, projected);
     }
     float lift = Car_Vec3Length(&k->liftVelocity);
     if (lift > lbl_806D96D0) {

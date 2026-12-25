@@ -334,7 +334,6 @@ void CourseObjectManager_Init();
 void* GetCourseDataPtr();
 #include "sysdolphin/baselib/lobj.h"
 struct CICar;
-int MiniGame_GetTimerValue();
 void PreloadEffectResources(int);
 
 void CourseObjects_Activate();
@@ -447,6 +446,8 @@ static inline clItemBoxManager *PresentOrNull(clItemBoxManager *p) {
     return p;
 }
 
+#include "game/RaceGameSetup.h"
+
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     DrawManager_GetOrCreate(); SetResourceLoadingFlag(0); DMAChannelManager_Init();
@@ -455,8 +456,7 @@ clCGameYI::clCGameYI() {
     env=new CourseEnvironment;
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
-    SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; clItemBoxManager_GetOrCreate(0);
+    SetActiveCamera(0,shadow); g_raceCamera=shadow; RaceGame_StartRace();
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabled=0;
     {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}
@@ -486,6 +486,8 @@ clCGameYI::clCGameYI() {
     SetResourceLoadingFlag(1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameYI::~clCGameYI() {
     if (g_weatherSystem != 0) {
         delete g_weatherSystem;
@@ -508,15 +510,7 @@ clCGameYI::~clCGameYI() {
     delete icons;
     delete hud;
     CoinSystem_Shutdown();
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    RankingTable_Init(GetRaceContextPtr());
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
-    SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
+    RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     delete g_drawManager;
@@ -553,9 +547,7 @@ sprites_done:
     return;
 }
 
-static inline bool IsIdleInput(float accelerator, float brake) {
-    return accelerator < 0.1f && brake < 0.1f;
-}
+#include "game/ChallengeInput.h"
 
 int clCGameYI::Update() {
     int before;
@@ -571,7 +563,7 @@ int clCGameYI::Update() {
         else accelerator = 0.8f;
         brake = input->GetBrake();
         bool holding = false;
-        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = true;
+        if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) holding = true;
         if (HandleBrakeInput(holding) == 1) accelerator = 1.0f;
         car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         car->FrameUpdate(0);

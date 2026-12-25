@@ -534,7 +534,11 @@ struct RivalVector {
      * kartmovement_header_trial) and the CarBodyDamage arm copy.
      * Also 12 lines: a by-value or const float & three-argument Set (from
      * the default ctor or inside the copy ctor); `offset = offset - end *
-     * amount` through temporaries drops the stored copy (333). */
+     * amount` through temporaries drops the stored copy (333).
+     * 12-25 (lane 1): tools/helpers/formclimb.py over 1556 forms (const
+     * reference / const pointer / by-value helpers for the scale, the offset
+     * copy and the amount, statement order, three Length forms): best 12
+     * lines, the same f6/f7 swap. */
     RivalVector(float a, float b, float c, float scale) : x(a), y(b), z(c) {
         x = a * scale;
         y = b * scale;

@@ -343,13 +343,11 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             localPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                             (float *)&localPos, (float *)&localVel);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            ItemTracker_SetTrackPhase(self, 0);
+            Item_FaceVelocityOffTrack(self);
             sub->timers[1] = 5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             Item_React(self, 3);
             return;
         case 5:

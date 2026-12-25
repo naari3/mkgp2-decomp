@@ -26,7 +26,7 @@ static inline float interpolate(float start, float end, int frame, float duratio
     return step * frame + start;
 }
 static inline int selection(const clFlowClass *self) { return self->selection; }
-static inline void SetPos(Sprite *s, float x, float y) { s->x=x; s->y=y; }
+#include "game/SpritePosInline.h"
 extern "C" {
 extern InputState *g_pInputState;
 #include "game/SpriteHandle.h"
@@ -46,9 +46,9 @@ clFlowClass::clFlowClass() {
     PreloadResource(0x166F);
     sprites[0] = new Sprite(0xE, 1, 0);
     if (g_gameMode == GAMEMODE_VS) {
-        SetPos(sprites[0], 148.0f, 230.0f);
+        Sprite_SetPos(sprites[0], 148.0f, 230.0f);
     } else {
-        SetPos(sprites[0], 148.0f, 204.0f);
+        Sprite_SetPos(sprites[0], 148.0f, 204.0f);
     }
     sprites[1] = 0;
     sprites[2] = 0;
@@ -77,7 +77,7 @@ clFlowClass::clFlowClass() {
         count = 3;
     }
     if (extra != 0) {
-        SetPos(extra, 320.0f, 374.0f);
+        Sprite_SetPos(extra, 320.0f, 374.0f);
     }
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(1);
@@ -356,7 +356,7 @@ void clFlowClass::Draw() {
         this->right->Draw();
     }
     if (this->extra != 0) {
-        SetPos(this->extra, 320.0f, 374.0f);
+        Sprite_SetPos(this->extra, 320.0f, 374.0f);
     }
 }
 

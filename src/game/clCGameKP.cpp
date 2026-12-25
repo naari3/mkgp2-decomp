@@ -951,6 +951,8 @@ clCGameKP::clCGameKP() {
     }
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete particles;
     DestroyRumbleController();
@@ -983,15 +985,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete debris;
     delete demoVfx;
     delete defeatDemo;
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    RankingTable_Init(GetRaceContextPtr());
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
-    SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
+    RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
     delete g_drawManager;

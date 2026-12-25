@@ -7,6 +7,7 @@
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/ItemEffectBusInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/CameraView.h"
 #include "game/DrawEffectWheelPairState.h"
@@ -257,17 +258,6 @@ static inline float sinf(float x)
     return sin(x);
 }
 
-static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
-{
-    unsigned char result;
-
-    if ((st->mask & mask) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
 
 
 
@@ -1052,8 +1042,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
     if (self->timers[0] == 0) {
         self->param[1] -= 0.15f;
         if (self->param[1] <= 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
     }
@@ -2149,8 +2138,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
     case 1:
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
-            self->slot.visible = 0;
-            DrawEffect_Free(self);
+            DrawEffect_HideAndFree(self);
             return;
         }
         self->param[1] += self->param[2];
@@ -3782,8 +3770,7 @@ void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     }
     GrowToLimit(&effect->param[0], 0.3f, 1.0f);
     if (Decay(&effect->slot.alpha, 0.1f)) {
-        effect->slot.visible = 0;
-        DrawEffect_Free(effect);
+        DrawEffect_HideAndFree(effect);
         return;
     }
     Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->driver, 15));
@@ -4154,8 +4141,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
     if (effect->timers[0] == 0) {
         effect->slot.alpha -= 0.05f;
         if (effect->slot.alpha < 0.0f) {
-            effect->slot.visible = 0;
-            DrawEffect_Free(effect);
+            DrawEffect_HideAndFree(effect);
             return;
         }
     } else {
@@ -4218,7 +4204,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
     {
         ItemEffectBus *st = d->driver->itemBus;
         int active = 0;
-        if (has_flag(st, 8ULL)) {
+        if (ItemEffectBus_HasFlag(st, 8ULL)) {
             active = 1;
         }
         if (st->mask & 0x10ULL) {
@@ -4848,8 +4834,7 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
     }
 
     if ((int)self->slot.animDone == 1) {
-        self->slot.visible = 0;
-        DrawEffect_Free(self);
+        DrawEffect_HideAndFree(self);
         return;
     }
 

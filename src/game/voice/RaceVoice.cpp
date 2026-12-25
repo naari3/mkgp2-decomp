@@ -742,15 +742,7 @@ short RaceVoice_RemapVoiceId(short id) {
 extern float Vec3_Magnitude(Vec3 *v);
 extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
-static inline unsigned char HasFlag(ItemEffectBus *bus, unsigned long long mask) {
-    unsigned char r;
-    if ((bus->mask & mask) == 0) {
-        r = 0;
-    } else {
-        r = 1;
-    }
-    return r;
-}
+#include "game/ItemEffectBusInline.h"
 float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
     float *m;
     float dist;
@@ -761,7 +753,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
     if (self == k) {
         return (-1.0f);
     }
-    if (HasFlag(k->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(k->itemBus, 0x80)) {
         return (-1.0f);
     }
     if ((k->itemBus->mask & 0x8000000000ULL) != 0) {
@@ -806,7 +798,7 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k) {
     if (self == k) {
         return (-1.0f);
     }
-    if (HasFlag(k->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(k->itemBus, 0x80)) {
         return (-1.0f);
     }
     if ((k->itemBus->mask & 0x8000000000ULL) != 0) {

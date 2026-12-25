@@ -400,6 +400,8 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, fl
     }
 }
 
+#include "game/RaceGameSetup.h"
+
 clCGameMR::clCGameMR() {
     Vec3 pos;
     float camA, camB;
@@ -417,10 +419,7 @@ clCGameMR::clCGameMR() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
@@ -491,6 +490,8 @@ clCGameMR::clCGameMR() {
     SetResourceLoadingFlag(1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameMR::~clCGameMR()
 {
         delete this->coinBurst;
@@ -538,15 +539,7 @@ clCGameMR::~clCGameMR()
             }
             MemoryManager_Free(this->slots);
         }
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;

@@ -178,7 +178,6 @@ int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"
 
 class clRankLog;
-extern clRankLog *g_rankLog;
 #include "game/types/clScreenEffect.h"
 Vec g_raceCamEye;
 Vec g_raceCamInterest;

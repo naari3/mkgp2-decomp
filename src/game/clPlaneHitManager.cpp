@@ -227,7 +227,11 @@ unsigned char clPlaneHitManager::Raycast(
      * 384 each (one read of `from`); assigning `*from` to a Vec3c builds a
      * temporary, 456. 12-25 (lane 2, the fable thread's const forms):
      * plain `const Vec3f &` for both references 49 lines, `const Vec3f
-     * *const` locals bound to them 33, only `to` non-volatile 8. */
+     * *const` locals bound to them 33, only `to` non-volatile 8. With
+     * tools/helpers/formclimb.py (648 forms: the segment filled in place, by a
+     * free or a reference inline, inputs as pointers, const pointers or
+     * references, endpoints member-wise / Set / copied, delta copied then
+     * subtracted or subtracted, either first) the best is 38 lines. */
     const volatile Vec3f &sampledEnd = *to;
     const volatile Vec3f &sampledStart = *from;
     endZ = to->z;

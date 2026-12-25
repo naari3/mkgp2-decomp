@@ -286,7 +286,11 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
  * so the saved registers go by cost; with it, 106 nodes, every cost 0, and
  * they go by number, as in the target. The long-lived values have only
  * 12 + 1 or 2 fixed neighbours in both, so it is not the merged-copy limit:
- * the 16 extra nodes come from the loop-invariant pass itself. */
+ * the 16 extra nodes come from the loop-invariant pass itself.
+ * 12-25 (lane 2, tools/helpers/formclimb.py, 384 forms without the pragma:
+ * ids/sorted order, walk and baseColor as structs or locals or the
+ * parameters, unsigned i/j, `id` local or not, const s/frames/matrix, rank
+ * cleared outside): none below the plain 104 lines. */
 #ifdef __MWERKS__
 #pragma opt_loop_invariants off
 #endif

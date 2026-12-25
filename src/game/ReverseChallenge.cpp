@@ -245,6 +245,8 @@ struct RCQuadEdges {
 #include "game/singleton/ScreenEffect.h"
 #include "game/singleton/DrawManager.h"
 
+#include "game/RaceGameSetup.h"
+
 clCGameWC::clCGameWC() {
     Vec3 pos;
     float camA, camB;
@@ -261,10 +263,7 @@ clCGameWC::clCGameWC() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     GetSpawnPosition(&pos, 0.0f, 0.0f, 0.0f);
     car = (clCarObject *)new RCPlayerCar(&pos, g_characterId);
     car->SetPosition(&pos);
@@ -312,10 +311,7 @@ clCGameWC::clCGameWC() {
 
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
-static inline bool IsIdleInput(float accel, float brake)
-{
-    return accel < 0.1f && brake < 0.1f;
-}
+#include "game/ChallengeInput.h"
 
 int clCGameWC::Update()
 {
@@ -351,7 +347,7 @@ int clCGameWC::Update()
         brake = input->GetBrake();
         steer = input->GetSteering();
         holding = false;
-        if (IsIdleInput(a, brake) && IsRaceStarted()) {
+        if (Input_IsIdle(a, brake) && IsRaceStarted()) {
             holding = true;
         }
         if (HandleBrakeInput(holding) == 1) {
@@ -511,6 +507,8 @@ void clCGameWC::Draw()
     }
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameWC::~clCGameWC()
 {
         if (g_weatherSystem) {
@@ -531,15 +529,7 @@ clCGameWC::~clCGameWC()
         delete hud;
         if (dirLine)
             MemoryManager_TimedFree(dirLine);
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_drawManager;

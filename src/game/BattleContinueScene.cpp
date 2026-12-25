@@ -54,7 +54,6 @@ class clRankLog;
 extern "C" {
 #include "game/clFlowItem.h"
 #include "game/clFlow.h"
-extern clRankLog *g_rankLog;
 #include "game/CreditMgr.h"
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);

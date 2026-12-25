@@ -758,9 +758,7 @@ unsigned int g_rivalRunCamInterest[3];
 
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
-static inline bool IsIdleInput(float accel, float brake) {
-    return accel < 0.1f && brake < 0.1f;
-}
+#include "game/ChallengeInput.h"
 
 int clCGameRB::Update()
 {
@@ -785,7 +783,7 @@ int clCGameRB::Update()
         }
         brake = input->GetBrake();
         flag = false;
-        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) {
+        if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) {
             flag = true;
         }
         if (HandleBrakeInput(flag) == 1) {
@@ -1525,6 +1523,8 @@ static inline void RRDestroyRival(RIRival *rival)
     }
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameRB::~clCGameRB()
 {
     {
@@ -1548,15 +1548,7 @@ clCGameRB::~clCGameRB()
         delete environment;
         delete hud;
         delete participants;
-        ItemObjectManager_Reset();
-        VfxSlotMgr_Shutdown();
-        ClRomTable_PurgeAll();
-        RankingTable_Init(GetRaceContextPtr());
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
-        SceneDrawList_Reset();
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete g_courseData;
@@ -1601,6 +1593,8 @@ static inline int RIGetChara() { return (int)g_characterId; }
 #include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 
+#include "game/RaceGameSetup.h"
+
 clCGameRB::clCGameRB() {
     Vec pos;
     float camA, camB;
@@ -1638,10 +1632,7 @@ clCGameRB::clCGameRB() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
@@ -1747,7 +1738,11 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * the reload of `info` (4 lines); the target has both after. With
          * the literal and no volatile, plain statements give hold, zero,
          * store, ..., speed, compare; an inline taking (hold, boost) or
-         * (boost, hold) loads the speed first. */
+         * (boost, hold) loads the speed first.
+         * 12-25 (lane 1): tools/helpers/formclimb.py over 1867 forms (hold,
+         * speed and zero as locals, const references, `const unsigned int &`,
+         * const pointers; statement orders; `fast` as if / bool / ternary /
+         * helpers): best 6 lines. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;

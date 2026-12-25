@@ -881,7 +881,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
  * Going through an inline function is what makes the compiler initialise
  * them at run time; the product itself is folded. */
 
-static inline float DegToRad(float deg) { return deg * 0.017453292f; }
+#include "game/DegToRad.h"
 
 extern "C" {
 

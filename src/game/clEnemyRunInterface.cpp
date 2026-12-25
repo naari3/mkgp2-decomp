@@ -95,7 +95,7 @@ extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
 static inline float Tuned(float v) { return v; }
-static inline float DegToRad(float deg) { return deg * 0.017453292f; }
+#include "game/DegToRad.h"
 static inline void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;
@@ -1417,7 +1417,11 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
      * out, the helper behind a second inline (returning unsigned char, bool
      * or int), and the helper as if/else, as a conditional or as a
      * comparison. `== 1` gives 345. A helper with a result variable gives
-     * 343 with the zero in r6 and `beq` over the set. */
+     * 343 with the zero in r6 and `beq` over the set.
+     * 12-25, 900 more forms (helper as result variable, argument and return
+     * types, 20 ways to test it): `if (HasCollisionFlag(...) & 0xFF)` matches
+     * as well, an int result tested `> 0` is one branch off (ble); every
+     * plain truth test is folded. */
     switch (HasCollisionFlag(flags, 0x10000000ULL)) {
     case 0:
         break;

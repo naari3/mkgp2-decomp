@@ -31,7 +31,7 @@ void clTitleDisp2_Unload(void);
 extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
 class clRankLog;
-extern clRankLog *g_rankLog;
+#include "game/singleton/RankLog.h"
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
 void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);

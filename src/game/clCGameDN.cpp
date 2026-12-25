@@ -255,6 +255,8 @@ inline TimerDisplay::TimerDisplay(int input) {
     digits[6] = SpriteHandle_CreateDefault(&desc, 4);
 }
 
+#include "game/RaceGameSetup.h"
+
 clCGameDN::clCGameDN() {
     Vec pos;
     float camA, camB;
@@ -301,10 +303,7 @@ clCGameDN::clCGameDN() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCC(), 0, 1, 7, 0, 0);
@@ -365,6 +364,8 @@ clCGameDN::clCGameDN() {
     SetRumbleOutput(1, 1);
 }
 
+#include "game/RaceGameTeardown.h"
+
 clCGameDN::~clCGameDN() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
@@ -405,15 +406,7 @@ clCGameDN::~clCGameDN() {
     if (lines[0] != 0) {
         delete lines[0];
     }
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    RankingTable_Init(GetRaceContextPtr());
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
-    SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
+    RaceGame_ReleaseManagers();
     SpriteHandle_ResetAll();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();

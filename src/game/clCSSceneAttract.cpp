@@ -184,7 +184,6 @@ void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
 int CObj_GetInterest(clCamera *cam, void *out);
 int CObj_GetEyePosition(clCamera *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
-void HSD_JObjSetupMatrixSub(void *jobj);
 #include "game/ItemEffectBus.h"
 void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
@@ -1088,28 +1087,7 @@ struct CourseCamAnim {
 };
 
 
-static inline unsigned char JObjMtxIsDirty(void *j) {
-    if (j == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    unsigned int flags = ((HSD_JObj *)j)->flags;
-    unsigned char dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
-
-static inline void JObjSetupMatrix(void *j) {
-    if (j == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (j != 0) {
-        if (JObjMtxIsDirty(j)) {
-            HSD_JObjSetupMatrixSub(j);
-        }
-    }
-}
+#include "game/JObjInline.h"
 
 static inline void CamAnim_SetFrame(CourseCamAnim *c, float f) {
     if (c->frame < 0.0f || f < 0.0f) {
@@ -1266,7 +1244,7 @@ inline void VObjPair::Update() {
 }
 
 static inline void *JObjGetMtxPtr(void *j) {
-    JObjSetupMatrix(j);
+    HSD_JObjSetupMatrix((HSD_JObj *)j);
     return (char *)j + 0x44;
 }
 
@@ -1513,7 +1491,7 @@ inline void clCSPartsExplain::Update() {
         this->jobjs[i] = ResolveJointByName(this->scene, (char *)g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
-            JObjSetupMatrix(jobj);
+            HSD_JObjSetupMatrix((HSD_JObj *)jobj);
             VObjD_SetMtx(this->objs[i], ((HSD_JObj *)jobj)->mtx);
             if (this->hidden[i]) {
                 TornadoEffect_ResumeTireEffect(this->objs[i]->effect, 0.0f);
@@ -2759,7 +2737,7 @@ void clCSPartsSales2::Update() {
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
                     void *jobj = ResolveJointByName(this->models[this->mode], (char *)this->script[this->scriptIdx].joint);
                     if (jobj != 0) {
-                        JObjSetupMatrix(jobj);
+                        HSD_JObjSetupMatrix((HSD_JObj *)jobj);
                         Mtx44_GetTranslation_RowMajor(&pos, ((HSD_JObj *)jobj)->mtx);
                         Vec3_Copy(&((DrawEffect *)eff)->pos, &pos);
                     }
@@ -2829,7 +2807,7 @@ void clCSPartsSales2::Update() {
                     int col;
                     Mtx44_GetTranslation_RowMajor(&from, this->mtx[i]);
                     yaw0 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
-                    JObjSetupMatrix(jobj);
+                    HSD_JObjSetupMatrix((HSD_JObj *)jobj);
                     PSMTXCopy(((HSD_JObj *)jobj)->mtx, this->mtx[i]);
                     Mtx44_GetTranslation_RowMajor(&to, this->mtx[i]);
                     yaw1 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);

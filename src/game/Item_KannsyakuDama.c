@@ -57,10 +57,7 @@ static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *su
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        sub->u14.tether = 0.0f;
-        sub->u18.tetherScale = self->scale;
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -176,8 +173,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         Item_React(self, 0);
         return;
     case 4:
-        RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-        Item_HitOffKeepTarget(self, &sub->target);
+        Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
         Item_React(self, 3);
         return;
     case 5:

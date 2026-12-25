@@ -34,7 +34,6 @@ class clRankLog;
 extern "C" {
 extern void CardRegister_Session_Tick(void);
 extern void RankLog_UpdatePerFrame(void *);
-extern clRankLog *g_rankLog;
 struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
 extern void HSD_FObjForceLinearInterp(int);

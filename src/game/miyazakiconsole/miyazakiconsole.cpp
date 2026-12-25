@@ -18,8 +18,7 @@ extern int vsprintf(char *buf, const char *fmt, va_list ap);
 extern char *strncat(char *, const char *, unsigned long);
 #include "game/Profiler.h"
 extern void *memset(void *, int, unsigned long);
-extern void HSD_Free(void *);
-extern void *HSD_MemAlloc(unsigned long);
+#include "sysdolphin/baselib/memory.h"
 
 /* Under the unit's -inline deferred the functions are generated last
  * to first: Printf, Flush, Clear, Free, Init in .text. */

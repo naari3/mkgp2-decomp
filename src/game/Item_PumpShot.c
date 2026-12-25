@@ -200,8 +200,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                         (float *)&localPos, (float *)&localVel);
-        self->rotation.y = Vec3_ToYaw(&self->velocity);
-        ItemTracker_SetTrackPhase(self, 0);
+        Item_FaceVelocityOffTrack(self);
         sub->timers[1] = 5;
         break;
     case 5:
