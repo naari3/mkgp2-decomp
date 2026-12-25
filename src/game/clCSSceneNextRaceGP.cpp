@@ -34,6 +34,13 @@ extern "C" {
 #include "game/singleton/RankLog.h"
 
 struct clCSSceneNextRaceGP : clSceneInterface {
+    /* state: shows one FlowPanel message, then is done */
+    enum State {
+        STATE_INTRO = 0,
+        STATE_MESSAGE = 1,   /* until the panel has closed */
+        STATE_OUTRO = 2,
+        STATE_DONE = 3
+    };
     int state;
     float time;
     FlowPanel *panel;
@@ -58,28 +65,28 @@ void clCSSceneNextRaceGP::Update() {
     if (done == 1) {
         return;
     }
-    if (state == 3) {
+    if (state == STATE_DONE) {
         done = 1;
         return;
     }
     switch (state) {
-    case 0:
+    case STATE_INTRO:
         if (time >= 30.0f) {
             time = 0.0f;
-            state = 1;
+            state = STATE_MESSAGE;
             clFlowKart_SetupTextLayout(panel, 0xD);
         }
         break;
-    case 1:
+    case STATE_MESSAGE:
         if (panel->state == FlowPanel::STATE_CLOSED) {
             time = 0.0f;
-            state = 2;
+            state = STATE_OUTRO;
         }
         break;
-    case 2:
+    case STATE_OUTRO:
         if (time >= 30.0f) {
             time = 0.0f;
-            state = 3;
+            state = STATE_DONE;
         }
         break;
     }
@@ -99,7 +106,7 @@ void clCSSceneNextRaceGP::Destroy() {
 }
 
 inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
-    state = 0;
+    state = STATE_INTRO;
     time = 0.0f;
     panel = 0;
     panel = new FlowPanel;
