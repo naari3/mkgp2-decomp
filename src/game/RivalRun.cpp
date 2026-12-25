@@ -726,7 +726,7 @@ struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/MiniGame.h"
-extern void PathManager_UpdateAll(PathManager *);
+#include "game/PathManager.h"
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
 #ifdef __MWERKS__

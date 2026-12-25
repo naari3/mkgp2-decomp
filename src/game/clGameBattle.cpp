@@ -632,9 +632,8 @@ signed char AIItemSlot_GetItemUse(int slot);
 #include "game/clObjCollChecker.h"
 #include "game/ItemSelect.h"
 
-float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);
+#include "game/PathManager.h"
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
-void PathManager_UpdateAll(PathManager *path);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
