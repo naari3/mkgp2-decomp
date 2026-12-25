@@ -39,7 +39,7 @@ BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
 void SceneFlow_InitCleanupList();
-void SceneFlow_SetCleanupTag(int);
+#include "game/SceneFlow.h"
 void *OSGetArenaHi();
 void *OSGetArenaLo();
 void *OSInitAlloc(void *, void *, int);
