@@ -149,7 +149,7 @@ struct InputManager;
 extern "C" {
 
 #include "game/clGame.h"
-extern unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 #include "game/PlayerData.h"
 #include "game/SpriteGroupCreate.h"
 }
@@ -175,10 +175,8 @@ extern "C" {
 
 
 
-void SpriteHandle_DrawAllLayersThunk2();
 void* TextRenderer_GetInstance();
 void TextRenderer_Draw(void*,TextManager*,int);
-unsigned char SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
@@ -234,7 +232,6 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
  * rightArrow and stats[3]. */
 
 extern "C" {
-extern int ReleaseResource(int id);
 
 
 }

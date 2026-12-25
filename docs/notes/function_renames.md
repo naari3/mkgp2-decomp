@@ -3152,3 +3152,4 @@ callers stay void *.
 2026-12-25 (lane 1): DList_SetupVtxLayout: 3 declaration(s) now take the definition's form `void DList_SetupVtxLayout(VtxDesc *verts)` (all of them).
 2026-12-25 (lane 1): Course_GetPreviewAnimId: 2 declaration(s) now take the definition's form `short Course_GetPreviewAnimId(int cup, int round, int second)`; kept as they were (the definition's form changes their code or does not compile there): clFlowGpPlease.cpp.
 2026-12-25 (lane 1): srand: 2 declaration(s) now take the definition's form `void srand(unsigned int seed)` (all of them).
+2026-12-25 (lane 1): src/game/SpriteHandle.cpp: 6 file(s) include game/SpriteHandle.h instead of their own copies of its functions' declarations (CardCreate_Page.cpp, CardSetupFlowDraw.cpp, EnmyFaceEffect.cpp, clFlowChara.cpp, clFlowKart_Init.c, clMnCardT0.cpp); extab renames renumbered in Rand.c.

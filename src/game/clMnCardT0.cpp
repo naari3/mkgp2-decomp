@@ -15,11 +15,10 @@ int g_cardMenuStep;
 void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int);
 void clMnPopupManager_Load(int);
-unsigned char PreloadResource(int);
+#include "game/SpriteHandle.h"
 void clMnPopupManager_Free();
 void clMnYesNoManager_Free();
 void CardName_ReleaseTexture();
-void SpriteHandle_DrawAllLayersThunk2();
 void clMnPopupManager_Draw();
 void clMnYesNoManager_Draw();
 void HSD_StateInvalidate(int);
