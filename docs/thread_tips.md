@@ -7244,6 +7244,7 @@ const pointer / const reference / value for parameters and locals):
 | KartMovement_Init without the unroll limit: product as a function, a member, with the source pointer passed in | 4600 | 20 lines: the row pointer is set after the two trig calls (r7), the target has it before them (r30) |
 | clDNStartDino Hinoko::Spawn: the step per component as an inline (value, reference and pointer parameters) | 3800 | 12 lines: the product takes the velocity's register, not the scale's |
 | EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
+| clMrrDisp2 CalcCenter projection copy (lane 1) | 1556 | 12 lines (end.y / end.z in f6/f7 swapped) |
 | PhysicsState HasCollisionFlag switch | 30 | none |
 | clDNStartDino SetEmberPosition | 72 | none |
 | BootDispatcher.cpp without its file-wide pragma | 226 | 19 lines, all in BootDispatcher(): `BackupData *const calibration` gives the kept config address; the error block's constants (`li r4, 1` before `li r0, 99`) and one `srwi` against `rlwinm` in the camera option stay |
