@@ -3176,3 +3176,4 @@ callers stay void *.
 2026-12-25 (lane 1): src/sysdolphin/baselib/mobj.c: 1 file(s) include sysdolphin/baselib/mobj.h instead of their own copies of its functions' declarations (clSea.cpp).
 2026-12-25 (lane 1): src/game/ShellPile.c: 2 file(s) include game/ShellPile.h instead of their own copies of its functions' declarations (EggItem.c, GabyouItemUpdate.cpp).
 2026-12-25 (lane 1): src/game/MiniGame.c: 2 file(s) include game/MiniGame.h instead of their own copies of its functions' declarations (BiribiriLand.cpp, CoinChallenge.cpp).
+2026-12-25 (lane 1): src/game/ItemShowcase.cpp: 2 file(s) include game/ItemShowcase.h instead of their own copies of its functions' declarations (DbgMenu.cpp, TaMode_FrameUpdate.cpp).

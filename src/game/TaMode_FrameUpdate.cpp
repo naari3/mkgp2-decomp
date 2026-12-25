@@ -185,7 +185,7 @@ int g_taRandSeed;
 extern clLineManager *g_courseData;
 extern class clShadow *g_raceCamera;
 
-void ItemShowcase_dtor(void *p, int flag);
+#include "game/ItemShowcase.h"
 #include "game/Tachometer.h"
 void HitMessageOverlay_Destroy(void);
 #include "game/ItemObjectManager.h"
