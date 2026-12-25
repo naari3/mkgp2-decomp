@@ -78,9 +78,7 @@ void SpriteHandle_RecomputeCull(int sprite);
 
 #include "game/types/SpriteBox.h"
 
-static inline clTimerDisp *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
-}
+#include "game/singleton/TimerDisp.h"
 
 #include "game/singleton/RankLog.h"
 

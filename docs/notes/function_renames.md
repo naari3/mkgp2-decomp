@@ -1650,6 +1650,20 @@ fail on the same number of hunks as before (2, 3, 2, 3, 3, 2);
 clCSScenePlayDemo.cpp, clFlowItem.cpp and clFlowTitle.cpp still apply.
 No patch names one of the old accessors.
 
+## Clock accessor and member calls (12-25 00:40Z, fable thread)
+
+Inline functions only. `ItemMsg_Get` (ContinueScene_private.h,
+NetJoin_private.h, resultscene_shared.h) and clFlowItem.cpp's
+`GetTimerDisp` are `TimerDisp_GetOrCreate` in game/singleton/TimerDisp.h
+(BattleContinueScene.cpp and clCSSceneAccoladeTA_types.h keep
+`ItemMsg_Get`, clFlowCard.cpp keeps `GetFader`). Removed in favour of
+the class's member function: `PopupSprite_SetScale`, `PresentationScale`,
+the file-local `SetScale` of clFlowCup.cpp and clFlowRound.cpp
+(`Sprite::SetScale`), the three-argument `FKSetSpritePos`
+(`Sprite::SetPos`), `RSDetail_Done` (`ChoicePanel::Closed`). Of the
+changed units the port patches only clFlowItem.cpp, and that patch
+still applies; no patch names a removed helper.
+
 ## Input quantizing inline folded (12-25 00:10Z, fable thread)
 
 Inline functions only. `QuantizeBroadcastInput` (PCBCheck.c),

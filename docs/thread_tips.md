@@ -7023,6 +7023,39 @@ adjacent, is the home.
   on the same section hashes; the same for written-out reads, one
   singleton at a time per unit.
 
+## Free inlines that repeat a member function; the shared clock accessor (12-25 00:40Z, fable thread)
+
+- A file-local `static inline void X(Sprite *s, float k) { s->scaleX = k;
+  s->scaleY = k; }` next to `Sprite::SetScale(float)` in the class is
+  the member function written a second time. Calling the member gives
+  the same object everywhere it was tried: clFlowCup.cpp (both
+  `SetScale` overloads), clFlowItem.cpp `PresentationScale`,
+  clFlowRound.cpp `SetScale`, `PopupSprite_SetScale` (ChoicePanelInline.h,
+  resultscene_shared.h), `FKSetSpritePos` with three arguments
+  (`Sprite::SetPos`), `RSDetail_Done` (`ChoicePanel::Closed`). The scan:
+  normalise the free inline's body with the first parameter's `p->`
+  removed and compare it with the one-line member bodies of that
+  parameter's class. It finds no more in the tree now
+  (ItemSelectChildSprite's `SetItemScale` is on another class and
+  differs with Sprite's member).
+- `TimerDisp_GetOrCreate` (game/singleton/TimerDisp.h) is the
+  get-or-create read of g_flowCardFader. Copies that already stood in a
+  header (ContinueScene_private.h, NetJoin_private.h,
+  resultscene_shared.h) and clFlowItem.cpp's `GetTimerDisp` use it.
+  BattleContinueScene.cpp's own `ItemMsg_Get` does not: with the inline
+  coming from the header its three uses get another value in one byte
+  of each extab action (8 instead of 16; .text is the same). So an
+  inline that contains `new` is not always free to move between the
+  unit and a header; compare extab, not only .text. Not tried:
+  clFlowCard.cpp, clMnCardT01.h (other lane), the written-out reads in
+  CardCreditFlow.cpp and RaceHudDraw.cpp, clCSSceneAccoladeTA_types.h.
+- After header changes of this kind tools/fix_at_keys.py can skip a unit
+  ("would lose", "has no @N in the raw object"). Then run
+  `tools/data_key_check.py --write`, rebuild, repeat until `fixable 0`,
+  and `tools/extab_renumber.py --write UNIT` for the units it calls
+  RISKY; main.dol stays the same throughout, the checks are what show
+  it.
+
 ## The two forms of the joint tree accessors (12-25 00:08Z, fable thread)
 
 - game/JObjNav.h has `return jobj == 0 ? 0 : jobj->child;` (next, parent

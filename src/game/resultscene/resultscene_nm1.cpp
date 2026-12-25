@@ -138,7 +138,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     ReleaseResource(0x1ad9);
     ReleaseResource(0x1ada);
     ReleaseResource(0x152c);
-    ItemMsg_Get()->SetTime(-1.0f);
+    TimerDisp_GetOrCreate()->SetTime(-1.0f);
 }
 
 void clCSPartsGetTitle::Update() {
@@ -248,7 +248,7 @@ void clCSPartsGetTitle::Update() {
         }
         break;
     case 7:
-        if (s->timer >= 50.0f && RSDetail_Done(s->detail) == 1) {
+        if (s->timer >= 50.0f && s->detail->Closed() == 1) {
             s->state = 8;
             s->timer = 0.0f;
         }
@@ -276,7 +276,7 @@ void clCSPartsGetTitle::Update() {
     }
     SpriteHandle_RecomputeCull(s->sprite);
     RumbleUpdate();
-    ItemMsg_Get()->SetTime(s->scale);
+    TimerDisp_GetOrCreate()->SetTime(s->scale);
 }
 
 /* The sprite groups of the three title-result animations. In .sdata they

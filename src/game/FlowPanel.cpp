@@ -364,7 +364,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     this->mode=entry->mode;
     if (this->labelA) this->labelA->SetupAnim(0x10,1,0);
     else this->labelA=new Sprite(0x10,1,0);
-    FKSetSpritePos(this->labelA,g_flowKartPositions[0].x,g_flowKartPositions[0].y);
+    this->labelA->SetPos(g_flowKartPositions[0].x, g_flowKartPositions[0].y);
     this->labelA->layer=this->layer;
     this->texts[0]->SetTexture(entry->text[0]);
     this->texts[1]->SetTexture(entry->text[1]);
@@ -469,7 +469,7 @@ void FlowPanel::SetLayer(int v) {
 
 void FlowPanel::SetPos(float x, float y) {
     FKPosition p;
-    if (this->labelA) FKSetSpritePos(this->labelA,x,y);
+    if (this->labelA) this->labelA->SetPos(x, y);
     if (this->mode == 1) {
         p = FKOffset(x, y, g_flowKartPositions[1]);
         FKPlaceText(this->texts[0], p);

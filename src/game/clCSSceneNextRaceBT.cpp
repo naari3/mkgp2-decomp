@@ -170,7 +170,7 @@ void clCSSceneNextRaceBT::Update() {
     } else {
         UiSE_CountdownTick((int)t);
     }
-    ItemMsg_Get()->SetTime(t);
+    TimerDisp_GetOrCreate()->SetTime(t);
     time += 1.0f;
 }
 
