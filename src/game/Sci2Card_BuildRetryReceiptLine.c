@@ -1,5 +1,6 @@
 #define SCI2CARDRW_OWNER
 #include "game/Sci2CardRW.h"
+#include "game/CardTrack.h"
 extern "C" {
 #include "game/types/text_word.h"
 #include "game/GameIds.h"
@@ -721,7 +722,7 @@ unsigned char Sci2Card_WriteTrackData_PollState(void) {
     }
     card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
-        g_cardCmdResult = card_send_track_data(card, g_cardTrackBuf, 0x45, 0);
+        g_cardCmdResult = card_send_track_data(card, g_cardTrackBuf, CARD_TRACK_BYTES, 0);
         return 0;
     }
     if (Sci2Card_IsIdleOrExhausted(card) == 1) {
@@ -746,7 +747,7 @@ unsigned char Sci2Card_WriteTrackData_StartFlow(void) {
         return 1;
     }
     card_pack(&g_playerData, g_cardTrackBuf, 1);
-    g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), g_cardTrackBuf, 0x45, 0);
+    g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), g_cardTrackBuf, CARD_TRACK_BYTES, 0);
     return 1;
 }
 static inline unsigned char Eject_IsPending(void) {
@@ -891,7 +892,7 @@ static inline void CardSM_WriteStart(void)
         return;
     }
     card_pack(&g_playerData, g_cardTrackBuf, 1);
-    g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), g_cardTrackBuf, 0x45, 0);
+    g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), g_cardTrackBuf, CARD_TRACK_BYTES, 0);
 }
 
 static inline unsigned char CardSM_WritePoll(void)
@@ -907,7 +908,7 @@ static inline unsigned char CardSM_WritePoll(void)
     }
     card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
-        g_cardCmdResult = card_send_track_data(card, g_cardTrackBuf, 0x45, 0);
+        g_cardCmdResult = card_send_track_data(card, g_cardTrackBuf, CARD_TRACK_BYTES, 0);
         return 0;
     }
     if (Sci2Card_IsIdleOrExhausted(card) == 1) {
@@ -1242,7 +1243,7 @@ unsigned char card_read_state_machine(void)
         }
         if (Sci2Card_IsReplyOk(card) == 1) {
             g_cardInReader = 1;
-            memset(g_cardTrackBuf, 0, 0x45);
+            memset(g_cardTrackBuf, 0, CARD_TRACK_BYTES);
             Sci2Card_GetResponsePayload(card, g_cardTrackBuf);
             if (PlayerData_LoadFromCard(&g_playerData_p23, g_cardTrackBuf, 1) == 1) {
                 /* fakematch (hand): the copy is written base by base, and the 16

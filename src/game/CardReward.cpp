@@ -1,4 +1,5 @@
 #include "game/CardRewardPickersPrivate.h"
+#include "game/CardTrack.h"
 #include "game/GameIds.h"
 
 /* Card reward pickers and their tables (0x80209330..0x80209FA4), one file:
@@ -269,7 +270,7 @@ RewardItemList g_rewardItemLists[2] = {
 }
 
 void CardReward_RollRandomItem(void) {
-    char buf[0x45];
+    char buf[CARD_TRACK_BYTES];
     void *cards[4] = {0, 0, 0, 0};
     cards[0] = buf;
     card_pack(&g_playerData, buf, 1);

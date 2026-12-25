@@ -10,6 +10,7 @@
  * (-rostr; the names of 8 bytes or less are this unit's .sdata2). The
  * decoders and the checksum keep C linkage. */
 #include "game/GameIds.h"
+#include "game/CardTrack.h"
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
@@ -486,7 +487,7 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
     sum = 0;
     bitpack_read_field_by_name(&pack, "CHECKSUM", &checksum, 0);
     bitpack_write_field(&pack, 0, "CHECKSUM", 0);
-    for (i = 0; i < 0x45; i++) {
+    for (i = 0; i < CARD_TRACK_BYTES; i++) {
         sum += *p++;
     }
     bitpack_write_field(&pack, checksum, "CHECKSUM", 0);
@@ -524,7 +525,7 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
     u8 result;
     int version;
     Bitpack *pack;
-    u8 copy[0x45];
+    u8 copy[CARD_TRACK_BYTES];
 
     DebugPrintf("******** card unpack **********\n");
     if (raw == 0) {
@@ -532,20 +533,20 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
         return 0;
     }
     result = 0;
-    memcpy(copy, raw, 0x45);
+    memcpy(copy, raw, CARD_TRACK_BYTES);
     version = Card_VerifyChecksum(dest, copy);
     if (version < 0) return 0;
-    memcpy(copy, raw, 0x45);
+    memcpy(copy, raw, CARD_TRACK_BYTES);
     if (version >= 0) {
       if (version == 0) {
         pack = new Bitpack(g_cardFieldsV0, 0x37, copy, 0);
-        if (bitpack_get_used_bytes(pack) <= 0x45)
+        if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
             result = card_unpack_v1(dest, pack, publish);
         dest->remain = 0;
         if (publish == 1) g_playerData.locTestCard = 1;
       } else if (version == 1) {
         pack = new Bitpack(g_cardFieldsV1, 0x40, copy, 0);
-        if (bitpack_get_used_bytes(pack) <= 0x45)
+        if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
             result = CardSaveData_Parser(dest, pack, publish);
       } else {
         DebugPrintf("no card data\n");
@@ -558,7 +559,7 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
     DebugPrintf("card memory %d(byte) %d(bit) remain %d(bit)\n", bitpack_get_used_bytes(pack),
                 bitpack_get_used_bits(pack), 0x228 - bitpack_get_used_bits(pack));
     /* The original overflow path returns before releasing pack. */
-    if (bitpack_get_used_bytes(pack) > 0x45) return 0;
+    if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) return 0;
     MemoryManager_TimedFree(pack);
     if (publish == 1 && result == 1) {
         dest->volumeFlag = 1;

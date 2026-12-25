@@ -20,6 +20,7 @@ void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
 unsigned int strlen(const char *s);
 #include "game/Debug.h"
+#include "game/CardTrack.h"
 int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
                 unsigned short txSize, void *port);
 int AmUart_SetMaxRead(int ch, int arg);
@@ -364,7 +365,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (len <= 0 || len > 0x45) {
+    if (len <= 0 || len > CARD_TRACK_BYTES) {
         return 0;
     }
     if (data == 0) {
@@ -391,7 +392,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
 
 void Sci2Card::GetResponsePayload(void *payload)
 {
-    memcpy(payload, m_rxBuf + 6, 0x45);
+    memcpy(payload, m_rxBuf + 6, CARD_TRACK_BYTES);
 }
 
 /* Fail the link on purpose: queue nothing and park in state 3, as if the
