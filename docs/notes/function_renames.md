@@ -1661,6 +1661,24 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Item hit inlines (12-25 01:10Z, fable thread)
+
+No function renamed. 49 item units call `Item_HitOn` / `Item_HitOff`
+(game/ItemHitInline.h) where they wrote the tracker lock calls and the
+`hitState` store out, and 48 call `Item_Dispose` (game/ItemDispose.h)
+for the done state's two calls (MukadeItem.c is one of them; its patch
+still applies). Port patches: GabyouItem.cpp and
+objview/Item_MameBlock.c still apply; GabyouItemHeld.cpp and
+Item_HigeMissile.c fail on the same hunks as before (3 and 2).
+
+## Item state inlines (12-25 01:05Z, fable thread)
+
+No function renamed. 59 item units call `Item_SetState`, `Item_React`
+and `Item_NextStep` (game/ItemStateInline.h) where they wrote the
+stores out. Port patches: GabyouItem.cpp, MukadeItem.c and
+objview/Item_MameBlock.c still apply; GabyouItemHeld.cpp and
+Item_HigeMissile.c fail on the same hunks as before (3 and 2).
+
 ## Item_Finish, second round (12-25 00:45Z, fable thread)
 
 No function renamed. 37 more item units call `Item_Finish` where they
@@ -3028,3 +3046,5 @@ callers stay void *.
 2026-12-25 (lane 1): one prototype form, SpriteSlot.h's: SpriteSlot_SetMatrixSourceEnabled_WithReseed, SpriteSlot_TickAnim, SpriteSlot_SetScale, SpriteSlot_SetJointVisibilityByName (the tornado fragments had `void ()`), SpriteSlot_SetAnimFrameAndApplyScale (GabyouItemHeld keeps `signed char frame`: an `int` there changes its code), SpriteSlot_InitNonLoop (HeartCompoundItem and Item_SuperStar keep `unsigned char id`, same reason). BoomerangItem.c and TornadoItem.c gained extab renames. SpriteSlot_SetTransform: Item_Pooka, Item_Tick_Killer2Shot and ti_launch.inc now use the header form (`const Vec *`); the callers that declare `Vec` by value keep it (passing a copy is their code).
 2026-12-25 (lane 1): DbgScene_CopyMatrix3x4Transpose: every caller uses the header's `(void *dst, float src[4][4])` (Item_Tick_Magnet passes `m`, PowItem casts its float[16], GabyouItemHeld passes `jointMatrix.m`); Item_Tick_Magnet.c and PowItem.c gained extab renames.
 2026-12-25 (lane 1): RenderObj_UseItem: ChallengeDemoShell and clCGameDK take the definition's `int (KartDriver *, unsigned char, unsigned char)`; KartItem.h, car.cpp, clEnemyItemDegu, clCGameDN and TaMode_FrameUpdate_private.h keep `unsigned char` returns (and `int` parameters in three): the definition's form changes their code.
+2026-12-25 (lane 1): DrawEffect_ItemHitBurst_Spawn / DrawEffect_ItemHitOriented_Spawn: callers take the definition's `(Vec *, Vec *, signed char)` (GabyouItemUpdate, Item_NazoNoTamago, ItemObject_ChainShellPair, GabyouTriple, ti_active.inc, ti_lock_on.inc); left: DrawEffectCallbacks.h's MWCC by-value Burst view and its `int` Oriented line (also in byvalue/DrawEffect_ItemHitOriented_Spawn.h), EggItem.c's `float *` view: the definition's form changes their code.
+2026-12-25 (lane 1): the definition's prototype form in more files: SoundMgr_Stop (`int (unsigned int)`, all), SoundMgr_SetVolume (`int (unsigned int, int)`; clPacnflower keeps `unsigned char`), SoundMgr_SetPan (`int (unsigned int, unsigned char)` in clPacnflower; mapeffect and SoundMgr_SE.c keep `int pan`), SoundMgr_StopSE_OrSpecial (SoundMgr_SE.h's, all), AllocArray (`unsigned long`; Sci2Card keeps `unsigned int`), KartMovement_EquipItem (`int (KartDriver *, int)`; KartItem.h and clEnemyItemDegu keep `unsigned char`). Item_Kumo.c gained extab renames. Each file left changes its code with the definition's form.

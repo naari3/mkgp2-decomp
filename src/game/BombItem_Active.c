@@ -46,6 +46,9 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -135,8 +138,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
@@ -158,8 +160,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
@@ -172,9 +173,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -213,20 +212,14 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 0;
+            Item_HitOff(self);
+            Item_React(self, 0);
             return;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
+            Item_HitOff(self);
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -236,17 +229,12 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (self->subStep == 1) {
@@ -264,23 +252,18 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                     }
                 }
             } else {
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 9;
+                Item_HitOff(self);
+                Item_React(self, 9);
                 return;
             }
         }
         if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (w->fx[0] != 0) {
                 w->fx[0]->finished = 1;
             }
             w->fx[0] = 0;
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
         }
         break;
     }
@@ -301,8 +284,7 @@ void BombItem_Update(ItemObject *item)
         item->sprite.flags = 4;
         item->hitPriority = 3;
         item->hitState = ITEMHIT_OFF;
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         BombItem_TickActive(item, (BombWork *)work);
@@ -348,8 +330,7 @@ void BombItem_Update(ItemObject *item)
     case ITEM_STATE_DONE:
         if (work->fx) ((ItemObject *)work->fx)->step = 1;
         work->fx = 0;
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

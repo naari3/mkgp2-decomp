@@ -72,7 +72,7 @@ void SoundChannels_ClearAll(void);
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
-void KartMovement_EquipItem(struct KartDriver *obj, int item);
+int KartMovement_EquipItem(struct KartDriver *kart, int item);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
 struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *o);

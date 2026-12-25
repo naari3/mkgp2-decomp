@@ -18,7 +18,10 @@
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 
@@ -99,8 +102,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -121,8 +123,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
@@ -135,9 +136,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             sub->timers[0] = 900;
             ItemHitRegistry_AddEntry(self);
@@ -182,21 +181,16 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 break;
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (hit == 1) {
                 sub->directHit = 1;
             } else {
                 sub->directHit = 0;
             }
             if (hit != 4) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 0;
+                Item_React(self, 0);
             } else {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 3;
+                Item_React(self, 3);
             }
             return;
         case 5:
@@ -208,17 +202,12 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (self->subStep == 1) {
@@ -233,19 +222,14 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                     self->subStep = 2;
                 }
             } else {
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 9;
+                Item_HitOff(self);
+                Item_React(self, 9);
                 return;
             }
         }
         if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_HitOff(self);
+            Item_Dispose(self);
         }
         break;
     }
@@ -313,8 +297,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
                 sub->u00.directHit = Rand_RangeIntMax(15) % 3;
             }
         }
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_NazoNoTamago_HeldThrown(self, sub);
         break;
@@ -341,8 +324,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

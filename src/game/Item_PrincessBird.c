@@ -129,6 +129,9 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 
@@ -144,8 +147,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -168,8 +170,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 Item_Finish(self);
@@ -184,9 +185,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 0);
@@ -228,21 +227,16 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (hit == 1) {
                 sub->u00.directHit = 1;
             } else {
                 sub->u00.directHit = 0;
             }
             if (hit != 4) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 0;
+                Item_React(self, 0);
             } else {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 3;
+                Item_React(self, 3);
             }
             return;
         case 3:
@@ -262,8 +256,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 0.0f;
@@ -272,41 +265,28 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 snd2 = self->position;
                 SoundMgr_PlaySE_Positional(0xAE, &snd2, 0);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAE, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 7;
+            Item_HitOff(self);
+            Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) &&
             self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_HitOff(self);
+            Item_React(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_HitOff(self);
+            Item_React(self, 5);
         }
         break;
     }
@@ -328,8 +308,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
         break;
@@ -359,8 +338,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

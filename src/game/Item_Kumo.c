@@ -109,7 +109,7 @@ struct DrawEffect;
 #include "game/ItemFinish.h"
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
+extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -431,6 +431,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 #include "game/ItemAlias.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
@@ -477,8 +480,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -501,8 +503,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->offset);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
@@ -518,9 +519,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
@@ -562,20 +561,13 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (hit == 1) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 0;
+                Item_React(self, 0);
             } else if (hit == 2) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 1;
+                Item_React(self, 1);
             } else {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 3;
+                Item_React(self, 3);
             }
             return;
         case 3:
@@ -594,44 +586,30 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 7;
+            Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) &&
             self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_HitOff(self);
+            Item_React(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_HitOff(self);
+            Item_React(self, 5);
         }
         break;
     }
@@ -671,8 +649,7 @@ void Item_Tick_Kumo(ItemObject *self)
         self->sprite.flags = 4;
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
         break;
@@ -708,8 +685,7 @@ void Item_Tick_Kumo(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

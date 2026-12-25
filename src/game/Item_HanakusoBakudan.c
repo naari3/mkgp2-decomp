@@ -102,6 +102,9 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -110,8 +113,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -123,8 +125,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 12));
                 Item_InitLaunchFromKart(1e+01f, 0.0f, self, &sub->anchor);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
@@ -140,9 +141,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
@@ -170,17 +169,12 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (collision != 4) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 0;
+                Item_React(self, 0);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -196,44 +190,30 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((int)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 7;
+            Item_HitOff(self);
+            Item_React(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 8;
+                Item_HitOff(self);
+                Item_React(self, 8);
             }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_HitOff(self);
+            Item_React(self, 9);
         }
         break;
     }
@@ -253,8 +233,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x70);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_HanakusoBakudan_Dropped(self, sub);
         break;
@@ -284,8 +263,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

@@ -428,7 +428,7 @@ void clMrrDisp2::SetPath(PathManager *path) {
             int slot = kart->slot;
             if (slot == GetDisplayBufferIndex()) continue;
             this->karts[i] = kart;
-            if (kart->chara > -1 && kart->chara < 13) {
+            if (kart->chara > -1 && kart->chara < CHARA_COUNT) {
                 this->markers[i] = new clMrrFace(kart, this->layer);
             }
         }

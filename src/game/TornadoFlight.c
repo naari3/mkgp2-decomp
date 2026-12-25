@@ -38,6 +38,7 @@ static const char tornadoHeldJoint2[] = "tornado_item_trunado_item2_joint";
 static const char tornadoHeldJoint3[] = "tornado_item_tornado_item3_joint";
 
 #include "src/game/tornado_fragments/ti_homing_child.inc"
+#include "game/ItemStateInline.h"
 
 #pragma exceptions on
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
@@ -58,8 +59,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         break;
     case 2:
         if (sub->common.timers[0] == 0) {
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
         }
         break;
     }
@@ -91,8 +91,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub)
         break;
     case 2:
         if (sub->common.timers[0] == 0) {
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
         }
         break;
     }

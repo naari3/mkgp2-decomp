@@ -29,6 +29,9 @@ extern "C" {
 extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern double sin(double);
 extern double cos(double);
 
@@ -72,9 +75,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
     switch (self->subStep) {
     case 0:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -119,12 +120,9 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 3:
         RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -140,18 +138,13 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, &normal, &pos)) {
@@ -163,15 +156,13 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->velocity.y = 0.0f;
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if (w->fx != 0) {
             w->fx->finished = 1;
         }
         w->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
     }
 }
 #ifdef __MWERKS__
@@ -206,8 +197,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         self->sprite.flags = 4;
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -232,8 +222,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                     sub->launch = 0;
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                     Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                    self->step++;
-                    self->subStep = 0;
+                    Item_NextStep(self);
                     break;
                 case 2:
                     sub->launch = 0;
@@ -287,8 +276,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
             sub->fx->finished = 1;
         }
         sub->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

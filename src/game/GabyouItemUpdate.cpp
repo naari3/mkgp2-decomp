@@ -34,9 +34,12 @@ int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPositio
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, signed char);
+extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, signed char strength) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, strength); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #ifdef __MWERKS__
@@ -164,9 +167,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
     case 2:
         switch (item->subStep) {
         case 0:
-            ItemTracker_AcquireLock(item);
-            ItemTracker_SetTrackPhase(item, 1);
-            item->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(item);
             item->sprite.castShadow = 1;
             context->timers[0] = 900;
             context->timers[1] = 0;
@@ -210,21 +211,15 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 if (collision == 1)
                     ItemHit_Dispatch(item, 0, 0, 0);
                 context->target = ItemTracker_GetTargetKart(item);
-                ItemTracker_ReleaseLock(item);
-                item->hitState = ITEMHIT_OFF;
-                item->state = ITEM_STATE_REACT;
-                item->step = ITEM_STEP_SETUP;
-                item->mode = 0;
+                Item_HitOff(item);
+                Item_React(item, 0);
                 return;
             }
         case 4:
             RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 3;
+            Item_HitOff(item);
+            Item_React(item, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(item, 1);
@@ -233,15 +228,12 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         if (context->timers[1] == 0)
             ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
             item->velocity.y = 2.0f;
             item->velocity.x *= 0.2f;
             item->velocity.z *= 0.2f;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 4;
+            Item_React(item, 4);
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, 0))
@@ -260,18 +252,13 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, 0.087266445f);
             }
         } else {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 9;
+            Item_HitOff(item);
+            Item_React(item, 9);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(item, context->timers[0], 0)) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
-            ItemObject_DecrementCategoryBudget(item);
-            SpriteSlot_Container_Free(item);
+            Item_HitOff(item);
+            Item_Dispose(item);
         }
         break;
     }
@@ -305,8 +292,7 @@ void GabyouItem_Update(ItemObject *item)
         }
         item->hitPriority = 4;
         item->hitState = ITEMHIT_OFF;
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouItem_TickActive(item, context);
@@ -335,8 +321,7 @@ void GabyouItem_Update(ItemObject *item)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

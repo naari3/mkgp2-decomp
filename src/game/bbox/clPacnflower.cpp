@@ -94,7 +94,7 @@ extern float PSVECSquareMag(Vec *);
 extern unsigned char SoundMgr_IsReady(int);
 extern unsigned char SoundMgr_Calc3DParams(int, Vec *, unsigned char *, unsigned char *, unsigned char *);
 extern void SoundMgr_SetVolume(int, unsigned char);
-extern void SoundMgr_SetPan(int, unsigned char);
+extern int SoundMgr_SetPan(unsigned int id, unsigned char pan);
 extern void SoundMgr_SetSurround(int, unsigned char);
 }
 static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {

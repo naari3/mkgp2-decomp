@@ -62,7 +62,7 @@ extern float AngleStepTowards_Shortest(float current, float target, float step);
 #endif
 extern double atan(double x);
 extern double sin(double x);
-extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
+extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind);
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
@@ -88,6 +88,8 @@ extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
@@ -210,8 +212,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         sub->u00.flag = 1;
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouTripleChild_TickActive(self, sub);
@@ -316,9 +317,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
     switch (self->subStep) {
     case 0:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
@@ -358,24 +357,18 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         self->velocity.y = 2.0f;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 4:
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 3;
+        Item_React(self, 3);
         return;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -385,8 +378,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         if (self->hitSource == 1) {
@@ -394,14 +386,10 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (self->subStep != 3) {
@@ -464,18 +452,14 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
         }
     } else {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 9;
+        Item_React(self, 9);
         return;
     }
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         DrawEffect_Free(sub->fx);

@@ -37,9 +37,9 @@ DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
 unsigned char SoundMgr_PlaySE(int id);
 unsigned char SoundMgr_IsActive(int id);
-unsigned char SoundMgr_Stop(int id);
+int SoundMgr_Stop(unsigned int id);
 unsigned char SoundMgr_FadeOut(int id, int mode);
-void SoundMgr_SetVolume(int id, int vol);
+int SoundMgr_SetVolume(unsigned int id, int volume);
 void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
 #include "game/clGame.h"

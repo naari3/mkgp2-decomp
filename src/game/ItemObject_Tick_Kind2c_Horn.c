@@ -46,6 +46,8 @@ extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsign
 #endif
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
 extern void Effect_KartTrailRes3A_Update(DrawEffect *self);
 
 static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out)
@@ -81,8 +83,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->sprite.alpha = 0.0f;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         break;
     }
@@ -97,14 +98,12 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
     case 1:
         self->sprite.alpha -= 0.02f;
         if (self->sprite.alpha < 0.0f) {
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
             return;
         }
         break;
     case 2:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
 

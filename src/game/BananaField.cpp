@@ -82,7 +82,7 @@ void BananaField::CheckCollision(float (*kart)[4], Vec3 *delta) {
 
 } /* extern "C" */
 extern "C" {
-void *AllocArray(int size);
+void *AllocArray(unsigned long);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);

@@ -18,6 +18,7 @@ const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 #include "game/SoundMgr_SE.h"
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 #include "game/byvalue/Mtx44_TransformVec3.h"
+#include "game/ItemDispose.h"
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
@@ -52,8 +53,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
                 blast->common.owner = self->common.owner;
                 blast->common.driver = self->common.driver;
             }
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
             return;
         }
         break;
@@ -100,6 +100,7 @@ extern double atan2(double y, double x);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -327,7 +328,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     }
 }
 
-extern void DrawEffect_NoopUpdate(unsigned char *self);
+extern void DrawEffect_NoopUpdate(void);
 
 void BombExplosion_InitOrDestroy(ItemObject *self)
 {
@@ -398,8 +399,7 @@ void BombItem_Tick(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x52);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
@@ -417,8 +417,7 @@ void BombItem_Tick(ItemObject *self)
                 self->sprite.animated = 1;
                 self->common.launch = 0;
                 self->sprite.alpha = 1.0f;
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 self->common.launch = 0;
@@ -494,8 +493,7 @@ void BombItem_Tick(ItemObject *self)
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     if (self->common.timers[0] != 0) {

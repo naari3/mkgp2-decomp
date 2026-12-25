@@ -12,7 +12,7 @@ extern "C" {
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 int sprintf(char *s, const char *format, ...);
-void KartMovement_EquipItem(KartDriver *driver, int item);
+int KartMovement_EquipItem(struct KartDriver *kart, int item);
 int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
@@ -165,7 +165,7 @@ int clCGameDemoDK::Update() {
 
 void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(GetDrawMan());
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         SceneFog_Apply();
@@ -176,8 +176,8 @@ void clCGameDemoDK::Draw() {
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
         }
-        clDrawMan_EndFrame_NoOp(GetDrawMan());
-        clDrawMan_Buckets_Dispatch(GetDrawMan());
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

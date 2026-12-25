@@ -139,6 +139,8 @@ extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *lande
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
@@ -225,8 +227,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
@@ -257,8 +258,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 if (w->sub != 0) {
                     w->sub->rotation.y = 3.141592f + self->rotation.y;
                 }
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
@@ -300,9 +300,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 self->velocity.y = 1.0f;
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 4;
+                Item_React(self, 4);
                 break;
             }
             if (Item_CheckWallCollision(self, &n, 0)) {
@@ -313,17 +311,14 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                     SoundMgr_PlaySE_Positional(0xAA, self->position, 0);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 1);
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                    self->step++;
-                    self->subStep = 0;
+                    Item_NextStep(self);
                 }
             } else {
                 self->hitState = ITEMHIT_OFF;
                 if (w->sub != 0) {
                     w->sub->hitState = ITEMHIT_OFF;
                 }
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 9;
+                Item_React(self, 9);
             }
             break;
         }
@@ -386,17 +381,14 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             break;
         case 4:
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
             if (w->sub != 0) {
                 w->sub->hitState = ITEMHIT_OFF;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         }
         if (w->sub != 0) {
@@ -419,13 +411,10 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 break;
             case 4:
                 w->target = ItemTracker_GetTargetKart(w->sub);
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 ItemTracker_ReleaseLock(w->sub);
                 w->sub->hitState = ITEMHIT_OFF;
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 3;
+                Item_React(self, 3);
                 return;
             }
         }
@@ -438,8 +427,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             kicked = 1;
         }
         if (kicked) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
@@ -451,14 +439,11 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             self->velocity.y = 1.0f;
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
         if (self->subStep == 2 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }
@@ -488,6 +473,7 @@ extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/ItemDispose.h"
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
@@ -529,8 +515,7 @@ void BoomerangItem_Tick(ItemObject *self)
             w->sub->hitState = ITEMHIT_OFF;
         }
         w->pace = 1.0f;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Boomerang_LaunchAndTickStateMachine(self, w);
         break;
@@ -569,8 +554,7 @@ void BoomerangItem_Tick(ItemObject *self)
     case ITEM_STATE_DONE:
         SpriteSlot_Container_Free(w->sub);
         w->sub = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

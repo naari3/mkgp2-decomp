@@ -9,6 +9,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemDispose.h"
 
 
 void Item_Tick_Bero(ItemObject *self)
@@ -56,8 +57,7 @@ void Item_Tick_Bero(ItemObject *self)
         }
         if (w->launch) {
             ItemTracker_ReleaseLock(self);
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
             return;
         }
         break;

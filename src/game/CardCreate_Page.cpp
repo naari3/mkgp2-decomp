@@ -1556,7 +1556,7 @@ extern "C"{
 
 extern Sprite *g_testModeSprite;
 void MemoryManager_Free(void *p);
-void *AllocArray(int size);
+void *AllocArray(unsigned long);
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
 void SpriteHandle_DrawAllLayersThunk1(void);

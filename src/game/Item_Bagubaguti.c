@@ -15,6 +15,9 @@ extern double cos(double);
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
@@ -133,10 +136,8 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
             SoundMgr_StopSE_OrSpecial(0xD2, sub->seCh);
             sub->seCh = -1;
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_HitOff(self);
+        Item_Dispose(self);
     }
 }
 
@@ -154,8 +155,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x87);
         self->hitPriority = 0;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -180,8 +180,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
                     sub->launch = 0;
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                     Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                    self->step++;
-                    self->subStep = 0;
+                    Item_NextStep(self);
                     break;
                 case 2:
                     sub->launch = 0;
@@ -206,8 +205,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
