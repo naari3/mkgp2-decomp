@@ -41,6 +41,7 @@ void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
 struct InputManager;
 #include "game/InputMgr.h"
+/* clGame.c's; clGame.h fails the host build of this unit (linkage) */
 void SetSyncTarget(int id);
 #include "game/clsound/ClSound.h"
 #include "game/UISeHelpers.h"
@@ -48,8 +49,10 @@ void SetSyncTarget(int id);
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
+/* CourseTables.h returns float * here and KartPreview.h queues a clCSModel *;
+ * the browser uses its own ItemColor and void * views, so it cannot include
+ * either header (Chara_GetName and the PreviewModel list calls below too). */
 extern ItemColor *ItemClass_GetColor(int);
-
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
 class clRankLog;
@@ -164,6 +167,7 @@ struct OptionDrawPoint { float x, y; };
  */
 
 extern "C" {
+/* KartPreview.cpp's; see the PreviewModel_Queue note above */
 extern void PreviewModel_FreeLists(void);
 
 }
@@ -171,6 +175,7 @@ extern void PreviewModel_FreeLists(void);
 /* ---- formerly game/Scene_8015AFCC.cpp ---- */
 
 extern "C" {
+/* KartPreview.cpp's (it returns int); see the PreviewModel_Queue note above */
 void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
