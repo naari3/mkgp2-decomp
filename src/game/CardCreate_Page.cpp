@@ -1528,7 +1528,7 @@ extern int g_printFontSent;
 
 void CardPrintJob_KickFontTransfer(void);
 unsigned char Sci2Card_BeginSpace(void);
-unsigned char Sci2Card_WaitPingStatus(void);
+#include "game/Sci2Card_WaitPingStatus.h"
 void UI_PageDispatcher_p23(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg);
 }
