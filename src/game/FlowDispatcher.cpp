@@ -63,7 +63,7 @@ extern "C" {
 #include "game/Metrics.h"
 #include "game/Profiler.h"
 #include "game/clRom.h"
-int cLNormal3DWrap_Mgr_GetPeakActiveCount(void);
+#include "game/cLNormal3DWrap.h"
 #include "game/OSAlloc_Game.h"
 #include "game/PCBCheck.h"
 void DebugOverlay_KartPhysicsForLocalPlayer(void);
