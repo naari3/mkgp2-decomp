@@ -284,6 +284,7 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, V
 #include "game/clGame.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {
@@ -347,8 +348,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
                 SpriteSlot_SetScale(&self->sprite, 0.0f);
             }
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
             /* fallthrough */
         case 1:

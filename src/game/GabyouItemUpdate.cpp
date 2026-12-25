@@ -37,6 +37,7 @@ int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPositio
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
@@ -138,8 +139,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         switch (item->subStep) {
         case 0:
             context->u00.launched = 0;
-            item->sprite.animated = 1;
-            item->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(item);
             ++item->subStep;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, (-0.26179934f), 1.0f, item, 1);

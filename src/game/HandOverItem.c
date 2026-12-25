@@ -43,6 +43,7 @@ struct Vec;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemSpriteInline.h"
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int item, unsigned char force);
@@ -79,8 +80,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);

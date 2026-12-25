@@ -44,6 +44,7 @@ extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *lande
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -140,8 +141,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);

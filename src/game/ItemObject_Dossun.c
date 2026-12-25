@@ -187,6 +187,7 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
@@ -221,8 +222,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         switch (self->subStep) {
         case 0:
             w->buildMtx = 0;
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             self->subStep++;
         case 1:

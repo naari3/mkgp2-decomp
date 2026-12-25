@@ -49,6 +49,7 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -144,8 +145,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);

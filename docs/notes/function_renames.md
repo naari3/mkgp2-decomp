@@ -1661,6 +1661,15 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Item_BeginFadeIn (12-25 02:00Z, fable thread)
+
+New header `include/game/ItemSpriteInline.h` with the inline
+`Item_BeginFadeIn(ItemObject *item)` (`sprite.animated = 1; sprite.alpha =
+0.0f;`), used in 44 item units instead of the two written-out statements.
+No function renamed or moved. Units the port patches (GabyouItem.cpp,
+GabyouItemHeld.cpp, Item_HigeMissile.c, MukadeItem.c): the failing hunk
+count of each patch is unchanged.
+
 ## MenuInput_SetEnabled (12-25 01:40Z, fable thread)
 
 Inline functions only. clCSSceneChangeSingle.cpp's `SetInput` is gone;

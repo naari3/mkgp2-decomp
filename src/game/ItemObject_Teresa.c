@@ -230,6 +230,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
 {
@@ -274,8 +275,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 5, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(-0.5f, -0.26179934f, 0.7f, self, 1);

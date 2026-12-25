@@ -75,6 +75,7 @@ struct SpriteSlot;
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
 
 
 
@@ -170,8 +171,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             w->applyTransform = 1;
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, 1);

@@ -17,6 +17,7 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 extern double sin(double);
 #include "game/DrawEffectItemFx.h"
 extern const float g_mukadeHeadHeights[];
@@ -221,8 +222,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
-            item->sprite.animated = 1;
-            item->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(item);
             item->subStep++;
         case 1:
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;

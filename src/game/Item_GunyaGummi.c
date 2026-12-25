@@ -386,6 +386,7 @@ typedef float Mtx44[4][4];
 #include "game/AnimState.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
 {
@@ -398,8 +399,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         AnimState_SetGlobalScale(w->anim, 1.5f);
-        self->sprite.animated = 1;
-        self->sprite.alpha = 0.0f;
+        Item_BeginFadeIn(self);
         self->subStep++;
     case 1:
         GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);

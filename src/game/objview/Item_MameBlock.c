@@ -330,6 +330,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 float g_mameBlockHeldScale = 2.0f;
 #include "game/SpriteSlot.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 struct SpriteSlot;
 extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
@@ -358,8 +359,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
             switch (self->subStep) {
             case 0:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                self->sprite.animated = 1;
-                self->sprite.alpha = 0.0f;
+                Item_BeginFadeIn(self);
                 self->subStep++;
                 break;
             case 1:

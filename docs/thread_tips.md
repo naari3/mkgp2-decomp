@@ -7041,6 +7041,18 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## Item_BeginFadeIn (12-25 02:00Z, fable thread)
+
+`item->sprite.animated = 1; item->sprite.alpha = 0.0f;` is written the same
+way where an item tick starts showing its sprite; it is now
+`Item_BeginFadeIn(item)` in `game/ItemSpriteInline.h` (48 places, 44 units,
+every site gives the same object). Found with `seqscan2.py 3 40`; the
+`subStep++` that follows at 33 of the sites is left written out. Still
+written out and repeated: `VfxSlot_SetRotationZ(o->rot.z, &o->slot);
+VfxSlot_SetScaleUniform(o->scale, &o->slot);` (26, 9 files),
+`o->step = 2; o->subStep = 0;` (19, 12 files), `DrawEffect_Free(o->fx);
+o->fx = 0;` (13, 5 files).
+
 ## MenuInput_SetEnabled; a new inline in a widely included header (12-25 01:40Z, fable thread)
 
 - `InputState *in = MenuInput_Get(); in->enabled = N; in->held = 0;

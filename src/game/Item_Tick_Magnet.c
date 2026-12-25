@@ -13,6 +13,7 @@ extern void TripleBladeRing_SetWorldYaw(DrawEffect *e, void *mtx, float yaw);
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/byvalue/Mtx44_Translate.h"
+#include "game/ItemSpriteInline.h"
 extern CameraView g_drawEffectCamera;
 
 void Item_Tick_Magnet(ItemObject *self)
@@ -25,8 +26,7 @@ void Item_Tick_Magnet(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x94);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->sprite.animated = 1;
-        self->sprite.alpha = 0.0f;
+        Item_BeginFadeIn(self);
         w->fx = DrawEffect_SpawnDirect((DrawEffectCallback)TripleBladeRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
