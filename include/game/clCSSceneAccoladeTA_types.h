@@ -413,9 +413,7 @@ struct CoinContinue {
     void Select();
 };
 
-static inline unsigned int PackColor(int r, int g, int b, int a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
-}
+#include "game/ColorPack.h"
 
 struct clCSSceneAccoladeTA : clSceneInterface {
     int state;
