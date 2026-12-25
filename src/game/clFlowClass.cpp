@@ -60,7 +60,7 @@ clFlowClass::clFlowClass() {
     advance = 0;
     selection = 1;
     result = -1;
-    mode = 0;
+    mode = GAMEMODE_GP;
     timeLeft = 20.0f;
     left = 0;
     right = 0;
@@ -166,18 +166,18 @@ int clFlowClass::Update() {
                 if (!this->mode) {
                     this->sprites[1]->SetPos(208.0f,204.0f);
                     this->sprites[2]->SetPos(431.0f,204.0f);
-                    g_gameMode=GAMEMODE_TA; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); this->mode=1;
+                    g_gameMode=GAMEMODE_TA; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); this->mode=GAMEMODE_TA;
                     if (this->selection==0) {
                         this->sprites[0]->SetupAnim(0x14D,1,0); this->sprites[0]->SetFlag(1);
                         this->sprites[1]->SetupAnim(2,1,0); this->sprites[1]->SetFlag(1);
                         PlaySelectChangeSE(); this->selection=1;
                     }
                 }
-            } else if (this->mode==1) {
+            } else if (this->mode==GAMEMODE_TA) {
                 this->sprites[0]->SetPos(148.0f,204.0f);
                 this->sprites[1]->SetPos(320.0f,204.0f);
                 this->sprites[2]->SetPos(491.0f,204.0f);
-                g_gameMode=GAMEMODE_GP; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); this->mode=0;
+                g_gameMode=GAMEMODE_GP; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); this->mode=GAMEMODE_GP;
             }
         }
         if (MenuInput_Get()) {
