@@ -347,7 +347,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     mode = -1;
     timer = 0;
     resId = -1;
-    state = 0;
+    state = STATE_IDLE;
     counter = 0;
     glow = 0.0f;
     glowSpeed = 0.0f;
@@ -464,25 +464,25 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         animOn = 0;
     }
     switch (state) {
-    case 0:
+    case STATE_IDLE:
         return;
-    case 1:
+    case STATE_START:
         alpha = 0.0f;
         counter = 0;
         if (mode == 6) {
-            state = 3;
+            state = STATE_PEN;
             sub = 0;
             penX = 0.0f;
             penY = 0.0f;
             penRot = 0.0f;
             penAlpha = 0.0f;
         } else if (mode == 2 || mode == 3) {
-            state = 4;
+            state = STATE_SHOW;
             alpha = 1.0f;
             counter = 0;
             glow = 0.0f;
         } else {
-            state = 2;
+            state = STATE_GLOW_IN;
             alpha = 0.0f;
             glow = 0.0f;
             glowSpeed = 0.1f;
@@ -494,7 +494,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             SoundMgr_PlaySE(0xD3);
         }
         break;
-    case 2:
+    case STATE_GLOW_IN:
         glow += glowSpeed;
         if (glow >= 1.0f) {
             glowSpeed = -glowSpeed;
@@ -507,11 +507,11 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         alpha += 0.01f;
         if (alpha >= 1.0f) {
             alpha = 1.0f;
-            state = 4;
+            state = STATE_SHOW;
             counter = 0;
         }
         break;
-    case 3:
+    case STATE_PEN:
         switch (sub) {
         case 0:
             penX = 0.0f;
@@ -556,28 +556,28 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             penX += 0.01875f;
             if (penAlpha <= 0.0f) {
                 penAlpha = 0.0f;
-                state = 4;
+                state = STATE_SHOW;
                 counter = 0;
             }
             break;
         }
         break;
-    case 4:
+    case STATE_SHOW:
         if (++counter == 600) {
-            state = 5;
+            state = STATE_SHOWN;
         }
         break;
-    case 5:
+    case STATE_SHOWN:
         break;
-    case 6:
+    case STATE_FADE_OUT:
         alpha -= 0.01f;
         if (alpha <= 0.0f) {
             alpha = 0.0f;
-            state = 7;
+            state = STATE_RESET;
         }
         break;
-    case 7:
-        state = 0;
+    case STATE_RESET:
+        state = STATE_IDLE;
         mode = -1;
         counter = 0;
         sub = 0;
@@ -587,7 +587,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     }
     if (draw) {
         ResCtrl r;
-        if (state == 2) {
+        if (state == STATE_GLOW_IN) {
             ResCtrl_Clear(&r);
             r.resId = 0xC6C;
             r.Show(x + kGlowOffset[0], y + kGlowOffset[1], 1.0f);
@@ -595,7 +595,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
             SpriteHandle_DrawOnce(&r, 4);
         }
-        if (state == 3) {
+        if (state == STATE_PEN) {
             Mtx m, s;
             PSMTXIdentity(m);
             PSMTXIdentity(s);
@@ -633,28 +633,28 @@ void clFaceEffect::SetMode(int m) {
 
 void clFaceEffect::Force(int m) {
     mode = m;
-    state = 1;
+    state = STATE_START;
 }
 
 void clFaceEffect::Request(int m) {
     mode = m;
-    if (state != 2) {
-        state = 1;
+    if (state != STATE_GLOW_IN) {
+        state = STATE_START;
     }
 }
 
 void clFaceEffect::FadeOut() {
-    state = 6;
+    state = STATE_FADE_OUT;
 }
 
 void clFaceEffect::Hide() {
-    state = 7;
+    state = STATE_RESET;
 }
 
 bool clFaceEffect::IsIdle() {
     int s = state;
     bool r = false;
-    if (s == 7 || s == 0 || s == 5) {
+    if (s == STATE_RESET || s == STATE_IDLE || s == STATE_SHOWN) {
         r = true;
     }
     return r;
