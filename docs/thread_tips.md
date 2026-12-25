@@ -7158,6 +7158,13 @@ before), then tools/fix_at_keys.py on the users and a full link:
   failures: a member the caller reads after a call goes in by address,
   and a local the caller keeps goes in by address instead of living in
   the inline.
+- 07:20Z: `Item_HitOffAndStop` (27), `Item_FreeAndClear(&w->child)` (15),
+  the file-local `Bus_TestFlag` / `Ise_HasFlag` (ItemEffectBus_HasFlag),
+  `ItemBoxMgr` / `Transition` (game/singleton ItemBoxManager_Get /
+  ScreenEffect_Get), `RotMtx` (game/FaceRotMtx.h) and the jobj dirty
+  copies (game/JObjMtxDirty.h). What is left from the pair count is mostly
+  runs whose operands differ per item (ground probes through differently
+  named copies, RaceVoice result calls followed by different fields).
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
