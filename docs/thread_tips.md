@@ -7258,6 +7258,13 @@ plain indices (`m[i][0] * right[j]`) instead of a cursor that is advanced by
 hand, and call it through a pointer to the matrix. In clEnemyThink.cpp that
 replaced two `ptr | ptr` expressions that only imitated the instruction.
 
+The same change took the body of `TornadoEffect_ComposeRenderMatrix` out of an
+`always_inline` helper with pointer locals and an extra inline level: with the
+three products indexed, the body written in place is right except for two
+register swaps, and those went away with an inline getter for the item bus and
+the rotation matrix set in one inline (`TE_MtxRotationZ`). So: index first,
+then try declaration orders and small getters for what is left.
+
 ## Score every caller of a helper at once
 
 `SoundMgr_Play` had a mark for a cursor passed into two helpers, and
