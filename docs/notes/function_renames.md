@@ -1661,6 +1661,13 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## CollisionFile.cpp table loop (12-25 03:45Z, fable thread)
+
+`CountCollisionTypes` reads the name through a new inline
+`CollisionTypeName`, and `#pragma opt_strength_reduction off` at the top of
+the file is gone. The mkgp2-pc patch applies as before (hunk 1 with fuzz,
+hunk 2 already failed).
+
 ## CourseEnvironment.cpp accessors (12-25 03:15Z, fable thread)
 
 `JObj_EvalIfDirtyAndGetMtxPtr` (now returns `float (*)[4]`),
