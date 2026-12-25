@@ -149,7 +149,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
-extern char g_itemCenterJointName[];
+#include "game/Item_WaraiBukuro.h"
 
 void Item_Tick_Killer2Shot(ItemObject *self)
 {

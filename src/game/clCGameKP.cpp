@@ -118,9 +118,7 @@ extern float g_koopaFireballAngleKoopa;
 extern void PSMTXIdentity(float (*)[4]);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
-extern const unsigned int g_kpHeldButtonBit;
-extern const unsigned int g_kpAccelButtonBit;
-extern const float g_kpPedalThreshold;
+#include "game/CoinInputConst.h"
 struct clCGameKP;
 struct DefeatDemo;
 struct BossKoopa;

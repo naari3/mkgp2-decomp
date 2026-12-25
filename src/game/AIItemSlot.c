@@ -1,5 +1,6 @@
 /* ---- AIItemSlot.c ---- */
 #include "game/ThinkBoxCreate.h"
+#include "game/AIItemSlot.h"
 
 
 int AIItemSlot_GetItemUse(int idx) { return g_aiItemSlots[idx].itemUse; }
@@ -13,8 +14,7 @@ AIItemSlot *AIItemSlot_GetEntry(int idx) { return &g_aiItemSlots[idx]; }
 /* ---- AIItemSlot_SetPosition.c ---- */
 #include "game/types/AIItemSlot.h"
 
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-extern void *memcpy(void *dst, const void *src, unsigned long n);
+#include "game/types/mem_fns.h"
 
 void AIItemSlot_SetPosition(int idx, const void *src) {
     memcpy(&g_aiItemSlots[idx], src, 0xC);

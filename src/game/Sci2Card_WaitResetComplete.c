@@ -1,5 +1,7 @@
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
+/* Backup.cpp defines it without parameters; this unit was compiled passing
+ * &g_backupData (loaded into r3), so it keeps an unprototyped declaration */
 extern void Backup_PublishShadowCopy_Inline();
 
 #include "game/Sci2CardRW.h"

@@ -325,7 +325,7 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 /* Apply a visible sprite slot's colour and UV offset, then queue its
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 
-extern struct clDrawManager *g_drawManager;
+#include "game/singleton/DrawManager.h"
 extern void SpriteSlot_Render(void *object);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);

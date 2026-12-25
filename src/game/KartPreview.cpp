@@ -312,9 +312,7 @@ extern "C" {
 
 #include "game/types/CharacterData.h"
 
-extern unsigned int g_previewLightRefCount;
-extern RenderTargetHolder *g_previewLight;
-extern char g_renderTargetLightDesc[];
+#include "game/RenderTargetSingleton.h"
 
 #include "sysdolphin/baselib/lobj.h"
 extern void __assert(char *file, int line, char *expr);

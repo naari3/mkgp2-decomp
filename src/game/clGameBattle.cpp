@@ -607,14 +607,7 @@ void PCBComm_Process(int receive, int send);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 int CountPeersWithRole(int role);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
-void AIItemSlot_SetPosition(int slot, void *pos);
-void AIItemSlot_SetGrantedItem(int slot, int v);
-void AIItemSlot_SetItemTarget(int slot, int v);
-void AIItemSlot_SetItemUse(int slot, int v);
-float *AIItemSlot_GetEntry(int slot);
-short AIItemSlot_GetGrantedItem(int slot);
-signed char AIItemSlot_GetItemTarget(int slot);
-signed char AIItemSlot_GetItemUse(int slot);
+#include "game/AIItemSlot.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 #include "game/ItemSelect.h"
@@ -859,7 +852,7 @@ int clGameBattle::Update()
             if (RaceSlot_GetDriverId(i) == 6) {
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
-                float *pos = AIItemSlot_GetEntry(i);
+                float *pos = AIItemSlot_GetEntry(i)->pos;
                 rank->pos[0] = pos[0];
                 rank->pos[1] = pos[1];
                 rank->pos[2] = pos[2];

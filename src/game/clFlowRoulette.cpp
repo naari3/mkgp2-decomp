@@ -56,11 +56,12 @@ extern "C" {
 
 #include "game/ItemTables.h"
 #include "game/PlayerData.h"
+/* SpritePairOwner.h cannot be included here (the unit no longer builds
+ * with it), so its tick is declared locally */
 void SpritePairOwner_Tick(SpritePairOwner *);
 /* SDK and C library prototypes; see the note above */
 unsigned int OSGetTick();
 #include "game/Rand.h"
-void UI_PlaySeClSound4D();
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */

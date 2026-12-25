@@ -1388,50 +1388,22 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     if (!hit) return 0;
     KartDriver *render = self->owner;
     ItemEffectBus *effects = render->itemBus;
+    /* fakematch (register allocation): the assignment does nothing, but a
+     * local that is only set once is folded into its uses, and the helper's
+     * zero and `effects` then trade r5 and r6 (18 lines). In the target
+     * `effects` is a variable of its own; what the original did to it between
+     * the load and the test is not known. natural: without this line.
+     * Until 12-25 the first test was collected with `|=` into a byte instead.
+     * Also exact: the pointer read through a cursor (`*ep++`). Not exact:
+     * the pointer by an inline (returned, through a pointer or a reference;
+     * with its own null test 13 lines), a smart pointer, an array element, a
+     * const pointer cast back, a dead store beside it; before that about
+     * 12000 forms of helpers, accessors and declaration orders. */
+    effects = (ItemEffectBus *)effects;
     TornadoEffect *reaction = self->tornado;
-    unsigned long long flags = effects->mask;
-    /* fakematch (branch layout): collecting the one test with `|=` keeps the
-     * helper's result as a byte in r5 across the join in GC/1.3.2. It would
-     * be ordinary code if more tests had been collected here, but nothing
-     * shows that; a switch on the byte gives the same.
-     * natural: if (HasCollisionFlag(flags, 0x10000000ULL)) return 1;
-     * Tried 12-24 (target 344 lines): the target keeps the helper's two
-     * returns apart (`bne set; b join; set: li r5,1; join: clrlwi. r0,r5,24`,
-     * the zero result shared with the mask's high word in r5). Any plain
-     * test lets the compiler fold the helper's branch into the caller's:
-     * 338 lines with `if (...)`, `!= 0`, `!= false`, an empty then-branch,
-     * a cast, `? 1 : 0`, the result in a local first, the mask test written
-     * out, the helper behind a second inline (returning unsigned char, bool
-     * or int), and the helper as if/else, as a conditional or as a
-     * comparison. `== 1` gives 345. A helper with a result variable gives
-     * 343 with the zero in r6 and `beq` over the set.
-     * 12-25, 900 more forms (helper as result variable, argument and return
-     * types, 20 ways to test it): `if (HasCollisionFlag(...) & 0xFF)` matches
-     * as well, an int result tested `> 0` is one branch off (ble); every
-     * plain truth test is folded.
-     * 12-25 (fable thread): with a helper that takes the ItemEffectBus and a
-     * result variable set to 0 first, a plain `if` keeps the byte test and is
-     * 5 lines off (`beq` over the `li r5,1` instead of `bne; b`); an int or
-     * unsigned result tested `== 1` is 2 instructions off.
-     * 12-25, solved but for one register pair: the plain `if` keeps the
-     * byte test when the mask is read again behind it, so all three tests
-     * went through the helper and there was no `flags` local:
-     *   if (HasCollisionFlag(effects, 0x10000000ULL)) return 1;
-     *   if (HasCollisionFlag(other->itemBus, 0x80ULL)
-     *       || HasCollisionFlag(effects, 0x80ULL)) return 0;
-     * Every instruction matches; the target has the zero in r5 and
-     * `effects` in r6, this has them the other way round (18 lines). The
-     * colouring trace: the target's `effects` is a named local (coloured
-     * after the helper's result), here it is folded into its use. It stays
-     * a local when a store sits between it and the test, or when it is
-     * read as self->owner->itemBus ahead of `render` (then render takes
-     * r31 for r30, 14 lines). About 12000 forms of helpers, accessors and
-     * declaration orders give neither side alone. */
-    unsigned char immune = 0;
-    immune |= HasCollisionFlag(effects, 0x10000000ULL);
-    if (immune) return 1;
-    ItemEffectBus *otherEffects = ((KartDriver *)self->collidedKart)->itemBus;
-    if ((otherEffects->mask & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
+    if (HasCollisionFlag(effects, 0x10000000ULL)) return 1;
+    if (HasCollisionFlag(((KartDriver *)self->collidedKart)->itemBus, 0x80ULL)
+        || HasCollisionFlag(effects, 0x80ULL)) return 0;
     Vec3c movement;
     TornadoEffect_SpawnHitEffect(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!self->wallHit) {

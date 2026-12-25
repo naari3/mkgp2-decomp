@@ -20,8 +20,8 @@ int g_dbgMenuBlinkTimer;
 unsigned int g_dbgMenuRepeatTimer;
 int g_dbgMenuX;
 int g_dbgMenuY;
+/* MSL's <string.h> is not on the game units' include path */
 char *strncat(char *, const char *, unsigned long);
-void DbgConsole_Printf(int, int, const char *, ...);
 struct InputManager;
 #include "game/InputMgr.h"
 

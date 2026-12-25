@@ -151,6 +151,7 @@ int g_sprSlotSpecialIds[24] = {
     6419, 7659, 5254, 5255, 5256, 5257, 5258, 7660
 };
 
+/* defined further down in this file, with its other zero data */
 extern SprMgr g_sprSlotState;
 
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
@@ -946,6 +947,7 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
     return 1;
 }
 
+/* clRom.cpp's (it returns void * and takes char *); the sprite loader's own view */
 extern SpriteAnimData *DVDFile_LoadSync(const char *name);
 
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {

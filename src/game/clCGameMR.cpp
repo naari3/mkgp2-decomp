@@ -114,7 +114,7 @@ extern char __vt__9clCGameMR[];
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
-extern void *__vt__15clCGameCoinBase[];
+#include "game/clCGameDK.h"
 extern void *__vt__13clCGameMRCoin[];
 #include "game/Terrain.h"
 

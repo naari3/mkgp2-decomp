@@ -14,8 +14,8 @@
 #include "game/FlowScene.h"
 
 extern "C" {
+#include "game/types/mem_fns.h"
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-void *memset(void *dst, int c, unsigned long n);
 int sprintf(char *s, const char *format, ...);
 unsigned int OSGetTick(void);
 #include "game/Profiler.h"

@@ -226,7 +226,10 @@ static inline void StoreCardTotalResult(u8 *row,
 }
 
 /* opt_propagation off keeps `flag` in the two result inlines a variable of
- * its own. */
+ * its own. Without it only r3 and r4 trade places there (36 diff lines): the
+ * loads are then backend temporaries and coloured before `progress`. Tried
+ * 12-25, 470 forms (the award state by an inline or a conditional, the flags
+ * by an inline, any of the five values by value): 36 at best. */
 #pragma opt_propagation off
 u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 {

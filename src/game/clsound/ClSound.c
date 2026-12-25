@@ -556,6 +556,7 @@ void *g_sndProjectData;
 void *g_sndPoolData;
 unsigned char g_soundAttractMode;
 unsigned char ClSound_Initialized;
+/* defined further down in this file, with its other zero data */
 extern ClStreamSlot ClSound_ActiveStreams[4];
 #include "game/Debug.h"
 

@@ -176,6 +176,7 @@ extern "C"{
 #include "game/clFlowCourse.h"
 #include "game/types/clFlowRoulette.h"
 #include "game/types/clFlowItem.h"
+/* size-only stand-in for clFlowGpPlease.cpp's class (see the note above) */
 struct clFlowGpPlease : clFlowProcess { char state[0x1c - 4]; clFlowGpPlease(); int Update(); void Draw(); };
 #include "game/types/clFlowTaPlease.h"
 struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); int Update(); void Draw(); };

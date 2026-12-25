@@ -17,6 +17,7 @@ extern int g_gameMode, g_currentSceneState, g_ccClass;
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/clGame.h"
+/* PCBCheck.c's; PCBCheck.h returns a PcbSyncSnapshot *, this unit reads bytes */
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
 }

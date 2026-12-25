@@ -92,6 +92,7 @@ extern "C++" RainScreen::~RainScreen() {
 
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
+/* DListUtil.c's; it takes its own FlagObj view of the material object */
 void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 }
 

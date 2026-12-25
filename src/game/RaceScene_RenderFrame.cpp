@@ -15,9 +15,7 @@
 #include "game/clGameMain.h"
 
 extern "C" {
-extern int g_vsSeedDelay;
-extern unsigned char g_vsFirstFrameDone;
-extern int g_vsMyPcb;
+#include "game/clGameBattle.h"
 extern int g_totalLaps;
 extern int g_currentLap;
 #include "game/types/clDrawManager.h"
