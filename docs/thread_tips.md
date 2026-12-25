@@ -13003,6 +13003,15 @@ cfgX: the one with 29 neighbours has to be numbered first, then it waits for the
 second simplify pass like `this` and is coloured before it
 (`tools/mwtrace_passes.py` shows the passes).
 
+Sci2Card.cpp: AllocAndOpenSci2 (6 statements, estimate 345) needed over 512, and
+then its caller, the constructor, and GetOrCreate stay calls by themselves. What
+was missing is code that leaves nothing behind: the port's settings as
+constructor arguments with a setter each, whose switches fold because the
+arguments are constants. The estimate is taken before folding. The same reading
+removed two named doubles: `16423200.0 / (16 * baud)` with baud = 9600 folds to
+106.921875, but its conversion to int is no longer folded at that point and
+stays as lfd + fctiwz.
+
 PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
 (GrantMilageItem) is not expanded either; its lines stand in Construct.
 

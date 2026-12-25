@@ -711,7 +711,7 @@ config.libs = [
             Object(Matching, "game/BootDispatcher.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on", "-rostr", "-i include/libc"]),
             Object(Matching, "game/Profiler.cpp", extab_padding=b"", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/LObjList.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
-            Object(Matching, "game/Sci2Card.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline noauto", "-rostr", "-use_lmw_stmw on"]),
+            Object(Matching, "game/Sci2Card.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline auto", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/MemoryManager_Alloc.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/SceneFlow.c"),
             Object(Matching, "game/callback.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
