@@ -258,7 +258,7 @@ void clMnHandleFont::Draw() {
 }
 
 clMnHandleTask::clMnHandleTask(int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), state(0), part(new clMnHandleFont(layer_)), list(new clMnTaskManager),
+    : clMnTaskInterface(id), layer(layer_), state(STATE_OPENING), part(new clMnHandleFont(layer_)), list(new clMnTaskManager),
       scale(new clFloatCounter(0.0f)), x(89.0f), y(458.0f), counter(0) {
     PreloadResource(0x89B);
     PreloadResource(0x89C);
@@ -280,9 +280,9 @@ void clMnHandleTask::Finish() {
 }
 
 extern "C" void clMnHandleTask_Close(clMnHandleTask *self) {
-    if (self->state <= 1) {
+    if (self->state <= clMnHandleTask::STATE_OPEN) {
         Tween_Set(self->scale.get(), 0xF, 1.0f, 0.0f);
-        self->state = 2;
+        self->state = clMnHandleTask::STATE_CLOSING;
     }
 }
 
@@ -308,14 +308,14 @@ void clMnHandleTask::Update() {
     this->scale->Step();
     if (this->scale->Done()) {
         switch (this->state) {
-        case 0:
-            this->state = 1;
+        case STATE_OPENING:
+            this->state = STATE_OPEN;
             break;
-        case 1:
+        case STATE_OPEN:
             break;
-        case 2:
+        case STATE_CLOSING:
             this->finishState = 1;
-            this->state = 3;
+            this->state = STATE_CLOSED;
             break;
         }
     }
@@ -506,7 +506,7 @@ void clMnPedalFontLeft::Draw() {
 }
 
 clMnPedalSprTask::clMnPedalSprTask(int type_, int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), state(0), x(315.0f), y(457.0f), counter(0),
+    : clMnTaskInterface(id), layer(layer_), state(STATE_OPENING), x(315.0f), y(457.0f), counter(0),
       partA(new clMnPedalFontRight(type_, layer_)), partB(new clMnPedalFontLeft(type_, layer_)),
       scale(new clFloatCounter(0.0f)), fade(new clIntCounter), resId(0x88B) {
     if (type_ <= -1 || type_ >= 6) {
@@ -571,9 +571,9 @@ void clMnPedalSprTask::Finish() {
 }
 
 extern "C" void clMnPedalSprTask_Close(clMnPedalSprTask *self) {
-    if (self->state <= 1) {
+    if (self->state <= clMnPedalSprTask::STATE_OPEN) {
         Tween_Set(self->scale.get(), 0xF, 1.0f, 0.0f);
-        self->state = 2;
+        self->state = clMnPedalSprTask::STATE_CLOSING;
     }
 }
 
@@ -640,14 +640,14 @@ void clMnPedalSprTask::Update() {
         this->scale->Step();
         if (this->scale->Done()) {
             switch (this->state) {
-            case 0:
-                this->state = 1;
+            case STATE_OPENING:
+                this->state = STATE_OPEN;
                 break;
-            case 1:
+            case STATE_OPEN:
                 break;
-            case 2:
+            case STATE_CLOSING:
                 this->finishState = 1;
-                this->state = 3;
+                this->state = STATE_CLOSED;
                 break;
             }
         }

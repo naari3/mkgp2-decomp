@@ -32,11 +32,11 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     this->extraFlags[0x31] = this->unlockFlags[0x3C] = course = 0;
     if (card->ura >= 1) {
         for (int i = 0; i < 6; i++) {
-            this->cupRank[0][i] = 5;
-            this->cupRank[1][i] = 5;
+            this->cupRank[0][i] = CUPRANK_CLEARED;
+            this->cupRank[1][i] = CUPRANK_CLEARED;
         }
         if (card->ura >= 3) {
-            for (int i = 0; i < 6; i++) this->cupRank[2][i] = 5;
+            for (int i = 0; i < 6; i++) this->cupRank[2][i] = CUPRANK_CLEARED;
         } else if (card->ura >= 2) {
             for (; course < 6; course++) {
                 int progress;
@@ -52,7 +52,7 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
             for (progress = 0; progress < 4; progress++) {
                 if (card->gpResult[course][progress] == 0) break;
             }
-            if (card->gpRule[course][0]) progress = 5;
+            if (card->gpRule[course][0]) progress = CUPRANK_CLEARED;
             this->cupRank[1][course] = progress;
             this->cupRank[0][course] = progress;
         }

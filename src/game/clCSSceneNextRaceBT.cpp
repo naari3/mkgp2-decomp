@@ -26,7 +26,7 @@ void clCSSceneNextRaceBT::Update() {
     if (done == 1) {
         return;
     }
-    if (state == 4) {
+    if (state == STATE_DONE) {
         done = 1;
         return;
     }
@@ -40,7 +40,7 @@ void clCSSceneNextRaceBT::Update() {
     float t = PcbSyncTable_LookupValueByState(g_localPcbRole);
     in = MenuInput_Get();
     pressed = in->held == 1;
-    if (state >= 1) {
+    if (state >= STATE_WAIT) {
         if (pressed == 1) {
             SetPcbMode(4);
         } else {
@@ -48,21 +48,21 @@ void clCSSceneNextRaceBT::Update() {
         }
     }
     switch (state) {
-    case 0:
+    case STATE_INTRO:
         if (time >= 30.0f) {
             time = 0.0f;
-            state = 1;
+            state = STATE_WAIT;
             SetPcbSub(1);
         }
         break;
-    case 1:
+    case STATE_WAIT:
         if (pressed) {
             SetPcbMode(4);
             PCBComm_SetEntryPressed();
         }
         if (in->held == 3 && t >= 1.5f && timing == 0) {
             SetPcbSub(4);
-            state = 2;
+            state = STATE_JOIN_POPUP;
             joined = 1;
             if (popup == 0) {
                 popup = new NetJoinPopup;
@@ -77,7 +77,7 @@ void clCSSceneNextRaceBT::Update() {
         if (timing == 1 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle() == 1) {
             t0 = OSGetTime();
             time = 0.0f;
-            state = 3;
+            state = STATE_DECIDED;
             panel->Close();
             if (g_localPcbRole != 0) {
                 g_continueAsBattleGuest = 1;
@@ -86,12 +86,12 @@ void clCSSceneNextRaceBT::Update() {
             }
         }
         break;
-    case 2:
+    case STATE_JOIN_POPUP:
         if (waiter->CountFlagged() == 0 && timing == 0) {
             timing = 1;
             t0 = OSGetTime();
             time = 0.0f;
-            state = 1;
+            state = STATE_WAIT;
             joined = 0;
             if (popup) {
                 delete popup;
@@ -99,17 +99,17 @@ void clCSSceneNextRaceBT::Update() {
             }
             break;
         }
-        if (popup->state == 4) {
+        if (popup->state == NetJoinPopup::STATE_DONE) {
             joined = 0;
             if (popup->ok == 1) {
                 joined = 1;
-                state = 3;
+                state = STATE_DECIDED;
                 time = 0.0f;
                 t0 = 0;
                 panel->Close();
             } else {
                 SetInput(1);
-                state = 1;
+                state = STATE_WAIT;
                 time = 0.0f;
                 SetPcbSub(1);
             }
@@ -121,7 +121,7 @@ void clCSSceneNextRaceBT::Update() {
         }
         if (t <= 1.5f) {
             time = 0.0f;
-            state = 1;
+            state = STATE_WAIT;
             joined = 0;
             if (popup) {
                 delete popup;
@@ -129,8 +129,8 @@ void clCSSceneNextRaceBT::Update() {
             }
         }
         break;
-    case 3:
-        if (panel->state == 0 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.6f) {
+    case STATE_DECIDED:
+        if (panel->state == FlowPanel::STATE_CLOSED && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.6f) {
             g_continueChosen = 1;
             UiSE_Decide2();
             if (joined == 1) {
@@ -145,7 +145,7 @@ void clCSSceneNextRaceBT::Update() {
                 log->ResetRaceStagingState();
             }
             time = 0.0f;
-            state = 4;
+            state = STATE_DONE;
             SetPcbMode(0);
             SetPcbSub(0);
         }
@@ -165,7 +165,7 @@ void clCSSceneNextRaceBT::Update() {
     } else {
         popup->Update();
     }
-    if (state >= 3) {
+    if (state >= STATE_DECIDED) {
         t = -1.0f;
     } else {
         UiSE_CountdownTick((int)t);
@@ -207,7 +207,7 @@ clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
 }
 
 clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
-    state = 0;
+    state = STATE_INTRO;
     time = 0.0f;
     x10 = 0;
     x14 = 1;
@@ -300,7 +300,7 @@ void NetJoinPopup::Update() {
     InputState *in = MenuInput_Get();
     bool pressed = in->held == 1;
     switch (state) {
-    case 0:
+    case STATE_OPEN:
         if (timer <= 10) {
             boxes[2]->SetAlpha((int)(128.0f * (timer / 10.0f)));
         }
@@ -309,32 +309,32 @@ void NetJoinPopup::Update() {
             boxes[1]->SetActive(1);
             spr->alpha = 0.0f;
             popup = new ChoicePanel(0, 1, 9);
-            state = 1;
+            state = STATE_CHOOSE;
             timer = 0;
         }
         break;
-    case 1:
+    case STATE_CHOOSE:
         ok = popup->Choice() == 0;
         if (popup->Choice() != 2) {
-            state = 2;
+            state = STATE_CLOSE_PANEL;
             timer = 0;
         }
         break;
-    case 2:
+    case STATE_CLOSE_PANEL:
         if (popup->Closed() == 1) {
             spr->SetupAnim(0x11, 1, 0);
             boxes[0]->SetActive(0);
             boxes[1]->SetActive(0);
-            state = 3;
+            state = STATE_CLOSE;
             timer = 0;
         }
         break;
-    case 3:
+    case STATE_CLOSE:
         if (timer <= 10) {
             boxes[2]->SetAlpha((int)(128.0f * (1.0f - timer / 10.0f)));
         }
         if (timer >= 10 && !spr->IsPlaying()) {
-            state = 4;
+            state = STATE_DONE;
             timer = 0;
         }
         break;
@@ -371,7 +371,7 @@ NetJoinPopup::~NetJoinPopup() {
 }
 
 NetJoinPopup::NetJoinPopup() {
-    state = 0;
+    state = STATE_OPEN;
     timer = 0;
     ok = 1;
     popup = 0;

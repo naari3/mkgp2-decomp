@@ -1,13 +1,10 @@
 #ifndef GAME_DRAWEFFECTACCESS_H
 #define GAME_DRAWEFFECTACCESS_H
 
-/* Byte-offset accessors for DrawEffect pool entries (see DrawEffectPool.h)
- * and the VfxSlot / Vec3 helpers their per-frame callbacks call. */
+/* Declarations for DrawEffect pool entries (see DrawEffectPool.h) and the
+ * VfxSlot / Vec3 helpers their per-frame callbacks call. */
 #include "game/types/Vec.h"
 #include "game/types/DrawEffect.h"
-
-#define V_(e, o) ((Vec *)((e) + (o)))
-#define SLOT(e) ((e) + 0x14)
 
 #include "game/DrawEffectSpawn.h"
 extern void DrawEffect_Free(struct DrawEffect *self);

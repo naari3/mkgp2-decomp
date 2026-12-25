@@ -124,6 +124,13 @@ extern const CountdownResStep kPedalAnimSteps[14];
 
 /* Animated countdown banner. */
 struct clMnPedalSprTask : clMnTaskInterface {
+    /* state: scales in, stays until _Close, scales out */
+    enum State {
+        STATE_OPENING = 0,
+        STATE_OPEN = 1,
+        STATE_CLOSING = 2,
+        STATE_CLOSED = 3
+    };
     int type;
     int layer;
     int state;
@@ -149,6 +156,13 @@ struct clMnPedalSprTask : clMnTaskInterface {
 /* The steering-wheel prompt (vtable __vt__14clMnHandleTask); built by
  * clMnHandleTask_Create, faded out by clMnHandleTask_Close. */
 struct clMnHandleTask : clMnTaskInterface {
+    /* state: scales in, stays until _Close, scales out */
+    enum State {
+        STATE_OPENING = 0,
+        STATE_OPEN = 1,
+        STATE_CLOSING = 2,
+        STATE_CLOSED = 3
+    };
     int layer;
     int state;
     std::auto_ptr<clMnHandleFont> part;

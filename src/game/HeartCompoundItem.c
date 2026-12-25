@@ -84,7 +84,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
 
                     for (j = 0; j < 6; j++) {
                         eff = DrawEffect_SpawnDirect(Effect_KartGlow_Update);
-                        eff->param[0] = 1.0471973f * j;
+                        eff->turn.yaw = 1.0471973f * j;
                         eff->timers[0] = 0x28;
                         eff->driver = kart;
                     }

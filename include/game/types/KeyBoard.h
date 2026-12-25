@@ -12,6 +12,11 @@ extern "C" const int g_keyboardPageTargets[4][3];
 extern "C" const KeyGroup g_keyboardDefaultGroups[5];
 
 struct KeyBoard {
+    /* The two fixed groups of the button row, and what PeekAction /
+     * TakeAction return for them; the other groups switch the keyboard
+     * page and return the new page (0-3). */
+    enum Group { GROUP_BACK = 3, GROUP_END = 4 };
+    enum Action { ACTION_NONE = -1, ACTION_BACK = 4, ACTION_END = 5 };
     unsigned char ascii;
     std::vector<KeyGroup> groups;
     int group;
@@ -32,26 +37,26 @@ struct KeyBoard {
     }
     int PeekAction() {
         if (shift == 0) {
-            return -1;
+            return ACTION_NONE;
         }
-        if (group == 3) {
-            return 4;
+        if (group == GROUP_BACK) {
+            return ACTION_BACK;
         }
-        if (group == 4) {
-            return 5;
+        if (group == GROUP_END) {
+            return ACTION_END;
         }
         return g_keyboardPageTargets[page][group];
     }
     int TakeAction() {
         if (shift == 0) {
-            return -1;
+            return ACTION_NONE;
         }
         shift = 0;
-        if (group == 3) {
-            return 4;
+        if (group == GROUP_BACK) {
+            return ACTION_BACK;
         }
-        if (group == 4) {
-            return 5;
+        if (group == GROUP_END) {
+            return ACTION_END;
         }
         return page = g_keyboardPageTargets[page][group];
     }

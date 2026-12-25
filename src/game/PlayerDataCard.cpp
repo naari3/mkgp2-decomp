@@ -613,7 +613,8 @@ int PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
     return RankReachedInt(p, cc, cup, round);
 }
 
-int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int flag) {
+/* ura: the reverse (URA) side of the cup, rounds 4-7. */
+int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -625,7 +626,7 @@ int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int flag) {
     } else {
         cup -= CUP_MR;
     }
-    if (p->cupRank[cc][cup] >= (flag == 0 ? 5 : 10)) {
+    if (p->cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
         return 1;
     }
     return 0;

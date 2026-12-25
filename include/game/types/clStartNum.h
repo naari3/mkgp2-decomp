@@ -2,6 +2,13 @@
 #define GAME_TYPES_CLSTARTNUM_H
 
 struct clStartGo : clCTaskInterface {
+    /* state: the "GO" popup's steps */
+    enum State {
+        STATE_ZOOM_IN = 0,
+        STATE_FLASH = 1,
+        STATE_ZOOM_OUT = 2,
+        STATE_DONE = 3
+    };
     int layer;
     int state;
     int sprites[2];
@@ -16,6 +23,15 @@ struct clStartGo : clCTaskInterface {
 };
 
 struct clStartNum : clCTaskInterface {
+    /* state: a countdown number's steps: two halves slide together, flash,
+     * then grow and fade */
+    enum State {
+        STATE_SLIDE_IN = 0,
+        STATE_JOIN = 1,
+        STATE_FLASH = 2,
+        STATE_ZOOM_OUT = 3,
+        STATE_DONE = 4
+    };
     int layer;
     int state;
     int sprites[3];

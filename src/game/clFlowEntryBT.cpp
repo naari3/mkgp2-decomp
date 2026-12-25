@@ -61,7 +61,7 @@ int clFlowEntryBT::Step() {
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
             }
-            state = 9;
+            state = FLOW_CARD;
         }
     }
     return state;
@@ -153,7 +153,7 @@ int clFlowEntryBT::Update() {
                             g_gameMode = GAMEMODE_GP;
                             SetTimerModeEnabled(0);
                             SetLocalPcbRole(0);
-                            state = 9;
+                            state = FLOW_CARD;
                         }
                     }
                 }

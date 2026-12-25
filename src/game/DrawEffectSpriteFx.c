@@ -1517,7 +1517,7 @@ void KartBurstShard_Update(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x81, 0);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
         self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->param[0] = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        self->roll.step = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
         self->timers[0] = 0x14;
         self->timers[1] = Rand_RangeInt(5, 0xF);
         if (self->driver != 0) {
@@ -1535,7 +1535,7 @@ void KartBurstShard_Update(DrawEffect *self)
     if (self->timers[1] == 0) {
         self->vel.y += (-0.1f);
     }
-    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[0]);
+    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->roll.step);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->driver != 0) {
         Vec now;
@@ -1562,7 +1562,7 @@ void KartFadeInEffect_Update(DrawEffect *self)
     switch (self->state) {
     case 0:
         VfxSlot_BindResourceEx(&self->slot, 0x92, 0);
-        self->param[0] = 0.0f;
+        self->ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->offset, KartDriver_GetKartRootMtx(self->driver));
         Vec3_Subtract_DestFirst(&self->offset, &self->pos, &self->offset);
         self->state++;
@@ -1570,13 +1570,13 @@ void KartFadeInEffect_Update(DrawEffect *self)
     case 1:
         break;
     }
-    self->param[0] += 0.14285715f;
-    if (1.0f < self->param[0]) {
+    self->ramp.t += 0.14285715f;
+    if (1.0f < self->ramp.t) {
         DrawEffect_Free(self);
         return;
     }
-    self->scale = 3.0f * self->param[0];
-    self->slot.alpha = 1.0f - self->param[0];
+    self->scale = 3.0f * self->ramp.t;
+    self->slot.alpha = 1.0f - self->ramp.t;
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(self->driver));
     Vec3_Add_DestFirst(&self->pos, &root, &self->offset);
     pos = self->pos;
@@ -1602,7 +1602,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         self->slot.draw = TwinSpriteOverlay_AddDraw;
         self->slot.drawArg = self;
         self->flags[0] = 0;
-        self->param[0] = 1.0f;
+        self->fade.level = 1.0f;
         self->timers[0] = 3;
         self->timers[1] = 60;
         self->state++;
@@ -1617,7 +1617,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         self->flags[0] = 1;
     }
     if (self->flags[0]) {
-        self->param[0] -= 0.1f;
+        self->fade.level -= 0.1f;
     }
 
     anim = self->animations[0];
@@ -1631,7 +1631,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         self->finished = 1;
     }
 
-    if (self->finished || self->param[0] < 0.0f) {
+    if (self->finished || self->fade.level < 0.0f) {
         if (self->animations[0] != 0) {
             AnimStatePool_Free(self->animations[0]);
         }
@@ -1711,7 +1711,7 @@ void TwinSpriteOverlay_Render(void *arg) {
             scaleX = sx * k;
             scaleY = sy * k;
         }
-        w *= self->param[0];
+        w *= self->fade.level;
         cLNormal3DWrap_Slot_SetRotationQuat(wrap, 1.0f, 1.0f, 1.0f, w);
         for (i = 0; i < 2; i++) {
             o = offsets.v[i];
@@ -2018,7 +2018,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         SpriteHandle_SetActiveFlag(self->handle[1].ptr, 0);
         }
 
-        self->param[0] = 0.0f;
+        self->fade.level = 0.0f;
         self->timers[0] = 0;
         self->state++;
     }
@@ -2045,11 +2045,11 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
             ReleaseResource((void *)g_vfxBannerFrames[behind]);
         }
         if (self->timers[0] > 110) {
-            self->param[0] += 0.1f;
-            if (1.0f < self->param[0]) {
-                self->param[0] = 1.0f;
+            self->fade.level += 0.1f;
+            if (1.0f < self->fade.level) {
+                self->fade.level = 1.0f;
             }
-            SpriteHandle_SetCornerAlpha(self->handle[1].ptr, (unsigned char)(int)(255.0f * self->param[0]));
+            SpriteHandle_SetCornerAlpha(self->handle[1].ptr, (unsigned char)(int)(255.0f * self->fade.level));
             SpriteHandle_SetActiveFlag(self->handle[1].ptr, 1);
             SpriteHandle_RecomputeCull(self->handle[1].ptr);
         }
@@ -2073,7 +2073,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
     p->handle[0].ptr=SpriteHandle_CreateDefault(&r,0);
-    p->param[0]=0.0f; p->timers[0]=22; ++p->state;
+    p->fade.level=0.0f; p->timers[0]=22; ++p->state;
     break;
  }
  case 1: break;
@@ -2082,10 +2082,10 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  if(p->timers[0]==0) { SpriteHandle_Destroy(p->handle[0].ptr); DrawEffect_Free(p); }
  else {
     float step, limit, alpha;
-    alpha=p->param[0]; step=0.05f; limit=1.0f;
-    p->param[0]=alpha+step;
-    if(limit<p->param[0]) p->param[0]=limit;
-    SpriteHandle_SetCornerAlpha(p->handle[0].ptr,(unsigned char)(int)(255.0f*p->param[0]));
+    alpha=p->fade.level; step=0.05f; limit=1.0f;
+    p->fade.level=alpha+step;
+    if(limit<p->fade.level) p->fade.level=limit;
+    SpriteHandle_SetCornerAlpha(p->handle[0].ptr,(unsigned char)(int)(255.0f*p->fade.level));
     SpriteHandle_RecomputeCull(p->handle[0].ptr);
  }
 }
@@ -2100,7 +2100,7 @@ extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
     p->handle[0].ptr=SpriteHandle_CreateDefault(&r,0);
-    p->param[0]=0.0f; p->timers[0]=22; ++p->state;
+    p->fade.level=0.0f; p->timers[0]=22; ++p->state;
     break;
  }
  case 1: break;
@@ -2109,10 +2109,10 @@ extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
  if(p->timers[0]==0) { SpriteHandle_Destroy(p->handle[0].ptr); DrawEffect_Free(p); }
  else {
     float step, limit, alpha;
-    alpha=p->param[0]; step=0.05f; limit=1.0f;
-    p->param[0]=alpha+step;
-    if(limit<p->param[0]) p->param[0]=limit;
-    SpriteHandle_SetCornerAlpha(p->handle[0].ptr,(unsigned char)(int)(255.0f*p->param[0]));
+    alpha=p->fade.level; step=0.05f; limit=1.0f;
+    p->fade.level=alpha+step;
+    if(limit<p->fade.level) p->fade.level=limit;
+    SpriteHandle_SetCornerAlpha(p->handle[0].ptr,(unsigned char)(int)(255.0f*p->fade.level));
     SpriteHandle_RecomputeCull(p->handle[0].ptr);
  }
 }

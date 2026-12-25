@@ -3,6 +3,12 @@
 struct KartDriver;
 class clEnemyItemInterface {
 public:
+    /* state: the computer kart's item */
+    enum State {
+        STATE_EMPTY = 0,
+        STATE_HELD = 1,    /* pendingItem is held, to be used */
+        STATE_USED = 2     /* used: granted once the kart can take it */
+    };
     virtual ~clEnemyItemInterface() {}
     virtual void Update() = 0;
     virtual void SetTarget(unsigned int) = 0;

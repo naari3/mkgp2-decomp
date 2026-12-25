@@ -454,32 +454,32 @@ int CreditMgr_GetCoinCount(unsigned char noClamp) {
     return n;
 }
 
-int CreditMgr_TryConfirmPlay(int mode) {
-    int kind;
+int CreditMgr_TryConfirmPlay(int slot) {
+    int kind; /* AmCoin_StartGame's kind: the slot, 4 for any other */
 
-    if (mode == 0) {
+    if (slot == CREDIT_SLOT_GAME) {
         kind = 0;
-    } else if (mode == 1) {
+    } else if (slot == CREDIT_SLOT_NEXT_RACE) {
         kind = 1;
-    } else if (mode == 2) {
+    } else if (slot == CREDIT_SLOT_CARD_BUY) {
         kind = 2;
-    } else if (mode == 3) {
+    } else if (slot == CREDIT_SLOT_CARD_RENEW) {
         kind = 3;
     } else {
         kind = 4;
     }
 
-    if (mode == 2 && g_backupData.freeCardBuy == 1) {
+    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
         PlayStats_IncCardBuy();
         PlayStats_IncCardOut();
         return 1;
     }
-    if (mode == 3 && g_backupData.freeCardRenew == 1) {
+    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCardRenew == 1) {
         PlayStats_IncCardOut();
         PlayStats_IncFreeCardService();
         return 1;
     }
-    if (mode == 4 && g_backupData.freeCardRewrite == 1) {
+    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCardRewrite == 1) {
         PlayStats_IncCardRewrite();
         PlayStats_IncFreeCardService();
         return 1;
@@ -488,22 +488,22 @@ int CreditMgr_TryConfirmPlay(int mode) {
     if (AmCoin_StartGame(0, kind) == 0) {
         return 0;
     }
-    if (mode == 0) {
+    if (slot == CREDIT_SLOT_GAME) {
         PlayStats_IncPlayCount();
         PlayStats_BeginPlaySession();
     }
-    if (mode == 1) {
+    if (slot == CREDIT_SLOT_NEXT_RACE) {
         PlayStats_IncPlayCount();
     }
-    if (mode == 2) {
+    if (slot == CREDIT_SLOT_CARD_BUY) {
         PlayStats_IncCardBuy();
         PlayStats_IncCardOut();
     }
-    if (mode == 3) {
+    if (slot == CREDIT_SLOT_CARD_RENEW) {
         PlayStats_IncCardOut();
         PlayStats_IncFreeCardService();
     }
-    if (mode == 4) {
+    if (slot == CREDIT_SLOT_CARD_REWRITE) {
         PlayStats_IncCardRewrite();
         PlayStats_IncFreeCardService();
     }

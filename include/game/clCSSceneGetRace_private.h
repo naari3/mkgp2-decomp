@@ -45,6 +45,15 @@ static inline void DeleteSprite(Sprite *&s) {
 #include "game/types/clSceneInterface.h"
 
 struct clCSSceneGetRace : clSceneInterface {
+    /* state: Update's steps; a scene with nothing to show starts at
+     * FADE_OUT, already done */
+    enum State {
+        STATE_FADE_IN = 0,
+        STATE_SHOW_IN = 1,
+        STATE_SHOW = 2,       /* until a press or 120 frames */
+        STATE_SHOW_OUT = 3,
+        STATE_FADE_OUT = 4
+    };
     SpritePairOwner *obj;
     int xc;
     int timer;

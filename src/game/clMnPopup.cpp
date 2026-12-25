@@ -57,6 +57,16 @@ static inline void TaskInsert(clMnTaskManager *list, clMnTaskInterface *task, in
 /* Message popup window. */
 class clMnPopup : public clMnTaskInterface {
 public:
+    /* state: Update's steps; a second request closes it (STATE_CLOSE) */
+    enum State {
+        STATE_INIT = 0,
+        STATE_FADE_IN = 1,
+        STATE_OPEN = 2,      /* the window stretches open */
+        STATE_SHOWN = 3,
+        STATE_CLOSE = 4,
+        STATE_FADE_OUT = 5,
+        STATE_FINISH = 6
+    };
     TextManager *texts;
     int msgId;
     int layer;
@@ -534,11 +544,11 @@ static inline int CloseMsgPopup() {
     clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
-        if (p->state < 4) {
+        if (p->state < clMnPopup::STATE_CLOSE) {
             Tween_Set(p->scaleX.get(), 5, 1.8f, 2.0f);
             Tween_Set(p->scaleY.get(), 5, 0.57f, 0.63f);
             Tween_Set(p->scale.get(), 5, 1.0f, 1.1f);
-            p->state = 4;
+            p->state = clMnPopup::STATE_CLOSE;
         }
         return 1;
     }
@@ -763,7 +773,7 @@ extern "C" void clMnPopupManager_Draw(void) {
 clMnPopup::clMnPopup(int msg, int layer_, int id)
     : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new clIntCounter),
       scaleX(new clFloatCounter(0.0f)), scaleY(new clFloatCounter(0.0f)),
-      scale(new clFloatCounter(0.0f)), state(0), x(0.0f), y(0.0f),
+      scale(new clFloatCounter(0.0f)), state(STATE_INIT), x(0.0f), y(0.0f),
       badge(MsgPopup_GetBadge(msg)) {
     int i;
     fade->Set(0, 0x7F, 0xA);
@@ -824,28 +834,28 @@ void clMnPopup::UpdateBadge() {
 void clMnPopup::Update() {
     int line;
     switch (state) {
-    case 0:
-        state = 1;
+    case STATE_INIT:
+        state = STATE_FADE_IN;
         break;
-    case 1:
+    case STATE_FADE_IN:
         if (fade->Done()) {
-            state = 2;
+            state = STATE_OPEN;
         }
         break;
-    case 2:
+    case STATE_OPEN:
         if (scaleX->Done()) {
             if (2.0f == Tween_GetValue(scaleX.get())) {
                 Tween_Set(scaleX.get(), 5, 2.0f, 1.8f);
                 Tween_Set(scaleY.get(), 5, 0.63f, 0.57f);
                 Tween_Set(scale.get(), 5, 1.1f, 1.0f);
             } else {
-                state = 3;
+                state = STATE_SHOWN;
             }
         }
         break;
-    case 3:
+    case STATE_SHOWN:
         break;
-    case 4:
+    case STATE_CLOSE:
         if (scaleX->Done()) {
             if (2.0f == Tween_GetValue(scaleX.get())) {
                 Tween_Set(scaleX.get(), 0xA, 2.0f, 0.11f);
@@ -853,16 +863,16 @@ void clMnPopup::Update() {
                 Tween_Set(scale.get(), 0xA, 1.1f, 0.4f);
             } else {
                 fade->Set(0x7F, 0, 0xA);
-                state = 5;
+                state = STATE_FADE_OUT;
             }
         }
         break;
-    case 5:
+    case STATE_FADE_OUT:
         if (fade->Done()) {
-            state = 6;
+            state = STATE_FINISH;
         }
         break;
-    case 6:
+    case STATE_FINISH:
         finishState = 1;
         state = -1;
         break;
@@ -895,12 +905,12 @@ void clMnPopup::Update() {
 }
 
 void clMnPopup::Draw() {
-    if (state < 6) {
+    if (state < STATE_FINISH) {
         int msg = msgId;
         if (msg != 0 && msg != 1) {
             SpriteHandle_DrawOnce(&ctrls[0], layer);
         }
-        if (state < 5) {
+        if (state < STATE_FADE_OUT) {
             int i;
             SpriteHandle_DrawOnce(&ctrls[1], layer);
             SpriteHandle_DrawOnce(&ctrls[2], layer);

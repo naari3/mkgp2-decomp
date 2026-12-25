@@ -3,6 +3,7 @@
 
 #include "game/types/Vec.h"
 #include "game/types/VfxSlot.h"
+#include "game/types/DrawEffectParams.h"
 
 struct KartDriver;
 struct AnimState;
@@ -53,7 +54,10 @@ struct DrawEffect {
     /* 0x12C */ Vec origin;
     /* 0x138 */ Vec kartPos;
     /* 0x144 */ unsigned char pad_144[0xC];
-    /* 0x150 */ float param[6];  /* per effect: grow, base scale, spin, phase... */
+    /* 0x150 */ union {
+        float param[6];  /* per effect; the named views are below */
+#include "game/types/DrawEffectParamViews.inc"
+    };
     /* 0x168 */ unsigned char pad_168[0x8];
     /* 0x170 */ union {
         int id;     /* texture / sprite id, -1 = none */
@@ -77,7 +81,10 @@ typedef struct DrawEffectLinks {
     /* 0x60 */ Vec origin;
     /* 0x6C */ Vec kartPos;
     /* 0x78 */ unsigned char pad_78[0xC];
-    /* 0x84 */ float param[6];
+    /* 0x84 */ union {
+        float param[6];
+#include "game/types/DrawEffectParamViews.inc"
+    };
     /* 0x9C */ unsigned char pad_9C[0x18];
     /* 0xB4 */ unsigned int timers[4];
     /* 0xC4 */ signed char flags[4];

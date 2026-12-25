@@ -30,14 +30,14 @@ inline void nsWakeup::clButtonChecker::Init() {
 inline int nsWakeup::clButtonChecker::Tick() {
     WaitInputObject *self=this;
 
-    if (self->delay != 0) { --self->delay; return 1; }
+    if (self->delay != 0) { --self->delay; return CHECK_BUSY; }
     if (self->polling) {
         clInputInterface *input = InputMgr_GetPlayer(GetInputManager(),0);
         if (g_backupData.itemButtonBlue && input->IsHeld(0x2000)==1) self->bluePressed=1;
         if (g_backupData.itemButtonRed && input->IsHeld(0x400)==1) self->redPressed=1;
         self->polling=0;
     }
-    if (self->bluePressed) return 3;
+    if (self->bluePressed) return CHECK_ERROR;
     return (self->redPressed != 0) + 2;
 }
 inline void nsWakeup::clButtonChecker::After() {
