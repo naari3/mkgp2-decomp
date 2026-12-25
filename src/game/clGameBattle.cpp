@@ -147,7 +147,6 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 extern class clCarObject *g_carObjects[4];
-extern int g_carPathIds[];
 extern int g_battleLoadDone;
 extern unsigned char g_vsRandSeed[4];
 extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap;

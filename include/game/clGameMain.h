@@ -43,4 +43,16 @@ extern struct clObjCollChecker *g_objCollChecker;
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct clCarObject;
+extern struct clCarObject *g_carObjects[];
+extern int g_carPathIds[];
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLGAMEMAIN_H */
