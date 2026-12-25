@@ -10,6 +10,7 @@
 extern "C" {
 #define BACKUP_OWNER
 #include "game/Backup.h"
+#include "triforce/acsocket.h"
 #include "game/Backup_GetMinutesSinceBoot_private.h"
 #include "game/types/CoinCounters.h"
 #include "game/types/HiScoreName.h"
@@ -33,7 +34,6 @@ PcbIpEntry g_pcbIpTable[4] = {
     { "192.168.29.153", "192.168.29.107" }
 };
 #include "game/Debug.h"
-extern int acModifyMyIPaddr(const char *ip, int mask);
 extern unsigned int AcSock_InetAddr(const char *ip);
 
 typedef wchar_t wchar;
@@ -97,22 +97,22 @@ int PcbIdToIpAndModify(int id)
     DebugPrintf("-------------------START acModifyMyIPAddr(%s);\n", g_pcbIpTable[id - 1].ip);
     result = acModifyMyIPaddr(g_pcbIpTable[id - 1].ip, 0xFFFFFF00);
     DebugPrintf("\nPCB ID%d : 0x%08x = acModifyMyIPaddr(%s, htonl(0xffffff00))\n", id, result, g_pcbIpTable[id - 1].ip);
-    if (result == 0) {
+    if (result == AC_MEDIACMD_OK) {
         DebugPrintf("    AC_MEDIACMD_OK : 正常終了\n");
     }
-    if (result == -1) {
+    if (result == AC_MEDIACMD_ERR) {
         DebugPrintf("    AC_MEDIACMD_ERR : 失敗 (エラー終了)\n");
     }
-    if (result == -2) {
+    if (result == AC_MEDIACMD_ERR_CANNOT_OPEN) {
         DebugPrintf("    AC_MEDIACMD_ERR_CANNOT_OPEN : 失敗 (送信できなかった or 引数異常 or 通信条件違反)\n");
     }
-    if (result == -3) {
+    if (result == AC_MEDIACMD_ERR_NOT_SUPPORTED) {
         DebugPrintf("    AC_MEDIACMD_ERR_NOT_SUPPORTED : 成功 (未対応コマンド)\n");
     }
-    if (result == -4) {
+    if (result == AC_MEDIACMD_ERR_ARG) {
         DebugPrintf("    AC_MEDIACMD_ERR_ARG : 失敗 (引数異常)\n");
     }
-    if (result == -6) {
+    if (result == AC_MEDIACMD_ERR_RES_TIMEOUT) {
         DebugPrintf("    AC_MEDIACMD_ERR_RES_TIMEOUT : 失敗 (応答タイムアウト)\n");
     }
     DebugPrintf("-------------------END %d = acModifyMyIPAddr();\n", result);
