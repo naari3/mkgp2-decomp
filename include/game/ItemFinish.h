@@ -8,6 +8,14 @@
 
 #include "game/types/ItemObject.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+void SpriteSlot_Container_Free(struct ItemObject *self);
+#ifdef __cplusplus
+}
+#endif
+
 static inline void Item_Finish(ItemObject *item)
 {
     item->sprite.animated = 0;
@@ -31,6 +39,14 @@ static inline void Item_Discard(ItemObject *item, signed char *launch)
 {
     *launch = 0;
     Item_Finish(item);
+}
+
+/* Free the item object held in `*slot` (a child or a carried item) and
+ * clear the slot. */
+static inline void Item_FreeAndClear(ItemObject **slot)
+{
+    SpriteSlot_Container_Free(*slot);
+    *slot = 0;
 }
 
 #endif /* GAME_ITEMFINISH_H */

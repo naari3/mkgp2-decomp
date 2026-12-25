@@ -122,16 +122,14 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                SpriteSlot_Container_Free(sub->child);
-                sub->child = 0;
+                Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 SpriteSlot_SetScale(&self->sprite, 1.0f);
                 Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
-                SpriteSlot_Container_Free(sub->child);
-                sub->child = 0;
+                Item_FreeAndClear(&sub->child);
                 Item_Finish(self);
                 break;
             }

@@ -255,16 +255,14 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                SpriteSlot_Container_Free(sub->child);
-                sub->child = 0;
+                Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor.x);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
             case 2:
                 sub->launch = 0;
-                SpriteSlot_Container_Free(sub->child);
-                sub->child = 0;
+                Item_FreeAndClear(&sub->child);
                 Item_Finish(self);
                 return;
             }

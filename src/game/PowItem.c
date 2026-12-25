@@ -195,8 +195,7 @@ static inline void PowItem_DropChildren(ItemWorkCommon *sub)
     }
     sub->effect = 0;
     ItemTracker_ReleaseLock(sub->child);
-    SpriteSlot_Container_Free(sub->child);
-    sub->child = 0;
+    Item_FreeAndClear(&sub->child);
 }
 
 void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
@@ -501,8 +500,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
             sub->effect = 0;
             ItemTracker_ReleaseLock(sub->child);
-            SpriteSlot_Container_Free(sub->child);
-            sub->child = 0;
+            Item_FreeAndClear(&sub->child);
             Item_Dispose(self);
             return;
         }

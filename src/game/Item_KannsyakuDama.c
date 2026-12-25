@@ -355,8 +355,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
                     }
                 }
             }
-            SpriteSlot_Container_Free(w->child);
-            w->child = 0;
+            Item_FreeAndClear(&w->child);
             w->launch = 0;
             self->sprite.animated = 0;
             SpriteSlot_Container_Free(self);

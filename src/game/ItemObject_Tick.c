@@ -1235,8 +1235,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     }
 
     if (w->release) {
-        SpriteSlot_Container_Free(w->child);
-        w->child = 0;
+        Item_FreeAndClear(&w->child);
         if (w->fx != 0) {
             ((DrawEffect *)w->fx)->finished = 1;
         }
