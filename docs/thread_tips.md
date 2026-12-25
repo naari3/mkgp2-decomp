@@ -7094,6 +7094,12 @@ before), then tools/fix_at_keys.py on the users and a full link:
   nine more) end with a longer run of the same kind, but it differs from
   unit to unit after its first four statements (only DK, KP and
   CoinChallenge share fifteen lines), so it is left written out.
+- `DrawManager_FlushFrame()` (game/DrawManagerFrame.h): EndFrame_NoOp and
+  Buckets_Dispatch on the draw manager, 15 places in 12 units (five more
+  units have it and were open in other threads).
+- Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
+  (53 places in 16 HUD units). As an inline taking the handle, every
+  place changes: the handle (`sprites[i]`) is read once instead of twice.
 - A new inline header should declare the few functions it calls rather
   than include their owner header: many item units keep by-value
   declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
