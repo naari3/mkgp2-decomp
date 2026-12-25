@@ -58,7 +58,7 @@ void clMnLabel_Select(int);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
 void *clMnCardT01_Create(int);
-unsigned char ServiceValue_Get();
+#include "game/BootDispatcher.h"
 void *clMnTimeSprTask_Create(int,int);
 void *clMnCardT00_Create(int);
 }
