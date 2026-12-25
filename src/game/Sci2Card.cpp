@@ -407,15 +407,15 @@ unsigned char Sci2Card::ForceFailState()
     return 1;
 }
 
-unsigned char Sci2Card::SendCmdOptions(unsigned char a, unsigned char b)
+unsigned char Sci2Card::SendCmdOptions(unsigned char read, unsigned char option)
 {
     unsigned char data[3];
 
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    data[0] = (a == 1) ? '0' : '2';
-    if (b == 1) {
+    data[0] = (read == 1) ? '0' : '2';
+    if (option == 1) {
         data[1] = '0';
     } else {
         data[1] = '1';
