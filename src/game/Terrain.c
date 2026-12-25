@@ -269,18 +269,18 @@ C_REGION_END
 #include "game/types/Vec3.h"
 #include "libc/stddef.h"
 
-struct SpecialFaceMesh;
+struct clPlaneHitManager;
 
 extern "C" {
-extern SpecialFaceMesh *g_specialFaceMesh;
-unsigned char SpecialFaceMesh_RaycastThunk(SpecialFaceMesh *mesh, Vec3 *from, Vec3 *to, Vec3 *outPos, Vec3 *outNormal);
+extern struct clPlaneHitManager *g_specialFaceMesh;
+unsigned char SpecialFaceMesh_RaycastThunk(struct clPlaneHitManager *mesh, Vec3 *from, Vec3 *to, Vec3 *outPos, Vec3 *outNormal);
 unsigned char Terrain_WallEdgeTest(TerrainStepper *st);
 unsigned char Terrain_StepAndResolve(TerrainStepper *st);
 }
 
-static inline SpecialFaceMesh *SpecialFaceMesh_Get(void)
+static inline struct clPlaneHitManager *SpecialFaceMesh_Get(void)
 {
-    SpecialFaceMesh *m = g_specialFaceMesh;
+    struct clPlaneHitManager *m = g_specialFaceMesh;
     if (m == 0) {
         return 0;
     }
@@ -290,7 +290,7 @@ static inline SpecialFaceMesh *SpecialFaceMesh_Get(void)
 extern "C" unsigned char Terrain_RaycastWall(const Vec3 *from, const Vec3 *to, Vec3 *outPos, Vec3 *outNormal)
 {
     ScopedTimer timer(0x10);
-    SpecialFaceMesh *mesh = SpecialFaceMesh_Get();
+    struct clPlaneHitManager *mesh = SpecialFaceMesh_Get();
 
     if (mesh != 0) {
         Vec3 a = *from;

@@ -24,12 +24,6 @@ struct CourseZone {
     float x0, z0, x1, z1, x2, z2, x3, z3;
     ZoneObject *objects;
 };
-class CourseSubsystem {
-public:
-    virtual void Destroy(int);
-    virtual void Update();
-    virtual void Render(int);
-};
 
 /* Each external constructor is bridged to its existing unmangled symbol. */
 #include "game/types/clNormal3D.h"
