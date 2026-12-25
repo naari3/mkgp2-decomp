@@ -12,8 +12,8 @@ public:
         m_stop2 = 0;
         m_dataBits = 3;
         m_cts = 1;
-        m_b4 = lbl_806D2EC0;
-        m_b5 = lbl_806D2EC8;
+        m_baudDivLow = kSci2BaudDivisor;
+        m_baudDivHigh = kSci2BaudDivisorHigh;
         m_txSize = 0x400;
         m_txBuf = (unsigned char *)AllocArray(m_txSize);
         memset(m_txBuf, 0, m_txSize);
@@ -72,8 +72,10 @@ public:
     BITFIELDS5(unsigned char m_pad1:3, unsigned char m_parityOdd:1, unsigned char m_parityOn:1, unsigned char m_stop2:1, unsigned char m_dataBits:2)
     BITFIELDS2(unsigned char m_cts:1, unsigned char m_pad2:7)
     unsigned char m_b3;
-    unsigned char m_b4;
-    unsigned char m_b5;
+    /* the 9600 baud divisor, low and high byte (BaseReq_UartConfig1's
+     * fifth and sixth arguments) */
+    unsigned char m_baudDivLow;
+    unsigned char m_baudDivHigh;
     unsigned char m_open;
     unsigned char m_pad07;
     unsigned char *m_txBuf;

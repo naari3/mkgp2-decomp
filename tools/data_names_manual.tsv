@@ -80,3 +80,5 @@ PlayerData_GrantItem_rodata_8039CC1C	g_grantItemPoolNormalAlias	alias ids (g_ite
 PlayerData_GrantItem_rodata_8039CCCC	g_grantItemPoolNamcoAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
 CardSaveData_Parser_rodata_8031587C	sItemPoolNormalAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
 CardSaveData_Parser_rodata_8031592C	sItemPoolNamcoAlias	alias ids (g_itemAliasTable third column) of the normal / Namco grant pool items
+lbl_806D2EC0	kSci2BaudDivisor	Sci2Port 9600 baud UART divisor (16423200/(16*9600)), low/high byte
+lbl_806D2EC8	kSci2BaudDivisorHigh	Sci2Port 9600 baud UART divisor (16423200/(16*9600)), low/high byte
