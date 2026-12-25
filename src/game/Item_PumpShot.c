@@ -321,7 +321,7 @@ extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/byvalue/Mtx44_Translate.h"
-extern void Mtx_TransposeToMtx44(void *, void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
 int g_pumpSpriteClass = 151;

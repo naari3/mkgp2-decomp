@@ -84,7 +84,7 @@ extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
 #include "game/byvalue/Mtx44_Translate.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
-extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
+#include "game/Mtx_TransposeToMtx44.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemFinish.h"
