@@ -934,7 +934,6 @@ RaceEntry *RaceVoice_FindEntryByPlayer(int player) {
 
 /* ==== game/sprite/fn_801A1D98.c (0x801a1d98) ==== */
 typedef long long OSTime;
-extern OSTime OSGetTime(void);
 #include "game/types/VoiceQueueEntry.h"
 int g_countdownVoiceId = -1;
 int g_currentVoiceStreamHandle = -1;

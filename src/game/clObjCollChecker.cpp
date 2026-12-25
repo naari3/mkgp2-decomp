@@ -6,7 +6,6 @@
 /* Sphere/box overlap tests (0x80207E3C..0x80208E30). */
 
 extern "C" {
-void CollisionMgr_Render(void);
 }
 
 #include "game/MathInline.h"

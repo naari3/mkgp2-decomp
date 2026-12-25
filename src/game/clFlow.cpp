@@ -237,7 +237,6 @@ extern signed char g_flowHintVariant;
 extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
-void PcbLink_Destroy();
 void SpriteHandle_ResetAll();
 #include "game/PCBCheck.h"
 void SyncSlot_Reset();

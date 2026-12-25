@@ -40,7 +40,6 @@ double sin(double);
 void CourseObjects_Activate(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);
-void CoinRows_DrawTimed(void);
 }
 
 #include "game/types/ScopedTimer.h"
@@ -543,7 +542,6 @@ C_REGION_END
 
 extern "C" {
 void CoinSystem_UpdateAll(void);
-void CoinSystem_TimedUpdate(void);
 
 }
 
@@ -620,7 +618,6 @@ C_REGION_END
 
 extern "C" {
 void MemoryManager_Free(void *p);
-void CoinSystem_Shutdown(void);
 
 }
 
