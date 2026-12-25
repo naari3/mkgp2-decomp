@@ -24,8 +24,10 @@ extern float PSVECSquareMag(const Vec *);
 extern float Vec3_Magnitude(const Vec *);
 extern void Vec3_Normalize(const Vec *, Vec *);
 extern float Vec3_Dot(const Vec *, const Vec *);
+/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
 extern int clStream_setVolume(unsigned int id, unsigned char vol);
 #include "game/StrPcbDevice.h"
+/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
 extern unsigned char ClSound_PlayBgmStream(int, int);
 extern void clStream_fade(int, int);
 
@@ -43,11 +45,13 @@ static const int kBgmIdList_Cup7[2] = { BGM_STG7, BGM_STG7_S };
 static const int kBgmIdList_Cup8[2] = { BGM_STG8, BGM_STG8_S };
 static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
+/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
 extern unsigned char WeatherSystem_PickVariant(int forcedId);
 extern unsigned char clStream_IsPlaying(unsigned int id);
 extern void clStream_stop(int);
 extern void ClSound_FadeOutGroup(int, int);
 #include "game/MemoryManager_Alloc.h"
+/* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
 extern int SoundMgr_Play(int id);
 extern int ClSound_SetPitch(unsigned int id, unsigned short pitch);
 extern int ClSound_SetSurround(unsigned int id, unsigned char surround);
