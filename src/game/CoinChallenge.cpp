@@ -526,7 +526,7 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
     int *cursor;
     int i;
     if (sprites->exiting != 0) {
-        if (sprites->slide >= 1.0f) goto sprites_done;
+        if (sprites->slide >= 1.0f) return;
         float accelerator = 640.0f;
         const float *positions = g_coinChallengeHudPos;
         cursor = sprites->icons;
@@ -538,8 +538,6 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
         for (i = 0; i < 9; ++i)
             SpriteHandle_RecomputeCull(sprites->icons[i]);
     }
-sprites_done:
-    return;
 }
 
 #include "game/ChallengeInput.h"
