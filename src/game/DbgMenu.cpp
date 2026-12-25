@@ -318,7 +318,7 @@ static const char *s_testCourseJointNames[10] = {
 };
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
-extern void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
