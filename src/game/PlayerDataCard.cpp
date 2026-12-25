@@ -30,14 +30,14 @@ extern "C" {
 extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 #include "game/BootDispatcher.h"
-extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
+#include "game/ItemRes_LookupDatPathByKey.h"
+/* The base of PlayerData.cpp's constant pool (defined there as float[255]):
+   the card code reads the message strings that follow it by byte offset. */
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 class clRankLog;
 #include "game/singleton/RankLog.h"
 #include "game/clGame.h"
-extern const char g_cardTagVersion[8], g_cardTagCountry[8], g_cardTagRemain[7], g_cardTagUpdate[7];
-extern const char g_cardTagName[5], g_cardTagTitle[6], g_cardTagVolume[7], g_cardTagWins[5];
-extern const char g_cardTagLose[5], g_cardTagMissGp[8];
+#include "game/CardFieldTags.h"
 }
 
 static inline u8 RankReached(PlayerData *p, int cc, int cup, int round) {
@@ -230,9 +230,7 @@ typedef unsigned char u8;
 #include "game/types/LegacyCardData.h"
 extern "C" {
 #include "util/bitpack.h"
-extern BitpackEntry g_cardVersionBitFields[];
-extern signed char g_cardAppCode[4];
-extern const char g_cardAppCodeCharFormat[4], g_cardAppCodeEnd[4];
+#include "game/PlayerData.h"
 }
 extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     const char *const messages = PlayerData_GrantItem_rodata_8039C718;
@@ -280,7 +278,6 @@ u8 card_unpack(PlayerData *, void *, u8);
 #include "game/CardSaveData_Parser.h"
 
 #include "game/MemoryManager_Alloc.h"
-extern BitpackEntry g_cardFieldLayout[];
 }
 #include "game/types/operator_new.h"
 extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
@@ -337,9 +334,6 @@ typedef unsigned short u16;
 
 #include "game/types/Bitpack.h"
 
-extern "C" {
-extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
-}
 
 static inline u8 CupCleared(PlayerData *p, int cc, int cup, int round) {
     int need;
