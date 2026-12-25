@@ -444,7 +444,7 @@ Counted before starting, over include/game{,/types}/{PlayerData,*Card*,Item*,Sci
 | What | Count | Notes |
 |---|---|---|
 | `unk_` / `field_` members | 0 in the headers; 2 uses in src (Item_PumpShot.c `sub->unk_01C`, KartItem.cpp `unk230`) | the two comments in ItemAliasSprite.cpp name a field, not a member |
-| `pad` members | 41 | most are alignment tails after a char (`pad1D[3]`); the ones that may hold data: ItemEffectBusPrivate.h pad0C, ItemModelTables.h pad10, ItemSelect.h pad_68 / pad_74, ItemSelectRefillPrivate.h pad00[0xc0], ItemSelectView.h (7, a partial view of ItemSelect), ItemObject.h pad_00[0x20], ItemUseVoiceItem.h pad0[5] |
+| `pad` members | 41 (33 after the removals below) | most are alignment tails after a char (`pad1D[3]`); the ones that may hold data: ItemEffectBusPrivate.h pad0C, ItemModelTables.h pad10, ItemSelect.h pad_68 / pad_74, ItemSelectRefillPrivate.h pad00[0xc0], ItemObject.h pad_00[0x20] / pad_080 / pad_0E8. 12-25 (lane 2): ItemSelectView.h and ItemUseVoiceItem.h had no user left (clGameBattle included the first and read nothing from it) and are gone; ItemSelect.h pad_68 / pad_74 are only zeroed by the constructor, so they stay unnamed |
 | literal ids compared with an id field that GameIds.h has constants for (character, cup, item id, game mode) | 20 sites; 10 have a constant (CHARA_COUNT x6, CHARA_MAMETCH, ITEM_DASH_KINOKO, ITEM_BLOCK_L / _M, ITEM_TRIPLE_TERESA) | the others are loop bounds (cup < 8) or flags |
 | literal state / mode / phase comparisons (`!= 0` left out) | 481, plus 2122 `case N:` | per-class state machines; GameIds.h has no enum for them, so a new one only where the meaning of each value is checked |
 
