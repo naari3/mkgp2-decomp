@@ -441,7 +441,7 @@ void JvsRx_DecodeReplies(void) {
             for (replyIndex = 2; replyIndex < *lengthPtr; replyIndex++) {
                 u8* payload = &tx.packet[i][2];
                 u8 value = payload[replyIndex];
-                if (value == 0xD0) {
+                if (value == JVS_MARK) {
                     cmd.req[bank][node].response[count++] = payload[++replyIndex] + 1;
                 } else {
                     cmd.req[bank][node].response[count++] = value;
@@ -463,7 +463,7 @@ void JvsRx_DecodeReplies(void) {
                     else count += cmd.req[bank][node].rlen[replyIndex];
                 }
                 if (node == 0) {
-                    if (cmd.req[bank][node].cmd[0] == 0xF1 && cmd.req[bank][node].reply[0][0] == 1) cmd.nodeCount = cmd.pendingAddress;
+                    if (cmd.req[bank][node].cmd[0] == JVS_CMD_SET_ADDRESS && cmd.req[bank][node].reply[0][0] == 1) cmd.nodeCount = cmd.pendingAddress;
                     break;
                 }
                 for (commandIndex = 0; commandIndex < cmd.req[bank][node].n; commandIndex++) {
@@ -472,14 +472,14 @@ void JvsRx_DecodeReplies(void) {
                     replyStatus = p[0];
                     if (replyStatus == 1) {
                         switch (cmd.req[bank][node].cmd[commandIndex]) {
-                        case 0x20: cmd.node[node].sw = p + 1; break;
-                        case 0x21: cmd.node[node].coin = p + 1; break;
-                        case 0x22: cmd.node[node].analog = p + 1; break;
-                        case 0x23: cmd.node[node].rotary = p + 1; break;
-                        case 0x25: cmd.node[node].screenPosData = p + 1; break;
-                        case 0x24: cmd.node[node].keycode = p[1]; break;
-                        case 0x26: cmd.node[node].miscSwData = p + 1; break;
-                        case 0x10: {
+                        case JVS_CMD_SWITCH_INPUT: cmd.node[node].sw = p + 1; break;
+                        case JVS_CMD_COIN_INPUT: cmd.node[node].coin = p + 1; break;
+                        case JVS_CMD_ANALOG_INPUT: cmd.node[node].analog = p + 1; break;
+                        case JVS_CMD_ROTARY_INPUT: cmd.node[node].rotary = p + 1; break;
+                        case JVS_CMD_SCREEN_POS_INPUT: cmd.node[node].screenPosData = p + 1; break;
+                        case JVS_CMD_KEYCODE_INPUT: cmd.node[node].keycode = p[1]; break;
+                        case JVS_CMD_MISC_SWITCH_INPUT: cmd.node[node].miscSwData = p + 1; break;
+                        case JVS_CMD_IO_IDENT: {
                             int charIndex;
                             u8* dest;
                             dest = &cmd.node[node].ident;
@@ -489,10 +489,10 @@ void JvsRx_DecodeReplies(void) {
                             *dest = 0;
                             break;
                         }
-                        case 0x11: cmd.node[node].cmdRev = p[1]; break;
-                        case 0x12: cmd.node[node].jvsRev = p[1]; break;
-                        case 0x13: cmd.node[node].commVer = p[1]; break;
-                        case 0x14:
+                        case JVS_CMD_CMD_REVISION: cmd.node[node].cmdRev = p[1]; break;
+                        case JVS_CMD_JVS_REVISION: cmd.node[node].jvsRev = p[1]; break;
+                        case JVS_CMD_COMM_VERSION: cmd.node[node].commVer = p[1]; break;
+                        case JVS_CMD_FEATURE_CHECK:
                             out = cmd.node[node].features;
                             for (nameLen = 1; nameLen <= 0x40 && p[nameLen] != 0;) {
                                 *out++ = p[nameLen++]; *out++ = p[nameLen++]; *out++ = p[nameLen++]; *out++ = p[nameLen++];
@@ -501,19 +501,19 @@ void JvsRx_DecodeReplies(void) {
                             for (k = 0; k < nameLen - 1; k += 4) {
                                 out = cmd.node[node].features;
                                 switch (out[k]) {
-                                case 1: cmd.node[node].players = out[k+1]; cmd.node[node].swBits = out[k+2]; break;
-                                case 2: cmd.node[node].coinSlots = out[k+1]; break;
-                                case 3: cmd.node[node].analogCh = out[k+1]; cmd.node[node].analogBits = out[k+2]; break;
-                                case 4: cmd.node[node].rotaryCh = out[k+1]; break;
-                                case 5: cmd.node[node].keycodeIn = out[k+1]; break;
-                                case 6: cmd.node[node].screenPosXBits = out[k+1]; cmd.node[node].screenPosYBits = out[k+2]; cmd.node[node].screenPos = out[k+3]; break;
-                                case 7: cmd.node[node].miscSw = (out[k+1] << 8) | out[k+2]; break;
-                                case 0x10: cmd.node[node].cardSlots = out[k+1]; break;
-                                case 0x11: cmd.node[node].hopperCh = out[k+1]; break;
-                                case 0x12: cmd.node[node].gpOut = out[k+1]; break;
-                                case 0x13: cmd.node[node].analogOut = out[k+1]; break;
-                                case 0x14: cmd.node[node].charOutWidth = out[k+1]; cmd.node[node].charOutHeight = out[k+2]; cmd.node[node].charOutType = out[k+3]; break;
-                                case 0x15: cmd.node[node].hasBackup = 1; break;
+                                case JVS_FEATURE_SWITCH: cmd.node[node].players = out[k+1]; cmd.node[node].swBits = out[k+2]; break;
+                                case JVS_FEATURE_COIN: cmd.node[node].coinSlots = out[k+1]; break;
+                                case JVS_FEATURE_ANALOG_INPUT: cmd.node[node].analogCh = out[k+1]; cmd.node[node].analogBits = out[k+2]; break;
+                                case JVS_FEATURE_ROTARY: cmd.node[node].rotaryCh = out[k+1]; break;
+                                case JVS_FEATURE_KEYCODE: cmd.node[node].keycodeIn = out[k+1]; break;
+                                case JVS_FEATURE_SCREEN_POS: cmd.node[node].screenPosXBits = out[k+1]; cmd.node[node].screenPosYBits = out[k+2]; cmd.node[node].screenPos = out[k+3]; break;
+                                case JVS_FEATURE_MISC_SWITCH: cmd.node[node].miscSw = (out[k+1] << 8) | out[k+2]; break;
+                                case JVS_FEATURE_CARD: cmd.node[node].cardSlots = out[k+1]; break;
+                                case JVS_FEATURE_HOPPER: cmd.node[node].hopperCh = out[k+1]; break;
+                                case JVS_FEATURE_GP_OUTPUT: cmd.node[node].gpOut = out[k+1]; break;
+                                case JVS_FEATURE_ANALOG_OUTPUT: cmd.node[node].analogOut = out[k+1]; break;
+                                case JVS_FEATURE_CHAR_OUTPUT: cmd.node[node].charOutWidth = out[k+1]; cmd.node[node].charOutHeight = out[k+2]; cmd.node[node].charOutType = out[k+3]; break;
+                                case JVS_FEATURE_BACKUP: cmd.node[node].hasBackup = 1; break;
                                 }
                             }
                             break;
@@ -614,7 +614,7 @@ BOOL JvsReq_Raw(u8 len, u8* data, u8 rlen) {
 
 BOOL JvsReq_PayoutDecrease(u8 a, u16 v) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x77) {
-        REQ(0x36, 1);
+        REQ(JVS_CMD_PAYOUT_DECREASE, 1);
         CPUT(a);
         CPUT(v >> 8);
         CPUT(v);
@@ -625,7 +625,7 @@ BOOL JvsReq_PayoutDecrease(u8 a, u16 v) {
 
 BOOL JvsReq_CoinIncrease(u8 a, u16 v) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x77) {
-        REQ(0x35, 1);
+        REQ(JVS_CMD_COIN_INCREASE, 1);
         CPUT(a);
         CPUT(v >> 8);
         CPUT(v);
@@ -636,7 +636,7 @@ BOOL JvsReq_CoinIncrease(u8 a, u16 v) {
 
 BOOL JvsReq_CharOutput(u8 len, u8* data) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79 - len) {
-        REQ(0x34, 1);
+        REQ(JVS_CMD_CHAR_OUTPUT, 1);
         CPUT(len);
         while (len != 0) {
             len--;
@@ -649,7 +649,7 @@ BOOL JvsReq_CharOutput(u8 len, u8* data) {
 
 BOOL JvsReq_AnalogOutput(u8 len, u16* data) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79 - len * 2) {
-        REQ(0x33, 1);
+        REQ(JVS_CMD_ANALOG_OUTPUT, 1);
         CPUT(len);
         while (len != 0) {
             len--;
@@ -663,7 +663,7 @@ BOOL JvsReq_AnalogOutput(u8 len, u16* data) {
 
 BOOL JvsReq_Output3(u8 a, u8 b) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x78) {
-        REQ(0x38, 1);
+        REQ(JVS_CMD_OUTPUT3, 1);
         CPUT(a);
         CPUT(b);
         return TRUE;
@@ -673,7 +673,7 @@ BOOL JvsReq_Output3(u8 a, u8 b) {
 
 BOOL JvsReq_Output2(u8 a, u8 b) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x78) {
-        REQ(0x37, 1);
+        REQ(JVS_CMD_OUTPUT2, 1);
         CPUT(a);
         CPUT(b);
         return TRUE;
@@ -683,7 +683,7 @@ BOOL JvsReq_Output2(u8 a, u8 b) {
 
 BOOL JvsReq_Output1(u8 len, u8* data) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79 - len) {
-        REQ(0x32, 1);
+        REQ(JVS_CMD_OUTPUT1, 1);
         CPUT(len);
         while (len != 0) {
             len--;
@@ -696,7 +696,7 @@ BOOL JvsReq_Output1(u8 len, u8* data) {
 
 BOOL JvsReq_PayoutIncrease(u8 a, u16 v) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x77) {
-        REQ(0x31, 1);
+        REQ(JVS_CMD_PAYOUT_INCREASE, 1);
         CPUT(a);
         CPUT(v >> 8);
         CPUT(v);
@@ -707,7 +707,7 @@ BOOL JvsReq_PayoutIncrease(u8 a, u16 v) {
 
 BOOL JvsReq_CoinDecrease(u8 a, u16 v) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x77) {
-        REQ(0x30, 1);
+        REQ(JVS_CMD_COIN_DECREASE, 1);
         CPUT(a);
         CPUT(v >> 8);
         CPUT(v);
@@ -718,7 +718,7 @@ BOOL JvsReq_CoinDecrease(u8 a, u16 v) {
 
 BOOL JvsReq_RemainingPayout(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0x2E, 5);
+        REQ(JVS_CMD_REMAINING_PAYOUT, 5);
         CPUT(a);
         return TRUE;
     }
@@ -727,7 +727,7 @@ BOOL JvsReq_RemainingPayout(u8 a) {
 
 BOOL JvsReq_MiscSwitchInput(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0x26, a + 1);
+        REQ(JVS_CMD_MISC_SWITCH_INPUT, a + 1);
         CPUT(a);
         return TRUE;
     }
@@ -736,7 +736,7 @@ BOOL JvsReq_MiscSwitchInput(u8 a) {
 
 BOOL JvsReq_ScreenPosInput(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0x25, 5);
+        REQ(JVS_CMD_SCREEN_POS_INPUT, 5);
         CPUT(a);
         return TRUE;
     }
@@ -745,7 +745,7 @@ BOOL JvsReq_ScreenPosInput(u8 a) {
 
 BOOL JvsReq_KeycodeInput(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x7A) {
-        REQ(0x24, 2);
+        REQ(JVS_CMD_KEYCODE_INPUT, 2);
         return TRUE;
     }
     return FALSE;
@@ -753,7 +753,7 @@ BOOL JvsReq_KeycodeInput(void) {
 
 BOOL JvsReq_RotaryInput(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0x23, a * 2 + 1);
+        REQ(JVS_CMD_ROTARY_INPUT, a * 2 + 1);
         CPUT(a);
         return TRUE;
     }
@@ -762,7 +762,7 @@ BOOL JvsReq_RotaryInput(u8 a) {
 
 BOOL JvsReq_AnalogInput(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0x22, a * 2 + 1);
+        REQ(JVS_CMD_ANALOG_INPUT, a * 2 + 1);
         CPUT(a);
         return TRUE;
     }
@@ -771,7 +771,7 @@ BOOL JvsReq_AnalogInput(u8 a) {
 
 BOOL JvsReq_CoinInput(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0x21, a * 2 + 1);
+        REQ(JVS_CMD_COIN_INPUT, a * 2 + 1);
         CPUT(a);
         return TRUE;
     }
@@ -780,7 +780,7 @@ BOOL JvsReq_CoinInput(u8 a) {
 
 BOOL JvsReq_SwitchInput(u8 a, u8 b) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x78) {
-        REQ(0x20, a * b + 2);
+        REQ(JVS_CMD_SWITCH_INPUT, a * b + 2);
         CPUT(a);
         CPUT(b);
         return TRUE;
@@ -793,7 +793,7 @@ BOOL JvsReq_MainBoardId(u8* str) {
     if (cmd.curReq->n < 0x1F) {
         saved = cmd.len;
         if (saved < 0x7A) {
-            REQ(0x15, 1);
+            REQ(JVS_CMD_MAIN_BOARD_ID, 1);
             do {
                 CPUT(*str);
             } while (*str++ != 0);
@@ -810,7 +810,7 @@ BOOL JvsReq_MainBoardId(u8* str) {
 
 BOOL JvsReq_FeatureCheck(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x7A) {
-        REQ(0x14, 0xFC);
+        REQ(JVS_CMD_FEATURE_CHECK, 0xFC);
         return TRUE;
     }
     return FALSE;
@@ -818,7 +818,7 @@ BOOL JvsReq_FeatureCheck(void) {
 
 BOOL JvsReq_CommVersion(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x7A) {
-        REQ(0x13, 2);
+        REQ(JVS_CMD_COMM_VERSION, 2);
         return TRUE;
     }
     return FALSE;
@@ -826,7 +826,7 @@ BOOL JvsReq_CommVersion(void) {
 
 BOOL JvsReq_JvsRevision(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x7A) {
-        REQ(0x12, 2);
+        REQ(JVS_CMD_JVS_REVISION, 2);
         return TRUE;
     }
     return FALSE;
@@ -834,7 +834,7 @@ BOOL JvsReq_JvsRevision(void) {
 
 BOOL JvsReq_CmdRevision(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x7A) {
-        REQ(0x11, 2);
+        REQ(JVS_CMD_CMD_REVISION, 2);
         return TRUE;
     }
     return FALSE;
@@ -842,7 +842,7 @@ BOOL JvsReq_CmdRevision(void) {
 
 BOOL JvsReq_IoIdent(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x7A) {
-        REQ(0x10, 0xFF);
+        REQ(JVS_CMD_IO_IDENT, 0xFF);
         return TRUE;
     }
     return FALSE;
@@ -850,7 +850,7 @@ BOOL JvsReq_IoIdent(void) {
 
 BOOL JvsReq_SetAddress(u8 a) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0xF1, 1);
+        REQ(JVS_CMD_SET_ADDRESS, 1);
         cmd.pendingAddress = a;
         CPUT(a);
         return TRUE;
@@ -860,7 +860,7 @@ BOOL JvsReq_SetAddress(u8 a) {
 
 BOOL JvsReq_Reset(void) {
     if (cmd.curReq->n < 0x1F && cmd.len < 0x79) {
-        REQ(0xF0, 0);
+        REQ(JVS_CMD_RESET, 0);
         CPUT(0xD9);
         cmd.nodeCount = 0;
         return TRUE;
@@ -881,18 +881,18 @@ BOOL JvsReq_End(void) {
         cmd.buf[1] = cmd.len - 1;
         PUT((cmd.buf[0] & 0x1F) | 0x40);
         if (cmd.buf[0] == 0) {
-            cmd.buf[0] = 0xFF;
+            cmd.buf[0] = JVS_BROADCAST;
         }
         cmd.buf[cmd.len] = 0;
         for (i = 0; i < (len = cmd.len); i++) {
             cmd.buf[cmd.len] += cmd.buf[i];
         }
         start = tx.len++;
-        PUT(0xE0);
+        PUT(JVS_SYNC);
         for (i = 0; i <= len; i++) {
             c = cmd.buf[i];
-            if (c == 0xD0 || c == 0xE0) {
-                PUT(0xD0);
+            if (c == JVS_MARK || c == JVS_SYNC) {
+                PUT(JVS_MARK);
                 PUT(c - 1);
             } else {
                 PUT(c);

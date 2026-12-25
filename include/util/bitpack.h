@@ -10,8 +10,8 @@ struct Bitpack;
 extern "C" {
 #endif
 
-int bitpack_get_used_bits(void *);
-int bitpack_get_used_bytes(void *);
+int bitpack_get_used_bits(struct Bitpack *);
+int bitpack_get_used_bytes(struct Bitpack *);
 void bitpack_write_field(struct Bitpack *, unsigned long, const char *, int);
 
 #ifdef __cplusplus

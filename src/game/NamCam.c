@@ -504,82 +504,82 @@ void AcError_LogIfError(int sock, int result)
     }
     if (result == AC_MEDIACMD_ERR) {
         switch (acGetLastError(sock)) {
-        case -1:
+        case AC_MEDIACMD_ERR:
             DebugPrintf("失敗(ｴﾗｰ終了) \n");
             break;
-        case -2:
+        case AC_MEDIACMD_ERR_CANNOT_OPEN:
             DebugPrintf("失敗(送信できなかったor引数異常or通信条件違反) \n");
             break;
-        case -3:
+        case AC_MEDIACMD_ERR_NOT_SUPPORTED:
             DebugPrintf("成功(未対応ｺﾏﾝﾄﾞ) \n");
             break;
-        case -4:
+        case AC_MEDIACMD_ERR_ARG:
             DebugPrintf("失敗(引数異常) \n");
             break;
-        case 24:
+        case AC_EMFILE:
             DebugPrintf("ﾌﾟﾛｾｽﾃﾞｨｽｸﾘﾌﾟﾀﾃｰﾌﾞﾙがﾌﾙ \n");
             break;
-        case 23:
+        case AC_ENFILE:
             DebugPrintf("ｼｽﾃﾑﾌｧｲﾙﾃｰﾌﾞﾙがﾌﾙ \n");
             break;
-        case 55:
+        case AC_ENOBUFS:
             DebugPrintf("ﾊﾞｯﾌｧ不足 \n");
             break;
-        case 9:
+        case AC_EBADF:
             DebugPrintf("無効な記述子 \n");
             break;
-        case 50:
+        case AC_ENOTSOCK:
             DebugPrintf("ｿｹｯﾄでない記述子 \n");
             break;
-        case 49:
+        case AC_EADDRNOTAVAIL:
             DebugPrintf("使用禁止のｱﾄﾞﾚｽ \n");
             break;
-        case 47:
+        case AC_EAFNOSUPPORT:
             DebugPrintf("このｿｹｯﾄで使用禁止のｱﾄﾞﾚｽ \n");
             break;
-        case 56:
+        case AC_EISCONN:
             DebugPrintf("既に接続されたｿｹｯﾄ \n");
             break;
-        case 60:
+        case AC_ETIMEDOUT:
             DebugPrintf("ﾀｲﾑｱｳﾄ \n");
             break;
-        case 61:
+        case AC_ECONNREFUSED:
             DebugPrintf("接続要求が強制的に拒否された \n");
             break;
-        case 51:
+        case AC_ENETUNREACH:
             DebugPrintf("指定のﾈｯﾄﾜｰｸへｱｸｾｽできない \n");
             break;
-        case 48:
+        case AC_EADDRINUSE:
             DebugPrintf("既に使用中のｱﾄﾞﾚｽ \n");
             break;
-        case 14:
+        case AC_EFAULT:
             DebugPrintf("引数nameがﾌﾟﾛｾｽが使用するｱﾄﾞﾚｽ以外の場所を指定 \n");
             break;
-        case 68:
+        case AC_EINPROGRESS:
             DebugPrintf("ｿｹｯﾄが非ﾌﾞﾛｯｷﾝｸﾞﾓｰﾄﾞで、接続が完了していない \n");
             break;
-        case 69:
+        case AC_EALREADY:
             DebugPrintf("ｿｹｯﾄが非ﾌﾞﾛｯｷﾝｸﾞﾓｰﾄﾞで動作しており、前に発行したConnect命令の動作が完了していない \n");
             break;
-        case 13:
+        case AC_EACCES:
             DebugPrintf("ｿｹｯﾄがﾌﾞﾛｰﾄﾞｷｬｽﾄｱﾄﾞﾚｽに対応していないのに、相手先ｱﾄﾞﾚｽがﾌﾞﾛｰﾄﾞｷｬｽﾄｱﾄﾞﾚｽ \n");
             break;
-        case 36:
+        case AC_EMSGSIZE:
             DebugPrintf("ｿｹｯﾄがﾒｯｾｰｼﾞを分割せずに送ろうとしたが、ﾒｯｾｰｼﾞｻｲｽﾞが大きすぎる \n");
             break;
-        case 11:
+        case AC_EWOULDBLOCK:
             DebugPrintf("非ﾌﾞﾛｯｷﾝｸﾞﾓｰﾄﾞのｿｹｯﾄで送信動作がﾌﾞﾛｯｸした \n");
             break;
-        case 65:
+        case AC_EHOSTUNREACH:
             DebugPrintf("ﾘﾓｰﾄﾎｽﾄまで到達できない \n");
             break;
-        case 67:
+        case AC_EHOSTDOWN:
             DebugPrintf("ﾘﾓｰﾄﾎｽﾄがﾀﾞｳﾝしていた \n");
             break;
-        case 57:
+        case AC_ENOTCONN:
             DebugPrintf("ｺﾈｸｼｮﾝ型ｿｹｯﾄにおいて接続がない \n");
             break;
-        case 4:
+        case AC_EINTR:
             DebugPrintf("ﾃﾞｰﾀ受信完了前に割り込みが入った \n");
             break;
         default:

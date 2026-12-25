@@ -15,7 +15,7 @@ void ClStream_UpdateAll(void);
 unsigned char ClStream_IsActive(unsigned int i);
 unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol);
 unsigned char ClStream_Stop(unsigned int i);
-unsigned char ClStream_FadeOut(unsigned int i, unsigned int v);
+unsigned char ClStream_FadeOut(unsigned int index, unsigned int speed);
 int ClStream_PlayStereo(const char *left, const char *right, unsigned int rate);
 int ClStream_PlayMono(const char *path, unsigned int rate, unsigned int bus);
 void ClStream_SetAttractMode(unsigned char v);

@@ -175,7 +175,7 @@ void TRK__write_aram(register int c, register u32 p2, void* p3)
 	u32 err;
 	register int count = c;
 	register u32 bf;
-	u32 uVar1;
+	u32 alignedAddr;
 	u32 size;
 	u16 r;
 	register u32 g;
@@ -186,7 +186,7 @@ void TRK__write_aram(register int c, register u32 p2, void* p3)
 		return;
 	}
 
-	uVar1   = p2 & ~0x1f;
+	alignedAddr   = p2 & ~0x1f;
 	counter = 0;
 	size    = *(u32*)p3 + (p2 & 0x1f);
 	size    = OSRoundUp32B(size);
@@ -205,12 +205,12 @@ void TRK__write_aram(register int c, register u32 p2, void* p3)
 
 	counter = p2 & 0x1f;
 	if (counter) {
-		g  = uVar1;
+		g  = alignedAddr;
 		bf = (u32)buff;
 		__dcbi(r0, bf);
 		__ARClearInterrupt();
 
-		ARStartDMA(1, bf, uVar1, 0x20);
+		ARStartDMA(1, bf, alignedAddr, 0x20);
 
 		while (!__ARGetInterruptStatus()) { }
 
@@ -237,7 +237,7 @@ void TRK__write_aram(register int c, register u32 p2, void* p3)
 	}
 	__sync();
 	__ARClearInterrupt();
-	ARStartDMA(0, c, uVar1, size);
+	ARStartDMA(0, c, alignedAddr, size);
 	if (!r) {
 		while (!__ARGetInterruptStatus()) { }
 

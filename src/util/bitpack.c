@@ -1,9 +1,9 @@
 /*
  * bitpack: schema-driven bitstream packer.
  *
- * Layout of the bitpack context (param_1 in Ghidra; 0x18 bytes wide):
+ * Layout of the bitpack context (struct Bitpack, 0x18 bytes wide):
  *   0x00  void *schema      schema entry table, 0x10 bytes / entry
- *                            +0x00  tag (u32, fed to FUN_80278FD8 for match)
+ *                            +0x00  name (const char *, compared with strcmp)
  *                            +0x04  bit-width per slot
  *                            +0x08  slot count
  *                            +0x0C  per-entry bit offset (filled by init)
@@ -142,13 +142,13 @@ int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int 
 }
 
 /* --- C function: bitpack_get_used_bytes @ 0x80088BA8 (leaf accessor) --- */
-unsigned int bitpack_get_used_bytes(int self) {
-    return *(unsigned int *)(self + 0x14);
+int bitpack_get_used_bytes(Bitpack *self) {
+    return self->total_bytes;
 }
 
 /* --- C function: bitpack_get_used_bits @ 0x80088BB0 (leaf accessor) --- */
-unsigned int bitpack_get_used_bits(int self) {
-    return *(unsigned int *)(self + 0x10);
+int bitpack_get_used_bits(Bitpack *self) {
+    return self->total_bits;
 }
 
 /* --- C function: bitpack_init @ 0x80088BB8, size 0xC4 --- */

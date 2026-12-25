@@ -390,7 +390,7 @@ void PoseChar::DrawScaled() {
 clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     started = 0;
     timer = 0;
-    state = 0;
+    state = CAM_WAIT;
     stage = 0;
     cam = 0;
     lights = 0;
@@ -517,13 +517,13 @@ void clCSPartsPlatform::Update() {
         CObj_GetEyePosition(cam, &eye);
         CObj_GetInterest(cam, &viewport);
         switch (state) {
-        case 0:
+        case CAM_WAIT:
             if (timer >= g_podiumCamPhaseFrames[0]) {
                 timer = 0;
-                state = 1;
+                state = CAM_SWEEP;
             }
             break;
-        case 1: {
+        case CAM_SWEEP: {
             t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
             p0 = g_podiumCamEyeAt[0];
             p1 = g_podiumCamEyeAt[2];
@@ -531,17 +531,17 @@ void clCSPartsPlatform::Update() {
             Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
             if (timer >= g_podiumCamPhaseFrames[1]) {
                 timer = 0;
-                state = 4;
+                state = CAM_HOLD;
             }
             break;
         }
-        case 2:
+        case CAM_WAIT_B:
             if (timer >= g_podiumCamPhaseFrames[2]) {
                 timer = 0;
-                state = 3;
+                state = CAM_ARC_B;
             }
             break;
-        case 3: {
+        case CAM_ARC_B: {
             t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
             p0 = g_podiumCamEyeAt[0];
             p1 = g_podiumCamEyeAt[2];
@@ -549,14 +549,14 @@ void clCSPartsPlatform::Update() {
             Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
             if (timer >= g_podiumCamPhaseFrames[3]) {
                 timer = 0;
-                state = 4;
+                state = CAM_HOLD;
             }
             break;
         }
-        case 4:
+        case CAM_HOLD:
             if (timer >= g_podiumCamPhaseFrames[4]) {
                 timer = 0;
-                state = 5;
+                state = CAM_DONE;
             }
             break;
         }
@@ -591,6 +591,6 @@ void clCSPartsPlatform::Render() {
 }
 
 bool clCSPartsPlatform::IsDone() {
-    return state == 5;
+    return state == CAM_DONE;
 }
 

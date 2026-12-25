@@ -269,10 +269,10 @@ u32 AmCoin_ChuteToSlot(u32 chute, u32 index) {
         }
         mode = Coin.chuteMode[chute];
         switch (mode & ~0xF) {
-        case 0x10:
+        case AMCOIN_CHUTE_ONE_SLOT:
             slot = mode & 0xF;
             break;
-        case 0x20:
+        case AMCOIN_CHUTE_PER_INPUT:
             slot = (mode & 0xF) + index;
             break;
         default:
@@ -468,7 +468,7 @@ s32 AmCoin_SetChuteModes(u32 mode1, u32 mode2) {
 
     OSWaitSemaphore(sem);
     Coin.numChutes = 0;
-    Coin.chuteMode[0] = 0x20;
+    Coin.chuteMode[0] = AMCOIN_CHUTE_PER_INPUT;
     OSSignalSemaphore(sem);
     if (mode1 == 0) {
         return 0;
@@ -640,7 +640,7 @@ s32 AmCoin_Init(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
     OSInitSemaphore(&Coin.sem, 1);
     for (i = 0; i < 3; i++) {
         c = &Coin.chute[i];
-        Coin.chuteMode[i] = 0x20;
+        Coin.chuteMode[i] = AMCOIN_CHUTE_PER_INPUT;
         if (i == 0) {
             c->count[0] = 0;
             c->count[1] = 0;

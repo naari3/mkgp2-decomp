@@ -21,7 +21,7 @@ struct HudResState {
 };
 
 struct HudResSet : HudResState {
-    HudResSet(int coins, int param, int ly);
+    HudResSet(int coins, int score, int ly);
     ResCtrl res[11];
     TextManager texts[3];
     ResTrio tail;

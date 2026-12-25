@@ -27,7 +27,7 @@ static inline s32 NetReply(u8 id) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -44,7 +44,7 @@ static inline s32 NetReplyRaw(u8 id) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -116,7 +116,7 @@ s32 NetSock_PollReply(u8 id) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -145,7 +145,7 @@ u8 NetSock_SocketRequest(s32 mask, u32 domain, u32 type, u32 protocol) {
     p->arg[2] = BSWAP32(protocol);
     p->id = id;
     p->sub = 0;
-    p->flags = 0xB04;
+    p->flags = NETSOCK_REQUEST(NETSOCK_SOCKET);
     NetChan_Send(id);
     return id;
 }
@@ -189,7 +189,7 @@ u8 NetSock_SetTimeOutsRequest(s32 mask, u32 s, u32 sendTimeout, u32 recvTimeout,
     p->arg[3] = BSWAP32(connectTimeout);
     p->id = id;
     p->sub = s;
-    p->flags = 0x1004;
+    p->flags = NETSOCK_REQUEST(NETSOCK_SET_TIMEOUTS);
     NetChan_Send(id);
     return id;
 }
@@ -215,7 +215,7 @@ u8 NetSock_SendRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
     p->arg[3] = BSWAP32(flags);
     p->id = id;
     p->sub = s;
-    p->flags = 0xA04;
+    p->flags = NETSOCK_REQUEST(NETSOCK_SEND);
     NetChan_Send(id);
     return id;
 }
@@ -260,7 +260,7 @@ u8 NetSock_SelectRequest(s32 mask, u32 nfds, u32 readfds, u32 writefds, u32 exce
     p->arg[4] = BSWAP32(tv);
     p->id = id;
     p->sub = 0;
-    p->flags = 0xC04;
+    p->flags = NETSOCK_REQUEST(NETSOCK_SELECT);
     NetChan_Send(id);
     return id;
 }
@@ -286,7 +286,7 @@ u8 NetSock_RecvRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
     p->arg[3] = BSWAP32(flags);
     p->id = id;
     p->sub = s;
-    p->flags = 0x904;
+    p->flags = NETSOCK_REQUEST(NETSOCK_RECV);
     NetChan_Send(id);
     return id;
 }
@@ -329,7 +329,7 @@ u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask) {
     p->arg[2] = netmask;
     p->id = id;
     p->sub = 0;
-    p->flags = 0x1504;
+    p->flags = NETSOCK_REQUEST(NETSOCK_MODIFY_MY_IPADDR);
     NetChan_Send(id);
     return id;
 }
@@ -371,7 +371,7 @@ u8 NetSock_ListenRequest(s32 mask, u32 s, u32 backlog) {
     p->arg[1] = BSWAP32(backlog);
     p->id = id;
     p->sub = s;
-    p->flags = 0x804;
+    p->flags = NETSOCK_REQUEST(NETSOCK_LISTEN);
     NetChan_Send(id);
     return id;
 }
@@ -413,7 +413,7 @@ u8 NetSock_InetAddrRequest(s32 mask, u32 str, u32 len) {
     p->arg[1] = BSWAP32(len);
     p->id = id;
     p->sub = 0;
-    p->flags = 0x604;
+    p->flags = NETSOCK_REQUEST(NETSOCK_INET_ADDR);
     NetChan_Send(id);
     return id;
 }
@@ -426,7 +426,7 @@ s32 NetSock_PollReplyRaw(u8 id) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -471,7 +471,7 @@ u8 NetSock_GetLastErrorRequest(s32 mask, u32 s) {
     p->arg[0] = BSWAP32(s);
     p->id = id;
     p->sub = s;
-    p->flags = 0x1104;
+    p->flags = NETSOCK_REQUEST(NETSOCK_GET_LAST_ERROR);
     NetChan_Send(id);
     return id;
 }
@@ -496,7 +496,7 @@ u8 NetSock_ConnectRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     p->arg[2] = BSWAP32(addrlen);
     p->id = id;
     p->sub = s;
-    p->flags = 0x404;
+    p->flags = NETSOCK_REQUEST(NETSOCK_CONNECT);
     NetChan_Send(id);
     return id;
 }
@@ -537,7 +537,7 @@ u8 NetSock_ClosesocketRequest(s32 mask, u32 s) {
     p->arg[0] = BSWAP32(s);
     p->id = id;
     p->sub = s;
-    p->flags = 0x304;
+    p->flags = NETSOCK_REQUEST(NETSOCK_CLOSESOCKET);
     NetChan_Send(id);
     return id;
 }
@@ -580,7 +580,7 @@ u8 NetSock_BindRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     p->arg[2] = BSWAP32(addrlen);
     p->id = id;
     p->sub = s;
-    p->flags = 0x204;
+    p->flags = NETSOCK_REQUEST(NETSOCK_BIND);
     NetChan_Send(id);
     return id;
 }
@@ -605,7 +605,7 @@ u8 NetSock_AcceptRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     p->arg[2] = BSWAP32(addrlen);
     p->id = id;
     p->sub = s;
-    p->flags = 0x104;
+    p->flags = NETSOCK_REQUEST(NETSOCK_ACCEPT);
     NetChan_Send(id);
     return id;
 }
@@ -626,7 +626,7 @@ s32 NetSys_GetNetSerial(char* out) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -652,7 +652,7 @@ s32 NetSys_GetMediaSerial(char* out) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -678,7 +678,7 @@ s32 NetSys_GetNetVersion(u16* a, u16* b) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -708,7 +708,7 @@ s32 NetSys_GetMediaVersion(u16* a, u16* b) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }
@@ -729,7 +729,7 @@ s32 NetSys_PollIpReply(u8 id, u32* out) {
         return -5;
     }
     p = NetChan_GetRx(id);
-    if (BSWAP16(p->flags) == 0x8000) {
+    if (BSWAP16(p->flags) == NET_REPLY_FAILED) {
         NetChan_Free(id);
         return -3;
     }

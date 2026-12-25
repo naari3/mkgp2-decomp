@@ -30,7 +30,7 @@ public:
     int layer;
     int state;  /* enum State */
     float t;
-    int mode;
+    int score;  /* the challenge result shown as the record (time left, Koopas beaten, ...) */
     PtrHolder coinModel;
     PtrHolder sparkModel;
     float cx;
@@ -44,7 +44,7 @@ public:
     /* std::auto_ptr here colours Draw differently (docs/thread_tips.md). */
     VHolder<HudResSet> step;
     unsigned char glow;
-    clCSResultChallenge(int layer, unsigned char active, int mode, int id);
+    clCSResultChallenge(int layer, unsigned char active, int score, int id);
     virtual ~clCSResultChallenge();
     virtual void Finish() { delete this; }
     virtual void Update();

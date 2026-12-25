@@ -193,9 +193,9 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
-        if ((int)item->mode != 5) context->timers[1] = 10;
+        if ((int)item->mode != ITEM_REACT_TIMEOUT) context->timers[1] = 10;
         else context->timers[1] = 0;
-        if ((int)item->mode == 5) item->velocity.y = 0.0f;
+        if ((int)item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
         if (context->target) {
             Item_Stop(item);
             Mtx44_GetTranslation_RowMajor(&initialTranslation, KartDriver_GetKartRootMtx(context->target));
@@ -220,7 +220,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         }
     }
     if (!context->target) {
-        if ((int)item->mode != 5) item->velocity.y += (-0.1f);
+        if ((int)item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += (-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &groundY, 0)) {
             item->position.y += groundY - context->u14.groundY;
             context->u14.groundY = groundY;
@@ -233,9 +233,9 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
     }
     item->rotation.x = BuildOrientationFromYaw((-0.052359864f) + item->rotation.x);
     switch ((signed char)item->mode) {
-    case 9: item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x); break;
-    case 0: item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.052359864f); break;
-    case 5: default: break;
+    case ITEM_REACT_FELL: item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x); break;
+    case ITEM_REACT_HIT_KART: item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.052359864f); break;
+    case ITEM_REACT_TIMEOUT: default: break;
     }
     switch (item->kind) {
     case ITEM_JIGEN_BAKUDAN_SMALL: Item_DecayVelocityScalar(item, 1.0f); break;
@@ -627,21 +627,21 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 1: GabyouItem_OnHitFlush_2Eto31(item, context); break;
-        case 3: GabyouItem_TetherToKart(item, context); break;
-        case 4: GabyouItem_OnHitFlush_2Eto31(item, context); break;
-        case 6: GabyouItem_OrbitBack(item, context); break;
-        case 7: GabyouItem_OnHitFlush_2Eto31(item, context); break;
-        case 9: GabyouItem_OnImpactTick_2Eto31(item, context); break;
-        case 5: GabyouItem_OnImpactTick_2Eto31(item, context); break;
-        case 0:
+        case ITEM_REACT_BLOCKED: GabyouItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_TETHER: GabyouItem_TetherToKart(item, context); break;
+        case ITEM_REACT_ITEM_HIT: GabyouItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_PUSHED: GabyouItem_OrbitBack(item, context); break;
+        case ITEM_REACT_WALL: GabyouItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_FELL: GabyouItem_OnImpactTick_2Eto31(item, context); break;
+        case ITEM_REACT_TIMEOUT: GabyouItem_OnImpactTick_2Eto31(item, context); break;
+        case ITEM_REACT_HIT_KART:
             if (!context->u00.impactReady) GabyouItem_OnHitFlush_2Eto31(item, context);
             else if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
                 GabyouItem_OnImpactTick_2Eto31(item, context);
             else GabyouItem_OnHitFlush_2Eto31(item, context);
             break;
         case 2: break;
-        case 8: break;
+        case ITEM_REACT_LANDED: break;
         }
         break;
     case ITEM_STATE_DONE:

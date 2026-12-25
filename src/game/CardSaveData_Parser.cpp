@@ -735,7 +735,13 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
      * and `applyVolume`, the 0x30 loop as int / unsigned / byte pointer /
      * flat index, the name loop as memset, getItemList by i / j / unsigned j,
      * the first memset moved, the last three stores reordered, `!= 0` for
-     * applyVolume, an explicit return: none below these 2 lines. */
+     * applyVolume, an explicit return: none below these 2 lines.
+     * 12-25 (fable thread): what counts is a branch to the end that the code
+     * generator removes late. `if (!data) return;` at the end gives the
+     * order too, but leaves its compare (1 line). Folded earlier, so without
+     * effect: empty loops, `if (applyVolume) {}`, an empty switch, the last
+     * stores in an inline, a dead instruction for a second scheduling pass;
+     * the 0x30 loop as the last statement moves the stores. */
     if (i == sizeof(data->gpResult) * 2) {
         return;
     }

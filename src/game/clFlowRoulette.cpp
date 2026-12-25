@@ -163,7 +163,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     ItemDisplay_GetOrCreate()->Start(0x1AE7);
     PreloadResource(0x17AB);
     ticks = 0;
-    stage = 0;
+    stage = STAGE_SPIN;
     result = -1;
     intro = 0;
     countdown = 0;
@@ -306,7 +306,7 @@ int clFlowRoulette::Update() {
         if (this->intro == 16) {
             this->groups[3]->Reload(70);
             this->groups[3]->sprite->SetFlag(1);
-            if (this->stage == 0) {
+            if (this->stage == STAGE_SPIN) {
                 SpriteGroup_CreateOrInit(&this->groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
                 this->groups[4]->sprite->layer = 6;
             }
@@ -347,7 +347,7 @@ int clFlowRoulette::Update() {
     }
     SpriteHandle_RecomputeCull(this->sprite[0]);
     SpritePairOwner_Tick(this->child.payload);
-    if (this->stage <= 1) {
+    if (this->stage <= STAGE_PRESSED) {
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) this->timeLeft = (-1.0f);
     } else this->timeLeft = (-1.0f);
@@ -383,26 +383,26 @@ int clFlowRoulette::Decide() {
     if(this->intro<=15) return -1;
     InputState *input=MenuInput_Get();
     unsigned char automatic=0;
-    if(this->timeLeft<=0.0f && this->stage<2) automatic=1;
+    if(this->timeLeft<=0.0f && this->stage<STAGE_STOP1) automatic=1;
     if(input->held==1 || automatic) {
         SetRumbleMode(0,1,1);
         ++this->stage;
-        if(this->stage==1) {
+        if(this->stage==STAGE_PRESSED) {
             if(this->groups[4]) {
                 this->groups[4]->Reload(0x54);
                 this->groups[4]->sprite->layer=6;
                 this->groups[4]->sprite->SetFlag(0);
             }
-            this->stage=2;
+            this->stage=STAGE_STOP1;
         }
-        if(this->stage==2) {
+        if(this->stage==STAGE_STOP1) {
             UI_PlaySeClSound4D();
             StopRoll(this->random[0]);
             this->CommitSlotAnim(0,this->selected[0]);
             this->countdown=180;
         }
-        if(this->stage==3 && this->countdown>151) this->countdown=151;
-        if(this->stage==4 && this->countdown>121) this->countdown=121;
+        if(this->stage==STAGE_HURRY2 && this->countdown>151) this->countdown=151;
+        if(this->stage==STAGE_HURRY3 && this->countdown>121) this->countdown=121;
     }
     if(this->countdown!=0) {
         if(150.0f==(float)--this->countdown) {

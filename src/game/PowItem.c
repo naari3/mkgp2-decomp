@@ -372,7 +372,15 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
              * Measured 12-24: `sub->child = 0;` with `j = 0;` right before or
              * after it costs only that extra `li r0,0` (the store then uses
              * r0, not j's r26); with `for (j = 0; ...)` below and `int j` at
-             * each of the 28 declaration positions it is 61 lines or more. */
+             * each of the 28 declaration positions it is 61 lines or more.
+             * 12-25 (6000 forms): `sub->child = 0;` does share the counter's
+             * register when the second burst is an inline with a counter of
+             * its own. Closest then (8 lines, the counter in r28 for r26,
+             * all else exact): the inline takes (self, &posF) and starts
+             * with `owner = self->hitBy; *pos = self->position;`. The first
+             * burst through the same inline with a null owner, the counter
+             * as a parameter or behind a pointer, and the declaration order
+             * of PowItem_TickActive do not close it. */
             sub->child = (ItemObject *)(long)(j = 0);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);

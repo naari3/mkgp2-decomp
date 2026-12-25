@@ -18,43 +18,43 @@ void Item_Tick_Triple(ItemObject *self)
         w->child = 0;
         switch (self->kind) {
         case ITEM_TRIPLE_SHELL:
-            w->child = ItemObject_SpawnWithAlias(0x3D, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_MIDORI_KOURA, 0xFF);
             break;
         case ITEM_TRIPLE_BANANA:
-            w->child = ItemObject_SpawnWithAlias(0x32, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_BANANA, 0xFF);
             break;
         case ITEM_TRIPLE_KINOKO:
-            w->child = ItemObject_SpawnWithAlias(0x17, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_DASH_KINOKO, 0xFF);
             break;
         case ITEM_TRIPLE_PIE:
-            w->child = ItemObject_SpawnWithAlias(0x50, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_PIE, 0xFF);
             break;
         case ITEM_TRIPLE_TARAI:
-            w->child = ItemObject_SpawnWithAlias(0x39, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_TARAI, 0xFF);
             break;
         case ITEM_TRIPLE_ENMAKU:
-            w->child = ItemObject_SpawnWithAlias(0x40, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_ENRAKU, 0xFF);
             break;
         case ITEM_TRIPLE_TERESA:
-            w->child = ItemObject_SpawnWithAlias(0x2B, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_TERESA, 0xFF);
             break;
         case ITEM_TRIPLE_GABYOU:
-            w->child = ItemObject_SpawnWithAlias(0x46, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_GABYOU, 0xFF);
             break;
         case ITEM_TRIPLE_KAKUKAKU_TIYA:
-            w->child = ItemObject_SpawnWithAlias(0x5D, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_KAKUKAKU_TIYA, 0xFF);
             break;
         case ITEM_TRIPLE_HARISENBON:
-            w->child = ItemObject_SpawnWithAlias(0x2D, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_HARISENBON, 0xFF);
             break;
         case ITEM_TRIPLE_RAKUGAKI_PEN:
-            w->child = ItemObject_SpawnWithAlias(0x55, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_RAKUGAKI_PEN, 0xFF);
             break;
         case ITEM_TRIPLE_TATUMAKI:
-            w->child = ItemObject_SpawnWithAlias(0x4E, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_TATUMAKI, 0xFF);
             break;
         case ITEM_TRIPLE_KURO_KOURA:
-            w->child = ItemObject_SpawnWithAlias(0x3E, 0xFF);
+            w->child = ItemObject_SpawnWithAlias(ITEM_BLACK_KOURA, 0xFF);
             break;
         }
         if (w->child) {

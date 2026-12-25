@@ -114,7 +114,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
         }
     }
     Item_DecayVelocityScalar(item, 3.0f);
-    if ((int)item->mode == 9) {
+    if ((int)item->mode == ITEM_REACT_FELL) {
         ApplyGravityAndTurn(item, 0.087266445f);
     }
 }

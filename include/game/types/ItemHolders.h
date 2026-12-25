@@ -8,9 +8,9 @@
 struct clCSModel;
 
 struct PairHolder {
-    int arg;
+    int layer;  /* PreviewModel_Queue layer */
     clCSModel *parts[2];
-    PairHolder(int arg, float x, float y, float s);
+    PairHolder(int layer, float x, float y, float s);
     ~PairHolder();
     void SetAlpha(float alpha);
     void Queue();
@@ -18,9 +18,9 @@ struct PairHolder {
 };
 
 struct TripleHolder {
-    int arg;
+    int layer;  /* PreviewModel_Queue layer */
     clCSModel *parts[3];
-    TripleHolder(int arg, float x, float y, float s);
+    TripleHolder(int layer, float x, float y, float s);
     ~TripleHolder();
     void SetAlpha(float alpha);
     void Queue();

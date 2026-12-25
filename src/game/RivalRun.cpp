@@ -996,47 +996,24 @@ static inline const RRPathRoute *RR_Routes(int lane) {
     return g_rivalRoutes[lane];
 }
 
-/* fakematch (trace, regalloc_patterns 78): RRPathFollower::CalcDistance needs the
- * two searches as two copies of RR_FindNearest that differ only in the
- * declaration order of the float locals, and takes the initial bestDist as
- * a parameter so the caller can write `dist = K` inside the argument
- * (`lfs f31,K; fmr f27,f31`). The natural code is two RR_FindNearest calls
- * after `dist = K;`. */
-static inline int RR_FindNearest2(Vec *pts, int count, const Vec *pos, float init) {
+/* fakematch (regalloc): `bestDist = bestDist;` gives the running minimum a
+ * second definition, so the start value of the call is copied into a variable
+ * of the helper instead of being the variable; the target keeps it in f27 in
+ * both searches of RRPathFollower::CalcDistance. The first call sets `dist`
+ * inside the argument (`lfs f31,K; fmr f27,f31`).
+ * natural: the same helper without that line, 18 lines off (float register
+ * numbers of one of the two searches).
+ * Tried 12-25, about 5000 forms, 18 lines at best: the minimum as a local in
+ * every declaration order, set from 0.0f, from a by-value, const or reference
+ * parameter, `dist` set before the call or after it, the position by value or
+ * by reference, the distance and the comparison in helpers, wrappers around
+ * either call. */
+static inline int RR_FindNearestFrom(Vec *pts, int count, const Vec *pos, float bestDist) {
     int best;
     int i;
-    float bestDist;
     float pz, py, px;
 
-    bestDist = init;
-    best = 0;
-    px = pos->x;
-    py = pos->y;
-    pz = pos->z;
-    for (i = 0; i < count; i++) {
-        Vec d;
-        float m;
-        d.x = pts[i].x - px;
-        d.y = pts[i].y - py;
-        d.z = pts[i].z - pz;
-        m = PSVECSquareMag(&d);
-        if (i == 0 || m < bestDist) {
-            best = i;
-            bestDist = m;
-        }
-    }
-    return best;
-}
-
-static inline int RR_FindNearest3(Vec *pts, int count, const Vec *pos, float init) {
-    int best;
-    int i;
-    float pz;
-    float py;
-    float px;
-    float bestDist;
-
-    bestDist = init;
+    bestDist = bestDist;
     best = 0;
     px = pos->x;
     py = pos->y;
@@ -1386,8 +1363,8 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     int b;
     int i;
 
-    a = RR_FindNearest2(pts, count, from, dist = 0.0f);
-    b = RR_FindNearest3(pts, count, to, 0.0f);
+    a = RR_FindNearestFrom(pts, count, from, dist = 0.0f);
+    b = RR_FindNearestFrom(pts, count, to, 0.0f);
     if (a != b) {
         if (a > b) {
             for (i = b; i < a; i++) {

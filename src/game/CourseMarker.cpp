@@ -19,8 +19,17 @@
 
 #include "game/types/MarkerPath.h"
 
+/* DKBirdMarker::state: a bird waits until a local kart comes near its
+ * trigger point, flies its arc once, and waits again only after the kart
+ * has left. */
+enum DKBirdState {
+    DKBIRD_WAIT = 0,
+    DKBIRD_FLY = 1,
+    DKBIRD_LANDED = 2
+};
+
 typedef struct DKBirdMarker {
-    int state;
+    int state; /* DKBirdState */
     float t;
     float frame;
     Vec3f pos;
@@ -67,9 +76,9 @@ clDKBirdB::clDKBirdB() {
     model = new clNormal3D(sModelName, 0);
     clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     markers = (DKBirdMarker *)AllocArray(sizeof(DKBirdMarker) * 3);
-    markers[0].state = 0;
-    markers[1].state = 0;
-    markers[2].state = 0;
+    markers[0].state = DKBIRD_WAIT;
+    markers[1].state = DKBIRD_WAIT;
+    markers[2].state = DKBIRD_WAIT;
 }
 
 clDKBirdB::~clDKBirdB() {
@@ -93,16 +102,16 @@ void clDKBirdB::Update() {
             for (i = 0; i < 3; i++) {
                 Vec3_Subtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
-                    if (this->markers[i].state == 0) {
-                        this->markers[i].state = 1;
+                    if (this->markers[i].state == DKBIRD_WAIT) {
+                        this->markers[i].state = DKBIRD_FLY;
                         this->markers[i].t = 0.0f;
                         this->markers[i].frame = 0.0f;
                         kp = sPaths[i].start;
                     }
-                } else if (this->markers[i].state == 2) {
-                    this->markers[i].state = 0;
+                } else if (this->markers[i].state == DKBIRD_LANDED) {
+                    this->markers[i].state = DKBIRD_WAIT;
                 }
-                if (this->markers[i].state == 1) {
+                if (this->markers[i].state == DKBIRD_FLY) {
                     this->markers[i].frame += 1.0f;
                     this->markers[i].t += 0.0055555557f;
                     if (this->markers[i].t < 1.0f) {
@@ -114,7 +123,7 @@ void clDKBirdB::Update() {
                         this->markers[i].rotY = atan2(this->markers[i].pos.x - d.x,
                                                       this->markers[i].pos.z - d.z);
                     } else {
-                        this->markers[i].state = 2;
+                        this->markers[i].state = DKBIRD_LANDED;
                     }
                 }
             }
@@ -127,7 +136,7 @@ void clDKBirdB::Draw() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (markers[i].state == 1 && Cull_SphereVisible(&markers[i].pos, 30.0f)) {
+        if (markers[i].state == DKBIRD_FLY && Cull_SphereVisible(&markers[i].pos, 30.0f)) {
             model->SetAnimFrame(markers[i].frame);
             clNormal3D_Exec(model);
             Object_SetJObjPositionVec(model, &markers[i].pos);
@@ -142,7 +151,7 @@ void clDKBirdB::Draw() {
  * code written after Draw (generated first). Its name and body are not
  * known; this one restarts a marker's flight. */
 void clDKBirdB_RestartMarker(DKBirdMarker *m) {
-    m->state = 1;
+    m->state = DKBIRD_FLY;
     m->frame = 1.0f;
     m->t = 0.0f;
 }

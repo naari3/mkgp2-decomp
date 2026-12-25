@@ -259,7 +259,9 @@ unsigned char clPlaneHitManager::Raycast(
      * 12-25 (fable thread): with the segment filled as above this is all
      * that is left (12 lines, f2 and f0). A helper that returns the
      * coordinate as double does the same as the cast; SortBounds, a double
-     * local or parameter, swaps and min / max helpers do not. */
+     * local or parameter, swaps and min / max helpers do not. Nor do helpers
+     * whose first value is set again before use, or the locals of the block
+     * assigned twice, in 13 declaration orders (800 forms, 12 lines). */
     firstX = (double)ray.endpoints[0].x;
     maxX = ray.endpoints[1].x;
     if (firstX < maxX) minX = firstX;

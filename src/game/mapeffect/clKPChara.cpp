@@ -36,6 +36,12 @@ float PSVECSquareMag(const Vec3 *v);
 }
 
 /* Model, culling radius, height and scale of each kind. */
+/* CoursePropData::kind of the Koopa course characters: index into sKinds. */
+enum KPCharaKind {
+    KPCHARA_PATA = 0,
+    KPCHARA_NOKO = 1,
+    KPCHARA_MKOOPA = 2
+};
 static const CoursePropResource sKinds[3] = {
     { "KPC_pata.dat", 20.0f, 20.0f, 1.0f },
     { "KPC_noko.dat", 20.0f, 15.0f, 1.0f },
@@ -100,41 +106,41 @@ inline void clKPCharaData_NokoPata::Update() {
             break;
         }
     }
-    switch (reserved) {
-    case 0:
+    switch (state) {
+    case STATE_IDLE:
         if (near) {
-            reserved = 1;
+            state = STATE_NOTICE;
             frame = 41.0f;
         } else {
             nt = (frame += 1.0f);
             if (nt > 40.0f) frame = 0.0f;
         }
         break;
-    case 1:
+    case STATE_NOTICE:
         nt = (frame += 1.0f);
         if (nt > 59.0f) {
-            reserved = 2;
+            state = STATE_WATCH;
             frame = 60.0f;
         }
         break;
-    case 2:
+    case STATE_WATCH:
         if (!near) {
-            reserved = 3;
+            state = STATE_RETURN;
             frame = 101.0f;
         } else {
             nt = (frame += 1.0f);
             if (nt > 100.0f) frame = 60.0f;
         }
         break;
-    case 3:
+    case STATE_RETURN:
         nt = (frame += 1.0f);
         if (nt > 120.0f) {
-            reserved = 0;
+            state = STATE_IDLE;
             frame = 0.0f;
         }
         break;
     default:
-        reserved = 0;
+        state = STATE_IDLE;
         frame = 0.0f;
         break;
     }
@@ -166,9 +172,9 @@ clKPChara::clKPChara() {
     while (*items) {
         clKPCharaData *node;
         switch ((*items)->kind) {
-        case 1: node = new clKPCharaData_NokoPata(*items); break;
-        case 0: node = new clKPCharaData_NokoPata(*items); break;
-        case 2: node = new clKPCharaData_MKoopa(*items); break;
+        case KPCHARA_NOKO: node = new clKPCharaData_NokoPata(*items); break;
+        case KPCHARA_PATA: node = new clKPCharaData_NokoPata(*items); break;
+        case KPCHARA_MKOOPA: node = new clKPCharaData_MKoopa(*items); break;
         default: node = new clKPCharaData(*items); break;
         }
         if (nodes) nodes->Append(node);

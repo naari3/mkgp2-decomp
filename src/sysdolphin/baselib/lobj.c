@@ -474,7 +474,7 @@ static void setup_point_lightobj(HSD_LObj* lobj, Mtx mtx)
             ref_br = LOBJ_FLT_EPSILON;
         }
         GXInitLightDistAttn(&lobj->lightobj, ref_dist, ref_br, dist_func);
-        GXInitLightSpot(&lobj->lightobj, 0.0F, 0);
+        GXInitLightSpot(&lobj->lightobj, 0.0F, GX_SP_OFF);
         GXInitLightDistAttn(&lobj->spec_lightobj, ref_dist, ref_br, dist_func);
     }
 }

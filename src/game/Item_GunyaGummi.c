@@ -352,13 +352,13 @@ float g_gunyaGummiHeldAnimCh9Values[5] = { 0.8f, 0.86f, 1.16f, 0.4f, 0.8f };
 int g_gunyaGummiHeldAnimCh10Keys[6] = { 0, 1, 21, 47, 60, -2 };
 float g_gunyaGummiHeldAnimCh10Values[5] = { 0.56f, 0.56f, 0.88f, 0.36f, 0.56f };
 AnimEntry g_gunyaGummiHeldAnim[7] = {
-    { 0, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Keys },
-    { 8, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Values },
-    { 0, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh9Keys },
-    { 9, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh9Values },
-    { 0, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh10Keys },
-    { 10, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh10Values },
-    { 13, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Keys },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh9Keys },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh9Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh10Keys },
+    { ANIMTRACK_SCALE_Z, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh10Values },
+    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 /* Item_GunyaGummi_Held (0x80116DD0): item held in the driver's hand: spawn its
  * scaling anim state, follow the hand joint while held, and either launch

@@ -15,12 +15,23 @@ struct LObjList;
 struct PoseChar;
 
 struct clCSPartsPlatform : clCSPartsInerface {
+    /* state: the podium camera. Each phase lasts g_podiumCamPhaseFrames[state];
+     * the arc phases move the eye along g_podiumCamEyeAt's curve. SWEEP goes
+     * on to HOLD, so WAIT_B and ARC_B are never entered here. */
+    enum CamPhase {
+        CAM_WAIT = 0,
+        CAM_SWEEP = 1,  /* the eye swings over the whole arc */
+        CAM_WAIT_B = 2,
+        CAM_ARC_B = 3,  /* the second half of the arc */
+        CAM_HOLD = 4,
+        CAM_DONE = 5
+    };
     clNormal3D *stage;
     clCamera *cam;
     LObjList *lights;
     PoseChar *chars[6];
     int timer;
-    int state;              /* 5 when the ceremony is over (IsDone) */
+    int state;              /* CamPhase; CAM_DONE when the ceremony is over (IsDone) */
     unsigned char started;
 
     clCSPartsPlatform(unsigned char setCam);

@@ -18,11 +18,21 @@ struct FlowChildOwner {
 
 class clFlowRoulette : public clFlowProcess {
 public:
+    /* stage counts the button presses (or the time-out) in Decide. The first
+     * press stops the first reel at once; the other two reels stop on the
+     * countdown, and further presses only shorten it. */
+    enum Stage {
+        STAGE_SPIN = 0,
+        STAGE_PRESSED = 1, /* passed through within the same Decide */
+        STAGE_STOP1 = 2,   /* first reel stopped, countdown running */
+        STAGE_HURRY2 = 3,  /* second press: the second reel stops sooner */
+        STAGE_HURRY3 = 4   /* third press: the third reel stops sooner */
+    };
     int selected[3];             /* 0x04 */
     int intro;                   /* 0x10 */
     int countdown;               /* 0x14 */
     int ticks;                   /* 0x18 */
-    int stage;                   /* 0x1C */
+    int stage;                   /* 0x1C Stage */
     float timeLeft;            /* 0x20 */
     ResCtrl resource;            /* 0x24 */
     int result;                  /* 0x7C */

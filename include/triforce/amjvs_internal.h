@@ -5,6 +5,15 @@
 #include <dolphin.h>
 #include <string.h>
 #include "triforce/jvsio_private.h"
+#include "triforce/jvs_protocol.h"
+
+/* JvsMgrNode.flags bit n and arg[n]/data[n] belong to JVS command 0x20 + n:
+ * the input commands (bits 0..15) are polled every frame for the features
+ * the node reported, the output commands (bits 16 and up) are sent once
+ * when queued and cleared after the send. */
+#define AMJVS_SLOT(cmd) ((cmd) - 0x20)
+#define AMJVS_BIT(cmd) (1 << AMJVS_SLOT(cmd))
+#define AMJVS_POLLED_BITS 0xFFFF
 
 typedef struct JvsFeatures {
     u8 players, swBits, coinSlots, analogCh, analogBits;

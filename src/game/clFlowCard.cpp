@@ -179,7 +179,7 @@ typedef nsMenuUtil::clStringNode TextNode;
 #define DRAW_CARD_ERROR(TEX, CODE, COND)                                \
     {                                                                   \
         ResCtrl rc;                                                     \
-        rc.mode = 2;                                                    \
+        rc.mode = RESCTRL_TEV_COLOR;                                    \
         rc.SetSize(lbl_806D9A24, lbl_806D9A28);                         \
         rc.Show(lbl_806D9A2C, lbl_806D9A30, lbl_806D9A34);              \
         rc.SetColor(0xFF);                                              \
@@ -420,7 +420,7 @@ struct CardRead {
     }
     void Eject(int text) {
         state = STATE_EJECT;
-        if (msg->state == 0) {
+        if (msg->state == FlowPanel::STATE_CLOSED) {
             msg.p->Close();
         }
         clFlowKart_SetupTextLayout(msg.p, text);

@@ -44,23 +44,23 @@ float CamView::GetFov() {
     if (this->cobj == 0) {
         return 0.0f;
     }
-    return 2.0f * (float)atan(this->c / HSD_CObjGetNear(this->cobj));
+    return 2.0f * (float)atan(this->top / HSD_CObjGetNear(this->cobj));
 }
 
 float CamView::GetAspect() {
     if (this->cobj == 0) {
         return 0.0f;
     }
-    return (this->a - this->b) / (this->d - this->c);
+    return (this->left - this->right) / (this->bottom - this->top);
 }
 
 void CamView::ShiftFrustum(float x, float y) {
     float dx;
     float dy;
     if (this->cobj) {
-        dx = ((x - 320.0f) / 640.0f) * (this->a - this->b);
-        dy = ((y - 240.0f) / 480.0f) * (this->c - this->d);
-        HSD_CObjSetFrustum(this->cobj, this->c + dy, this->d + dy, this->a + dx, this->b + dx);
+        dx = ((x - 320.0f) / 640.0f) * (this->left - this->right);
+        dy = ((y - 240.0f) / 480.0f) * (this->top - this->bottom);
+        HSD_CObjSetFrustum(this->cobj, this->top + dy, this->bottom + dy, this->left + dx, this->right + dx);
     }
 }
 
@@ -68,7 +68,7 @@ void CamView::End() {
     if (this->active) {
         HSD_CObjEndCurrent();
         if (this->cobj) {
-            HSD_CObjSetFrustum(this->cobj, this->c, this->d, this->a, this->b);
+            HSD_CObjSetFrustum(this->cobj, this->top, this->bottom, this->left, this->right);
         }
         this->active = 0;
     }
@@ -127,26 +127,26 @@ void operator delete(void *p);
 struct OrthoCamObj {
     unsigned char active;
     void *cobj;
-    float a;
-    float b;
-    float c;
-    float d;
+    float left;
+    float right;
+    float top;
+    float bottom;
 
     OrthoCamObj() {
-        float sx;
-        float sy;
+        float halfTan; /* first the fovy in degrees, then tan(fovy / 2) */
         float aspect;
+        float nearZ;
         active = 0;
         cobj = HSD_CObjLoadDesc(&g_orthoCamDesc);
         if (cobj) {
-            HSD_CObjGetPerspective(cobj, &sx, &sy);
-            aspect = HSD_CObjGetNear(cobj);
-            sx = tan(0.5f * (0.017453292f * sx));
-            b = aspect * (sx * sy);
-            c = aspect * sx;
-            a = -b;
-            d = -c;
-            HSD_CObjSetFrustum(cobj, c, d, a, b);
+            HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
+            nearZ = HSD_CObjGetNear(cobj);
+            halfTan = tan(0.5f * (0.017453292f * halfTan));
+            right = nearZ * (halfTan * aspect);
+            top = nearZ * halfTan;
+            left = -right;
+            bottom = -top;
+            HSD_CObjSetFrustum(cobj, top, bottom, left, right);
         }
     }
 };

@@ -3,6 +3,8 @@
 
 /* Functions of src/triforce/jvsio.c that other units call, as it defines them. */
 
+#include "triforce/jvs_protocol.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif

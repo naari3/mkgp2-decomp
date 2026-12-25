@@ -277,7 +277,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         }
         if (state->target != 0) {
             item->hitState = ITEMHIT_OFF;
-            Item_React(item, 0);
+            Item_React(item, ITEM_REACT_HIT_KART);
             break;
         }
         if (item->hitState == ITEMHIT_HIT) {
@@ -286,9 +286,9 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
                 Vec pos = item->position;
                 SoundMgr_PlaySE_Positional(0x86, pos, 0);
                 Item_KnockUp(item, 0.1f);
-                Item_React(item, 4);
+                Item_React(item, ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(item, 6);
+                Item_React(item, ITEM_REACT_PUSHED);
             }
             break;
         }
@@ -296,17 +296,17 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
             item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
-            Item_React(item, 7);
+            Item_React(item, ITEM_REACT_WALL);
             break;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
             item->hitState = ITEMHIT_OFF;
-            Item_React(item, 9);
+            Item_React(item, ITEM_REACT_FELL);
             break;
         }
         if (state->timers[0] == 0) {
             item->hitState = ITEMHIT_OFF;
-            Item_React(item, 5);
+            Item_React(item, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -320,9 +320,9 @@ static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *stat
             Vec pos = item->position;
             ItemObject_GetGroundTypeAt(&pos, &state->u14.groundY, 0);
         }
-        if (item->mode != 5) state->timers[0] = 10;
+        if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
         else state->timers[0] = 0;
-        if (item->mode == 5) item->velocity.y = 0.0f;
+        if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
         item->step++;
     case ITEM_STEP_RUN:
     default:
@@ -335,7 +335,7 @@ static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *stat
             return;
         }
     }
-    if (item->mode != 5) item->velocity.y += (-0.1f);
+    if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += (-0.1f);
     {
         float height;
         Vec pos = item->position;
@@ -344,7 +344,7 @@ static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *stat
             state->u14.groundY = height;
         }
     }
-    if (item->mode != 5) item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
+    if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
     Item_DecayVelocityScalar(item, 3.0f);
 }
 
@@ -361,22 +361,22 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             MukadeItem_Tick_HeldAndHoming_3839(item, state);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             MukadeItem_FallAndFade(item, state);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             MukadeItem_OrbitBack(item, state);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             MukadeItem_FallAndFade(item, state);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             MukadeItem_FallAndFade(item, state);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             MukadeItem_FallAndFade(item, state);
             break;
         }

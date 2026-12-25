@@ -67,7 +67,7 @@ u128 TRKvalue128_temp;
 
 void __TRK_set_MSR(register u32 msr);
 u32 __TRK_get_MSR();
-void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 param_4, register u32 param_5);
+void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 destMsr, register u32 srcMsr);
 
 /**
  * @note Address: 0x800BF790
@@ -157,9 +157,9 @@ DSError TRKValidMemory32(const void* addr, size_t length, ValidMemoryOptions rea
 DSError TRKTargetAccessMemory(void* data, u32 start, size_t* length, MemoryAccessOptions accessOptions, BOOL read)
 {
 	DSError error;
-	u32 uVar5;
+	u32 hostMsr;
 	void* addr;
-	u32 param4;
+	u32 targetMsr;
 	TRKExceptionStatus tempExceptionStatus = gTRKExceptionStatus;
 	gTRKExceptionStatus.exceptionDetected  = FALSE;
 
@@ -169,13 +169,13 @@ DSError TRKTargetAccessMemory(void* data, u32 start, size_t* length, MemoryAcces
 	if (error != DS_NoError) {
 		*length = 0;
 	} else {
-		uVar5  = __TRK_get_MSR();
-		param4 = uVar5 | gTRKCPUState.Extended1.MSR & 0x10;
+		hostMsr  = __TRK_get_MSR();
+		targetMsr = hostMsr | gTRKCPUState.Extended1.MSR & 0x10;
 
 		if (read) {
-			TRK_ppc_memcpy(data, addr, *length, uVar5, param4);
+			TRK_ppc_memcpy(data, addr, *length, hostMsr, targetMsr);
 		} else {
-			TRK_ppc_memcpy(addr, data, *length, param4, uVar5);
+			TRK_ppc_memcpy(addr, data, *length, targetMsr, hostMsr);
 			TRK_flush_cache((u32)addr, *length);
 			if ((void*)start != addr) {
 				TRK_flush_cache(start, *length);
@@ -439,7 +439,7 @@ void TRKTargetCheckException(void)
 void TRKPostInterruptEvent(void)
 {
 	int eventType;
-	int local_14;
+	int instruction;
 	size_t registerSize;
 	TRKEvent event;
 
@@ -450,9 +450,9 @@ void TRKPostInterruptEvent(void)
 		case 0xd00:
 		case 0x700:
 			registerSize = 4;
-			TRKTargetReadInstruction(&local_14, gTRKCPUState.Default.PC);
+			TRKTargetReadInstruction(&instruction, gTRKCPUState.Default.PC);
 
-			if (local_14 == 0xfe00000) {
+			if (instruction == 0xfe00000) {
 				eventType = NUBEVENT_Support;
 			} else {
 				eventType = NUBEVENT_Breakpoint;
@@ -505,7 +505,7 @@ DSError TRKTargetAddStopInfo(MessageBuffer* b)
 	int t;
 
 	memset(&reply, 0, 0x40);
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.commandID.b  = 0x90;
 	reply.replyError.r = gTRKCPUState.Default.PC;
 	TRKTargetReadInstruction(&t, gTRKCPUState.Default.PC);
@@ -522,19 +522,19 @@ DSError TRKTargetAddStopInfo(MessageBuffer* b)
  */
 void TRKTargetAddExceptionInfo(MessageBuffer* b)
 {
-	size_t local_58;
-	u32 local_54;
+	size_t unusedSize;
+	u32 instruction;
 	CommandReply reply;
 
 	memset(&reply, 0, 0x40);
 
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.commandID.b  = 0x91;
 	reply.replyError.r = gTRKExceptionStatus.exceptionInfo.PC;
 
-	TRKTargetReadInstruction(&local_54, gTRKExceptionStatus.exceptionInfo.PC);
+	TRKTargetReadInstruction(&instruction, gTRKExceptionStatus.exceptionInfo.PC);
 
-	reply._0C        = local_54;
+	reply._0C        = instruction;
 	*(u32*)reply._10 = gTRKExceptionStatus.exceptionInfo.exceptionID;
 
 	TRKAppendBuffer_ui8(b, (u8*)&reply, 0x40);
@@ -680,7 +680,7 @@ DSError TRKTargetSupportRequest()
 	size_t* length;
 	MessageCommandID commandId;
 	DSError error;
-	u32 local_28;
+	u32 position;
 	TRKEvent event;
 
 	commandId = gTRKCPUState.Default.GPR[3];
@@ -707,15 +707,15 @@ DSError TRKTargetSupportRequest()
 
 		gTRKCPUState.Default.GPR[3] = ioResult;
 	} else if (commandId == DSMSG_PositionFile) {
-		local_28 = *(u32*)gTRKCPUState.Default.GPR[5];
-		error    = HandlePositionFileSupportRequest(gTRKCPUState.Default.GPR[4], &local_28, (u8)gTRKCPUState.Default.GPR[6], &ioResult);
+		position = *(u32*)gTRKCPUState.Default.GPR[5];
+		error    = HandlePositionFileSupportRequest(gTRKCPUState.Default.GPR[4], &position, (u8)gTRKCPUState.Default.GPR[6], &ioResult);
 
 		if (ioResult == DS_IONoError && error != DS_NoError) {
 			ioResult = DS_IOError;
 		}
 
 		gTRKCPUState.Default.GPR[3]        = ioResult;
-		*(u32*)gTRKCPUState.Default.GPR[5] = local_28;
+		*(u32*)gTRKCPUState.Default.GPR[5] = position;
 	} else {
 		length = (size_t*)gTRKCPUState.Default.GPR[5];
 		error  = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], (u8*)gTRKCPUState.Default.GPR[6], length, &ioResult, TRUE,

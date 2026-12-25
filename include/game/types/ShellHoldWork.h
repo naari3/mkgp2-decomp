@@ -14,7 +14,7 @@ struct ShellHoldWork {
     /* 0x018 */ unsigned char pad_018[0x18];
     /* 0x030 */ int seCh;
     /* 0x034 */ unsigned char pad_034[0x18];
-    /* 0x04C */ unsigned char *trail;  /* kind 8: DrawEffect trail */
+    /* 0x04C */ struct DrawEffect *trail;  /* kind 8 */
     /* 0x050 */ unsigned char pad_050[0x48];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ unsigned char pad_09C[0x4];

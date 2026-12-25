@@ -6,12 +6,21 @@
  * a list node with its course placement and animation frame. */
 class clKPCharaData {
 public:
+    /* state (clKPCharaData_NokoPata::Update): idle loop until a kart comes
+     * within 500, a turn towards it, a watching loop while it stays near,
+     * and a turn back once it has gone. */
+    enum State {
+        STATE_IDLE = 0,
+        STATE_NOTICE = 1,
+        STATE_WATCH = 2,
+        STATE_RETURN = 3
+    };
     clKPCharaData *next;
-    int reserved;
+    int state; /* State */
     const CoursePropData *data;
     float frame;
     virtual void Update() {}
-    clKPCharaData(const CoursePropData *d) : next(0), reserved(0), data(d), frame(0.0f) {}
+    clKPCharaData(const CoursePropData *d) : next(0), state(STATE_IDLE), data(d), frame(0.0f) {}
     ~clKPCharaData() {
         if (next) {
             delete next;
