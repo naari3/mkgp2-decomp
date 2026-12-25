@@ -99,6 +99,14 @@ static inline void SetInput(unsigned char en) {
 }
 
 struct NetJoinPopup {
+    /* state: the join prompt's steps */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_CHOOSE = 1,       /* the ChoicePanel; ok is its answer */
+        STATE_CLOSE_PANEL = 2,
+        STATE_CLOSE = 3,
+        STATE_DONE = 4
+    };
     int state;
     int timer;
     bool ok;
@@ -114,6 +122,14 @@ struct NetJoinPopup {
 #include "game/types/clSceneInterface.h"
 
 struct clCSSceneNextRaceBT : clSceneInterface {
+    /* state: Update's steps between two battles */
+    enum State {
+        STATE_INTRO = 0,
+        STATE_WAIT = 1,         /* until the host confirms the next battle */
+        STATE_JOIN_POPUP = 2,   /* NetJoinPopup asks this cabinet to join */
+        STATE_DECIDED = 3,
+        STATE_DONE = 4
+    };
     int state;
     float time;
     int x10;
