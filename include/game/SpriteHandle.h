@@ -41,7 +41,13 @@ void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 #endif
 void SpriteHandle_SetPos(int sprite, float x, float y);
+#ifdef SPRITEHANDLE_RGB_INT
+/* sprite/Sprite.cpp passes the colour as ints (no truncation at the call)
+ * and defines SPRITEHANDLE_RGB_INT; the definition takes bytes. */
+void SpriteHandle_SetRGB(int sprite, int r, int g, int b);
+#else
 void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
+#endif
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void SpriteLayer_SetResource(int sprite, int id);
 
