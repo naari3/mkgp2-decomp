@@ -85,7 +85,7 @@ typedef struct SparkOffsets {
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 #endif
 #ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectHitFx.h"

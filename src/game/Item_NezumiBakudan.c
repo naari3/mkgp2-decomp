@@ -168,7 +168,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 #ifdef __MWERKS__
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec pos, float scale, float alpha);
+extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, float, float);

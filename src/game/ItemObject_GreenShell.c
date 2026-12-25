@@ -80,7 +80,7 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) 
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *, Vec *, float, float);

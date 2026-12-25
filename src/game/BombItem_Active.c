@@ -48,7 +48,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 #ifdef __MWERKS__
-extern Vec JointByName_GetWorldPosition(void *, const char *);
+extern Vec JointByName_GetWorldPosition(void *, const char *); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void JointByName_GetWorldPosition(Vec *, struct SpriteSlot *, const char *);

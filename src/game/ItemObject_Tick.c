@@ -395,7 +395,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
 
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale); /* with SpriteSlot.h in place of the local copies the unit's code changes */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
@@ -747,7 +747,7 @@ extern void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldIte
 #include "game/DrawEffectCoinFx.h"
 #endif
 #ifdef __MWERKS__
-extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *, const Vec *, float, float);
@@ -755,7 +755,7 @@ static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *eff
 #define Effect_TwoChildPlace_AndForward_E4 Effect_TwoChildPlace_AndForward_E4_ByValue
 #endif
 #ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(effect, &pos, scale, alpha); }
@@ -982,7 +982,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
 extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 extern void Effect_BindRes31or34_Init(struct DrawEffect *);
 #ifdef __MWERKS__
-extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *, const Vec *, float, float);
@@ -1136,10 +1136,10 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/DrawEffectPool.h"
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
-extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
+extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy); /* with SpriteSlot.h in place of the local copies the unit's code changes */
 extern void CoinJumpFx_SpawnSlots(struct DrawEffect *);
 #ifdef __MWERKS__
-extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(effect, &pos, scale, alpha); }
@@ -1350,7 +1350,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * (kinds 0x14/0x15 play an SE when dropped). */
 
 #ifdef __MWERKS__
-extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
+extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void KartDriver_BuildJoint12EulerTransform(void *, struct KartDriver *, Vec *, Vec *, float);
