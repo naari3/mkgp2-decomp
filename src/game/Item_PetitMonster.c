@@ -123,8 +123,6 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     Vec apPos;
     Vec apVel;
     Vec se;
-    float range;
-    float speedCap;
     int hit;
 
     switch (self->step) {
@@ -138,11 +136,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(0.5f, 2.8797927f, 1.6666666f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -165,8 +159,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             g = self->position;
             ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -176,9 +169,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case ITEM_STEP_RUN:
             break;
         }
-        range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-        speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-        Item_AccelClampVelocity(self, speedCap, range);
+        Item_AccelForClass(self, 17.0f, 22.0f);
         self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
         Item_DecayVelocityScalar(self, 5.0f);
         hit = ItemCollision_Check(self);
@@ -190,8 +181,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             if (hit == 2) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (hit == 1) {
                 sub->directHit = 1;
             } else {
@@ -209,8 +199,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             Item_React(self, 3);
             return;
         case 5:

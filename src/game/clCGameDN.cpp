@@ -634,17 +634,8 @@ static inline float Wave(const JDCamera *c) {
     return LUT_Sine(0.017453292f * c->t);
 }
 
-/* fakematch (register allocation): the two squares of the intro camera's
- * horizontal length go through this two-parameter inline; that puts x * x
- * in f1 and z * z in f2 as in the target.
- * natural: MathInline_sqrtf(d.x * d.x + d.z * d.z).
- * Measured 12-24: nothing is fused either way (two fmuls and an fadds in
- * both). The plain expression, the squares in locals, a one-parameter
- * square helper and a length helper taking the vector by reference or by
- * pointer all give the same 6 bytes off (z in f1, x * x in f2); the terms
- * the other way round 8; x and z copied to locals first or passed by value
- * to a length helper shortens the function by one instruction. */
-static inline float JD_mul(float a, float b) { return a * b; }
+/* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
+static inline float Square(const float &a) { return a * a; }
 
 static inline void UpdateIntroCamera(JDCamera *cam) {
     Vec3 eye, at, pos, d;
@@ -659,7 +650,7 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         CObj_GetInterest(cam->cobj, &eye);
         CObj_GetEyePosition(cam->cobj, &at);
         Vec3_Subtract(&eye, &at, &d);
-        len = MathInline_sqrtf(JD_mul(d.x, d.x) + JD_mul(d.z, d.z));
+        len = MathInline_sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
         pos.x = r * LUT_Cosine(1.570796f) + eye.x;
         pos.z = r * LUT_Sine(1.570796f) + eye.z;

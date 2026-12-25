@@ -152,8 +152,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             if (hit != 4) {

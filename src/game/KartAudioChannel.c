@@ -10,7 +10,7 @@
 
 extern int SoundMgr_Stop(unsigned int id);
 extern int SoundMgr_PlaySE(unsigned int id);
-extern void SoundMgr_SetPos(unsigned int id, Vec3 *pos);
+extern int SoundMgr_SetPos(unsigned int id, const void *pos);
 extern void SoundMgr_SetPitch();
 extern unsigned char SoundMgr_IsActive(unsigned int id);
 #include "game/Terrain_FlagsToTypeId.h"

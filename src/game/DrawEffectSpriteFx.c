@@ -1,4 +1,5 @@
 #include <dolphin/gx/GXEnum.h>
+#include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
 #include "game/AnimState.h"
 #include "game/types/HSD_JObj.h"
@@ -1436,11 +1437,7 @@ void CarrotItemEffect_Update(ItemObject *self)
         self->common.timers[0] = 0;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->common.target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
         SpriteSlot_Container_Free((ItemObject *)self);

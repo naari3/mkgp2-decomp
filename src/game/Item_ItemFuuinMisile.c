@@ -133,11 +133,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.356194f, 0.5f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -160,8 +156,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             g = self->position;
             ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -189,8 +184,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             if (hit == 4) {
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (hit == 1) {
                 sub->u00.directHit = 1;
             } else {

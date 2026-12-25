@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
@@ -202,8 +203,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     int landed;
     float groundY;
     int collision;
-    float speedCap;
-    float range;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -219,11 +218,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             /* fallthrough */
         case 1:
             Item_RenderCharacterScaledFromJoint12(self, g_taruHeldOffset, g_taruHeldRotation, 1, 2.5f);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver) != 0) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -246,8 +241,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             sub->timers[0] = 600;
             sub->timers[2] = 0;
             sub->timers[1] = 0;
@@ -260,9 +254,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         self->velocity.y += -0.2f;
-        range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-        speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
-        Item_AccelClampVelocity(self, speedCap, range);
+        Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
         self->rotation.y =
@@ -278,8 +270,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             if (collision == 2) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             TaruItem_StopRollSE(sub);
             if (collision == 1) {
                 sub->directHit = 1;
@@ -298,8 +289,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             TaruItem_StopRollSE(sub);
             Item_React(self, 3);
             return;

@@ -4,6 +4,7 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/MtxTranslationInline.h"
 #include "game/types/clCGameDemoDN.h"
 
 #include "game/types/clDNFlash.h"
@@ -112,17 +113,13 @@ int clCGameDemoDN::Update() {
     }
     scene->Tick(-1.0f);
     Vec prev;
-    prev.x = matrix[0][3];
-    prev.y = matrix[1][3];
-    prev.z = matrix[2][3];
+    Mtx_GetTranslation(&prev, matrix);
     PSMTXScale(matrix, 1.0f, 1.0f, 1.0f);
     HSD_JObj *j = joint;
     HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
-    cur.x = matrix[0][3];
-    cur.y = matrix[1][3];
-    cur.z = matrix[2][3];
+    Mtx_GetTranslation(&cur, matrix);
     Vec d;
     Vec3_Subtract(&cur, &prev, &d);
     float dist = Vec3_Magnitude(&d);

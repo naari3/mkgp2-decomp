@@ -168,8 +168,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
     case 2:
         switch (item->subStep) {
         case 0:
-            Item_HitOn(item);
-            item->sprite.castShadow = 1;
+            Item_HitOnWithShadow(item);
             context->timers[0] = 900;
             context->timers[1] = 0;
             ++item->subStep;
@@ -211,15 +210,13 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             } else {
                 if (collision == 1)
                     ItemHit_Dispatch(item, 0, 0, 0);
-                context->target = ItemTracker_GetTargetKart(item);
-                Item_HitOff(item);
+                Item_HitOffKeepTarget(item, &context->target);
                 Item_React(item, 0);
                 return;
             }
         case 4:
             RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
-            context->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            Item_HitOffKeepTarget(item, &context->target);
             Item_React(item, 3);
             return;
         case 5:

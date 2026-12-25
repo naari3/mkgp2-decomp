@@ -156,11 +156,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             self->subStep++;
         case 1:
             Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -182,8 +178,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             w->timers[0] = 10;
             w->timers[1] = 0;
             self->subStep++;
@@ -218,8 +213,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 3);
             return;
         case 5:

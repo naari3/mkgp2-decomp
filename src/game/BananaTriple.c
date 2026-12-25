@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/ItemTracker.h"
@@ -136,8 +137,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
             state->delta.z *= 0.5f;
             state->timers[0] = 10;
             if (item->mode == 0 || item->mode == 4) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 6, 0.0f);
-                SpriteSlot_SetScale(&item->sprite, 1.0f);
+                Item_StartSpriteAnim(item, 6);
             }
             item->subStep++;
             break;
@@ -304,8 +304,7 @@ static inline void BananaTriple_Fall(ItemObject *self, float g)
 static inline void BananaTriple_SetIdleAnim(ItemObject *self)
 {
     if (self->sprite.anim != 4) {
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 4);
     }
 }
 
@@ -359,11 +358,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 Item_RenderCharacterScaledFromJoint12(self, sHeldOffsetKind34, sHeldRotationKind34, 1,
                                                       3.5f);
             }
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -384,8 +379,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         switch (self->subStep) {
         case 0:
             self->sprite.animated = 1;
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN,
                                                 1);
@@ -393,14 +387,12 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[2] = 0;
             if (self->kind == 0x35 || self->kind == 0x36) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 1);
                 w->timers[0] = 300;
                 w->timers[1] = 60;
                 self->subStep = 1;
             } else {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 4);
                 w->timers[0] = 0;
                 w->timers[1] = 0;
                 self->subStep = 2;
@@ -457,8 +449,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 w->timers[2] = 5;
                 break;
             }
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             BananaTriple_SetIdleAnim(self);
             if (self->subStep == 1) {
                 w->landed = 1;
@@ -474,8 +465,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             return;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             BananaTriple_SetIdleAnim(self);
             Item_React(self, 3);
             return;

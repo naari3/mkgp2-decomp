@@ -12,6 +12,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -26,8 +27,6 @@
 
 /* --- extern decls: callees --- */
 extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
-static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
-#define GetSpawnPosition GetSpawnPosition_Reordered
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
@@ -53,7 +52,7 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     int code;
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.tether = 0.0f;
         sub->u18.tetherScale = self->scale;
@@ -101,8 +100,6 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
     Vec probePos;
     int landed;
     float groundY;
-    float speedCap;
-    float range;
     float pitch;
 
     switch (self->step) {
@@ -125,9 +122,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
         }
     }
     self->velocity.y += -0.2f;
-    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
-    Item_AccelClampVelocity(self, speedCap, range);
+    Item_AccelForClass(self, 12.0f, 17.0f);
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     self->rotation.y =
         AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
@@ -174,8 +169,6 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
     int landed;
     float groundY;
     int collision;
-    float speedCap;
-    float range;
     float pitch;
     float ratio;
     float thr;
@@ -194,11 +187,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             /* fallthrough */
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver) != 0) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -221,8 +210,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             sub->timers[0] = 600;
             sub->timers[2] = 0;
             sub->timers[1] = 0;
@@ -234,9 +222,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         self->velocity.y += -0.2f;
-        range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-        speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
-        Item_AccelClampVelocity(self, speedCap, range);
+        Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
         self->rotation.y =
@@ -252,8 +238,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             if (collision == 2) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             EggItem_StopRollSE(sub);
             if (collision == 1) {
                 sub->u00.directHit = 1;
@@ -274,8 +259,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             EggItem_StopRollSE(sub);
             Item_React(self, 3);
             return;
@@ -288,7 +272,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             EggItem_StopRollSE(sub);
             Item_React(self, 4);
             return;
@@ -302,7 +286,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0xcb, 3);
             } else {
                 Item_HitOff(self);
-                GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 EggItem_StopRollSE(sub);
                 Item_React(self, 7);
                 return;

@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/ItemTimer.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -260,8 +261,7 @@ void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, const Vec *or
             self->param[0] = 1.0f;
         }
         self->slot.alpha = alpha * self->param[0];
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
     }
@@ -332,8 +332,7 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
     offsetIn = self->offset;
     Mtx44_TransformVec3(&self->pos, root, &offsetIn);
     self->scale = self->param[0] * self->param[1];
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     self->slot.alpha = 2.0f * (1.0f - self->param[0]);
     if (1.0f < self->slot.alpha) {
@@ -379,8 +378,7 @@ void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self)
         VfxSlot_BindResource(&self->slot, 0x8D);
         VfxSlot_SetAnimSpeed(&self->slot, 1.0f);
         self->scale = 2.0f;
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->state++;
         break;
@@ -422,8 +420,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
             return;
         }
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_TickTimers(self->timers);
 }
 
@@ -456,8 +453,7 @@ void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
         }
         self->scale = self->param[0];
         self->slot.alpha = 0.2f * self->param[0];
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetRotationXYZ(&self->slot, BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
@@ -882,8 +878,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     Mtx44_TransformVec3(&v, g_drawEffectCamera.world, &local);
     Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->origin, &v);
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
@@ -1210,10 +1205,7 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
     Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
     DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 /* ---- Effect_DriftExplosion_Res7A_JointChain_Update (0x800C6F94) ---- */
@@ -1279,10 +1271,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
     effect->flags[0] = (signed char)(14.0f * effect->param[0]);
     if ((unsigned int)effect->flags[0] >= 15U) effect->flags[0] = 14;
     if (oldJoint != effect->flags[0]) VfxSlot_ResolveJoint(&effect->slot, g_driftExplosionJointNames[effect->flags[0]]);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 /* ---- Effect_Spark_Res72_Update (0x800C6DB4) ---- */
@@ -1318,10 +1307,7 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
     effect->vel.y -= 0.15f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 /* ---- Effect_TwoChild_Res8F_Update (0x800C6CB0) ---- */
@@ -1430,10 +1416,7 @@ void Effect_Burst_Res8F_Update(DrawEffect *effect) {
     effect->scale = Rand_RangeFloat(0.2f, 0.5f);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
@@ -1466,12 +1449,8 @@ void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
         VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
         break;
     }
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    ItemObject_TickTimers(effect->timers);
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
 void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
@@ -1506,10 +1485,6 @@ void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationXYZFromVec_ByValue(&effect->slot, effect->rot);
     VfxSlot_SetScaleVec3(&effect->slot, effect->scale, effect->scale * effect->param[0], effect->scale);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
+    ItemObject_TickTimers(effect->timers);
 }

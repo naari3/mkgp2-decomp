@@ -148,11 +148,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             self->subStep++;
         case 1:
             Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -172,8 +168,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
             w->timers[0] = 900;
@@ -216,8 +211,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             return;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 3);
             return;
         case 5:

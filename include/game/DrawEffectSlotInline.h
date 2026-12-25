@@ -6,11 +6,14 @@
 
 #include "game/types/DrawEffect.h"
 
+struct KartDriver;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 void VfxSlot_SetRotationZ(float angle, struct VfxSlot *slot);
 void VfxSlot_SetScaleUniform(float scale, struct VfxSlot *slot);
+unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #ifdef __cplusplus
 }
 #endif
@@ -20,6 +23,14 @@ static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)
 {
     VfxSlot_SetRotationZ(e->rot.z, &e->slot);
     VfxSlot_SetScaleUniform(e->scale, &e->slot);
+}
+
+/* Hide the slot while `kart` is in its final-lap coin jump, show it
+ * otherwise. */
+static inline void DrawEffect_HideDuringCoinJump(DrawEffect *e, struct KartDriver *kart)
+{
+    if (FinalLapCoinJump_CheckActiveForObject(kart)) e->slot.visible = 0;
+    else e->slot.visible = 1;
 }
 
 #endif /* GAME_DRAWEFFECTSLOTINLINE_H */

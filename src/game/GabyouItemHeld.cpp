@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTimer.h"
 #include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/GameIds.h"
@@ -333,8 +334,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
     case 2: {
         switch (item->subStep) {
         case 0:
-            Item_HitOn(item);
-            item->sprite.castShadow = 1;
+            Item_HitOnWithShadow(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 5, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             ItemObject_GetGroundTypeAt(item->position, &context->u14.t, 0);
@@ -367,8 +367,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             if (collision == 2) RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
         case 4:
             if (collision == 4) RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
-            context->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            Item_HitOffKeepTarget(item, &context->target);
             if (collision == 1) { Item_SetStep(item, 3); return; }
             if (collision == 2) { Recover(item, 1); return; }
             Recover(item, 3);
@@ -744,10 +743,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         }
         break;
     }
-    if (context->timers[0]) --context->timers[0];
-    if (context->timers[1]) --context->timers[1];
-    if (context->timers[2]) --context->timers[2];
-    if (context->timers[3]) --context->timers[3];
+    ItemObject_TickTimers(context->timers);
 }
 }
 

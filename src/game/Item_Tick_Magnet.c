@@ -40,11 +40,7 @@ void Item_Tick_Magnet(ItemObject *self)
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
-        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, w->driver);
         if (w->fx) {
             if (self->sprite.animated) {
                 TripleBladeRing_SetWorldYaw(w->fx, self->sprite.matrix, self->sprite.alpha);

@@ -7065,10 +7065,32 @@ before), then tools/fix_at_keys.py on the users and a full link:
   zero velocity, shadow off, offset from hitBy, 29 of 31.
 - `Item_PlaceSprite(item)` (game/ItemPlaceSprite.h): rot/pos copies and
   SpriteSlot_SetTransform, 15 of 28; elsewhere the inline's own locals
-  move the frame. The caller's pos/rot locals can then be deleted. It is
-  not in ItemSpriteInline.h because game/SpriteSlot.h clashes with the
-  by-value SpriteSlot_SetTransform declarations of GabyouItemHeld and
-  others.
+  move the frame (retried with the header declaring only
+  SpriteSlot_SetTransform: the same 13). The caller's pos/rot locals can
+  then be deleted.
+- Second round (03:30Z): `Item_HitOffKeepTarget(item, &work->target)` and
+  `Item_HitOnWithShadow(item)` (game/ItemHitInline.h), 67 of 67 and 41 of
+  41; `Item_HideDuringCoinJump(item, kart)` (game/ItemSpriteInline.h), the
+  if/else on FinalLapCoinJump_CheckActiveForObject that sets
+  sprite.animated, 70 of 82; its slot.visible twin
+  `DrawEffect_HideDuringCoinJump` (game/DrawEffectSlotInline.h), 20 of 20;
+  `Item_StartSpriteAnim(item, anim)` (game/ItemSpriteAnim.h), 76 of 83; and
+  in SmokeFx, KartFx and ItemFx 17 `pos = e->pos;
+  VfxSlot_SetPositionFromVec(&e->slot, &pos);` pairs now call the unit's
+  own VfxSlot_SetPositionFromVec_ByValue.
+- Also 03:30Z: `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h),
+  18 places in the demo and map effect units (clCGameMR and
+  ReverseChallenge have two more); `Item_AccelForClass(item, cap50, cap)`
+  (game/ItemMotionInline.h), 15 of 15; the effects' four written-out
+  `if (t[n]) --t[n];` are ItemObject_TickTimers (13 of 13). Tried and
+  not taken: the 15 leftover `step++; subStep = 0;` (Item_NextStep) and
+  the 13 `animated = 0; state = DONE; step = 0;` (Item_Finish) in
+  HandOverItem, Dossun, SealMissile, PetitMonster, StarItem, BossGaraga,
+  HanakusoBakudan, OjamaFrame and UsaMimi: every one changes the object.
+- A new inline header should declare the few functions it calls rather
+  than include their owner header: many item units keep by-value
+  declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
+  and the first try of ItemSpriteAnim.h failed in 9 units for that alone.
 - Not folded: the file-local `VfxSlot_SetPositionFromVec_ByValue` copies
   in DrawEffectHitFx, SmokeFx, KartFx and ItemFx: game/byvalue's header
   `#define`s the plain name to the by-value one, and these units also
@@ -7078,6 +7100,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   Vec3_ToYaw(&o->velocity); ItemTracker_SetTrackPhase(o, 0);` (27), the
   scene teardown runs (ItemObjectManager_Reset / VfxSlotMgr_Shutdown /
   ClRomTable_PurgeAll ...), and the card command resets (lane 2's units).
+  The Item_HitOn one is done in the second round below.
 
 The TripleHolder form (entries named as references at the top of the loop
 body) was tried on the marks of TireSprite::DrawTireVertices (the float
@@ -7086,6 +7109,58 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Const references, const pointers and value helpers: eight more marks (12-25 03:45Z, fable thread)
+
+What each mark turned into; try these before a pragma or a volatile:
+
+- Two spilled copies of int members (car.cpp PerFrameStep):
+  `const unsigned int &x = intMember;`. The type differs, so the reference
+  binds to a temporary with its own stack slot, kept across the call.
+- Squares in swapped registers (clCGameDN intro camera): the square helper
+  takes `const float &a`. By value, 47 other forms fail.
+- A vector scaled in place whose loads come out in another order
+  (clEnemyRunInterface SetScaledWallVector): the source is
+  `const Vec3 *const v`. A reference or a plain `const Vec3 *` fails.
+- Steering and distance locals held in the outer scope
+  (KartPhysics_GroundedMovement): helpers that return the wrapped angle and
+  the root by value, and the saved member read again instead of a local.
+- `#pragma opt_strength_reduction off` (CollisionFile): the table entry's
+  name comes from `inline const char *Name(const Entry *t, int index)` and
+  the loop index is unsigned. The int/unsigned conversion keeps the offset
+  from becoming a walking pointer. Either half alone fails.
+- Address formed too early, copies by volatile (ray start, apply_push, hit
+  normal): `Owner *const o = &object;`, then `&o->member`.
+
+These follow C++ rules: units or regions compiled as C (PCBCheck, DListUtil,
+ClSound) gave no change from const locals, also with the function moved into
+a `#pragma cplusplus on` region.
+
+Tried without success, so nobody repeats them (forms are combinations of
+const pointer / const reference / value for parameters and locals):
+
+| mark | forms | best |
+| --- | --- | --- |
+| KartMovement ApplyHorizontalForce | 516 | 34 lines |
+| KartMovement ProjectOntoGround | 760 | 16 lines, registers only |
+| Terrain_GetGroundHeightWithPenetration | 3700 | 4 lines without any volatile; 2 with only the sentinel volatile (z and the grid reload swapped) |
+| clEnemyThink left point query | 425 | 37 lines |
+| clEnemyThink row copies | 400 | 4 lines (the `mr r5, r6`) |
+| clRipple node copy | 624 | none |
+| clButtonLamp masks | 117 | none |
+| PCBCheck_ProcessLinks | 72 | 4 lines |
+| PCBCheck phase table | 108 | none |
+| DListUtil ShiftWindow (C and C++) | 224 | none |
+| ClSound SoundQueue_Push | 324 | 84 lines |
+| car.cpp TickFindSpeed | 260 | 44 lines |
+| PhysicsState HasCollisionFlag switch | 30 | none |
+| clDNStartDino SetEmberPosition | 72 | none |
+| BootDispatcher.cpp without its file-wide pragma | 226 | 19 lines, all in BootDispatcher(): `BackupData *const calibration` gives the kept config address; the error block's constants (`li r4, 1` before `li r0, 99`) and one `srwi` against `rlwinm` in the camera option stay |
+| CardCreate_Page SwitchTest_Page, no pragma | 1800 | 12 lines, registers only: three raw locals (the accelerator one is `phase`), clamped, then `int steer = ds / 64;` and so on in the same block. The divisions stay in place, but raw and divided steer and brake get two registers each where the target has one |
+
+`tools/helpers/rekey.py SRC...` carries a unit's `@N` keys over such an edit
+when fix_at_keys.py skips the unit: it compiles HEAD's source and the tree's
+and pairs the numbered symbols by section and offset.
+
 ## A const pointer local instead of a pragma or an odd cast (12-25 03:20Z, fable thread)
 
 `T *const p = &global;` is not the same to the compiler as `T *p = &global;`:

@@ -732,12 +732,8 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
                     }
                 }
                 k->frontHit = 1;
-                Vec3c n;
-                // fakematch: sample Z before X and Y, as in the original collision-normal copy.
-                float nz = *static_cast<const volatile float *>(&hitNormal.z);
-                float ny=hitNormal.y;
-                float nx=hitNormal.x;
-                n.y=ny; n.x=nx; n.z=nz;
+                const Vec3 *const hit = &hitNormal;
+                Vec3c n(hit->x, hit->y, hit->z);
                 if (k->hitTimer == 0) {
                     float damping=k->wallDamping;
                     k->velocity.x *= damping; k->velocity.y *= damping; k->velocity.z *= damping;

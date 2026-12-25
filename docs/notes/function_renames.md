@@ -1661,6 +1661,13 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## CollisionFile.cpp table loop (12-25 03:45Z, fable thread)
+
+`CountCollisionTypes` reads the name through a new inline
+`CollisionTypeName`, and `#pragma opt_strength_reduction off` at the top of
+the file is gone. The mkgp2-pc patch applies as before (hunk 1 with fuzz,
+hunk 2 already failed).
+
 ## CourseEnvironment.cpp accessors (12-25 03:15Z, fable thread)
 
 `JObj_EvalIfDirtyAndGetMtxPtr` (now returns `float (*)[4]`),
@@ -3138,3 +3145,9 @@ callers stay void *.
 2026-12-25 (lane 1): clMnLabel_Add: 1 declaration(s) now take the definition's form `int clMnLabel_Add(int cur)` (all of them).
 2026-12-25 (lane 1): YesNo_Finish: 2 declaration(s) now take the definition's form `int YesNo_Finish(void)` (all of them).
 2026-12-25 (lane 1): YesNo_Close: 2 declaration(s) now take the definition's form `int YesNo_Close(void)` (all of them).
+2026-12-25 (lane 1): WeatherSystem_PickVariant: 1 declaration(s) now take the definition's form `unsigned char WeatherSystem_PickVariant(int forcedId)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneCardBrowse.cpp.
+2026-12-25 (lane 1): SoundMgr_SetPos: 2 declaration(s) now take the definition's form `int SoundMgr_SetPos(unsigned int id, const void *pos)` (all of them).
+2026-12-25 (lane 1): Resource_LoadTexUV: 1 declaration(s) now take the definition's form `unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)`; kept as they were (the definition's form changes their code or does not compile there): DrawEffectSpriteFx.c.
+2026-12-25 (lane 1): MenuInput_GetDir: 1 declaration(s) now take the definition's form `int MenuInput_GetDir(void)`; kept as they were (the definition's form changes their code or does not compile there): clMnCardT00.cpp, clMnCardT02.cpp.
+2026-12-25 (lane 1): DList_SetupVtxLayout: 3 declaration(s) now take the definition's form `void DList_SetupVtxLayout(VtxDesc *verts)` (all of them).
+2026-12-25 (lane 1): Course_GetPreviewAnimId: 2 declaration(s) now take the definition's form `short Course_GetPreviewAnimId(int cup, int round, int second)`; kept as they were (the definition's form changes their code or does not compile there): clFlowGpPlease.cpp.

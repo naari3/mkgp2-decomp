@@ -24,7 +24,7 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
  * 0xBF are "no sound". */
 #include "game/SoundMgr_SE.h"
 #include "game/types/Vec.h"
-extern void SoundMgr_SetPos(unsigned int id, const Vec *pos);
+extern int SoundMgr_SetPos(unsigned int id, const void *pos);
 
 void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
 {

@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/MtxTranslationInline.h"
 #include "game/KartItem.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
@@ -306,9 +307,7 @@ void clDNBress::Breathe() {
         HSD_JObjSetupMatrix(jobj);
         float(*m)[4] = jobj->mtx;
         PSMTXMultVecSR(m, &dir, &dir);
-        pos.x = m[0][3];
-        pos.y = m[1][3];
-        pos.z = m[2][3];
+        Mtx_GetTranslation(&pos, m);
         SoundMgr_SetPos(0x44, &pos);
     }
     Tick();

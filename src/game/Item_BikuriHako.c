@@ -59,8 +59,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
     switch (self->subStep) {
     case 0:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         sub->timers[0] = 900;
         sub->timers[1] = 0;
         sub->timers[2] = 10;
@@ -85,8 +84,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         lastHit = self->subStep == 2;
         alias = ItemAlias_HitRemapLookup(self->kind);
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         Item_React(self, 0);
         return;
@@ -188,11 +186,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
-                if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                    self->sprite.animated = 0;
-                } else {
-                    self->sprite.animated = 1;
-                }
+                Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     self->sprite.animated = 1;

@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
 #include "game/MathLib.h"
 #include "game/ItemTimer.h"
@@ -58,11 +59,7 @@ void Item_Tick_UniboAttached(ItemObject *self)
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
     if (self->variant == 0) {
         if (w->seCh < 0) {
             w->seCh = SoundMgr_CountActiveSEInstances(0xCC);
@@ -137,11 +134,7 @@ void Item_Tick_Unibo(ItemObject *self)
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
     if (w->launch) {
         if (w->launch == 1) {
             for (i = 0; i < 3; i++) {

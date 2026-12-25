@@ -1,5 +1,7 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/ItemEffectBus.h"
 #include "game/ItemObjectManager.h"
@@ -156,8 +158,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 2);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
@@ -176,8 +177,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 2);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.grow = 0.0f;
@@ -209,8 +209,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 
     switch (self->step) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 3);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.grow = 0.0f;
@@ -344,8 +343,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     self->rotation.y = BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
     Item_DecayVelocityScalar(self, 1.2f * KartFxParam_GetConst1p5(sub->target));
     if (self->sprite.state == 1) {
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 0);
     }
 
     curveA = sGrowCurve;
@@ -474,8 +472,6 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 {
-    float range;
-    float speedCap;
     int hit;
 
     switch (self->step) {
@@ -485,17 +481,12 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -518,10 +509,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_HitOnWithShadow(self);
+            Item_StartSpriteAnim(self, 1);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
             sub->u14.grow = self->position.y - sub->u14.grow;
             sub->timers[0] = 300;
@@ -529,15 +518,12 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             self->subStep++;
         case 1:
             if (self->sprite.state == 1) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }
             break;
         case 2:
-            range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-            Item_AccelClampVelocity(self, speedCap, range);
+            Item_AccelForClass(self, 17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
@@ -559,8 +545,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (hit == 1) {
                 Item_React(self, 0);
             } else if (hit == 2) {

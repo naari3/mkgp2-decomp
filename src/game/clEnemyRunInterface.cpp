@@ -13,6 +13,8 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
+#define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/MathLib.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
@@ -304,24 +306,14 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
-void GetSpawnPosition(Vec3 *, float,float,float);
-void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
-void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec2_RotateY(Vec3 *, const Vec3 *, float);
 #include "game/clLineManager.h"
 int PathIndex_AdvanceCircular(PathCursor *path, int delta);
-float Vec3_DistanceSqrt(const Vec3 *, const Vec3 *);
 #ifdef __MWERKS__
-void Vec3_Lerp(Vec3 *, Vec3, Vec3, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(Vec3 *, Vec3 *, Vec3 *, float);
 static inline void Vec3_Lerp_ByValue(Vec3 *out, Vec3 a, Vec3 b, float t) { Vec3_Lerp(out, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-float Vec3_HorizontalYawTo(const Vec3 *, const Vec3 *);
-void Vec3_Copy(Vec3 *, const Vec3 *);
 float EnemyParam_GetSlipScalePercent();
 }
 
@@ -340,6 +332,9 @@ static inline void groundedAngle(float &a) {
     while (3.1415927f <= a) a-=6.2831855f;
     while (a < -3.1415927f) a+=6.2831855f;
 }
+/* The same two for values built in place. */
+static inline float groundedSqrtOf(float v) { groundedSqrt(v); return v; }
+static inline float groundedAngleOf(float a) { groundedAngle(a); return a; }
 static inline float groundedTargetSpeed(float angle, float maximum, float minimum) {
     float range=(maximum-minimum)/45.0f;
     return range*(45.0f-angle)+minimum;
@@ -350,12 +345,6 @@ static inline struct clLineManager *courseData() {
 }
 
 extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
-    /* fakematch: keeping these steering and distance locals in the outer scope
-     * gives them distinct registers across the optional rival adjustment.
-     * 12-24: declared at their first use instead, heading costs 65 lines,
-     * distance 52 and savedStep 42; oldTurn is fine in its block. */
-    float heading, distance;
-    float savedStep;
     if (self->cooldown>0) --self->cooldown;
     if (!self->active) return;
 
@@ -577,11 +566,9 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     Vec3 toward = {0.0f, 0.0f, 0.0f};
     set_vector(toward, current.x-self->position.x, current.y-self->position.y, current.z-self->position.z);
     float forward=toward.z;
-    heading=(float)atan2(toward.x,forward)-self->yaw;
-    groundedAngle(heading);
+    float heading=groundedAngleOf((float)atan2(toward.x,forward)-self->yaw);
     float squared = toward.x * toward.x;
-    distance = forward * forward + squared;
-    groundedSqrt(distance);
+    float distance = groundedSqrtOf(forward * forward + squared);
     float side=toward.x*LUT_Sine(heading);
     side=forward*LUT_Cosine(heading)-side;
     Vec3_Copy(&self->targetPosition,&current);
@@ -625,12 +612,11 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     float distanceFactor=100.0f/distance;
     if (1.0f<distanceFactor) distanceFactor=1.0f;
     float turn=0.1f*(speedFactor*(normalized*distanceFactor));
-    savedStep = self->turnStep;
-    if (savedStep) {
+    if (self->turnStep) {
         float oldTurn = self->angularVelocity;
         float retainedTurn=0.017453292f*oldTurn;
         turn -= retainedTurn;
-        turn /= savedStep;
+        turn /= self->turnStep;
         float fraction=turn;
         while (1.0f<=fraction) fraction-=1.0f;
         while (fraction<=-1.0f) fraction+=1.0f;
@@ -641,7 +627,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
          * the target multiplies a second time. */
         oldTurn = self->angularVelocity;
         retainedTurn=0.017453292f*oldTurn;
-        turn *= savedStep;
+        turn *= self->turnStep;
         turn+=retainedTurn;
     }
     self->angularVelocity=57.29578f*turn;
@@ -747,18 +733,10 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     if(candidate.angle>angleHi) return -amount;
     if(angleLo>candidate.angle) return amount;
     PathCursor *path=self->path->GetCursor();
-    /* fakematch: the ray origin is materialized after the path lookup.
-     * natural: pass &candidate.position to both raycasts.
-     * Tried 12-24, all 146 lines: `&candidate.position` in both calls, a
-     * pointer local (plain or const) here or after the waypoint lookup, a
-     * reference, a `Position()` accessor on the candidate, and findRival
-     * storing the three members instead of calling set(). In every one
-     * the compiler forms the address once at the top (`addi r30, r1,
-     * 0x68` beside the candidate's constructor) and keeps it in r30 for
-     * the whole function, so `self` moves to r29; the target forms it
-     * here, in the register `self` has left. */
-    Vec3 *rayStart = reinterpret_cast<Vec3 *>(
-        reinterpret_cast<char *>(&candidate) + offsetof(RivalAvoidanceCandidate, position));
+    /* Through the const pointer the address is formed here; taken from
+     * `candidate` directly it is formed once at the top of the function. */
+    RivalAvoidanceCandidate *const rival = &candidate;
+    Vec3 *rayStart = &rival->position;
     int nearest = Waypoint_FindNearest(path, 0, candidate.position.x, candidate.position.y,
                                       candidate.position.z, 600.0f);
     float yaw;
@@ -935,40 +913,30 @@ static inline void set_scaled(Vec &dest, float ax, float ay, float az, float fac
     dest.z = az * factor;
 }
 
-static inline void apply_push(clEnemyRunInterface *self, Vec &push) {
+static inline void apply_push(clEnemyRunInterface *self, Vec *const push) {
     float dx;
     float dy;
     float dz;
     float scale;
     int timer;
-    /* fakematch: the copy goes through a pointer local, which keeps its
-     * stores (regalloc_patterns 131; this used to be a volatile read), but
-     * the components are still read z, y, x and stored y, x, z by hand (x, y,
-     * z order fails). natural: Vec push = self->push. */
-    Vec *snapshot = &push;
-    float rawZ = self->push.z;
-    float rawY = self->push.y;
-    float rawX = self->push.x;
-    snapshot->y = rawY;
-    snapshot->x = rawX;
-    snapshot->z = rawZ;
+    set_vector(*push, self->push.x, self->push.y, self->push.z);
 
     if (self->spinning == 0) {
         /* Original damping is one ULP below 0.6f. */
         scale = 0.59999996f;
-        dx = rawX * scale;
-        dy = rawY * scale;
-        dz = rawZ * scale;
-        set_vector(push, dx, dy, dz);
+        dx = push->x * scale;
+        dy = push->y * scale;
+        dz = push->z * scale;
+        set_vector(*push, dx, dy, dz);
 
         timer = self->collisionTimer;
         if (timer > 0) {
             scale = (float)(20 - timer) / 20.0f;
-            set_scaled(push, dx, dy, dz, scale);
+            set_scaled(*push, dx, dy, dz, scale);
         }
     }
 
-    subtract_vector(self->position, push);
+    subtract_vector(self->position, *push);
 }
 
 extern "C" void KartPhysics_ApplyCollisionForce(clEnemyRunInterface *self) {
@@ -1033,7 +1001,7 @@ extern "C" void KartPhysics_ApplyCollisionForce(clEnemyRunInterface *self) {
     }
 
     if (self->active != 0) {
-        apply_push(self, push);
+        apply_push(self, &push);
     }
 
     scale = 0.88f;
@@ -1195,19 +1163,11 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
 
 /* 0x801ED0E8..0x801ED798 (was PhysicsState_WallCollisionCheck.cpp) */
 
-static inline void SetScaledWallVector(Vec3c &out, float x, float y, float z, float scale) {
-    /* fakematch (component copies): keep the original values live across the
-     * unscaled stores so GC/2.6 gives both copies the target FPR order.
-     * natural: copy the vector, then scale its components in place.
-     * Tried 12-24: `v.Set(x, y, z)` followed by an in-place scale (as a
-     * helper, as operator*=, or `o = v * s` component by component) gives
-     * the corner offset (first use) as in the target; only the push vector
-     * (second use) differs, 11 lines: the target loads and multiplies the
-     * normal in the order x, z, y, the natural form in x, y, z. Building the
-     * vector with its copy constructor moves the first use too; an
-     * operator* returning a new vector is 6 instructions longer. */
-    out.Set(x, y, z);
-    out.Set(x * scale, y * scale, z * scale);
+/* `v` is const itself, not only what it points at: the compiler then keeps the
+ * loads in the order written here. */
+static inline void SetScaledWallVector(Vec3c &out, const Vec3 *const v, float scale) {
+    out.Set(v->x, v->y, v->z);
+    out.x *= scale; out.y *= scale; out.z *= scale;
 }
 
 static inline Vec3c *WallEndpoint(Vec3c &value) {
@@ -1304,7 +1264,7 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
     for (int corner = 0; corner < 4; ++corner) {
         Vec3c scaled;
         const Vec3 &offset = g_enemyRunGroundCorners[corner];
-        SetScaledWallVector(scaled, offset.x, offset.y, offset.z, self->scale);
+        SetScaledWallVector(scaled, &offset, self->scale);
         Vec3c correction;
         Vec3c normal;
         endpoint.x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
@@ -1330,7 +1290,7 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
                 if (corner < 2) force *= 0.5f;
                 else force *= 0.3f;
                 Vec3c push;
-                SetScaledWallVector(push, normal.x, normal.y, normal.z, force);
+                SetScaledWallVector(push, &normal, force);
                 self->collision.x += push.x;
                 self->collision.y += push.y;
                 self->collision.z += push.z;
