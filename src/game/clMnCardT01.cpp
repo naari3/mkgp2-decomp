@@ -13,7 +13,7 @@
 extern "C" {
 #include "game/clMnSetting.h"
 
-unsigned char CardSave_Tick();
+#include "game/CardSave_Tick.h"
 #include "game/Sci2CardRW.h"
 int CardErr_CheckSaveAlt(int);
 #include "game/CreditMgr.h"

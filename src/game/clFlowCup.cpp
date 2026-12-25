@@ -55,7 +55,6 @@ extern CupName g_cupNames[];
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern CupIcon g_cupIconIds[];
 
 /* --- function index (1 fns, .text 0x801C7360..0x801C772C) ---
  * [  0] 0x801C7360 size:0x3CC   global Draw__9clFlowCupFv

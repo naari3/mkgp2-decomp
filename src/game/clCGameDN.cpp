@@ -24,7 +24,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/types/ResCtrl.h"
 
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
@@ -594,6 +594,7 @@ extern "C" {
 extern float g_raceTimeRemaining;
 extern const float g_jumpDistanceHudPos[14];
 
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/Terrain.h"
 #include "game/LakituStart.h"
@@ -796,6 +797,7 @@ extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/singleton/ItemBoxManager.h"
 #include "game/singleton/DrawManager.h"
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void HSD_StateInvalidate(int state);
 }
 
@@ -863,6 +865,7 @@ void clCGameDN::Draw() {
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
 void KartMovement_PhysicsStep(KartMovement *km, float steering, float throttle, float brake, int flag);

@@ -49,7 +49,6 @@ struct InputManager;
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
-extern int g_gameMode;
 /* SpritePairOwner.h pulls in <memory> through FlowScene.h, and this unit
  * builds without the MSL C++ headers. */
 void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
@@ -64,13 +63,11 @@ extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
 void PlayerData_ApplyItemUnlockById(int id);
 struct GtSync *SyncSlot_GetRecv(void);
-struct clSceneInterface;
-clSceneInterface *clCSSceneGetTitle_Create(void);
+#include "game/resultscene/resultscene_nm1.h"
 
 int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
-int has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it
  * straight into its callee-saved register. */
 extern long g_ccClass;

@@ -148,7 +148,10 @@ int GetTableVariant();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void JobRunner_GetInstance();
 #include "game/AIItemSlot.h"
-void SpriteHandle_ResetAll();
+/* the int views SpritePairOwner.h and ItemAliasSprite.h already give here */
+#define SPRITEHANDLE_ALPHA_INT
+#define SPRITEHANDLE_RGB_INT
+#include "game/SpriteHandle.h"
 #include "game/clRom.h"
 #include "game/ObjectBase.h"
 }
@@ -237,7 +240,6 @@ extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
 #include "game/PCBCheck.h"
 void SyncSlot_Reset();
-unsigned char PreloadResource(int);
 int FlowTimer_Set(float);
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
 void FlowCoinDisplay_Show(int);
@@ -381,7 +383,6 @@ extern Sprite *g_flowHintSpriteB;
 extern Sprite *g_flowTimerDigitSprites[3];
 extern Sprite *g_flowTimerRingSprites[4];
 extern "C" InputState *g_pInputState;
-int ReleaseResource(int id);
 void FlowCoinDisplay_Show(int player);
 }
 clFlow::~clFlow() {

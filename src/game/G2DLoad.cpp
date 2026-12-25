@@ -28,6 +28,7 @@
 #include <dolphin/gx/GXStruct.h>
 
 extern "C" {
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void GXBegin(int, int, unsigned short);
 void __assert(const char *, int, const char *);
 #include "dolphin/mtx.h"
@@ -56,6 +57,7 @@ void GXSetAlphaCompare(int, int, int, int, int);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
 #include "game/clTPLLoad.h"
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void HSD_StateInvalidate(unsigned int);
 }
 
@@ -461,8 +463,7 @@ G2DSprite &G2DSprite::operator=(const G2DSprite &o) {
     return *this;
 }
 
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 TPLHolder::TPLHolder(const char *name) {
     p = new clTPLLoad(name);

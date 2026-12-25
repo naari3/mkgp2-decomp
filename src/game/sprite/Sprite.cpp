@@ -5,6 +5,11 @@ extern "C" {
 #include "game/types/SpriteAnim.h"
 #include "game/SpriteAnimTraversal_private.h"
 #include "game/types/Remap.h"
+/* the int views of SpriteHandle.h that this file's calls show */
+#define SPRITEHANDLE_ACTIVE_UCHAR
+#define SPRITEHANDLE_ALPHA_INT
+#define SPRITEHANDLE_RGB_INT
+#include "game/SpriteHandle.h"
 #include "game/types/BackupData.h"
 
 
@@ -797,8 +802,6 @@ int SprFile_Relocate(SpriteAnimData *f, short *params) {
 }
 
 extern int g_sprSlotHandles[200];
-extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-extern void SpriteHandle_RecomputeCull(int h);
 
 void SprSlot_Commit(void) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
@@ -808,8 +811,6 @@ void SprSlot_Commit(void) {
     }
 }
 
-extern void SpriteHandle_SetRGB(int h, int r, int g, int b);
-extern void SpriteHandle_SetCornerAlpha(int h, int a);
 
 void SprSlot_SetColorOffset(int r, int g, int b, int a) {
     short red, green, blue, alpha;
@@ -846,15 +847,13 @@ void SprSlot_SetColor(float r, float g, float b, float a) {
     }
 }
 
-extern void SpriteHandle_SetUV(int h, void *arg);
 
 void SprSlot_SetUV(void *uv) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], uv);
+        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], (float *)uv);
     }
 }
 
-extern void SpriteHandle_SetScale(int h, float x, float y);
 
 void SprSlot_SetScale(float x, float y) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
@@ -864,7 +863,6 @@ void SprSlot_SetScale(float x, float y) {
     }
 }
 
-extern void SpriteHandle_SetPos(int h, float x, float y);
 
 void SprSlot_SetPos(float x, float y) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
@@ -875,8 +873,6 @@ void SprSlot_SetPos(float x, float y) {
 }
 
 
-extern void ResCtrl_Clear(ResCtrl *rc);
-extern int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 
 static inline int IsSpecial(int id) {
     int i;
@@ -915,7 +911,6 @@ void SprSlot_Create(int id, int layer, short a, short b, short c) {
     }
 }
 
-extern void SpriteHandle_Destroy(int h);
 
 void SprSlot_ClearAll(void) {
     int i;
@@ -929,7 +924,6 @@ void SprSlot_ClearAll(void) {
 }
 
 extern int g_spriteSystemInited;
-extern int ReleaseResource(int id);
 #include "game/MemoryManager_Alloc.h"
 
 static inline void ReleaseParams(SpriteAnimData *d) {
@@ -961,7 +955,6 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
 }
 
 extern short g_spritePreloadIds[];
-extern unsigned char PreloadResource(int id);
 
 int SpriteAnimData_Preload(SpriteAnimData *d) {
     int i;

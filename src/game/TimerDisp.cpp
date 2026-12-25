@@ -7,8 +7,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/Sprite.h"
 

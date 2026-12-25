@@ -291,7 +291,7 @@ extern "C" {
 extern const char lbl_806D9AB4[4];
 #include "game/CreditMgr.h"
 #include "game/card_save_trigger.h"
-unsigned char CardSave_Tick(void);
+#include "game/CardSave_Tick.h"
 #include "game/CardRW_GetSubState.h"
 }
 
@@ -427,7 +427,6 @@ struct CardRead {
 };
 
 extern "C" {
-extern unsigned char g_cardUse;
 #include "game/Sci2Card_WaitPingStatus.h"
 #include "game/Sci2Card_BeginSpace.h"
 #include "game/Sci2Card.h"

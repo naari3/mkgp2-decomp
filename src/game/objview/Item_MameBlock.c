@@ -18,6 +18,8 @@ Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
 struct KartDriver;
 #include "game/KartItem.h"
+/* Item.h functions; Item.h is not included because it declares
+ * FindNearestDriverWithinConeAndRadius by pointer (see below) */
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 #ifdef __MWERKS__
 #else
@@ -25,13 +27,16 @@ extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
+/* Item.h functions, see the note at the top */
 extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 #include "game/ItemAlias.h"
+/* Item.h */
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectItemFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
+/* Item.h */
 extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
@@ -226,6 +231,8 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
 
 
 #include "game/clGame.h"
+/* the call passes the position by value, unlike Item.h's pointer form;
+ * see docs/notes/port_abi.md */
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec, void *, int, float, float, float);
 #else
@@ -315,6 +322,7 @@ float g_mameBlockHeldScale = 2.0f;
 #include "game/SpriteSlot.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+/* Item.h functions, see the note at the top */
 struct SpriteSlot;
 extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);

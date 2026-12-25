@@ -319,7 +319,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 static inline void Mtx44_Translate_ByValue(float (*dst)[4], float (*src)[4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-extern void SpriteSlot_RegisterDraw(SpriteSlot *slot);
+#include "game/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
 static inline signed char ItemGround_RenderType(Vec pos, float *height)

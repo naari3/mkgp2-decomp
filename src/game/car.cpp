@@ -109,6 +109,9 @@ struct ItemStateBlock {
     void Trap(int idx, void *arg);
     void Projectile(int idx, void *arg);
     inline void ClearActive();
+    inline int GetCurItemId() const;
+    inline void CancelCurItem();
+    inline int UpdateCurItem();
     inline ItemStateBlock(clCarObject *o);
 };
 
@@ -2418,159 +2421,101 @@ static inline void CmuMtxMul(CmuMtx *a, const CmuMtx *b, float *t, const float *
     }
 }
 #pragma exceptions off
-static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *row, const Vec3c *axis) {
-    CmuQuat q;
-    CmuQuatAxisAngle(&q, axis, 0.08726646f);
-    CmuMtxFromQuat(b, &q);
-    CmuMtxMul(a, b, t, row);
-}
 /* RunCollisionSweep is generated here, before MainUpdate, so that its file's
  * .text and <vector>'s (its std::vector<bool>) are created before CmuQuat.h's
  * (MainUpdate's pending Quat_Dtor). The target generated it right after
  * MainUpdate (its extab entry follows MainUpdate's), so the extab order is
  * still declared (tools/extab_order.json). */
 #include "src/game/car_clCollPlayer.inc"
-/* fakematch (hand): MainUpdate expands CmuStateBody and CmuUpright only
- * under `inline_max_size(2000)` (1600 is too small); the body is otherwise
- * written as it reads. The registers need CmuStateBody's locals in this
- * order (id, sl2, ev, obj, ...): an inline function's locals become
- * temporaries in reverse declaration order, the colouring takes the highest
- * vreg first, and the target's order is bus, slot, guard, obj, ev, sl2, id,
- * row (docs/thread_tips.md "car.cpp generation order: one list, no
- * contradiction"). CmuUpright keeps the row pointer created before the
- * matrix is filled and hands it to CmuRotateByAxis by value: the copy
- * between two temporaries is coalesced away, which makes the compiler
- * schedule that block a second time after register allocation (the order
- * of the seven adds).
- * natural: unknown; the limit says CmuStateBody is one inline function of
- * more than 1600 estimated nodes (it calls ItemEffectTable::Apply, which
- * the target does not expand, so in the original Apply is either not inline
- * or not visible there).
- * Measured 12-25: without the pragma everything expands when each function
- * stays under the 512 estimate: a guard step returning 0/1/2 with the item
- * drop as its own inline, the hit start one level deeper, and CmuUpright's
- * text in MainUpdate itself with the previous orientation copied by an
- * inline. 8 lines are then left with the row cursor taken by reference (only
- * the order of three adds: no copy is coalesced away), or 20 with the copy
- * function returning the row pointer (the order is right, the cursor is
- * r27 where the target has r26, coloured after the item id). Again with
- * ItemSecondaryLane::Clear and the getters above, `(m = previous).f`, the
- * guard step and the hit start wrapped 0 to 4 levels deep, and the matrix
- * product as a member, an operator or a free function: the same 8 and 20. */
-static inline void CmuUpright(clCarObject *self) {
-    float t[16]; CmuMtx b; CmuMtx a2;
-    KartMovement *mv = self->movement.p;
-    const float *row = a2.f;
-    a2.f[0] = mv->previous[0][0];
-    a2.f[1] = mv->previous[0][1];
-    a2.f[2] = mv->previous[0][2];
-    a2.f[3] = mv->previous[0][3];
-    a2.f[4] = mv->previous[1][0];
-    a2.f[5] = mv->previous[1][1];
-    a2.f[6] = mv->previous[1][2];
-    a2.f[7] = mv->previous[1][3];
-    a2.f[8] = mv->previous[2][0];
-    a2.f[9] = mv->previous[2][1];
-    a2.f[10] = mv->previous[2][2];
-    a2.f[11] = mv->previous[2][3];
-    a2.f[12] = mv->previous[3][0];
-    a2.f[13] = mv->previous[3][1];
-    a2.f[14] = mv->previous[3][2];
-    a2.f[15] = mv->previous[3][3];
-    if (a2.f[5] < (float)cos(0.7853981852531433)) {
-        Vec3c axis;
-        Vec3c colY;
-        Vec3c up;
-        PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
-        PfsVecCopy(&up, &axis);
-        PfsVecSet(&colY, a2.f[4], a2.f[5], a2.f[6]);
-        PfsVecCross(&axis, &colY, &up);
-        PfsVecNormalize(&axis);
-        CmuRotateByAxis(&a2, &b, t, row, &axis);
-        self->movement.p->SetRotation(a2.f);
+/* The steps of MainUpdate's item part. Each one stays under the inliner's size
+ * limit (512). Their split decides the order in which the compiler creates its
+ * temporaries, and with it the saved registers: the item id has to come out of
+ * an inline getter and the matrix cursor out of the copy function; the lane
+ * is taken as `secondary.p`, its operator-> would make a temporary as late as
+ * the id's (docs/thread_tips.md, "The step an inline value is created in"). */
+inline int ItemStateBlock::GetCurItemId() const {
+    return curItemId;
+}
+
+inline void ItemStateBlock::CancelCurItem() {
+    int id = GetCurItemId();
+    if (id >= 0) {
+        clCarObject *kart = owner;
+        TornadoEffect_ApplyItemVisual_Primary(kart->tornado.p, id);
+        KartItemAudio_StopSEByItemId(kart->audio.p, id);
+        ItemEffectBus_ApplyItemEventClear(kart->driver->itemBus, id);
+        curItemId = -1;
     }
 }
-static inline void CmuStateBody(clCarObject *self, ItemEffectBus *bus) {
-    int id;
-    ItemSecondaryLane *sl2;
-    int ev;
-    clCarObject *obj;
-    int state;
-    ItemStateBlock *guard;
 
-    guard = self->stateBlock.p;
-    if (guard->curItemId < 0) {
-        state = 0;
-    } else if (guard->guard.p->PruneIfDeadAndReport() == 0) {
-        ShadowBillboard_SetHoldMode(guard->owner->camera.p, 0);
-        {
-            id = guard->curItemId;
-            if (id >= 0) {
-                obj = guard->owner;
-                TornadoEffect_ApplyItemVisual_Primary(obj->tornado.p, id);
-                KartItemAudio_StopSEByItemId(obj->audio.p, id);
-                ItemEffectBus_ApplyItemEventClear(obj->driver->itemBus, id);
-                guard->curItemId = -1;
-            }
-        }
-        state = 2;
-    } else {
-        state = 1;
-    }
-    switch (state) {
-    case 1:
-        self->steerInput = 0.0f;
-        self->accelInput = 0.0f;
-        self->brakeInput = 0.0f;
-        MediaBoard_PollCompletion(self->audio.p, 0.0f);
-        KartAudioChannel_PlayColorMatchSE(self->audio.p, 0, 0.0f, 0);
-        TornadoEffect_SetTerrainTypes(self->tornado.p, 0, 0);
-        TireEffect_ResetSpin(self->tornado.p, 0.0f, 0.0f);
-        self->itemHitCooldown = 0x2d;
-        break;
-    case 2: {
-        switch ((self->effectTable.p)->Apply(self->stateBlock->activeId, 0, self->stateBlock->activeFlag)) {
-        case 0: {
-            ItemEffectTable *it;
-            unsigned char hasObj;
+/* Result of the state block's step (clBodyDamageEffector in the error message
+ * of MainUpdate). */
+enum CarEffectState {
+    CAR_EFFECT_NONE = 0,
+    CAR_EFFECT_RUNNING = 1,
+    CAR_EFFECT_ENDED = 2
+};
 
-            self->hopping = 0;
-            it = self->effectTable.p;
-            ev = it->run18;
-            hasObj = it->lanes[0].itemId >= 0;
-            ItemEffectBus_ApplyItemEventSet(bus, ev, (hasObj == 1) ? it->lanes[0].state10 : 0);
-            TornadoEffect_ApplyItemVisual_Secondary(self->tornado.p, ev, 1);
-            KartItemAudio_PlayHitConfirmSE(self->audio.p, ev);
-            sl2 = self->secondary.p;
-            if (sl2->itemId >= 0) {
-                TornadoEffect_ApplyItemVisual_Primary(sl2->owner->tornado.p, sl2->itemId);
-                KartItemAudio_StopSEByItemId(sl2->owner->audio.p, sl2->itemId);
-                ItemEffectBus_ApplyItemEventClear(sl2->owner->driver->itemBus, sl2->itemId);
-                sl2->itemId = -1;
-                sl2->blend = 0.0f;
-            }
-            break;
-        }
-        case 1:
-            break;
-        case 2:
-            break;
-        }
-        break;
+inline int ItemStateBlock::UpdateCurItem() {
+    if (curItemId < 0) {
+        return CAR_EFFECT_NONE;
     }
+    if (guard->PruneIfDeadAndReport() == 0) {
+        ShadowBillboard_SetHoldMode(owner->camera.p, 0);
+        CancelCurItem();
+        return CAR_EFFECT_ENDED;
+    }
+    return CAR_EFFECT_RUNNING;
+}
+
+/* The item waiting in the state block hits the kart. */
+static inline void Car_StartItemHit(clCarObject *self, ItemEffectBus *bus) {
+    self->hopping = 0;
+    ItemEffectTable *table = self->effectTable.p;
+    int itemId = table->run18;
+    unsigned char hasItem = table->lanes[0].itemId >= 0;
+    ItemEffectBus_ApplyItemEventSet(bus, itemId, (hasItem == 1) ? table->lanes[0].state10 : 0);
+    TornadoEffect_ApplyItemVisual_Secondary(self->tornado.p, itemId, 1);
+    KartItemAudio_PlayHitConfirmSE(self->audio.p, itemId);
+}
+
+static inline void Car_ApplyWaitingItem(clCarObject *self, ItemEffectBus *bus) {
+    switch (self->effectTable->Apply(self->stateBlock->activeId, 0, self->stateBlock->activeFlag)) {
     case 0:
-        CmuUpright(self);
+        Car_StartItemHit(self, bus);
+        self->secondary.p->Clear();
         break;
-    default:
-        ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
+    case 1:
+        break;
+    case 2:
         break;
     }
 }
+
+/* Copies the kart's previous orientation; returns the first row. */
+static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *movement) {
+    m->f[0] = movement->previous[0][0];
+    m->f[1] = movement->previous[0][1];
+    m->f[2] = movement->previous[0][2];
+    m->f[3] = movement->previous[0][3];
+    m->f[4] = movement->previous[1][0];
+    m->f[5] = movement->previous[1][1];
+    m->f[6] = movement->previous[1][2];
+    m->f[7] = movement->previous[1][3];
+    m->f[8] = movement->previous[2][0];
+    m->f[9] = movement->previous[2][1];
+    m->f[10] = movement->previous[2][2];
+    m->f[11] = movement->previous[2][3];
+    m->f[12] = movement->previous[3][0];
+    m->f[13] = movement->previous[3][1];
+    m->f[14] = movement->previous[3][2];
+    m->f[15] = movement->previous[3][3];
+    return m->f;
+}
+
 /* MainUpdate's own table is the hand-written one (exceptions off inside the
  * body); Quat_Dtor, generated after it when the next definition starts, gets
  * its compiler entry because exceptions are on again there. */
-#pragma push
-#pragma inline_max_size(2000)
 void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
 #pragma exceptions off
     ItemEffectBus *bus;
@@ -2603,7 +2548,48 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  C
     if (this->wallHitCooldown > 0) {
         this->wallHitCooldown--;
     }
-    CmuStateBody(this, bus);
+    switch (this->stateBlock->UpdateCurItem()) {
+    case CAR_EFFECT_RUNNING:
+        this->steerInput = 0.0f;
+        this->accelInput = 0.0f;
+        this->brakeInput = 0.0f;
+        MediaBoard_PollCompletion(this->audio.p, 0.0f);
+        KartAudioChannel_PlayColorMatchSE(this->audio.p, 0, 0.0f, 0);
+        TornadoEffect_SetTerrainTypes(this->tornado.p, 0, 0);
+        TireEffect_ResetSpin(this->tornado.p, 0.0f, 0.0f);
+        this->itemHitCooldown = 0x2d;
+        break;
+    case CAR_EFFECT_ENDED:
+        Car_ApplyWaitingItem(this, bus);
+        break;
+    case CAR_EFFECT_NONE: {
+        /* Tilted by more than 45 degrees: turn the kart back upright, five
+         * degrees a frame. */
+        CmuMtx orientation;
+        CmuMtx step;
+        float product[16];
+        Vec3c up;
+        Vec3c kartUp;
+        Vec3c axis;
+        const float *row = CmuMtxCopyPrevious(&orientation, this->movement.p);
+        if (orientation.f[5] < (float)cos(0.7853981852531433)) {
+            PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
+            PfsVecCopy(&up, &axis);
+            PfsVecSet(&kartUp, orientation.f[4], orientation.f[5], orientation.f[6]);
+            PfsVecCross(&axis, &kartUp, &up);
+            PfsVecNormalize(&axis);
+            CmuQuat rotation;
+            CmuQuatAxisAngle(&rotation, &axis, 0.08726646f);
+            CmuMtxFromQuat(&step, &rotation);
+            CmuMtxMul(&orientation, &step, product, row);
+            this->movement.p->SetRotation(orientation.f);
+        }
+        break;
+    }
+    default:
+        ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
+        break;
+    }
     (this->effectTable.p)->TickLanes();
     {
         slot = this->secondary.p;
@@ -2642,7 +2628,6 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  C
     ItemEffectBus_TickTornadoCooldown(bus);
 }
 #pragma exceptions reset
-#pragma pop
 void clCarObject::FrameUpdate(unsigned int buttons) { /* 0x8004DECC size:0x114  FrameUpdate__11clCarObjectFUi */
 #pragma exceptions reset
     ScopedTimer timer(0x28);

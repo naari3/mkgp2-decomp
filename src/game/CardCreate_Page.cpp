@@ -1094,7 +1094,7 @@ extern "C"{
 #include "game/WrapInRange.h"
 
 #include "game/card_save_trigger.h"
-unsigned char CardSave_Tick(void);
+#include "game/CardSave_Tick.h"
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 }
 
@@ -1599,13 +1599,12 @@ static inline void DestroyImage(void)
 C_REGION_BEGIN
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
+/* sysdolphin state functions: no header in include/ declares them */
 extern void HSD_StateInvalidate(unsigned int);
 extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
 extern struct FlashVectors lbl_8030E598_p27;
-extern signed char g_flashUpAngleInit;
-extern float g_flashUpAngle;
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v);
 
 C_REGION_END
@@ -1710,8 +1709,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 #include "game/types/clJobRunner.h"
 extern "C"{
 extern void PcbComm_Shutdown(void);
-extern void FreeMediaBuffers(void);
-extern void InitGlobalTimer(void);
+#include "game/TCPConn.h"
 extern void PCBComm_Init(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 

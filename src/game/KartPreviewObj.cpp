@@ -392,9 +392,9 @@ extern "C" {
  * the next animation and its camera framing, and fails while another
  * request is still pending. */
 
-extern float g_kartAnimFireballHitSpeed, g_kartAnimFireballHitBlendIn, g_kartAnimFireballHitBlendOut, g_kartAnimFireballHitWeight;
+extern float g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight;
 extern float g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight;
-extern float g_kartAnimKnockdownSpeed, g_kartAnimKnockdownBlendIn, g_kartAnimKnockdownBlendOut, g_kartAnimKnockdownWeight;
+extern float g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight;
 extern float g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight;
 extern float g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight;
 
@@ -483,10 +483,10 @@ int KartPreview::AnimShellHit() {
         return 0;
     }
     SetAnim(0x25);
-    this->speed = g_kartAnimKnockdownSpeed;
-    this->inBlendStep = g_kartAnimKnockdownBlendIn;
-    this->outBlendStep = g_kartAnimKnockdownBlendOut;
-    this->frameEnd = g_kartAnimKnockdownWeight;
+    this->speed = g_kartAnimJoySpeed;
+    this->inBlendStep = g_kartAnimJoyBlendIn;
+    this->outBlendStep = g_kartAnimJoyBlendOut;
+    this->frameEnd = g_kartAnimJoyWeight;
     this->inBlend = 0.0f;
     this->outBlend = 0.0f;
     this->frame = 0.0f;
@@ -537,10 +537,10 @@ int KartPreview::AnimJump() {
 }
 int KartPreview::AnimFireballHit() {
     SetAnim(0x14);
-    this->speed = g_kartAnimFireballHitSpeed;
-    this->inBlendStep = g_kartAnimFireballHitBlendIn;
-    this->outBlendStep = g_kartAnimFireballHitBlendOut;
-    this->frameEnd = g_kartAnimFireballHitWeight;
+    this->speed = g_kartAnimDamageSpeed;
+    this->inBlendStep = g_kartAnimDamageBlendIn;
+    this->outBlendStep = g_kartAnimDamageBlendOut;
+    this->frameEnd = g_kartAnimDamageWeight;
     this->inBlend = 0.0f;
     this->outBlend = 0.0f;
     this->frame = 0.0f;

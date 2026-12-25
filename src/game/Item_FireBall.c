@@ -342,8 +342,6 @@ extern double sin(double);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { SpriteSlot_SetPositionFromVec(slot, &pos); }
 #define SpriteSlot_SetPositionFromVec SpriteSlot_SetPositionFromVec_ByValue
-extern void SpriteSlot_SetRotationQuat(struct SpriteSlot *slot, float x, float y, float z);
-extern void SpriteSlot_SetScaleUniform(struct SpriteSlot *slot, float s);
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/ItemDispose.h"

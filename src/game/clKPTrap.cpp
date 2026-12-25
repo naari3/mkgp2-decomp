@@ -7,6 +7,7 @@
 extern "C" {
 extern int g_longRoundFlag, g_reverseRoundFlag;
 #include "game/Debug.h"
+/* a sysdolphin helper no header in include/ declares */
 int HSD_GetNbBits(unsigned int);
 #include "game/MemoryManager_Alloc.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
@@ -43,7 +44,7 @@ extern int g_totalLaps;
 extern class clPlaneHitManager *g_specialFaceMesh;
 #include "game/clGame.h"
 #include "game/KartItem.h"
-unsigned char clPlaneHitManager_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
+#include "game/clPlaneHitManager.h"
 }
 #include "game/JObjTree.h"
 

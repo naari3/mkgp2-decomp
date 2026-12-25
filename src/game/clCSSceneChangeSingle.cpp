@@ -7,8 +7,7 @@
  * the local PCB role back to 0.
  */
 
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/InputState.h"
 
@@ -46,7 +45,7 @@ struct clCSSceneChangeSingle : clSceneInterface {
     void Draw();
 };
 
-extern "C" clCSSceneChangeSingle *clCSSceneChangeSingle_Create(void) {
+extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) {
     return new clCSSceneChangeSingle;
 }
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {

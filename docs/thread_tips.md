@@ -7504,6 +7504,43 @@ into registers; what is left of the copy is the dead instruction.
   KartMovement_CollisionUpdate, so it is not the answer there. It does not
   help clWarpAutoRun's constructor (730 forms).
 
+## The step an inline value is created in decides its register (12-25 14:10Z, fable thread)
+
+clCarObject::MainUpdate matched only with `#pragma inline_max_size(2000)`
+around one big inline step. It now matches without it: small members, each
+under 512, and 0 differences. What was left before (20 lines, one saved
+register r27 for r26) was solved by reading the trace instead of trying
+forms:
+
+    python3 -I tools/mwtrace.py UNIT FN --only COLOR,TEMPNEW --src candidate.cpp
+
+- Saved registers are given out in COLOR order: named locals of the function
+  first, then the `@N` temporaries in the order they were created (lowest N
+  first). A variable takes a saved register that is already in use when it
+  can, the one handed out last first, and a new one only when it must.
+- `TEMPNEW @N ... caller=/outer=` says which step created it, and the steps
+  run in this order:
+  1. CInline_SetupArgsExpression: parameters and locals of inline functions,
+     all of depth 0 in statement order, then depth 1, and so on;
+  2. LinearizeExpr1: the value of an inline that is used as an expression
+     (a getter, `T *operator->`, a function that ends in `return m->f;`),
+     in statement order, after every inline local whatever the depth;
+  3. IRO_CommonSubs: a value the optimizer found twice (this is where a
+     `const int id = p->id;` ends up).
+- So write down the order the target needs (here guard, owner, event item,
+  lane, id, matrix cursor) and pick the wording that creates each value in
+  the right step: `id` from an inline getter instead of a direct read, the
+  cursor as the return value of the copy function, the lane as
+  `secondary.p->Clear()` because `secondary->Clear()` would create it in
+  step 2 as well.
+- Same day, RRPathFollower::CalcDistance (RivalRun): 5000 forms had stopped at
+  18 lines. The trace showed that the running minimum of the first search has
+  to be created after the position of the second one, that is one inline
+  level deeper: `bestDist = RR_KeepNearer(i, dist, best, bestDist)`, 0 lines.
+- The pragma itself was a sign of this: with everything in one big inline
+  all values are locals of one function and their declaration order can be
+  chosen freely.
+
 ## An unrolled run of clears before a wrong epilogue order: nested loops (12-25 11:45Z, fable thread)
 
 PlayerData::Reset and CardData_InitDefaults had every instruction right and

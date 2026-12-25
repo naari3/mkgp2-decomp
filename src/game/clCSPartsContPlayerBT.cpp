@@ -17,7 +17,7 @@
 
 extern "C" {
 unsigned char *PcbSyncTable_Ptr(void);
-int PcbSlot_GetSceneByIndex(int slot);
+int PcbSlot_GetSceneByIndex(int slot); /* not PCBCheck.h's unsigned int: the compares below are signed (cmpwi) in the target */
 
 }
 

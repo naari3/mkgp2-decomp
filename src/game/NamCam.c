@@ -104,7 +104,7 @@ extern void *memset(void *dst, int c, unsigned int n);
 #include "game/types/NamCam.h"
 #include "game/BootDispatcher.h"
 
-extern char *PcbIdToIpString(int pcb);
+#include "game/Backup.h"
 
 
 int NamCam_GetImageHandle(char **outData, unsigned int *outSize);

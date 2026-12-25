@@ -5,7 +5,6 @@
 /* Card reward pickers and their tables (0x80209330..0x80209FA4), one file:
  * the five former units share the helpers below and the .data tables. */
 extern "C" {
-extern int g_cardRewardPicked;
 
 int CardReward_GetPicked(void) {
     return g_cardRewardPicked;

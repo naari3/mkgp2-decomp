@@ -94,7 +94,7 @@ static inline void Miyoshi_EnsureContext() {
 }
 #include "game/types/clInputInterface.h"
 extern "C" {
-unsigned char CardSave_Tick();
+#include "game/CardSave_Tick.h"
 struct InputManager;
 #include "game/InputMgr.h"
 
