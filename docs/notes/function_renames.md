@@ -3315,3 +3315,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): 37 more _ByValue wrappers in the low range take their parameter names from the wrapped function.
 2026-12-25 (lane 1): parameters named: SpriteHandle_CreateEx(res, type, keep), SpriteHandle_Begin2D(posMode), DList_GetWorldQuad(..., corner0..corner3), SprSlot_SetUV(uv); their prototypes follow.
 2026-12-25 (lane 1): DrawEffect_SetAverageTireStrength(self, left, right), Cup_GetModelResource(course, mode).
+2026-12-25 (lane 1): ItemObject_SpawnWithAlias/CreateSpecial/CreateAliased (id, aliasKind); VoiceQueue_PushSimple and RaceVoice's Push (id, priority).
