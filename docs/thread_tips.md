@@ -7086,6 +7086,22 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## A const pointer local instead of a pragma or an odd cast (12-25 03:20Z, fable thread)
+
+`T *const p = &global;` is not the same to the compiler as `T *p = &global;`:
+the const local is not propagated away. Two cases in clMnPopup.cpp:
+
+- MsgPopup_GetCurrent needed `*(int *)&g_popupState.cur` to keep an early
+  `li -1; blr` apart. `const MsgPopupState *const state = &g_popupState;
+  return state->cur;` gives the same; a plain pointer local, a reference
+  and a member getter do not.
+- clMnPopupManager_Update needed `#pragma opt_propagation off`. With
+  `MsgPopupState *const st` and `const int req` the pragma goes.
+
+So before keeping an opt_propagation / opt_lifetimes pragma, or a cast that
+looks like a no-op, try const on each local of the function (pointer
+locals first). No luck with it in clEnemyThink's row copies.
+
 ## `T *const` on an inline's parameter adds the conversion a cast adds (12-25 03:15Z, fable thread)
 
 clEnemyParam's FindBonus needed `(const AILapRule *)table` on an array that
