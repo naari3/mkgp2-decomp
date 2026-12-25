@@ -112,9 +112,6 @@ extern void GetKartParamBlock();
 #include "game/InputMgr.h"
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 #include "game/ItemEffectBus.h"
-extern void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags);
-extern void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *, float, float, float);
-extern void ItemEffectBus_SnapshotAndClearSpawnFlags(struct ItemEffectBus *);
 extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel, float scale, float k);
 extern void ItemEffectImpact_TryArm(C7ItemOwners *guard, float *vec, float *mtx, int mode);
 extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int param);
