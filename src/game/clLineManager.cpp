@@ -7,7 +7,7 @@ extern "C" {
 void *memcpy(void *, const void *, unsigned long);
 #include "game/Debug.h"
 struct Waypoint;
-int Path_CountWaypointsAndSnapGround(Waypoint *list);
+#include "game/PathCursor.h"
 #include "game/DVDLoad.h"
 }
 #include "game/types/teSingleton.h"

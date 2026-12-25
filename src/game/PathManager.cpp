@@ -94,7 +94,7 @@ unsigned char g_playDemoActive;
  *    body; b loop`).
  */
 
-extern Waypoint *Path_GetWaypointPtr(PathCursor *path, int index);
+#include "game/PathCursor.h"
 
 void *Path_LookupCheckpointOffset(PathManager *self, int kartIndex, int offsetDelta) {
     int iv;
