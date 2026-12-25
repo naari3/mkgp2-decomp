@@ -225,7 +225,7 @@ extern "C" void ItemModelSet_Destroy(void)
 #include "game/mapobject/mapobject.h"
 #include "game/types/ObjEntry.h"
 extern "C" {
-const void *ItemRes_GetDatPathByKey(int);
+#include "game/ItemUnlockGrid.h"
 }
 #include "game/types/ItemModelSet.h"
 inline ItemModelSet::ItemModelSet() {

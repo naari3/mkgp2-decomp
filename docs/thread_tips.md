@@ -12661,3 +12661,38 @@ set once. Its product stays in the local's register; `v = s * v;` or a cast on
 the product, `v = (float)(v * s);`, gives it a new one, and only the cast keeps
 the operand order. Try "loaded into a local, then scaled in place" wherever a
 volatile read keeps a component in a register of its own.
+
+Same day, ChoicePanel::SetRect (ChoicePanelInline.h): in
+clCSPartsGetTitle::Update two saved registers were swapped, and the cost count
+said that one more merged copy was missing. It came from two locals of the
+inline that are set once per label: `label = labels.at(n); offset = offs[n];
+x = ax + *offset++; y = ay + *offset++;`. One wording now matches in all three
+units that expand the function (it was three functions before, one with
+volatile reads). When an inline has several users, score every candidate
+against all of them: eight forms matched the first user, four the first two.
+With `labels.at(n)->SetPos(ax + offs[n][0], ...)` two of the three match, which
+had made that form look proven.
+clPlaneHitManager::Raycast: two loads through a pointer that moves between them
+stay in variables of their own, where a `(double)` cast was needed before.
+`tools/helpers/rekey.py` compiles HEAD's version with HEAD's headers since then,
+so it also carries the keys over a header change.
+
+## `-inline deferred,noauto` plus one `auto_inline on` helper: the unit was probably automatic
+
+CardCreate_Page.cpp was built `noauto` with a pragma around the one helper
+that its pages expand. Built `deferred,auto` without the pragma, everything
+came out right except SystemInfo_UI, which was expanded into its caller: it
+has 22 statements, and a function with more than 30 stays a call. With the
+date's fields and the input object read into locals first (31 statements, same
+code) the whole unit matches under `deferred,auto`. So for such a unit: build
+it `auto` without the pragma, list the functions that differ, and look for the
+wording that puts those few over 30 statements or over an estimate of 512
+(assignments that leave no code count).
+
+## `T *self = this;` at the top of a member function
+
+A leftover of functions that were converted from C. `tools/helpers/this_alias.py
+[--write] SRC...` replaces the alias by plain member access and keeps each
+change only when the unit's code is the same. On 12-25 it removed 94 of 97 in
+19 files; two in car.cpp decide registers and stay, one in clFloatCntScheduler.cpp
+is a real list cursor.

@@ -1,6 +1,8 @@
 #include "game/types/BackupData.h"
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
+/* Backup.cpp defines these without parameters; this unit was compiled
+ * passing &g_backupData (loaded into r3), so it keeps its own declarations */
 extern void Backup_PublishShadowCopy(void *backup);
 extern void Backup_PublishShadowCopy_Inline();
 

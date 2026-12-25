@@ -4,6 +4,8 @@
 extern "C" {
 unsigned long strlen(const char *);
 #include "game/MemoryManager_Alloc.h"
+/* miyazakiconsole.cpp: printf-style text at a console cell */
+void DbgConsole_Printf(int x, int y, const char *fmt, ...);
 }
 
 /* What a menu's callback is called for (msg), from DbgMenu_Update,

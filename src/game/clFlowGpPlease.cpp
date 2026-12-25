@@ -48,6 +48,8 @@ inline void nsFlowGpPlease::clItemInfoNode::Draw() {
 
 typedef std::list<nsMenuUtil::clMenuNode *> GpNodeList;
 
+/* clFlow.cpp, which creates this scene, sees it only through a size-only
+ * stand-in (its <list> member would pull the MSL C++ headers in there) */
 class clFlowGpPlease : public clFlowProcess {
 public:
     clFlowGpPlease();

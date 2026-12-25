@@ -22,11 +22,10 @@ extern "C" {
 #include "game/types/ItemObject.h"
 
 extern "C" {
-extern unsigned char g_taFirstFrameDone;
+#include "game/TaMode_FrameUpdate.h"
 extern class clCarObject *g_taGhostCar;
-extern struct ItemSelectChildSprite *g_taSound;
-extern struct clDrawManager *g_drawManager;
-extern struct clScreenEffect *g_screenEffect;
+#include "game/singleton/DrawManager.h"
+#include "game/singleton/ScreenEffect.h"
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"

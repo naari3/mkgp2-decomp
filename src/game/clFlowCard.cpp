@@ -808,6 +808,7 @@ extern "C" {
  * separate from the host CRT's wchar_t overload in this C++ file. */
 #ifdef __MWERKS__
 #define CopyCardWide wcsncpy
+/* MSL's wcsncpy (its <wchar.h> is not on the game units' include path) */
 unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n);
 #elif defined(_MSC_VER) && !defined(__clang__)
 #if defined(_M_IX86)
@@ -818,6 +819,7 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #else
 #define CARD_SYMBOL_TEXT_(x) #x
 #define CARD_SYMBOL_TEXT(x) CARD_SYMBOL_TEXT_(x)
+/* the same function bound to the host CRT's wcsncpy symbol */
 unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n)
     __asm__(CARD_SYMBOL_TEXT(__USER_LABEL_PREFIX__) "wcsncpy");
 #undef CARD_SYMBOL_TEXT

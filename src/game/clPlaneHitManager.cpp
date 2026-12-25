@@ -246,24 +246,14 @@ unsigned char clPlaneHitManager::Raycast(
     float minX, minZ, firstX, maxZ, maxX;
     maxZ = endZ;
     SortBounds(startZ, minZ, maxZ);
-    /* fakematch: the X bound uses a separate temporary across the comparison.
-     * natural: read the first endpoint's X coordinate directly.
-     * 12-24 (lane 3): without the cast the bounds' scratch FPRs are
-     * renumbered (f1/f2/f0 for f2/f0/f1, 86 lines); declaring firstX at any
-     * of six places in the float lists gives the same 86.
-     * 12-25 (lane 2): with minX, minZ, firstX declared in the leading block
-     * the natural read is 18 lines, and a hill climb over the order of the
-     * twelve floats gets 12 (minZ before minX): firstX and minX still trade
-     * f2 and f0. Reading endpoints[0].x twice, comparing against endX /
-     * startX, or setting maxX in both branches: 12 to 22.
-     * 12-25 (fable thread): with the segment filled as above this is all
-     * that is left (12 lines, f2 and f0). A helper that returns the
-     * coordinate as double does the same as the cast; SortBounds, a double
-     * local or parameter, swaps and min / max helpers do not. Nor do helpers
-     * whose first value is set again before use, or the locals of the block
-     * assigned twice, in 13 declaration orders (800 forms, 12 lines). */
-    firstX = (double)ray.endpoints[0].x;
-    maxX = ray.endpoints[1].x;
+    /* The X bounds come from the segment through a pointer that moves on:
+     * read as endpoints[0].x and endpoints[1].x, firstX is folded into its
+     * three uses and trades registers with minX (docs/thread_tips.md, "A
+     * cursor that is advanced by hand"). */
+    const Vec3c *end = ray.endpoints;
+    firstX = end->x;
+    ++end;
+    maxX = end->x;
     if (firstX < maxX) minX = firstX;
     else {
         minX = maxX;

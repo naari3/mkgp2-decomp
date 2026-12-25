@@ -33,6 +33,8 @@ extern "C" {
 void PlayStats_AccumulateCcClassPlay(void);
 void PlayStats_AddTotalPlaySeconds(unsigned int seconds);
 void PlayStats_Clear(void);
+int PlayStats_EndPlaySession(void);
+int PlayStats_TickActiveSessionSeconds(void);
 void PlayStats_IncAllCupsCleared3rdMilestone(void);
 void PlayStats_IncAllCupsClearedFinalMilestone(void);
 void PlayStats_IncCardBuy(void);

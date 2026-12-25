@@ -602,6 +602,8 @@ extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
 C_REGION_END
 #pragma cplusplus on
 #include "game/miyazakishare/DListUtil.h"
+/* the material class (baselib/mobj.c), read through this unit's own
+ * MObjClassView of its method table rather than baselib's class type */
 extern "C" MObjClassView hsdMObj;
 extern "C" {
 VtxAttrEntry g_dlistVtxAttrs[22];

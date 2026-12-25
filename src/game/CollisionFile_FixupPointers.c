@@ -1,4 +1,5 @@
 #include "game/types/size_t.h"
+#include "game/CollisionFile_FixupPointers.h"
 
 /* On disk, TerrainGrid::cells and TerrainCell::tris/walls occupy one word
  * each. The counts following the two cell addresses stay unchanged. */

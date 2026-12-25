@@ -231,8 +231,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 
-extern const char g_itemEye1JointName[];
-extern const char g_itemEye2JointName[];
+#include "game/Item_WaraiBukuro.h"
 
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 {

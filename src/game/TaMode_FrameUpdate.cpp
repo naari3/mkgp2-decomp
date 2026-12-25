@@ -161,7 +161,7 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 #include "game/types/HsdRefObj.h"
 
 extern "C" {
-extern char __vt__11clGameWorld[];
+#include "game/clGameBattle.h"
 extern struct WeatherSystem *g_weatherSystem;
 #include "game/clGameMain.h"
 /* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
@@ -629,7 +629,7 @@ int clGameTimeAttack::Update()
                         PlayStats_IncTaBestRecord();
                     }
                 }
-            } else if (g_ccClass == CCCLASS_100 && rank < 3) (&g_playerData)->IncStreak();
+            } else if (g_ccClass == CCCLASS_100 && rank < 3) g_playerData.IncStreak();
             clRankLog *stats = RankLog_Get();
             if (stats) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);

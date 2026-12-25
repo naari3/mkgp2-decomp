@@ -63,55 +63,54 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     }
     virtual ~clCSPartsYNWindowNR();
     virtual bool IsReady() {
-        clCSPartsYNWindowNR *s = this;
-    int oldCredits = s->credits;
-    s->credits = CreditMgr_GetCreditCount(1);
-    if (oldCredits != s->credits) {
-        s->changed = 1;
-        s->SetTimer(1200);
+    int oldCredits = credits;
+    credits = CreditMgr_GetCreditCount(1);
+    if (oldCredits != credits) {
+        changed = 1;
+        SetTimer(1200);
     }
-    unsigned char noCredits = HasNoCredits(s);
+    unsigned char noCredits = HasNoCredits(this);
     int state = 0;
     unsigned char pressed = 0;
     if (MenuInput_Get()) state = MenuInput_Get()->dir;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
         InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) pressed = 1;
-    if (!s->TickTimer()) {
-        s->SetCursor(1);
+    if (!TickTimer()) {
+        SetCursor(1);
     } else {
-        if (s->GetCursor() == 0) {
-            if (s->credits > 0) {
+        if (GetCursor() == 0) {
+            if (credits > 0) {
                 if (pressed) {
                     SetRumbleMode(0, 1, 1);
-                    s->StartSlotAnim(0);
-                    if (!s->confirmed) {
-                        s->confirmed = 1;
-                        s->SetTimer(1200);
+                    StartSlotAnim(0);
+                    if (!confirmed) {
+                        confirmed = 1;
+                        SetTimer(1200);
                     }
                 }
             } else if (pressed) {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
-            if (state == 1) s->SetCursor(1);
+            if (state == 1) SetCursor(1);
         } else {
             if (pressed) {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
             if (state == -1) {
-                s->SetCursor(0);
-            } else if (noCredits && noCredits != s->noCredits && !s->expired) {
-                s->expired = 1;
-                s->SetCursor(0);
+                SetCursor(0);
+            } else if (noCredits && noCredits != this->noCredits && !expired) {
+                expired = 1;
+                SetCursor(0);
             }
         }
-        s->noCredits = noCredits;
+        this->noCredits = noCredits;
         return 0;
     }
 finish:
-    if (s->GetCursor() == 0) {
-        if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
+    if (GetCursor() == 0) {
+        if (credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
             g_continueChosen = 1;
             clRankLog *t = RankLog_Get();
             if (t) {
@@ -119,52 +118,51 @@ finish:
                 RankLog_OnRoundComplete(t);
             }
         } else {
-            s->SetCursor(1);
+            SetCursor(1);
         }
     }
     return 1;
 }
     virtual void DrawExtra() {
-        clCSPartsYNWindowNR *s = this;
-    s->DrawSprite(0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    if (s->credits > 0) {
+    DrawSprite(0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    if (credits > 0) {
         if (isJapanese() == 1) {
-            if (s->changed) {
-                LABEL(s, 0, "Please insert", 46.0f);
-                COUNT_LABEL(s, "　　more %d coin(s)", 76.0f);
+            if (changed) {
+                LABEL(this, 0, "Please insert", 46.0f);
+                COUNT_LABEL(this, "　　more %d coin(s)", 76.0f);
             } else {
-                LABEL(s, 0, "Please insert", 46.0f);
-                COUNT_LABEL(s, "　　　　　　 %d coin(s)", 76.0f);
+                LABEL(this, 0, "Please insert", 46.0f);
+                COUNT_LABEL(this, "　　　　　　 %d coin(s)", 76.0f);
             }
-        } else if (s->multiple) {
-            if (s->changed) {
-                COUNT_LABEL(s, "あと%d00円", 46.0f);
-                LABEL(s, 0, "　　入れてください", 76.0f);
+        } else if (multiple) {
+            if (changed) {
+                COUNT_LABEL(this, "あと%d00円", 46.0f);
+                LABEL(this, 0, "　　入れてください", 76.0f);
             } else {
-                COUNT_LABEL(s, "%d00円", 46.0f);
-                LABEL(s, 0, "　　入れてください", 76.0f);
+                COUNT_LABEL(this, "%d00円", 46.0f);
+                LABEL(this, 0, "　　入れてください", 76.0f);
             }
         } else {
-            if (s->changed) {
-                COUNT_LABEL(s, "コインをあと%d枚", 46.0f);
-                LABEL(s, 0, "　　入れてください", 76.0f);
+            if (changed) {
+                COUNT_LABEL(this, "コインをあと%d枚", 46.0f);
+                LABEL(this, 0, "　　入れてください", 76.0f);
             } else {
-                COUNT_LABEL(s, "コインを%d枚", 46.0f);
-                LABEL(s, 0, "　　入れてください", 76.0f);
+                COUNT_LABEL(this, "コインを%d枚", 46.0f);
+                LABEL(this, 0, "　　入れてください", 76.0f);
             }
         }
     } else {
         if (isJapanese() == 1) {
-            if (s->credits < 0) {
-                LABEL(s, 0, "Step on gas pedal", 46.0f);
-                LABEL(s, 0, "　　　　　　to start", 76.0f);
+            if (credits < 0) {
+                LABEL(this, 0, "Step on gas pedal", 46.0f);
+                LABEL(this, 0, "　　　　　　to start", 76.0f);
             }
         } else {
-            TEXTURE(s, 0, (const char *)GetTextureByIdAndLang(0x4f, -1), -45.0f);
+            TEXTURE(this, 0, (const char *)GetTextureByIdAndLang(0x4f, -1), -45.0f);
         }
     }
-    s->DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    TEXTURE(s, 1, (const char *)GetTextureByIdAndLang(0x50, -1), -57.0f);
+    DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    TEXTURE(this, 1, (const char *)GetTextureByIdAndLang(0x50, -1), -57.0f);
 }
 };
 
@@ -257,52 +255,51 @@ static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
 }
 
 void clCSSceneNextRace::Update() {
-    clCSSceneNextRace *s = this;
     float t;
-    if (s->done) return;
-    if (s->phase == 99) { s->done = 1; return; }
-    switch (s->phase) {
+    if (done) return;
+    if (phase == 99) { done = 1; return; }
+    switch (phase) {
     case 0:
-        Draw2D_Sprite(0, 640.0f * (1.0f - s->timer / 30.0f) + 284.0f, 46.0f, 0x8a9, 0);
-        if (s->timer >= 30.0f) { s->phase = 1; s->timer = 0.0f; }
+        Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, 0x8a9, 0);
+        if (timer >= 30.0f) { phase = 1; timer = 0.0f; }
         break;
     case 1:
         {
-            t = s->timer / 30.0f;
-            DrawCredit162(s, t);
+            t = timer / 30.0f;
+            DrawCredit162(this, t);
         }
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
-        if (s->timer >= 30.0f) {
-            s->phase = 2;
-            s->timer = 0.0f;
-            if (!s->panel) {
+        if (timer >= 30.0f) {
+            phase = 2;
+            timer = 0.0f;
+            if (!panel) {
                 SetRumbleOutput(0, 1);
-                s->panel = new clCSPartsYNWindowNR;
+                panel = new clCSPartsYNWindowNR;
             }
         }
         break;
     case 2:
         {
-            DrawCredit162(s, 1.0f);
+            DrawCredit162(this, 1.0f);
         }
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
-        if (s->panel) {
-            s->panel->Update();
-            if (s->panel->finished) { s->phase = 3; s->timer = 0.0f; }
-        } else { s->phase = 3; s->timer = 0.0f; }
+        if (panel) {
+            panel->Update();
+            if (panel->finished) { phase = 3; timer = 0.0f; }
+        } else { phase = 3; timer = 0.0f; }
         break;
     case 3: {
-        t = s->timer / 30.0f;
-        DrawCredit162(s, 1.0f - t);
+        t = timer / 30.0f;
+        DrawCredit162(this, 1.0f - t);
         Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, 0x8a9, 0);
-        if (s->timer >= 30.0f) { s->phase = 99; s->timer = 0.0f; }
+        if (timer >= 30.0f) { phase = 99; timer = 0.0f; }
         break;
     }
     }
-    if (s->panel) s->panel->Draw();
+    if (panel) panel->Draw();
     RumbleUpdate();
-    s->timer += 1.0f;
-    if (!s->active) s->active = 1;
+    timer += 1.0f;
+    if (!active) active = 1;
 }
 void clCSSceneNextRace::Draw() {
     int i;

@@ -25,6 +25,8 @@ struct HSD_JObj;
 
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
+/* baselib/memory.h renumbers this unit's compiler labels; its two
+ * allocator functions are declared here instead */
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin

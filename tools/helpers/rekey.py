@@ -4,7 +4,7 @@ over an edit that renumbers them.
 
 fix_at_keys.py works from the target object and gives up on a unit when one
 key's target is not in it. This compiles the unit as it is in HEAD and as it
-is in the tree, pairs the numbered symbols by section and offset (the two
+is in the tree (each with its own headers), pairs the numbered symbols by section and offset (the two
 objects have the same bytes), and renames the keys of HEAD's json block.
 Only for edits that keep every section identical."""
 import glob, json, os, re, struct, subprocess, sys, tempfile
@@ -32,7 +32,17 @@ def symbols(path):
     return out
 
 
-def build(unit, text, ext):
+def head_headers():
+    """HEAD's tracked headers in a directory of their own, when the tree changes any."""
+    if not subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'include'], cwd=R,
+                          capture_output=True, text=True).stdout.strip():
+        return None
+    d = tempfile.mkdtemp()
+    subprocess.run('git archive HEAD include | tar -x -C "%s"' % d, shell=True, cwd=R, check=True)
+    return d + '/include'
+
+
+def build(unit, text, ext, headers=None):
     cmd = subprocess.run(['ninja', '-t', 'commands', 'build/GNLJ82/src/%s.o' % unit], cwd=R,
                          capture_output=True, text=True).stdout.strip().split('\n')[-1].split(' && ')[0]
     d = tempfile.mkdtemp()
@@ -40,6 +50,8 @@ def build(unit, text, ext):
     open(q, 'wb').write(text)
     cmd = re.sub(r' -o build/GNLJ82/src/\S*', ' -o ' + d, cmd)
     cmd = re.sub(r' -c src/\S+', ' -c ' + q, cmd).replace(' -MMD', '')
+    if headers:
+        cmd = cmd.replace(' -i include ', ' -i %s -i include ' % headers, 1)
     r = subprocess.run(['bash', '-c', cmd], cwd=R, capture_output=True, text=True)
     o = glob.glob(d + '/*.o')
     if not o:
@@ -52,10 +64,11 @@ def block(text, src):
     return a, text.index('}', a)
 
 
+headers = head_headers()
 for src in sys.argv[1:]:
     unit, ext = src[4:].rsplit('.', 1)
     head = subprocess.run(['git', 'show', 'HEAD:' + src], cwd=R, capture_output=True).stdout
-    old, new = build(unit, head, ext), build(unit, open(os.path.join(R, src), 'rb').read(), ext)
+    old, new = build(unit, head, ext, headers), build(unit, open(os.path.join(R, src), 'rb').read(), ext)
     if set(old) != set(new):
         sys.exit(src + ': the numbered symbols are not at the same places')
     m = {old[k]: new[k] for k in old}

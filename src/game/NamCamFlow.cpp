@@ -133,24 +133,23 @@ void NamCamImage::Draw() {
 clEzNamCamCount::~clEzNamCamCount() {}
 
 void clEzNamCamCount::Update() {
-    clEzNamCamCount *self = this;
     ResCtrl rc;
-    rc.resId = self->resource + 0x68C;
-    rc.Show(self->x, self->y, lbl_806DA590);
-    rc.SetColor(0xFFFFFF00 | (unsigned char)self->fade->Value());
-    rc.SetScale(self->scale.p->Value());
-    SpriteHandle_DrawOnce(&rc, self->layer);
-    if (self->timer == 15)
-        self->scale.p->Set(lbl_806DA5C8, lbl_806DA590, 5);
-    else if (self->timer == 40)
-        self->scale.p->Set(lbl_806DA590, lbl_806DA5D8, 5);
-    else if (self->timer == 45)
-        self->scale.p->Set(lbl_806DA5D8, lbl_806DA5DC, 15);
-    if (self->timer == 45) self->fade->Set(255, 0, 15);
-    self->fade->Step();
-    self->scale.p->Step();
-    self->timer++;
-    if (self->timer > 60) self->finishState = 1;
+    rc.resId = resource + 0x68C;
+    rc.Show(x, y, lbl_806DA590);
+    rc.SetColor(0xFFFFFF00 | (unsigned char)fade->Value());
+    rc.SetScale(scale.p->Value());
+    SpriteHandle_DrawOnce(&rc, layer);
+    if (timer == 15)
+        scale.p->Set(lbl_806DA5C8, lbl_806DA590, 5);
+    else if (timer == 40)
+        scale.p->Set(lbl_806DA590, lbl_806DA5D8, 5);
+    else if (timer == 45)
+        scale.p->Set(lbl_806DA5D8, lbl_806DA5DC, 15);
+    if (timer == 45) fade->Set(255, 0, 15);
+    fade->Step();
+    scale.p->Step();
+    timer++;
+    if (timer > 60) finishState = 1;
 }
 
 void clEzNamCamCount::Draw() {}

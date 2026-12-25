@@ -1,5 +1,6 @@
 /* ---- AIItemSlot.c ---- */
 #include "game/ThinkBoxCreate.h"
+#include "game/AIItemSlot.h"
 
 
 int AIItemSlot_GetItemUse(int idx) { return g_aiItemSlots[idx].itemUse; }

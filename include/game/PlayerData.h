@@ -13,6 +13,7 @@ extern "C" {
 #endif
 
 int GetCoinMilage(struct PlayerData *playerData);
+void AddCoinMilage(struct PlayerData *p, int n);
 unsigned char PlayerData_HasItem(struct PlayerData *pd, int item, int flag);
 int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *playerData, int index);
 

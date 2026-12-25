@@ -329,13 +329,13 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 /* constructor */
 void SoundChannels_ClearAll();
 #include "game/ItemObjectManager.h"
-void CourseObjectManager_Init();
+#include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 struct CICar;
 #include "game/PreloadEffectResources.h"
 
-void CourseObjects_Activate();
+#include "game/CoinSystem.h"
 }
 
 /* Construction views: the kart and the scene are built in place by their

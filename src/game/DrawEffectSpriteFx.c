@@ -204,7 +204,7 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(const float
 extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
                                             float x, float y, float z, float bias);
 #include "game/DrawEffectPool.h"
-extern struct clDrawManager *g_drawManager;
+#include "game/singleton/DrawManager.h"
 #include "game/DrawEffectPool.h"
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
@@ -356,7 +356,6 @@ typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
 /* callees */
 extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
 /* data */
-extern struct clDrawManager *g_drawManager;               /* draw manager instance */
 /* sdata2 literal pool constants */
 extern void DrawEffect_NoopUpdate(struct DrawEffect *self); /* draw-effect factory descriptor */
 /* ---- ParticleBurst.c ---- */
@@ -439,7 +438,6 @@ struct DebrisResponder;
 extern void clItemBoxResponder_Rebind(struct DebrisResponder *responder);
 /* ---- DebrisArrayDraw.c ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
-extern struct clDrawManager *g_drawManager;
 void DebrisArray_DrawForward(DrawEffect *);
 unsigned char clItemBoxResponder_TickDebris(DebrisResponder*);
 void clItemBoxResponder_DebrisArray_Dtor(DebrisResponder*,int);
@@ -1435,7 +1433,7 @@ void CarrotItemEffect_Update(ItemObject *self)
     Item_HideDuringCoinJump(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
-        SpriteSlot_Container_Free((ItemObject *)self);
+        SpriteSlot_Container_Free(self);
         return;
     }
 
@@ -1897,7 +1895,7 @@ void CharaPop12_SpawnAll(DrawEffect *effect)
         ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop12_Update);
         if (obj != 0) {
             obj->variant = i;
-            CharaPop12_Update((ItemObject *)obj);
+            CharaPop12_Update(obj);
         }
     }
     DrawEffect_Free(effect);

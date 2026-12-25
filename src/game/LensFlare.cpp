@@ -38,6 +38,7 @@ void __assert(char *, int, char *);
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
+/* DListUtil.c's; it takes its own FlagObj view of the material object */
 void MObj_SetRenderModeFlags(void *, unsigned int);
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
 void HSD_DObjSetFlags(HSD_DObj *, int);

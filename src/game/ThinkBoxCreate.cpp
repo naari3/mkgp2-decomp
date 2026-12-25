@@ -874,6 +874,7 @@ C_REGION_END
 #include "game/types/Vec3.h"
 #include "game/clNormal3D.h"
 #include "game/car.h"
+#define AIITEMSLOT_POSITION_AS_INT
 #include "game/AIItemSlot.h"
 extern "C"{
 extern int g_totalLaps;

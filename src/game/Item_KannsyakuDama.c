@@ -313,7 +313,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
 }
 
 extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
-extern char g_kansakuPurpleJointName[];
+#include "game/Item_WaraiBukuro.h"
 
 void Item_Tick_KannsyakuDama(ItemObject *self)
 {

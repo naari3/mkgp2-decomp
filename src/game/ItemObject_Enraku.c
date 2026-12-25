@@ -246,7 +246,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
  * out, others tether it back to the kart or orbit the hit kart. Its smoke
  * cloud effect follows the item's "enraku_smoke" joint. */
 
-extern const char g_enrakuEffectJointName[];
+#include "game/BananaTriple.h"
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);

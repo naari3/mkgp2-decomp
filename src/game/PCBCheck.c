@@ -1908,7 +1908,10 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
              * the loop by five helpers; the copy's scene, role or slot as
              * locals: the same 2 lines at best. A second scheduling pass
              * (thread_tips "A dead instruction schedules the function
-             * twice") changes nothing. */
+             * twice") changes nothing.
+             * 12-25, 930 more (pointers advanced by hand, locals changed by
+             * their own value, both globals in the loop, split loops): one
+             * pair is still swapped. */
             *(phases = g_pcbSyncPhasePerPcb) = 0;
             for (i = 1; i < 4; ++i) {
                 CopySyncHeader(sync, slots, i);

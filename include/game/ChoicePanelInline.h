@@ -87,10 +87,31 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     by = y1;
     PopupSprite_SetPos(sprites.at(0), ax, ay);
     PopupSprite_SetPos(sprites.at(1), bx, by);
-    TexMgr_SetPos(labels.at(0), ax + offs[0][0], ay + offs[0][1]);
-    TexMgr_SetPos(labels.at(1), ax + offs[1][0], ay + offs[1][1]);
-    TexMgr_SetPos(labels.at(2), bx + offs[2][0], by + offs[2][1]);
-    TexMgr_SetPos(labels.at(3), bx + offs[3][0], by + offs[3][1]);
+
+    TextManager *label;
+    const float *offset;
+    float x, y;
+    label = labels.at(0);
+    offset = offs[0];
+    x = ax + *offset++;
+    y = ay + *offset++;
+    TexMgr_SetPos(label, x, y);
+    label = labels.at(1);
+    offset = offs[1];
+    x = ax + *offset++;
+    y = ay + *offset++;
+    TexMgr_SetPos(label, x, y);
+    label = labels.at(2);
+    offset = offs[2];
+    x = bx + *offset++;
+    y = by + *offset++;
+    TexMgr_SetPos(label, x, y);
+    label = labels.at(3);
+    offset = offs[3];
+    x = bx + *offset++;
+    y = by + *offset++;
+    TexMgr_SetPos(label, x, y);
+
     PopupSprite_SetPos((Sprite *)cursor.s, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
 }
 
