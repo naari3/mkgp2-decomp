@@ -31,15 +31,15 @@ static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #include "game/ItemObjectManager.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -48,7 +48,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #include "game/SoundMgr_SE.h"
 #define ITEM_RENDER_BY_VALUE
 #include "game/Item.h"
@@ -733,16 +732,12 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

@@ -21,7 +21,10 @@
  * timeout ends the flight. */
 
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
 #ifdef __MWERKS__ /* the host calls wrap the pointer form */
 #define ITEM_PROBE_BY_VALUE
 #endif
@@ -265,15 +268,10 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

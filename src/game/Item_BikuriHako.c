@@ -149,7 +149,8 @@ extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
+#define SOUNDMGR_PLAYSE_POS_PTR
+#include "game/SoundMgr_SE.h"
 
 
 void Item_Tick_BikuriHako(ItemObject *self)

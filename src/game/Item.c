@@ -620,8 +620,8 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
-int mode);
+#define SOUNDMGR_PLAYSE_POS_PTR
+#include "game/SoundMgr_SE.h"
 extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
 signed char effect, const Vec *normal);
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
@@ -1350,8 +1350,6 @@ void ItemObject_TargetFirstHomingMatch(ItemObject *self, void *target) {
 /* ==== game/ItemGroundExplosion.c (0x800db3c0) ==== */
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
-extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
-int mode);
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)
 {
     float inverseMatrix[4][4];

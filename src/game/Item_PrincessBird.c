@@ -24,7 +24,8 @@
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int ch);
+#define SOUNDMGR_PLAYSE_POS_PTR
+#include "game/SoundMgr_SE.h"
 
 
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -129,7 +130,6 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
