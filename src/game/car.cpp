@@ -798,9 +798,6 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     lanes[0].itemId = -1; lanes[0].itemKind = -1; lanes[0].state8 = 0; lanes[0].stateC = 0; lanes[0].state10 = 0;
     lanes[0].blend = lbl_806D26FC; lanes[1].itemId = -1; lanes[1].itemKind = -1; lanes[1].state8 = 0; lanes[1].stateC = 0; lanes[1].state10 = 0; lanes[1].blend = lbl_806D26FC;
 }
-C_REGION_BEGIN
-
-C_REGION_END
 /* Taking a running item effect off the kart. The callers go through the
  * smart pointers' operator->: reading `.p` numbers the table pointer ahead of
  * these functions' arguments and gives other registers. */
@@ -1089,9 +1086,6 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     }
     return ok;
 }
-C_REGION_BEGIN
-
-C_REGION_END
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
     if (IsAudioMutedItem(this->audio.get(), channel) && victim != this->driver.get()) {
         SoundObj_PlaySE(this->audio.get(), 0xb);
@@ -2567,13 +2561,10 @@ clCarObject::~clCarObject()
     delete probe5c;
 }
 #undef gCarList
-C_REGION_BEGIN
-
 /* CarObject_Init: native C++ constructor (exceptions on). Members are
  * owned-pointer holders built from tagged new-expressions; the compiler
  * extab destroys the built members/bases when a later ctor throws.
  * Mangled names are bridged in tools/extab_user_renames.json. */
-C_REGION_END
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18, int a1c, unsigned char player, int pathId, unsigned char camArg, unsigned char flag)
     : clItemBoxResponder(&position.x), clHitReaction(),
@@ -2673,7 +2664,6 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
 C_REGION_END
 #include "game/types/clShadow.h"
 extern "C" clShadow *g_raceCamera; /* the race's course shadow (clCSSceneAttract.cpp sets it) */
-C_REGION_BEGIN
 void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size:0x204  UpdateCamera__11clCarObjectFPvi */
     KartMovement *mv;
     ItemEffectBus *bus;

@@ -156,7 +156,6 @@ inline int ItemEffectTable::Apply(int itemId, void *itemObj, int duration) { /* 
  * returning the pick (keeps the sel<0 branch pair), the ignore-list scan is
  * `while (p--, n-- > 0)` over a 1-entry table, and the owner message send
  * is a real virtual call (slot 0x34) so the vtable temp is r12/r12. */
-C_REGION_END
 static inline int RemapPick(const ItemRemapEntry *e, int itemId, void *itemObj) {
     if (itemId != e->itemId) return -1;
     switch (e->type) {
