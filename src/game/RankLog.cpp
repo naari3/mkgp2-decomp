@@ -944,7 +944,7 @@ extern "C++" void clRankLog::OnPlayerVictory(int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
         g_prevRaceScore++;
-        if (kind == 5) {
+        if (kind == ITEMCAT_THROW) {
             g_gpWinCount++;
         }
     }
@@ -954,11 +954,11 @@ extern "C++" void clRankLog::OnOpponentDefeated(int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
         g_opponentDefeatCount++;
-        if (kind == 5) {
+        if (kind == ITEMCAT_THROW) {
             g_gpLossCount++;
-        } else if (kind == 4) {
+        } else if (kind == ITEMCAT_KART_GEAR) {
             g_specificDefeatCount++;
-        } else if (kind == 1) {
+        } else if (kind == ITEMCAT_HAMMER) {
             g_ghostDefeatCount++;
         }
     }

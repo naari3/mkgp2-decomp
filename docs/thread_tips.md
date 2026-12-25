@@ -12764,8 +12764,9 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
   it a float.
 - A class template's member that is defined outside the class without `inline`
   is generated at the end of the unit and never expanded.
-- Still open: `Turn` in KartMovement_ApplyYaw has an estimate of about 690 and
-  keeps a local `inline_max_size(1000)`.
+- `Turn` in KartMovement_ApplyYaw (estimate about 690) is not an inline
+  function: written out in ApplyYaw it needs no larger limit. See "Dropping
+  inline_max_size and opt_propagation" at the end of this file.
 
 ## clCSSceneAttract: the text order comes out by itself (12-25 17:35Z)
 
@@ -13060,6 +13061,16 @@ what is known:
   deferred,noauto, plain auto and plain noauto alike, and dropping the
   explicit `clMnTaskManager() {}` changes nothing; the target has the
   derived name before the base name (lane 3, 12-25).
+  Not two files at MsgPopup_GetBadge (lane 3, 12-25, tried on the fable
+  thread's hint): a unit for the message tables and their lookups
+  (0x80202CC0..0x80202F54, .rodata 0x803C0390.., .sdata2 0x806DA910..)
+  compiles byte-identical on its own, but the functions in front of it,
+  clMnLabelManager_Free/Load, `delete` the clMnTaskManager and so emit its
+  weak destructor chain (clYTaskManager, list, auto_ptr, clFloatCounter...);
+  in the target those copies sit in clMnPopup's .text, so Free/Load share
+  the unit with clMnPopup, and the tables between them do too. Moved into
+  clMnLabel instead, the copies land in clMnLabel and its .sdata2 gets two
+  doubles in front.
 - cLNormal3DWrap.cpp (lane 3, 12-25): in address order with plain `-inline
   auto` and no pragma, text and data match but the two class-name strings
   come out base first ("clNodeManager<char *, clNormal3D *>", then
@@ -13071,3 +13082,27 @@ what is known:
   generation order (`deferred`) gives both, and `deferred,auto` expands
   ModelHandle's one-line members. Still `noauto,deferred` with the
   `auto_inline on` line for the map members.
+
+## Dropping inline_max_size and opt_propagation (12-25, fable thread)
+
+Three files lost `inline_max_size` and one lost a file-wide `#pragma
+opt_propagation off`. What did it:
+
+- An "inline" over the 512 limit was never one. Write its body out at the
+  call site (BootDispatcher `ServiceFrame`, KartMovement `Turn`). Splitting it
+  does not help, the estimate counts nested inlines. Locals of an inline are
+  numbered in reverse declaration order, locals of the caller are not, so
+  reverse the declarations when the body moves.
+- Look for the file's own small extern functions inside the big one:
+  `-inline auto` expands them. BootDispatcher's `g_serviceEnable` tests are
+  `ServiceEnable_Set`, `VBlankEnable_Set` and `ServiceValue_Set`.
+- What looks like "propagation is off" is often a value the source copies:
+  * `T *p = (T *)&global;` (same type) keeps the address in a register;
+    without the cast each access forms it again.
+  * `int a = (int)b;` keeps a copy of `b`.
+  * `x = y = expr;` keeps `y` apart from `x`: `enabled = mode = 1` gives both
+    names one register, `z = qz = v*s` fixes the evaluation order of products
+    that are passed on later.
+- 0/1 stored in a byte: `x == 0` and `x ? 0 : 1` narrow with `rlwinm
+  ,27,24,31`. `if (x) b = 0; else b = 1;` gives `cntlzw; srwi 5`, and so does
+  an `int` argument that goes through `flag ? value : 1`.

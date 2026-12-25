@@ -278,7 +278,7 @@ static inline unsigned char SparkFlag(ItemEffectBus *s) {
 }
 
 static inline void ResetShadow(DrawEffect *e) {
-    if (e->flags[1]) ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), 5,
+    if (e->flags[1]) ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), SCREENFX_QUAD,
         0.0f, 0.0f, 0.0f, 0.0f);
     e->flags[1] = 0;
 }
@@ -4028,7 +4028,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
         e->slot.alpha = e->tint.alpha;
         if (e->driver->effectsEnabled == 0) ResetShadow(e);
         else {
-            ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), 5, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
+            ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), SCREENFX_QUAD, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
             e->flags[1] = 1;
         }
         break;

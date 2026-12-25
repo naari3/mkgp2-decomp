@@ -264,7 +264,7 @@ void clCGameDemoKP::Draw()
         DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(extra, 7);
-        KartDriver_RenderTimed(driver, 0, 1);
+        KartDriver_RenderTimed(driver, KART_RENDER_ALL, 1);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         Object_RenderJObjTree(effect, 7);

@@ -7,10 +7,18 @@
 /* A TCP connection of the cabinet link (TCPConn_*, PcbConn.cpp; the C++
  * destructor there sees it as class PcbConn). 0x60 bytes: PCBComm_Init
  * allocates one per peer and direction. */
+/* TCPConn::mode: the connecting side only sends (TCPConn_PollSend and the
+ * send queue), the listening side, made from an accepted socket, only
+ * receives (TCPConn_PollRecv, TCPConn_ConsumeRxMessage). */
+enum TCPConnMode {
+    TCPCONN_SEND = 0,
+    TCPCONN_RECV = 1
+};
+
 typedef struct TCPConn {
     /* 0x00 */ int socket;
     /* 0x04 */ int retry;        /* failed closesocket calls */
-    /* 0x08 */ int mode;         /* 1: listening side, else connecting */
+    /* 0x08 */ int mode;         /* TCPConnMode */
     /* 0x0C */ int state;        /* PcbConnState */
     /* 0x10 */ int countdown;
     /* 0x14 */ int channel;      /* peer PCB id */

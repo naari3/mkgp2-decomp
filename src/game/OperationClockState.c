@@ -24,11 +24,11 @@ int DailyClock_GetCurrentSeconds(void *clock) {
 int OperationClockState_CommitDelta(OperationClockState *st) {
     OSCalendarTime t;
 
-    if (st->state != 2) {
+    if (st->state != OPCLOCK_RUNNING) {
         return 0;
     }
     OSTicksToCalendarTime(OSGetTime(), &t);
-    st->state = 3;
+    st->state = OPCLOCK_STOPPED;
     st->deltaSeconds = t.hour * 3600 + t.min * 60 + t.sec;
     if (st->deltaSeconds < st->start) {
         st->deltaSeconds += 86400;
@@ -38,7 +38,7 @@ int OperationClockState_CommitDelta(OperationClockState *st) {
 }
 
 int OperationClockState_RefreshCurrent(OperationClockState *st) {
-    if (st->state != 2) {
+    if (st->state != OPCLOCK_RUNNING) {
         return 0;
     }
     st->currentSeconds = SecondsOfDay();
@@ -52,18 +52,18 @@ int OperationClockState_RefreshCurrent(OperationClockState *st) {
 int OperationClockState_StartTick(OperationClockState *st) {
     OSCalendarTime t;
 
-    if (st->state != 1) {
+    if (st->state != OPCLOCK_READY) {
         return 0;
     }
     OSTicksToCalendarTime(OSGetTime(), &t);
-    st->state = 2;
+    st->state = OPCLOCK_RUNNING;
     st->start = t.hour * 3600 + t.min * 60 + t.sec;
     return 1;
 }
 
 
 void OperationClockState_Reset(OperationClockState *st) {
-    st->state = 1;
+    st->state = OPCLOCK_READY;
     st->start = 0;
     st->currentSeconds = 0;
     st->deltaSeconds = 0;

@@ -94,14 +94,14 @@ unsigned char LakituStart::UpdateCountdown() {
         } else WeatherSystem_StartRace();
     }
     if (this->frame < 120.0f) {
-        if (this->phase < 1) {
-            this->phase = 1;
+        if (this->phase < LAKITU_PHASE_DROP) {
+            this->phase = LAKITU_PHASE_DROP;
             HideCountdown(this);
         }
     }
     else if (this->frame < 180.0f) {
-        if (this->phase < 2) {
-            this->phase = 2;
+        if (this->phase < LAKITU_PHASE_COUNT_3) {
+            this->phase = LAKITU_PHASE_COUNT_3;
             HideCountdown(this);
             g_countdownPhase = 3;
             JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
@@ -109,8 +109,8 @@ unsigned char LakituStart::UpdateCountdown() {
         }
     }
     else if (this->frame < 240.0f) {
-        if (this->phase < 3) {
-            this->phase = 3;
+        if (this->phase < LAKITU_PHASE_COUNT_2) {
+            this->phase = LAKITU_PHASE_COUNT_2;
             HideCountdown(this);
             g_countdownPhase = 2;
             JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
@@ -119,8 +119,8 @@ unsigned char LakituStart::UpdateCountdown() {
         }
     }
     else if (this->frame < 300.0f) {
-        if (this->phase < 4) {
-            this->phase = 4;
+        if (this->phase < LAKITU_PHASE_COUNT_1) {
+            this->phase = LAKITU_PHASE_COUNT_1;
             HideCountdown(this);
             g_countdownPhase = 1;
             JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
@@ -130,8 +130,8 @@ unsigned char LakituStart::UpdateCountdown() {
         }
     }
     else if (true) {
-        if (this->phase < 6) {
-            this->phase = 6;
+        if (this->phase < LAKITU_PHASE_GO) {
+            this->phase = LAKITU_PHASE_GO;
             HideCountdown(this);
             g_countdownPhase = 0;
             JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[3]), JOBJ_HIDDEN);
@@ -184,7 +184,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
         released = 0.0f;
         ground = p.y + g_lakituStartOffsetY;
         angle = 0.5f;
-        phase = 0;
+        phase = LAKITU_PHASE_INIT;
         SetRaceStartFlag(0);
         g_countdownPhase = 4;
     }

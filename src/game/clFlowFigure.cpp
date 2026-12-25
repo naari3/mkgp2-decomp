@@ -165,7 +165,7 @@ int AttractJoin_Poll(void *figure) {
         if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) pressed = 1;
     }
     if (self->brightness <= 0.0f || CountPeersWithRole(1) == 0) {
-        self->next = 2;
+        self->next = FLOW_TITLE;
     } else if (pressed) {
         unsigned char confirmed = 0;
         if (CreditMgr_AcceptorIsAbsent()) {
@@ -178,11 +178,11 @@ int AttractJoin_Poll(void *figure) {
             if (self->brightness <= 0.5f || player->GetHeld(0x400) != 0) {
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
-                self->next = 9;
+                self->next = FLOW_CARD;
             } else {
                 g_pcbCreditChanged = 1;
                 SetLocalPcbRole(1);
-                self->next = 7;
+                self->next = FLOW_ENTRY;
             }
             SetSyncTarget(self->next);
         } else {

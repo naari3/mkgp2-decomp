@@ -1681,8 +1681,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             demoVfx->Draw();
             particles->Draw();
             DrawManager_FlushFrame();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
             defeatDemo->scene->Render();
         }
     } else {
@@ -1695,14 +1695,14 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             env->RenderSubsystemPass2_Timed();
             demoVfx->Draw();
             DrawManager_FlushFrame();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
             scene->Render();
         }
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
     HSD_StateInvalidate(0x7F);
 }
 
@@ -1725,8 +1725,8 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         this->demoVfx->Draw();
         DrawManager_FlushFrame();
         this->env->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
         this->scene->Render();
     }
 }

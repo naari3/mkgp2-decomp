@@ -1243,7 +1243,7 @@ clFlowCardCheck::clFlowCardCheck()
     pages[5] = 0;
     pages[6] = 0;
     pages[7] = 0;
-    SetSyncTarget(9);
+    SetSyncTarget(FLOW_CARD);
     if (input_state()) {
         InputState *in = input_state();
         in->enabled = 1;

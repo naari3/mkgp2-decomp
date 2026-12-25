@@ -92,7 +92,7 @@ static inline unsigned char TCPConn_Readable(int socket) { return TCPConn_Select
 int TCPConn_PollRecv(TCPConn *self)
 {
     int result;
-    if (self->mode != 1) return 0;
+    if (self->mode != TCPCONN_RECV) return 0;
     if (self->socket < 0) return 0;
     if (self->buffer == 0) return 0;
     if (self->state != PCBCONN_ACTIVE) return 0;
@@ -236,12 +236,12 @@ static inline unsigned char TCPConn_Writable(int socket) { return TCPConn_Select
 int TCPConn_PollSend(TCPConn *self)
 {
     unsigned short *header;
-    if (self->mode != 0) return 0;
+    if (self->mode != TCPCONN_SEND) return 0;
     if (self->socket < 0) return 0;
     if (self->buffer == 0) return 0;
     if (self->sendPending == 1) return 0;
     if (self->state != PCBCONN_ACTIVE) return 0;
-    if (self->headerActive == 0 && self->mode == 0 &&
+    if (self->headerActive == 0 && self->mode == TCPCONN_SEND &&
         self->bufferSize - self->sendWritePosition > 4) {
         header = (unsigned short *)(self->buffer + self->sendWritePosition);
         header[0] = 0xFFFF;
@@ -272,11 +272,11 @@ int TCPConn_PollSend(TCPConn *self)
  */
 
 
-int TCPConn_ConsumeRxMessage(TCPConn *conn) {
+unsigned char TCPConn_ConsumeRxMessage(TCPConn *conn) {
     unsigned int avail;
     unsigned short *msgPtr;
 
-    if (conn->mode != 1) {
+    if (conn->mode != TCPCONN_RECV) {
         return 0;
     }
     avail = (conn->recvWritePosition - conn->readPosition) & 0xffff;
@@ -311,10 +311,10 @@ static inline unsigned short *TCPConn_PeekHeader(TCPConn *conn)
     return msgPtr;
 }
 
-unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType, void **out_payload) {
+unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType, unsigned char **out_payload) {
     unsigned short *msgPtr;
 
-    if (conn->mode != 1) {
+    if (conn->mode != TCPCONN_RECV) {
         return 0;
     }
     msgPtr = TCPConn_PeekHeader(conn);
@@ -325,7 +325,7 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
         *out_msgType = *msgPtr;
     }
     if (out_payload) {
-        *out_payload = msgPtr + 2;
+        *out_payload = (unsigned char *)(msgPtr + 2);  /* past the type and length halfwords */
     }
     return msgPtr[1] - 4;
 }
@@ -345,7 +345,7 @@ int TCPConn_EnqueueMessage(TCPConn* self, unsigned short type,
     unsigned short total;
     TCPMessageHeader* header;
 
-    if (self->mode != 0) {
+    if (self->mode != TCPCONN_SEND) {
         return 0;
     }
     if (length != 0 && source == 0) {

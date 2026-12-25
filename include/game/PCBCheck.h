@@ -5,6 +5,9 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct PcbSyncSnapshot;
+struct CommRingEntry;
+struct CommKartSlot;
+struct CommCpuSlot;
 struct PcbLinkSlot;
 
 #ifdef __cplusplus
@@ -83,9 +86,9 @@ int PcbSync_AlwaysZero_Stub(void);
 int PcbSync_CountJoinedPcbs(void);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
-void *RingBuffer_GetEntryHead(void);
-void *RingBuffer_GetKartSlot(int kartIdx);
-void *RingBuffer_GetRankSlot(int kartIdx);
+struct CommRingEntry *RingBuffer_GetEntryHead(void);
+struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
+struct CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx);
 
 #ifdef __cplusplus
 }

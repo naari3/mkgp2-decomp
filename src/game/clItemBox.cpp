@@ -137,10 +137,10 @@ void clItemBoxManager_UnbindCurrent(void)
 
 clItemBox::clItemBox(float x, float z)
     : baseHeight(0.0f), debris(0), position(x, 0.0f, z),
-      rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)), state(0),
+      rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)), state(ITEMBOX_POP_OUT),
       phase(0.0f), timer(0.0f), scale(0.0f)
 {
-    state = 0;
+    state = ITEMBOX_POP_OUT;
     if (!Terrain_GetGroundHeight(&position, &position.y, 0, 0)) {
         DebugPrintf("clItemBox::setup::clGroundColl::chkPoint no ground search\n");
     }
@@ -152,10 +152,10 @@ clItemBox::clItemBox(float x, float z)
 
 clItemBox::clItemBox(float x, float y, float z)
     : baseHeight(0.0f), debris(0), position(x, y, z),
-      rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)), state(0),
+      rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)), state(ITEMBOX_POP_OUT),
       phase(0.0f), timer(0.0f), scale(0.0f)
 {
-    state = 0;
+    state = ITEMBOX_POP_OUT;
     baseHeight = position.y;
     if (!debris) {
         debris = new DebrisBurst;
@@ -175,7 +175,7 @@ int clItemBox::Tick()
 {
     state = PMF_CALL(this, step)();
     step = g_itemBoxStepTable[state];
-    if (state == 1 || state == 0 || state == 3) {
+    if (state == ITEMBOX_BOBBING || state == ITEMBOX_POP_OUT || state == ITEMBOX_GONE) {
         return 1;
     }
     return 0;
@@ -204,7 +204,7 @@ void clItemBox::Draw()
 {
     Vec3f view;
 
-    if (state == 3) {
+    if (state == ITEMBOX_GONE) {
         return;
     }
     if (g_itemBoxBoundChannel == 2) {
@@ -263,7 +263,7 @@ inline void DebrisBurst::Burst(const Vec3 *pos, float dx, float dy, float dz) {
 
 void clItemBox::TransitionToDebris(float hx, float hy, float hz)
 {
-    state = 2;
+    state = ITEMBOX_DEBRIS;
     step = g_itemBoxStepTable[state];
     timer = 0.0f;
     debris->Burst(&position, hx, hy, hz);
@@ -289,7 +289,7 @@ void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *p);
 }
 
 bool clItemBox::IsPickedUp() {
-    return this->state == 3;
+    return this->state == ITEMBOX_GONE;
 }
 
 void clItemBox::ResetTimer() {
@@ -306,9 +306,9 @@ int clItemBox::PopOut()
     rotation += 0.0125f;
     if (timer >= 1.0f) {
         scale = 1.0f;
-        return 1;
+        return ITEMBOX_BOBBING;
     }
-    return 0;
+    return ITEMBOX_POP_OUT;
 }
 
 int clItemBox::Bobbing()
@@ -323,13 +323,13 @@ int clItemBox::Bobbing()
         phase -= 1.0f;
     }
     rotation += 1.0f / 60.0f;
-    return 1;
+    return ITEMBOX_BOBBING;
 }
 
 int clItemBox::Debris()
 {
     int finished = DebrisBurst_Tick(debris) ? 0 : 1;
-    return 2 + finished;
+    return ITEMBOX_DEBRIS + finished;  /* ITEMBOX_GONE once the burst ends */
 }
 
 int clItemBox::Idle()
@@ -337,14 +337,14 @@ int clItemBox::Idle()
     timer += (1.0f / 180.0f);
     if (timer < 1.0f) {
         timer = 1.0f;
-        return 3;
+        return ITEMBOX_GONE;
     }
     rotation = 0.0f;
     phase = 0.0f;
     timer = 0.0f;
     scale = 0.0f;
-    state = 0;
-    return 0;
+    state = ITEMBOX_POP_OUT;
+    return ITEMBOX_POP_OUT;
 }
 
 BoxParticle::BoxParticle() : age(0.0f)
