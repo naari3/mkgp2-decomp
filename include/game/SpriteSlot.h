@@ -29,4 +29,23 @@ void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/SpriteSlot.h"
+#include "game/types/Vec.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name);
+void SpriteSlot_RegisterDraw(SpriteSlot *self);
+void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z);
+void SpriteSlot_SetScaleUniform(SpriteSlot *slot, float scale);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_SPRITESLOT_H */
