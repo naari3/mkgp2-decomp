@@ -103,20 +103,9 @@ static inline clRankLog *rank_log(void) {
 #include "game/CoinSystem.h"
 #include "game/Debug.h"
 extern bool EffectSpeed_ApplySpeedScale(struct SpeedInitOwner *o, float sec, float value);
-extern float EffectSpeed_TickAndGet(EffectSteering *obj);
+#include "game/EffectSteering.h"
 extern void EffectSpeed_TickTimer(SpeedInitOwner *);
 extern unsigned char EffectState_HasContent(EffectSteering *effectState);
-extern void EffectState_ReleaseAndClear(EffectSteering *);
-extern void EffectSteering_InitForDelay(EffectSteering *, int, float);
-extern void EffectSteering_InitForLock(EffectSteering *, float, float);
-extern void EffectSteering_InitForScale(EffectSteering *, float, float);
-extern void EffectSteering_InitForShake(EffectSteering *, float, float, float, float);
-extern void EffectSteering_InitForSplit(EffectSteering *, int, float);
-extern void EffectSteering_InitForVibrate(EffectSteering *steer, float a, float b, float c);
-extern void EffectSteering_InitForVibrate_Sub(EffectSteering *, float, float);
-extern void EffectSteering_InitForViscosity(EffectSteering *, float, float, float, float, float, float);
-extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, float, float);
-extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
 #include "game/clGame.h"
 struct InputManager;
 extern void GetKartParamBlock();
