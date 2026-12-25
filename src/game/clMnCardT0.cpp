@@ -11,11 +11,20 @@
 
 extern "C" {
 int g_cardMenuStep;
-void SetSyncTarget(int); void *TextRenderer_GetInstance();
-void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); unsigned char PreloadResource(int);
-void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void CardName_ReleaseTexture();
-void SpriteHandle_DrawAllLayersThunk2(); void clMnPopupManager_Draw(); void clMnYesNoManager_Draw();
-void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void clMnYesNoManager_Update();
+void SetSyncTarget(int);
+void *TextRenderer_GetInstance();
+void clMnYesNoManager_Load(int);
+void clMnPopupManager_Load(int);
+unsigned char PreloadResource(int);
+void clMnPopupManager_Free();
+void clMnYesNoManager_Free();
+void CardName_ReleaseTexture();
+void SpriteHandle_DrawAllLayersThunk2();
+void clMnPopupManager_Draw();
+void clMnYesNoManager_Draw();
+void HSD_StateInvalidate(int);
+void clMnPopupManager_Update();
+void clMnYesNoManager_Update();
 }
 struct clMnCardT0 : clMnTaskInterface {
     std::auto_ptr<FlowSceneList> seq;
@@ -41,15 +50,17 @@ struct clMnCardT0 : clMnTaskInterface {
 extern "C" {
 #include "game/clMnSetting.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 
-void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int); void clMnLabel_Select(int);
+void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int);
+void clMnLabel_Select(int);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
-void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();
-void *clMnTimeSprTask_Create(int,int); void *clMnCardT00_Create(int);
+void *clMnCardT01_Create(int);
+unsigned char ServiceValue_Get();
+void *clMnTimeSprTask_Create(int,int);
+void *clMnCardT00_Create(int);
 }
 
 

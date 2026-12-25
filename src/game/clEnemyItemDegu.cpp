@@ -9,7 +9,7 @@
 #include "game/types/size_t.h"
 void operator delete(void *) throw();
 extern "C" {
-RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int index);
+#include "game/RaceContext.h"
 int g_deguItemIndex;
 int GetAnimState(KartDriver *);
 unsigned char RenderObj_UseItem(KartDriver *, int, int);

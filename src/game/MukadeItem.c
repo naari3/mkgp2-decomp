@@ -18,7 +18,7 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
 extern double sin(double);
-extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 extern const float g_mukadeHeadHeights[];
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */

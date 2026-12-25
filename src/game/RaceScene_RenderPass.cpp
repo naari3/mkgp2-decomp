@@ -60,7 +60,7 @@
 #include "game/types/Vec.h"
 #include "game/types/reg_args.h"
 #include "game/singleton.h"
-#include "game/types/Deletable.h"
+#include "game/types/clLineManager.h"
 struct CarDeletable { virtual void v0(); virtual void Destroy(int); };
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
@@ -157,7 +157,7 @@ extern HudManager *g_raceHud;
 #include "game/clGame.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clLineManager.h"
 #include "sysdolphin/baselib/lobj.h"
@@ -188,7 +188,6 @@ int rand(void);
 #include "game/PathManager.h"
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
@@ -214,7 +213,7 @@ void PlayStats_OnRace1stPlace_Stub(void);
 #include "game/TransparentDraw.h"
 void HSD_StateInvalidate(int mask);
 
-extern Deletable *g_courseData;
+extern class clLineManager *g_courseData;
 
 void HitMessageOverlay_Destroy(void);
 #include "game/ClRomTable_PurgeAll.h"

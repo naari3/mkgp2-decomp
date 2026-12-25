@@ -19,7 +19,7 @@ void MemoryManager_Free(void *ptr);
 void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
 unsigned int strlen(const char *s);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
                 unsigned short txSize, void *port);
 int AmUart_SetMaxRead(int ch, int arg);

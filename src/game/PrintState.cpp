@@ -17,15 +17,15 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/Sci2Card_Status.h"
 extern BackupData g_backupData;
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
 #include "game/MemoryManager_Alloc.h"
 int Sci2Card_ClassifyStatusToCode(void);
-unsigned char Sci2Card_WaitCleaningComplete(void);
-struct Sci2Card *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_BeginReset(void);
+#include "game/Sci2Card_WaitCleaningComplete.h"
+#include "game/Sci2Card.h"
+#include "game/Sci2Card_BeginReset.h"
 void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
-int Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 }
 
 void DrawTitle(void);

@@ -29,7 +29,7 @@ extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 #include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 extern void Vec3_Copy(void *dst, void *src);

@@ -28,7 +28,6 @@ int g_entryBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 #include "game/Sci2CardRW.h"
@@ -40,6 +39,7 @@ int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 #include "game/clFlow.h"
 #include "game/clGame.h"
 #include "game/ChoicePanelInline.h"
+#include "game/MenuInputEnable.h"
 
 int clFlowEntryBT::Step() {
     SetSyncTarget(0x32);
@@ -186,10 +186,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     if (MenuInput_Get()) {
-        InputState *in = MenuInput_Get();
-        in->enabled = 0;
-        in->held = 0;
-        in->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     if (icon != 0) {
         Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], 0x1B18);
@@ -221,10 +218,7 @@ clFlowEntryBT::clFlowEntryBT() {
         cleaning = 0;
     }
     if (MenuInput_Get()) {
-        InputState *in = MenuInput_Get();
-        in->enabled = 1;
-        in->held = 0;
-        in->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     SetupBgSprites(1);
     InitRumbleController(1);

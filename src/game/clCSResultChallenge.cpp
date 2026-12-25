@@ -29,7 +29,6 @@ const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
@@ -37,7 +36,7 @@ int rand(void);
 extern void CardName_ReleaseTexture();
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
-extern "C" void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 extern unsigned long strlen(const char *);
 void clCSResultChallenge_Load(void);
 

@@ -62,7 +62,7 @@ extern float g_raceTimeRemaining;
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
@@ -894,7 +894,6 @@ void clCGameDN::Draw() {
 extern "C" {
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
 float KartMovement_GetVelocityMagnitude(KartDriver *driver);

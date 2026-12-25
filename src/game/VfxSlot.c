@@ -26,7 +26,7 @@ void VfxSlot_SetUVScroll(void* slot, float dx, float dy)
 
 /* Attach or detach the VfxSlot's own matrix as its model's matrix source. */
 
-extern void cLNormal3DWrap_Slot_SetMatrixSource(void *model, float (*mtx)[4]);
+#include "game/cLNormal3DWrap.h"
 extern void cLNormal3DWrap_Slot_ClearMatrixSource(struct cLNormal3DWrap_Slot *model);
 
 void VfxSlot_SetMatrixSourceEnabled(VfxSlot *self, signed char enable)
@@ -142,7 +142,6 @@ void VfxSlot_Release(VfxSlot *self)
 
 extern struct clDrawManager *g_drawManager;
 void VfxSlot_Render(VfxSlot *self);
-extern void cLNormal3DWrap_Slot_GetOrLoadJointTransform(struct cLNormal3DWrap_Slot *slot, Vec *out);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);
 extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj,
@@ -173,9 +172,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
 }
 
 /* Push the slot's rotation and UV scroll to its model, then render it. */
-extern void cLNormal3DWrap_Slot_SetRotationQuat(struct cLNormal3DWrap_Slot *model, float x, float y, float z, float w);
 extern void cLNormal3DWrap_Slot_AdvanceUVScrollWrapped(struct cLNormal3DWrap_Slot *model, float u, float v);
-extern void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *model);
 
 void VfxSlot_Render(VfxSlot *self)
 {

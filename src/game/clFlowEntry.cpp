@@ -23,19 +23,23 @@ extern int g_gameMode, g_localPcbRole;
 #include "game/Sci2CardRW.h"
 int CountPeersWithRole(int);
 
-float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
+float PcbSyncTable_GetMyValue();
+void FlowTimer_Set(float);
 
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
-void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); int SetTimerModeEnabled(int);
+void SetSyncTarget(int);
+unsigned char PCBComm_ConfirmHostLobby();
+int SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 extern BackupData g_backupData;
-unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
-void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
+#include "game/BootDispatcher.h"
+void SetLocalPcbRole(int);
+int SetupBgSprites(unsigned char);
 }
 
 clFlowEntry::clFlowEntry() {
@@ -58,10 +62,7 @@ clFlowEntry::clFlowEntry() {
         clean = 0;
     }
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 1;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     SetupBgSprites(1);
     InitRumbleController(1);
@@ -79,8 +80,7 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 0; input->held = 0; input->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     if (sprite) Sprite_SetAnimParam((Sprite *)sprite, (short)g_entryPeerAnimIds[peers], 0x1B18);
     delete card;
@@ -179,7 +179,6 @@ struct CardReader {
 };
 
 extern "C" {
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/clGame.h"
 }

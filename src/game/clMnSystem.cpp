@@ -6,6 +6,7 @@
 #include "game/singleton.h"
 #include "game/GameIds.h"
 #include "game/types/clMnSystem.h"
+#include "game/MenuInputEnable.h"
 
 int g_cardMode;
 
@@ -141,10 +142,7 @@ void clMnSystem::StartTask(int st) {
             break;
         case 3:
             if (MenuInput_Get()) {
-                InputState *in = MenuInput_Get();
-                in->enabled = 1;
-                in->held = 0;
-                in->edge = 0;
+                MenuInput_SetEnabled(1);
             }
             task = clMnSystem01_Create();
             break;

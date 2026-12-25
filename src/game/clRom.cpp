@@ -27,9 +27,7 @@ unsigned char g_resourceLoadingFlag;
 extern SpecialFaceMesh *g_specialFaceMesh;
 extern CollisionGlobals g_collisionData;
 int strcmp(const char *a, const char *b);
-void *DVDLoad_OpenAllocReadRelocSync(const char *path);
-int DVDLoad_GetFileLength(char *path);
-void DVDLoad_ReadFileTimed(char *path, void *buf, int size, int offset, int flags);
+#include "game/DVDLoad.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"

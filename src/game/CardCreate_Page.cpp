@@ -22,9 +22,9 @@ unsigned char CardSession_PollFsmStatus();
 void PostRace_StartScoreEntryFlow();
 void PostRace_StartScoreEntryFlow_WithCardSave();
 unsigned char Sci2Card_BeginCleaning();
-unsigned char Sci2Card_BeginReset(void);
-unsigned char Sci2Card_PrintReceipt_PollState();
-unsigned char Sci2Card_WaitCleaningComplete();
+#include "game/Sci2Card_BeginReset.h"
+#include "game/Sci2Card_PrintReceipt.h"
+#include "game/Sci2Card_WaitCleaningComplete.h"
 unsigned char Sci2Card_WaitResetComplete();
 unsigned char Sci2Card_WriteTrackData_PollState();
 unsigned char Sci2Card_WriteTrackData_StartFlow();
@@ -981,7 +981,6 @@ C_REGION_END
 typedef clInputInterface InputPlayer;
 extern "C"{
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 }
 static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
@@ -1010,7 +1009,7 @@ extern "C"{
 void Backup_ClearHiScores(void);
 void Backup_ClearBookkeeping(void);
 void Backup_ClearAll(void);
-void Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 }
 
 
@@ -1064,7 +1063,6 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 extern "C"{
 
 unsigned int OperationClock_GetLifetimeSeconds(void);
-void OperationClock_Commit(void);
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
@@ -1095,14 +1093,12 @@ struct CardCreateState {
 extern "C"{
 
 extern PlayerData g_playerData;
-void *Alloc(unsigned long size);
-void MemoryManager_TimedFree(void *p);
-int WrapInRange(int v, int lo, int hi);
+#include "game/MemoryManager_Alloc.h"
+#include "game/WrapInRange.h"
 
-void card_save_trigger(int);
+#include "game/card_save_trigger.h"
 unsigned char CardSave_Tick(void);
-void card_rw_kick_state_machine(void);
-unsigned char card_rw_state_machine(void);
+#include "game/Sci2Card_BuildRetryReceiptLine.h"
 }
 
 
@@ -1118,7 +1114,7 @@ extern "C"{
 
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
-struct Sci2Card *Sci2Card_Singleton_Get();
+#include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }
 static inline int Renew_CheckError()
@@ -1255,7 +1251,7 @@ static inline BackupData *Repair_GetBackup(TestPage *self)
 extern "C"{
 
 
-void PlayerData_ResetForFlow(void);
+#include "game/clGame.h"
 }
 static inline unsigned char CardDataTransfer_IsError(TestPage *self)
 {
@@ -1510,7 +1506,6 @@ static inline void ReadWrite_DrawItems(TestPage *self, MenuItem *it, int sel)
 extern "C"{
 
 
-void Backup_PublishShadowCopy();
 }
 static inline void Cleaning_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
@@ -1531,8 +1526,8 @@ extern int g_printFontSent;
 
 
 void CardPrintJob_KickFontTransfer(void);
-unsigned char Sci2Card_BeginSpace(void);
-unsigned char Sci2Card_WaitPingStatus(void);
+#include "game/Sci2Card_BeginSpace.h"
+#include "game/Sci2Card_WaitPingStatus.h"
 void UI_PageDispatcher_p23(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg);
 }
@@ -1555,8 +1550,6 @@ void SpriteHandlePool_GC(void);
 extern "C"{
 
 extern Sprite *g_testModeSprite;
-void MemoryManager_Free(void *p);
-void *AllocArray(unsigned long);
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
 void SpriteHandle_DrawAllLayersThunk1(void);

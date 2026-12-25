@@ -137,7 +137,6 @@ extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
@@ -551,7 +550,7 @@ clCGamePC::~clCGamePC()
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
 
 extern "C" {
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"

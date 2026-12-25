@@ -38,7 +38,7 @@ void PcbSlot_ResetScratchAreas(void);
 float PcbSyncTable_GetMyValue(void);
 unsigned char *PcbSyncTable_Ptr(void);
 #ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */
-signed char PcbSync_AnyPeerAtState5(void);
+int PcbSync_AnyPeerAtState5(void);
 #endif
 int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 int SyncSlot_ApplyCourseChoice(void);

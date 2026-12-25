@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 #ifndef BACKUP_OWNER /* the callers' view; Backup.cpp defines it differently */
-void Backup_PublishShadowCopy(void *backup);
+void Backup_PublishShadowCopy(void);
 #endif
 int Backup_PublishShadowCopy_Inline(void);
 void OperationClock_Commit(void);

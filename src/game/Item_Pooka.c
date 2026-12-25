@@ -15,9 +15,7 @@
 #include "game/clGame.h"
 
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+#include "game/SpriteSlot.h"
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
@@ -272,14 +270,11 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 }
 
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Effect_FourSpark_Res65_68_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemDispose.h"
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
-extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 
 void Item_Tick_Pooka(ItemObject *self)
 {

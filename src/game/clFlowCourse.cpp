@@ -253,12 +253,13 @@ extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
 void SetReverseRoundFlag(int);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 unsigned char PreloadResource(int id);
 #include "game/clGame.h"
 void ResCtrl_Clear(ResCtrl *);
 #include "game/CourseUiTables.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 }
 
 static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
@@ -377,10 +378,7 @@ clFlowCourse::clFlowCourse() {
     banner = new CourseBanner;
     if (g_ccClass == CCCLASS_50 && g_gameMode == GAMEMODE_VS) firstHalfOnly = 1;
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 1;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     FlowTimer_Set((-1.0f));
     FlowGuide_Open(0x1AE5); InitBGM(); SetupBgSprites(1);
@@ -396,10 +394,7 @@ enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 0;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     FlowTimer_Set((-1.0f));
     if (g_gameMode == GAMEMODE_VS) {

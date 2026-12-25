@@ -39,18 +39,13 @@ typedef FinalLapBanner LapBannerScene;
 extern void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 struct clNormal3D;
-extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
+#include "game/clNormal3D.h"
 extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 struct HSD_JObj;
-extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern double atan2(double, double);
-extern int clNormal3D_Exec(struct clNormal3D *self);
-extern void Object_DriveAnimMatrix(struct clNormal3D *);
-extern void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
 
 /* The functions stand in reverse address order: the file is built with

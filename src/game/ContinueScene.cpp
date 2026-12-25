@@ -369,6 +369,7 @@ void HSD_StateInvalidate(unsigned int);
 void CardSession_AbortForService();
 #include "game/CardSession.h"
 #include "game/singleton/RankLog.h"
+#include "game/MenuInputEnable.h"
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
 clMnTaskInterface *clRsContinueTaskBT_Create(int);
@@ -377,10 +378,7 @@ clMnTaskInterface *clRsContinueTaskBT_Create(int);
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
 {
     ItemDisplay_GetOrCreate()->Start(0x1ADC);
-    InputState *in = MenuInput_Get();
-    in->enabled = 1;
-    in->held = 0;
-    in->edge = 0;
+    MenuInput_SetEnabled(1);
     CardSession_AbortForService();
     CardSession_Start(0);
     if (g_gameMode == GAMEMODE_VS) {

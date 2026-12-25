@@ -32,7 +32,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/SpriteHandle.h"
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
@@ -40,6 +40,7 @@ unsigned char RoundIsUnlocked(PlayerData *data, int round);
 extern PlayerData g_playerData;
 #include "game/CourseUiTables.h"
 #include "game/MemoryManager_Alloc.h"
+#include "game/MenuInputEnable.h"
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
@@ -113,11 +114,7 @@ const RoundArrow kRoundArrows[4] = {
 
 static inline void input_reset(void) {
     if (MenuInput_Get() != 0) {
-        InputState *state = MenuInput_Get();
-
-        state->enabled = 0;
-        state->held = 0;
-        state->edge = 0;
+        MenuInput_SetEnabled(0);
     }
 }
 
@@ -132,10 +129,8 @@ static inline void DrawSprite(void *spr) {
 #include "game/types/CupCourseEntry.h"
 extern "C" {
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char IsItemSelectAllowed(void);
-int SetCourseParams(int cup, int longRound, int variant, int reverse);
 }
 
 static inline void SetPos(Sprite *spr, float x, float y) {
@@ -313,11 +308,7 @@ clFlowRound::clFlowRound() {
         self->modeFlag = new SprFlag;
     }
     if (MenuInput_Get() != 0) {
-        InputState *state = MenuInput_Get();
-
-        state->enabled = 1;
-        state->held = 0;
-        state->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     FlowTimer_Set((-1.0f));
     FlowCaption_Open(0x1B, self->mode, 0);

@@ -90,13 +90,11 @@ static inline void Miyoshi_EnsureContext() {
 extern "C" {
 unsigned char CardSave_Tick();
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
-int WrapInRange(int, int, int);
-void card_rw_kick_state_machine();
-unsigned char card_rw_state_machine();
-void card_save_trigger(int);
+#include "game/WrapInRange.h"
+#include "game/Sci2Card_BuildRetryReceiptLine.h"
+#include "game/card_save_trigger.h"
 extern PlayerData g_playerData;
 }
 extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }

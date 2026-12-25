@@ -10,7 +10,6 @@ extern "C" {
 extern void DeadCounter_SetIfPositive(int);
 #include "game/Profiler.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/ObjectBase.h"
 #include "game/MemoryManager_Alloc.h"

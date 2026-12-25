@@ -240,7 +240,7 @@ extern void PSVECScale(const Vec3 *src, Vec3 *dst, float scale);
 
 extern void PSVECAdd(float *a, float *b, float *dst);
 
-extern int Rand15(void);
+#include "game/Rand.h"
 
 /* Uniform random float in [0, max). */
 

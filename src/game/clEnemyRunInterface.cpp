@@ -681,7 +681,7 @@ extern "C" {
 #include "game/ThinkBoxCreate.h"
 extern AIPairRecord g_aiPairRecords[8];
 extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
-PathEntry *PathManager_GetEntrySubStruct(PathManager *self, int kartIndex);
+#include "game/PathManager.h"
 int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 int Path_GetTotalCount(PathCursor *path);
 float PSVECSquareDistance(const void *,const void *);

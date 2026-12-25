@@ -32,17 +32,12 @@ struct GXRenderModeObj {
 extern "C" {
 extern GXRenderModeObj HSD_VIData;
 void __assert(char *, int, char *);
-void DebugPrintf(const char *, ...);
-void Object_DtorWithGXSync(void *, int);
-HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
+#include "game/Debug.h"
+#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(void *, unsigned int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
-void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
-void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-void Object_SetJObjRotationZ(struct clNormal3D *, float);
 #include "game/clGame.h"
 void PSMTXMultVec(void *, Vec3f *, Vec3f *);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);

@@ -30,7 +30,6 @@ void CardReward_RollRandomItem();
 int CardReward_Pick(int a, int b);
 
 
-int GetDisplayBufferIndex(void);
 }
 
 #include "game/FlowGpPleaseNodes.h"
@@ -39,6 +38,7 @@ int GetDisplayBufferIndex(void);
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->SetAlpha(tracks[0].value);
@@ -64,8 +64,7 @@ clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(37);
     active = 0; timer = 0; next = -1;
     SetupBgSprites(0);
-    InputState *input = MenuInput_Get();
-    input->enabled = 1; input->held = 0; input->edge = 0;
+    MenuInput_SetEnabled(1);
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = 320.0f; sprite->y = 240.0f;
     Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
@@ -120,10 +119,7 @@ clFlowGpPlease::~clFlowGpPlease() {
     for (GpNodeList::iterator it = list.begin(); it != list.end(); ++it) {
         delete *it;
     }
-    InputState *input = MenuInput_Get();
-    input->enabled = 0;
-    input->held = 0;
-    input->edge = 0;
+    MenuInput_SetEnabled(0);
 }
 
 static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
@@ -201,7 +197,7 @@ int clFlowGpPlease::Poll() {
         g_rendererGateFlag = 1;
         g_playerData.variant = g_characterId;
         next = 42;
-        InputState *input = MenuInput_Get(); input->enabled = 0; input->held = 0; input->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     return next;
 }

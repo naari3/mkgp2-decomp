@@ -40,8 +40,8 @@ void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, const void *
 void Item_RenderFlyingFromKart(struct ItemObject *self, void *obj, int a, float x, float y, float z);
 void Item_RenderHandheldByCharacter(struct ItemObject *self, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);
-int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
-float KartCharacterParam_GetVfxBindHeightOffset(struct KartDriver *kart);
+int KartCharacterParam_GetIdentityIndex(const struct KartDriver*self);
+float KartCharacterParam_GetVfxBindHeightOffset(const struct KartDriver*self);
 int KartDriver_CancelItem(struct KartDriver *kart);
 void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
 void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, struct KartDriver *kart);

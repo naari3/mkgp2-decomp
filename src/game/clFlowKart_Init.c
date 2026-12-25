@@ -72,21 +72,23 @@ unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
 #include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-int LObjList_ApplyForCObj(struct LObjList *);
+#include "game/LObjList.h"
 void KartDriver_RenderTimed(KartDriver*,int,int);
 
 
 
-void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,short);
+void KartMovement_ResetOnGoal(KartDriver*);
+void* KartDriver_Dtor(KartDriver*,short);
 
-void MemoryManager_TimedFree(void*); int ReleaseResource(int);
+void MemoryManager_TimedFree(void*);
+int ReleaseResource(int);
 }
 static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
 static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }
@@ -183,10 +185,7 @@ clFlowKart::clFlowKart() {
     character = g_characterId;
     SetupDrivers(character);
     if (MenuInput_Get()) {
-        InputState* controller = MenuInput_Get();
-        controller->enabled = 1;
-        controller->held = 0;
-        controller->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     FlowTimer_Set((-1.0f));
     FlowGuide_Open(0x1ae2);
@@ -211,11 +210,7 @@ clFlowKart::clFlowKart() {
 clFlowKart::~clFlowKart() {
     DestroyRumbleController();
     if (MenuInput_Get() != 0) {
-        InputState *state = MenuInput_Get();
-
-        state->enabled = 0;
-        state->held = 0;
-        state->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     FlowTimer_Set((-1.0f));
     Sprite_Destroy(sprites[0], 1);

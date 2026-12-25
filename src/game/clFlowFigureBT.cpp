@@ -23,7 +23,6 @@ int g_figureBTPeerCountFrames[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
 #include "game/PlayStats.h"
@@ -35,6 +34,7 @@ int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
 #include "game/CreditMgr.h"
 #include "game/clFlow.h"
 #include "game/clGame.h"
+#include "game/MenuInputEnable.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {
@@ -170,10 +170,7 @@ int clFlowFigureBT::Update() {
 
 clFlowFigureBT::~clFlowFigureBT() {
     if (MenuInput_Get()) {
-        InputState *in = MenuInput_Get();
-        in->enabled = 0;
-        in->held = 0;
-        in->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
@@ -210,9 +207,6 @@ clFlowFigureBT::clFlowFigureBT() {
     SetRumbleOutput(1, 1);
     Sprite_SetAnimParam(sprites[1], 0x1B18, g_figureBTPeerCountFrames[peerCount]);
     if (MenuInput_Get()) {
-        InputState *in = MenuInput_Get();
-        in->enabled = 1;
-        in->held = 0;
-        in->edge = 0;
+        MenuInput_SetEnabled(1);
     }
 }

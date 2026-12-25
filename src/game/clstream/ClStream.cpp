@@ -48,7 +48,7 @@ extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void *memcpy(void *, const void *, unsigned long);
-extern void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 extern void sndStreamMixParameter(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void sndStreamFrq(unsigned int, unsigned int);
 extern void sndStreamADPCMParameter(unsigned int, void *);

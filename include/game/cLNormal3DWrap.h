@@ -17,7 +17,7 @@ void cLNormal3DWrap_Slot_GetOrLoadJointTransform(struct cLNormal3DWrap_Slot *slo
 #endif
 void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *model);
 #ifndef CLNORMAL3DWRAP_OWNER /* the callers' view; cLNormal3DWrap.cpp defines it as `void cLNormal3DWrap_Slot_SetMatrixSource(cLNormal3DWrap_Slot *slot, void *src)` */
-void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, struct Mtx34 *m);
+void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, void *src);
 #endif
 void cLNormal3DWrap_Slot_SetRotationQuat(struct cLNormal3DWrap_Slot *model, float x, float y, float z, float w);
 

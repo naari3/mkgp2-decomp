@@ -31,7 +31,6 @@ extern void HSD_CObjSetupViewingMtx(void *);
 extern void HSD_CObjSetInterest(void *, const void *);
 extern void HSD_CObjSetEyePosition(void *, const void *);
 extern void Frustum_Build(void *, float, float, float, float);
-extern void DebugPrintf(const char *, ...);
 extern void GXGetProjectionv(float *);
 extern void GXGetViewportv(float *);
 extern void GXProject(float x, float y, float z, const Matrix3x4 mtx, const float *pm, const float *vp,

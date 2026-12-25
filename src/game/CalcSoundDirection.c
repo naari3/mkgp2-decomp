@@ -12,7 +12,7 @@ int *g_courseBgmSize;          /* .sbss 0x806D10EC: the same pointer again */
 int *g_courseBgm;              /* .sbss 0x806D10E8 */
 RivalWaypoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
 int g_courseBgmLeadingZeroWords;  /* .sbss: leading empty entries */
-extern PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int index);
+#include "game/PathManager.h"
 extern RivalWaypoint *Path_LookupMaxProgressOffset(struct PathManager *path, int index, int depth);
 #include "game/KartItem.h"
 extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);

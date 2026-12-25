@@ -141,15 +141,17 @@ void operator delete(void *) throw();
 extern "C"{
 extern PlayerData g_playerData;
 void __dt__21ItemSelectChildSpriteFv(MenuWidget *, int);
-void JobRunner_Destroy(); void CupRoundTable_Destroy();
-void DisplayBuffers_Reset(); int GetTableVariant();
+void JobRunner_Destroy();
+void CupRoundTable_Destroy();
+void DisplayBuffers_Reset();
+int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
-void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
-int SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
-int GetDisplayBufferIndex(void);
-void SetKartVariant(int); void SetTableVariant(int);
-void SpriteHandle_ResetAll(); void clRom_PurgeAll();
+void CupRoundTable_GetInstance();
+void JobRunner_GetInstance();
+void SetTableVariant(int);
+void SpriteHandle_ResetAll();
+#include "game/clRom.h"
 void __dt__11clJobRunnerFv(void *, int);
 }
 #include "game/FlowScene.h"
@@ -235,10 +237,12 @@ extern signed char g_flowHintVariant;
 extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
-void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
-void ProcessSystemTick(const char *msg); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
-unsigned char PreloadResource(int); int FlowTimer_Set(float);
-int CountPeersWithRole(int); void SetLocalPcbRole(int); int SetTimerModeEnabled(int);
+void PcbLink_Destroy();
+void SpriteHandle_ResetAll();
+#include "game/PCBCheck.h"
+void SyncSlot_Reset();
+unsigned char PreloadResource(int);
+int FlowTimer_Set(float);
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
 void FlowCoinDisplay_Show(int);
 }
@@ -389,7 +393,6 @@ extern "C" InputState *g_pInputState;
 int ReleaseResource(int id);
 void FlowCoinDisplay_Show(int arg);
 void SpriteHandle_ResetAll(void);
-void clRom_PurgeAll(void);
 }
 clFlow::~clFlow() {
     ReleaseResource(0x186E);
@@ -458,7 +461,8 @@ void SpriteHandle_DrawAllLayersThunk1();
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
 void CardSession_Step();
-void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
+void GXDrawDone();
+void SpriteHandle_ResetAll();
 
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);

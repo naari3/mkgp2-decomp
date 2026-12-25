@@ -5,7 +5,6 @@
 extern "C" {
 extern const int g_mnProceedButtons;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 }
@@ -15,14 +14,14 @@ int g_cardT02WaitStep;
 extern PlayerData g_playerData;
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
-void card_save_trigger(int);
+#include "game/card_save_trigger.h"
 unsigned char CardSave_Tick();
 #include "game/Sci2CardRW.h"
 int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);
 void MsgPopup_Finish();
 void YesNo_Finish();
-int CardRW_GetSubState();
+#include "game/CardRW_GetSubState.h"
 int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"

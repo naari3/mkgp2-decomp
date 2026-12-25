@@ -23,7 +23,7 @@ void Effect_BindRes25_Init(struct DrawEffect *);
 #else
 void Effect_BindRes25_Init(struct DrawEffect *); /* the definition's own type */
 #endif
-void Effect_BuildYawPitchScaleMtx_48(unsigned char *, struct Vec *, float, float);
+void Effect_BuildYawPitchScaleMtx_48(struct DrawEffect *effect, const struct Vec *position, float scale, float alpha);
 void Effect_DustScatter_Update(struct DrawEffect *);
 #ifdef __MWERKS__
 void Effect_TwoChildRotate_FromPhase150(struct DrawEffect *fx, Vec pos, float size, float alpha);

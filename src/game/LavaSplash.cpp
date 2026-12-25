@@ -29,7 +29,7 @@ double sin(double);
 double cos(double);
 void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int sprintf(char *, const char *, ...);
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, char *);
 HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);

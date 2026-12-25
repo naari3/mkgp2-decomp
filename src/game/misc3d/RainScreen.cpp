@@ -14,9 +14,7 @@ struct HSD_MObj;
 extern "C" {
 extern void HSD_DObjClearFlags(void *, unsigned int);
 extern void HSD_DObjSetFlags(void *, unsigned int);
-extern void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
-extern void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+#include "game/clNormal3D.h"
 
 /* Draw: draws the rain overlay at its place and size, one pass per drop
  * layer with only that layer shown. There is one layer (dobjs[1]), so both
@@ -79,7 +77,6 @@ void RainScreen::Update(CameraFrustum *frustum, float (*m)[4]) {
 }
 
 
-extern void Object_DtorWithGXSync(void *obj, int flag);
 
 /* Frees the model. */
 extern "C++" RainScreen::~RainScreen() {
@@ -90,7 +87,6 @@ extern "C++" RainScreen::~RainScreen() {
 }
 
 extern "C" {
-HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 #include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 }

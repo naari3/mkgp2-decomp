@@ -90,7 +90,6 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
@@ -120,7 +119,7 @@ Vec3 g_suikaCamInterest;
 #include "game/clRom.h"
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"

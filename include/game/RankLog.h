@@ -6,6 +6,7 @@
 
 class clRankLog;
 
+struct clRankLog;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -16,7 +17,7 @@ void RankLog_OnRoundComplete(clRankLog *log);
 void RankLog_Reset(clRankLog *);
 void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
 #ifndef RANKLOG_OWNER /* the callers' view; RankLog.cpp defines it as `void TitleStats_AccumDistanceCounter(clRankLog *self, int slot, unsigned char moving)` */
-void TitleStats_AccumDistanceCounter(clRankLog *stats, int display, int reverse);
+void TitleStats_AccumDistanceCounter(struct clRankLog *self, int slot, unsigned char moving);
 #endif
 void TitleStats_ResetRaceStagingState(clRankLog *log);
 void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);

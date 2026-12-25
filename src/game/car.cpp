@@ -229,7 +229,6 @@ extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, flo
 extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
 #include "game/clGame.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 extern void GetKartParamBlock();
 #include "game/cmd.h"
 #include "game/InputMgr.h"
@@ -269,7 +268,7 @@ extern void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct Kar
 extern void RankLog_OnPlayerDefeated(clRankLog *, int);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
-extern unsigned char ShadowAreaMgr_QueryPoint(class clShadowManager *mgr, float x, float y, float z);
+#include "game/ShadowAreaMgr.h"
 extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
 extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);
 extern void ShadowBillboard_SetHeightOffset(clPlayCamera *bb, float v);
@@ -300,7 +299,6 @@ extern void TornadoEffect_SetSecondaryVisualState(TornadoEffect *, int, int);
 extern void TornadoEffect_SetSteer(TornadoEffect *obj, float v);
 extern void TornadoEffect_SetModelMatrix(TornadoEffect *obj, float *m);
 extern void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *obj, float x, float y, float z);
-extern void TornadoEffect_TriggerShadowArea(TornadoEffect *obj);
 extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
 extern void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *fx, float scale);
 extern void __unexpected();

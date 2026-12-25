@@ -28,7 +28,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 #include "game/DrawEffectSpawn.h"
-extern void Effect_ExplosionPiece_Update(struct DrawEffect *);
+#include "game/DrawEffectHitFx.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemFinish.h"
 

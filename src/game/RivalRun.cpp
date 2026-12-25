@@ -723,10 +723,9 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/MiniGame.h"
-extern void PathManager_UpdateAll(PathManager *);
+#include "game/PathManager.h"
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
 #ifdef __MWERKS__
@@ -1460,7 +1459,7 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void ClRomTable_PurgeAll();
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/MemoryManager_Alloc.h"
@@ -1470,7 +1469,7 @@ extern void ClRomTable_PurgeAll();
 extern void VfxSlotMgr_Shutdown();
 
 /* --- extern decls: sda21-referenced data --- */
-extern void *g_courseData;
+extern class clLineManager *g_courseData;
 extern clObjCollChecker *g_objCollChecker;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
@@ -1484,9 +1483,7 @@ extern clObjCollChecker *g_objCollChecker;
 /* --- native C++ island (deleting-destructor shape, see BiribiriLand.cpp) --- */
 
 } /* extern "C" */
-struct RRVirtual {
-    virtual ~RRVirtual();
-};
+#include "game/types/clLineManager.h"
 
 /* ref_DEC follows the canonical HSD object.h inline. */
 static inline int RRLightRefDec(HsdRefObj *obj)
@@ -1562,7 +1559,7 @@ clCGameRB::~clCGameRB()
         g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete (RRVirtual *)g_courseData;
+        delete g_courseData;
         g_courseData = 0;
         delete g_drawManager;
         g_drawManager = 0;
@@ -1583,7 +1580,7 @@ extern void CourseObjectManager_Init();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "sysdolphin/baselib/lobj.h"
-extern void SoundChannels_ClearAll();
+#include "sound/SoundChannels.h"
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_totalLaps;

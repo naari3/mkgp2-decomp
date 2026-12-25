@@ -1,6 +1,5 @@
 typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
-extern Sci2Card *Sci2Card_Singleton_Get(void);
-extern unsigned char Sci2Card_SendCmdCleaning(Sci2Card *self);
+#include "game/Sci2Card.h"
 
 #include "game/Sci2CardRW.h"
 

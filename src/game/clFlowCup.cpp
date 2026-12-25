@@ -114,8 +114,8 @@ extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int id
 
 /* === clFlowCup::Update === */
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
+#include "game/MenuInputEnable.h"
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
 
@@ -356,10 +356,7 @@ clFlowCup::clFlowCup() {
         Sprite_SetAnimParam(pageCaption, 0x1AD4, 0x1AE3);
     }
     if (MenuInput_Get() != 0) {
-        InputState *s = MenuInput_Get();
-        s->enabled = 1;
-        s->held = 0;
-        s->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     InitBGM();
     FlowTimer_Set((-1.0f));
@@ -377,11 +374,7 @@ clFlowCup::~clFlowCup() {
     DestroyRumbleController();
     g_roundIndex = GetRound(self);
     if (MenuInput_Get() != 0) {
-        InputState *state = MenuInput_Get();
-
-        state->enabled = 0;
-        state->held = 0;
-        state->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     FlowTimer_Set((-1.0f));
     ReleaseResource(g_cupNames[0].id1);
@@ -535,11 +528,7 @@ int clFlowCup::Update() {
             if (MenuInput_Get()->held == 1 || self->timeLeft < 0.0f) {
                 SetRumbleMode(0, 1, 1);
                 if (MenuInput_Get() != 0) {
-                    InputState *state = MenuInput_Get();
-
-                    state->enabled = 0;
-                    state->held = 0;
-                    state->edge = 0;
+                    MenuInput_SetEnabled(0);
                 }
                 if (self->round == 0) {
                     SetCourseParams(7, 0, 0, 0);

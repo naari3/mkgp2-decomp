@@ -189,10 +189,10 @@ void ItemShowcase_dtor(void *p, int flag);
 void HitMessageOverlay_Destroy(void);
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 void CoinSystem_Shutdown(void);
 #include "game/CalcSoundDirection.h"
-void SceneDrawList_Reset(void);
+#include "game/SceneDrawList.h"
 void clRom_PurgeAll(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/teSingleton.h"

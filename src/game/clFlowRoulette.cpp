@@ -41,6 +41,7 @@ struct WeightedEntry { int id, weight; };
 extern "C" {
 extern PlayerData g_playerData;
 #include "game/clGame.h"
+#include "game/MenuInputEnable.h"
 
 
 
@@ -59,8 +60,7 @@ int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 void SpritePairOwner_Tick(SpritePairOwner *);
 unsigned int OSGetTick();
-void Rand_SetSeedDebug(unsigned int);
-int Rand15();
+#include "game/Rand.h"
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
@@ -162,10 +162,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
         textures[i][3]->advance = (-1.0f);
     }
     if (MenuInput_Get()) {
-        InputState* input = MenuInput_Get();
-        input->enabled = 1;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);
@@ -270,10 +267,7 @@ clFlowRoulette::~clFlowRoulette()
         }
     }
     if (MenuInput_Get()) {
-        InputState* input = MenuInput_Get();
-        input->enabled = 0;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     g_roundItemChoices[0] = selected[0];
     g_roundItemChoices[1] = selected[1];

@@ -36,7 +36,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned long strlen(const char *s);
-struct Sci2Card *Sci2Card_Singleton_Get(void);
+#include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }

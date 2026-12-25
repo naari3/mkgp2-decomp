@@ -31,15 +31,14 @@ struct HSD_JObj;
 #include "game/types/Vec.h"
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
 #include "sysdolphin/baselib/jobj.h"
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
+#include "game/clNormal3D.h"
 #include "game/clGame.h"
 }
 

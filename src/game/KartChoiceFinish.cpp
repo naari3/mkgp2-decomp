@@ -12,7 +12,6 @@ extern unsigned char g_gameOverReturned;
 class clRankLog;
 extern clRankLog *g_rankLog;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void SpriteHandle_DrawAllLayersThunk2();
 void SetKartVariant(int);
@@ -24,6 +23,7 @@ void ResEntry_ReleaseAll();
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 #include "game/singleton/RankLog.h"
+#include "game/MenuInputEnable.h"
 void SetSyncTarget(int);
 void ProcessSystemTick(const char *msg);
 void PlayStats_EndPlaySession();
@@ -41,10 +41,7 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     PcbLink_GetInstance()->SetLamp0(1);
     PcbLink_GetInstance()->SetLamp1(0);
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 0;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     sprite = new Sprite(0x147, 1, 0);
     Sprite *positioned = sprite;

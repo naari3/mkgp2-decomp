@@ -17,7 +17,7 @@
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
