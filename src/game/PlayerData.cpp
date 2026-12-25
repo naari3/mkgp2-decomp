@@ -287,7 +287,7 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     {94, 58, 47, -1, -1},
     {47, 59, 48, -1, -1},
 };
-extern void PlayStats_OnAllItemsUnlocked_Stub(void);
+#include "game/PlayStats.h"
 static inline int ExcludePairsFlags(PlayerData *p, int n) {
     if (p->unlockFlags[0x3D] == 1 && p->unlockFlags[0x3E] == 1) n--;
     if (p->unlockFlags[0x3F] == 1 && p->unlockFlags[0x40] == 1) n--;
@@ -342,8 +342,6 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
-extern void PlayStats_IncAllCupsCleared3rdMilestone(void);
-extern void PlayStats_IncAllCupsClearedFinalMilestone(void);
 
 static inline int CompletionStage(void) {
     int stage = 0;

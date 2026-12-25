@@ -44,7 +44,7 @@ extern int g_totalLaps;
 extern class clPlaneHitManager *g_specialFaceMesh;
 #include "game/clGame.h"
 #include "game/KartItem.h"
-unsigned char clPlaneHitManager_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
+#include "game/clPlaneHitManager.h"
 }
 #include "game/JObjTree.h"
 

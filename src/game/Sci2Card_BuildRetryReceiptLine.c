@@ -94,16 +94,7 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
 #include "game/Sci2Card.h"
-extern unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
-extern unsigned char Sci2Card_IsReplyOk(Sci2Card *card);
-extern unsigned char Sci2Card_IsCardEmpty(Sci2Card *card);
-extern unsigned char Sci2Card_IsRetryExhausted(Sci2Card *card);
-extern unsigned char Sci2Card_IsWriteError(Sci2Card *card);
-extern unsigned char Sci2Card_IsCardUnusable(Sci2Card *card);
-extern unsigned char Sci2Card_IsCardJam(Sci2Card *card);
-extern unsigned char Sci2Card_IsPrinterError(Sci2Card *card);
-extern unsigned char Sci2Card_IsSystemError(Sci2Card *card);
-extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
+#include "game/Sci2Card_Status.h"
 #include "game/BootDispatcher.h"
 extern unsigned char Sci2Card_IsCommandDone(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
@@ -1382,7 +1373,6 @@ unsigned char option);
 extern unsigned char Sci2Card_ForceFailState(Sci2Card *card);
 extern unsigned char g_cleaningBusy;
 extern unsigned char Sci2Card_IsReplyNoCard(Sci2Card *card);
-extern unsigned char Sci2Card_IsCardInside(Sci2Card *card);
 static inline unsigned char CardCleaning_Begin(void) {
     Sci2Card *card;
     g_cleaningBusy = 1;
@@ -1495,9 +1485,7 @@ unsigned char card_send_cleaning_cmd_init(void) {
 
 /* ==== game/CardEjectCommand.c (0x80098a90) ==== */
 extern unsigned int card_eject_p12(Sci2Card *card);
-extern unsigned int Sci2Card_SendCmdSpace(Sci2Card *card);
 extern unsigned char Sci2Card_IsCardInside_p12(Sci2Card *card);
-extern unsigned char Sci2Card_IsNoCard(Sci2Card *card);
 extern int g_cardEjectRetriesLeft[2];
 static inline unsigned char CardEject_Begin(void) {
     g_cardPrintErrorCode = CARDRW_PENDING;
@@ -1650,7 +1638,6 @@ int Sci2Card_GetPrintErrorCode(void) {
 }
 
 /* ==== game/Sci2Card_ResetRetryAndStatus.c (0x80099284) ==== */
-extern void Sci2Card_ResetRetryCount(Sci2Card *card);
 
 
 void Sci2Card_ResetRetryAndStatus(void) {

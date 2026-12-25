@@ -1709,8 +1709,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 #include "game/types/clJobRunner.h"
 extern "C"{
 extern void PcbComm_Shutdown(void);
-extern void FreeMediaBuffers(void);
-extern void InitGlobalTimer(void);
+#include "game/TCPConn.h"
 extern void PCBComm_Init(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 
