@@ -22,7 +22,7 @@
 #include "game/HudPartMask.h"
 #include "game/singleton.h"
 
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/CoinSpawn.h"
 /* --- owned .data 0x804ECC20..0x804EDA78 (tools/own_data.py) --- */

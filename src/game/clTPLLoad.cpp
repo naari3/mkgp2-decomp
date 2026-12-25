@@ -13,7 +13,7 @@
 #include "game/types/size_t.h"
 #include "game/types/clTPLLoad.h"
 void *operator new[](size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 void operator delete[](void *);
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"

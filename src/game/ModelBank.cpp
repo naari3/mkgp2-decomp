@@ -211,7 +211,7 @@ extern "C" {
 extern ItemModelSet *g_itemModelSet;
 }
 
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 extern "C" void ItemModelSet_Destroy(void)
 {

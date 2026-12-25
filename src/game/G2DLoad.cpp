@@ -463,8 +463,7 @@ G2DSprite &G2DSprite::operator=(const G2DSprite &o) {
     return *this;
 }
 
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 TPLHolder::TPLHolder(const char *name) {
     p = new clTPLLoad(name);

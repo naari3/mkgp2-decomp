@@ -5140,12 +5140,12 @@
     "@105": "@eti_8002A7A0",
     "__RTTI__16clMapEffectParts": "global:clMapEffectParts_RTTI_806D05B0",
     "__RTTI__13clDNLensflare": "global:__RTTI__13clDNLensflare",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
     "@54": "global:lbl_803D08B8",
     "@55": "global:sdata_806D0540_data_804EE090",
     "@56": "global:lbl_803D08C8",
-    "@94": "global:lbl_803D08DC",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "@94": "global:lbl_803D08DC"
   },
   "src/game/clDNStartDino.cpp": {
     "__nw__FUl": "Alloc",
@@ -5334,7 +5334,17 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "@6": "@etb_8001C334",
+    "@7": "@eti_8002AA70",
+    "@14": "@etb_8001C33C",
+    "@15": "@eti_8002AA7C",
+    "@66": "@etb_8001C344",
+    "@67": "@eti_8002AA88",
+    "@93": "@etb_8001C34C",
+    "@94": "@eti_8002AA94",
+    "@148": "@etb_8001C354",
+    "@149": "@eti_8002AAA0"
   },
   "src/game/SceneRoleTransitions.cpp": {
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
@@ -9501,11 +9511,11 @@
   },
   "src/game/clAdjustment.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@21": "lbl_8039FCE0",
     "@7": "@etb_8001568C",
     "@8": "@eti_8002825C",
     "@19": "@etb_80015694",
-    "@20": "@eti_80028268"
+    "@20": "@eti_80028268",
+    "@21": "lbl_8039FCE0"
   },
   "src/game/clEzMenu.cpp": {
     "#preserve_comment": "1",

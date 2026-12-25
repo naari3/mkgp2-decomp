@@ -30,7 +30,7 @@
 #include "game/ItemSelectState.h"
 #include "game/SpriteAnimTraversal_private.h"
 
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/Sprite.h"
 #define SPRITE_HANDLE_OUTLINE

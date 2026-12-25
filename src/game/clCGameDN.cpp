@@ -24,7 +24,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/types/ResCtrl.h"
 
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 extern "C" {
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */

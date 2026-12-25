@@ -29,7 +29,7 @@
  */
 
 #include "game/types/size_t.h"
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/InputState.h"
 

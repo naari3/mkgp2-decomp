@@ -18,8 +18,7 @@
 #include "game/Scene3D.h"
 #include "libc/stddef.h"
 #include "game/types/clCamera.h"
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 typedef float Mtx[3][4];
 

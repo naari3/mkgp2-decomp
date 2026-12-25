@@ -29,7 +29,7 @@
 #include "game/ItemClassTable.h"
 #include "game/InputJumpMode.h"
 #include "game/types/size_t.h"
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/speed_curves.h"
