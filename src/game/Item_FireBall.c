@@ -245,12 +245,12 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             } else {
                 w->bounces = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             Item_HitOffKeepTarget(self, &w->target);
-            Item_React(self, 1);
+            Item_React(self, ITEM_REACT_BLOCKED);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -261,7 +261,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -274,10 +274,10 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Item_KnockUp(self, 0.2f);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep == 1) {
@@ -300,7 +300,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     }
                 } else {
                     Item_Stop(self);
-                    Item_HitOffAndReact(self, 7);
+                    Item_HitOffAndReact(self, ITEM_REACT_WALL);
                     return;
                 }
             }
@@ -325,12 +325,12 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 }
             } else {
                 self->position.y += self->velocity.y;
-                Item_HitOffAndReact(self, 9);
+                Item_HitOffAndReact(self, ITEM_REACT_FELL);
                 return;
             }
         }
         if (w->timers[0] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -415,28 +415,28 @@ void Item_Tick_FireBall(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item8010670C_Rebound(self, w);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Item8010670C_Finish(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_FireBall_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item8010670C_Finish(self, w);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_FireBall_OrbitBack(self, w);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item8010670C_Finish(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item8010670C_GroundFade(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item8010670C_GroundFade(self, w);
             break;
         }

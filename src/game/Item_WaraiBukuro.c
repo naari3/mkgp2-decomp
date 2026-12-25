@@ -421,13 +421,13 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
                         ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, &self->position, 0);
             Item_HitOffKeepTarget(self, &w->target);
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             Item_HitOffKeepTarget(self, &w->target);
             Item_PopUp(self, 0.2f);
-            Item_React(self, 1);
+            Item_React(self, ITEM_REACT_BLOCKED);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -438,7 +438,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -453,24 +453,24 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
                 Item_KnockUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_StartSpriteAnim(self, 0);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->u14.groundY)) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -524,28 +524,28 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_WaraiBukuro_ClingToKart(self, w);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_WaraiBukuro_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_WaraiBukuro_OrbitBack(self, w);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         }

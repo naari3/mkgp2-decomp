@@ -242,7 +242,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             } else {
                 sub->u00.directHit = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -255,7 +255,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             EggItem_StopRollSE(sub);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -267,7 +267,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
             EggItem_StopRollSE(sub);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
@@ -280,7 +280,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             } else {
                 Item_HitOffAndStop(self);
                 EggItem_StopRollSE(sub);
-                Item_React(self, 7);
+                Item_React(self, ITEM_REACT_WALL);
                 return;
             }
         }
@@ -321,7 +321,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         } else {
             Item_HitOff(self);
             EggItem_StopRollSE(sub);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] != 0) {
@@ -329,7 +329,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         }
         Item_HitOff(self);
         EggItem_StopRollSE(sub);
-        Item_React(self, 5);
+        Item_React(self, ITEM_REACT_TIMEOUT);
         return;
     }
 }
@@ -352,24 +352,24 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             EggItem_ReboundHit(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             EggItem_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             ShellPile_Spawn(self, sub);
             Item_Finish(self);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             ShellPile_Spawn(self, sub);
             Item_Finish(self);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             EggItem_OnGroundDriftTick_3B3C(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             EggItem_OnGroundDriftTick_3B3C(self, sub);
             break;
         }

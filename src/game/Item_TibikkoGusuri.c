@@ -143,7 +143,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -162,15 +162,15 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
             Item_Stop(self);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         Item_HitOffAndStop(self);
-        Item_React(self, 7);
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -181,7 +181,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, 5);
+    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
 extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
@@ -259,19 +259,19 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_TibikkoGusuri_HitRebound(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_Explode(self);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_TibikkoGusuri_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_Explode(self);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_TickGroundFade(self, sub);
             break;
         }

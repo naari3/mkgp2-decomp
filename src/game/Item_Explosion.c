@@ -157,9 +157,9 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             Item_ApplyHitImpulse(self);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             if (hit != 4) {
-                Item_React(self, 0);
+                Item_React(self, ITEM_REACT_HIT_KART);
             } else {
-                Item_React(self, 3);
+                Item_React(self, ITEM_REACT_TETHER);
             }
             return;
         case 5:
@@ -171,10 +171,10 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             if ((signed char)self->hitSource == 1) {
                 Item_ApplyHitImpulse(self);
                 Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(self, (int)w->timers[0], 0)) {
@@ -189,21 +189,21 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->mode) {
-            case 0:
-            case 4:
-            case 5:
+            case ITEM_REACT_HIT_KART:
+            case ITEM_REACT_ITEM_HIT:
+            case ITEM_REACT_TIMEOUT:
                 Vec3_Copy(&EFFECT->vel, &self->velocity);
                 EFFECT->driver = w->target;
                 EFFECT->finished = 1;
                 EFFECT = 0;
                 break;
-            case 3:
+            case ITEM_REACT_TETHER:
                 EFFECT->driver = w->target;
                 EFFECT->finished = 2;
                 EFFECT = 0;
                 self->sprite.alpha = 0.0f;
                 break;
-            case 6:
+            case ITEM_REACT_PUSHED:
                 EFFECT->target = (unsigned char *)self->hitBy;
                 EFFECT->finished = 3;
                 EFFECT = 0;

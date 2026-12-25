@@ -218,7 +218,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         } else {
             w->directHit = 0;
         }
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 3:
         w->approach = 0;
@@ -242,11 +242,11 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
             self->position.y = y;
             self->velocity.y = 1.5f;
             ItemTracker_ReleaseLock(self);
-            Item_React(self, 8);
+            Item_React(self, ITEM_REACT_LANDED);
         }
     } else {
         ItemTracker_ReleaseLock(self);
-        Item_React(self, 9);
+        Item_React(self, ITEM_REACT_FELL);
     }
 }
 
@@ -294,7 +294,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         } else {
             sub->directHit = 0;
         }
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -318,10 +318,10 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
             Item_KnockUp(self, 0.05f);
             sePos = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
@@ -335,13 +335,13 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOffAndReact(self, 9);
+        Item_HitOffAndReact(self, ITEM_REACT_FELL);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, 5);
+    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
@@ -456,25 +456,25 @@ void Item_Tick_GunyaGummi(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_GunyaGummi_ReboundOffKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_GunyaGummi_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
-        case 8:
+        case ITEM_REACT_LANDED:
             Item_GunyaGummi_SquashOnLanding(self, sub);
             break;
         }

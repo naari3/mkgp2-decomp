@@ -177,22 +177,22 @@ void GabyouTripleChild_Update(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             GabyouTripleChild_TickHitResolve(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             GabyouTriple_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             GabyouTripleChild_TickHitResolve(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             GabyouTriple_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             GabyouTripleChild_TickHitResolve(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             GabyouTripleChild_TickHitResolve(self, sub);
             break;
         }
@@ -312,12 +312,12 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOffKeepTarget(self, &sub->target);
         self->velocity.y = 2.0f;
         DrawEffect_FreeAndClear(&sub->fx);
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 4:
         Item_HitOffKeepTarget(self, &sub->target);
         DrawEffect_FreeAndClear(&sub->fx);
-        Item_React(self, 3);
+        Item_React(self, ITEM_REACT_TETHER);
         return;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -331,10 +331,10 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         DrawEffect_FreeAndClear(&sub->fx);
         if (self->hitSource == 1) {
             Item_KnockUp(self, 0.2f);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (self->subStep != 3) {
@@ -399,7 +399,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     } else {
         Item_HitOff(self);
         DrawEffect_FreeAndClear(&sub->fx);
-        Item_React(self, 9);
+        Item_React(self, ITEM_REACT_FELL);
         return;
     }
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {

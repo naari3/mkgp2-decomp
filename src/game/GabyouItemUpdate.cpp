@@ -206,12 +206,12 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 if (collision == 1)
                     ItemHit_Dispatch(item, 0, 0, 0);
                 Item_HitOffKeepTarget(item, &context->target);
-                Item_React(item, 0);
+                Item_React(item, ITEM_REACT_HIT_KART);
                 return;
             }
         case 4:
             Item_ReportHitKeepTarget(item, &context->driver, &context->target);
-            Item_React(item, 3);
+            Item_React(item, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(item, 1);
@@ -222,7 +222,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Item_KnockUp(item, 0.2f);
-            Item_React(item, 4);
+            Item_React(item, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, 0))
@@ -241,7 +241,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, 0.087266445f);
             }
         } else {
-            Item_HitOffAndReact(item, 9);
+            Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(item, context->timers[0], 0)) {
@@ -285,23 +285,23 @@ void GabyouItem_Update(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch ((signed char)item->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             ShellPile_Spawn(item, context);
             SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
             Item_Finish(item);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             TetherToKart(item, context);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             ShellPile_Spawn(item, context);
             SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
             Item_Finish(item);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             TickExpiry(item, context, (signed char)item->mode);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             TickExpiry(item, context, (signed char)item->mode);
             break;
         }

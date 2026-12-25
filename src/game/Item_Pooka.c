@@ -206,9 +206,9 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->u00.directHit = 0;
             }
             if (hit != 4) {
-                Item_React(self, 0);
+                Item_React(self, ITEM_REACT_HIT_KART);
             } else {
-                Item_React(self, 3);
+                Item_React(self, ITEM_REACT_TETHER);
             }
             return;
         case 3:
@@ -227,24 +227,24 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Item_Stop(self);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOffAndStop(self);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->u18.height) &&
             self->subStep == 2) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -282,7 +282,7 @@ void Item_Tick_Pooka(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
@@ -317,10 +317,10 @@ void Item_Tick_Pooka(ItemObject *self)
             Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
             Item_GrowScale(self, sub, &sub->u18.scaleRatio);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_Pooka_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             {
                 DrawEffect *e;
                 Vec snd;
@@ -335,10 +335,10 @@ void Item_Tick_Pooka(ItemObject *self)
                 Item_Finish(self);
             }
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_Pooka_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             {
                 DrawEffect *e;
 
@@ -352,10 +352,10 @@ void Item_Tick_Pooka(ItemObject *self)
                 Item_Finish(self);
             }
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_Pooka_TickFallFade(self, sub, &f9a, &f9b);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_Pooka_TickFallFade(self, sub, &f5a, &f5b);
             break;
         }

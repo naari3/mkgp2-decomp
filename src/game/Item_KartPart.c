@@ -301,7 +301,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             } else {
                 w->bounces = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -312,7 +312,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -324,23 +324,23 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOffAndStop(self);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -394,25 +394,25 @@ void Item_Tick_KartPart(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item8010376C_Rebound(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_KartPart_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item8010376C_Explode(self, w);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_KartPart_OrbitBack(self, w);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item8010376C_Explode(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item8010376C_GroundFade(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item8010376C_GroundFade(self, w);
             break;
         }

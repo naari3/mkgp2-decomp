@@ -170,11 +170,11 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         bias = self->position;
         Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
         Item_Stop(self);
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 4:
         Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-        Item_React(self, 3);
+        Item_React(self, ITEM_REACT_TETHER);
         return;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -188,10 +188,10 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         if ((signed char)self->hitSource == 1) {
             Item_Stop(self);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (self->subStep == 1) {
@@ -220,7 +220,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
                 }
             }
         } else {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
     }
@@ -262,7 +262,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (cb = (signed char)self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             SoundMgr_PlaySE_Positional(0x94, self->position, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
@@ -274,10 +274,10 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             }
             Item_Finish(self);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_KannsyakuDama_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             SoundMgr_PlaySE_Positional(0x94, self->position, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
@@ -289,13 +289,13 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             }
             Item_Finish(self);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_KannsyakuDama_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_KannsyakuDama_Fall(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_KannsyakuDama_Fall(self, sub);
             break;
         }

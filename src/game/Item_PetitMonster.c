@@ -179,7 +179,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             } else {
                 sub->directHit = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -191,7 +191,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -206,23 +206,23 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 Item_KnockUp(self, 0.1f);
                 se = self->position;
                 SoundMgr_PlaySE_Positional(0xCB, se, 0);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(0.1f, 2.0f, self, n, 0xCB, 2);
-            Item_HitOffAndReact(self, 7);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[1] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -295,25 +295,25 @@ void Item_Tick_PetitMonster(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_PetitMonster_HitRebound(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             PetitMonster_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_TickFallFade(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             PetitMonster_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_TickFallFade(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_TickFallFade(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_TickFallFade(self, sub);
             break;
         }

@@ -309,12 +309,12 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             posC = self->position;
             PowItem_SpawnHitFlash(&posC, owner);
             PowItem_DropChildren(sub);
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             PowItem_DropChildren(sub);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -391,7 +391,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                         fx->target = 0;
                     }
                 }
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
             owner = self->hitBy;
@@ -410,7 +410,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                     fx->target = owner;
                 }
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
@@ -490,7 +490,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         } else {
             Item_HitOff(self);
             PowItem_DropChildren(sub);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
@@ -535,22 +535,22 @@ void PowItem_Update(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             PowItem_TickHitResolve(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             PowItem_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             PowItem_TickHitResolve(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             PowItem_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             PowItem_TickHitResolve(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             PowItem_TickHitResolve(self, sub);
             break;
         }

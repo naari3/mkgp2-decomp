@@ -190,7 +190,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -199,7 +199,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.z *= 0.6f;
         self->velocity.y = 2.0f;
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        Item_React(self, 1);
+        Item_React(self, ITEM_REACT_BLOCKED);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -219,17 +219,17 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         if ((int)self->hitSource == 1) {
             Item_KnockUp(self, 0.1f);
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.1f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        Item_React(self, 7);
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -242,7 +242,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_HitOff(self);
     Item_PopUp(self, 0.1f);
-    Item_React(self, 5);
+    Item_React(self, ITEM_REACT_TIMEOUT);
 }
 
 extern void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
@@ -288,22 +288,22 @@ void Item_Tick_UsaMimi(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_UsaMimi_HitRebound(self, sub);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Item_UsaMimi_DropAndFade(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_UsaMimi_DropAndFade(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_UsaMimi_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_UsaMimi_DropAndFade(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_UsaMimi_DropAndFade(self, sub);
             break;
         }

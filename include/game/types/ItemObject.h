@@ -49,7 +49,7 @@ struct ItemObject {
     /* 0x0C8 */ signed char state;
     /* 0x0C9 */ signed char step;
     /* 0x0CA */ signed char subStep;
-    /* 0x0CB */ signed char mode;
+    /* 0x0CB */ signed char mode;  /* ItemReaction in ITEM_STATE_REACT */
     /* 0x0CC */ Vec center;  /* collision / culling sphere */
     /* 0x0D8 */ float radius;
     /* 0x0DC */ signed char visible;  /* set by the manager each frame */
@@ -82,6 +82,21 @@ enum ItemState {
     ITEM_STATE_ACTIVE = 1,
     ITEM_STATE_REACT = 2,
     ITEM_STATE_DONE = 3
+};
+
+/* ItemObject::mode in ITEM_STATE_REACT: what the item reacts to, set with
+ * Item_React by the item's own active tick. The same value means the same
+ * cause in every item; what each item does then is its own. */
+enum ItemReaction {
+    ITEM_REACT_HIT_KART = 0, /* ItemCollision_Check 1 (hit a kart), often 2 too */
+    ITEM_REACT_BLOCKED = 1,  /* ItemCollision_Check 2: the kart was protected */
+    ITEM_REACT_TETHER = 3,   /* ItemCollision_Check 4: held at the kart (*_TetherToKart) */
+    ITEM_REACT_ITEM_HIT = 4, /* hit by another item (hitSource 1) */
+    ITEM_REACT_TIMEOUT = 5,  /* the item's life timer ran out */
+    ITEM_REACT_PUSHED = 6,   /* hit with another hitSource; orbits back (*_OrbitBack) */
+    ITEM_REACT_WALL = 7,     /* hit a wall with no bounces left */
+    ITEM_REACT_LANDED = 8,   /* a dropped item came to rest on the ground */
+    ITEM_REACT_FELL = 9      /* left the ground (no floor below) */
 };
 
 /* The first two values of an item's step and subStep: most item ticks open

@@ -190,7 +190,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            Item_HitOffAndReact(self, 0);
+            Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -200,7 +200,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -212,29 +212,29 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOffAndStop(self);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed != 0) {
                 Item_HitOffAndStop(self);
-                Item_React(self, 8);
+                Item_React(self, ITEM_REACT_LANDED);
                 return;
             }
         } else {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -280,28 +280,28 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Enraku_SpawnAndFade(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Enraku_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Enraku_SpawnAndFade(self, w);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Enraku_OrbitBack(self, w);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Enraku_SpawnAndFade(self, w);
             break;
-        case 8:
+        case ITEM_REACT_LANDED:
             Enraku_SpawnAndFade(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Enraku_Fall(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 o = ItemObject_SpawnWithAlias(0x65, 0xFF);

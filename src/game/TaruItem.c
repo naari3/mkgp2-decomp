@@ -276,7 +276,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             } else {
                 sub->directHit = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -287,7 +287,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             TaruItem_StopRollSE(sub);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -300,7 +300,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOff(self);
             GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
             TaruItem_StopRollSE(sub);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
@@ -313,7 +313,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 Item_HitOff(self);
                 GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
                 TaruItem_StopRollSE(sub);
-                Item_React(self, 7);
+                Item_React(self, ITEM_REACT_WALL);
                 return;
             }
         }
@@ -354,7 +354,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         } else {
             Item_HitOff(self);
             TaruItem_StopRollSE(sub);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] != 0) {
@@ -362,7 +362,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         }
         Item_HitOff(self);
         TaruItem_StopRollSE(sub);
-        Item_React(self, 5);
+        Item_React(self, ITEM_REACT_TIMEOUT);
         return;
     }
 }
@@ -386,21 +386,21 @@ void TaruItem_Dispatch_25(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             TaruItem_ReboundHit(item, state);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             TaruItem_TetherToKart(item, state);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             TaruItem_Shatter(item, state);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             TaruItem_Shatter(item, state);
             break;
-        case 9: TaruItem_OnGroundDriftTick_25(item, state); break;
-        case 5: TaruItem_OnGroundDriftTick_25(item, state); break;
-        case 1: case 2: case 6: case 8: break;
+        case ITEM_REACT_FELL: TaruItem_OnGroundDriftTick_25(item, state); break;
+        case ITEM_REACT_TIMEOUT: TaruItem_OnGroundDriftTick_25(item, state); break;
+        case ITEM_REACT_BLOCKED: case 2: case 6: case 8: break;
         }
         break;
     case ITEM_STATE_DONE:

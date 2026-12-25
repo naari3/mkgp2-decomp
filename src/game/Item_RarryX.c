@@ -105,11 +105,11 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &w->target);
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -118,9 +118,9 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(self, 6);
+                Item_React(self, ITEM_REACT_PUSHED);
             }
         } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             Item_HitOff(self);
@@ -130,10 +130,10 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item80107040_Smoke(self);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
@@ -145,10 +145,10 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
                 Item_Finish(self);
             }
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item80107040_Smoke(self);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
@@ -161,7 +161,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
                 Item_Finish(self);
             }
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item80107040_Smoke(self);
             break;
         }

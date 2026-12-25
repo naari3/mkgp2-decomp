@@ -134,7 +134,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -153,25 +153,25 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
             Item_Stop(self);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         Item_HitOffAndStop(self);
-        Item_React(self, 7);
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOffAndReact(self, 5);
+        Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, 5);
+    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
 
@@ -261,7 +261,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
@@ -281,16 +281,16 @@ void Item_Tick_HigeMissile(ItemObject *self)
                 Item_Explode(self, sub);
             }
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_Explode(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_HigeMissile_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_Explode(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_TickFall(self, sub, &f5a, &f5b);
             break;
         }

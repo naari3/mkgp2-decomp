@@ -114,10 +114,10 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOffKeepTarget(self, &sub->target);
             if (collision != 4) {
                 Item_Stop(self);
-                Item_React(self, 0);
+                Item_React(self, ITEM_REACT_HIT_KART);
                 return;
             }
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -137,24 +137,24 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOff(self);
             if ((int)self->hitSource == 1) {
                 Item_Stop(self);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             Item_Stop(self);
-            Item_HitOffAndReact(self, 7);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
             Item_Stop(self);
-            Item_HitOffAndReact(self, 8);
+            Item_HitOffAndReact(self, ITEM_REACT_LANDED);
             return;
         }
         if (sub->timers[0] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -194,25 +194,25 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             BikuuriBall_Burst(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_BikuuriBall_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             BikuuriBall_Burst(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_BikuuriBall_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             BikuuriBall_Burst(self, sub);
             break;
-        case 8:
+        case ITEM_REACT_LANDED:
             BikuuriBall_Burst(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             BikuuriBall_Burst(self, sub);
             break;
         }

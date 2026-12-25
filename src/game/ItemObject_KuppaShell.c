@@ -201,7 +201,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -213,7 +213,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -225,7 +225,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             } else {
                 Item_HitOffAndStop(self);
                 KuppaShell_StopRollSE(w);
-                Item_React(self, 7);
+                Item_React(self, ITEM_REACT_WALL);
                 return;
             }
         }
@@ -248,13 +248,13 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         } else {
             Item_HitOff(self);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
             Item_HitOff(self);
             KuppaShell_StopRollSE(w);
-            Item_React(self, 5);
+            Item_React(self, ITEM_REACT_TIMEOUT);
             return;
         }
         if (w->seCh < 0) {
@@ -304,21 +304,21 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 3:
+        case ITEM_REACT_TETHER:
             KuppaShell_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             ShellPile_Spawn(self, w);
             Item_Finish(self);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             ShellPile_Spawn(self, w);
             Item_Finish(self);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             KuppaShell_RollFade(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             KuppaShell_RollFade(self, w);
             break;
         }

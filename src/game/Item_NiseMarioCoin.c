@@ -126,7 +126,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         Item_HitOffAndStop(self);
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case 3:
         RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -143,10 +143,10 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     if ((signed char)self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
         if ((signed char)self->hitSource == 1) {
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, &normal, &pos)) {
@@ -253,7 +253,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
@@ -262,7 +262,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
             }
             Item_Finish(self);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (o) {
                 Vec3_Copy(&o->position, &self->position);
@@ -271,10 +271,10 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
             }
             Item_Finish(self);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_NiseMarioCoin_OrbitBack(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_NiseMarioCoin_BobFade(self, sub);
             break;
         }
