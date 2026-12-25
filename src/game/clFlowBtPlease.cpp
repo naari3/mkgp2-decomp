@@ -33,9 +33,9 @@ extern "C" {
 class clRankLog;
 
 #include "game/clGame.h"
-unsigned char IsSyncReached();
+unsigned char IsSyncReached(void);
+int SyncSlot_ApplyCourseChoice(void); /* both as PCBCheck.h has them; that header's PcbSlot_GetByIndex (unsigned char *) clashes with types/PcbLinkSlot.h's */
 #include "game/clFlow.h"
-void SyncSlot_ApplyCourseChoice();
 #include "game/CourseUiTables.h"
 const char *Course_GetName(int, int, int);
 #include "game/TextRenderer_Draw.h"
