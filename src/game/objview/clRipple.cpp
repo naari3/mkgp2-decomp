@@ -92,7 +92,11 @@ struct MorphNode {
          * sizes, node, handles (20 lines); walking h and sz and indexing
          * only the node gives the target's registers and again the copy
          * first (5 lines, with the cursor's step placed last). The loop as
-         * an inline member taking the two arrays is 19 instructions longer. */
+         * an inline member taking the two arrays is 19 instructions longer.
+         * 12-25: everything indexed with the handle, the size and the
+         * node's first array named as references at the top of the loop
+         * body (every subset and order, through `n` or `this`, 32 forms;
+         * the form that fixed clCSSceneAccolade's TripleHolder) differs. */
         cur=(MorphNode *)((uintptr_t)n | (uintptr_t)(void *)n);
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
             cur->original[0]=(*h)->verts;

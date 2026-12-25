@@ -7041,6 +7041,32 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## Cursor registers in a loop over several arrays: name the entries as references first (12-25 02:10Z, fable thread)
+
+A loop that indexes several arrays with one counter (`parts[i]`,
+`table[i]`...) is strength-reduced to one cursor per array, and the
+cursors get their registers in the order the compiler first meets each
+address in the loop body. A hand-walked pointer per table (`pos++`) gets
+its register by declaration order instead, which is why such loops ended
+up as marks with a cast cursor. The natural form that gives "tables first,
+the object's own array last" is the one PairHolder already had: name the
+entries at the top of the loop body,
+
+    for (i = 0; i < 3; i++) {
+        const float &scale = sPumpTrioScale[i];
+        const GtVec &pos = sPumpTrioPos[i];
+        const GtVec &rot = sPumpTrioRot[i];
+        parts[i] = new clCSModel(...);
+        ...
+    }
+
+The references cost no instruction; their order is the register order.
+This removed the mark on TripleHolder::TripleHolder
+(clCSSceneAccolade.cpp) and replaced ObjTrio's three walked pointers with
+the same form. Declared after the first statement, or in another order,
+the registers are permuted. It did not help clRipple's MorphNode (32
+forms): there the difference is a register copy's place, not the order.
+
 ## Item_SetStep; adding an inline to a users-only header is fine (12-25 02:05Z, fable thread)
 
 `item->step = n; item->subStep = 0;` is `Item_SetStep(item, n)` in
