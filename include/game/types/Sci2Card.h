@@ -23,6 +23,29 @@ enum Sci2CardState {
     SCI2CARD_HALTED = 5     /* treated as idle; nothing sets it */
 };
 
+/* Control bytes of the reader's frames: STX len cmd 0 0 0 data... ETX sum. */
+enum Sci2CardCtrl {
+    SCI2_STX = 0x02,
+    SCI2_ETX = 0x03,
+    SCI2_ENQ = 0x05,
+    SCI2_ACK = 0x06
+};
+
+/* The command byte of each sender (Sci2Card::BuildPacket's subCmd). */
+enum Sci2CardCmd {
+    SCI2CMD_RETRY = 0x10,       /* SendCmdRetry */
+    SCI2CMD_SPACE = 0x20,       /* SendCmdSpace */
+    SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions */
+    SCI2CMD_PING = 0x40,        /* SendCmdPing (status) */
+    SCI2CMD_TRACK_WRITE = 0x53, /* SendTrackData */
+    SCI2CMD_PRINT = 0x7A,       /* SendCmdPrint */
+    SCI2CMD_REGISTER = 0x7C,    /* SendCmdRegister */
+    SCI2CMD_LED = 0x7D,         /* SendCmdLedSet */
+    SCI2CMD_EJECT = 0x80,       /* Eject */
+    SCI2CMD_RESET = 0xA0,       /* SendCmdReset */
+    SCI2CMD_CLEANING = 0xB0     /* SendCmdCleaning */
+};
+
 typedef struct Sci2Card {
 #ifdef __cplusplus
     Sci2Card();
