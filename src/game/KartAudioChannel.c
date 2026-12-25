@@ -28,7 +28,7 @@ typedef struct SurfaceSE {
 
 /* .rodata 0x802EDC70..0x802EDD54 */
 /* per-character voice base */
-const int kCharVoiceSeBase[13] = {
+const int kCharVoiceSeBase[CHARA_COUNT] = {
     0xD7, /* CHARA_MARIO */
     0xEC, /* CHARA_LUIGI */
     0x101, /* CHARA_WARIO */

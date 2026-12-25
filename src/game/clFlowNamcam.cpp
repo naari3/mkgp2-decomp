@@ -86,7 +86,7 @@ struct MileageEntry {
 /* clFlowNamcam (0x801C5E00)                                          */
 /* ------------------------------------------------------------------ */
 /* Per-character (title, icon) animation ids, then the mileage frames. */
-static short mileageCharacter[13][2] = {
+static short mileageCharacter[CHARA_COUNT][2] = {
     {0x1cb7,0xc32}, /* CHARA_MARIO */
     {0x1cb8,0xc33}, /* CHARA_LUIGI */
     {0x1cc1,0xc3c}, /* CHARA_WARIO */

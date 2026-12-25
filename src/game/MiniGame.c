@@ -693,7 +693,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7
 }
 
 /* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
-const int g_nokoNokoResultSounds[13][2] = {
+const int g_nokoNokoResultSounds[CHARA_COUNT][2] = {
     { 234, 219 }, /* CHARA_MARIO */
     { 255, 249 }, /* CHARA_LUIGI */
     { 268, 270 }, /* CHARA_WARIO */

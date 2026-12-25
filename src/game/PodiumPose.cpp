@@ -168,7 +168,7 @@ static const char *const sPoseJointFmt[12] = {
 extern "C" {
 /* Defined after the pose joint formats: its one long name, "mspacman",
  * follows their strings in .rodata (the short names go to .sdata2). */
-const char *g_podiumCharacterNames[13] = {
+const char *g_podiumCharacterNames[CHARA_COUNT] = {
     "mario",
     "luigi",
     "wario",

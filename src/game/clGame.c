@@ -6609,17 +6609,17 @@ static inline void KartSlot_Set(int i, int driver, int chr)
 
 int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 {
-    unsigned char used[13];
+    unsigned char used[CHARA_COUNT];
     int i;
     int chr;
 
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < CHARA_COUNT; i++) {
         used[i] = 0;
     }
     used[exclude] = 1;
     for (i = 0; i < count; i++) {
         do {
-            chr = rand() % 13;
+            chr = rand() % CHARA_COUNT;
         } while (used[chr]);
         used[chr] = 1;
         KartSlot_Set(slot, 6, chr);

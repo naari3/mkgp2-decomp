@@ -53,7 +53,7 @@ C_REGION_BEGIN
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
-Vec g_carrotEffectOffsets[13] = {
+Vec g_carrotEffectOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 4.5f, 0.0f },
     { 0.0f, 2.0f, 0.0f },

@@ -12,6 +12,7 @@
  * initializers first in .rodata (SetVisibleAll4Wheels, 84_8c, 88_90), then
  * the ResolveJoints strings, and the inline assert string last. */
 #include "game/types/size_t.h"
+#include "game/GameIds.h"
 
 typedef float Mtx[3][4];
 
@@ -289,7 +290,7 @@ void KartTireFX::SetRightStage(int stage) {
     }
 }
 unsigned char KartTireFX::ResolveJoints(int kind, int mode) {
-    const char *tireSets[13] = {
+    const char *tireSets[CHARA_COUNT] = {
         "sp_tire_set_mario.dat",   "sp_tire_set_luigi.dat",    "sp_tire_set_wario.dat",
         "sp_tire_set_peach.dat",   "sp_tire_set_koopa.dat",    "sp_tire_set_kinopio.dat",
         "sp_tire_set_donkey.dat",  "sp_tire_set_yoshi.dat",    "sp_tire_set_pacman.dat",

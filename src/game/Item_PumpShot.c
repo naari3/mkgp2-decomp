@@ -323,7 +323,7 @@ float g_pumpSwingMax = 1.0471973f;
 float g_pumpAimRadius = 1e+02f;
 float g_pumpAimCone = 0.26179934f;
 int g_pumpChildSpriteClass = 152;
-extern Vec g_pumpMountOffsets[13];
+extern Vec g_pumpMountOffsets[CHARA_COUNT];
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
@@ -645,7 +645,7 @@ void Item_Tick_Pump(ItemObject *self)
 }
 
 /* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */
-Vec g_pumpMountOffsets[13] = {
+Vec g_pumpMountOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f },
     { 0.0f, 2.5f, 0.0f }, { 0.0f, 1.0f, -2.5f }, { 0.0f, 3.0f, 0.0f },
     { 0.0f, 1.5f, -0.5f }, { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f },
