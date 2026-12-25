@@ -65,8 +65,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
 }
 
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+#include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemAlias.h"
@@ -355,13 +354,10 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 extern double sin(double);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *, Vec *);
 static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { SpriteSlot_SetPositionFromVec(slot, &pos); }
 #define SpriteSlot_SetPositionFromVec SpriteSlot_SetPositionFromVec_ByValue
 extern void SpriteSlot_SetRotationQuat(struct SpriteSlot *slot, float x, float y, float z);

@@ -150,12 +150,10 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+#include "game/SpriteSlot.h"
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *e, void *m);
 extern char g_itemCenterJointName[];
 
