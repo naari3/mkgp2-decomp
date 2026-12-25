@@ -59,28 +59,28 @@ static inline int MapCommonCardError(int code) {
     int handled;
     switch (code) {
     case CARDRW_ERR_LINK:
-        g_cardErrorCode = 0x33;
+        g_cardErrorCode = 51; /* shown as E51 */
         handled = 1;
         g_cardErrorAction = 6;
         break;
     case CARDRW_ERR_WRITE:
-        g_cardErrorCode = 0x34;
+        g_cardErrorCode = 52;
         handled = 1;
         g_cardErrorAction = 7;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_JAM:
-        g_cardErrorCode = 0x35;
+        g_cardErrorCode = 53;
         handled = 1;
         g_cardErrorAction = 6;
         break;
     case CARDRW_ERR_PRINTER:
-        g_cardErrorCode = 0x36;
+        g_cardErrorCode = 54;
         handled = 1;
         g_cardErrorAction = 7;
         break;
     case CARDRW_ERR_SYSTEM:
-        g_cardErrorCode = 0x37;
+        g_cardErrorCode = 55;
         handled = 1;
         g_cardErrorAction = 7;
         break;
