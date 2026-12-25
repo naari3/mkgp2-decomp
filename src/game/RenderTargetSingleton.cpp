@@ -38,10 +38,7 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
     0, 0, 0 }, 0
 };
 
-extern void HSD_LObjDeleteCurrentAll(int);
-extern void HSD_LObjAddCurrent(void *rt);
-extern void HSD_LObjRemoveAll(void *rt);
-extern void *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/OrthoCam.h"
 extern void __assert(char *file, int line, char *expr);

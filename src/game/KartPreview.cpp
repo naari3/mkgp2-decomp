@@ -317,10 +317,7 @@ extern unsigned int g_previewLightRefCount;
 extern RenderTargetHolder *g_previewLight;
 extern char g_renderTargetLightDesc[];
 
-extern void HSD_LObjDeleteCurrentAll(int);
-extern void HSD_LObjAddCurrent(void *rt);
-extern void HSD_LObjRemoveAll(void *rt);
-extern void *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 extern void __assert(char *file, int line, char *expr);
 #include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
