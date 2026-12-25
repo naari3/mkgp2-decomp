@@ -59,7 +59,6 @@ void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 #include "game/WrapInRange.h"
 #include "game/CupRoundTable.h"
-int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_IsSelectable(int);
 #include "game/Profiler.h"
 const char *DebugOverlay_GetCupLabel(int);

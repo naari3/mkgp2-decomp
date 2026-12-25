@@ -18,4 +18,21 @@ void YesNo_SetPromptActive(int v);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int YesNo_Close(void);
+int YesNo_Finish(void);
+void YesNo_ShowButtonText(int);
+void clMnYesNoManager_Load(int);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLMNYESNOWINDOW_H */

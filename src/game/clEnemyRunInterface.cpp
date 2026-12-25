@@ -87,9 +87,7 @@ void KartPhysics_AlignToGround(class clEnemyRunInterface *, Vec3 *, PhysicsGroun
 Waypoint *Path_GetWaypointPtr(PathCursor *path, int index);
 }
 
-extern "C" {
 #include "game/clEnemyParam.h"
-}
 
 extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
@@ -210,8 +208,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* 0x801EFFA4..0x801F05A8 (was KartPhysics_UpdateSmoothing.cpp) */
 /* Native reconstruction. */
 
-extern "C" {
-}
 /* The world matrix reset: zero and one are loaded once and stored. */
 static inline void smoothingReset(EnemyRunMatrix &matrix) {
     float zero=0.0f;
@@ -298,11 +294,6 @@ extern "C" {
 #include "game/ThinkBoxCreate.h"
 extern struct clLineManager *g_courseData;
 extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
-float LateralOffset_GetMagnitude(int kart);
-int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
-int RivalPattern_GetAvoidMode(int);
-int RivalPattern_GetAvoidTimer(int);
-float RivalPattern_GetMagnitude(int);
 #include "game/clLineManager.h"
 int PathIndex_AdvanceCircular(PathCursor *path, int delta);
 #ifdef __MWERKS__
@@ -781,8 +772,6 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
  * constant and coloured first (docs/mwcc_internals.md, "Vreg numbering").
  * The extra weak Vec destructor is unowned. */
 
-extern "C" {
-}
 
 template <class V> static inline float MovementLength(const V &v)
 {
@@ -1536,9 +1525,6 @@ static void TravelForward(clEnemyRunInterface *self) {
 
 /* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
 extern "C" {
-extern int EnemyRunChance_Pick(int);
-extern int EnemyRunChance_GetFrames(int);
-extern float EnemyRunChance_GetRate(int);
 void clEnemyRunInterface::PickRunChance() {
     float value;
     int id = EnemyRunChance_Pick(this->kartId);

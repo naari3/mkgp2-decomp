@@ -19,13 +19,13 @@ extern struct FlowObject *VSModeIntro_Ctor(void);
 extern struct FlowObject *VolumeCalibration_Ctor(void);
 extern struct FlowObject *YamanaScene_Create(void);
 extern struct FlowObject *clEzTop_Create(void);
-extern struct FlowObject *clFlashViewer_Create(void);
+#include "game/clFlashViewer.h"
 extern struct FlowObject *clLiveTest_Create(void);
 extern struct FlowObject *clMiyazaki_Create(void);
 extern struct FlowObject *clMiyoshiCardCreate_Ctor(void);
-extern struct FlowObject *clResult_Create(void);
-extern struct FlowObject *clSpriteViewer_Create(void);
-extern struct FlowObject *clYokome_Create(void);
+#include "game/RaceHudTransition.h"
+#include "game/clSpriteViewer.h"
+#include "game/clYokome.h"
 
 const FlowEntry g_sceneDefs[21] = {
     { GameMode_Title_Ctor, "Title", 0x10000 },

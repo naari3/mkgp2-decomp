@@ -47,13 +47,11 @@ void PathFollower::SetWaypointIndex(int index) {
 void PathFollower::AdvanceWaypoint() {
     Waypoint_Advance(this->cursor.get());
 }
+#include "game/clEnemyParam.h"
 extern "C" {
 #include "game/clGame.h"
 extern int g_totalLaps;
 extern const int g_pathFollowerCooldown;
-int PathRule_FindNext(int, int);
-int PathRule_GetKind(int);
-int PathRule_GetPath(int);
 }
 
 static inline void ResetFollower(PathFollower *self)
@@ -204,10 +202,7 @@ PathFollower::PathFollower(KartDriver *owner, int id)
  * const object allows: constants initialised from calls the compiler could
  * not fold. Nothing reads the second.
  */
-extern "C" {
-int PathFollower_GetCooldownSeconds(void);
-int PathFollower_GetCooldown2Seconds(void);
-}
+#include "game/EnemyParamAux.h"
 
 extern const int g_pathFollowerCooldown = PathFollower_GetCooldownSeconds() * 60;
 extern const int g_pathFollowerCooldown2 = PathFollower_GetCooldown2Seconds() * 60;

@@ -64,4 +64,19 @@ void Tween_Set(clCounterInterface *, int, float, float);
 void ItemAliasSprite_Render(ItemAliasSprite *);
 void SpriteHandle_DrawSingleLayer(int);
 }
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+struct MenuWidget;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void __dt__21ItemSelectChildSpriteFv(struct MenuWidget *, int);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

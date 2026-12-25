@@ -40,9 +40,7 @@ void SyncSlot_ApplyCourseChoice();
 const char *Course_GetName(int, int, int);
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteGroupCreate.h"
-unsigned char FaceEffect_IsSlotActive(int);
 #include "game/RankLog.h"
-short FaceEffect_GetEmblemId(int);
 #include "game/FaceEffect.h"
 void RenderObj_ItemStateMachine_Timed(KartDriver *, int, float, float);
 #include "game/LObjList.h"

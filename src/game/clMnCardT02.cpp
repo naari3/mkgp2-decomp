@@ -19,7 +19,6 @@ unsigned char CardSave_Tick();
 int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);
 void MsgPopup_Finish();
-int YesNo_Finish(void);
 #include "game/CardRW_GetSubState.h"
 int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
@@ -27,7 +26,6 @@ int MenuInput_GetDir(clInputInterface *);
 #include "game/UISeHelpers.h"
 void clMnSetting_Destroy();
 struct clMnSetting *clMnSetting_GetInstance();
-int YesNo_Close(void);
 unsigned char YesNo_IsOpen();
 }
 

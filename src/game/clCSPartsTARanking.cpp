@@ -143,13 +143,12 @@ static inline void PanelItem_Tick(PanelItem *p)
 #include "game/types/TaEntry.h"
 #include "game/BootDispatcher.h"
 
+#include "game/GlyphLookup.h"
 extern "C" {
 int TaRecord_GetLastInsertedRank(void);
 #include "game/Backup.h"
 TaEntry *TaRecord_GetEntry_Current(int row);
 #include "game/CourseTables.h"
-int Glyph_GetLargeResource(unsigned short part);
-int Glyph_GetNormalResource(unsigned short ch);
 #include "game/RankLog.h"
 #include "game/CourseUiTables.h"
 #include "game/singleton/RankLog.h"

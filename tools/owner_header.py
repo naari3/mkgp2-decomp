@@ -137,6 +137,7 @@ def plan(owner, own=None, decls=None):
 
 def header_text(guard, names):
     tags = set()
+    incs = set()
     body = []
     for n in sorted(names):
         d = names[n][0]
@@ -147,12 +148,16 @@ def header_text(guard, names):
                 w = m.group(1)
                 if w in BUILTIN or w == n:
                     return m.group(0)
+                if os.path.exists("include/game/types/%s.h" % w):
+                    incs.add(w)         # the shared type header, typedef and all
+                    return m.group(0)
                 tags.add(w)
                 return "struct " + w + m.group(2)
-            return re.sub(r"(?<!struct )\b([A-Z][A-Za-z0-9_]*)(\s*\*)", rep, s)
+            return re.sub(r"(?<!struct )(?<!class )\b([A-Za-z_][A-Za-z0-9_]*)(\s*[*&])", rep, s)
         body.append(tagify(ret) + n + tagify(params))
     out = ["#ifndef " + guard, "#define " + guard, "",
            "/* Declarations of this unit's functions that other units call (written", " * by tools/owner_header.py from the callers' own declarations). */", ""]
+    out += ['#include "game/types/%s.h"' % t for t in sorted(incs)]
     out += ["struct %s;" % t for t in sorted(tags)]
     out += ["", "#ifdef __cplusplus", 'extern "C" {', "#endif", ""] + body + ["", "#ifdef __cplusplus", "}", "#endif", "", "#endif /* %s */" % guard, ""]
     return "\n".join(out)

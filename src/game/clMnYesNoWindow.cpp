@@ -15,8 +15,6 @@ const YesNoPos lbl_806DAAF8 = { 314.0f, 242.0f };
 const float lbl_806DAB00[2] = { 10.0f, 0.0f };
 const float lbl_806DAB08[2] = { 10.0f, 0.0f };
 #include "game/shared_param_table.h"
-extern "C" {
-}
 static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoWindow *>(task);
 }
@@ -236,12 +234,9 @@ extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
  * open/close entry points, option queries and service init/shutdown.
  */
 
+#include "game/clMnPopup.h"
 extern "C" {
 #include "game/Debug.h"
-int YesNo_GetButtonRes(int msg);
-int YesNo_GetButtonResAlt(int msg);
-const char *YesNo_GetText(int msg, int line);
-const char *YesNo_GetTextAlt(int msg, int line);
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
 
 }

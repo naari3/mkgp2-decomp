@@ -32,7 +32,6 @@ void GXBegin(int, int, unsigned short);
 void __assert(const char *, int, const char *);
 #include "dolphin/mtx.h"
 void GXLoadTexMtxImm(const float[3][4], int, int);
-void G2DSprite_GetWrapSize(float *, float *);
 double sin(double);
 double cos(double);
 void GXSetBlendMode(int, int, int, int);

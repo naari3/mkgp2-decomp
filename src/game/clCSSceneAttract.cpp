@@ -94,6 +94,7 @@ struct ListPos {
 #include "game/types/clDrawManager.h"
 #include "game/singleton/DrawManager.h"
 
+#include "game/SpriteGroupCreate.h"
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void Frame_PostDrawOverlay(void);
@@ -123,7 +124,6 @@ int isJapanese(void);
 #include "game/clGame.h"
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
-extern unsigned char IsCardValid(void);
 #include "game/PCBCheck.h"
 float Saturate_Double(float x, float lo, float hi);
 extern unsigned char Sci2Card_GetReceiptTestFlag(void);

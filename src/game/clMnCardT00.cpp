@@ -10,12 +10,9 @@ void operator delete(void *) throw();
 extern "C" {
 extern unsigned char g_yesNoHideButtonText;
 #include "game/clMnYesNoWindow.h"
-void YesNo_ShowButtonText(int);
 int CardErr_CheckCleaning(int, int);
 void MsgPopup_Finish();
-int YesNo_Finish(void);
 int CardErr_CheckPing();
-int YesNo_Close(void);
 unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
 extern const int g_mnProceedButtons;

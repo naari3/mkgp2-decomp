@@ -131,20 +131,16 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
 void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/clEnemyThink.h"
+#include "game/clEnemyThink.h"
 extern "C"{
 extern int g_pseudoRandomCounter;
 #include "game/ThinkBoxCreate.h"
 extern void *g_aiCollisionMgr;
-struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
 void *PathFollower_EnsureGlobalAlloc();
 void PathFollower_EnsureAuxAlloc();
 void EnemyItemTable_GetAux();
 void EnemyParam_GetAux();
-int AI_GetPathId(clEnemyThink *);
-KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
 #include "game/clEnemyParam.h"
-void AI_SetAvoidance(clEnemyThink *, unsigned char);
-void AI_PickRunChance(clEnemyThink *);
 KartDriver *CarObjects_FindByEventType(int, int *);
 }
 #include "game/types/AISystem.h"
@@ -289,16 +285,10 @@ AISystem::~AISystem()
 #pragma opt_propagation reset
 
 /* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
+#include "game/EnemyParamAux.h"
 extern "C"{
 extern int g_totalLaps;
-extern float GetBaseSpeedMin(clEnemyParam *, int, int);
-extern float GetBaseSpeedMax(clEnemyParam *, int, int);
-extern float *EnemyParam_GetKartSpeedScales(void);
 extern void KartController_SetTargetSpeed(struct clEnemyThink *, float, float);
-extern KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
-extern int AI_GetLapDifference(struct clEnemyThink *);
-extern float AI_CalcDistanceSpeedBonus(int, int, int);
-extern float AI_CalcLapSpeedBonus(int, int, int, int);
 static inline void SetSpeed(struct clEnemyThink *ctrl, float min, float max) {
     KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
@@ -321,7 +311,6 @@ static inline float LapBonus(struct clEnemyThink *ctrl, int kart) {
 extern "C"{
 clCarObject *GetPlayerCarBySlot(int);
 void AIItemSlot_UpdateAll();
-int AI_GetCollidedObject(struct clEnemyThink *);
 }
 extern "C"{
 static inline clCarObject *FindLast() {
@@ -387,9 +376,7 @@ void RankingMgr_UpdatePositions(AISystem *self) {
 /* ==== game/AISystem_RenderAll.c (0x801eb91c) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
-extern void *PathFollower_EnsureGlobalAlloc(void);
-extern void PathFollower_Render(void *pf, int arg);
-extern void AI_Render(struct clEnemyThink *kart, int arg);
+#include "game/PathData.h"
 void AISystem_RenderAll(void *self, int arg) {
     int i;
     if (g_gameMode != GAMEMODE_TA) {
@@ -451,13 +438,7 @@ struct AIFramePosition : Vec {
 extern "C"{
 int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 int Path_GetTotalCount(struct PathCursor *path);
-struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
-float clEnemyParam4Player_GetLeadGap(struct clEnemyParam4Player *);
-float clEnemyParam4Player_GetTrailGap(struct clEnemyParam4Player *);
 int GroupBonusRule_Find();
-float GroupBonusRule_GetRadius(int);
-int GroupBonusRule_GetMinCount(int);
-float GroupBonusRule_GetBonus(int);
 }
 static inline void FrameVecSubtract(Vec *v, const Vec *p) {
     v->x -= p->x;
@@ -660,12 +641,6 @@ void clEnemyThinkBoxGrandPrix::Update() {
 /* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
 #include "game/types/AIItemSlot.h"
 extern "C"{
-void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
-void KartController_TimedUpdate(struct clEnemyThink *kart);
-void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
-void AI_SetYaw(struct clEnemyThink *kart, float v);
-void AI_SetPosition(struct clEnemyThink *kart, int v);
-void AI_SetItemRestore(struct clEnemyThink *kart, int v);
 }
 static inline float TuningFactor(int kart) {
     int cup;
@@ -678,8 +653,6 @@ static inline float StartSpeed(int kart) {
     return 10.0f * (1000.0f * TuningFactor(kart));
 }
 extern "C"{
-unsigned char AI_HasItemBoxHit(struct clEnemyThink *);
-void AI_SetItemBoxHit(struct clEnemyThink *, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
 static inline int *ItemList(int kart) {
@@ -718,7 +691,6 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 
 /* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
 extern "C" {
-extern GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
 extern int abs(int);
 extern float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *, int, float, float);
 extern void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *, int);
@@ -898,14 +870,6 @@ static float FollowBonusNear(clEnemyThinkBoxGrandPrix *self, AIPairRecord *recor
 /* ==== game/AI_CalcItemSpeedBonus.c (0x801ea500) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
-extern struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
-extern float clEnemyParam4Player_GetBoostBonus(struct clEnemyParam4Player *);
-extern float clEnemyParam4Player_GetBrakePenalty(struct clEnemyParam4Player *);
-extern int clEnemyParam4Player_GetBonkPenaltyFrames(struct clEnemyParam4Player *);
-extern float clEnemyParam4Player_GetBonkPenalty(struct clEnemyParam4Player *);
-extern int clEnemyParam4Player_GetHitPenaltyFrames(struct clEnemyParam4Player *);
-extern float clEnemyParam4Player_GetHitPenalty(struct clEnemyParam4Player *);
-extern int AI_GetHitCooldown(int kart);
 static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) {
     unsigned long long f = s->mask;
     f |= s->snapshot;
@@ -968,19 +932,10 @@ C_REGION_END
 #include "game/AIItemSlot.h"
 extern "C"{
 extern int g_totalLaps;
-KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
-int AI_GetLapDifference(struct clEnemyThink *);
-unsigned char AI_CheckItemSuppression(int, int, int);
-unsigned char AI_HasItem(struct clEnemyThink *);
-float AI_GetYaw(struct clEnemyThink *);
-int AI_GetItemType(struct clEnemyThink *);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern unsigned char AI_CheckTargetInRange(int, Vec3 *, Vec3 *, float);
 static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec3 from, Vec3 to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
 #define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
-unsigned char AI_RollItemUseProbability(int);
 int GetCourseSectionType(int);
-void AI_UseItem(struct clEnemyThink *, void *);
 }
 static inline void Decrement(int timer, int &result) {
     result = timer;
@@ -1048,10 +1003,6 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
 extern int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
-extern int GroupBonusRule_Find(void);
-extern float GroupBonusRule_GetRadius(int);
-extern int GroupBonusRule_GetMinCount(int);
-extern float GroupBonusRule_GetBonus(int);
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *player, float pz) {
     if (record && record->driver) {
         float *m = KartDriver_GetKartRootMtx(record->driver);
@@ -1175,24 +1126,11 @@ void clEnemyThinkBoxVSsvr::Update() {
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
 extern "C"{
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
-void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
-void KartController_TimedUpdate(struct clEnemyThink *kart);
-void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
-void AI_SetYaw(struct clEnemyThink *kart, float v);
-void AI_SetPosition(struct clEnemyThink *kart, int v);
-void AI_SetItemRestore(struct clEnemyThink *kart, int v);
 }
 extern "C"{
-unsigned char AI_HasItemBoxHit(struct clEnemyThink *);
-void AI_SetItemBoxHit(struct clEnemyThink *, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
 extern "C"{
-int AI_GetPosition(struct clEnemyThink *);
-float AI_GetYawF(struct clEnemyThink *);
-float AI_GetMatrixYaw(struct clEnemyThink *);
-unsigned char AI_IsItemIdle(struct clEnemyThink *);
-KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
 }
 static inline int ItemAt(const int *items, unsigned int index) {
     return items[index];
@@ -1327,16 +1265,10 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
 
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
 extern "C"{
-extern unsigned char AI_HasItem(struct clEnemyThink *);
-extern unsigned char AI_CheckItemSuppression(int, int, int);
-extern float AI_GetYaw(struct clEnemyThink *);
-extern int AI_GetItemType(struct clEnemyThink *);
 #ifdef __MWERKS__
 extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 #endif
-extern unsigned char AI_RollItemUseProbability(int);
 extern int GetCourseSectionType(int);
-extern void AI_UseItem(struct clEnemyThink *, void *);
 void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) {
     clEnemyThink *ctrl = Read_U32[kart];
     AIPairRecord *record = &g_aiPairRecords[kart];
@@ -1463,12 +1395,6 @@ void clEnemyThinkBoxVScli::Update() {
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
-void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
-void KartController_TimedUpdate(struct clEnemyThink *kart);
-void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
-void AI_SetYaw(struct clEnemyThink *kart, float v);
-void AI_SetPosition(struct clEnemyThink *kart, int v);
-void AI_SetItemRestore(struct clEnemyThink *kart, int v);
 }
 void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     struct clEnemyThink *ctrl = Read_U32[kart];
