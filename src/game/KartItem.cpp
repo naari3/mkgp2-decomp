@@ -186,7 +186,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-extern int Object_BindMatrixSource(clNormal3D *obj, Mtx m, HSD_JObj *jobj);
+extern int Object_BindMatrixSource(clNormal3D *self, float (*mtx)[4], HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(clNormal3D *obj);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void ItemObject_WritePositionTo(ItemObject *item, const Vec *position);
