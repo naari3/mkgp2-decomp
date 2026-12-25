@@ -48,7 +48,6 @@ extern const float kTaRankingSlideX[2][3];
 extern int g_cupId;
 extern int g_longRoundFlag;
 class clRankLog;
-extern clRankLog *g_rankLog;
 extern const short kTaRankingCourseAnims[][2];
 
 }

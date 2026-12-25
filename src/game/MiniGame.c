@@ -629,7 +629,6 @@ C_REGION_BEGIN
 
 extern PlayerData g_playerData;
 struct clRankLog;
-extern struct clRankLog *g_rankLog;
 
 #include "game/PlayerDataCard.h"
 #include "game/singleton/RankLog.h"

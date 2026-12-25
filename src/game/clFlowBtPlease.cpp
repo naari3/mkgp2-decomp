@@ -33,7 +33,6 @@ extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_chara
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 class clRankLog;
-extern clRankLog *g_rankLog;
 
 #include "game/clGame.h"
 unsigned char IsSyncReached();

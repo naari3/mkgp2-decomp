@@ -19,7 +19,6 @@ class clRankLog;
 
 extern "C" {
 extern InputState *g_pInputState;
-extern clRankLog *g_rankLog;
 #include "game/RoundResult.h"
 #include "game/FlowPanel.h"
 #include "game/PlayStats.h"

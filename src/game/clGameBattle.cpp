@@ -160,7 +160,6 @@ extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
 class clRankLog;
-extern clRankLog *g_rankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern HudManager* g_raceHud;
 extern PathManager* g_vsPathManager;
@@ -579,7 +578,6 @@ extern PlayerData g_playerData;
 extern unsigned char g_pcbLinkError;
 extern unsigned char g_vsReadySent;
 extern unsigned char g_vsWaitingForReady;
-extern clRankLog *g_rankLog;
 extern int g_finalRacePosition;
 extern float g_raceTimeRemaining;
 extern int g_vsSyncPhase;
