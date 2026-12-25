@@ -44,18 +44,20 @@ int HSD_MtxInverseConcat(Mtx inv, Mtx src, Mtx dest)
 {
     Mtx m;
     f32 det;
-    f32 temp1;
-    f32 temp2;
-    f32 temp3;
-    f32 temp4;
-    f32 temp5;
-    f32 temp6;
-    f32 temp7;
-    f32 temp8;
-    f32 temp9;
-    f32 temp10;
-    f32 temp11;
-    f32 temp12;
+    /* iRC: row R, column C of the inverse of inv (the 3x3 part through the
+     * cofactors, column 3 the inverted translation) */
+    f32 i00;
+    f32 i01;
+    f32 i10;
+    f32 i11;
+    f32 i20;
+    f32 i21;
+    f32 i02;
+    f32 i12;
+    f32 i22;
+    f32 i03;
+    f32 i13;
+    f32 i23;
 
     det = inv[0][0] * inv[1][1] * inv[2][2] + inv[0][1] * inv[1][2] * inv[2][0] +
           inv[0][2] * inv[1][0] * inv[2][1] - inv[2][0] * inv[1][1] * inv[0][2] -
@@ -64,74 +66,74 @@ int HSD_MtxInverseConcat(Mtx inv, Mtx src, Mtx dest)
         return 0;
     }
     det = 1.0f / det;
-    temp1 = ((inv[1][1] * inv[2][2]) - (inv[2][1] * inv[1][2])) * det;
-    temp2 = (-((inv[0][1] * inv[2][2]) - (inv[2][1] * inv[0][2]))) * det;
-    temp3 = (-((inv[1][0] * inv[2][2]) - (inv[2][0] * inv[1][2]))) * det;
-    temp7 = ((inv[0][1] * inv[1][2]) - (inv[1][1] * inv[0][2])) * det;
-    temp4 = ((inv[0][0] * inv[2][2]) - (inv[2][0] * inv[0][2])) * det;
-    temp8 = (-((inv[0][0] * inv[1][2]) - (inv[1][0] * inv[0][2]))) * det;
-    temp5 = ((inv[1][0] * inv[2][1]) - (inv[2][0] * inv[1][1])) * det;
-    temp6 = (-((inv[0][0] * inv[2][1]) - (inv[2][0] * inv[0][1]))) * det;
-    temp9 = ((inv[0][0] * inv[1][1]) - (inv[1][0] * inv[0][1])) * det;
-    temp10 = -((temp7 * inv[2][3]) -
-               (((-temp1) * inv[0][3]) - (temp2 * inv[1][3])));
-    temp11 = -((temp8 * inv[2][3]) -
-               (((-temp3) * inv[0][3]) - (temp4 * inv[1][3])));
-    temp12 = -((temp9 * inv[2][3]) -
-               (((-temp5) * inv[0][3]) - (temp6 * inv[1][3])));
+    i00 = ((inv[1][1] * inv[2][2]) - (inv[2][1] * inv[1][2])) * det;
+    i01 = (-((inv[0][1] * inv[2][2]) - (inv[2][1] * inv[0][2]))) * det;
+    i10 = (-((inv[1][0] * inv[2][2]) - (inv[2][0] * inv[1][2]))) * det;
+    i02 = ((inv[0][1] * inv[1][2]) - (inv[1][1] * inv[0][2])) * det;
+    i11 = ((inv[0][0] * inv[2][2]) - (inv[2][0] * inv[0][2])) * det;
+    i12 = (-((inv[0][0] * inv[1][2]) - (inv[1][0] * inv[0][2]))) * det;
+    i20 = ((inv[1][0] * inv[2][1]) - (inv[2][0] * inv[1][1])) * det;
+    i21 = (-((inv[0][0] * inv[2][1]) - (inv[2][0] * inv[0][1]))) * det;
+    i22 = ((inv[0][0] * inv[1][1]) - (inv[1][0] * inv[0][1])) * det;
+    i03 = -((i02 * inv[2][3]) -
+               (((-i00) * inv[0][3]) - (i01 * inv[1][3])));
+    i13 = -((i12 * inv[2][3]) -
+               (((-i10) * inv[0][3]) - (i11 * inv[1][3])));
+    i23 = -((i22 * inv[2][3]) -
+               (((-i20) * inv[0][3]) - (i21 * inv[1][3])));
 
     if (inv == dest || src == dest) {
         m[0][0] =
-            temp7 * src[2][0] + (temp1 * src[0][0] + temp2 * src[1][0]);
+            i02 * src[2][0] + (i00 * src[0][0] + i01 * src[1][0]);
         m[0][1] =
-            temp7 * src[2][1] + (temp1 * src[0][1] + temp2 * src[1][1]);
+            i02 * src[2][1] + (i00 * src[0][1] + i01 * src[1][1]);
         m[0][2] =
-            temp7 * src[2][2] + (temp1 * src[0][2] + temp2 * src[1][2]);
-        m[0][3] = temp7 * src[2][3] +
-                  (temp1 * src[0][3] + temp2 * src[1][3]) + temp10;
+            i02 * src[2][2] + (i00 * src[0][2] + i01 * src[1][2]);
+        m[0][3] = i02 * src[2][3] +
+                  (i00 * src[0][3] + i01 * src[1][3]) + i03;
         m[1][0] =
-            temp8 * src[2][0] + (temp3 * src[0][0] + temp4 * src[1][0]);
+            i12 * src[2][0] + (i10 * src[0][0] + i11 * src[1][0]);
         m[1][1] =
-            temp8 * src[2][1] + (temp3 * src[0][1] + temp4 * src[1][1]);
+            i12 * src[2][1] + (i10 * src[0][1] + i11 * src[1][1]);
         m[1][2] =
-            temp8 * src[2][2] + (temp3 * src[0][2] + temp4 * src[1][2]);
-        m[1][3] = temp8 * src[2][3] +
-                  (temp3 * src[0][3] + temp4 * src[1][3]) + temp11;
+            i12 * src[2][2] + (i10 * src[0][2] + i11 * src[1][2]);
+        m[1][3] = i12 * src[2][3] +
+                  (i10 * src[0][3] + i11 * src[1][3]) + i13;
         m[2][0] =
-            temp9 * src[2][0] + (temp5 * src[0][0] + temp6 * src[1][0]);
+            i22 * src[2][0] + (i20 * src[0][0] + i21 * src[1][0]);
         m[2][1] =
-            temp9 * src[2][1] + (temp5 * src[0][1] + temp6 * src[1][1]);
+            i22 * src[2][1] + (i20 * src[0][1] + i21 * src[1][1]);
         m[2][2] =
-            temp9 * src[2][2] + (temp5 * src[0][2] + temp6 * src[1][2]);
-        m[2][3] = temp9 * src[2][3] +
-                  (temp5 * src[0][3] + temp6 * src[1][3]) + temp12;
+            i22 * src[2][2] + (i20 * src[0][2] + i21 * src[1][2]);
+        m[2][3] = i22 * src[2][3] +
+                  (i20 * src[0][3] + i21 * src[1][3]) + i23;
 
         PSMTXCopy(m, dest);
     } else {
         dest[0][0] =
-            temp7 * src[2][0] + (temp1 * src[0][0] + temp2 * src[1][0]);
+            i02 * src[2][0] + (i00 * src[0][0] + i01 * src[1][0]);
         dest[0][1] =
-            temp7 * src[2][1] + (temp1 * src[0][1] + temp2 * src[1][1]);
+            i02 * src[2][1] + (i00 * src[0][1] + i01 * src[1][1]);
         dest[0][2] =
-            temp7 * src[2][2] + (temp1 * src[0][2] + temp2 * src[1][2]);
-        dest[0][3] = temp7 * src[2][3] +
-                     (temp1 * src[0][3] + temp2 * src[1][3]) + temp10;
+            i02 * src[2][2] + (i00 * src[0][2] + i01 * src[1][2]);
+        dest[0][3] = i02 * src[2][3] +
+                     (i00 * src[0][3] + i01 * src[1][3]) + i03;
         dest[1][0] =
-            temp8 * src[2][0] + (temp3 * src[0][0] + temp4 * src[1][0]);
+            i12 * src[2][0] + (i10 * src[0][0] + i11 * src[1][0]);
         dest[1][1] =
-            temp8 * src[2][1] + (temp3 * src[0][1] + temp4 * src[1][1]);
+            i12 * src[2][1] + (i10 * src[0][1] + i11 * src[1][1]);
         dest[1][2] =
-            temp8 * src[2][2] + (temp3 * src[0][2] + temp4 * src[1][2]);
-        dest[1][3] = temp8 * src[2][3] +
-                     (temp3 * src[0][3] + temp4 * src[1][3]) + temp11;
+            i12 * src[2][2] + (i10 * src[0][2] + i11 * src[1][2]);
+        dest[1][3] = i12 * src[2][3] +
+                     (i10 * src[0][3] + i11 * src[1][3]) + i13;
         dest[2][0] =
-            temp9 * src[2][0] + (temp5 * src[0][0] + temp6 * src[1][0]);
+            i22 * src[2][0] + (i20 * src[0][0] + i21 * src[1][0]);
         dest[2][1] =
-            temp9 * src[2][1] + (temp5 * src[0][1] + temp6 * src[1][1]);
+            i22 * src[2][1] + (i20 * src[0][1] + i21 * src[1][1]);
         dest[2][2] =
-            temp9 * src[2][2] + (temp5 * src[0][2] + temp6 * src[1][2]);
-        dest[2][3] = temp9 * src[2][3] +
-                     (temp5 * src[0][3] + temp6 * src[1][3]) + temp12;
+            i22 * src[2][2] + (i20 * src[0][2] + i21 * src[1][2]);
+        dest[2][3] = i22 * src[2][3] +
+                     (i20 * src[0][3] + i21 * src[1][3]) + i23;
     }
     return 1;
 }
@@ -311,8 +313,8 @@ void HSD_MkRotationMtx(Mtx m, Vec3* rot)
     f32 cosY;
     f32 sinZ;
     f32 cosZ;
-    f32 temp1;
-    f32 temp2;
+    f32 sinXsinY;
+    f32 cosXsinY;
 
     sinX = sin(rot->x);
     cosX = cos(rot->x);
@@ -321,16 +323,16 @@ void HSD_MkRotationMtx(Mtx m, Vec3* rot)
     sinZ = sin(rot->z);
     cosZ = cos(rot->z);
 
-    temp1 = sinX * sinY;
+    sinXsinY = sinX * sinY;
     m[0][0] = cosY * cosZ;
     m[1][0] = cosY * sinZ;
     m[2][0] = -sinY;
-    temp2 = cosX * sinY;
-    m[0][1] = (cosZ * temp1) - (cosX * sinZ);
-    m[1][1] = (sinZ * temp1) + (cosX * cosZ);
+    cosXsinY = cosX * sinY;
+    m[0][1] = (cosZ * sinXsinY) - (cosX * sinZ);
+    m[1][1] = (sinZ * sinXsinY) + (cosX * cosZ);
     m[2][1] = sinX * cosY;
-    m[0][2] = (cosZ * temp2) + (sinX * sinZ);
-    m[1][2] = (sinZ * temp2) - (sinX * cosZ);
+    m[0][2] = (cosZ * cosXsinY) + (sinX * sinZ);
+    m[1][2] = (sinZ * cosXsinY) - (sinX * cosZ);
     m[2][2] = cosX * cosY;
     m[0][3] = 0;
     m[1][3] = 0;
@@ -346,53 +348,55 @@ static inline f32 HSD_SafeInv(f32 x)
     }
 }
 
-void HSD_MtxSRT(Mtx m, Vec3* vec1, Vec3* vec2, Vec3* vec3, Vec3* vec4)
+void HSD_MtxSRT(Mtx m, Vec3* scale, Vec3* rot, Vec3* trans, Vec3* parentScale)
 {
-    f32 vec1x_2;
-    f32 vec1y_2;
-    f32 vec1z_2;
-    f32 vec1x_1;
-    f32 vec1y_1;
-    f32 vec1z_1;
-    f32 vec1x;
-    f32 vec1y;
-    f32 vec1z;
-    f32 sinX = mk_sinf(vec2->x);
-    f32 cosX = mk_cosf(vec2->x);
-    f32 sinY = mk_sinf(vec2->y);
-    f32 cosY = mk_cosf(vec2->y);
-    f32 sinZ = mk_sinf(vec2->z);
-    f32 cosZ = mk_cosf(vec2->z);
+    /* sN: the scale used for row N, corrected by the parent scale of the
+     * other two axes (the compensation of a non-uniform parent scale) */
+    f32 sx0;
+    f32 sy0;
+    f32 sz0;
+    f32 sx1;
+    f32 sy1;
+    f32 sz1;
+    f32 sx2;
+    f32 sy2;
+    f32 sz2;
+    f32 sinX = mk_sinf(rot->x);
+    f32 cosX = mk_cosf(rot->x);
+    f32 sinY = mk_sinf(rot->y);
+    f32 cosY = mk_cosf(rot->y);
+    f32 sinZ = mk_sinf(rot->z);
+    f32 cosZ = mk_cosf(rot->z);
 
-    vec1x_2 = vec1x_1 = vec1x = vec1->x;
-    vec1y_2 = vec1y_1 = vec1y = vec1->y;
-    vec1z_2 = vec1z_1 = vec1z = vec1->z;
+    sx0 = sx1 = sx2 = scale->x;
+    sy0 = sy1 = sy2 = scale->y;
+    sz0 = sz1 = sz2 = scale->z;
 
-    if (vec4 != NULL) {
-        f32 temp1 = HSD_SafeInv(vec4->x);
-        f32 temp2 = HSD_SafeInv(vec4->y);
-        f32 temp3 = HSD_SafeInv(vec4->z);
+    if (parentScale != NULL) {
+        f32 invPX = HSD_SafeInv(parentScale->x);
+        f32 invPY = HSD_SafeInv(parentScale->y);
+        f32 invPZ = HSD_SafeInv(parentScale->z);
 
-        vec1y_2 *= vec4->y * temp1;
-        vec1z_2 *= vec4->z * temp1;
-        vec1x_1 *= vec4->x * temp2;
-        vec1z_1 *= vec4->z * temp2;
-        vec1x *= vec4->x * temp3;
-        vec1y *= vec4->y * temp3;
+        sy0 *= parentScale->y * invPX;
+        sz0 *= parentScale->z * invPX;
+        sx1 *= parentScale->x * invPY;
+        sz1 *= parentScale->z * invPY;
+        sx2 *= parentScale->x * invPZ;
+        sy2 *= parentScale->y * invPZ;
     }
 
-    m[0][0] = cosZ * (vec1x_2 * cosY);
-    m[1][0] = sinZ * (vec1x_1 * cosY);
-    m[2][0] = -vec1x * sinY;
-    m[0][1] = vec1y_2 * ((cosZ * (sinX * sinY)) - (cosX * sinZ));
-    m[1][1] = vec1y_1 * ((sinZ * (sinX * sinY)) + (cosX * cosZ));
-    m[2][1] = cosY * (vec1y * sinX);
-    m[0][2] = vec1z_2 * ((cosZ * (cosX * sinY)) + (sinX * sinZ));
-    m[1][2] = vec1z_1 * ((sinZ * (cosX * sinY)) - (sinX * cosZ));
-    m[2][2] = cosY * (vec1z * cosX);
-    m[0][3] = vec3->x;
-    m[1][3] = vec3->y;
-    m[2][3] = vec3->z;
+    m[0][0] = cosZ * (sx0 * cosY);
+    m[1][0] = sinZ * (sx1 * cosY);
+    m[2][0] = -sx2 * sinY;
+    m[0][1] = sy0 * ((cosZ * (sinX * sinY)) - (cosX * sinZ));
+    m[1][1] = sy1 * ((sinZ * (sinX * sinY)) + (cosX * cosZ));
+    m[2][1] = cosY * (sy2 * sinX);
+    m[0][2] = sz0 * ((cosZ * (cosX * sinY)) + (sinX * sinZ));
+    m[1][2] = sz1 * ((sinZ * (cosX * sinY)) - (sinX * cosZ));
+    m[2][2] = cosY * (sz2 * cosX);
+    m[0][3] = trans->x;
+    m[1][3] = trans->y;
+    m[2][3] = trans->z;
 }
 
 void HSD_MtxSRTQuat(Mtx m, Vec3* s, Quaternion* r, Vec3* t, Vec3* ps)
