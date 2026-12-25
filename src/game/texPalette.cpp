@@ -16,7 +16,7 @@ extern "C" {
 unsigned int g_texPaletteTotalLoadedSize;
 #include "game/OSAlloc_Game.h"
 /* 1: palette files are compressed */
-extern const unsigned char g_texPaletteCompressed;
+#include "game/texconfig.h"
 
 int sprintf(char *dst, const char *fmt, ...);
 int DVDOpen(const char *, DVDFileInfo *);
