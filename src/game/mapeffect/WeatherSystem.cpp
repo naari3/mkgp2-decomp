@@ -25,7 +25,6 @@ extern float PSVECSquareMag(const Vec *);
 extern float Vec3_Magnitude(const Vec *);
 extern void Vec3_Normalize(const Vec *, Vec *);
 extern float Vec3_Dot(const Vec *, const Vec *);
-extern float Saturate_Double(float, float, float);
 extern int clStream_setVolume(unsigned int id, unsigned char vol);
 #include "game/StrPcbDevice.h"
 extern unsigned char ClSound_PlayBgmStream(int, int);
