@@ -7144,6 +7144,12 @@ before), then tools/fix_at_keys.py on the users and a full link:
   foldable: the eye / interest / ItemObjectManager_Update /
   VfxSlotMgr_Update(eye, target) run, with locals in the inline or with
   the caller's eye and target by address.
+- `Scene_DrawTransparentAndFog(&scene)` (game/SceneDrawInline.h, 11 units)
+  is a template over the camera type: the scenes' camera members have
+  different types, and a template is the one way to take the member by
+  address for all of them. clCGameKP's three copies stay: folded, its Draw
+  changes in main.dol (3 words) while the object's .text compares equal,
+  so check the linked dol, not only the object.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
