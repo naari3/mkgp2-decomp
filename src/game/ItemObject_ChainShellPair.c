@@ -564,9 +564,6 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 

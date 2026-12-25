@@ -1000,10 +1000,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         }
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds

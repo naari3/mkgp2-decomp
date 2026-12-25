@@ -382,9 +382,6 @@ void Item_Tick_OjamaFrame(ItemObject *self)
             sub->fx->slot.alpha = 0.0f;
         }
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 

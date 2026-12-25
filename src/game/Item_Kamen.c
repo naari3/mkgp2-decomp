@@ -397,8 +397,5 @@ void Item_Tick_Kamen(ItemObject *self)
     Matrix4_PreMultiplyRotY(yaw, m.m, m.m);
     Mtx44_Translate(m.m, m.m, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m.m);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }

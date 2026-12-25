@@ -290,8 +290,5 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         Vec3_Copy(&fx->pos, &wp);
         Effect_Burst_Res8F_Update(fx);
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }

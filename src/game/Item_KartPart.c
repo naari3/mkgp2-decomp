@@ -508,9 +508,6 @@ void Item_Tick_KartPart(ItemObject *self)
         }
     }
     DrawEffect_ApplyScaleAndIntensity(w->fx2, jp, self->scale, self->sprite.alpha);
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    ItemObject_TickTimers(w->timers);
 }
 

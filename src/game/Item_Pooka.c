@@ -391,9 +391,6 @@ void Item_Tick_Pooka(ItemObject *self)
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_left_reg_chn2_joint", s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_light_reg_chn3_joint", s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_tail_chn1_joint", s, s, s);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 

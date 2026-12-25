@@ -296,10 +296,7 @@ void Item_Tick_PumpShot(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
@@ -655,10 +652,7 @@ void Item_Tick_Pump(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */

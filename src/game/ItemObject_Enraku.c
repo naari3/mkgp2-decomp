@@ -370,9 +370,6 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, 0.0f);
         }
     }
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    ItemObject_TickTimers(w->timers);
 }
 

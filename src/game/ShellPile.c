@@ -197,10 +197,7 @@ void ShellPilePiece_Tick(ItemObject *self)
     Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
     Mtx44_Translate(m, m, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    ItemObject_TickTimers(w->timers);
 }
 
 /* ShellPile_Spawn (0x800DF974): breaks a shell-type item (by its kind)

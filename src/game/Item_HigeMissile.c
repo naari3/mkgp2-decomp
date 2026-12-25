@@ -335,9 +335,6 @@ void Item_Tick_HigeMissile(ItemObject *self)
         DbgScene_CopyMatrix3x4Transpose(&m34, m.m);
         VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, &m34);
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
