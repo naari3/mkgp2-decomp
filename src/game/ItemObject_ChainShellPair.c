@@ -200,12 +200,12 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         case 1:
             switch (self->sprite.anim) {
             case 1:
-                if (self->sprite.state == 1) {
+                if (self->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(self, 2);
                 }
                 break;
             case 2:
-                if (self->sprite.state == 1) {
+                if (self->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(self, 3);
                     sub->phase = 1;
                 }
@@ -245,7 +245,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 }
                 self->mode++;
             case 1:
-                if (self->sprite.state == 1) {
+                if (self->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(self, 5);
                 }
                 break;

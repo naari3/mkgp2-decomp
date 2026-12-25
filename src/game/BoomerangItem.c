@@ -99,7 +99,7 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
             break;
         case 2:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
-            if (hand->sprite.state == 1) {
+            if (hand->sprite.state == SPRITE_ANIM_DONE) {
                 ItemTracker_SetTrackPhase(hand, 0);
                 hand->boomerangReturn.state = 0;
             }
@@ -340,7 +340,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 x = w->sub->sprite.frame;
                 k = Boomerang_LaunchAndTickStateMachine_rodata_80330794;
                 PaceKey_Eval(&k, x, &w->pace);
-                if (w->sub->sprite.state == 1) {
+                if (w->sub->sprite.state == SPRITE_ANIM_DONE) {
                     w->timers[0] = 0;
                 }
             }

@@ -421,7 +421,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         }
         break;
     case 4:
-        if (self->sprite.state == 1) {
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
             self->subStep = 2;
         }
         break;

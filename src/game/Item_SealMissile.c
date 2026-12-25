@@ -657,7 +657,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             w->timers[1] = 0;
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }

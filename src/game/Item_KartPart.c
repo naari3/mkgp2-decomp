@@ -273,7 +273,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             VfxEffect_InitVariantAndResetPos(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
                 self->subStep++;
             }

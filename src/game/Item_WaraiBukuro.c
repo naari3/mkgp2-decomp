@@ -214,7 +214,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
             if (0.785398f < w->u18.amplitude) {
                 w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
             }
-            if (self->sprite.state == 2) {
+            if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             }
             break;
@@ -222,7 +222,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
             if (w->u18.amplitude < 1.3089967f) {
                 w->u18.amplitude = BuildOrientationFromYaw(0.034906577f + w->u18.amplitude);
             }
-            if (self->sprite.state == 2) {
+            if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             }
             break;

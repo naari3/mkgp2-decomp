@@ -127,10 +127,10 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
         SoundMgr_PlaySE_Positional(0x88, &se1, 0);
         self->step++;
     case 1:
-        if (self->sprite.state == 1) {
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 3);
         }
-        if (sub->timers[0] == 0 && self->sprite.state == 2) {
+        if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
             se2 = self->position;
             SoundMgr_PlaySE_Positional(0x88, &se2, 0);
             Item_StartSpriteAnim(self, 4);
@@ -292,7 +292,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             sub->timers[1] = 0;
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 1);
                 self->subStep++;
             }

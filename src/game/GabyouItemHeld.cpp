@@ -558,7 +558,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
                     }
                     SoundMgr_PlaySE_Positional(0x98, item->position, 0);
                 }
-                if ((int)item->sprite.state == 1) {
+                if ((int)item->sprite.state == SPRITE_ANIM_DONE) {
                     SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 2, 0.0f);
                     SpriteSlot_SetScale(&item->sprite, 1.0f);
                 }

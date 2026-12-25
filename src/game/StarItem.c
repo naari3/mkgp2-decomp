@@ -222,13 +222,13 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             }
             break;
         case 2:
-            if (item->sprite.state == 1) {
+            if (item->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(item, 5);
                 item->subStep++;
             }
             break;
         case 3:
-            if (item->sprite.state == 1) {
+            if (item->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(item, 6);
                 work->timers[0] = 20;
                 item->subStep++;
@@ -443,7 +443,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             work->timers[1] = 0;
             item->subStep++;
         case 1:
-            if (item->sprite.state == 1) {
+            if (item->sprite.state == SPRITE_ANIM_DONE) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 2, 0.0f);
                 SpriteSlot_SetScale(&item->sprite, 2.0f);
                 item->subStep++;

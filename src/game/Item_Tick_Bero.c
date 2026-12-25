@@ -36,7 +36,7 @@ void Item_Tick_Bero(ItemObject *self)
             if (10.0f == self->sprite.frame) {
                 SoundMgr_PlaySE_Positional(0xB8, self->position, 0);
             }
-            if (self->sprite.state == 2) {
+            if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.animated = 0;
             }
         }

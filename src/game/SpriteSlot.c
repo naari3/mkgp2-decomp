@@ -377,7 +377,7 @@ static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot)
     }
     e = SpriteSlot_GetAnim(slot);
     switch (slot->state) {
-    case 0:
+    case SPRITE_ANIM_PLAYING:
         slot->frame += slot->speed;
         len = e->end - e->start;
         if (slot->frame < 0.0f) {
@@ -390,13 +390,13 @@ static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot)
         if (len <= slot->frame) {
             slot->frame = len;
             if (e->loop == 0) {
-                slot->state = 2;
+                slot->state = SPRITE_ANIM_WRAP;
             } else {
-                slot->state = 1;
+                slot->state = SPRITE_ANIM_DONE;
             }
         }
         break;
-    case 2:
+    case SPRITE_ANIM_WRAP:
         SpriteSlot_SetAnimFrame(slot, slot->anim, 0.0f);
         break;
     }
@@ -444,7 +444,7 @@ static inline void SpriteSlot_SelectRow(SpriteSlot *self, int row, float offset)
     frame = offset + g_itemDescriptorTable[self->cls].anims[self->anim].start;
     if (g_itemDescriptorTable[self->cls].anims[self->anim].end < frame)
         frame = g_itemDescriptorTable[self->cls].anims[self->anim].end;
-    self->state = 0;
+    self->state = SPRITE_ANIM_PLAYING;
     self->frame = frame - g_itemDescriptorTable[self->cls].anims[self->anim].start;
 }
 

@@ -42,7 +42,7 @@ static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *
 
 static inline void Item_CheckOpenAnim(ItemObject *self)
 {
-    if (self->sprite.state == 1) {
+    if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 2);
     }
 }
@@ -169,7 +169,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[1] = 0;
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }

@@ -322,7 +322,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         Item_PropagateHitToAllDrivers(self, sub->driver);
         self->step++;
     case 1:
-        if (self->sprite.state == 1) {
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
             sub->timers[0] = 180;
             Item_StartSpriteAnim(self, 2);
             sub->applyTransform = 1;
