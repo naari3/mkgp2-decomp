@@ -123,7 +123,6 @@ float SB_Radians(float degrees) {
 
 
 #include "game/StrPcbDevice.h"
-void Mtx34_Orthonormalize(float (*m)[4]);
 
 static inline void CopyPosition(Vec3f *dst, const Vec3f *src)
 {
@@ -202,12 +201,10 @@ void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 #include "game/Mtx4x4_TransposeTo4x3.h"
-/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-unsigned int PSMTXInverse(float (*src)[4], float (*dst)[4]);
-void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
+#include "game/types/mtx_fns.h"
 void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);
 #include "game/Terrain.h"
-void __assert(const char *file, int line, const char *expr);
+#include "sysdolphin/baselib/debug.h"
 #include "game/types/math_fns.h"
 
 /* --- extern decls: sda21-referenced data --- */

@@ -31,7 +31,7 @@ struct DrawEffect;
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
-extern void ItemHitRegistry_AddEntry(void *self, int phase);
+extern void ItemHitRegistry_AddEntry(void *self, int phase); /* the call passes a second argument that the definition, int ItemHitRegistry_AddEntry(HitItem *), does not read */
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 #include "game/SoundMgr_SE.h"
 

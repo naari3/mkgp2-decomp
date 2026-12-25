@@ -21,7 +21,7 @@ struct HSD_Shadow {
 };
 
 extern "C" {
-void __assert(const char *file, int line, const char *cond);
+#include "sysdolphin/baselib/debug.h"
 #include "game/Debug.h"
 HSD_Shadow *HSD_ShadowAlloc(void);
 void HSD_ShadowSetSize(HSD_Shadow *shadow, unsigned short w, unsigned short h);

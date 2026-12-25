@@ -14,6 +14,10 @@ extern "C" {
 #ifndef CLDRAWMANAGER_OWNER /* the callers' view; clDrawManager.cpp defines it as `DrawManager *DrawManager_GetOrCreate()` */
 void DrawManager_GetOrCreate(void);
 #endif
+#ifndef CLDRAWMANAGER_OWNER /* the callers' view; the definitions take `DrawManager *self, DrawCallback callback` */
+int clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
+int clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
+#endif
 void clDrawMan_Buckets_Dispatch(struct clDrawManager *self);
 void clDrawMan_Buckets_Reset(struct clDrawManager *self);
 void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);

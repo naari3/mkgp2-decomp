@@ -22,10 +22,9 @@
 #include "game/ItemHitInline.h"
 struct KartDriver;
 struct Vec;
-extern void Item_ComputeBiasedTargetPos(struct Vec *dst, Vec *pos, struct KartDriver *target);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
 extern void Vec3_OrthoProjectThenScaleByLen(struct Vec *dst, Vec *v, Vec *n);
-extern void SpriteSlot_Container_Free(struct ItemObject *);
+extern void SpriteSlot_Container_Free(struct ItemObject *); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
@@ -312,7 +311,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimers(sub->timers);
 }
 
-extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
+extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *)); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 #include "game/Item_WaraiBukuro.h"
 
 void Item_Tick_KannsyakuDama(ItemObject *self)

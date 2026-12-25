@@ -717,7 +717,7 @@ struct InputManager;
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
 #ifdef __MWERKS__
-extern void VfxSlotMgr_Update(Vec position, Vec target);
+extern void VfxSlotMgr_Update(Vec position, Vec target); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);
@@ -859,9 +859,7 @@ extern "C" {
 #endif
 #include "game/ItemEffectBus.h"
 #include "game/StrPcbDevice.h"
-extern float Vec3_Dot(const Vec *a, const Vec *b);
-extern void Vec3_Normalize(const Vec *v, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
-extern void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+#include "game/types/mtx_fns.h"
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
@@ -970,7 +968,6 @@ extern "C++" void RIRival::Update() {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float PSVECSquareMag(const Vec *v);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -1335,7 +1332,6 @@ extern "C++" void RIRival::Tactics() {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float Vec3_Magnitude(const Vec *v);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -1426,7 +1422,7 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
-extern void VfxSlotMgr_Shutdown();
+extern void VfxSlotMgr_Shutdown(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
 
 /* --- extern decls: sda21-referenced data --- */
 extern class clLineManager *g_courseData;
@@ -1530,7 +1526,7 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
-extern void CourseObjectManager_Init();
+extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "sysdolphin/baselib/lobj.h"

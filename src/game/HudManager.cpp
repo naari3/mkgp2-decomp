@@ -164,7 +164,7 @@ void HudManager::DrawMasked(unsigned int mask) {
             switch (style) {
             case 0:
                 SpriteHandle_DrawSingleLayer(5);
-                ((clCSResultGP *)t)->DrawModels();
+                static_cast<clCSResultGP *>(t)->DrawModels(); /* task 0x10 is the result scene */
                 SpriteHandle_DrawSingleLayer(6);
                 break;
             case 2:

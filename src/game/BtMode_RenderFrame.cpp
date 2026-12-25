@@ -42,7 +42,7 @@ extern class clCarObject *g_taGhostCar;
 #include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
-void HSD_StateInvalidate(int mask);
+#include "sysdolphin/baselib/state.h"
 }
 
 static inline struct clDrawManager *DrawMan(void)

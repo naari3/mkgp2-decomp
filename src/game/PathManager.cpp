@@ -517,7 +517,7 @@ int PathManager_UpdateAll(UpdateManager *self)
     return count;
 }
 
-extern int abs(int x);
+#include "MSL_C/arith.h"
 
 /* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
 extern "C++" int PathManager::CompareKartProgress(int a, int b)

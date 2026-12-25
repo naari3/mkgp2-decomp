@@ -18,6 +18,7 @@ typedef void (*DVDLowCallback)(u32 intType);
 typedef void (*DVDDoneReadCallback)(s32, DVDFileInfo*);
 typedef void (*DVDOptionalCommandChecker)(DVDCommandBlock* block, DVDLowCallback callback);
 
+// Drive information (size 0x20). The TRK units build against this copy of the SDK headers, not include/dolphin.
 typedef struct DVDDriveInfo {
 	u16 revisionLevel; // _00
 	u16 deviceCode;    // _02

@@ -13,8 +13,7 @@ extern "C" {
 #include "game/types/Vec.h"
 
 
-extern void PSMTXCopy(const float src[3][4], float dst[3][4]); /* SDK; dolphin headers need MSL C */
-extern void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst); /* SDK; dolphin headers need MSL C */
+#include "game/types/mtx_fns.h"
 #include "game/DemoKartScene.h"
 #include "game/clGame.h"
 

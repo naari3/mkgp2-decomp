@@ -100,7 +100,7 @@ void DetermineTitle(unsigned char mode);
 extern char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
 #include "game/BootDispatcher.h"
-extern int sprintf(char *buf, const char *fmt, ...);
+#include "game/types/str_fns.h"
 #include "game/types/mem_fns.h"
 #include "game/MemoryManager_Alloc.h"
 
@@ -330,7 +330,7 @@ TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
 int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
-extern long long OSGetTime(void);
+#include "game/os_time.h"
 extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td);
 #include "game/Backup.h"
 extern int wcscmp(const void *a, const void *b);

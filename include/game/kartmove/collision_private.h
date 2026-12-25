@@ -51,9 +51,5 @@ extern "C" {
 float Saturate_Double(float, float, float);
 double cos(double);
 double sin(double);
-extern const float lbl_806D9700, lbl_806D9704;
-extern const float lbl_806D9718, lbl_806D971C, lbl_806D9720, lbl_806D9724;
-extern const float lbl_806D9728, lbl_806D972C, lbl_806D9730, lbl_806D9734, lbl_806D9738;
-extern const double lbl_806D96F0;
 }
 #endif

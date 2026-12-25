@@ -13,16 +13,16 @@
 #include "game/ItemTracker.h"
 
 
-extern int SoundMgr_CountActiveSEInstances(int se);
+extern int SoundMgr_CountActiveSEInstances(int se); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
+extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
 #endif
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
-extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
+extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 

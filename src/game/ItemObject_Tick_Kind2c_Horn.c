@@ -37,12 +37,8 @@ ScaleKey g_hornScaleKeys[2][3] = {
         { { 0.0f, 5.0f, 10.0f, 12.0f, 15.0f }, { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f } },
     },
 };
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
+#include "game/SpriteSlot.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsigned char *name, float x, float y, float z);
 #ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
@@ -144,8 +140,8 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
 
             }
         }
-        SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn5_joint", scale[0], scale[1], scale[2]);
-        SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn6_joint", scale[3], scale[4], scale[5]);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "horn_chn5_joint", scale[0], scale[1], scale[2]);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "horn_chn6_joint", scale[3], scale[4], scale[5]);
     }
     Item_HideDuringCoinJump(self, w->driver);
 }

@@ -53,6 +53,10 @@ int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, Vec *outHit
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, const Vec *position, const Vec *direction);
 #endif
 void Item_DecayVelocityScalar(struct ItemObject *self, float k);
+void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, struct KartDriver *driver);
+void ItemHitRegistry_PruneStale(void);
+void ItemHitRegistry_Reset(void);
+void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int id, unsigned char force);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);
 void Item_InitLaunchFromKart(float distance, float bend, struct ItemObject *self, const Vec *origin);
 int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);

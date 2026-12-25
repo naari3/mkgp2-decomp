@@ -12,6 +12,7 @@ extern "C" {
 void *AnimStatePool_Alloc(void *data);
 void AnimStatePool_Free(void *state);
 void AnimStatePool_FreeAll(void);
+void AnimStatePool_ZeroInit(void);
 float AnimState_GetTotalWeight(struct AnimState *self);
 float AnimState_GetTotalScaleX(struct AnimState *self);
 float AnimState_GetTotalScaleY(struct AnimState *self);

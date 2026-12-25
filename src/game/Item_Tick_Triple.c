@@ -5,7 +5,6 @@
 #include "game/ItemTracker.h"
 
 #include "game/ItemObjectManager.h"
-extern void ItemObject_SetLaunch(ItemObject *obj, int v);
 
 void Item_Tick_Triple(ItemObject *self)
 {

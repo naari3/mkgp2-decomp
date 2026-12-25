@@ -280,8 +280,7 @@ void ItemObjectManager_Update(void)
 
 #include "game/types/operator_new.h"
 extern "C" {
-void AnimStatePool_ZeroInit(void);
-void ItemHitRegistry_Reset(void);
+#include "game/Item.h"
 ItemObjectManager g_itemObjectManager;
 
 /* Each slot is reset independently before the shared model is created. */
@@ -311,7 +310,6 @@ extern "C" {
 #include "game/ItemGroundProbe.h"
 
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-#include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
@@ -413,7 +411,6 @@ void ItemObjectManager::RenderImpl()
 #include "game/ItemModelTables.h"
 #include "game/types/ItemObjectManager.h"
 
-extern void ItemHitRegistry_PruneStale(void);
 #include "game/SpriteSlot.h"
 
 void ItemObjectManager::TickActiveItems()

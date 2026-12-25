@@ -2,28 +2,7 @@
 
 #define AMBIGUOUS_BASE 0x80000000
 
-namespace std {
-class exception {
-public:
-	exception() { }
-	virtual ~exception() { }
-	virtual const char* what() const;
-};
-
-class type_info {
-public:
-	const char* tname;
-	const void* tbase;
-};
-
-class bad_cast : public exception {
-public:
-	bad_cast() { }
-	// These virtual methods are defined in MWRTTI_bad_cast.cpp.
-	virtual ~bad_cast();
-	virtual const char* what() const;
-};
-} // namespace std
+#include "PowerPC_EABI_Support/Runtime/MWRTTI.h"
 
 typedef struct RTTIBaseDesc {
 	const std::type_info* type;
