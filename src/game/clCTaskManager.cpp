@@ -42,7 +42,7 @@ void clCTaskManager::Sort() {
     --last;
     for (; a != last; ++a) {
         std::list<clCTaskInterface *>::iterator b = a;
-        for (++b; b != tasks.end(); ++b) {
+        for (b++; b != tasks.end(); b++) {
             clCTaskInterface *ta;
             clCTaskInterface *tb;
             tb = *b;

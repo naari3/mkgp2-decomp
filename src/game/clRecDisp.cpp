@@ -1,14 +1,16 @@
-/* Unit setting: #pragma optimization_level 3 for every function written in
- * this file (reset at the end of the file). The target matches with it
- * applied to all of them, so it was most likely the original setting of the
- * file rather than a per-function trick. */
+/* `#pragma optimization_level 3` covers every function written in this file,
+ * but not the std::list members the compiler generates behind it, which match
+ * at level 4. Only the constructor needs it: at level 4 the second panel's x
+ * is read behind its y. The same comes at level 4 when the second
+ * g_recDigitPanelPositions there goes through any pointer cast (tried 12-25:
+ * inline accessors, float and struct tables, other index forms, all 4 lines). */
 #pragma optimization_level 3
 /* clRecDisp: the race HUD's lap-time panel (total time and one line per lap)
  * and its digit panels. One TU from clRecDisp::Start (0x80246460) to
  * the static initializer of the digit tables (0x80248028), with the
  * std::list<float> functions between. Deferred inlining: functions are
  * defined in reverse address order. */
-#include "game/RaceDigitsMatchPrivate.h"
+#include "game/RaceDigitsPrivate.h"
 #include "game/GameIds.h"
 #include "game/RaceDigitGapPrivate.h"
 #include "game/types/clCDispInterface.h"
@@ -56,31 +58,36 @@ float g_recDigitOffsets[3][10][2] = {
         { 16.8f + g_recDigitOffsets[2][8][0], 4.0f }
     }
 };
-/* The lap lines from the fourth on are 18 below the one before. */
-DigitPosition g_recDigitPanelPositions[2][10] = {
+/* Where the panels stand: in the other modes, and in time attack. The lap
+ * lines from the fourth on are 18 below the one before. */
+RecPanelPositions g_recDigitPanelPositions[2] = {
     {
         { 32.0f, 116.0f },
-        { 32.0f, 163.0f },
-        { 32.0f, 190.0f },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[0][2].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[0][3].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[0][4].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[0][5].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[0][6].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[0][7].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[0][8].y }
+        {
+            { 32.0f, 163.0f },
+            { 32.0f, 190.0f },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[0].laps[1].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[0].laps[2].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[0].laps[3].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[0].laps[4].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[0].laps[5].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[0].laps[6].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[0].laps[7].y }
+        }
     },
     {
         { 30.0f, 60.0f },
-        { 32.0f, 124.0f },
-        { 32.0f, 151.0f },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[1][2].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[1][3].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[1][4].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[1][5].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[1][6].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[1][7].y },
-        { 32.0f, 18.0f + g_recDigitPanelPositions[1][8].y }
+        {
+            { 32.0f, 124.0f },
+            { 32.0f, 151.0f },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[1].laps[1].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[1].laps[2].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[1].laps[3].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[1].laps[4].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[1].laps[5].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[1].laps[6].y },
+            { 32.0f, 18.0f + g_recDigitPanelPositions[1].laps[7].y }
+        }
     }
 };
 const DigitPosition g_raceDigitPositions[2][4] = {
@@ -183,6 +190,15 @@ void DigitPanel::Update() {
     }
 }
 
+static inline float PositionX(const DigitPosition &src) { return src.x; }
+static inline float PositionY(const DigitPosition &src) { return src.y; }
+static inline void CopyPosition(DigitPanel *dst, const DigitPosition &src) {
+    float x=PositionX(src);
+    float y=PositionY(src);
+    dst->position.x=x;
+    dst->position.y=y;
+}
+
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(STATE_WAIT),mode(mode_),
     offset(220.0f),scale(1.0f),slide(new clFloatCounter(0.0f)),lastLap(0),list(5),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
@@ -214,10 +230,10 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(STATE_WAIT),mo
     int variant=0;
     if(g_gameMode==GAMEMODE_TA) variant++;
     main.reset(new DigitPanel(layer));
-    SetDigitPanelPosition(main.get(),g_recDigitPanelPositions[variant][0]);
+    CopyPosition(main.get(), g_recDigitPanelPositions[variant].total);
     main->variant=1;
     others[0].reset(new DigitPanel(layer));
-    SetDigitPanelPosition(others[0].get(),g_recDigitPanelPositions[variant][1]);
+    CopyPosition(others[0].get(), g_recDigitPanelPositions[variant].laps[0]);
     slide->Set(220.0f,0.0f,7);
 }
 
@@ -228,14 +244,6 @@ clRecDisp::~clRecDisp() {
 
 extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
 
-static inline float PositionX(const DigitPosition &src) { return src.x; }
-static inline float PositionY(const DigitPosition &src) { return src.y; }
-static inline void CopyPosition(DigitPanel *dst, const DigitPosition &src) {
-    float x=PositionX(src);
-    float y=PositionY(src);
-    dst->position.x=x;
-    dst->position.y=y;
-}
 void clRecDisp::SetLapTime(int lap,float input) {
     float value=input;
     if(lap>=g_totalLaps) return;
@@ -250,7 +258,7 @@ void clRecDisp::SetLapTime(int lap,float input) {
             others[lap].reset(new DigitPanel(layer));
             int variant=0;
             if(g_gameMode==GAMEMODE_TA) variant++;
-            CopyPosition(others[lap].get(), g_recDigitPanelPositions[variant][lap+1]);
+            CopyPosition(others[lap].get(), g_recDigitPanelPositions[variant].laps[lap]);
         }
     }
 }

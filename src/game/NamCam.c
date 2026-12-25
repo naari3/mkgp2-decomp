@@ -354,10 +354,10 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                 return 0;
             }
             {
-                NamCam *work = g_namCam;
-                char *end = work->frame + work->sock.received;
+                NamCam *cam = g_namCam;
+                char *end = cam->frame + cam->sock.received;
                 if (end[-2] == -1 && end[-1] == -0x27) {
-                    for (*outData = work->frame + 3;
+                    for (*outData = cam->frame + 3;
                          (*outData)[0] != '\n' || (*outData)[-1] != '\r' || (*outData)[-2] != '\n' ||
                          (*outData)[-3] != '\r';
                          (*outData)++) {
@@ -375,7 +375,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
                     }
                     return 1;
                 }
-                work->sock.state = NAMCAM_SOCK_CLOSE;
+                cam->sock.state = NAMCAM_SOCK_CLOSE;
                 return 0;
             }
         }
@@ -433,7 +433,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
 {
     THPDecHandle handle;
     unsigned char status;
-    void *work;
+    void *decodeWork; /* THPDecGetWorkSize bytes */
 
     if ((signed char)g_namCam->sock.ready == 0) {
         return 0;
@@ -450,13 +450,13 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
         DebugPrintf("ファイル情報の取得に失敗しました。 \n");
         return 0;
     }
-    work = OSAllocFromHeap(__OSCurrHeap, THPDecGetWorkSize(desc));
-    if (work == 0) {
+    decodeWork = OSAllocFromHeap(__OSCurrHeap, THPDecGetWorkSize(desc));
+    if (decodeWork == 0) {
         DebugPrintf("作業メモリの取得に失敗しました。 \n");
         return 0;
     }
-    if (THPVideoDecode(&handle, &status, work, data, desc) == 0) {
-        OSFreeToHeap(__OSCurrHeap, work);
+    if (THPVideoDecode(&handle, &status, decodeWork, data, desc) == 0) {
+        OSFreeToHeap(__OSCurrHeap, decodeWork);
         DebugPrintf("Can't open decompressor: errorcode = '%d'...\n", status);
         return 0;
     }
@@ -478,7 +478,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
          * inlining expands this function into NamCam_LoadImage. */
         break;
     }
-    OSFreeToHeap(__OSCurrHeap, work);
+    OSFreeToHeap(__OSCurrHeap, decodeWork);
     return 1;
 }
 

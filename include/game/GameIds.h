@@ -95,6 +95,47 @@ enum FlowStep {
     FLOW_ENTRY_BT = 49
 };
 
+/* The sync targets of a race scene (SetSyncTarget / g_currentSceneState),
+ * after the flow's own steps: the race scene was entered (VS: the peers
+ * then apply the course choice), the course is loaded and the peers wait
+ * for each other ("RACE WAIT"), the race runs (VS: seeded and counted in
+ * the play stats), and the race is over and the scene is being left. */
+enum RaceSyncStep {
+    SYNC_RACE_ENTER = 0x2A,
+    SYNC_RACE_WAIT = 0x2B,
+    SYNC_RACE_RUN = 0x2C,
+    SYNC_RACE_EXIT = 0x2D
+};
+
+/* Sync targets outside the flow and the race: the service (test) menu is
+ * open (ServiceButton_Handler does nothing then), and the boot PCB check
+ * is shown. */
+enum SystemSyncTarget {
+    SYNC_SERVICE_MENU = 0x35,
+    SYNC_BOOT_PCB_CHECK = 0x36
+};
+
+/* ItemClassRow::category (g_itemClassTable), named from the rows that
+ * carry each value: hammers and other swung items; star, shield and other
+ * power-ups; things the driver eats or drinks; kart bodies and kart gear;
+ * things thrown ahead (shells, bombs, barrels); pies and the hallucination
+ * mushroom; things dropped behind (bananas, blocks, oil); the cannons
+ * (`hou 2`); conga and fart; the dash mushroom. 8 is unused; -1 marks
+ * "no equip". */
+enum ItemCategory {
+    ITEMCAT_NONE = 0,
+    ITEMCAT_HAMMER = 1,
+    ITEMCAT_POWERUP = 2,
+    ITEMCAT_FOOD = 3,
+    ITEMCAT_KART_GEAR = 4,
+    ITEMCAT_THROW = 5,
+    ITEMCAT_PIE = 6,
+    ITEMCAT_DROP = 7,
+    ITEMCAT_CANNON = 9,
+    ITEMCAT_BURST = 10,
+    ITEMCAT_DASH = 11
+};
+
 /* Item ids (ItemObject::kind), named after the debug names in
  * g_itemClassTable (ItemClassTable.c). Ids whose name there is "***" or
  * missing have no constant. */

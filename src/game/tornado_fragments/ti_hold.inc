@@ -10,7 +10,6 @@ extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const c
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 
-#pragma exceptions on
 void TornadoItem_HoldTick(ItemObject *self)
 {
     float handMtx[4][4];
@@ -113,4 +112,3 @@ void TornadoItem_HoldTick(ItemObject *self)
         SpriteSlot_TickAnim(&sub->children[i]->sprite);
     }
 }
-#pragma exceptions reset

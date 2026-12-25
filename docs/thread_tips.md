@@ -13003,6 +13003,40 @@ cfgX: the one with 29 neighbours has to be numbered first, then it waits for the
 second simplify pass like `this` and is coloured before it
 (`tools/mwtrace_passes.py` shows the passes).
 
+Sci2Card.cpp: AllocAndOpenSci2 (6 statements, estimate 345) needed over 512, and
+then its caller, the constructor, and GetOrCreate stay calls by themselves. What
+was missing is code that leaves nothing behind: the port's settings as
+constructor arguments with a setter each, whose switches fold because the
+arguments are constants. The estimate is taken before folding. The same reading
+removed two named doubles: `16423200.0 / (16 * baud)` with baud = 9600 folds to
+106.921875, but its conversion to int is no longer folded at that point and
+stays as lfd + fctiwz.
+
+AnimState.cpp (was AnimState.c): AnimState_New is the constructor
+`AnimState::AnimState(void *)` and AnimStatePool_Alloc is `new AnimState(data)`
+(a hand copy of the class stood in for it; 0xE8 bytes, a member of DbgMenu's
+Particle: `Particle::Particle() : anim(0)`). With the entry walk in Init itself (over 30 statements) its zero
+came out in two registers; `e = &entries[++k]` with k = 0 declared after the
+two signed char counters shares it. The order of the zero templates in .sbss2
+(Init's before Step's) said that the file is deferred and written in reverse.
+
+clInputJAMMA.cpp: Initialize calls the three-statement ClearBuffers, and nothing
+written in ClearBuffers stops the expansion (tried: static local, label, goto,
+try, loop, local class; estimates 13 to 30). The call is one into another file:
+the last two functions of the range, ClearBuffers and Poll, own its whole .bss,
+use nothing else of it, and other screens read the same arrays directly. They
+are JvsInput.cpp now. So a small function that stays a call can also mean a file
+boundary: look at whether it, its neighbours and their data sit at the end of
+the unit's ranges.
+
+`#pragma exceptions on` in a unit whose flag is off: compile the unit once with
+the pragmas removed and `-Cpp_exceptions on`, and compare the section sizes. If
+.extab and extabindex keep theirs, it is the unit's flag (12-25: bitpack.c,
+MnPromptPair, BiribiriLand, TornadoFlight, TornadoItem, main.c). If the flag adds
+tables (ShadowBillboard, Tachometer, RivalRun, ItemAliasSprite, TextRenderer_Draw,
+texconfig, BananaTriple, LampTester, extlib), some functions with calls really have
+none, so the unit still joins files of two settings.
+
 PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
 (GrantMilageItem) is not expanded either; its lines stand in Construct.
 
@@ -13011,14 +13045,29 @@ To work on a unit: build it `auto`, list the functions that differ, and use
 that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
 what is known:
 
-- cLNormal3DWrap.cpp: in address order without deferred every function matches
-  (also without the auto_inline pragma), but the two class name strings swap.
-- clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
-  reach 507 at most.
-- AnimState.c: AnimState_New is the constructor `AnimState::AnimState(void *)`
-  and AnimStatePool_Alloc is `new AnimState(data)` with it expanded
-  (PoolAnimState is the same constructor written twice); the class is 0xE8 bytes
-  (`d[4]`). That needs AnimState_Init to have over 30 statements, so the entry
-  walk stands in it; written so, Init's shared zero register differs.
-- clInputJAMMA.cpp: in address order without deferred everything matches except
-  that the two class name strings come last in .rodata, not first.
+- clCTaskManager.cpp: built `-inline deferred,auto` since 12-25 (lane 3). The
+  inner loop of Sort written with postfix increments (`for (b++; b != tasks.end();
+  b++)`) takes Sort's estimate from 455 to 514 (a postfix `operator++` copies the
+  iterator, and the copy constructor counts); the code is the same, so Update
+  keeps the call. Postfix on `--last` or on `a` changes the code.
+- clMnPopup.cpp: the same Sort wording works, but the unit is reversed source
+  (`-inline deferred`), and with automatic inlining the clMnPopup constructor
+  and clMnPopupCoin::Update expand MsgPopup_GetText and MsgPopup_GetBadge
+  (estimates 79 and 23, a few statements each), which the target calls. Plain
+  `-inline auto` without deferred breaks the order. Still noauto.
+  Its three data-order entries (the two class-name strings): the compiled
+  order is "clMnPopupManager::load()", base name, derived name under
+  deferred,noauto, plain auto and plain noauto alike, and dropping the
+  explicit `clMnTaskManager() {}` changes nothing; the target has the
+  derived name before the base name (lane 3, 12-25).
+- cLNormal3DWrap.cpp (lane 3, 12-25): in address order with plain `-inline
+  auto` and no pragma, text and data match but the two class-name strings
+  come out base first ("clNodeManager<char *, clNormal3D *>", then
+  "clNormal3DNodeManager"); the target has the derived name first. The names
+  are made in code-generation order: with the constructor defined first the
+  derived name comes first (the constructor needs its own type first), with
+  the destructor first the base name. The target places the destructor
+  (0x8008909C) ahead of the constructor (0x800891CC), so only a reversed
+  generation order (`deferred`) gives both, and `deferred,auto` expands
+  ModelHandle's one-line members. Still `noauto,deferred` with the
+  `auto_inline on` line for the map members.

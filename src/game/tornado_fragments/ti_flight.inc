@@ -18,7 +18,6 @@ extern double sin(double);
 extern void ItemObject_NullTick(struct ItemObject *self);
 
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
-#pragma exceptions on
 void Tornado_FlightTick(ItemObject *self)
 {
     Vec sePos;
@@ -171,4 +170,3 @@ void Tornado_FlightTick(ItemObject *self)
         sub->common.timers[3] = sub->common.timers[3] - 1;
     }
 }
-#pragma exceptions reset

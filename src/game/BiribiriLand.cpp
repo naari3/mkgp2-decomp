@@ -295,7 +295,6 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
  * for .sdata2, is the first object of the unit's pool (0x806D7318), ahead
  * of Draw's 0x806D7320. */
 static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_cast<clCGamePC *>(p); }
-#pragma exceptions on
 #include "game/SceneDrawInline.h"
 
 void clCGamePC::Draw()

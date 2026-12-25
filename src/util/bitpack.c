@@ -87,7 +87,6 @@ static inline unsigned char bitpack_read_slot(Bitpack *ctx, int i, unsigned int 
     return 1;
 }
 
-#pragma exceptions on
 int bitpack_read_field_by_name(Bitpack *ctx, const char *name, unsigned int *out, int index)
 {
     int i;

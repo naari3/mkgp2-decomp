@@ -79,7 +79,8 @@ struct InputManager;
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
 #include "game/QuantizeInput.h"
-extern int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc); /* with game/PlayerData_AllCupsCleared3rd.h the code changes */
+#define ALLCUPSCLEARED3RD_INT
+#include "game/PlayerData_AllCupsCleared3rd.h"
 
 
 void PCBComm_BuildBroadcastSlot(void)
@@ -1089,7 +1090,7 @@ int BootNotice_CheckEnterCondition(void) {
  *     }
  *   - g_BootPCBCheckArm = g_BootPCBCheckBuf;
  *   - if (g_BootPCBCheckBuf == 0) return 0;
- *   - SetSyncTarget(0x36);
+ *   - SetSyncTarget(SYNC_BOOT_PCB_CHECK);
  *   - PCBCheck_StateSet(g_pcbListener);
  *   - g_BootPCBCheckTimer = 0xE10;
  *   - return 1;
@@ -1128,7 +1129,7 @@ extern "C" int BootPCBCheck_Init(void) {
     if (g_displayContext == 0) {
         return 0;
     }
-    SetSyncTarget(0x36);
+    SetSyncTarget(SYNC_BOOT_PCB_CHECK);
     PCBCheck_StateSet(g_pcbListener);
     g_bootPcbCheckFrames = 0xE10;
     return 1;

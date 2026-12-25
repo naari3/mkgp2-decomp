@@ -21,4 +21,19 @@ void CarObject_Init(struct CICar*,int,int,float,float,float,int,int,unsigned cha
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
+void DebugOverlay_KartPhysicsForLocalPlayer(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CAR_H */

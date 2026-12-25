@@ -8,6 +8,7 @@
  * and BackupBuffer_InitAsTexture.c. */
 #define BOOTDISPATCHER_OWNER
 #include "game/BootDispatcher.h"
+#include "game/GameIds.h"
 #include "game/clstream/ClStream.h"
 #include "game/StrPcbDevice.h"
 #include "game/clsound/ClSound.h"
@@ -50,11 +51,10 @@ void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GX
 #include "game/Backup.h"
 #include "game/PlayStats.h"
 void RaceContext_EnsureSingleton(void);
-void Sci2Card_FlagReceiptTestEnable(void);
+#include "game/Sci2Card_BuildRetryReceiptLine.h"
 #include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"
-void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int); /* sysdolphin/baselib/video.h with the definition's declaration did not replace this here (tried 12-25) */
 #include "game/TextRenderer_Draw.h"
 void SpriteHandle_InitSystem(void);
@@ -72,8 +72,8 @@ void HSD_VICopyXFBAsync(int); /* sysdolphin/baselib/video.h with the definition'
 void HSD_VIDrawDoneXFBAll(); /* sysdolphin/baselib/video.h with the definition's declaration did not replace this here (tried 12-25) */
 /* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 void GXInvalidateTexAll();
+#define SCI2CARD_GETORCREATE_ARG
 #include "game/Sci2Card.h"
-void Sci2Card_Tick(struct Sci2Card *);
 #include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
@@ -83,7 +83,6 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/clGame.h"
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
-void Sci2Card_Shutdown(void);
 void AmBoot_Reboot(int,void *); /* triforce/amboot.h with the definition's declaration did not replace this here (tried 12-25) */
 void *DVDGetFSTLocation(); /* with dolphin/dvd.h the code changes */
 #include "triforce/acsocket.h"
@@ -374,7 +373,7 @@ static inline void ServiceFrame() {
  * the frame functions, so what it shares with them are the inline bodies
  * above. */
 extern "C" unsigned char ServiceButton_Handler() {
-    if (g_currentSceneState==0x35) return 0;
+    if (g_currentSceneState==SYNC_SERVICE_MENU) return 0;
     if (g_serviceButtonExtra==1) return 0;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
@@ -382,7 +381,7 @@ extern "C" unsigned char ServiceButton_Handler() {
         if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
             AcLib_DisableCoinInput();
             clTestMode *menu=new clTestMode(11);
-            SetSyncTarget(0x35);
+            SetSyncTarget(SYNC_SERVICE_MENU);
             while (menu->pageId!=0x20) {
                 ServiceFrame(); menu->Update(); menu->Draw();
             }
@@ -391,7 +390,7 @@ extern "C" unsigned char ServiceButton_Handler() {
             return 0;
         }
     } else if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
-        SetSyncTarget(0x35);
+        SetSyncTarget(SYNC_SERVICE_MENU);
         for (int i=0;i<6;i++) ServiceFrame();
         return 1;
     }

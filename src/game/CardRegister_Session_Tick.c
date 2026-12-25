@@ -1,3 +1,4 @@
+#include "game/CardRegister_Session_Tick.h"
 #include "game/Sci2CardReceipt.h"
 #include "game/types/PlayerData.h"
 

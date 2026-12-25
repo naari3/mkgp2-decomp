@@ -278,7 +278,7 @@ clGameSingle::clGameSingle()
     HSD_RandSeedPtr = &g_raceSceneContextSwitch;
     *HSD_RandSeedPtr = g_frameCounter;
     g_gameMode = GAMEMODE_GP;
-    SetSyncTarget(0x2A);
+    SetSyncTarget(SYNC_RACE_ENTER);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
     ItemUse_ResetAllKartUseSlots();
@@ -461,7 +461,7 @@ clGameSingle::clGameSingle()
         }
     }
     ProcessSystemTick("OK ENEMY Item Model load!");
-    SetSyncTarget(0x2C);
+    SetSyncTarget(SYNC_RACE_RUN);
     PlayStats_OnRaceSceneInit_Stub();
     DebugPrintf("---LOAD SPRITE ---------------------------------\n");
     Tachometer_Init();
@@ -601,7 +601,7 @@ int clGameSingle::Update()
     }
 
     g_raceFrameCounterLo2digits = rand() % 100;
-    if (g_currentSceneState == 0x2D) {
+    if (g_currentSceneState == SYNC_RACE_EXIT) {
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer <= 0) {
                 g_pathManager->RefreshFinishPositions();
@@ -615,10 +615,10 @@ int clGameSingle::Update()
             g_sceneTransitionTimer = 0xB4;
         }
     }
-    if (g_currentSceneState != 0x2D && g_sceneTransitionTimer > 0) {
+    if (g_currentSceneState != SYNC_RACE_EXIT && g_sceneTransitionTimer > 0) {
         if (--g_sceneTransitionTimer <= 0) {
             g_sceneTransitionTimer = 0xB4;
-            SetSyncTarget(0x2D);
+            SetSyncTarget(SYNC_RACE_EXIT);
         }
     }
 
@@ -713,7 +713,7 @@ int clGameSingle::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_raceCamEye, g_raceCamInterest);
 
-    if (g_currentSceneState != 0x2D && g_rendererGateFlag == 1 && IsRaceStarted() == 1 &&
+    if (g_currentSceneState != SYNC_RACE_EXIT && g_rendererGateFlag == 1 && IsRaceStarted() == 1 &&
         g_raceTimeRemaining > 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining < 0.0f) {
@@ -799,10 +799,10 @@ int clGameSingle::Update()
             }
             g_lapChangePending = 0;
         }
-    } else if (g_raceEndExitTimer != 0 && g_currentSceneState != 0x2D) {
+    } else if (g_raceEndExitTimer != 0 && g_currentSceneState != SYNC_RACE_EXIT) {
         if (++g_raceEndExitTimer >= 0x3C) {
             g_sceneTransitionTimer = 0xB4;
-            SetSyncTarget(0x2D);
+            SetSyncTarget(SYNC_RACE_EXIT);
         }
     }
 

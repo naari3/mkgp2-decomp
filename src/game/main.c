@@ -36,7 +36,6 @@ extern void FlowDispatcher_Dtor(void *scene, int flag); /* game/FlowDispatcher.h
 
 extern const FlowEntry g_sceneDefs[];
 
-#pragma exceptions on
 void main(void) {
     unsigned char bootScratch[16];
     struct FlowDispatcher *scene;

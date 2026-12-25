@@ -3,7 +3,6 @@ extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
 
-#pragma exceptions on
 void TornadoLaunch_Tick(ItemObject *self)
 {
     Vec pos;
@@ -63,4 +62,3 @@ void TornadoLaunch_Tick(ItemObject *self)
         work->timers[3]--;
     }
 }
-#pragma exceptions reset

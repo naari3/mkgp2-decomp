@@ -56,10 +56,6 @@ int rand(void);
 #include "game/clGame.h"
 extern u8 g_confirmFlag;
 
-extern const f32 FLOAT_NAMCAM_LEFT;
-extern const f32 FLOAT_NAMCAM_TOP;
-extern const f32 FLOAT_NAMCAM_RIGHT;
-extern const f32 FLOAT_NAMCAM_BOTTOM;
 }
 
 #include "game/types/Sprite.h"
@@ -363,6 +359,9 @@ void clFlowNamcam::Draw() {
 /* ------------------------------------------------------------------ */
 /* Confirm (0x801C53A0)                                               */
 /* ------------------------------------------------------------------ */
+/* The camera frame, shifted by the operator's offsets. */
+void DrawNamCamFrame(void *ctx, void *tex, int x, int y);
+
 int clFlowNamcam::Confirm() {
     clInputInterface *player;
     u8 confirmed;
@@ -419,12 +418,7 @@ int clFlowNamcam::Confirm() {
             cfgX = g_backupData.namCamOffsetX;
             cfgY = g_backupData.namCamOffsetY;
             ctx = GetDisplayContext(GetDisplayBufferIndex());
-            DrawNamCamImage(ctx, namcam->tex, 0x140, 0xf0, 6,
-                            (int)FLOAT_NAMCAM_LEFT - cfgX - 7,
-                            (int)FLOAT_NAMCAM_TOP - cfgY - 0xa,
-                            (int)FLOAT_NAMCAM_RIGHT - cfgX - 7,
-                            (int)FLOAT_NAMCAM_BOTTOM - cfgY - 0xa,
-                            0x80, 0x80, 4);
+            DrawNamCamFrame(ctx, namcam->tex, cfgX, cfgY);
             GX_EndDraw(0);
             captured = 1;
             SoundMgr_Play(0x16);
@@ -443,11 +437,19 @@ int clFlowNamcam::Confirm() {
     return next;
 }
 
-/* The camera frame's edges. Confirm converts them with fctiwz at run time.
- * Defined after it: a constant whose value the compiler has seen when it
- * reads the conversion is folded (also when volatile). The deferred
- * compile still pools them ahead of every literal. */
-const f32 FLOAT_NAMCAM_LEFT = 96.75f;
-const f32 FLOAT_NAMCAM_TOP = 32.375f;
-const f32 FLOAT_NAMCAM_RIGHT = 239.25f;
-const f32 FLOAT_NAMCAM_BOTTOM = 207.625f;
+/* Emitted first (deferred), so its four edges open the constant pool; Confirm
+ * holds it expanded and the linker drops this copy. The edges go through
+ * locals: that keeps their conversion to int in the code. The name is a guess. */
+void DrawNamCamFrame(void *ctx, void *tex, int x, int y) {
+    f32 left = 96.75f;
+    f32 top = 32.375f;
+    f32 right = 239.25f;
+    f32 bottom = 207.625f;
+
+    DrawNamCamImage(ctx, tex, 0x140, 0xf0, 6,
+                    (int)left - x - 7,
+                    (int)top - y - 0xa,
+                    (int)right - x - 7,
+                    (int)bottom - y - 0xa,
+                    0x80, 0x80, 4);
+}

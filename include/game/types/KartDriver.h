@@ -12,6 +12,18 @@ struct KartHelper;
 struct clNormal3D;
 struct KartTireFX;
 
+/* What KartDriver::Render / KartDriver_RenderTimed draw: everything, or one
+ * part, so that a caller can draw the parts in separate passes (car.cpp
+ * draws the driver, the kart body with the reflection offset, then the
+ * tyres). */
+enum KartRenderPass {
+    KART_RENDER_ALL = 0,
+    KART_RENDER_KART_AND_DRIVER = 1,  /* no tyre effect */
+    KART_RENDER_TIRES = 2,
+    KART_RENDER_DRIVER = 3,  /* driver, accessory, ponytail */
+    KART_RENDER_KART = 4
+};
+
 /* Merged from 53 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct KartDriver KartDriver;

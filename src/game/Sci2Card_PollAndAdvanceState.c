@@ -1,3 +1,4 @@
+#include "game/Sci2Card_PollAndAdvanceState.h"
 #include "game/Sci2CardReceipt.h"
 #include "game/types/PlayerData.h"
 

@@ -21,7 +21,6 @@ void AnimState_SetGlobalScale(struct AnimState *self, float scale);
 void AnimState_SetEnabledTimers(struct AnimState *self, float t);
 int AnimState_Step(struct AnimState *s);
 void AnimState_Reset(struct AnimState *self, void *entries);
-struct AnimState *AnimState_New(struct AnimState *self, void *entries);
 
 #ifdef __cplusplus
 }
