@@ -312,15 +312,15 @@ clCGameWC::clCGameWC() {
     PreloadEffectResources(1);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
-    x40 = 0;
-    x41 = 0;
-    x42 = 0;
-    x44 = 0;
+    started = 0;
+    finished = 0;
+    cleared = 0;
+    resultFrame = 0;
     x48 = 0;
     banana = new BananaField(IsUraCourseFromSubMode());
-    x34 = 0.0f;
-    x38 = 0.0f;
-    x3C = 0.0f;
+    prevPos.x = 0.0f;
+    prevPos.y = 0.0f;
+    prevPos.z = 0.0f;
     car->SetReverse(1);
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
@@ -356,8 +356,8 @@ int clCGameWC::Update()
     float a;
     bool holding;
 
-    if (x40 == 0) {
-        x40 = 1;
+    if (started == 0) {
+        started = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -422,10 +422,10 @@ int clCGameWC::Update()
         cur.x = m[0][3];
         cur.y = m[1][3];
         cur.z = m[2][3];
-        Vec3_Subtract(&cur, &x34, &delta);
-        (*(Vec3 *)&x34).x = cur.x;
-        (*(Vec3 *)&x34).y = cur.y;
-        (*(Vec3 *)&x34).z = cur.z;
+        Vec3_Subtract(&cur, &prevPos, &delta);
+        prevPos.x = cur.x;
+        prevPos.y = cur.y;
+        prevPos.z = cur.z;
         banana->CheckCollision(m, &delta);
         if (banana->hit) {
             memset(&info, 0, sizeof(info));
@@ -436,13 +436,13 @@ int clCGameWC::Update()
             car->HandleObstacleHit((ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
         }
     }
-    if (x41 == 0) {
+    if (finished == 0) {
         RCDirLine *goal;
         Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(car->GetDriver()));
         goal = dirLine;
         if (RC_PastGoal(&p, goal)) {
-            x42 = 1;
-            x41 = 1;
+            cleared = 1;
+            finished = 1;
             KartMovement_ResetOnGoal(car->GetDriver());
         }
     }
@@ -450,12 +450,12 @@ int clCGameWC::Update()
     CObj_GetInterest(scene, &g_reverseChallengeCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
-    if (IsRaceStarted() && x41 == 0) {
+    if (IsRaceStarted() && finished == 0) {
         if (0.0f <= g_raceTimeRemaining) {
             g_raceTimeRemaining -= 0.016666668f;
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
-                x41 = 1;
+                finished = 1;
                 KartMovement_ResetOnTimeout(car->GetDriver());
             }
         }
@@ -465,14 +465,14 @@ int clCGameWC::Update()
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     TransitionEffect_Tick(ScreenEffect_Get());
-    if (x41) {
-        if (x44 == 0) {
+    if (finished) {
+        if (resultFrame == 0) {
             int t;
             int coins;
             t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             coins = 0;
             CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
-            if (tbl != 0 && x42 == 1) {
+            if (tbl != 0 && cleared == 1) {
                 int i;
                 for (i = 0; tbl->steps[i].coins > 0; i++) {
                     if (t <= tbl->steps[i].threshold) {
@@ -482,20 +482,20 @@ int clCGameWC::Update()
                 }
             }
             SetCoinCount(coins);
-            if (x42) {
+            if (cleared) {
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
                 scene->SetMode(1);
             } else {
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), (int)g_raceTimeRemaining);
                 scene->SetMode(1);
             }
-            SaveResult(coins, x42);
+            SaveResult(coins, cleared);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
-        x44++;
+        resultFrame++;
     }
     if (g_weatherSystem != 0) {
         g_weatherSystem->Update();
@@ -505,7 +505,7 @@ int clCGameWC::Update()
 
 void clCGameWC::Draw()
 {
-    if (x40) {
+    if (started) {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawManager_Get());
             TransparentDraw_SortAndDispatch();
