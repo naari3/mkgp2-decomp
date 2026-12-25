@@ -99,11 +99,11 @@ void KartAudioChannel_Init(KartAudioChannel *self, int charId, unsigned char fla
     self->voicesOn = voicesOn;
     self->channel = channel;
     self->source = source;
-    self->targetVol = 0.0f;
-    self->vol = 0.0f;
-    self->playing = 0;
-    self->targetPitch = 0.0f;
-    self->pitch = 0.0f;
+    self->loopTarget = 0.0f;
+    self->loopLevel = 0.0f;
+    self->loopPlaying = 0;
+    self->engineTarget = 0.0f;
+    self->engineLevel = 0.0f;
     self->mode = 0;
     self->pendingStopSE = -1;
     self->stopTimer = 0;
@@ -163,23 +163,23 @@ void SoundVolumePan_Update(KartAudioChannel *self)
         }
     }
 
-    if (self->vol != self->targetVol) {
-        if (self->vol > self->targetVol) {
-            self->vol -= 0.1f;
-            if (self->vol < self->targetVol) {
-                self->vol = self->targetVol;
+    if (self->loopLevel != self->loopTarget) {
+        if (self->loopLevel > self->loopTarget) {
+            self->loopLevel -= 0.1f;
+            if (self->loopLevel < self->loopTarget) {
+                self->loopLevel = self->loopTarget;
             }
         } else {
-            self->vol += 0.1f;
-            if (self->vol > self->targetVol) {
-                self->vol = self->targetVol;
+            self->loopLevel += 0.1f;
+            if (self->loopLevel > self->loopTarget) {
+                self->loopLevel = self->loopTarget;
             }
         }
     }
-    if (self->vol <= 0.0f) {
-        self->targetVol = 0.0f;
-        self->vol = 0.0f;
-        if (self->playing == 1) {
+    if (self->loopLevel <= 0.0f) {
+        self->loopTarget = 0.0f;
+        self->loopLevel = 0.0f;
+        if (self->loopPlaying == 1) {
             switch (self->mode) {
             case 0:
                 SoundMgr_Stop(KAC_SE_ID(self, 0x51));
@@ -188,10 +188,10 @@ void SoundVolumePan_Update(KartAudioChannel *self)
                 SoundMgr_Stop(KAC_SE_ID(self, 0x52));
                 break;
             }
-            self->playing = 0;
+            self->loopPlaying = 0;
         }
-    } else if (self->playing == 0) {
-        self->playing = 1;
+    } else if (self->loopPlaying == 0) {
+        self->loopPlaying = 1;
         if (self->enabled == 1) {
             switch (self->mode) {
             case 0:
@@ -203,44 +203,44 @@ void SoundVolumePan_Update(KartAudioChannel *self)
             }
         }
     }
-    if (self->playing == 1) {
+    if (self->loopPlaying == 1) {
         switch (self->mode) {
         case 0:
-            SoundMgr_SetPitch(KAC_SE_ID(self, 0x51), (int)(16380.0f * self->vol));
+            SoundMgr_SetPitch(KAC_SE_ID(self, 0x51), (int)(16380.0f * self->loopLevel));
             break;
         case 1:
-            SoundMgr_SetPitch(KAC_SE_ID(self, 0x52), (int)(16380.0f * self->vol));
+            SoundMgr_SetPitch(KAC_SE_ID(self, 0x52), (int)(16380.0f * self->loopLevel));
             break;
         }
     }
 
-    if (self->pitch != self->targetPitch) {
-        if (self->pitch > self->targetPitch) {
-            self->pitch -= 0.1f;
-            if (self->pitch < self->targetPitch) {
-                self->pitch = self->targetPitch;
+    if (self->engineLevel != self->engineTarget) {
+        if (self->engineLevel > self->engineTarget) {
+            self->engineLevel -= 0.1f;
+            if (self->engineLevel < self->engineTarget) {
+                self->engineLevel = self->engineTarget;
             }
         } else {
-            self->pitch += 0.1f;
-            if (self->pitch > self->targetPitch) {
-                self->pitch = self->targetPitch;
+            self->engineLevel += 0.1f;
+            if (self->engineLevel > self->engineTarget) {
+                self->engineLevel = self->engineTarget;
             }
         }
     }
-    if (self->pitch <= 0.0f) {
-        self->targetPitch = 0.0f;
-        self->pitch = 0.0f;
+    if (self->engineLevel <= 0.0f) {
+        self->engineTarget = 0.0f;
+        self->engineLevel = 0.0f;
     }
     if (!SoundMgr_IsActive(KAC_SE_ID(self, 0x50)) && self->enabled == 1) {
         KartAudio_Play(self, 0x50);
     }
-    pitch = Clamp_Int((int)(8192.0f * self->pitch) + 0x2000, 0x2000, 0x3F80);
+    pitch = Clamp_Int((int)(8192.0f * self->engineLevel) + 0x2000, 0x2000, 0x3F80);
     if (SoundMgr_IsActive(KAC_SE_ID(self, 0x50)) == 1 && self->enabled == 1) {
         SoundMgr_SetPitch(KAC_SE_ID(self, 0x50), (unsigned short)pitch);
     }
 
     if (self->skidState == 2) {
-        if (self->pitch > 0.01f) {
+        if (self->engineLevel > 0.01f) {
             if (!SoundMgr_IsActive(KAC_SE_ID(self, 0x8A))) {
                 self->skidState = 2;
                 KAC_PlaySkid(self);
@@ -260,7 +260,7 @@ void SoundObj_PlaySE_Direct(KartAudioChannel *self, unsigned int mask) {
 }
 
 void SoundCtrl_SetVolume(KartAudioChannel *self, float volume) {
-    self->targetPitch =
+    self->engineTarget =
         Saturate_Double(volume, 0.0f, 1.0f);
 }
 
@@ -280,13 +280,13 @@ void KartAudioChannel_SetMode(KartAudioChannel *self, int state)
         default:
             return;
         }
-        self->playing = 0;
+        self->loopPlaying = 0;
     }
     self->mode = state;
 }
 
 void MediaBoard_PollCompletion(KartAudioChannel *self, float value) {
-    self->targetVol =
+    self->loopTarget =
         Saturate_Double(value, 0.0f, 1.0f);
 }
 
