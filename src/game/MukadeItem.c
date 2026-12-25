@@ -23,7 +23,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/DrawEffectItemFx.h"
-extern const float g_mukadeHeadHeights[];
+#include "game/BananaTriple.h"
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
