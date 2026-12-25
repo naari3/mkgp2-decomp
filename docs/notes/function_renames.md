@@ -125,6 +125,8 @@ Sci2Card_IsStatusOkNonTerm	Sci2Card_IsReplyOk
 SelectYes__13clMnCardRenewFv	ChooseNo__13clMnCardRenewFv
 SelectNo__13clMnCardRenewFv	ChooseYes__13clMnCardRenewFv
 PrintCard__11clMnCardT00Fv	ReadCard__11clMnCardT00Fv
+FadeOut__11clMnCardT01Fv	ChooseYes__11clMnCardT01Fv
+FadeIn__11clMnCardT01Fv	ChooseNo__11clMnCardT01Fv
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only

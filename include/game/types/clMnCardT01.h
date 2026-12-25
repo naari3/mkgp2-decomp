@@ -38,7 +38,19 @@ static inline clTimerDisp *ItemMsg_Get() {
 }
 
 struct clMnCardT01 : clMnCardT0Interface {
-    int kind;
+    /* Buy a card: yes writes a new one (card_save_trigger(0)). */
+    enum State {
+        STATE_OPEN,
+        STATE_FADE_IN,
+        STATE_MAIN,        /* the yes / no choice (Select) */
+        STATE_CHOOSE_YES,  /* move the choice to yes (cursor 0), then resumeState */
+        STATE_CHOOSE_NO,   /* move it to no (cursor 1); a time-out goes this way */
+        STATE_WAIT_PROMPT, /* the coin prompt is up */
+        STATE_SAVE,        /* write the new card */
+        STATE_FINISH,
+        STATE_DONE
+    };
+    int resumeState;
     unsigned char creditOnly; char pad2D[3];
     int retries;
     TextManager *texts;
@@ -54,8 +66,8 @@ struct clMnCardT01 : clMnCardT0Interface {
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
-    void FadeIn();
-    void FadeOut();
+    void ChooseNo();
+    void ChooseYes();
     void Select();
 };
 #endif
