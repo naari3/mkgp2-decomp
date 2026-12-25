@@ -37,8 +37,8 @@ typedef struct Sci2Card {
     unsigned char GetResponseStatus(unsigned char *status1, unsigned char *status2,
                                     unsigned char *status3);
     unsigned char IsStatus3Zero();
-    unsigned char IsStatus1Zero();
-    unsigned char IsStatus1OneTwoThree();
+    unsigned char IsNoCard();
+    unsigned char IsCardInside();
     unsigned char IsCardEmpty();
     unsigned char IsSystemError();
     unsigned char IsPrinterError();

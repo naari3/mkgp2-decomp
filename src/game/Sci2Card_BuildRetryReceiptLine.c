@@ -1467,7 +1467,7 @@ unsigned char option);
 extern unsigned char Sci2Card_ForceFailState(Sci2Card *card);
 extern unsigned char g_cleaningBusy;
 extern unsigned char Sci2Card_IsStatusOk02(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus1OneTwoThree(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardInside(Sci2Card *card);
 static inline unsigned char CardCleaning_Begin(void) {
     Sci2Card *card;
     g_cleaningBusy = 1;
@@ -1529,7 +1529,7 @@ unsigned char card_cleaning_state_machine(void) {
             if (--g_cardCmdRetriesLeft <= 0) {
                 g_cardPrintErrorCode = 104;
             }
-        } else if (Sci2Card_IsStatus1OneTwoThree(card) == 1) {
+        } else if (Sci2Card_IsCardInside(card) == 1) {
             g_cardInReader = 1;
             g_cleaningForceReset = 0;
             g_receiptSkipHeader = 0;
@@ -1581,8 +1581,8 @@ unsigned char card_send_cleaning_cmd_init(void) {
 /* ==== game/CardEjectCommand.c (0x80098a90) ==== */
 extern unsigned int card_eject_p12(Sci2Card *card);
 extern unsigned int Sci2Card_SendCmdSpace(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus1OneTwoThree_p12(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus1Zero(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardInside_p12(Sci2Card *card);
+extern unsigned char Sci2Card_IsNoCard(Sci2Card *card);
 extern int g_cardEjectRetriesLeft[2];
 static inline unsigned char CardEject_Begin(void) {
     g_cardPrintErrorCode = 0;
@@ -1621,7 +1621,7 @@ unsigned char card_eject_state_machine(void) {
                 g_cardPrintErrorCode = 100;
                 return 1;
             }
-            if (Sci2Card_IsStatus1OneTwoThree_p12(card) == 1) {
+            if (Sci2Card_IsCardInside_p12(card) == 1) {
                 g_cardCmdResult = CardEject_Begin();
             } else {
                 g_cardEjected = 1;
@@ -1638,13 +1638,13 @@ unsigned char card_eject_state_machine(void) {
             g_cardPrintErrorCode = 100;
             return 1;
         }
-        if (Sci2Card_IsStatus1OneTwoThree_p12(card) == 1) {
+        if (Sci2Card_IsCardInside_p12(card) == 1) {
             g_cardEjected = 0;
             g_cardReceiptRetry = 0;
             CardEject_Begin();
             return 0;
         }
-        if (Sci2Card_IsStatus1Zero(card) == 1) {
+        if (Sci2Card_IsNoCard(card) == 1) {
             g_cardInReader = 0;
             g_cardUnpackStatus = 0;
             g_cardEjectRetriesLeft[0] = 5;

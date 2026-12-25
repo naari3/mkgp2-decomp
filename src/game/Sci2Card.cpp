@@ -501,12 +501,14 @@ unsigned char Sci2Card::IsStatus3Zero()
     return m_status[2] == 0x30;
 }
 
-unsigned char Sci2Card::IsStatus1Zero()
+/* status 1 '0': no card in the reader */
+unsigned char Sci2Card::IsNoCard()
 {
     return m_status[0] == 0x30;
 }
 
-unsigned char Sci2Card::IsStatus1OneTwoThree()
+/* status 1 '1'..'3': a card is in the reader */
+unsigned char Sci2Card::IsCardInside()
 {
     if (m_status[0] == 0x31 || m_status[0] == 0x32 || m_status[0] == 0x33) {
         return 1;

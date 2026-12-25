@@ -116,6 +116,9 @@ Sci2Card_IsStatus2Five	Sci2Card_IsPrinterError
 Sci2Card_IsStatus2A	Sci2Card_IsSystemError
 Sci2Card_IsStatus3Five	Sci2Card_IsCardEmpty
 Sci2Card_IsStatus2One	Sci2Card_IsCardUnusable
+Sci2Card_IsStatus1Zero	Sci2Card_IsNoCard
+Sci2Card_IsStatus1OneTwoThree	Sci2Card_IsCardInside
+Sci2Card_IsStatus1OneTwoThree_p12	Sci2Card_IsCardInside_p12
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
