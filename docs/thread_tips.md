@@ -7558,6 +7558,14 @@ The prediction was right at the first try but for one declaration order
 (`int count; HSD_JObj **table;` gives count another register than the reverse).
 A named local of the function itself, passed by reference, is coloured after
 all of these and takes the register brought in last.
+The order also tells whether a body stood in the function or in an inline: a
+value the compiler shares by itself (`kart << 2` for two tables, created in
+IRO_CommonSubs) is coloured after every inline's locals but before the
+function's own. The two CalcTargetSpeed of ThinkBoxCreate.cpp had it in r26
+with r25 and r24 following, so what follows are the function's own locals: the
+whole body as an `inline Speed(self, kart)` was the mistake, and with the body
+in the member function the plain `table[kart]` matches (own locals go in
+declaration order, 2000 forms of the inline had not).
 Order of the `addi`s at a loop's end: explicit steps first (in the order
 written), then the offsets the compiler made from `[i]`.
 
