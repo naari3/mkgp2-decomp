@@ -11,7 +11,7 @@ void operator delete(void *) throw();
 extern "C" {
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
-void Object_DtorWithGXSync(void *, int);
+#include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
 static const ZoneSrc sSnowZones[2] = {

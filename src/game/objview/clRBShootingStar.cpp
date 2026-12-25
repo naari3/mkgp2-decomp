@@ -1,14 +1,13 @@
 #include "game/objview/part_render_private.h"
 #include "game/miyazakishare/DListUtil.h"
 extern "C" {
-void Object_DriveAnimMatrix(clNormal3D *);
+#include "game/clNormal3D.h"
 }
 #include "game/types/clMapEffectParts.h"
 
 #include "game/types/clRBShootingStar.h"
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void Object_DtorWithGXSync(void *, int);
 }
 extern "C" { const char *g_shootingStarModelName = "shooting_star.dat"; const char *g_starDustModelName = "star_dust.dat"; }
 const Vec3f kShootingStarPoints[12] = {
