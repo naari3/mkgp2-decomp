@@ -273,12 +273,12 @@ struct clPlaneHitManager;
 
 extern "C" {
 extern struct clPlaneHitManager *g_specialFaceMesh;
-unsigned char SpecialFaceMesh_RaycastThunk(struct clPlaneHitManager *mesh, Vec3 *from, Vec3 *to, Vec3 *outPos, Vec3 *outNormal);
+unsigned char clPlaneHitManager_RaycastThunk(struct clPlaneHitManager *mesh, Vec3 *from, Vec3 *to, Vec3 *outPos, Vec3 *outNormal);
 unsigned char Terrain_WallEdgeTest(TerrainStepper *st);
 unsigned char Terrain_StepAndResolve(TerrainStepper *st);
 }
 
-static inline struct clPlaneHitManager *SpecialFaceMesh_Get(void)
+static inline struct clPlaneHitManager *clPlaneHitManager_Get(void)
 {
     struct clPlaneHitManager *m = g_specialFaceMesh;
     if (m == 0) {
@@ -290,7 +290,7 @@ static inline struct clPlaneHitManager *SpecialFaceMesh_Get(void)
 extern "C" unsigned char Terrain_RaycastWall(const Vec3 *from, const Vec3 *to, Vec3 *outPos, Vec3 *outNormal)
 {
     ScopedTimer timer(0x10);
-    struct clPlaneHitManager *mesh = SpecialFaceMesh_Get();
+    struct clPlaneHitManager *mesh = clPlaneHitManager_Get();
 
     if (mesh != 0) {
         Vec3 a = *from;
@@ -298,7 +298,7 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec3 *from, const Vec3 *to, V
 
         a.y += 1.0f;
         b.y += 1.0f;
-        if (SpecialFaceMesh_RaycastThunk(mesh, &a, &b, outPos, outNormal) == 1) {
+        if (clPlaneHitManager_RaycastThunk(mesh, &a, &b, outPos, outNormal) == 1) {
             Terrain_GetGroundHeightWithPenetration(outPos, &outPos->y, 0, 0, 0.0f);
             return 1;
         }
