@@ -212,7 +212,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             KuppaShell_StopRollSE(w);
             Item_React(self, 4);
             return;
@@ -225,7 +225,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 Item_BounceOffWall(0.5f, 0.0f, self, n, 0xCB, 3);
             } else {
                 Item_HitOff(self);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 KuppaShell_StopRollSE(w);
                 Item_React(self, 7);
                 return;

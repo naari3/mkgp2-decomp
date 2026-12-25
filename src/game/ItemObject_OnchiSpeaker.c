@@ -213,7 +213,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
             Mtx44_GetTranslation_RowMajor(&initialRoot, KartDriver_GetKartRootMtx(state->driver));
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &initialRoot);
             Vec3_Copy(&state->delta, &item->velocity);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
         }
         item->step++;
         break;

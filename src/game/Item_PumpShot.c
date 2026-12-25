@@ -211,7 +211,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             sePos4 = self->position;
             SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos4, 0);
             Item_React(self, 4);
@@ -224,7 +224,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         self->rotation.y = Vec3_ToYaw(&wallN);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos7, 0);

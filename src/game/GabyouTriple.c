@@ -382,7 +382,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         pitch = Item_ProbeForwardGroundPitch(&posCopy, self->rotation.y, 5.0f, rise);
         self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
         if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             sub->fx = DrawEffect_SpawnDirect(EffectVfx7F_PulseFan_Tick);
             self->subStep = self->subStep + 1;
         }
@@ -436,7 +436,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
             Vec3_Copy(&sub->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         self->step = self->step + 1;
         break;

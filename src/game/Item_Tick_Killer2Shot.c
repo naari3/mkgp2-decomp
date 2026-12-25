@@ -131,13 +131,13 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 4);
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 7);
         return;
     }

@@ -47,7 +47,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y - 3.0f * self->scale < groundY) {
                 self->position.y = groundY + 3.0f * self->scale;
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 sub->timers[0] = 10;
                 self->step++;
             }

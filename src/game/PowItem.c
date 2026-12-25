@@ -140,7 +140,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
                                           KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
             Vec3_Copy(&sub->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         self->step++;
         break;
@@ -483,7 +483,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             if (0.0f < excess) {
                 Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity, &self->velocity);
             } else {
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 self->subStep = 4;
             }
             break;

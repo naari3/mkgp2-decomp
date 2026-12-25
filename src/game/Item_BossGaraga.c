@@ -235,7 +235,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             Mtx44_GetTranslation_RowMajor(&kpos, KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
             Vec3_Copy(&sub->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         self->step++;
     case ITEM_STEP_RUN:

@@ -77,7 +77,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
             self->subStep = 0;
         } else {
             Vec3_Copy(&w->u34.vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             self->step = 2;
             self->subStep = 0;
@@ -340,7 +340,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                     self->velocity.y *= -0.3f;
                     self->velocity.z *= 0.8f;
                     if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
-                        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                        Item_Stop(self);
                         self->subStep = 3;
                         self->mode = 0;
                         return;

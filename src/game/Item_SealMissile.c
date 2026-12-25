@@ -116,7 +116,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
     Mtx44_TransformVec3(&target, m, sClampOffset);
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         self->step++;
         self->subStep++;
     case 1:
@@ -159,7 +159,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.flags = 4;
             Item_StartSpriteAnim(self, 3);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             w->sparkPoint = 0;
             w->shaken = 0;
             w->timers[0] = 1200;
@@ -308,7 +308,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             self->subStep++;
         case 1:
             w->motion.y += -0.2f;
@@ -350,7 +350,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
     Mtx44_TransformVec3(&target, m, sClampOffset59);
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         self->step++;
         self->subStep++;
     case 1:
@@ -492,7 +492,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             self->subStep++;
         case 1:
             w->motion.y += -0.2f;
@@ -536,7 +536,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
             Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &kartPos);
             Vec3_Copy(&w->motion, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         if (self->sprite.anim == 1) {
             Item_StartSpriteAnim(self, 2);

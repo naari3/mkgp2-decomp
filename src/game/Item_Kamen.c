@@ -111,7 +111,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         sub->u14.t = 0.0f;
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
         Mtx44_Inverse_GaussJordan(m, m);

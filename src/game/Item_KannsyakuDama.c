@@ -169,7 +169,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOffKeepTarget(self, &sub->target);
         bias = self->position;
         Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 0);
         return;
     case 4:
@@ -187,7 +187,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     if ((signed char)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((signed char)self->hitSource == 1) {
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 4);
             return;
         }
@@ -215,7 +215,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
                 Vec3_OrthoProjectThenScaleByLen(&self->velocity, &vel, &nrm2);
                 Vec3_Scale(0.5f, &self->velocity, &self->velocity);
                 if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
-                    GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                    Item_Stop(self);
                     self->subStep = 2;
                 }
             }

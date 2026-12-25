@@ -63,7 +63,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
     else item->sprite.animated = 1;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(item);
         if (item->kind == ITEM_TARAI) state->u00.count = 1;
         else state->u00.count = 3;
         Item_NextStep(item);

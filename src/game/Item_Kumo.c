@@ -564,7 +564,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 Item_React(self, 4);
                 return;
             }
@@ -573,7 +573,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 7);
             return;
         }

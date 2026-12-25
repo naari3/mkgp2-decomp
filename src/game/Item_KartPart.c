@@ -332,7 +332,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 7);
             return;
         }

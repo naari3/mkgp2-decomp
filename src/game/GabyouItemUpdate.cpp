@@ -234,7 +234,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                     SoundMgr_PlaySE_Positional(0xAA, item->position, 0);
                     item->subStep = 2;
                 }
-                GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(item);
                 groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
                 item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, 0.087266445f);
                 lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);

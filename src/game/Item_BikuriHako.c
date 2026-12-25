@@ -86,13 +86,13 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         alias = ItemAlias_HitRemapLookup(self->kind);
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
         Item_HitOffKeepTarget(self, &sub->target);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 0);
         return;
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 1);
         return;
     case 3:
@@ -109,7 +109,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         if ((int)self->hitSource == 1) {
             Item_React(self, 4);
             return;
@@ -136,7 +136,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     self->position.y = self->position.y + (1.8000000715255737 * s + 1.8000000715255737);
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_Dispose(self);
     }
 }

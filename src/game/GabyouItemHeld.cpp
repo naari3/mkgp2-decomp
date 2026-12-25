@@ -198,7 +198,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         else context->timers[1] = 0;
         if ((int)item->mode == 5) item->velocity.y = 0.0f;
         if (context->target) {
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             Mtx44_GetTranslation_RowMajor(&initialTranslation, KartDriver_GetKartRootMtx(context->target));
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialTranslation);
             GetSpawnPosition(&context->vel, 0.0f, 2.0f, 0.0f);
@@ -384,7 +384,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             if ((int)item->hitSource == 1) {
-                GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(item);
                 Recover(item, 4);
                 return;
             }
@@ -393,7 +393,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         }
         if (Item_CheckWallCollision(item, 0, 0)) {
             Item_HitOff(item);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             Recover(item, 7);
             return;
         }
@@ -425,7 +425,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         };
         switch (item->subStep) {
         case 0: {
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             context->u14.t = 0.0f;

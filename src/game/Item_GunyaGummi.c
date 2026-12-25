@@ -60,7 +60,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
             if (self->position.y < groundY) {
                 self->rotation.x = 1.570796f;
                 self->position.y = 1.0f + groundY;
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 self->step++;
             }
         } else {

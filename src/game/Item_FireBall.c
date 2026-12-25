@@ -294,12 +294,12 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
-                        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                        Item_Stop(self);
                         self->subStep = 2;
                         return;
                     }
                 } else {
-                    GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                    Item_Stop(self);
                     Item_HitOffAndReact(self, 7);
                     return;
                 }
@@ -318,7 +318,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
-                        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                        Item_Stop(self);
                         self->subStep = 2;
                         return;
                     }

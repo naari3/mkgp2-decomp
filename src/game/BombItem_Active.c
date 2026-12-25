@@ -227,7 +227,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &bounced)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
-                    GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                    Item_Stop(self);
                     SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
                     if (self->subStep == 1) {
                         self->subStep = 2;

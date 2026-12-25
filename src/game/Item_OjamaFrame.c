@@ -101,7 +101,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     OJAMAFRAME_ASSERT(self != 0);
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         sub->u14.angle = 0.0f;
         sub->timers[0] = 600;
         sub->timers[1] = 3;

@@ -193,7 +193,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         endpoint = sZeroEndpoint;
         switch (item->subStep) {
         case 0:
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             Mtx44_Inverse_GaussJordan(inverse, joint);
             initialPosition = item->position;
             Mtx44_TransformVec3(&work->anchor, inverse, &initialPosition);
@@ -320,7 +320,7 @@ void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
             Mtx44_GetTranslation_RowMajor(&initialRoot, KartDriver_GetKartRootMtx(work->target));
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &initialRoot);
             Vec3_Copy(&work->vel, &item->velocity);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
         }
         item->step++;
         break;
@@ -515,7 +515,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - 0.3f), &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
