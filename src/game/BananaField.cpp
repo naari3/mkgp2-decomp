@@ -23,13 +23,13 @@ void BananaField::Render() {
     b = this->items;
     yofs = (-5.0f);
     for (; b < this->items + this->count; b++) {
-        if (b->state == 0) {
+        if (b->state == BANANA_IDLE) {
             Object_SetJObjPositionXYZ(this->model, b->pos.x, yofs + b->pos.y, b->pos.z);
             Object_RenderJObjTree(this->model, 7);
         }
     }
     for (b = this->items; b < this->items + this->count; b++) {
-        if (b->state == 1) {
+        if (b->state == BANANA_HIT) {
             Object_SetJObjPositionXYZ(this->model, b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y, b->pos.z);
             Object_SetJObjRotationX(this->model, 0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
             Object_SetJObjRotationZ(this->model, 0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
@@ -58,20 +58,20 @@ void BananaField::CheckCollision(float (*kart)[4], Vec3 *delta) {
     }
     this->hit = 0;
     for (b = this->items; b < this->items + this->count; b++) {
-        if (b->state == 0) {
+        if (b->state == BANANA_IDLE) {
             pos.x = b->pos.x;
             pos.y = 5.0f + b->pos.y;
             pos.z = b->pos.z;
             if (BananaField_TestHitBox(g_characterId, kart, &pos, 5.0f)) {
                 this->hit = 1;
-                b->state = 1;
+                b->state = BANANA_HIT;
                 b->timer = 0.0f;
                 b->angle = atan2(kart[0][3] - b->pos.x, kart[2][3] - b->pos.z);
             }
-        } else if (b->state == 1) {
+        } else if (b->state == BANANA_HIT) {
             b->timer += 1.0f;
             if (b->timer > 20.0f) {
-                b->state = 2;
+                b->state = BANANA_GONE;
             }
         }
     }
@@ -200,7 +200,7 @@ BananaField::BananaField(int course) {
     }
     items = (Banana *)AllocArray(count * sizeof(Banana));
     for (i = 0; i < count; i++) {
-        items[i].state = 0;
+        items[i].state = BANANA_IDLE;
         items[i].pos.x = spawn[i].x;
         items[i].pos.y = spawn[i].y;
         items[i].pos.z = spawn[i].z;

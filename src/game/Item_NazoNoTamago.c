@@ -230,7 +230,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 1:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
-            e = ItemObject_SpawnWithAlias(0x2B, 0xFF);
+            e = ItemObject_SpawnWithAlias(ITEM_TERESA, 0xFF);
             if (e != 0) {
                 e->variant = 1;
                 Vec3_Copy(&e->position, &self->position);

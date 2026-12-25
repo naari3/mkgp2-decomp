@@ -83,7 +83,7 @@ clKPTrap::clKPTrap() {
         entries[bit].faces=0;
         entries[bit].faceCount=0;
         entries[bit].trigger=0;
-        entries[bit].state=0;
+        entries[bit].state=GROW_WAIT;
         entries[bit].t=0.0f;
         entries[bit].scale=0.0f;
         entries[bit].sub=0;
@@ -158,7 +158,7 @@ void clKPTrap::Update() {
 
     for (i = 0; i < count; i++) {
         e = &entries[i];
-        if (e->state == 0 && e->trigger) {
+        if (e->state == GROW_WAIT && e->trigger) {
             int k;
             for (k = 0; k < 8; k++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(k);
@@ -168,7 +168,7 @@ void clKPTrap::Update() {
                     p.y = KartDriver_GetKartRootMtx(kart)[7];
                     p.z = KartDriver_GetKartRootMtx(kart)[11];
                     if (e->trigger->Contains(&p)) {
-                        e->state = 1;
+                        e->state = GROW_TRIGGERED;
                         e->sub->active = 1;
                         break;
                     }
@@ -177,13 +177,13 @@ void clKPTrap::Update() {
         }
         e->sub->Update();
         switch (e->state) {
-        case 1: {
+        case GROW_TRIGGERED: {
             unsigned char done = e->sub->released;
             e->sub->released = 0;
             if (done) {
                 clPlaneHitManager *mesh;
                 int f;
-                e->state = 2;
+                e->state = GROW_GROWING;
                 mesh = SINGLETON_INSTANCE(g_specialFaceMesh);
                 for (f = 0; f < e->faceCount; f++) {
                     clPlaneHitManager_AddFace(mesh, &e->faces[f]);
@@ -191,7 +191,7 @@ void clKPTrap::Update() {
             }
             break;
         }
-        case 2:
+        case GROW_GROWING:
             e->t += 0.05f;
             if (e->t < 1.0f) {
                 if (e->t <= 0.75f) {
@@ -200,7 +200,7 @@ void clKPTrap::Update() {
                     e->scale = 0.5f * LUT_Sin12Bit(360.0f * (e->t - 0.75f) + 90.0f) + 1.0f;
                 }
             } else {
-                e->state = 3;
+                e->state = GROW_UP;
                 e->t = 0.0f;
                 e->scale = 1.0f;
             }
@@ -217,7 +217,7 @@ void clKPTrap::Draw() {
     for (i = 0; i < count; i++) {
         e = &entries[i];
 
-        if (e->state >= 2) {
+        if (e->state >= GROW_GROWING) {
             for (jobj = JObjChild(e->jobj); jobj != 0; jobj = JObjNext(jobj)) {
                 HSD_JObjSetScaleY(jobj, e->scale);
             }

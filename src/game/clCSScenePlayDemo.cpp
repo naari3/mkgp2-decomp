@@ -93,8 +93,8 @@ clCSScenePlayDemo::~clCSScenePlayDemo() {
 
 void clCSScenePlayDemo::Destroy() { delete this; }
 
-extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(void *desc, void *arg) {
-    return new clCSScenePlayDemo(desc, arg);
+extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(void *desc, void *record) {
+    return new clCSScenePlayDemo(desc, record);
 }
 
 DemoRace::~DemoRace() {

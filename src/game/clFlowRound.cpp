@@ -127,10 +127,10 @@ static inline void DrawSprite(void *spr) {
 
 }
 #include "game/types/CupCourseEntry.h"
+#include "game/ItemSelectAllowed.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
-unsigned char IsItemSelectAllowed(void);
 }
 
 #include "game/SpritePosInline.h"

@@ -198,8 +198,6 @@ void FlowPanel::Update(bool pressed) {
 }
 
 
-extern "C" {
-}
 
 void FlowPanel::Draw() {
     int i;
@@ -421,9 +419,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
 void operator delete(void *p) throw();
 
 
-extern "C" {
-void UiSE_PanelClose(void);
-}
+#include "game/UISeHelpers.h"
 
 void FlowPanel::Close() {
     int i;

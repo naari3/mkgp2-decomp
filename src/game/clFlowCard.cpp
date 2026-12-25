@@ -179,7 +179,7 @@ typedef nsMenuUtil::clStringNode TextNode;
 #define DRAW_CARD_ERROR(TEX, CODE, COND)                                \
     {                                                                   \
         ResCtrl rc;                                                     \
-        rc.mode = 2;                                                    \
+        rc.mode = RESCTRL_TEV_COLOR;                                    \
         rc.SetSize(lbl_806D9A24, lbl_806D9A28);                         \
         rc.Show(lbl_806D9A2C, lbl_806D9A30, lbl_806D9A34);              \
         rc.SetColor(0xFF);                                              \
@@ -241,8 +241,6 @@ struct CardEntry {
     }
 };
 
-extern "C" {
-}
 
 
 
@@ -420,7 +418,7 @@ struct CardRead {
     }
     void Eject(int text) {
         state = STATE_EJECT;
-        if (msg->state == 0) {
+        if (msg->state == FlowPanel::STATE_CLOSED) {
             msg.p->Close();
         }
         clFlowKart_SetupTextLayout(msg.p, text);
@@ -751,9 +749,9 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
     return -1;
 }
 
+#include "game/GlyphLookup.h"
 extern "C" {
 extern const float lbl_806D9A4C;
-int Glyph_GetAltResource(unsigned short ch);
 double sin(double x);
 }
 
@@ -795,6 +793,7 @@ static inline void DrawKeyGroups(KeyBoard &board) {
     }
 }
 
+#include "game/UISeHelpers.h"
 extern "C" {
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
@@ -816,11 +815,9 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #undef CARD_SYMBOL_TEXT
 #undef CARD_SYMBOL_TEXT_
 #endif
-void UiSE_NameRejected(void);
 }
 
 #include "game/ChoicePanelInline.h"
-extern "C" void UiSE_Backspace(void);
 
 /* The keyboard tables. Their initializers read pointer objects of other
  * units, so the compiler initializes them at start-up: the unit's static

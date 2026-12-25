@@ -583,7 +583,7 @@ static inline float FlameCurve_Evaluate(FlameCurve *curve, float t)
     return height;
 }
 
-extern void TireSprite_Queue(void);
+#include "game/TireSprite.h"
 
 
 

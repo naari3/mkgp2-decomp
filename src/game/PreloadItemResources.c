@@ -1,177 +1,178 @@
 /* Item resource dependencies, 0x800DD940..0x800DEF74. */
 #include "game/PreloadItemResources_private.h"
+#include "game/GameIds.h"
 
 void PreloadItemResources(unsigned int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
-    case 1:
+    case ITEM_HAMMER_L:
         FileLoader_Open(g_itemDescriptorTable[1].model);
         break;
-    case 2:
+    case ITEM_HAMMER_M:
         FileLoader_Open(g_itemDescriptorTable[2].model);
         break;
-    case 3:
+    case ITEM_KINOKO_HAMMER:
         FileLoader_Open(g_itemDescriptorTable[3].model);
         break;
-    case 4:
+    case ITEM_PIKOPIKO_HAMMER:
         FileLoader_Open(g_itemDescriptorTable[4].model);
         break;
-    case 5:
+    case ITEM_PIKOPIKO_HAMMER_W:
         FileLoader_Open(g_itemDescriptorTable[5].model);
         break;
-    case 6:
+    case ITEM_10T_HAMMER:
         FileLoader_Open(g_itemDescriptorTable[6].model);
         break;
-    case 7:
+    case ITEM_MONSTER_HAMMER:
         FileLoader_Open(g_itemDescriptorTable[7].model);
         break;
-    case 8:
+    case ITEM_DENGEKI_STICK:
         FileLoader_Open(g_itemDescriptorTable[8].model);
         FileLoader_Open(g_effectModelTable[41].archive);
         FileLoader_Open(g_effectModelTable[40].archive);
         PreloadEffectResources(0x14);
         PreloadEffectResources(0x12);
         break;
-    case 9:
+    case ITEM_HARISEN:
         FileLoader_Open(g_itemDescriptorTable[9].model);
         break;
-    case 10:
+    case ITEM_FRYING_PAN:
         FileLoader_Open(g_itemDescriptorTable[10].model);
         break;
-    case 11:
+    case ITEM_BIYOYON_PUNCH:
         FileLoader_Open(g_itemDescriptorTable[11].model);
         break;
-    case 12:
+    case ITEM_CAKE:
         FileLoader_Open(g_itemDescriptorTable[12].model);
         PreloadEffectResources(0x1e);
         break;
-    case 13:
+    case ITEM_NINNIKU:
         FileLoader_Open(g_itemDescriptorTable[13].model);
         PreloadEffectResources(0x1e);
         break;
-    case 14:
+    case ITEM_POWER_ESA:
         FileLoader_Open(g_itemDescriptorTable[14].model);
         PreloadEffectResources(0x1f);
         break;
-    case 15:
+    case ITEM_MONSTER_ESA:
         FileLoader_Open(g_itemDescriptorTable[15].model);
         PreloadEffectResources(0x1e);
         break;
-    case 16:
+    case ITEM_STAR_BANANA:
         FileLoader_Open(g_itemDescriptorTable[16].model);
         PreloadEffectResources(0x1f);
         break;
-    case 17:
+    case ITEM_MELON:
         FileLoader_Open(g_itemDescriptorTable[17].model);
         PreloadEffectResources(0x1e);
         break;
-    case 18:
+    case ITEM_HONOO_NO_MOTO:
         FileLoader_Open(g_itemDescriptorTable[18].model);
         PreloadItemResources(0x45);
         break;
-    case 19:
+    case ITEM_OISII_BANANA:
         FileLoader_Open(g_itemDescriptorTable[19].model);
         PreloadEffectResources(0x1e);
         break;
-    case 20:
+    case ITEM_NIKU:
         FileLoader_Open(g_itemDescriptorTable[20].model);
         PreloadEffectResources(0x1e);
         break;
-    case 21:
+    case ITEM_PRINCESS_DRINK:
         FileLoader_Open(g_itemDescriptorTable[21].model);
         PreloadEffectResources(0x1f);
         break;
-    case 22:
+    case ITEM_MIRACLE_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[22].model);
         PreloadEffectResources(0x1f);
         break;
-    case 23:
+    case ITEM_DASH_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[23].model);
         break;
-    case 24:
+    case ITEM_GENKI_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[24].model);
         PreloadEffectResources(0x1e);
         break;
-    case 25:
+    case ITEM_KYODAIKA_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[25].model);
         break;
-    case 26:
+    case ITEM_KYUUSYUU_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[26].model);
         FileLoader_Open(g_effectModelTable[42].archive);
         FileLoader_Open(g_effectModelTable[43].archive);
         FileLoader_Open(g_effectModelTable[44].archive);
         break;
-    case 27:
+    case ITEM_NURUNURU_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[27].model);
         FileLoader_Open(g_effectModelTable[7].archive);
         break;
-    case 28:
+    case ITEM_TOUMEI_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[28].model);
         break;
-    case 29:
+    case ITEM_HEAVY_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[29].model);
         break;
-    case 30:
+    case ITEM_WARIO_CAR:
         FileLoader_Open(g_itemDescriptorTable[30].model);
         PreloadEffectResources(0x1f);
         PreloadEffectResources(0x13);
         break;
-    case 31:
+    case ITEM_SHELL_BODY:
         FileLoader_Open(g_itemDescriptorTable[31].model);
         PreloadEffectResources(0x1f);
         PreloadEffectResources(0x13);
         break;
-    case 32:
+    case ITEM_TAMAGO_BODY:
         FileLoader_Open(g_itemDescriptorTable[32].model);
         PreloadEffectResources(0x1f);
         PreloadEffectResources(0x13);
         break;
-    case 33:
+    case ITEM_REIKONKA:
         FileLoader_Open(g_itemDescriptorTable[33].model);
         break;
-    case 34:
+    case ITEM_SHIELD:
         FileLoader_Open(g_itemDescriptorTable[34].model);
         FileLoader_Open(g_effectModelTable[49].archive);
         break;
-    case 35:
+    case ITEM_HANSYA_SHIELD:
         FileLoader_Open(g_itemDescriptorTable[35].model);
         FileLoader_Open(g_effectModelTable[52].archive);
         FileLoader_Open(g_effectModelTable[50].archive);
         FileLoader_Open(g_effectModelTable[51].archive);
         break;
-    case 36:
+    case ITEM_STAR:
         FileLoader_Open(g_itemDescriptorTable[36].model);
         PreloadEffectResources(0x1f);
         break;
-    case 37:
+    case ITEM_SPECIAL_COIN_L:
         FileLoader_Open(g_itemDescriptorTable[37].model);
         PreloadEffectResources(0x1e);
         break;
-    case 38:
+    case ITEM_SPECIAL_COIN_M:
         FileLoader_Open(g_itemDescriptorTable[38].model);
         PreloadEffectResources(0x1e);
         break;
-    case 39:
+    case ITEM_FAIRY:
         FileLoader_Open(g_itemDescriptorTable[39].model);
         PreloadEffectResources(0x1a);
         PreloadEffectResources(0x1e);
         break;
-    case 40:
+    case ITEM_MONSTER_SHIELD:
         FileLoader_Open(g_itemDescriptorTable[40].model);
         PreloadEffectResources(0x1f);
         break;
-    case 41:
+    case ITEM_USO_ALARM:
         FileLoader_Open(g_itemDescriptorTable[41].model);
         FileLoader_Open(g_effectModelTable[53].archive);
         FileLoader_Open(g_effectModelTable[54].archive);
         break;
-    case 42:
+    case ITEM_CONGA:
         FileLoader_Open(g_itemDescriptorTable[42].model);
         break;
-    case 43:
+    case ITEM_TERESA:
         FileLoader_Open(g_itemDescriptorTable[43].model);
         PreloadEffectResources(0x1b);
         break;
-    case 44:
+    case ITEM_KLAXON:
         FileLoader_Open(g_itemDescriptorTable[44].model);
         FileLoader_Open(g_effectModelTable[58].archive);
         FileLoader_Open(g_effectModelTable[58].archive);
@@ -180,47 +181,47 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[57].archive);
         FileLoader_Open(g_effectModelTable[59].archive);
         break;
-    case 45:
+    case ITEM_HARISENBON:
         FileLoader_Open(g_itemDescriptorTable[45].model);
         FileLoader_Open(g_itemDescriptorTable[46].model);
         FileLoader_Open(g_itemDescriptorTable[47].model);
         FileLoader_Open(g_effectModelTable[17].archive);
         PreloadEffectResources(0x17);
         break;
-    case 46:
+    case ITEM_JIGEN_BAKUDAN_SMALL:
         FileLoader_Open(g_itemDescriptorTable[48].model);
         FileLoader_Open(g_itemDescriptorTable[49].model);
         PreloadEffectResources(0x20);
         PreloadItemResources(0x64);
         break;
-    case 47:
+    case ITEM_JIGEN_BAKUDAN_BIG:
         FileLoader_Open(g_itemDescriptorTable[50].model);
         FileLoader_Open(g_itemDescriptorTable[49].model);
         PreloadEffectResources(0x20);
         PreloadItemResources(0x63);
         break;
-    case 48:
+    case ITEM_HANDLE_KIN:
         FileLoader_Open(g_itemDescriptorTable[52].model);
         FileLoader_Open(g_itemDescriptorTable[53].model);
         PreloadEffectResources(0x1b);
         break;
-    case 49:
+    case ITEM_MEMAI_KIN:
         FileLoader_Open(g_itemDescriptorTable[54].model);
         FileLoader_Open(g_effectModelTable[60].archive);
         FileLoader_Open(g_effectModelTable[61].archive);
         PreloadEffectResources(0x1b);
         break;
-    case 50:
+    case ITEM_BANANA:
         FileLoader_Open(g_itemDescriptorTable[55].model);
         PreloadEffectResources(0x12);
         break;
-    case 51:
+    case ITEM_GOLD_BANANA:
         FileLoader_Open(g_itemDescriptorTable[56].model);
         PreloadEffectResources(0x1a);
         PreloadEffectResources(0x12);
         PreloadEffectResources(0x16);
         break;
-    case 52:
+    case ITEM_JUMBO_BANANA:
         FileLoader_Open(g_itemDescriptorTable[57].model);
         PreloadEffectResources(0x12);
         break;
@@ -233,30 +234,30 @@ void PreloadItemResources(unsigned int item) {
         PreloadEffectResources(0x12);
         PreloadEffectResources(0x1c);
         break;
-    case 55:
+    case ITEM_TARU:
         FileLoader_Open(g_itemDescriptorTable[59].model);
         PreloadEffectResources(0x1b);
         break;
-    case 56:
+    case ITEM_GOROGOR_TAMAGO:
         FileLoader_Open(g_itemDescriptorTable[60].model);
         PreloadEffectResources(0x1b);
         break;
-    case 57:
+    case ITEM_TARAI:
         FileLoader_Open(g_itemDescriptorTable[61].model);
         FileLoader_Open(g_effectModelTable[123].archive);
         FileLoader_Open(g_effectModelTable[17].archive);
         break;
-    case 58:
+    case ITEM_GOLD_TARAI:
         FileLoader_Open(g_itemDescriptorTable[62].model);
         FileLoader_Open(g_effectModelTable[123].archive);
         FileLoader_Open(g_effectModelTable[17].archive);
         break;
-    case 59:
+    case ITEM_DOSSUN:
         FileLoader_Open(g_itemDescriptorTable[63].model);
         FileLoader_Open(g_effectModelTable[141].archive);
         FileLoader_Open(g_effectModelTable[142].archive);
         break;
-    case 60:
+    case ITEM_ONCHI_SPEAKER:
         FileLoader_Open(g_itemDescriptorTable[64].model);
         FileLoader_Open(g_effectModelTable[62].archive);
         FileLoader_Open(g_effectModelTable[55].archive);
@@ -264,7 +265,7 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[57].archive);
         FileLoader_Open(g_effectModelTable[62].archive);
         break;
-    case 61:
+    case ITEM_MIDORI_KOURA:
         FileLoader_Open(g_itemDescriptorTable[65].model);
         PreloadEffectResources(0x19);
         FileLoader_Open(g_effectModelTable[63].archive);
@@ -273,12 +274,12 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[66].archive);
         FileLoader_Open(g_effectModelTable[67].archive);
         break;
-    case 62:
+    case ITEM_BLACK_KOURA:
         FileLoader_Open(g_itemDescriptorTable[66].model);
         PreloadEffectResources(0x19);
         PreloadItemResources(0x63);
         break;
-    case 63:
+    case ITEM_GOLD_KOURA:
         FileLoader_Open(g_itemDescriptorTable[67].model);
         PreloadEffectResources(0x19);
         PreloadEffectResources(0x1a);
@@ -288,24 +289,24 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[71].archive);
         FileLoader_Open(g_effectModelTable[72].archive);
         break;
-    case 64:
+    case ITEM_ENRAKU:
         FileLoader_Open(g_itemDescriptorTable[68].model);
         FileLoader_Open(g_effectModelTable[109].archive);
         PreloadItemResources(0x65);
         break;
-    case 65:
+    case ITEM_KUPPA_NO_KOURA:
         FileLoader_Open(g_itemDescriptorTable[69].model);
         PreloadEffectResources(0x1b);
         break;
-    case 66:
+    case ITEM_HEART:
         FileLoader_Open(g_itemDescriptorTable[70].model);
         FileLoader_Open(g_effectModelTable[73].archive);
         break;
-    case 67:
+    case ITEM_BLOCK_L:
         FileLoader_Open(g_itemDescriptorTable[71].model);
         PreloadEffectResources(0x1b);
         break;
-    case 68:
+    case ITEM_BLOCK_M:
         FileLoader_Open(g_itemDescriptorTable[72].model);
         PreloadEffectResources(0x1b);
         break;
@@ -314,21 +315,21 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[74].archive);
         PreloadEffectResources(0x18);
         break;
-    case 70:
+    case ITEM_GABYOU:
         FileLoader_Open(g_itemDescriptorTable[73].model);
         FileLoader_Open(g_effectModelTable[127].archive);
         PreloadEffectResources(0x17);
         break;
-    case 71:
+    case ITEM_DOKU_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[74].model);
         break;
-    case 72:
+    case ITEM_GENKAKU_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[75].model);
         break;
     case 73:
         FileLoader_Open(g_itemDescriptorTable[23].model);
         break;
-    case 74:
+    case ITEM_NEBANEBA_OIL:
         FileLoader_Open(g_itemDescriptorTable[76].model);
         PreloadItemResources(0x4b);
         FileLoader_Open(g_effectModelTable[77].archive);
@@ -337,33 +338,33 @@ void PreloadItemResources(unsigned int item) {
     case 75:
         FileLoader_Open(g_effectModelTable[78].archive);
         break;
-    case 76:
+    case ITEM_BOM_HEI:
         FileLoader_Open(g_itemDescriptorTable[77].model);
         PreloadEffectResources(0x20);
         PreloadItemResources(0x63);
         break;
-    case 77:
+    case ITEM_WANWAN:
         FileLoader_Open(g_itemDescriptorTable[78].model);
         break;
-    case 78:
+    case ITEM_TATUMAKI:
         FileLoader_Open(g_itemDescriptorTable[79].model);
         PreloadItemResources(0x4f);
         break;
     case 79:
         FileLoader_Open(g_itemDescriptorTable[80].model);
         break;
-    case 80:
+    case ITEM_PIE:
         FileLoader_Open(g_itemDescriptorTable[81].model);
         FileLoader_Open(g_effectModelTable[128].archive);
         FileLoader_Open(g_effectModelTable[115].archive);
         FileLoader_Open(g_effectModelTable[116].archive);
         PreloadResource(0xc68);
         break;
-    case 81:
+    case ITEM_ONARA:
         FileLoader_Open(g_effectModelTable[100].archive);
         PreloadItemResources(0x67);
         break;
-    case 82:
+    case ITEM_HIGH_BEAM:
         FileLoader_Open(g_itemDescriptorTable[82].model);
         PreloadItemResources(0x53);
         break;
@@ -371,10 +372,10 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[79].archive);
         FileLoader_Open(g_effectModelTable[138].archive);
         break;
-    case 84:
+    case ITEM_MAGIC_HAND:
         FileLoader_Open(g_itemDescriptorTable[83].model);
         break;
-    case 85:
+    case ITEM_RAKUGAKI_PEN:
         FileLoader_Open(g_itemDescriptorTable[84].model);
         FileLoader_Open(g_effectModelTable[129].archive);
         FileLoader_Open(g_effectModelTable[80].archive);
@@ -384,52 +385,52 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[130].archive);
         PreloadResource(0xc66);
         break;
-    case 86:
+    case ITEM_PAKKUN_FLOWER:
         FileLoader_Open(g_itemDescriptorTable[85].model);
         PreloadItemResources(0x57);
         break;
     case 87:
         FileLoader_Open(g_itemDescriptorTable[86].model);
         break;
-    case 88:
+    case ITEM_KINOKO_NO_KONA:
         FileLoader_Open(g_itemDescriptorTable[87].model);
         PreloadItemResources(0x66);
         break;
-    case 89:
+    case ITEM_JUMP_FUUIN_MISILE:
         FileLoader_Open(g_itemDescriptorTable[88].model);
         break;
-    case 90:
+    case ITEM_AKIKAN:
         FileLoader_Open(g_itemDescriptorTable[89].model);
         break;
-    case 91:
+    case ITEM_ONBORO_HANDLE:
         FileLoader_Open(g_itemDescriptorTable[90].model);
         PreloadEffectResources(0x1c);
         break;
-    case 92:
+    case ITEM_DEKATIBI_TIYA:
         FileLoader_Open(g_itemDescriptorTable[91].model);
         PreloadEffectResources(0x1c);
         break;
-    case 93:
+    case ITEM_KAKUKAKU_TIYA:
         FileLoader_Open(g_itemDescriptorTable[92].model);
         PreloadEffectResources(0x1c);
         break;
-    case 94:
+    case ITEM_WARAI_BUKURO:
         FileLoader_Open(g_itemDescriptorTable[93].model);
         FileLoader_Open(g_effectModelTable[86].archive);
         break;
-    case 95:
+    case ITEM_FIRE_BALL_M:
         FileLoader_Open(g_itemDescriptorTable[94].model);
         FileLoader_Open(g_effectModelTable[87].archive);
         FileLoader_Open(g_effectModelTable[87].archive);
         PreloadEffectResources(0x18);
         break;
-    case 96:
+    case ITEM_FIRE_BALL_L:
         FileLoader_Open(g_itemDescriptorTable[95].model);
         FileLoader_Open(g_effectModelTable[88].archive);
         FileLoader_Open(g_effectModelTable[88].archive);
         PreloadEffectResources(0x18);
         break;
-    case 97:
+    case ITEM_RARRY_X:
         FileLoader_Open(g_itemDescriptorTable[96].model);
         PreloadItemResources(0x62);
         break;
@@ -458,7 +459,7 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[106].archive);
         FileLoader_Open(g_effectModelTable[108].archive);
         break;
-    case 105:
+    case ITEM_KANNSYAKU_DAMA:
         FileLoader_Open(g_itemDescriptorTable[98].model);
         FileLoader_Open(g_itemDescriptorTable[99].model);
         FileLoader_Open(g_itemDescriptorTable[100].model);
@@ -468,27 +469,27 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_itemDescriptorTable[104].model);
         FileLoader_Open(g_effectModelTable[89].archive);
         break;
-    case 106:
+    case ITEM_PETIT_MONSTER:
         FileLoader_Open(g_itemDescriptorTable[105].model);
         break;
-    case 107:
+    case ITEM_BOSS_GARAGA:
         FileLoader_Open(g_itemDescriptorTable[106].model);
         FileLoader_Open(g_effectModelTable[90].archive);
         FileLoader_Open(g_effectModelTable[91].archive);
         break;
-    case 108:
+    case ITEM_BANANA_HOU_2:
         PreloadEffectResources(0x1d);
         PreloadItemResources(0x35);
         break;
-    case 109:
+    case ITEM_DOKU_BANANA_HOU_2:
         PreloadEffectResources(0x1d);
         PreloadItemResources(0x36);
         break;
-    case 110:
+    case ITEM_KINOKO_HOU_2:
         PreloadEffectResources(0x1d);
         PreloadItemResources(0x49);
         break;
-    case 111:
+    case ITEM_KILLER_2:
         PreloadEffectResources(0x1d);
         PreloadItemResources(0x70);
         break;
@@ -498,19 +499,19 @@ void PreloadItemResources(unsigned int item) {
         PreloadItemResources(0x64);
         PreloadEffectResources(0x18);
         break;
-    case 113:
+    case ITEM_RAI_UN:
         FileLoader_Open(g_itemDescriptorTable[108].model);
         FileLoader_Open(g_effectModelTable[95].archive);
         PreloadEffectResources(0x1b);
         PreloadEffectResources(0x14);
         break;
-    case 114:
+    case ITEM_YUKI_GUMO:
         FileLoader_Open(g_itemDescriptorTable[109].model);
         FileLoader_Open(g_effectModelTable[98].archive);
         PreloadEffectResources(0x1b);
         FileLoader_Open(g_effectModelTable[12].archive);
         break;
-    case 115:
+    case ITEM_AMA_GUMO:
         FileLoader_Open(g_itemDescriptorTable[110].model);
         FileLoader_Open(g_effectModelTable[126].archive);
         PreloadEffectResources(0x1b);
@@ -518,115 +519,115 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[132].archive);
         FileLoader_Open(g_effectModelTable[133].archive);
         break;
-    case 116:
+    case ITEM_ITEM_FUUIN_MISILE:
         FileLoader_Open(g_itemDescriptorTable[111].model);
         FileLoader_Open(g_effectModelTable[99].archive);
         break;
-    case 117:
+    case ITEM_HANAKUSO_BAKUDAN:
         FileLoader_Open(g_itemDescriptorTable[112].model);
         PreloadResource(0xc6b);
         break;
-    case 118:
+    case ITEM_POOKA:
         FileLoader_Open(g_itemDescriptorTable[113].model);
         FileLoader_Open(g_effectModelTable[104].archive);
         FileLoader_Open(g_effectModelTable[101].archive);
         FileLoader_Open(g_effectModelTable[102].archive);
         FileLoader_Open(g_effectModelTable[103].archive);
         break;
-    case 119:
+    case ITEM_NAZO_NO_TAMAGO:
         FileLoader_Open(g_itemDescriptorTable[114].model);
         PreloadEffectResources(0x1b);
         PreloadItemResources(0x2b);
         PreloadItemResources(0x63);
         break;
-    case 120:
+    case ITEM_PRINCESS_BIRD:
         FileLoader_Open(g_itemDescriptorTable[115].model);
         FileLoader_Open(g_effectModelTable[136].archive);
         break;
-    case 121:
+    case ITEM_BIKUURI_BALL:
         FileLoader_Open(g_itemDescriptorTable[116].model);
         PreloadItemResources(0x68);
         break;
-    case 123:
+    case ITEM_TRIPLE_SHELL:
         PreloadItemResources(0x3d);
         break;
-    case 124:
+    case ITEM_TRIPLE_BANANA:
         PreloadItemResources(0x32);
         break;
-    case 125:
+    case ITEM_TRIPLE_KINOKO:
         PreloadItemResources(0x17);
         break;
-    case 126:
+    case ITEM_TRIPLE_PIE:
         PreloadItemResources(0x50);
         break;
-    case 127:
+    case ITEM_TRIPLE_TARAI:
         PreloadItemResources(0x39);
         break;
-    case 128:
+    case ITEM_TRIPLE_ENMAKU:
         PreloadItemResources(0x40);
         break;
-    case 129:
+    case ITEM_TRIPLE_TERESA:
         PreloadItemResources(0x2b);
         break;
-    case 130:
+    case ITEM_TRIPLE_GABYOU:
         PreloadItemResources(0x46);
         break;
-    case 131:
+    case ITEM_TRIPLE_KAKUKAKU_TIYA:
         PreloadItemResources(0x5d);
         break;
-    case 132:
+    case ITEM_TRIPLE_HARISENBON:
         PreloadItemResources(0x2d);
         break;
-    case 133:
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
         PreloadItemResources(0x55);
         break;
-    case 134:
+    case ITEM_TRIPLE_TATUMAKI:
         PreloadItemResources(0x4e);
         break;
-    case 135:
+    case ITEM_TRIPLE_KURO_KOURA:
         PreloadItemResources(0x3e);
         break;
-    case 136:
+    case ITEM_HIGE_MISSILE:
         FileLoader_Open(g_itemDescriptorTable[128].model);
         FileLoader_Open(g_effectModelTable[118].archive);
         PreloadEffectResources(0x1b);
         PreloadResource(0xc6a);
         break;
-    case 137:
+    case ITEM_SPANNER:
         FileLoader_Open(g_itemDescriptorTable[129].model);
         break;
-    case 138:
+    case ITEM_NISE_MARIO_COIN:
         FileLoader_Open(g_itemDescriptorTable[130].model);
         PreloadItemResources(0x63);
         break;
-    case 139:
+    case ITEM_EIYO_DRINK:
         FileLoader_Open(g_itemDescriptorTable[131].model);
         PreloadEffectResources(0x1e);
         break;
-    case 140:
+    case ITEM_UNIBO:
     case 141:
         FileLoader_Open(g_itemDescriptorTable[132].model);
         PreloadEffectResources(0x17);
         break;
-    case 142:
+    case ITEM_MAME_BLOCK:
         FileLoader_Open(g_itemDescriptorTable[133].model);
         break;
-    case 143:
+    case ITEM_DODEKA_ENPITU:
         FileLoader_Open(g_itemDescriptorTable[134].model);
         PreloadResource(0xc67);
         break;
-    case 144:
+    case ITEM_BAGUBAGUTI:
         FileLoader_Open(g_itemDescriptorTable[135].model);
         break;
-    case 145:
+    case ITEM_MAME_DRINK:
         FileLoader_Open(g_itemDescriptorTable[136].model);
         PreloadEffectResources(0x1e);
         break;
-    case 146:
+    case ITEM_TIBIKKO_GUSURI:
         FileLoader_Open(g_itemDescriptorTable[137].model);
         PreloadEffectResources(0x1b);
         break;
-    case 147:
+    case ITEM_KAMEN:
         FileLoader_Open(g_itemDescriptorTable[138].model);
         FileLoader_Open(g_itemDescriptorTable[139].model);
         FileLoader_Open(g_itemDescriptorTable[140].model);
@@ -635,32 +636,32 @@ void PreloadItemResources(unsigned int item) {
         PreloadResource(0xc64);
         PreloadResource(0xc65);
         break;
-    case 148:
+    case ITEM_OJAMA_FRAME:
         FileLoader_Open(g_itemDescriptorTable[141].model);
         break;
-    case 149:
+    case ITEM_USA_MIMI:
         FileLoader_Open(g_itemDescriptorTable[142].model);
         PreloadEffectResources(0x1b);
         break;
-    case 150:
+    case ITEM_NEZUMI_BAKUDAN:
         FileLoader_Open(g_itemDescriptorTable[143].model);
         PreloadEffectResources(0x20);
         PreloadItemResources(0x64);
         break;
-    case 151:
+    case ITEM_BIKURI_HAKO:
         FileLoader_Open(g_itemDescriptorTable[144].model);
         FileLoader_Open(g_itemDescriptorTable[145].model);
         break;
-    case 152:
+    case ITEM_GUNYA_GUMMI:
         FileLoader_Open(g_itemDescriptorTable[146].model);
         PreloadEffectResources(0x1b);
         break;
-    case 153:
+    case ITEM_SUPER_STAR:
         FileLoader_Open(g_itemDescriptorTable[147].model);
         PreloadResource(0x14ab);
         PreloadEffectResources(0x1a);
         break;
-    case 154:
+    case ITEM_MAGNET:
         FileLoader_Open(g_itemDescriptorTable[148].model);
         FileLoader_Open(g_effectModelTable[144].archive);
         FileLoader_Open(g_effectModelTable[145].archive);
@@ -668,13 +669,13 @@ void PreloadItemResources(unsigned int item) {
         FileLoader_Open(g_effectModelTable[43].archive);
         FileLoader_Open(g_effectModelTable[44].archive);
         break;
-    case 155:
+    case ITEM_BANANA_TRAIN:
     case 156:
         FileLoader_Open(g_itemDescriptorTable[149].model);
         FileLoader_Open(g_itemDescriptorTable[150].model);
         PreloadEffectResources(0x12);
         break;
-    case 157:
+    case ITEM_PUMP:
     case 158:
         FileLoader_Open(g_itemDescriptorTable[151].model);
         FileLoader_Open(g_itemDescriptorTable[152].model);

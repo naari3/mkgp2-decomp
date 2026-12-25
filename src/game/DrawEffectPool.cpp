@@ -146,8 +146,8 @@ void DrawEffect_TickAndCull(void)
 }
 
 /* Pool shutdown: release every slot, then the model manager. */
+#include "game/TireSprite.h"
 extern "C" { void TireSprite_Release();
-void TireSprite_Load(void);
 clNormal3DNodeManager *g_normal3DWrapMgr; }
 extern "C" void VfxSlotMgr_Shutdown() {
     for(int i=0;i<512;++i) {

@@ -498,19 +498,8 @@ extern void *memset(void *, int, unsigned long);
 
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
-/* fakematch (trace, post-RA scheduler): natural code is a void function with three
- * direct g_allCupsComplete[n] = 0 stores. Returning the loop's base pointer adds a
- * `mr r3, base` to the last block; register allocation coalesces and deletes it,
- * which makes MWCC schedule that block again after allocation and gives the
- * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96.
- * 12-25 (lane 3): the natural void function with the three direct stores
- * matches when an unused intrinsic ends it (`int d = __cntlzw(0);`, the
- * "dead instruction" probe of docs/thread_tips.md), header changed to void
- * too. So the original had a statement there that leaves no code; which
- * one is not known, so the mark stays. */
-unsigned char *PlayerData::Reset(unsigned char updateVolume) {
+void PlayerData::Reset(unsigned char updateVolume) {
     int i;
-    unsigned char *p;
     int j;
     for (i = 0; i < 6; i++) this->name[i] = 0;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) this->unlockFlags[i] = 0;
@@ -552,36 +541,16 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     this->titleName = 0;
     this->volumeFlag = 0;
     if (updateVolume == 1) SetCardUse(this->volumeFlag);
-    this->cupRank[0][0] = 0;
-    this->cupRank[0][1] = 0;
-    this->cupRank[0][2] = 0;
-    this->cupRank[0][3] = 0;
-    this->cupRank[0][4] = 0;
-    this->cupRank[0][5] = 0;
-    this->cupRank[0][6] = 0;
-    this->cupRank[0][7] = 0;
-    this->cupRank[1][0] = 0;
-    this->cupRank[1][1] = 0;
-    this->cupRank[1][2] = 0;
-    this->cupRank[1][3] = 0;
-    this->cupRank[1][4] = 0;
-    this->cupRank[1][5] = 0;
-    this->cupRank[1][6] = 0;
-    this->cupRank[1][7] = 0;
-    this->cupRank[2][0] = 0;
-    this->cupRank[2][1] = 0;
-    this->cupRank[2][2] = 0;
-    this->cupRank[2][3] = 0;
-    this->cupRank[2][4] = 0;
-    this->cupRank[2][5] = 0;
-    this->cupRank[2][6] = 0;
-    this->cupRank[2][7] = 0;
-    for (p = g_allCupsComplete, i = 0; i < 3; i++) p[i] = 0;
+    for (int cc = 0; cc < 3; cc++) {
+        for (int cup = 0; cup < 8; cup++) {
+            this->cupRank[cc][cup] = 0;
+        }
+    }
+    for (i = 0; i < 3; i++) g_allCupsComplete[i] = 0;
     this->playCount = 0;
     this->allItems = 0;
     this->special = 0;
     this->locTestCard = 0;
-    return p;
 }
 
 /* The card-create pages' rows (clMiyoshiCardCreate's labels). count,

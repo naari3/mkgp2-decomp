@@ -12,7 +12,6 @@ extern "C" {
 #include "game/RaceContext.h"
 int g_deguItemIndex;
 int GetAnimState(KartDriver *);
-struct clNormal3D *KartDriver_GetJObjRootIfReady(struct KartDriver *);
 float Vec3_Distance(Vec3 *, Vec3 *);
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};

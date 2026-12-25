@@ -154,8 +154,7 @@ struct AttractJoinState {
     int next;
 };
 extern "C" {
-void PlayStats_IncPlayCount();
-void PlayStats_BeginPlaySession();
+#include "game/PlayStats.h"
 int AttractJoin_Poll(void *figure) {
     AttractJoinState *self = (AttractJoinState *)figure;
     if (self->next != -1) return self->next;

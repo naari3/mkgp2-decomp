@@ -4711,7 +4711,7 @@ extern "C" {
  *  - the rank block declares `RankEntry *p; RankSlot *rank;` and then an
  *    enum-typed local for the long round (`enum RoundLength { ROUND_SHORT,
  *    ROUND_LONG }; RoundLength length;`, `length = ROUND_LONG;` before the
- *    second loop, `p->b = length;` in it, both loops `i = 0; i < 5`). An
+ *    second loop, `p->position = length;` in it, both loops `i = 0; i < 5`). An
  *    int local or the literal 1 is propagated and leaves p and the 1 in
  *    each other's registers (53 lines); the enum local stays a variable,
  *    which is all `opt_dead_assignments off` was doing here;
@@ -4772,20 +4772,20 @@ static inline void SetDefaultCourseParams(void)
         RoundLength longRound;
 
         for (i = 0; i < 5; ++i, ++p) {
-            p->a = 0;
-            p->b = 0;
+            p->charId = 0;
+            p->position = 0;
             p->score = 0.0f;
             p->time = 1000.0f;
         }
         longRound = ROUND_LONG;
         for (i = 0; i < 5; ++i, ++p) {
-            p->a = 0;
-            p->b = longRound;
+            p->charId = 0;
+            p->position = longRound;
             p->score = 0.0f;
             p->time = 1000.0f;
         }
-        g_latestRaceResult.entry.a = 0;
-        g_latestRaceResult.entry.b = 0;
+        g_latestRaceResult.entry.charId = 0;
+        g_latestRaceResult.entry.position = 0;
         g_latestRaceResult.entry.score = 0.0f;
         g_latestRaceResult.entry.time = 1000.0f;
         g_raceResultLatest = (void *)4;
@@ -4840,19 +4840,19 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         RankEntry *p = g_raceResultRankEntries[0];
 
         for (i = 0; i < 5; ++i, ++p) {
-            p->a = 0;
-            p->b = 0;
+            p->charId = 0;
+            p->position = 0;
             p->score = 0.0f;
             p->time = 1000.0f;
         }
         for (i = 1; i <= 5; ++i, ++p) {
-            p->a = 0;
-            p->b = 1;
+            p->charId = 0;
+            p->position = 1;
             p->score = 0.0f;
             p->time = 1000.0f;
         }
-        g_latestRaceResult.entry.a = 0;
-        g_latestRaceResult.entry.b = 0;
+        g_latestRaceResult.entry.charId = 0;
+        g_latestRaceResult.entry.position = 0;
         g_latestRaceResult.entry.score = 0.0f;
         g_latestRaceResult.entry.time = 1000.0f;
         g_raceResultLatest = (void *)4;
@@ -6533,20 +6533,20 @@ int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
     }
     if (i != 4) {
         for (j = 4; j > i; j--) {
-            e[j].a = e[j - 1].a;
-            e[j].b = e[j - 1].b;
+            e[j].charId = e[j - 1].charId;
+            e[j].position = e[j - 1].position;
             e[j].score = e[j - 1].score;
             e[j].time = e[j - 1].time;
         }
     }
-    e[i].a = charId;
+    e[i].charId = charId;
     {
         unsigned char *u = (unsigned char *)g_raceResultRankEntries;
         RankEntry *t;
 
         u += off;
         t = (RankEntry *)u + i;
-        t->b = pos;
+        t->position = pos;
         t->score = score;
         t->time = time;
     }
@@ -6563,8 +6563,8 @@ RankEntry *RaceResult_GetRankEntry(int i)
 
 void RaceResult_StoreLatest(int charId, int pos, float score, float time)
 {
-    g_latestRaceResult.entry.a = charId;
-    g_latestRaceResult.entry.b = pos;
+    g_latestRaceResult.entry.charId = charId;
+    g_latestRaceResult.entry.position = pos;
     g_latestRaceResult.entry.score = score;
     g_latestRaceResult.entry.time = time;
 }

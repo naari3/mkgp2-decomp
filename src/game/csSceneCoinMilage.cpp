@@ -108,7 +108,7 @@ void TexMgr_Apply(void *mgr);
 
 
 
-void CardSession_Start(int force);
+#include "game/CardSession.h"
 void CardSession_AbortForService(void);
 #include "game/CardReward.h"
 int GetCoinMilageBeforeRace(void);
@@ -125,9 +125,6 @@ int CoinMilestone_GetChara(int id);
 int CoinMilestone_GetTicket(int id);
 int CoinMilestone_FindIndex(int coins);
 MilageItem *CoinMilestone_Get(int index);
-void ObjGroup_SetAlpha(clCSOrgKartModel *m, float a);
-void ObjGroup_SetColor(clCSOrgKartModel *m, float r, float g, float b, float a);
-void ObjGroup_SetRotation(clCSOrgKartModel *m, float x, float y, float z);
 #include "game/clCSOrgKartModel.h"
 int ItemUnlockGrid_FindRow(int id);
 #include "game/ItemTables.h"
@@ -137,7 +134,7 @@ void AddCoinsFromExtraStage(void);
 void CalcEarnedCoins(void);
 int GetEarnedCoins(void);
 int GetCoinCount(void);
-int GetCoinMilage(PlayerData *pd);
+#include "game/PlayerData.h"
 void AddCoinMilage(PlayerData *pd, int coins);
 }
 

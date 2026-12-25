@@ -326,7 +326,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
             sub->timers[0] = 180;
             Item_StartSpriteAnim(self, 2);
             sub->applyTransform = 1;
-            sub->fx = (void *)DrawEffect_SpawnDirect(Effect_TwoChild_Res35_36_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res35_36_Init);
             self->step++;
         }
         break;
@@ -339,7 +339,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             if (sub->fx != 0) {
-                ((DrawEffect *)sub->fx)->finished = 1;
+                sub->fx->finished = 1;
             }
             sub->fx = 0;
             self->sprite.animated = 0;
@@ -827,21 +827,21 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         sub->u14.angle = 0.0f;
         switch (self->kind) {
         case ITEM_STAR:
-            sub->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case ITEM_SPECIAL_COIN_L:
         case ITEM_SPECIAL_COIN_M:
-            sub->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case ITEM_FAIRY:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            sub->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case ITEM_MONSTER_SHIELD:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 0);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
-            sub->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case ITEM_USO_ALARM:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
@@ -870,7 +870,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             sub->launch = 0;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             if (sub->fx != 0) {
-                ((DrawEffect *)sub->fx)->finished = 1;
+                sub->fx->finished = 1;
             }
             sub->fx = 0;
             self->sprite.alpha = 1.0f;
@@ -884,7 +884,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         case 2:
             sub->launch = 0;
             if (sub->fx != 0) {
-                ((DrawEffect *)sub->fx)->finished = 1;
+                sub->fx->finished = 1;
             }
             sub->fx = 0;
             Item_SetState(self, ITEM_STATE_DONE);
@@ -1048,13 +1048,13 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
         case ITEM_WARIO_CAR:
         case ITEM_SHELL_BODY:
         case ITEM_TAMAGO_BODY:
-            w->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case ITEM_REIKONKA:
             break;
         case ITEM_SHIELD:
         case ITEM_HANSYA_SHIELD:
-            w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes31or34_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_BindRes31or34_Init);
             if (w->fx != 0 && self->kind == ITEM_HANSYA_SHIELD) {
                 w->fx->variant = 1;
             }
@@ -1067,7 +1067,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 
     if (w->release) {
         if (w->fx != 0) {
-            ((DrawEffect *)w->fx)->finished = 1;
+            w->fx->finished = 1;
         }
         w->fx = 0;
         Item_Dispose(self);
@@ -1202,18 +1202,18 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
-            w->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case ITEM_DASH_KINOKO:
             break;
         case ITEM_GENKI_KINOKO:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-            w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case ITEM_KYODAIKA_KINOKO:
             break;
         case ITEM_KYUUSYUU_KINOKO:
-            w->fx = (void *)DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
+            w->fx = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
             break;
         case ITEM_NURUNURU_KINOKO:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
@@ -1237,7 +1237,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     if (w->release) {
         Item_FreeAndClear(&w->child);
         if (w->fx != 0) {
-            ((DrawEffect *)w->fx)->finished = 1;
+            w->fx->finished = 1;
         }
         w->fx = 0;
         Item_Dispose(self);
@@ -1445,7 +1445,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         case ITEM_POWER_ESA:
         case ITEM_STAR_BANANA:
         case ITEM_PRINCESS_DRINK:
-            w->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case ITEM_CAKE:
         case ITEM_NINNIKU:
@@ -1453,7 +1453,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         case ITEM_MELON:
         case ITEM_OISII_BANANA:
         case ITEM_NIKU:
-            w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         }
         self->state = ITEM_STATE_ACTIVE;
@@ -1475,7 +1475,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
             break;
         }
         if (w->fx != 0) {
-            ((DrawEffect *)w->fx)->finished = 1;
+            w->fx->finished = 1;
         }
         w->fx = 0;
         Item_Dispose(self);
@@ -1562,7 +1562,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #endif
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern int SoundMgr_CountActiveSEInstances(int se);
-extern void DrawEffect_KartItemTrail_ExplodeAndPropagate(unsigned char *self, void *mtx, float alpha);
+extern void DrawEffect_KartItemTrail_ExplodeAndPropagate(struct DrawEffect *self, const void *mtx, float alpha);
 
 static inline void Shell_TrailSE(ItemObject *self)
 {
@@ -1647,7 +1647,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
             SpriteSlot_SetJointScaleByName(&self->sprite, "item_chn96_joint", 1.5f, 1.6f, 1.0f);
         }
         if (self->kind == ITEM_DENGEKI_STICK) {
-            w->trail = (void *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartShadow_TwoSlot);
+            w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_KartShadow_TwoSlot);
             w->seCh = -1;
         }
         w->timers[0] = 0;
@@ -1690,7 +1690,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     if (done) {
         if (self->kind == ITEM_DENGEKI_STICK) {
             if (w->trail != 0) {
-                ((DrawEffect *)w->trail)->finished = 1;
+                w->trail->finished = 1;
             }
             w->trail = 0;
             if (w->seCh >= 0) {

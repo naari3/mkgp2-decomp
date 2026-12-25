@@ -1135,11 +1135,11 @@ int ClSound_Stop(unsigned int id) {
     return 1;
 }
 
-int ClSound_FadeOutGroup(unsigned int group, unsigned char a) {
+int ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     int i;
     unsigned int v;
     if (!ClSound_Initialized) return 1;
-    v = ClampU8(a, 1, 7) << 11;
+    v = ClampU8(speed, 1, 7) << 11;
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
         if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
@@ -1150,14 +1150,14 @@ int ClSound_FadeOutGroup(unsigned int group, unsigned char a) {
     return 1;
 }
 
-int ClSound_FadeOut(unsigned int id, unsigned char v) {
+int ClSound_FadeOut(unsigned int id, unsigned char speed) {
     int slot;
     unsigned char c;
     if (!ClSound_Initialized) {
         return 1;
     }
     slot = FindSlot(id);
-    c = ClampU8(v, 1, 7);
+    c = ClampU8(speed, 1, 7);
     if (slot >= 0) {
         SoundQueue_Stop(g_soundVoices[slot].id);
         g_soundVoices[slot].flags = (c << 11) | ((g_soundVoices[slot].flags & ~6) | 2);

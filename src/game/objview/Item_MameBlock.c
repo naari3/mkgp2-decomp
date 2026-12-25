@@ -220,17 +220,9 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         self->sprite.animated = 1;
     }
 }
-/* How a flying block ended (ItemObject::mode while state is 2): it found a
- * kart, was knocked away by a hit (hitSource 1), timed out and drops, was
- * struck by something else and orbits, or bounced off a wall. */
-enum MameBlockEnd {
-    MAMEBLOCK_HIT_KART = 0,
-    MAMEBLOCK_FADE = 1,
-    MAMEBLOCK_KNOCKED = 4,
-    MAMEBLOCK_TIMEOUT = 5,
-    MAMEBLOCK_STRUCK = 6,
-    MAMEBLOCK_WALL = 7
-};
+/* How a flying block ended is ItemObject::mode in ITEM_STATE_REACT
+ * (ItemReaction): it found a kart, was knocked away by another item, timed
+ * out and drops, was pushed by a kart and orbits, or bounced off a wall. */
 
 
 #include "game/clGame.h"
@@ -275,12 +267,12 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         ItemTracker_ReleaseLock(self);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
-        self->mode = MAMEBLOCK_HIT_KART;
+        self->mode = ITEM_REACT_HIT_KART;
         return;
     }
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if (self->hitSource == 1) {
+        if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
@@ -288,12 +280,12 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
-            self->mode = MAMEBLOCK_KNOCKED;
+            self->mode = ITEM_REACT_ITEM_HIT;
             return;
         }
         self->state = ITEM_STATE_REACT;
         self->step = 0;
-        self->mode = MAMEBLOCK_STRUCK;
+        self->mode = ITEM_REACT_PUSHED;
         return;
     }
     if (Item_CheckWallCollision(self, &wall, 0)) {
@@ -302,7 +294,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
-        self->mode = MAMEBLOCK_WALL;
+        self->mode = ITEM_REACT_WALL;
         return;
     }
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
@@ -316,7 +308,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_HitOff(self);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
-        self->mode = MAMEBLOCK_TIMEOUT;
+        self->mode = ITEM_REACT_TIMEOUT;
     }
 }
 
@@ -388,22 +380,22 @@ void Item_Tick_MameBlock(ItemObject *self) {
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case MAMEBLOCK_HIT_KART:
+        case ITEM_REACT_HIT_KART:
             Item_MameBlock_HitKart(self, state);
             break;
-        case MAMEBLOCK_FADE:
+        case ITEM_REACT_BLOCKED:
             Fade(self, state);
             break;
-        case MAMEBLOCK_KNOCKED:
+        case ITEM_REACT_ITEM_HIT:
             Fade(self, state);
             break;
-        case MAMEBLOCK_STRUCK:
+        case ITEM_REACT_PUSHED:
             Orbit(self, state);
             break;
-        case MAMEBLOCK_WALL:
+        case ITEM_REACT_WALL:
             Fade(self, state);
             break;
-        case MAMEBLOCK_TIMEOUT:
+        case ITEM_REACT_TIMEOUT:
             Drop(self, state);
             break;
         }

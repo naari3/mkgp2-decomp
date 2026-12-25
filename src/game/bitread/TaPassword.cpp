@@ -9,6 +9,7 @@
 /* Joined 2026-12-03 from TaPassword_Read.c (the getters, first in .text) and
  * TaPassword_Build.c (one float pool). The data is defined above the getters,
  * so .rodata and .bss keep the order of the definitions. */
+#include "game/TextRenderer_Draw.h"
 extern "C" {
 extern const unsigned char g_taPasswordAlphabet[32] = {
     'z', 't', 'j', '6', 'b', 'k', 'c', '9', 'n', 'h', '5', 'v', '1', 's', 'a', '2', 'u', 'w', 'x', '4', '7', 'e', 'p', 'y', 'm', 'd', '0', '8', 'f', 'g', 'r', '3'
@@ -94,7 +95,6 @@ int TaPassword_GetChara(void) {
     return -1;
 }
 
-extern unsigned short CardChar_ToGlyphCode(unsigned short c);
 void TaPassword_GetName(short *dest) {
     if (g_taPasswordValid) {
         int i;

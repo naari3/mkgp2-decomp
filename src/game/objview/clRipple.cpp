@@ -101,7 +101,15 @@ struct MorphNode {
          * assigned twice, started from zero with `|=`, `+=` or `^=`, or taken
          * from an inline; an empty statement, folded branch, label or empty
          * inline before it; a dead instruction for a second scheduling
-         * pass: the copy goes first in all of them (2 lines). */
+         * pass: the copy goes first in all of them (2 lines).
+         * 12-25 11:45Z, from the compiler's scheduler: the target's order is
+         * the source order, and a block of one or two instructions is never
+         * scheduled. So the two addresses and the copy with the `li` were
+         * two blocks. `if (!n) goto fail;` between them does give the
+         * target's order and leaves only its compare; what is wanted is a
+         * test there that is removed after the last block merge. 700 forms
+         * without one (the checks as inlines, the pairs [0] / [1] as loops,
+         * which compile the same): 2 lines. */
         cur=(MorphNode *)((uintptr_t)n | (uintptr_t)(void *)n);
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
             cur->original[0]=(*h)->verts;

@@ -3,8 +3,8 @@
 #include <dolphin/dvd.h>
 #include <string.h>
 
-extern s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg);
-extern void DIKey_Restore(void);
+#include "triforce/amnet_priv.h"
+#include "triforce/dikey.h"
 
 static const GXRenderModeObj Mode0 = {
     24, 640, 480, 480, 40, 0, 640, 480, VI_XFBMODE_DF, GX_FALSE, GX_FALSE,

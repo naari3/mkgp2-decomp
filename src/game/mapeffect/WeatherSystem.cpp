@@ -318,7 +318,7 @@ int SoundMgr_Calc3DParams(unsigned int id, const void *position, unsigned char *
     return ClSound_Calc3DParams(id, position, volume, pan, surround);
 }
 
-void WeatherSystem::Command(unsigned int cmd, int arg) {
+void WeatherSystem::Command(unsigned int cmd, int on) {
     if (this->bgm == 0) return;
     switch (cmd) {
     case WCMD_START_RACE:
@@ -338,7 +338,7 @@ void WeatherSystem::Command(unsigned int cmd, int arg) {
         this->phase = 0;
         break;
     case WCMD_FINISH:
-        if (arg != 0) {
+        if (on != 0) {
             this->mode = WBGM_FINISH_ON;
             this->phase = 0;
         } else {
@@ -347,22 +347,22 @@ void WeatherSystem::Command(unsigned int cmd, int arg) {
         }
         break;
     case WCMD_REVERSE_WARNING:
-        if (arg != 0) {
+        if (on != 0) {
             SoundMgr_PlaySE(0x47);
         } else {
             if (g_weatherSystem != 0) ClSound_Stop(0x47);
         }
         break;
     case WCMD_DUCK_LOOP_A8:
-        if (arg != 0) this->loopA8On = 1;
+        if (on != 0) this->loopA8On = 1;
         else this->loopA8On = 0;
         break;
     case WCMD_DUCK_LOOP_CA:
-        if (arg != 0) this->loopCAOn = 1;
+        if (on != 0) this->loopCAOn = 1;
         else this->loopCAOn = 0;
         break;
     case WCMD_DUCK_LOOP_BF:
-        if (arg != 0) {
+        if (on != 0) {
             this->level++;
         } else {
             this->level--;

@@ -185,7 +185,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
         STATE_ASK_FADE_OUT = 8,
         STATE_DONE = 99
     };
-    clCSPartsGetTitle(int a, int b);
+    clCSPartsGetTitle(int mode, int id);
     virtual void Draw();
     virtual void Update();
     virtual ~clCSPartsGetTitle();

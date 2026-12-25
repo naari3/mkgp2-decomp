@@ -13,13 +13,11 @@ C_REGION_END
 
 /* TOP-END */
 
+#include "game/clMnBackTask.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/UISeHelpers.h"
-extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
-extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *self, float x, float y);
-extern clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 /* The yes and no buttons: where they rest, their colours when picked and
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's
@@ -395,11 +393,11 @@ void clCSPartsYNWindow::DrawText(int idx, const char *fmt, float x, float y, flo
     Draw2D_TextF1ScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox, y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx, sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green, c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, buf);
 }
 
-void clCSPartsYNWindow::DrawSprite(int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) {
+void clCSPartsYNWindow::DrawSprite(int idx, int id, int flags, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox, y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx, sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green, c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, a, b);
+    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox, y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx, sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green, c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, id, flags);
 }
 
 int clCSPartsYNWindow::GetCursor() {
@@ -442,11 +440,11 @@ unsigned char clCSPartsYNWindow::TickTimer() {
     return 0;
 }
 
-void clCSPartsYNWindow::SetTimer(int v) {
-    if (v < 0) {
+void clCSPartsYNWindow::SetTimer(int frames) {
+    if (frames < 0) {
         return;
     }
-    this->timer = v;
+    this->timer = frames;
 }
 
 clCSPartsYNWindow::~clCSPartsYNWindow() {
@@ -454,11 +452,11 @@ clCSPartsYNWindow::~clCSPartsYNWindow() {
     delete prompts;
     delete arrow;
 }
-clCSPartsYNWindow::clCSPartsYNWindow(int n) {
+clCSPartsYNWindow::clCSPartsYNWindow(int cursor) {
     int i;
     mode = YNWIN_OPENING;
     modeTimer = 0.0f;
-    cur = n;
+    cur = cursor;
     timer = 1200;
     cd = 0;
     prompts = new MnPromptPair(0);

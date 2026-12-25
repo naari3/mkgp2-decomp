@@ -25,7 +25,7 @@ struct ChainShellWork {
         Vec vel;  /* bound: rebound velocity */
     } u34;
     /* 0x040 */ Vec offset;  /* bound: position in the kart's frame */
-    /* 0x04C */ unsigned char *smoke;  /* DrawEffect */
+    /* 0x04C */ struct DrawEffect *smoke;
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ struct ItemObject *children[2];  /* the chain links */
     /* 0x064 */ unsigned char pad_064[0x18];

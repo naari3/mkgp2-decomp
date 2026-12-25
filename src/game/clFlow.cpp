@@ -138,8 +138,8 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 C_REGION_END
 void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
+#include "game/ItemSelectChildSprite.h"
 extern "C"{
-void __dt__21ItemSelectChildSpriteFv(MenuWidget *, int);
 void JobRunner_Destroy();
 void CupRoundTable_Destroy();
 #include "game/DisplayBuffer.h"

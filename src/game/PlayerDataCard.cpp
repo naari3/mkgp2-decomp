@@ -21,12 +21,12 @@ typedef struct ItemUnlockEntry {
     int pad0C[2];
 } ItemUnlockEntry;
 
+#include "game/TextRenderer_Draw.h"
 extern "C" {
 #include "game/Debug.h"
 extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 #include "game/BootDispatcher.h"
-extern unsigned short CardChar_ToGlyphCode(unsigned short c);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 class clRankLog;
@@ -337,7 +337,6 @@ typedef unsigned short u16;
 #include "game/types/Bitpack.h"
 
 extern "C" {
-extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
 }
 

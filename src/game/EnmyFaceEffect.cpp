@@ -45,7 +45,6 @@ void PSMTXRotRad(Mtx m, char axis, float rad);
 
 #include "game/KartVariantBindings.h"
 #include "game/FaceEffect.h"
-int FaceEffect_EmblemIndex__Fi(int id);
 
 #include "game/types/clNormal3D.h"
 

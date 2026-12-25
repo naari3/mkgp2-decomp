@@ -174,7 +174,7 @@ static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             w->timers[0] = 10;
         } else {
             w->timers[0] = 0;
@@ -194,7 +194,7 @@ static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
             return;
         }
     }
-    if (self->mode != 5) {
+    if (self->mode != ITEM_REACT_TIMEOUT) {
         self->velocity.y += -0.1f;
     }
     Item_DecayVelocityScalar(self, 4.5f);
@@ -297,7 +297,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 self->velocity.y = 1.0f;
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 break;
             }
             if (Item_CheckWallCollision(self, &n, 0)) {
@@ -315,7 +315,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 if (w->sub != 0) {
                     w->sub->hitState = ITEMHIT_OFF;
                 }
-                Item_React(self, 9);
+                Item_React(self, ITEM_REACT_FELL);
             }
             break;
         }
@@ -384,7 +384,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             if (w->sub != 0) {
                 w->sub->hitState = ITEMHIT_OFF;
             }
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         }
         if (w->sub != 0) {
@@ -410,7 +410,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 Item_HitOff(self);
                 ItemTracker_ReleaseLock(w->sub);
                 w->sub->hitState = ITEMHIT_OFF;
-                Item_React(self, 3);
+                Item_React(self, ITEM_REACT_TETHER);
                 return;
             }
         }
@@ -435,7 +435,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             self->velocity.y = 1.0f;
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
         if (self->subStep == 2 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
@@ -516,13 +516,13 @@ void BoomerangItem_Tick(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Boomerang_FadeOut(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Boomerang_FadeOut(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Item_StopNoShadow(self);
@@ -540,7 +540,7 @@ void BoomerangItem_Tick(ItemObject *self)
                 Item_Finish(self);
             }
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Boomerang_FadeOut(self, w);
             break;
         }

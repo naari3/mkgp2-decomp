@@ -34,6 +34,8 @@
 
 /* TOP-END */
 
+#include "game/AIItemSlot.h"
+#include "game/SpriteGroupCreate.h"
 extern "C" {
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 extern int g_cupId;
@@ -69,9 +71,7 @@ clSceneInterface *clCSSceneGetTitle_Create(void);
 
 int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
-void SetTableVariant(int mode);
 #include "game/CardReward.h"
-unsigned char VsBonus_IsEnabled(void);
 int has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it
  * straight into its callee-saved register. */
@@ -452,10 +452,10 @@ extern "C" void ModelView_Draw(RunnerOwner *o) {
     o->runner->Draw();
     HSD_StateInvalidate(-1);
 }
-TripleHolder::TripleHolder(int arg, float x, float y, float s) {
+TripleHolder::TripleHolder(int layer, float x, float y, float s) {
     int i;
 
-    this->arg = arg;
+    this->layer = layer;
     for (i = 0; i < 3; i++) {
         const float &scale = sPumpTrioScale[i];
         const GtVec &pos = sPumpTrioPos[i];
@@ -482,7 +482,7 @@ void TripleHolder::Queue() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        PreviewModel_Queue(parts[i], arg);
+        PreviewModel_Queue(parts[i], layer);
     }
 }
 void TripleHolder::SetAlpha(float a) {
@@ -492,9 +492,9 @@ void TripleHolder::SetAlpha(float a) {
         parts[i]->SetColor(2.0f, 2.0f, 2.0f, a);
     }
 }
-PairHolder::PairHolder(int arg, float x, float y, float s) {
+PairHolder::PairHolder(int layer, float x, float y, float s) {
     int i;
-    this->arg = arg;
+    this->layer = layer;
     parts[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
     parts[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
@@ -519,7 +519,7 @@ void PairHolder::Queue() {
     int i;
 
     for (i = 0; i < 2; i++) {
-        PreviewModel_Queue(parts[i], arg);
+        PreviewModel_Queue(parts[i], layer);
     }
 }
 void PairHolder::SetAlpha(float t) {

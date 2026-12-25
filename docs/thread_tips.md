@@ -7472,6 +7472,107 @@ has no effect.
   second for a 300 line one). Use it before formclimb when the function does
   not depend on what comes before it in the file.
 
+- 12-25 11:45Z: a natural source of such a dead instruction is an array
+  cleared by nested loops, see the next section. Two of the four functions
+  with this sign (PlayerData::Reset, CardData_InitDefaults) were that.
+
+## An unrolled run of clears before a wrong epilogue order: nested loops (12-25 11:45Z, fable thread)
+
+PlayerData::Reset and CardData_InitDefaults had every instruction right and
+only the restores (`lwz r31` / `lwz r0` / `lwz r30`) in another order. Both
+match when the run of `stb` before the end is a nested loop over the
+two-dimensional array:
+
+    for (int cc = 0; cc < 3; cc++) {
+        for (int cup = 0; cup < 8; cup++) {
+            this->cupRank[cc][cup] = 0;
+        }
+    }
+
+The compiler unrolls both loops completely. The row offset (`cc * 8`) leaves
+an instruction that only the code generator removes, and that makes it
+schedule the last block a second time. What decides:
+
+- The loop variables have to be new ones (declared in the `for` or in the
+  block). With the function's own `i` and `j`, used by earlier loops, it does
+  not happen (2 lines off).
+- They have to be `int`; `unsigned int` does not do it.
+- A single loop over the flat array, or the stores written out, does not.
+- With two arrays side by side, two nested loops one after the other
+  (gpResult[6][4], then gpRule[6][4]). One loop pair over both arrays gives
+  another order of stores.
+- A length that is not a multiple of the inner one (0x30 bytes from a
+  [6][4] array) says that the run covers two arrays.
+
+So look for runs of equal stores into a two-dimensional array before trying
+statement orders. clCab::Update (loads and compares in the first block) and
+clWarpAutoRun's constructor do not react to nested loops (270 forms).
+
+## `copy = self->position; F(&copy)` is a by-value vector (12-25 11:45Z, fable thread)
+
+MWCC passes `Vec pos` by value as the address of a copy that the caller
+makes. Source that writes this copy by hand has the same instructions, but
+the named copies are locals of the caller and change the numbering. In
+PowItem_TickActive 6000 forms with named copies kept a mark (an extra `li`,
+or 8 lines of register numbers); with every copy written as a by-value
+argument, and the two effect bursts as one function `(Vec pos, void *target)`,
+the plain `sub->child = 0;` matches at the first attempt.
+
+- Signs: `velX = self->velocity; posX = self->position; F(..., &posX, &velX)`.
+  The copies are made last argument first, and each call has its own slots.
+- Remove ALL hand-made copies of the function at once. Named locals sit above
+  the compiler's temporaries, so a mixture has other stack offsets.
+- The helpers of include/game/byvalue/ mostly do. For
+  Item_ComputeYawRelativeApproach and Item_ProbeForwardGroundPitch (a call as
+  another argument, a result used in an expression) the inline swaps `self`
+  and `sub`; there the prototype itself has to take `Vec`. PowItem.c shows
+  how (ITEM_VECS_BY_VALUE).
+- A mark on a register in a function with such copies: do this first.
+
+## Source order kept in a short run: two blocks of at most two instructions (12-25 11:45Z, fable thread)
+
+The scheduler (Scheduler.c, scheduleinstructions) leaves a block of one or two
+instructions alone, before and after register allocation. In a longer block
+a register move always goes before `addi` and `li` when nothing depends on
+it. A target with `addi; addi; mr; li` therefore had a block border in the
+middle that is gone from the final code: a test whose compare and branch were
+both removed after the blocks were last merged. CardData_InitDefaults showed
+one such test (a finished unrolled loop's counter compared with its end).
+Open in clRipple's MorphNode constructor; DrawEffectKartFx has the same sign.
+`-opt noschedule` on a copy of the unit shows the source order at once.
+
+## The whole loop in one inline, indexed on the global (12-25 11:50Z, fable thread)
+
+AISystem's destructor needed `#pragma opt_propagation off` and byte offsets,
+because an indexed reset of g_aiPairRecords swapped the registers of 0 and
+-1. It matches plainly when the loop AND the body are one inline without
+parameters that writes `g_aiPairRecords[i].field = ...`. A per-record helper
+taking `&g_aiPairRecords[i]` (400 forms before) does not, nor does the same
+loop written in the destructor. The constructor uses the same inline, so the
+original very likely had one reset function. When two functions of a class
+clear the same table, write the whole clear once and call it from both.
+
+The same fixed PCBCheck_ProcessLinks (it had `opt_dead_assignments off` and a
+dead `base = 0;`): no pointer to the array is kept anywhere, the loop takes
+`&g_pcbLinkSlots[i]` and PCBCheck_ResetAll takes no argument and indexes the
+array with its own counter. A base pointer handed around between inlines is a
+decompiler's variable: the compiler makes it itself from the indexed form.
+
+## The remaining marks by cause (12-25 11:45Z, fable thread)
+
+One mark can fit two rows; it is listed where the last difference is.
+
+| Cause | Marks |
+|---|---|
+| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), RivalRun (search helper), Terrain (height), ThinkBoxCreate, TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), clGame |
+| Instruction order inside a block | DrawEffectKartFx, clRipple (both: the cursor copy comes after the stack addresses), NamCamFlow (label), PCBCheck (record copy), RivalRun (rubber band), Terrain (penetration pairs) |
+| A statement that leaves no code (second scheduling pass) | WarpDashMgr, VolumeCalibration, KartMovement |
+| Block cut inside a long structure copy | CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine |
+| Address or code shape | acsocket_staging.h, DListUtil, clEnemyRunInterface, clEnemyThink (2) |
+| What gets inlined, and when | CardCreate_Page, car.cpp, clCSResultChallenge, cLNormal3DWrap, clMnYesNoWindow, clNormal3D (draw), csSceneCoinMilage |
+| Function pragma only | EnmyFaceEffect, THPDec (1) |
+| Guessed stand-in or data layout | StrippedHeaderFunction.h, LavaSplash, clCSSceneAccoladeTA (2), clDNBress, clEzMenu, clEzTop |
+
 ## Write the surroundings as functions first (12-25 04:15Z, fable thread)
 
 Five marks on one statement or one helper went away only when the code

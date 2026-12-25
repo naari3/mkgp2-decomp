@@ -180,7 +180,7 @@ static void Record_Rise(clCSResultChallenge *self);
 static void Record_WaitIntro(clCSResultChallenge *self);
 static void Record_WaitExit(clCSResultChallenge *self);
 
-HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
+HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int idx;
     int i;
     short v;
@@ -190,7 +190,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
      * "li 0" would be gone before scheduling (docs/regalloc_patterns.md,
      * HudResSet section). */
     int t;
-    DebugPrintf("Param : %d, Coin : %d\n", param, coins);
+    DebugPrintf("Param : %d, Coin : %d\n", score, coins);
     idx = g_cupId - 8;
     tail.res[0].resId = 0x1D56;
     tail.res[1].resId = 0x1D57;
@@ -219,17 +219,17 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     res[4].resId = v;
     res[4].Show(450.0f, 375.0f, 1.0f);
     res[4].mode = RESCTRL_TEV_TINT;
-    t = sRecordDigitTex[param / 100];
-    if (param / 100 == 0) t = 0x1ECD;
+    t = sRecordDigitTex[score / 100];
+    if (score / 100 == 0) t = 0x1ECD;
     res[5].resId = (short)t;
     res[8].resId = (short)t;
     res[8].mode = RESCTRL_TEV_TINT;
-    t = sRecordDigitTex[(param / 10) % 10];
-    if (param / 10 == 0) t = 0x1ECD;
+    t = sRecordDigitTex[(score / 10) % 10];
+    if (score / 10 == 0) t = 0x1ECD;
     res[6].resId = (short)t;
     res[9].resId = (short)t;
     res[9].mode = RESCTRL_TEV_TINT;
-    t = sRecordDigitTex[param % 10];
+    t = sRecordDigitTex[score % 10];
     res[7].resId = t;
     res[10].resId = t;
     res[10].mode = RESCTRL_TEV_TINT;
@@ -259,8 +259,8 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         len1 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
         len2 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         n = 1;
-        if (param / 10 > 0) n = 2;
-        if (param / 100 > 0) n = 3;
+        if (score / 10 > 0) n = 2;
+        if (score / 100 > 0) n = 3;
         m = n;
         if (!isJapanese()) m = n * 2;
         x0 = 320.0f - 0.5f * (w * (float)(len1 + m + len2 + 1));
@@ -294,10 +294,10 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     }
 }
 
-clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
-    : clCTaskInterface(id), active(act), layer(ly), state(STATE_COUNT), t(0.0f), mode(md),
+clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, int id)
+    : clCTaskInterface(id), active(act), layer(ly), state(STATE_COUNT), t(0.0f), score(score),
       coinModel(new clCSModel((void *)"mario_coin.dat", 0)), sparkModel(new clCSModel((void *)"k_kira13.dat", 1)),
-      confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
+      confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), score, ly)) {
     int i;
     glow = 0;
     if (active == 1) {

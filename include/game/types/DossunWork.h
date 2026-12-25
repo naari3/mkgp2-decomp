@@ -14,8 +14,13 @@ struct DossunWork {
     /* 0x002 */ unsigned char stopped;
     /* 0x003 */ unsigned char buildMtx;
     /* 0x004 */ unsigned int timers[4];
-    /* 0x014 */ float groundY;  /* also: tether */
-    /* 0x018 */ float tetherScale;  /* also: spinDir, yaw */
+    /* 0x014 */ float groundY;
+    /* 0x018 */ union {
+        float tetherScale;  /* pulled back to the kart */
+        float spinDir;      /* knocked by an item: -1 or 1, tumbles about X */
+        float height;       /* flying: height risen since the ground */
+        float yaw;          /* dropping: the heading it turns to */
+    } u18;
     /* 0x01C */ unsigned char pad_01C[0x74];
     /* 0x090 */ unsigned char active;
     /* 0x091 */ unsigned char pad_091[0x7];

@@ -14,12 +14,12 @@ struct KartAudioChannel {
     /* 0x007 */ unsigned char pad_007[0x1];
     /* 0x008 */ int channel;
     /* 0x00C */ struct SoundSource *source;  /* also: mtx */
-    /* 0x010 */ float targetVol;  /* also: volume */
-    /* 0x014 */ float vol;  /* also: pitch */
-    /* 0x018 */ unsigned char playing;  /* also: active */
+    /* 0x010 */ float loopTarget;  /* level of mode's looping SE (0x51 / 0x52): MediaBoard_PollCompletion */
+    /* 0x014 */ float loopLevel;   /* ramps to loopTarget by 0.1; above 0 plays the loop, also its pitch */
+    /* 0x018 */ unsigned char loopPlaying;
     /* 0x019 */ unsigned char pad_019[0x3];
-    /* 0x01C */ float targetPitch;  /* also: volume2 */
-    /* 0x020 */ float pitch;  /* also: pitch2 */
+    /* 0x01C */ float engineTarget;  /* engine SE (0x50) level: SoundCtrl_SetVolume */
+    /* 0x020 */ float engineLevel;   /* ramps to engineTarget by 0.1; the engine pitch */
     /* 0x024 */ int mode;  /* also: state */
     /* 0x028 */ int pendingStopSE;  /* the voice dispatchers reset it to -1 */
     /* 0x02C */ int stopTimer;

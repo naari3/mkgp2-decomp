@@ -176,24 +176,25 @@ static inline void PCBCheck_ClearSlotData(PcbLinkSlot* slot, int index)
     }
 }
 
-static inline void PCBCheck_ResetAll(PcbLinkSlot* base)
+static inline void PCBCheck_ResetAll(void)
 {
     int index = 0;
     int count = 4;
-    do {
-        if (base->primary != 0) TCPConn_Close(base->primary);
+    while (count != 0) {
+        PcbLinkSlot* reset = &g_pcbLinkSlots[index];
+        if (reset->primary != 0) TCPConn_Close(reset->primary);
         /* Preserve the shipped second close of primary, not secondary. */
-        if (base->secondary != 0) TCPConn_Close(base->primary);
-        base->primary = 0;
-        base->secondary = 0;
-        base->flags.byte.recvUp = 0;
-        base->flags.byte.sendUp = 0;
-        base->timeout = 0;
-        base->flags.byte.received = 1;
-        PCBCheck_ClearSlotData(base, index);
+        if (reset->secondary != 0) TCPConn_Close(reset->primary);
+        reset->primary = 0;
+        reset->secondary = 0;
+        reset->flags.byte.recvUp = 0;
+        reset->flags.byte.sendUp = 0;
+        reset->timeout = 0;
+        reset->flags.byte.received = 1;
+        PCBCheck_ClearSlotData(reset, index);
         ++index;
-        ++base;
-    } while (--count != 0);
+        --count;
+    }
 }
 
 static inline void PCBCheck_ResetLinks(int requested)
@@ -249,38 +250,14 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
     PCBCheck_ClearSlotData(slot, i);
 }
 
-/* fakematch (leversweep dead-def-split): the dead `base = 0;` kept alive by
- * opt_dead_assignments off splits base's live range and fixes the saved
- * register numbering.
- * natural: no dead def and no pragma (base is only assigned after the
- * g_pcbCommEnabled check).
- * Measured 12-24: the natural form differs in one instruction pair only:
- * the address of g_pcbLinkSlots is formed in the walking pointer's register
- * and copied to base (`addi r28; mr r27,r28`), the target forms it in base's
- * and copies it (`addi r27; mr r28,r27`). The colouring is the same in both
- * (base r27, walking pointer r28); what differs is which of the two receives
- * the addi. All 120 declaration orders of slot, base, candidate, i and
- * recover give that; base initialised at its declaration hoists the load
- * above the check, base in a block after the check is 97 lines, the loop
- * stepping slot from base 89, no base at all 183.
- * 12-25 (fable thread), 850 more forms, the same pair at best: base from a
- * getter, in the for initialiser, as a pointer to the array or a void *, the
- * slot through an inline taking base or the index. PCBCheck_ResetLinks(-1)
- * in place of PCBCheck_ResetAll is 257, or 159 with ResetAll on the global. */
-#pragma push
-#pragma opt_dead_assignments off
 int PCBCheck_ProcessLinks(void)
 {
-    PcbLinkSlot* slot;
-    PcbLinkSlot* base;
     int candidate = -1;
     int i;
-    base = 0;
     if (g_pcbCommEnabled == 0) return 0;
-    base = g_pcbLinkSlots;
     for (i = 0; i < 4; ++i) {
+        PcbLinkSlot* slot = &g_pcbLinkSlots[i];
         unsigned char recover;
-        slot = &base[i];
         recover = 0;
         if (slot->primary != 0) {
             if (TCPConn_Poll(slot->primary, 1) == 1) slot->flags.byte.sendUp = 1;
@@ -299,7 +276,7 @@ int PCBCheck_ProcessLinks(void)
         }
         if (recover == 1) {
             if (g_localPcbRole != 0 && slot->hdr.bytes.head.role == g_localPcbRole) {
-                PCBCheck_ResetAll(base);
+                PCBCheck_ResetAll();
                 PCBCheck_StateSet(g_pcbListener);
                 g_pcbLinkError = 1;
                 g_pcbSyncReady = 0;
@@ -317,7 +294,6 @@ int PCBCheck_ProcessLinks(void)
     else g_pcbSyncReady = 0;
     return 1;
 }
-#pragma pop
 #pragma pop
 
 #pragma push

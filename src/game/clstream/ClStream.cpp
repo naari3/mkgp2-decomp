@@ -290,25 +290,25 @@ int ClStream_Stop(unsigned int i) {
     return 1;
 }
 
-int ClStream_FadeOut(unsigned int i, unsigned char v) {
+int ClStream_FadeOut(unsigned int index, unsigned char speed) {
     unsigned int bits;
     ClStream *p;
     if (!g_ClStream_Initialized) {
         return 1;
     }
-    if (i > 5) {
+    if (index > 5) {
         return 0;
     }
-    bits = ClampU8(v, 1, 7) << 3;
-    p = &g_ClStreams[i];
+    bits = ClampU8(speed, 1, 7) << 3;
+    p = &g_ClStreams[index];
     if (p->state != CLSTREAM_IDLE) {
         p->flags |= bits;
     }
-    p = g_ClStreams[i].pair;
+    p = g_ClStreams[index].pair;
     if (p != 0 && p->state != CLSTREAM_IDLE) {
         p->flags |= bits;
     }
-    p = g_ClStreams[i].pair2;
+    p = g_ClStreams[index].pair2;
     if (p != 0 && p->state != CLSTREAM_IDLE) {
         p->flags |= bits;
     }
