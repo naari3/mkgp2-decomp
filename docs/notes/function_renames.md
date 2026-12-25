@@ -3171,3 +3171,4 @@ callers stay void *.
 2026-12-25 (lane 1): src/sysdolphin/baselib/mtx.c: 1 file(s) include sysdolphin/baselib/mtx.h instead of their own copies of its functions' declarations (cLNormal3DWrap.cpp).
 2026-12-25 (lane 1): src/sysdolphin/baselib/displayfunc.c: 2 file(s) include sysdolphin/baselib/displayfunc.h instead of their own copies of its functions' declarations (ConfettiField.cpp, DrawEffectSpriteFx.c).
 2026-12-25 (lane 1): src/game/DisplayBuffer.c: 2 file(s) include game/DisplayBuffer.h instead of their own copies of its functions' declarations (SpriteHandle.cpp, clFlow.cpp).
+2026-12-25 (lane 1): src/game/clCSOrgKartModel.cpp: 2 file(s) include game/clCSOrgKartModel.h instead of their own copies of its functions' declarations (clFlowChara.cpp, csSceneCoinMilage.cpp).
