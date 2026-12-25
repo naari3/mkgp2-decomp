@@ -19,4 +19,15 @@ void CoinSystem_TimedUpdate(void);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern unsigned char g_coinChallengeBonusPending[8];
+extern int g_coinsCollectedBySlot[4];
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_COINSYSTEM_H */
