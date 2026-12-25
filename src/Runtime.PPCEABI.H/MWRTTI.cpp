@@ -55,6 +55,7 @@ extern "C" void* __dynamic_cast(void* ptr, long vtoffset, const std::type_info* 
 		return NULL;
 	}
 
+/* the vtable pointer sits at the offset the RTTI record gives */
 	vtab = *(RTTIVTableHeader**)((char*)ptr + vtoffset);
 	if (vtab->type != NULL) {
 		ptr = (char*)ptr + vtab->offset;

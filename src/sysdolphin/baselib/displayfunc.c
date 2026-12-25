@@ -55,6 +55,8 @@ static HSD_ZList* zlist_xlu_top = NULL;
 static HSD_ZList** zlist_xlu_bottom = &zlist_xlu_top;
 static int zlist_xlu_nb = 0;
 
+/* offset picks one of the two sort links of the list node (ZLIST_SORT_LINK) */
+#define ZLIST_SORT_LINK(field) ((s32) &((HSD_ZList*) 0)->sort.field)
 #define ZLIST_NEXT(list, offset) (*(HSD_ZList**) (((u8*) (list)) + (offset)))
 
 void HSD_ZListInitAllocData(void)
@@ -443,10 +445,8 @@ void _HSD_ZListSort(void)
 {
     if (zsort_sorting) {
         zlist_texedge_top =
-            zlist_sort(zlist_texedge_top, zlist_texedge_nb,
-                       0x3C); /// @todo Create and use an offsetof macro to get
-                              /// ZList sort.texedge and sort.xlu
-        zlist_xlu_top = zlist_sort(zlist_xlu_top, zlist_xlu_nb, 0x40);
+            zlist_sort(zlist_texedge_top, zlist_texedge_nb, ZLIST_SORT_LINK(texedge));
+        zlist_xlu_top = zlist_sort(zlist_xlu_top, zlist_xlu_nb, ZLIST_SORT_LINK(xlu));
     }
 }
 

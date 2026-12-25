@@ -122,6 +122,7 @@ extern const u8 kAmMediaBoardIds[3];
 extern const char lbl_806DC934[5];
 
 #define LOG(v) (g_amNetLog[g_amNetLogPos++ & 0xFFF] = (v))
+/* rounds an address up to 32 bytes */
 #define ALIGN32(p) ((void*)(((u32)(p) + 0x1F) & ~0x1F))
 #define BSWAP16(v) ((((v) & 0xFFu) << 8) | (((v) & 0xFF00u) >> 8))
 #define BSWAP32(v) ((((v) & 0xFFu) << 24) | (((v) & 0xFF00u) << 8) | (((v) & 0xFF0000u) >> 8) | ((v) >> 24))

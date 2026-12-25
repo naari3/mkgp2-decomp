@@ -31,6 +31,7 @@ typedef struct ARR {
   u32 tsTab;         // offset 0x54, size 0x4
 } ARR;
 
+/* offsets stored in the song's arrangement file, relative to its start */
 #define ARR_GET(arr, offset) ((void*)(offset + (uintptr_t)arr))
 #define ARR_GET_TYPE(arr, offset, ty) ((ty)ARR_GET(arr, offset))
 
