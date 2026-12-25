@@ -59,7 +59,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
         }
@@ -81,7 +81,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -99,7 +99,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
         }
@@ -203,7 +203,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -273,7 +273,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (state->target != 0) {
         self->hitState = ITEMHIT_OFF;
         ItemTracker_ReleaseLock(self);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_HIT_KART;
         return;
@@ -286,12 +286,12 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = MAMEBLOCK_KNOCKED;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_STRUCK;
         return;
@@ -300,7 +300,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_WALL;
         return;
@@ -308,13 +308,13 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
         Item_HitOff(self);
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     }
     if (state->timers[0] == 0) {
         Item_HitOff(self);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_TIMEOUT;
     }
@@ -339,13 +339,13 @@ void Item_Tick_MameBlock(ItemObject *self) {
     Vec heldPos;
     ItemWorkCommon *state = &self->common;
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x85);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         Item_SetStep(self, 0);
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
@@ -373,7 +373,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
             case 2:
                 state->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -386,7 +386,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case MAMEBLOCK_HIT_KART:
             Item_MameBlock_HitKart(self, state);
@@ -408,7 +408,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         Item_Dispose(self);
         return;
     }

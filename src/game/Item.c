@@ -1333,7 +1333,7 @@ if (item->inUse && item->released == 0 && item != self) {
 unsigned char kind = item->kind;
 if ((unsigned char)(kind - 0x2E) <= 2 || kind == 0x31) {
 ItemWorkCommon *homing = &item->common;
-if ((int)(unsigned char)item->state == 1 && homing->target == target &&
+if ((int)(unsigned char)item->state == ITEM_STATE_ACTIVE && homing->target == target &&
 homing->u00.flag != 0) {
 return item;
 }
@@ -1495,7 +1495,7 @@ nextSpeed = currentSpeed - (0.5f) * step;
 }
 Vec3_ScaleXZ(velocity, velocity, nextSpeed);
 Vec2_RotateY(velocity, velocity, (0.017453289f) * ((18.0f) * step));
-return item->state == 2;
+return item->state == ITEM_STATE_REACT;
 }
 
 /* ==== game/ItemGroundProbes.c (0x800dba00) ==== */
