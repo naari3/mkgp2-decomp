@@ -512,6 +512,7 @@ void JumpGauge::Update(clCarObject *car) {
 }
 
 extern "C" {
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/SpriteGroupCreate.h"
 }

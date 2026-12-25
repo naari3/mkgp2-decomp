@@ -31,6 +31,7 @@ extern "C" {
 void GXBegin(int, int, unsigned short);
 void __assert(const char *, int, const char *);
 #include "dolphin/mtx.h"
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 void GXLoadTexMtxImm(const float[3][4], int, int);
 double sin(double);
 double cos(double);

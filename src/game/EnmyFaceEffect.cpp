@@ -24,6 +24,7 @@ void operator delete(void *p) throw();
 typedef float Mtx[3][4];
 
 extern "C" {
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 void PSMTXIdentity(Mtx m);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXScale(Mtx m, float x, float y, float z);

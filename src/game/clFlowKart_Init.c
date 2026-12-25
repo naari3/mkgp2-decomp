@@ -60,6 +60,7 @@ static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 void PSMTXScale(float*, float, float, float);
 void PSMTXTrans(float*, float, float, float);
 void PSMTXIdentity(float*);
