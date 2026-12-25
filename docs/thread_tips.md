@@ -7587,6 +7587,20 @@ the same unit for a function that stores the same fields, also one defined
 further down (`-inline deferred`), and call it with constants. The calls in
 a loop did not match; written out one by one they did.
 
+## A byte test on an inlined yes/no helper (12-25 13:20Z, fable thread)
+
+`if (HasFlag(bus, mask)) return X;` compiles in two ways. Usually MWCC folds
+the helper's branch into the caller's. It keeps `li r,0 / li r,1 / clrlwi.`
+when the same member (`bus->mask`) is read again further on, so that a shared
+temporary spans the test. Seeing the byte test therefore says that the next
+test reads the member again too, most likely through the same helper; a local
+holding the mask is wrong. PhysicsState_KartCollisionCheck (mark still there,
+one register pair left) and RaceVoice_KartDistanceAhead show it.
+
+Which of two temporaries takes the lower register can be tried in a file of
+twenty lines with the same statements: hundreds of forms compile in one
+second, and the numbering agreed with the real function each time.
+
 ## A struct copy in pieces: use the real type, and look for a struct in the struct (12-25 12:40Z, fable thread)
 
 card_read_state_machine and CardSave_Tick_CaptureAndStart copied the player
