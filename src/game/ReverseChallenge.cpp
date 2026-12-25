@@ -312,10 +312,7 @@ clCGameWC::clCGameWC() {
 
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
-static inline bool IsIdleInput(float accel, float brake)
-{
-    return accel < 0.1f && brake < 0.1f;
-}
+#include "game/ChallengeInput.h"
 
 int clCGameWC::Update()
 {
@@ -351,7 +348,7 @@ int clCGameWC::Update()
         brake = input->GetBrake();
         steer = input->GetSteering();
         holding = false;
-        if (IsIdleInput(a, brake) && IsRaceStarted()) {
+        if (Input_IsIdle(a, brake) && IsRaceStarted()) {
             holding = true;
         }
         if (HandleBrakeInput(holding) == 1) {

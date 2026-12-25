@@ -133,10 +133,7 @@ struct InputManager;
 unsigned char IsItemSelectAllowed(void);
 }
 
-static inline void SetPos(Sprite *spr, float x, float y) {
-    spr->x = x;
-    spr->y = y;
-}
+#include "game/SpritePosInline.h"
 
 
 /* ASSUMED function boundaries. The file is written from the constructor down
@@ -735,7 +732,7 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
     }
     Sprite_SetAnimParam(slot->spr, 0x1A1E, res->a);
     slot->spr->Preload();
-    SetPos(slot->spr, pos->x, pos->y + dy);
+    Sprite_SetPos(slot->spr, pos->x, pos->y + dy);
     slot->spr->SetScale(scale, scale);
 }
 
@@ -775,14 +772,14 @@ static void CreateTitle(clFlowRound *self) {
         self->title = new Sprite(0x84, 0, 0);
         Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         self->title->Preload();
-        SetPos(self->title, 320.0f, 388.0f);
+        Sprite_SetPos(self->title, 320.0f, 388.0f);
     }
 }
 
 static void PlaceArrows(clFlowRound *self) {
     self->showArrowLeft = 0;
     if (self->arrowLeft != 0) {
-        SetPos(self->arrowLeft, kRoundArrows[self->round].lx, kRoundArrows[self->round].ly);
+        Sprite_SetPos(self->arrowLeft, kRoundArrows[self->round].lx, kRoundArrows[self->round].ly);
         self->arrowLeft->rot = 0.017453292519943295 * kRoundArrows[self->round].lrot;
         if (self->round != 0) {
             self->showArrowLeft = 1;
@@ -790,7 +787,7 @@ static void PlaceArrows(clFlowRound *self) {
     }
     self->showArrowRight = 0;
     if (self->arrowRight != 0) {
-        SetPos(self->arrowRight, kRoundArrows[self->round].rx, kRoundArrows[self->round].ry);
+        Sprite_SetPos(self->arrowRight, kRoundArrows[self->round].rx, kRoundArrows[self->round].ry);
         self->arrowRight->rot = 0.017453292519943295 * kRoundArrows[self->round].rrot;
         if (self->round != 3 && self->round < self->unlocked - 1) {
             self->showArrowRight = 1;

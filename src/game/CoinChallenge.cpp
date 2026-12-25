@@ -553,9 +553,7 @@ sprites_done:
     return;
 }
 
-static inline bool IsIdleInput(float accelerator, float brake) {
-    return accelerator < 0.1f && brake < 0.1f;
-}
+#include "game/ChallengeInput.h"
 
 int clCGameYI::Update() {
     int before;
@@ -571,7 +569,7 @@ int clCGameYI::Update() {
         else accelerator = 0.8f;
         brake = input->GetBrake();
         bool holding = false;
-        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = true;
+        if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) holding = true;
         if (HandleBrakeInput(holding) == 1) accelerator = 1.0f;
         car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         car->FrameUpdate(0);

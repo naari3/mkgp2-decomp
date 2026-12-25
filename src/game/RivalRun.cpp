@@ -758,9 +758,7 @@ unsigned int g_rivalRunCamInterest[3];
 
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
-static inline bool IsIdleInput(float accel, float brake) {
-    return accel < 0.1f && brake < 0.1f;
-}
+#include "game/ChallengeInput.h"
 
 int clCGameRB::Update()
 {
@@ -785,7 +783,7 @@ int clCGameRB::Update()
         }
         brake = input->GetBrake();
         flag = false;
-        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) {
+        if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) {
             flag = true;
         }
         if (HandleBrakeInput(flag) == 1) {
