@@ -12,7 +12,6 @@ struct VoiceBrowser {
     float fraction;
 };
 extern "C" {
-VoiceClip *VoiceClip_Get(int);
 int VoiceClip_WrapId(int);
 #include "game/DisplayContext.h"
 extern OSTime g_voiceStreamLastPollTime, g_voiceStreamStartTime;

@@ -106,7 +106,6 @@ extern "C" {
 #include "sound/SoundChannels.h"
 #include "game/TornadoEffect.h"
 #include "game/KartItemRender.h"
-extern void __construct_array();
 #include "game/types/clScreenEffect.h"
 #include "game/SpriteHandle.h"
 void *SceneCache_AcquireModel(class SprScene *set, int id);
@@ -143,8 +142,7 @@ extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
-extern int g_backupData[];
-extern void __dt__16clSceneInterfaceFv();
+#include "game/types/BackupData.h"
 #include "game/Profiler.h"
 extern const char *g_attractKindNames[];
 #include "game/CardCreate_Page.h"
@@ -169,18 +167,13 @@ void VfxSlotMgr_Update(struct Vec eye, struct Vec target);
 extern void VfxSlotMgr_Update(struct Vec *, struct Vec *);
 #define VfxSlotMgr_Update(eye, target) VfxSlotMgr_Update(&(eye), &(target))
 #endif
-void __assert(char *file, int line, char *expr);
+#include "sysdolphin/baselib/debug.h"
 #include "game/KartPreview.h"
-VoiceClip *VoiceClip_Get(int id);
-extern unsigned int g_pcbSyncReady;
-extern unsigned int g_drawEffectTypeCallbacks[];
 struct clRom;
 #include "game/clGameMain.h"
-extern void C_MTXLookAt(float m[3][4], const struct Vec *eye, const struct Vec *up, const struct Vec *target);
-extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 #include "game/CourseTables.h"
 #include "game/clTPLLoad.h"
-extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
+/* G2DSprite's constructor, called by name: SprDraw below stands for the class without its destructor */
 void G2DNodeDesc_ctor(void *d);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/CoinSystem.h"
@@ -511,8 +504,6 @@ extern const char *g_attractKindNames[15] = {
 /* TOP-END */
 
 extern "C" {
-int CreditMgr_GetCreditCount(int);
-void CreditMgr_SetActiveSlot(int);
 #include "game/clCSPartsPlayDemo.h"
 
 }
@@ -1236,7 +1227,7 @@ inline void clCSSceneAttract::clTaskInterface::Release() {}
 inline void clCSPartsNamcam::Draw() {
     SpriteHandle_DrawSingleLayer(0);
     if (cam != 0) {
-        FlashFadeOverlay_Draw(cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
+        FlashFadeOverlay_Draw(cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData.namCamOffsetX, (float)g_backupData.namCamOffsetY);
     }
     SpriteHandle_DrawSingleLayer(1);
     if (alpha > 0.0f) {
@@ -2587,7 +2578,7 @@ void clCSPartsSales2::Update() {
     {
         int st = PcbSyncTable_Ptr()[0x18];
         if (this->mode == 1 && (int)g_currentSceneState == 3) {
-            if (*(unsigned char *)&g_pcbSyncReady && st == 2) {
+            if (g_pcbSyncReady && st == 2) {
                 SetSyncTarget(4);
             } else if (st == 1) {
                 SetSyncTarget(4);
@@ -2670,7 +2661,7 @@ void clCSPartsSales2::Update() {
                         Vec3_Copy(&((DrawEffect *)eff)->pos, &pos);
                     }
                 }
-                ((void (**)(void *))g_drawEffectTypeCallbacks)[this->script[this->scriptIdx].arg](eff);
+                g_drawEffectTypeCallbacks[this->script[this->scriptIdx].arg]((DrawEffect *)eff);
             }
             break;
         }
@@ -2696,7 +2687,7 @@ void clCSPartsSales2::Update() {
                 }
                 this->stream = ClStream_PlayMono((const char *)VoiceClip_Get(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
-                    ClStream_SetVolume(this->stream, (((unsigned char *)g_backupData)[0x31] & 0x7F) * 2);
+                    ClStream_SetVolume(this->stream, (g_backupData.streamVolume & 0x7F) * 2);
                 }
             }
             break;
@@ -3338,7 +3329,7 @@ extern "C" void clCSPartsNamcam2_DroppedFunc(float *o) {
 void clCSPartsNamcam2::Draw() {
     SpriteHandle_DrawSingleLayer(0);
     if (cam != 0) {
-        FlashFadeOverlay_Draw(cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData[0x13], (float)g_backupData[0x12]);
+        FlashFadeOverlay_Draw(cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData.namCamOffsetX, (float)g_backupData.namCamOffsetY);
     }
     SpriteHandle_DrawSingleLayer(4);
     SpriteHandle_DrawSingleLayer(5);
@@ -3389,7 +3380,7 @@ clCSSceneAttract::clCSSceneAttract() {
     credits = CreditMgr_GetCreditCount(0);
     creditChanged = 0;
     f38 = 0;
-    if ((int)((unsigned char *)g_backupData)[0x20] == 2) {
+    if (g_backupData.region == 2) {
         rumble = 0;
     } else {
         rumble = 1;

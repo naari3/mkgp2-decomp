@@ -98,6 +98,7 @@ void *RingBuffer_GetRankSlot(int kartIdx);
 extern "C" {
 #endif
 
+extern unsigned char g_pcbSyncReady;
 
 #ifdef __cplusplus
 }

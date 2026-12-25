@@ -22,6 +22,9 @@ void PSMTXScale(float m[3][4], float xS, float yS, float zS);
 void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
 void PSMTXMultVecSR(const float m[3][4], const Vec *src, Vec *dst);
 
+void C_MTXLookAt(float m[3][4], const Vec *camPos, const Vec *camUp, const Vec *target);
+void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
+
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 void PSVECScale(const Vec *src, Vec *dst, float scale);
 float PSVECSquareMag(const Vec *v);
