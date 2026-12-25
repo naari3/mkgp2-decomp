@@ -8,6 +8,7 @@
  * and BackupBuffer_InitAsTexture.c. */
 #define BOOTDISPATCHER_OWNER
 #include "game/BootDispatcher.h"
+#include "game/GameIds.h"
 #include "game/clstream/ClStream.h"
 #include "game/StrPcbDevice.h"
 #include "game/clsound/ClSound.h"
@@ -374,7 +375,7 @@ static inline void ServiceFrame() {
  * the frame functions, so what it shares with them are the inline bodies
  * above. */
 extern "C" unsigned char ServiceButton_Handler() {
-    if (g_currentSceneState==0x35) return 0;
+    if (g_currentSceneState==SYNC_SERVICE_MENU) return 0;
     if (g_serviceButtonExtra==1) return 0;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
@@ -382,7 +383,7 @@ extern "C" unsigned char ServiceButton_Handler() {
         if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
             AcLib_DisableCoinInput();
             clTestMode *menu=new clTestMode(11);
-            SetSyncTarget(0x35);
+            SetSyncTarget(SYNC_SERVICE_MENU);
             while (menu->pageId!=0x20) {
                 ServiceFrame(); menu->Update(); menu->Draw();
             }
@@ -391,7 +392,7 @@ extern "C" unsigned char ServiceButton_Handler() {
             return 0;
         }
     } else if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
-        SetSyncTarget(0x35);
+        SetSyncTarget(SYNC_SERVICE_MENU);
         for (int i=0;i<6;i++) ServiceFrame();
         return 1;
     }

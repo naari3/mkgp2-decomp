@@ -107,6 +107,14 @@ enum RaceSyncStep {
     SYNC_RACE_EXIT = 0x2D
 };
 
+/* Sync targets outside the flow and the race: the service (test) menu is
+ * open (ServiceButton_Handler does nothing then), and the boot PCB check
+ * is shown. */
+enum SystemSyncTarget {
+    SYNC_SERVICE_MENU = 0x35,
+    SYNC_BOOT_PCB_CHECK = 0x36
+};
+
 /* Item ids (ItemObject::kind), named after the debug names in
  * g_itemClassTable (ItemClassTable.c). Ids whose name there is "***" or
  * missing have no constant. */
