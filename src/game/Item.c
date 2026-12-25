@@ -1331,7 +1331,7 @@ for (i = 0; i < 0x100; i++) {
 ItemObject *item = &g_itemObjectManager.slots[i];
 if (item->inUse && item->released == 0 && item != self) {
 unsigned char kind = item->kind;
-if ((unsigned char)(kind - 0x2E) <= 2 || kind == 0x31) {
+if ((unsigned char)(kind - ITEM_JIGEN_BAKUDAN_SMALL) <= ITEM_HANDLE_KIN - ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_MEMAI_KIN) {
 ItemWorkCommon *homing = &item->common;
 if ((int)(unsigned char)item->state == ITEM_STATE_ACTIVE && homing->target == target &&
 homing->u00.flag != 0) {
