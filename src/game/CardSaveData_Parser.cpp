@@ -15,7 +15,6 @@
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 #include "game/types/Bitpack.h"
-#include "game/TextRenderer_Draw.h"
 extern "C" {
 #include "game/CardSaveParserPrivate.h"
 #include "game/CardChecksumPoolPrivate.h"
@@ -187,6 +186,7 @@ static const signed char kAppCode[3] = { 'M', 'K', 'A' };
  * different strength reduction); the comments name the members. */
 #include "game/BootDispatcher.h"
 extern void *memset(void *, int, unsigned int);
+extern u16 CardChar_ToSjis(u16);
 #include "game/clGame.h"
 
 /* `flag` is declared before `progress` so that, with copy propagation off,
