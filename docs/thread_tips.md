@@ -12688,3 +12688,11 @@ code) the whole unit matches under `deferred,auto`. So for such a unit: build
 it `auto` without the pragma, list the functions that differ, and look for the
 wording that puts those few over 30 statements or over an estimate of 512
 (assignments that leave no code count).
+
+## `T *self = this;` at the top of a member function
+
+A leftover of functions that were converted from C. `tools/helpers/this_alias.py
+[--write] SRC...` replaces the alias by plain member access and keeps each
+change only when the unit's code is the same. On 12-25 it removed 94 of 97 in
+19 files; in car.cpp (2) and clFloatCntScheduler.cpp (1) the alias decides
+registers and stays.

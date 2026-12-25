@@ -1013,9 +1013,8 @@ unsigned short *wcscpy(unsigned short *, const unsigned short *);
 
 /* Lays the glyphs out for the alignment: cursorX from the line width. */
 void TextManager::ApplyAlign() {
-    TextManager *label = this;
     float width = 0.0f;
-    float spacing = label->advance;
+    float spacing = advance;
     float narrow;
     float full;
     int i;
@@ -1023,59 +1022,57 @@ void TextManager::ApplyAlign() {
     if (isJapanese() == 0) {
         narrow = sCellNarrowEn[0];
         full = sCellFullEn[0];
-        if (label->font == 1) {
+        if (font == 1) {
             full = sCellLargeEn[0];
             narrow = 0.5f * full;
         }
     } else {
         narrow = sCellNarrowJp[0];
         full = sCellFullJp[0];
-        if (label->font == 1) {
+        if (font == 1) {
             full = sCellLargeJp[0];
             narrow = 0.5f * full;
         }
     }
-    for (i = 0; label->glyphs[i] != 0xFFFF && i < 0x100; i++) {
+    for (i = 0; glyphs[i] != 0xFFFF && i < 0x100; i++) {
         width += full;
         width += spacing;
     }
-    if (label->glyphs[i - 1] < 0x28E) {
+    if (glyphs[i - 1] < 0x28E) {
         width -= full;
     } else {
         width -= narrow;
     }
     width -= 2.0f * spacing;
-    switch (label->align) {
+    switch (align) {
     case 1:
-        label->cursorX = 0.5f * -width;
+        cursorX = 0.5f * -width;
         break;
     case 2:
-        label->cursorX = -width;
+        cursorX = -width;
         break;
     default:
-        label->cursorX = 0.0f;
+        cursorX = 0.0f;
         break;
     }
 }
 
 /* 0 left, 1 centre, 2 right; anything else is left. */
 void TextManager::SetAlign(int align) {
-    TextManager *text = this;
     if (align < 1 || align > 2) {
-        text->align = 0;
+        this->align = 0;
         return;
     }
-    text->align = align;
+    this->align = align;
 }
 
 /* 1 draws at text->z (TexMgr_SetPosZ); anything else is 0. */
 void TextManager::SetMode(int mode) {
-    TextManager *text = this;
     if (mode != 0 && mode != 1) {
-        text->mode = 0;
+        this->mode = 0;
         return;
     }
-    text->mode = mode;
+    this->mode = mode;
 }
 
 static inline unsigned short LookupWide(const char *cursor) {
@@ -1123,7 +1120,6 @@ static inline void DecodeText(TextManager *self, char *cursor) {
 }
 
 void TextManager::SetTextureW(const void *format, ...) {
-    TextManager *self = this;
     unsigned short narrowFormat[0x200];
     char buffer[0x200];
     va_list args;
@@ -1133,11 +1129,10 @@ void TextManager::SetTextureW(const void *format, ...) {
     vsprintf(buffer, (const char *)narrowFormat, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    DecodeText((TextManager *)self, buffer);
+    DecodeText((TextManager *)this, buffer);
 }
 
 void TextManager::SetTexture(const char *format, ...) {
-    TextManager *self = this;
     char buffer[0x200];
     va_list args;
     int enabled = OSDisableInterrupts();
@@ -1145,7 +1140,7 @@ void TextManager::SetTexture(const char *format, ...) {
     vsprintf(buffer, format, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    DecodeText((TextManager *)self, buffer);
+    DecodeText((TextManager *)this, buffer);
 }
 
 void TextManager::SetAngle(float angle) {

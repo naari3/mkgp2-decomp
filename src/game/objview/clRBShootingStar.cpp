@@ -126,64 +126,62 @@ static inline void updateBillboards(clRBShootingStar *o) {
     }
 }
 void clRBShootingStar::Update() {
-    clRBShootingStar *o = this;
     int index;
     int matrixIndex;
     unsigned int matrixOffset;
     clCamera *scene;
-    if (o->count == 0) return;
-    if (o->delay > 0) o->delay--;
+    if (count == 0) return;
+    if (delay > 0) delay--;
     else {
-        if (o->randomIndex >= 64) o->randomIndex = 0;
-        float random = g_randTable64[o->randomIndex++];
-        index = (int)(o->count * random);
-        if (-1.0f == o->matrices[index].age) {
+        if (randomIndex >= 64) randomIndex = 0;
+        float random = g_randTable64[randomIndex++];
+        index = (int)(count * random);
+        if (-1.0f == matrices[index].age) {
             scene = GetCourseScene3D();
-            initializeMatrix(o, scene, index);
+            initializeMatrix(this, scene, index);
         }
     }
-    updateMatrices(o, matrixIndex, matrixOffset);
-    updateBillboards(o);
+    updateMatrices(this, matrixIndex, matrixOffset);
+    updateBillboards(this);
 }
 
 void clRBShootingStar::Draw() {
-    clRBShootingStar *o = this;
     int i;
     ShootingStar *p;
     StarSparkle *q;
     float (*view)[4];
     Vec3f pos;
-    if (o->count == 0) return;
+    if (count == 0) return;
     view = CObj_GetProjMatrix_Cached(GetCourseScene3D());
-    for (i = 0; i < o->count; i++) {
-        p = &o->matrices[i];
+    for (i = 0; i < count; i++) {
+        p = &matrices[i];
         if (!(p->age < 0.0f)) {
             pos.x = p->matrix[0][3];
             pos.y = p->matrix[1][3];
             pos.z = p->matrix[2][3];
             if (Cull_SphereVisible(&pos, 50.0f)) {
-                o->model->SetAnimFrame(p->age);
-                o->model->SetAnimBinding(p->matrix, 0);
-                clNormal3D_Exec(o->model);
-                Object_DriveAnimMatrix(o->model);
-                Object_RenderJObjTree(o->model, 7);
+                model->SetAnimFrame(p->age);
+                model->SetAnimBinding(p->matrix, 0);
+                clNormal3D_Exec(model);
+                Object_DriveAnimMatrix(model);
+                Object_RenderJObjTree(model, 7);
             }
         }
     }
-    GXChannel ch(Archive_GetRootJObj(o->billboard), HSD_JObjGetDObj(Archive_GetRootJObj(o->billboard)), 0x40000000, 1);
+    GXChannel ch(Archive_GetRootJObj(billboard), HSD_JObjGetDObj(Archive_GetRootJObj(billboard)), 0x40000000, 1);
     Mtx m;
     for (i = 0; i < 60; i++) {
-        q = &o->particles[i];
+        q = &particles[i];
         /* regalloc_patterns 73: the age test spells the element out again, so
          * the address becomes a CSE temp that is coloured before the split
          * temp of the shared counter (q r30, i r29). */
-        if (!(o->particles[i].age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
+        if (!(particles[i].age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, view, m);
             m[0][3] = q->pos.x;
             m[1][3] = q->pos.y;
             m[2][3] = q->pos.z;
-            Object_SetColorAlphaOnly(o->billboard, q->alpha, 0);
+            Object_SetColorAlphaOnly(billboard, q->alpha, 0);
             ch.PushTransform(m);
         }
     }

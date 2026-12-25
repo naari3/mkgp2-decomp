@@ -405,9 +405,8 @@ clFlowChara::~clFlowChara() {
     ReleaseResource(0x16AF);
     ReleaseResource(0x16A8);
     {
-        clFlowChara *v = this;
         for (i = 0; i < 13; i++) {
-            Sprite_Destroy(v->sprites[i], 1);
+            Sprite_Destroy(sprites[i], 1);
         }
     }
     Sprite_Destroy(header, 1);

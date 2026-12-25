@@ -27,27 +27,25 @@ clItemboxCheck *g_itemboxCheck;
 /* The position is read inside the loop: through a pointer to const the
  * compiler moves the two reads and the two constants in front of it. */
 int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
-    clItemboxCheck *l = this;
     int i;
     Vec d;
-    if (l->count == 0) return -1;
-    for (i = 0; i < l->count; i++) {
-        d.x = pos->x - l->pts[i].x;
+    if (count == 0) return -1;
+    for (i = 0; i < count; i++) {
+        d.x = pos->x - pts[i].x;
         d.y = 0.0f;
-        d.z = pos->z - l->pts[i].z;
+        d.z = pos->z - pts[i].z;
         if (PSVECSquareMag(&d) < 250000.0f) return i;
     }
     return -1;
 }
 
 clItemboxCheck::clItemboxCheck(const ItemBoxSpawnEntry *spawn) {
-    clItemboxCheck *l = this;
     Vec points[20];
     Vec delta;
     int j, n;
     const ItemBoxSpawnEntry *cur;
-    l->count = 0;
-    l->pts = 0;
+    count = 0;
+    pts = 0;
     if (!spawn) return;
     cur = spawn;
     n = 0;
@@ -70,18 +68,18 @@ clItemboxCheck::clItemboxCheck(const ItemBoxSpawnEntry *spawn) {
     }
     if (n <= 0) return;
     DebugPrintf(" ****** clItemboxCheck : area %d\n", n);
-    l->count = n;
-    l->pts = (Vec *)AllocArray(l->count * sizeof(Vec));
-    if (!l->pts) {
-        l->count = 0;
-        l->pts = 0;
+    count = n;
+    pts = (Vec *)AllocArray(count * sizeof(Vec));
+    if (!pts) {
+        count = 0;
+        pts = 0;
         return;
     }
-    for (j = 0; j < l->count; ++j) {
-        l->pts[j] = points[j];
+    for (j = 0; j < count; ++j) {
+        pts[j] = points[j];
     }
     int k;
-    for (k = 0; k < l->count; ++k) DebugPrintf(" ****** clItemboxCheck : %f %f %f \n", l->pts[k].x, l->pts[k].y, l->pts[k].z);
+    for (k = 0; k < count; ++k) DebugPrintf(" ****** clItemboxCheck : %f %f %f \n", pts[k].x, pts[k].y, pts[k].z);
     return;
 }
 

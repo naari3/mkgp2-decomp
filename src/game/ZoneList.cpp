@@ -213,21 +213,20 @@ clAreaDataExact::~clAreaDataExact() {
 }
 
 unsigned char clAreaDataExact::Contains(Vec3 *pos) {
-    clAreaDataExact *q = this;
     Vec3 d;
     int i;
-    if (pos->x < q->minX || pos->x > q->maxX || pos->z < q->minZ || pos->z > q->maxZ) {
+    if (pos->x < minX || pos->x > maxX || pos->z < minZ || pos->z > maxZ) {
         return 0;
     }
-    if ((q->flags & 1) && pos->y > q->top) {
+    if ((flags & 1) && pos->y > top) {
         return 0;
     }
-    if ((q->flags & 2) && pos->y < q->bottom) {
+    if ((flags & 2) && pos->y < bottom) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        Vec3_Subtract(pos, &q->p[i], &d);
-        if (Vec3_Dot(&q->n[i], &d) < 0.0f) {
+        Vec3_Subtract(pos, &p[i], &d);
+        if (Vec3_Dot(&n[i], &d) < 0.0f) {
             return 0;
         }
     }
@@ -235,25 +234,24 @@ unsigned char clAreaDataExact::Contains(Vec3 *pos) {
 }
 
 unsigned char clAreaDataSimple::Contains(Vec3 *pos) {
-    clAreaDataSimple *b = this;
     Vec3 d;
     float t;
-    if (pos->x < b->minX || pos->x > b->maxX || pos->z < b->minZ || pos->z > b->maxZ) {
+    if (pos->x < minX || pos->x > maxX || pos->z < minZ || pos->z > maxZ) {
         return 0;
     }
-    if ((b->flags & 1) && pos->y > b->top) {
+    if ((flags & 1) && pos->y > top) {
         return 0;
     }
-    if ((b->flags & 2) && pos->y < b->bottom) {
+    if ((flags & 2) && pos->y < bottom) {
         return 0;
     }
-    Vec3_Subtract(pos, &b->origin, &d);
-    t = Vec3_Dot(&b->u, &d);
-    if (t < 0.0f || t > b->lenU) {
+    Vec3_Subtract(pos, &origin, &d);
+    t = Vec3_Dot(&u, &d);
+    if (t < 0.0f || t > lenU) {
         return 0;
     }
-    t = Vec3_Dot(&b->v, &d);
-    if (t < 0.0f || t > b->lenV) {
+    t = Vec3_Dot(&v, &d);
+    if (t < 0.0f || t > lenV) {
         return 0;
     }
     return 1;
