@@ -612,7 +612,7 @@ int CourseEnvironment::Load(int course) {
     CourseEnvironment *nextSlot;
     int used;
     int k;
-    if (course < 0 || course >= 17) return 0;
+    if (course < 0 || course >= CUP_COUNT) return 0;
     names = GetJointNameTable();
     if (GetCourseModelFilename()) this->models[0] = new clNormal3D(GetCourseModelFilename(), 0);
     ProcessSystemTick(0);

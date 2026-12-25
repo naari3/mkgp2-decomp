@@ -9,6 +9,7 @@
 
 #define COURSETABLES_OWNER
 #include "game/CourseTables.h"
+#include "game/GameIds.h"
 #include "game/types/text_word.h"
 #include "game/autodata.h"
 
@@ -560,7 +561,7 @@ Entry10 *ItemClass_GetColor(int id) {
 
 int Cup_GetSpriteResource(int course, int a, int b) {
     int idx;
-    if (course <= 0 || course >= 0x11) {
+    if (course <= 0 || course >= CUP_COUNT) {
         return -1;
     }
     if (a <= -1 || a >= 2) {
@@ -569,26 +570,26 @@ int Cup_GetSpriteResource(int course, int a, int b) {
     if (b < 0 || b >= 4) {
         return -1;
     }
-    if (course >= 9) {
-        idx = course - 9;
+    if (course >= CUP_MR_CHALLENGE) {
+        idx = course - CUP_MR_CHALLENGE;
     } else {
-        idx = course - 1;
+        idx = course - CUP_MR;
     }
     return g_cupSpriteResources[idx][a][b];
 }
 
 int Cup_GetModelResource(int course, int a) {
     int idx;
-    if (course <= 0 || course >= 0x11) {
+    if (course <= 0 || course >= CUP_COUNT) {
         return -1;
     }
     if (a < 0 || a >= 2) {
         return -1;
     }
-    if (course >= 9) {
-        idx = course - 9;
+    if (course >= CUP_MR_CHALLENGE) {
+        idx = course - CUP_MR_CHALLENGE;
     } else {
-        idx = course - 1;
+        idx = course - CUP_MR;
     }
     return g_cupModelResources[idx][a];
 }
@@ -610,7 +611,7 @@ void *Course_GetTexture(int course, int kind, int lang)
     int idx;
     const CourseTexRow *row;
 
-    if (course <= 0 || course >= 0x11) {
+    if (course <= 0 || course >= CUP_COUNT) {
         return g_langTextFallback;
     }
     if (kind < 0 || kind >= 5) {
@@ -619,10 +620,10 @@ void *Course_GetTexture(int course, int kind, int lang)
     if (lang < 0) {
         lang = isJapanese();
     }
-    if (course >= 9) {
-        idx = course - 9;
+    if (course >= CUP_MR_CHALLENGE) {
+        idx = course - CUP_MR_CHALLENGE;
     } else {
-        idx = course - 1;
+        idx = course - CUP_MR;
     }
     if (!g_backupData.region) {
         row = g_courseTexRowsRegion0;
