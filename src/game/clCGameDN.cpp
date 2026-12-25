@@ -697,8 +697,8 @@ static inline void UpdateTimer(TimerDisplay *timer) {
     }
     {
         int j;
-        for (j = 0; j < 7; j++, timer = (TimerDisplay *)((char *)timer + 4)) {
-            SpriteHandle_RecomputeCull(timer->digits[0]);
+        for (j = 0; j < 7; j++) {
+            SpriteHandle_RecomputeCull(timer->digits[j]);
         }
     }
 }
