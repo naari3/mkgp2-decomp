@@ -15,6 +15,13 @@
 struct TeamIcon;
 
 struct clCSPartsContPlayerBT : clCSPartsInerface {
+    /* state: tracks the four cabinets' answers until BeginClose */
+    enum State {
+        STATE_INIT = 0,
+        STATE_TRACK = 1,
+        STATE_CLOSING = 2,   /* BeginClose: 15 frames */
+        STATE_CLOSED = 3
+    };
     virtual void Update();
     int state;
     float x1C;
