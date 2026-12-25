@@ -49,4 +49,21 @@ void SpriteLayer_SetResource(int sprite, int id);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void SpriteHandle_DrawAllLayersThunk1(void);
+void SpriteHandle_DrawLayerMask(unsigned int mask);
+void SpriteHandle_SetRot(int h, float r);
+void SpriteHandle_SetUV(int h, float *uv);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_SPRITEHANDLE_H */
