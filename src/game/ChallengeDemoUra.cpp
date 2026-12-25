@@ -11,8 +11,7 @@ extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
 extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
-void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
-void TornadoEffect_SetTerrainTypes(TornadoEffect *t, int a, int b);
+#include "game/TornadoEffect.h"
 }
 
 extern "C" {

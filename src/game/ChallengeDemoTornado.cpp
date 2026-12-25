@@ -9,11 +9,8 @@
 extern "C" {
 const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
-void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
-void TornadoEffect_SetTerrainTypes(TornadoEffect *t, int a, int b);
+#include "game/TornadoEffect.h"
 void SetAnimSpin(KartDriver *d);
-void TornadoEffect_SuppressTireEffect(TornadoEffect *t);
-void TornadoEffect_ResumeTireEffect(TornadoEffect *t, float f);
 }
 
 #include "game/types/clCGameDemoPC.h"
