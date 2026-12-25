@@ -237,9 +237,7 @@ extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
 #include "game/PCBCheck.h"
 int FlowTimer_Set(float);
-/* PlayerDataCard.cpp defines it returning int; the flow tests a byte
- * (with the int view the unit no longer matches). */
-unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
+#include "game/PlayerDataCard.h"
 void FlowCoinDisplay_Show(int);
 }
 
