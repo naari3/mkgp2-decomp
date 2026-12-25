@@ -994,16 +994,6 @@ C_REGION_END
 #pragma cplusplus on
 /* Boot-time PCB link check screen, 0x80084A84..0x80084D98. */
 
-struct BootInput {
-    virtual void slot08();
-    virtual void slot0c();
-    virtual void slot10();
-    virtual void slot14();
-    virtual void slot18();
-    virtual void slot1c();
-    virtual void slot20();
-    virtual bool IsPressed(int mask);
-};
 
 extern "C" {
 
@@ -1034,7 +1024,7 @@ extern "C" int BootPCBCheck_Display(void)
 
 extern "C" int BootPCBCheck_Poll(void)
 {
-    BootInput *input = (BootInput *)InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int n = 0;
     int i;
 
@@ -1055,7 +1045,7 @@ extern "C" int BootPCBCheck_Poll(void)
     if (n == 4) {
         g_bootPcbCheckFrames = 0;
     }
-    if (input->IsPressed(0x2000) && input->IsPressed(0x400)) {
+    if (input->IsHeld(0x2000) && input->IsHeld(0x400)) {
         g_bootPcbCheckFrames = 0;
     }
     return 1;
