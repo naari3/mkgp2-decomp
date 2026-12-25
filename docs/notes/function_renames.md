@@ -1661,6 +1661,16 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## game/HsdRefInline.h (12-25 02:45Z, fable thread)
+
+New header with the inlines `HsdRef_Dec(HsdRefObj *)` and
+`HsdRef_Unref(HsdRefObj *)`. The file-local copies are gone from
+RaceScene_RenderPass.cpp, TaMode_FrameUpdate.cpp, clCGameMR.cpp
+(`HsdRef_Dec`, `HsdObj_Destroy`, `HsdRef_Unref`), OrthoCam.cpp
+(`HSDObj_RefDec`, `HSDObj_Release`, `HSDObj_Unref` -> `HsdRef_Unref`) and
+ReverseChallenge.cpp (`RCLightRefDec`, `RCLightDelete`, `RCLightUnref` ->
+`HsdRef_Unref`). No linked function renamed or moved.
+
 ## Equal file-local inlines folded (12-25 02:40Z, fable thread)
 
 File-local inlines only, no linked function renamed. RaceVoice.cpp:

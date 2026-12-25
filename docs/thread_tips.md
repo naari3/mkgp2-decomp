@@ -7086,6 +7086,19 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## HSD unref copies: game/HsdRefInline.h (12-25 02:45Z, fable thread)
+
+Five units had their own spelling of sysdolphin's ref_DEC and unref
+(HsdRef_Dec/HsdRef_Unref, HSDObj_RefDec/Release/Unref, RCLightRefDec/
+Delete/Unref; with an `unsigned char` or an `int` flag, with or without a
+separate destroy helper). One canonical pair in `game/HsdRefInline.h`
+gives the same object in all five (RaceScene_RenderPass, TaMode_FrameUpdate,
+clCGameMR, OrthoCam, ReverseChallenge), so the spelling differences were
+never needed. Left: RivalRun.cpp's RRLight* copy (lane 2's file), and the
+second type for the same head, HsdObj with RefDec/ObjUnref in
+game/types/HsdObj.h (clCSSceneAttract, Scene3D, SceneFog, clCGameDK/KP/DN,
+CoinChallenge): HsdObj and HsdRefObj should become one type.
+
 ## File-local inlines with equal bodies (12-25 02:40Z, fable thread)
 
 `python3 tools/helpers/samebody.py` (per file, inlines whose bodies are

@@ -233,27 +233,8 @@ void HitMessageOverlay_Destroy(void);
 
 
 
-static inline int HsdRef_Dec(HsdRefObj *o)
-{
-    int done = o->ref == (unsigned short)-1;
-    if (done) {
-        return done;
-    }
-    return o->ref-- == 0;
-}
+#include "game/HsdRefInline.h"
 
-static inline void HsdRef_Unref(HsdRefObj *o)
-{
-    if (o == 0) {
-        return;
-    }
-    if (HsdRef_Dec(o)) {
-        if (o != 0) {
-            o->klass->release(o);
-            o->klass->destroy(o);
-        }
-    }
-}
 
 static inline int CcClass_Get(void)
 {

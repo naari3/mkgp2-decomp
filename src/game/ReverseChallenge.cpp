@@ -55,25 +55,7 @@ struct RCCarVirtual {
 };
 #include "game/types/HSD_LObj.h"
 
-static inline int RCLightRefDec(HsdRefObj *obj)
-{
-    unsigned char unreferenced;
-    if ((unreferenced = (obj->ref == (unsigned short)0xFFFF)))
-        return unreferenced;
-    return obj->ref-- == 0;
-}
-static inline void RCLightDelete(HsdRefObj *obj)
-{
-    if (obj) {
-        obj->klass->release(obj);
-        obj->klass->destroy(obj);
-    }
-}
-static inline void RCLightUnref(HsdRefObj *obj)
-{
-    if (obj && RCLightRefDec(obj))
-        RCLightDelete(obj);
-}
+#include "game/HsdRefInline.h"
 static inline void RCCameraRelease(clShadow *camera)
 {
     if (camera)
@@ -545,7 +527,7 @@ clCGameWC::~clCGameWC()
         g_raceCamera = 0;
         RCCameraRelease(shadow);
         if (lights)
-            RCLightUnref(lights);
+            HsdRef_Unref(lights);
         delete environment;
         delete hud;
         if (dirLine)
