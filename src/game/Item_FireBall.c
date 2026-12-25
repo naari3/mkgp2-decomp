@@ -74,6 +74,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 
 
 
@@ -163,8 +164,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -187,8 +187,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 w->applyTransform = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
@@ -258,18 +257,14 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             } else {
                 w->bounces = 0;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 1;
+            Item_React(self, 1);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -283,9 +278,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -302,14 +295,10 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (self->subStep == 1) {
@@ -334,9 +323,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                     ItemTracker_ReleaseLock(self);
                     self->hitState = ITEMHIT_OFF;
-                    self->state = ITEM_STATE_REACT;
-                    self->step = 0;
-                    self->mode = 7;
+                    Item_React(self, 7);
                     return;
                 }
             }
@@ -363,18 +350,14 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 self->position.y += self->velocity.y;
                 ItemTracker_ReleaseLock(self);
                 self->hitState = ITEMHIT_OFF;
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 9;
+                Item_React(self, 9);
                 return;
             }
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_React(self, 5);
         }
         break;
     }
@@ -455,8 +438,7 @@ void Item_Tick_FireBall(ItemObject *self)
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_FireBall_HeldThrown(self, w);
         break;

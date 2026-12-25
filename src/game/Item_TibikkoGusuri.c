@@ -104,6 +104,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/ItemStateInline.h"
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -148,9 +149,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -172,23 +171,17 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         if ((int)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 7;
+        Item_React(self, 7);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -202,9 +195,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = ITEMHIT_OFF;
-    self->state = ITEM_STATE_REACT;
-    self->step = 0;
-    self->mode = 5;
+    Item_React(self, 5);
 }
 
 extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
@@ -245,8 +236,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x89);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -271,8 +261,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    self->step++;
-                    self->subStep = 0;
+                    Item_NextStep(self);
                     break;
                 case 2:
                     sub->launch = 0;

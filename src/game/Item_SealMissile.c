@@ -628,6 +628,7 @@ extern float Vec3_ToYaw(void *v);
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemStateInline.h"
 extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 
 
@@ -637,8 +638,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -665,8 +665,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
@@ -724,9 +723,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -737,9 +734,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 1;
+            Item_React(self, 1);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -755,9 +750,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -776,14 +769,10 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
                 self->velocity.z *= 0.2f;
                 self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -795,25 +784,19 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
                 Item_BounceOffWall(0.2f, 2.0f, self, n, 0x95, 2);
             }
             self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 7;
+            Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u14.height) && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (w->timers[0] == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_React(self, 5);
         }
         break;
     }
@@ -849,8 +832,7 @@ void Item_Tick_SealMissile(ItemObject *self)
         }
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_SealMissile_Flight(self, w);
         break;

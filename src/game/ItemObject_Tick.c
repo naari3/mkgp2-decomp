@@ -26,6 +26,7 @@
  * giant mushroom and the three rest vectors follow in .rodata in this
  * order, ahead of the joint names. */
 #include "game/speed_curves.h"
+#include "game/ItemStateInline.h"
 
 typedef struct PulseKey {
     float t[9];
@@ -156,8 +157,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
         self->sprite.alpha = 0.0f;
         w->timers[0] = 0;
         w->sePlaying = 0;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -349,8 +349,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
             }
             sub->fx = 0;
             self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
             return;
         }
         break;
@@ -541,8 +540,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     w->u14.angle -= 0.20943946f;
     if (w->u14.angle < 0.0f) {
         self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_DONE);
         return;
     }
     self->sprite.alpha = w->u14.angle / 3.141592f;
@@ -726,8 +724,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
             return;
         }
     }
@@ -913,8 +910,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 Mtx44_Inverse_GaussJordan(inv, inv);
                 Mtx44_TransformVec3_ByValue(&sub->offset, inv, self->position);
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            Item_SetState(self, ITEM_STATE_REACT);
             break;
         case 2:
             sub->launch = 0;
@@ -922,8 +918,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 ((DrawEffect *)sub->fx)->finished = 1;
             }
             sub->fx = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
             return;
         }
         break;
@@ -1274,8 +1269,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             break;
         }
         w->timers[0] = 0;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         break;
     }

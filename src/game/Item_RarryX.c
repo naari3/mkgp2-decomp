@@ -18,6 +18,7 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -69,8 +70,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         w->active = 1;
         self->hitPriority = 1;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         ItemHitRegistry_AddEntry(self);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -106,18 +106,14 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 0;
+            Item_React(self, 0);
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -127,13 +123,9 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
             } else {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 6;
+                Item_React(self, 6);
             }
         } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
@@ -226,8 +218,7 @@ void Item_Tick_RarryX(ItemObject *self)
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.0f;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
@@ -275,8 +266,7 @@ void Item_Tick_RarryX(ItemObject *self)
                     }
                     w->u00.directHit++;
                     if (w->u00.directHit >= 3) {
-                        self->state = ITEM_STATE_DONE;
-                        self->step = 0;
+                        Item_SetState(self, ITEM_STATE_DONE);
                     } else {
                         w->timers[0] = 30;
                     }

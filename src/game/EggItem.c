@@ -33,6 +33,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
@@ -260,9 +261,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             } else {
                 sub->u00.directHit = 0;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -280,9 +279,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             EggItem_StopRollSE(sub);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -296,9 +293,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = ITEMHIT_OFF;
             GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
             EggItem_StopRollSE(sub);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
@@ -313,9 +308,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 self->hitState = ITEMHIT_OFF;
                 GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
                 EggItem_StopRollSE(sub);
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 7;
+                Item_React(self, 7);
                 return;
             }
         }
@@ -357,9 +350,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             EggItem_StopRollSE(sub);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (sub->timers[0] != 0) {
@@ -368,9 +359,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
         EggItem_StopRollSE(sub);
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 5;
+        Item_React(self, 5);
         return;
     }
 }
@@ -388,8 +377,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggShardJointName, JOBJ_HIDDEN, 1);
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         EggItem_Tick_HeldAndHoming_3B3C(self, sub);

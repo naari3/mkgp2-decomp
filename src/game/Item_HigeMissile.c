@@ -22,6 +22,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
@@ -139,9 +140,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -163,31 +162,23 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         if ((int)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 7;
+        Item_React(self, 7);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 5;
+        Item_React(self, 5);
         return;
     }
     if (sub->timers[0] != 0) {
@@ -195,9 +186,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = ITEMHIT_OFF;
-    self->state = ITEM_STATE_REACT;
-    self->step = 0;
-    self->mode = 5;
+    Item_React(self, 5);
 }
 
 
@@ -242,16 +231,14 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
         Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
         break;
     case 2:
         sub->launch = 0;
         SpriteSlot_Container_Free(sub->child);
         sub->child = 0;
         self->sprite.alpha = 0.0f;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_DONE);
         break;
     default:
         Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
@@ -284,8 +271,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x80);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

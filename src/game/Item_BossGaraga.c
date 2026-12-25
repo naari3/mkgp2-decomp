@@ -289,6 +289,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemStateInline.h"
 
 extern const Vec g_bossGaragaHeldOffset;
 extern const Vec g_bossGaragaHeldRotation;
@@ -303,8 +304,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -328,8 +328,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
@@ -370,9 +369,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -383,9 +380,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 1;
+            Item_React(self, 1);
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -399,9 +394,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -420,14 +413,10 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->velocity.z *= 0.2f;
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -435,25 +424,19 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 7;
+            Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (sub->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_React(self, 5);
         }
         break;
     }
@@ -474,8 +457,7 @@ void Item_Tick_BossGaraga(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x6A);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_BossGaraga_HeldThrown(self, sub);
         break;

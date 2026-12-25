@@ -188,6 +188,7 @@ extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/byvalue/Mtx44_Translate.h"
+#include "game/ItemStateInline.h"
 extern double sin(double);
 
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -226,9 +227,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -238,9 +237,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 1;
+        Item_React(self, 1);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -266,14 +263,10 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
@@ -281,9 +274,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 7;
+        Item_React(self, 7);
         return;
     }
     self->position.y = self->position.y - 1.5f * (float)sin(sub->u18.angle);
@@ -300,9 +291,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = ITEMHIT_OFF;
-    self->state = ITEM_STATE_REACT;
-    self->step = 0;
-    self->mode = 5;
+    Item_React(self, 5);
 }
 
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
@@ -340,8 +329,7 @@ void Item_Tick_Kamen(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -365,8 +353,7 @@ void Item_Tick_Kamen(ItemObject *self)
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    self->step++;
-                    self->subStep = 0;
+                    Item_NextStep(self);
                     break;
                 case 2:
                     sub->launch = 0;

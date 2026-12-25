@@ -38,6 +38,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, f
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 extern void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
 
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
@@ -194,9 +195,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         sePos = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -223,14 +222,10 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             sePos4 = self->position;
             SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos4, 0);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
@@ -242,9 +237,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.y = Vec3_ToYaw(&wallN);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos7, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 7;
+        Item_React(self, 7);
         return;
     }
     if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -259,9 +252,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = ITEMHIT_OFF;
-    self->state = ITEM_STATE_REACT;
-    self->step = 0;
-    self->mode = 5;
+    Item_React(self, 5);
 }
 
 #include "game/SpriteSlot.h"
@@ -280,8 +271,7 @@ void Item_Tick_PumpShot(ItemObject *self)
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_PumpShot_Homing(self, sub);
         break;
@@ -561,8 +551,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
         case 1:
             sub->launch = 0;
             self->sprite.alpha = 1.0f;
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             break;
         case 2:
             sub->launch = 0;
@@ -645,8 +634,7 @@ void Item_Tick_Pump(ItemObject *self)
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
         sub->animB = AnimStatePool_Alloc(g_pumpAnimB);
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

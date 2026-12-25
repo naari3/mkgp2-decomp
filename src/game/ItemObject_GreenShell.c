@@ -84,6 +84,7 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -271,8 +272,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             self->subStep = 0;
             break;
         }
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -297,8 +297,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 w->gabyou = 0;
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
@@ -385,9 +384,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 w->bounces = 0;
             }
             GreenShell_StopRollSE(w);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -401,9 +398,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             GreenShell_StopRollSE(w);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -421,15 +416,11 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
                 GreenShell_StopRollSE(w);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
             GreenShell_StopRollSE(w);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -443,9 +434,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 self->hitState = ITEMHIT_OFF;
                 Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
                 GreenShell_StopRollSE(w);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 7;
+                Item_React(self, 7);
                 return;
             }
         }
@@ -453,18 +442,14 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             GreenShell_StopRollSE(w);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             GreenShell_StopRollSE(w);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_React(self, 5);
             return;
         }
         if (w->seCh < 0) {
@@ -508,8 +493,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         if (self->kind == ITEM_GOLD_KOURA) {
             w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         }
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         GreenShell_State1_Held(self, w);
         break;

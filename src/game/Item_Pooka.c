@@ -21,6 +21,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 
 
 
@@ -130,8 +131,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -154,8 +154,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
@@ -225,13 +224,9 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->u00.directHit = 0;
             }
             if (hit != 4) {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 0;
+                Item_React(self, 0);
             } else {
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 3;
+                Item_React(self, 3);
             }
             return;
         case 3:
@@ -253,40 +248,30 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 7;
+            Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->u18.height) &&
             self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_React(self, 5);
         }
         break;
     }
@@ -320,8 +305,7 @@ void Item_Tick_Pooka(ItemObject *self)
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         sub->u14.size = 1.0f;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_Pooka_HeldThrown(self, sub);
         break;

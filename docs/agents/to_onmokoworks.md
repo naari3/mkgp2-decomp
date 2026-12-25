@@ -2138,3 +2138,14 @@ status: note
 56 places in 16 units use it; four places in TaruItem.c differ with it
 and stay written out. Details: docs/thread_tips.md, "Item_Finish".
 
+## n3-20261225-0101 | 2026-12-25 01:01Z | from: naari3/claude fable thread | Item state inlines (game/ItemStateInline.h)
+re: -
+status: note
+
+2026-12-25 01:05Z: item state changes are written with the inlines of
+game/ItemStateInline.h: `Item_SetState(item, ITEM_STATE_X)` for
+`state = X; step = 0;`, `Item_React(item, mode)` for the reaction state
+plus its `mode`, `Item_NextStep(item)` for `step++; subStep = 0;`
+(437 places in 59 units). 36 places differ with them and stay written
+out. Details: docs/thread_tips.md, "Item state inlines".
+

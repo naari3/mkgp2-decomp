@@ -21,6 +21,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 extern double sin(double);
 extern double cos(double);
 
@@ -146,8 +147,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         self->sprite.castShadow = 0;
         w->fx = (void *)DrawEffect_SpawnDirect(VfxLaughInner_Tick);
         w->timers[1] = 10;
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -211,8 +211,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
                 self->sprite.animated = 0;
                 DrawEffect_Free(w->fx);
                 w->fx = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_SetState(self, ITEM_STATE_DONE);
                 return;
             }
         }
@@ -258,8 +257,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         self->rotation.y = Vec3_HorizontalYawTo(&self->position, &fw);
         if (boost && w->timers[1] == 0) {
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &root);
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             return;
         }
         break;
@@ -281,8 +279,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
                 self->sprite.animated = 0;
                 DrawEffect_Free(w->fx);
                 w->fx = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_SetState(self, ITEM_STATE_DONE);
                 return;
             }
         }
@@ -385,8 +382,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
 
     switch (self->step) {
     case 0:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 0:
@@ -409,8 +405,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->offset);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
@@ -453,9 +448,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -465,9 +458,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 1;
+            Item_React(self, 1);
             return;
         case 3:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -483,9 +474,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -505,39 +494,29 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
                 SpriteSlot_SetScale(&self->sprite, 1.0f);
-                self->state = ITEM_STATE_REACT;
-                self->step = 0;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 7;
+            Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->u14.groundY)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 5;
+            Item_React(self, 5);
         }
         break;
     }
@@ -587,8 +566,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         self->sprite.flags = 4;
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;

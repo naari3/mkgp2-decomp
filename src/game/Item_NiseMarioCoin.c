@@ -26,6 +26,7 @@ extern "C" {
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 extern double sin(double);
 
 }
@@ -127,9 +128,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 3:
         RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
@@ -148,14 +147,10 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, &normal, &pos)) {
@@ -235,8 +230,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
             sub->launch = 0;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             break;
         case 2:
             sub->launch = 0;
@@ -262,8 +256,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x82);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

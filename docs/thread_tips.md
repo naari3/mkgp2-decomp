@@ -7037,6 +7037,32 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## Item state inlines (12-25 01:05Z, fable thread)
+
+- game/ItemStateInline.h: `Item_SetState(item, state)` (`state = X;
+  step = ITEM_STEP_SETUP;`), `Item_React(item, mode)` (SetState to
+  ITEM_STATE_REACT, then `mode = N`), `Item_NextStep(item)` (`step++;
+  subStep = 0;`). Tried unit by unit, all places first and one by one
+  when the unit differed: 361 of 384 state/step pairs, all 277
+  react-plus-mode runs made from them, 76 of 89 step/subStep pairs give
+  the same object. The parameters are `int`; the fields are signed
+  char.
+- Left written out (differ with the inline): state/step pairs in
+  Item_HanakusoBakudan.c 3, Item_OjamaFrame.c 12, Item_UsaMimi.c 4,
+  TaruItem.c 4; step/subStep pairs in HandOverItem.c 3,
+  ItemObject_Dossun.c 3, Item_SealMissile.c 4 and one each in
+  Item_BossGaraga.c, Item_PetitMonster.c, StarItem.c. The same units
+  kept places out of Item_Finish; whatever those functions have in
+  common (a pending load of the object pointer, another base register)
+  was not looked into.
+- Next candidates from the pair scan (same object in both statements,
+  counted after this pass): `ItemTracker_ReleaseLock(x); x->hitState =
+  ITEMHIT_OFF;` 251 times in 48 units; `ItemObject_DecrementCategoryBudget(x);
+  SpriteSlot_Container_Free(x);` 66; `ItemTracker_AcquireLock(x);
+  ItemTracker_SetTrackPhase(x, 1); x->hitState = ITEMHIT_ACTIVE;
+  x->sprite.castShadow = 1;` about 42; `x->sprite.animated = 1;
+  x->sprite.alpha = 0.0f;` 47.
+
 ## Item_Finish, second round (12-25 00:45Z, fable thread)
 
 - The same end of an item with the step written `0` instead of

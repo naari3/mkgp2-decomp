@@ -1661,6 +1661,14 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Item state inlines (12-25 01:05Z, fable thread)
+
+No function renamed. 59 item units call `Item_SetState`, `Item_React`
+and `Item_NextStep` (game/ItemStateInline.h) where they wrote the
+stores out. Port patches: GabyouItem.cpp, MukadeItem.c and
+objview/Item_MameBlock.c still apply; GabyouItemHeld.cpp and
+Item_HigeMissile.c fail on the same hunks as before (3 and 2).
+
 ## Item_Finish, second round (12-25 00:45Z, fable thread)
 
 No function renamed. 37 more item units call `Item_Finish` where they

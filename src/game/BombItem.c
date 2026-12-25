@@ -100,6 +100,7 @@ extern double atan2(double y, double x);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -398,8 +399,7 @@ void BombItem_Tick(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x52);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
@@ -417,8 +417,7 @@ void BombItem_Tick(ItemObject *self)
                 self->sprite.animated = 1;
                 self->common.launch = 0;
                 self->sprite.alpha = 1.0f;
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 self->common.launch = 0;

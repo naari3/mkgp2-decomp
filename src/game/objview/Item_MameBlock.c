@@ -42,6 +42,7 @@ extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, It
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/ItemStateInline.h"
 
 /* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
  * Item_Tick_MameBlock expands. Their stand-alone copies come first in the
@@ -119,8 +120,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         state->u00.count = 3;
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case 1:
         switch (self->subStep) {
         case 2:
@@ -379,8 +379,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
                 self->sprite.alpha = 1.0f;
                 state->launch = 0;
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 state->launch = 0;

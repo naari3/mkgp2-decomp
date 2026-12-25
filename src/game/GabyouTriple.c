@@ -88,6 +88,7 @@ extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
@@ -210,8 +211,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         sub->u00.flag = 1;
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouTripleChild_TickActive(self, sub);
@@ -363,9 +363,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.y = 2.0f;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 4:
         sub->target = ItemTracker_GetTargetKart(self);
@@ -373,9 +371,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 3;
+        Item_React(self, 3);
         return;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -394,14 +390,10 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (self->subStep != 3) {
@@ -468,9 +460,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
-        self->state = ITEM_STATE_REACT;
-        self->step = ITEM_STEP_SETUP;
-        self->mode = 9;
+        Item_React(self, 9);
         return;
     }
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {

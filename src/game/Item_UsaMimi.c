@@ -152,6 +152,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -194,9 +195,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -206,9 +205,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.z *= 0.6f;
         self->velocity.y = 2.0f;
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 1;
+        Item_React(self, 1);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -234,14 +231,10 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
@@ -249,9 +242,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         Item_BounceOffWall(0.1f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 7;
+        Item_React(self, 7);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -268,9 +259,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->velocity.y = 2.0f;
     self->velocity.x *= 0.1f;
     self->velocity.z *= 0.1f;
-    self->state = ITEM_STATE_REACT;
-    self->step = 0;
-    self->mode = 5;
+    Item_React(self, 5);
 }
 
 extern void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
@@ -289,8 +278,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x8E);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -315,8 +303,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
                     sub->launch = 0;
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                     Item_InitLaunchFromKart(1e+01f, 0.0f, self, 0);
-                    self->step++;
-                    self->subStep = 0;
+                    Item_NextStep(self);
                     break;
                 case 2:
                     sub->launch = 0;

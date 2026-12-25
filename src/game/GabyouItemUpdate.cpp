@@ -34,6 +34,7 @@ int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPositio
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
@@ -212,9 +213,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 context->target = ItemTracker_GetTargetKart(item);
                 ItemTracker_ReleaseLock(item);
                 item->hitState = ITEMHIT_OFF;
-                item->state = ITEM_STATE_REACT;
-                item->step = ITEM_STEP_SETUP;
-                item->mode = 0;
+                Item_React(item, 0);
                 return;
             }
         case 4:
@@ -222,9 +221,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             context->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 3;
+            Item_React(item, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(item, 1);
@@ -239,9 +236,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             item->velocity.y = 2.0f;
             item->velocity.x *= 0.2f;
             item->velocity.z *= 0.2f;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 4;
+            Item_React(item, 4);
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, 0))
@@ -262,9 +257,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         } else {
             ItemTracker_ReleaseLock(item);
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 9;
+            Item_React(item, 9);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(item, context->timers[0], 0)) {
@@ -305,8 +298,7 @@ void GabyouItem_Update(ItemObject *item)
         }
         item->hitPriority = 4;
         item->hitState = ITEMHIT_OFF;
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouItem_TickActive(item, context);

@@ -376,6 +376,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
 #include "game/SoundMgr_SE.h"
+#include "game/ItemStateInline.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -402,8 +403,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     Vec joint, wallNormal, wallPoint, correction, renderPos, renderRot, groundPos, hitPos, approachPos, approachVelocity, burstPos;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        item->step++;
-        item->subStep = 0;
+        Item_NextStep(item);
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
@@ -426,8 +426,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 work->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &work->anchor);
-                item->step++;
-                item->subStep = 0;
+                Item_NextStep(item);
                 return;
             case 2:
                 work->launch = 0;
@@ -477,9 +476,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             ItemHit_Dispatch(item, 0, 0, 0);
             ItemTracker_ReleaseLock(item);
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 0;
+            Item_React(item, 0);
             return;
         }
         case 2:
@@ -494,9 +491,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             SoundMgr_PlaySE_Positional(0x84, item->position, 0);
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 1;
+            Item_React(item, 1);
             return;
         case 3:
             RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(item));
@@ -514,9 +509,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 3;
+            Item_React(item, 3);
             return;
         case 5: ItemTracker_SetTrackPhase(item, 1); break;
         }
@@ -534,15 +527,11 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 item->velocity.z *= 0.2f;
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);
-                item->state = ITEM_STATE_REACT;
-                item->step = ITEM_STEP_SETUP;
-                item->mode = 4;
+                Item_React(item, 4);
                 return;
             }
             Item_SpawnHitBurstParticles(item, work, 2, 0.0f);
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 6;
+            Item_React(item, 6);
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
@@ -562,25 +551,19 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 Vec3_Copy((Vec *)(effect + 0x8C), &item->position);
                 GetSpawnPosition((Vec *)(effect + 0x98), 0.0f, 3.141592f + work->u14.angle, 0.0f);
             }
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 7;
+            Item_React(item, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
             ItemTracker_ReleaseLock(item);
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 9;
+            Item_React(item, 9);
             return;
         }
         if (work->timers[0] == 0 && item->subStep == 2) {
             ItemTracker_ReleaseLock(item);
             item->hitState = ITEMHIT_OFF;
-            item->state = ITEM_STATE_REACT;
-            item->step = ITEM_STEP_SETUP;
-            item->mode = 5;
+            Item_React(item, 5);
         }
         break;
     }
@@ -616,8 +599,7 @@ void StarItem_Tick(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x54);
         item->hitPriority = 2;
         item->hitState = ITEMHIT_OFF;
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         StarItem_FlightAndLockOnTick(item, work);
         break;

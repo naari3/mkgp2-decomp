@@ -267,15 +267,14 @@ signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #endif
 int ItemAlias_HitRemapLookup(int srcId);
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/ItemStateInline.h"
 struct DrawEffect;
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
 
 static inline void Recover(ItemObject *item, int kind)
 {
-    item->state = ITEM_STATE_REACT;
-    item->step = ITEM_STEP_SETUP;
-    item->mode = kind;
+    Item_React(item, kind);
 }
 
 void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *context)
@@ -640,8 +639,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         }
         item->hitPriority = 3;
         item->hitState = ITEMHIT_OFF;
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         GabyouItem_Tick_HeldAndHoming_2Eto31(item, context);
         break;

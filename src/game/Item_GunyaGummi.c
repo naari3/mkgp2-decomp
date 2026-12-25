@@ -104,6 +104,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
+#include "game/ItemStateInline.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -218,9 +219,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         } else {
             w->directHit = 0;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 3:
         w->approach = 0;
@@ -246,15 +245,11 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
             self->position.y = y;
             self->velocity.y = 1.5f;
             ItemTracker_ReleaseLock(self);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 8;
+            Item_React(self, 8);
         }
     } else {
         ItemTracker_ReleaseLock(self);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 9;
+        Item_React(self, 9);
     }
 }
 
@@ -311,9 +306,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         } else {
             sub->directHit = 0;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 0;
+        Item_React(self, 0);
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -343,14 +336,10 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
             self->velocity.z *= 0.05f;
             sePos = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = 4;
+            Item_React(self, 4);
             return;
         }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 6;
+        Item_React(self, 6);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
@@ -368,9 +357,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = 9;
+        Item_React(self, 9);
         return;
     }
     if (sub->timers[0] != 0) {
@@ -378,9 +365,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = ITEMHIT_OFF;
-    self->state = ITEM_STATE_REACT;
-    self->step = 0;
-    self->mode = 5;
+    Item_React(self, 5);
 }
 
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
@@ -452,8 +437,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
             w->anim = 0;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             return;
         case 2:
             w->launch = 0;
@@ -486,8 +470,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x92);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

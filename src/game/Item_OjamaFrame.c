@@ -275,6 +275,7 @@ extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -299,8 +300,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -323,8 +323,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    self->step++;
-                    self->subStep = 0;
+                    Item_NextStep(self);
                     break;
                 case 2:
                     sub->launch = 0;

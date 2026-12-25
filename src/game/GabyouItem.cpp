@@ -73,6 +73,7 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else
@@ -309,9 +310,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 
 static inline void Gabyou_React(ItemObject *item, int mode)
 {
-    item->state = ITEM_STATE_REACT;
-    item->step = ITEM_STEP_SETUP;
-    item->mode = mode;
+    Item_React(item, mode);
 }
 #define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
@@ -537,8 +536,7 @@ void GabyouItem_Tick(ItemObject *item) {
         SpriteSlot_InitNonLoop(&item->sprite, 0x51);
         item->hitPriority = 2;
         item->hitState = ITEMHIT_OFF;
-        item->state = ITEM_STATE_ACTIVE;
-        item->step = ITEM_STEP_SETUP;
+        Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         GabyouItem_FlightAndLockOnTick(item, context);
         break;

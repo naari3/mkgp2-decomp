@@ -90,6 +90,7 @@ extern float Vec3_ToYaw(float *v);
 extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
@@ -281,8 +282,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
         /* fall through */
     case ITEM_STEP_RUN:
         switch (self->subStep) {
@@ -305,8 +305,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 sub->u00.matrixEnabled = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
@@ -376,9 +375,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             posC = self->position;
             PowItem_SpawnHitFlash(&posC, owner);
             PowItem_DropChildren(sub);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 0;
+            Item_React(self, 0);
             return;
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
@@ -386,9 +383,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             PowItem_DropChildren(sub);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
+            Item_React(self, 3);
             return;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -469,9 +464,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                         fx->target = 0;
                     }
                 }
-                self->state = ITEM_STATE_REACT;
-                self->step = ITEM_STEP_SETUP;
-                self->mode = 4;
+                Item_React(self, 4);
                 return;
             }
             owner = self->hitBy;
@@ -490,9 +483,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                     fx->target = owner;
                 }
             }
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 6;
+            Item_React(self, 6);
             return;
         }
         if (self->subStep != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
@@ -573,9 +564,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             PowItem_DropChildren(sub);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 9;
+            Item_React(self, 9);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
@@ -618,8 +607,7 @@ void PowItem_Update(ItemObject *self)
         sub->u00.matrixEnabled = 1;
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         PowItem_TickActive(self, sub);

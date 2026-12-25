@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-25 01:05Z: item state changes are written with the inlines of
+  game/ItemStateInline.h: `Item_SetState(item, ITEM_STATE_X)` for
+  `state = X; step = 0;`, `Item_React(item, mode)` for the reaction state
+  plus its `mode`, `Item_NextStep(item)` for `step++; subStep = 0;`
+  (437 places in 59 units). 36 places differ with them and stay written
+  out. Details: docs/thread_tips.md, "Item state inlines".
 - 2026-12-25 00:40Z: item units end an object with `Item_Finish(item)`
   (game/ItemFinish.h) instead of the three written-out statements
   (`sprite.animated = 0; state = ITEM_STATE_DONE; step = ITEM_STEP_SETUP;`,
