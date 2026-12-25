@@ -167,11 +167,11 @@ static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *))
 
 #include "game/ItemAliasInline.h"
 
-static inline ItemObject *ItemObject_CreateSpecial(int id, int arg)
+static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind)
 {
     ItemObject *obj = 0;
 
-    if (id == 0x10E || (id == 0x45 && arg == 0x10E)) {
+    if (id == 0x10E || (id == 0x45 && aliasKind == 0x10E)) {
         obj = ItemObject_Create(g_itemClassTable[0x45].tick);
         obj->kind = 0x45;
         obj->common.aliased = 1;
@@ -179,7 +179,7 @@ static inline ItemObject *ItemObject_CreateSpecial(int id, int arg)
     return obj;
 }
 
-static inline ItemObject *ItemObject_CreateAliased(int id, int arg)
+static inline ItemObject *ItemObject_CreateAliased(int id, int aliasKind)
 {
     ItemObject *obj;
     signed char found;
@@ -190,23 +190,23 @@ static inline ItemObject *ItemObject_CreateAliased(int id, int arg)
     if (obj) {
         obj->released = 0;
         obj->kind = id;
-        if (arg != 0 && arg != 0xFF) {
+        if (aliasKind != 0 && aliasKind != 0xFF) {
             obj->common.aliased = 1;
         } else {
             obj->common.aliased = found;
         }
-        obj->common.aliasKind = arg;
+        obj->common.aliasKind = aliasKind;
     }
     return obj;
 }
 
-ItemObject *ItemObject_SpawnWithAlias(int id, int arg)
+ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind)
 {
-    ItemObject *obj = ItemObject_CreateSpecial(id, arg);
+    ItemObject *obj = ItemObject_CreateSpecial(id, aliasKind);
     if (obj) {
         return obj;
     }
-    return ItemObject_CreateAliased(id, arg);
+    return ItemObject_CreateAliased(id, aliasKind);
 }
 
 /* ---- SpriteSlot_Container_Free.c ---- */
