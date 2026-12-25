@@ -591,9 +591,6 @@ inline void CoinShell::Launch() {
     }
 }
 
-static inline float CoinQuantize(float v) {
-    return (float)(int)(10000.0f * v) / 10000.0f;
-}
 
 inline void KoopaFireball::SetActive(unsigned char on) {
     if (this->active != on) {
@@ -708,6 +705,7 @@ struct PlayerDriver : KartDriver {
 #include "game/TornadoEffect.h"
 #include "game/singleton/ScreenEffect.h"
 #include "game/singleton/DrawManager.h"
+#include "game/QuantizeInput.h"
 
 inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
     effect = 0;
@@ -1351,7 +1349,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             brake = pad->GetBrake();
             accel = pad->GetAccelerator();
             steer2 = pad->GetSteering();
-            cmd->PushSample(0, CoinQuantize(steer2), CoinQuantize(accel), CoinQuantize(brake));
+            cmd->PushSample(0, QuantizeInput(steer2), QuantizeInput(accel), QuantizeInput(brake));
             cmd->TickAndDetectAndClear();
             Shell_UpdateState(shellSet);
 

@@ -653,13 +653,10 @@ void HitMessageOverlay_FrameUpdate(void);
 #include "game/types/clRankLog.h"
 #include "game/singleton/ScreenEffect.h"
 #include "game/singleton/ItemBoxManager.h"
+#include "game/QuantizeInput.h"
 }
 
 
-static inline float VsQuantizeInput(float v)
-{
-    return (float)(int)(10000.0f * v) / 10000.0f;
-}
 
 /* both sides seed their random streams from the byte the host sent */
 static inline void VsSeedRandom(void)
@@ -963,7 +960,7 @@ int clGameBattle::Update()
         }
 
         if (i == g_vsMyPcb) {
-            g_carObjects[i]->ApplyInputAI(started, accel, VsQuantizeInput(pad->GetSteering()), steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, accel, QuantizeInput(pad->GetSteering()), steer, brake);
         } else {
             g_carObjects[i]->ApplyInputAI(started, accel, accel, steer, brake);
         }

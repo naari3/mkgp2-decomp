@@ -226,16 +226,13 @@ void HitMessageOverlay_Destroy(void);
 #include "game/singleton/ScreenEffect.h"
 #include "game/singleton/ItemBoxManager.h"
 #include "game/singleton/DrawManager.h"
+#include "game/QuantizeInput.h"
 }
 
 
 
 
 
-static inline float QuantizeInput(float v)
-{
-    return (float)(int)(10000.0f * v) / 10000.0f;
-}
 
 static inline int HsdRef_Dec(HsdRefObj *o)
 {

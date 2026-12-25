@@ -1650,6 +1650,16 @@ fail on the same number of hunks as before (2, 3, 2, 3, 3, 2);
 clCSScenePlayDemo.cpp, clFlowItem.cpp and clFlowTitle.cpp still apply.
 No patch names one of the old accessors.
 
+## Input quantizing inline folded (12-25 00:10Z, fable thread)
+
+Inline functions only. `QuantizeBroadcastInput` (PCBCheck.c),
+`CoinQuantize` (clCGameKP.cpp), `VsQuantizeInput` (clGameBattle.cpp) and
+the `QuantizeInput` copies of RaceScene_RenderPass.cpp and
+TaMode_FrameUpdate_private.h are one `QuantizeInput` in
+game/QuantizeInput.h. Port patches: PCBCheck.c still applies,
+clGameBattle.cpp and TaMode_FrameUpdate.cpp fail on the same two hunks
+each as before; no patch names an old helper.
+
 ## Joint tree accessor copies folded (12-25 00:08Z, fable thread)
 
 Inline functions only. ShadowTree.cpp `JObjChild` / `JObjNext` /

@@ -64,10 +64,7 @@ void CoinSystem_TimedUpdate(void);
 
 #include "game/singleton/ItemBoxManager.h"
 
-static inline float QuantizeInput(float v)
-{
-    return (float)(int)(10000.0f * v) / 10000.0f;
-}
+#include "game/QuantizeInput.h"
 
 
 struct TaBookend { Vec eye, target; };

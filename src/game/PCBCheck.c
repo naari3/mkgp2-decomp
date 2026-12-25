@@ -82,12 +82,9 @@ extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 #include "game/clGame.h"
+#include "game/QuantizeInput.h"
 extern int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
 
-static inline float QuantizeBroadcastInput(float value)
-{
-    return (float)(int)(10000.0f * value) / 10000.0f;
-}
 
 void PCBComm_BuildBroadcastSlot(void)
 {
@@ -135,9 +132,9 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->titles[1] = g_playerData.titleParam;
     slot->titles[2] = g_playerData.titleName;
     for (int i = 0; i < 6; ++i) slot->name[i] = g_playerData.name[i];
-    slot->steering = QuantizeBroadcastInput(input->GetSteering());
-    slot->accelerator = QuantizeBroadcastInput(input->GetAccelerator());
-    slot->brake = QuantizeBroadcastInput(input->GetBrake());
+    slot->steering = QuantizeInput(input->GetSteering());
+    slot->accelerator = QuantizeInput(input->GetAccelerator());
+    slot->brake = QuantizeInput(input->GetBrake());
     slot->buttons = input->GetPressed(0xE7FF);
     unsigned char count = 0;
     int read = g_ringReadIdx;
