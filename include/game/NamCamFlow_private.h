@@ -154,7 +154,7 @@ void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, TextManager *, int);
 extern const float lbl_806DA588, lbl_806DA590, lbl_806DA594;
 extern const float lbl_806DA5C8, lbl_806DA5D8, lbl_806DA5DC;
-extern const int lbl_806DA854;
+extern const int g_namCamSkipTime;
 int GetDisplayBufferIndex(void);
 void *SyncSlot_GetRecv();
 #include "game/clGame.h"
@@ -174,7 +174,7 @@ struct InputManager *GetInputManager(void);
 void UiSE_TimeVoice(int);
 void UiSE_NamCamDone();
 extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
-extern const int lbl_806DA858;
+extern const int g_namCamReviewTime;
 int ReleaseResource(int id);
 void CardName_ReleaseTexture();
 void NamCam_Init();
@@ -186,7 +186,7 @@ void TexMgr_SetTextureW(TextManager *, const void *, ...);
 void TexMgr_SetScale(TextManager *, float, float);
 extern const char lbl_806DA5AC[1];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
-extern const int lbl_806DA850, lbl_806DA84C;
+extern const int g_namCamMenuTimeShort, g_namCamMenuTime;
 extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopup.cpp */
 }
 #endif

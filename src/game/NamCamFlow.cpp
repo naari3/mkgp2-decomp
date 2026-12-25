@@ -283,7 +283,7 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     if (!self->camera) {
         if (--self->timer <= 0) {
             self->state = clEzNamCam2::STATE_FLASH;
-            self->timer = lbl_806DA858;
+            self->timer = g_namCamReviewTime;
             self->state = clEzNamCam2::STATE_REVIEW;
             self->color = 0;
         }
@@ -351,7 +351,7 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     voiceTime += self->timer;
     UiSE_TimeVoice(voiceTime);
     bool finish = false;
-    if (self->capture->ready && self->timer <= lbl_806DA854 && input->IsPressed(0x2000))
+    if (self->capture->ready && self->timer <= g_namCamSkipTime && input->IsPressed(0x2000))
         finish = true;
     if (self->timer <= 0) finish = true;
     if (finish) {
@@ -417,7 +417,7 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
         rc.y = lbl_806DA594;
         rc.z = lbl_806DA590;
         SpriteHandle_DrawOnce(&rc, 1);
-    } else if (self->timer <= lbl_806DA854) {
+    } else if (self->timer <= g_namCamSkipTime) {
         TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 1, 1);
         TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 2, 1);
     }
@@ -451,7 +451,7 @@ void clEzNamCam2::Update() {
         sync->mode[0] = 4;
         self->fade->Step();
         if (self->fade->Done()) {
-            self->timer = lbl_806DA858;
+            self->timer = g_namCamReviewTime;
             self->state = clEzNamCam2::STATE_REVIEW;
             self->color = 0;
         }
@@ -546,8 +546,8 @@ NamCamSession::NamCamSession() : image(new NamCamImage), buffers(new NamCamBuffe
 
 clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamSession),
     player(whichPlayer), fade(new clIntCounter), color(0) {
-    if (!GetVBlankFlag()) timer = lbl_806DA850;
-    else if (VBlankValue_Get() == 1) timer = lbl_806DA850;
-    else timer = lbl_806DA84C;
+    if (!GetVBlankFlag()) timer = g_namCamMenuTimeShort;
+    else if (VBlankValue_Get() == 1) timer = g_namCamMenuTimeShort;
+    else timer = g_namCamMenuTime;
     fade->Set(255, 0, 22);
 }
