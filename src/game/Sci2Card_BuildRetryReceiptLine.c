@@ -258,7 +258,7 @@ extern void Sci2Card_SendCmdRegister(Sci2Card *, char *, unsigned char, unsigned
 
 extern const char *g_receiptDigitGlyphs[];
 extern const char *g_receiptRetryTitle[2];
-extern unsigned char g_cardSaveMode;
+extern unsigned char g_cardSaveRewrite;
 extern char g_receiptNumberText[7];
 typedef struct RetryReceiptFormat {
     const char *format;
@@ -289,7 +289,7 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
     unsigned char update = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveMode == 0) Sci2Card_SendCmdLedSet(card, 12, 1);
+        if (g_cardSaveRewrite == 0) Sci2Card_SendCmdLedSet(card, 12, 1);
         return line + 1;
     }
     memset(output, 0, 0x1400);
@@ -461,7 +461,7 @@ int Sci2Card_BuildScoreReceiptLine(int line) {
     unsigned char highlight = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveMode == 0) Sci2Card_SendCmdLedSet_p1(card, 12, 1);
+        if (g_cardSaveRewrite == 0) Sci2Card_SendCmdLedSet_p1(card, 12, 1);
         return line + 1;
     }
     memset(output, 0, sizeof(output));
@@ -602,7 +602,7 @@ int Sci2Card_BuildScoreReceiptLine(int line) {
         break;
     case 9:
         final = 1;
-        if (g_cardSaveMode == 0) {
+        if (g_cardSaveRewrite == 0) {
             PlayerData *player;
             char *record;
             memset(row, 0, sizeof(row));
@@ -981,7 +981,7 @@ unsigned char card_rw_state_machine_short(void)
         {
             BackupData *backup = &g_backupData;
             CardSM_CountReceipt(backup);
-            if (g_cardSaveMode == 1) {
+            if (g_cardSaveRewrite == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
         }
@@ -1036,7 +1036,7 @@ unsigned char card_rw_state_machine(void)
         {
             BackupData *backup = &g_backupData;
             CardSM_CountReceipt(backup);
-            if (g_cardSaveMode == 1) {
+            if (g_cardSaveRewrite == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
         }
@@ -1909,7 +1909,7 @@ int g_cardReceiptLine;
 unsigned char g_cardCmdResult;
 int g_cardCmdStep;
 unsigned char g_cardInReader;
-unsigned char g_cardSaveMode;
+unsigned char g_cardSaveRewrite;
 unsigned char g_cardReceiptTestFlag;
 unsigned char g_cardEjected;
 unsigned char g_abortReceiptPending;

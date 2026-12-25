@@ -27,7 +27,7 @@ enum CardReadStatus {
     CARDREAD_NONE = 0,
     CARDREAD_NEW_CARD = 1,       /* a new card was written (card_save_trigger(0)) */
     CARDREAD_VALID = 2,          /* read, plays left and no unfinished update */
-    CARDREAD_RENEWED = 4,        /* the card was renewed (card_save_trigger(1)) */
+    CARDREAD_REWRITTEN = 4,      /* an existing card was rewritten (card_save_trigger(1)) */
     CARDREAD_NO_PLAYS = 5,       /* read, but no plays left: offer a renewal */
     CARDREAD_UPDATE_PENDING = 6  /* read, but its last update did not finish */
 };

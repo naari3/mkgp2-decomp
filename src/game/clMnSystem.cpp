@@ -403,7 +403,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             state = 0xB;
             break;
         case 1:
-            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_RENEWED) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN) {
                 state = 5;
             } else {
                 state = 2;
@@ -556,7 +556,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 1:
-            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_RENEWED ||
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN ||
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 state = 4;
             } else {

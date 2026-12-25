@@ -62,8 +62,8 @@ int CardSave_Tick_PollCleaningResult(void)
             return 1;
         }
         g_cardInReader = 1;
-        g_cardUnpackStatus = g_cardSaveMode == 1 ? 4 : 1;
-        g_cardSaveMode = 0;
+        g_cardUnpackStatus = g_cardSaveRewrite == 1 ? 4 : 1;
+        g_cardSaveRewrite = 0;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
         g_cardSaveCleaning = 1;
         g_cardPrintErrorCode = CARDRW_PENDING;
