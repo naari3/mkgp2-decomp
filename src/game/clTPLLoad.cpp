@@ -144,11 +144,8 @@ RotData g_overlayRotation;
 float g_overlayViewMtx[3][4];
 }
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-extern "C" void GXSetCullMode(int);
-extern "C" void GXSetViewport(float,float,float,float,float,float);
 extern "C" void C_MTXOrtho(float [4][4],float,float,float,float,float,float);
 extern "C" void GXSetProjection(float [4][4],int);
-extern "C" void GXSetScissor(unsigned int,unsigned int,unsigned int,unsigned int);
 extern "C" void C_MTXLookAt(float [3][4],const float *,const float *,const float *);
 extern "C" void GXLoadPosMtxImm(float [3][4],int);
 extern "C" void GXSetCurrentMtx(int);

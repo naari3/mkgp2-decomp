@@ -32,12 +32,12 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     DrawEffect *e;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->u14.height = 0.0f;
         sub->u18.f = 0.0f;
         sub->timers[0] = 0;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         sub->u18.f += 0.69813156f;
         if (12.740901f < sub->u18.f) {
             sub->u18.f = 0.0f;

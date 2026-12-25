@@ -10,10 +10,10 @@ public:
     public:
         clTaskInterface() {}
         virtual ~clTaskInterface() {}
-        virtual void Release();
-        virtual void Update();
-        virtual void Draw();
-        virtual unsigned char IsDone();
+        virtual void Release() {}
+        virtual void Update() {}
+        virtual void Draw() {}
+        virtual unsigned char IsDone() { return 1; }
     };
 
     clTaskInterface *scene;

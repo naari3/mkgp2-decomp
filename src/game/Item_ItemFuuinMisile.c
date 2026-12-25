@@ -56,10 +56,10 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Vec pos;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         dir = sub->anchor;
         Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
         if (sub->timers[0] == 0) {
@@ -121,14 +121,14 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_ShowFadingIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.356194f, 0.5f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {

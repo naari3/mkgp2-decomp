@@ -61,14 +61,14 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     int collision;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_ShowFadingIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {

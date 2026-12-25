@@ -1,15 +1,13 @@
 #ifndef GAME_TYPES_KEYBOARD_H
 #define GAME_TYPES_KEYBOARD_H
 
-/* The name entry keyboard (clFlowCard.cpp has its members and tables;
- * clCSSceneAccoladeTA.cpp sees it inside NameEntry). The weak
+/* The name entry keyboard. The members that read its key tables are in
+ * game/flowcard/name_entry.hpp, for the two units that carry the tables
+ * (clFlowCard.cpp and clCSSceneAccoladeTA.cpp). The weak
  * std::vector<KeyGroup> destructor keeps its old symbol name
  * __dt__14KeyboardGroupsFv (tools/extab_user_renames.json). */
 #include <vector>
 #include "game/types/KeyGroup.h"
-
-extern "C" const int g_keyboardPageTargets[4][3];
-extern "C" const KeyGroup g_keyboardDefaultGroups[5];
 
 struct KeyBoard {
     /* The two fixed groups of the button row, and what PeekAction /
@@ -35,36 +33,9 @@ struct KeyBoard {
             }
         }
     }
-    int PeekAction() {
-        if (shift == 0) {
-            return ACTION_NONE;
-        }
-        if (group == GROUP_BACK) {
-            return ACTION_BACK;
-        }
-        if (group == GROUP_END) {
-            return ACTION_END;
-        }
-        return g_keyboardPageTargets[page][group];
-    }
-    int TakeAction() {
-        if (shift == 0) {
-            return ACTION_NONE;
-        }
-        shift = 0;
-        if (group == GROUP_BACK) {
-            return ACTION_BACK;
-        }
-        if (group == GROUP_END) {
-            return ACTION_END;
-        }
-        return page = g_keyboardPageTargets[page][group];
-    }
-    void RestoreLayout() {
-        for (int i = 0; i < groups.size(); i++) {
-            groups.at(i) = g_keyboardDefaultGroups[i];
-        }
-    }
+    inline int PeekAction();
+    inline int TakeAction();
+    inline void RestoreLayout();
     KeyBoard(int a) : ascii(a), groups(5) {
         group = -1;
         page = (unsigned char)a == 1 ? 0 : 2;

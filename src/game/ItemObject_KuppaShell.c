@@ -131,14 +131,14 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_ShowFadingIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {

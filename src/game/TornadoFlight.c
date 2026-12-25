@@ -45,13 +45,13 @@ static const char tornadoHeldJoint3[] = "tornado_item_tornado_item3_joint";
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_Stop(self);
         sub->common.u14.tether = 0.0f;
         sub->scaleStep = self->scale;
         self->step = self->step + 1;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         if (Item_AdvanceTetherToJoint13(sub->scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) != 0) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
@@ -69,11 +69,11 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
 static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->scaleStep = 0.2f;
         self->step = self->step + 1;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.alpha = 0.0f;

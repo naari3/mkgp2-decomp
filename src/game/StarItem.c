@@ -192,7 +192,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, 15));
         endpoint = sZeroEndpoint;
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_Stop(item);
             Mtx44_Inverse_GaussJordan(inverse, joint);
             initialPosition = item->position;
@@ -206,7 +206,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             work->timers[1] = 0;
             work->timers[2] = 10;
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             yaw = Vec3_ToYaw(&work->anchor);
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
             rotatedPosition = work->anchor;
@@ -405,14 +405,14 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         Item_NextStep(item);
     case ITEM_STEP_RUN:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 2.0f);
             Item_BeginFadeIn(item);
             item->scale = 0.6f;
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             renderRot = sRenderRotation;
             renderPos = sRenderOffset;
             Item_RenderCharacterScaledFromJoint12(item, &renderPos, &renderRot, 1, 1.0f);
@@ -432,7 +432,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         break;
     case 2:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             groundPos = item->position;
             ItemObject_GetGroundTypeAt(&groundPos, &work->u14.groundY, 0);
@@ -442,7 +442,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             work->timers[0] = 300;
             work->timers[1] = 0;
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 2, 0.0f);
                 SpriteSlot_SetScale(&item->sprite, 2.0f);

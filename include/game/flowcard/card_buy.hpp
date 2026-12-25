@@ -7,8 +7,8 @@
  * game/clFlowCard.cpp after the class definitions. */
 
 inline CardBuy::CardBuy(unsigned char rw)
-    : coins(CreditMgr_GetCoinCount(0, -1)), state(STATE_OPEN), timeLeft(lbl_806D9AB8), msg(new FlowPanel()),
-      panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(3)), errTex(lbl_806D9AB4), errCode(0) {
+    : coins(CreditMgr_GetCoinCount(0, -1)), state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()),
+      panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(3)), errTex(""), errCode(0) {
     skip = 0;
     rewrite = rw;
     kicked = 0;
@@ -20,17 +20,17 @@ inline CardBuy::CardBuy(unsigned char rw)
         msg->autoClose = 1;
         clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
-        timeLeft = lbl_806D9AB0;
+        timeLeft = -1.0f;
         skip = 1;
     } else if (Sci2Card_GetReceiptTestFlag() == 1) {
         msg->autoClose = 1;
         clFlowKart_SetupTextLayout(msg.p, FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;
-        timeLeft = lbl_806D9AB0;
+        timeLeft = -1.0f;
         skip = 1;
     } else {
         FlowGuide_Open(0x1AD6);
-        FlowTimer_Set(lbl_806D9AB8);
+        FlowTimer_Set(20.0f);
     }
     SetInput(1);
 }
@@ -253,7 +253,7 @@ extern "C" inline void CardBuy_Update(CardBuy *self) {
 
 inline CardBuy::~CardBuy() {
     FlowGuide_Close();
-    FlowTimer_Set(lbl_806D9AB0);
+    FlowTimer_Set(-1.0f);
     SetInput(0);
 }
 

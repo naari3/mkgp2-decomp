@@ -45,8 +45,7 @@ const int g_characterKartTextureIndex[13] = {
     0x00000000,
 };
 /* No code in the image reads these 12 zero bytes (an unused table or Vec), so there is nothing to name it after. */
-extern const int lbl_8039E9A0[3];
-const int lbl_8039E9A0[3] = {
+extern const int lbl_8039E9A0[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 }

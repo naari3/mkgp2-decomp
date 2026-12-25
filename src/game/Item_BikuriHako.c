@@ -60,7 +60,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     float s;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
         sub->timers[0] = 900;
         sub->timers[1] = 0;
@@ -68,7 +68,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         sub->phase = 0.0f;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case 1:
+    case ITEM_STEP_RUN:
         if (sub->timers[2] == 0) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
@@ -178,10 +178,10 @@ void Item_Tick_BikuriHako(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_ShowFadingIn(self);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 GabyouItem_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {

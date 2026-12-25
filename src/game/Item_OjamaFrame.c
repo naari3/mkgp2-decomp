@@ -288,10 +288,10 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_BeginFadeIn(self);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
@@ -318,22 +318,22 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_OjamaFrame_OrbitKart(self, sub);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Item_TickSpinFall(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_TickSpinFall(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_OjamaFrame_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_TickSpinFall(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_OjamaFrame_GroundFade(self, sub);
             break;
         }

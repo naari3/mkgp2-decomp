@@ -244,12 +244,12 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         /* fall through */
     case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             sub->u00.matrixEnabled = 0;
             Item_BeginFadeIn(self);
             self->subStep++;
             /* fall through */
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(1.2f, (-0.26179934f), 2.0f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
@@ -269,14 +269,14 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             sub->timers[0] = 0x384;
             sub->timers[1] = 0;
             sub->timers[2] = 0;
             ItemHitRegistry_AddEntry(self, (unsigned char)self->subStep++);
             /* fall through */
-        case 1:
+        case ITEM_STEP_RUN:
             PowItem_Fall(&self->velocity.y, -0.1f);
             self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);

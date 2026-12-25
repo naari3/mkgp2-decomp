@@ -129,12 +129,12 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
@@ -150,7 +150,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -158,7 +158,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             w->timers[1] = 0;
             self->subStep++;
             ItemHitRegistry_AddEntry(self);
-        case 1:
+        case ITEM_STEP_RUN:
             self->velocity.y += -0.1f;
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;

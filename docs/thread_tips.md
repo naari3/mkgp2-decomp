@@ -7755,7 +7755,7 @@ One mark can fit two rows; it is listed where the last difference is.
 | Address or code shape | acsocket_staging.h, DListUtil, clEnemyRunInterface, clEnemyThink (2) |
 | What gets inlined, and when | CardCreate_Page, car.cpp, clCSResultChallenge, cLNormal3DWrap, clMnYesNoWindow, clNormal3D (draw), csSceneCoinMilage |
 | Function pragma only | EnmyFaceEffect, THPDec (1) |
-| Guessed stand-in or data layout | StrippedHeaderFunction.h, LavaSplash, clCSSceneAccoladeTA (2), clDNBress, clEzMenu, clEzTop |
+| Guessed stand-in or data layout | StrippedHeaderFunction.h, LavaSplash, clDNBress, clEzMenu, clEzTop |
 
 ## Write the surroundings as functions first (12-25 04:15Z, fable thread)
 
@@ -8853,6 +8853,30 @@ A look at every `#pragma` in src/game that has no fakematch mark above it.
   the pair can go as a whole, by hand.
 
 ## The order of class tables at the end of a unit (clEzMenu, 12-24 15:50Z, fable thread)
+
+UPDATE 12-25 17:30Z: the unit is built with `-inline deferred` and its source
+runs the other way round (constructor first, the PMF table's functions
+last). With that, extab, .rodata, .sdata, .sdata2 and .data come out in the
+target's order by themselves, `virtual void Destroy() { delete this; }` in
+the class included. One thing is left in tools/data_order.json: the dropped
+clCounterInterface table, which the target has behind clIntCounter's. The
+measurements below were made without `deferred`; the rules hold, the "does
+not fit yet" part is answered except for that table. Checking the direction
+first is the lesson: a destructor in front of its constructor, last states
+in front of first ones.
+
+clMnPopup, same day (still 3 names in data_order.json). The unit is already
+deferred and reversed. The target pops Coin, clMnPopup, clMnTaskManager and
+only then (if at all) the clYTaskManager<> table; MWCC pushes that weak
+table while clMnPopupManager_Load is generated, so it is popped before
+clMnPopup. Popping writes the class's own name before its bases' names,
+which is the target's Manager, template order. No change from: the template
+destructor out of class (plain, inline, or only declared), ~clMnTaskManager
+implicit or inline in the class (before or after Update), no constructor
+written out. In the compiler source (CDecl.c) a template instance always gets
+a weak table; an explicit specialization does not (untested). The 4 bytes in
+front of the clMnTaskManager name fit a dropped object whose size is 4 mod
+8: the linker closes such a gap only in steps of 8.
 
 clEzMenu.cpp lost its stand-ins (types/clIntCounter801F.h with a keyed
 `~clIntCounter` and a `Holder801F2724` class renamed to std::auto_ptr's
@@ -12743,6 +12767,27 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
 - Still open: `Turn` in KartMovement_ApplyYaw has an estimate of about 690 and
   keeps a local `inline_max_size(1000)`.
 
+## clCSSceneAttract: the text order comes out by itself (12-25 17:35Z)
+
+The 98 names in tools/text_order.json are gone (the file is `{}`; no unit has
+a declared text or extab order any more). What it took: `-sym on`,
+clTaskInterface's four members written in its class body in the header, and
+one function that the linker drops, defined last (so generated first), that
+calls `Update()`, `IsDone()` and `Draw()` on a page. How it was read off the
+image, for other units with a leftover order:
+
+- Under `-sym on` a header's block of .text is created by the first function
+  generated from that header. A block that stands too early in the image
+  means that something generated earlier asked for a function of the header.
+- A function's calls ask for inline callees from the last statement to the
+  first. The order Draw, IsDone, Update in the image is therefore a function
+  that says Update, IsDone, Draw: the ordinary step of a task.
+- When such a function is not in the image, the linker dropped it. Both facts
+  (block position, member order) come out of the one function; that is the
+  evidence for it. It is marked as an assumed function.
+
+The section below is the state before this; its "Left" item is solved.
+
 ## clCSSceneAttract: the exception tables in order, the text order still declared (12-25)
 
 - `noauto` was not needed: `-inline deferred` gives the same 98 functions.
@@ -12768,6 +12813,27 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
   right for all pages and clTaskInterface (Update, IsDone, Draw defined first
   in the file), but the vtables get key functions and come out after
   clCSPartsNamcam2's, where the image has them before.
+
+## clFlowCard owns its pool: put everything back as literals at once (12-25 17:40Z)
+
+autodata/sdata2_806D9988.c (73 objects) is gone. Earlier tries moved the pool in
+as named objects and failed on the values the compiler makes itself. What
+worked was the opposite, in one step for the unit and all its .hpp files:
+
+- every float, double and short string became a literal, including the empty
+  string (`errTex("")`) and the short captions in the tables; literals in a
+  table are numbered where the table is, literals in functions in generation
+  order;
+- objects that the code really indexes or points at (the eight keyboard
+  pointers, the three two-element caption arrays) are `const` definitions at
+  the place their address says: behind the caption tables, in front of the
+  first function that is generated;
+- then compare the raw .sdata2 with the image. Values that only we have come
+  from weak functions the linker drops (ChoicePanel, std::sqrtf) and drop with
+  them; only the order of the rest counts.
+
+The data keys in tools/extab_user_renames.json have to be renumbered
+afterwards (literals take `@N` numbers), or tools/data_key_check.py lists them.
 
 ## car.cpp: the source runs backwards (12-25)
 
@@ -12824,3 +12890,31 @@ What else it took, each found by reading one remaining difference:
   order that hand-written locals could not.
 
 Earlier sections that call car.cpp's order unsolved are overtaken by this one.
+
+## clCSSceneAccoladeTA: the pool stand-ins go once the name entry header is shared
+
+2026-12-25 (fable thread). The unit had two never-called functions that put
+literals into `.rodata` / `.sdata2`, a table `.inc` and an autodata pool file.
+All four are gone; the unit owns `.sdata2` 0x806DB018-0x806DB188.
+
+- clFlowCard and this unit include one header set: game/flowcard/
+  name_entry.hpp (members), name_tables.h (static key tables),
+  menu_input.hpp. The weak NameEntry and KeyBoard functions generated here
+  are dropped by the linker, but their literals stay: they are the pool
+  entries no code of the unit reads.
+- `FadeText` was nsMenuUtil::clStringNode with a delay of 20. The class has
+  two constructors: a Shift-JIS line (TexMgr_SetTextureW) and a plain string
+  (TexMgr_SetTexture).
+- A unit that sees NameEntry but has no key tables (CardSetupFlowDraw) must
+  not include name_tables.h: static tables in a header are emitted even when
+  unused, and add an initializer. So the KeyBoard members that read them are
+  declared in KeyBoard.h and defined in name_entry.hpp.
+- extab_padding is consumed entry by entry, before the linker drops the weak
+  copies: a new weak function with a padded entry ahead of the kept one needs
+  one more pair in configure.py.
+- `x / 8.0f` and `x * 0.125f` give the same pool value and nearly the same
+  code; the register of the int-to-float constant tells them apart (here the
+  division).
+- Changing a header shifts the `@N` keys of every unit that includes it. For a
+  unit with `extern:` / `global:` entries in tools/extab_user_renames.json,
+  shift those keys by hand; do not regenerate them from the target object.

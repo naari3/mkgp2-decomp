@@ -75,7 +75,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     int hit;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -84,7 +84,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         w->timers[2] = 10;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case 1:
+    case ITEM_STEP_RUN:
         if (w->timers[2] == 0) {
             w->yaw = 0.0f;
             w->wobble = 0.0f;
@@ -197,12 +197,12 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 GabyouItem_BuildLocalTransformFromHandJoint(0.5f, 2.0943947f, 1.0f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {

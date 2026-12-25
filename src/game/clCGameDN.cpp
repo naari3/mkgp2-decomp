@@ -591,8 +591,6 @@ void LandingGrid::Update() {
 
 
 extern "C" {
-extern float g_raceTimeRemaining;
-extern const float g_jumpDistanceHudPos[14];
 
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "game/Terrain.h"

@@ -226,11 +226,11 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_BeginFadeIn(self);
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.9670591f, 1.2f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {

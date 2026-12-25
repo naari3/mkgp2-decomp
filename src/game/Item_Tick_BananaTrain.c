@@ -226,7 +226,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
     int i;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->sprite.alpha = 0.0f;
         for (i = 0; i < 3; i++) {
             if (ITEM(sub, i) != 0) {
@@ -237,7 +237,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             }
         }
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.9670591f, 1.0f, self, 1);
         self->sprite.animated = 1;
         SpriteSlot_TickAnim(&self->sprite);

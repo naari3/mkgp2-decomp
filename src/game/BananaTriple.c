@@ -312,7 +312,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         /* fallthrough */
     case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             w->applyTransform = 0;
             if (self->kind != ITEM_JUMBO_BANANA) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 5, 0.0f);
@@ -324,7 +324,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             Item_BeginFadeIn(self);
             self->subStep++;
             /* fallthrough */
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->kind != ITEM_JUMBO_BANANA) {
                 Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1,
                                                       1.7f);

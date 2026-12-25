@@ -8,6 +8,7 @@
  * (g_orgKartCharaNames + 0x74), like TaMode (docs/matching_rules.md section 6).
  */
 
+#include "game/GameIds.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
@@ -72,7 +73,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         driverAnim = new clNormal3D(cd->bone_model, 0);
         clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (character) {
-        case 3:
+        case CHARA_PEACH:
             ponyJoint = ResolveJointByName(driver, "chara_peach_pony_null_joint");
             pony = new clNormal3D("pony.dat", flag);
             clNormal3D_SetAnimLoop(pony, 0.0f, 0, 1.0f, 0.0f, 30.0f);

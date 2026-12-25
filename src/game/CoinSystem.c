@@ -120,7 +120,7 @@ extern "C" void CoinRows_Draw(void)
         GXChannel ch(Object_GetFirstChildJObj(g_itemCoinModel, 0),
             HSD_JObjGetDObj(Object_GetFirstChildJObj(g_itemCoinModel, 0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->mode == 1) {
+            if (o->visible && o->mode == COIN_KIND_ITEM) {
                 Object_SetColorAlphaOnly(g_itemCoinModel, o->scale, 0);
                 ch.PushTransform(o->mtx);
             }
@@ -130,7 +130,7 @@ extern "C" void CoinRows_Draw(void)
         GXChannel ch(Object_GetFirstChildJObj(g_marioCoinModel, 0),
             HSD_JObjGetDObj(Object_GetFirstChildJObj(g_marioCoinModel, 0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->mode == 2) {
+            if (o->visible && o->mode == COIN_KIND_MARIO) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
                 ch.PushTransform(o->mtx);
             }
@@ -140,7 +140,7 @@ extern "C" void CoinRows_Draw(void)
         HSD_JObj *jobj = HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0));
         GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->mode == 2) {
+            if (o->visible && o->mode == COIN_KIND_MARIO) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
                 ch.PushTransform(o->mtx);
             }
@@ -323,7 +323,7 @@ void CoinSystem_UpdateAll(void)
             break;
         case COIN_COLLECT:
             if (0.0f == c->timer) {
-                if (c->mode == 2) {
+                if (c->mode == COIN_KIND_MARIO) {
                     g_coinsCollectedBySlot[c->owner->slot]++;
                     if (c->owner->localPlayer == 1 && !g_raceEnded) {
                         RoundResult_GetInstance()->coins++;
@@ -334,10 +334,10 @@ void CoinSystem_UpdateAll(void)
                 VoiceSystem_CountCoinStreak();
                 if (g_coinChallengeBonusPending[0] == 1) {
                     g_coinChallengeBonusPending[0] = 0;
-                    c->mode = 2;
+                    c->mode = COIN_KIND_MARIO;
                 }
                 if (c->owner->localPlayer == 1) {
-                    if (c->mode == 2) {
+                    if (c->mode == COIN_KIND_MARIO) {
                         if (SoundMgr_IsActive(0x71) == 1) {
                             SoundMgr_Stop(0x71);
                         }
@@ -587,7 +587,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n)
         if (c->owner == owner && c->count >= 0) {
             c->count -= removed;
             if (c->count < 0) {
-                c->mode = 1;
+                c->mode = COIN_KIND_ITEM;
                 c->state = COIN_DROP_WAIT;
                 c->timer = t;
                 c->scale = 0.0f;
@@ -689,8 +689,8 @@ static inline void CoinFill(CoinSpawn *table, int mode)
 extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
 {
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
-    if (mode == 0) goto fail;
-    if (!IsCardValid()) mode = 1;
+    if (mode == COIN_KIND_NONE) goto fail;
+    if (!IsCardValid()) mode = COIN_KIND_ITEM;
     g_coinChallengeBonusPending[0] = 0;
     g_coinsCollectedBySlot[0] = 0;
     g_coinsCollectedBySlot[1] = 0;

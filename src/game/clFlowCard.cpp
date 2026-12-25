@@ -69,39 +69,6 @@ struct TextManager;
 extern "C" {
 #include "game/MenuInput.h"
 #include "game/clFlowItem.h"
-/* clFlowCard's .sdata2 pool stays in autodata/sdata2_806D9988.c: own_pool.py
- * refuses it (the run holds the g_flowCardKeys*Ptr pointers; docs/open_work.md),
- * so the code reads its floats and strings as externs. */
-extern const float lbl_806D9A24;
-extern const float lbl_806D9A28;
-extern const float lbl_806D9A2C;
-extern const float lbl_806D9A30;
-extern const float lbl_806D9A34;
-extern const float lbl_806D9A38;
-extern const float lbl_806D9A3C;
-extern const float lbl_806D9A40;
-extern const float lbl_806D9A68;
-extern const float lbl_806D9A70;
-extern const float lbl_806D9A74;
-extern const float lbl_806D9A78;
-extern const float lbl_806D9AB0;
-extern const float lbl_806D9AB8;
-extern const float lbl_806D9ABC;
-extern const float lbl_806D9AC0;
-extern const float lbl_806D9AC4;
-extern const float lbl_806D9AC8;
-extern const float lbl_806D9ACC;
-extern const float lbl_806D9AD4;
-extern const float lbl_806D9ADC;
-extern const float lbl_806D9AE0;
-extern const float lbl_806D9AE8;
-extern const float lbl_806D9AEC;
-/* CardEntry's caption layout per language, indexed by isJapanese(), which
- * is 0 in this Japanese build: [0] Japanese, [1] English. */
-extern const float g_cardEntryCaptionScale[2];
-extern const float g_cardEntryCaptionX[2];
-extern const float g_cardEntryCaptionSpacing[2];
-extern const char lbl_806D9A44[4];
 
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
@@ -109,15 +76,8 @@ extern const char lbl_806D9A44[4];
 #include "game/GetTextureByIdAndLang.h"
 #include "game/FlowPanel.h"
 
-
-
 #include "game/ContinueScene.h"
 #include "game/TimerDisp.h"
-
-
-
-
-
 
 #include "game/PlayerData.h"
 #include "game/clGame.h"
@@ -126,43 +86,12 @@ extern const char lbl_806D9A44[4];
 #include "game/Sci2CardRW.h"
 }
 
-static inline InputState *GetInput() {
-    InputState *p = g_pInputState;
-    return SINGLETON_INSTANCE(p);
-}
+#include "game/flowcard/menu_input.hpp"
 
-/* The stick direction and the held button. Each has a local: NameEntry::Update
- * keeps the two values in those (regalloc_patterns 98). */
-static inline int InputDir() {
-    int d = GetInput()->dir;
-    return d;
-}
-static inline int InputHeld() {
-    int h = GetInput()->held;
-    return h;
-}
-
-static inline void SetInput(unsigned char en) {
-    InputState *in = GetInput();
-    in->enabled = en;
-    in->held = 0;
-    in->edge = 0;
-}
-
-static inline unsigned int PackColor(int r, int g, int b, int a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
-}
-
-static inline clTimerDisp *GetFader() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
-}
-
-#define FADETRACK_ZERO lbl_806D9A74
-#define FADETRACK_ONE lbl_806D9A34
 #define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
 
-#define MENUNODE_FRAME_DT lbl_806D9A70
+#define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 /* The destructor is inline here, so this unit emits a weak copy of
@@ -182,26 +111,26 @@ typedef nsMenuUtil::clStringNode TextNode;
     {                                                                   \
         ResCtrl rc;                                                     \
         rc.mode = RESCTRL_TEV_COLOR;                                    \
-        rc.SetSize(lbl_806D9A24, lbl_806D9A28);                         \
-        rc.Show(lbl_806D9A2C, lbl_806D9A30, lbl_806D9A34);              \
+        rc.SetSize(640.0f, 480.0f);                         \
+        rc.Show(320.0f, 240.0f, 1.0f);              \
         rc.SetColor(0xFF);                                              \
         SpriteHandle_DrawOnce(&rc, 6);                                            \
         TextManager t;                                                  \
         t.SetAlign(1);                                             \
         t.font = 1;                                                     \
-        t.advance = lbl_806D9A38;                                       \
+        t.advance = -2.0f;                                       \
         t.color = 0xFFFFFFFF;                                           \
-        t.SetPos(lbl_806D9A2C, lbl_806D9A30);                    \
+        t.SetPos(320.0f, 240.0f);                    \
         t.SetTexture(GetTextureByIdAndLang(0x99, -1));         \
         t.ApplyAlign();                                                \
         TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
-        t.SetPos(lbl_806D9A2C, lbl_806D9A3C);                    \
+        t.SetPos(320.0f, 270.0f);                    \
         t.SetTexture(TEX);                                     \
         t.ApplyAlign();                                                \
         TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
         if (COND) {                                                     \
-            t.SetPos(lbl_806D9A2C, lbl_806D9A40);                \
-            t.SetTexture(lbl_806D9A44, CODE);                         \
+            t.SetPos(320.0f, 300.0f);                \
+            t.SetTexture("E%d", CODE);                         \
             t.ApplyAlign();                                            \
             TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                          \
         }                                                               \
@@ -243,13 +172,7 @@ struct CardEntry {
     }
 };
 
-
-
-
 extern "C" void CardEntry_Finish(CardEntry *self);
-
-
-
 
 /* 0x24: "buy a new card" step (main flow +0x20). */
 struct CardBuy {
@@ -290,15 +213,11 @@ struct CardBuy {
 };
 
 extern "C" {
-/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
-extern const char lbl_806D9AB4[4];
 #include "game/CreditMgr.h"
 #include "game/card_save_trigger.h"
 #include "game/CardSave_Tick.h"
 #include "game/CardRW_GetSubState.h"
 }
-
-
 
 extern "C" void CardBuy_Finish(CardBuy *self);
 
@@ -326,9 +245,6 @@ static inline bool CardBuy_RWError(CardBuy *self) {
     }
     return false;
 }
-
-
-
 
 /* 0x20: "insert coins" step (main flow +0x10). */
 struct CoinWait {
@@ -369,13 +285,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 }
 
-
-
 extern "C" void CoinWait_Finish(CoinWait *self);
-
-
-
-
 
 /* 0x30: card check / cleaning / read step (main flow +0x0C). */
 struct CardRead {
@@ -436,22 +346,12 @@ extern "C" {
 #include "game/Sci2Card_Status.h"
 }
 
-
-
 extern "C" void CardRead_Finish(CardRead *self);
 
 
 extern "C" unsigned char CardRead_ConsumeRetry(CardRead *self);
 
-
-
-
-
 extern "C" {
-/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
-extern const float lbl_806D9A48;
-extern const float lbl_806D9A98;
-extern const float lbl_806D9AD0;
 #include "game/clRom.h"
 #include "game/CardRegister_KickoffArm.h"
 #include "game/SpriteGroupCreate.h"
@@ -470,209 +370,24 @@ struct KeyLabel {
 };
 
 
-/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
-extern "C" const char lbl_806D9AE4[2];
-struct KeyTable {
-    const unsigned short *chars;
-    const unsigned short *marks[2];
-};
-extern "C" KeyTable g_kanaMarkTables[4];
-
 #include "game/types/KeyGroup.h"
 
 /* 0x154: card name entry keyboard (main flow +0x14). */
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
-extern "C" {
-extern char g_cardCaptionBlank[];
-extern char g_cardCaptionPrice[];
-extern char g_cardCaptionMake[];
-extern char g_cardCaptionYes[];
-extern char g_cardCaptionNo[];
-extern char g_cardCaptionPlease[];
-}
 
-/* 8-aligned in the original: probably the first object of a TU */
-/* element type read off the values (all small integers), not from code */
-extern "C" const int clFlowCard_rodata_80399870[73] __attribute__((aligned(8))) = {
-    0, 0, 0, 96, 255, 0, 200, 64,
-    0, 0, 96, 255, 0, 96, 255, 0,
-    96, 255, 0, 96, 255, 0, 96, 255,
-    0, 96, 255, 0, 96, 255, 0, 96,
-    255, 0, 96, 255, 0, 96, 255, 0,
-    96, 255, 0, 96, 255, 137, 135, 134,
-    136, 106, 436, 105, 141, 139, 138, 140,
-    108, 437, 107, 145, 143, 142, 144, 110,
-    438, 109, 149, 147, 146, 148, 112, 439,
-    111
-};
-/* The card flow's captions as text, per screen: how many lines, the
- * caption sprite they stand for and the lines (" " when unused). Japanese,
- * then English. Nothing reads them; the sprites are drawn instead. */
-struct CardFlowCaption {
-    int lineCount;
-    int spriteId;
-    const char *line1;
-    const char *line2;
-};
-extern "C" const CardFlowCaption g_cardFlowCaptionsJa[24] = {
-    { 0, 0x1CFB, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 2, 0x1CFD, "カードを", "入れてください" },
-    { 1, 0x1D05, "持っていない", g_cardCaptionBlank },
-    { 2, 0x1CFE, "コインを%d枚", "入れてください" },
-    { 1, 0x1D05, "作らない", g_cardCaptionBlank },
-    { 2, 0x1CFE, g_cardCaptionPrice, "入れてください" },
-    { 1, 0x1D05, "作らない", g_cardCaptionBlank },
-    { 1, 0x1CFB, g_cardCaptionMake, g_cardCaptionBlank },
-    { 1, 0x1D05, "作らない", g_cardCaptionBlank },
-    { 1, 0x1D03, "更新する", g_cardCaptionBlank },
-    { 1, 0x1D05, "更新しない", g_cardCaptionBlank },
-    { 1, 0x1D03, "書きかえる", g_cardCaptionBlank },
-    { 1, 0x1D05, "書きかえない", g_cardCaptionBlank },
-    { 2, 0x1D02, "コンティニュー", g_cardCaptionYes },
-    { 2, 0x1D05, "コンティニュー", g_cardCaptionNo },
-    { 1, 0x1D02, "対戦する", g_cardCaptionBlank },
-    { 1, 0x1D05, "対戦しない", g_cardCaptionBlank },
-    { 0, 0x1D01, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D07, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 1, 0x1D03, "書きかえる", g_cardCaptionBlank },
-    { 1, 0x1D05, "書きかえない", g_cardCaptionBlank },
-    { 1, 0x1CFF, "記録する", g_cardCaptionBlank },
-    { 1, 0x1D05, "記録しない", g_cardCaptionBlank },
-};
-extern "C" const CardFlowCaption g_cardFlowCaptionsEn[24] = {
-    { 0, 0x1CFB, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 2, 0x1CFD, g_cardCaptionPlease, "insert card" },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 2, 0x1CFE, "Please insert", "%d coin(s)" },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 2, 0x1CFE, "Please insert", "%d coin(s)" },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1CFB, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D03, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D03, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D02, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D02, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D01, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D07, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D03, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1CFF, g_cardCaptionBlank, g_cardCaptionBlank },
-    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
-};
-/* The default card names, per character: katakana for this build, then the
- * full-width Latin ones isJapanese() picks elsewhere. */
-extern "C" {
-extern const char lbl_806D99B4[];
-extern const char lbl_806D99BC[];
-extern const char lbl_806D99C4[];
-extern const char lbl_806D99CC[];
-extern const char lbl_806D99D4[];
-extern const char lbl_806D99DC[];
-extern const char lbl_806D99E4[];
-const unsigned short *g_defaultCharaNamesJa[13] = {
-    (const unsigned short *)lbl_806D99B4,
-    (const unsigned short *)"ルイージ",
-    (const unsigned short *)lbl_806D99BC,
-    (const unsigned short *)lbl_806D99C4,
-    (const unsigned short *)lbl_806D99CC,
-    (const unsigned short *)"キノピオ",
-    (const unsigned short *)"ドンキー",
-    (const unsigned short *)"ヨッシー",
-    (const unsigned short *)"パックマン",
-    (const unsigned short *)"ミズパック",
-    (const unsigned short *)"アカベイ",
-    (const unsigned short *)"ワルイージ",
-    (const unsigned short *)"まめっち",
-};
-const unsigned short *g_defaultCharaNamesEn[13] = {
-    (const unsigned short *)"ＭＡＲＩＯ",
-    (const unsigned short *)"ＬＵＩＧＩ",
-    (const unsigned short *)"ＷＡＲＩＯ",
-    (const unsigned short *)"ＰＥＡＣＨ",
-    (const unsigned short *)"ＫＩＮＧ",
-    (const unsigned short *)"ＴＯＡＤ",
-    (const unsigned short *)lbl_806D99D4,
-    (const unsigned short *)"ＹＯＳＨＩ",
-    (const unsigned short *)lbl_806D99DC,
-    (const unsigned short *)"Ｍｓ．Ｐ",
-    (const unsigned short *)lbl_806D99E4,
-    (const unsigned short *)"ＷＡＬＵ",
-    (const unsigned short *)"ＭＡＭＥ",
-};
-}
-extern "C" const int g_keyboardPageKeySprites[4] = {
-    6421, 6413, 6415, 6414
-};
-extern "C" const int g_keyboardPageTargets[4][3] = {
-    { 1, 2, 3 },
-    { 0, 2, 3 },
-    { 0, 1, 3 },
-    { 0, 1, 2 }
-};
-/* decl: KeyGroup */
-/* KeyGroup of clFlowCard_Update.cpp */
-extern "C" const KeyGroup g_keyboardDefaultGroups[5] = {
-    { { { 92, 388, 0x1909 }, { 92, 388, 0x190A } }, { 92, 388 }, 0x190D, { 0, 1, 2, 100 } },
-    { { { 188, 388, 0x1909 }, { 188, 388, 0x190A } }, { 188, 388 }, 0x190F, { 3, 4, 100, 100 } },
-    { { { 284, 388, 0x1909 }, { 284, 388, 0x190A } }, { 284, 388 }, 0x190E, { 5, 6, 7, 100 } },
-    { { { 395, 388, 0x1909 }, { 395, 388, 0x190A } }, { 395, 388 }, 0x1910, { 8, 9, 10, 100 } },
-    { { { 521, 388, 0x190B }, { 521, 388, 0x190C } }, { 521, 388 }, 0x1911, { 11, 12, 13, 14 } }
-};
-extern "C" const char g_flowCardKeysHiragana[120] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
-extern "C" const char g_flowCardKeysHiraganaDakuten[120] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_flowCardKeysHiraganaHandakuten[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_flowCardKeysKatakana[120] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
-extern "C" const char g_flowCardKeysKatakanaDakuten[120] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_flowCardKeysKatakanaHandakuten[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char g_flowCardKeysUpper[120] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-extern "C" const char g_flowCardKeysLower[120] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+/* The head of .rodata: a zero vector, then the tables of two shared headers
+ * (nothing here reads them; CardCreditFlow.cpp and ContinueScene.cpp have
+ * them too), then the name entry's tables. */
+static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/shared_param_table.h"
+#include "game/popup_tables.h"
+#include "game/flowcard/name_entry.hpp"
+
 /* The two prompt sprites Draw shows under the pedal pair. */
 extern "C" const KeyLabel g_flowCardPromptLabels[2] = {
     { 0x1875, 244, 450 },
     { 0x1874, 400, 450 }
 };
-
-static inline int FindCol(const KeyGroup &kg, int dir) {
-    if (dir == 0) {
-        return -1;
-    }
-    if (dir < 0) {
-        for (int i = 0; i < 4; i++) {
-            if (kg.cols[i] != 100) {
-                return kg.cols[i];
-            }
-        }
-    } else if (dir > 0) {
-        for (int i = 3; i > 0; i--) {
-            if (kg.cols[i] != 100) {
-                return kg.cols[i];
-            }
-        }
-    }
-    return -1;
-}
-
-static inline int PickCol(const KeyGroup &kg, const int &col) {
-    for (int i = 0; i < 4; i++) {
-        if (kg.cols[i] == col) {
-            return col;
-        }
-    }
-    return kg.cols[0];
-}
-
-#include "game/types/KeyBoard.h"
-
-typedef nsMenuUtil::clSpriteNode ResNode;
-
-#include "game/types/NameEntry.h"
 
 struct SpritePair {
     OwnedSprite a;
@@ -680,17 +395,17 @@ struct SpritePair {
     unsigned char show;
     SpritePair() : a(new Sprite(0x4A, 1, 0)), b(new Sprite(0x74, 1, 0)) {
         Sprite *s = a.get();
-        s->x = lbl_806D9ACC;
-        s->y = lbl_806D9A48;
+        s->x = 193.0f;
+        s->y = 450.0f;
         (a.get())->SetFlag(1);
         s = b.get();
-        s->x = lbl_806D9AD0;
-        s->y = lbl_806D9A98;
+        s->x = 346.0f;
+        s->y = 454.0f;
         (b.get())->SetFlag(1);
     }
     void Advance() {
-        (a.get())->AdvanceAnim(lbl_806D9A70);
-        (b.get())->AdvanceAnim(lbl_806D9A70);
+        (a.get())->AdvanceAnim(0.0165f);
+        (b.get())->AdvanceAnim(0.0165f);
     }
 };
 
@@ -700,175 +415,26 @@ struct SpritePairOwner;
 #include "game/types/clFlowCardCheck.h"
 #include "game/BootDispatcher.h"
 
-
-static inline int IsAsciiKeyboard() {
-    return isJapanese() == 0 ? 1 : 0;
-}
-
-
-extern "C" {
-/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
-extern const float lbl_806D9A7C;
-extern const float lbl_806D9A80;
-extern const float lbl_806D9A84;
-extern const float lbl_806D9A88;
-extern const float lbl_806D9A8C;
-extern const float lbl_806D9A90;
-extern const float lbl_806D9A94;
-extern const float lbl_806D9A9C;
-extern const float lbl_806D9AA0;
-extern const float lbl_806D9AA4;
-extern const float lbl_806D9AA8;
-extern const float lbl_806D9AAC;
-}
-
-
-struct KanaOut {
-    unsigned short c;
-};
-
-static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out) {
-    int type = -1;
-    if (ch == 0x814A) {
-        type = 0;
-    }
-    if (ch == 0x818B) {
-        type = 1;
-    }
-    if (prev == 0x8162 && type < 0) {
-        *(unsigned short *)out = ch;
-        return 1;
-    }
-    if (type < 0) {
-        *(unsigned short *)out = ch;
-        return 1;
-    }
-    for (int t = 0; t < 4; t++) {
-        for (int i = 0; i < 60; i++) {
-            if (prev == SJIS_WORD(&g_kanaMarkTables[t].chars[i]) && SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]) != 0x8140) {
-                *(unsigned short *)out = SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]);
-                return 0;
-            }
-        }
-    }
-    return -1;
-}
-
-#include "game/GlyphLookup.h"
-extern "C" {
-/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
-extern const float lbl_806D9A4C;
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-double sin(double x);
-}
-
-static inline float CardSinF(float x) {
-    return sin(x);
-}
-
-static inline void DrawKeyGroup(KeyBoard &board, int g) {
-    int res;
-    if (g < 3) {
-        res = g_keyboardPageKeySprites[g_keyboardPageTargets[board.page][g]];
-    } else {
-        res = g + 0x190D;
-    }
-    int sel = g == board.group ? 1 : 0;
-    KeyGroup &kg = board.groups.at(g);
-    int n = (bool)sel == true ? 1 : 0;
-    {
-        ResCtrl rc;
-        rc.resId = kg.img[n].res;
-        rc.Show(kg.img[n].x, kg.img[n].y, lbl_806D9A34);
-        SpriteHandle_DrawOnce(&rc, 7);
-    }
-    {
-        ResCtrl lc;
-        lc.resId = res;
-        lc.Show(kg.label.x, kg.label.y, lbl_806D9A34);
-        SpriteHandle_DrawOnce(&lc, 7);
-    }
-}
-
-static inline void DrawKeyGroups(KeyBoard &board) {
-    int g = 0;
-    if (board.ascii == 0) {
-        g = 2;
-    }
-    for (; (unsigned long)g < (unsigned long)board.groups.size(); g++) {
-        DrawKeyGroup(board, g);
-    }
-}
-
-#include "game/UISeHelpers.h"
-extern "C" {
-/* The game library copies 16-bit code units on every host. Keep its C symbol
- * separate from the host CRT's wchar_t overload in this C++ file. */
-#ifdef __MWERKS__
-#define CopyCardWide wcsncpy
-/* MSL's wcsncpy (its <wchar.h> is not on the game units' include path) */
-unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n);
-#elif defined(_MSC_VER) && !defined(__clang__)
-#if defined(_M_IX86)
-#pragma comment(linker, "/alternatename:_CopyCardWide=_wcsncpy")
-#else
-#pragma comment(linker, "/alternatename:CopyCardWide=wcsncpy")
-#endif
-#else
-#define CARD_SYMBOL_TEXT_(x) #x
-#define CARD_SYMBOL_TEXT(x) CARD_SYMBOL_TEXT_(x)
-/* the same function bound to the host CRT's wcsncpy symbol */
-unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n)
-    __asm__(CARD_SYMBOL_TEXT(__USER_LABEL_PREFIX__) "wcsncpy");
-#undef CARD_SYMBOL_TEXT
-#undef CARD_SYMBOL_TEXT_
-#endif
-}
-
 #include "game/ChoicePanelInline.h"
 
-/* The keyboard tables. Their initializers read pointer objects of other
- * units, so the compiler initializes them at start-up: the unit's static
- * initializer (__sinit_clFlowCard_cpp, json-named KanaMarkTables_Init). */
-extern "C" {
-extern const unsigned short *const g_flowCardKeysHiraganaPtr;
-extern const unsigned short *const g_flowCardKeysHiraganaDakutenPtr;
-extern const unsigned short *const g_flowCardKeysHiraganaHandakutenPtr;
-extern const unsigned short *const g_flowCardKeysKatakanaPtr;
-extern const unsigned short *const g_flowCardKeysKatakanaDakutenPtr;
-extern const unsigned short *const g_flowCardKeysKatakanaHandakutenPtr;
-extern const unsigned short *const g_flowCardKeysUpperPtr;
-extern const unsigned short *const g_flowCardKeysLowerPtr;
-const unsigned short *g_flowCardKeysUpperDakutenPtr = g_flowCardKeysUpperPtr;
-const unsigned short *g_flowCardKeysUpperHandakutenPtr = g_flowCardKeysUpperPtr;
-const unsigned short *g_flowCardKeysLowerDakutenPtr = g_flowCardKeysLowerPtr;
-const unsigned short *g_flowCardKeysLowerHandakutenPtr = g_flowCardKeysLowerPtr;
-KeyTable g_kanaMarkTables[4] = {
-    { g_flowCardKeysHiraganaPtr, { g_flowCardKeysHiraganaDakutenPtr, g_flowCardKeysHiraganaHandakutenPtr } },
-    { g_flowCardKeysKatakanaPtr, { g_flowCardKeysKatakanaDakutenPtr, g_flowCardKeysKatakanaHandakutenPtr } },
-    { g_flowCardKeysUpperPtr, { g_flowCardKeysUpperPtr, g_flowCardKeysUpperPtr } },
-    { g_flowCardKeysLowerPtr, { g_flowCardKeysLowerPtr, g_flowCardKeysLowerPtr } },
-};
-}
+
+/* CardEntry's caption layout per language, indexed by isJapanese(), which
+ * is 0 in this Japanese build: [0] Japanese, [1] English. */
+const float g_cardEntryCaptionScale[2] = { 0.8f, 0.65f };
+const float g_cardEntryCaptionX[2] = { 340.0f, 392.0f };
+const float g_cardEntryCaptionSpacing[2] = { -4.0f, -2.5f };
 
 #include "game/flowcard/card_read.hpp"
 
 #include "game/flowcard/coin_wait.hpp"
 
 
-#include "game/flowcard/name_entry.hpp"
-
 #include "game/flowcard/card_buy.hpp"
-
-
-
 
 inline ResCtrl KeyLabel::MakeResCtrl() const {
     ResCtrl r;
     r.resId = res;
-    r.Show(x, y, lbl_806D9A34);
+    r.Show(x, y, 1.0f);
     return r;
 }
 

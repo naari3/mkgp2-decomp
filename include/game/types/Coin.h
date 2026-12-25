@@ -31,7 +31,7 @@ enum CoinState {
 };
 
 typedef struct Coin {
-    int mode;              /* 0x00 */
+    int mode;              /* 0x00: enum CoinKind (CoinSystem.h) */
     Vec pos;               /* 0x04 */
     KartDriver *owner;       /* 0x10 */
     int count;             /* 0x14 */

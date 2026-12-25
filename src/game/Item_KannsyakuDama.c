@@ -115,7 +115,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.8f * KartFxParam_GetConst1p5(sub->driver);
@@ -132,7 +132,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         ItemHitRegistry_AddEntry(self);
         sub->timers[1] = 0;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
         Item_HomingScanAndSteer(self, &self->rotation.y, 1);
         break;

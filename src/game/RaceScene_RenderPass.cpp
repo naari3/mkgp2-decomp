@@ -313,7 +313,7 @@ clGameSingle::clGameSingle()
     RankingTable_Init(GetRaceContextPtr());
     clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     heap = HeapStats_DumpForTag("itembox", heap);
-    CoinSystem_Init(0, 2);
+    CoinSystem_Init(0, COIN_KIND_MARIO);
     heap = HeapStats_DumpForTag("coin", heap);
     g_playerKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_playerKartSlot;

@@ -45,20 +45,6 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) {
     return dynamic_cast<clMnSelNo *>(task);
 }
 
-/* Use the original RTTI records through the CW cast runtime. */
-extern "C" {
-extern unsigned char FlowTask_RTTI_806D02A0[8];
-extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
-extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
-extern unsigned char YesNoCursor_RTTI_806D02B8[8];
-}
-
-/* Use the original RTTI records through the CW cast runtime. */
-extern "C" {
-extern unsigned char FlowTask_RTTI_806D02A0[8];
-extern unsigned char YesNoCursor_RTTI_806D02B8[8];
-}
-
 static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, float y, unsigned char flag) {
     l->Add(new clMnCdAllowDraw(id, layer, x, y, flag), 0);
 }
@@ -69,22 +55,12 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
 
 extern "C" {
 #include "game/clFloatCntScheduler.h"
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float kNoLabelOffsetX[3];
-extern const float kNoLabelOffsetY[3];
 }
 
 /*
  * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
  */
 
-extern "C" {
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float kNoLabelOffsetX[3];
-extern const float kNoLabelOffsetY[3];
-}
 
 static inline float ButtonX(const clMnYesNoInterface *button, float offset) {
     return button->scaleX * offset + (button->x + button->slideX);
@@ -159,13 +135,6 @@ static inline float TextRow(float row, float origin) {
 
 #include "game/types/BackupData.h"
 #include "game/CreditMgr.h"
-extern "C" {
-extern BackupData g_backupData;
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float kYesLabelOffsetX[3];
-extern const float kYesLabelOffsetY[3];
-}
 
 
 
@@ -200,12 +169,6 @@ static inline void DrawBackground(clMnSelYes *button) {
  * Left-hand selector credit display (0x8020615C..0x802064D8).
  */
 
-extern "C" {
-extern const float lbl_806DAB00[2];
-extern const float lbl_806DAB08[2];
-extern const float kYesLabelOffsetX[3];
-extern const float kYesLabelOffsetY[3];
-}
 
 /*
  * Left-hand selector button and the shared button animation
@@ -263,7 +226,6 @@ static inline void CloseButton(clMnYesNoInterface *b) {
  */
 
 extern "C" {
-clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
 FlowSceneList *g_yesNoTasks;
 int g_yesNoLayer;
 

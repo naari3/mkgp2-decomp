@@ -254,15 +254,7 @@ void AddCoinsFromExtraStage(void) {
 
 extern "C" {
 
-extern const int g_coinMilestoneCharas[13];
-extern const int g_coinMilestoneTickets[10];
-extern const int g_coinTicketAnimIds[10];
 
-extern int g_extraCoinsToAdd;
-extern int extraBattleBonus;
-extern int battleBonus;
-extern int positionBonus;
-extern int winBonus;
 /* no unit defines the race timers yet (docs/open_work.md) */
 extern float g_totalRaceTime;
 #include "game/RoundResult.h"

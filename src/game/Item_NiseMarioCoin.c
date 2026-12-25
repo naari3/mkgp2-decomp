@@ -93,7 +93,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     int hit;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
         w->timers[0] = 900;
         w->timers[1] = 0;
@@ -101,7 +101,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         w->phase = 0.0f;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case 1:
+    case ITEM_STEP_RUN:
         if (w->timers[2] == 0) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
@@ -187,11 +187,11 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
     float m0[4][4];
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_ShowFadingIn(self);
         sub->phase = 0.0f;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         GabyouItem_BuildLocalTransformFromHandJoint(7.0f, 2.6179934f, 0.3f, self, 1);
         sub->phase += 0.004166667f;
         if (1.0f <= sub->phase) {
