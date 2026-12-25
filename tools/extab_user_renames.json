@@ -4726,7 +4726,7 @@
     "__dt__13NamCamTextureFv": "__dt__39TransitionRenderState<14clScreenEffect>Fv",
     "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
     "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
-    "__dt__26teSingleton<11clMenuInput>Fv": "SmallObj_Dtor_VtableB",
+    "__dt__26teSingleton<11clMenuInput>Fv": "clMenuInputSingleton_Dtor",
     "@2602": "@etb_8000E640",
     "@2603": "@eti_8002555C",
     "@2606": "@etb_8000E8EC",
@@ -5023,7 +5023,7 @@
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
     "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
-    "__dt__26teSingleton<11clMenuInput>Fv": "SmallObj_Dtor_VtableB",
+    "__dt__26teSingleton<11clMenuInput>Fv": "clMenuInputSingleton_Dtor",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@1457": "@etb_8000C728",
@@ -6528,7 +6528,7 @@
   "src/game/clMenuInput.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__26teSingleton<11clMenuInput>Fv": "SmallObj_Dtor_VtableB",
+    "__dt__26teSingleton<11clMenuInput>Fv": "clMenuInputSingleton_Dtor",
     "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
     "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
     "@38": "lbl_80310DB8",
@@ -7774,7 +7774,7 @@
     "@378": "@eti_80029ABC"
   },
   "src/game/clPlaneHitManager.cpp": {
-    "Raycast__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec": "SpecialFaceMesh_Raycast",
+    "Raycast__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec": "clPlaneHitManager_Raycast",
     "RaycastSegment__17SpecialFaceNativeFPC13FaceRayBoundsPC14FaceRaySegmentP3VecP3Vec": "SpecialFace_RaycastSegment",
     "ms_instance__32teSingleton<17clPlaneHitManager>": "g_specialFaceMesh",
     "__dt__5Vec3cFv": "Vec3c_Dtor",

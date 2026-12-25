@@ -103,6 +103,7 @@ Object_SetByte10_Return1	CObj_SetMode
 KartItem_FlushPendingRender_v2	KartItem_EndRenderOverride
 ItemClass_GetFlagByte1	ItemClass_GetCategory
 PlayStats_IncRenewOrSlot4	PlayStats_IncFreeCardService
+SmallObj_Dtor_VtableB	clMenuInputSingleton_Dtor
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only

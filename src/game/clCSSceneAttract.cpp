@@ -323,7 +323,7 @@ struct CourseItemEvent {
 
 /* clCSPartsSales2's camera reels are clACamera (Begin/End are Ready/Render).
  * Typed as clACamera, the unit emits clACamera's inline destructor ahead of
- * SmallObj_Dtor_VtableB instead of after it, so this view stays. */
+ * clMenuInputSingleton_Dtor instead of after it, so this view stays. */
 class RaceCam : public VObj {
 public:
     virtual ~RaceCam();
