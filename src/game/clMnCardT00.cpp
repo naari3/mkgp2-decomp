@@ -104,8 +104,10 @@ void clMnCardT00::CleanCard() {
 void clMnCardT00::ReadCard() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->subState;
-    int voices[8] = { 0x12, 0x13, 0x15, 0x16, 0xC, 0xD, 0xF, 0x10 };
-    int voice;
+    /* Per error: the popup for the first tries, then the one after three. */
+    int popups[8] = { POPUP_TRY_OTHER_CARD_C, POPUP_NO_CARD_C, POPUP_TRY_OTHER_CARD_D, POPUP_NO_CARD_D,
+                      POPUP_CHECK_CARD_SIDE, POPUP_NO_CARD_A, POPUP_TRY_OTHER_CARD_B, POPUP_NO_CARD_B };
+    int popup;
     int sel;
 
     if (state != 0 && state != 1) {
@@ -163,13 +165,13 @@ void clMnCardT00::ReadCard() {
             break;
         }
         (clMnSetting_GetInstance())->IncCardCheckCount();
-        voice = voices[sel * 2];
+        popup = popups[sel * 2];
         if (clMnSetting_GetInstance()->checkCount >= 3) {
-            voice = voices[sel * 2 + 1];
+            popup = popups[sel * 2 + 1];
         }
         PlayerData_ResetForFlow();
         (clMnSetting_GetInstance())->Reset();
-        MsgPopup_Open(voice);
+        MsgPopup_Open(popup);
         this->fader->Set(0, 0x78, 0x78);
         this->subState = 2;
         break;
@@ -178,7 +180,7 @@ void clMnCardT00::ReadCard() {
         if (input->IsPressed(g_mnProceedButtons) || this->fader->Done()) {
             card_eject_init();
             g_playerData.Reset(1);
-            MsgPopup_Open(1);
+            MsgPopup_Open(POPUP_TAKE_CARD);
             this->subState = 3;
         }
         break;

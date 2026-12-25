@@ -128,8 +128,8 @@ void clMnCardT02::Eject() {
         if (MsgPopup_GetCurrent() == -1) {
             this->subState = 1;
             this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
-            if (g_cardT02PopupAlt == 1) MsgPopup_Open(20);
-            else MsgPopup_Open(1);
+            if (g_cardT02PopupAlt == 1) MsgPopup_Open(POPUP_RENEWED_CARD_OUT);
+            else MsgPopup_Open(POPUP_TAKE_CARD);
             card_eject_init();
             g_playerData.Reset(1);
         }
@@ -172,7 +172,7 @@ void clMnCardT02::Save() {
     case 4:
         if (MsgPopup_GetCurrent() == -1) {
             card_save_trigger(1);
-            MsgPopup_Open(8);
+            MsgPopup_Open(POPUP_RENEWED);
             this->subState = 5;
             g_cardT02PopupAlt = 1;
             g_cardT02WaitStep = 0;
@@ -194,7 +194,7 @@ void clMnCardT02::Save() {
         } else {
             if (g_cardT02WaitStep == 0) {
                 if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
-                    MsgPopup_Open(1);
+                    MsgPopup_Open(POPUP_TAKE_CARD);
                     g_cardT02WaitStep = 1;
                 }
             } else if (g_cardT02WaitStep == 1) {
@@ -238,18 +238,18 @@ void clMnCardT02::Update() {
         if (this->mode == 1) {
             if (!g_playerData.legacyCard) {
                 this->slot = CREDIT_SLOT_CARD_RENEW;
-                MsgPopup_Open(6);
+                MsgPopup_Open(POPUP_RENEW_NOT_SAVED);
             } else {
                 this->slot = CREDIT_SLOT_CARD_REWRITE;
-                MsgPopup_Open(27);
+                MsgPopup_Open(POPUP_TEST_NOT_SAVED);
             }
         } else {
             if (!g_playerData.legacyCard) {
                 this->slot = CREDIT_SLOT_CARD_RENEW;
-                MsgPopup_Open(7);
+                MsgPopup_Open(POPUP_RENEW_TIME);
             } else {
                 this->slot = CREDIT_SLOT_CARD_REWRITE;
-                MsgPopup_Open(26);
+                MsgPopup_Open(POPUP_TEST_CARD);
             }
         }
         CreditMgr_SetActiveSlot(this->slot);
@@ -262,7 +262,7 @@ void clMnCardT02::Update() {
         this->fader->Step();
         if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
             if (Sci2Card_GetReceiptTestFlag()) {
-                MsgPopup_Open(10);
+                MsgPopup_Open(POPUP_NO_NEW_CARDS);
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->waitTimer = 180;
                 this->state = STATE_RECEIPT_NOTICE;

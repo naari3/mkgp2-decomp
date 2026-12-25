@@ -100,7 +100,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
 
     if (ServiceValue_Get()) {
         self->fade->Set(0, 0x78, 0x78);
-        MsgPopup_Open(9);
+        MsgPopup_Open(POPUP_CARDS_UNAVAILABLE);
         self->state = STATE_NOTICE;
         return;
     }
@@ -174,7 +174,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
         } else if (mode == 2) self->state = STATE_CLOSE;
         else if (Sci2Card_GetReceiptTestFlag()) {
             self->fade->Set(0, 0x78, 0x78);
-            MsgPopup_Open(10);
+            MsgPopup_Open(POPUP_NO_NEW_CARDS);
             self->state = STATE_NOTICE;
         } else {
             FlowSceneList *list = self->seq.get();
