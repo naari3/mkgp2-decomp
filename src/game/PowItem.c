@@ -50,7 +50,7 @@ extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotX(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotY(float angle, float *mtx, float *dst);
 extern void Mtx44_Translate(float *mtx, float *dst, float *pos);
-extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 /* --- extern decls: callees used only by TickActive --- */
 extern float AngleStepForward_OrSnap(float current, float target, float step);
@@ -667,7 +667,7 @@ void PowItem_Update(ItemObject *self)
         Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
         posCopy = self->position;
         Mtx44_Translate(mtx, mtx, (float *)&posCopy);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mtx);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, (float (*)[4])mtx);
     }
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;

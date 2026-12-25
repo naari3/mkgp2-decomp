@@ -1,7 +1,7 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 /* The three funnel sprites orbit the hand joint until the item is launched. */
-extern void DbgScene_CopyMatrix3x4Transpose();
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 
 extern void Mtx_TransposeToMtx44();

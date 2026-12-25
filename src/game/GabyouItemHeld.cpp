@@ -43,7 +43,7 @@ static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec 
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
+extern "C" void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 #ifdef __MWERKS__
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
 #else
@@ -715,7 +715,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
                 Matrix4_Identity(rotationMatrix.m);
                 Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix.m, rotationMatrix.m);
                 Matrix4_Multiply(jointMatrix.m, rotationMatrix.m, jointMatrix.m);
-                DbgScene_CopyMatrix3x4Transpose(context->children[i]->sprite.matrix, &jointMatrix);
+                DbgScene_CopyMatrix3x4Transpose(context->children[i]->sprite.matrix, jointMatrix.m);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if ((unsigned int)context->children[i]->sprite.anim != digit) {
