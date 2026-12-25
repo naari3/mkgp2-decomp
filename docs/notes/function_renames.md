@@ -3291,3 +3291,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): flow steps named (FLOW_CARD/ENTRY/FIGURE/FIGURE_BT/FINISHED) in clFlowTitle_PollEntry, clFlowEntry, clFlowGpPlease.
 2026-12-25 (lane 1): flow steps named in clFlowChara, clFlowNamcam, clFlowRoulette.
 2026-12-25 (lane 1): SetSyncTarget arguments that are the caller's own flow step use FLOW_* (clFlowTitle, clFlowTitle_PollEntry, clFlowNamcam, clFlowRoulette, clFlowGpPlease, clFlowTaPlease, clFlowRound); GameIds.h FlowStep comment says so.
+2026-12-25 (lane 1): item ids named in RaceVoice_OnItemUse and the race entry's kind checks (RaceVoice).

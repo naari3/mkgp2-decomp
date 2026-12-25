@@ -1372,7 +1372,7 @@ void RaceVoice_TickHitVictimCall(void) {
     if (!pushed && g_currentVoiceStreamHandle == -1) {
         for (i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].active && g_raceEntryArray[i].present) {
-                if (g_raceEntryArray[g_goalFanfarePlayerIndex].kind == 0x24)
+                if (g_raceEntryArray[g_goalFanfarePlayerIndex].kind == ITEM_STAR)
                     pushed = VoiceQueue_Push(0x228, -1, 0, 1);
                 if (g_raceEntryArray[g_goalFanfarePlayerIndex].rank == 1)
                     pushed = VoiceQueue_Push(0x225, -1, 0, 1);
@@ -2943,7 +2943,7 @@ unsigned char VoiceEvent_PushRace(void) {
             return 1;
         }
     }
-    if (g_raceEntryArray[g_currentRaceEventPlayer].present && g_raceEntryArray[g_currentRaceEventPlayer].kind != 0x99) {
+    if (g_raceEntryArray[g_currentRaceEventPlayer].present && g_raceEntryArray[g_currentRaceEventPlayer].kind != ITEM_SUPER_STAR) {
         if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
             VoiceQueue_PushInline(SpriteVoice_Select(g_raceEntryArray[g_currentRaceEventPlayer].character, g_raceEntryArray[g_currentRaceEventPlayer].id), -1, 0, 1);
             VoiceQueue_PushInline(0x24F, -1, 0, 1);
@@ -4235,35 +4235,35 @@ int RaceVoice_OnItemUse(int kart, int item) {
         g_raceEntryArray[kart].rank = 2;
     else if (category == 7)
         g_raceEntryArray[kart].rank = 2;
-    else if (item == 8)
+    else if (item == ITEM_DENGEKI_STICK)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 1)
+    else if (item == ITEM_HAMMER_L)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 2)
+    else if (item == ITEM_HAMMER_M)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 3)
+    else if (item == ITEM_KINOKO_HAMMER)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 4)
+    else if (item == ITEM_PIKOPIKO_HAMMER)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 5)
+    else if (item == ITEM_PIKOPIKO_HAMMER_W)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 6)
+    else if (item == ITEM_10T_HAMMER)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 10)
+    else if (item == ITEM_FRYING_PAN)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 9)
+    else if (item == ITEM_HARISEN)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 11)
+    else if (item == ITEM_BIYOYON_PUNCH)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 7)
+    else if (item == ITEM_MONSTER_HAMMER)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 0x8F)
+    else if (item == ITEM_DODEKA_ENPITU)
         g_raceEntryArray[kart].rank = 3;
-    else if (item == 0x89)
+    else if (item == ITEM_SPANNER)
         g_raceEntryArray[kart].rank = 3;
     else
         g_raceEntryArray[kart].rank = 5;
-    if (item == 0x99) RaceVoice_OnItem99Use(kart);
+    if (item == ITEM_SUPER_STAR) RaceVoice_OnItem99Use(kart);
     if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) return 1;
     if (g_goalFanfareTriggered) return 1;
     if ((signed char)g_bgmStateId != 0) return 1;
@@ -4292,7 +4292,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         }
     }
     if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetCategory(item) == 5 &&
-        item != 0x2E && item != 0x2F && item != 0x31 && item != 0x30) {
+        item != ITEM_JIGEN_BAKUDAN_SMALL && item != ITEM_JIGEN_BAKUDAN_BIG && item != ITEM_MEMAI_KIN && item != ITEM_HANDLE_KIN) {
         for (i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].id != -1 &&
                 RaceVoice_KartDistanceAhead(ItemVoice_Kart(&g_raceEntryArray[g_taMinLapPlayerIndex]),
@@ -4328,7 +4328,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         }
     }
     if (kart == g_taMinLapPlayerIndex) {
-        if (item == 0x24) {
+        if (item == ITEM_STAR) {
             if (VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 11, 1, 1)) {
                 variant = g_voiceTickCounter % 3;
                 if (variant == 0)
@@ -4351,17 +4351,17 @@ int RaceVoice_OnItemUse(int kart, int item) {
                     VoiceQueue_Push(0x206, 11, 1, 1);
                 g_bgmStateId = 0x6F;
             }
-        } else if (item == 0x12) {
+        } else if (item == ITEM_HONOO_NO_MOTO) {
             if (VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 11, 1, 1)) {
                 VoiceQueue_Push(0x208, 11, 1, 1);
                 g_bgmStateId = 0x6F;
             }
-        } else if (item == 0xB) {
+        } else if (item == ITEM_BIYOYON_PUNCH) {
             if (VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 11, 1, 1)) {
                 VoiceQueue_Push(0x209, 11, 1, 1);
                 g_bgmStateId = 0x6F;
             }
-        } else if (item == 0x1D) {
+        } else if (item == ITEM_HEAVY_KINOKO) {
             if (VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 11, 1, 1)) {
                 VoiceQueue_Push(0x20A, 11, 1, 1);
                 g_bgmStateId = 0x6F;
@@ -4384,7 +4384,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         }
     }
     if (!RaceVoice_CanQueue(21)) return 1;
-    if (g_raceEntryArray[kart].id == 6 && item == 0x24) {
+    if (g_raceEntryArray[kart].id == 6 && item == ITEM_STAR) {
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 21, 0, 1);
         variant = g_voiceTickCounter % 3;
         if (variant == 0)
@@ -4407,34 +4407,34 @@ int RaceVoice_OnItemUse(int kart, int item) {
             VoiceQueue_Push(0x206, 22, 0, 0);
         return 1;
     }
-    if (item == 0x7A && g_voiceTickCounter % 10 < 3) {
+    if (item == ITEM_BERO && g_voiceTickCounter % 10 < 3) {
         VoiceQueue_Push(0x1CD, 23, 0, 1);
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 23, 0, 0);
         VoiceQueue_Push(0x207, 23, 0, 0);
         return 1;
     }
-    if (g_raceEntryArray[kart].id == 6 && item == 0x12) {
+    if (g_raceEntryArray[kart].id == 6 && item == ITEM_HONOO_NO_MOTO) {
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 24, 0, 1);
         VoiceQueue_Push(0x208, 24, 0, 0);
         return 1;
     }
-    if (g_raceEntryArray[kart].id == 6 && item == 0xB) {
+    if (g_raceEntryArray[kart].id == 6 && item == ITEM_BIYOYON_PUNCH) {
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 25, 0, 1);
         VoiceQueue_Push(0x209, 25, 0, 0);
         return 1;
     }
-    if (g_raceEntryArray[kart].id == 6 && item == 0x1D) {
+    if (g_raceEntryArray[kart].id == 6 && item == ITEM_HEAVY_KINOKO) {
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 26, 0, 1);
         VoiceQueue_Push(0x20A, 26, 0, 0);
         return 1;
     }
-    if (item == 0x19 && g_voiceTickCounter % 10 < 3) {
+    if (item == ITEM_KYODAIKA_KINOKO && g_voiceTickCounter % 10 < 3) {
         VoiceQueue_Push(0x1CD, 27, 0, 1);
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 27, 0, 0);
         VoiceQueue_Push(0x20B, 27, 0, 0);
         return 1;
     }
-    if (item == 0x1C && g_voiceTickCounter % 10 < 3) {
+    if (item == ITEM_TOUMEI_KINOKO && g_voiceTickCounter % 10 < 3) {
         VoiceQueue_Push(0x1CD, 28, 0, 1);
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 28, 0, 0);
         VoiceQueue_Push(0x20C, 28, 0, 0);
