@@ -1,6 +1,7 @@
 #include "game/types/va_list.h"
 #include "game/Debug.h"
 
+/* dolphin/os.h needs MSL's stdarg.h, not on the game units' include path */
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list); /* MSL_C/printf.h needs MSL's ansi_files.h, not on the game units' include path */

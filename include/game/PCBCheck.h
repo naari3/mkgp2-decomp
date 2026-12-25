@@ -15,6 +15,7 @@ extern "C" {
 #endif
 
 void CommBroadcast_ClearTable(void);
+int DrawLinkErrorOverlay(void);
 int CountPeersInBattleWithRole(int role);
 int CountPeersWithRole(int role);
 #ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */

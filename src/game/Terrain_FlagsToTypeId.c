@@ -129,7 +129,7 @@ float Terrain_GetSlipFactor(unsigned int flags)
  * and the slip bits are remapped. */
 char g_terrainDebugString[0x400];
 #include "game/types/mem_fns.h"
-extern char *strcat(char *dst, const char *src);
+extern char *strcat(char *dst, const char *src); /* no game header declares strcat (libc/string.h has strncat only) */
 
 static inline void Terrain_PatchHiInPlace(unsigned int *flags)
 {

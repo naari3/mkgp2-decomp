@@ -31,10 +31,10 @@ void DCFlushRange(void *, unsigned int); /* dolphin/os/OSCache.h needs MSL's std
 void GXInitTlutObj(void *tlut, void *data, int format, unsigned short count); /* dolphin/gx/GXTexture.h needs MSL's stdarg.h, not on the game units' include path */
 void GXInitTexObj(void *obj, void *data, unsigned short width, unsigned short height, int format,
                   int wrapS, int wrapT, unsigned char mipmap);
-void GXInitTexObjCI(void *obj, void *data, unsigned short width, unsigned short height, int format,
-                    int wrapS, int wrapT, unsigned char mipmap, unsigned int tlutName);
+void GXInitTexObjCI(void *obj, void *data, unsigned short width, unsigned short height, int format, /* GXTexture.h: as above */
+                    int wrapS, int wrapT, unsigned char mipmap, unsigned int tlutName); /* GXTexture.h: as above */
 void GXInitTexObjLOD(void *obj, int minFilter, int magFilter, float minLod, float maxLod,
-                     float lodBias, unsigned char biasClamp, unsigned char edgeLod, int maxAniso);
+                     float lodBias, unsigned char biasClamp, unsigned char edgeLod, int maxAniso); /* GXTexture.h: as above */
 
 #include "game/texPalette.h"
 }

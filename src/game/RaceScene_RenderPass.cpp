@@ -182,7 +182,7 @@ Vec g_raceCamInterest;
 #include "game/clEzTop.h"
 
 #include "game/ItemShowcase.h"
-int rand(void);
+int rand(void); /* libc/stdlib.h needs MSL's stddef.h, not on the game units' include path */
 #include "game/PathManager.h"
 struct InputManager;
 #include "game/InputMgr.h"
@@ -207,7 +207,7 @@ void HitMessageOverlay_FrameUpdate(void); /* game/HitMessageOverlay.h with the d
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void HSD_StateInvalidate(int mask);
+#include "sysdolphin/baselib/state.h"
 
 extern class clLineManager *g_courseData;
 

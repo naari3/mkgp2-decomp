@@ -9,7 +9,7 @@
 #include "game/singleton/DrawManager.h"
 
 struct cLNormal3DWrap_Slot;
-extern void cLNormal3DWrap_Slot_ResolveJoint(struct cLNormal3DWrap_Slot * slot, void* joint);
+extern void cLNormal3DWrap_Slot_ResolveJoint(struct cLNormal3DWrap_Slot * slot, void* joint); /* cLNormal3DWrap.cpp defines it taking the joint name (const char *); no header declares it */
 
 void VfxSlot_ResolveJoint(VfxSlot* vfx, void* joint)
 {

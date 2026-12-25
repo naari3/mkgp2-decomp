@@ -311,7 +311,6 @@ extern "C" void *g_courseZoneObjectLists[243] = {
 extern "C" {
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
-extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
 /* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */

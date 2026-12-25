@@ -231,8 +231,7 @@ struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get(void);
-void DrawLinkErrorOverlay(void);
-void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
+void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused)); /* the register-argument view of its definition; no header declares it */
 #include "game/SpriteHandle.h"
 }
 #include "game/types/clInputInterface.h"
