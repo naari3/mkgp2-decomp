@@ -201,8 +201,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
                     ItemTracker_GetTargetKart(item), item->position, item->velocity);
-                item->rotation.y = Vec3_ToYaw(&item->velocity);
-                ItemTracker_SetTrackPhase(item, 0);
+                Item_FaceVelocityOffTrack(item);
                 context->timers[1] = 5;
                 break;
             } else {

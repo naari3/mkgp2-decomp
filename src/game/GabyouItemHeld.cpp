@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemTimer.h"
 #include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
@@ -376,8 +377,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             RaceVoice_OnItemResult3(context->driver, ItemTracker_GetTargetKart(item));
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
-            item->rotation.y = Vec3_ToYaw(&item->velocity);
-            ItemTracker_SetTrackPhase(item, 0);
+            Item_FaceVelocityOffTrack(item);
             context->timers[2] = 5;
             break;
         }

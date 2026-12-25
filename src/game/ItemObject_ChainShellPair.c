@@ -274,8 +274,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             if ((sub->phase == 0 || sub->phase == 1) && res == 3) {
                 sub->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-                ItemTracker_SetTrackPhase(self, 0);
+                Item_FaceVelocityOffTrack(self);
                 sub->timers[1] = 5;
                 break;
             }

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/Item.h"
@@ -166,8 +167,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             if (hit == 3 && self->subStep == 1) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-                ItemTracker_SetTrackPhase(self, 0);
+                Item_FaceVelocityOffTrack(self);
                 sub->timers[1] = 5;
                 break;
             }

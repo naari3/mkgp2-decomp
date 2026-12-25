@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
 #include "game/types/BombWork.h"
@@ -195,8 +196,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 3 && self->subStep == 1) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-                ItemTracker_SetTrackPhase(self, 0);
+                Item_FaceVelocityOffTrack(self);
                 w->timers[1] = 5;
                 break;
             }

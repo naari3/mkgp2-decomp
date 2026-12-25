@@ -305,8 +305,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             posCopy4 = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             &posCopy4, &velCopy);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            ItemTracker_SetTrackPhase(self, 0);
+            Item_FaceVelocityOffTrack(self);
             sub->timers[2] = 5;
             break;
         }

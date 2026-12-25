@@ -12,6 +12,8 @@ extern "C" {
 #endif
 extern int g_ccClass;
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
+float Vec3_ToYaw(const Vec *v);
+void ItemTracker_SetTrackPhase(struct ItemObject *self, int phase);
 #ifdef __cplusplus
 }
 #endif
@@ -23,6 +25,14 @@ static inline void Item_PopUp(ItemObject *item, float keep)
     item->velocity.y = 2.0f;
     item->velocity.x *= keep;
     item->velocity.z *= keep;
+}
+
+/* Turn the item to face where it is going and take it off the track
+ * phase (it now flies freely). */
+static inline void Item_FaceVelocityOffTrack(ItemObject *item)
+{
+    item->rotation.y = Vec3_ToYaw(&item->velocity);
+    ItemTracker_SetTrackPhase(item, 0);
 }
 
 /* Accelerate the item, with the step and the cap of the current class:

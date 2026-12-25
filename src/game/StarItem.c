@@ -487,8 +487,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(item));
             work->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
-            item->rotation.y = Vec3_ToYaw(&item->velocity);
-            ItemTracker_SetTrackPhase(item, 0);
+            Item_FaceVelocityOffTrack(item);
             work->timers[1] = 5;
             break;
         case 4:
