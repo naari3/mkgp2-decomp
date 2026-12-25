@@ -370,12 +370,10 @@ static inline int ChoiceItemRC(int row, int column) {
 
 #include "game/types/clFlowProcess.h"
 
+/* Not from clGame.h, which says int for g_characterId (this unit needs long, above). */
 extern "C" {
 extern int g_gameMode;
-
-
-
-extern void SetSyncTarget(int id);
+void SetSyncTarget(int);
 }
 
 #include "game/types/clFlowItem.h"
