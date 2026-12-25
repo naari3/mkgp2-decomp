@@ -158,7 +158,7 @@ void clEzNamCamCount::Draw() {}
 clNamcamMenuInterface::~clNamcamMenuInterface() {}
 
 clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whichPlayer),
-    state(0), list(new clMnTaskManager) {
+    state(STATE_FADE_IN), list(new clMnTaskManager) {
     if (!GetVBlankFlag()) camera = 0;
     else if (VBlankValue_Get() == 1) camera = 0;
     else camera = 1;
@@ -277,9 +277,9 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (!self->camera) {
         if (--self->timer <= 0) {
-            self->state = 2;
+            self->state = clEzNamCam2::STATE_FLASH;
             self->timer = lbl_806DA858;
-            self->state = 3;
+            self->state = clEzNamCam2::STATE_REVIEW;
             self->color = 0;
         }
         return;
@@ -340,7 +340,7 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
         finish = true;
     if (self->timer <= 0) finish = true;
     if (finish) {
-        self->state = 2;
+        self->state = clEzNamCam2::STATE_FLASH;
         self->fade->Set(255, 0, 8);
         self->color = 0xFFFFFF00;
         UiSE_NamCamDone();
@@ -422,47 +422,47 @@ void clEzNamCam2::Update() {
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     clButtonLamp *sync;
     switch (self->state) {
-    case 0:
+    case clEzNamCam2::STATE_FADE_IN:
         sync = clButtonLamp_GetInstance();
         sync->mode[0] = 1;
         self->fade->Step();
-        if (self->fade->Done()) self->state = 1;
+        if (self->fade->Done()) self->state = clEzNamCam2::STATE_COUNTDOWN;
         break;
-    case 1:
+    case clEzNamCam2::STATE_COUNTDOWN:
         NamCam_TickCountdown(self);
         break;
-    case 2:
+    case clEzNamCam2::STATE_FLASH:
         sync = clButtonLamp_GetInstance();
         sync->mode[0] = 4;
         self->fade->Step();
         if (self->fade->Done()) {
             self->timer = lbl_806DA858;
-            self->state = 3;
+            self->state = clEzNamCam2::STATE_REVIEW;
             self->color = 0;
         }
         break;
-    case 3:
+    case clEzNamCam2::STATE_REVIEW:
         sync = clButtonLamp_GetInstance();
         sync->mode[0] = 0;
         if (self->timer > 0) --self->timer;
         if (input->IsPressed(0x2500) || self->timer <= 0) {
             SetSyncTarget(20);
-            self->state = 4;
+            self->state = clEzNamCam2::STATE_SYNC;
         }
         break;
-    case 4:
-        if (IsSyncReached()) self->state = 5;
+    case clEzNamCam2::STATE_SYNC:
+        if (IsSyncReached()) self->state = clEzNamCam2::STATE_COPY;
         break;
-    case 5:
+    case clEzNamCam2::STATE_COPY:
         NamCamCopyCapture(self);
         self->fade->Set(0, 255, 22);
-        self->state = 6;
+        self->state = clEzNamCam2::STATE_FADE_OUT;
         break;
-    case 6:
+    case clEzNamCam2::STATE_FADE_OUT:
         self->fade->Step();
-        if (self->fade->Done()) self->state = 7;
+        if (self->fade->Done()) self->state = clEzNamCam2::STATE_FINISH;
         break;
-    case 7:
+    case clEzNamCam2::STATE_FINISH:
         self->finished = 1;
         self->state = -1;
         break;
@@ -470,7 +470,7 @@ void clEzNamCam2::Update() {
     NamCamDrawBorders();
     NamCam_DrawLabels(self);
     NamCam_DrawPrompt(self);
-    if (self->state >= 0 && self->state <= 2) {
+    if (self->state >= clEzNamCam2::STATE_FADE_IN && self->state <= clEzNamCam2::STATE_FLASH) {
         capture = self->capture;
         static int loadDelay = 0; /* frames to wait before the next capture is loaded */
         if (loadDelay > 0) --loadDelay;
