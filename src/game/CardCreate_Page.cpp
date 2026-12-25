@@ -1010,7 +1010,7 @@ extern "C"{
 void Backup_ClearHiScores(void);
 void Backup_ClearBookkeeping(void);
 void Backup_ClearAll(void);
-void Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 }
 
 
@@ -1064,7 +1064,6 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 extern "C"{
 
 unsigned int OperationClock_GetLifetimeSeconds(void);
-void OperationClock_Commit(void);
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
@@ -1509,7 +1508,6 @@ static inline void ReadWrite_DrawItems(TestPage *self, MenuItem *it, int sel)
 extern "C"{
 
 
-void Backup_PublishShadowCopy();
 }
 static inline void Cleaning_DrawItems(TestPage *self, MenuItem *it, int sel)
 {

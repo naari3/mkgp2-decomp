@@ -809,9 +809,8 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
 extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern void card_backup(void);
+#include "game/Backup.h"
 
-extern int Backup_PublishShadowCopy_Inline(void);
 
 static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned char retry)
 {

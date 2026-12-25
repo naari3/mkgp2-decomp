@@ -25,7 +25,7 @@ unsigned char Sci2Card_WaitCleaningComplete(void);
 struct Sci2Card *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_BeginReset(void);
 void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
-int Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 }
 
 void DrawTitle(void);
