@@ -7208,6 +7208,22 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Score every caller of a helper at once
+
+`SoundMgr_Play` had a mark for a cursor passed into two helpers, and
+ClSound.c had three copies of the same queue removal, each fitted to its own
+callers. Searching the helper's form with the sum over all six callers as the
+score (12-25) gave one removal helper for five of them in a minute, and
+showed that the rest of the mark was in `SoundMgr_Play` itself:
+
+- a scan whose counter had to be a member of a struct passed by address is a
+  loop written straight into the function, with the function's own `i`;
+- a helper that needs its cursor from the caller may only need the plain
+  indexed loop (`for (i = 0; ...) if (g_soundQueue[i].id == ...)`).
+
+So when a helper takes a pointer to a counter or a cursor, first write its
+body into the caller and let the loops share one index.
+
 ## `!f(x)` against `f(x) == 0`, and `int` against `long`
 
 Two spellings with the same meaning that replaced a function pragma
