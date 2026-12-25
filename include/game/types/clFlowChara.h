@@ -17,8 +17,18 @@ struct HSD_JObj;
 /* clFlowChara, the character select flow. */
 class clFlowChara : public clFlowProcess {
 public:
+    /* state: each step sets pending, and the next Update moves on by one. */
+    enum State {
+        STATE_LOAD = 0,    /* open the models, one per frame */
+        STATE_OPEN = 1,    /* the frames slide in */
+        STATE_SELECT = 2,
+        STATE_DECIDED = 3, /* wait for the other cabinets (complete) */
+        STATE_CONFIRM = 4, /* the chosen frame's animation */
+        STATE_CLOSE = 5,   /* the other frames slide out */
+        STATE_DONE = 6     /* Update returns the result */
+    };
     int selection;                  /* 0x004 */
-    int state;                      /* 0x008 */
+    int state;                      /* 0x008 State */
     unsigned char pending;          /* 0x00C */
     unsigned char padD[3];
     int frame;                      /* 0x010 */

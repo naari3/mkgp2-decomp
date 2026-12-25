@@ -270,7 +270,7 @@ clFlowChara::clFlowChara() {
     }
     selection = 0;
     result = -1;
-    state = 0;
+    state = STATE_LOAD;
     pending = 0;
     frame = 0;
     header = 0;
@@ -420,7 +420,7 @@ int clFlowChara::Update()
     if (self->pending) { ++self->state; self->pending = 0; }
     ++self->frame;
     switch (self->state) {
-    case 0: {
+    case STATE_LOAD: {
         if (self->frame >= 2 && self->frame <= 14)
             FileLoader_Open(selectModels[self->frame - 2]);
         if (self->frame >= 15 && self->frame <= 27) {
@@ -495,7 +495,7 @@ int clFlowChara::Update()
         }
         break;
     }
-    case 1:
+    case STATE_OPEN:
         for (int i = 0; i < 13; ++i)
             if (self->sprites[i] && (unsigned char)self->sprites[i]->AdvanceAnim(0.0165f))
                 self->SetFrameSprite(i, 0x169, 0, 0.7f);
@@ -509,7 +509,7 @@ int clFlowChara::Update()
             SetRumbleOutput(0, 1);
         }
         break;
-    case 2:
+    case STATE_SELECT:
         if (MenuInput_Get()) {
             int previous = self->selection;
             InputState *in = MenuInput_Get();
@@ -538,17 +538,17 @@ int clFlowChara::Update()
             self->leftArrow = 0; self->rightArrow = 0; self->pending = 1;
         }
         break;
-    case 3:
+    case STATE_DECIDED:
         if (self->complete) self->pending = 1;
         break;
-    case 4:
+    case STATE_CONFIRM:
         if ((unsigned char)self->sprites[self->selection]->IsRunning() == 0) {
             self->SetFrameSprite(self->selection, 0x1D, -1, 1.0f);
             FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }
         for (int i = 0; i < 13; ++i) if (i != self->selection) g_charaFrameParams[i].index = 0;
         break;
-    case 5:
+    case STATE_CLOSE:
         if (self->frame == 14) {
             if (self->result == 15) FlowCaption_Decide(soundCopy.ids[self->selection]);
             else FlowCaption_Close(soundCopy.ids[self->selection]);
@@ -593,7 +593,7 @@ int clFlowChara::Update()
         }
         if (self->frame == 60) self->pending = 1;
         break;
-    case 6: return self->result;
+    case STATE_DONE: return self->result;
     }
     for (int i = 0; i < 13; ++i)
         if (self->sprites[i]) self->sprites[i]->AdvanceAnim(0.0165f);
@@ -630,7 +630,7 @@ int clFlowChara::Update()
 
 void clFlowChara::Draw() {
     int i;
-    if (state == 1 || state == 2 || state == 3) {
+    if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
         SprSlot_Create(0x16ac,4,0,0,0);
         SprSlot_SetPos(428.0f,214.0f); SprSlot_Commit();
         SprSlot_Create(g_charaFrameParams[selection].icon,5,0,0,0);
@@ -654,7 +654,7 @@ void clFlowChara::Draw() {
             owner->Render();
         }
     }
-    if(state == 1 || state == 2 || state == 3) {
+    if(state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
         SprSlot_Create(0x16ad,5,0,0,0);
         SprSlot_SetPos(260.0f,388.0f); SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(),texMgr,6);
