@@ -185,6 +185,7 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
@@ -348,8 +349,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                     self->subStep = 2;
                     self->mode = 0;
                 } else {
-                    ItemTracker_ReleaseLock(self);
-                    self->hitState = ITEMHIT_OFF;
+                    Item_HitOff(self);
                     Item_React(self, 0);
                     return;
                 }
@@ -369,8 +369,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                     self->subStep = 3;
                     self->mode = 0;
                 } else {
-                    ItemTracker_ReleaseLock(self);
-                    self->hitState = ITEMHIT_OFF;
+                    Item_HitOff(self);
                     ItemObject_DecrementCategoryBudget(self);
                     SpriteSlot_Container_Free(self);
                     return;
@@ -406,8 +405,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             if (w->landed == 0) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 w->hitKart = 1;
             } else {
                 ItemHit_Dispatch(self, 1, &self->position, 0);
@@ -429,8 +427,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 3);
             return;
         case 5:

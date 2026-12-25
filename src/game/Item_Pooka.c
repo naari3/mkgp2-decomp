@@ -22,6 +22,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 
 
@@ -170,9 +171,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
@@ -216,8 +215,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (hit == 1) {
                 sub->u00.directHit = 1;
             } else {
@@ -244,8 +242,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 Item_React(self, 4);
@@ -255,22 +252,19 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->u18.height) &&
             self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 5);
         }
         break;

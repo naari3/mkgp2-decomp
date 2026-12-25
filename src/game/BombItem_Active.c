@@ -47,6 +47,7 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -171,9 +172,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -212,15 +211,13 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 0);
             return;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 3);
             return;
         case 5:
@@ -231,8 +228,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Item_React(self, 4);
                 return;
@@ -255,15 +251,13 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                     }
                 }
             } else {
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 Item_React(self, 9);
                 return;
             }
         }
         if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (w->fx[0] != 0) {
                 w->fx[0]->finished = 1;
             }

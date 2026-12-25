@@ -15,6 +15,7 @@
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 
 
@@ -93,9 +94,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             sub->timers[0] = 60;
             sub->timers[1] = 0;
@@ -123,8 +122,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (collision != 4) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 Item_React(self, 0);
@@ -147,8 +145,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((int)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 Item_React(self, 4);
@@ -159,21 +156,18 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 8);
             return;
         }
         if (sub->timers[0] == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 5);
         }
         break;

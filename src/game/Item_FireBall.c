@@ -75,6 +75,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 
 
@@ -203,9 +204,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->bounces = 8;
@@ -250,8 +249,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -262,8 +260,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 1);
             return;
         case 3:
@@ -276,8 +273,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 3);
             return;
         case 5:
@@ -288,8 +284,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
@@ -321,8 +316,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     }
                 } else {
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                    ItemTracker_ReleaseLock(self);
-                    self->hitState = ITEMHIT_OFF;
+                    Item_HitOff(self);
                     Item_React(self, 7);
                     return;
                 }
@@ -348,15 +342,13 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 }
             } else {
                 self->position.y += self->velocity.y;
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 Item_React(self, 9);
                 return;
             }
         }
         if (w->timers[0] == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 5);
         }
         break;

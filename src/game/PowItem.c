@@ -91,6 +91,7 @@ extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
@@ -318,9 +319,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             sub->timers[0] = 0x384;
             sub->timers[1] = 0;
@@ -364,8 +363,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.5f;
             self->velocity.z *= 0.5f;
@@ -380,8 +378,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             PowItem_DropChildren(sub);
             Item_React(self, 3);
             return;
@@ -426,8 +423,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
         }
         if (self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             fx = sub->effect;
             if (fx != 0) {
                 fx->finished = 1;
@@ -561,15 +557,13 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             PowItem_DropChildren(sub);
             Item_React(self, 9);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (sub->effect != 0) {
                 DrawEffect_Free(sub->effect);
             }

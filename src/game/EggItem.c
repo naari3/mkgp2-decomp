@@ -34,6 +34,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
@@ -219,9 +220,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             sub->timers[0] = 600;
             sub->timers[2] = 0;
@@ -253,8 +252,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             EggItem_StopRollSE(sub);
             if (collision == 1) {
                 sub->u00.directHit = 1;
@@ -276,8 +274,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             EggItem_StopRollSE(sub);
             Item_React(self, 3);
             return;
@@ -289,8 +286,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
             EggItem_StopRollSE(sub);
             Item_React(self, 4);
@@ -304,8 +300,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 wallVec = wallResult;
                 Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0xcb, 3);
             } else {
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
                 EggItem_StopRollSE(sub);
                 Item_React(self, 7);
@@ -347,8 +342,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 EggItem_StopRollSE(sub);
             }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             EggItem_StopRollSE(sub);
             Item_React(self, 9);
             return;
@@ -356,8 +350,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] != 0) {
             return;
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         EggItem_StopRollSE(sub);
         Item_React(self, 5);
         return;

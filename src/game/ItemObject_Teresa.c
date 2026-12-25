@@ -228,6 +228,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
 {
@@ -302,9 +303,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.5f);
@@ -334,15 +333,13 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, 0);
             sub->target = ItemTracker_GetTargetKart(self);
             ItemHit_Dispatch(self, 0, 0, 0);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 1);
             return;
         case 3:
@@ -356,8 +353,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 3);
             return;
         case 5:
@@ -368,8 +364,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             if ((int)self->hitSource == 1) {
                 Item_React(self, 4);
@@ -379,21 +374,18 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 5);
         }
         break;

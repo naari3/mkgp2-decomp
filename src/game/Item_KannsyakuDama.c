@@ -17,6 +17,7 @@
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 struct KartDriver;
 struct Vec;
 extern void Item_ComputeBiasedTargetPos(struct Vec *dst, Vec *pos, struct KartDriver *target);
@@ -131,9 +132,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
                                        g_kannsyakuDamaPieceBends[self->variant].a);
         Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].b);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         sub->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
@@ -173,8 +172,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
             ItemHit_Dispatch(self, 0, 0, 0);
         }
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         bias = self->position;
         Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -183,8 +181,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     case 4:
         RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         Item_React(self, 3);
         return;
     case 5:
@@ -196,8 +193,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if ((signed char)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             Item_React(self, 4);
@@ -232,15 +228,13 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
                 }
             }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 9);
             return;
         }
     }
     if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }

@@ -30,6 +30,7 @@ extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 extern double sin(double);
 extern double cos(double);
 
@@ -73,9 +74,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
     switch (self->subStep) {
     case 0:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
@@ -120,8 +119,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         Item_React(self, 0);
         return;
@@ -139,8 +137,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
             Item_React(self, 4);
@@ -158,8 +155,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->velocity.y = 0.0f;
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if (w->fx != 0) {
             w->fx->finished = 1;

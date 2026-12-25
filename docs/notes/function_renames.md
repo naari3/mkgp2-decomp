@@ -1661,6 +1661,14 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Item hit inlines (12-25 01:10Z, fable thread)
+
+No function renamed. 49 item units call `Item_HitOn` / `Item_HitOff`
+(game/ItemHitInline.h) where they wrote the tracker lock calls and the
+`hitState` store out. Port patches: GabyouItem.cpp and
+objview/Item_MameBlock.c still apply; GabyouItemHeld.cpp and
+Item_HigeMissile.c fail on the same hunks as before (3 and 2).
+
 ## Item state inlines (12-25 01:05Z, fable thread)
 
 No function renamed. 59 item units call `Item_SetState`, `Item_React`

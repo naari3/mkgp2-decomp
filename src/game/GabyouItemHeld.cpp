@@ -268,6 +268,7 @@ signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 int ItemAlias_HitRemapLookup(int srcId);
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 struct DrawEffect;
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
@@ -336,9 +337,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
     case 2: {
         switch (item->subStep) {
         case 0:
-            ItemTracker_AcquireLock(item);
-            ItemTracker_SetTrackPhase(item, 1);
-            item->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(item);
             item->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 5, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
@@ -373,8 +372,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         case 4:
             if (collision == 4) RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             if (collision == 1) { item->step = 3; item->subStep = 0; return; }
             if (collision == 2) { Recover(item, 1); return; }
             Recover(item, 3);
@@ -392,8 +390,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         }
         if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             if ((int)item->hitSource == 1) {
                 GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
                 Recover(item, 4);
@@ -403,21 +400,18 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             return;
         }
         if (Item_CheckWallCollision(item, 0, 0)) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
             Recover(item, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->u14.t)) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Recover(item, 9);
             return;
         }
         if (context->timers[1] == 0) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Recover(item, 5);
         }
         break;

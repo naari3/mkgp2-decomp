@@ -35,6 +35,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 
@@ -181,9 +182,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             w->timers[0] = 10;
             w->timers[1] = 0;
@@ -206,8 +205,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 0);
             return;
         case 3:
@@ -221,8 +219,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 3);
             return;
         case 5:
@@ -233,8 +230,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Item_React(self, 4);
                 return;
@@ -243,29 +239,25 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed != 0) {
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 Item_React(self, 8);
                 return;
             }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 9);
             return;
         }
         if (w->timers[0] == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 5);
         }
         break;

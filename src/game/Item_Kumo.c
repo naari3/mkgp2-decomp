@@ -432,6 +432,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
@@ -517,9 +518,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
@@ -561,8 +560,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (hit == 1) {
                 Item_React(self, 0);
             } else if (hit == 2) {
@@ -587,8 +585,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 Item_React(self, 4);
@@ -598,22 +595,19 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             Item_React(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) &&
             self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 9);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 5);
         }
         break;

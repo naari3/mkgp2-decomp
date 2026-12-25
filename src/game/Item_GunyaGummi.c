@@ -105,6 +105,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -212,8 +213,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
     case 1:
     case 2:
         w->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if (hit == 1) {
             w->directHit = 1;
         } else {
@@ -270,9 +270,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         posCopy = self->position;
         ItemObject_GetGroundTypeAt((Vec *)&posCopy, &sub->u14.groundY, 0);
@@ -299,8 +297,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if (collision == 1) {
             sub->directHit = 1;
         } else {
@@ -327,8 +324,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if ((int)self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
@@ -343,8 +339,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         wallVec = wallResult;
         Item_BounceOffWall(0.05f, 2.0f, self, &wallVec, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -355,16 +350,14 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         Item_React(self, 9);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    ItemTracker_ReleaseLock(self);
-    self->hitState = ITEMHIT_OFF;
+    Item_HitOff(self);
     Item_React(self, 5);
 }
 

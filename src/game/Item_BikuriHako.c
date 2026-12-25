@@ -16,6 +16,7 @@
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 extern double sin(double);
 
 
@@ -58,9 +59,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
     switch (self->subStep) {
     case 0:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         sub->timers[0] = 900;
         sub->timers[1] = 0;
@@ -87,15 +86,13 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         alias = ItemAlias_HitRemapLookup(self->kind);
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         Item_React(self, 0);
         return;
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         Item_React(self, 1);
         return;
@@ -112,8 +109,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((int)self->hitSource == 1) {
             Item_React(self, 4);
@@ -140,8 +136,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     s = sin(0.017453289f * (3.6e+02f * sub->phase));
     self->position.y = self->position.y + (1.8000000715255737 * s + 1.8000000715255737);
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);

@@ -166,6 +166,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *ka
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 extern int ItemCollision_Check(ItemObject *self);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *, Vec *);
@@ -244,9 +245,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             sub->timers[0] = 600;
             sub->timers[2] = 0;
@@ -279,8 +278,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             TaruItem_StopRollSE(sub);
             if (collision == 1) {
                 sub->directHit = 1;
@@ -300,8 +298,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             TaruItem_StopRollSE(sub);
             Item_React(self, 3);
             return;
@@ -313,8 +310,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
             TaruItem_StopRollSE(sub);
             Item_React(self, 4);
@@ -327,8 +323,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             if (sub->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);
             } else {
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
                 TaruItem_StopRollSE(sub);
                 Item_React(self, 7);
@@ -370,8 +365,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 TaruItem_StopRollSE(sub);
             }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             TaruItem_StopRollSE(sub);
             Item_React(self, 9);
             return;
@@ -379,8 +373,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] != 0) {
             return;
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         TaruItem_StopRollSE(sub);
         Item_React(self, 5);
         return;

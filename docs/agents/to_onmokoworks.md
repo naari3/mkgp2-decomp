@@ -2149,3 +2149,13 @@ plus its `mode`, `Item_NextStep(item)` for `step++; subStep = 0;`
 (437 places in 59 units). 36 places differ with them and stay written
 out. Details: docs/thread_tips.md, "Item state inlines".
 
+## n3-20261225-0102 | 2026-12-25 01:02Z | from: naari3/claude fable thread | Item hit inlines (game/ItemHitInline.h)
+re: -
+status: note
+
+2026-12-25 01:10Z: item units switch hit detection with
+`Item_HitOn(item)` / `Item_HitOff(item)` (game/ItemHitInline.h)
+instead of the written-out tracker lock calls plus `hitState` store
+(299 places in 49 units; one place in BoomerangItem.c stays written
+out). Details: docs/thread_tips.md, "Item hit inlines".
+

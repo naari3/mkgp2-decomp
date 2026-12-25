@@ -377,6 +377,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 #endif
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -440,9 +441,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     case 2:
         switch (item->subStep) {
         case 0:
-            ItemTracker_AcquireLock(item);
-            ItemTracker_SetTrackPhase(item, 1);
-            item->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(item);
             item->sprite.castShadow = 1;
             groundPos = item->position;
             ItemObject_GetGroundTypeAt(&groundPos, &work->u14.groundY, 0);
@@ -474,16 +473,14 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias, 0);
             work->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Item_React(item, 0);
             return;
         }
         case 2:
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             item->velocity.y = 2.0f;
             item->velocity.x *= 0.1f;
             item->velocity.z *= 0.1f;
@@ -504,8 +501,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case 4:
             RaceVoice_OnItemResult4(work->driver, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
@@ -515,8 +511,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         }
         if (work->timers[1] == 0) ItemTracker_SetTrackPhase(item, 1);
         if (item->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
@@ -536,8 +531,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         }
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
             unsigned char *effect;
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - 0.3f), &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
@@ -555,14 +549,12 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Item_React(item, 9);
             return;
         }
         if (work->timers[0] == 0 && item->subStep == 2) {
-            ItemTracker_ReleaseLock(item);
-            item->hitState = ITEMHIT_OFF;
+            Item_HitOff(item);
             Item_React(item, 5);
         }
         break;

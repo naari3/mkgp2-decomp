@@ -27,6 +27,7 @@ extern "C" {
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 extern double sin(double);
 
 }
@@ -91,9 +92,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 
     switch (self->subStep) {
     case 0:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         w->timers[0] = 900;
         w->timers[1] = 0;
@@ -125,8 +124,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         Item_React(self, 0);
         return;
@@ -143,8 +141,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
             Item_React(self, 4);
@@ -176,8 +173,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->rotation.y -= 6.283184f;
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);

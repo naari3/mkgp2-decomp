@@ -18,6 +18,7 @@ extern double sin(double);
 #include "game/ItemAlias.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 extern void Effect_DustBurst4_Update(struct DrawEffect *);
 
@@ -152,8 +153,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             if (hit != 4) {
@@ -167,8 +167,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             break;
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 Vec3_Scale(0.2f, &self->velocity, &self->velocity);
@@ -179,8 +178,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             return;
         }
         if (ItemHitRegistry_RemoveEntry(self, (int)w->timers[0], 0)) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             EFFECT->finished = 1;
             EFFECT = 0;
             SpriteSlot_Container_Free(self);

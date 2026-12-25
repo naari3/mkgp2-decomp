@@ -23,6 +23,7 @@
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
@@ -103,9 +104,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         posCopy = self->position;
         ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
@@ -133,8 +132,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if (collision == 1) {
             sub->u00.directHit = 1;
         } else {
@@ -158,8 +156,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if ((int)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             Item_React(self, 4);
@@ -169,23 +166,20 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         Item_React(self, 7);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         Item_React(self, 5);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    ItemTracker_ReleaseLock(self);
-    self->hitState = ITEMHIT_OFF;
+    Item_HitOff(self);
     Item_React(self, 5);
 }
 

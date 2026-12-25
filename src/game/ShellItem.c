@@ -50,6 +50,7 @@ extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
 #ifdef __MWERKS__
@@ -297,9 +298,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             posCopy = self->position;
             ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
@@ -355,8 +354,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if (collision == 1) {
                 sub->u00.directHit = 1;
             } else {
@@ -378,8 +376,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_React(self, 3);
             return;
         case 5:
@@ -390,8 +387,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             if ((int)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
@@ -405,16 +401,14 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0xcb, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             self->sprite.castShadow = 0;
             Item_React(self, 9);
             return;
@@ -422,8 +416,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] != 0) {
             return;
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         Item_React(self, 5);
         return;
     }

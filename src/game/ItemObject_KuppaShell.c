@@ -42,6 +42,7 @@ extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *lande
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -170,9 +171,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             self->sprite.castShadow = 1;
             w->timers[0] = 600;
             w->timers[2] = 0;
@@ -210,8 +209,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             KuppaShell_StopRollSE(w);
             Item_React(self, 3);
             return;
@@ -223,8 +221,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             KuppaShell_StopRollSE(w);
             Item_React(self, 4);
@@ -237,8 +234,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             if (w->bounces != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, n, 0xCB, 3);
             } else {
-                ItemTracker_ReleaseLock(self);
-                self->hitState = ITEMHIT_OFF;
+                Item_HitOff(self);
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 KuppaShell_StopRollSE(w);
                 Item_React(self, 7);
@@ -262,15 +258,13 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 }
             }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             KuppaShell_StopRollSE(w);
             Item_React(self, 9);
             return;
         }
         if (w->timers[0] == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             KuppaShell_StopRollSE(w);
             Item_React(self, 5);
             return;

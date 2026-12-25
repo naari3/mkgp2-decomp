@@ -253,6 +253,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec a0, void *
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemHitInline.h"
 
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Vec wall;
@@ -285,8 +286,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         return;
     }
     if (self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if (self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.x *= 0.2f;
@@ -304,8 +304,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         return;
     }
     if (Item_CheckWallCollision(self, &wall, 0)) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
         self->state = 2;
@@ -314,16 +313,14 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         return;
     }
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;
         return;
     }
     if (state->timers[0] == 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         self->state = 2;
         self->step = 0;
         self->mode = MAMEBLOCK_TIMEOUT;

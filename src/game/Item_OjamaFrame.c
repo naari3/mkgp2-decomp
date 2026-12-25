@@ -146,6 +146,7 @@ extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemHitInline.h"
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -157,9 +158,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = ITEMHIT_ACTIVE;
+        Item_HitOn(self);
         self->sprite.castShadow = 1;
         posCopy = self->position;
         ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
@@ -180,8 +179,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), 0x94, 0);
         sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
             o = ItemObject_AllocFromPool(KartPair3ArmUpdate);
@@ -199,8 +197,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         self->velocity.x *= 0.2f;
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
@@ -225,8 +222,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         if ((int)self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.x *= 0.2f;
@@ -244,8 +240,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         self->state = ITEM_STATE_REACT;
@@ -254,8 +249,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         self->step = 0;
@@ -264,8 +258,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] != 0) {
         return;
     }
-    ItemTracker_ReleaseLock(self);
-    self->hitState = ITEMHIT_OFF;
+    Item_HitOff(self);
     self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;

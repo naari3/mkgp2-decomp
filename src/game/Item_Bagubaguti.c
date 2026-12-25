@@ -16,6 +16,7 @@ extern double cos(double);
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
@@ -134,8 +135,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
             SoundMgr_StopSE_OrSpecial(0xD2, sub->seCh);
             sub->seCh = -1;
         }
-        ItemTracker_ReleaseLock(self);
-        self->hitState = ITEMHIT_OFF;
+        Item_HitOff(self);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
     }

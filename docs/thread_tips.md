@@ -7037,6 +7037,24 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## Item hit inlines (12-25 01:10Z, fable thread)
+
+- game/ItemHitInline.h: `Item_HitOff(item)` is
+  `ItemTracker_ReleaseLock(item); item->hitState = ITEMHIT_OFF;` (257 of
+  258 places take it), `Item_HitOn(item)` is
+  `ItemTracker_AcquireLock(item); ItemTracker_SetTrackPhase(item, 1);
+  item->hitState = ITEMHIT_ACTIVE;` (all 42). The header includes
+  game/ItemTracker.h; every unit's own prototypes agreed with it.
+- An inline that contains calls is as safe to try as one with only
+  stores: the calls stay calls, nothing else moves.
+- Not done, from the same scan: `ItemObject_DecrementCategoryBudget(x);
+  SpriteSlot_Container_Free(x);` (66 times in 48 units),
+  `x->sprite.animated = 1; x->sprite.alpha = 0.0f;` (47),
+  `x->hitState = ITEMHIT_OFF; Item_SetState(x, ITEM_STATE_ACTIVE);`
+  (39), the input enable/disable triple `enabled = N; held = 0; edge =
+  0;` (33 in about 16 menu units; three files have a `SetInput` inline
+  for it).
+
 ## Item state inlines (12-25 01:05Z, fable thread)
 
 - game/ItemStateInline.h: `Item_SetState(item, state)` (`state = X;

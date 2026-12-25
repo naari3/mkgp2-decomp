@@ -24,6 +24,11 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-25 01:10Z: item units switch hit detection with
+  `Item_HitOn(item)` / `Item_HitOff(item)` (game/ItemHitInline.h)
+  instead of the written-out tracker lock calls plus `hitState` store
+  (299 places in 49 units; one place in BoomerangItem.c stays written
+  out). Details: docs/thread_tips.md, "Item hit inlines".
 - 2026-12-25 01:05Z: item state changes are written with the inlines of
   game/ItemStateInline.h: `Item_SetState(item, ITEM_STATE_X)` for
   `state = X; step = 0;`, `Item_React(item, mode)` for the reaction state
