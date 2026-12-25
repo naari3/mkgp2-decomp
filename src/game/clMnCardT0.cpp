@@ -1,3 +1,4 @@
+#include "game/GameIds.h"
 #include "game/FlowScene.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clSceneInterface.h"
@@ -126,7 +127,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnHandleTask_Create(0, TASK_HANDLE), 0x32);
     }
-    if (mode == 2) {
+    if (mode == GAMEMODE_VS) {
         FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnCardT00_Create(TASK_READ), 0x28);
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
@@ -163,7 +164,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
         mode = clMnSetting_GetInstance()->mode;
         if (self->result == 0) {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-                if (mode == 2) self->state = STATE_CLOSE;
+                if (mode == GAMEMODE_VS) self->state = STATE_CLOSE;
                 else {
                     FlowSceneList *list = self->seq.get();
                     list->Add(new clMnCardT02(0, TASK_RENEW), 0);
@@ -171,7 +172,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
                     self->state = STATE_RENEW;
                 }
             } else self->state = STATE_CLOSE;
-        } else if (mode == 2) self->state = STATE_CLOSE;
+        } else if (mode == GAMEMODE_VS) self->state = STATE_CLOSE;
         else if (Sci2Card_GetReceiptTestFlag()) {
             self->fade->Set(0, 0x78, 0x78);
             MsgPopup_Open(POPUP_NO_NEW_CARDS);

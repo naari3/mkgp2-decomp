@@ -66,4 +66,42 @@ enum CardRwSubState {
     CARDRWSUB_EJECTED = 2
 };
 
+/* g_cardSaveStep: which half of the card save CardSave_Tick runs. */
+enum CardSaveStep {
+    CARDSAVE_START = 0,   /* CardSave_Tick_CaptureAndStart: snapshot the player and start the write */
+    CARDSAVE_CLEANING = 1 /* CardSave_Tick_PollCleaningResult */
+};
+
+/* g_cardReceiptMode (the mode Sci2Card_PrintReceipt_StartFlow takes): which
+ * lines of the score receipt to print. The receipt can be printed in parts:
+ * the name when the card is registered, the stats if the game is aborted,
+ * and the rest when the card is saved. g_receiptPartAtSave holds the part
+ * still to print at the save. */
+enum ReceiptPart {
+    RECEIPT_HEADER = 0,  /* lines 0-1: the name */
+    RECEIPT_BODY = 1,    /* lines 2-8: title, mileage, wins, items, ranks */
+    RECEIPT_RECORDS = 2, /* line 9 */
+    RECEIPT_FULL = 3     /* lines 0-9 */
+};
+
+/* The error number the card screens show as E51..E55 (g_cardErrorCode,
+ * the card flow's errCode), and the caption texture shown with it. */
+enum CardErrorNo {
+    CARDERRNO_NONE = 0,
+    CARDERRNO_CARD_EMPTY = 1, /* CARDRW_CARD_EMPTY (clCardErrCheck) */
+    CARDERRNO_LINK = 51,    /* CARDRW_ERR_LINK */
+    CARDERRNO_WRITE = 52,   /* CARDRW_ERR_WRITE */
+    CARDERRNO_JAM = 53,     /* CARDRW_ERR_JAM, CARDRW_ERR_EJECT_JAM */
+    CARDERRNO_PRINTER = 54, /* CARDRW_ERR_PRINTER */
+    CARDERRNO_SYSTEM = 55   /* CARDRW_ERR_SYSTEM */
+};
+enum CardErrorTex {
+    CARDERRTEX_JAM = 0x9A,
+    CARDERRTEX_LINK = 0x9B,
+    CARDERRTEX_SYSTEM = 0x9C,
+    CARDERRTEX_WRITE = 0x9D,
+    CARDERRTEX_PRINTER = 0x9E,
+    CARDERRTEX_CARD_EMPTY = 0x9F /* shown with no number */
+};
+
 #endif /* GAME_CARDRWRESULT_H */

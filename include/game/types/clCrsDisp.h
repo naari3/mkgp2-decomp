@@ -29,7 +29,7 @@ extern const float g_crsDispPosByMode[3][2];
 extern const MapInfo kCourseMapInfo[][3];
 unsigned char PreloadResource(int id);
 int ReleaseResource(int id);
-void SpriteHandle_GetResourceSize(int res, float *w, float *h);
+void SpriteHandle_GetResourceSize(int res, float *w, float *y);
 #include "game/SpriteHandle.h"
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char a);
 void SpriteLayer_SetResource(int sprite, int res);

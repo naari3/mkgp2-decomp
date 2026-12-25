@@ -10,11 +10,22 @@ struct SpritePairOwner;
 
 class clCSResultTA : public clCTaskInterface {
 public:
+    /* Update's steps: the rank board, its fade out, the ghost notice, the
+     * record banner (in, then out), the wait for a button, done. */
+    enum State {
+        STATE_RANK = 0,
+        STATE_RANK_FADE_OUT = 1,
+        STATE_GHOST = 2,
+        STATE_RECORD_IN = 3,   /* stores the record entry and its title */
+        STATE_RECORD_OUT = 4,
+        STATE_WAIT = 5,
+        STATE_DONE = 6
+    };
     int layer;
     float timer;
     float slideT;
     float blinkT;
-    int state;
+    int state;  /* enum State */
     int rank;
     unsigned char noRecord;   /* Card_IsCardInReader (card flag): skip the name entry */
     unsigned char ghostAppeared;

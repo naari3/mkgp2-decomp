@@ -559,15 +559,15 @@ Entry10 *ItemClass_GetColor(int id) {
     return (Entry10 *)&g_itemClassColors[id];
 }
 
-int Cup_GetSpriteResource(int course, int a, int b) {
+int Cup_GetSpriteResource(int course, int kind, int variant) {
     int idx;
     if (course <= 0 || course >= CUP_COUNT) {
         return -1;
     }
-    if (a <= -1 || a >= 2) {
+    if (kind <= -1 || kind >= 2) {
         return -1;
     }
-    if (b < 0 || b >= 4) {
+    if (variant < 0 || variant >= 4) {
         return -1;
     }
     if (course >= CUP_MR_CHALLENGE) {
@@ -575,7 +575,7 @@ int Cup_GetSpriteResource(int course, int a, int b) {
     } else {
         idx = course - CUP_MR;
     }
-    return g_cupSpriteResources[idx][a][b];
+    return g_cupSpriteResources[idx][kind][variant];
 }
 
 int Cup_GetModelResource(int course, int mode) {

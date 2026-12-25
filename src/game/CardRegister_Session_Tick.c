@@ -26,13 +26,13 @@ void CardRegister_Session_Tick(void)
         int flag;
 
         flag = g_receiptSkipHeader != 1;
-        Receipt_StartFlow(0, flag, 0);
+        Receipt_StartFlow(RECEIPT_HEADER, flag, 0);
         g_cardUnpackStatus = saved;
         g_cardRegisterWaitRw = 0;
     } else if (g_registerReceiptStep > 5) {
         if (Receipt_PollState() == 1) {
             if (g_cardPrintErrorCode == CARDRW_OK) {
-                g_receiptErrorSource = 1;
+                g_receiptPartAtSave = RECEIPT_BODY;
             }
             g_registerReceiptStep = 0;
             g_registerReceiptPending = 0;

@@ -383,7 +383,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x1B, 0);
         switch (self->flags[0]) {
         case 1:
@@ -402,7 +402,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
         self->flash.t = 0.0f;
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     self->flash.t += 0.1f;
@@ -424,7 +424,7 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
 {
     int i;
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->flags[1] == 4) {
             if (Rand_RangeIntMax(16) % 2) {
                 VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
@@ -468,7 +468,7 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
             break;
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -501,10 +501,10 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
     switch (self->state) {
     case 0:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->timers[0] = 3;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             if (self->timers[0] == 0) {
                 self->state++;
             }
@@ -567,7 +567,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
 void DrawEffect_KartDustRing_Update(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (self->target == 0) {
             DrawEffect_Free(self);
             return;
@@ -593,7 +593,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         self->offset.z = Rand_RangeFloat((-10.0f), 10.0f);
         self->timers[0] = Rand_RangeInt(5, 10);
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 

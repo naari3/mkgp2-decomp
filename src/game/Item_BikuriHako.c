@@ -176,7 +176,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 Item_ShowFadingIn(self);
@@ -195,7 +195,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_BikuriHako_Fly(self, sub);
             break;
         }
@@ -205,13 +205,13 @@ void Item_Tick_BikuriHako(ItemObject *self)
         case 0:
             Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Mtx44_Inverse_GaussJordan(inv, m);
                 p = self->position;
                 Mtx44_TransformVec3(&sub->anchor, inv, &p);
                 sub->phase = 0.0f;
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
                 if (sub->target->effectsEnabled != 0) {
                     e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);

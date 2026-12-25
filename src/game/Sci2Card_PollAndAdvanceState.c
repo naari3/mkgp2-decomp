@@ -8,11 +8,11 @@ void Sci2Card_PollAndAdvanceState(void)
 {
     if (ServiceLatch_CheckTriggered() && g_abortReceiptPending != 0) {
         if (++g_abortReceiptStep == 1) {
-            Receipt_StartFlow(1, 0, 0);
+            Receipt_StartFlow(RECEIPT_BODY, 0, 0);
         } else if (g_abortReceiptStep > 1) {
             if (Receipt_PollState() == 1) {
                 if (g_cardPrintErrorCode == CARDRW_OK) {
-                    g_receiptErrorSource = 2;
+                    g_receiptPartAtSave = RECEIPT_RECORDS;
                 }
                 g_abortReceiptStep = -1;
                 g_abortReceiptPending = 0;

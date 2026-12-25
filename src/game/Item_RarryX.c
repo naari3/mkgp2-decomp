@@ -41,7 +41,7 @@ static inline void Item80107040_Smoke(ItemObject *self)
     DrawEffect *e;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         e = DrawEffect_SpawnDirect(DrawEffect_Cb_RalySmokeSpawner_4Wheel);
         if (e != 0) {
             e->variant = 0;
@@ -51,7 +51,7 @@ static inline void Item80107040_Smoke(ItemObject *self)
         }
         SoundMgr_PlaySE_Positional(0x87, self->position, 0);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         self->scale -= 0.4f;
         if (self->scale < 0.0f) {
             Item_Finish(self);
@@ -208,7 +208,7 @@ void Item_Tick_RarryX(ItemObject *self)
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             {
                 Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
             }
@@ -225,7 +225,7 @@ void Item_Tick_RarryX(ItemObject *self)
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             switch (self->subStep) {
             case 0:
                 w->timers[0] = 30;

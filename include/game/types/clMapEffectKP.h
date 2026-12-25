@@ -24,7 +24,7 @@ struct clMapEffectKP : clMapEffect {
     virtual void Update();
     virtual void Draw(int mask);
 
-    clMapEffectKP(clNormal3D *root, int arg);
+    clMapEffectKP(clNormal3D *root, int zones);
 };
 
 #endif /* GAME_TYPES_CLMAPEFFECTKP_H */

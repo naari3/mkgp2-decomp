@@ -84,33 +84,33 @@ void PathFollower::Update() {
     }
     AIPairRecord *input = &g_aiPairRecords[this->index];
     switch (this->mode) {
-    case 0:
+    case RULE_BEHIND_PLAYER:
         if (input->rankDifference < 0) {
-            this->mode = -1;
+            this->mode = RULE_NONE;
             this->selection = -1;
         }
         return;
-    case 1:
+    case RULE_AHEAD_OF_PLAYER:
         if (input->rankDifference > 0) {
-            this->mode = -1;
+            this->mode = RULE_NONE;
             this->selection = -1;
         }
         return;
-    case 2:
+    case RULE_FINAL_LAP:
         if (g_totalLaps - this->driver->lap != 0) {
-            this->mode = -1;
+            this->mode = RULE_NONE;
             this->selection = -1;
         }
         return;
-    case 3:
+    case RULE_FIRST_LAP:
         if (g_totalLaps - 1 != g_totalLaps - this->driver->lap) {
-            this->mode = -1;
+            this->mode = RULE_NONE;
             this->selection = -1;
         }
         return;
-    case 4:
+    case RULE_SECOND_TO_LAST_LAP:
         if (g_totalLaps - this->driver->lap != 1) {
-            this->mode = -1;
+            this->mode = RULE_NONE;
             this->selection = -1;
         }
         return;
@@ -118,45 +118,45 @@ void PathFollower::Update() {
     int candidate = PathRule_FindNext(this->selection, -1);
     while (candidate != -1) {
         switch (PathRule_GetKind(candidate)) {
-        case 0:
+        case RULE_BEHIND_PLAYER:
             if (input->rankDifference > 0) {
-                this->mode = 0;
+                this->mode = RULE_BEHIND_PLAYER;
                 this->path = PathRule_GetPath(candidate);
                 ResetFollower(this);
                 this->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
-        case 1:
+        case RULE_AHEAD_OF_PLAYER:
             if (input->rankDifference < 0) {
-                this->mode = 1;
+                this->mode = RULE_AHEAD_OF_PLAYER;
                 this->path = PathRule_GetPath(candidate);
                 ResetFollower(this);
                 this->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
-        case 2:
+        case RULE_FINAL_LAP:
             if (g_totalLaps - this->driver->lap == 0) {
-                this->mode = 2;
+                this->mode = RULE_FINAL_LAP;
                 this->path = PathRule_GetPath(candidate);
                 ResetFollower(this);
                 this->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
-        case 3:
+        case RULE_FIRST_LAP:
             if (g_totalLaps - 1 == g_totalLaps - this->driver->lap) {
-                this->mode = 3;
+                this->mode = RULE_FIRST_LAP;
                 this->path = PathRule_GetPath(candidate);
                 ResetFollower(this);
                 this->cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
-        case 4:
+        case RULE_SECOND_TO_LAST_LAP:
             if (g_totalLaps - this->driver->lap == 1) {
-                this->mode = 4;
+                this->mode = RULE_SECOND_TO_LAST_LAP;
                 this->path = PathRule_GetPath(candidate);
                 ResetFollower(this);
                 this->cooldown = g_pathFollowerCooldown;
@@ -192,7 +192,7 @@ PathFollower::PathFollower(KartDriver *owner, int id)
     Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(driver));
     FollowerLocate(cursor.get(), &position);
     Waypoint_Advance(cursor.get());
-    mode = -1;
+    mode = RULE_NONE;
     cooldown = 0;
     requested = -1;
 }

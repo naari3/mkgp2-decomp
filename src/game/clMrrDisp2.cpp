@@ -62,7 +62,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
 }
 
 clMrrItem::clMrrItem(KartDriver *o, int id, void *c)
- : owner(o), context(c), state(0), item(Item_GetResourceId(id)),
+ : owner(o), context(c), state(STATE_APPEAR), item(Item_GetResourceId(id)),
  cat568(ItemUseStats_GetCountCat5_6_8(owner->itemStats)),
  cat79(ItemUseStats_GetCountCat7_9(owner->itemStats)),
  bananas(ItemUseStats_GetCountBanana(owner->itemStats)),
@@ -81,7 +81,7 @@ clMrrItem::clMrrItem(KartDriver *o, int id, void *c)
 clMrrItem::~clMrrItem() { delete burst; burst = 0; }
 
 void clMrrItem::Trigger() {
- if (this->state < 5) {
+ if (this->state < STATE_GONE) {
   ItemUseStats *s = this->owner->itemStats;
   if (ItemUseStats_GetUsedItemId(s) > 0) {
    int a = ItemUseStats_GetCountCat5_6_8(s);
@@ -97,7 +97,7 @@ void clMrrItem::Trigger() {
    this->size->Set(1.0f,2.0f,10);
    this->color->Set(255,255,1);
    if (!this->burst) this->burst = new clMrrItemEffect(this->context);
-   this->state=2;
+   this->state=STATE_POP;
   }
  }
 }
@@ -108,18 +108,18 @@ void clMrrItem::Update() {
  if (this->fade->Done()) {
   float v = this->fade->Value();
   switch (this->state) {
-  case 0: {
+  case STATE_APPEAR: {
    if (1.5f == v) {
     this->fade->Set(1.5f,1.0f,8);
     this->size->Set(1.5f,1.0f,8);
    } else {
     this->fade->Set(1.0f,1.0f,1);
     this->size->Set(1.0f,1.0f,1);
-    this->state=1;
+    this->state=STATE_IDLE;
    }
    break;
   }
-  case 2: {
+  case STATE_POP: {
    if (1.5f == v) {
     switch (this->category) {
     case 1:
@@ -145,29 +145,29 @@ void clMrrItem::Update() {
      this->size->Set(1.0f,1.2f,10);
      this->flash->Set(0,255,10);
      this->offset->Set((-59.0f),(-59.0f),1);
-     this->state=3;
+     this->state=STATE_PULSE;
      break;
     case 3:
      this->fade->Set(1.0f,1.2f,10);
      this->size->Set(1.0f,1.2f,10);
      this->flash->Set(0,255,10);
-     this->state=3;
+     this->state=STATE_PULSE;
      break;
     default:
      this->fade->Set(1.0f,1.0f,1);
      this->size->Set(1.0f,1.0f,1);
      this->alpha->Set(0,0,1);
      this->offset->Set(32.0f,32.0f,1);
-     this->state=5;
+     this->state=STATE_GONE;
      break;
     }
    }
    break;
   }
-  case 4:
-  case 5:
+  case STATE_UNUSED4:
+  case STATE_GONE:
    break;
-  case 3:
+  case STATE_PULSE:
    if (1.2f == v) {
     this->fade->Set(1.2f,1.0f,10);
     this->size->Set(1.2f,1.0f,10);
@@ -182,14 +182,14 @@ void clMrrItem::Update() {
  }
  if (this->alpha->Done()) {
   int v = this->alpha->Value();
-  if (this->state==2 && this->category==2 && v==255)
+  if (this->state==STATE_POP && this->category==2 && v==255)
    this->alpha->Set(255,0,3);
  }
 }
 
 void clMrrItem::Draw(unsigned char visible) {
     Trigger();
-    if (this->state == 2 || this->state == 3) {
+    if (this->state == STATE_POP || this->state == STATE_PULSE) {
         unsigned char changed=0;
         ItemUseStats *stats=this->owner->itemStats;
         int count=ItemUseStats_GetCountCat5_6_8(stats);
@@ -212,7 +212,7 @@ void clMrrItem::Draw(unsigned char visible) {
             this->fade->Set(0.0f,0.0f,1);
             this->size->Set(0.0f,0.0f,1);
             this->flash->Set(0,0,1);
-            this->state=5;
+            this->state=STATE_GONE;
         }
     }
 draw:
@@ -288,7 +288,7 @@ static inline void DrawPanelItem(clMrrFace *self,float x,float y,float scale) {
         delete self->item; self->item=0;
     }
     if (self->item) {
-        if (self->item->state==5) { delete self->item; self->item=0; }
+        if (self->item->state==clMrrItem::STATE_GONE) { delete self->item; self->item=0; }
         else {
             self->item->SetPos(x,y);
             self->item->scale=scale;
@@ -613,21 +613,21 @@ static inline void LoadRivalResources() {
 
 void clMrrDisp2::Update() {
     switch (state) {
-    case -1:
+    case STATE_WAIT:
         if (g_countdownPhase < 4) {
-            state = 0;
+            state = STATE_FADE_IN;
             Tween_Set(fade.get(), 7, 220.0f, 0.0f);
         }
         break;
-    case 0:
-        if (fade->Done()) state = 1;
+    case STATE_FADE_IN:
+        if (fade->Done()) state = STATE_SHOWN;
         break;
-    case 1:
+    case STATE_SHOWN:
         break;
-    case 2:
-        state = 3;
+    case STATE_FADE_OUT:
+        state = STATE_RELEASE;
         break;
-    case 3:
+    case STATE_RELEASE:
         LoadRivalResources();
         return;
     default:
@@ -636,7 +636,7 @@ void clMrrDisp2::Update() {
     if (id >= 0) {
         --id;
         if (id == 0) {
-            state = 2;
+            state = STATE_FADE_OUT;
             Tween_Set(fade.get(), 7, 0.0f, 220.0f);
         }
     }
@@ -661,5 +661,5 @@ void clMrrDisp2::Draw() {
 }
 
 void clMrrDisp2::Start(int) {
-    if (state < 2) state = 2;
+    if (state < STATE_FADE_OUT) state = STATE_FADE_OUT;
 }

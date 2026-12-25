@@ -7280,6 +7280,37 @@ returns stay apart (clMiyoshi::Update, a goto before). The same predicate as
 one expression (`return state->status == 3;`) or with a result variable does
 not do it. The same goes for a mark that keeps an `if/else` apart with gotos.
 
+## Same instructions, other registers: sweep every declaration order
+
+clPlaneHitManager::Raycast needed volatile reads until 12-25. Without them the
+instructions were right and only FPR numbers differed, for all of a hill climb
+of 5500 forms. What solved it was fixing the load order to the target's and
+then compiling all 720 declaration orders of the six locals loaded there: one
+of them matched. A climb moves one position at a time and does not reach it.
+Six locals are about a minute with four workers.
+
+Reads repeated after a store through a pointer mean a helper took that input
+as a non-const pointer, even where the function's own parameter is const.
+
+## A local assigned twice is not folded into its use
+
+MWCC puts a single-assignment local back into the expression that uses it, so
+`int t = p->timer; f(t);` is the same as `f(p->timer);`. A local with two
+assignments keeps its own statement and its own register, even when one of the
+two leaves no code. That is what a volatile read was doing in several marks:
+the value is loaded where the statement stands, and there is one more merged
+copy for the register allocator to count.
+
+- Integers: `int t = 0; t += p->timer; f(t);` (or `|=`). No instruction is
+  added. `t = t` and `t += 0` are removed too early to help.
+- Floats: `0.0f + y` is not removed, so the sum does not work. `y = y;` does,
+  as does `y = c ? y + 1.0f : y` in a helper called with a false constant.
+
+NamCam_TickCountdown and the read of the hold frames in RIRival's constructor
+lost their volatile this way (12-25). When a mark says "the volatile read keeps the
+load first" or "gives one more edge", try this before anything else, and look
+for a natural sum or adjustment behind it.
+
 ## A constant read from memory may be this file's own `static const`
 
 A one-byte or float constant that is loaded from `.sdata2` instead of being
@@ -12263,3 +12294,9 @@ the inline above a function swapped two .sbss2 initialisers); all-zero
 aggregates go to .sbss2. A pointer into the pool passed around by hand (`messages
 + 0x3c`) was the TU's own base register: functions that touch three or more
 of these objects address them from one register anyway.
+
+- A `?:` whose both arms are enum constants has the enum's type, and MWCC
+  then generates different code than for int literals
+  (CardTaskManager::Tick `linger <= 0 ? BOOTRUN_DONE : BOOTRUN_RUNNING`
+  broke the unit's data match). Cast both arms to int, or keep the
+  literals. Plain `return ENUM;` and compares are unaffected.

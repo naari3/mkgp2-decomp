@@ -1,6 +1,6 @@
 #include "game/BootDispatcher.h"
 
-extern int g_receiptErrorSource;
+extern int g_receiptPartAtSave;
 #include "game/Sci2CardRW.h"
 
 static inline void CardPrintJob_ResetCommand(void)
@@ -19,7 +19,7 @@ unsigned char CardPrintJob_KickFontTransfer(void)
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    g_receiptErrorSource = 3;
+    g_receiptPartAtSave = RECEIPT_FULL;
     CardPrintJob_ResetCommand();
     g_cardCmdStep = 0;
     g_printFontPage = 0;

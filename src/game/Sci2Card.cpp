@@ -20,6 +20,7 @@ void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
 unsigned int strlen(const char *s);
 #include "game/Debug.h"
+#include "game/CardTrack.h"
 int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
                 unsigned short txSize, void *port);
 int AmUart_SetMaxRead(int ch, int arg);
@@ -105,7 +106,7 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
         memcpy(p, data, dataLen);
         p += dataLen;
     }
-    *p = 3;
+    *p = SCI2_ETX;
     q = buf + 2;
     sum = buf[1];
     for (i = dataLen + 5; i > 0; i--) {
@@ -198,7 +199,7 @@ void Sci2Card::Tick()
         break;
     case SCI2CARD_WAIT_ACK:
         if (RecvByteCount(&c, counts.ack) == 0) {
-            if (c == 6) {
+            if (c == SCI2_ACK) {
                 SetState(SCI2CARD_SEND_ENQ);
             } else {
                 SetState(SCI2CARD_SEND);
@@ -216,7 +217,7 @@ void Sci2Card::Tick()
             return;
         }
         ClearRx();
-        command.enq = 5;
+        command.enq = SCI2_ENQ;
         data = &command.enq;
         len = 1;
         ResolveTxBuffer(data, len);
@@ -255,7 +256,7 @@ void Sci2Card::Tick()
  * Tick (StartCommand); they refuse while a command is still running. */
 unsigned char Sci2Card::SendCmdPing()
 {
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x40, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PING, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
@@ -276,7 +277,7 @@ unsigned char Sci2Card::SendCmdPrint(int len, const void *text)
     memset(buf, 0, 0x49);
     buf[0] = len;
     memcpy(buf + 1, text, 0x48);
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x7A, buf, 0x49) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PRINT, buf, 0x49) == 1) {
         StartCommand();
         MemoryManager_Free(buf);
         return 1;
@@ -287,7 +288,7 @@ unsigned char Sci2Card::SendCmdPrint(int len, const void *text)
 
 unsigned char Sci2Card::SendCmdReset()
 {
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0xA0, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_RESET, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
@@ -312,7 +313,7 @@ unsigned char Sci2Card::SendCmdLedSet(int last, int first)
     }
     data[0] = first;
     data[1] = last;
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x7D, data, 2) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_LED, data, 2) == 1) {
         StartCommand();
         return 1;
     }
@@ -347,7 +348,7 @@ unsigned char Sci2Card::SendCmdRegister(const char *name, unsigned char kind, un
     }
     buf[2] = kind;
     memcpy(buf + 3, name, strlen(name));
-    ok = BuildPacket(m_txBuf, &m_txLen, 2, 0x7C, buf, len);
+    ok = BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_REGISTER, buf, len);
     MemoryManager_Free(buf);
     if (ok == 1) {
         StartCommand();
@@ -364,7 +365,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (len <= 0 || len > 0x45) {
+    if (len <= 0 || len > CARD_TRACK_BYTES) {
         return 0;
     }
     if (data == 0) {
@@ -380,7 +381,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
     }
     pkt[2] = '0';
     memcpy(pkt + 3, data, len);
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x53, pkt, 0x48) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_TRACK_WRITE, pkt, 0x48) == 1) {
         StartCommand();
         MemoryManager_Free(pkt);
         return 1;
@@ -391,7 +392,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
 
 void Sci2Card::GetResponsePayload(void *payload)
 {
-    memcpy(payload, m_rxBuf + 6, 0x45);
+    memcpy(payload, m_rxBuf + 6, CARD_TRACK_BYTES);
 }
 
 /* Fail the link on purpose: queue nothing and park in state 3, as if the
@@ -406,21 +407,21 @@ unsigned char Sci2Card::ForceFailState()
     return 1;
 }
 
-unsigned char Sci2Card::SendCmdOptions(unsigned char a, unsigned char b)
+unsigned char Sci2Card::SendCmdOptions(unsigned char read, unsigned char option)
 {
     unsigned char data[3];
 
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    data[0] = (a == 1) ? '0' : '2';
-    if (b == 1) {
+    data[0] = (read == 1) ? '0' : '2';
+    if (option == 1) {
         data[1] = '0';
     } else {
         data[1] = '1';
     }
     data[2] = '0';
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x33, data, 3) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_OPTIONS, data, 3) == 1) {
         StartCommand();
         return 1;
     }
@@ -432,7 +433,7 @@ unsigned char Sci2Card::SendCmdCleaning()
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0xB0, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_CLEANING, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
@@ -444,7 +445,7 @@ unsigned int Sci2Card::Eject()
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x80, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_EJECT, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
@@ -456,7 +457,7 @@ unsigned char Sci2Card::SendCmdSpace()
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x20, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_SPACE, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
@@ -474,7 +475,7 @@ unsigned char Sci2Card::SendCmdRetry(unsigned char flag)
     if (flag == 1) {
         data = '1';
     }
-    if (BuildPacket(m_txBuf, &m_txLen, 2, 0x10, &data, 1) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_RETRY, &data, 1) == 1) {
         StartCommand();
         return 1;
     }

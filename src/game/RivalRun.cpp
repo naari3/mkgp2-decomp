@@ -1724,9 +1724,16 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * const pointers; statement orders; `fast` as if / bool / ternary /
          * helpers): best 6 lines. The zero as an extern, a static, a const
          * or a literal, all with plain statements: 6 as well, so who owns
-         * the constant is not what decides it. */
+         * the constant is not what decides it.
+         * 12-25: with the hold value added to a zero, its read needs no
+         * volatile (docs/thread_tips.md, a local assigned twice); the store
+         * and the zero still do. With all three plain, the zero's load and
+         * the compare come before the reload of `info` (4 lines), however
+         * the comparison, the cooldown copy and the zero are written (about
+         * 1450 forms). */
         float zero, speed;
-        int hold = *(const volatile int *)&info->holdFrames;
+        int hold = 0;
+        hold += info->holdFrames;
         speed = courseInfo->driftBoost;
         *(volatile int *)&holdFrames = hold;
         zero = *(const volatile float *)&lbl_806D738C;

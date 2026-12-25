@@ -251,10 +251,10 @@ void Item_Tick_HigeMissile(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HigeMissile_Launch(self, sub);
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_HigeMissile_Homing(self, sub);
             break;
         }

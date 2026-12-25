@@ -161,3 +161,4 @@ g_monitorTestItems	g_ioTestItems	the I/O TEST menu (renamed first)
 g_lampTestItems	g_monitorTestItems	the MONITOR TEST menu
 g_cabinetSettingItems	g_cardCostItems	the CARD COST SETTING menu
 g_clockSettingItems	g_closeSettingItems	the CLOSE SETTING menu
+g_receiptErrorSource	g_receiptPartAtSave	the receipt part (enum ReceiptPart) still to print when the card is saved

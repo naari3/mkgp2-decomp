@@ -81,7 +81,7 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
     float ordinal;
     int spawn;
     switch(effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for(spawn=0;spawn<16;++spawn) {
             group->children[spawn]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(group->children[spawn]) {
@@ -97,7 +97,7 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
         }
         group->ramp.t=0.0f;
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         group->ramp.t+=0.05f;
         if(1.0f<group->ramp.t) group->ramp.t=1.0f;
         for(shift=0;shift<15;++shift) {
@@ -183,11 +183,11 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     int freeIndex;
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         group->timers[0] = 0;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     { int i; for (i = 0; i < 8; ++i) {
         if (group->children[i] && group->children[i]->finished) {
@@ -323,7 +323,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
 
 void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
         effect->twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->twinkle.phase = 0.0f;
@@ -340,7 +340,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         effect->twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->twinkle.phase = 0.0f;
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
     {
         float wave, pulse;
         effect->offset.y -= 0.1f;
@@ -454,7 +454,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     Vec translation;
     Vec delta;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (effect->variant) {
         case 0: VfxSlot_BindResourceEx(&effect->slot, 0x4D, 0); break;
         case 1: VfxSlot_BindResourceEx(&effect->slot, 0x80, 0); break;
@@ -486,7 +486,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         }
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->timers[0] == 0) {
         effect->hitBurst.life -= 0.05f;

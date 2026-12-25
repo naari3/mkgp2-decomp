@@ -7,29 +7,29 @@
 #pragma push
 #pragma dont_inline on
 extern "C" void CourseBanner_Update(CourseBanner *self) {
-    if (self->state == 3) return;
+    if (self->state == CourseBanner::STATE_HIDDEN) return;
     switch (self->state) {
-    case 0: {
+    case CourseBanner::STATE_FADE_IN: {
         unsigned int color = 0xFFFFFF00;
         unsigned int alpha = FadeAlpha(self->timer);
         self->main.SetColor((alpha >> 1) & 0x7F);
         color = ((color) & 0xFFFFFF00 | (unsigned char)(alpha));
         self->labels[0].SetColor(color);
         self->labels[1].SetColor(color);
-        if (self->timer >= 5) { self->timer = 0; self->state = 1; }
+        if (self->timer >= 5) { self->timer = 0; self->state = CourseBanner::STATE_SHOWN; }
         break;
     }
-    case 2: {
+    case CourseBanner::STATE_FADE_OUT: {
         unsigned int color = 0xFFFFFF00;
         unsigned int alpha = FadeOutAlpha(self->timer);
         self->main.SetColor((alpha >> 1) & 0x7F);
         color = ((color) & 0xFFFFFF00 | (unsigned char)(alpha));
         self->labels[0].SetColor(color);
         self->labels[1].SetColor(color);
-        if (self->timer >= 5) { self->timer = 0; self->state = 3; }
+        if (self->timer >= 5) { self->timer = 0; self->state = CourseBanner::STATE_HIDDEN; }
         break;
     }
-    case 1: goto tick;
+    case CourseBanner::STATE_SHOWN: goto tick;
     }
 tick:
     self->timer++;

@@ -137,7 +137,7 @@ extern "C" {
 #include "game/nsWakeup/clCardPrinterChecker.h"
 #include "game/nsWakeup/clCameraChecker.h"
 extern "C" {
-CardTaskFactory g_cardTaskFactories[4] = {
+CardTaskFactory g_cardTaskFactories[BOOTCHECK_COUNT] = {
     { CardTaskWelcome_New, "HANDLE" },
     { CardTaskWaitInput_New, "BUTTON" },
     { CardTaskPrintJob_New, "CARD" },
@@ -158,7 +158,7 @@ static inline void Initialize(CardTaskManager *self)
         self->entries[i].task = 0;
     }
 }
-CardTaskManager::CardTaskManager(unsigned char welcome, unsigned char card, unsigned char other)
+CardTaskManager::CardTaskManager(unsigned char handle, unsigned char card, unsigned char camera)
 {
     entries = 0;
     count = 0;
@@ -166,10 +166,10 @@ CardTaskManager::CardTaskManager(unsigned char welcome, unsigned char card, unsi
     frame = 0;
     linger = 60;
     Initialize(this);
-    if (welcome == 1) AddTask(this, g_cardTaskFactories[0].create(), 0);
-    AddTask(this, g_cardTaskFactories[1].create(), 1);
-    if (card == 1) AddTask(this, g_cardTaskFactories[2].create(), 2);
-    if (other == 1) AddTask(this, g_cardTaskFactories[3].create(), 3);
+    if (handle == 1) AddTask(this, g_cardTaskFactories[BOOTCHECK_HANDLE].create(), BOOTCHECK_HANDLE);
+    AddTask(this, g_cardTaskFactories[BOOTCHECK_BUTTON].create(), BOOTCHECK_BUTTON);
+    if (card == 1) AddTask(this, g_cardTaskFactories[BOOTCHECK_CARD].create(), BOOTCHECK_CARD);
+    if (camera == 1) AddTask(this, g_cardTaskFactories[BOOTCHECK_CAMERA].create(), BOOTCHECK_CAMERA);
     entries[current].task->Init();
 }
 inline nsWakeup::clInterface::~clInterface() {}
@@ -193,7 +193,7 @@ int CardTaskManager::Tick() {
     this->frame++;
     if (this->current >= this->count) {
         this->linger--;
-        return this->linger <= 0 ? 0 : 2;
+        return this->linger <= 0 ? (int)BOOTRUN_DONE : (int)BOOTRUN_RUNNING;
     }
     task = this->entries[this->current].task;
     task->state = task->Tick();
@@ -202,14 +202,14 @@ int CardTaskManager::Tick() {
         task->After();
         ServiceButtonExtra_Set(0);
         if (state == CHECK_ABORT) {
-            return 3;
+            return BOOTRUN_TEST_MODE;
         }
         this->current++;
         if (this->current < this->count) {
             this->entries[this->current].task->Init();
         }
     }
-    return 2;
+    return BOOTRUN_RUNNING;
 }
 inline unsigned char nsWakeup::clInterface::Ready() { return 0; }
 inline void nsWakeup::clInterface::Draw() {}

@@ -304,21 +304,21 @@ extern "C" void CardBuy_Finish(CardBuy *self);
 static inline bool CardBuy_RWError(CardBuy *self) {
     switch (Sci2Card_GetPrintErrorCode()) {
     case CARDRW_ERR_WRITE:
-        self->SetError(52, 0x9D);
+        self->SetError(CARDERRNO_WRITE, CARDERRTEX_WRITE);
         return true;
     case CARDRW_ERR_JAM:
-        self->SetError(53, 0x9A);
+        self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
         return true;
     case CARDRW_ERR_PRINTER:
-        self->SetError(54, 0x9E);
+        self->SetError(CARDERRNO_PRINTER, CARDERRTEX_PRINTER);
         return true;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
     case 0xFF:
-        self->SetError(55, 0x9C);
+        self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         return true;
     case CARDRW_ERR_LINK:
-        self->SetError(51, 0x9B);
+        self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
         return true;
     case CARDRW_OK:
         return false;
@@ -1025,17 +1025,17 @@ void clFlowCard::Draw() {
         (pair->b.get())->Draw();
         ShowLabels(g_flowCardPromptLabels, 2, 5);
     }
-    if (state == 0) {
+    if (state == STATE_READ) {
         CardRead_Draw(read);
-    } else if (state == 1) {
+    } else if (state == STATE_COIN) {
         CoinWait_Draw(coin);
-    } else if (state == 2) {
+    } else if (state == STATE_NAME) {
         name->Draw();
-    } else if (state == 3) {
+    } else if (state == STATE_CHECK) {
         print->Draw();
-    } else if (state == 4) {
+    } else if (state == STATE_BUY) {
         CardBuy_Draw(buy);
-    } else if (state == 5) {
+    } else if (state == STATE_ENTRY) {
         CardEntry_Draw(entry);
     }
 }

@@ -413,7 +413,6 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
 
 
 
-typedef struct BurnOwner { unsigned char pad00[0xE4]; Vec velocity; unsigned char padF0[0x18]; float speed; } BurnOwner;
 
 typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } BurnChildCursor;
 
@@ -1192,7 +1191,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 
     ext = (DrawEffectLinks *)(&self->target);
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; i++) {
             ext->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
@@ -1213,7 +1212,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
         }
         ext->clock.time = 0.0f;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -1365,7 +1364,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
     Mtx44_GetTranslation_ColMajor(&trans, root);
 
     switch (self->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         float yaw;
         float (*view)[4];
 
@@ -1421,7 +1420,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
         self->timers[0] = self->timers[1] + 4;
         self->state++;
     }
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -2119,7 +2118,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
     Mtx_TransposeToMtx44(kart, KartDriver_GetKartRootMtx(self->driver));
     Mtx44_GetTranslation_ColMajor(&origin, kart);
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x86);
         VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
         GetSpawnPosition(&self->vel, 0.0f, 0.0f, 1.0f);
@@ -2134,7 +2133,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
         self->swell.rate = Rand_RangeFloat(0.1f, 0.12f);
         GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
             DrawEffect_HideAndFree(self);
@@ -2722,7 +2721,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
         effect->rot.z = Mtx44_GetPitchOfNegX_Lean(root);
     }
     switch (effect->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         int character;
         VfxSlot_BindResource(&effect->slot, 11);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
@@ -2736,7 +2735,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
         ++effect->state;
         break;
     }
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->variant != 0) speed = 5.0f * (4.0f * effect->ray.t);
     else speed = 5.0f * (4.0f * effect->ray.t);
@@ -2787,7 +2786,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
 void KartFx_BurnoutChargeTick(DrawEffect *e) {
     float root[4][4], matrix[4][4];
     Vec rotated, offset, world;
-    BurnOwner *owner=(BurnOwner *)e->children[0];
+    KartFxState *owner=KartFx_StateOf(e->children[0]);  /* the kart effect controller */
     int charging=0;
     Vec *camera;
     BurnChildCursor *cursor;
@@ -2828,7 +2827,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         break;
     case 1:
         switch(e->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             e->slot.visible=1; e->slot.alpha=1.0f; e->rot.z=0.0f;
             if(e->children[1]) { e->children[1]->slot.visible=1; e->children[1]->slot.alpha=1.0f; }
             if(e->children[2]) e->children[2]->slot.visible=0;
@@ -2836,7 +2835,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
             if(e->children[4]) e->children[4]->slot.visible=0;
             e->charge.scale=1.0f; e->charge.t=0.0f; ++e->step;
             break;
-        case 1: break;
+        case DRAWEFFECT_STATE_RUN: break;
         }
         if(e->variant==0) {
             float f=3.0f*e->charge.t-1.0f;
@@ -2852,7 +2851,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         break;
     case 2:
         switch(e->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             e->slot.visible=1;
             if(charging) e->slot.alpha=1.0f; else e->slot.alpha=0.0f;
             e->rot.z=0.0f;
@@ -2870,7 +2869,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
             if(e->children[4]) { e->children[4]->slot.visible=1; e->children[4]->slot.alpha=0.0f; }
             e->charge.scale=1.0f; e->charge.t=0.0f; ++e->step;
             break;
-        case 1: break;
+        case DRAWEFFECT_STATE_RUN: break;
         }
         if(charging) {
             if(!e->flags[0]) { e->slot.alpha=1.0f; e->flags[0]=1; e->state=1; e->step=0; break; }
@@ -2883,9 +2882,9 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         e->charge.t=BuildOrientationFromYaw(0.087266445f+e->charge.t);
         if(e->variant==0) e->charge.scale=0.02f*(float)sin(e->charge.t)+1.0f;
         if(e->variant==0) {
-            if(0.5f<=owner->speed) {
+            if(0.5f<=owner->charge) {
                 float f;
-                Vec2_RotateY(&rotated,&owner->velocity,-Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(e->driver)));
+                Vec2_RotateY(&rotated,&owner->travel,-Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(e->driver)));
                 f=rotated.x/10.0f;
                 if(f<-1.0f) f=-1.0f;
                 if(1.0f<f) f=1.0f;
@@ -2901,7 +2900,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         if(e->children[1]) { e->children[1]->slot.alpha-=0.1f; if(e->children[1]->slot.alpha<0.0f) e->children[1]->slot.alpha=0.0f; }
         if(e->children[3]) { e->children[3]->slot.alpha-=0.1f; if(e->children[3]->slot.alpha<0.0f) e->children[3]->slot.alpha=0.0f; }
         if(e->children[4]) {
-            if(charging && 0.5f<=owner->speed) {
+            if(charging && 0.5f<=owner->charge) {
                 e->children[4]->slot.alpha+=0.1f;
                 if(1.0f<e->children[4]->slot.alpha) e->children[4]->slot.alpha=1.0f;
             } else {
@@ -2913,7 +2912,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         break;
     case 3:
         switch(e->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             if(e->variant==0) e->slot.visible=0;
             else { e->slot.visible=1; e->slot.alpha=1.0f; e->rot.z=0.0f; }
             if(e->children[1]) e->children[1]->slot.visible=0;
@@ -2924,7 +2923,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
             if(e->variant!=0) SoundMgr_PlaySE_Positional(0xA4,e->pos,0);
             ++e->step;
             break;
-        case 1: break;
+        case DRAWEFFECT_STATE_RUN: break;
         }
         if(e->variant==0) e->charge.scale=0.2f*FAbs_FloatAsDouble((float)sin(4.712388f*e->charge.t))+1.0f;
         if(e->children[3]) e->children[3]->rot.z=BuildOrientationFromYaw(6.283184f*e->charge.t+-0.785398f);
@@ -2958,7 +2957,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     scale=scale*factor;
     e->scale=scale;
     if(e->variant!=0) {
-        float f=Vec3_Magnitude_Wrapper(&owner->velocity)/100.0f;
+        float f=Vec3_Magnitude_Wrapper(&owner->travel)/100.0f;
         if(0.033333335f<f) f=0.033333335f;
         if(f<0.001f) f=0.001f;
         VfxSlot_SetUVScroll(&e->slot,f,0.0f);
@@ -3038,7 +3037,7 @@ const ChargePlacement g_boostChargePlacements[11] = {
 void KartFx_BoostChargeIconTick(DrawEffect *effect) {
     float base[4][4], local[4][4];
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x0E, 0);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
         VfxSlot_SetAnimFrame(&effect->slot, 0.0f);
@@ -3061,7 +3060,7 @@ void KartFx_BoostChargeIconTick(DrawEffect *effect) {
         Vec3_Copy(&effect->origin, &g_boostChargePlacements[effect->flags[0]].scale);
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
     if ((int)effect->slot.animDone == 1) {
@@ -3290,7 +3289,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
 void KartFx_HornBlastTick(DrawEffect *effect) {
     float base[4][4], rotation[4][4];
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&effect->slot, 0x7C);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
         effect->slot.visible = 1;
@@ -3301,7 +3300,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
         effect->flags[0] = -1;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->finished) {
         if (effect->flags[0] >= 0) {
@@ -3349,7 +3348,7 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
     ItemEffectBus *kartState = effect->driver->itemBus;
     float transform[4][4], base[4][4];
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&effect->slot, 0x7D);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
         VfxSlot_SetAnimSpeed(&effect->slot, 0.5f);
@@ -3358,7 +3357,7 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
         effect->scale = 1.0f;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->finished) { DrawEffect_Free(effect); return; }
     if (effect->flags[0]) {
@@ -3443,7 +3442,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
     Vec displacement;
     Vec *camera;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x4C, 0);
         effect->ramp.t = 0.0f;
         effect->offset.x = 2.0f * g_flashOrbitParams[effect->variant]
@@ -3452,7 +3451,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
         effect->offset.z = 0.1f * Rand_RangeFloat((-1.0f), 1.0f);
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     effect->ramp.t += 0.025f;
     if (1.0f < effect->ramp.t) {
@@ -3485,7 +3484,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
 
 void KartFx_JumpLandPuffTick(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         GetSpawnPosition(&effect->offset, 0.0f, 5.0f, 6.0f);
         Vec2_RotateX(&effect->offset, &effect->offset,
             0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
@@ -3499,7 +3498,7 @@ void KartFx_JumpLandPuffTick(DrawEffect *effect) {
         effect->timers[0] = 0;
         effect->flags[0] = 0;
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (effect->timers[0] == 0) {
             DrawEffect *child = DrawEffect_SpawnDirect(KartFx_JumpLandPuffPieceTick);
             if (child) {
@@ -3522,7 +3521,7 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     float matrix[4][4];
     Vec root, translation;
     switch (effect->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         VfxSlot_BindResourceEx(&effect->slot, 0x6D, 0);
         GetSpawnPosition(&effect->slot.color, 0.5f, 0.5f, 0.5f);
         effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
@@ -3538,7 +3537,7 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
         ++effect->state;
         break;
     }
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->timers[0] == 0) {
         effect->slot.alpha -= 0.015000001f;
@@ -3563,14 +3562,14 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
     Vec position;
     Vec direction;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0xD, 0);
         effect->ramp.t = 0.0f;
         if (effect->variant == 0) effect->rot.z = (-0.785398f);
         else effect->rot.z = 2.356194f;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     effect->ramp.t += 0.1f;
     if (1.0f < effect->ramp.t) {
@@ -3596,7 +3595,7 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     int childIndex;
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         { int i; for (i = 0; i < 3; ++i) {
             payload->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (payload->children[i])
@@ -3609,7 +3608,7 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
         ++effect->state;
         break;
     }
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->finished) {
         FreeBoostChildren(payload);
@@ -3972,10 +3971,10 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
         break;
     case 2:
         switch (effect->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.0f);
             ++effect->step;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             effect->streamer.grow += 0.2f;
             if (Expired(effect, 0.1f)) {
                 DrawEffect_Free(effect);
@@ -4098,7 +4097,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
 void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
     Vec root, joint, displacement, currentRoot;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 2, 0);
         effect->slot.alpha = 0.3f;
         effect->flags[0] = Rand_RangeIntMax(15) % 2;
@@ -4136,7 +4135,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
         effect->timers[0] = 60;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->timers[0] == 0) {
         effect->slot.alpha -= 0.05f;
@@ -4508,7 +4507,7 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
     float scale[4][4];
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0xC);
         VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
         self->slot.alpha = 0.0f;
@@ -4530,7 +4529,7 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
         self->flags[0] = -1;
         self->flags[1] = -1;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -4993,14 +4992,14 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind6_YawZ);
         if (child != 0) {
             child->driver = self->driver;
         }
         self->timers[0] = 0xE;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->timers[0] == 0) {
             for (i = 0; i < 2; i++) {
                 child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind4or5_Variant);
@@ -5024,7 +5023,7 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
 void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (self->variant) {
         case 0:
             VfxSlot_BindResourceEx(&self->slot, 4, 0);
@@ -5035,7 +5034,7 @@ void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
         }
         self->ramp.t = 0.0f;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -5300,13 +5299,13 @@ void KartFx_MasterTick(DrawEffect *self)
 
     fx = (KartFxState *)&self->target;
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         Mtx44_GetTranslation_RowMajor(&fx->prevRoot, KartDriver_GetKartRootMtx(fx->kart));
         fx->state[0] = 0;
         fx->state[1] = 0;
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         bus = fx->kart->itemBus;
         Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetKartRootMtx(fx->kart));
         Mtx44_Inverse_GaussJordan(mtx, g_drawEffectCamera.world);

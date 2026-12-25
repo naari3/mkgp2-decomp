@@ -3,6 +3,15 @@
 #include "game/types/clSceneInterface.h"
 struct Sprite;
 struct clGameOver : clSceneInterface {
+    /* state: the GAME OVER sprite plays, waits up to 40 frames (a press
+     * skips ahead), fades over 30 frames, then sets done */
+    enum State {
+        STATE_DONE = -1,
+        STATE_PLAY = 0,
+        STATE_WAIT = 1,
+        STATE_FADE = 2,
+        STATE_FINISH = 3
+    };
     virtual ~clGameOver();
     virtual void Destroy() { delete this; }
     virtual void Update();

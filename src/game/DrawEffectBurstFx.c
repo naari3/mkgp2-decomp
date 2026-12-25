@@ -63,7 +63,7 @@ void DrawEffect_SparkDescend_Update(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (Rand_RangeIntMax(0x10) % 2) {
             VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
         } else {
@@ -74,7 +74,7 @@ void DrawEffect_SparkDescend_Update(DrawEffect *self)
         self->scaled.grow = 1.0f;
         self->timers[0] = 0xA;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->vel.y -= 0.09f;
         if (self->timers[0] == 0) {
             self->slot.alpha -= 0.2f;
@@ -98,13 +98,13 @@ void DrawEffect_SmokePuff_Update(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x86);
         self->slot.alpha = 1.0f;
         self->scale = 0.2f;
         self->timers[0] = 0xA;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->scale += 0.1f;
         if (self->timers[0] == 0) {
             self->slot.alpha -= 0.1f;
@@ -167,10 +167,10 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self)
     DrawEffect *e;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->timers[0] = 0;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->timers[0] == 0) {
             e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartFlatBurst_Tick);
             if (e != 0) {
@@ -239,7 +239,7 @@ void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x75, 0);
         switch (self->variant) {
         case 0:
@@ -257,7 +257,7 @@ void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 }
@@ -269,7 +269,7 @@ void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
 void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
             VfxSlot_BindResource(&self->slot, 0x87);
         } else {
@@ -282,7 +282,7 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
         self->spin.x = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
         self->spin.y = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->timers[0] == 0) {
             self->slot.alpha -= 0.05f;
             if (self->slot.alpha <= 0.0f) {
@@ -314,7 +314,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
     DrawEffect *e;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (self->type) {
         case 0xA:
             self->variant = 0;
@@ -325,7 +325,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
         }
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (self->timers[0] == 0) {
@@ -351,7 +351,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
 void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
         self->sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
@@ -375,7 +375,7 @@ void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
             self->slot.active = 1;
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->variant != 0) {
             self->sparkle.grow += 0.002f;
         }

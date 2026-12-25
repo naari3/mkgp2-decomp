@@ -59,28 +59,28 @@ static inline int MapCommonCardError(int code) {
     int handled;
     switch (code) {
     case CARDRW_ERR_LINK:
-        g_cardErrorCode = 51; /* shown as E51 */
+        g_cardErrorCode = CARDERRNO_LINK;
         handled = 1;
         g_cardErrorAction = CARDACT_ERROR_LINK;
         break;
     case CARDRW_ERR_WRITE:
-        g_cardErrorCode = 52;
+        g_cardErrorCode = CARDERRNO_WRITE;
         handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_JAM:
-        g_cardErrorCode = 53;
+        g_cardErrorCode = CARDERRNO_JAM;
         handled = 1;
         g_cardErrorAction = CARDACT_ERROR_LINK;
         break;
     case CARDRW_ERR_PRINTER:
-        g_cardErrorCode = 54;
+        g_cardErrorCode = CARDERRNO_PRINTER;
         handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
         break;
     case CARDRW_ERR_SYSTEM:
-        g_cardErrorCode = 55;
+        g_cardErrorCode = CARDERRNO_SYSTEM;
         handled = 1;
         g_cardErrorAction = CARDACT_ERROR_DEVICE;
         break;
@@ -92,7 +92,7 @@ static inline int MapCommonCardError(int code) {
 }
 
 extern "C" int CardErr_CheckSave(int code) {
-    g_cardErrorCode = 0;
+    g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -101,7 +101,7 @@ extern "C" int CardErr_CheckSave(int code) {
     case CARDRW_OK:
         break;
     case CARDRW_CARD_EMPTY:
-        g_cardErrorCode = 1;
+        g_cardErrorCode = CARDERRNO_CARD_EMPTY;
         g_cardErrorAction = CARDACT_CARD_EMPTY;
         break;
     default:
@@ -113,7 +113,7 @@ extern "C" int CardErr_CheckSave(int code) {
 }
 
 extern "C" int CardErr_CheckSaveAlt(int code) {
-    g_cardErrorCode = 0;
+    g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -122,7 +122,7 @@ extern "C" int CardErr_CheckSaveAlt(int code) {
     case CARDRW_OK:
         break;
     case CARDRW_CARD_EMPTY:
-        g_cardErrorCode = 1;
+        g_cardErrorCode = CARDERRNO_CARD_EMPTY;
         g_cardErrorAction = CARDACT_CARD_EMPTY;
         break;
     default:
@@ -134,7 +134,7 @@ extern "C" int CardErr_CheckSaveAlt(int code) {
 }
 
 extern "C" int CardErr_CheckEject(int code) {
-    g_cardErrorCode = 0;
+    g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -152,7 +152,7 @@ extern "C" int CardErr_CheckEject(int code) {
 }
 
 extern "C" int CardErr_CheckRead(int code) {
-    g_cardErrorCode = 0;
+    g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
@@ -185,10 +185,10 @@ extern "C" int CardErr_CheckRead(int code) {
 
 extern "C" int CardErr_CheckPing(void) {
     int code = Sci2Card_GetPrintErrorCode();
-    g_cardErrorCode = 0;
+    g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (code == CARDRW_ERR_EJECT_JAM) {
-        g_cardErrorCode = 0;
+        g_cardErrorCode = CARDERRNO_NONE;
         g_cardErrorAction = CARDACT_RETRY;
         return CARDACT_RETRY;
     }
@@ -203,7 +203,7 @@ extern "C" int CardErr_CheckPing(void) {
 }
 
 extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
-    g_cardErrorCode = 0;
+    g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;

@@ -892,7 +892,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
 
 void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&effect->slot, 0x76);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
         effect->rot.z = 0.0f;
@@ -901,7 +901,7 @@ void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
         effect->slot.visible = 0;
         ++effect->state;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 }
@@ -935,7 +935,7 @@ void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, const void *matrix
 
 void Effect_Res7Eor62_Variant_Init(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (effect->variant == 0) {
             VfxSlot_BindResourceEx(&effect->slot, 0x7E, 0);
             VfxSlot_SetAnimSpeed(&effect->slot, 2.5f);
@@ -947,7 +947,7 @@ void Effect_Res7Eor62_Variant_Init(DrawEffect *effect) {
         effect->fade.level = 0.0f;
         ++effect->state;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 }
@@ -985,12 +985,12 @@ void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, const Vec *position,
 
 void Effect_Res5F_Init(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x5F, 0);
         effect->slot.visible = 0;
         ++effect->state;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 }
@@ -1026,7 +1026,7 @@ void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
     float matrix[4][4];
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
@@ -1040,7 +1040,7 @@ void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
         group->clock.time = 0.0f;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     group->clock.time += 0.5f;
     if (7.0f < group->clock.time) {
@@ -1065,7 +1065,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
     float angle;
     DrawEffect *piece;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
             child = DrawEffect_SpawnDirect(Effect_Res77or78_Variant_Update);
             if (child) {
@@ -1099,7 +1099,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
             }
         }
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (effect->finished) {
             if (effect->children[0]) effect->children[0]->finished = 1;
             effect->children[0] = 0;
@@ -1175,7 +1175,7 @@ void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
 void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&effect->slot, 0x79);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
         ItemObject_GetGroundTypeAt(effect->pos, &effect->pos.y, 0);
@@ -1187,7 +1187,7 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
         effect->timers[0] = 5;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (!effect->timers[0]) {
         effect->slot.alpha -= 0.03f;
@@ -1234,7 +1234,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
     float maximum;
     signed char oldJoint;
     switch (effect->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         float matrix[4][4];
         VfxSlot_BindResource(&effect->slot, 0x7A);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
@@ -1254,7 +1254,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
         ++effect->state;
         break;
     }
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     maximum = 1.0f;
     effect->ramp.t += 0.033333335f;
@@ -1278,7 +1278,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
 
 void Effect_Spark_Res72_Update(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x72, 0);
         GetSpawnPosition(&effect->vel, 0.0f,
             Rand_RangeFloat(3.0f, 5.0f), 0.0f);
@@ -1293,7 +1293,7 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
         effect->slot.alpha = 1.0f;
         ++effect->state;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (!effect->timers[0]) {
@@ -1315,7 +1315,7 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
 void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         { int i; for (i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
@@ -1326,7 +1326,7 @@ void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
         group->flags[0] = -1;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->finished) {
         DrawEffect_Free(group->children[0]);
@@ -1395,7 +1395,7 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, const Vec *po
 
 void Effect_Burst_Res8F_Update(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x8F, 0);
         effect->timers[0] = Rand_RangeInt(2, 6);
         GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.5f);
@@ -1403,7 +1403,7 @@ void Effect_Burst_Res8F_Update(DrawEffect *effect) {
         Vec2_RotateY(&effect->vel, &effect->vel, 0.017453289f * Rand_RangeFloatMax(360.0f));
         ++effect->state;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (!effect->timers[0]) {
@@ -1456,7 +1456,7 @@ void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->driver));
     switch (effect->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         Vec joint;
         VfxSlot_BindResource(&effect->slot, 0x7B);
         VfxSlot_SetAnimSpeed(&effect->slot, 4.0f);
@@ -1470,7 +1470,7 @@ void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
         ++effect->state;
         break;
     }
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (!effect->timers[0]) {
         effect->slot.alpha -= 0.2f;

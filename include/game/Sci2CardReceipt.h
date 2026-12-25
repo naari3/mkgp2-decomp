@@ -19,7 +19,7 @@ extern int g_cardPrintErrorCode;
 extern int g_registerReceiptStep;
 extern int g_abortReceiptStep;
 extern int g_cardCmdRetriesLeft;
-extern int g_receiptErrorSource;
+extern int g_receiptPartAtSave;
 extern int g_cardReceiptMode;
 extern int g_cardUnpackStatus;
 extern int g_cardReceiptLine;
@@ -36,11 +36,11 @@ static inline unsigned char Receipt_IsDone(int line)
 {
     unsigned char done = 0;
 
-    if (line >= 9 && g_cardReceiptMode == 1) {
+    if (line >= 9 && g_cardReceiptMode == RECEIPT_BODY) {
         done = 1;
     } else if (line >= 10) {
         done = 1;
-    } else if (line >= 2 && g_cardReceiptMode == 0) {
+    } else if (line >= 2 && g_cardReceiptMode == RECEIPT_HEADER) {
         done = 1;
     }
     return done;
@@ -90,14 +90,14 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     g_cardReceiptLine = 0;
     g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
-    if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
+    if (g_cardReceiptMode == RECEIPT_HEADER || g_cardReceiptMode == RECEIPT_FULL) {
         if (header == 1) {
             Receipt_BuildLine(-3);
         } else {
             Receipt_BuildLine(0);
         }
     } else {
-        g_cardReceiptLine = g_cardReceiptMode == 2 ? 9 : 2;
+        g_cardReceiptLine = g_cardReceiptMode == RECEIPT_RECORDS ? 9 : 2;
         if (Receipt_Advance() == 1) {
             return 1;
         }

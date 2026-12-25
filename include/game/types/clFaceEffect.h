@@ -22,6 +22,14 @@ public:
         STATE_FADE_OUT = 6,    /* FadeOut */
         STATE_RESET = 7        /* Hide */
     };
+    /* sub: the pen's steps in STATE_PEN */
+    enum PenStep {
+        PEN_SETUP = 0,
+        PEN_SWING_IN = 1,      /* swings in until penRot reaches 200 */
+        PEN_SCRIBBLE = 2,      /* scribbles for 120 frames */
+        PEN_FILL = 3,          /* the face fades fully in */
+        PEN_LEAVE = 4          /* fades out and drifts away */
+    };
     virtual ~clFaceEffect();
     KartDriver *kart;
     int prio;

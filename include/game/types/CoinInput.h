@@ -8,9 +8,9 @@
  * classes', and it is generated behind the last function clCGameKP::Update
  * names. The including unit declares what the body uses first. */
 
-static inline float CoinPcbSpeed(void)
+static inline float CoinPcbGain(void)
 {
-    return StrPcb_GetInstance()->speed;
+    return StrPcb_GetInstance()->gain;
 }
 
 /* Steering-wheel coin input: walks the wheel notch position one step at a
@@ -26,7 +26,7 @@ extern "C" inline void CGameCoin_ProcessInput(InputState *s)
     unsigned char moved;
     int cmd;
 
-    if (!(CoinPcbSpeed() < 1.0f)) {
+    if (!(CoinPcbGain() < 1.0f)) {
         if (--s->idleTimer <= 0) {
             CoinStrPcb *pcb = StrPcb_GetInstance();
             if (pcb != 0) {
@@ -102,7 +102,7 @@ extern "C" inline void CGameCoin_ProcessInput(InputState *s)
     }
     if (flipped == 1) {
         s->idleTimer = 0;
-        if (!(CoinPcbSpeed() < 1.0f)) {
+        if (!(CoinPcbGain() < 1.0f)) {
             CoinStrPcb *pcb;
             s->idleTimer = 2;
             pcb = StrPcb_GetInstance();
