@@ -169,7 +169,7 @@ extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, float *pos, float *rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *e, void *m);
 extern char g_itemCenterJointName[];
@@ -266,7 +266,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
     VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m);

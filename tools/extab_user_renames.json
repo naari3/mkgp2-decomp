@@ -1932,7 +1932,12 @@
     "@551": "@etb_80007614",
     "@552": "@eti_800207F8"
   },
-  "src/game/TornadoItem.c": {},
+  "src/game/TornadoItem.c": {
+    "@185": "@etb_8000B70C",
+    "@186": "@eti_80023FA8",
+    "@319": "@etb_8000B714",
+    "@320": "@eti_80023FB4"
+  },
   "src/game/TornadoFlight.c": {
     "@22": "@etb_8000B71C",
     "@23": "@eti_80023FC0",

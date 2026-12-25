@@ -305,7 +305,7 @@ extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Effect_FourSpark_Res65_68_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, float *pos, float *rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 
 void Item_Tick_Pooka(ItemObject *self)
@@ -426,7 +426,7 @@ void Item_Tick_Pooka(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     s = 1.0f / sub->u14.size;
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_left_reg_chn2_joint", s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_light_reg_chn3_joint", s, s, s);

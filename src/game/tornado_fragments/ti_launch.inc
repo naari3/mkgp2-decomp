@@ -1,7 +1,7 @@
 #include "game/Item.h"
 extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
-extern void SpriteSlot_SetTransform(void *, void *, void *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
 
 #pragma exceptions on
 void TornadoLaunch_Tick(ItemObject *self)
