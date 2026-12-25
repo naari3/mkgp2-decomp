@@ -11486,8 +11486,8 @@
     "@54": "@eti_8002489C",
     "@68": "@etb_8000BEC0",
     "@69": "@eti_800248A8",
-    "@109": "@etb_8000BEC8",
-    "@110": "@eti_800248B4"
+    "@125": "@etb_8000BEC8",
+    "@126": "@eti_800248B4"
   },
   "src/game/CoinSystem.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
