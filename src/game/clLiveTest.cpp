@@ -4,7 +4,7 @@
 
 #include "game/types/DisplayContext.h"
 extern "C" {
-extern DisplayContext *g_displayContext;
+#include "game/DisplayContext.h"
 #include "game/BootDispatcher.h"
 }
 struct clLiveTest : clJobRunner {

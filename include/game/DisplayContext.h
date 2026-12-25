@@ -9,6 +9,9 @@ extern "C" {
 #endif
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 void DisplayContext_Flush(DisplayContext *self);
+/* The shared console that the boot check, the card creation screens and
+ * clLiveTest allocate on first use (.sbss, DisplayContext.c). */
+extern DisplayContext *g_displayContext;
 #ifdef __cplusplus
 }
 #endif

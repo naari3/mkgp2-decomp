@@ -1739,7 +1739,6 @@ struct InputState {
 };
 #include "game/types/clTestMode.h"
 extern "C"{
-extern DisplayContext *g_displayContext;
 extern InputState *g_pInputState;
 }
 

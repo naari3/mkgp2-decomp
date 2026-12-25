@@ -43,7 +43,6 @@ void operator delete(void *);
 struct MiyoshiState;
 extern "C" {
 MiyoshiState *g_miyoshiState;
-extern DisplayContext *g_displayContext;
 #include "game/MemoryManager_Alloc.h"
 }
 struct MiyoshiState {
