@@ -19,6 +19,10 @@
 
 extern "C" {
 #include "game/clGame.h"
+/* the views this file's calls show: CourseUiTables.h returns short from
+ * Course_GetPreviewAnimId and sprite/Sprite.h takes short keys (int here, as
+ * the header notes), so neither header is included here; Sprite_Destroy and
+ * Round_GetLabelAnimId have no header. */
 int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
 void Sprite_Destroy(void *, int);
