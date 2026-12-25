@@ -497,7 +497,7 @@ HudManager::~HudManager() {
 /* ---- was src/game/HUD_Init.c ---- */
 extern "C" {
 #include "game/clItemBoxManager.h"
-void *memset(void *destination, int value, unsigned long size);
+#include "libc/string.h"
 void clCSResultChallenge_Load(void);
 void clCSResultGP_Load(void);
 void clRaceCountNum_Load(void);
