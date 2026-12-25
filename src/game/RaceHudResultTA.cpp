@@ -84,7 +84,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     timer = 0.0f;
     slideT = 0.0f;
     blinkT = 0.0f;
-    state = 0;
+    state = STATE_RANK;
     time = g_totalRaceTime;
     f30 = (-1.0f);
     rank = TaRecord_GetLastInsertedRank();
@@ -133,7 +133,7 @@ void clCSResultTA::Update() {
     float t;
     float x;
     switch (this->state) {
-    case 0:
+    case STATE_RANK:
         clCSResultTA_DrawRank(this, 1.0f);
         if (145.0f == this->timer) {
             StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
@@ -143,25 +143,25 @@ void clCSResultTA::Update() {
             this->box->FadeOut();
             this->timer = 0.0f;
             this->finishState = 1;
-            this->state = 5;
+            this->state = STATE_WAIT;
         }
         break;
-    case 1:
+    case STATE_RANK_FADE_OUT:
         a = 1.0f - this->timer / 30.0f;
         clCSResultTA_DrawRank(this, a);
         DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
         if ((this->timer += 1.0f) >= 30.0f) {
             this->timer = 0.0f;
             if (this->ghostAppeared == 1) {
-                this->state = 2;
+                this->state = STATE_GHOST;
             } else if (this->noRecord == 0) {
-                this->state = 3;
+                this->state = STATE_RECORD_IN;
             } else {
-                this->state = 5;
+                this->state = STATE_WAIT;
             }
         }
         break;
-    case 2:
+    case STATE_GHOST:
         DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         if (this->ghostMsg == 0) {
             clCSPartsAppearGhost *m = new clCSPartsAppearGhost;
@@ -177,18 +177,18 @@ void clCSResultTA::Update() {
                 this->timer = 0.0f;
                 if (this->rank >= 0 && this->rank < 10) {
                     if (this->noRecord == 0) {
-                        this->state = 3;
+                        this->state = STATE_RECORD_IN;
                     } else {
-                        this->state = 5;
+                        this->state = STATE_WAIT;
                     }
                 } else {
                     this->finishState = 1;
-                    this->state = 6;
+                    this->state = STATE_DONE;
                 }
             }
         }
         break;
-    case 3: {
+    case STATE_RECORD_IN: {
         TaEntry *e;
         clRankLog *p;
         this->timer += 1.0f;
@@ -215,11 +215,11 @@ void clCSResultTA::Update() {
                 e->titleCount = rb;
             }
         }
-        this->state = 4;
+        this->state = STATE_RECORD_OUT;
         this->timer = 0.0f;
         break;
     }
-    case 4:
+    case STATE_RECORD_OUT:
         this->timer += 1.0f;
         DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
         t = this->timer;
@@ -236,11 +236,11 @@ void clCSResultTA::Update() {
         }
         Draw2D_Sprite(this->layer, x, 60.0f, 0x8AE, 0);
         if (this->timer > 20.0f) {
-            this->state = 5;
+            this->state = STATE_WAIT;
             this->timer = 0.0f;
         }
         break;
-    case 5:
+    case STATE_WAIT:
         if (0.0f == this->timer) {
             ReleaseResource(0x8AE);
         }
@@ -248,7 +248,7 @@ void clCSResultTA::Update() {
         if ((this->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
             this->finishState = 1;
             this->timer = 0.0f;
-            this->state = 6;
+            this->state = STATE_DONE;
         }
         break;
     }
