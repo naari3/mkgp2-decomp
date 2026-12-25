@@ -1661,6 +1661,13 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## CollisionFile.cpp table loop (12-25 03:45Z, fable thread)
+
+`CountCollisionTypes` reads the name through a new inline
+`CollisionTypeName`, and `#pragma opt_strength_reduction off` at the top of
+the file is gone. The mkgp2-pc patch applies as before (hunk 1 with fuzz,
+hunk 2 already failed).
+
 ## CourseEnvironment.cpp accessors (12-25 03:15Z, fable thread)
 
 `JObj_EvalIfDirtyAndGetMtxPtr` (now returns `float (*)[4]`),
@@ -3144,3 +3151,13 @@ callers stay void *.
 2026-12-25 (lane 1): MenuInput_GetDir: 1 declaration(s) now take the definition's form `int MenuInput_GetDir(void)`; kept as they were (the definition's form changes their code or does not compile there): clMnCardT00.cpp, clMnCardT02.cpp.
 2026-12-25 (lane 1): DList_SetupVtxLayout: 3 declaration(s) now take the definition's form `void DList_SetupVtxLayout(VtxDesc *verts)` (all of them).
 2026-12-25 (lane 1): Course_GetPreviewAnimId: 2 declaration(s) now take the definition's form `short Course_GetPreviewAnimId(int cup, int round, int second)`; kept as they were (the definition's form changes their code or does not compile there): clFlowGpPlease.cpp.
+2026-12-25 (lane 1): srand: 2 declaration(s) now take the definition's form `void srand(unsigned int seed)` (all of them).
+2026-12-25 (lane 1): src/game/SpriteHandle.cpp: 6 file(s) include game/SpriteHandle.h instead of their own copies of its functions' declarations (CardCreate_Page.cpp, CardSetupFlowDraw.cpp, EnmyFaceEffect.cpp, clFlowChara.cpp, clFlowKart_Init.c, clMnCardT0.cpp); extab renames renumbered in Rand.c.
+2026-12-25 (lane 1): src/sysdolphin/baselib/jobj.c: 13 file(s) include sysdolphin/baselib/jobj.h instead of their own copies of its functions' declarations (DebrisBurst.cpp, KartPreview.cpp, RenderTargetSingleton.cpp, ShadowTree.cpp, clCGameKP.cpp, clCSOrgKartModel.cpp, clDNBress.cpp, clDNStartDino.cpp, clItemBox.cpp, clKPCandle.cpp, clKPTrap.cpp, clPCGrass.cpp, clWater.cpp).
+2026-12-25 (lane 1): src/game/TextRenderer_Draw.cpp: 4 file(s) include game/TextRenderer_Draw.h instead of their own copies of its functions' declarations (clFlowBtPlease.cpp, clFlowCard.cpp, clFlowChara.cpp, clMnCardT0.cpp).
+2026-12-25 (lane 1): src/sysdolphin/baselib/cobj.c: 3 file(s) include sysdolphin/baselib/cobj.h instead of their own copies of its functions' declarations (DrawEffectSpriteFx.c, clCGameMR.cpp, clCSSceneCourceAdj.cpp).
+2026-12-25 (lane 1): src/sysdolphin/baselib/lobj.c: 5 file(s) include sysdolphin/baselib/lobj.h instead of their own copies of its functions' declarations (CoinChallenge.cpp, KartPreview.cpp, LObjList.cpp, RenderTargetSingleton.cpp, clCSSceneAttract.cpp).
+2026-12-25 (lane 1): src/game/SoundMgr_SE.c: 1 file(s) include game/SoundMgr_SE.h instead of their own copies of its functions' declarations (Item_SealMissile.c).
+2026-12-25 (lane 1): src/game/UISeHelpers.c: 4 file(s) include game/UISeHelpers.h instead of their own copies of its functions' declarations (clCSPartsYNWindow.cpp, clCSSceneCardBrowse.cpp, clMnCardT01.cpp, clMnCardT02.cpp).
+2026-12-25 (lane 1): src/game/ContinueScene.cpp: 1 file(s) include game/ContinueScene.h instead of their own copies of its functions' declarations (clFlowCard.cpp).
+2026-12-25 (lane 1): src/dolphin/gx/GXTransform.c: 2 file(s) include dolphin/gx/GXTransform.h instead of their own copies of its functions' declarations (DbgMenu.cpp, SpriteHandle.cpp).

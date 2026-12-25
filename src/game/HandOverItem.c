@@ -2,6 +2,7 @@
 #include "game/MathLib.h"
 /* ---- HandOverItem_HandToHandTick.c ---- */
 #include "game/types/ItemObject.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemTimer.h"
 #include "game/GameIds.h"
 #include "game/types/HandOverWork.h"
@@ -71,17 +72,12 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
@@ -103,8 +99,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 1);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&sub->offset, inv, self->position);
             if (sub->longLife) {
@@ -142,8 +137,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             break;
         }
         if ((char)self->sprite.state == 1) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 2);
         }
         sub->blend += 0.06666667f;
         if (1.0f < sub->blend) {
@@ -158,11 +152,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * KartFxParam_GetConst1p5(sub->driver);
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
         break;
     case 3:
         Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, 0xC));
@@ -180,8 +170,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         case 1:
             switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 2);
                 sub->u14.angle = 0.0f;
                 self->mode++;
             case 1:
@@ -201,8 +190,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         case 2:
             switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 3);
                 self->mode++;
             case 1:
                 Vec3_Copy(&self->position, &pa);
@@ -231,11 +219,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             }
             break;
         case 4:
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             Vec3_Copy(&self->position, &pb);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
@@ -39,8 +40,7 @@ static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *
 static inline void Item_CheckOpenAnim(ItemObject *self)
 {
     if (self->sprite.state == 1) {
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 2);
     }
 }
 
@@ -134,18 +134,13 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 0);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.8797927f, 1.2f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -168,8 +163,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
             g = self->position;
@@ -181,8 +175,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
         case 1:
             if (self->sprite.state == 1) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }
             break;
@@ -211,8 +204,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             if (hit == 4) {
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (hit == 1) {
                 sub->u00.directHit = 1;
             } else {

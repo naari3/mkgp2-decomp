@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
@@ -271,8 +272,7 @@ void Effect_KartWaveGlow_Update(DrawEffect *effect) {
         Mtx44_TransformVec3_ByValue(&effect->pos, matrix, offset);
     }
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
 void Effect_KartAuraCompound_Update(DrawEffect *effect) {
@@ -450,8 +450,7 @@ void Effect_KartGlow_Update(DrawEffect *self)
         tmp = self->pos;
         Mtx44_TransformVec3(&self->pos, m, &tmp);
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;

@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemSpriteInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -158,11 +159,7 @@ void Item_Tick_SuperStar(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->driver);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     if (sub->fx) {
         Vec pos;

@@ -70,7 +70,7 @@ extern float g_raceTimeRemaining;
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
-int KartMovement_EquipItem(struct KartDriver *kart, int item);
+#include "game/KartItem.h"
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;
@@ -427,7 +427,6 @@ clCGameDN::~clCGameDN() {
 
 extern "C" {
 
-float *KartDriver_GetKartRootMtx(KartDriver *driver);
 
 }
 
@@ -621,8 +620,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #include "game/CoinMilage.h"
 int MiniGame_GetTargetDistance();
 
-void KartMovement_ResetOnGoal(KartDriver *driver);
-void KartMovement_ResetOnTimeout(KartDriver *driver);
 #include "game/CObjLineBuffer.h"
 }
 
@@ -634,17 +631,8 @@ static inline float Wave(const JDCamera *c) {
     return LUT_Sine(0.017453292f * c->t);
 }
 
-/* fakematch (register allocation): the two squares of the intro camera's
- * horizontal length go through this two-parameter inline; that puts x * x
- * in f1 and z * z in f2 as in the target.
- * natural: MathInline_sqrtf(d.x * d.x + d.z * d.z).
- * Measured 12-24: nothing is fused either way (two fmuls and an fadds in
- * both). The plain expression, the squares in locals, a one-parameter
- * square helper and a length helper taking the vector by reference or by
- * pointer all give the same 6 bytes off (z in f1, x * x in f2); the terms
- * the other way round 8; x and z copied to locals first or passed by value
- * to a length helper shortens the function by one instruction. */
-static inline float JD_mul(float a, float b) { return a * b; }
+/* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
+static inline float Square(const float &a) { return a * a; }
 
 static inline void UpdateIntroCamera(JDCamera *cam) {
     Vec3 eye, at, pos, d;
@@ -659,7 +647,7 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         CObj_GetInterest(cam->cobj, &eye);
         CObj_GetEyePosition(cam->cobj, &at);
         Vec3_Subtract(&eye, &at, &d);
-        len = MathInline_sqrtf(JD_mul(d.x, d.x) + JD_mul(d.z, d.z));
+        len = MathInline_sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
         pos.x = r * LUT_Cosine(1.570796f) + eye.x;
         pos.z = r * LUT_Sine(1.570796f) + eye.z;
@@ -895,9 +883,6 @@ extern "C" {
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 #include "game/InputMgr.h"
-unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
-float KartMovement_GetVelocityMagnitude(KartDriver *driver);
-float *KartMovement_GetVelocityPtr(KartDriver *driver);
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
 void KartMovement_PhysicsStep(KartMovement *km, float a, float b, float c, int flag);
@@ -1020,12 +1005,12 @@ void clCGameDN::HandlePhysics() {
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
-                if (KartMovement_GetVelocityPtr(this->car->GetDriver())[2] > 0.0f) {
+                if (KartMovement_GetVelocityPtr(this->car->GetDriver())->z > 0.0f) {
                     goalSteer = 0.0f;
                 }
             } else {
                 goalSteer = -0.0f;
-                if (KartMovement_GetVelocityPtr(this->car->GetDriver())[2] < 0.0f) {
+                if (KartMovement_GetVelocityPtr(this->car->GetDriver())->z < 0.0f) {
                     goalSteer = 0.0f;
                 }
             }

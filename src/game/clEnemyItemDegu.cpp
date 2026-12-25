@@ -12,19 +12,15 @@ extern "C" {
 #include "game/RaceContext.h"
 int g_deguItemIndex;
 int GetAnimState(KartDriver *);
-unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
 struct clNormal3D *KartDriver_GetJObjRootIfReady(struct KartDriver *);
 float Vec3_Distance(Vec3 *, Vec3 *);
-unsigned char KartMovement_CanReceiveItem(int, int);
-unsigned char KartMovement_EquipItem(int, int);
-int KartItem_CancelAndQueueDefault(int);
-int KartItem_CancelIfNotForced(int);
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
 #include "game/clNormal3D.h"
 #include "game/AIItemSlot.h"
 #include "game/clGame.h"
+#include "game/KartItem.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o; x8=a; xC=b; x10=c;
     targetId=-1; pendingItem=0; state=0; grantedItem=0; cooldown=0;
@@ -38,10 +34,10 @@ extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex=0; }
 void clEnemyItemDegu::Tick() {
     RaceContextSlot *obj;
     RaceContextSlot *link;
-    int kart;
+    KartDriver *kart;
 
     if (IsRaceStarted()) {
-        kart = (int)this->kart;
+        kart = this->kart;
         grantedItem = 0;
         Update();
         if (state == 2) {
@@ -76,7 +72,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
         RaceContextSlot *obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
         pendingItem = item;
         obj->target = 0;
-        if (KartMovement_EquipItem((int)kart, item)) {
+        if (KartMovement_EquipItem(kart, item)) {
             state = 1;
             g_deguItemIndex++;
             g_deguItemIndex %= 10;
@@ -88,7 +84,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
     }
     if (state == 0) {
         pendingItem = item;
-        if (KartMovement_CanReceiveItem((int)kart, arg) && item > 0 && item < 0x115) {
+        if (KartMovement_CanReceiveItem(kart, arg) && item > 0 && item < 0x115) {
             Equip(item);
         }
     }
@@ -97,7 +93,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
 inline void clEnemyItemDegu::Equip(int item) {
     RaceContextSlot *obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
     obj->target = 0;
-    if (KartMovement_EquipItem((int)kart, item)) {
+    if (KartMovement_EquipItem(kart, item)) {
         state = 1;
         g_deguItemIndex++;
         g_deguItemIndex %= 10;
@@ -107,7 +103,7 @@ inline void clEnemyItemDegu::Equip(int item) {
     obj->target = -1;
 }
 
-void clEnemyItemDegu::Cancel() { if (state==1) { KartItem_CancelIfNotForced((int)kart); KartItem_CancelAndQueueDefault((int)kart); state=0; } }
+void clEnemyItemDegu::Cancel() { if (state==1) { KartItem_CancelIfNotForced(kart); KartItem_CancelAndQueueDefault(kart); state=0; } }
 
 unsigned int clEnemyItemDegu::GetEffectCategory() { return grantedItem; }
 

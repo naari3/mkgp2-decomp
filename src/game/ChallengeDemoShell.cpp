@@ -4,6 +4,7 @@
  * frames listed in sShellHitFrames.
  */
 #include "game/DemoKartScene.h"
+#include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
 
@@ -12,8 +13,7 @@ extern "C" {
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 int sprintf(char *s, const char *format, ...);
-int KartMovement_EquipItem(struct KartDriver *kart, int item);
-unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
+#include "game/KartItem.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 }
@@ -102,18 +102,14 @@ int clCGameDemoDK::Update() {
     shells->SetAnimFrame(time);
     clNormal3D_Exec(shells);
     Vec prev;
-    prev.x = matrix[0][3];
-    prev.y = matrix[1][3];
-    prev.z = matrix[2][3];
+    Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
     HSD_JObj *j = joint;
     HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
-    cur.x = matrix[0][3];
-    cur.y = matrix[1][3];
-    cur.z = matrix[2][3];
+    Mtx_GetTranslation(&cur, matrix);
     Vec d;
     Vec3_Subtract(&cur, &prev, &d);
     float dist = Vec3_Magnitude(&d);

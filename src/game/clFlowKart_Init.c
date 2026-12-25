@@ -78,14 +78,12 @@ struct InputManager;
 #include "game/MenuInputEnable.h"
 
 
-void SpriteHandle_DrawAllLayersThunk2();
 #include "game/LObjList.h"
 
 
 
 
 #include "game/MemoryManager_Alloc.h"
-int ReleaseResource(int);
 }
 static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
 static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }

@@ -111,11 +111,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->driver);
     if (sub->timers[0] == 0) {
         self->velocity.y += 0.08f;
     }
@@ -160,11 +156,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         ofs.z = g_heartCarryOffset.z;
         Item_RenderHandheldByCharacter(self, ofs, rot, 1, g_heartCarryScale);
         self->rotation.y = Mtx44_GetYawOfPosZ_Padded(self->sprite.matrix);
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
 
         switch (sub->launch) {
         case 1:

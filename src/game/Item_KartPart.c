@@ -240,11 +240,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             } else {
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, -0.26179934f, 1.2f, self, 1);
             }
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -268,8 +264,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[0] = 300;
@@ -301,8 +296,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             if (hit == 2) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -321,8 +315,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 3);
             return;
         case 5:

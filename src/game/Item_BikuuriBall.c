@@ -1,5 +1,6 @@
 /* ---- Item_BikuuriBall.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -72,11 +73,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -95,8 +92,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             sub->timers[0] = 60;
             sub->timers[1] = 0;
             self->subStep++;
@@ -122,8 +118,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             if (collision == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (collision != 4) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 Item_React(self, 0);
@@ -202,8 +197,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x74);
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 3);
         self->hitPriority = 3;
         Item_StartActive(self);
     case ITEM_STATE_ACTIVE:

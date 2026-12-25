@@ -37,10 +37,8 @@ extern "C" {
 #include "game/types/BBox.h"
 
 extern "C" {
-unsigned int HSD_JObjGetFlags(HSD_JObj *);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec3f *, float *);
-void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 HSD_JObj *HSD_JObjAlloc(void);
 void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
 }
@@ -97,7 +95,6 @@ static inline HSD_DObj *DObjNext(HSD_DObj *d) {
 extern "C" {
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
 void ShadowTree_Free(HSD_JObj *, unsigned char);
-void HSD_JObjUnref(HSD_JObj *);
 }
 
 

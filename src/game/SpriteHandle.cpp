@@ -290,7 +290,7 @@ void GXSetCullMode(int mode);
 void GXSetNumChans(unsigned char n);
 void GXSetNumTevStages(unsigned char n);
 void GXSetNumTexGens(unsigned char n);
-void GXSetProjectionv(const float *p);
+#include "dolphin/gx/GXTransform.h"
 void GXSetScissor(unsigned int left, unsigned int top, unsigned int wd, unsigned int ht);
 void GXSetTevAlphaIn(int stage, int a, int b, int c, int d);
 void GXSetTevAlphaOp(int stage, int op, int bias, int scale, unsigned char clamp, int reg);
@@ -299,7 +299,6 @@ void GXSetTevColorOp(int stage, int op, int bias, int scale, unsigned char clamp
 void GXSetTevOp(int stage, int mode);
 void GXSetTevOrder(int stage, int coord, int map, int color);
 void GXSetTexCoordGen2(int dst, int func, int src, unsigned int mtx, unsigned char normalize, unsigned int ptmtx);
-void GXSetViewport(float x, float y, float w, float h, float nearz, float farz);
 void GXSetVtxAttrFmt(int vtxfmt, int attr, int cnt, int type, unsigned char frac);
 void GXSetVtxDesc(int attr, int type);
 void GXSetZCompLoc(unsigned char before);
@@ -661,9 +660,6 @@ void GXGetCullMode(int *);
 void GXGetProjectionv(float *);
 void GXGetScissor(unsigned int *, unsigned int *, unsigned int *, unsigned int *);
 void GXGetViewportv(float *);
-void GXLoadPosMtxImm(float (*)[4], unsigned int);
-void GXSetCurrentMtx(unsigned int);
-void GXSetProjection(float (*)[4], int);
 extern unsigned int g_spriteCachedTexSlots[];
 extern ResEntry g_spriteResSlots[600];
 extern int g_spriteResRefCounts[600];

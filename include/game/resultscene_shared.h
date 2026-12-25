@@ -727,7 +727,7 @@ inline ResultFlakes::ResultFlakes() {
 
 extern "C" {
 
-extern void RenderObj_ItemStateMachine_Timed(KartDriver *d, int n, float a, float b);
+extern int RenderObj_ItemStateMachine_Timed(KartDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {

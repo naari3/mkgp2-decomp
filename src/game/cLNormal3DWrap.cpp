@@ -17,6 +17,7 @@
 #include "game/cLNormal3DWrap.h"
 #include "game/ItemModelTables.h"
 #include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/types/size_t.h"
 
 extern "C" {
@@ -27,17 +28,8 @@ void PSMTXIdentity(float m[3][4]);
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
 
-HSD_JObj *ResolveJointByName(struct clNormal3D *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);
-int Object_BindMatrixSource(struct clNormal3D *self, float (*mtx)[4], struct HSD_JObj *jobj);
-void Object_DriveAnimMatrix(struct clNormal3D *obj);
-void Object_ClearAnimBinding(struct clNormal3D *obj);
-void Object_SetJObjPositionVec(struct clNormal3D *obj, float *v);
-void JObj_SetRotationQuat(struct clNormal3D *obj, float x, float y, float z);
-void Object_SetColorRGBA(struct clNormal3D *obj, int arg, float r, float g, float b, float a);
 void HSD_TObjSetUVMtx(float (*m)[4]);
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 }
 
 class ModelHandle {
@@ -118,9 +110,9 @@ public:
         color[1] = 1.0f;
         color[2] = 1.0f;
         color[3] = 1.0f;
-        pos[0] = 0.0f;
-        pos[1] = 0.0f;
-        pos[2] = 0.0f;
+        pos.x = 0.0f;
+        pos.y = 0.0f;
+        pos.z = 0.0f;
         rot[0] = 0.0f;
         rot[1] = 0.0f;
         rot[2] = 0.0f;
@@ -134,7 +126,7 @@ public:
 
     float (*matrixSource)[4];
     ModelHandle *model;
-    float pos[3];
+    Vec pos;
     float rot[3];
     float scale[3];
     float color[4];
@@ -185,7 +177,7 @@ extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
         Object_DriveAnimMatrix(obj);
     } else {
         Object_ClearAnimBinding(obj);
-        Object_SetJObjPositionVec(obj, slot->pos);
+        Object_SetJObjPositionVec(obj, &slot->pos);
         obj->SetJObjScaleVec(slot->scale);
         JObj_SetRotationQuat(obj, slot->rot[0], slot->rot[1], slot->rot[2]);
     }
@@ -213,9 +205,9 @@ extern "C" void cLNormal3DWrap_Slot_AdvanceAnimFrame(cLNormal3DWrap_Slot *slot)
 extern "C" void cLNormal3DWrap_Slot_GetOrLoadJointTransform(cLNormal3DWrap_Slot *slot, float *out)
 {
     if (slot->matrixSource == 0) {
-        out[0] = slot->pos[0];
-        out[1] = slot->pos[1];
-        out[2] = slot->pos[2];
+        out[0] = slot->pos.x;
+        out[1] = slot->pos.y;
+        out[2] = slot->pos.z;
     } else {
         HSD_MtxGetTranslate(slot->matrixSource, out);
     }
@@ -223,9 +215,9 @@ extern "C" void cLNormal3DWrap_Slot_GetOrLoadJointTransform(cLNormal3DWrap_Slot 
 
 extern "C" void cLNormal3DWrap_Slot_SetPositionXYZ(cLNormal3DWrap_Slot *slot, float x, float y, float z)
 {
-    slot->pos[0] = x;
-    slot->pos[1] = y;
-    slot->pos[2] = z;
+    slot->pos.x = x;
+    slot->pos.y = y;
+    slot->pos.z = z;
 }
 
 extern "C" void cLNormal3DWrap_Slot_SetScaleVec3(cLNormal3DWrap_Slot *slot, float x, float y, float z)

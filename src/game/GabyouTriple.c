@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
+#include "game/ItemSpriteInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/ItemTracker.h"
@@ -105,11 +107,7 @@ void GabyouTripleParent_Update(ItemObject *self)
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.animated = self->sprite.animated;
@@ -277,10 +275,8 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
     switch (self->subStep) {
     case 0:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_HitOnWithShadow(self);
+        Item_StartSpriteAnim(self, 0);
         sub->timers[0] = 0x384;
         sub->timers[1] = 0;
         sub->timers[2] = 0;
@@ -316,15 +312,13 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         self->velocity.y = 2.0f;
         DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 0);
         return;
     case 4:
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 3);
         return;

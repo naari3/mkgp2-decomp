@@ -19,7 +19,7 @@
 extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern void Effect_SmokeCloud_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
@@ -156,11 +156,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             self->subStep++;
         case 1:
             Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -182,8 +178,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             w->timers[0] = 10;
             w->timers[1] = 0;
             self->subStep++;
@@ -218,8 +213,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 3);
             return;
         case 5:
@@ -271,7 +265,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
  * cloud effect follows the item's "enraku_smoke" joint. */
 
 extern const char g_enrakuEffectJointName[];
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);

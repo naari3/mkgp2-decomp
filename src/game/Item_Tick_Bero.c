@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -27,8 +28,7 @@ void Item_Tick_Bero(ItemObject *self)
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         if (w->u00.directHit) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 2);
             self->sprite.animated = 1;
             w->u00.directHit = 0;
         }

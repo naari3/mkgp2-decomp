@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
@@ -151,14 +152,11 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     Vec posCopy;
-    float range;
     void *o;
-    float speedCap;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         posCopy = self->position;
         ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -169,16 +167,13 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-    Item_AccelClampVelocity(self, speedCap, range);
+    Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
     Item_DecayVelocityScalar(self, 2.0f);
     switch (ItemCollision_Check(self)) {
     case 1:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), 0x94, 0);
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
             o = ItemObject_AllocFromPool(KartPair3ArmUpdate);
@@ -304,11 +299,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
-                if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                    self->sprite.animated = 0;
-                } else {
-                    self->sprite.animated = 1;
-                }
+                Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     Item_BeginFadeIn(self);

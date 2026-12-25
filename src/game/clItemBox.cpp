@@ -43,8 +43,7 @@ HSD_JObj *g_itemBoxJointA;
 clNormal3D *g_itemBoxDebrisModel;
 HSD_JObj *g_itemBoxDebrisJoint;
 
-void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 
 void clItemBoxManager_UnbindCurrent(void);
 void clItemBoxManager_Bind(int index);

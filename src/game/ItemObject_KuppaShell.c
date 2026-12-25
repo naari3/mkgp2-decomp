@@ -18,7 +18,7 @@
  * timeout ends the flight. */
 
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
@@ -145,11 +145,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -172,8 +168,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             w->timers[0] = 600;
             w->timers[2] = 0;
             w->timers[1] = 0;
@@ -209,8 +204,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             KuppaShell_StopRollSE(w);
             Item_React(self, 3);
             return;
@@ -287,8 +281,8 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);

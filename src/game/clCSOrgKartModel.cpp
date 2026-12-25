@@ -23,8 +23,7 @@ void operator delete(void *p) throw();
 
 extern "C" {
 void __assert(const char *file, int line, const char *expr);
-void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
-void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
+#include "sysdolphin/baselib/jobj.h"
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"
 #include "game/clNormal3D.h"

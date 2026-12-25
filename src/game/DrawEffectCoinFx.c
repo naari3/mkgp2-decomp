@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
@@ -693,14 +694,10 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->driver));
         Vec3_Add_DestFirst(&effect->pos, &root, &effect->offset);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 void Effect_DustScatter_Update(DrawEffect *effect) {

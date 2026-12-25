@@ -282,11 +282,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             self->subStep++;
         case 1:
             Item_RenderFlyingFromKart(self, w->gabyou, 1, 0.8f, 0.5235987f, 1.0f);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -314,8 +310,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->groundY = self->position.y - w->groundY;
             if (self->kind != ITEM_BLACK_KOURA) {
@@ -372,8 +367,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             if (hit == 2) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -390,8 +384,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             GreenShell_StopRollSE(w);
             Item_React(self, 3);
             return;

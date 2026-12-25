@@ -1,4 +1,5 @@
 #include <dolphin/gx/GXEnum.h>
+#include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
 #include "game/AnimState.h"
 #include "game/types/HSD_JObj.h"
@@ -212,8 +213,7 @@ static inline void Mtx44_TransformVec3_ByValue__KartBurstShard_SpawnSet(Vec *out
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 /* ---- CarrotItemEffect_Render.c ---- */
-extern void *HSD_CObjGetCurrent(void);
-extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
+#include "sysdolphin/baselib/cobj.h"
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInvalidate(int state);
 extern void GXLoadPosMtxImm(void *mtx, int id);
@@ -1436,11 +1436,7 @@ void CarrotItemEffect_Update(ItemObject *self)
         self->common.timers[0] = 0;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->common.target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
         SpriteSlot_Container_Free((ItemObject *)self);

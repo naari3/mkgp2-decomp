@@ -29,8 +29,7 @@ void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXTrans(Mtx m, float x, float y, float z);
 void PSMTXRotRad(Mtx m, char axis, float rad);
 #include "game/LUT_Trig.h"
-unsigned char PreloadResource(int id);
-int ReleaseResource(int id);
+#include "game/SpriteHandle.h"
 #include "game/texPalette.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/EnemyItemTable.h"
@@ -974,7 +973,6 @@ void PSMTXCopy(const float (*)[4],FaceMtx);
 void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
-unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2);
 #include "game/clNormal3D.h"
 }
 

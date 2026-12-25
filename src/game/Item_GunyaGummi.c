@@ -212,8 +212,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         break;
     case 1:
     case 2:
-        w->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &w->target);
         if (hit == 1) {
             w->directHit = 1;
         } else {
@@ -264,14 +263,11 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     Vec sePos;
     Vec wallVec;
     Vec sePos2;
-    float range;
-    float speedCap;
     int collision;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         posCopy = self->position;
         ItemObject_GetGroundTypeAt((Vec *)&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -282,9 +278,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-    Item_AccelClampVelocity(self, speedCap, range);
+    Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
     Item_DecayVelocityScalar(self, 2.0f);
     collision = ItemCollision_Check(self);
@@ -296,8 +290,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         if (collision == 2) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         if (collision == 1) {
             sub->directHit = 1;
         } else {
@@ -414,11 +407,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
             Matrix4_Multiply(m, scale, m);
             DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
         }
-        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, w->driver);
         switch (w->launch) {
         case 1:
             self->sprite.animated = 1;

@@ -1,5 +1,7 @@
 /* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -146,7 +148,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     Vec localVel;
     Vec sePos4;
     Vec sePos7;
-    float range;
     float speedCap;
     int collision;
     DrawEffect *e;
@@ -168,9 +169,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
-    Item_AccelClampVelocity(self, speedCap, range);
+    Item_AccelForClass(self, 12.0f, 17.0f);
     Item_DecayVelocityScalar(self, 3.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
@@ -440,11 +439,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->driver);
     if (sub->timers[2] == 0 && (KART_FLAGS(sub->driver) & 0x0000040000000000ULL) == 0) {
         sub->timers[0] = 0;
     }

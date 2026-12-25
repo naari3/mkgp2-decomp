@@ -60,7 +60,7 @@ void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float fram
 typedef float Mtx[3][4];
 
 extern void __assert(char *, int, char *);
-extern HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
+#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void Mtx_TransposeToMtx44(float *dst, const Mtx src);
@@ -162,8 +162,6 @@ void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, struct KartDriver
 /* ---- SpriteSlot_SetMatrixSourceEnabled_WithReseed.c ---- */
 /* Reseed through the same animation setter used by SpriteSlot_TickAnim. */
 
-extern int Object_BindMatrixSource(struct clNormal3D *self, float (*mtx)[4], struct HSD_JObj *jobj);
-extern void Object_ClearAnimBinding(struct clNormal3D *);
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(SpriteSlot *slot, signed char enabled)
 {
     if (enabled) Object_BindMatrixSource(slot->object, slot->matrix, 0);
@@ -202,8 +200,6 @@ void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x,
 /* ---- SpriteSlot_SetJointVisibilityByName.c ---- */
 /* Show or hide a named joint of the slot's object. */
 
-extern void JObj_Show(struct clNormal3D *object, struct HSD_JObj *jobj, int flag);
-extern void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 
 void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int flag, signed char hide)
 {
@@ -224,9 +220,6 @@ void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int
 /* ---- SpriteSlot_SetTransform.c ---- */
 /* Sprite-slot vector setters pass their vectors by value. */
 
-extern void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
-extern void JObj_SetRotationQuat(struct clNormal3D *, float, float, float);
-extern void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 
 static inline void position_xyz__SpriteSlot_SetTransform(struct clNormal3D *joint, float x, float y, float z)
 {
@@ -319,7 +312,6 @@ void SpriteSlot_SetPositionFromVec(SpriteSlot *self, const Vec3 *v)
 /* ---- SpriteSlot_Destroy.c ---- */
 /* Destroy a sprite slot's object. */
 
-extern void Object_DtorWithGXSync(void *object, int del);
 
 void SpriteSlot_Destroy(SpriteSlot *self)
 {
@@ -335,9 +327,6 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 
 extern struct clDrawManager *g_drawManager;
 extern void SpriteSlot_Render(void *object);
-extern void Object_SetColorRGBA(struct clNormal3D *object, int joint, float r, float g, float b, float a);
-extern void JObjTree_TranslateAndMul(struct clNormal3D *object, float u, float v, struct HSD_JObj *jobj);
-extern int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);
 extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj,
@@ -368,7 +357,6 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
 
 /* ---- SpriteSlot_Render.c ---- */
 struct clNormal3D;
-extern void Object_RenderJObjTree(struct clNormal3D *object, int flags); /* SpriteSlot_Render is a draw callback: the model comes as void * */
 
 void SpriteSlot_Render(void *object)
 {
@@ -378,9 +366,6 @@ void SpriteSlot_Render(void *object)
 /* ---- SpriteSlot_TickAnim.c ---- */
 /* Advance a sprite slot through its model animation and apply the frame. */
 
-extern void Object_StartAnim(struct clNormal3D *m, float a, float b, float c);
-extern int clNormal3D_Exec(struct clNormal3D *self);
-extern void Object_DriveAnimMatrix(struct clNormal3D *m);
 
 static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot)
 {

@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/MtxTranslationInline.h"
 #include "game/KartItem.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
@@ -51,8 +52,7 @@ struct FireFuncs {
 
 extern "C" {
 void __assert(const char *file, int line, const char *cond);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
+#include "sysdolphin/baselib/jobj.h"
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 float PSVECSquareMag(Vec3f *v);
@@ -306,9 +306,7 @@ void clDNBress::Breathe() {
         HSD_JObjSetupMatrix(jobj);
         float(*m)[4] = jobj->mtx;
         PSMTXMultVecSR(m, &dir, &dir);
-        pos.x = m[0][3];
-        pos.y = m[1][3];
-        pos.z = m[2][3];
+        Mtx_GetTranslation(&pos, m);
         SoundMgr_SetPos(0x44, &pos);
     }
     Tick();

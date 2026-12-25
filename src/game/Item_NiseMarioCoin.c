@@ -94,8 +94,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 
     switch (self->subStep) {
     case 0:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         w->timers[0] = 900;
         w->timers[1] = 0;
         w->timers[2] = 10;
@@ -215,11 +214,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
         Matrix4_PreMultiplyRotY(self->rotation.y, m0, m0);
         Matrix4_Multiply(m1, m0, m1);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m1);
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
         switch (sub->launch) {
         case 1:
             self->sprite.animated = 1;

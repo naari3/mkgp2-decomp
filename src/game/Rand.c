@@ -1,6 +1,6 @@
 /* ---- Rand.c ---- */
 extern unsigned short rand(void);
-extern void srand(int seed);
+extern void srand(unsigned int seed);
 #include "game/Debug.h"
 
 /* Rand_SetSeedDebug reseeds only while this is set (.sdata). */

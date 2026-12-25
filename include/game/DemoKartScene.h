@@ -104,7 +104,7 @@ void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
 void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
 void KartDriver_RenderTimed(KartDriver *driver, int a, int b);
-void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
+int RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
 void VisualEffectHolder_Dtor(TornadoEffect *t, int del);
 void DrawEffect_TickAndCull(void);

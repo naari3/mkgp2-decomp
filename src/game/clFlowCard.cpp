@@ -104,15 +104,13 @@ extern PlayerData g_playerData;
 
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
-void TexMgr_SetTextureW(TextManager *t, const char *s, ...);
+#include "game/TextRenderer_Draw.h"
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
 
 
-void CoinCounter_Update(CoinCounter *v);
-void CoinCounter_Draw(CoinCounter *v);
-void CoinCounter_Show(CoinCounter *v);
+#include "game/ContinueScene.h"
 #include "game/TimerDisp.h"
 
 
