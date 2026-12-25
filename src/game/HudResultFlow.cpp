@@ -5,11 +5,9 @@
  * The compiler emits the primary/secondary vtables and destructor thunk. */
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType01.h"
-extern "C" {
-clSceneInterface *clCSSceneAccoladeTA_Create();
-clSceneInterface *clRsContinueTA_Create();
+#include "game/clCSSceneAccoladeTA.h"
+#include "game/SceneRoleTransitions.h"
 #include "game/CoinMilage.h"
-}
 clResultType01::clResultType01() {
     CalcEarnedCoins();
     if (g_raceEnded == 1) this->state=RESULT_ACCOLADE;

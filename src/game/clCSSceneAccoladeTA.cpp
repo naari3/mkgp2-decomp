@@ -113,7 +113,7 @@ void AccoladeTA_PoolTail() {
 }
 
 #include "game/CoinContinueInline.h"
-extern "C" clCSSceneAccoladeTA *clCSSceneAccoladeTA_Create(void) {
+extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) {
     return new clCSSceneAccoladeTA;
 }
 void clCSSceneAccoladeTA::Destroy() {

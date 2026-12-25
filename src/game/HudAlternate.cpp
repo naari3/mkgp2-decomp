@@ -5,9 +5,7 @@
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType02.h"
 #include "game/clFlow.h"
-extern "C" {
-clSceneInterface *clRsContinueBT_Create();
-}
+#include "game/SceneRoleTransitions.h"
 clResultType02::clResultType02() {
     state=RESULT_ACCOLADE;
     Enter(state);
