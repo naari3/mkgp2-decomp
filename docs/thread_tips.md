@@ -12654,3 +12654,10 @@ with nothing else changed, and the variables of the inlined function are its
 own again. The sign to look for: a loop over the three components came within
 8 lines (only the operand order differed, which plain statements keep and a
 loop does not). `++dst` as a statement of its own is not the same (82 lines).
+
+Same day, clDNStartDino.cpp: a local that is changed by its own value
+(`v = v * s;`, `v *= s;`) is not folded into its use either, unlike one that is
+set once. Its product stays in the local's register; `v = s * v;` or a cast on
+the product, `v = (float)(v * s);`, gives it a new one, and only the cast keeps
+the operand order. Try "loaded into a local, then scaled in place" wherever a
+volatile read keeps a component in a register of its own.
