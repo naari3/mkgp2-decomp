@@ -13060,6 +13060,16 @@ what is known:
   deferred,noauto, plain auto and plain noauto alike, and dropping the
   explicit `clMnTaskManager() {}` changes nothing; the target has the
   derived name before the base name (lane 3, 12-25).
+  Not two files at MsgPopup_GetBadge (lane 3, 12-25, tried on the fable
+  thread's hint): a unit for the message tables and their lookups
+  (0x80202CC0..0x80202F54, .rodata 0x803C0390.., .sdata2 0x806DA910..)
+  compiles byte-identical on its own, but the functions in front of it,
+  clMnLabelManager_Free/Load, `delete` the clMnTaskManager and so emit its
+  weak destructor chain (clYTaskManager, list, auto_ptr, clFloatCounter...);
+  in the target those copies sit in clMnPopup's .text, so Free/Load share
+  the unit with clMnPopup, and the tables between them do too. Moved into
+  clMnLabel instead, the copies land in clMnLabel and its .sdata2 gets two
+  doubles in front.
 - cLNormal3DWrap.cpp (lane 3, 12-25): in address order with plain `-inline
   auto` and no pragma, text and data match but the two class-name strings
   come out base first ("clNodeManager<char *, clNormal3D *>", then
