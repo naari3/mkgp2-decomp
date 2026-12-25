@@ -9,9 +9,7 @@ void ItemObject_NullTick(struct ItemObject *self) {
  *   +0x4: remap (hit context) id
  *   +0x8: dest item id
  */
-#include "game/types/ItemAliasEntry.h"
-
-extern ItemAliasEntry g_itemAliasTable[156];
+#include "game/ItemClassTable.h"
 
 int ItemAlias_SourceToDest(int srcId) {
     ItemAliasEntry *p;
