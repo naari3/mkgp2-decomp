@@ -87,20 +87,12 @@ static inline HSD_DObj *DObjNext(HSD_DObj *d) {
     return 0;
 }
 
-static inline HSD_JObj *JObjChild(HSD_JObj *j) {
-    return j == 0 ? 0 : j->child;
-}
 
-static inline HSD_JObj *JObjNext(HSD_JObj *j) {
-    return j == 0 ? 0 : j->next;
-}
 
-static inline HSD_JObj *JObjParent(HSD_JObj *j) {
-    return j == 0 ? 0 : j->parent;
-}
 
 
 #include "game/types/ShadowCaster.h"
+#include "game/JObjNav.h"
 
 extern "C" {
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
@@ -134,20 +126,20 @@ void Caster::InsertDObjs() {
                         }
                     }
                 }
-                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = JObjChild(jobj))) {
+                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
                     depth++;
                     goto advance;
                 }
             }
-            if (depth <= 0 || !(next = JObjNext(jobj))) {
+            if (depth <= 0 || !(next = HSD_JObjGetNext(jobj))) {
                 do {
-                    next = JObjParent(jobj);
+                    next = HSD_JObjGetParent(jobj);
                     depth--;
                     if (!next) {
                         break;
                     }
                     jobj = next;
-                } while (!(next = JObjNext(jobj)));
+                } while (!(next = HSD_JObjGetNext(jobj)));
                 if (depth <= 0) {
                     break;
                 }
@@ -202,20 +194,20 @@ void Caster::CollectProxies() {
                         p->next = proxy;
                     }
                 }
-                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = JObjChild(jobj))) {
+                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
                     depth++;
                     goto advance;
                 }
             }
-            if (!(next = JObjNext(jobj))) {
+            if (!(next = HSD_JObjGetNext(jobj))) {
                 do {
-                    next = JObjParent(jobj);
+                    next = HSD_JObjGetParent(jobj);
                     if (!next) {
                         break;
                     }
                     jobj = next;
                     depth--;
-                } while (!(next = JObjNext(jobj)));
+                } while (!(next = HSD_JObjGetNext(jobj)));
             }
         advance:
             jobj = next;

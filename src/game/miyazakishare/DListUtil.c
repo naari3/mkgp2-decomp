@@ -771,9 +771,6 @@ static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, B
     }
     return 0;
 }
-static inline HSD_JObj *GetChild__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->child; }
-static inline HSD_JObj *GetNext__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->next; }
-static inline HSD_JObj *GetParent__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->parent; }
 static inline HSD_DObj *DNext__DList_Bounds(HSD_DObj *p) { return p ? p->next : 0; }
 static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out, DListVtxEntry *entries) {
     int i;
@@ -819,6 +816,7 @@ static inline void ShiftWindow__DList_WorldQuads(Vec *older, Vec *newer, Vec *he
     ReadQuadPosition__DList_WorldQuads(p, head + 2, g_dlistVtxAttrs);
 }
 #include "game/JObjInline.h"
+#include "game/JObjNav.h"
 
 static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec *out) {
     int i;
@@ -1280,20 +1278,20 @@ int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max) {
             for (dobj=HSD_JObjGetDObj(jobj); dobj; dobj=DNext__DList_Bounds(dobj))
                 DObj_ExtendBounds(jobj,dobj,min,max);
             if (!(HSD_JObjGetFlags(jobj) & 0x1000)) {
-                next=GetChild__DList_Bounds(jobj);
+                next=HSD_JObjGetChild(jobj);
                 if (next) { ++depth; goto advance; }
             }
         }
         if (depth > 0) {
-            next=GetNext__DList_Bounds(jobj);
+            next=HSD_JObjGetNext(jobj);
             if (next) goto advance;
         }
         do {
-            next=GetParent__DList_Bounds(jobj);
+            next=HSD_JObjGetParent(jobj);
             --depth;
             if (!next) break;
             jobj=next;
-            next=GetNext__DList_Bounds(jobj);
+            next=HSD_JObjGetNext(jobj);
         } while (!next);
         if (depth <= 0) break;
 advance:

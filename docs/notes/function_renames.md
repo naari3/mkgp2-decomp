@@ -1650,6 +1650,14 @@ fail on the same number of hunks as before (2, 3, 2, 3, 3, 2);
 clCSScenePlayDemo.cpp, clFlowItem.cpp and clFlowTitle.cpp still apply.
 No patch names one of the old accessors.
 
+## Joint tree accessor copies folded (12-25 00:08Z, fable thread)
+
+Inline functions only. ShadowTree.cpp `JObjChild` / `JObjNext` /
+`JObjParent` and miyazakishare/DListUtil.c `GetChild__DList_Bounds` /
+`GetNext__DList_Bounds` / `GetParent__DList_Bounds` are gone; both call
+`HSD_JObjGetChild` / `HSD_JObjGetNext` / `HSD_JObjGetParent` from
+game/JObjNav.h. The port patches neither file.
+
 ## By-value helpers moved to include/game/byvalue/ (12-24 23:05Z, fable thread)
 
 No function was renamed or moved. 60 units under src/game lost their own

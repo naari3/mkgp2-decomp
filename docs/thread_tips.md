@@ -7023,6 +7023,18 @@ adjacent, is the home.
   on the same section hashes; the same for written-out reads, one
   singleton at a time per unit.
 
+## The two forms of the joint tree accessors (12-25 00:08Z, fable thread)
+
+- game/JObjNav.h has `return jobj == 0 ? 0 : jobj->child;` (next, parent
+  the same). ShadowTree.cpp and DListUtil.c had that form under their own
+  names and use the header now.
+- Seven units (clKPThunder, clKPTrap, clPCFruit, clPCGrass, clRBBubble,
+  clRBSatellite, clRBShootingStar) write `if (jobj == 0) return 0;
+  return jobj->child;`. That is another inline: with the header's form
+  every one of them differs. They keep their copies; do not retry
+  JObjNav.h there. A second header with the if form would be the way to
+  fold those.
+
 ## By-value helpers in one header each (12-24 23:05Z, fable thread)
 
 - The triple `extern void X(..., Vec *, ...); static inline void
