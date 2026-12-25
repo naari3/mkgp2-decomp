@@ -196,11 +196,12 @@ ScrollEntry g_scrollListEntries[6] = {
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
-extern void *__vt__13clHidaka_base[];
+extern void *__vt__13clHidaka_base[]; /* clHidaka_base's vtable by its link name */
 int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
 signed char g_scrollListInit;
+/* no source unit defines these two yet (.bss 0x8063825C) */
 extern PaletteSet g_dbgAkabeiPalette;
 extern PaletteSet g_dbgJoutyuuPalette;
 }
@@ -218,8 +219,9 @@ typedef struct SceneJoint {
 #include "game/types/DbgParticle.h"
 
 extern "C" {
-extern void ModelView_Draw(DbgModel *p);
+extern void ModelView_Draw(DbgModel *p); /* clCSSceneAccolade.cpp's; no header declares it */
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
+/* the GX headers take enums; this unit passes ints */
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
 extern void GXSetCullMode(int a); /* dolphin/gx/GXCull.h declares it with other types than this unit uses */
@@ -245,7 +247,7 @@ extern char g_dbgParticleUsed[500];
 #include "game/types/TEXHeader.h"
 
 extern "C" {
-extern void GXSetBlendMode(int a, int b, int c, int d);
+extern void GXSetBlendMode(int a, int b, int c, int d); /* GX enums in dolphin/gx; this unit passes ints */
 extern void GXSetNumTexGens(int n); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
 extern void GXSetTexCoordGen2(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
 extern void GXSetNumChans(int n); /* dolphin/gx/GXLighting.h declares it with other types than this unit uses */

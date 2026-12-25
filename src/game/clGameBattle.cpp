@@ -186,7 +186,7 @@ void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definiti
 #include "game/SpriteHandle.h"
 #include "game/clEnemyParam.h"
 #include "game/singleton/RankLog.h"
-long long OSGetTime(void);
+long long OSGetTime(void); /* with game/os_time.h and dolphin/vi/vifuncs.h in place of this and VIWaitForRetrace, extab_renumber reports RISKY */
 
 /* Small getters: their results are inline temps, numbered above every optimizer
  * temp, so they are coloured first (cc takes r20 in the car loop; row keeps r4). */
@@ -589,13 +589,13 @@ extern unsigned char g_lapChangePending;
 void VSMode_Init(void *self);
 #include "game/DrawEffectPool.h"
 #include "game/Rand.h"
-void ReplayRandCursor_Reset(REG_ARGS1(void *self));
+void ReplayRandCursor_Reset(REG_ARGS1(void *self)); /* Rand.c's register-argument entry; game/Rand.h does not declare it */
 #include "game/PlayStats.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
 #include "game/ISESlot.h"
-void VIWaitForRetrace(void);
+void VIWaitForRetrace(void); /* see OSGetTime */
 #include "game/TCPConn.h"
 #include "game/AIItemSlot.h"
 #include "game/ThinkBoxCreate.h"
@@ -614,7 +614,7 @@ extern void VfxSlotMgr_Update(VsVec *, VsVec *);
 static inline void VfxSlotMgr_Update_ByValue(VsVec position, VsVec target) { VfxSlotMgr_Update(&position, &target); }
 #undef VfxSlotMgr_Update
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-void HitMessageOverlay_FrameUpdate(void);
+void HitMessageOverlay_FrameUpdate(void); /* defined returning int; game/HitMessageOverlay.h does not declare it */
 
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
