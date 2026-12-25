@@ -151,7 +151,7 @@ void CupRoundTable_GetInstance();
 void JobRunner_GetInstance();
 void SetTableVariant(int);
 void SpriteHandle_ResetAll();
-void clRom_PurgeAll();
+#include "game/clRom.h"
 void __dt__11clJobRunnerFv(void *, int);
 }
 #include "game/FlowScene.h"
@@ -239,7 +239,6 @@ extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
 void PcbLink_Destroy();
 void SpriteHandle_ResetAll();
-void clRom_PurgeAll();
 #include "game/PCBCheck.h"
 void SyncSlot_Reset();
 unsigned char PreloadResource(int);
@@ -394,7 +393,6 @@ extern "C" InputState *g_pInputState;
 int ReleaseResource(int id);
 void FlowCoinDisplay_Show(int arg);
 void SpriteHandle_ResetAll(void);
-void clRom_PurgeAll(void);
 }
 clFlow::~clFlow() {
     ReleaseResource(0x186E);
@@ -465,7 +463,6 @@ void CGameCoin_ProcessInput(InputState *);
 void CardSession_Step();
 void GXDrawDone();
 void SpriteHandle_ResetAll();
-void clRom_PurgeAll();
 
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);

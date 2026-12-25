@@ -235,7 +235,6 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
  * rightArrow and stats[3]. */
 
 extern "C" {
-extern void clRom_PurgeAll(void);
 extern int ReleaseResource(int id);
 
 
