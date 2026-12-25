@@ -2001,7 +2001,7 @@ static s32 __THPGetBit(THPFileInfo* info)
 done:
     return b;
 }
-#pragma pop
+#pragma pop /* end of the __THPGetBit settings */
 
 /* The handlers above use the external declaration when forming addresses. */
 THPPerfRec THPDec_bss_806A4A40[10];
