@@ -62,11 +62,11 @@ struct ItemStateBlock {
     int curItemId;              /* 0x8 */
     int activeId;               /* 0xc */
     int activeFlag;             /* 0x10 */
-    int TryStart(int itemId, void *arg);
-    int TryStartByCategory(int itemId, void *arg);
-    void Explosion(int idx, const void *arg);
-    void Trap(int idx, void *arg);
-    void Projectile(int idx, void *arg);
+    int TryStart(int itemId, void *source);
+    int TryStartByCategory(int itemId, void *source);
+    void Explosion(int idx, const void *source);
+    void Trap(int idx, void *source);
+    void Projectile(int idx, void *source);
     inline void ClearActive();
     inline int GetCurItemId() const;
     inline void CancelCurItem();
