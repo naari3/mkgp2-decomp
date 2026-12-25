@@ -12,7 +12,7 @@
 #include "game/types/TEXPalette.h"
 
 extern "C" {
-extern int g_texPaletteHeap;
+#include "game/extlib.h"
 unsigned int g_texPaletteTotalLoadedSize;
 #include "game/OSAlloc_Game.h"
 /* 1: palette files are compressed */
