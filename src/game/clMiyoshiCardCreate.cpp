@@ -94,7 +94,6 @@ struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 #include "game/card_save_trigger.h"
-extern PlayerData g_playerData;
 }
 extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {

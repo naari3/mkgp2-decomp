@@ -40,7 +40,6 @@ inline FlowChildOwner::~FlowChildOwner() throw() { delete payload; }
 struct WeightedEntry { int id, weight; };
 
 extern "C" {
-extern PlayerData g_playerData;
 #include "game/clGame.h"
 #include "game/MenuInputEnable.h"
 

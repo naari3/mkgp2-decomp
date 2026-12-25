@@ -138,7 +138,6 @@ float g_tierCursorPosTable[13][2] = {
 
 #include "game/types/InputState.h"
 extern "C" {
-extern PlayerData g_playerData;
 struct InputManager;
 #include "game/InputMgr.h"
 }

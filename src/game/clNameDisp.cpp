@@ -30,7 +30,6 @@
 #include "game/clGame.h"
 
 extern "C" {
-extern PlayerData g_playerData;
 void CardName_ReleaseTexture();
 int TextRenderer_GetInstance();
 void TextRenderer_Draw(int, TextManager *, int);

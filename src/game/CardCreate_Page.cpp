@@ -1092,7 +1092,6 @@ struct CardCreateState {
 };
 extern "C"{
 
-extern PlayerData g_playerData;
 #include "game/MemoryManager_Alloc.h"
 #include "game/WrapInRange.h"
 

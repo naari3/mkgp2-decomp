@@ -258,7 +258,6 @@ extern const int g_coinMilestoneCharas[13];
 extern const int g_coinMilestoneTickets[10];
 extern const int g_coinTicketAnimIds[10];
 
-extern PlayerData g_playerData;
 extern int g_extraCoinsToAdd;
 extern int extraBattleBonus;
 extern int battleBonus;

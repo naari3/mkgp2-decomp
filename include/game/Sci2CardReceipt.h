@@ -28,7 +28,6 @@ extern unsigned char g_registerReceiptPending;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
 extern int g_receiptHighlightLine;
-extern PlayerData g_playerData;
 
 #include "game/Sci2CardFailCode.h"
 

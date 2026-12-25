@@ -93,7 +93,6 @@ extern int g_maxCoins;
 
 #include "game/types/RankEntry.h"
 
-extern PlayerData g_playerData;
 PlayerData g_playerDataAtRaceStart;
 
 extern RankEntry *RaceResult_GetRankEntry(int i);

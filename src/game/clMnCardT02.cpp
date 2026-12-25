@@ -11,7 +11,6 @@ void MsgPopup_Close();
 extern "C" {
 unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;
-extern PlayerData g_playerData;
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
 #include "game/card_save_trigger.h"

@@ -86,7 +86,6 @@ struct Int5 {
 
 extern "C" {
 #include "game/MenuInput.h"
-extern PlayerData g_playerData;
 #include "game/types/FlashFx.h"
 int rand(void);
 double cos(double x);

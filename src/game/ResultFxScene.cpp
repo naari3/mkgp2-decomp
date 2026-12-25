@@ -32,7 +32,6 @@ extern int Cup_GetName(int id, int lang);
 extern "C" {
 
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
-extern PlayerData g_playerData;
 }
 
 static const int s_unk_80360538[3] = {0, 0, 0};

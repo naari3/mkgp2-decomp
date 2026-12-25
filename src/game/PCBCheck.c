@@ -69,7 +69,6 @@ int g_bootPcbCheckFrames;              /* boot check countdown, 3600 frames */
 float g_pcbSyncPhaseTimers[2];         /* seconds left: [0] phase 1 (15 s), [1] phase 5 (20 s) */
 long long g_pcbSyncPhaseStartTime;     /* OSGetTime when phase 5 began counting */
 extern BroadcastSlot g_pcbBroadcastSlot;
-extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
@@ -1163,7 +1162,6 @@ void PCBComm_SetEntryPressed(void) {
 
 /* ==== PCBCommSnapshot.c ==== */
 
-extern PlayerData g_playerData;
 
 /* The caller supplies an extra mode argument; the observed callee ignores it. */
 #include "game/PlayerDataCard.h"

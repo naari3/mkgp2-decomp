@@ -13,7 +13,6 @@ extern "C" {
 unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one RoundResult */
 extern int g_finalRacePosition;
 #include "game/types/PlayerData.h"
-extern PlayerData g_playerData;
 #include "game/Debug.h"
 void *memset(void *dst, int c, unsigned long n);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);

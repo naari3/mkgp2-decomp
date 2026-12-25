@@ -35,7 +35,6 @@ typedef clInputInterface InputPlayer;
 #include "game/types/SpritePairOwner.h"
 
 extern "C" {
-extern PlayerData g_playerData;
 #include "game/MenuInput.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);

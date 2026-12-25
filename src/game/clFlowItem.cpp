@@ -86,7 +86,6 @@ static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f}
 static const int choiceResources[3] = {0x1424, 0x1423, 0x1425};
 
 extern "C" {
-extern PlayerData g_playerData;
 /* s32 (long) in the original: the conversion into the int local gives
  * RefillItem a fresh read that keeps the selection stores in order. */
 extern long g_characterId;

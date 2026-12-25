@@ -91,4 +91,13 @@ struct PlayerData {
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];
 
+/* The record of the card in play (clGame.c). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern PlayerData g_playerData;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_TYPES_PLAYERDATA_H */

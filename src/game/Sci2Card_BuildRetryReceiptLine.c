@@ -121,7 +121,6 @@ extern unsigned char g_registerReceiptPending;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
 extern int g_receiptHighlightLine;
-extern PlayerData g_playerData;
 static inline void Sci2Card_SetFailCode(void) {
     Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;

@@ -71,7 +71,6 @@ extern int g_playerKartSlot;
 extern void *g_raceRenderTarget;
 extern class clCarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
-extern PlayerData g_playerData;
 extern PathManager *g_pathManager;
 extern unsigned char g_lakituDropOrderIssued;
 extern clObjCollChecker *g_objCollChecker;
