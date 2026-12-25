@@ -43,7 +43,7 @@ void SpriteHandle_ResetAll();
 #include "game/types/reg_args.h"
 void EnemyItemDegu_ResetItemCycle();
 void ReplayRandCursor_Reset(REG_ARGS1(void *)); /* the callee ignores its parameter */
-void srand(unsigned int);
+void srand(unsigned int seed);
 void Rand_SetSeedDebug(int);
 unsigned char RandSeedDebug_SetEnable(unsigned char);
 #include "game/clGame.h"

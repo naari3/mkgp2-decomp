@@ -3151,3 +3151,4 @@ callers stay void *.
 2026-12-25 (lane 1): MenuInput_GetDir: 1 declaration(s) now take the definition's form `int MenuInput_GetDir(void)`; kept as they were (the definition's form changes their code or does not compile there): clMnCardT00.cpp, clMnCardT02.cpp.
 2026-12-25 (lane 1): DList_SetupVtxLayout: 3 declaration(s) now take the definition's form `void DList_SetupVtxLayout(VtxDesc *verts)` (all of them).
 2026-12-25 (lane 1): Course_GetPreviewAnimId: 2 declaration(s) now take the definition's form `short Course_GetPreviewAnimId(int cup, int round, int second)`; kept as they were (the definition's form changes their code or does not compile there): clFlowGpPlease.cpp.
+2026-12-25 (lane 1): srand: 2 declaration(s) now take the definition's form `void srand(unsigned int seed)` (all of them).
