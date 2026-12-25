@@ -7119,6 +7119,11 @@ before), then tools/fix_at_keys.py on the users and a full link:
   unit's declarations, just before the function that uses them. Passing
   the camera to fold `SetActiveCamera(0, shadow); g_raceCamera = shadow;`
   as well changes every unit (the member is read again after the call).
+- Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
+  clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
+  second inline in game/RaceGameTeardown.h. Each unit's .text and section
+  sizes stay, but main.dol changes (161 misplaced data keys), even with
+  the inline only defined and not called.
 - Left: clDNStartDino's jobj inlines assert with the lbl_806DB574 strings
   of an autodata unit (a literal adds a string); mapeffect's
   JObjSetupMatrix has no assert; Draw2D's PackColor takes unsigned char;
