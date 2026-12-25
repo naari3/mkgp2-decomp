@@ -11,7 +11,7 @@
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"

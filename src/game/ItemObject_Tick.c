@@ -275,7 +275,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);

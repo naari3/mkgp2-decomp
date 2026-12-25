@@ -31,7 +31,7 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Vec2_RotateY(Vec *, Vec *, float);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);

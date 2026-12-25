@@ -31,7 +31,7 @@ void SpriteSlot_SetScale(SpriteSlot *slot, float scale)
  * the resulting frame to the model. The same body is inlined into
  * SpriteSlot_TickAnim (see SpriteSlot_TickAnim.c). */
 
-void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, signed char anim, float frame)
+void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float frame)
 {
     SpriteSlot_SetAnimFrame(slot, anim, frame);
 }
