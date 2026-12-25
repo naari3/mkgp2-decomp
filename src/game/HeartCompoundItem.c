@@ -33,9 +33,9 @@ extern double sin(double x);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemSpriteInline.h"
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else

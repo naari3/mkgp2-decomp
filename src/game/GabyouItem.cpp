@@ -49,7 +49,7 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec worl
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 struct SpriteSlot;
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 ItemObject *ItemObject_AllocGabyou();
 void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
@@ -112,7 +112,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
-void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 void Item_DecayVelocityScalar(struct ItemObject *, float);

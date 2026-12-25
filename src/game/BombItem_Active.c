@@ -15,8 +15,8 @@ static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 #include "game/DrawEffectItemFx.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame);
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
@@ -62,7 +62,7 @@ extern void JointByName_GetWorldPosition(Vec *, struct SpriteSlot *, const char 
 static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char *name) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, holder, name); return port_ret; }
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 

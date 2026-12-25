@@ -31,7 +31,7 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Vec2_RotateY(Vec *, Vec *, float);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
@@ -272,7 +272,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern int ItemAlias_HitRemapLookup(int srcId);
 extern float Vec3_ToYaw(Vec *);
 #include "game/byvalue/Item_BounceOffWall.h"
@@ -439,7 +439,7 @@ extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec
 static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(struct DrawEffect *a0, Vec a1, float a2, float a3) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(a0, &a1, a2, a3); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
 #else
