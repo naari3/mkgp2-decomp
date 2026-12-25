@@ -2,6 +2,7 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
@@ -31,10 +32,7 @@ static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        sub->u14.tether = 0.0f;
-        sub->u18.tetherScale = self->scale;
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;

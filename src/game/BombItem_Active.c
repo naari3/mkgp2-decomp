@@ -90,10 +90,7 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        work->u14.tether = 0.0f;
-        work->u18.tetherScale = item->scale;
+        Item_BeginReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale);
         item->step++;
         /* fall through */
     case ITEM_STEP_RUN:

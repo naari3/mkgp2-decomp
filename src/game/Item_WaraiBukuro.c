@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -96,10 +97,7 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        w->u14.tether = 0.0f;
-        w->u18.tetherScale = self->scale;
+        Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
         Item_StartSpriteAnim(self, 0);
         self->step++;
     case ITEM_STEP_RUN:

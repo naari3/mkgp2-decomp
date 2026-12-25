@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
@@ -84,10 +85,7 @@ static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        context->u14.tether = 0.0f;
-        context->u18.tetherScale = item->scale;
+        Item_BeginReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale);
         ++item->step;
         break;
     case ITEM_STEP_RUN:
