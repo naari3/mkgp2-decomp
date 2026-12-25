@@ -94,8 +94,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 
     switch (self->subStep) {
     case 0:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         w->timers[0] = 900;
         w->timers[1] = 0;
         w->timers[2] = 10;

@@ -198,8 +198,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.height, 0);

@@ -95,8 +95,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             sub->timers[0] = 60;
             sub->timers[1] = 0;
             self->subStep++;

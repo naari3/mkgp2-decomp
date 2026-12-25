@@ -168,8 +168,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;

@@ -24,6 +24,13 @@ static inline void Item_HitOff(ItemObject *item)
     item->hitState = ITEMHIT_OFF;
 }
 
+/* Arm the item out on the course: start hitting and cast a shadow. */
+static inline void Item_HitOnWithShadow(ItemObject *item)
+{
+    Item_HitOn(item);
+    item->sprite.castShadow = 1;
+}
+
 /* The hit is over: keep the kart the tracker was locked on in `target`,
  * then give the lock back and stop hitting. */
 static inline void Item_HitOffKeepTarget(ItemObject *item, struct KartDriver **target)

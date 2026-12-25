@@ -287,8 +287,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             posCopy = self->position;
             ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;

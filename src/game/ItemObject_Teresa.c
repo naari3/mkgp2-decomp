@@ -304,8 +304,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);

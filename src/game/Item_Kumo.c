@@ -518,8 +518,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);

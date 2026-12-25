@@ -333,8 +333,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
     case 2: {
         switch (item->subStep) {
         case 0:
-            Item_HitOn(item);
-            item->sprite.castShadow = 1;
+            Item_HitOnWithShadow(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 5, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             ItemObject_GetGroundTypeAt(item->position, &context->u14.t, 0);

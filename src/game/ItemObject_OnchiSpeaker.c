@@ -338,8 +338,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
     case 2:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(item);
-            item->sprite.castShadow = 1;
+            Item_HitOnWithShadow(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             SetLaunchGround(item, state);

@@ -268,8 +268,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[0] = 300;

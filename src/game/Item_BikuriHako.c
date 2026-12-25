@@ -59,8 +59,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
     switch (self->subStep) {
     case 0:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         sub->timers[0] = 900;
         sub->timers[1] = 0;
         sub->timers[2] = 10;

@@ -314,8 +314,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->groundY = self->position.y - w->groundY;
             if (self->kind != ITEM_BLACK_KOURA) {

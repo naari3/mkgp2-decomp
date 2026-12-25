@@ -182,8 +182,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             w->timers[0] = 10;
             w->timers[1] = 0;
             self->subStep++;

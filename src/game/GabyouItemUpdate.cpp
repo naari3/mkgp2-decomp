@@ -168,8 +168,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
     case 2:
         switch (item->subStep) {
         case 0:
-            Item_HitOn(item);
-            item->sprite.castShadow = 1;
+            Item_HitOnWithShadow(item);
             context->timers[0] = 900;
             context->timers[1] = 0;
             ++item->subStep;

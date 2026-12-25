@@ -172,8 +172,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
             w->timers[0] = 900;

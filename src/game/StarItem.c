@@ -443,8 +443,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     case 2:
         switch (item->subStep) {
         case 0:
-            Item_HitOn(item);
-            item->sprite.castShadow = 1;
+            Item_HitOnWithShadow(item);
             groundPos = item->position;
             ItemObject_GetGroundTypeAt(&groundPos, &work->u14.groundY, 0);
             work->u14.groundY = item->position.y - work->u14.groundY;

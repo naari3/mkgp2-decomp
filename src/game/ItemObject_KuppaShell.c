@@ -172,8 +172,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
     case 2:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             w->timers[0] = 600;
             w->timers[2] = 0;
             w->timers[1] = 0;

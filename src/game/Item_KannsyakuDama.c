@@ -131,8 +131,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
                                        g_kannsyakuDamaPieceBends[self->variant].a);
         Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].b);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         sub->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
         sub->timers[1] = 0;

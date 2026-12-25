@@ -671,8 +671,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->u14.height, 0);
             w->u14.height = self->position.y - w->u14.height;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);

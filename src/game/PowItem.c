@@ -272,8 +272,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            Item_HitOn(self);
-            self->sprite.castShadow = 1;
+            Item_HitOnWithShadow(self);
             sub->timers[0] = 0x384;
             sub->timers[1] = 0;
             sub->timers[2] = 0;

@@ -269,8 +269,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         posCopy = self->position;
         ItemObject_GetGroundTypeAt((Vec *)&posCopy, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
