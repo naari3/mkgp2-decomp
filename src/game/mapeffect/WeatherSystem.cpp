@@ -17,7 +17,6 @@
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 extern "C" {
-extern KartDriver *RaceSlot_GetDriverPtr(int);
 #include "game/KartItem.h"
 extern void PSMTXCopy(const float *, float *);
 extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
