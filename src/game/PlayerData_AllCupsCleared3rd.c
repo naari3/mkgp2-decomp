@@ -1,4 +1,6 @@
 #include "game/PlayerDataProgressPrivate.h"
+#define ALLCUPSCLEARED3RD_INT
+#include "game/PlayerData_AllCupsCleared3rd.h"
 
 int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc) {
     int i;
