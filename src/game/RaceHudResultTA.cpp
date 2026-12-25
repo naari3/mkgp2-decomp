@@ -48,13 +48,13 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
     return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(mask);
 }
 
-inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
+inline void clCSResultTA_DrawRank(clCSResultTA *self, float alpha) {
     int i;
     float t;
     LUT_Sin12Bit(3.0f * self->blinkT);
     if (self->slideT > 10.0f) {
         t = 1.0f - Saturate_Double((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
-        Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, a, 0x9A4, 0);
+        Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, 0x9A4, 0);
     }
     for (i = 0; i < 9; i++) {
         if (!(self->slideT < 10.0f + 2.0f * (float)i)) {
@@ -63,7 +63,7 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
                 self->digits[i]->Start();
             }
             self->digits[i]->SetPos((40.0f * (float)i + 139.0f) - 320.0f * (1.0f - t), 155.0f);
-            self->digits[i]->alpha = a;
+            self->digits[i]->alpha = alpha;
             self->digits[i]->Update();
             self->digits[i]->Draw();
         }
@@ -73,7 +73,7 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     if (self->blinkT >= 60.0f) {
         self->blinkT = 0.0f;
     }
-    self->gauge->alpha = a;
+    self->gauge->alpha = alpha;
     self->gauge->Update();
     self->gauge->Draw();
 }

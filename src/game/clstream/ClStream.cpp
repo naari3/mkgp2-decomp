@@ -354,7 +354,7 @@ static inline ClStream *GetStream(unsigned int i) {
     return &g_ClStreams[i];
 }
 
-int ClStream_PlayStereo(const char *left, const char *right, unsigned char a) {
+int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate) {
     unsigned int i, j;
     ClStream *s, *t;
     DVDFileInfo *file;
@@ -383,12 +383,12 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char a) {
         return -1;
     }
     g_ClStreams[i].flags = 0;
-    g_ClStreams[i].rate = a;
+    g_ClStreams[i].rate = rate;
     g_ClStreams[i].volume = 0x7f;
     g_ClStreams[i].pan = 0;
     g_ClStreams[i].bus = 0;
     g_ClStreams[j].flags = 0;
-    g_ClStreams[j].rate = a;
+    g_ClStreams[j].rate = rate;
     g_ClStreams[j].volume = 0x7f;
     g_ClStreams[j].pan = 0x7f;
     g_ClStreams[j].bus = 0;
@@ -398,7 +398,7 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char a) {
 }
 
 
-int ClStream_PlayMono(const char *path, unsigned char a, unsigned char b) {
+int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
     unsigned int i;
     ClStream *s;
     if (!g_ClStream_Initialized) {
@@ -416,10 +416,10 @@ int ClStream_PlayMono(const char *path, unsigned char a, unsigned char b) {
         return -1;
     }
     g_ClStreams[i].flags = 0;
-    g_ClStreams[i].rate = a;
+    g_ClStreams[i].rate = rate;
     g_ClStreams[i].volume = 0x7f;
     g_ClStreams[i].pan = 0x40;
-    g_ClStreams[i].bus = b;
+    g_ClStreams[i].bus = bus;
     return i;
 }
 
