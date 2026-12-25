@@ -1,4 +1,5 @@
 #include "game/types/KartFxState.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
@@ -353,8 +354,7 @@ static inline void FreeBoostChildren(DrawEffectLinks *payload) {
     int i;
     DrawEffectLinks *walker = payload;
     for (i = 0; i < 3; ++i) {
-        DrawEffect_Free(walker->children[0]);
-        walker->children[0] = 0;
+        DrawEffect_FreeAndClear(&walker->children[0]);
         walker = (DrawEffectLinks *)((unsigned char *)walker + 4);
     }
 }

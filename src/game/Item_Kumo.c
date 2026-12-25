@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/ItemEffectBus.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -281,8 +282,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     case 3:
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            DrawEffect_Free(sub->fx);
-            sub->fx = 0;
+            DrawEffect_FreeAndClear(&sub->fx);
             Item_Finish(self);
             return;
         }
@@ -298,8 +298,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
         if (ItemBus_Has(bus, 0x10000ULL)) {
             Item_Kumo_Burst(self, sub);
-            DrawEffect_Free(sub->fx);
-            sub->fx = 0;
+            DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {
                 if (sub->seLoop != 0) {
                     SoundMgr_StopSE_OrSpecial(0x92, 0);

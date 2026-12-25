@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
@@ -632,8 +633,7 @@ void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
     }
     if (effect->finished) {
         for (i = 0; i < 2; ++i) {
-            DrawEffect_Free(group->children[i]);
-            group->children[i] = 0;
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
         DrawEffect_Free(effect);
     }

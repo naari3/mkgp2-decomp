@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
 
@@ -46,8 +47,7 @@ extern void Effect_SparkPlain_Update(DrawEffect *self);
 static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectLinks *group) {
     int index;
     for (index = 0; index < 8; ++index) {
-        DrawEffect_Free(group->children[index]);
-        group->children[index] = 0;
+        DrawEffect_FreeAndClear(&group->children[index]);
     }
     DrawEffect_Free(effect);
 }
@@ -190,8 +190,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     }
     { int i; for (i = 0; i < 8; ++i) {
         if (group->children[i] && group->children[i]->finished) {
-            DrawEffect_Free(group->children[i]);
-            group->children[i] = 0;
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
     } }
     if (group->timers[0] == 0) {

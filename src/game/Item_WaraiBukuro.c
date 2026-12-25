@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -209,8 +210,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                DrawEffect_Free(w->fx);
-                w->fx = 0;
+                DrawEffect_FreeAndClear(&w->fx);
                 Item_SetState(self, ITEM_STATE_DONE);
                 return;
             }
@@ -277,8 +277,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                DrawEffect_Free(w->fx);
-                w->fx = 0;
+                DrawEffect_FreeAndClear(&w->fx);
                 Item_SetState(self, ITEM_STATE_DONE);
                 return;
             }

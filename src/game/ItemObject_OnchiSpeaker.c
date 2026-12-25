@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
@@ -141,8 +142,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
             item->sprite.alpha -= 0.05f;
             if (item->sprite.alpha < 0.0f) {
                 item->sprite.animated = 0;
-                DrawEffect_Free(state->effect);
-                state->effect = 0;
+                DrawEffect_FreeAndClear(&state->effect);
                 Item_SetState(item, ITEM_STATE_DONE);
                 break;
             }
@@ -175,8 +175,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
                 state->timers[0] = 0;
             }
             if (input->mask & 0x00010000ULL) {
-                DrawEffect_Free(state->effect);
-                state->effect = 0;
+                DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }
         }
