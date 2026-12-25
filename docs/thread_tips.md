@@ -7059,7 +7059,10 @@ before), then tools/fix_at_keys.py on the users and a full link:
   Item_SetState(ITEM_STATE_ACTIVE), 39 of 39.
 - `Item_PopUp(item, keep)` (game/ItemMotionInline.h): velocity.y = 2.0f and
   the ground speed scaled, 26 of 26 outside tornado_fragments/*.inc.
-- `ItemObject_TickTimers(work->timers)` (game/ItemTimer.h), 31 of 31.
+- `ItemObject_TickTimers(work->timers)` (game/ItemTimer.h), 31 of 31, and
+  1 of the 10 places written with `(unsigned int *)` casts.
+- `Item_BeginOrbitHitter(item, &work->anchor)` (game/ItemOrbitInline.h):
+  zero velocity, shadow off, offset from hitBy, 29 of 31.
 - `Item_PlaceSprite(item)` (game/ItemPlaceSprite.h): rot/pos copies and
   SpriteSlot_SetTransform, 15 of 28; elsewhere the inline's own locals
   move the frame. The caller's pos/rot locals can then be deleted. It is
@@ -7070,8 +7073,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   in DrawEffectHitFx, SmokeFx, KartFx and ItemFx: game/byvalue's header
   `#define`s the plain name to the by-value one, and these units also
   call the pointer form.
-- Also repeated, not tried yet: `GetSpawnPosition(&o->velocity, 0, 0, 0);
-  o->sprite.castShadow = 0;` (61, 36 files), `Item_HitOn(o);
+- Also repeated, not tried yet: `Item_HitOn(o);
   o->sprite.castShadow = 1;` (37), `o->rotation.y =
   Vec3_ToYaw(&o->velocity); ItemTracker_SetTrackPhase(o, 0);` (27), the
   scene teardown runs (ItemObjectManager_Reset / VfxSlotMgr_Shutdown /
