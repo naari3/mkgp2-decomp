@@ -36,7 +36,7 @@ void __assert(const char *, int, const char *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
 unsigned char SoundMgr_PlaySE(int id);
-unsigned char SoundMgr_IsActive(int id);
+unsigned char SoundMgr_IsActive(unsigned int id);
 int SoundMgr_Stop(unsigned int id);
 unsigned char SoundMgr_FadeOut(int id, int mode);
 int SoundMgr_SetVolume(unsigned int id, int volume);
