@@ -26,6 +26,35 @@ typedef struct BuiltinLightDesc {
     /* 0x18 */ void *u; /* shininess / point / spot / attenuation */
 } BuiltinLightDesc;
 
+/* What BuiltinLightDesc.u points at for a point light and for a spot light
+ * (HSD_LightPointDesc, HSD_LightSpotDesc); an infinite light points at its
+ * shininess, a float. */
+typedef struct BuiltinLightPointDesc {
+    /* 0x00 */ float ref_br;
+    /* 0x04 */ float ref_dist;
+    /* 0x08 */ unsigned int dist_func;
+} BuiltinLightPointDesc;
+
+typedef struct BuiltinLightSpotDesc {
+    /* 0x00 */ float cutoff;
+    /* 0x04 */ unsigned int spot_func;
+    /* 0x08 */ float ref_br;
+    /* 0x0C */ float ref_dist;
+    /* 0x10 */ unsigned int dist_func;
+} BuiltinLightSpotDesc;
+
+/* The "scene_data" public object of a scene archive. The game reads only its
+ * zero-terminated light list; each entry heads a light description. */
+typedef struct BuiltinSceneLight {
+    /* 0x00 */ BuiltinLightDesc *desc;
+} BuiltinSceneLight;
+
+typedef struct BuiltinSceneDesc {
+    /* 0x00 */ void *models;   /* not read by the game */
+    /* 0x04 */ void *cameras;  /* not read by the game */
+    /* 0x08 */ BuiltinSceneLight **lights;
+} BuiltinSceneDesc;
+
 /* Perspective camera (projection_type 1). */
 typedef struct BuiltinCObjDesc {
     /* 0x00 */ char *class_name;

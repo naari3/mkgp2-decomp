@@ -975,12 +975,12 @@
     "extabindex_TransparentDraw_DestroyEntry": "@eti_80020F90",
     "extabindex_TransparentDraw_SortAndDispatch": "@eti_80020F9C",
     "__dt__15TDrawEntryOwnerFv": "TransparentDraw_DestroyEntry",
-    "@18": "@etb_800080B0",
-    "@19": "@eti_80020F84",
-    "@54": "@etb_800080B8",
-    "@55": "@eti_80020F90",
-    "@149": "@etb_800080C0",
-    "@150": "@eti_80020F9C"
+    "@19": "@etb_800080B0",
+    "@20": "@eti_80020F84",
+    "@55": "@etb_800080B8",
+    "@56": "@eti_80020F90",
+    "@150": "@etb_800080C0",
+    "@151": "@eti_80020F9C"
   },
   "src/game/clMiyoshiCardCreate.cpp": {
     "__dt__14DisplayContextFv": "DisplayContext_Dtor",
