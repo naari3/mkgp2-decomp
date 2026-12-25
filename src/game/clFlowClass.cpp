@@ -33,7 +33,7 @@ extern "C" {
 }
 
 clFlowClass::clFlowClass() {
-    SetSyncTarget(0xB);
+    SetSyncTarget(FLOW_CLASS);
     SpriteSystem_EnsureInit();
     PreloadResource(0x1B13);
     PreloadResource(0x1B12);
@@ -260,12 +260,12 @@ int clFlowClass::Update() {
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f)) {
                 AnimIds anims = {{ 12, 2, 7 }};
                 this->sprites[i]->SetupAnim(anims.values[i],1,0); this->sprites[i]->SetFlag(1);
-                SetSyncTarget(12); this->fading=1; StartScreenFade(0.0f);
+                SetSyncTarget(FLOW_CLASS + 1); this->fading=1; StartScreenFade(0.0f);
             }
         }
         if (this->extra) this->extra->AdvanceAnim(0.0165f);
         if (g_currentSceneState==12) {
-            SetSyncTarget(12);
+            SetSyncTarget(FLOW_CLASS + 1);
             if (IsSyncReached()) { g_ccClass=(SyncSlot_GetRecv()[1] >> 1) & 3; this->result=FLOW_CHARA; }
             if (this->result != 12) {
                 Sprite_Destroy(this->extra,1); this->extra=0;
@@ -386,7 +386,7 @@ int clFlowClass::TickConfirm() {
                 }
             }
         } else {
-            this->result = 12;
+            this->result = FLOW_CLASS + 1;
             this->state = clFlowClass::STATE_VS_DECIDED;
             for (int i = 0; i < 3; i++) {
                 if (this->sprites[i] && i == this->selection) this->sprites[i]->SetupAnim(selected.values[i], 1, 0);

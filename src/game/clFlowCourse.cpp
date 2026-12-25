@@ -327,7 +327,7 @@ clFlowCourse::clFlowCourse() {
     PreloadResource(0x1DEC); PreloadResource(0x1863);
     PreloadResource(0x18BA); PreloadResource(0x1EC5);
     PreloadResource(0x1EC9); PreloadResource(0x1B12); PreloadResource(0x1B14);
-    if (g_gameMode == GAMEMODE_TA) SetSyncTarget(0x17); else SetSyncTarget(0x19);
+    if (g_gameMode == GAMEMODE_TA) SetSyncTarget(FLOW_COURSE); else SetSyncTarget(FLOW_COURSE_BT);
     for (int i = 0; i < 18; i++) { slots[i].sprite = 0; slots[i].state = 0; }
     decided = 0; selection = 0; reverse = 0; nextFlow = -1;
     state = STATE_INTRO; advance = 0; timer = 0; scrollX = (0.0f);
@@ -559,7 +559,7 @@ int clFlowCourse::Update() {
         break;
     }
     case clFlowCourse::STATE_VS_SYNC:
-        SetSyncTarget(0x1A);
+        SetSyncTarget(FLOW_COURSE_BT + 1);
         if (IsSyncReached()) {
             if (g_playerData.volumeFlag) this->nextFlow = FLOW_ITEM;
             else this->nextFlow = FLOW_ROULETTE;

@@ -247,7 +247,7 @@ clFlowCup::clFlowCup() {
     int count;
     SpriteSystem_EnsureInit();
     PCBComm_PackAndTriggerCardSnapshot();
-    SetSyncTarget(0x15);
+    SetSyncTarget(FLOW_CUP);
     PreloadResource(g_cupNames[0].id0);
     PreloadResource(g_cupNames[0].id1);
     PreloadResource(0x1736);

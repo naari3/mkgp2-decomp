@@ -244,7 +244,7 @@ clFlowChara::clFlowChara() {
     int mileage;
 
     SpriteSystem_EnsureInit();
-    SetSyncTarget(0xd);
+    SetSyncTarget(FLOW_CHARA);
     SetCourseParams(7, 0, 0, 0);
     PreloadResource(0x167f);
     PreloadResource(0x169b);
