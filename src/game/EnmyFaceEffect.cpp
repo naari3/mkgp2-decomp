@@ -931,6 +931,9 @@ union FaceDrawPipe { float f32; unsigned int u32; };
 volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000);
 #define FIFO GXWGFifo
 extern "C" {
+/* SDK and sysdolphin functions as this unit calls them: the SDK headers need
+ * MSL's <stdarg.h>, which game units do not see, and sysdolphin has no
+ * header for these here (docs/open_work.md). */
 void GXSetCullMode(int);
 void GXClearVtxDesc();
 void GXSetVtxDesc(int,int);
@@ -948,6 +951,7 @@ void GXLoadPosMtxImm(FaceMtx,int);
 void GXBegin(int,int,int);
 void HSD_StateInvalidate(int);
 #include "game/clGame.h"
+/* The same for these (see above). */
 void HSD_CObjGetViewingMtx(void *,FaceMtx);
 void PSMTXScale(FaceMtx,float,float,float);
 void PSMTXTrans(FaceMtx,float,float,float);
