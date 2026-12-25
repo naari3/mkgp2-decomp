@@ -23,7 +23,7 @@
         } spin;  /* rotating sparkle */
         struct {
             float step;  /* added to rot.z each frame */
-        } roll;  /* spin burst */
+        } roll;  /* spin burst, kart burst shard */
         struct {
             float yaw;  /* turned a step each frame */
         } turn;  /* resource 0x25 (Effect_BuildYawPitchScaleMtx_48) */
@@ -89,3 +89,6 @@
             float spinY;  /* added to rot.y each frame */
             float fall;   /* fall speed factor */
         } tumble;  /* resource 0x88 dust helix */
+        struct {
+            float level;  /* 0 to 1: sprite alpha, or the twin overlay's width while it fades */
+        } fade;  /* twin sprite overlay, banner sequence, sprite popups */
