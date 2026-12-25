@@ -167,7 +167,7 @@ extern HudManager *g_raceHud;
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/clEnemyParam.h"
-void PlayStats_OnRaceSceneInit_Stub(void);
+#include "game/PlayStats.h"
 #include "game/Debug.h"
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
@@ -201,7 +201,6 @@ void HitMessageOverlay_FrameUpdate(void);
 
 
 #include "game/CObjLineBuffer.h"
-void PlayStats_OnRace1stPlace_Stub(void);
 #include "game/CoinSystem.h"
 
 #include "game/types/clDrawManager.h"

@@ -117,7 +117,7 @@ typedef float Mtx[3][4];
 #include "game/types/Vec3.h"
 
 extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 
 static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
 {
@@ -1590,7 +1590,6 @@ float *KartDriver_GetKartRootMtx(KartDriver *self) {
     return self->model->GetJObjLocalMatrix()[0];
 }
 
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj) {
     unsigned char result;
     if (!jobj) {

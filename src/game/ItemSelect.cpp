@@ -31,7 +31,7 @@ int g_multiItemByCount[13][3] = {
     { ITEM_BLACK_KOURA, 302, 303 }
 };
 
-extern int BattleRoulette_TickAndGetCounter(void);
+#include "game/clGame.h"
 
 inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
     if (KartMovement_GetCurrentItemId(kart) != -1) {

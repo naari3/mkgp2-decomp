@@ -338,7 +338,7 @@ struct FaceSourceGroup;
 void clPlaneHitManager_Create(struct FaceSourceGroup *, int);
 void Collision_RegisterSpecialFaces();
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
-void Occluder_CollectFromJObj(HSD_JObj *);
+#include "game/Cull_SphereInFrustum.h"
 unsigned long long OSGetTime();
 #include "game/Debug.h"
 int ShadowTree_GetJObjCount(void *);

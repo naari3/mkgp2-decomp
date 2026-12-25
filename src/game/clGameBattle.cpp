@@ -595,8 +595,7 @@ void VSMode_Init(void *self);
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
 void PcbSlot_ResetScratchAreas(void);
 void CommBroadcast_ClearTable(void);
-void PlayStats_IncVsPlay(void);
-void PlayStats_IncVsPeerCount(void);
+#include "game/PlayStats.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"

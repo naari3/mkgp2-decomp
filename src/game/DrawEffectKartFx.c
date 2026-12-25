@@ -458,7 +458,6 @@ signed char g_boostRayColorsInit;
 
 
 
-extern float Mtx44_GetPitchOfNegX_Lean(float m[4][4]);
 
 #ifdef __MWERKS__
 #else

@@ -25,13 +25,8 @@ unsigned int AmCoin_CanStart(int ch, int alt);
 void AmCoin_GetStats(CoinCounters *out);
 void AmCoin_GetSlots(CoinSlot *out);
 void AmCoin_GetConfig(CoinConfig *out);
-void PlayStats_IncCoinInserted(void);
-void PlayStats_IncServiceCredit(void);
-void PlayStats_PublishCoinCreditShadow(void);
 #include "game/PlayStats.h"
-void PlayStats_IncCardBuy(void);
-void PlayStats_IncCardOut(void);
-void PlayStats_IncFreeCardService(void);
+#include "game/PlayStats.h"
 int CreditMgr_GetCreditCount(int slot);
 
 double fmod(double x, double y);

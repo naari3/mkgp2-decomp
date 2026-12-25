@@ -72,7 +72,7 @@ void GXInvalidateTexAll();
 #include "game/Sci2Card.h"
 void Sci2Card_Tick(struct Sci2Card *);
 void FrameUpdate();
-void CreditMgr_PollInsertAndPlay(unsigned char silent);
+#include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
 void AcLib_DisableCoinInput();

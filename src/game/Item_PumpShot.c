@@ -308,7 +308,6 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 extern void KartBurstShard_SpawnSet(struct DrawEffect *);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
-extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/Mtx_TransposeToMtx44.h"

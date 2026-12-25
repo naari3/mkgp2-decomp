@@ -614,7 +614,7 @@ struct clRankLog;
 #include "game/PlayerDataCard.h"
 #include "game/singleton/RankLog.h"
 extern "C" void PlayerData_RecordCupClear(PlayerData *, int, int, int);
-extern "C" void PlayStats_OnMissionResult_Stub(void);
+#include "game/PlayStats.h"
 #include "game/RankLog.h"
 
 int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
