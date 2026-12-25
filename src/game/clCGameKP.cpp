@@ -116,7 +116,7 @@ struct KoopaFireball;
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
 class clMenuInput;
-void CGameCoin_ProcessInput(clMenuInput *s);
+void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
 
 }
 

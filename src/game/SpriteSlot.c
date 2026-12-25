@@ -63,7 +63,7 @@ typedef float Mtx[3][4];
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
-extern void Mtx_TransposeToMtx44(float *dst, const Mtx src);
+extern void Mtx_TransposeToMtx44(float *dst, const Mtx src); /* float * view; Mtx_TransposeToMtx44.h takes float[4][4] */
 
 #include "game/JObjInline.h"
 

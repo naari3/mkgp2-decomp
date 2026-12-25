@@ -100,15 +100,11 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern unsigned int lbl_806D72E0;
-extern unsigned int lbl_806D72E4;
-extern unsigned int lbl_806D72E8;
 Vec3 g_suikaCamEye;
 Vec3 g_suikaCamInterest;
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-extern char __vt__9clCGameMR[];
 #include "sound/SoundChannels.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
@@ -116,7 +112,6 @@ extern char __vt__9clCGameMR[];
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clCGameDK.h"
-extern void *__vt__13clCGameMRCoin[];
 #include "game/Terrain.h"
 
 #pragma section R ".extab_user"
