@@ -6,7 +6,7 @@
 #include "game/types/clPCGrass.h"
 #include "game/clNormal3D.h"
 extern "C" {
-extern int g_courseVariantIdx, g_longRoundFlag;
+#include "game/clGame.h"
 #include "game/MemoryManager_Alloc.h"
 }
 /* Float_Abs (0x8018D638) follows the ctor in .text: -inline deferred emits
