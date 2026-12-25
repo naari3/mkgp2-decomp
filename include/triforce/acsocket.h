@@ -19,6 +19,33 @@ enum AcMediaCmdResult {
     AC_MEDIACMD_ERR_RES_TIMEOUT = -6
 };
 
+/* acGetLastError's codes besides the AcMediaCmdResult values, named after
+ * the BSD errno each message in NamCam.c's AcError_LogIfError describes. */
+enum AcSocketError {
+    AC_EINTR = 4,         /* interrupted before the data was received */
+    AC_EBADF = 9,         /* invalid descriptor */
+    AC_EWOULDBLOCK = 11,  /* a send on a non-blocking socket would block */
+    AC_EACCES = 13,       /* broadcast address on a socket without broadcast */
+    AC_EFAULT = 14,       /* name points outside the process's memory */
+    AC_ENFILE = 23,       /* system file table full */
+    AC_EMFILE = 24,       /* process descriptor table full */
+    AC_EMSGSIZE = 36,     /* message too large to send unsplit */
+    AC_EAFNOSUPPORT = 47, /* address not usable with this socket */
+    AC_EADDRINUSE = 48,   /* address already in use */
+    AC_EADDRNOTAVAIL = 49, /* address not allowed */
+    AC_ENOTSOCK = 50,     /* descriptor is not a socket */
+    AC_ENETUNREACH = 51,  /* network unreachable */
+    AC_ENOBUFS = 55,      /* out of buffers */
+    AC_EISCONN = 56,      /* socket already connected */
+    AC_ENOTCONN = 57,     /* connection-type socket not connected */
+    AC_ETIMEDOUT = 60,    /* timed out */
+    AC_ECONNREFUSED = 61, /* connection refused */
+    AC_EHOSTUNREACH = 65, /* remote host unreachable */
+    AC_EHOSTDOWN = 67,    /* remote host down */
+    AC_EINPROGRESS = 68,  /* non-blocking connect not finished */
+    AC_EALREADY = 69      /* previous non-blocking connect still running */
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
