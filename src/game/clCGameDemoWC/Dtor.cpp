@@ -1,6 +1,7 @@
 /* This unit emits the weak copy of clACamera's destructor. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/DemoKartScene.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
@@ -119,8 +120,7 @@ void clCGameDemoWC::Draw()
         this->blossom->Draw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         alpha = 0;
         frame = this->frame;
         if (frame < 30.0f)

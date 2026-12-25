@@ -10,6 +10,7 @@
  * the end of the pool as in the target. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/miyazakishare/DListUtil.h"
+#include "game/DrawManagerFrame.h"
 #include "game/DemoKartScene.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/DemoVfx.h"
@@ -278,8 +279,7 @@ void clCGameDemoKP::Draw()
         DrawEffect_TickAndCull();
         Object_RenderJObjTree(effect, 7);
         vfx->Draw();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         unsigned char alpha = 0;
         float frame = time;
         if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));

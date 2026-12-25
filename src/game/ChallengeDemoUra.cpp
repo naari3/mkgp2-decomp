@@ -3,6 +3,7 @@
  * object model; the kart keeps its tornado cooldown ticking.
  */
 #include "game/DemoKartScene.h"
+#include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCGameDemo.h"
@@ -145,8 +146,7 @@ void clCGameDemoRB::Draw() {
         KartDriver_RenderTimed(driver, 0, 1);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         Object_RenderJObjTree(obj, 7);
         float t = time;
         unsigned char alpha = 0;

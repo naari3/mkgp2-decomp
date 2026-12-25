@@ -3,6 +3,7 @@
  * challenge object model (MH_challenge_obj.dat).
  */
 #include "game/DemoKartScene.h"
+#include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/clCGameDemoMR.h"
 #include "game/JObjInline.h"
@@ -122,8 +123,7 @@ void clCGameDemoMR::Draw() {
         KartDriver_RenderTimed(driver, 0, 1);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {
