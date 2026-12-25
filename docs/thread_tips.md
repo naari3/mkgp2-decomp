@@ -12997,6 +12997,12 @@ reason, clMnSystem01Single_Create was not until the constructor had 30
 statements (the menu switch as `Factory(id, mode, chara)`, the arguments its
 debug line prints in the battle menu, and two small members).
 
+clFlowNamcam.cpp: Confirm's helper was there to swap r31 and r30. Written in one
+piece (55 statements, a call) the same swap comes from declaring cfgY before
+cfgX: the one with 29 neighbours has to be numbered first, then it waits for the
+second simplify pass like `this` and is coloured before it
+(`tools/mwtrace_passes.py` shows the passes).
+
 PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
 (GrantMilageItem) is not expanded either; its lines stand in Construct.
 
@@ -13005,8 +13011,6 @@ To work on a unit: build it `auto`, list the functions that differ, and use
 that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
 what is known:
 
-- clFlowNamcam.cpp: ConfirmTick merged into Confirm (59 statements) stays a call,
-  registers differ (r31 for r30).
 - cLNormal3DWrap.cpp: in address order without deferred every function matches
   (also without the auto_inline pragma), but the two class name strings swap.
 - clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
