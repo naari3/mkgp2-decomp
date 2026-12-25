@@ -12,47 +12,47 @@ struct clCameraChecker : clInterface {
             self->retries=3; self->timeout=300;
             NamCam_Init();
         }
-        return 1;
+        return CHECK_BUSY;
     }
-    int Skip() { return 4; }
+    int Skip() { return CHECK_NG; }
     int DownloadWait() {
         CameraObject *self=this;
         if (self->timeout-- < 0) {
             self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); self->result=1;
             ServiceLatchAux97_Set(1); VBlankValue_Set(1);
             DebugPrintf(g_cameraCheckTimeoutMsg); ServiceButtonExtra_Set(1);
-            return 3;
+            return CHECK_ERROR;
         }
         char imageInfo[0x10];
         void *handle;
-        if (NamCam_GetImageHandle(&handle,0)==0) return 1;
+        if (NamCam_GetImageHandle(&handle,0)==0) return CHECK_BUSY;
         self->timeout=300;
         void *buffer=AllocArray(0x4B000);
         unsigned int loaded=NamCam_LoadImage(handle,buffer,imageInfo)!=0;
         MemoryManager_Free(buffer);
         if (!loaded) {
             DebugPrintf(g_cameraCheckRetryMsg,--self->retries);
-            if (self->retries<=0) { self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); return 1; }
+            if (self->retries<=0) { self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); return CHECK_BUSY; }
         }
-        self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return 2;
+        self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_OK;
     }
     int WaitButton1000() {
         CameraObject *self=this;
         if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)==1) {
             self->result=2; self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton2400); VBlankEnable_Set(0);
         }
-        return 3;
+        return CHECK_ERROR;
     }
     int WaitButton2400() {
         CameraObject *self=this;
-        if (!InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x2400)) return 3;
+        if (!InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x2400)) return CHECK_ERROR;
         DebugPrintf("wait\n");
-        self->result=0; self->step=PMF_OF_AS(CardStep, &clCameraChecker::ShutdownTick); return 3;
+        self->result=0; self->step=PMF_OF_AS(CardStep, &clCameraChecker::ShutdownTick); return CHECK_ERROR;
     }
     int ShutdownTick() {
         CameraObject *self=this;
         if (NamCam_TickShutdownCountdown()==0) return self->state;
-        self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return 4;
+        self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_NG;
     }
     int Finish() {
         CameraObject *self=this; return self->state; }
