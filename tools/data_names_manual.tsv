@@ -57,3 +57,20 @@ lbl_806D1130	g_sceneLights	HSD_LObj list loaded by __ct__8LObjListFPCcUc, freed 
 lbl_806D1244	g_cardFontTransferStartTick	OSGetTick() when the print font transfer starts
 lbl_806D1050	g_vsPeerLap	zeroed by every game mode setup (VSMode/TaMode/DemoRace/clGameBattle), set from a peer packet byte 0x11 in clGameBattle; no reader in this build
 lbl_806D19B8	g_cardMenuStep	clMnCard ctor sets 0, CardSetupFlowDraw sets 5 when it opens clMnCardT01; no reader in this build
+lbl_806DB018	g_accoladeKeysHiraganaPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+lbl_806DB01C	g_accoladeKeysHiraganaDakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+lbl_806DB020	g_accoladeKeysHiraganaHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+lbl_806DB024	g_accoladeKeysKatakanaPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+lbl_806DB028	g_accoladeKeysKatakanaDakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+lbl_806DB02C	g_accoladeKeysKatakanaHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+lbl_806DB030	g_accoladeKeysUpperPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+lbl_806DB034	g_accoladeKeysLowerPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clCSSceneAccoladeTA_data_804EDD50	g_accoladeKanaMarkTables	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clCSSceneAccoladeTA_bss_806D1A68	g_accoladeKeysUpperDakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clCSSceneAccoladeTA_bss_806D1A6C	g_accoladeKeysUpperHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clCSSceneAccoladeTA_bss_806D1A70	g_accoladeKeysLowerDakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clCSSceneAccoladeTA_bss_806D1A74	g_accoladeKeysLowerHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clFlowCard_bss_806D1860	g_flowCardKeysUpperDakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clFlowCard_bss_806D1864	g_flowCardKeysUpperHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clFlowCard_bss_806D1868	g_flowCardKeysLowerDakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clFlowCard_bss_806D186C	g_flowCardKeysLowerHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)

@@ -165,7 +165,7 @@ clEzMenu_data_804E4D30	.data	0x20	0	0	include/game/types/clEzMenu.h
 clEzMenu_data_804E5050	.data	0xa8	2	0	include/game/types/clEzMenu.h src/game/clEzMenu.cpp
 clEzMenu_data_804E51A0	.data	0xa8	2	0	include/game/types/clEzMenu.h src/game/clEzMenu.cpp
 clTimeupDisp_data_804ECAC0	.data	0x14	0	0	include/game/FadeLogo.h
-clCSSceneAccoladeTA_data_804EDD50	.data	0x30	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKanaMarkTables	.data	0x30	0	0	src/game/clCSSceneAccoladeTA.cpp
 clCSSceneGetRace_data_804EDF08	.data	0xc	0	0	src/game/clCSSceneGetRace.cpp
 clRsContinue00_Update_data_804EEF78	.data	0xc	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
 clRsContinue00_Update_data_804EEF84	.data	0x14	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
@@ -205,11 +205,11 @@ VSMode_Init_bss_806D1304	.sbss	0x4	0	1	src/game/clGameBattle.cpp
 VSMode_Init_bss_806D1308	.sbss	0x4	0	1	src/game/clGameBattle.cpp
 BtMode_Init_bss_806D130C	.sbss	0x1	0	1	src/game/clGameBattle.cpp
 DemoFlow_ResetTwoFlags_bss_806D14A4	.sbss	0x4	0	1	src/game/DemoFlow_ResetTwoFlags.c
-clFlowCard_bss_806D1860	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clFlowCard_bss_806D1864	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clFlowCard_bss_806D1868	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clFlowCard_bss_806D186C	.sbss	0x4	0	0	src/game/clFlowCard.cpp
-clCSSceneAccoladeTA_bss_806D1A68	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
-clCSSceneAccoladeTA_bss_806D1A6C	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
-clCSSceneAccoladeTA_bss_806D1A70	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
-clCSSceneAccoladeTA_bss_806D1A74	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_flowCardKeysUpperDakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_flowCardKeysUpperHandakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_flowCardKeysLowerDakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_flowCardKeysLowerHandakutenPtr	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+g_accoladeKeysUpperDakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKeysUpperHandakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKeysLowerDakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+g_accoladeKeysLowerHandakutenPtr	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
