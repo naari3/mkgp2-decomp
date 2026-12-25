@@ -13,24 +13,30 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
+/* baselib/dobj.h would redefine types/HSD_DObj.h: the DObj flag calls and
+ * the SDK vector and matrix calls below take this file's own types. */
 void HSD_DObjSetFlags(HSD_DObj *,int);
 void __assert(char *,int,char *);
 }
+/* the runtime's operators; no shared header declares them */
 void *operator new(size_t);
 void operator delete(void *);
 
 typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
+/* on Vec3f and the local Mtx typedef; see above */
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);
 
+/* as above */
 void HSD_DObjClearFlags(HSD_DObj *, int);
 
 #include "game/Cull_SphereInFrustum.h"
 
+/* as above */
 void PSMTXScale(Mtx, float, float, float);
 
 }
