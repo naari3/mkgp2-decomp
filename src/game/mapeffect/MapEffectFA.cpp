@@ -109,7 +109,7 @@ MapEffectFA::MapEffectFA() {
 }
 
 extern "C" {
-void Object_DtorWithGXSync(void *p, int flag);
+#include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
 
@@ -240,12 +240,6 @@ void MapEffectFA::Update() {
 }
 
 extern "C" {
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-void Object_SetJObjRotationY(clNormal3D *, float);
-void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
-void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-int clNormal3D_Exec(struct clNormal3D *self);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "sysdolphin/baselib/jobj.h"
 }
 #include "game/JObjInline.h"

@@ -12,7 +12,7 @@ extern "C" {
 #include "game/RaceContext.h"
 int g_deguItemIndex;
 int GetAnimState(KartDriver *);
-unsigned char RenderObj_UseItem(KartDriver *, int, int);
+unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
 struct clNormal3D *KartDriver_GetJObjRootIfReady(struct KartDriver *);
 float Vec3_Distance(Vec3 *, Vec3 *);
 unsigned char KartMovement_CanReceiveItem(int, int);

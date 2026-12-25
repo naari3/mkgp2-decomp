@@ -1,25 +1,16 @@
 #ifndef GAME_TYPES_CLMENUINPUT_H
 #define GAME_TYPES_CLMENUINPUT_H
 
-#include "game/types/teSingleton.h"
-
-/* The menu input singleton (RTTI "clMenuInput"). Users see an inline
- * destructor and emit weak copies of it and the tables;
- * game/clMenuInput.cpp defines CLMENUINPUT_DTOR_DEFINED and holds the
- * out-of-line one that the linker keeps. */
-class clMenuInput : public teSingleton<clMenuInput> {
-public:
-    /* The fields as InputState (game/types/InputState.h) sees them. */
-    clMenuInput() : enabled(0), flag5(1), flag6(1) {
-        for (int i = 0; i < 8; i++) words[i] = 0;
-    }
-#ifdef CLMENUINPUT_DTOR_DEFINED
-    virtual ~clMenuInput();
-#else
-    virtual ~clMenuInput() {}
+/* The menu input singleton (RTTI "clMenuInput") for the units that
+ * construct it: the class is in game/types/InputState.h (InputState is its
+ * other name); CLMENUINPUT_CONSTRUCTED gives it the inline constructor
+ * and, except in game/clMenuInput.cpp (CLMENUINPUT_DTOR_DEFINED), the
+ * inline destructor. A unit that includes InputState.h earlier defines
+ * CLMENUINPUT_CONSTRUCTED at its top. */
+#if defined(GAME_TYPES_INPUTSTATE_H) && !defined(CLMENUINPUT_CONSTRUCTED)
+#error "define CLMENUINPUT_CONSTRUCTED before game/types/InputState.h is first included"
 #endif
-    unsigned char enabled, flag5, flag6;
-    int words[8];
-};
+#define CLMENUINPUT_CONSTRUCTED
+#include "game/types/InputState.h"
 
 #endif /* GAME_TYPES_CLMENUINPUT_H */

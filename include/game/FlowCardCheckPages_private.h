@@ -72,7 +72,7 @@ void SpriteHandle_SetActiveFlag(int h, int flag);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_SetPos(int h, float x, float y);
-void SpriteGroup_CreateOrInit(SpriteAnimHandle **slot, const int *ids, int flag, float x, float y);
+void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
 }
 
 #include "game/FlowCardCheckInterface.h"

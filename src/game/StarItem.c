@@ -379,6 +379,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -412,8 +413,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 2.0f);
-            item->sprite.animated = 1;
-            item->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(item);
             item->scale = 0.6f;
             item->subStep++;
         case 1:

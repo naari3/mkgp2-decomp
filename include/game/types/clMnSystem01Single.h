@@ -19,7 +19,7 @@
 
 #include "game/types/SyncSlot.h"
 
-#include "game/types/InputImpl.h"
+#include "game/types/InputState.h"
 
 extern "C" {
 extern PlayerData g_playerData;

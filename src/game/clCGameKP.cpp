@@ -1,3 +1,5 @@
+/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
+#define CLMENUINPUT_CONSTRUCTED
 #include "game/types/KartModelFiles.h"
 #include "game/types/EffectHandle.h"
 #include "game/Scene3D.h"
@@ -79,7 +81,7 @@ extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
-extern struct InputState *g_pInputState;
+extern InputState *g_pInputState;
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
@@ -127,8 +129,8 @@ struct BossKoopa;
 struct KoopaFireball;
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
-struct CoinInput;
-void CGameCoin_ProcessInput(CoinInput *s);
+class clMenuInput;
+void CGameCoin_ProcessInput(clMenuInput *s);
 
 }
 
@@ -1327,7 +1329,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         m7D = 0;
     }
     {
-        CoinInput *input = (CoinInput *)g_pInputState;
+        InputState *input = g_pInputState;
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(input));
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
@@ -1444,7 +1446,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 busy = 1;
             }
             if (!busy) {
-                CoinInput *laneInput = (CoinInput *)g_pInputState;
+                InputState *laneInput = (InputState *)g_pInputState; /* the no-op cast keeps the target load into r3 */
                 if (SINGLETON_INSTANCE(laneInput) != 0) {
                     dir = SINGLETON_INSTANCE(laneInput)->dir;
                     if (dir == 1) {

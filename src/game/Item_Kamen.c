@@ -189,6 +189,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 extern double sin(double);
 
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -328,8 +329,7 @@ void Item_Tick_Kamen(ItemObject *self)
             switch (self->subStep) {
             case 0:
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-                self->sprite.animated = 1;
-                self->sprite.alpha = 0.0f;
+                Item_BeginFadeIn(self);
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
@@ -340,8 +340,7 @@ void Item_Tick_Kamen(ItemObject *self)
                 }
                 switch (sub->launch) {
                 case 1:
-                    self->sprite.animated = 1;
-                    self->sprite.alpha = 0.0f;
+                    Item_BeginFadeIn(self);
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                     Item_NextStep(self);

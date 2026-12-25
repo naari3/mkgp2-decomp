@@ -136,9 +136,9 @@ float g_tierCursorPosTable[13][2] = {
 /* ------------------------------------------------------------------ */
 /* HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
 
+#include "game/types/InputState.h"
 extern "C" {
-struct InputState;
-extern struct InputState *g_pInputState;
+extern InputState *g_pInputState;
 extern PlayerData g_playerData;
 struct InputManager;
 #include "game/InputMgr.h"

@@ -11,8 +11,7 @@
 extern "C" {
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
-void Object_SetJObjScaleXYZ(struct clNormal3D *,float,float,float);
-HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
+#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 void HSD_DObjSetFlags(HSD_DObj *,int);
 void __assert(char *,int,char *);
@@ -27,16 +26,10 @@ void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);
-void Object_DtorWithGXSync(void *, int);
 
 void HSD_DObjClearFlags(HSD_DObj *, int);
 
 #include "game/Cull_SphereInFrustum.h"
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-void Object_SetJObjRotationX(struct clNormal3D *, float);
-void Object_SetJObjRotationY(struct clNormal3D *, float);
-void Object_SetJObjRotationZ(struct clNormal3D *, float);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 void PSMTXScale(Mtx, float, float, float);
 

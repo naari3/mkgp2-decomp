@@ -46,6 +46,7 @@ extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 #ifdef __MWERKS__
 extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec pos, float scale, float alpha);
 #else
@@ -232,8 +233,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case 0:
             w->applyTransform = 0;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             if (self->kind != ITEM_ONBORO_HANDLE) {

@@ -270,6 +270,7 @@ extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -301,8 +302,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         case 0:
             switch (self->subStep) {
             case 0:
-                self->sprite.animated = 1;
-                self->sprite.alpha = 0.0f;
+                Item_BeginFadeIn(self);
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
@@ -313,8 +313,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
                 }
                 switch (sub->launch) {
                 case 1:
-                    self->sprite.animated = 1;
-                    self->sprite.alpha = 0.0f;
+                    Item_BeginFadeIn(self);
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                     Item_NextStep(self);

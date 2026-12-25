@@ -392,7 +392,7 @@ extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
 extern const char *get_title_name(clRankLog *, int, unsigned char, int, int);
 extern const char *get_title_name_global(clRankLog *);
-extern void SpriteGroup_CreateOrInit(struct SpriteAnimHandle **, const int *, int, float, float);
+extern void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
 extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);

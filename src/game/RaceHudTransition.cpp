@@ -2,8 +2,7 @@
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/types/clResult.h"
-/* The input state (types/InputState.h) seen with its deleting destructor. */
-struct HudModeInput { virtual void Destroy(int); };
+#include "game/types/InputState.h"
 extern "C" {
 void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void SpriteSystem_End(int); void CardSession_Step();
 #include "game/clFlowItem.h"
@@ -18,7 +17,7 @@ clResult::~clResult() {
         clMnLabelManager_Free(); clMnPopupManager_Free(); clMnYesNoManager_Free(); ItemDisplay_Destroy();
         if(g_flowCardFader) { delete g_flowCardFader; g_flowCardFader=0; }
         FlashFx_Destroy(); RoundResult_Destroy(); PreviewLight_Release(); CardName_ReleaseTexture();
-        if(g_pInputState) ((HudModeInput *)g_pInputState)->Destroy(1);
+        delete g_pInputState;
         g_pInputState=0;
         TaPassword_ClearSavedText(); delete display;
         if(g_continueChosen==1) PlayStats_TickActiveSessionSeconds();

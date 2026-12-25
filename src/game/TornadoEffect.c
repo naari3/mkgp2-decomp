@@ -36,7 +36,7 @@ static inline struct DrawEffect *DrawEffect_SpawnWithDescriptor_ByValue(unsigned
 #define DrawEffect_SpawnWithDescriptor DrawEffect_SpawnWithDescriptor_ByValue
 #endif
 struct clNormal3D;
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+#include "game/clNormal3D.h"
 
 C_REGION_END
 #pragma cplusplus on
@@ -87,7 +87,6 @@ void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
 
-extern int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern unsigned int TornadoEffect_bss_806D10A8;
@@ -98,8 +97,6 @@ extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
 extern void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
 extern void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
 extern float Object_GetJObjRotationY(struct clNormal3D *obj);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-extern void Object_SetJObjRotationY(struct clNormal3D *obj, float ry);
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
 {
@@ -269,8 +266,6 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     }
 }
 
-extern void Object_SetJObjPositionXYZ(struct clNormal3D *obj, float x, float y, float z);
-extern void Object_SetJObjScaleXYZ(struct clNormal3D *obj, float x, float y, float z);
 extern void *DrawEffect_SetU32CC(struct DrawEffect *eff, int v); /* +0xCC: the owning driver */
 
 /* 0x80058DDC size:0xC */

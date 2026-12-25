@@ -176,8 +176,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 break;
             case 5:
-                self->step = 2;
-                self->subStep = 0;
+                Item_SetStep(self, 2);
                 state->u00.count = 1;
                 state->u14.groundY = state->u1C.gravity;
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
@@ -187,8 +186,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             if (state->u00.count != 0) {
                 self->subStep = 0;
             } else {
-                self->step = 2;
-                self->subStep = 0;
+                Item_SetStep(self, 2);
                 state->u00.count = 0;
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
@@ -330,6 +328,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 float g_mameBlockHeldScale = 2.0f;
 #include "game/SpriteSlot.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 struct SpriteSlot;
 extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
@@ -350,16 +349,14 @@ void Item_Tick_MameBlock(ItemObject *self) {
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->state = 1;
-        self->step = 0;
-        self->subStep = 0;
+        Item_SetStep(self, 0);
     case 1:
         switch (self->step) {
         case 0:
             switch (self->subStep) {
             case 0:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                self->sprite.animated = 1;
-                self->sprite.alpha = 0.0f;
+                Item_BeginFadeIn(self);
                 self->subStep++;
                 break;
             case 1:

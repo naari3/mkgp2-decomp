@@ -3,7 +3,7 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/Debug.h"
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
+#include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
@@ -28,7 +28,6 @@ extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8
 
 
 extern "C" {
-void Object_DtorWithGXSync(void *obj, int flag);
 }
 
 clPacnflower::clPacnflower() {
@@ -158,10 +157,6 @@ void clPacnflower::Update() {
 extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
-extern int clNormal3D_Exec(struct clNormal3D *self);
-extern void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-extern void Object_SetJObjRotationY(struct clNormal3D *model, float r);
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 }
 void clPacnflower::Draw() {

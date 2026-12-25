@@ -7,7 +7,7 @@
 /* Private to this file: prototypes as this unit calls them, and the
  * inline constructors of the badge sprite. */
 extern "C" {
-extern C8Input *g_pInputState;
+extern InputState *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/clGame.h"
 #include "game/ItemTables.h"
@@ -33,8 +33,7 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
-void PcbSlot_ResetScratchAreas();
-void CommBroadcast_ClearTable();
+#include "game/PCBCheck.h"
 }
 
 // Shared scale, graph-coordinate, and animation-id tables.
@@ -266,7 +265,7 @@ static inline void SetTrackLabels(clFlowTaPlease *self, unsigned int round, int 
 inline void C8SetDigit(Sprite *s, int value, short *digit) { Sprite_SetAnimParam(s,*digit,(short)(value+0x1A9A)); }
 clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
     SetSyncTarget(0x26);
-    C8Input *input=MenuInput_Get();
+    InputState *input=MenuInput_Get();
     input->enabled=1; input->held=0; input->edge=0;
     sprite=new Sprite(0x9F,0,0);
     flag=0; state=0; selection=-1;

@@ -11,7 +11,7 @@
 
 extern "C" {
 int g_cardMenuStep;
-void SetSyncTarget(int);
+#include "game/clGame.h"
 void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int);
 void clMnPopupManager_Load(int);
@@ -58,7 +58,7 @@ void clMnLabel_Select(int);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
 void *clMnCardT01_Create(int);
-unsigned char ServiceValue_Get();
+#include "game/BootDispatcher.h"
 void *clMnTimeSprTask_Create(int,int);
 void *clMnCardT00_Create(int);
 }

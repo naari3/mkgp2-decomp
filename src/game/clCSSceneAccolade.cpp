@@ -304,25 +304,19 @@ inline void GtSetScale(clCSModel *o, float s, float k) {
 }
 
 inline ObjTrio::ObjTrio() {
-    const GtVec *rot;
-    const GtVec *pos;
-    const float *scale;
     int i;
     layer = 1;
-    scale = sPumpTrioScale;
-    pos = sPumpTrioPos;
-    rot = sPumpTrioRot;
     for (i = 0; i < 3; i++) {
+        const float &scale = sPumpTrioScale[i];
+        const GtVec &pos = sPumpTrioPos[i];
+        const GtVec &rot = sPumpTrioRot[i];
         objs[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         objs[i]->SetScreenScale(0.0f, 1.0f);
         objs[i]->SetScreenPos(114.0f, 358.0f);
-        GtSetPos(objs[i], *pos, 0.02f);
-        GtSetScale(objs[i], *scale, 0.02f);
-        objs[i]->SetRotation(0.017453292f * (*rot).x, 0.017453292f * (*rot).y, 0.017453292f * (*rot).z);
+        GtSetPos(objs[i], pos, 0.02f);
+        GtSetScale(objs[i], scale, 0.02f);
+        objs[i]->SetRotation(0.017453292f * rot.x, 0.017453292f * rot.y, 0.017453292f * rot.z);
         objs[i]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);
-        scale++;
-        pos++;
-        rot++;
     }
 }
 
@@ -370,18 +364,14 @@ struct RunnerOwner {
 
 /* Three-model holder ctor body: one preview model per slot, placed from
  * this area's pooled layout tables (positions, rotations in degrees, scales).
- * fakematch (permuter): the slot cursor `c` walks the holder 4 bytes at a
- * time so that the parts pointer gets the target's register; the natural code
- * is `h->parts[i]` with i as the loop index.
- * Tried 12-24: `parts[i]` (also through a holder local, a `clCSModel **`
- * local indexed by i, or a reference to the slot) gives the target's
- * instructions with the same cursor (base = this, offset 4, stepped by 4);
- * only the registers are permuted. The compiler's own cursor takes r31 ahead
- * of the three declared table pointers (r30..r28), the target has the
- * tables in r31..r29 and the cursor in r28, which is what a variable declared
- * after them gets. With all three tables indexed too the registers follow
- * the first use in the loop (parts, pos, scale, rot). `clCSModel **p =
- * parts; *p ...; p++` has the right registers and the base this + 4. */
+ * The three table entries are named as references at the top of the loop
+ * body, in the tables' order (scale, position, rotation): the compiler
+ * then makes its three table cursors before the one over `parts`, which is
+ * the target's register order (tables r31..r29, parts r28). With the
+ * references declared after the `new`, in another order, or with the
+ * tables indexed where they are used, the cursors are numbered by first
+ * use and the registers are permuted (12-25; until then this was
+ * written with a hand-walked cursor). */
 
 class clCSSceneAccolade : public clSceneInterface {
 public:
@@ -440,27 +430,20 @@ extern "C" void ModelView_Draw(RunnerOwner *o) {
     HSD_StateInvalidate(-1);
 }
 TripleHolder::TripleHolder(int arg, float x, float y, float s) {
-    const float *scale = sPumpTrioScale;
-    const GtVec *pos = sPumpTrioPos;
-    const GtVec *rot = sPumpTrioRot;
-    TripleHolder *c = this;
-    float k;
     int i;
 
     this->arg = arg;
-    k = 0.017453292f;
     for (i = 0; i < 3; i++) {
-        c->parts[0] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
-        c->parts[0]->SetScreenScale(0.0f, 1.0f);
-        c->parts[0]->SetScreenPos(x, y);
-        c->parts[0]->SetPos(pos->x * s, pos->y * s, pos->z * s);
-        c->parts[0]->SetScale(*scale * s, *scale * s, *scale * s);
-        c->parts[0]->SetRotation(k * rot->x, k * rot->y, k * rot->z);
-        c->parts[0]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);
-        scale++;
-        pos++;
-        rot++;
-        c = (TripleHolder *)&c->parts[0];
+        const float &scale = sPumpTrioScale[i];
+        const GtVec &pos = sPumpTrioPos[i];
+        const GtVec &rot = sPumpTrioRot[i];
+        parts[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
+        parts[i]->SetScreenScale(0.0f, 1.0f);
+        parts[i]->SetScreenPos(x, y);
+        parts[i]->SetPos(pos.x * s, pos.y * s, pos.z * s);
+        parts[i]->SetScale(scale * s, scale * s, scale * s);
+        parts[i]->SetRotation(0.017453292f * rot.x, 0.017453292f * rot.y, 0.017453292f * rot.z);
+        parts[i]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);
     }
 }
 TripleHolder::~TripleHolder() {
