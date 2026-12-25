@@ -151,6 +151,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemFinish.h"
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -256,9 +257,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
         return;
     }
     if (sub->timers[0] != 0) {
@@ -321,9 +320,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 }
                 break;

@@ -16,6 +16,7 @@
 
 extern void EffectVfx88_DustHelix_Tick(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
+#include "game/ItemFinish.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -38,9 +39,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -59,9 +58,7 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.26179934f, 0.26179934f, self, &sub->u14.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -120,9 +117,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.05f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 return;
             }
         }
@@ -177,9 +172,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->subStep = 0;
                 break;
             case 2:
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));

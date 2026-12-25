@@ -12,6 +12,7 @@
 #include "game/types/ChainScaleKey.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
+#include "game/ItemFinish.h"
 
 /* ItemObject_ChainShell_BoundOrbit_Sub (0x800E5380): per-frame motion of a
  * chain shell bound to a kart. State 0 picks a hit rebound or captures the
@@ -40,9 +41,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
     }
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -61,9 +60,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -112,9 +109,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
         if (w->timers[0] == 0) {
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 return;
             }
         }
@@ -191,9 +186,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->u34.anchor, KartDriver_GetJointByIdx(sub->driver, 12));
@@ -459,9 +452,7 @@ static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }

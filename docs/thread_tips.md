@@ -7037,6 +7037,21 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## Item_Finish, second round (12-25 00:45Z, fable thread)
+
+- The same end of an item with the step written `0` instead of
+  `ITEM_STEP_SETUP`: 167 more places in 37 units take `Item_Finish` with
+  the same objects (223 in 53 units in all).
+- Places that differ and stay written out (tried one by one):
+  ItemObject_Tick.c 3, Item_HanakusoBakudan.c 3, Item_OjamaFrame.c 6,
+  Item_UsaMimi.c 4, TaruItem.c 4.
+- Still written out in the item units and candidates for the same
+  treatment (counts from a scan for runs of three member stores on one
+  object): `hitState = 0; state = ITEM_STATE_REACT; step = 0;` about 90
+  times, `state = ITEM_STATE_REACT; step = 0; mode = N;` about 250
+  times, `hitState = 0; state = ITEM_STATE_ACTIVE; step = 0;` about 40.
+  `state = X; step = 0;` looks like one setter of the original.
+
 ## A third spelling of the singleton read (12-25 00:42Z, fable thread)
 
 - `void *man = g_drawManager; if (man == 0) { man = 0; } return man;`

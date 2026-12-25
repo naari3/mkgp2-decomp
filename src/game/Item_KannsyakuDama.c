@@ -15,6 +15,7 @@
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
 struct KartDriver;
 struct Vec;
 extern void Item_ComputeBiasedTargetPos(struct Vec *dst, Vec *pos, struct KartDriver *target);
@@ -47,9 +48,7 @@ static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -66,9 +65,7 @@ static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *su
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -88,9 +85,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -303,9 +298,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
                     e->variant = 1;
                 }
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 3:
             Item_KannsyakuDama_TetherToKart(self, sub);
@@ -320,9 +313,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
                     e->variant = 1;
                 }
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 6:
             Item_KannsyakuDama_OrbitBack(self, sub);

@@ -14,6 +14,7 @@
 #include "game/clGame.h"
 
 #include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
 
 
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -30,9 +31,7 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_DecayVelocityScalar(self, 5.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -49,9 +48,7 @@ static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -94,9 +91,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[1] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.05f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 return;
             }
         }
@@ -157,9 +152,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
@@ -313,9 +306,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[1] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }

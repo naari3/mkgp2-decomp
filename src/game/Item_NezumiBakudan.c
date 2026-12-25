@@ -28,6 +28,7 @@ extern "C" {
 #include "game/DrawEffectSpawn.h"
 extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
 extern double sin(double);
 extern double cos(double);
 
@@ -47,9 +48,7 @@ static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub)
     }
     Item_DecayVelocityScalar(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -238,9 +237,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 }
                 break;
@@ -260,9 +257,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 4:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
@@ -271,9 +266,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 6:
             Item_NezumiBakudan_OrbitBack(self, sub);
@@ -285,9 +278,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         }
         break;

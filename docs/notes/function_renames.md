@@ -1661,6 +1661,12 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Item_Finish, second round (12-25 00:45Z, fable thread)
+
+No function renamed. 37 more item units call `Item_Finish` where they
+wrote the three statements out. Of them the port patches only
+Item_HigeMissile.c; its patch fails on the same two hunks as before.
+
 ## DrawMan_Get copies folded (12-25 00:42Z, fable thread)
 
 Inline functions only. `DrawMan_Get` (DrawEffectSpriteFx.c, VfxSlot.c)

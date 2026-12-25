@@ -30,6 +30,7 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 #include "game/DrawEffectSpawn.h"
 extern void Effect_ExplosionPiece_Update(struct DrawEffect *);
 #include "game/Mtx_TransposeToMtx44.h"
+#include "game/ItemFinish.h"
 
 static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
 {
@@ -69,9 +70,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
     }
     se = self->position;
     SoundMgr_PlaySE_Positional(0x87, &se, 0);
-    self->sprite.animated = 0;
-    self->state = ITEM_STATE_DONE;
-    self->step = 0;
+    Item_Finish(self);
 }
 
 static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
@@ -90,9 +89,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
     }
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.26179934f) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -111,9 +108,7 @@ static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -161,9 +156,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
         if (sub->timers[1] == 0) {
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 return;
             }
         }
@@ -196,9 +189,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
             }
             se3 = self->position;
             SoundMgr_PlaySE_Positional(0x87, &se3, 0);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         } else if (!(st->mask & 2ULL)) {
             sub->timers[0] = 0;
@@ -253,9 +244,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
         }
     }
 }
@@ -306,9 +295,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 12));

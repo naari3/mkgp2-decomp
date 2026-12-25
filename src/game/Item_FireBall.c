@@ -73,6 +73,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemFinish.h"
 
 
 
@@ -92,9 +93,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
     }
     Item_DecayVelocityScalar(self, 1.2f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -111,9 +110,7 @@ static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -137,9 +134,7 @@ static void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -197,9 +192,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));
@@ -414,9 +407,7 @@ static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
         Item_FireBall_SpawnHitFlash(self, w, 5, self->rotation.y);
         break;
     }
-    self->sprite.animated = 0;
-    self->state = ITEM_STATE_DONE;
-    self->step = 0;
+    Item_Finish(self);
 }
 
 static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
@@ -435,9 +426,7 @@ static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
             ItemHit_Dispatch(self, 0, 0, w->target);
         }
         Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
     Mtx44_GetTranslation_RowMajor(&tp, KartDriver_GetKartRootMtx(w->target));

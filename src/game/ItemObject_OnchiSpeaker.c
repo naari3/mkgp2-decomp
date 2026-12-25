@@ -28,6 +28,7 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
@@ -67,9 +68,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *stat
     }
     Item_DecayVelocityScalar(item, 3.0f);
     if (Item_OrbitAnchorKart(item, &state->delta, state->timer, 0.26179934f, 0.26179934f)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = 0;
+        Item_Finish(item);
     }
 }
 
@@ -88,9 +87,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, OnchiSpeakerTickState *s
     case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = 0;
+        Item_Finish(item);
     }
 }
 
@@ -201,9 +198,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
         }
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = 0;
+            Item_Finish(item);
             break;
         }
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
@@ -244,9 +239,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
     if (state->timer == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = 0;
+            Item_Finish(item);
             return;
         }
     }
@@ -345,9 +338,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
                 break;
             case 2:
                 state->launch = 0;
-                item->sprite.animated = 0;
-                item->state = ITEM_STATE_DONE;
-                item->step = 0;
+                Item_Finish(item);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));

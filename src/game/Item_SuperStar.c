@@ -15,6 +15,7 @@ extern void Effect_KartOrbitSpark_Update(struct DrawEffect *);
 #endif
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
+#include "game/ItemFinish.h"
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarSpriteClass = 0x93;
 float g_superStarHandScale = 1.5f;
@@ -49,9 +50,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         if (g_superStarFadeHeight < sub->u18.f) {
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 return;
             }
         }
