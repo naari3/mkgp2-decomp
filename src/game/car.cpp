@@ -2711,25 +2711,25 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         if (b28 == 1 && b27 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
-                ev.kind = 2;
+                ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x122);
             } else {
-                ev.kind = 0x3d;
+                ev.kind = ITEM_MIDORI_KOURA;
                 victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
             }
         } else if (b28 == 0 && b27 == 1) {
-            ev.kind = 2;
+            ev.kind = ITEM_HAMMER_M;
             this->ApplyIncomingItem((ItemObject *)&ev, -1);
         } else if (b26 == 1 && b25 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
-                ev.kind = 2;
+                ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x123);
             } else {
-                ev.kind = 0x3d;
+                ev.kind = ITEM_MIDORI_KOURA;
                 victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
             }
         } else if (b26 == 0 && b25 == 1) {
-            ev.kind = 2;
+            ev.kind = ITEM_HAMMER_M;
             this->ApplyIncomingItem((ItemObject *)&ev, 0x123);
         }
         return 1;
