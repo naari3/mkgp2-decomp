@@ -55,3 +55,11 @@ amjvs.c: JvsMgrNode.flags bit n and arg[n]/data[n] are JVS command
 0x20 + n (AMJVS_BIT/AMJVS_SLOT): every bit tested sits next to the JvsReq_*
 call for exactly that command (bit 0 SwitchInput 0x20 ... bit 14
 RemainingPayout 0x2E, bit 16 CoinDecrease 0x30 ... bit 24 Output3 0x38).
+
+## Media board sockets (include/triforce/net_packet.h)
+
+NetSockCommand: the number each acXxx wrapper stores in its socket's cmd,
+which is also the high byte of the matching NetSock_XxxRequest packet code
+(acBind 2 / 0x204, acSocket 11 / 0xB04, ...). The names are the wrappers'
+own. Commands 5 and 22 appear only in acPollResponse/ReadResponse without
+a sender in this game and keep their numbers.
