@@ -11,6 +11,7 @@
 extern "C" {
 ClRomEntry g_clRomTable[40];
 
+/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *a, const char *b);
 }
 

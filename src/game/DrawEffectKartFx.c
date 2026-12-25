@@ -193,8 +193,10 @@ static inline void ReleaseTrailGroup(KartFxState *view)
 
 
 
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
 
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float KartFxParam_GetConst1p5(void *kart);
 
 
@@ -205,6 +207,7 @@ static inline void CoinJumpFx_UpdateParticleGrid_ByValue(void *fx, Vec pos, floa
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif
 
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float KartFxParam_GetConst1p5(void *driver);
 
 
@@ -330,6 +333,7 @@ extern float KartCharacterParam_GetBoostFxSizeFactor(struct KartDriver *driver);
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *driver);
 
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
@@ -467,6 +471,7 @@ static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 #ifdef __MWERKS__
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -476,6 +481,7 @@ static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, 
 #endif
 
 #ifdef __MWERKS__
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float Item_ProbeLateralGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -587,6 +593,7 @@ static inline float FlameCurve_Evaluate(FlameCurve *curve, float t)
 struct Vec;
 
 #ifdef __MWERKS__
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 #endif
@@ -794,17 +801,20 @@ static inline void RenderIfUnmasked(VfxSlot *self)
 
 
 #ifdef __MWERKS__
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 #endif
 
 #ifdef __MWERKS__
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 #endif
 
 
 
+/* kept local: with game/Item.h in place of the local copies this unit does not build */
 extern float KartFxParam_GetConst1p5(void *);
 
 

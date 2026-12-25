@@ -314,6 +314,7 @@ extern "C" {
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 void PSMTXCopy(void *, void *);
 void Occluder_FreeAll();
 #include "game/clGame.h"
@@ -332,6 +333,7 @@ const char *GetCourseModelFilename();
 const char *GetCollisionBinFilename();
 CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(clRom *, int);
+/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *, const char *);
 #include "game/Terrain.h"
 struct FaceSourceGroup;
@@ -341,6 +343,7 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
 #include "game/Cull_SphereInFrustum.h"
 unsigned long long OSGetTime();
 #include "game/Debug.h"
+/* kept local: with game/ShadowTree.h in place of the local copies this unit does not build */
 int ShadowTree_GetJObjCount(void *);
 int ShadowTree_GetDObjCount(void *);
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);

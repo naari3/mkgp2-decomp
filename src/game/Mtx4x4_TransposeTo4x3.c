@@ -1,3 +1,4 @@
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXIdentity(float (*mtx)[4]);
 
 void Mtx4x4_TransposeTo4x3(const float (*src)[4], float (*dst)[4]) {

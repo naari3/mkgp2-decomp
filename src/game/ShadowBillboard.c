@@ -162,6 +162,7 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 #include "game/types/ShadowBillboardSrc.h"
 
+/* kept local: with game/Scene3D.h in place of the local copies this unit does not build */
 void CObj_GetEyePosition(struct clCamera *scene, Vec3f *out);
 
 void ShadowBillboard_SetHeightOffset(ShadowBillboard *sb, float value)
@@ -197,9 +198,11 @@ extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 /* refine if the real prototype matters for header consumers. */
 void CObj_ApplyViewport(void *cobj, Vec3f *pos);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
+/* kept local: with game/Scene3D.h in place of the local copies this unit does not build */
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 #include "game/Mtx4x4_TransposeTo4x3.h"
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 unsigned int PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
 void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);

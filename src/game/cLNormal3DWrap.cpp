@@ -23,6 +23,7 @@
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/mem_fns.h"
+/* dolphin/mtx.h clashes with this unit's own Vec */
 void PSMTXIdentity(float m[3][4]);
 
 int g_normal3DWrapActiveCount; /* active slot count */

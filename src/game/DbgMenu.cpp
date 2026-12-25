@@ -131,12 +131,14 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Profiler.h"
 #include "game/BootDispatcher.h"
+/* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
 extern void DrawManager_GetOrCreate(void);
 #include "game/SceneDrawList.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 #include "game/CardReward.h"
+/* kept local: with game/CourseTables.h in place of the local copies this unit does not build */
 extern ScaleVec *Item_GetDisplayXform(int item);
 #include "game/ItemShowcase.h"
 
@@ -236,8 +238,10 @@ extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
 extern void GXSetCullMode(int a);
 #include "dolphin/gx/GXTransform.h"
+/* dolphin/mtx.h clashes with this unit's own Vec */
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXSetScissor(int x, int y, int w, int h);
+/* dolphin/mtx.h clashes with this unit's own Vec */
 extern void C_MTXLookAt(float m[3][4], Vec3 *eye, Vec3 *up, Vec3 *at);
 extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
 extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
@@ -270,6 +274,7 @@ extern void GXSetTevAlphaOp(int a, int b, int c, int d, int e, int f);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int a, int b);
 extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e);
+/* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXLoadTlut(void *obj, int id);
 extern void GXBegin(int prim, int fmt, int n);
@@ -313,9 +318,11 @@ static const char *s_testCourseJointNames[10] = {
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
 #include "game/ClRomTable_PurgeAll.h"
+/* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
 extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
+/* kept local: with game/clItemBoxManager.h in place of the local copies this unit does not build */
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
 extern void clItemBoxManager_GetOrCreate(void *table);

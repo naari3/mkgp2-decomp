@@ -12,6 +12,7 @@
 #include "game/types/BackupData.h"
 
 extern "C" {
+/* kept local: with game/CObjLineBuffer.h in place of the local copies this unit does not build */
 extern unsigned char IsDisplayModeEnabled(REG_ARGS1(int mode));
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);

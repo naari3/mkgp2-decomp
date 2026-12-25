@@ -28,11 +28,14 @@ extern unsigned char g_transparentDrawActive;  /* .sbss: transparent draw system
 extern TDrawObj *g_transparentDrawHead;      /* .sbss: draw chain head */
 extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
 
+/* kept local: with sysdolphin/baselib/lobj.h in place of the local copies this unit does not build */
 extern TDrawObj *HSD_LObjLoadDesc(void *);
 #include "game/MemoryManager_Alloc.h"
 #include "game/clGame.h"
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXCopy(void *, float (*)[4]);
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
+/* kept local: with sysdolphin/baselib/lobj.h in place of the local copies this unit does not build */
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(TDrawObj *);
 

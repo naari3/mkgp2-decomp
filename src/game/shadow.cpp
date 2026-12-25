@@ -60,6 +60,7 @@ typedef struct SRViewingRect {
 #include "sysdolphin/baselib/cobj.h"
 void HSD_CObjGetUpVector(HSD_CObj *cobj, Vec *out);
 #include "sysdolphin/baselib/initialize.h"
+/* kept local: with sysdolphin/baselib/mtx.h in place of the local copies this unit does not build */
 void HSD_MtxGetTranslate(void *mtx, Vec *out);
 void HSD_ShadowInit(HSD_Shadow *shadow);
 void HSD_ShadowStartRender(HSD_Shadow *shadow);

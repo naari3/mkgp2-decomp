@@ -34,6 +34,7 @@ int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 void *AmBoot_GetRenderMode(int);
 #include "triforce/amcoin.h"
+/* kept local: with triforce/amsys.h in place of the local copies this unit does not build */
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
@@ -60,6 +61,7 @@ void SpriteHandle_InitSystem();
 
 
 #include "sysdolphin/baselib/initialize.h"
+/* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 unsigned int GXGetTexBufferSize(int,int,int,int,int);
 void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);
@@ -68,6 +70,7 @@ void GXDrawDone();
 #include "game/types/ZProbe.h"
 void HSD_VICopyXFBAsync(int);
 void HSD_VIDrawDoneXFBAll();
+/* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 void GXInvalidateTexAll();
 #include "game/Sci2Card.h"
 void Sci2Card_Tick(struct Sci2Card *);
@@ -76,6 +79,7 @@ void FrameUpdate();
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
 void AcLib_DisableCoinInput();
+/* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
 #include "game/clGame.h"

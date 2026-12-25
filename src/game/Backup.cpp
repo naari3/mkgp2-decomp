@@ -66,6 +66,7 @@ OperationClockState g_operationClock;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
+/* kept local: with triforce/amcoin.h in place of the local copies this unit does not build */
 extern void AmCoin_GetStats(CoinCounters *out);
 #include "game/types/mem_fns.h"
 extern unsigned int wcslen(const wchar *s);
@@ -678,7 +679,9 @@ typedef char BootBackupSizeCheck[sizeof(BootBackup) == 0x6a20 ? 1 : -1];
 struct BootDescriptor { unsigned int words[2]; int size, type; };
 extern "C" {
 BootDescriptor g_backupReadDesc;
+/* kept local: with game/CreditMgr.h in place of the local copies this unit does not build */
 void CreditMgr_ResetState(int);
+/* kept local: with triforce/ambackup.h in place of the local copies this unit does not build */
 int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
 }
 #define g_backupData (*(BootBackup *)&g_backupData)

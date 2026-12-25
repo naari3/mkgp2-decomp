@@ -570,6 +570,7 @@ extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int 
 extern void HSD_MObjSetOverride(void *sound);
 
 
+/* dolphin/gx/GXTev.h clashes with this unit's own GXColor */
 extern void GXSetTevOrder(int stage, int coord, int map, int color);
 extern void GXSetTevColor(int reg, GXColor color);
 extern void GXSetTevColorIn(int stage, int a, int b, int c, int d);

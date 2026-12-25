@@ -24,8 +24,10 @@ void DVDClose(DVDFileInfo *);
 #include "game/DVDLoad.h"
 unsigned char DVDLoad_ReadChunkHandle(DVDFileInfo *, void *, unsigned int, unsigned int, int);
 void ZlibInflate_BufferToBuffer(void *, void *, unsigned int);
+/* dolphin/os/OSCache.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 void DCFlushRange(void *, unsigned int);
 #include "game/Debug.h"
+/* dolphin/gx/GXTexture.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 void GXInitTlutObj(void *tlut, void *data, int format, unsigned short count);
 void GXInitTexObj(void *obj, void *data, unsigned short width, unsigned short height, int format,
                   int wrapS, int wrapT, unsigned char mipmap);

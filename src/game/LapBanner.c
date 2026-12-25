@@ -44,6 +44,7 @@ extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
 struct HSD_JObj;
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
+/* game/PathCursor.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 #include "game/types/math_fns.h"
 #include "game/MemoryManager_Alloc.h"

@@ -25,11 +25,13 @@ int g_romActiveCountPeak; /* peak count */
 unsigned char g_resourceLoadingFlag;
 #include "game/clPlaneHitManager.h"
 extern CollisionGlobals g_collisionData;
+/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *a, const char *b);
 #include "game/DVDLoad.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
+/* kept local: with sysdolphin/baselib/archive.h in place of the local copies this unit does not build */
 void HSD_ArchiveFree(void *archive);
 #include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive);

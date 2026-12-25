@@ -33,6 +33,7 @@ class clRankLog;
 
 extern "C" {
 extern void CardRegister_Session_Tick(void);
+/* kept local: with game/RankLog.h in place of the local copies this unit does not build */
 extern void RankLog_UpdatePerFrame(void *);
 struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
@@ -41,10 +42,10 @@ extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
 #include "game/ChallengeDemo_Create.h"
+/* kept local: with game/RankLog.h in place of the local copies this unit does not build */
 extern void PlayerData_RefreshDerivedStats(clRankLog *rec);
-extern void card_force_backup_now(void);
+#include "game/Sci2CardRW.h"
 #include "game/clDrawManager.h"
-#include "game/PlayStats.h"
 #include "game/PlayStats.h"
 #include "game/PathCursor.h"
 #include "game/clLineManager.h"

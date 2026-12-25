@@ -23,11 +23,14 @@ typedef float Matrix3x4[3][4];
 
 extern int HSD_CObjGetProjectionType(void *);
 extern float HSD_CObjGetAspect(void *);
+/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 extern float HSD_CObjGetFov(void *);
 extern void HSD_CObjGetPerspective(void *cobj, float *fov, float *aspect);
 extern void HSD_CObjSetPerspective(void *cobj, float fov, float aspect);
+/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 extern Matrix3x4 *HSD_CObjGetViewingMtxPtr(void *);
 extern void HSD_CObjSetupViewingMtx(void *);
+/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 extern void HSD_CObjSetInterest(void *, const void *);
 extern void HSD_CObjSetEyePosition(void *, const void *);
 extern void Frustum_Build(void *, float, float, float, float);
@@ -35,6 +38,7 @@ extern void GXGetProjectionv(float *);
 extern void GXGetViewportv(float *);
 extern void GXProject(float x, float y, float z, const Matrix3x4 mtx, const float *pm, const float *vp,
                       float *sx, float *sy, float *sz);
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXMultVec(const void *matrix, const void *source, void *destination);
 extern void PSMTXCopy(const void *source, void *destination);
 extern void __assert(const char *, int, const char *);
@@ -47,6 +51,7 @@ static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
 /* ---- clCamera.c ---- */
 typedef struct LinePoint { float x, y, z; } LinePoint;
 
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void C_MTXMultVec(const float *, const LinePoint *, LinePoint *);
 #include "game/types/math_fns.h"
 #include "game/Profiler.h"
@@ -57,6 +62,7 @@ extern void C_MTXMultVec(const float *, const LinePoint *, LinePoint *);
 
 /* Both status callees copy three words into the second argument. */
 extern void HSD_CObjGetInterest(void *, void *output);
+/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 extern void HSD_CObjGetEyePosition(void *, void *output);
 extern float (*HSD_CObjGetInvViewingMtxPtr(void *))[4];
 
@@ -75,6 +81,7 @@ typedef struct HSDObj {
 
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
+/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 HSDObj *HSD_CObjLoadDesc(void *desc);
 float HSD_CObjGetNear(HSDObj *cobj);
 float HSD_CObjGetFar(HSDObj *cobj);
@@ -118,9 +125,11 @@ C_REGION_END
 #include "game/types/operator_new.h"
 
 extern "C" {
+/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 void HSD_CObjEndCurrent(void *);
 #include "sysdolphin/baselib/lobj.h"
 #include "game/Cull_SphereInFrustum.h"
+/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
 int HSD_CObjSetCurrent(HSDObj *);
 }
 clCamera::clCamera(const char *name) {

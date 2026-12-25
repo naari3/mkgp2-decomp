@@ -43,6 +43,7 @@ typedef float Mtx[3][4];
 #include "game/ItemAlias.h"
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXIdentity(Mtx *m);
 extern void PSMTXCopy(Mtx *src, Mtx *dst);
 extern void PSMTXTranspose(Mtx *src, Mtx *dst);
@@ -336,6 +337,7 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
 #include "game/MathInline.h"
 #include "game/types/RaceContextSlot.h"
 
+/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXMultVec(float mtx[3][4], const Vec3f *in, Vec3f *out);
 #include "game/types/math_fns.h"
 

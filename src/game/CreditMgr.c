@@ -19,6 +19,7 @@ int g_creditActiveSlot; /* active slot */
 unsigned char g_testModeActive; /* polling disabled */
 unsigned char g_noCreditAtTitle;
 
+/* kept local: with triforce/amcoin.h in place of the local copies this unit does not build */
 unsigned int AmCoin_GetCreditString(int ch);
 int AmCoin_StartGame(int ch, int kind);
 unsigned int AmCoin_CanStart(int ch, int alt);
