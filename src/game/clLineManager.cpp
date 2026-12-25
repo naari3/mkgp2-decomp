@@ -13,15 +13,7 @@ int Path_CountWaypointsAndSnapGround(Waypoint *list);
 #include "game/types/teSingleton.h"
 #include "game/types/PathCursor.h"
 #include "game/clLineManager.h"
-class clLineManager : public teSingleton<clLineManager> {
-public:
-    void *keys;
-    int *values;
-    clLineManager(int, int, int);
-    virtual ~clLineManager();
-    void SetupLines();
-    inline unsigned char LoadMemory(const void *, unsigned long, const char *);
-};
+#include "game/types/clLineManager.h"
 struct CoursePathSource { const void *data; unsigned long size; };
 static const char pathFile0[] = "mr_highway_short_line.bin";
 static const char *const pathFiles[9][2][2] = {

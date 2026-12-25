@@ -60,7 +60,7 @@
 #include "game/types/Vec.h"
 #include "game/types/reg_args.h"
 #include "game/singleton.h"
-#include "game/types/Deletable.h"
+#include "game/types/clLineManager.h"
 struct CarDeletable { virtual void v0(); virtual void Destroy(int); };
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
@@ -214,7 +214,7 @@ void PlayStats_OnRace1stPlace_Stub(void);
 #include "game/TransparentDraw.h"
 void HSD_StateInvalidate(int mask);
 
-extern Deletable *g_courseData;
+extern class clLineManager *g_courseData;
 
 void HitMessageOverlay_Destroy(void);
 #include "game/ClRomTable_PurgeAll.h"
