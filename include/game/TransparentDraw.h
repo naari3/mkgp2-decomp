@@ -15,4 +15,22 @@ int TransparentDraw_SortAndDispatch(void);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/TDrawEntry.h"
+struct BuiltinLightDesc;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void TransparentDraw_DestroyEntry(void*, int);
+int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc);
+int TransparentDraw_RemoveByOwner(int owner);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_TRANSPARENTDRAW_H */
