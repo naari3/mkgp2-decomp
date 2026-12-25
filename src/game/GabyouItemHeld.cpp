@@ -29,7 +29,7 @@ extern "C" /* Local ABI views, recovered from the complete dispatch disassembly.
 struct Matrix4 { float m[4][4]; };
 extern "C" {
 extern CameraView g_drawEffectCamera;
-void ItemObject_NullTick(ItemObject *);
+#include "game/ItemAlias.h"
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 #ifdef __MWERKS__
@@ -262,7 +262,6 @@ void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
 #else
 #endif
-int ItemAlias_HitRemapLookup(int srcId);
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
