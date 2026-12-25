@@ -43,15 +43,27 @@ typedef struct BuiltinLightSpotDesc {
     /* 0x10 */ unsigned int dist_func;
 } BuiltinLightSpotDesc;
 
-/* The "scene_data" public object of a scene archive. The game reads only its
- * zero-terminated light list; each entry heads a light description. */
+/* The "scene_data" public object of a scene archive: one camera with its
+ * animations (Scene3D, clACamera) and a zero-terminated light list whose
+ * entries each head a chain of light descriptions (SceneDrawList,
+ * LObjList). The camera's animation is two links down,
+ * camera->anim->value; each link may be null (clACamera.h walks them). */
+typedef struct BuiltinSceneCameraAnim {
+    /* 0x00 */ void *value;
+} BuiltinSceneCameraAnim;
+
+typedef struct BuiltinSceneCamera {
+    /* 0x00 */ void *desc;  /* camera description (BuiltinCObjDesc layout) */
+    /* 0x04 */ BuiltinSceneCameraAnim *anim;
+} BuiltinSceneCamera;
+
 typedef struct BuiltinSceneLight {
     /* 0x00 */ BuiltinLightDesc *desc;
 } BuiltinSceneLight;
 
 typedef struct BuiltinSceneDesc {
-    /* 0x00 */ void *models;   /* not read by the game */
-    /* 0x04 */ void *cameras;  /* not read by the game */
+    /* 0x00 */ void *models;  /* not read by the game */
+    /* 0x04 */ BuiltinSceneCamera *camera;
     /* 0x08 */ BuiltinSceneLight **lights;
 } BuiltinSceneDesc;
 
