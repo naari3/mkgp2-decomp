@@ -16,4 +16,16 @@ void clMnLabel_Select(int);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct clMnTaskManager;
+extern int g_labelLayer;
+extern struct clMnTaskManager *g_labelTasks;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLMNLABEL_H */

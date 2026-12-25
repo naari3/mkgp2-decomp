@@ -5,14 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char g_accoladeKeysHiragana[];
-extern char g_accoladeKeysHiraganaDakuten[];
-extern char g_accoladeKeysHiraganaHandakuten[];
-extern char g_accoladeKeysKatakana[];
-extern char g_accoladeKeysKatakanaDakuten[];
-extern char g_accoladeKeysKatakanaHandakuten[];
-extern char g_accoladeKeysUpper[];
-extern char g_accoladeKeysLower[];
+#include "game/clCSSceneAccoladeTA.h"
 
 
 /* decl: unsigned int */

@@ -6,6 +6,7 @@
     python3 -I tools/data_header.py write OWNER HEADER    # add them to HEADER (made if missing)
     python3 -I tools/data_header.py use HEADER FILE [--any]  # FILE: drop its local copies, include HEADER
                                                           # (--any: also those of another type; the build decides)
+    --min-users=1 (survey / plan / write): every name another file declares by hand
 
 The data twin of tools/owner_header.py. A data symbol counts when
 config/GNLJ82/splits.txt places it in OWNER and at least two other source
@@ -114,6 +115,8 @@ def local_decls(files):
     return out
 
 
+MIN_USERS = 2      # --min-users=1: also names only one other file declares
+
 def plan(owner, own=None, decls=None):
     own = own or data_owners()
     if decls is None:
@@ -123,7 +126,7 @@ def plan(owner, own=None, decls=None):
         if own.get(n) != owner or re.match(r"(lbl_|data_|sdata_|bss_|sbss_|rodata_)", n):
             continue                     # unnamed ones first get a name (tools/data_names.py)
         users = {f for f, _, _ in uses if f != owner}
-        if len(users) < 2:
+        if len(users) < MIN_USERS:
             continue
         forms = collections.Counter(form for f, _, form in uses if f != owner)
         names[n] = (forms.most_common(1)[0][0], sorted(users))
@@ -185,6 +188,11 @@ def use(hdr, f, any_form=False):
 
 
 def main():
+    global MIN_USERS
+    for a in list(sys.argv):
+        if a.startswith("--min-users="):
+            MIN_USERS = int(a.split("=", 1)[1])
+            sys.argv.remove(a)
     cmd = sys.argv[1]
     if cmd == "survey":
         own = data_owners()
@@ -192,7 +200,7 @@ def main():
         cnt = collections.Counter()
         for n, uses in decls.items():
             o = own.get(n)
-            if o and len({f for f, _, _ in uses if f != o}) >= 2:
+            if o and len({f for f, _, _ in uses if f != o}) >= MIN_USERS:
                 cnt[o] += 1
         for o, k in cnt.most_common(int(sys.argv[2]) if len(sys.argv) > 2 else 40):
             print("%4d %s" % (k, o))

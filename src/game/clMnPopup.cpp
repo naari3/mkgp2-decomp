@@ -101,8 +101,7 @@ public:
 };
 
 extern "C" {
-extern clMnTaskManager *g_labelTasks;
-extern int g_labelLayer;
+#include "game/clMnLabel.h"
 }
 
 MsgPopupState g_popupState = { -1, -1 };

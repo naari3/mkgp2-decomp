@@ -4,7 +4,7 @@
  * type, or move a definition into the TU it belongs to (and shrink this file's
  * range in splits.txt). */
 #include "game/autodata.h"
-extern char kDNStartDino_waterfallUvJoint[];
+#include "game/clDNStartDino.h"
 
 /* decl: char */
 const char *const kDNStartDino_waterfallAnimated[2] = {

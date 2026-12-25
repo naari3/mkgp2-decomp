@@ -12001,7 +12001,11 @@
   },
   "src/game/LampTester_Draw.c": {},
   "src/game/LampTester.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init"
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "@5": "@etb_8001566C",
+    "@6": "@eti_80028244",
+    "@18": "@etb_80015674",
+    "@19": "@eti_80028250"
   },
   "src/game/ModelBank.cpp": {
     "@69": "select_803BF9D0",

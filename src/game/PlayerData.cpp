@@ -331,7 +331,7 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 
 
 #include "game/PlayerDataProgressPrivate.h"
-extern int g_pendingEnding;
+#include "game/RoundResult.h"
 
 #include "game/PlayerDataProgressPrivate.h"
 
