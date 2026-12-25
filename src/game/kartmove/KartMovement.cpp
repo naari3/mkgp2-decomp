@@ -91,7 +91,6 @@ float KartMovement::CalcSpeedWithCoinBonus(unsigned char bonus) const {
 #include "game/kartmove/carobject_private.h"
 #include "game/kartmove/speed_private.h"
 
-extern const float lbl_806D96D0, lbl_806D96D4;
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
 
 static inline void Identity(Matrix44 *a) {
@@ -325,7 +324,6 @@ void KartMovement::SetTravelProgress(float p) {
 /* ---- KartMovement_TryJump ---- */
 extern "C" {
 #include "game/types/Vec3.h"
-extern const float lbl_806D9700;
 
 static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
@@ -378,7 +376,6 @@ struct LiftQuat {
     ~LiftQuat() {}
 };
 
-extern const float lbl_806D9704;
 
 
 
@@ -927,7 +924,6 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
 #include "game/kartmove/rotation_private.h"
 #include "game/kartmove/speed_private.h"
 
-extern const float lbl_806D96D0, lbl_806D96D4;
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
 
 
@@ -1044,7 +1040,6 @@ void KartMovement::SyncPrevMatrices() {
 /* ---- KartMovement_PhysicsStep ---- */
 #include "game/kartmove/carobject_private.h"
 
-extern const float lbl_806D96D0, lbl_806D96D4, lbl_806D9704;
 extern const float lbl_806D973C, lbl_806D9740, lbl_806D974C;
 extern const float lbl_806D9750, lbl_806D9754, lbl_806D9758, lbl_806D975C;
 extern const float lbl_806D9760, lbl_806D9764, lbl_806D9768, lbl_806D976C;
