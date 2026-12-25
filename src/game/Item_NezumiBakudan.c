@@ -30,7 +30,7 @@ extern "C" {
 
 #include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSpawn.h"
-extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
+extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -175,7 +175,7 @@ extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, flo
 static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *self, Vec pos, float scale, float alpha) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(self, &pos, scale, alpha); }
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
-extern void Effect_Burst_Res8F_Update(struct DrawEffect *);
+extern void Effect_Burst_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
 {

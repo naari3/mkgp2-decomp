@@ -33,7 +33,7 @@ struct SpriteSlot;
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
+extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/Mtx_TransposeToMtx44.h"

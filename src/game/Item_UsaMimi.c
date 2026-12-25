@@ -82,7 +82,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/DrawEffectSpriteFx.h"
-extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
+extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *)); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
@@ -248,7 +248,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub);
-extern void SpriteSlot_Container_Free(ItemObject *self);
+extern void SpriteSlot_Container_Free(ItemObject *self); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 
 void Item_Tick_UsaMimi(ItemObject *self)
 {

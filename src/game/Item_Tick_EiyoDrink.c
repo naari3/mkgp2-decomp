@@ -11,7 +11,7 @@
 typedef float Mtx44[4][4];
 
 #include "game/Mtx_TransposeToMtx44.h"
-extern void Effect_BindRes25_Init(struct DrawEffect *);
+extern void Effect_BindRes25_Init(struct DrawEffect *); /* with DrawEffectCoinFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #ifdef __MWERKS__

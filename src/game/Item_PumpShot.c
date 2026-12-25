@@ -28,7 +28,7 @@ struct KartDriver;
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
+extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag) { SoundMgr_PlaySE_Positional(se, (float *)&pos, flag); }
 #include "game/clGame.h"
 

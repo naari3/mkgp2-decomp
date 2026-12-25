@@ -87,7 +87,7 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
-extern float Saturate_Double(float, float, float);
+extern float Saturate_Double(float, float, float); /* with StrPcbDevice.h in place of this copy the unit does not build the same */
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *); /* SDK; dolphin headers need MSL C */
 extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float g_koopaFlameScaleMin;
@@ -104,7 +104,7 @@ int g_koopaFireballCooldown;
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-void StrPcb_ForceRun_Neutral(void *pcb);
+void StrPcb_ForceRun_Neutral(void *pcb); /* with StrPcbDevice.h in place of this copy the unit does not build the same */
 /* The steering wheel force board, StrPcb (game/StrPcbLifetimePrivate.h);
  * this unit reads only its gain. */
 struct CoinStrPcb {

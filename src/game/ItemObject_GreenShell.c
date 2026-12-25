@@ -42,7 +42,7 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, V
 #endif
 struct SpriteSlot;
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-extern void Effect_Cluster16_Update(struct DrawEffect *);
+extern void Effect_Cluster16_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectSpawn.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
@@ -67,7 +67,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 }
 
 
-extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
+extern void Effect_SparkSprayCompound_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
