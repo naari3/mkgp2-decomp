@@ -95,13 +95,13 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 #include "game/Sci2Card.h"
 extern unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus3Five(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardEmpty(Sci2Card *card);
 extern unsigned char Sci2Card_IsRetryExhausted(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Two(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2One(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Three(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Five(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2A(Sci2Card *card);
+extern unsigned char Sci2Card_IsWriteError(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardUnusable(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardJam(Sci2Card *card);
+extern unsigned char Sci2Card_IsPrinterError(Sci2Card *card);
+extern unsigned char Sci2Card_IsSystemError(Sci2Card *card);
 extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
 #include "game/BootDispatcher.h"
 extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
@@ -127,25 +127,25 @@ static inline void Sci2Card_SetFailCode(void) {
     unsigned char status2;
     unsigned char status3;
     g_cardPrintErrorCode = 0;
-    if (Sci2Card_IsStatus3Five(card) == 1) {
+    if (Sci2Card_IsCardEmpty(card) == 1) {
         g_cardPrintErrorCode = 2;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {
         g_cardPrintErrorCode = 101;
     }
-    if (Sci2Card_IsStatus2Two(card) == 1) {
+    if (Sci2Card_IsWriteError(card) == 1) {
         g_cardPrintErrorCode = 102;
     }
-    if (Sci2Card_IsStatus2One(card) == 1) {
+    if (Sci2Card_IsCardUnusable(card) == 1) {
         g_cardPrintErrorCode = 103;
     }
-    if (Sci2Card_IsStatus2Three(card) == 1) {
+    if (Sci2Card_IsCardJam(card) == 1) {
         g_cardPrintErrorCode = 104;
     }
-    if (Sci2Card_IsStatus2Five(card) == 1) {
+    if (Sci2Card_IsPrinterError(card) == 1) {
         g_cardPrintErrorCode = 105;
     }
-    if (Sci2Card_IsStatus2A(card) == 1) {
+    if (Sci2Card_IsSystemError(card) == 1) {
         g_cardPrintErrorCode = 106;
     }
     if (g_cardPrintErrorCode == 0) {
@@ -638,25 +638,25 @@ static inline void Sci2Card_SetFailCode_p2(void) {
     unsigned char status2;
     unsigned char status3;
     g_cardPrintErrorCode = 0;
-    if (Sci2Card_IsStatus3Five(card) == 1) {
+    if (Sci2Card_IsCardEmpty(card) == 1) {
         g_cardPrintErrorCode = 2;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {
         g_cardPrintErrorCode = 101;
     }
-    if (Sci2Card_IsStatus2Two(card) == 1) {
+    if (Sci2Card_IsWriteError(card) == 1) {
         g_cardPrintErrorCode = 102;
     }
-    if (Sci2Card_IsStatus2One(card) == 1) {
+    if (Sci2Card_IsCardUnusable(card) == 1) {
         g_cardPrintErrorCode = 103;
     }
-    if (Sci2Card_IsStatus2Three(card) == 1) {
+    if (Sci2Card_IsCardJam(card) == 1) {
         g_cardPrintErrorCode = 104;
     }
-    if (Sci2Card_IsStatus2Five(card) == 1) {
+    if (Sci2Card_IsPrinterError(card) == 1) {
         g_cardPrintErrorCode = 105;
     }
-    if (Sci2Card_IsStatus2A(card) == 1) {
+    if (Sci2Card_IsSystemError(card) == 1) {
         g_cardPrintErrorCode = 106;
     }
     if (g_cardPrintErrorCode == 0) {
@@ -1360,25 +1360,25 @@ unsigned char card_ping_state_machine(void) {
         if (!Sci2Card_IsStatusOkNonTerm(card)) {
             card = Sci2Card_Singleton_Get();
             g_cardPrintErrorCode = 0;
-            if (Sci2Card_IsStatus3Five(card) == 1) {
+            if (Sci2Card_IsCardEmpty(card) == 1) {
                 g_cardPrintErrorCode = 2;
             }
             if (Sci2Card_IsRetryExhausted(card) == 1) {
                 g_cardPrintErrorCode = 101;
             }
-            if (Sci2Card_IsStatus2Two(card) == 1) {
+            if (Sci2Card_IsWriteError(card) == 1) {
                 g_cardPrintErrorCode = 102;
             }
-            if (Sci2Card_IsStatus2One(card) == 1) {
+            if (Sci2Card_IsCardUnusable(card) == 1) {
                 g_cardPrintErrorCode = 103;
             }
-            if (Sci2Card_IsStatus2Three(card) == 1) {
+            if (Sci2Card_IsCardJam(card) == 1) {
                 g_cardPrintErrorCode = 104;
             }
-            if (Sci2Card_IsStatus2Five(card) == 1) {
+            if (Sci2Card_IsPrinterError(card) == 1) {
                 g_cardPrintErrorCode = 105;
             }
-            if (Sci2Card_IsStatus2A(card) == 1) {
+            if (Sci2Card_IsSystemError(card) == 1) {
                 g_cardPrintErrorCode = 106;
             }
             if (g_cardPrintErrorCode == 0) {
@@ -1404,25 +1404,25 @@ unsigned char card_ping_state_machine(void) {
     if (!Sci2Card_IsStatusOkNonTerm(card)) {
         card = Sci2Card_Singleton_Get();
         g_cardPrintErrorCode = 0;
-        if (Sci2Card_IsStatus3Five(card) == 1) {
+        if (Sci2Card_IsCardEmpty(card) == 1) {
             g_cardPrintErrorCode = 2;
         }
         if (Sci2Card_IsRetryExhausted(card) == 1) {
             g_cardPrintErrorCode = 101;
         }
-        if (Sci2Card_IsStatus2Two(card) == 1) {
+        if (Sci2Card_IsWriteError(card) == 1) {
             g_cardPrintErrorCode = 102;
         }
-        if (Sci2Card_IsStatus2One(card) == 1) {
+        if (Sci2Card_IsCardUnusable(card) == 1) {
             g_cardPrintErrorCode = 103;
         }
-        if (Sci2Card_IsStatus2Three(card) == 1) {
+        if (Sci2Card_IsCardJam(card) == 1) {
             g_cardPrintErrorCode = 104;
         }
-        if (Sci2Card_IsStatus2Five(card) == 1) {
+        if (Sci2Card_IsPrinterError(card) == 1) {
             g_cardPrintErrorCode = 105;
         }
-        if (Sci2Card_IsStatus2A(card) == 1) {
+        if (Sci2Card_IsSystemError(card) == 1) {
             g_cardPrintErrorCode = 106;
         }
         if (g_cardPrintErrorCode == 0) {

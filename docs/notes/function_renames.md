@@ -110,6 +110,12 @@ SpecialFaceMesh_AddFace	clPlaneHitManager_AddFace
 ItemClass_GetFlagByte0	ItemClass_IsSelectable
 SetCardVolumeFlagByte	SetCardUse
 DrawEffect_SetFlagsByte	DrawEffect_SetVariant
+Sci2Card_IsStatus2Two	Sci2Card_IsWriteError
+Sci2Card_IsStatus2Three	Sci2Card_IsCardJam
+Sci2Card_IsStatus2Five	Sci2Card_IsPrinterError
+Sci2Card_IsStatus2A	Sci2Card_IsSystemError
+Sci2Card_IsStatus3Five	Sci2Card_IsCardEmpty
+Sci2Card_IsStatus2One	Sci2Card_IsCardUnusable
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only

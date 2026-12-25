@@ -43,7 +43,7 @@ int CardSave_Tick_PollCleaningResult(void)
                 Cleaning_MarkFailed();
             }
         } else {
-            if (Sci2Card_IsStatus3Five(card) == 1) {
+            if (Sci2Card_IsCardEmpty(card) == 1) {
                 Cleaning_MarkFailed();
             }
             Sci2Card_ResetRetryCount(card);

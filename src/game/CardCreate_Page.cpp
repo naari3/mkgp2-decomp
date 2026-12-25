@@ -1122,15 +1122,15 @@ static inline int Renew_CheckError()
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
-    else if (Sci2Card_IsStatus2Two(card) == 1)
+    else if (Sci2Card_IsWriteError(card) == 1)
         error = 102;
-    else if (Sci2Card_IsStatus2Three(card) == 1)
+    else if (Sci2Card_IsCardJam(card) == 1)
         error = 104;
-    else if (Sci2Card_IsStatus2Five(card) == 1)
+    else if (Sci2Card_IsPrinterError(card) == 1)
         error = 105;
-    else if (Sci2Card_IsStatus2A(card) == 1)
+    else if (Sci2Card_IsSystemError(card) == 1)
         error = 106;
-    else if (Sci2Card_IsStatus3Five(card) == 1)
+    else if (Sci2Card_IsCardEmpty(card) == 1)
         error = 2;
     return error;
 }
@@ -1192,15 +1192,15 @@ static inline int Reprint_CheckError()
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
-    else if (Sci2Card_IsStatus2Two(card) == 1)
+    else if (Sci2Card_IsWriteError(card) == 1)
         error = 102;
-    else if (Sci2Card_IsStatus2Three(card) == 1)
+    else if (Sci2Card_IsCardJam(card) == 1)
         error = 104;
-    else if (Sci2Card_IsStatus2Five(card) == 1)
+    else if (Sci2Card_IsPrinterError(card) == 1)
         error = 105;
-    else if (Sci2Card_IsStatus2A(card) == 1)
+    else if (Sci2Card_IsSystemError(card) == 1)
         error = 106;
-    else if (Sci2Card_IsStatus3Five(card) == 1)
+    else if (Sci2Card_IsCardEmpty(card) == 1)
         error = 2;
     return error;
 }
@@ -1305,15 +1305,15 @@ static inline int CardDataTransfer_Begin(TestPage *self, int st)
     card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1) {
         st = 0x65;
-    } else if (Sci2Card_IsStatus2Two(card) == 1) {
+    } else if (Sci2Card_IsWriteError(card) == 1) {
         st = 0x66;
-    } else if (Sci2Card_IsStatus2Three(card) == 1) {
+    } else if (Sci2Card_IsCardJam(card) == 1) {
         st = 0x68;
-    } else if (Sci2Card_IsStatus2Five(card) == 1) {
+    } else if (Sci2Card_IsPrinterError(card) == 1) {
         st = 0x69;
-    } else if (Sci2Card_IsStatus2A(card) == 1) {
+    } else if (Sci2Card_IsSystemError(card) == 1) {
         st = 0x6A;
-    } else if (Sci2Card_IsStatus3Five(card) == 1) {
+    } else if (Sci2Card_IsCardEmpty(card) == 1) {
         st = 2;
     }
     return st;
@@ -1409,15 +1409,15 @@ static inline int Print_CheckError()
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
-    else if (Sci2Card_IsStatus2Two(card) == 1)
+    else if (Sci2Card_IsWriteError(card) == 1)
         error = 102;
-    else if (Sci2Card_IsStatus2Three(card) == 1)
+    else if (Sci2Card_IsCardJam(card) == 1)
         error = 104;
-    else if (Sci2Card_IsStatus2Five(card) == 1)
+    else if (Sci2Card_IsPrinterError(card) == 1)
         error = 105;
-    else if (Sci2Card_IsStatus2A(card) == 1)
+    else if (Sci2Card_IsSystemError(card) == 1)
         error = 106;
-    else if (Sci2Card_IsStatus3Five(card) == 1)
+    else if (Sci2Card_IsCardEmpty(card) == 1)
         error = 2;
     return error;
 }
@@ -1442,15 +1442,15 @@ static inline int Dispense_CheckError()
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
-    else if (Sci2Card_IsStatus2Two(card) == 1)
+    else if (Sci2Card_IsWriteError(card) == 1)
         error = 102;
-    else if (Sci2Card_IsStatus2Three(card) == 1)
+    else if (Sci2Card_IsCardJam(card) == 1)
         error = 104;
-    else if (Sci2Card_IsStatus2Five(card) == 1)
+    else if (Sci2Card_IsPrinterError(card) == 1)
         error = 105;
-    else if (Sci2Card_IsStatus2A(card) == 1)
+    else if (Sci2Card_IsSystemError(card) == 1)
         error = 106;
-    else if (Sci2Card_IsStatus3Five(card) == 1)
+    else if (Sci2Card_IsCardEmpty(card) == 1)
         error = 2;
     return error;
 }
@@ -1475,15 +1475,15 @@ static inline int ReadWrite_CheckError()
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
-    else if (Sci2Card_IsStatus2Two(card) == 1)
+    else if (Sci2Card_IsWriteError(card) == 1)
         error = 102;
-    else if (Sci2Card_IsStatus2Three(card) == 1)
+    else if (Sci2Card_IsCardJam(card) == 1)
         error = 104;
-    else if (Sci2Card_IsStatus2Five(card) == 1)
+    else if (Sci2Card_IsPrinterError(card) == 1)
         error = 105;
-    else if (Sci2Card_IsStatus2A(card) == 1)
+    else if (Sci2Card_IsSystemError(card) == 1)
         error = 106;
-    else if (Sci2Card_IsStatus3Five(card) == 1)
+    else if (Sci2Card_IsCardEmpty(card) == 1)
         error = 2;
     return error;
 }
@@ -3551,15 +3551,15 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
                     card = Sci2Card_Singleton_Get();
                     if (Sci2Card_IsRetryExhausted(card) == 1) {
                         st = 0x65;
-                    } else if (Sci2Card_IsStatus2Two(card) == 1) {
+                    } else if (Sci2Card_IsWriteError(card) == 1) {
                         st = 0x66;
-                    } else if (Sci2Card_IsStatus2Three(card) == 1) {
+                    } else if (Sci2Card_IsCardJam(card) == 1) {
                         st = 0x68;
-                    } else if (Sci2Card_IsStatus2Five(card) == 1) {
+                    } else if (Sci2Card_IsPrinterError(card) == 1) {
                         st = 0x69;
-                    } else if (Sci2Card_IsStatus2A(card) == 1) {
+                    } else if (Sci2Card_IsSystemError(card) == 1) {
                         st = 0x6A;
-                    } else if (Sci2Card_IsStatus3Five(card) == 1) {
+                    } else if (Sci2Card_IsCardEmpty(card) == 1) {
                         st = 2;
                     }
                     self->error = st;
@@ -4056,15 +4056,15 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
                 else {
                     if (Sci2Card_IsRetryExhausted(card) == 1)
                         self->initError = 1;
-                    else if (Sci2Card_IsStatus2Two(card) == 1)
+                    else if (Sci2Card_IsWriteError(card) == 1)
                         self->initError = 2;
-                    else if (Sci2Card_IsStatus2Three(card) == 1)
+                    else if (Sci2Card_IsCardJam(card) == 1)
                         self->initError = 3;
-                    else if (Sci2Card_IsStatus2Five(card) == 1)
+                    else if (Sci2Card_IsPrinterError(card) == 1)
                         self->initError = 4;
-                    else if (Sci2Card_IsStatus2A(card) == 1)
+                    else if (Sci2Card_IsSystemError(card) == 1)
                         self->initError = 5;
-                    else if (Sci2Card_IsStatus3Five(card) == 1)
+                    else if (Sci2Card_IsCardEmpty(card) == 1)
                         self->initError = 6;
                     self->step = 5;
                     self->sub = 1;
