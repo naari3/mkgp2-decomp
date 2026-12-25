@@ -12,6 +12,7 @@
  * The float pool (.sdata2 0x806DA1A8..) is not owned yet: in the target it
  * starts with " ", "" and then the constructor's four constants, ahead of
  * SetPos's, which this order does not give (docs/thread_tips.md). */
+#include "game/FlowPanelMsg.h"
 #include "game/FlowPanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/TextRenderer_Draw.h"
@@ -333,7 +334,7 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
     } else {
         self->nextLayout = kind;
     }
-    if (isJapanese() == 1 && self->layout == 8) {
+    if (isJapanese() == 1 && self->layout == FLOWMSG_RENEW_DUE) {
         FKPosition p;
         p = g_flowKartPositions[0] + g_flowKartPositions[4];
         self->texts[0]->SetPos(p.x - 10.0f, p.y);

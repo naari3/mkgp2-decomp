@@ -47,7 +47,7 @@ extern "C" {
 #endif
 
 int MsgPopup_GetCurrent(void);
-void MsgPopup_Open(int id);
+int MsgPopup_Open(int id);
 void clMnTaskManager_Kill(FlowSceneList *, int);
 
 #ifdef __cplusplus
