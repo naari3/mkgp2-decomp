@@ -103,7 +103,7 @@ void TexMgr_SetAlign(void *t, int mode);
 void TexMgr_SetScale(void *t, float sx, float sy);
 void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
-void TexMgr_Apply(void *t);
+void TexMgr_Apply(void *mgr);
 #include "game/GetTextureByIdAndLang.h"
 
 

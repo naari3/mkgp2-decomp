@@ -41,6 +41,8 @@ void operator delete(void *) throw();
 
 
 #include "game/types/clPlaneHitManager.h"
+/* The instance pointer (g_specialFaceMesh) is in this unit's .sbss. */
+template <> clPlaneHitManager *teSingleton<clPlaneHitManager>::ms_instance;
 
 struct FaceRaySegment {
     Vec3c endpoints[2];
@@ -260,7 +262,12 @@ unsigned char clPlaneHitManager::Raycast(
      * natural: read the first endpoint's X coordinate directly.
      * 12-24 (lane 3): without the cast the bounds' scratch FPRs are
      * renumbered (f1/f2/f0 for f2/f0/f1, 86 lines); declaring firstX at any
-     * of six places in the float lists gives the same 86. */
+     * of six places in the float lists gives the same 86.
+     * 12-25 (lane 2): with minX, minZ, firstX declared in the leading block
+     * the natural read is 18 lines, and a hill climb over the order of the
+     * twelve floats gets 12 (minZ before minX): firstX and minX still trade
+     * f2 and f0. Reading endpoints[0].x twice, comparing against endX /
+     * startX, or setting maxX in both branches: 12 to 22. */
     firstX = (double)ray.endpoints[0].x;
     float maxX = ray.endpoints[1].x;
     if (firstX < maxX) minX = firstX;

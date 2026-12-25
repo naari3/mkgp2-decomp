@@ -22,14 +22,9 @@ extern InputState *g_pInputState;
 }
 
 
-static inline void SetInput(unsigned char en) {
-    InputState *in = MenuInput_Get();
-    in->enabled = en;
-    in->held = 0;
-    in->edge = 0;
-}
 
 #include "game/types/clSceneInterface.h"
+#include "game/MenuInputEnable.h"
 
 struct clCSSceneChangeSingle : clSceneInterface {
     int state;
@@ -55,7 +50,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     panel = 0;
     panel = new FlowPanel;
     if (MenuInput_Get()) {
-        SetInput(1);
+        MenuInput_SetEnabled(1);
     }
 }
 
@@ -69,7 +64,7 @@ clCSSceneChangeSingle::~clCSSceneChangeSingle() {
         panel = 0;
     }
     if (MenuInput_Get()) {
-        SetInput(0);
+        MenuInput_SetEnabled(0);
     }
 }
 

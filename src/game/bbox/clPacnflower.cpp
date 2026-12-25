@@ -84,7 +84,7 @@ clPacnflower::~clPacnflower() {
 
 extern "C" {
 
-extern unsigned char SoundMgr_IsActive(int);
+extern unsigned char SoundMgr_IsActive(unsigned int id);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, Vec *, int);
 extern struct KartDriver *RaceSlot_GetDriverPtr(int);

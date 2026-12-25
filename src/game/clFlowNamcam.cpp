@@ -86,6 +86,7 @@ struct MileageEntry {
 #include "game/types/clFlowNamcam.h"
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
+#include "game/MenuInputEnable.h"
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */
@@ -152,7 +153,7 @@ clFlowNamcam::clFlowNamcam() {
     namcam=new NamCamCapture;
     next=-1;
     namcam->Start();
-    if(MenuInput_Get()) { InputState* input=MenuInput_Get(); input->enabled=1; input->held=0; input->edge=0; }
+    if(MenuInput_Get()) { MenuInput_SetEnabled(1); }
     SetupBgSprites(0); g_confirmFlag=0;
     unsigned char allow=1;
     if(g_gameMode != GAMEMODE_VS && !g_playerData.camera) allow=0;
@@ -176,10 +177,7 @@ clFlowNamcam::~clFlowNamcam() {
 
     EndScreenFade(1);
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 0;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     SetRumbleOutput(0, 0);
     DestroyRumbleController();

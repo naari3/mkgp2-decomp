@@ -19,7 +19,7 @@
  * CW loads zero in f2 before the multiply/copies f2 to f1.
  * No inline ASM or manually emitted EH is used. */
 extern "C" {
-ItemObject *ItemObject_SpawnWithAlias(int, int);
+#include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
@@ -29,11 +29,9 @@ extern "C" /* Local ABI views, recovered from the complete dispatch disassembly.
 struct Matrix4 { float m[4][4]; };
 extern "C" {
 extern CameraView g_drawEffectCamera;
-void ItemObject_NullTick(ItemObject *);
-ItemObject *ItemObject_AllocFromPool(void (*)(ItemObject *));
+#include "game/ItemAlias.h"
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
-void SpriteSlot_Container_Free(ItemObject *);
 #ifdef __MWERKS__
 struct SpriteSlot;
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
@@ -262,10 +260,8 @@ void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int e
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, signed char, float);
 void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
-signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
-int ItemAlias_HitRemapLookup(int srcId);
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"

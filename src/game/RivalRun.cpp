@@ -1470,7 +1470,7 @@ extern void ClRomTable_PurgeAll();
 extern void VfxSlotMgr_Shutdown();
 
 /* --- extern decls: sda21-referenced data --- */
-extern void *g_courseData;
+extern class clLineManager *g_courseData;
 extern clObjCollChecker *g_objCollChecker;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
@@ -1484,9 +1484,7 @@ extern clObjCollChecker *g_objCollChecker;
 /* --- native C++ island (deleting-destructor shape, see BiribiriLand.cpp) --- */
 
 } /* extern "C" */
-struct RRVirtual {
-    virtual ~RRVirtual();
-};
+#include "game/types/clLineManager.h"
 
 /* ref_DEC follows the canonical HSD object.h inline. */
 static inline int RRLightRefDec(HsdRefObj *obj)
@@ -1562,7 +1560,7 @@ clCGameRB::~clCGameRB()
         g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete (RRVirtual *)g_courseData;
+        delete g_courseData;
         g_courseData = 0;
         delete g_drawManager;
         g_drawManager = 0;

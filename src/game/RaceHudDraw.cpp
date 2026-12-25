@@ -4,11 +4,11 @@
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
 #include "game/RaceHudMethodsPrivate.h"
+#include "game/MenuInputEnable.h"
 clResultInterface::clResultInterface() : state(RESULT_NONE),child(0) {
     if(!MenuInput_Get()) CreateHudInput();
     if(MenuInput_Get()) {
-        InputState *in=MenuInput_Get();
-        in->enabled=1; in->held=0; in->edge=0;
+        MenuInput_SetEnabled(1);
     }
     PcbLink_GetInstance();
     PcbLink_GetInstance()->SetEnabled(1);

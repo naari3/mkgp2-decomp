@@ -33,6 +33,7 @@ void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); int SetTimerM
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 extern BackupData g_backupData;
 unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
@@ -58,10 +59,7 @@ clFlowEntry::clFlowEntry() {
         clean = 0;
     }
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 1;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     SetupBgSprites(1);
     InitRumbleController(1);
@@ -79,8 +77,7 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 0; input->held = 0; input->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     if (sprite) Sprite_SetAnimParam((Sprite *)sprite, (short)g_entryPeerAnimIds[peers], 0x1B18);
     delete card;

@@ -27,6 +27,7 @@
  * names stay behind at the end of this unit's .rodata
  * ("teSingleton<clMenuInput>", "clMenuInput"). */
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputEnable.h"
 
 /* The console's initialised small data (.sdata 0x806CFB70..0x806CFB88), in
  * address order: sound handles and settings, then viewer state. */
@@ -115,10 +116,7 @@ clMiyazaki::clMiyazaki() {
         create_view::DbgMenu_AddItem(menu,"Exit");
         if (MenuInput_Get()==0) new clMenuInput;
         if (MenuInput_Get()!=0) {
-            InputState *in=MenuInput_Get();
-            in->enabled=1;
-            in->held=0;
-            in->edge=0;
+            MenuInput_SetEnabled(1);
         }
         create_view::PcbLink_GetInstance()->Enable();
     }

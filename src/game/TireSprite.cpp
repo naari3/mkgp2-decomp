@@ -165,7 +165,11 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
      * target has f3 and f0. Named offsets, the operands the other way
      * round, the sums ahead of the position, a second pair of sums and a
      * two-step loop over the stages do not move them; the two V sums of
-     * this form with indexing instead of the cursor give 14 lines. */
+     * this form with indexing instead of the cursor give 14 lines.
+     * 12-25 (lane 2, after the item/sprite declaration changes): the indexed
+     * loop with tv then tu as locals is 24 lines; tu first 40, operands
+     * swapped 24, both declared first and assigned 28 or 36, a row pointer
+     * 40, the sums written into both calls 54. */
     const char *vertex = reinterpret_cast<const char *>(s);
     for (int i = 0; i < 4; ++i) {
         float uOffset = uv[0];

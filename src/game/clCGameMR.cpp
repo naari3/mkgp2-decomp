@@ -94,9 +94,6 @@ extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
-extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
-extern void KartMovement_ResetOnTimeout(struct KartDriver *drv);
-extern void KartReaction_Rear(struct KartDriver *drv);
 #include "game/LUT_Trig.h"
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"

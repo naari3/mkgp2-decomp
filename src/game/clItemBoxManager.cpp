@@ -27,6 +27,9 @@ void clItemBoxManager_LoadAssets(void);
 /* One instance, registered by the constructor (g_itemBoxManager). */
 #include "game/singleton.h"
 #include "game/types/clItemBoxManager.h"
+/* The instance pointer (g_itemBoxManager): this unit is its first user in
+ * link order, so its .sbss holds it. */
+template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;
 
 
 #include "game/types/Vec3c.h"

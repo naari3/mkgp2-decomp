@@ -485,7 +485,7 @@ pipeline breaks and make each run exactly 26 statements.
 
 ## Automation helpers (2026-11-08, "Find automatable steps" thread)
 - `bash tools/helpers/land.sh [--queue ID] [--dry-run] [--clean]`: run with your change COMMITTED. Fetch + rebase on origin/main, build, check ninja rc AND `main.dol: OK`, print totals + per-changed-TU function %, push to main (retry; re-rebase on races), `queue.py done ID`. On SHA failure it runs extab_renumber on changed TUs and prints the first differing DOL bytes. It does not touch claims: close your issue yourself.
-- `python3 tools/extab_renumber.py src/game/Foo.cpp [--write]` (main 1a1b08d): fixes the `@N -> @etb_/@eti_` keys of one TU after literals/decls shift the numbers. `--all-changed` checks every TU changed vs origin/main. RISKY = an old @N now names a .sdata2 literal (broke main.dol in b853d71). Only --write TUs you hold the claim for.
+- `python3 tools/extab_renumber.py src/game/Foo.cpp [--write]` (main 1a1b08d): fixes the `@N -> @etb_/@eti_` keys of one TU after literals/decls shift the numbers. `--all-changed` checks every TU changed vs origin/main. RISKY = an old @N now names a .sdata2 literal (broke main.dol in b853d71). Only --write TUs you hold the claim for. `--all-changed` does not see a TU whose included header (or .inc) changed: after a header edit, run it over every TU that has `@et` keys (12-25 lane 1 found 7 such TUs stale on main, ChallengeGoalCamera RISKY; the list: TUs of tools/extab_user_renames.json that still exist, about one minute for all 407).
 - `python3 -I tools/helpers/flipcheck.py [--claims titles.txt] [--try]`: NonMatching TUs whose functions are all 100% (skips TUs with inline asm); --try flips each in configure.py, builds, reports, reverts. Also prints `queue.py done` commands for open queue items already at 100%. First run flipped fn_801046C4 (5f96fe9).
 - main 7858633 (PR #2906, merged 2026-11-08): ninja tracks tools/extab_user_renames.json / extab_order.json (per-TU slices, restat) and the postprocess scripts. The `rm -rf build/GNLJ82/src` clean step is no longer needed; the first build after pulling rebuilds everything once.
 
@@ -3606,6 +3606,10 @@ Second round (2026-12-18), corrections to the list above:
   not follow the text order of their classes' units: 0x806D109C..0x806D10B0
   holds three of them around a TornadoEffect.c counter. Probably template
   static members emitted where first used; left alone.
+  12-25 (lane 2): g_rankLog is car.cpp's (first reader in link order),
+  g_itemBoxManager and g_specialFaceMesh are their classes' units' (an
+  explicit `template <> T *teSingleton<T>::ms_instance;`); g_shadowAreaMgr
+  and g_pInputState fit neither rule.
 - clGame.c owns .sbss 0x806D1258..0x806D12E8 (46 globals most of the game
   reads; 2026-12-18): defined in the file's first C++ region in address
   order. The singleton pointer in the middle of the range is the template's
@@ -7036,6 +7040,31 @@ adjacent, is the home.
 - A written-out run of member stores that repeats across a family of
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
+
+## MenuInput_SetEnabled; a new inline in a widely included header (12-25 01:40Z, fable thread)
+
+- `InputState *in = MenuInput_Get(); in->enabled = N; in->held = 0;
+  in->edge = 0;` stood in 18 flow and menu units (33 places) and as a
+  `SetInput` inline in clCSSceneChangeSingle.cpp. All call
+  `MenuInput_SetEnabled(N)` from game/MenuInputEnable.h now, same
+  objects. CardSetupFlowDraw.cpp's `SetInput` differs with it and stays.
+- The inline was first added to game/MenuInput.h itself. Every raw
+  object stayed the same, but FlowScene.h and other headers include
+  MenuInput.h, so the @N names of about 80 units moved, and after
+  tools/fix_at_keys.py on all of them the image still linked 2 KB short
+  (2020 data keys misplaced). Do not add an inline to a header that
+  other headers include: give it a header of its own that only the
+  users include. With that the usual fix_at_keys / data_key_check /
+  extab_renumber round was enough.
+- Never run `tools/data_key_check.py --write` when the link before it
+  did not give the right main.dol: it reads main.elf and moves keys to
+  wherever the wrong image has them. Restore the json and find the cause
+  first.
+- 12-25: the eight pragma marks of this thread's share
+  (clCSResultChallenge, clMnYesNoWindow, EnmyFaceEffect with either
+  pragma alone, clNormal3D, CollisionFile, VolumeCalibration,
+  WarpDashMgr, cLNormal3DWrap) were compiled again without their
+  pragma on today's tree: all still differ.
 
 ## Item hit inlines (12-25 01:10Z, fable thread)
 

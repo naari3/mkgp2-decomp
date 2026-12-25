@@ -21,9 +21,12 @@ struct clCGameWC : clCGame {
     RCDirLine *dirLine;
     RCQuadEdges *edges;
     BananaField *banana;
-    float x34, x38, x3C;
-    unsigned char x40, x41, x42, pad43;
-    int x44;
+    Vec3 prevPos;          /* the kart's position last frame: the banana check sweeps from it */
+    unsigned char started; /* set by the first Update; Draw waits for it */
+    unsigned char finished;/* past the goal or out of time */
+    unsigned char cleared; /* reached the goal in time */
+    unsigned char pad43;
+    int resultFrame;       /* frames since finishing; the result is shown at 0 */
     unsigned char x48, pad49[3];
     clCGameWC();
 };

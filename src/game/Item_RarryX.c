@@ -14,7 +14,7 @@ extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
-extern void SpriteSlot_Container_Free(ItemObject *self);
+#include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
 #include "game/ItemFinish.h"
@@ -188,7 +188,6 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 extern Vec g_rarryXHeldOffset;

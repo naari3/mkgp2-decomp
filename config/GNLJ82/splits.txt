@@ -324,7 +324,7 @@ game/car.cpp:
 	.rodata     start:0x802EBA18 end:0x802EDB20
 	.data       start:0x803F75D0 end:0x803F76B8
 	.sdata      start:0x806CEDF8 end:0x806CEE20
-	.sbss       start:0x806D1080 end:0x806D10A0
+	.sbss       start:0x806D1080 end:0x806D10A8
 
 game/CarBodyDamage.cpp:
 	extab       start:0x8000718C end:0x8000754C
@@ -405,6 +405,7 @@ game/clItemBoxManager.cpp:
 	.rodata     start:0x802EDFD8 end:0x802EE010
 	.data       start:0x803F9CD8 end:0x803F9D00
 	.sdata      start:0x806CEEA8 end:0x806CEEB8
+	.sbss       start:0x806D10D0 end:0x806D10D8
 	.sdata2     start:0x806D2A10 end:0x806D2A28
 
 game/clItemBoxResponder.cpp:
@@ -556,6 +557,7 @@ game/clPlaneHitManager.cpp:
 	.rodata     start:0x80311BA8 end:0x80311C50
 	.data       start:0x803FE0A0 end:0x803FE0C8
 	.sdata      start:0x806CEF88 end:0x806CEF98
+	.sbss       start:0x806D1138 end:0x806D1140
 	.sdata2     start:0x806D2F60 end:0x806D2F80
 
 game/DrawNamCamImage.c:
@@ -3061,6 +3063,7 @@ game/DisplayContext.c:
 	extabindex  start:0x80028298 end:0x800282D4
 	.text       start:0x801DAF38 end:0x801DB800
 	.rodata     start:0x8039FD18 end:0x8039FD8C
+	.sbss       start:0x806D1880 end:0x806D1888
 
 game/EnemyItemTable.c:
 	extab       start:0x800156EC end:0x800156FC

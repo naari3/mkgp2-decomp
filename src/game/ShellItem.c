@@ -24,7 +24,7 @@
 #include "game/clGame.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
+#include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
@@ -32,7 +32,6 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-extern void SpriteSlot_Container_Free(struct ItemObject *self);
 extern struct ItemObject *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);

@@ -90,6 +90,8 @@ struct ListPos {
 #include "game/types/G2DSprite.h"
 #include "game/types/TPLHolder.h"
 #include "game/types/VObj.h"
+#include "game/types/clDrawManager.h"
+#include "game/singleton/DrawManager.h"
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
@@ -167,7 +169,6 @@ void Object_DtorWithGXSync(void *o, int flag);
 void SceneDrawList_Reset(void);
 void SetCourseScene3D(clCamera *s);
 void VfxSlotMgr_Shutdown(void);
-extern struct VObj *g_drawManager;
 void DrawEffect_TickAndCull(void);
 void HSD_LObjDeleteCurrentAll(int a);
 void ItemObjectManager_Render(void);
@@ -175,9 +176,9 @@ void KartDriver_RenderTimed(struct KartDriver *d, int pass, int a);
 int LObjList_ApplyForCObj(struct LObjList *l);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void TransparentDraw_SortAndDispatch(void);
-void clDrawMan_Buckets_Dispatch(VObj *dm);
-void clDrawMan_Buckets_Reset(VObj *dm);
-void clDrawMan_EndFrame_NoOp(VObj *dm);
+void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
+void clDrawMan_Buckets_Reset(clDrawManager *dm);
+void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
 void HSD_TObjSetReflectionOffset(float u, float v);
 void HSD_TObjClearReflectionOffset(void);
 int CObj_GetInterest(clCamera *cam, void *out);
@@ -1451,7 +1452,7 @@ inline void clCSPartsExplain::Draw() {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         this->cam->DebugFlush();
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         Object_RenderJObjTree(this->stage, 7);
         for (j = 0; j < 2; j++) {
             if (this->jobjs[j] != 0) {
@@ -1466,8 +1467,8 @@ inline void clCSPartsExplain::Draw() {
         Object_RenderJObjTree(this->scene, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         if (this->t < 300.0f) {
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         }
@@ -1771,7 +1772,7 @@ inline void clCSPartsSales::Draw() {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
         this->cam->DebugFlush();
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         Object_RenderJObjTree(this->stage, 7);
         for (j = 0; j < 6; j++) {
             if (this->jobjs[j] != 0) {
@@ -1786,8 +1787,8 @@ inline void clCSPartsSales::Draw() {
         Object_RenderJObjTree(this->scene, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         if (this->flare != 0) {
             this->flare->Draw();
         }
@@ -2951,7 +2952,7 @@ void clCSPartsSales2::Draw() {
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Reset(DrawManager_Get());
             LObjList_ApplyForCObj(this->lists[this->mode]);
             if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
@@ -3003,8 +3004,8 @@ void clCSPartsSales2::Draw() {
             }
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_EndFrame_NoOp(DrawManager_Get());
+            clDrawMan_Buckets_Dispatch(DrawManager_Get());
             this->objs[this->mode]->End();
             HSD_LObjDeleteCurrentAll(0);
         }
