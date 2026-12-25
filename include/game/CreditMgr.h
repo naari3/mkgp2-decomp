@@ -41,4 +41,21 @@ extern unsigned char g_noCreditAtTitle;
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int frame);
+void CreditMgr_PollInsertAndPlay(unsigned char silent);
+int CreditMgr_ResetState(void);
+void __dt__7ResCtrlFv(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CREDITMGR_H */
