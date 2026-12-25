@@ -108,7 +108,7 @@ void HSD_ShadowInit(HSD_Shadow* shadow)
     HSD_ASSERT(245, shadow);
     imagedesc = shadow->texture->imagedesc;
     GXSetTexCopySrc(0, 0, imagedesc->width, imagedesc->height);
-    GXSetTexCopyDst(imagedesc->width, imagedesc->height, 0x20, 0);
+    GXSetTexCopyDst(imagedesc->width, imagedesc->height, GX_CTF_R4, GX_FALSE);
 }
 
 void HSD_ShadowSetSize(HSD_Shadow* shadow, u16 width, u16 height)

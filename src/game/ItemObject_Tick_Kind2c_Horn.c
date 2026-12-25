@@ -130,7 +130,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         SoundMgr_PlaySE_Positional(0x8D, self->position, 0);
         w->blast = 0;
     }
-    if (self->sprite.anim == 1 && self->sprite.state == 1) {
+    if (self->sprite.anim == 1 && self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);
     }
     if (self->sprite.anim == 1) {

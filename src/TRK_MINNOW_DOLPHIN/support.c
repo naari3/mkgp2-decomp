@@ -38,9 +38,9 @@ DSError TRKSuppAccessFile(u32 file_handle, u8* data, size_t* count, DSIOResult* 
 		reply.commandID.b = read ? DSMSG_ReadFile : DSMSG_WriteFile;
 
 		if (read) {
-			reply._00 = 0x40;
+			reply.msgLength = sizeof(CommandReply);
 		} else {
-			reply._00 = length + 0x40;
+			reply.msgLength = length + sizeof(CommandReply);
 		}
 
 		reply.replyError.r = file_handle;
@@ -179,7 +179,7 @@ DSError TRKRequestSend(MessageBuffer* msgBuf, int* bufferId, u32 p1, u32 p2, int
  * @note Address: 0x800BD7EC
  * @note Size: 0x11C
  */
-DSError HandleOpenFileSupportRequest(const char* path, u8 replyError, u32* param_3, DSIOResult* ioResult)
+DSError HandleOpenFileSupportRequest(const char* path, u8 replyError, u32* fileHandle, DSIOResult* ioResult)
 {
 	DSError error;
 	int bufferId2;
@@ -189,9 +189,9 @@ DSError HandleOpenFileSupportRequest(const char* path, u8 replyError, u32* param
 	CommandReply reply;
 
 	memset(&reply, 0, sizeof(CommandReply));
-	*param_3           = 0;
+	*fileHandle           = 0;
 	reply.commandID.b  = DSMSG_OpenFile;
-	reply._00          = strlen(path) + 0x40 + 1;
+	reply.msgLength = strlen(path) + sizeof(CommandReply) + 1;
 	reply.replyError.b = replyError;
 	*(u16*)&reply._0C  = strlen(path) + 1;
 	TRKGetFreeBuffer(&bufferId1, &buffer);
@@ -210,7 +210,7 @@ DSError HandleOpenFileSupportRequest(const char* path, u8 replyError, u32* param
 		}
 
 		*ioResult = *(u32*)(tempBuffer->data + 0x10);
-		*param_3  = *(u32*)(tempBuffer->data + 0x8);
+		*fileHandle  = *(u32*)(tempBuffer->data + 0x8);
 		TRKReleaseBuffer(bufferId2);
 	}
 	TRKReleaseBuffer(bufferId1);
@@ -232,7 +232,7 @@ DSError HandleCloseFileSupportRequest(int replyError, DSIOResult* ioResult)
 
 	memset(&reply, 0, sizeof(CommandReply));
 	reply.commandID.b  = DSMSG_CloseFile;
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.replyError.r = replyError;
 	error              = TRKGetFreeBuffer(&bufferId, &buffer1);
 
@@ -263,7 +263,7 @@ DSError HandleCloseFileSupportRequest(int replyError, DSIOResult* ioResult)
  * @note Address: 0x800BD5F4
  * @note Size: 0x110
  */
-DSError HandlePositionFileSupportRequest(DSReplyError replyErr, u32* param_2, u8 param_3, DSIOResult* ioResult)
+DSError HandlePositionFileSupportRequest(DSReplyError replyErr, u32* position, u8 mode, DSIOResult* ioResult)
 {
 	DSError error;
 	int bufferId2;
@@ -274,10 +274,10 @@ DSError HandlePositionFileSupportRequest(DSReplyError replyErr, u32* param_2, u8
 
 	memset(&reply, 0, sizeof(CommandReply));
 	reply.commandID.b  = DSMSG_PositionFile;
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.replyError.r = replyErr;
-	reply._0C          = *param_2;
-	reply._10[0]       = param_3;
+	reply._0C          = *position;
+	reply._10[0]       = mode;
 	error              = TRKGetFreeBuffer(&bufferId1, &buffer1);
 
 	if (error == DS_NoError) {
@@ -286,7 +286,7 @@ DSError HandlePositionFileSupportRequest(DSReplyError replyErr, u32* param_2, u8
 
 	if (error == DS_NoError) {
 		*ioResult = DS_IONoError;
-		*param_2  = -1;
+		*position  = -1;
 		error     = TRKRequestSend(buffer1, &bufferId2, 3, 3, 0);
 
 		if (error == DS_NoError) {
@@ -294,7 +294,7 @@ DSError HandlePositionFileSupportRequest(DSReplyError replyErr, u32* param_2, u8
 
 			if (buffer2 != nullptr) {
 				*ioResult = *(u32*)(buffer2->data + 0x10);
-				*param_2  = *(u32*)(buffer2->data + 0x18);
+				*position  = *(u32*)(buffer2->data + 0x18);
 			}
 		}
 

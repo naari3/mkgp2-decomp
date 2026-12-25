@@ -173,15 +173,15 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 3.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
-    case 2:
-        if (collision == 2) {
+    case ITEMCOLL_BLOCKED:
+        if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         sub->target = ItemTracker_GetTargetKart(self);
-        if (collision == 1) {
+        if (collision == ITEMCOLL_HIT) {
             ItemHit_Dispatch(self, 0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
                 e = DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
@@ -191,9 +191,9 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         sePos = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos, 0);
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         localVel = self->velocity;
@@ -202,7 +202,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
                                         (float *)&localPos, (float *)&localVel);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
@@ -211,14 +211,14 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if ((int)self->hitSource == 1) {
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);
             sePos4 = self->position;
             SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos4, 0);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
@@ -229,7 +229,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.y = Vec3_ToYaw(&wallN);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos7, 0);
-        Item_React(self, 7);
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -241,7 +241,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, 5);
+    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
 #include "game/SpriteSlot.h"
@@ -266,19 +266,19 @@ void Item_Tick_PumpShot(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_PumpShot_DustBurst(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_PumpShot_DustBurst(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_PumpShot_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_PumpShot_SideBurst(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_PumpShot_GroundFade(self, sub);
             break;
         }
@@ -421,7 +421,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         }
         break;
     case 4:
-        if (self->sprite.state == 1) {
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
             self->subStep = 2;
         }
         break;

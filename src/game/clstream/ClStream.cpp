@@ -24,7 +24,7 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
         freed += 0x5dd8;
     }
     if (s->flags & 0x100) {
-        s->state = 5;
+        s->state = CLSTREAM_STOP;
     }
     return freed;
 }
@@ -91,7 +91,7 @@ void ClStream_UpdateAll(void) {
         for (; s <= end; s++) {
             if (!s->state) continue;
             switch (s->state) {
-            case 1:
+            case CLSTREAM_OPEN:
                 if ((unsigned int)DVDReadPrio(&s->file, g_clStreamReadBuffer, 0x60, 0, 2) != 0x60) break;
                 memcpy(s->info, g_clStreamReadBuffer, 0x60);
                 s->size = s->info->byteLength >> 1;
@@ -105,9 +105,9 @@ void ClStream_UpdateAll(void) {
                     }
                     s->size = loopEnd;
                 }
-                s->state = 2;
+                s->state = CLSTREAM_PREFILL;
                 break;
-            case 2:
+            case CLSTREAM_PREFILL:
                 s->FillChunk();
                 if (((s->mask >> (s->head * 2)) & 3) == 1) {
                     s->mask |= 2 << (s->head * 2);
@@ -115,24 +115,24 @@ void ClStream_UpdateAll(void) {
                 }
                 if (((s->mask >> (s->head * 2)) & 3) == 3) {
                     if (s->pair) {
-                        if (s->pair->state == 2 && ((s->mask >> (s->head * 2)) & 3) == 3) {
-                            s->state = 3;
-                            s->pair->state = 3;
+                        if (s->pair->state == CLSTREAM_PREFILL && ((s->mask >> (s->head * 2)) & 3) == 3) {
+                            s->state = CLSTREAM_START;
+                            s->pair->state = CLSTREAM_START;
                         }
-                    } else if (!s->pair2) s->state = 3;
+                    } else if (!s->pair2) s->state = CLSTREAM_START;
                 }
                 break;
-            case 3:
+            case CLSTREAM_START:
                 sndStreamMixParameter(s->handle, StreamVolume(s), s->pan, 64, 0);
                 sndStreamFrq(s->handle, StreamFrequency(s));
                 sndStreamADPCMParameter(s->handle, s->info->adpcm);
                 sndStreamARAMUpdate(s->handle, 0, 0x17760, 0, 0);
                 if (!sndStreamActivate(s->handle)) {
                     DVDClose(firstFile);
-                    g_ClStreams[0].state = 0;
-                } else s->state = 4;
+                    g_ClStreams[0].state = CLSTREAM_IDLE;
+                } else s->state = CLSTREAM_PLAY;
                 break;
-            case 4:
+            case CLSTREAM_PLAY:
                 s->FillChunk();
                 if (((s->mask >> (s->head * 2)) & 3) == 1) {
                     sndStreamARAMUpdate(s->handle, s->head * 0x5dd8, 0x5dd8, 0, 0);
@@ -147,7 +147,7 @@ void ClStream_UpdateAll(void) {
                     } else {
                         s->volume = 0;
                         s->flags |= 2;
-                        s->state = 5;
+                        s->state = CLSTREAM_STOP;
                         break;
                     }
                 }
@@ -157,11 +157,11 @@ void ClStream_UpdateAll(void) {
                     s->flags &= ~7;
                 }
                 break;
-            case 5:
+            case CLSTREAM_STOP:
                 sndStreamMixParameter(s->handle, 0, s->pan, 64, 0);
                 sndStreamDeactivate(s->handle);
                 DVDClose(&s->file);
-                s->state = 0;
+                s->state = CLSTREAM_IDLE;
                 break;
             }
         }
@@ -221,7 +221,7 @@ int ClStream_IsActive(unsigned int i) {
     if (i > 5) {
         return 0;
     }
-    return g_ClStreams[i].state != 0;
+    return g_ClStreams[i].state != CLSTREAM_IDLE;
 }
 
 int ClStream_SetVolume(unsigned int i, unsigned char vol) {
@@ -236,7 +236,7 @@ int ClStream_SetVolume(unsigned int i, unsigned char vol) {
     s = &g_ClStreams[i];
     p = s->pair;
     if (p != 0) {
-        if (s->state != 0) {
+        if (s->state != CLSTREAM_IDLE) {
             s->volume = vol;
             p->volume = vol;
             if (s->state > 3) {
@@ -245,7 +245,7 @@ int ClStream_SetVolume(unsigned int i, unsigned char vol) {
             }
         }
     } else {
-        if (s->state != 0) {
+        if (s->state != CLSTREAM_IDLE) {
             s->volume = vol;
             if (s->state > 3) {
                 s->flags |= 2;
@@ -259,13 +259,13 @@ extern void sndStreamMixParameter(unsigned int stid, unsigned char vol, unsigned
 extern void sndStreamDeactivate(unsigned int stid);
 
 static inline void StopStream(ClStream *s) {
-    if (s->state != 0) {
+    if (s->state != CLSTREAM_IDLE) {
         if (s->state > 3) {
             sndStreamMixParameter(s->handle, 0, s->pan, 0x40, 0);
             sndStreamDeactivate(s->handle);
         }
         DVDClose(&s->file);
-        s->state = 0;
+        s->state = CLSTREAM_IDLE;
     }
 }
 
@@ -301,15 +301,15 @@ int ClStream_FadeOut(unsigned int i, unsigned char v) {
     }
     bits = ClampU8(v, 1, 7) << 3;
     p = &g_ClStreams[i];
-    if (p->state != 0) {
+    if (p->state != CLSTREAM_IDLE) {
         p->flags |= bits;
     }
     p = g_ClStreams[i].pair;
-    if (p != 0 && p->state != 0) {
+    if (p != 0 && p->state != CLSTREAM_IDLE) {
         p->flags |= bits;
     }
     p = g_ClStreams[i].pair2;
-    if (p != 0 && p->state != 0) {
+    if (p != 0 && p->state != CLSTREAM_IDLE) {
         p->flags |= bits;
     }
     return 1;
@@ -335,8 +335,8 @@ static inline void Unlock(void) {
 static inline unsigned int AllocStream(void) {
     unsigned int i;
     for (i = 0; i < 5; i++) {
-        if (g_ClStreams[i].state == 0) {
-            g_ClStreams[i].state = 1;
+        if (g_ClStreams[i].state == CLSTREAM_IDLE) {
+            g_ClStreams[i].state = CLSTREAM_OPEN;
             g_ClStreams[i].pair = 0;
             g_ClStreams[i].pair2 = 0;
             g_ClStreams[i].head = 0;
@@ -364,22 +364,22 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate)
     j = AllocStream();
     Unlock();
     if (i == -1 || j == -1) {
-        g_ClStreams[i].state = 0;
-        g_ClStreams[j].state = 0;
+        g_ClStreams[i].state = CLSTREAM_IDLE;
+        g_ClStreams[j].state = CLSTREAM_IDLE;
         return -1;
     }
     s = GetStream(i);
     file = &s->file;
     if (!DVDOpen(left, file)) {
-        s->state = 0;
-        g_ClStreams[j].state = 0;
+        s->state = CLSTREAM_IDLE;
+        g_ClStreams[j].state = CLSTREAM_IDLE;
         return -1;
     }
     t = GetStream(j);
     if (!DVDOpen(right, &t->file)) {
         DVDClose(file);
-        s->state = 0;
-        t->state = 0;
+        s->state = CLSTREAM_IDLE;
+        t->state = CLSTREAM_IDLE;
         return -1;
     }
     g_ClStreams[i].flags = 0;
@@ -412,7 +412,7 @@ int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
     }
     s = &g_ClStreams[i];
     if (!DVDOpen(path, &s->file)) {
-        s->state = 0;
+        s->state = CLSTREAM_IDLE;
         return -1;
     }
     g_ClStreams[i].flags = 0;
@@ -477,7 +477,7 @@ void ClStream_Shutdown(void) {
         sndStreamFree(g_ClStreams[i].handle);
         OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].info);
         OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].base);
-        g_ClStreams[i].state = 0;
+        g_ClStreams[i].state = CLSTREAM_IDLE;
         g_ClStreams[i].info = 0;
         g_ClStreams[i].handle = -1;
         g_ClStreams[i].base = 0;
@@ -494,7 +494,7 @@ void ClStream_Init(void) {
     int i;
     if (g_ClStream_Initialized) return;
     for (i = 0; i < 5; i++) {
-        g_ClStreams[i].state = 0;
+        g_ClStreams[i].state = CLSTREAM_IDLE;
         g_ClStreams[i].info = 0;
         g_ClStreams[i].handle = -1;
         g_ClStreams[i].base = 0;
@@ -524,7 +524,7 @@ fail:
     for (i = 0; i < 5; i++) {
         if (g_ClStreams[i].info != 0) OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].info);
         if (g_ClStreams[i].base != 0) OSFreeToHeap(__OSCurrHeap, g_ClStreams[i].base);
-        g_ClStreams[i].state = 0;
+        g_ClStreams[i].state = CLSTREAM_IDLE;
         g_ClStreams[i].info = 0;
         if (g_ClStreams[i].handle != -1) sndStreamFree(g_ClStreams[i].handle);
         g_ClStreams[i].handle = -1;

@@ -41,7 +41,7 @@ int SetupBgSprites(unsigned char);
 }
 
 clFlowEntry::clFlowEntry() {
-    SetSyncTarget(7);
+    SetSyncTarget(FLOW_ENTRY);
     SetLocalPcbRole(1);
     done = 0;
     cardMode = 0;
@@ -142,7 +142,7 @@ int clFlowEntry::Update() {
         } else return this->next;
     }
     if (this->done) {
-        SetSyncTarget(8);
+        SetSyncTarget(FLOW_ENTRY + 1);
         if (PCBComm_ConfirmHostLobby() == 1) {
             if (g_localPcbRole) { g_gameMode = GAMEMODE_VS; SetTimerModeEnabled(1); }
             else { g_gameMode = GAMEMODE_GP; SetTimerModeEnabled(0); }

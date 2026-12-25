@@ -1693,8 +1693,8 @@ void Car_Mtx44PreRotateY(Matrix44 *a, float angle) {
 }
 
 void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
-    float x0C = s->throttle;
-    if (x0C <= s->tbl[s->idx].limit && s->brake <= 0.0f) {
+    float throttle = s->throttle;
+    if (throttle <= s->tbl[s->idx].limit && s->brake <= 0.0f) {
         s->capped = 0;
         if (v <= 0.0) {
             s->prog = 0.0f;
@@ -1708,13 +1708,13 @@ void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
         float target;
         float a;
         float maxSpeed;
-        float x10 = s->brake;
+        float brake = s->brake;
         s->capped = 1;
         a = s->accelScale * s->tbl[s->idx].accel;
         maxSpeed = s->tbl[s->idx].maxSpeed;
-        target = x0C * maxSpeed;
-        x10 *= a;
-        s->speed = s->speed - x10;
+        target = throttle * maxSpeed;
+        brake *= a;
+        s->speed = s->speed - brake;
         if (s->speed < 0.0f) s->speed = 0.0f;
         if (s->speed > target) {
             s->speed -= a;

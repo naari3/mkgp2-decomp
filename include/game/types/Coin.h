@@ -13,12 +13,29 @@ typedef struct CoinSpark {
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 
+/* Coin::state, the step CoinSystem_UpdateAll runs. 8..10 have code there
+ * (8/9 behave as 5/6, 10 homes with a shorter lead and catch radius) but
+ * nothing in main.dol sets them. */
+enum CoinState {
+    COIN_RESPAWN_WAIT = 0, /* timer counts down, then the coin rises */
+    COIN_RISE = 1,
+    COIN_IDLE = 2,         /* spinning, can be picked up */
+    COIN_COLLECT = 3,      /* counted for the owner, sparkles over the kart */
+    COIN_HELD = 4,         /* hidden, held by the owner */
+    COIN_DROP_WAIT = 5,    /* lost by the owner, staggered delay */
+    COIN_DROP = 6,         /* flies off the kart, then respawn wait */
+    COIN_HOMING = 7,       /* pulled to a kart that has the coin magnet */
+    COIN_DROP_WAIT_2 = 8,
+    COIN_DROP_2 = 9,
+    COIN_HOMING_NEAR = 10
+};
+
 typedef struct Coin {
     int mode;              /* 0x00 */
     Vec pos;               /* 0x04 */
     KartDriver *owner;       /* 0x10 */
     int count;             /* 0x14 */
-    int state;             /* 0x18 */
+    int state;             /* 0x18: CoinState */
     float timer;           /* 0x1C */
     Vec cur;               /* 0x20 */
     float rot;             /* 0x2C */

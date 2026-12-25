@@ -278,19 +278,19 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
             /* fall through */
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             /* fall through */
-        case 3:
-            if (hit == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (self->subStep != 4 && hit == 3) {
+            if (self->subStep != 4 && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
                 velA = self->velocity;
                 posA = self->position;
@@ -298,7 +298,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
@@ -309,14 +309,14 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             posC = self->position;
             PowItem_SpawnHitFlash(&posC, owner);
             PowItem_DropChildren(sub);
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             PowItem_DropChildren(sub);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -326,26 +326,26 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (sub->child != 0) {
             hit2 = ItemCollision_Check(sub->child);
             switch (hit2) {
-            case 1:
+            case ITEMCOLL_HIT:
                 RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 1);
                 /* fall through */
-            case 2:
-                if (hit2 == 2) {
+            case ITEMCOLL_BLOCKED:
+                if (hit2 == ITEMCOLL_BLOCKED) {
                     RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
-            case 3:
-                if (hit2 == 3) {
+            case ITEMCOLL_DEFLECTED:
+                if (hit2 == ITEMCOLL_DEFLECTED) {
                     RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
-            case 4:
-                if (hit2 == 4) {
+            case ITEMCOLL_HELD:
+                if (hit2 == ITEMCOLL_HELD) {
                     RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
-            case 5:
-                if (hit2 == 1) {
+            case ITEMCOLL_NO_HIT:
+                if (hit2 == ITEMCOLL_HIT) {
                     ItemHit_Dispatch(sub->child, 0, &self->position, 0);
                 }
                 ItemTracker_SetTrackPhase(sub->child, 0);
@@ -372,9 +372,17 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
              * Measured 12-24: `sub->child = 0;` with `j = 0;` right before or
              * after it costs only that extra `li r0,0` (the store then uses
              * r0, not j's r26); with `for (j = 0; ...)` below and `int j` at
-             * each of the 28 declaration positions it is 61 lines or more. */
+             * each of the 28 declaration positions it is 61 lines or more.
+             * 12-25 (6000 forms): `sub->child = 0;` does share the counter's
+             * register when the second burst is an inline with a counter of
+             * its own. Closest then (8 lines, the counter in r28 for r26,
+             * all else exact): the inline takes (self, &posF) and starts
+             * with `owner = self->hitBy; *pos = self->position;`. The first
+             * burst through the same inline with a null owner, the counter
+             * as a parameter or behind a pointer, and the declaration order
+             * of PowItem_TickActive do not close it. */
             sub->child = (ItemObject *)(long)(j = 0);
-            if (self->hitSource == 1) {
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 posD = self->position;
                 SoundMgr_PlaySE_Positional(0x8e, &posD, 0);
@@ -391,7 +399,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                         fx->target = 0;
                     }
                 }
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
             owner = self->hitBy;
@@ -410,7 +418,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                     fx->target = owner;
                 }
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
@@ -490,7 +498,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         } else {
             Item_HitOff(self);
             PowItem_DropChildren(sub);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
@@ -535,22 +543,22 @@ void PowItem_Update(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             PowItem_TickHitResolve(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             PowItem_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             PowItem_TickHitResolve(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             PowItem_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             PowItem_TickHitResolve(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             PowItem_TickHitResolve(self, sub);
             break;
         }

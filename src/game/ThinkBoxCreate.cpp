@@ -1257,7 +1257,9 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
  * helper like SetInitialSpeed gives 10 lines.
  * 12-25 (about 2000 forms, here and in Speed below, which needs the same
  * offset local): GPInitialSpeed(kart) for the start phase and the rest in a
- * helper of its own is as close as the natural form gets, the same 3 lines. */
+ * helper of its own is as close as the natural form gets, the same 3 lines.
+ * Later that day, 720 more: the index as a local assigned twice, here or among
+ * the function's locals, the controller and the scale through accessors: 3. */
     int cup;
     unsigned int scaleOffset;
     clEnemyParam *param;

@@ -273,7 +273,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             VfxEffect_InitVariantAndResetPos(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
                 self->subStep++;
             }
@@ -288,33 +288,33 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         Item_DecayVelocityScalar(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &w->target);
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 w->bounces = 1;
             } else {
                 w->bounces = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -323,24 +323,24 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
-                Item_React(self, 4);
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOffAndStop(self);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -394,25 +394,25 @@ void Item_Tick_KartPart(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item8010376C_Rebound(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_KartPart_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item8010376C_Explode(self, w);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_KartPart_OrbitBack(self, w);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item8010376C_Explode(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item8010376C_GroundFade(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item8010376C_GroundFade(self, w);
             break;
         }

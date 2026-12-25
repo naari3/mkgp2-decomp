@@ -73,7 +73,7 @@ DSError TRKStandardACK(MessageBuffer* buffer, MessageCommandID commandID, DSRepl
 
 	memset(&reply, 0, sizeof(CommandReply));
 	reply.commandID.b  = commandID;
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.replyError.b = replyError;
 	TRKWriteUARTN(&reply, sizeof(CommandReply));
 	return DS_NoError;
@@ -205,7 +205,7 @@ DSError TRKDoReadMemory(MessageBuffer* buffer)
 		CommandReply reply;
 		memset(&reply, 0, sizeof(CommandReply));
 		reply.replyError.b = result;
-		reply._00          = tempLength + 0x40;
+		reply.msgLength = tempLength + sizeof(CommandReply);
 		reply.commandID.b  = DSMSG_ReplyACK;
 		TRKAppendBuffer(buffer, &reply, sizeof(CommandReply));
 
@@ -275,7 +275,7 @@ DSError TRKDoWriteMemory(MessageBuffer* b)
 	if (result == DS_NoError) {
 		CommandReply reply;
 		memset(&reply, 0, sizeof(CommandReply));
-		reply._00          = 0x40;
+		reply.msgLength = sizeof(CommandReply);
 		reply.commandID.b  = DSMSG_ReplyACK;
 		reply.replyError.b = result;
 		result             = TRKAppendBuffer(b, &reply, sizeof(CommandReply));
@@ -319,7 +319,7 @@ DSError TRKDoReadRegisters(MessageBuffer* b)
 	u16 firstRegister;
 	u16 lastRegister;
 	size_t registersLength;
-	CommandReply local_50;
+	CommandReply reply;
 
 	options       = b->data[8];
 	firstRegister = *(u16*)(b->data + 12);
@@ -329,13 +329,13 @@ DSError TRKDoReadRegisters(MessageBuffer* b)
 		return TRKStandardACK(b, DSMSG_ReplyACK, DSREPLY_InvalidRegisterRange);
 	}
 
-	local_50.commandID.b = DSMSG_ReplyACK;
-	local_50._00         = 0x468;
+	reply.commandID.b = DSMSG_ReplyACK;
+	reply.msgLength = 0x468;
 
 	TRKResetBuffer(b, 0);
 	MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", b->length);
 
-	TRKAppendBuffer_ui8(b, (u8*)&local_50, sizeof(CommandReply));
+	TRKAppendBuffer_ui8(b, (u8*)&reply, sizeof(CommandReply));
 	MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", b->length);
 
 	error = TRKTargetAccessDefault(0, 36, b, &registersLength, TRUE);
@@ -438,12 +438,12 @@ DSError TRKDoWriteRegisters(MessageBuffer* b)
 	TRKResetBuffer(b, 0);
 
 	if (error == DS_NoError) {
-		CommandReply local_50;
-		memset(&local_50, 0, sizeof(CommandReply));
-		local_50._00          = 0x40;
-		local_50.commandID.b  = DSMSG_ReplyACK;
-		local_50.replyError.b = error;
-		error                 = TRKAppendBuffer(b, (u8*)&local_50, sizeof(CommandReply));
+		CommandReply reply;
+		memset(&reply, 0, sizeof(CommandReply));
+		reply.msgLength = sizeof(CommandReply);
+		reply.commandID.b  = DSMSG_ReplyACK;
+		reply.replyError.b = error;
+		error                 = TRKAppendBuffer(b, (u8*)&reply, sizeof(CommandReply));
 	}
 
 	// Check if there was an error, and respond accordingly

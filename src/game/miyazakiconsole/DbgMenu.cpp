@@ -8,6 +8,7 @@
  * order: the file reads from DbgMenu_Push down to DbgMenu_DeleteChildren. */
 
 #include "game/types/clInputInterface.h"
+#include "game/InputButtons.h"
 
 extern "C" {
 unsigned char g_dbgMenuPopupAtCursor = 1;
@@ -79,17 +80,17 @@ extern "C" void DbgMenu_Update(void) {
     if (g_dbgMenuActive != 0) {
         if (g_dbgMenuPopup != 0) {
             switch (g_dbgMenuPopup->ReadInput()) {
-            case 1: {
+            case DBGMENU_KEY_DECIDE: {
                 unsigned int sel = g_dbgMenuPopup->cursor;
                 delete g_dbgMenuPopup;
                 g_dbgMenuPopup = 0;
                 Menu *m = g_dbgMenuTop;
                 if (m->callback != 0) {
-                    m->callback(1, m->user, m->cursor, 1, sel);
+                    m->callback(DBGMENU_MSG_POPUP, m->user, m->cursor, 1, sel);
                 }
                 break;
             }
-            case 11:
+            case DBGMENU_KEY_CANCEL:
                 delete g_dbgMenuPopup;
                 g_dbgMenuPopup = 0;
                 break;
@@ -100,13 +101,13 @@ extern "C" void DbgMenu_Update(void) {
         if (key != 0) {
             Menu *m = g_dbgMenuTop;
             if (m->callback != 0) {
-                m->callback(0, m->user, m->cursor, 1, key);
+                m->callback(DBGMENU_MSG_KEY, m->user, m->cursor, 1, key);
             }
         }
     }
     Menu *m = g_dbgMenuTop;
     if (m->callback != 0) {
-        m->callback(3, m->user, m->cursor, 1, 0);
+        m->callback(DBGMENU_MSG_UPDATE, m->user, m->cursor, 1, 0);
     }
 }
 
@@ -115,23 +116,23 @@ extern "C" void DbgMenu_Update(void) {
 unsigned int Menu::ReadInput() {
     clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
 
-    if (in->IsPressed(0x10)) {
+    if (in->IsPressed(INPUT_STEER_MINUS)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 5;
-    } else if (in->IsHeld(0x10)) {
+        return DBGMENU_KEY_LEFT;
+    } else if (in->IsHeld(INPUT_STEER_MINUS)) {
         if (REPEAT()) {
             g_dbgMenuBlinkTimer = 0;
-            return 5;
+            return DBGMENU_KEY_LEFT;
         }
-    } else if (in->IsPressed(0x20)) {
+    } else if (in->IsPressed(INPUT_STEER_PLUS)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 6;
-    } else if (in->IsHeld(0x20)) {
+        return DBGMENU_KEY_RIGHT;
+    } else if (in->IsHeld(INPUT_STEER_PLUS)) {
         if (REPEAT()) {
             g_dbgMenuBlinkTimer = 0;
-            return 6;
+            return DBGMENU_KEY_RIGHT;
         }
     } else if (in->IsPressed(0x40)) {
         if (this->count != 0) {
@@ -142,7 +143,7 @@ unsigned int Menu::ReadInput() {
             }
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
-            return 7;
+            return DBGMENU_KEY_UP;
         }
     } else if (in->IsHeld(0x40)) {
         if (this->count != 0 && REPEAT()) {
@@ -152,7 +153,7 @@ unsigned int Menu::ReadInput() {
                 this->cursor = this->count - 1;
             }
             g_dbgMenuBlinkTimer = 0;
-            return 7;
+            return DBGMENU_KEY_UP;
         }
     } else if (in->IsPressed(0x80)) {
         if (this->count != 0) {
@@ -163,7 +164,7 @@ unsigned int Menu::ReadInput() {
             }
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
-            return 8;
+            return DBGMENU_KEY_DOWN;
         }
     } else if (in->IsHeld(0x80)) {
         if (this->count != 0 && REPEAT()) {
@@ -173,40 +174,40 @@ unsigned int Menu::ReadInput() {
                 this->cursor = 0;
             }
             g_dbgMenuBlinkTimer = 0;
-            return 8;
+            return DBGMENU_KEY_DOWN;
         }
     } else if (in->IsPressed(0x1)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 1;
+        return DBGMENU_KEY_DECIDE;
     } else if (in->IsPressed(0x2)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 2;
+        return DBGMENU_KEY_BUTTON2;
     } else if (in->IsPressed(0x4)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 3;
+        return DBGMENU_KEY_BUTTON3;
     } else if (in->IsPressed(0x8)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 4;
-    } else if (in->IsPressed(0x100)) {
+        return DBGMENU_KEY_BUTTON4;
+    } else if (in->IsPressed(INPUT_ACCEL)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 9;
-    } else if (in->IsPressed(0x200)) {
+        return DBGMENU_KEY_ACCEL;
+    } else if (in->IsPressed(INPUT_BRAKE)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 10;
+        return DBGMENU_KEY_BRAKE;
     } else if (in->IsPressed(0x400)) {
         g_dbgMenuBlinkTimer = 0;
         g_dbgMenuRepeatTimer = 0;
-        return 11;
+        return DBGMENU_KEY_CANCEL;
     } else {
         g_dbgMenuRepeatTimer = 0;
     }
-    return 0;
+    return DBGMENU_KEY_NONE;
 }
 
 extern "C" void DbgMenu_DrawAll(void) {
@@ -239,7 +240,7 @@ extern "C" void DbgMenu_DrawAll(void) {
     }
     for (m = g_dbgMenuRoot; m != 0; m = m->child) {
         if (m->callback != 0) {
-            m->callback(4, m->user, m->cursor, (unsigned char)(m == g_dbgMenuTop), 0);
+            m->callback(DBGMENU_MSG_DRAW, m->user, m->cursor, (unsigned char)(m == g_dbgMenuTop), 0);
         }
     }
 }
@@ -315,7 +316,7 @@ extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag) {
 
 Menu::~Menu() {
     if (callback != 0) {
-        callback(2, user, cursor, 1, 0);
+        callback(DBGMENU_MSG_CLOSE, user, cursor, 1, 0);
     }
     Clear();
 }

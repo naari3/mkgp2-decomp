@@ -2,9 +2,11 @@
 #define GAME_TCPLISTENPOLL_H
 /* The cabinet link's listening socket as the C functions of PcbListener.cpp
  * see it; the C++ part there spells the same layout as class PcbListener. */
+#include "game/types/PcbConnState.h"
+
 typedef struct TCPListenState {
     /* 0x00 */ int socket;
-    /* 0x04 */ int state;  /* 2: idle, 5: listening, 6: accepted, 9: failed */
+    /* 0x04 */ int state;  /* PcbConnState: OPEN .. ACCEPT, ACTIVE once a peer is accepted */
     /* 0x08 */ int pending;
     /* 0x0C */ int acceptedSocket;
     /* 0x10 */ int addressSize;  /* acAccept's in/out length */

@@ -83,6 +83,7 @@ enum FlowStep {
     FLOW_NAMCAM = 19,
     FLOW_CUP = 21,
     FLOW_COURSE = 23,
+    FLOW_COURSE_BT = 25,   /* the course select of a linked (VS) game */
     FLOW_ROUND = 27,
     FLOW_ITEM = 33,
     FLOW_ROULETTE = 34,

@@ -97,36 +97,36 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 1.0f);
         collision = ItemCollision_Check(self);
         switch (collision) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         (short)ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (collision == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 4:
-            if (collision == 4) {
+        case ITEMCOLL_HELD:
+            if (collision == ITEMCOLL_HELD) {
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (collision == 1) {
+            if (collision == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (collision != 4) {
+            if (collision != ITEMCOLL_HELD) {
                 Item_Stop(self);
-                Item_React(self, 0);
+                Item_React(self, ITEM_REACT_HIT_KART);
                 return;
             }
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
             break;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -135,26 +135,26 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((int)self->hitSource == 1) {
+            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(self);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             Item_Stop(self);
-            Item_HitOffAndReact(self, 7);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
             Item_Stop(self);
-            Item_HitOffAndReact(self, 8);
+            Item_HitOffAndReact(self, ITEM_REACT_LANDED);
             return;
         }
         if (sub->timers[0] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -194,25 +194,25 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             BikuuriBall_Burst(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_BikuuriBall_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             BikuuriBall_Burst(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_BikuuriBall_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             BikuuriBall_Burst(self, sub);
             break;
-        case 8:
+        case ITEM_REACT_LANDED:
             BikuuriBall_Burst(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             BikuuriBall_Burst(self, sub);
             break;
         }

@@ -340,26 +340,26 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         Item_DecayVelocityScalar(item, 3.0f);
         switch (ItemCollision_Check(item)) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             short hit = ItemAlias_HitRemapLookup(item->kind);
             RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit, 0);
             state->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
-            Item_HitOffAndReact(item, 0);
+            Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
         }
         case 2:
             RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
             Item_HitOffKeepTarget(item, &state->target);
             Item_PopUp(item, 0.1f);
-            Item_React(item, 1);
+            Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case 3:
             DeflectSpeaker(item, state);
             break;
         case 4:
             Item_ReportHitKeepTarget(item, &state->driver, &state->target);
-            Item_React(item, 3);
+            Item_React(item, ITEM_REACT_TETHER);
             return;
         case 5:
             ItemTracker_SetTrackPhase(item, 1);
@@ -368,27 +368,27 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         if (state->timers[1] == 0) ItemTracker_SetTrackPhase(item, 1);
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            if (item->hitSource == 1) {
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 PlayImpactSound(item);
                 Item_KnockUp(item, 0.2f);
-                Item_React(item, 4);
+                Item_React(item, ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(item, 6);
+                Item_React(item, ITEM_REACT_PUSHED);
             }
             return;
         }
         if (Item_CheckWallCollision(item, &wall, 0)) {
             Item_HitOff(item);
             BounceSpeaker(item, &wall);
-            Item_React(item, 7);
+            Item_React(item, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
-            Item_HitOffAndReact(item, 9);
+            Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
         if (state->timers[0] == 0) {
-            Item_HitOffAndReact(item, 5);
+            Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -426,18 +426,18 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0: OnchiSpeaker_State2_Active(item, (void *)state); break;
-        case 1: OnchiSpeaker_State2_Flight(item, (void *)state); break;
-        case 3:
+        case ITEM_REACT_HIT_KART: OnchiSpeaker_State2_Active(item, (void *)state); break;
+        case ITEM_REACT_BLOCKED: OnchiSpeaker_State2_Flight(item, (void *)state); break;
+        case ITEM_REACT_TETHER:
             OnchiSpeaker_TetherToKart(item, state);
             break;
-        case 4: OnchiSpeaker_State2_Flight(item, (void *)state); break;
-        case 6:
+        case ITEM_REACT_ITEM_HIT: OnchiSpeaker_State2_Flight(item, (void *)state); break;
+        case ITEM_REACT_PUSHED:
             OnchiSpeaker_OrbitBack(item, state);
             break;
-        case 7: OnchiSpeaker_State2_Flight(item, (void *)state); break;
-        case 9: OnchiSpeaker_State2_Flight(item, (void *)state); break;
-        case 5: OnchiSpeaker_State2_Flight(item, (void *)state); break;
+        case ITEM_REACT_WALL: OnchiSpeaker_State2_Flight(item, (void *)state); break;
+        case ITEM_REACT_FELL: OnchiSpeaker_State2_Flight(item, (void *)state); break;
+        case ITEM_REACT_TIMEOUT: OnchiSpeaker_State2_Flight(item, (void *)state); break;
         }
         break;
     case ITEM_STATE_DONE:

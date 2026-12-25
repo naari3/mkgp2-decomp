@@ -214,28 +214,28 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     RaceVoice_OnItemMove(&self->position.x);
     Item_DecayVelocityScalar(self, 2.0f);
     switch (ItemCollision_Check(self)) {
-    case 1:
+    case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
         Item_HitOffKeepTarget(self, &sub->target);
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 2:
+    case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOff(self);
         self->velocity.x *= 0.2f;
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        Item_React(self, 1);
+        Item_React(self, ITEM_REACT_BLOCKED);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
@@ -244,23 +244,23 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if ((int)self->hitSource == 1) {
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
-        Item_React(self, 7);
+        Item_React(self, ITEM_REACT_WALL);
         return;
     }
     self->position.y = self->position.y - 1.5f * (float)sin(sub->u18.angle);
@@ -274,7 +274,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOffAndReact(self, 5);
+    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
@@ -346,22 +346,22 @@ void Item_Tick_Kamen(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_Kamen_StickToKart(self, sub);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Item_TickSpinFall(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_TickSpinFall(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_Kamen_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_TickSpinFall(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_Kamen_GroundFade(self, sub);
             break;
         }

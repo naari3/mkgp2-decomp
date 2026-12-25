@@ -214,7 +214,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
             if (0.785398f < w->u18.amplitude) {
                 w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
             }
-            if (self->sprite.state == 2) {
+            if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             }
             break;
@@ -222,7 +222,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
             if (w->u18.amplitude < 1.3089967f) {
                 w->u18.amplitude = BuildOrientationFromYaw(0.034906577f + w->u18.amplitude);
             }
-            if (self->sprite.state == 2) {
+            if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             }
             break;
@@ -416,31 +416,31 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         Item_DecayVelocityScalar(self, 1.0f);
         switch (ItemCollision_Check(self)) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, &self->position, 0);
             Item_HitOffKeepTarget(self, &w->target);
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             Item_HitOffKeepTarget(self, &w->target);
             Item_PopUp(self, 0.2f);
-            Item_React(self, 1);
+            Item_React(self, ITEM_REACT_BLOCKED);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -449,28 +449,28 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_StartSpriteAnim(self, 0);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->u14.groundY)) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -524,28 +524,28 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_WaraiBukuro_ClingToKart(self, w);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_WaraiBukuro_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_WaraiBukuro_OrbitBack(self, w);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         }

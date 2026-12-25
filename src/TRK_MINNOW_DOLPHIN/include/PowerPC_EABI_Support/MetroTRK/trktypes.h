@@ -76,7 +76,7 @@ typedef struct TRKFramingState {
 
 // Command reply information (size 0x40).
 typedef struct CommandReply {
-	u32 _00; // _00
+	u32 msgLength; // _00, this 0x40-byte header plus the payload that follows it
 	union {
 		u8 b;
 		MessageCommandID m;

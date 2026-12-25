@@ -140,7 +140,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         Item_DecayVelocityScalar(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             int alias;
             int last;
             last = self->subStep == 2;
@@ -172,9 +172,9 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->directHit = 0;
             }
             if (hit != 4) {
-                Item_React(self, 0);
+                Item_React(self, ITEM_REACT_HIT_KART);
             } else {
-                Item_React(self, 3);
+                Item_React(self, ITEM_REACT_TETHER);
             }
             return;
         case 5:
@@ -187,11 +187,11 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
-                Item_React(self, 4);
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep == 1) {
@@ -206,7 +206,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                     self->subStep = 2;
                 }
             } else {
-                Item_HitOffAndReact(self, 9);
+                Item_HitOffAndReact(self, ITEM_REACT_FELL);
                 return;
             }
         }
@@ -286,22 +286,22 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Item_ResolveHit(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_NazoNoTamago_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Item_ResolveHit(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_NazoNoTamago_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_TickFall(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_TickFall(self, sub);
             break;
         }

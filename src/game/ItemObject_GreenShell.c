@@ -358,33 +358,33 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         GreenShell_Spin(self, w);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &w->target);
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 w->bounces = 1;
             } else {
                 w->bounces = 0;
             }
             GreenShell_StopRollSE(w);
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[1] = 5;
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             GreenShell_StopRollSE(w);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -393,14 +393,14 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
                 GreenShell_StopRollSE(w);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
             GreenShell_StopRollSE(w);
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -413,20 +413,20 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 Item_HitOff(self);
                 Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
                 GreenShell_StopRollSE(w);
-                Item_React(self, 7);
+                Item_React(self, ITEM_REACT_WALL);
                 return;
             }
         }
         if (!Item_AdvanceProjectileGravity(self, &w->groundY, 7.0f, 1.0f, -0.2f)) {
             Item_HitOff(self);
             GreenShell_StopRollSE(w);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
             Item_HitOff(self);
             GreenShell_StopRollSE(w);
-            Item_React(self, 5);
+            Item_React(self, ITEM_REACT_TIMEOUT);
             return;
         }
         if (w->seCh < 0) {
@@ -476,25 +476,25 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             GreenShell_Rebound(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             GreenShell_TetherToKart(self, w);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             GreenShell_Break(self, w);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             GreenShell_OrbitBack(self, w);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             GreenShell_Break(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             GreenShell_FadeOnGround(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             GreenShell_FadeOnGround(self, w);
             break;
         }

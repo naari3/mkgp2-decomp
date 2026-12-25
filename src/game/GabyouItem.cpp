@@ -391,7 +391,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
         }
         Item_DecayVelocityScalar(item,2.0f);
         switch(ItemCollision_Check(item)) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->kind),0);
             ItemHit_Dispatch(item,0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
@@ -399,11 +399,11 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             PARTICLES(0,0.0f)
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
-            if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {Gabyou_React(item, 0); return;}
+            if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {Gabyou_React(item, ITEM_REACT_HIT_KART); return;}
             item->velocity.y=2.0f;
             item->velocity.x*=0.2f;
             item->velocity.z*=0.2f;
-            Gabyou_React(item, 1);
+            Gabyou_React(item, ITEM_REACT_BLOCKED);
             return;
         }
         case 2:
@@ -414,7 +414,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             item->velocity.y=2.0f;
             item->velocity.x*=0.2f;
             item->velocity.z*=0.2f;
-            Gabyou_React(item, 1);
+            Gabyou_React(item, ITEM_REACT_BLOCKED);
             return;
         case 3:
             RaceVoice_OnItemResult3(context->driver,ItemTracker_GetTargetKart(item));
@@ -428,7 +428,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             RaceVoice_OnItemResult4(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            Gabyou_React(item, 3);
+            Gabyou_React(item, ITEM_REACT_TETHER);
             return;
         case 5: ItemTracker_SetTrackPhase(item,1); break;
         }
@@ -444,11 +444,11 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 item->velocity.y=2.0f;
                 item->velocity.x*=0.1f;
                 item->velocity.z*=0.1f;
-                Gabyou_React(item, 4);
+                Gabyou_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
             for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
-            Gabyou_React(item, 6);
+            Gabyou_React(item, ITEM_REACT_PUSHED);
             return;
         }
         if(Item_CheckWallCollision(item,&wall,0)) {
@@ -459,7 +459,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
                 angle=context->u14.groundY;
                 PARTICLES(2,angle)
-                Gabyou_React(item, 7);
+                Gabyou_React(item, ITEM_REACT_WALL);
                 return;
             }
         }
@@ -512,13 +512,13 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 if(Vec3_Magnitude_Wrapper(&item->velocity)<0.3f) {
                     Item_HitOff(item);
                     GetSpawnPosition(&item->velocity,0.0f,0.0f,0.0f);
-                    Gabyou_React(item, 8);
+                    Gabyou_React(item, ITEM_REACT_LANDED);
                     return;
                 }
                 break;
             }
         }
-        if(!alive) {Item_HitOff(item); Gabyou_React(item, 9);}
+        if(!alive) {Item_HitOff(item); Gabyou_React(item, ITEM_REACT_FELL);}
         break;
     }
 }
@@ -534,20 +534,20 @@ void GabyouItem_Tick(ItemObject *item) {
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0: GabyouItem_ReturnToHandTick(item, context); break;
-        case 1: GabyouItem_FallRecoveryTick(item, context); break;
-        case 3:
+        case ITEM_REACT_HIT_KART: GabyouItem_ReturnToHandTick(item, context); break;
+        case ITEM_REACT_BLOCKED: GabyouItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_TETHER:
             GabyouItem_TetherToKart(item, context);
             break;
-        case 4: GabyouItem_FallRecoveryTick(item, context); break;
-        case 6:
+        case ITEM_REACT_ITEM_HIT: GabyouItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_PUSHED:
             GabyouItem_OrbitBack(item, context);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             GabyouItem_SpinDown(item, context);
             break;
-        case 8: GabyouItem_FallRecoveryTick(item, context); break;
-        case 9: GabyouItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_LANDED: GabyouItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_FELL: GabyouItem_FallRecoveryTick(item, context); break;
         default: break;
         }
         break;

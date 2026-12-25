@@ -42,7 +42,7 @@ static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *
 
 static inline void Item_CheckOpenAnim(ItemObject *self)
 {
-    if (self->sprite.state == 1) {
+    if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 2);
     }
 }
@@ -169,7 +169,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[1] = 0;
             self->subStep++;
         case 1:
-            if (self->sprite.state == 1) {
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }
@@ -188,35 +188,35 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         self->scale = sub->u1C.scaleRatio * sub->u14.size;
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 4:
-            if (hit == 4) {
+        case ITEMCOLL_HELD:
+            if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 sub->u00.directHit = 1;
             } else {
                 sub->u00.directHit = 0;
             }
-            if (hit != 4) {
-                Item_React(self, 0);
+            if (hit != ITEMCOLL_HELD) {
+                Item_React(self, ITEM_REACT_HIT_KART);
             } else {
-                Item_React(self, 3);
+                Item_React(self, ITEM_REACT_TETHER);
             }
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -225,26 +225,26 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(self);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOffAndStop(self);
-            Item_React(self, 7);
+            Item_React(self, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &sub->u18.height) &&
             self->subStep == 2) {
-            Item_HitOffAndReact(self, 9);
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, 5);
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -282,7 +282,7 @@ void Item_Tick_Pooka(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             switch (self->step) {
             case ITEM_STEP_SETUP:
                 Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
@@ -317,10 +317,10 @@ void Item_Tick_Pooka(ItemObject *self)
             Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
             Item_GrowScale(self, sub, &sub->u18.scaleRatio);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Item_Pooka_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             {
                 DrawEffect *e;
                 Vec snd;
@@ -335,10 +335,10 @@ void Item_Tick_Pooka(ItemObject *self)
                 Item_Finish(self);
             }
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_Pooka_OrbitBack(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             {
                 DrawEffect *e;
 
@@ -352,10 +352,10 @@ void Item_Tick_Pooka(ItemObject *self)
                 Item_Finish(self);
             }
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Item_Pooka_TickFallFade(self, sub, &f9a, &f9b);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_Pooka_TickFallFade(self, sub, &f5a, &f5b);
             break;
         }

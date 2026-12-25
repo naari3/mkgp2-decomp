@@ -7340,6 +7340,15 @@ lost their volatile this way (12-25). When a mark says "the volatile read keeps 
 load first" or "gives one more edge", try this before anything else, and look
 for a natural sum or adjustment behind it.
 
+## An inline's parameter that is written gets a copy only if it is set before use
+
+A by-value parameter that the helper changes later (a running minimum) is the
+caller's temporary itself. With an assignment to it ahead of the first use it
+becomes a variable of the helper, numbered like the helper's locals, for every
+call the same way. RRPathFollower::CalcDistance needed two copies of one
+search that differed in declaration order; with `bestDist = bestDist;` at the
+top one helper gives both. A local set from the parameter is not the same.
+
 ## A pointer local to a struct on the stack is read separately from the struct
 
 `{ CoinConfig* cfg = &tmp; if (cfg->coinSetting != 0) { t = &CoinTable[cfg->coinSetting]; ... } }`

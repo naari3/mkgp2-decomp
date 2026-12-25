@@ -82,25 +82,25 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
-    case 1:
+    case ITEMCOLL_HIT:
         lastHit = self->subStep == 2;
         alias = ItemAlias_HitRemapLookup(self->kind);
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
         Item_HitOffKeepTarget(self, &sub->target);
         Item_Stop(self);
-        Item_React(self, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
         return;
-    case 2:
+    case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         Item_HitOffAndStop(self);
-        Item_React(self, 1);
+        Item_React(self, ITEM_REACT_BLOCKED);
         return;
-    case 3:
+    case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
-    case 5:
+    case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
@@ -109,11 +109,11 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
-        if ((int)self->hitSource == 1) {
-            Item_React(self, 4);
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
-        Item_React(self, 6);
+        Item_React(self, ITEM_REACT_PUSHED);
         return;
     }
     if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
@@ -202,7 +202,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
             switch (self->step) {
             case ITEM_STEP_SETUP:
@@ -227,7 +227,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 break;
             }
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             e = DrawEffect_SpawnDirect(DebrisArray_Update);
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Copy(&e->vel, &self->velocity);
@@ -235,7 +235,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             SoundMgr_PlaySE_Positional(0xBB, &se1, 0);
             Item_Finish(self);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             e = DrawEffect_SpawnDirect(DebrisArray_Update);
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Copy(&e->vel, &self->velocity);
@@ -243,10 +243,10 @@ void Item_Tick_BikuriHako(ItemObject *self)
             SoundMgr_PlaySE_Positional(0xBB, &se4, 0);
             Item_Finish(self);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             Item_BikuriHako_OrbitBack(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Item_BikuriHako_Fade(self, sub);
             break;
         }

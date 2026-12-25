@@ -222,13 +222,13 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             }
             break;
         case 2:
-            if (item->sprite.state == 1) {
+            if (item->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(item, 5);
                 item->subStep++;
             }
             break;
         case 3:
-            if (item->sprite.state == 1) {
+            if (item->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(item, 6);
                 work->timers[0] = 20;
                 item->subStep++;
@@ -443,7 +443,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             work->timers[1] = 0;
             item->subStep++;
         case 1:
-            if (item->sprite.state == 1) {
+            if (item->sprite.state == SPRITE_ANIM_DONE) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 2, 0.0f);
                 SpriteSlot_SetScale(&item->sprite, 2.0f);
                 item->subStep++;
@@ -459,12 +459,12 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         Item_DecayVelocityScalar(item, 1.0f);
         switch (ItemCollision_Check(item)) {
-        case 1: {
+        case ITEMCOLL_HIT: {
             short alias = ItemAlias_HitRemapLookup(item->kind);
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias, 0);
             work->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
-            Item_HitOffAndReact(item, 0);
+            Item_HitOffAndReact(item, ITEM_REACT_HIT_KART);
             return;
         }
         case 2:
@@ -475,7 +475,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             SoundMgr_PlaySE_Positional(0x84, item->position, 0);
-            Item_React(item, 1);
+            Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case 3:
             RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(item));
@@ -488,7 +488,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
-            Item_React(item, 3);
+            Item_React(item, ITEM_REACT_TETHER);
             return;
         case 5: ItemTracker_SetTrackPhase(item, 1); break;
         }
@@ -498,15 +498,15 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
-            if (item->hitSource == 1) {
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);
-                Item_React(item, 4);
+                Item_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
             Item_SpawnHitBurstParticles(item, work, 2, 0.0f);
-            Item_React(item, 6);
+            Item_React(item, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
@@ -525,15 +525,15 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 Vec3_Copy((Vec *)(effect + 0x8C), &item->position);
                 GetSpawnPosition((Vec *)(effect + 0x98), 0.0f, 3.141592f + work->u14.angle, 0.0f);
             }
-            Item_React(item, 7);
+            Item_React(item, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
-            Item_HitOffAndReact(item, 9);
+            Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
         if (work->timers[0] == 0 && item->subStep == 2) {
-            Item_HitOffAndReact(item, 5);
+            Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -573,28 +573,28 @@ void StarItem_Tick(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             StarItem_BoundToVictimTick(item, work);
             break;
-        case 1:
+        case ITEM_REACT_BLOCKED:
             StarItem_FallRecoveryTick(item, work);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             StarItem_TetherToKart(item, work);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             StarItem_FallRecoveryTick(item, work);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             StarItem_OrbitBack(item, work);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             StarItem_SpinDownTick(item, work);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             StarItem_FallRecoveryTick(item, work);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             StarItem_FallRecoveryTick(item, work);
             break;
         }

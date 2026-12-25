@@ -29,16 +29,16 @@ typedef struct _THPComponent {
     /* 0x04 */ u8 DCTableSelector;
     /* 0x05 */ u8 ACTableSelector;
     /* 0x06 */ THPCoeff predDC;
-    /* 0x08 */ u32 x08;
-    /* 0x0C */ u32 x0C;
-    /* 0x10 */ u8* x10;
+    /* 0x08 */ u32 width;
+    /* 0x0C */ u32 height;
+    /* 0x10 */ u8* rowBuffer;
     /* 0x14 */ u8* tile;
-    /* 0x18 */ s32 x14;
-    /* 0x1C */ s32 x18;
-    /* 0x20 */ s32 x1C;
-    /* 0x24 */ s32 x20;
-    /* 0x28 */ s32 x24;
-    /* 0x2C */ s32 x28;
+    /* 0x18 */ s32 blocksH;
+    /* 0x1C */ s32 blocksV;
+    /* 0x20 */ s32 blocksPerMCU;
+    /* 0x24 */ s32 mcuWidth;
+    /* 0x28 */ s32 heightInMCUs;
+    /* 0x2C */ s32 widthInMCUs;
 } THPComponent; // size = 0x30
 
 typedef struct _THPFileInfo {
@@ -58,18 +58,18 @@ typedef struct _THPFileInfo {
     /* 0x41C */ u8 nComponents;
     /* 0x41D */ u8 x41D;
     /* 0x41E */ u8 RST;
-    /* 0x41F */ u8 x41F;
+    /* 0x41F */ u8 outputFormat;
     /* 0x420 */ THPHuffmanTab huffmanTabs[4];
     /* 0x6C0 */ THPComponent components[3];
     /* 0x750 */ THPCoeff* mcuBuffer[16];
-    /* 0x790 */ u8 x8BC[16];
+    /* 0x790 */ u8 blockComponent[16];
     /* 0x7A0 */ u16 MCUsPerRow;
-    /* 0x7A2 */ u16 x8CE;
-    /* 0x7A4 */ u16 x8D0;
-    /* 0x7A6 */ u16 x7A6;
-    /* 0x7A8 */ u16 x8D4;
-    /* 0x7AA */ u16 x7AA;
-    /* 0x7AC */ u16 x7AC;
+    /* 0x7A2 */ u16 blocksPerMCU;
+    /* 0x7A4 */ u16 mcuRows;
+    /* 0x7A6 */ u16 currMCURow;
+    /* 0x7A8 */ u16 mcuRowHeight;
+    /* 0x7AA */ u16 rowY;
+    /* 0x7AC */ u16 decodedY;
     /* 0x7AE */ u16 nMCU;
     /* 0x7B0 */ u16 currMCU;
     /* 0x7B4 */ u8* scratch;
@@ -313,13 +313,13 @@ static u8 __THPReadFrameHeader(THPFileInfo* info)
     }
 
     ySize = info->yPixelSize;
-    info->x8D4 =
+    info->mcuRowHeight =
         (u16) THPROUNDUP(ySize, THPROUNDUP(ySize, info->samplingVMax * 8));
     for (k = 0; k < info->nComponents; k++) {
-        info->components[k].x08 =
+        info->components[k].width =
             THPROUNDUP(info->xPixelSize * info->components[k].samplingH,
                        info->samplingHMax);
-        info->components[k].x0C =
+        info->components[k].height =
             THPROUNDUP(info->yPixelSize * info->components[k].samplingV,
                        info->samplingVMax);
     }
@@ -446,9 +446,9 @@ static u8 __THPReadScaneHeader(THPFileInfo* info)
             return 9;
         }
 
-        blocksPerRow = info->components[i].x08;
+        blocksPerRow = info->components[i].width;
         rows = 16 >> (info->samplingVMax - info->components[i].samplingV);
-        info->components[i].x10 = info->scratch;
+        info->components[i].rowBuffer = info->scratch;
         info->scratch += blocksPerRow * rows;
     }
 
@@ -546,28 +546,28 @@ static u8 __THPSetupMCUs(THPFileInfo* info)
 
     info->MCUsPerRow =
         (u16) THPROUNDUP(info->xPixelSize, info->samplingHMax * 8);
-    info->x8D0 = (u16) THPROUNDUP(info->yPixelSize, info->samplingVMax * 8);
-    info->x8CE = 0;
+    info->mcuRows = (u16) THPROUNDUP(info->yPixelSize, info->samplingVMax * 8);
+    info->blocksPerMCU = 0;
 
     for (i = 0; i < info->nComponents; i++) {
         THPComponent* c = &info->components[i];
 
-        c->x28 = THPROUNDUP(info->xPixelSize * c->samplingH,
+        c->widthInMCUs = THPROUNDUP(info->xPixelSize * c->samplingH,
                             info->samplingHMax * 8);
-        c->x24 = THPROUNDUP(info->yPixelSize * c->samplingV,
+        c->heightInMCUs = THPROUNDUP(info->yPixelSize * c->samplingV,
                             info->samplingVMax * 8);
-        c->x14 = c->samplingH;
-        c->x18 = c->samplingV;
-        c->x1C = c->x14 * c->x18;
-        c->x20 = c->x14 * 8;
+        c->blocksH = c->samplingH;
+        c->blocksV = c->samplingV;
+        c->blocksPerMCU = c->blocksH * c->blocksV;
+        c->mcuWidth = c->blocksH * 8;
 
-        j = c->x1C;
-        if (info->x8CE + c->x1C > 0x10) {
+        j = c->blocksPerMCU;
+        if (info->blocksPerMCU + c->blocksPerMCU > 0x10) {
             return 11;
         }
 
         while (j-- > 0) {
-            info->x8BC[info->x8CE++] = i;
+            info->blockComponent[info->blocksPerMCU++] = i;
         }
 
         c->predDC = 0;
@@ -609,16 +609,16 @@ u8 __THPDecompressRow(THPFileInfo* info)
     cc2c6a = -2.613126f;
     bias = 1024.0f;
     for (i = 0; i < info->MCUsPerRow; i++) {
-        for (j = 0; j < info->x8CE; j++) {
-            __THPDecodeBlock(info, info->x8BC[j], info->mcuBuffer[j]);
+        for (j = 0; j < info->blocksPerMCU; j++) {
+            __THPDecodeBlock(info, info->blockComponent[j], info->mcuBuffer[j]);
         }
         b = 0;
         for (c = 0; c < info->nComponents; c++) {
             comp = &info->components[c];
-            y = info->x7AA >> (info->samplingVMax - comp->samplingV);
-            for (v = 0; v < comp->x18; v++, y += 8) {
-                x = i * comp->x20;
-                for (h = 0; h < comp->x14; h++) {
+            y = info->rowY >> (info->samplingVMax - comp->samplingV);
+            for (v = 0; v < comp->blocksV; v++, y += 8) {
+                x = i * comp->mcuWidth;
+                for (h = 0; h < comp->blocksH; h++) {
                     in = info->mcuBuffer[b + h];
                     q = info->quantTabs[info->components[c].quantizationTableSelector];
                     ws = __THPIDCTWorkspace - 2;
@@ -748,7 +748,7 @@ u8 __THPDecompressRow(THPFileInfo* info)
                             }
                         }
                     }
-                    stride = info->components[c].x08;
+                    stride = info->components[c].width;
                     base = info->components[c].tile;
                     ws = __THPIDCTWorkspace;
                     off = x + y * stride;
@@ -809,7 +809,7 @@ u8 __THPDecompressRow(THPFileInfo* info)
                     }
                     x += 8;
                 }
-                b += (u8)comp->x14;
+                b += (u8)comp->blocksH;
             }
         }
         if (info->RST) {
@@ -823,9 +823,9 @@ u8 __THPDecompressRow(THPFileInfo* info)
             }
         }
     }
-    info->x7A6++;
-    info->x7AA += info->x8D4;
-    return info->x7A6 < info->x8D0 ? 0 : 1;
+    info->currMCURow++;
+    info->rowY += info->mcuRowHeight;
+    return info->currMCURow < info->mcuRows ? 0 : 1;
 }
 
 u8 __THPDecompressRowPlanar(THPFileInfo* info)
@@ -866,16 +866,16 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
     cc2c6a = -2.613126f;
     bias = 1024.0f;
     for (i = 0; i < info->MCUsPerRow; i++) {
-        for (j = 0; j < info->x8CE; j++) {
-            __THPDecodeBlock(info, info->x8BC[j], info->mcuBuffer[j]);
+        for (j = 0; j < info->blocksPerMCU; j++) {
+            __THPDecodeBlock(info, info->blockComponent[j], info->mcuBuffer[j]);
         }
         b = 0;
         for (c = 0; c < info->nComponents; c++) {
             comp = &info->components[c];
-            y = info->x7AA >> (info->samplingVMax - comp->samplingV);
-            for (v = 0; v < comp->x18; v++, y += 8) {
-                x = i * comp->x20 * 4;
-                for (h = 0; h < comp->x14; h++) {
+            y = info->rowY >> (info->samplingVMax - comp->samplingV);
+            for (v = 0; v < comp->blocksV; v++, y += 8) {
+                x = i * comp->mcuWidth * 4;
+                for (h = 0; h < comp->blocksH; h++) {
                     {
                         in = info->mcuBuffer[b + h];
                         q = info->quantTabs[info->components[c].quantizationTableSelector];
@@ -1034,7 +1034,7 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
                         }
                     }
                     {
-                        itmp2 = info->components[c].x08;
+                        itmp2 = info->components[c].width;
                         ws = __THPIDCTWorkspace;
                         base = info->components[c].tile;
                         asm {
@@ -1155,7 +1155,7 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
                     }
                     x += 32;
                 }
-                b += (u8)comp->x14;
+                b += (u8)comp->blocksH;
             }
         }
         if (info->RST) {
@@ -1169,9 +1169,9 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
             }
         }
     }
-    info->x7A6++;
-    info->x7AA += info->x8D4;
-    return info->x7A6 < info->x8D0 ? 0 : 1;
+    info->currMCURow++;
+    info->rowY += info->mcuRowHeight;
+    return info->currMCURow < info->mcuRows ? 0 : 1;
 }
 
 static void __THPDecodeBlock(THPFileInfo* info, u8 c, THPCoeff* block)
@@ -1543,9 +1543,9 @@ s32 THPVideoDecode(THPDecHandle* handle, u8* statusOut, THPFileInfo* work, void*
     info->scratch += 0x7E0;
     info->file = info->scanStart;
     info->cnt = 33;
-    info->x7AA = 0;
-    info->x7AC = 0;
-    info->x7A6 = 0;
+    info->rowY = 0;
+    info->decodedY = 0;
+    info->currMCURow = 0;
     info->x41D = 0;
     info->x40C = 0;
     info->x40E = 0;
@@ -1576,7 +1576,7 @@ s32 THPVideoDecode(THPDecHandle* handle, u8* statusOut, THPFileInfo* work, void*
                 }
             } else if (status == 0xC0) {
                 status = __THPReadFrameHeader(info);
-                info->x41F = desc->format;
+                info->outputFormat = desc->format;
                 if (status != 0) {
                     goto _err_bad_status;
                 }
@@ -1651,9 +1651,9 @@ void THPDecDecode(THPDecHandle* handle, void* tileY, void* tileU, void* tileV)
     info = handle->info;
     info->file = info->scanStart;
     info->cnt = 33;
-    info->x7AA = 0;
-    info->x7AC = 0;
-    info->x7A6 = 0;
+    info->rowY = 0;
+    info->decodedY = 0;
+    info->currMCURow = 0;
     info->x41D = 0;
     info->x40C = 0;
     info->x40E = 0;
@@ -1668,13 +1668,13 @@ void THPDecDecode(THPDecHandle* handle, void* tileY, void* tileU, void* tileV)
 
     __THPGQRSetup(info);
 
-    while (info->x7AC < info->yPixelSize) {
-        info->x7AA = 0;
+    while (info->decodedY < info->yPixelSize) {
+        info->rowY = 0;
         __THPDecompressRow(info);
-        info->x7AC += info->x8D4;
+        info->decodedY += info->mcuRowHeight;
         for (i = 0; i < info->nComponents; i++) {
-            info->components[i].tile += info->components[i].x14 *
-                                        (info->MCUsPerRow * info->components[i].x18) * 64;
+            info->components[i].tile += info->components[i].blocksH *
+                                        (info->MCUsPerRow * info->components[i].blocksV) * 64;
         }
     }
 
@@ -1701,9 +1701,9 @@ void THPDecDecodeYUYV(THPDecHandle* handle, u8* dst, u32 width, u32 height)
     info = handle->info;
     info->file = info->scanStart;
     info->cnt = 33;
-    info->x7AA = 0;
-    info->x7AC = 0;
-    info->x7A6 = 0;
+    info->rowY = 0;
+    info->decodedY = 0;
+    info->currMCURow = 0;
     info->x41D = 0;
     info->x40C = 0;
     info->x40E = 0;
@@ -1712,26 +1712,26 @@ void THPDecDecodeYUYV(THPDecHandle* handle, u8* dst, u32 width, u32 height)
     h = info->yPixelSize > height ? height : info->yPixelSize;
     hs = info->samplingHMax - info->components[1].samplingH;
     vs = info->samplingVMax - info->components[1].samplingV;
-    ystride = info->components[0].x08;
-    uvstride = info->components[1].x08;
+    ystride = info->components[0].width;
+    uvstride = info->components[1].width;
 
     for (i = 0; i < info->nComponents; i++) {
-        info->components[i].tile = info->components[i].x10;
+        info->components[i].tile = info->components[i].rowBuffer;
     }
-    info->x7AC = 0;
+    info->decodedY = 0;
 
     THP_PERF_START(THPDec_bss_806A4A40[5]);
     __THPGQRSetup(info);
 
-    while (info->x7AC < h) {
-        info->x7AA = 0;
+    while (info->decodedY < h) {
+        info->rowY = 0;
         __THPDecompressRow(info);
-        info->x7AC += info->x8D4;
+        info->decodedY += info->mcuRowHeight;
         y = info->components[0].tile - 2;
         u = info->components[1].tile - 2;
         v = info->components[2].tile - 2;
         if (hs == 0) {
-            for (j = 0; j < info->x8D4; j++) {
+            for (j = 0; j < info->mcuRowHeight; j++) {
                 __THPYUV444ToYUYV(d, y, u, v, w);
                 d += width * 2;
                 y += ystride;
@@ -1739,7 +1739,7 @@ void THPDecDecodeYUYV(THPDecHandle* handle, u8* dst, u32 width, u32 height)
                 v += uvstride;
             }
         } else if (vs == 0) {
-            for (j = 0; j < info->x8D4; j++) {
+            for (j = 0; j < info->mcuRowHeight; j++) {
                 __THPYUV422ToYUYV(d, y, u, v, w);
                 d += width * 2;
                 y += ystride;
@@ -1747,7 +1747,7 @@ void THPDecDecodeYUYV(THPDecHandle* handle, u8* dst, u32 width, u32 height)
                 v += uvstride;
             }
         } else {
-            for (j = 0; j < info->x8D4; j += 2) {
+            for (j = 0; j < info->mcuRowHeight; j += 2) {
                 __THPYUV422ToYUYV(d, y, u, v, w);
                 d += width * 2;
                 y += ystride;
@@ -1777,13 +1777,13 @@ void THPDecDecodePlanar(THPDecHandle* handle, u8* tileY, u8* tileU, u8* tileV)
     info = handle->info;
     info->file = info->scanStart;
     info->cnt = 33;
-    info->x7AA = 0;
-    info->x7AC = 0;
-    info->x7A6 = 0;
+    info->rowY = 0;
+    info->decodedY = 0;
+    info->currMCURow = 0;
     info->x41D = 0;
     info->x40C = 0;
     info->x40E = 0;
-    info->x7AC = 0;
+    info->decodedY = 0;
 
     info->components[0].tile = tileY;
     if (info->nComponents >= 2) {
@@ -1795,19 +1795,19 @@ void THPDecDecodePlanar(THPDecHandle* handle, u8* tileY, u8* tileU, u8* tileV)
 
     __THPGQRSetup(info);
 
-    while (info->x7AC < info->yPixelSize) {
-        info->x7AA = 0;
+    while (info->decodedY < info->yPixelSize) {
+        info->rowY = 0;
         __THPDecompressRowPlanar(info);
-        info->x7AC += info->x8D4;
+        info->decodedY += info->mcuRowHeight;
         for (i = 0; i < info->nComponents; i++) {
-            info->components[i].tile += info->components[i].x14 *
-                                        (info->MCUsPerRow * info->components[i].x18) * 64;
+            info->components[i].tile += info->components[i].blocksH *
+                                        (info->MCUsPerRow * info->components[i].blocksV) * 64;
         }
     }
 
     THP_PERF_START(THPDec_bss_806A4A40[2]);
-    ysize = info->components[0].x08 * info->components[0].x0C;
-    uvsize = info->components[1].x08 * info->components[1].x0C;
+    ysize = info->components[0].width * info->components[0].height;
+    uvsize = info->components[1].width * info->components[1].height;
     DCStoreRange(tileY, ysize);
     DCStoreRange(tileU, uvsize);
     DCStoreRange(tileV, uvsize);
@@ -1837,35 +1837,35 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
     info = handle->info;
     info->file = info->scanStart;
     info->cnt = 33;
-    info->x7AA = 0;
-    info->x7AC = 0;
-    info->x7A6 = 0;
+    info->rowY = 0;
+    info->decodedY = 0;
+    info->currMCURow = 0;
     info->x41D = 0;
     info->x40C = 0;
     info->x40E = 0;
 
     hs = info->samplingHMax - info->components[1].samplingH;
     vs = info->samplingVMax - info->components[1].samplingV;
-    ystride = info->components[0].x08;
-    uvstride = info->components[1].x08;
+    ystride = info->components[0].width;
+    uvstride = info->components[1].width;
 
     for (k = 0; k < info->nComponents; k++) {
-        info->components[k].tile = info->components[k].x10;
+        info->components[k].tile = info->components[k].rowBuffer;
     }
-    info->x7AC = 0;
+    info->decodedY = 0;
 
     THP_PERF_START(THPDec_bss_806A4A40[5]);
     __THPGQRSetup(info);
 
-    while (info->x7AC < info->yPixelSize) {
-        info->x7AA = 0;
+    while (info->decodedY < info->yPixelSize) {
+        info->rowY = 0;
         __THPDecompressRow(info);
-        info->x7AC += info->x8D4;
+        info->decodedY += info->mcuRowHeight;
         y = info->components[0].tile;
         u = info->components[1].tile;
         v = info->components[2].tile;
         if (hs == 0) {
-            for (j = 0; j < (info->x8D4 >> 2); j++) {
+            for (j = 0; j < (info->mcuRowHeight >> 2); j++) {
                 for (n = 0; n < ystride / 4; n++) {
                     yy = y;
                     uu = u;
@@ -1887,7 +1887,7 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
                 v += uvstride * 3;
             }
         } else if (vs == 0) {
-            for (j = 0; j < (info->x8D4 >> 2); j++) {
+            for (j = 0; j < (info->mcuRowHeight >> 2); j++) {
                 for (n = 0; n < ystride / 4; n++) {
                     yy = y;
                     uu = u;
@@ -1909,7 +1909,7 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
                 v += uvstride * 3;
             }
         } else {
-            for (j = 0; j < (info->x8D4 >> 2); j++) {
+            for (j = 0; j < (info->mcuRowHeight >> 2); j++) {
                 for (n = 0; n < ystride / 4; n++) {
                     yy = y;
                     uu = u;

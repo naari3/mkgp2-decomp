@@ -424,21 +424,21 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         }
         result = ItemCollision_Check(self);
         switch (result) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                         self->subStep == 3 ? 1 : 0);
             /* fallthrough */
-        case 2:
-            if (result == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (result == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
             /* fallthrough */
-        case 3:
-            if (result == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (result == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            if (self->subStep != 3 && result == 3) {
+            if (self->subStep != 3 && result == ITEMCOLL_DEFLECTED) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -452,19 +452,19 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             } else {
                 w->landed = 0;
             }
-            if (result == 1) {
+            if (result == ITEMCOLL_HIT) {
                 w->directHit = 1;
             } else {
                 w->directHit = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             BananaTriple_SetIdleAnim(self);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -474,12 +474,12 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
-            if ((int)self->hitSource == 1) {
+            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep != 3 && Item_CheckWallCollision(self, &n, 0)) {
@@ -528,7 +528,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         if (result == 0) {
             Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
-            Item_React(self, 9);
+            Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (self->subStep == 3 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
@@ -594,12 +594,12 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0: BananaTriple_StuckOnDriverTick_32to36(item, state); break;
-        case 3: BananaTriple_TetherToKart(item, state); break;
-        case 4: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
-        case 6: BananaTriple_OrbitBack(item, state); break;
-        case 9: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
-        case 5: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
+        case ITEM_REACT_HIT_KART: BananaTriple_StuckOnDriverTick_32to36(item, state); break;
+        case ITEM_REACT_TETHER: BananaTriple_TetherToKart(item, state); break;
+        case ITEM_REACT_ITEM_HIT: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
+        case ITEM_REACT_PUSHED: BananaTriple_OrbitBack(item, state); break;
+        case ITEM_REACT_FELL: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
+        case ITEM_REACT_TIMEOUT: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
         }
         break;
     case ITEM_STATE_DONE:

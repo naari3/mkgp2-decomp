@@ -332,9 +332,9 @@ namespace view8 {
 extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,unsigned int sub) {
     Menu *menu;
     switch(msg) {
-    case 0:
+    case DBGMENU_MSG_KEY:
         switch(sub) {
-        case 1:
+        case DBGMENU_KEY_DECIDE:
             switch(cursor) {
             case 0: {
                 CreateBankMenu("Type Select");
@@ -368,7 +368,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
     case 11:
         g_miyazakiExitRequest=1;
         return 0;
-    case 1:
+    case DBGMENU_MSG_POPUP:
         switch(cursor) {
         case 0:
             if (sub<9) {
@@ -397,9 +397,9 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
             break;
         }
         return 0;
-    case 3: return 0;
-    case 4: return 0;
-    case 2: return 0;
+    case DBGMENU_MSG_UPDATE: return 0;
+    case DBGMENU_MSG_DRAW: return 0;
+    case DBGMENU_MSG_CLOSE: return 0;
     }
     return 0;
 }
@@ -559,9 +559,9 @@ namespace view7 {
 extern "C++" int MiyazakiConsole_FxPlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
     arg += fxBankIdRanges[g_miyazakiFxBank].first;
     switch (msg) {
-    case 0:
+    case DBGMENU_MSG_KEY:
         switch (sub) {
-        case 9:
+        case DBGMENU_KEY_ACCEL:
             if (g_miyazakiFxHandle != 0xffffffff) {
                 ClSound_Stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle=-1;
@@ -571,26 +571,26 @@ extern "C++" int MiyazakiConsole_FxPlayerMenu(int msg, void *, int arg, int, uns
             ClSound_SetPitch(arg,g_miyazakiSoundPitch);
             g_miyazakiFxHandle=arg;
             break;
-        case 1:
+        case DBGMENU_KEY_DECIDE:
             if (++g_miyazakiSoundParamLine > 1) g_miyazakiSoundParamLine=0;
             break;
-        case 11:
+        case DBGMENU_KEY_CANCEL:
             DbgMenu_Pop();
             break;
-        case 5:
+        case DBGMENU_KEY_LEFT:
             switch(g_miyazakiSoundParamLine) {
             case 0: g_miyazakiSoundVolume=(g_miyazakiSoundVolume-1)&0x7f; break;
             case 1: g_miyazakiSoundPitch=(g_miyazakiSoundPitch-0x40)&0xff; break;
             }
             break;
-        case 6:
+        case DBGMENU_KEY_RIGHT:
             switch(g_miyazakiSoundParamLine) {
             case 0: g_miyazakiSoundVolume=(g_miyazakiSoundVolume+1)&0x7f; break;
             case 1: g_miyazakiSoundPitch=(g_miyazakiSoundPitch+0x40)&0xff; break;
             }
             break;
-        case 7:
-        case 8:
+        case DBGMENU_KEY_UP:
+        case DBGMENU_KEY_DOWN:
             if (g_miyazakiFxHandle != 0xffffffff) {
                 ClSound_Stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle=-1;
@@ -600,12 +600,12 @@ extern "C++" int MiyazakiConsole_FxPlayerMenu(int msg, void *, int arg, int, uns
             break;
         }
         return 0;
-    case 1: return 0;
-    case 3: return 0;
-    case 4:
+    case DBGMENU_MSG_POPUP: return 0;
+    case DBGMENU_MSG_UPDATE: return 0;
+    case DBGMENU_MSG_DRAW:
         SoundMenuDraw();
         return 0;
-    case 2:
+    case DBGMENU_MSG_CLOSE:
         ClSound_StopAll();
         g_miyazakiFxHandle=-1;
         return 0;
@@ -642,9 +642,9 @@ extern "C++" void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
 
 extern "C++" int MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi(int msg, void *, int arg, int, unsigned int sub) {
     switch (msg) {
-    case 0:
+    case DBGMENU_MSG_KEY:
         switch (sub) {
-        case 9:
+        case DBGMENU_KEY_ACCEL:
             if (g_miyazakiFxHandle != 0xffffffff) {
                 ClSound_Stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle=-1;
@@ -655,26 +655,26 @@ extern "C++" int MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi(int msg, void *
             ClSound_SetVolume(arg,g_miyazakiSoundVolume);
             ClSound_SetPitch(g_miyazakiFxHandle,g_miyazakiSoundPitch);
             break;
-        case 1:
+        case DBGMENU_KEY_DECIDE:
             if (++g_miyazakiSoundParamLine > 1) g_miyazakiSoundParamLine=0;
             break;
-        case 11:
+        case DBGMENU_KEY_CANCEL:
             DbgMenu_Pop();
             break;
-        case 5:
+        case DBGMENU_KEY_LEFT:
             switch(g_miyazakiSoundParamLine) {
             case 0: g_miyazakiSoundVolume=(g_miyazakiSoundVolume-1)&0x7f; break;
             case 1: g_miyazakiSoundPitch=(g_miyazakiSoundPitch-0x40)&0xff; break;
             }
             break;
-        case 6:
+        case DBGMENU_KEY_RIGHT:
             switch(g_miyazakiSoundParamLine) {
             case 0: g_miyazakiSoundVolume=(g_miyazakiSoundVolume+1)&0x7f; break;
             case 1: g_miyazakiSoundPitch=(g_miyazakiSoundPitch+0x40)&0xff; break;
             }
             break;
-        case 7:
-        case 8:
+        case DBGMENU_KEY_UP:
+        case DBGMENU_KEY_DOWN:
             if (g_miyazakiFxHandle != 0xffffffff) {
                 ClSound_Stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle=-1;
@@ -684,12 +684,12 @@ extern "C++" int MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi(int msg, void *
             break;
         }
         return 0;
-    case 1: return 0;
-    case 3: return 0;
-    case 4:
+    case DBGMENU_MSG_POPUP: return 0;
+    case DBGMENU_MSG_UPDATE: return 0;
+    case DBGMENU_MSG_DRAW:
         SoundMenuDraw();
         return 0;
-    case 2:
+    case DBGMENU_MSG_CLOSE:
         ClSound_StopAll();
         g_miyazakiFxHandle=-1;
         return 0;
@@ -732,9 +732,9 @@ int MiyazakiConsole_OnNumberMenu(int msg, int, int arg, int, int sub) {
     int x;
     int y;
     switch (msg) {
-    case 0:
+    case DBGMENU_MSG_KEY:
         switch (sub) {
-        case 9:
+        case DBGMENU_KEY_ACCEL:
             if (g_miyazakiStreamHandle != 0xFFFFFFFF) {
                 clStream_stop(g_miyazakiStreamHandle);
                 g_miyazakiStreamHandle = -1;
@@ -743,18 +743,18 @@ int MiyazakiConsole_OnNumberMenu(int msg, int, int arg, int, int sub) {
             clStream_setVolume(arg, g_miyazakiSoundVolume);
             g_miyazakiStreamHandle = arg;
             break;
-        case 10:
+        case DBGMENU_KEY_BRAKE:
             break;
-        case 11:
+        case DBGMENU_KEY_CANCEL:
             DbgMenu_Pop();
             break;
         }
         return 0;
-    case 1:
+    case DBGMENU_MSG_POPUP:
         return 0;
-    case 3:
+    case DBGMENU_MSG_UPDATE:
         return 0;
-    case 4:
+    case DBGMENU_MSG_DRAW:
         node = g_dbgMenuTop;
         x = g_dbgMenuX;
         y = g_dbgMenuY;
@@ -767,7 +767,7 @@ int MiyazakiConsole_OnNumberMenu(int msg, int, int arg, int, int sub) {
         }
         DbgConsole_Printf(x, y + ofs, "Accel  : Play", ofs);
         return 0;
-    case 2:
+    case DBGMENU_MSG_CLOSE:
         clStream_StopAll();
         g_miyazakiStreamHandle = -1;
         return 0;

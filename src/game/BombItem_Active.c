@@ -178,32 +178,32 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         Item_DecayVelocityScalar(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
-        case 3:
-            if (hit == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == 3 && self->subStep == 1) {
+            if (hit == ITEMCOLL_DEFLECTED && self->subStep == 1) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 Item_FlyFreeFor(self, &w->timers[1], 5);
                 break;
             }
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            Item_HitOffAndReact(self, 0);
+            Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -212,11 +212,11 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == 1) {
-                Item_React(self, 4);
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_React(self, 6);
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep == 1) {
@@ -234,7 +234,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                     }
                 }
             } else {
-                Item_HitOffAndReact(self, 9);
+                Item_HitOffAndReact(self, ITEM_REACT_FELL);
                 return;
             }
         }
@@ -270,7 +270,7 @@ void BombItem_Update(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (spawn) {
                 spawn->common.aliased = work->aliased;
@@ -281,10 +281,10 @@ void BombItem_Update(ItemObject *item)
             }
             Item_Finish(item);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             BombItem_TetherToKart(item, work);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (spawn) {
                 spawn->common.aliased = work->aliased;
@@ -295,13 +295,13 @@ void BombItem_Update(ItemObject *item)
             }
             Item_Finish(item);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             BombItem_OrbitBack(item, work);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             BombItem_UpdateFade(item, work);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             BombItem_UpdateFade(item, work);
             break;
         }

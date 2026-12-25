@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLFLOWROUND_H
 
 #include "game/types/clFlowProcess.h"
+#include "game/types/FlowTileState.h"
 #include "game/types/ResCtrl.h"
 
 struct Sprite;
@@ -19,6 +20,13 @@ struct RoundSlot {
 };
 
 struct clFlowRound : clFlowProcess {
+    /* phase: Update's steps; nextPhase moves to the next one. */
+    enum Phase {
+        PHASE_OPEN = 0,
+        PHASE_SELECT = 1,
+        PHASE_DECIDED = 2,
+        PHASE_CLOSE = 3
+    };
     int round;
     int unlocked;
     char padC[0x1C - 0xC];
@@ -37,7 +45,7 @@ struct clFlowRound : clFlowProcess {
     Sprite *sprEC;
     Sprite *sprF0;
     ResCtrl modePanel;      /* mode 1 only (0x15F4); 0x1ECD (nothing) otherwise */
-    unsigned char mode;
+    unsigned char mode;     /* 1: the URA rounds (g_roundIndex 4-7) */
     float cupBannerAlpha;
     float courseAlpha;
     float mirrorLabelAlpha;
