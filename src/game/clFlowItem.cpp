@@ -97,16 +97,9 @@ int ItemUnlock_FindColumn(int);
 #include "game/PlayerData.h"
 
 #include "game/SpriteGroupCreate.h"
-unsigned char PreloadResource(int id);
-void ResCtrl_Clear(ResCtrl *);
-unsigned int SpriteHandle_CreateDefault(ResCtrl *, int);
-void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-void SpriteHandle_SetCornerAlpha(int, int);
-void SpriteHandle_RecomputeCull(int h);
-void SpriteHandle_Destroy(int h);
-void SpriteHandle_SetPos(int h, float x, float y);
-int ReleaseResource(int id);
-unsigned char PlayerData_HasItem(PlayerData *, int, int);
+#define SPRITEHANDLE_ACTIVE_UCHAR
+#define SPRITEHANDLE_ALPHA_INT
+#include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 #include "game/UISeHelpers.h"
 #include "game/TimerDisp.h"
@@ -382,7 +375,6 @@ extern int g_gameMode;
 
 
 
-extern void SpriteHandle_ResetAll(void);
 extern void SetSyncTarget(int id);
 }
 
