@@ -29,7 +29,7 @@
 #include "game/ItemClassTable.h"
 #include "game/InputJumpMode.h"
 #include "game/types/size_t.h"
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/speed_curves.h"
@@ -64,6 +64,7 @@ void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 #include "game/CupRoundTable.h"
 #include "game/ItemAlias.h"
 #include "game/Profiler.h"
+/* clGame.c's, not from clGame.h (see the note on g_raceCounter above). */
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);

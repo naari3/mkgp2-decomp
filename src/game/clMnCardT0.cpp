@@ -16,14 +16,9 @@ int g_cardMenuStep;
 #include "game/clGame.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
-void clMnPopupManager_Free();
-void clMnYesNoManager_Free();
-void clMnPopupManager_Draw();
-void clMnYesNoManager_Draw();
+#include "game/clMnPopup.h"
 /* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int);
-void clMnPopupManager_Update();
-void clMnYesNoManager_Update();
 }
 struct clMnCardT0 : clMnTaskInterface {
     /* Steps of the card menu: open, show a notice (service mode / receipt
@@ -75,13 +70,11 @@ extern "C" {
 #include "game/clMnSetting.h"
 struct InputManager;
 #include "game/InputMgr.h"
-void MsgPopup_Close();
 
 #include "game/Sci2CardRW.h"
-#include "game/clMnPopup.h"
-void *clMnCardT01_Create(int);
+#include "game/clMnCardT01.h"
 #include "game/BootDispatcher.h"
-void *clMnCardT00_Create(int);
+#include "game/clMnCardT00.h"
 }
 
 

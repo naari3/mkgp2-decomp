@@ -13,10 +13,10 @@ extern unsigned char g_gameOverReturned;
 class clRankLog;
 struct InputManager;
 #include "game/InputMgr.h"
-void SpriteHandle_DrawAllLayersThunk2();
+#define SPRITEHANDLE_ALPHA_INT /* as SpritePairOwner.h above */
+#include "game/SpriteHandle.h"
 void SetKartVariant(int);
 void CardSession_Reset();
-void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
 #include "game/clRom.h"
 #include "game/StrPcbDevice.h"

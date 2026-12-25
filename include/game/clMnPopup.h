@@ -47,6 +47,11 @@ extern "C" {
 #endif
 
 int MsgPopup_GetCurrent(void);
+int MsgPopup_Close(void);
+int MsgPopup_Finish(void);
+void clMnPopupManager_Free(void);
+void clMnPopupManager_Draw(void);
+void clMnPopupManager_Update(void);
 int MsgPopup_Open(int id);
 void clMnTaskManager_Kill(FlowSceneList *, int);
 

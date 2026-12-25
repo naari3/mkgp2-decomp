@@ -25,6 +25,9 @@ struct LineBuffer {
 #include "game/types/clCGameDemoYI.h"
 #include "game/JObjInline.h"
 
+/* Not from CObjLineBuffer.h, Cull_SphereInFrustum.h and CoinSystem.h: this
+ * unit reads the camera's frustum as a LineBuffer and hands CoinSystem_Init
+ * its DemoCoinSet, where the headers say CameraFrustum, float * and CoinSpawn *. */
 extern "C" {
 int sprintf(char *s, const char *format, ...);
 LineBuffer *CObj_GetLineBufferPtr(clCamera *scene);
@@ -34,7 +37,7 @@ void CoinSystem_TimedUpdate(void);
 void CoinSystem_Shutdown(void);
 void CoinRows_CollectAll(void);
 #include "game/clGame.h"
-void CoinSystem_Init(DemoCoinSet *coins, int mode);
+void CoinSystem_Init(DemoCoinSet *coins, int mode); /* see above */
 }
 
 clCGameDemoYI::clCGameDemoYI() {

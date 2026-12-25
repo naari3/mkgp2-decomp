@@ -22,7 +22,7 @@
 #include "game/HudPartMask.h"
 #include "game/singleton.h"
 
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/CoinSpawn.h"
 /* --- owned .data 0x804ECC20..0x804EDA78 (tools/own_data.py) --- */
@@ -298,6 +298,7 @@ extern int g_courseObjectLap;
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void HSD_StateInvalidate(int);
 #include "game/SpriteHandle.h"
 
@@ -329,7 +330,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 void SoundChannels_ClearAll();
 #include "game/ItemObjectManager.h"
 void CourseObjectManager_Init();
-void* GetCourseDataPtr();
+#include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 struct CICar;
 #include "game/PreloadEffectResources.h"

@@ -87,6 +87,7 @@ int Path_CountWaypointsAndSnapGround(struct Waypoint *list);
 int Path_GetCurrentIndex(struct PathCursor *path);
 int Path_GetTotalCount(struct PathCursor *path);
 struct Waypoint *Path_GetWaypointPtr(struct PathCursor *path, int index);
+int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 
 #ifdef __cplusplus
 }

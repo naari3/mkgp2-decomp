@@ -1,5 +1,5 @@
 /* clAdjustment: compiler-owned vtable and RTTI. */
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/clAdjustment.h"
 #include "game/SpriteHandle.h"

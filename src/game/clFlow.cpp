@@ -136,7 +136,7 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 
 /* ==== game/fn_801B9928.cpp (0x801b9928) ==== */
 C_REGION_END
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 #include "game/types/MenuMode.h"
 #include "game/ItemSelectChildSprite.h"
 extern "C"{

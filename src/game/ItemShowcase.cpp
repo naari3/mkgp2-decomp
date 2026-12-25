@@ -7,7 +7,7 @@
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/CreditHud.h"
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/clCSModel.h"
 
@@ -132,7 +132,6 @@ int ItemShowcase::Update() {
  * effect with a sparkle animation set) shown on the item get screen.
  */
 
-void operator delete(void *p) throw();
 
 extern "C" {
 

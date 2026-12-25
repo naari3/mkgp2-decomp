@@ -192,12 +192,11 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
-void Vec3_Normalize(void *in, void *out);
+#include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
 void __assert(const char *file, int line, const char *expr);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
-float Vec3_Dot(Vec *a, Vec *b);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSlotMgr_Update(&position, &target); }

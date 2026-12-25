@@ -2,8 +2,7 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/types/InputState.h"
-void *operator new(size_t);
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 typedef unsigned char u8;
 #include "game/clYokome.h"
 extern "C" {

@@ -7,7 +7,7 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
 #include "game/types/size_t.h"
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 extern "C" {
 #include "game/RaceContext.h"
 int g_deguItemIndex;

@@ -239,7 +239,7 @@ extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub
 #include "game/SoundMgr_SE.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
-extern void Effect_KartAttach_Res59_Update(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
 

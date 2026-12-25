@@ -88,7 +88,7 @@ struct InputManager;
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
-extern float Vec3_Dot(Vec3 *a, Vec3 *b);
+#include "game/PathCursor.h"
 extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
@@ -114,7 +114,6 @@ extern char __vt__9clCGameMR[];
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
-void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
 #include "game/Terrain.h"

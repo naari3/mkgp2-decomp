@@ -28,7 +28,7 @@ extern double sin(double);
  * unit used to get from `#pragma auto_inline off`. */
 #define OJAMAFRAME_ASSERT(cond) ((void)0)
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
+#include "game/ItemObjectManager.h"
 
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -139,7 +139,6 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
@@ -257,7 +256,6 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"

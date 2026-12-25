@@ -12,11 +12,11 @@ void CardSession_AbortForService();
 
 
 #include "game/BootDispatcher.h"
-clSceneInterface *clCSSceneNextRaceBT_Create();
-clSceneInterface *clRsContinue00_Create();
-clSceneInterface *clCSSceneChangeSingle_Create();
-clSceneInterface *clRsCard_Create();
-clSceneInterface *clCSSceneNextRaceGP_Create();
+#include "game/clCSSceneNextRaceBT.h"
+#include "game/ContinueScene.h"
+#include "game/clCSSceneChangeSingle.h"
+#include "game/clCSSceneNextRaceGP.h"
+clSceneInterface *clRsCard_Create(); /* CardSetupFlowDraw.cpp (card units) has no header yet */
 #include "game/clGame.h"
 
 void HSD_StateInvalidate(unsigned int);

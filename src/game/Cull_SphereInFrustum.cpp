@@ -35,13 +35,12 @@ Occluder *g_activeOccluders;
 Vec3f g_cullViewCenter;
 void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst);
 void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
-void Vec3_Normalize(const Vec3f *src, Vec3f *dst);
+#include "game/PathCursor.h"
 #include "game/MemoryManager_Alloc.h"
 
 #include "sysdolphin/baselib/jobj.h"
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *corner0, Vec3f *corner1, Vec3f *corner2, Vec3f *corner3);
 double tan(double);
-float Vec3_Magnitude(const Vec3f *v);
 void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);

@@ -414,7 +414,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     return 1;
 }
 
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 
 

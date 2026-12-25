@@ -12,7 +12,7 @@
 #include "game/MathLib.h"
 
 #include "game/DrawEffectSpawn.h"
-extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 extern double sin(double);
@@ -21,7 +21,7 @@ extern double sin(double);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 
-extern void Effect_DustBurst4_Update(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 
 void Item_Tick_BikuuriBallBurst(ItemObject *self)
 {
@@ -235,7 +235,6 @@ void Item_Tick_SwarmCloud(ItemObject *self)
     ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
-extern void Effect_Explosion_Compound_Update(struct DrawEffect *);
 
 void Item_Tick_Explosion(ItemObject *self)
 {

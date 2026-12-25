@@ -7,8 +7,7 @@
 
 #include "game/types/size_t.h"
 #include "game/KartItem.h"
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/clMapEffectParts.h"
 

@@ -310,7 +310,7 @@ extern "C" {
 /* ---- ISE_ScaleColumnDirectionByMagnitude.c ---- */
 #include "game/types/RaceContextSlot.h"
 
-extern void Vec3_Normalize(const Vec *src, Vec *dst);
+#include "game/PathCursor.h"
 
 int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                        Vec *out, float scale)
