@@ -271,34 +271,24 @@ typedef struct Sci2Card {
     /* fakematch (hand): Sci2Card_Tick's forms of SendBuffer, RecvByte and
      * Receive. The counters and pointers go through references to Tick's
      * locals, which gives the target's register choice in Tick; the natural
-     * members above give it everywhere except in case 3 and the receive
-     * loop.
-     * Why the references work (12-24, `tools/mwtrace.py game/Sci2Card
-     * Sci2Card_Tick --only COALESCE`): in case 3 the target keeps the copy
-     * `p = data` (`mr r30, r3` after the null test), and the coalescer
-     * leaves a copy alone only when both sides are locals of the function
-     * being compiled ("named"); the parameters and locals of an expanded
-     * inline are temporaries and are merged. So in the original these
-     * values were Tick's own locals. Case 3 also matches with the send
-     * written out in Tick (`if (data == 0) { data = m_txBuf; len =
-     * m_txLen; } p = data; while (len > 0) ...`) in place of
-     * ResolveTxBuffer and SendRawRef, which reads like a macro expansion
-     * (a null test on the address of a local). Not changed: SendBuffer(0, 0)
-     * in case 1 costs 7 lines and RecvByte(&c) in case 2 moves the stack
-     * slots (11 lines).
-     * Measured again 12-24 with Tick a method in the joined Sci2Card.cpp
-     * (the command senders after it): the natural SendBuffer, RecvByte and
-     * Receive still give 414 instructions where the target has 416.
-     * 12-25 (fable thread): with the two pragmas around Tick off and the ENQ
-     * byte in a small inline of its own (`unsigned char c = SCI2_ENQ;
-     * SendBuffer(&c, 1);`), the natural members give the target's stack
-     * layout and are 20 diff lines off: the copy `p = data` in case 3 and
-     * the copy of `i` in the checksum loop. With `i` alone through a
-     * reference 15 lines. With case 3 written out in Tick over its own
-     * data / len / p, 16 lines, all in choosing r0 or r3 for `data`: the ENQ
-     * constant is loaded before the null test here and after it in the
-     * target, which so far only the `command` struct with an int behind the
-     * byte gives. The pragmas themselves are worth 3 lines in this form. */
+     * members above give it everywhere except in case 3 and the receive loop
+     * (case 1 calls the natural SendBuffer since 12-25).
+     * What is known (12-25, off-tree, both pragmas around Tick removed):
+     * - this form is then 3 lines off: the address of command.available is
+     *   taken once before the receive loop. A plain int local is not.
+     * - the target keeps two copies, `p = data` in case 3 and `i` of the
+     *   checksum loop. The coalescer keeps a copy only between locals of the
+     *   function being compiled, so both were Tick's own variables, not
+     *   those of an expanded inline.
+     * - in the target the byte's store waits for `m_rxLen = 0`. The compiler
+     *   orders the two only when the byte's address escapes, as it does here
+     *   because &command.available goes to AmUart_GetRxCount. With separate
+     *   plain locals and Receive(int &i) over the natural RecvByte, 16 lines;
+     *   with `data = (unsigned char *)&enq` (the cast alone, any type) 7, the
+     *   null test then shares data's register.
+     * - no help: volatile, char or array for the byte, dead calls taking its
+     *   address, casts at any other place, the helpers as ordinary functions
+     *   the inliner expands, eleven forms of the checksum loop. */
     inline void ResolveTxBuffer(unsigned char *&data, int &len)
     {
         if (data == 0) {
