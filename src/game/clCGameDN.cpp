@@ -70,7 +70,7 @@ void SoundChannels_ClearAll(void);
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
-void KartMovement_EquipItem(KartDriver *driver, int item);
+int KartMovement_EquipItem(struct KartDriver *kart, int item);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
 struct clCamera;

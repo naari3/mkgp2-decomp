@@ -179,7 +179,7 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
+extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 
 extern Vec g_taruHeldOffset;
 extern Vec g_taruHeldRotation;

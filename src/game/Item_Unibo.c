@@ -20,7 +20,7 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
 #endif
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
+extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 

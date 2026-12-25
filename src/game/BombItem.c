@@ -327,7 +327,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     }
 }
 
-extern void DrawEffect_NoopUpdate(unsigned char *self);
+extern void DrawEffect_NoopUpdate(void);
 
 void BombExplosion_InitOrDestroy(ItemObject *self)
 {

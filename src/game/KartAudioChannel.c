@@ -8,7 +8,7 @@
 #include "game/BootDispatcher.h"
 #include "game/StrPcbDevice.h"
 
-extern void SoundMgr_Stop(int id);
+extern int SoundMgr_Stop(unsigned int id);
 extern int SoundMgr_PlaySE(unsigned int id);
 extern void SoundMgr_SetPos(unsigned int id, Vec3 *pos);
 extern void SoundMgr_SetPitch();

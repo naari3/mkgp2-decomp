@@ -6,7 +6,7 @@ extern void SoundMgr_PlaySE_Positional();
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
 #endif
 extern void SoundMgr_PlaySE_WithChannel();
-extern void SoundMgr_StopSE_OrSpecial();
+extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetPositionFromVec();
