@@ -15,10 +15,10 @@
  * clCSPartsTitle::Update), so their members are generated in their class
  * actions, last referenced first, as in the target, and inside a class in
  * the order the class body declares them: Release, destructor, Update,
- * IsDone, Draw (the table keeps the base's slot order). tools/text_order.json
- * still puts clTaskInterface's members and three list helpers back after
- * them; what is left to explain is in docs/thread_tips.md, "clCSSceneAttract
- * order".
+ * IsDone, Draw (the table keeps the base's slot order). -sym on gives every
+ * header its own part of .text, which places clTaskInterface's members and
+ * the list helpers behind the unit's own functions (docs/thread_tips.md,
+ * "clCSSceneAttract: the text order comes out by itself").
  * The member bodies still read the object through their old view structs
  * where that is what matches (a view variable, not a macro); clCSPartsSales,
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
@@ -1222,10 +1222,6 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 inline SprInst::~SprInst() {}
-inline void clCSSceneAttract::clTaskInterface::Draw() {}
-inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
-inline void clCSSceneAttract::clTaskInterface::Update() {}
-inline void clCSSceneAttract::clTaskInterface::Release() {}
 
 inline void clCSPartsNamcam::Draw() {
     SpriteHandle_DrawSingleLayer(0);
@@ -3959,6 +3955,21 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     case 6:
         scene = clCSPartsExplain_Create();
         break;
+    }
+}
+
+/* fakematch (assumed function): a function the linker dropped stood behind
+ * the constructor. The image has clTaskInterface's members in the order Draw,
+ * IsDone, Update, destructor, Release, in front of <list>'s: under -sym on a
+ * header's functions take their place when the first of them is generated, and
+ * the calls of a function ask for its callees from the last to the first. So
+ * something generated before the scene lists' constructors calls Update,
+ * IsDone and Draw in that order. The name and the rest of the body are not
+ * known. */
+void clCSSceneAttract_DroppedFunc(clCSSceneAttract::clTaskInterface *task) {
+    task->Update();
+    if (!task->IsDone()) {
+        task->Draw();
     }
 }
 

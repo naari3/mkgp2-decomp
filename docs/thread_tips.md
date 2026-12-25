@@ -12767,6 +12767,27 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
 - Still open: `Turn` in KartMovement_ApplyYaw has an estimate of about 690 and
   keeps a local `inline_max_size(1000)`.
 
+## clCSSceneAttract: the text order comes out by itself (12-25 17:35Z)
+
+The 98 names in tools/text_order.json are gone (the file is `{}`; no unit has
+a declared text or extab order any more). What it took: `-sym on`,
+clTaskInterface's four members written in its class body in the header, and
+one function that the linker drops, defined last (so generated first), that
+calls `Update()`, `IsDone()` and `Draw()` on a page. How it was read off the
+image, for other units with a leftover order:
+
+- Under `-sym on` a header's block of .text is created by the first function
+  generated from that header. A block that stands too early in the image
+  means that something generated earlier asked for a function of the header.
+- A function's calls ask for inline callees from the last statement to the
+  first. The order Draw, IsDone, Update in the image is therefore a function
+  that says Update, IsDone, Draw: the ordinary step of a task.
+- When such a function is not in the image, the linker dropped it. Both facts
+  (block position, member order) come out of the one function; that is the
+  evidence for it. It is marked as an assumed function.
+
+The section below is the state before this; its "Left" item is solved.
+
 ## clCSSceneAttract: the exception tables in order, the text order still declared (12-25)
 
 - `noauto` was not needed: `-inline deferred` gives the same 98 functions.
