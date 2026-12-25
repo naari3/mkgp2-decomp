@@ -44,7 +44,7 @@ void BananaField::Render() {
 #include "game/types/Vec.h"
 #include "game/types/Vec3.h"
 
-extern int g_characterId;
+#include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 extern double atan2(double, double);
 

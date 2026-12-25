@@ -323,7 +323,6 @@ struct CoinWait {
 };
 
 extern "C" {
-extern int g_gameMode;
 struct InputManager;
 #include "game/InputMgr.h"
 }
@@ -739,7 +738,6 @@ static inline void DrawKeyGroups(KeyBoard &board) {
 }
 
 extern "C" {
-extern int g_characterId;
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
 #ifdef __MWERKS__
