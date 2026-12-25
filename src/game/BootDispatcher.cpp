@@ -51,7 +51,7 @@ void VIWaitForRetrace();
 #include "game/PlayStats.h"
 void RaceContext_EnsureSingleton(void);
 void Sci2Card_FlagReceiptTestEnable(void);
-void InputMgr_Init(void);
+#include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"
 void Sci2Card_Singleton_GetOrCreate(int);
@@ -85,7 +85,6 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
 void Sci2Card_Shutdown(void);
-void InputMgr_Shutdown(void);
 void AcLib_Shutdown(void);
 void AmBoot_Reboot(int,void *);
 void *DVDGetFSTLocation();
