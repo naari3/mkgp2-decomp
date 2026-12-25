@@ -7529,6 +7529,18 @@ the plain `sub->child = 0;` matches at the first attempt.
   how (ITEM_VECS_BY_VALUE).
 - A mark on a register in a function with such copies: do this first.
 
+## Source order kept in a short run: two blocks of at most two instructions (12-25 11:45Z, fable thread)
+
+The scheduler (Scheduler.c, scheduleinstructions) leaves a block of one or two
+instructions alone, before and after register allocation. In a longer block
+a register move always goes before `addi` and `li` when nothing depends on
+it. A target with `addi; addi; mr; li` therefore had a block border in the
+middle that is gone from the final code: a test whose compare and branch were
+both removed after the blocks were last merged. CardData_InitDefaults showed
+one such test (a finished unrolled loop's counter compared with its end).
+Open in clRipple's MorphNode constructor; DrawEffectKartFx has the same sign.
+`-opt noschedule` on a copy of the unit shows the source order at once.
+
 ## The remaining marks by cause (12-25 11:45Z, fable thread)
 
 One mark can fit two rows; it is listed where the last difference is.
