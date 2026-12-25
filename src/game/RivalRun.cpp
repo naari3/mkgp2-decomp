@@ -717,7 +717,7 @@ struct InputManager;
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
 #ifdef __MWERKS__
-extern void VfxSlotMgr_Update(Vec a, Vec b);
+extern void VfxSlotMgr_Update(Vec position, Vec target);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);

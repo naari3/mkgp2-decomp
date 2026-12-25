@@ -22,7 +22,7 @@ void TitleStats_AccumDistanceCounter(struct clRankLog *self, int slot, unsigned 
 void TitleStats_ResetRaceStagingState(clRankLog *log);
 void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
 #ifndef RANKLOG_OWNER /* the callers' view; RankLog.cpp defines it as `char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name)` */
-const char *get_title_name(clRankLog *mgr, int a, int b, int chara, int c);
+const char *get_title_name(clRankLog *mgr, int title, int count, int chara, int name);
 #endif
 char *get_title_name_global(clRankLog *);
 

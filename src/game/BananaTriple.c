@@ -255,7 +255,7 @@ extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHit
 extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
+extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
@@ -263,7 +263,7 @@ static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 #ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
+extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);

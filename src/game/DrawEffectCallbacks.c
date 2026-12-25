@@ -19,7 +19,7 @@ Vec g_groundTint2 = { 1.0f, 1.0f, 0.9f };
 Vec g_groundTint3 = { 0.65f, 0.55f, 0.25f };
 
 #ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
+extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
@@ -28,7 +28,7 @@ static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float
 #endif
 
 #ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
+extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);

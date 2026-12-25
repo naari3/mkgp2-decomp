@@ -9,7 +9,7 @@
 #include "game/types/Vec.h"
 
 #include "game/SpriteSlot.h"
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, struct ItemObject *self, int flag);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/KartItem.h"

@@ -22,7 +22,7 @@
 
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 struct Vec;
@@ -49,7 +49,7 @@ extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *lande
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
+extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
@@ -65,7 +65,7 @@ static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
     }
 }
 
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 
 /* Plain static helpers of ItemObject_Tick_Kind41_KuppaShell, inlined there:
  * defined here, their constants open the unit's pool. */
@@ -277,7 +277,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__

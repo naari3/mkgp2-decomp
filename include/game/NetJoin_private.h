@@ -65,7 +65,7 @@ void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(clRankLog *log);
 void RankLog_OnRoundComplete(clRankLog *log);
-void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
+void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
 void ResCtrl_Clear(ResCtrl *rc);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);

@@ -11,7 +11,7 @@ extern "C" {
 
 void *ItemRes_LookupByKey_Thunk(int key);
 int ItemUnlock_Get(int, int);
-int Item_GetIconSprite(int item, int a);
+int Item_GetIconSprite(int item, int outAliasByte);
 const char *Item_GetLocalizedAsset(int, int);
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedVariantText(int item, int line);

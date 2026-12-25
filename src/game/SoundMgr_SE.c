@@ -3,7 +3,7 @@
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
 extern int SoundMgr_Stop(unsigned int id);
-extern void WeatherSystem_CountDuckLoopBF(int arg);
+extern void WeatherSystem_CountDuckLoopBF(int on);
 
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
 {

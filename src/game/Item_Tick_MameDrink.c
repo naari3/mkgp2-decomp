@@ -13,7 +13,7 @@
 extern void Effect_BindRes25_Init(struct DrawEffect *);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *e, Vec pos, float scale, float yaw);
+extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float yaw);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *, Vec *, float, float);

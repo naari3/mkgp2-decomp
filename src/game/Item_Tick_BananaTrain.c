@@ -27,9 +27,9 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/ItemStateInline.h"
 extern void CourseInteractMover_Update(struct ItemObject *self);
 extern void KartAttachedSpin_Update(struct ItemObject *self);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int flag);
 #ifdef __MWERKS__
-extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float a, float b);
+extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float speed, float pitch);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, float);

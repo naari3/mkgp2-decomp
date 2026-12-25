@@ -208,7 +208,7 @@ void HSD_StateInvalidate(int state);
 unsigned char SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
 clSceneInterface *clCSSceneGetTitle_Create(void);
-void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
+void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
 short Course_GetPreviewAnimId(int cup, int round, int second);
 float Course_GetRecordCursorX(int cup, int lng);
 void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);

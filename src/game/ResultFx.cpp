@@ -42,7 +42,7 @@ extern const char *Course_GetTexture(int cup, int line, int lang);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 
-extern void clMnPedalSprTask_Close(void *h);
+extern void clMnPedalSprTask_Close(void *self);
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/types/BackupData.h"
@@ -74,7 +74,7 @@ inline clCSPartsInerface::clCSPartsInerface() {
 
 #include "game/types/HandleF.h"
 
-extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
+extern "C" HandleF *clMnPedalSprTask_Create(int type, int obj, int id);
 
 
 /* The cup trophy shown on the result screen. */

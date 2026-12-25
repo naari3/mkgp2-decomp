@@ -136,7 +136,7 @@ extern void DrawManager_GetOrCreate(void);
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
-extern int CardReward_Pick(int a, int b);
+extern int CardReward_Pick(int cup, int round);
 extern int CardReward_GetItem(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
 #include "game/ItemShowcase.h"
@@ -242,7 +242,7 @@ extern void GXSetScissor(int x, int y, int w, int h);
 extern void C_MTXLookAt(float m[3][4], Vec3 *eye, Vec3 *up, Vec3 *at);
 extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
 extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
-extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int a);
+extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];

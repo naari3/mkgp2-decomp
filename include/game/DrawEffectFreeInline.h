@@ -9,7 +9,7 @@ struct DrawEffect;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DrawEffect_Free(struct DrawEffect *e);
+void DrawEffect_Free(struct DrawEffect *self);
 #ifdef __cplusplus
 }
 #endif

@@ -29,7 +29,7 @@
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
+extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int ch);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int id, Vec pos, int a) { SoundMgr_PlaySE_Positional(id, &pos, a); }
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 typedef struct ScalarCurve4 {
@@ -590,8 +590,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
-extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(struct DrawEffect *e, Vec *pos, float scale, float alpha);
-extern void VfxEffect_UpdateChildVisScale_Helper(struct DrawEffect *e, Vec *pos, float scale, float alpha);
+extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(struct DrawEffect *self, Vec *pos, float scale, float alpha);
+extern void VfxEffect_UpdateChildVisScale_Helper(struct DrawEffect *self, Vec *pos, float scale, float alpha);
 
 void Item_Tick_Kumo(ItemObject *self)
 {

@@ -493,7 +493,7 @@ extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsign
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #ifdef __MWERKS__
 struct DrawEffect;
-extern void VfxLaugh_Tick(struct DrawEffect *e, Vec pos, unsigned char visible, float scale, float alpha);
+extern void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxLaugh_Tick(struct DrawEffect *, Vec *, unsigned char, float, float);

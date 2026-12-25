@@ -142,7 +142,7 @@ class clRankLog;
 void TitleTracker_OnAttract_Stub(clRankLog *db);
 unsigned char VBlankValue_Get(void);
 void Frame_SetClearColor(int a, int b, int c, int d);
-void SetRumbleOutput(int a, int b);
+void SetRumbleOutput(int ch, int on);
 extern clRankLog *g_rankLog;
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
@@ -155,9 +155,9 @@ void InitRumbleController(int on);
 extern bool g_noCreditAtTitle;
 extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
-void OverlayText(int a, int b, int line, const char *fmt, ...);
+void OverlayText(int layer, int x, int line, const char *fmt, ...);
 extern const char *g_attractKindNames[];
-void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
+void FlashFadeOverlay_Draw(void *self, float x0, float y0, float x1, float y1, float u, float v);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/TextRenderer_Draw.h"
 extern void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
@@ -173,7 +173,7 @@ void VfxSlotMgr_Shutdown(void);
 void DrawEffect_TickAndCull(void);
 #include "sysdolphin/baselib/lobj.h"
 void ItemObjectManager_Render(void);
-void KartDriver_RenderTimed(struct KartDriver *d, int pass, int a);
+void KartDriver_RenderTimed(struct KartDriver *driver, int pass, int context);
 int LObjList_ApplyForCObj(struct LObjList *l);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void TransparentDraw_SortAndDispatch(void);
@@ -229,10 +229,10 @@ extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, unsigned char 
 extern void GXSetVtxDesc(int attr, int type);
 extern void GXSetZCompLoc(unsigned char before);
 extern void GXSetZMode(unsigned char enable, int func, unsigned char update);
-struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
-float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
+struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int course, int longRound, int reverse);
+float TaRecord_GetTime_Indexed(int index, int cc, int course, int longRound, int reverse);
 int Chara_GetIconId(int chr);
-const char *get_title_name(clRankLog *db, int title, int variant, int chr, int a);
+const char *get_title_name(clRankLog *db, int title, int variant, int chr, int name);
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
 extern void NamCamTexture_Restore(void *p);
@@ -666,7 +666,7 @@ static inline void *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key
 
 
 extern "C" void TPLHolder_dtor(void *obj, int flag);
-extern "C" void GX_EndDraw(int a);
+extern "C" void GX_EndDraw(int mode);
 extern "C" void GX_BeginDraw(void);
 
 /* The attract parts' resources: scene objects and sprite textures cached

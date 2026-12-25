@@ -18,9 +18,9 @@ void GetSpawnPosition(Vec *out, float x, float y, float z);
 void Matrix4_Copy(float dst[4][4], float src[4][4]);
 void Matrix4_Identity(float m[4][4]);
 void Matrix4_Multiply(float out[4][4], float left[4][4], float right[4][4]);
-void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
-void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
-void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
+void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
+void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
+void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 float Mtx44_GetPitchOfPosZ(float m[4][4]);
 float Mtx44_GetPitchOfPosZ_Padded(const void *);
@@ -54,9 +54,9 @@ float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
  * inline wrapper over the pointer form loads the float argument at another
  * point. Other compilers use the pointer form through a wrapper; see
  * docs/notes/port_abi.md. */
-void Vec3_Lerp(Vec *dst, Vec a, Vec b, float t);
+void Vec3_Lerp(Vec *dst, Vec first, Vec second, float t);
 #else
-void Vec3_Lerp(Vec *dst, const Vec *a, const Vec *b, float t);
+void Vec3_Lerp(Vec *dst, const Vec *first, const Vec *second, float t);
 #endif
 float Vec3_Magnitude_Wrapper(const Vec *v);
 float Vec3_PitchTo(const Vec *from, const Vec *to);

@@ -38,7 +38,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, int *hit);
+extern int Item_AdvanceFallingDrop(ItemObject *self, float clearance, int *landed, int *hit);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
 #else
