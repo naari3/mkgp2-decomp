@@ -1,3 +1,5 @@
+#define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/MathLib.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/GameIds.h"
@@ -14,14 +16,10 @@ Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
 struct KartDriver;
 #include "game/KartItem.h"
-extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
-extern void GetSpawnPosition(Vec *, float, float, float);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 #ifdef __MWERKS__
-extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(Vec *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
@@ -32,9 +30,6 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/DrawEffectItemFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
-extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
-extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
@@ -239,7 +234,6 @@ enum MameBlockEnd {
 
 extern int g_ccClass;
 extern void Item_AccelClampVelocity(ItemObject *, float, float);
-extern float Vec3_ToYaw(Vec *);
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec, void *, int, float, float, float);
 #else

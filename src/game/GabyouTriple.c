@@ -29,17 +29,9 @@ typedef float Mtx44[4][4];
 
 
 
-extern void Mtx44_GetTranslation_RowMajor(struct Vec *, void *);
-extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern void Vec3_Copy(void *, void *);
-extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
-extern float Vec3_ToYaw(const Vec *v);
-extern void GetSpawnPosition(Vec *v, float x, float y, float z);
+#include "game/MathLib.h"
 struct ItemObject;
 extern void Item_DecayVelocityScalar(struct ItemObject *item, float scalar);
-extern float BuildOrientationFromYaw(float yaw);
-extern float FAbs_FloatAsDouble(float x);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *object);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
@@ -53,14 +45,11 @@ extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHit
 extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 extern float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 extern float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
-extern float AngleStepForward_OrSnap(float current, float target, float step);
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
  * PowerPC both travel in the same register, elsewhere they do not. */
 #ifdef __MWERKS__
-extern float AngleStepTowards_Shortest(float current, double target, float step);
 #else
-extern float AngleStepTowards_Shortest(float current, float target, float step);
 #endif
 extern double atan(double x);
 extern double sin(double x);
@@ -72,11 +61,6 @@ extern void EffectVfx7F_PulseFan_Tick(struct DrawEffect *);
 extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *time);
 extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
-extern void Matrix4_Identity(Mtx44 m);
-extern void Mtx44_Scale_Uniform(float scale, Mtx44 dst, const Mtx44 src);
-extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
-extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
-extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -102,11 +86,9 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 
 extern ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
-extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
 struct Vec;
 extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-extern void Vec2_RotateY(struct Vec *dst, struct Vec *src, float a);
 
 void GabyouTripleParent_Update(ItemObject *self)
 {
@@ -282,8 +264,8 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     int hit;
     float groundY;
     float slope;
-    double dpitch;
-    double dpitchL;
+    float dpitch;
+    float dpitchL;
     Vec wallNormal;
     Vec sum;
     Vec posCopy4;

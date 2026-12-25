@@ -1,3 +1,5 @@
+#define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/MathLib.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -20,12 +22,8 @@
 #include "game/clGame.h"
 
 
-extern float BuildOrientationFromYaw(float);
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSpawn.h"
-extern void GetSpawnPosition(Vec *, float, float, float);
-extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
-extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -35,18 +33,12 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-extern void Vec2_RotateY(Vec *, Vec *, float);
-extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
-extern float Vec3_HorizontalYawTo(Vec *, Vec *);
 #ifdef __MWERKS__
-extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(Vec *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern double sin(double);
 
 extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
@@ -209,7 +201,6 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
 }
 
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-extern void Vec3_Copy(Vec *, Vec *);
 void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 {
     Vec initialRoot;
@@ -274,7 +265,6 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern int ItemAlias_HitRemapLookup(int srcId);
-extern float Vec3_ToYaw(Vec *);
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"

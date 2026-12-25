@@ -13,6 +13,8 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
+#define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/MathLib.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
@@ -304,24 +306,14 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
-void GetSpawnPosition(Vec3 *, float,float,float);
-void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
-void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec2_RotateY(Vec3 *, const Vec3 *, float);
 #include "game/clLineManager.h"
 int PathIndex_AdvanceCircular(PathCursor *path, int delta);
-float Vec3_DistanceSqrt(const Vec3 *, const Vec3 *);
 #ifdef __MWERKS__
-void Vec3_Lerp(Vec3 *, Vec3, Vec3, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(Vec3 *, Vec3 *, Vec3 *, float);
 static inline void Vec3_Lerp_ByValue(Vec3 *out, Vec3 a, Vec3 b, float t) { Vec3_Lerp(out, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-float Vec3_HorizontalYawTo(const Vec3 *, const Vec3 *);
-void Vec3_Copy(Vec3 *, const Vec3 *);
 float EnemyParam_GetSlipScalePercent();
 }
 

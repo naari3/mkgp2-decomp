@@ -1,3 +1,5 @@
+#define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/MathLib.h"
 #include "game/types/KartFxState.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
@@ -204,19 +206,14 @@ static inline void CoinJumpFx_UpdateParticleGrid_ByValue(void *fx, Vec pos, floa
 extern float KartFxParam_GetConst1p5(void *driver);
 
 
-extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
 extern CameraView g_drawEffectCamera;
 
 
-extern int Rand_RangeIntMax(int max);
 
 
-extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
-extern void Vec3_ScaleXZ(Vec *out, Vec *in, float s);
 
 extern double sin(double x);
 
@@ -237,9 +234,7 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 extern float KartCharacterParam_GetFxSizeFactor(struct KartDriver *driver);
 
 
-extern int Rand_RangeInt(int lo, int hi);
 
-extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 
 
 #ifdef __MWERKS__
@@ -251,7 +246,6 @@ static inline void Effect_TwoChildRotate_FromPhase150_ByValue(void *fx, Vec pos,
 
 static inline void SetPosV(void *slot, Vec v) { VfxSlot_SetPositionFromVec(slot, &v); }
 
-extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 
 
 #include "game/DrawEffectSmokeFx.h"
@@ -276,7 +270,6 @@ static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
 
 
 
-int Rand_RangeIntMax(int max);
 
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
@@ -286,7 +279,6 @@ extern struct clScreenEffect *g_screenEffect;
 #include "game/TransitionEffect.h"
 
 #ifdef __MWERKS__
-extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 #endif
 
 static inline void *PresentOrNull(void *p) { if (!p) p = 0; return p; }
@@ -311,7 +303,6 @@ static inline int DecayTo(float *value, float step, float minimum) {
 
 typedef struct DustPositions { Vec entries[7]; } DustPositions;
 
-int Rand_RangeInt(int lo, int hi);
 
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 
@@ -365,11 +356,8 @@ extern void KartFx_DriftPuffParticleTick(DrawEffect *effect);
 double atan2(double, double);
 
 
-extern void Mtx44_Inverse_GaussJordan(float out[4][4], float m[4][4]);
 
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 
 static inline unsigned char DriftFlag(ItemEffectBus *state) {
     unsigned char result;
@@ -380,7 +368,6 @@ static inline unsigned char DriftFlag(ItemEffectBus *state) {
 
 
 
-extern float FAbs_FloatAsDouble(float x);
 
 
 
@@ -436,7 +423,6 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
 
 
 
-extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, float sz);
 
 typedef struct BurnOwner { unsigned char pad00[0xE4]; Vec velocity; unsigned char padF0[0x18]; float speed; } BurnOwner;
 
@@ -447,15 +433,11 @@ extern int g_gameMode, g_kartVariant, g_cupId;
 double sin(double);
 
 
-extern float Mtx44_GetPitchOfPosZ_Padded(const void *);
 
 extern float Mtx44_GetPitchOfNegX(const void *);
 
-extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 
-extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
 #include "game/byvalue/Mtx44_Translate.h"
 
@@ -478,9 +460,7 @@ static inline int BurnCharacter(KartDriver *kart) {
 
 
 
-extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 
-extern void Matrix4_Copy(float dst[4][4], float src[4][4]);
 
 
 /* ---- KartFx_BoostExhaustRayTick (0x800BD1BC): boost exhaust ray ---- */
@@ -488,16 +468,13 @@ extern void Matrix4_Copy(float dst[4][4], float src[4][4]);
 
 signed char g_boostRayColorsInit;
 
-extern void Mtx44_GetTranslation_ColMajor(Vec *, float m[4][4]);
 
-extern float Mtx44_GetPitchOfPosZ(float m[4][4]);
 
 extern float Mtx44_GetPitchOfNegX_Lean(float m[4][4]);
 
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(Vec *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
@@ -578,9 +555,7 @@ static inline int KartFx_GetCharacter(KartDriver *driver)
 
 extern const Vec g_driftSparkColor;
 
-extern float Vec3_ToPitch(const Vec *v);
 
-extern float Vec3_ToYaw(const Vec *v);
 
 static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 {
@@ -625,18 +600,14 @@ extern void TireSprite_Queue(void);
 
 
 struct Vec;
-extern float Vec3_DistanceSqrt(const Vec *a, struct Vec *b);
 
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 #endif
 
-extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 
 extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst);
 
@@ -791,7 +762,6 @@ void KartFx_BoostExhaustRayTick(DrawEffect *);
 
 
 
-int Rand_RangeIntMax(int);
 
 #include "game/LUT_Trig.h"
 
@@ -803,7 +773,6 @@ typedef struct RingColor { float value[3]; } RingColor;
 typedef struct RingOrder { int value[8]; } RingOrder;
 
 
-int Rand_RangeInt(int, int);
 
 void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *);
 
@@ -813,7 +782,6 @@ void EffectVfx86_BoostRingCenter_Tick(DrawEffect *);
 
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
-extern float Vec3_PitchTo(const Vec *from, const Vec *to);
 
 extern const float g_starAuraCharScales[];
 
@@ -884,7 +852,6 @@ extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
 #endif
 
 
-float FAbs_FloatAsDouble(float);
 
 extern float KartFxParam_GetConst1p5(void *);
 
@@ -895,9 +862,7 @@ extern const char lbl_8032A890[];
 
 
 
-extern void Mtx44_Scale_Uniform(float scale, float dst[4][4], float src[4][4]);
 
-extern void Mtx44_GetTranslation_ColMajor(Vec *dst, float src[4][4]);
 
 extern double sin(double angle);
 
