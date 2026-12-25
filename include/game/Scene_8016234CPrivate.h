@@ -18,7 +18,7 @@ extern const float lbl_806D8898, lbl_806D889C, lbl_806D88A0, lbl_806D88A4;
 extern const char lbl_806D88A8[8];
 extern const float lbl_806D88B0, lbl_806D88B4, lbl_806D88B8, lbl_806D88BC;
 extern const float lbl_806D88C0, lbl_806D88C4, lbl_806D88C8;
-int Cup_GetSpriteResource(int, int, int);
+int Cup_GetSpriteResource(int course, int kind, int variant);
 const char *Course_GetName(int, int, int);
 const char *Round_GetName(int, int);
 #include "game/ItemTables.h"
