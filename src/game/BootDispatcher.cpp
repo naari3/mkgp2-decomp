@@ -226,6 +226,9 @@ static const char *g_bootNoticeLines[10] = {
     " THE SALE,EXPORT,USE OR OPERATION", "OF THIS GAME OUTSIDE OF JAPAN MAY", "BE  A VIOLATION OF INTERNATIONAL", "COPYRIGHT, TRADEMARK AND/OR OTHER",
     "RELATED LAWS SUBJECTING THE VIOL-", "ATOR TO LEGAL PENALTIES."
 };
+/* No code reads the next two tables or lbl_802E94FC below (no relocation
+ * points at them); they keep address names because nothing tells what they
+ * were. 802E908C looks like 18 speed curves of seven (distance, speed) points. */
 static const float lbl_802E905C[4][3] = {{0.0f,0.0f,-300.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f},{1.0f,0.7f,0.9f}};
 static const float lbl_802E908C[18][7][2] = {
     {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
