@@ -1,6 +1,6 @@
 #include <triforce/amsrv_private.h>
 
-static NetLinkA LinkA;
+static NetLinkA LinkA __attribute__((aligned(32)));
 static NetLinkB LinkB;
 
 s32 AmSrv_LinkARequest106(void) {

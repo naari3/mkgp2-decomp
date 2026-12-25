@@ -15,7 +15,7 @@ void Frame_Begin(void);
 void Frame_PostDrawOverlay(void);
 void Frame_PostDraw_BackupBuffer(void);
 #ifndef BOOTDISPATCHER_OWNER /* the callers' view; BootDispatcher.cpp defines it differently */
-void Frame_SetClearColor(int, int, int, int);
+void Frame_SetClearColor(int r, int g, int b, int a);
 #endif
 void Frame_UpdatePerFrameState(void);
 void Game_Shutdown(void);

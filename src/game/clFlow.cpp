@@ -237,7 +237,6 @@ extern signed char g_flowHintVariant;
 extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
-void PcbLink_Destroy();
 void SpriteHandle_ResetAll();
 #include "game/PCBCheck.h"
 void SyncSlot_Reset();
@@ -251,12 +250,12 @@ inline Sprite::Sprite(int a, int b, float x, float y) {
     float scale = 1.0f;
     Sprite_CreateWithParams(this, a, b, x, y, scale, scale, 0.0f, 0.0f);
 }
-extern "C"{ extern void *clMenuInput_data_803FDF28[], *clMenuInput_vtable_803FDF40[]; void *Alloc(unsigned long); }
+extern "C"{ extern void *teSingleton_clMenuInput_vtable_803FDF28[], *clMenuInput_vtable_803FDF40[]; void *Alloc(unsigned long); }
 inline void CourseEnsureInput() {
     if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
         InputState *p = (InputState *)Alloc(0x28);
         if (p) {
-            *(void **)p = clMenuInput_data_803FDF28;
+            *(void **)p = teSingleton_clMenuInput_vtable_803FDF28;
             g_pInputState = p;
             *(void **)p = clMenuInput_vtable_803FDF40;
             p->enabled = 0;

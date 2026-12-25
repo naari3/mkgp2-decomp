@@ -546,37 +546,19 @@ static inline int CloseMsgPopup() {
     return 0;
 }
 
-static inline int CloseMsgPopupQueued() {
+/* MsgPopup_Open below has the same body written out: calling this helper from
+ * it gives its flag r3 where the target has r4. */
+static inline int OpenMsgPopup(int msg) {
     if (g_popupTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *f = g_popupTasks->Find(0);
-    clMnTaskInterface *t = f;
-    if (t) {
-        clMnPopup *p = dynamic_cast<clMnPopup *>(t);
-        if (p->state < 4) {
-            Tween_Set(p->scaleX.get(), 5, 1.8f, 2.0f);
-            Tween_Set(p->scaleY.get(), 5, 0.57f, 0.63f);
-            Tween_Set(p->scale.get(), 5, 1.0f, 1.1f);
-            p->state = 4;
-        }
-        return 1;
-    }
-    return 0;
-}
-
-static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
-    if (g_popupTasks == 0) {
-        return 0;
-    }
-    open = 0;
+    bool open = 0;
     if (g_popupState.cur == -1) {
         open = 1;
+    } else if (g_popupState.pending == -1) {
+        g_popupState.pending = msg;
     } else {
-        if (st->pending != -1) {
-            return 0;
-        }
-        st->pending = msg;
+        return 0;
     }
     if (open) {
         g_popupState.cur = msg;
@@ -587,8 +569,7 @@ static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
             int layer = g_popupLayer;
             TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
         }
-        clMnTaskInterface *f = g_popupTasks->Find(0);
-        clMnTaskInterface *t = f;
+        clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
             p->x = 320.0f;
@@ -755,32 +736,18 @@ extern "C" int MsgPopup_GetCurrent(void) {
     return state->cur;
 }
 
-/* fakematch (permuter): the open flag is held here and passed by reference,
- * which gives r4 for pending and r5 for the flag.
- * natural: keep the flag in the open helper. Then the two registers are
- * swapped (14 lines): the helper's flag is an inline local, numbered above
- * the CSE temp of the pending load and coloured first; only a flag declared
- * in the caller is coloured after it (colouring trace 12-24).
- * The two queued helpers call Find directly (not through TaskFind):
- * through the inline the result is copied (`mr. r0,r3` instead of
- * `cmplwi r3,0`) in this function.
- * 12-25: the function needed opt_propagation off until `st` and `req` were
- * declared const; 90 forms tried, none with the flag in the helper or the
- * queue read by name matches. */
 extern "C" void clMnPopupManager_Update(void) {
     clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
     if (t == 0) {
         g_popupState.cur = -1;
     }
-    bool open;
-    MsgPopupState *const st = &g_popupState;
-    if (st->pending != -1) {
+    if (g_popupState.pending != -1) {
         if (t) {
-            CloseMsgPopupQueued();
+            CloseMsgPopup();
         } else {
-            const int req = st->pending;
-            st->pending = -1;
-            OpenMsgPopupQueued(req, st, open);
+            int msg = g_popupState.pending;
+            g_popupState.pending = -1;
+            OpenMsgPopup(msg);
         }
     }
     if (g_popupTasks) {

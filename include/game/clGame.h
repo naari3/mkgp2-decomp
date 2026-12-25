@@ -49,7 +49,7 @@ int RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 struct RankSlot *RankSlot_GetByIndex(int i);
-void SetCardVolumeFlagByte(unsigned char);
+void SetCardUse(unsigned char);
 int SetCourseParams(int course, int a, int b, int c);
 void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);

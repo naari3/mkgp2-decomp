@@ -64,7 +64,7 @@ class Batch:
         open(q, 'w', errors='surrogateescape').write(
             self.before + '\n' + '\n'.join(ext_c + f.replace('@FN@', 'fm_%d' % i) for i, f in enumerate(forms)) + '\n')
         c = re.sub(r' -o build/GNLJ82/src/\S*', ' -o ' + self.dir, self.cmd)
-        c = re.sub(r' -c src/\S+', ' -c ' + q, c).replace(' -MMD', '')
+        c = re.sub(r' -c src/\S+', ' -i src/' + os.path.dirname(self.unit) + ' -c ' + q, c).replace(' -MMD', '')
         p = subprocess.run(['bash', '-c', c], capture_output=True, text=True, cwd=ROOT)
         o = glob.glob(self.dir + '/*.o')
         if not o:

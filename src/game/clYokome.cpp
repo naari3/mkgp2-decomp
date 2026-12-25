@@ -26,8 +26,11 @@ struct InputManager;
 
 #include "game/types/JobRunner.h"
 
-extern "C" JobRunner *g_jobRunner;
-extern "C" JobRunner g_jobRunnerStorage;
+extern "C" {
+JobRunner *g_jobRunner;
+/* 32-byte aligned: 0x1C bytes after the pointer. */
+JobRunner g_jobRunnerStorage __attribute__((aligned(32)));
+}
 
 /* ---- clJobRunner debug mode ---- */
 

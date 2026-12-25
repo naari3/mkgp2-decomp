@@ -291,13 +291,7 @@ clCGameDN::clCGameDN() {
     launchTimer = 0.0f;
     x78 = 0;
     pastGoal = 0;
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     env = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
@@ -828,23 +822,21 @@ static inline void DrawDigit(LandingGrid *d, GridCell *g) {
     }
 }
 
+#include "game/SceneDrawInline.h"
+
 void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawManager_Get());
             clDrawMan_SetMaxClipZ(DrawManager_Get(), 2000.0f);
-            TransparentDraw_SortAndDispatch();
-            scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             env->RenderObjects_Timed();
             itemSlot->Draw();
             clItemBoxManager_Draw(ItemBoxManager_Get());
             env->RenderSubsystemPass2_Timed();
-            ItemObjectManager_Render();
-            DrawEffect_TickAndCull();
-            DrawManager_FlushFrame();
+            Scene_DrawItemsAndFlush();
             env->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 4);

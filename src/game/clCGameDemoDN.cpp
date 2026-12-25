@@ -55,11 +55,7 @@ clCGameDemoDN::clCGameDemoDN() {
         clNormal3D_SetAnimLoop(m, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         models.push_back(m);
     }
-    g_raceCamera = 0;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
-    SetResourceLoadingFlag(1);
+    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 clCGameDemoDN::~clCGameDemoDN() {
     SetActiveCamera(0, 0);
@@ -144,10 +140,7 @@ int clCGameDemoDN::Update() {
 
 void clCGameDemoDN::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         for (clNormal3D **m = models.begin(); m != models.end(); m++) {
             Object_RenderJObjTree(*m, 7);
@@ -156,9 +149,7 @@ void clCGameDemoDN::Draw() {
             (*o)->Draw();
         }
         KartDriver_RenderTimed(driver, 0, 1);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

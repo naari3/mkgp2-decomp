@@ -50,7 +50,7 @@ struct PlayerData {
     /* 0x19C */ unsigned char titleParam; /* TITLE-PARAM, default 0xFF */
     /* 0x19D */ unsigned char camera; /* CAMERA-TAG: NamCam photo on, default 1 */
     /* 0x19E */ unsigned char live; /* LIVE-TAG: voice stream on, default 1 */
-    /* 0x19F */ unsigned char volumeFlag; /* passed to SetCardVolumeFlagByte */
+    /* 0x19F */ unsigned char volumeFlag; /* passed to SetCardUse */
     /* 0x1A0 */ unsigned char legacyCard; /* set when a version 0 card was read; the card flows then offer a renewal (slot 4) */
     /* 0x1A4 */ unsigned int country; /* COUNTRY, isJapanese() at reset */
     /* 0x1A8 */ unsigned char allItems; /* set when every item is unlocked */
@@ -74,7 +74,7 @@ struct PlayerData {
     void RefreshAllCupsComplete();
     void RecordRoundClear(int cup, int round, unsigned char update);
     void SetMissGp();
-    void GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d);
+    void GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana, int unused);
     void IncPlayCount();
     void SetVariant(int v);
     void IncStreak();

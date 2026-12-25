@@ -70,6 +70,8 @@ static inline struct clScreenEffect *Transition(void)
     return g_screenEffect;
 }
 
+#include "game/SceneDrawInline.h"
+
 extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
 {
     int i;
@@ -77,9 +79,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
     if (g_taFirstFrameDone == 1) {
         if (self->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
-            TransparentDraw_SortAndDispatch();
-            self->scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&self->scene);
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }

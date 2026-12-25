@@ -11,8 +11,8 @@ struct Vec3f;
 extern "C" {
 #endif
 
-unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const struct SpecialFaceSource *);
-unsigned char SpecialFaceMesh_RaycastThunk(clPlaneHitManager *mesh, struct Vec3f *from, struct Vec3f *to, struct Vec3f *hit, struct Vec3f *normal);
+unsigned char clPlaneHitManager_AddFace(class clPlaneHitManager *, const struct SpecialFaceSource *);
+unsigned char clPlaneHitManager_RaycastThunk(clPlaneHitManager *mesh, struct Vec3f *from, struct Vec3f *to, struct Vec3f *hit, struct Vec3f *normal);
 
 #ifdef __cplusplus
 }

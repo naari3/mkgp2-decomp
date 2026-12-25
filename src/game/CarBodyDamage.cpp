@@ -33,7 +33,7 @@ extern "C" {
 #include "game/StrPcbDevice.h"
 #include "game/car.h"
 class clPlaneHitManager;
-unsigned char SpecialFaceMesh_RaycastThunk(clPlaneHitManager *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
+unsigned char clPlaneHitManager_RaycastThunk(clPlaneHitManager *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
 extern clPlaneHitManager *g_specialFaceMesh;
 double cos(double);
 double sin(double);
@@ -168,7 +168,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
         Vec3f to = { base.x, start.v[13] - axis.y, base.z };
         Vec3f hit;
         Vec3f normal;
-        if (SpecialFaceMesh_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
+        if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
     }
@@ -192,7 +192,7 @@ inline void nsCarBodyDamage::clFlyDamage::Snap() {
         Vec3f to = { start.v[12], start.v[13] - vel.y, start.v[14] };
         Vec3f hit;
         Vec3f normal;
-        if (SpecialFaceMesh_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
+        if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
     }
@@ -218,7 +218,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
         Vec3f to = { pos.x, start.v[13] - 5.0f, pos.z };
         Vec3f hit;
         Vec3f normal;
-        if (SpecialFaceMesh_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
+        if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
     }

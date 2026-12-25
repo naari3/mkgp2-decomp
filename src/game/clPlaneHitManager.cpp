@@ -58,7 +58,7 @@ extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     if (!mesh) new clPlaneHitManager(src, extra);
 }
 
-extern "C" unsigned char SpecialFaceMesh_AddFace(clPlaneHitManager *self, const SpecialFaceSource *src) {
+extern "C" unsigned char clPlaneHitManager_AddFace(clPlaneHitManager *self, const SpecialFaceSource *src) {
     SpecialFaceNative *face = new SpecialFaceNative(src);
     self->faces.push_back(face);
     return 1;
@@ -66,7 +66,7 @@ extern "C" unsigned char SpecialFaceMesh_AddFace(clPlaneHitManager *self, const 
 
 /* The C entry to Raycast for units that cannot see the class (its vector
  * needs the MSL C++ headers): CarBodyDamage.cpp and Terrain.c. */
-extern "C" unsigned char SpecialFaceMesh_RaycastThunk(clPlaneHitManager *self,
+extern "C" unsigned char clPlaneHitManager_RaycastThunk(clPlaneHitManager *self,
         const Vec3f *from, const Vec3f *to, Vec3f *out, Vec3f *normal) {
     return self->Raycast(from, to, out, normal);
 }

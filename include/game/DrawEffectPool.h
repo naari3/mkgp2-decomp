@@ -50,7 +50,7 @@ static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DrawEffect_SetFlagsByte(DrawEffect *self, unsigned char variant);
+void DrawEffect_SetVariant(DrawEffect *self, unsigned char variant);
 void DrawEffect_Free(DrawEffect *self);
 void DrawEffect_NoopUpdate(DrawEffect *self);
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx);

@@ -24,7 +24,6 @@
 void operator delete(void *) throw();
 
 extern "C" {
-void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"

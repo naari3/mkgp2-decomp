@@ -39,7 +39,7 @@ extern int g_totalLaps;
 extern class clPlaneHitManager *g_specialFaceMesh;
 #include "game/clGame.h"
 #include "game/KartItem.h"
-unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
+unsigned char clPlaneHitManager_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
 }
 #include "game/JObjTree.h"
 
@@ -201,7 +201,7 @@ void clKPTrap::Update() {
                 e->state = 2;
                 mesh = SINGLETON_INSTANCE(g_specialFaceMesh);
                 for (f = 0; f < e->faceCount; f++) {
-                    SpecialFaceMesh_AddFace(mesh, &e->faces[f]);
+                    clPlaneHitManager_AddFace(mesh, &e->faces[f]);
                 }
             }
             break;

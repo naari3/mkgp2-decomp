@@ -47,11 +47,7 @@ clCGameDemoDK::clCGameDemoDK() {
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
     clNormal3D_SetAnimLoop(shells, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_raceCamera = 0;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
-    SetResourceLoadingFlag(1);
+    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
 clCGameDemoDK::~clCGameDemoDK() {
@@ -150,10 +146,7 @@ int clCGameDemoDK::Update() {
 
 void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(shells, 7);
         if (time >= 100.0f) {

@@ -128,7 +128,7 @@ as a reference and for local experiments only.
     scheduler keeps their loads below byte stores (they may alias), and four
     functions differ by a swapped load.
   - std RTTI records, their base lists and name strings live in another TU:
-    `"extern:"` renames (`STLContainer_data_806CED60/68/70`, `lbl_803F56D0/DC`,
+    `"extern:"` renames (`exception_RTTI_806CED60/68/70`, `lbl_803F56D0/DC`,
     `lbl_802E9898..98D0`), plus `"#preserve_comment"` because globalising
     them reorders the ELF symbols (without it MWLD read the wrong alignment
     from `.comment` and the linked extabindex gained 4 bytes).

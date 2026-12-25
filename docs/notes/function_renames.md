@@ -103,6 +103,13 @@ Object_SetByte10_Return1	CObj_SetMode
 KartItem_FlushPendingRender_v2	KartItem_EndRenderOverride
 ItemClass_GetFlagByte1	ItemClass_GetCategory
 PlayStats_IncRenewOrSlot4	PlayStats_IncFreeCardService
+SmallObj_Dtor_VtableB	clMenuInputSingleton_Dtor
+SpecialFaceMesh_Raycast	clPlaneHitManager_Raycast
+SpecialFaceMesh_RaycastThunk	clPlaneHitManager_RaycastThunk
+SpecialFaceMesh_AddFace	clPlaneHitManager_AddFace
+ItemClass_GetFlagByte0	ItemClass_IsSelectable
+SetCardVolumeFlagByte	SetCardUse
+DrawEffect_SetFlagsByte	DrawEffect_SetVariant
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -3182,3 +3189,83 @@ callers stay void *.
 2026-12-25 (lane 2): data renames (symbols.txt): the item grant pools' alias id tables: PlayerData_GrantItem_rodata_8039CC1C -> g_grantItemPoolNormalAlias, PlayerData_GrantItem_rodata_8039CCCC -> g_grantItemPoolNamcoAlias (PlayerData.cpp), and their copies in CardChecksumPoolPrivate.h CardSaveData_Parser_rodata_8031587C -> sItemPoolNormalAlias, CardSaveData_Parser_rodata_8031592C -> sItemPoolNamcoAlias. The values are g_itemAliasTable alias ids of the normal and Namco pools' items.
 2026-12-25 (lane 2): data renames (symbols.txt): lbl_806D2EC0 -> kSci2BaudDivisor, lbl_806D2EC8 -> kSci2BaudDivisorHigh (Sci2Card.cpp: 16423200 / (16 * 9600) and that over 256); Sci2Port members m_b4/m_b5 -> m_baudDivLow/m_baudDivHigh (bytes 4 and 5 of the config AmUart_Open1 copies, sent as BaseReq_UartConfig1's fifth and sixth arguments).
 2026-12-25 (lane 1): clGame.c's data (g_cupId, g_gameMode, g_ccClass, g_characterId, g_roundIndex, ...): WeatherSystem, clEnemyRunInterface, Item_MameBlock, clCSPartsTARanking, BananaField and clFlowCard include game/clGame.h instead of their own `extern` lines (tools/data_header.py use --any). Left: KartItem, Item.c, clCSSceneAccolade (another type changes the code), clFlowItem, clEzTop, KartChoiceFinish (the include moves data keys); KartMovement.cpp builds the same with it but was left to lane 3, which is editing that unit.
+2026-12-25 (lane 1): local declarations that repeat a header the unit already includes removed (tools/dup_decls.py --apply, names whose definition is at 0x800DF56C and up): DListUtil, CoinSystem, RaceVoice, clObjCollChecker, clFlow, clCSSceneTest, clCSSceneAccolade, MiniGame. Then clCSSceneAttract (19 copies). tools/dup_decls.py no longer counts a call inside a header's inline body as a declaration (219 -> 158 candidates). In the 10 units left in lane 1's range the header's prototype is not the one the unit's calls need (other parameter types, or a different PlayerData spelling), so the copy stays.
+2026-12-25 (lane 1): CupRoundTable.c and clYokome.cpp define their singleton pointer and storage (.sbss 0x806D1980..0x806D19A8, 0x806D1A00..0x806D1A28); the storage is 32-byte aligned, which is the 0x1C-byte gap after the pointer.
+2026-12-25 (lane 1): RoundResult g_roundResultBuffer, jvsio's g_jvsCmd and amsrv's LinkA are 32-byte aligned; their .bss splits now start at the padding before them (0x80679DE8, 0x8067E288, 0x80699218).
+2026-12-25 (lane 2): member renames: clNormal3D::flag_01 -> quatRotations (set once the joint rotations are converted to quaternions, cleared when they are put back; Exec takes the savedRotation path while it is set); BackupShadowCopy.h word views: b00/byte00 -> version, w04/word04 -> listenSocket, w0c/word0C -> coinsSeen, w10/word10 -> creditsSeen, w48/word48 -> namCamOffsetY, w4c/word4C -> namCamOffsetX (the BackupData fields at those offsets).
+2026-12-25 (lane 2): data renames (symbols.txt): the teSingleton<T> type_info records lbl_806CEE10 -> teSingleton_clCollPlayer_RTTI_806CEE10, RankLog_data_806CF228 -> teSingleton_clRankLog_RTTI_806CF228, ShadowAreaMgr_data_806CF248 -> teSingleton_clShadowManager_RTTI_806CF248; RankLog.cpp loses four unused RTTI externs.
+2026-12-25 (lane 2): 71 type_info records that tools/extab_user_renames.json maps from an __RTTI__ name but that still had an address name are renamed <Class>_RTTI_<ADDR> (data_names.py's rule), in symbols.txt, the json values and tools; old -> new:
+```
+CarBodyDamage_data_806CEE20	clDamageAction_RTTI_806CEE20
+STLContainer_data_806CED60	exception_RTTI_806CED60
+STLContainer_data_806CED68	logic_error_RTTI_806CED68
+clCSPartsTARanking_data_806CF760	clMenuNode_RTTI_806CF760
+clCSPartsTARanking_data_806CF770	exception_RTTI_806CF770
+clCSSceneAccolade_data_806CF818	clCSSceneGetTitle_RTTI_806CF818
+data_803F5698_data_806CED50	clCamera_RTTI_806CED50
+data_803F7690_data_806CEE28	clTractorBeamDamage_RTTI_806CEE28
+data_803F7690_data_806CEE30	clSlipDamage_RTTI_806CEE30
+data_803F7690_data_806CEE38	clFlyDamage_RTTI_806CEE38
+data_803F7690_data_806CEE40	clTornadoDamage_RTTI_806CEE40
+data_803F7690_data_806CEE48	clDamage_RTTI_806CEE48
+data_8040E780_data_806CF174	clJobRunner_RTTI_806CF174
+data_8040E780_data_806CF188	clGameWorld_RTTI_806CF188
+data_8048E200_data_806CF4F0	clCGameDemo_RTTI_806CF4F0
+data_8048E548_data_806CF694	clCSPartsInerface_RTTI_806CF694
+data_8048EC90_data_806CF6BC	clCSPartsInerface_RTTI_806CF6BC
+data_8048EC90_data_806CF6E8	clCSPartsInerface_RTTI_806CF6E8
+data_8048EC90_data_806CF6F8	clCSPartsInerface_RTTI_806CF6F8
+data_8048EEE8_data_806CF750	clCSPartsInerface_RTTI_806CF750
+data_8048EEE8_data_806CF7A0	clCSPartsInerface_RTTI_806CF7A0
+data_8048EEE8_data_806CF7B8	clCTaskInterface_RTTI_806CF7B8
+data_8048EEE8_data_806CF7D0	clCTaskInterface_RTTI_806CF7D0
+data_8048EEE8_data_806CF7E8	clCTaskInterface_RTTI_806CF7E8
+data_8048FE08_data_806CF8D8	clSceneInterface_RTTI_806CF8D8
+data_80490ACC_data_806CF938	clSceneInterface_RTTI_806CF938
+data_80490ACC_data_806CF940	clCSSceneGetTitle_RTTI_806CF940
+data_80490ACC_data_806CF970	clTaskInterface_RTTI_806CF970
+data_804911C4_data_806CFAA8	clMapEffectParts_RTTI_806CFAA8
+data_804911C4_data_806CFAB8	clMapEffectParts_RTTI_806CFAB8
+data_80491704_data_806CFB88	clJobRunner_RTTI_806CFB88
+data_80491988_data_806CFBA8	clMapEffectParts_RTTI_806CFBA8
+data_80491988_data_806CFBB8	clMapEffectParts_RTTI_806CFBB8
+data_80491988_data_806CFBC8	clMapEffectParts_RTTI_806CFBC8
+data_80491988_data_806CFBE8	clMapEffectParts_RTTI_806CFBE8
+data_80491988_data_806CFBF8	clMapEffectParts_RTTI_806CFBF8
+data_80491988_data_806CFC08	clMapEffectParts_RTTI_806CFC08
+data_80491988_data_806CFC1C	clMapEffectParts_RTTI_806CFC1C
+data_80491988_data_806CFC30	clMapEffectParts_RTTI_806CFC30
+data_80491988_data_806CFC48	clMapEffectParts_RTTI_806CFC48
+data_80491988_data_806CFC64	clMapEffectParts_RTTI_806CFC64
+data_80491988_data_806CFC90	clMapEffectParts_RTTI_806CFC90
+data_80495F98_data_806CFCC0	clMapEffectParts_RTTI_806CFCC0
+data_80495F98_data_806CFCD8	clMapEffectParts_RTTI_806CFCD8
+data_80495F98_data_806CFCE8	clMapEffectParts_RTTI_806CFCE8
+data_804E5248_data_806D0000	clCounterInterface_RTTI_806D0000
+data_804EC190_data_806D0200	clMnTimeSprTask_RTTI_806D0200
+data_804EC190_data_806D0208	clMnPedalSprTask_RTTI_806D0208
+data_804EC190_data_806D0220	clMnHandleTask_RTTI_806D0220
+data_804ECA88_data_806D03A8	clCGameDemo_RTTI_806D03A8
+data_804EE008_data_806D05B0	clMapEffectParts_RTTI_806D05B0
+data_804EE560_data_806D0798	clCDispInterface_RTTI_806D0798
+data_804EEE60_data_806D0930	clSceneInterface_RTTI_806D0930
+data_804EEFE4_data_806D09B8	clMnCardT0Interface_RTTI_806D09B8
+lbl_806CF4E8	clJobRunner_RTTI_806CF4E8
+lbl_806CF650	clCSModelInterface_RTTI_806CF650
+lbl_806CF6D0	clYTaskInterface_RTTI_806CF6D0
+lbl_806CF6D8	clCTaskInterface_RTTI_806CF6D8
+lbl_806CF788	clCSPartsInerface_RTTI_806CF788
+lbl_806CF7B0	clYTaskInterface_RTTI_806CF7B0
+lbl_806CF7C8	clYTaskInterface_RTTI_806CF7C8
+lbl_806CF7E0	clYTaskInterface_RTTI_806CF7E0
+lbl_806CF7F8	clCSPartsInerface_RTTI_806CF7F8
+lbl_806CF810	clSceneInterface_RTTI_806CF810
+lbl_806CFD80	clFlowProcess_RTTI_806CFD80
+lbl_806D01E0	clYTaskInterface_RTTI_806D01E0
+lbl_806D0298	clYTaskInterface_RTTI_806D0298
+lbl_806D03A0	clJobRunner_RTTI_806D03A0
+lbl_806D09A8	clYTaskInterface_RTTI_806D09A8
+lbl_806D09B0	clMnTaskInterface_RTTI_806D09B0
+mapeffect_data_806CFAD0	clMapEffect_RTTI_806CFAD0
+```
+2026-12-25 (lane 2): vtable renames (symbols.txt): clMenuInput_data_803FDF28 -> teSingleton_clMenuInput_vtable_803FDF28, CarObjectManager_vtable_803F7690 -> teSingleton_clCollPlayer_vtable_803F7690, lbl_804EE898 -> clCounterInterface_vtable_804EE898 (the classes their __vt__ keys in tools/extab_user_renames.json name).

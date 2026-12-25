@@ -873,17 +873,13 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     flash = ResolveJointByName(effect, "kpch_maguma_fluid_parts_chmf_in_joint");
 }
 
+#include "game/RaceGameSetup.h"
+
 clCGameKP::clCGameKP() {
     float x, y, z;
 
     InitFields();
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     env = new CourseEnvironment;
     m60 = 0;
     lights = 0;

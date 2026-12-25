@@ -39,11 +39,7 @@ clCGameDemoWC::clCGameDemoWC()
     joint = ResolveJointByName(normal, g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
-    g_raceCamera = 0;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
-    SetResourceLoadingFlag(1);
+    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
 #include "game/JObjInline.h"
@@ -111,16 +107,11 @@ void clCGameDemoWC::Draw()
     unsigned char alpha;
     float frame;
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&this->scene);
         Object_RenderJObjTree(this->normal, 7);
         KartDriver_RenderTimed(this->driver, 0, 1);
         this->blossom->Draw();
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         alpha = 0;
         frame = this->frame;
         if (frame < 30.0f)

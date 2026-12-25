@@ -7136,6 +7136,20 @@ before), then tools/fix_at_keys.py on the users and a full link:
   (7). The fade-outs that `return;` right after Item_Finish (30) do not
   fold: `if (Item_FadeOut(...)) return;` with an int-returning inline
   changes their code.
+- 06:25Z, demo scenes (game/DemoKartScene.h): `DemoScene_BeginDraw(&scene)`
+  and `DemoScene_FinishSetup(&scene, &normal, &drawHandle)`, 7 units each.
+  Members go in by address because the scenes read them after the calls
+  (a value argument loads them first). clCSScenePlayDemo gets the header
+  through another one: settle its data keys after a change to it. Not
+  foldable: the eye / interest / ItemObjectManager_Update /
+  VfxSlotMgr_Update(eye, target) run, with locals in the inline or with
+  the caller's eye and target by address.
+- `Scene_DrawTransparentAndFog(&scene)` (game/SceneDrawInline.h, 11 units)
+  is a template over the camera type: the scenes' camera members have
+  different types, and a template is the one way to take the member by
+  address for all of them. clCGameKP's three copies stay: folded, its Draw
+  changes in main.dol (3 words) while the object's .text compares equal,
+  so check the linked dol, not only the object.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
@@ -7185,6 +7199,32 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## `!f(x)` against `f(x) == 0`, and `int` against `long`
+
+Two spellings with the same meaning that replaced a function pragma
+(12-25):
+
+- In an inline helper, `result = !f(x);` leaves one value fewer alive than
+  `result = f(x) == 0;`, so the registers are handed out differently.
+  `HSD_CObjSetUpVector` had `optimization_level 3` for this reason alone.
+- `int` and `s32` (long) are separate types to copy propagation: a value read
+  as `s32` and divided into another local is not copied forward the way an
+  `int` is. `SwitchTest_Page` had propagation off for this reason alone; the
+  three pedal readings are `s32`.
+
+- The same holds for struct members. With `MsgPopupState`'s two members as
+  `s32`, `clMnPopupManager_Update` matches in its plain form (state read by
+  name, the open flag inside the helper), where 90 forms with `int` members
+  did not. Try the member types in the header, not only the locals.
+
+So before keeping a pragma or a register mark, try both `int` and `s32` for
+each local, and both forms of each zero test. `tools/helpers/spell.py` does
+that and a dozen similar rewrites over a function and its helpers.
+Swept 12-25 with no change: clWarpAutoRun, clCab::Update, AmCoin_ApplyConfigBytes,
+clCSSceneCourceAdj::Update, both PCBCheck marks, KartController_Update,
+clRipple's MorphNode, clEzNamCam2, PowItem_TickActive, Terrain's height
+function, DList_GetPObjWorldQuads, clNormal3D_Exec and ~AISystem.
+
 ## Test a function pragma as a file setting with the setting really in force (12-25 06:10Z, fable thread)
 
 Five marks were function-local optimiser pragmas that hold for the whole
@@ -10506,7 +10546,7 @@ vtables whose register is reused, loop end pointers. What was left:
   strings and tables of RarryX, KannsyakuDama, PetitMonster, BossGaraga and
   Killer2Shot sit in WaraiBukuro's .rodata range, but in .text order with no
   padding, so separate units fit too. clCSPartsPlayDemo reads two strings of
-  clCSScenePlayDemo (lane 3's range). Five units read clMenuInput_data_803FDF28
+  clCSScenePlayDemo (lane 3's range). Five units read teSingleton_clMenuInput_vtable_803FDF28
   and two read clTimeupDisp_data_804ECAC0: shared globals, not one file.
 - The `sSpeedCurves` copies (63 of them, each at the start of a unit's
   .rodata) are not a reliable unit boundary: units that never included the
@@ -12079,3 +12119,12 @@ More from the later passes (12-24 morning):
   the namespace makes `view10::X`, so leave the forward declaration outside;
 - return types count too: about 100 copies returned `void *` where the
   definition returns `T *` (GetInputManager alone 54).
+
+## Unnamed zero-data gap that ends on a 32-byte boundary (lane 1, 2026-12-25)
+
+A .bss / .sbss gap of 1..0x1F bytes that no source names, followed by an
+object at a 32-byte aligned address, is usually that object's alignment:
+declare it `__attribute__((aligned(32)))` and start its unit's split at the
+gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
+later by its storage in the same unit, align the storage (CupRoundTable,
+clYokome). Check with `objdump -h` that the section says `2**5`.

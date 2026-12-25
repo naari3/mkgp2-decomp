@@ -934,7 +934,7 @@ C_REGION_BEGIN
 
 /* The card R/W status line that ten card pages print (defined below,
  * behind the pages; see the mark there). */
-void CardRwStatus_Draw(TestPage *self, int a, int b, int c);
+void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3);
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
 int BackupMemoryInitialize_Page(TestPage *, int, int);
@@ -2469,20 +2469,15 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int arg)
     }
     return 1;
 }
-/* fakematch (permuter): propagation off and the accelerator reading kept in
- * `phase`. natural: a separate local with propagation on; that reorders the
- * register use of the three pedal readings. */
-#pragma push
-#pragma opt_propagation off
-/* docs/thread_tips.md, "Register-allocation marks": forms tried. */
-
+/* The three readings are s32 (long): as int the compiler copies the
+ * undivided accelerator value forward and the pedals trade registers. */
 extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 {
     InputPlayer *pl;
     unsigned short coin = g_jvsOperatorBits[12];
-    int steer;
-    int brake;
-    int ac;
+    s32 steer;
+    s32 accel;
+    s32 brake;
     if (phase == 0) {
         self->steer = self->data->steerCalib;
         self->accel = self->data->accelCalib;
@@ -2509,16 +2504,16 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         steer = g_jvsOperatorBits[4] - self->steer;
-        phase = g_jvsOperatorBits[5] - self->accel;
+        accel = g_jvsOperatorBits[5] - self->accel;
         brake = g_jvsOperatorBits[6] - self->brake;
-        if (phase < 0) {
-            phase = 0;
+        if (accel < 0) {
+            accel = 0;
         }
         if (brake < 0) {
             brake = 0;
         }
         steer = steer / 64;
-        ac = phase / 64;
+        accel = accel / 64;
         brake = brake / 64;
         if (self->text != 0) {
             DrawText(self->text, 0x134, 0x48, 4, 1.0f, "RED");
@@ -2544,8 +2539,8 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
             if (steer <= -0x180) {
                 DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, "LEFT OK");
             }
-            DrawText(self->text, 0x15E, 0xD8, 7, 1.0f, "%d", ac);
-            if (ac >= 0x140) {
+            DrawText(self->text, 0x15E, 0xD8, 7, 1.0f, "%d", accel);
+            if (accel >= 0x140) {
                 DrawText(self->text, 0x1B2, 0xD8, 2, 1.0f, "OK");
             }
             DrawText(self->text, 0x15E, 0xF0, 7, 1.0f, "%d", brake);
@@ -2567,8 +2562,6 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
     }
     return 1;
 }
-#pragma pop
-
 
 extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int arg)
 {
@@ -3233,9 +3226,9 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         Cleaning_DrawItems(self, g_cleaningTestItems, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3329,9 +3322,9 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         ReadWrite_DrawItems(self, g_readWriteTestItems, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3414,9 +3407,9 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         Dispense_DrawItems(self, g_dispenseTestItems, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3491,9 +3484,9 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         Print_DrawItems(self, g_printTestItems, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
@@ -3614,11 +3607,11 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
     if (phase == 2) {
         CardDataCheck_DrawItems(self);
         if (self->text != 0) {
-            unsigned char c;
-            unsigned char b;
-            unsigned char a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3;
+            unsigned char status2;
+            unsigned char status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
@@ -3736,11 +3729,11 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
     if (phase == 2) {
         CardDataTransfer_DrawItems(self, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c;
-            unsigned char b;
-            unsigned char a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3;
+            unsigned char status2;
+            unsigned char status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             DrawText(self->text, 0x2A, 0x60, 4, 1.0f, "             !!!CAUTION!!!      ");
@@ -3875,9 +3868,9 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         Reprint_DrawItems(self, g_dataRepairItems, self->sub + 4);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (self->text != 0) {
             BackupData *backup = Repair_GetBackup(self);
@@ -3990,9 +3983,9 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         Reprint_DrawItems(self, g_reprintItems, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
@@ -4093,9 +4086,9 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         HardwareInit_DrawItems(self, g_cardRwInitItems, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             if (self->step == 1 || self->step == 2 || self->step == 3 || self->step == 4) {
@@ -4199,9 +4192,9 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         Renew_DrawItems(self, g_renewItems, self->sub + 3);
         if (self->text != 0) {
-            unsigned char c, b, a;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-            CardRwStatus_Draw(self, a, b, c);
+            unsigned char status3, status2, status1;
+            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
@@ -5322,9 +5315,9 @@ int UI_PageDispatcher(TestPage *self, int phase)
  * natural: the same function without the pragma. */
 #pragma push
 #pragma auto_inline on
-void CardRwStatus_Draw(TestPage *self, int a, int b, int c)
+void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3)
 {
-    DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
+    DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", status1, status2, status3);
 }
 #pragma pop
 extern "C" {

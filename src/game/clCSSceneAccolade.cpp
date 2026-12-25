@@ -48,7 +48,6 @@ extern int g_gameMode;
 void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
 #include "game/FaceEffect.h"
-extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);

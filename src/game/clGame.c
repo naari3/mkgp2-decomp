@@ -6732,7 +6732,7 @@ void SetKartVariant(int v)
     g_kartVariant = v;
 }
 
-void SetCardVolumeFlagByte(unsigned char v)
+void SetCardUse(unsigned char v)
 {
     g_cardUse = v;
 }

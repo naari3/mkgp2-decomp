@@ -6,7 +6,7 @@
       "__vt__11clCarObject",
       "jumptable_803F7640",
       "jumptable_803F7668",
-      "CarObjectManager_vtable_803F7690",
+      "teSingleton_clCollPlayer_vtable_803F7690",
       "CarObject_data_803F769C",
       "__vt__12clCollPlayer",
       "logic_error_bases",
@@ -31,7 +31,7 @@
     ".sdata": [
       "__RTTI__18clItemBoxResponder",
       "__RTTI__11clCarObject",
-      "lbl_806CEE10",
+      "teSingleton_clCollPlayer_RTTI_806CEE10",
       "__RTTI__12clCollPlayer",
       "__RTTI__Q23std9exception",
       "__RTTI__Q23std11logic_error",
@@ -59,7 +59,7 @@
     ".sdata": [
       "__RTTI__16clSceneInterface",
       "__RTTI__8clEzMenu",
-      "data_804E5248_data_806D0000",
+      "clCounterInterface_RTTI_806D0000",
       "__RTTI__12clIntCounter"
     ]
   }

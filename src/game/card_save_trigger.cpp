@@ -71,18 +71,18 @@ unsigned char card_save_trigger(unsigned char mode)
         g_cardSaveStep = 0;
         g_receiptSkipHeader = 1;
     } else {
-        unsigned char a, b, c;
+        unsigned char goldTarai, goldKoura, goldBanana;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
         g_cardSaveStep = 1;
         g_cardCmdSubStep = 4;
         g_receiptSkipHeader = 1;
-        a = (bool)OneIn(20);
-        b = (bool)OneIn(20);
-        c = (bool)OneIn(20);
-        if (a == 1 || b == 1 || c == 1) {
+        goldTarai = (bool)OneIn(20);
+        goldKoura = (bool)OneIn(20);
+        goldBanana = (bool)OneIn(20);
+        if (goldTarai == 1 || goldKoura == 1 || goldBanana == 1) {
             SoundMgr_PlaySE(0xab);
         }
-        g_playerData.GrantSpecialItems(a, b, c, 0);
+        g_playerData.GrantSpecialItems(goldTarai, goldKoura, goldBanana, 0);
         CaptureSnapshot();
     }
     g_receiptErrorSource = 3;

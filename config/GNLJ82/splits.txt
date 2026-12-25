@@ -3258,6 +3258,7 @@ game/CupRoundTable.c:
 	extabindex  start:0x800290D8 end:0x800290E4
 	.text       start:0x801F9820 end:0x801F98E8
 	.rodata     start:0x803BF0A0 end:0x803BF2A0
+	.sbss       start:0x806D1980 end:0x806D19A8
 
 game/CollisionFile.cpp:
 	extab       start:0x800176E8 end:0x800176F8
@@ -3435,6 +3436,7 @@ game/clYokome.cpp:
 	.rodata     start:0x803C2840 end:0x803C2DE8
 	.data       start:0x804EC7E8 end:0x804EC808
 	.sdata      start:0x806D02E8 end:0x806D02F8
+	.sbss       start:0x806D1A00 end:0x806D1A28
 	.sdata2     start:0x806DABC8 end:0x806DABD8
 
 game/clFloatCntScheduler.cpp:
@@ -4064,7 +4066,7 @@ game/RoundResult.cpp:
 	extabindex  start:0x8002B778 end:0x8002B7A8
 	.text       start:0x8024F40C end:0x8024F618
 	.rodata     start:0x803F0A40 end:0x803F0A70
-	.bss        start:0x80679E00 end:0x80679E28
+	.bss        start:0x80679DE8 end:0x80679E28
 	.sdata      start:0x806D09C8 end:0x806D09D0
 	.sbss       start:0x806D1AC8 end:0x806D1AD0
 
@@ -4797,7 +4799,7 @@ triforce/dvdlow_data.c:
 triforce/jvsio.c:
 	.text       start:0x8028250C end:0x802857E0
 	.data       start:0x804F5630 end:0x804F56E4
-	.bss        start:0x8067E2A0 end:0x806834F0
+	.bss        start:0x8067E288 end:0x806834F0
 
 triforce/dvdlow.c:
 	.text       start:0x802857E0 end:0x80286314
@@ -4861,7 +4863,7 @@ triforce/amsock.c:
 
 triforce/amsrv.c:
 	.text       start:0x80290ED8 end:0x8029179C
-	.bss        start:0x80699220 end:0x806992A0
+	.bss        start:0x80699218 end:0x806992A0
 
 triforce/acsocket.c:
 	.text       start:0x8029179C end:0x8029321C
