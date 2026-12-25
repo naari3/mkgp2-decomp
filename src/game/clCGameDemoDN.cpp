@@ -144,10 +144,7 @@ int clCGameDemoDN::Update() {
 
 void clCGameDemoDN::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         for (clNormal3D **m = models.begin(); m != models.end(); m++) {
             Object_RenderJObjTree(*m, 7);

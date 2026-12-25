@@ -159,4 +159,16 @@ static inline void DemoScene_ReleaseManagers(void)
     clRom_PurgeAll();
 }
 
+/* The start of a demo scene's frame: draw buckets cleared, the
+ * transparent list sorted and drawn, the camera's debug lines flushed and
+ * the course fog set. The camera goes by address: the scenes read the
+ * member after the two calls. */
+static inline void DemoScene_BeginDraw(clACamera **scene)
+{
+    clDrawMan_Buckets_Reset(DrawManager_Get());
+    TransparentDraw_SortAndDispatch();
+    (*scene)->DebugFlush();
+    SceneFog_Apply();
+}
+
 #endif

@@ -111,10 +111,7 @@ void clCGameDemoWC::Draw()
     unsigned char alpha;
     float frame;
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&this->scene);
         Object_RenderJObjTree(this->normal, 7);
         KartDriver_RenderTimed(this->driver, 0, 1);
         this->blossom->Draw();

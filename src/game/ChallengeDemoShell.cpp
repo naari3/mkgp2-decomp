@@ -150,10 +150,7 @@ int clCGameDemoDK::Update() {
 
 void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(shells, 7);
         if (time >= 100.0f) {
