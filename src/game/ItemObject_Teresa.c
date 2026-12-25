@@ -339,8 +339,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             return;
         case 2:
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             Item_React(self, 1);
             return;
         case 3:
@@ -353,8 +352,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             break;
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             Item_React(self, 3);
             return;
         case 5:

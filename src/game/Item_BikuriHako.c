@@ -85,8 +85,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         lastHit = self->subStep == 2;
         alias = ItemAlias_HitRemapLookup(self->kind);
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         Item_React(self, 0);
         return;

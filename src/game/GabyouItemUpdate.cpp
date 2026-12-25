@@ -211,15 +211,13 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             } else {
                 if (collision == 1)
                     ItemHit_Dispatch(item, 0, 0, 0);
-                context->target = ItemTracker_GetTargetKart(item);
-                Item_HitOff(item);
+                Item_HitOffKeepTarget(item, &context->target);
                 Item_React(item, 0);
                 return;
             }
         case 4:
             RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
-            context->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            Item_HitOffKeepTarget(item, &context->target);
             Item_React(item, 3);
             return;
         case 5:

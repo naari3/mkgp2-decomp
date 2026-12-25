@@ -457,8 +457,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 w->timers[2] = 5;
                 break;
             }
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             BananaTriple_SetIdleAnim(self);
             if (self->subStep == 1) {
                 w->landed = 1;
@@ -474,8 +473,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             return;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             BananaTriple_SetIdleAnim(self);
             Item_React(self, 3);
             return;

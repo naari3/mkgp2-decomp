@@ -301,8 +301,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             if (hit == 2) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -321,8 +320,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 3);
             return;
         case 5:

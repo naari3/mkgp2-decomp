@@ -179,8 +179,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 sub->timers[1] = 5;
                 break;
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (hit == 1) {
                 sub->directHit = 1;
             } else {

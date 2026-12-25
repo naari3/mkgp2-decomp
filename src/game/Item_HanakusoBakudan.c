@@ -168,8 +168,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             if (collision == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (collision != 4) {
                 Item_React(self, 0);
                 return;

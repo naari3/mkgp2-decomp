@@ -141,8 +141,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         if (collision == 2) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         if (collision == 1) {
             sub->u00.directHit = 1;
         } else {

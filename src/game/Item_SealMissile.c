@@ -712,8 +712,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_PopUp(self, 0.2f);
             self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
             Item_React(self, 1);
@@ -729,8 +728,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 3);
             return;
         case 5:

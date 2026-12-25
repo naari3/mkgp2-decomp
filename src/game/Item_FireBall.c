@@ -247,8 +247,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case 1:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
                         ItemAlias_HitRemapLookup(self->kind), 0);
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -258,8 +257,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 1);
             return;
         case 3:
@@ -271,8 +269,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, 3);
             return;
         case 5:

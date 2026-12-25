@@ -209,8 +209,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             KuppaShell_StopRollSE(w);
             Item_React(self, 3);
             return;

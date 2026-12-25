@@ -372,8 +372,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             if (hit == 2) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             }
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -390,8 +389,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             break;
         case 4:
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             GreenShell_StopRollSE(w);
             Item_React(self, 3);
             return;

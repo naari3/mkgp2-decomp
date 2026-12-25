@@ -222,8 +222,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         Item_React(self, 0);
         return;
     case 2:

@@ -559,8 +559,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             if (hit == 1) {
                 Item_React(self, 0);
             } else if (hit == 2) {

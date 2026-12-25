@@ -170,8 +170,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, 0, 0);
         }
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         bias = self->position;
         Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -179,8 +178,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         return;
     case 4:
         RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         Item_React(self, 3);
         return;
     case 5:

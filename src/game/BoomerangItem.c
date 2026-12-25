@@ -380,8 +380,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case 4:
-            w->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &w->target);
             if (w->sub != 0) {
                 ItemTracker_ReleaseLock(w->sub);
             }

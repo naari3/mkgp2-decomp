@@ -316,15 +316,13 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         self->velocity.y = 2.0f;
         DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 0);
         return;
     case 4:
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 3);
         return;

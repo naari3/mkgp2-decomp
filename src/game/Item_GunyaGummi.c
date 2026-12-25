@@ -212,8 +212,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         break;
     case 1:
     case 2:
-        w->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &w->target);
         if (hit == 1) {
             w->directHit = 1;
         } else {
@@ -296,8 +295,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         if (collision == 2) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
-        sub->target = ItemTracker_GetTargetKart(self);
-        Item_HitOff(self);
+        Item_HitOffKeepTarget(self, &sub->target);
         if (collision == 1) {
             sub->directHit = 1;
         } else {

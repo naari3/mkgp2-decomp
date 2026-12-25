@@ -366,8 +366,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         }
         case 2:
             RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
-            state->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            Item_HitOffKeepTarget(item, &state->target);
             Item_PopUp(item, 0.1f);
             Item_React(item, 1);
             return;
@@ -376,8 +375,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             break;
         case 4:
             RaceVoice_OnItemResult4(state->driver, ItemTracker_GetTargetKart(item));
-            state->target = ItemTracker_GetTargetKart(item);
-            Item_HitOff(item);
+            Item_HitOffKeepTarget(item, &state->target);
             Item_React(item, 3);
             return;
         case 5:

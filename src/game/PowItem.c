@@ -315,8 +315,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.5f);
             posB = self->position;
             SoundMgr_PlaySE_Positional(0x8e, &posB, 0);
@@ -328,8 +327,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             return;
         case 4:
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->target = ItemTracker_GetTargetKart(self);
-            Item_HitOff(self);
+            Item_HitOffKeepTarget(self, &sub->target);
             PowItem_DropChildren(sub);
             Item_React(self, 3);
             return;

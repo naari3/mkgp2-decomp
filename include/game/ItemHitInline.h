@@ -24,4 +24,12 @@ static inline void Item_HitOff(ItemObject *item)
     item->hitState = ITEMHIT_OFF;
 }
 
+/* The hit is over: keep the kart the tracker was locked on in `target`,
+ * then give the lock back and stop hitting. */
+static inline void Item_HitOffKeepTarget(ItemObject *item, struct KartDriver **target)
+{
+    *target = ItemTracker_GetTargetKart(item);
+    Item_HitOff(item);
+}
+
 #endif /* GAME_ITEMHITINLINE_H */
