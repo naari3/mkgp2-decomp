@@ -92,7 +92,7 @@ int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal
 int clNormal3D_Exec(struct clNormal3D *self);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_DriveAnimMatrix(clNormal3D *n);
-void Object_DtorWithGXSync(clNormal3D *n, int del);
+void Object_DtorWithGXSync(void *n, int del);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
 struct clRom;
 int SceneDrawList_RegisterArchive(struct clRom *archive, int layer);

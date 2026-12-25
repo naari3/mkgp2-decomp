@@ -9,6 +9,7 @@
 #include "game/types/DemoRace.h"
 #include "game/types/clShadow.h"
 #include "game/types/clCSPlayDemoDeleteView.h"
+#include "game/types/clScreenEffect.h"
 
 // Course demo speed curves, followed by the replay configuration pool.
 extern "C" const float Scene_80164614_rodata_80369798[255] = {
@@ -119,7 +120,7 @@ DemoRace::~DemoRace() {
     delete paths;
     SceneFlow_SetPlayDemoActive(0);
     ProcessSystemTick(0);
-    delete (DeleteCar162 *)g_carObjects[0];
+    delete g_carObjects[0];
     if (shadow) delete shadow;
     delete environment;
     ProcessSystemTick(0);
@@ -148,7 +149,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
     CourseBgm_Free();
     SceneDrawList_Reset();
-    delete (DeleteObject162 *)g_screenEffect;
+    delete g_screenEffect;
     g_screenEffect = 0;
     delete g_courseData[0];
     g_courseData[0] = 0;

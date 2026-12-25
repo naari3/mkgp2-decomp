@@ -1,15 +1,10 @@
 #ifndef GAME_TYPES_SCENEREFOBJECT_H
 #define GAME_TYPES_SCENEREFOBJECT_H
 
-/* What the race scenes' teardown deletes (clGameBattle.cpp,
- * clCSScenePlayDemo.cpp): objects deleted through their virtual destructor
- * and the reference-counted HSD objects released through their class
- * table (release, then destroy, when the count runs out). */
-struct DeleteObject162 { virtual ~DeleteObject162(); };
-struct DeleteCar162 {
-    virtual void Key();
-    virtual ~DeleteCar162();
-};
+/* What the race scenes' teardown releases (clGameBattle.cpp,
+ * clCSScenePlayDemo.cpp): the reference-counted HSD objects released
+ * through their class table (release, then destroy, when the count runs
+ * out). */
 #include "game/types/HSD_ClassInfo.h"
 struct RefObject162;
 struct RefObject162 {

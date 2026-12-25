@@ -154,7 +154,8 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
  * scene; the time-attack counterpart of ~clGameSingle (ghost kart, ghost
  * buffer and TA HUD instead of the AI and item HUD). */
 
-#include "game/types/Deletable.h"
+#include "game/types/clScreenEffect.h"
+#include "game/types/clLineManager.h"
 
 
 #include "game/types/HsdRefObj.h"
@@ -181,7 +182,7 @@ unsigned char g_taAutoAccel;
 unsigned long long g_taIdleSince;
 HSD_LObj *g_taShadowLight;
 int g_taRandSeed;
-extern Deletable *g_courseData;
+extern clLineManager *g_courseData;
 extern class clShadow *g_raceCamera;
 
 void ItemShowcase_dtor(void *p, int flag);
@@ -437,7 +438,7 @@ clGameTimeAttack::~clGameTimeAttack()
     g_raceCamera = 0;
     CourseBgm_Free();
     SceneDrawList_Reset();
-    delete (Deletable *)g_screenEffect;
+    delete g_screenEffect;
     g_screenEffect = 0;
     delete g_courseData;
     g_courseData = 0;
