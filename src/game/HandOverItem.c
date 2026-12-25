@@ -34,7 +34,6 @@ struct Vec;
 #include "game/ItemFinish.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
-extern void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int item, unsigned char force);
 
 #include "game/ItemObjectPool.h"
 const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
