@@ -232,11 +232,16 @@ void ItemHitRegistry_Reset(void) {
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 struct VfxSlot;
+/* DrawEffectAccess.h declares these, but it also declares
+ * FinalLapCoinJump_CheckActiveForObject as unsigned char, against the int
+ * view further down in this file. */
 extern void VfxSlot_BindResource(struct VfxSlot *slot, int res);
 extern void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, int enabled);
 extern void VfxSlot_SetRotationXYZFromVec(struct VfxSlot *slot, const Vec *rot);
 extern void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float z);
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
+/* A second name for FinalLapCoinJump_CheckActiveForObject
+ * (tools/extab_user_renames.json maps it back). */
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
 #include "game/KartItem.h"
 static inline void DrawEffect_TickTimer(unsigned int *t)
@@ -300,6 +305,8 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, const Vec *dir)
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
 #include "game/clGame.h"
+/* ItemAlias.h returns short and clashes with this file's
+ * ItemAlias_DestToSource(int, int) view. */
 extern int ItemAlias_HitRemapLookup(int srcId);
 extern int ItemAlias_DestToSource(int alias, int zero);
 extern u8 ItemAliasTable_LookupSlotIndex(u8 source);
@@ -410,6 +417,8 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
 /* ==== game/Item_OrbitAnchorKart.c (0x800d9340) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
+/* A second name for FinalLapCoinJump_CheckActiveForObject
+ * (tools/extab_user_renames.json maps it back). */
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p2(void *driver);
 int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, float dPitch)
 {
@@ -1976,6 +1985,8 @@ C_REGION_END
 extern "C" {
 #include "game/ItemClassTable.h"
 
+/* ItemAlias.h declares this, but its ItemAlias_DestToSource(int, unsigned char *)
+ * clashes with this file's (int, int) view. */
 extern int ItemAlias_SourceToDest(unsigned char id);
 #include "game/types/mem_fns.h"
 extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
@@ -2242,6 +2253,8 @@ static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
 }
 
 extern "C" {
+/* ItemAlias.h declares this, but its ItemAlias_DestToSource(int, unsigned char *)
+ * clashes with this file's (int, int) view. */
 signed char ItemClass_GetCategory(int kind);
 struct clRankLog;
 #include "game/RankLog.h"
@@ -2322,7 +2335,6 @@ extern "C" {
 extern struct clRankLog *g_rankLog;
 
 #include "game/RaceContext.h"
-extern signed char ItemClass_GetCategory(int idx);
 }
 
 static inline int ItemCollision_IsContactActive(ItemObject *self)
