@@ -146,7 +146,6 @@ static VSRaceRow VS_MODE[8][3][2] = {
 extern "C" {
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 extern class clCarObject *g_carObjects[4];
 extern int g_carPathIds[];
 extern int g_battleLoadDone;

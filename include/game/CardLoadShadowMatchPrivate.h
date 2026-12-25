@@ -4,6 +4,5 @@
 
 #include "game/types/BackupData.h"
 
-extern BackupData g_backupData;
 
 #endif

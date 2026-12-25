@@ -684,7 +684,6 @@ unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
 }
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 /* Volumes, 0x80 = full (.sdata). */
 unsigned char g_soundSystemVolume = 0x80;
 unsigned char g_soundGameVolume = 0x80;

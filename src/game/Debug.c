@@ -6,7 +6,6 @@ extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 
 
 void OSPanic(const char *file, int line, const char *msg, ...) {

@@ -5,7 +5,6 @@ extern void Backup_PublishShadowCopy(void *backup);
 extern void Backup_PublishShadowCopy_Inline();
 
 #include "game/Sci2CardRW.h"
-extern BackupData g_backupData;
 
 #include "game/Sci2CardFailCode.h"
 

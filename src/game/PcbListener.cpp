@@ -162,7 +162,6 @@ unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause)
 /* Only the listener fields observed in the authoritative lifetime routines. */
 } /* extern "C" */
 extern "C" {
-extern BackupData g_backupData;
 #include "game/Backup.h"
 }
 

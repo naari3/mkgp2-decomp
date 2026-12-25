@@ -551,7 +551,6 @@ int Sprite_SetAnimParam(SpriteAnim *s, short key, short val) {
     return 0;
 }
 
-extern BackupData g_backupData;
 extern Remap g_spriteAnimRegionRemap[1];
 Remap g_spriteAnimRegionRemap[1] = { { -1, -1 } };
 int g_spriteSystemInited = -1;

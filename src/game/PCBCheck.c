@@ -70,7 +70,6 @@ float g_pcbSyncPhaseTimers[2];         /* seconds left: [0] phase 1 (15 s), [1] 
 long long g_pcbSyncPhaseStartTime;     /* OSGetTime when phase 5 began counting */
 extern BroadcastSlot g_pcbBroadcastSlot;
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE;
 extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
@@ -1795,7 +1794,6 @@ struct Sync {
     u8 tail[3];
 };
 extern "C" {
-extern BackupData g_backupData;
 long long OSGetTime(void);
 u8 TCPListen_Poll(TCPListenState *, u8);
 #include "game/Backup.h"

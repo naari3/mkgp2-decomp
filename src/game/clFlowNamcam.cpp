@@ -55,7 +55,6 @@ int rand(void);
 #include "game/MemoryManager_Alloc.h"
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 #include "game/clGame.h"
 extern u8 g_confirmFlag;
 

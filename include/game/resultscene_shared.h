@@ -247,7 +247,6 @@ extern void UiSE_Decide2(void);
 
 void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
-extern BackupData g_backupData;
 extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
 static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {

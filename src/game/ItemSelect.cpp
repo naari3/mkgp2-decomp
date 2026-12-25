@@ -331,7 +331,6 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
  * the item button lights of the cabinet are cleared through the StrPcb. */
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
-extern BackupData g_backupData;
 
 /* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */
 

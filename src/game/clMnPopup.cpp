@@ -34,7 +34,6 @@ extern const int g_yesNoButtonResAlt[14];
 extern const int g_yesNoButtonRes[14];
 extern const int g_popupBadgeRes[30];
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 }
 
 #include "game/types/clMnTaskManager.h"

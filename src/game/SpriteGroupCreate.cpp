@@ -58,7 +58,6 @@ extern "C" {
  */
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 
 #include "game/PCBCheck.h"
 
@@ -89,7 +88,6 @@ unsigned int IsCardValid(void) {
 
 /* Local PCB status bit, with the saved status as the offline fallback. */
 #include "game/types/BackupData.h"
-extern "C" BackupData g_backupData;
 extern "C" unsigned int VsBonus_IsEnabled(void) {
     if (PcbSlot_IsReadyByIndex(0)) { unsigned int bit = PcbSlot_GetByIndex(0)[3] & 1; return (0U - bit | bit) >> 31; }
     else return g_backupData.vsBonus;

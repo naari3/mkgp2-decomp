@@ -4836,7 +4836,6 @@ typedef struct VoiceInitBss {
 } VoiceInitBss;
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 extern int g_goalFanfareVariant;
 extern int g_lastPlayerCurrentCheckpoint;
 extern int g_currentTAVoiceId;

@@ -806,7 +806,6 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
 } /* extern "C" */
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 #include "game/Backup.h"
 
 

@@ -127,7 +127,6 @@ extern TitleCheckFn RankLog_BtTitleChecks[40];
 #include "game/types/OSCalendarTime.h"
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 /* Per cup, CC class and round length: score and two floating limits. */
 typedef struct TitleTarget {
     signed char score;
