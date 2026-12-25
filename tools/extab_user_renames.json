@@ -4358,9 +4358,7 @@
     "kItemPoses": "global:kItemPoses",
     "kLineY": "global:kLineY",
     "kOrigin": "global:kOrigin",
-    "kWork": "global:kWork",
-    "@1471": "@etb_8001B19C",
-    "@1472": "@eti_8002A410"
+    "kWork": "global:kWork"
   },
   "src/game/clCSSceneNextRaceBT.cpp": {
     "ResetRaceStagingState__9clRankLogFv": "TitleStats_ResetRaceStagingState",
