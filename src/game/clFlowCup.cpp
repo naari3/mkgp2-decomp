@@ -269,7 +269,7 @@ clFlowCup::clFlowCup() {
     PreloadResource(0x1863);
     PreloadResource(0x18BA);
     for (i = 0; i < 9; i++) {
-        slots[i].state = 0;
+        slots[i].state = TILE_NONE;
         slots[i].phase = 0;
         slots[i].ticks = 0;
         slots[i].sprite = 0;
@@ -408,28 +408,28 @@ int clFlowCup::Update() {
     switch (self->state) {
     case 0:
         if (self->timer == 1) {
-            self->SetTileState(0, 1);
+            self->SetTileState(0, TILE_APPEAR);
         }
         if (self->timer == 6) {
-            self->SetTileState(1, 1);
+            self->SetTileState(1, TILE_APPEAR);
         }
         if (self->timer == 10) {
-            self->SetTileState(2, 1);
+            self->SetTileState(2, TILE_APPEAR);
         }
         if (self->timer == 14) {
-            self->SetTileState(3, 1);
+            self->SetTileState(3, TILE_APPEAR);
         }
         if (self->timer == 18) {
-            self->SetTileState(4, 1);
+            self->SetTileState(4, TILE_APPEAR);
         }
         if (self->timer == 20) {
-            self->SetTileState(5, 1);
+            self->SetTileState(5, TILE_APPEAR);
         }
         if (self->timer == 22) {
-            self->SetTileState(6, 1);
+            self->SetTileState(6, TILE_APPEAR);
         }
         if (self->timer == 26) {
-            self->SetTileState(7, 1);
+            self->SetTileState(7, TILE_APPEAR);
         }
         if (self->timer == 30) {
             if (self->mode == 1) {
@@ -454,7 +454,7 @@ int clFlowCup::Update() {
             self->arrowRight = new Sprite(0x9C, 1, 0);
             self->arrowLeft->SetFlag(1);
             self->arrowRight->SetFlag(1);
-            self->SetTileState(self->round, 4);
+            self->SetTileState(self->round, TILE_SELECTED);
             UpdateSides(self);
             FlowTimer_Set(self->timeLeft);
             g_flowHintFade = 1;
@@ -507,8 +507,8 @@ int clFlowCup::Update() {
             }
         }
         if (prev != self->round) {
-            self->SetTileState(prev, 2);
-            self->SetTileState(self->round, 4);
+            self->SetTileState(prev, TILE_UNSELECTED);
+            self->SetTileState(self->round, TILE_SELECTED);
             PlayCupMusic(self, self->round);
             UpdateSides(self);
             PlaySelectChangeSE();
@@ -556,9 +556,9 @@ int clFlowCup::Update() {
         if (st != -1) {
             for (i = 0; i < 9; i++) {
                 if (i == self->round) {
-                    self->SetTileState(i, 5);
+                    self->SetTileState(i, TILE_CHOSEN);
                 } else {
-                    self->SetTileState(i, 3);
+                    self->SetTileState(i, TILE_DISMISS);
                 }
             }
             Sprite_Destroy(self->pageBack, 1);
@@ -576,7 +576,7 @@ int clFlowCup::Update() {
     }
     case 2:
         if (self->timer == 60) {
-            self->SetTileState(self->round, 6);
+            self->SetTileState(self->round, TILE_LEAVE);
             FlowGuide_Close();
             if (self->music != 0 && self->musicState == 1) {
                 self->musicState = 2;
@@ -811,35 +811,35 @@ static inline void ShowTile(clFlowCup *self, CupSlot *slot, int index, int anim,
 
 int clFlowCup::SetTileState(int index, int state) {
     CupSlot *slot = &this->slots[index];
-    if (state == 1) { if (slot->state != 0) return 0; }
-    else { if (slot->state == 0) return 0; }
+    if (state == TILE_APPEAR) { if (slot->state != TILE_NONE) return 0; }
+    else { if (slot->state == TILE_NONE) return 0; }
     slot->state = state;
     slot->phase = 0;
     slot->ticks = 0;
     switch (state) {
-    case 1:
+    case TILE_APPEAR:
         ShowTile(this, slot, index, 52, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
-    case 2:
+    case TILE_UNSELECTED:
         ShowTile(this, slot, index, 384, 0.0f);
         slot->sprite->SetScale(0.7f);
         slot->sprite->SetFlag(1);
         break;
-    case 3:
+    case TILE_DISMISS:
         ShowTile(this, slot, index, 49, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
-    case 4:
+    case TILE_SELECTED:
         ShowTile(this, slot, index, 50, 15.0f);
         slot->sprite->SetScale(1.0f);
         slot->sprite->SetFlag(1);
         break;
-    case 5:
+    case TILE_CHOSEN:
         ShowTile(this, slot, index, 51, 15.0f);
         slot->sprite->SetScale(1.0f);
         break;
-    case 6: slot->sprite->SetFlag(0); break;
+    case TILE_LEAVE: slot->sprite->SetFlag(0); break;
     }
     return 1;
 }
@@ -855,14 +855,14 @@ unsigned char clFlowCup::TickSlot(int index) {
     if(!slot->sprite) return 0;
     if(slot->sprite->AdvanceAnim(0.0165f) == 1) return 1;
     switch(slot->state) {
-    case 1:
+    case TILE_APPEAR:
         ShowTile(this, slot, index, 0x182, 0.0f);
         slot->sprite->SetScale(0.7f);
         slot->sprite->SetFlag(1);
         break;
-    case 3:
-        Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; return 0;
-    case 5:
+    case TILE_DISMISS:
+        Sprite_Destroy(slot->sprite,1); slot->state=TILE_NONE; slot->sprite=0; return 0;
+    case TILE_CHOSEN:
         if(slot->phase == 0) {
             if(!slot->sprite) slot->sprite=new Sprite(0x181,0,0);
             else slot->sprite->SetupAnim(0x181,0,0);
@@ -886,12 +886,12 @@ unsigned char clFlowCup::TickSlot(int index) {
             if(slot->ticks>=12) slot->phase++;
         }
         break;
-    case 6:
+    case TILE_LEAVE:
         slot->ticks++;
         slot->sprite->SetPos(320.0f-640.0f*(float)slot->ticks/12.0f,260.0f);
-        if(slot->ticks>=12) { Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; }
+        if(slot->ticks>=12) { Sprite_Destroy(slot->sprite,1); slot->state=TILE_NONE; slot->sprite=0; }
         return 0;
-    case 2: case 4: default: break;
+    case TILE_UNSELECTED: case TILE_SELECTED: default: break;
     }
     return 1;
 }

@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLFLOWROUND_H
 
 #include "game/types/clFlowProcess.h"
+#include "game/types/FlowTileState.h"
 #include "game/types/ResCtrl.h"
 
 struct Sprite;

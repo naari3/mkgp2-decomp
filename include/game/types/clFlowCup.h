@@ -6,6 +6,7 @@
 #include "game/types/Sprite.h"
 #include "game/types/CupSide.h"
 #include "game/types/clFlowProcess.h"
+#include "game/types/FlowTileState.h"
 
 /* One cup icon: its animation state machine (TickSlot). */
 struct CupSlot {

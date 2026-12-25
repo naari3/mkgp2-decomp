@@ -227,7 +227,7 @@ clFlowRound::clFlowRound() {
     self->unlocked = 0;
     base = self->mode == 1 ? 4 : 0;
     for (i = 0; i < 4; i++) {
-        self->slots[i].state = 0;
+        self->slots[i].state = TILE_NONE;
         self->slots[i].step = 0;
         self->slots[i].frame = 0;
         self->slots[i].spr = 0;
@@ -241,7 +241,7 @@ clFlowRound::clFlowRound() {
         } else {
             self->slots[i].variant = 2;
         }
-        self->SetTileState(i, 1);
+        self->SetTileState(i, TILE_APPEAR);
     }
     self->round = 0;
     self->nextScene = -1;
@@ -393,7 +393,7 @@ int clFlowRound::Update() {
             this->mirrorLabelAlpha = t;
         }
         if (this->phaseTimer == 30) {
-            this->SetTileState(this->round, 4);
+            this->SetTileState(this->round, TILE_SELECTED);
             FlowTimer_Set(this->timeLeft);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
@@ -421,8 +421,8 @@ int clFlowRound::Update() {
             }
         }
         if (prev != this->round) {
-            this->SetTileState(prev, 2);
-            this->SetTileState(this->round, 4);
+            this->SetTileState(prev, TILE_UNSELECTED);
+            this->SetTileState(this->round, TILE_SELECTED);
             PlaceArrows(this);
             SetTitle(this, this->round);
             PlaySelectChangeSE();
@@ -441,9 +441,9 @@ int clFlowRound::Update() {
         if (next != -1) {
             for (int i = 0; i < 4; i++) {
                 if (i == this->round) {
-                    this->SetTileState(i, 5);
+                    this->SetTileState(i, TILE_CHOSEN);
                 } else {
-                    this->SetTileState(i, 3);
+                    this->SetTileState(i, TILE_DISMISS);
                 }
             }
             Sprite_Destroy(this->spr28, 1);
@@ -483,7 +483,7 @@ int clFlowRound::Update() {
         if (this->phaseTimer == 45) {
             this->sprF0->SetupAnim(0xC7, 1, 0);
             Sprite_SetAnimParam(this->sprF0, 0x1AD4, 0x1AE4);
-            this->SetTileState(this->round, 6);
+            this->SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
             if (this->title != 0 && this->titleState == 1) {
                 this->titleState = 2;
@@ -671,30 +671,30 @@ static int CheckDecide(clFlowRound *self) {
 extern "C" {
 int clFlowRound::SetTileState(int index, int state) {
     RoundSlot *slot = &this->slots[index];
-    if (state == 1) { if (slot->state != 0) return 0; }
-    else { if (slot->state == 0) return 0; }
+    if (state == TILE_APPEAR) { if (slot->state != TILE_NONE) return 0; }
+    else { if (slot->state == TILE_NONE) return 0; }
     slot->state = state;
     slot->step = 0;
     slot->frame = 0;
     switch (state) {
-    case 1:
+    case TILE_APPEAR:
         CreateTile(this, index, 0, 0.0f, 0.7f);
         break;
-    case 2:
+    case TILE_UNSELECTED:
         CreateTile(this, index, 15, 0.0f, 0.7f);
         slot->spr->SetFlag(1);
         break;
-    case 3:
+    case TILE_DISMISS:
         CreateTile(this, index, 12, 0.0f, 0.7f);
         break;
-    case 4:
+    case TILE_SELECTED:
         CreateTile(this, index, 9, 10.0f, 1.0f);
         slot->spr->SetFlag(1);
         break;
-    case 5:
+    case TILE_CHOSEN:
         CreateTile(this, index, 6, 10.0f, 1.0f);
         break;
-    case 6:
+    case TILE_LEAVE:
         CreateTile(this, index, 3, 0.0f, 0.7f);
         break;
     }
@@ -741,7 +741,7 @@ static void UpdateTile(clFlowRound *self, int j) {
 
     if (slot->spr != 0 && slot->spr->AdvanceAnim(0.0165f) != 1) {
         switch (slot->state) {
-        case 1:
+        case TILE_APPEAR:
             if (slot->step == 0) {
                 slot->frame++;
                 slot->spr->x = (640.0f + g_roundTilePos[j].x) - (640.0f * (float)slot->frame) / 12.0f;
@@ -751,14 +751,14 @@ static void UpdateTile(clFlowRound *self, int j) {
                 }
             }
             break;
-        case 5:
+        case TILE_CHOSEN:
             CreateTile(self, j, 0, 15.0f, 1.0f);
             slot->spr->SetFlag(1);
             break;
-        case 3:
-        case 6:
+        case TILE_DISMISS:
+        case TILE_LEAVE:
             Sprite_Destroy(slot->spr, 1);
-            slot->state = 0;
+            slot->state = TILE_NONE;
             slot->spr = 0;
             break;
         }
