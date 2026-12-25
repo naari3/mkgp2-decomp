@@ -7212,6 +7212,11 @@ Two spellings with the same meaning that replaced a function pragma
   `int` is. `SwitchTest_Page` had propagation off for this reason alone; the
   three pedal readings are `s32`.
 
+- The same holds for struct members. With `MsgPopupState`'s two members as
+  `s32`, `clMnPopupManager_Update` matches in its plain form (state read by
+  name, the open flag inside the helper), where 90 forms with `int` members
+  did not. Try the member types in the header, not only the locals.
+
 So before keeping a pragma or a register mark, try both `int` and `s32` for
 each local, and both forms of each zero test. `tools/helpers/spell.py` does
 that and a dozen similar rewrites over a function and its helpers.
