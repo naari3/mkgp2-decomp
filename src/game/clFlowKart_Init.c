@@ -76,6 +76,7 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 
 
 void SpriteHandle_DrawAllLayersThunk2();
@@ -183,10 +184,7 @@ clFlowKart::clFlowKart() {
     character = g_characterId;
     SetupDrivers(character);
     if (MenuInput_Get()) {
-        InputState* controller = MenuInput_Get();
-        controller->enabled = 1;
-        controller->held = 0;
-        controller->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     FlowTimer_Set((-1.0f));
     FlowGuide_Open(0x1ae2);
@@ -211,11 +209,7 @@ clFlowKart::clFlowKart() {
 clFlowKart::~clFlowKart() {
     DestroyRumbleController();
     if (MenuInput_Get() != 0) {
-        InputState *state = MenuInput_Get();
-
-        state->enabled = 0;
-        state->held = 0;
-        state->edge = 0;
+        MenuInput_SetEnabled(0);
     }
     FlowTimer_Set((-1.0f));
     Sprite_Destroy(sprites[0], 1);

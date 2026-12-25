@@ -32,6 +32,7 @@ inline C8SpriteBox::C8SpriteBox() {
 extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
 }
@@ -329,10 +330,7 @@ clFlowTaPlease::~clFlowTaPlease() {
             delete (char *)texts[i];
         }
     }
-    InputState *input = MenuInput_Get();
-    input->enabled = 0;
-    input->held = 0;
-    input->edge = 0;
+    MenuInput_SetEnabled(0);
 }
 
 extern "C" {

@@ -24,6 +24,7 @@ extern int g_figurePeerAnimIds[];
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 }
 
 extern "C" {
@@ -58,19 +59,13 @@ clFlowFigure::clFlowFigure() {
     SetRumbleOutput(1, 1);
     Sprite_SetAnimParam(sprites[1], 0x1B18, g_figurePeerAnimIds[peerCount]);
     if (MenuInput_Get()) {
-        InputState *input = MenuInput_Get();
-        input->enabled = 1;
-        input->held = 0;
-        input->edge = 0;
+        MenuInput_SetEnabled(1);
     }
 }
 
 clFlowFigure::~clFlowFigure() {
         if (MenuInput_Get()) {
-            InputState *input = MenuInput_Get();
-            input->enabled = 0;
-            input->held = 0;
-            input->edge = 0;
+            MenuInput_SetEnabled(0);
         }
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);

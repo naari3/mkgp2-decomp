@@ -1661,6 +1661,13 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## MenuInput_SetEnabled (12-25 01:40Z, fable thread)
+
+Inline functions only. clCSSceneChangeSingle.cpp's `SetInput` is gone;
+it and 18 more flow and menu units call `MenuInput_SetEnabled` from
+game/MenuInputEnable.h. Of them the port patches only clFlowEntry.cpp,
+whose patch fails on the same three hunks as before.
+
 ## Item hit inlines (12-25 01:10Z, fable thread)
 
 No function renamed. 49 item units call `Item_HitOn` / `Item_HitOff`

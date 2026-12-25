@@ -32,6 +32,7 @@ extern "C" {
 extern InputState *g_pInputState;
 #include "game/SpriteHandle.h"
 #include "game/MenuInput.h"
+#include "game/MenuInputEnable.h"
 void SetSyncTarget(int target);
 }
 
@@ -81,10 +82,7 @@ clFlowClass::clFlowClass() {
         SetPos(extra, 320.0f, 374.0f);
     }
     if (MenuInput_Get()) {
-        InputState *in = MenuInput_Get();
-        in->enabled = 1;
-        in->held = 0;
-        in->edge = 0;
+        MenuInput_SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);
@@ -109,10 +107,7 @@ extern unsigned char *SyncSlot_GetRecv(void);
 clFlowClass::~clFlowClass() {
         EndScreenFade(1);
         if (MenuInput_Get()) {
-            InputState *in = MenuInput_Get();
-            in->enabled = 0;
-            in->held = 0;
-            in->edge = 0;
+            MenuInput_SetEnabled(0);
         }
         FlowTimer_Set((-1.0f));
         DestroyRumbleController();
@@ -379,10 +374,7 @@ int clFlowClass::TickConfirm() {
     if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         if (MenuInput_Get()) {
-            InputState *input = MenuInput_Get();
-            input->enabled = 0;
-            input->held = 0;
-            input->edge = 0;
+            MenuInput_SetEnabled(0);
         }
         if (this->selection == 0) g_ccClass = CCCLASS_50;
         if (this->selection == 1) g_ccClass = CCCLASS_100;

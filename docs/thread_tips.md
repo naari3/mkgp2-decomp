@@ -7041,6 +7041,31 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## MenuInput_SetEnabled; a new inline in a widely included header (12-25 01:40Z, fable thread)
+
+- `InputState *in = MenuInput_Get(); in->enabled = N; in->held = 0;
+  in->edge = 0;` stood in 18 flow and menu units (33 places) and as a
+  `SetInput` inline in clCSSceneChangeSingle.cpp. All call
+  `MenuInput_SetEnabled(N)` from game/MenuInputEnable.h now, same
+  objects. CardSetupFlowDraw.cpp's `SetInput` differs with it and stays.
+- The inline was first added to game/MenuInput.h itself. Every raw
+  object stayed the same, but FlowScene.h and other headers include
+  MenuInput.h, so the @N names of about 80 units moved, and after
+  tools/fix_at_keys.py on all of them the image still linked 2 KB short
+  (2020 data keys misplaced). Do not add an inline to a header that
+  other headers include: give it a header of its own that only the
+  users include. With that the usual fix_at_keys / data_key_check /
+  extab_renumber round was enough.
+- Never run `tools/data_key_check.py --write` when the link before it
+  did not give the right main.dol: it reads main.elf and moves keys to
+  wherever the wrong image has them. Restore the json and find the cause
+  first.
+- 12-25: the eight pragma marks of this thread's share
+  (clCSResultChallenge, clMnYesNoWindow, EnmyFaceEffect with either
+  pragma alone, clNormal3D, CollisionFile, VolumeCalibration,
+  WarpDashMgr, cLNormal3DWrap) were compiled again without their
+  pragma on today's tree: all still differ.
+
 ## Item hit inlines (12-25 01:10Z, fable thread)
 
 - game/ItemHitInline.h: `Item_HitOff(item)` is
