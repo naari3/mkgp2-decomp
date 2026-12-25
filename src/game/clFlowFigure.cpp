@@ -23,6 +23,7 @@ extern int g_figurePeerAnimIds[];
 #include "game/CreditMgr.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/MenuInput.h"
 }
 
 extern "C" {
@@ -35,7 +36,6 @@ extern int g_figurePeerAnimIds[];
 
 }
 
-static inline InputState *input_state() { return SINGLETON_INSTANCE(g_pInputState); }
 
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(6);
@@ -57,8 +57,8 @@ clFlowFigure::clFlowFigure() {
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
     Sprite_SetAnimParam(sprites[1], 0x1B18, g_figurePeerAnimIds[peerCount]);
-    if (input_state()) {
-        InputState *input = input_state();
+    if (MenuInput_Get()) {
+        InputState *input = MenuInput_Get();
         input->enabled = 1;
         input->held = 0;
         input->edge = 0;
@@ -66,8 +66,8 @@ clFlowFigure::clFlowFigure() {
 }
 
 clFlowFigure::~clFlowFigure() {
-        if (input_state()) {
-            InputState *input = input_state();
+        if (MenuInput_Get()) {
+            InputState *input = MenuInput_Get();
             input->enabled = 0;
             input->held = 0;
             input->edge = 0;
@@ -170,7 +170,7 @@ int AttractJoin_Poll(void *figure) {
     if (player->IsHeld(0x400)) SetRumbleMode(1, 1, 1);
     unsigned char pressed = 0;
     if (self->inputDelay != 0) self->inputDelay--;
-    else if (GetInput()->held == 1) pressed = 1;
+    else if (MenuInput_Get()->held == 1) pressed = 1;
     if (g_noCreditAtTitle == 0) {
         if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) pressed = 1;
     }

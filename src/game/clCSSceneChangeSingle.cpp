@@ -18,14 +18,12 @@ extern "C" {
 #include "game/clGame.h"
 extern InputState *g_pInputState;
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 }
 
-static inline InputState *GetInput() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
 
 static inline void SetInput(unsigned char en) {
-    InputState *in = GetInput();
+    InputState *in = MenuInput_Get();
     in->enabled = en;
     in->held = 0;
     in->edge = 0;
@@ -56,7 +54,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     x14 = 1;
     panel = 0;
     panel = new FlowPanel;
-    if (GetInput()) {
+    if (MenuInput_Get()) {
         SetInput(1);
     }
 }
@@ -70,7 +68,7 @@ clCSSceneChangeSingle::~clCSSceneChangeSingle() {
         delete panel;
         panel = 0;
     }
-    if (GetInput()) {
+    if (MenuInput_Get()) {
         SetInput(0);
     }
 }
@@ -83,7 +81,7 @@ void clCSSceneChangeSingle::Update() {
         done = 1;
         return;
     }
-    bool pressed = GetInput()->held == 1;
+    bool pressed = MenuInput_Get()->held == 1;
     switch (state) {
     case 0:
         clFlowKart_SetupTextLayout(panel, 0xf);

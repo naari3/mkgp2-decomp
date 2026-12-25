@@ -160,9 +160,6 @@ extern unsigned char PreloadResource(int id);
 
 #include "game/types/InputState.h"
 
-static inline InputState *GetInput(void) {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
 
 #include "game/types/clFlowProcess.h"
 
@@ -238,6 +235,7 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 /* clFlowChara_Destructor (0x801C4CA4): character select flow teardown. */
 
 #include "game/types/VObj.h"
+#include "game/MenuInput.h"
 /* clFlowChara as its destructor sees it: arrowsAndStats are leftArrow,
  * rightArrow and stats[3]. */
 
@@ -363,10 +361,10 @@ clFlowChara::clFlowChara() {
     resCtrl.y = 276.0f;
     resCtrl.z = 1.0f;
     {
-        InputState *in = GetInput();
+        InputState *in = MenuInput_Get();
 
         if (in != 0) {
-            in = GetInput();
+            in = MenuInput_Get();
             in->enabled = 1;
             in->held = 0;
             in->edge = 0;
@@ -381,7 +379,7 @@ clFlowChara::clFlowChara() {
 clFlowChara::~clFlowChara() {
     int i;
 
-    if ((g_pInputState == 0 ? 0 : g_pInputState) != 0) {
+    if (MenuInput_Get() != 0) {
         InputState *in;
         if ((in = g_pInputState) == 0) {
             in = 0;
@@ -527,9 +525,9 @@ int clFlowChara::Update()
         }
         break;
     case 2:
-        if (GetInput()) {
+        if (MenuInput_Get()) {
             int previous = self->selection;
-            InputState *in = GetInput();
+            InputState *in = MenuInput_Get();
             self->selection += in->dir;
             if (self->selection > 12) self->selection = 0;
             if (self->selection < 0) self->selection = 12;

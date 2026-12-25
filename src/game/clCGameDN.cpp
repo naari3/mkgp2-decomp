@@ -627,10 +627,8 @@ void KartMovement_ResetOnTimeout(KartDriver *driver);
 }
 
 #include "game/MathInline.h"
+#include "game/singleton/ScreenEffect.h"
 
-static inline clScreenEffect *getTransition() {
-    return SINGLETON_INSTANCE(g_screenEffect);
-}
 
 static inline float Wave(const JDCamera *c) {
     return LUT_Sine(0.017453292f * c->t);
@@ -773,7 +771,7 @@ int clCGameDN::Update() {
     hud->FrameUpdate();
     UpdateTimer(timer);
     RumbleUpdate();
-    TransitionEffect_Tick(getTransition());
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (g_raceEnded == 1) {
         if (endDelay > 0) {
             endDelay--;
@@ -824,20 +822,13 @@ struct ItemBoxManager;
 extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/CourseEnvironment.h"
+#include "game/singleton/ItemBoxManager.h"
+#include "game/singleton/DrawManager.h"
 void HSD_StateInvalidate(int state);
 }
 
-static inline clDrawManager *GetDrawMan() {
-    return SINGLETON_INSTANCE(g_drawManager);
-}
 
-static inline clScreenEffect *GetTransition() {
-    return SINGLETON_INSTANCE(g_screenEffect);
-}
 
-static inline clItemBoxManager *GetItemBoxMan() {
-    return SINGLETON_INSTANCE(g_itemBoxManager);
-}
 
 static inline void DrawDigit(LandingGrid *d, GridCell *g) {
     GridCell *h = g;
@@ -858,8 +849,8 @@ static inline void DrawDigit(LandingGrid *d, GridCell *g) {
 void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(GetDrawMan());
-            clDrawMan_SetMaxClipZ(GetDrawMan(), 2000.0f);
+            clDrawMan_Buckets_Reset(DrawManager_Get());
+            clDrawMan_SetMaxClipZ(DrawManager_Get(), 2000.0f);
             TransparentDraw_SortAndDispatch();
             scene->DebugFlush();
             SceneFog_Apply();
@@ -867,15 +858,15 @@ void clCGameDN::Draw() {
             Object_RenderJObjIfWithinRange(lakitu);
             env->RenderObjects_Timed();
             itemSlot->Draw();
-            clItemBoxManager_Draw(GetItemBoxMan());
+            clItemBoxManager_Draw(ItemBoxManager_Get());
             env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(GetDrawMan());
-            clDrawMan_Buckets_Dispatch(GetDrawMan());
+            clDrawMan_EndFrame_NoOp(DrawManager_Get());
+            clDrawMan_Buckets_Dispatch(DrawManager_Get());
             env->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(GetTransition(), 2);
-            TransitionEffect_RenderPass(GetTransition(), 4);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
@@ -893,7 +884,7 @@ void clCGameDN::Draw() {
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(GetTransition(), 1);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
         HSD_StateInvalidate(0x7F);
     }
 }

@@ -258,6 +258,7 @@ unsigned char PreloadResource(int id);
 #include "game/clGame.h"
 void ResCtrl_Clear(ResCtrl *);
 #include "game/CourseUiTables.h"
+#include "game/MenuInput.h"
 }
 
 static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
@@ -375,8 +376,8 @@ clFlowCourse::clFlowCourse() {
     for (int i = 0; i < 4; i++) icons[i] = new CourseIcon(i);
     banner = new CourseBanner;
     if (g_ccClass == CCCLASS_50 && g_gameMode == GAMEMODE_VS) firstHalfOnly = 1;
-    if (SINGLETON_INSTANCE(g_pInputState)) {
-        InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    if (MenuInput_Get()) {
+        InputState *input = MenuInput_Get();
         input->enabled = 1;
         input->held = 0;
         input->edge = 0;
@@ -394,8 +395,8 @@ enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
-    if (SINGLETON_INSTANCE(g_pInputState)) {
-        InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    if (MenuInput_Get()) {
+        InputState *input = MenuInput_Get();
         input->enabled = 0;
         input->held = 0;
         input->edge = 0;

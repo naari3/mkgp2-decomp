@@ -98,7 +98,7 @@ extern void __dt__15clCGameCoinBaseFv();
 struct HSD_JObj *Object_GetFirstChildJObj(struct clNormal3D *o, struct HSD_JObj *target);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-void Object_SetJObjPositionVec(struct clNormal3D *o, struct Vec *v);
+void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 void Object_SetJObjRotationY(struct clNormal3D *o, float r);
 #include "game/Terrain.h"
 
@@ -303,6 +303,9 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
 #include "game/StrPcbDevice.h"
+#include "game/singleton/ScreenEffect.h"
+#include "game/singleton/ItemBoxManager.h"
+#include "game/singleton/DrawManager.h"
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
@@ -627,7 +630,7 @@ int clCGameDK::Update()
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     NkUpdateIcons(icons);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (g_raceEnded == 1) {
         if (x38 > 0) {
             x38--;
@@ -673,8 +676,8 @@ void clCGameDK::Draw()
         return;
     }
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_SetMaxClipZ(SINGLETON_INSTANCE(g_drawManager), 2000.0f);
+        clDrawMan_Buckets_Reset(DrawManager_Get());
+        clDrawMan_SetMaxClipZ(DrawManager_Get(), 2000.0f);
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         SceneFog_Apply();
@@ -683,22 +686,22 @@ void clCGameDK::Draw()
         input->RenderObjects_Timed();
         NokoNoko_Render();
         shots->Draw();
-        clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
+        clItemBoxManager_Draw(ItemBoxManager_Get());
         input->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         water->Draw();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         input->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
     HSD_StateInvalidate(0x7f);
 }

@@ -87,7 +87,7 @@ void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
 
-extern void Object_GetJObjPositionVec(struct clNormal3D *obj, Vec *out);
+extern int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern unsigned int TornadoEffect_bss_806D10A8;

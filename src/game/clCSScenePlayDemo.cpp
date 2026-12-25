@@ -193,20 +193,20 @@ void DemoRace::Draw() {
             }
             g_carObjects[0]->Render(0);
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(BoxManager());
+            clItemBoxManager_Draw(ItemBoxManager_Get());
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
             this->environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(Transition(), 5);
-            TransitionEffect_RenderPass(Transition(), 3);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 3);
             if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawUIHelperIfActive();
-            TransitionEffect_RenderPass(Transition(), 2);
-            TransitionEffect_RenderPass(Transition(), 4);
-            TransitionEffect_RenderPass(Transition(), 6);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 6);
             this->scene->Render();
             HSD_LObjDeleteCurrentAll(0);
         }
-        TransitionEffect_RenderPass(Transition(), 1);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
         if (this->fade > 0.0f) {
             DebugDraw_ScreenFill(this->scene, 0, 0, 0, (int)(255.0f * this->fade), 0, 1.0f);
         }
@@ -285,7 +285,7 @@ unsigned char DemoRace::Tick() {
             }
         }
     }
-    TransitionEffect_Tick(Transition());
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
@@ -316,7 +316,7 @@ unsigned char DemoRace::Tick() {
             g_lapChangePending = 0;
         }
     }
-    clItemBoxManager_Update(BoxManager());
+    clItemBoxManager_Update(ItemBoxManager_Get());
     CoinSystem_TimedUpdate();
     if (g_weatherSystem) g_weatherSystem->Update();
     if (this->time > 0.0f) this->time -= 1.0f;

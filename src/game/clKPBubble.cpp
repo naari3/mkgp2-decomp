@@ -33,7 +33,7 @@ void DebugPrintf(const char *, ...);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 
 #include "game/Cull_SphereInFrustum.h"
-void Object_SetJObjPositionVec(struct clNormal3D *, Vec3f *);
+void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 void Object_SetJObjRotationX(struct clNormal3D *, float);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);

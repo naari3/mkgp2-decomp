@@ -354,9 +354,7 @@ extern clRankLog *g_rankLog;
 extern PlayerData g_playerData;
 extern unsigned char get_title_result(clRankLog *t, int *a, int *b, int *c);
 
-static inline clRankLog *TitleTracker_Get(void) {
-    return SINGLETON_INSTANCE(g_rankLog);
-}
+#include "game/singleton/RankLog.h"
 
 int has_title_changed(void) ;
 }
@@ -370,13 +368,8 @@ extern "C" {
 #include "game/CreditMgr.h"
 extern InputState *g_pInputState;
 
-static inline InputState *PopupInput_Get() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
+#include "game/MenuInput.h"
 
-static inline InputState *PopupInput_Peek() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
 
 void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 }
@@ -496,7 +489,7 @@ static inline unsigned char RSDetail_Done(ChoicePanel *d) {
 }
 
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
-    clRankLog *t = TitleTracker_Get();
+    clRankLog *t = RankLog_Get();
     if (s->titleChanged == 1 && t && get_title_result(t, &s->title, &s->rank, &s->character) == 1) {
         g_playerData.title = s->title;
         g_playerData.titleParam = s->rank;

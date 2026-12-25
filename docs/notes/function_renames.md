@@ -1628,6 +1628,46 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Singleton accessors folded (12-25 00:05Z, fable thread)
+
+Inline functions only; no symbol changed. Per-unit and per-header copies
+were removed and their calls renamed to the shared accessor:
+
+| old names (file-local inlines) | now | header |
+|---|---|---|
+| `GetInput`, `input_state`, `input`, `C8GetInput`, `PopupInput_Get`, `PopupInput_Peek` | `MenuInput_Get` | game/MenuInput.h |
+| `GetRankLog`, `TitleStats`, `VsTitleStats`, `RankingTitleSource`, `CoinRankLog`, `TitleTracker_Get` | `RankLog_Get` | game/singleton/RankLog.h |
+| `Transition`, `getTransition`, `GetTransition` | `ScreenEffect_Get` | game/singleton/ScreenEffect.h |
+| `ItemBoxMgr`, `GetItemBoxMan`, `BoxManager` | `ItemBoxManager_Get` | game/singleton/ItemBoxManager.h |
+| `DrawMan`, `GetDrawMan` | `DrawManager_Get` | game/singleton/DrawManager.h |
+
+`GetInput` still exists in clFlowCard.cpp (a different inline) and in
+clCSSceneAccoladeTA_types.h. Written-out `SINGLETON_INSTANCE(g_...)`
+reads of these five globals became the accessor call in the same units.
+Of the units the port patches, CoinChallenge.cpp, DrawEffectKartFx.c,
+TaMode_FrameUpdate.cpp, clFlow.cpp, clFlowEntry.cpp and clGameBattle.cpp
+fail on the same number of hunks as before (2, 3, 2, 3, 3, 2);
+clCSScenePlayDemo.cpp, clFlowItem.cpp and clFlowTitle.cpp still apply.
+No patch names one of the old accessors.
+
+## Input quantizing inline folded (12-25 00:10Z, fable thread)
+
+Inline functions only. `QuantizeBroadcastInput` (PCBCheck.c),
+`CoinQuantize` (clCGameKP.cpp), `VsQuantizeInput` (clGameBattle.cpp) and
+the `QuantizeInput` copies of RaceScene_RenderPass.cpp and
+TaMode_FrameUpdate_private.h are one `QuantizeInput` in
+game/QuantizeInput.h. Port patches: PCBCheck.c still applies,
+clGameBattle.cpp and TaMode_FrameUpdate.cpp fail on the same two hunks
+each as before; no patch names an old helper.
+
+## Joint tree accessor copies folded (12-25 00:08Z, fable thread)
+
+Inline functions only. ShadowTree.cpp `JObjChild` / `JObjNext` /
+`JObjParent` and miyazakishare/DListUtil.c `GetChild__DList_Bounds` /
+`GetNext__DList_Bounds` / `GetParent__DList_Bounds` are gone; both call
+`HSD_JObjGetChild` / `HSD_JObjGetNext` / `HSD_JObjGetParent` from
+game/JObjNav.h. The port patches neither file.
+
 ## By-value helpers moved to include/game/byvalue/ (12-24 23:05Z, fable thread)
 
 No function was renamed or moved. 60 units under src/game lost their own
@@ -2945,3 +2985,5 @@ callers stay void *.
 2026-12-24 (lane 1): one prototype form for GetTextureByIdAndLang (10 files), clNormal3D_SetAnimLoop (`int (clNormal3D *, float, clNormal3D *source, float, float, float)`, 22 files incl. clNormal3D.h; the old third parameter `int`), GetDisplayBufferIndex (8; KartChoiceFinish's `signed char` and clEnemyFace.h's one-argument view are needed). Object_SetJObjPositionVec's definition takes `Vec *` (was `float *`); clNormal3D.h keeps `void *` because TransitionEffect sees dolphin's anonymous Vec.
 
 2026-12-24 (lane 1): one prototype form, the definition's: Object_RenderJObjTree (`int`, 39 files), clNormal3D_Exec (`int`, 23), Object_SetColorAlphaOnly (`(clNormal3D *, float, void *model)`, 14; clNormal3D.h, clWCBlossom and Cave16ACtor keep `int`, which a caller needs).
+
+2026-12-24 (lane 1): one prototype form, the definition's: JObj_Hide (`unsigned int flags`), ObjectTree_BlendOrCopy_Timed (last parameter `HSD_JObj *blend`), Object_GetJObjPositionVec (`int (clNormal3D *, Vec *)`; the definition took `float *`), Object_SetJObjPositionVec (`(clNormal3D *, Vec *)`; clKPChara and clWCYukinko keep `const Vec3f *` (a `const` parameter in the definition adds an anonymous object to clNormal3D.cpp), cLNormal3DWrap passes its float[3] and keeps `float *`). clNormal3D.h keeps `void *` for both (a `struct Vec *` there breaks the host build, where Vec is dolphin's anonymous typedef).

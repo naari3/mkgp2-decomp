@@ -9,7 +9,7 @@
 extern "C" {
 #include "game/clGame.h"
 void DebugPrintf(const char *, ...);
-void Object_GetJObjPositionVec(struct clNormal3D *, Vec3f *);
+int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 #include "game/Cull_SphereInFrustum.h"
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void __assert(char *, int, char *);

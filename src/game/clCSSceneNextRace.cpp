@@ -42,6 +42,7 @@ void RankLog_OnRoundComplete(clRankLog *);
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
 #include "game/types/clCSPartsYNWindow.h"
+#include "game/singleton/RankLog.h"
 
 struct clCSPartsYNWindowNR;
 static inline unsigned char HasNoCredits(const clCSPartsYNWindowNR *panel);
@@ -113,7 +114,7 @@ finish:
     if (s->GetCursor() == 0) {
         if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
             g_continueChosen = 1;
-            clRankLog *t = SINGLETON_INSTANCE(g_rankLog);
+            clRankLog *t = RankLog_Get();
             if (t) {
                 t->ResetRaceStagingState();
                 RankLog_OnRoundComplete(t);

@@ -39,7 +39,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         } else {
             state = 3;
             g_cardMode = SelectCardMode(cfg);
-            if (GetInput() == 0) {
+            if (MenuInput_Get() == 0) {
                 CreateInputState();
             }
             if (!clStream_IsPlaying(BGM_SYS_SLT)) {
@@ -80,7 +80,7 @@ void clMnSystem::Destroy() {
 }
 
 void clMnSystem::Update() {
-    if (GetInput()) {
+    if (MenuInput_Get()) {
         InputState *in = g_pInputState;
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(in));
     }
@@ -140,8 +140,8 @@ void clMnSystem::StartTask(int st) {
             DemoFlow_ResetTwoFlags();
             break;
         case 3:
-            if (GetInput()) {
-                InputState *in = GetInput();
+            if (MenuInput_Get()) {
+                InputState *in = MenuInput_Get();
                 in->enabled = 1;
                 in->held = 0;
                 in->edge = 0;
@@ -175,7 +175,7 @@ void clMnSystem::OnTaskDone(int st) {
         case 0:
             CreditHud_Load();
             ServiceMode_UpdateScheduleGate();
-            if (GetInput() == 0) {
+            if (MenuInput_Get() == 0) {
                 CreateInputState();
             }
             if (clMnSetting_GetInstance()->standalone) {
@@ -511,7 +511,7 @@ void clMnSystem01Single::Draw() {
 clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);
     clMnLabel_Add(0);
-    if (GetInput() == 0) {
+    if (MenuInput_Get() == 0) {
         CreateInputState();
     }
     if (ServiceEnable_Get() && !ServiceValue_Get()) {

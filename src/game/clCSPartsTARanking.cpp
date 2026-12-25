@@ -150,6 +150,7 @@ int Glyph_GetLargeResource(unsigned short part);
 int Glyph_GetNormalResource(unsigned short ch);
 #include "game/RankLog.h"
 #include "game/CourseUiTables.h"
+#include "game/singleton/RankLog.h"
 }
 
 using namespace std;
@@ -230,7 +231,7 @@ void clCSPartsTARanking::Show() {
     this->visible = 1;
     title = "";
     PanelItem *item = 0;
-    mgr = SINGLETON_INSTANCE(g_rankLog);
+    mgr = RankLog_Get();
     rank = TaRecord_GetLastInsertedRank();
     y = 90.0f;
     for (row = 0; row < 10; row++) {

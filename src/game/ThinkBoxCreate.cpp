@@ -720,9 +720,6 @@ extern GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
 extern int abs(int);
 extern float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *, int, float, float);
 extern void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *, int);
-static inline void GPSetSpeed(struct clEnemyThink *ctrl, float min, float max) {
-    KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
-}
 static inline void GPInitialSpeed(int kart) {
     struct clEnemyThink *ctrl = Read_U32[kart];
     int cup = g_cupId;
@@ -732,7 +729,7 @@ static inline void GPInitialSpeed(int kart) {
     float scale = EnemyParam_GetKartSpeedScales()[kart];
     min *= scale;
     max *= scale;
-    GPSetSpeed(ctrl, min, max);
+    SetSpeed(ctrl, min, max);
 }
 static inline float GPLapBonus(struct clEnemyThink *ctrl, int kart) {
     int lap;
@@ -863,7 +860,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         min += bonus;
         max += bonus;
         AI_UpdateItemUseLogic(this, kart);
-        GPSetSpeed(ctrl, min, max);
+        SetSpeed(ctrl, min, max);
     }
 }
 /* ASSUMED function boundaries: FollowBonusFar and FollowBonusNear. The float
@@ -1237,9 +1234,6 @@ extern "C" {
 /* s32 (long) in the original: the int conversion of the cup and round
  * reads keeps them in their own registers without opt_propagation off. */
 
-static inline void PairSetSpeed(struct clEnemyThink *ctrl, float min, float max) {
-    KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
-}
 extern void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *, int);
 static inline float PairLapBonus(struct clEnemyThink *ctrl, int kart, int rank, int lap) {
     int difference = AI_GetLapDifference(ctrl);
@@ -1285,7 +1279,7 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
         scale = *(float *)((char *)EnemyParam_GetKartSpeedScales() + scaleOffset);
         imin *= scale;
         imax *= scale;
-        PairSetSpeed(ictrl, imin, imax);
+        SetSpeed(ictrl, imin, imax);
     } else {
         ctrl = Read_U32[kart];
         record = &g_aiPairRecords[kart];
@@ -1321,7 +1315,7 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
         bonus = record->speedBonus;
         min += bonus;
         max += bonus;
-        PairSetSpeed(ctrl, min, max);
+        SetSpeed(ctrl, min, max);
     }
 }
 }
@@ -1499,9 +1493,6 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
 /* ==== game/AI_CalcVSTargetSpeed.c (0x801e93ac) ==== */
 extern "C" {
 
-static inline void VSSetSpeed(struct clEnemyThink *ctrl, float min, float max) {
-    KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
-}
 static inline void Speed(clEnemyThinkBoxVScli *self, int kart) {
     int round;
     float max;
@@ -1529,7 +1520,7 @@ static inline void Speed(clEnemyThinkBoxVScli *self, int kart) {
         scale = *(float *)((char *)EnemyParam_GetKartSpeedScales() + scaleOffset);
         imin *= scale;
         imax *= scale;
-        VSSetSpeed(ictrl, imin, imax);
+        SetSpeed(ictrl, imin, imax);
     } else {
         ctrl = Read_U32[kart];
         record = &g_aiPairRecords[kart];

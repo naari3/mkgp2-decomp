@@ -18,7 +18,7 @@ void clCSSceneGetRace::Update() {
         return;
     }
     bool pressed = false;
-    if (GetInput()->held == 1) {
+    if (MenuInput_Get()->held == 1) {
         pressed = true;
     }
     switch (state) {

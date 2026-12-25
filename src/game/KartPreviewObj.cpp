@@ -52,9 +52,9 @@ extern "C" {
 struct HSD_JObj;
 struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
 struct HSD_JObj;
-void JObj_Hide(struct clNormal3D *obj, struct HSD_JObj *part, int flag);
+void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *part, int flag);
-void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, struct HSD_JObj *a, struct HSD_JObj *b, float t, struct HSD_JObj *c);
+void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 void Object_StartAnim(struct clNormal3D *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
 int clNormal3D_Exec(struct clNormal3D *self);

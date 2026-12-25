@@ -45,7 +45,7 @@ extern PlayerData g_playerData;
 
 
 unsigned char PreloadResource(int id);
-void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, float);
+void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
 
 
 void ResCtrl_Clear(ResCtrl *);

@@ -191,6 +191,7 @@ void HitMessageOverlay_Init();
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
 #include "game/clEnemyParam.h"
+#include "game/singleton/RankLog.h"
 long long OSGetTime(void);
 
 /* Small getters: their results are inline temps, numbered above every optimizer
@@ -236,7 +237,7 @@ void VSMode_Init(void* self_)
             table[g_vsMyPcb].hdr.bytes.head.role)
             ++peers;
     if (peers == 4 && g_isCommHost == 1)
-        TitleTracker_OnRaceStart_Stub(g_rankLog == 0 ? 0 : g_rankLog);
+        TitleTracker_OnRaceStart_Stub(RankLog_Get());
     ProcessSystemTick("OK master or slave");
     DebugPrintf("MY_PCB %d master %d ENEMY MAX %d\n", g_vsMyPcb, g_vsMasterPcb, peers);
     signed char* packet = (signed char*)SyncSlot_GetRecv();
@@ -650,17 +651,12 @@ void HitMessageOverlay_FrameUpdate(void);
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
+#include "game/singleton/ScreenEffect.h"
+#include "game/singleton/ItemBoxManager.h"
+#include "game/QuantizeInput.h"
 }
 
-static inline clRankLog *VsTitleStats(void)
-{
-    return SINGLETON_INSTANCE(g_rankLog);
-}
 
-static inline float VsQuantizeInput(float v)
-{
-    return (float)(int)(10000.0f * v) / 10000.0f;
-}
 
 /* both sides seed their random streams from the byte the host sent */
 static inline void VsSeedRandom(void)
@@ -802,7 +798,7 @@ int clGameBattle::Update()
     if (g_currentSceneState == 0x2D) {
         if (IsSyncReached()) {
             DebugPrintf("---RANKING -------------------------------------\n");
-            stats = VsTitleStats();
+            stats = RankLog_Get();
             if (stats != 0) {
                 int pos = g_finalRacePosition;
                 if (!g_raceEnded) {
@@ -964,7 +960,7 @@ int clGameBattle::Update()
         }
 
         if (i == g_vsMyPcb) {
-            g_carObjects[i]->ApplyInputAI(started, accel, VsQuantizeInput(pad->GetSteering()), steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, accel, QuantizeInput(pad->GetSteering()), steer, brake);
         } else {
             g_carObjects[i]->ApplyInputAI(started, accel, accel, steer, brake);
         }
@@ -1001,13 +997,13 @@ int clGameBattle::Update()
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(g_playerRenderObj, &a, &b) == 1) {
             reverseFlag->SetState(1);
-            stats = VsTitleStats();
+            stats = RankLog_Get();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
             }
         } else {
             reverseFlag->SetState(0);
-            stats = VsTitleStats();
+            stats = RankLog_Get();
             if (stats != 0) {
                 TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
             }
@@ -1126,7 +1122,7 @@ int clGameBattle::Update()
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount(g_playerRenderObj->coins);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         hud->ShowFinalLap();
@@ -1159,7 +1155,7 @@ int clGameBattle::Update()
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_vsFramesSinceFinish++;
-            stats = VsTitleStats();
+            stats = RankLog_Get();
             if (stats != 0) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
             }
@@ -1169,7 +1165,7 @@ int clGameBattle::Update()
             } else {
                 WeatherSystem_OnLap();
             }
-            stats = VsTitleStats();
+            stats = RankLog_Get();
             if (stats != 0) {
                 stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             }
@@ -1180,7 +1176,7 @@ int clGameBattle::Update()
     }
 
     hud->FrameUpdate();
-    clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
+    clItemBoxManager_Update(ItemBoxManager_Get());
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
         g_weatherSystem->Update();

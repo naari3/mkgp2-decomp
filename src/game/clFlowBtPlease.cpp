@@ -164,6 +164,7 @@ static const char *characterNamesRoman[13] = {
 
 #include "game/types/c_region.h"
 #include "game/SpriteHandle.h"
+#include "game/singleton/RankLog.h"
 C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
     if (isJapanese() == 0) return characterNamesKana[character];
@@ -187,9 +188,6 @@ static inline void SetTrack(FadeTrack *t, float from, float to, float speed) {
 }
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
     p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
-}
-static inline clRankLog *RankingTitleSource() {
-    return SINGLETON_INSTANCE(g_rankLog);
 }
 static inline bool RankingIsLongRound() {
     return g_longRoundFlag != 0;
@@ -469,7 +467,7 @@ clFlowBtPlease::clFlowBtPlease() {
             const char *name = RankingCharacterName(character);
             if (slot->hdr.bytes.status.cardUse) name = (const char *)slot->info.name;
             int number = slot->info.wins;
-            clRankLog *titleSource = RankingTitleSource();
+            clRankLog *titleSource = RankLog_Get();
             const char *title = get_title_name(titleSource, slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
             if (!IsCardValid()) title = "\201@";
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(

@@ -75,6 +75,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
+#include "game/MenuInput.h"
 
 
 void SpriteHandle_DrawAllLayersThunk2();
@@ -87,7 +88,6 @@ void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,sh
 
 void MemoryManager_TimedFree(void*); int ReleaseResource(int);
 }
-static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
 static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }
 struct FKParams { int v[5]; };
@@ -182,8 +182,8 @@ clFlowKart::clFlowKart() {
     CObj_ApplyViewport(scene, &vector);
     character = g_characterId;
     SetupDrivers(character);
-    if (input()) {
-        InputState* controller = input();
+    if (MenuInput_Get()) {
+        InputState* controller = MenuInput_Get();
         controller->enabled = 1;
         controller->held = 0;
         controller->edge = 0;
@@ -210,8 +210,8 @@ clFlowKart::clFlowKart() {
 
 clFlowKart::~clFlowKart() {
     DestroyRumbleController();
-    if (input() != 0) {
-        InputState *state = input();
+    if (MenuInput_Get() != 0) {
+        InputState *state = MenuInput_Get();
 
         state->enabled = 0;
         state->held = 0;
@@ -262,8 +262,8 @@ int clFlowKart::Update() {
         break;
     case 1: {
         int previous = selection;
-        if (input()) {
-            ApplyFlowInput(this, input());
+        if (MenuInput_Get()) {
+            ApplyFlowInput(this, MenuInput_Get());
             if (selection > 1)
                 selection = 1;
             if (selection < 0)
@@ -384,7 +384,7 @@ int clFlowKart::HandleConfirm() {
     }
     timeLeft -= 0.016666668f;
     InputMgr_GetPlayer(GetInputManager(), 0);
-    state = SINGLETON_INSTANCE(g_pInputState);
+    state = MenuInput_Get();
     if (state->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         if (selection == 0) {

@@ -55,7 +55,7 @@ clMnCardT01::clMnCardT01(int arg)
       prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
     InputState *in;
     int jp;
-    in = GetInput();
+    in = MenuInput_Get();
     in->enabled = 1;
     in->held = 0;
     int initialTimer = g_cardMenuTimeouts[1];
@@ -116,7 +116,7 @@ void clMnCardT01::Finish() { delete this; }
 void clMnCardT01::Select() {
     InputState *input;
     unsigned char creditOnly;
-    input = GetInput();
+    input = MenuInput_Get();
     int result = this->detail->Choice();
     bool ready = result == 0;
     int old = this->cursor;

@@ -160,7 +160,7 @@ extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
 extern int clNormal3D_Exec(struct clNormal3D *self);
-extern void Object_SetJObjPositionVec(struct clNormal3D *model, Vec *p);
+extern void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void Object_SetJObjRotationY(struct clNormal3D *model, float r);
 extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 

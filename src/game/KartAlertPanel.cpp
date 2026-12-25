@@ -34,7 +34,7 @@ void SpriteHandle_Destroy(int h);
 void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
-void SpriteLayer_SetResource(int sprite, int id);
+void SpriteLayer_SetResource(int h, int id);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"

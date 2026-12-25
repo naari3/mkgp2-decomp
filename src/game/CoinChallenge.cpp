@@ -386,6 +386,7 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
 #include "game/ItemObjectManager.h"
+#include "game/singleton/ScreenEffect.h"
 extern "C" {
 unsigned char PreloadResource(int id);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
@@ -530,9 +531,6 @@ clCGameYI::~clCGameYI() {
     g_drawManager = 0;
 }
 
-static inline clScreenEffect *getTransition() {
-    return SINGLETON_INSTANCE(g_screenEffect);
-}
 
 static inline void SetCoinIcons(CoinIcons *sprites, int shown) {
     if (shown > 99) shown = 99;
@@ -631,7 +629,7 @@ int clCGameYI::Update() {
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     UpdateCoinIcons(icons);
-    TransitionEffect_Tick(getTransition());
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (g_raceEnded == 1) {
         if (endDelay > 0) --endDelay;
         else {

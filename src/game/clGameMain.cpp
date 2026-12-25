@@ -82,6 +82,7 @@ int g_sceneTransitionTimer = -1;
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
+#include "game/singleton/RankLog.h"
 
 class clGameMain : public clJobRunner {
 public:
@@ -111,9 +112,6 @@ public:
 };
 
 /* Same singleton accessor as TitleNameHud and ContinueScene. */
-static inline clRankLog *GetRankLog() {
-    return SINGLETON_INSTANCE(g_rankLog);
-}
 
 void clGameMain::Draw() {
     if (scene != 0) {
@@ -130,7 +128,7 @@ int clGameMain::Update() {
     CardRegister_Session_Tick();
     SprSlot_ClearAll();
     ret = scene->Update();
-    dat = GetRankLog();
+    dat = RankLog_Get();
     if (dat != 0) {
         RankLog_UpdatePerFrame(dat);
     }
@@ -172,7 +170,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     case CUP_DN_CHALLENGE:
         return ChallengeDemo_Create();
     }
-    rec = SINGLETON_INSTANCE(g_rankLog);
+    rec = RankLog_Get();
     if (rec != 0) {
         rec->initStartRace();
         PlayerData_RefreshDerivedStats(rec);

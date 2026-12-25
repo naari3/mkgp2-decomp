@@ -22,7 +22,6 @@ struct InputManager *GetInputManager(void);
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
 }
-static inline InputState *input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline float interpolate(float start, float end, int frame, float duration) {
     float step = (end-start)/duration;
     return step * frame + start;
@@ -32,6 +31,7 @@ static inline void SetPos(Sprite *s, float x, float y) { s->x=x; s->y=y; }
 extern "C" {
 extern InputState *g_pInputState;
 #include "game/SpriteHandle.h"
+#include "game/MenuInput.h"
 void SetSyncTarget(int target);
 }
 
@@ -80,8 +80,8 @@ clFlowClass::clFlowClass() {
     if (extra != 0) {
         SetPos(extra, 320.0f, 374.0f);
     }
-    if (input()) {
-        InputState *in = input();
+    if (MenuInput_Get()) {
+        InputState *in = MenuInput_Get();
         in->enabled = 1;
         in->held = 0;
         in->edge = 0;
@@ -108,8 +108,8 @@ extern unsigned char *SyncSlot_GetRecv(void);
 }
 clFlowClass::~clFlowClass() {
         EndScreenFade(1);
-        if (input()) {
-            InputState *in = input();
+        if (MenuInput_Get()) {
+            InputState *in = MenuInput_Get();
             in->enabled = 0;
             in->held = 0;
             in->edge = 0;
@@ -196,9 +196,9 @@ int clFlowClass::Update() {
                 g_gameMode=GAMEMODE_GP; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); this->mode=0;
             }
         }
-        if (input()) {
+        if (MenuInput_Get()) {
             int old = this->selection;
-            InputState *in = input();
+            InputState *in = MenuInput_Get();
             this->selection += in->dir;
             if (this->mode) {
                 if (this->selection>2) this->selection=2;
@@ -376,10 +376,10 @@ int clFlowClass::TickConfirm() {
     if (this->result != -1) return this->result;
     this->timeLeft -= 0.016666668f;
     InputMgr_GetPlayer(GetInputManager(), 0);
-    if (GetInput()->held == 1 || this->timeLeft < 0.0f) {
+    if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
-        if (GetInput()) {
-            InputState *input = GetInput();
+        if (MenuInput_Get()) {
+            InputState *input = MenuInput_Get();
             input->enabled = 0;
             input->held = 0;
             input->edge = 0;

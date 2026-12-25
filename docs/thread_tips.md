@@ -6984,6 +6984,57 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## One accessor per singleton (12-25 00:05Z, fable thread)
+
+- The null-checked read of a manager singleton (`SINGLETON_INSTANCE(g)`,
+  game/singleton.h) was written as a file-local inline under many names:
+  for the menu input `GetInput`, `input_state`, `input`, `C8GetInput`,
+  `PopupInput_Get`, `PopupInput_Peek`; for the rank log `GetRankLog`,
+  `TitleStats`, `VsTitleStats`, `RankingTitleSource`, `CoinRankLog`,
+  `TitleTracker_Get`; for the screen effect `Transition`, `getTransition`,
+  `GetTransition`; and so on. The same read was also written out at call
+  sites. All of them inline to the same code, so one accessor serves:
+  `MenuInput_Get` (game/MenuInput.h, it existed), `RankLog_Get`,
+  `ScreenEffect_Get`, `ItemBoxManager_Get`, `DrawManager_Get`
+  (include/game/singleton/X.h). 50 source files and 11 headers changed;
+  every unit's object is the same.
+- Each accessor has its own header (the MenuInput.h note applies: an
+  inline in a widely included header renumbers the @N names of every
+  includer, so run tools/fix_at_keys.py on the users).
+- The headers declare the class with `struct T;`, which C and C++ units
+  both take, and the global inside `extern "C"`; a unit's own
+  `extern T *g_x;` next to it is accepted.
+- The include must come before the first use: when a script adds it,
+  "after the last #include" can land below the function that needs it
+  (clGameBattle.cpp, includes in the middle of the file).
+- Left as they are: clFlowCard's `GetInput` (it copies the pointer to a
+  local first, another inline, and the flowcard/*.hpp and
+  CoinContinueInline.h bodies call that name, so clCSSceneAccoladeTA
+  keeps a `GetInput` too); GameMode_TitleSelect.cpp and clFlowCourse.cpp
+  (`input_state` is called from clSeqEnding.h / `CourseInput` is named in
+  a using-declaration); clCGameDemoWC/Dtor.cpp (does not compile with the
+  header); FlowCardCheckPages_private.h, DemoKartScene.h and the files
+  of the other lanes (clCSSceneAttract, car.cpp, RivalRun,
+  csSceneCoinMilage, PlayerData*, clMnCardT01, clMnSetting,
+  FlowCardCheck, ShadowBillboard, TornadoEffect, clEnemy*): about 60
+  written-out reads are still there and can be replaced the same way.
+- Scripts used (throwaway, in the thread's scratch area): delete the
+  accessor definition, rename its calls, add the include, compile, keep
+  on the same section hashes; the same for written-out reads, one
+  singleton at a time per unit.
+
+## The two forms of the joint tree accessors (12-25 00:08Z, fable thread)
+
+- game/JObjNav.h has `return jobj == 0 ? 0 : jobj->child;` (next, parent
+  the same). ShadowTree.cpp and DListUtil.c had that form under their own
+  names and use the header now.
+- Seven units (clKPThunder, clKPTrap, clPCFruit, clPCGrass, clRBBubble,
+  clRBSatellite, clRBShootingStar) write `if (jobj == 0) return 0;
+  return jobj->child;`. That is another inline: with the header's form
+  every one of them differs. They keep their copies; do not retry
+  JObjNav.h there. A second header with the if form would be the way to
+  fold those.
+
 ## By-value helpers in one header each (12-24 23:05Z, fable thread)
 
 - The triple `extern void X(..., Vec *, ...); static inline void

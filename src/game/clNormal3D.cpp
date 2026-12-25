@@ -551,9 +551,9 @@ void clNormal3D::SetEnabled(unsigned char value)
 }
 
 
-extern void HSD_MtxGetTranslate(void *, float *);
+extern void HSD_MtxGetTranslate(void *, Vec *);
 
-int Object_GetJObjPositionVec(clNormal3D *object, float *position) {
+int Object_GetJObjPositionVec(clNormal3D *object, Vec *position) {
     HSD_JObj *jobj = object->root;
 
     if (jobj == 0) {
@@ -568,9 +568,9 @@ int Object_GetJObjPositionVec(clNormal3D *object, float *position) {
         if (position == 0) {
             __assert("jobj.h", 0x3E5, "translate");
         }
-        position[0] = jobj->translate.x;
-        position[1] = jobj->translate.y;
-        position[2] = jobj->translate.z;
+        position->x = jobj->translate.x;
+        position->y = jobj->translate.y;
+        position->z = jobj->translate.z;
     }
     return 1;
 }
