@@ -176,7 +176,11 @@ void clCSSceneCourceAdj::Update() {
            entry += index;` and `index + table`.
            12-24 (lane 3), same swap: `models` declared once at the top of
            Update and assigned in both blocks, two inline accessors
-           (table, then &table[i]), `entry` declared at the top. */
+           (table, then &table[i]), `entry` declared at the top.
+           12-25, still different: the index cast to unsigned, long or short,
+           `g_adjCourse[g_adjCourseModels]`, one inline accessor (by value,
+           by const reference, returning a pointer or a reference, taking
+           the table), a non-const entry or table, one-element rows. */
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;
