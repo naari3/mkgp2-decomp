@@ -318,10 +318,10 @@ static inline int Resolve(PlayerData *p, int idx) {
     return id;
 }
 
-/* The same lookup as Resolve above, reading the extra flags as bytes of
- * the card record. */
+/* The same lookup as Resolve above, for callers that pass the record as
+ * bytes. */
 static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && self[r->flagIdx + 0x121] == 1) {
+    if (r->baseId == id && ((PlayerData *)self)->extraFlags[r->flagIdx] == 1) {
         return r->resultId;
     }
     return -1;
@@ -403,7 +403,7 @@ static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
 #include "game/types/UnlockRemap.h"
 
 static inline int HeldRemap(unsigned char *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && self[r->flagIdx + 0x121] == 1) {
+    if (r->baseId == id && ((PlayerData *)self)->extraFlags[r->flagIdx] == 1) {
         return r->resultId;
     }
     return -1;
@@ -663,7 +663,7 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (self[i + 0xA8] == 1) {
+        if (self[i + 0xA8] == 1) { /* unlockFlags[i]; the member form computes the address in another order */
             int item = ResolveHeld(self, i);
             unsigned char found = 0;
             if (aliases == 0) {
