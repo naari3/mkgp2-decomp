@@ -315,6 +315,8 @@ int clFlowRoulette::Update() {
             SetRumbleOutput(0, 1);
         }
     }
+    /* Both loops walk the object four bytes at a time; written as this->random[i]
+     * and this->groups[i] they compile differently (tried 2026-12-25). */
     for (i = 0, cursor = this; i < 3; ++i, cursor = (clFlowRoulette *)((char *)cursor + 4)) {
         RandomState *roll = cursor->random[0];
         int item, value;
