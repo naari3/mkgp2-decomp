@@ -32,7 +32,7 @@ struct GXRenderModeObj {
 extern "C" {
 extern GXRenderModeObj HSD_VIData;
 void __assert(char *, int, char *);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(void *, unsigned int);

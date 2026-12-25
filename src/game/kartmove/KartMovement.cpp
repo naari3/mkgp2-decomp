@@ -858,7 +858,7 @@ extern "C" {
 float Terrain_GetTractionFactor(int);
 float Terrain_GetSlipFactor(int);
 float LUT_Cosine(float);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 }
 
 static inline void TransformCorner(Vec3 *dst, Matrix44 *m, Vec3 *v) {

@@ -148,7 +148,7 @@ void clFlowKart_SetupTextLayout(FlowPanel *, int);
 unsigned char CardSession_IsRwDone();
 unsigned char CardSession_IsRwStarted();
 #include "game/Sci2CardRW.h"
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 /* read-only for the card flow views (only CardPrintConfig writes it, with its own
    non-const declaration); const lets GC/2.6 hoist its load over member stores. */
 extern const int g_cardFadeFrames;

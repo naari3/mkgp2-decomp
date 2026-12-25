@@ -6,7 +6,7 @@
 
 extern "C" {
 extern int g_longRoundFlag, g_reverseRoundFlag;
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int HSD_GetNbBits(unsigned int);
 #include "game/MemoryManager_Alloc.h"
 int sprintf(char *, const char *, ...);

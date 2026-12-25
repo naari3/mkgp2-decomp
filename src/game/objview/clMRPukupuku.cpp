@@ -7,7 +7,7 @@
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *, int);
 #include "game/Cull_SphereInFrustum.h"

@@ -32,7 +32,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/SpriteHandle.h"
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);

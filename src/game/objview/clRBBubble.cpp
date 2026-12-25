@@ -57,7 +57,7 @@ void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 void __assert(char *, int, char *);
 #include "game/MemoryManager_Alloc.h"
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin. */

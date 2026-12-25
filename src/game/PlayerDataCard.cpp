@@ -21,7 +21,7 @@ typedef struct ItemUnlockEntry {
 } ItemUnlockEntry;
 
 extern "C" {
-extern void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 #include "game/BootDispatcher.h"

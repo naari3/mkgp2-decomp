@@ -36,7 +36,7 @@ int rand(void);
 extern void CardName_ReleaseTexture();
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
-extern "C" void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 extern unsigned long strlen(const char *);
 void clCSResultChallenge_Load(void);
 

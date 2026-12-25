@@ -2,7 +2,7 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 }
 
 #include "game/types/clMRLightHouse.h"

@@ -31,7 +31,7 @@ void HSD_JObjAnimAll(HSD_JObj *);
 #include "game/clGame.h"
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }

@@ -3,7 +3,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPThunder.h"
 extern "C" {
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 #include "game/clNormal3D.h"
 }
 

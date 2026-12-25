@@ -557,7 +557,7 @@ void *g_sndPoolData;
 unsigned char g_soundAttractMode;
 unsigned char ClSound_Initialized;
 extern ClStreamSlot ClSound_ActiveStreams[4];
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 
 
 int clStream_setVolume(unsigned int id, unsigned char vol) {
@@ -643,7 +643,6 @@ int clStream_fade(unsigned int id, unsigned int arg) {
 }
 
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
-extern void DebugPrintf(const char*, ...);
 static inline unsigned char StopBgm(unsigned int id) {
     int i;
     if (!ClSound_Initialized) return 1;
@@ -1660,7 +1659,6 @@ ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
 extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
 extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
-extern void DebugPrintf(const char *, ...);
 extern void *OSAllocFromHeap(int, unsigned long);
 extern void OSFreeToHeap(int, void *);
 extern unsigned int ARInit(unsigned int *, unsigned int);

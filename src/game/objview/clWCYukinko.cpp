@@ -36,7 +36,7 @@ int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 int clNormal3D_Exec(struct clNormal3D *self);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "game/Cull_SphereInFrustum.h"
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);

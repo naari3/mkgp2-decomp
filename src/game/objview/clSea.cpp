@@ -31,7 +31,7 @@ void *memcpy(void *dst, const void *src, unsigned int n);
 void *HSD_MObjGetTObj(void *mobj);
 void DCFlushRange(void *p, unsigned int n);
 #include "game/clNormal3D.h"
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/clGame.h"
 }
 

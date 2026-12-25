@@ -102,7 +102,7 @@ extern const char lbl_806D9A44[4];
 extern PlayerData g_playerDataBackup;
 extern PlayerData g_playerData;
 
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/SpriteHandle.h"
 void TexMgr_SetTextureW(TextManager *t, const char *s, ...);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);

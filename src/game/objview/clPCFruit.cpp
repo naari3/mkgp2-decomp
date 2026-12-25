@@ -7,7 +7,7 @@ extern "C" {
 void __assert(const char *, int, const char *);
 #include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/jobj.h"
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 }
 #include "game/types/clPCFruit.h"
 #include "game/clNormal3D.h"

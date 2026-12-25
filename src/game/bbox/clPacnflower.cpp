@@ -2,7 +2,7 @@
 #include "game/GameIds.h"
 extern "C" {
 #include "game/clGame.h"
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 #include "game/MemoryManager_Alloc.h"
 }

@@ -29,7 +29,7 @@ struct clNormal3D;
 struct DrawEffect;
 
 extern "C" {
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 #include "game/clNormal3D.h"
 void __assert(const char *, int, const char *);
 #include "sysdolphin/baselib/jobj.h"
