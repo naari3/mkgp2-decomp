@@ -6,11 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *__OSCurrHeap;
-/* The callers pass the heap handle as a pointer; OSAlloc_Game.c takes it as int. */
-void *OSAllocFromHeap(void *heap, unsigned long size);
-void OSFreeToHeap(void *heap, void *ptr);
-void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
+/* The current heap handle (OSHeapHandle, an int; -1 while there is none). */
+extern volatile int __OSCurrHeap;
+void *OSAllocFromHeap(int heap, unsigned long size);
+void OSFreeToHeap(int heap, void *ptr);
+void MemoryHeap_GetStats(int heap, long *total, long *largest, long *count);
 #ifdef __cplusplus
 }
 #endif

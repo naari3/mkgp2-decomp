@@ -667,9 +667,9 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
 
 extern "C" int HeapStats_DumpForTag(const char *tag)
 {
-    int total;
-    int used;
-    int count;
+    long total;
+    long used;
+    long count;
 
     DebugPrintf("------------------------------------\n");
     MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);

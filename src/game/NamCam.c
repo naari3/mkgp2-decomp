@@ -34,7 +34,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
 char g_namCamInitialized;
 int NamCam_GetImageHandle_bss_806D1074;
 NamCam *g_namCam;
-extern volatile int __OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 
 long THPDecGetInfo(unsigned char *data, struct THPDecDesc *desc);
 unsigned long THPDecGetWorkSize(struct THPDecDesc *desc);
@@ -43,8 +43,6 @@ void THPDecDecode(THPDecHandle *handle, void *tileY, void *tileU, void *tileV);
 void THPDecDecodeYUYV(THPDecHandle *handle, unsigned char *dst, unsigned long width, unsigned long height);
 void THPDecDecodePlanar(THPDecHandle *handle, unsigned char *tileY, unsigned char *tileU, unsigned char *tileV);
 void THPDecDecodeRGBA8(THPDecHandle *handle, unsigned char *dst, unsigned char alpha);
-void *OSAllocFromHeap(int heap, unsigned long size);
-void OSFreeToHeap(int heap, void *ptr);
 
 
 
