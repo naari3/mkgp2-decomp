@@ -110,9 +110,7 @@ void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
 
 
-void CoinCounter_Update(CoinCounter *v);
-void CoinCounter_Draw(CoinCounter *v);
-void CoinCounter_Show(CoinCounter *v);
+#include "game/ContinueScene.h"
 #include "game/TimerDisp.h"
 
 

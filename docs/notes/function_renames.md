@@ -3159,3 +3159,4 @@ callers stay void *.
 2026-12-25 (lane 1): src/sysdolphin/baselib/lobj.c: 5 file(s) include sysdolphin/baselib/lobj.h instead of their own copies of its functions' declarations (CoinChallenge.cpp, KartPreview.cpp, LObjList.cpp, RenderTargetSingleton.cpp, clCSSceneAttract.cpp).
 2026-12-25 (lane 1): src/game/SoundMgr_SE.c: 1 file(s) include game/SoundMgr_SE.h instead of their own copies of its functions' declarations (Item_SealMissile.c).
 2026-12-25 (lane 1): src/game/UISeHelpers.c: 4 file(s) include game/UISeHelpers.h instead of their own copies of its functions' declarations (clCSPartsYNWindow.cpp, clCSSceneCardBrowse.cpp, clMnCardT01.cpp, clMnCardT02.cpp).
+2026-12-25 (lane 1): src/game/ContinueScene.cpp: 1 file(s) include game/ContinueScene.h instead of their own copies of its functions' declarations (clFlowCard.cpp).
