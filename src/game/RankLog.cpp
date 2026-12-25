@@ -325,6 +325,7 @@ extern TitleCheckFn g_otherModeTitleChecks[1];
 unsigned char TitleCheck_AlwaysFalse(void);
 TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
 TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
+#define PLAYERDATA_GETSTREAK_SCHAR
 #include "game/PlayerDataCard.h"
 
 int DetermineNameId(int score, int chara);
@@ -479,7 +480,6 @@ static inline int CupSlot(int cup)
 
 #include "game/CoinSystem.h"
 #include "game/PlayerData.h"
-extern signed char PlayerData_GetStreak(PlayerData *p);
 
 #include "game/types/Int4.h"
 
@@ -574,45 +574,49 @@ extern "C" {
 int DateTitle_GetMonthSeasonIndex(void)
 {
     OSCalendarTime td;
+    long long now;
+    int hour;
 
-    OSTicksToCalendarTime(OSGetTime(), &td);
-    if (td.hour < 5 || td.hour >= 22) {
+    now = OSGetTime();
+    OSTicksToCalendarTime(now, &td);
+    hour = td.hour;
+    if (hour < 5 || hour >= 22) {
         return 13;
     }
-    if (td.hour < 10) {
+    if (hour < 10) {
         return 0;
     }
-    if (td.hour < 11) {
+    if (hour < 11) {
         return 1;
     }
-    if (td.hour < 12) {
+    if (hour < 12) {
         return 2;
     }
-    if (td.hour < 13) {
+    if (hour < 13) {
         return 3;
     }
-    if (td.hour < 14) {
+    if (hour < 14) {
         return 4;
     }
-    if (td.hour < 15) {
+    if (hour < 15) {
         return 5;
     }
-    if (td.hour < 16) {
+    if (hour < 16) {
         return 6;
     }
-    if (td.hour < 17) {
+    if (hour < 17) {
         return 7;
     }
-    if (td.hour < 18) {
+    if (hour < 18) {
         return 8;
     }
-    if (td.hour < 19) {
+    if (hour < 19) {
         return 9;
     }
-    if (td.hour < 20) {
+    if (hour < 20) {
         return 10;
     }
-    if (td.hour < 21) {
+    if (hour < 21) {
         return 11;
     }
     return 12;
@@ -715,11 +719,8 @@ int get_title_result(clRankLog *self, int *title, int *param, int *name)
     return 0;
 }
 
-/* The player-data variant is the five-argument variant expanded in place
- * (both carry the same "Line.719" / "Line.723" messages). The unit is built
- * with -inline noauto, so auto_inline is switched on for this pair only: the
- * original keeps an out-of-line copy of get_title_name as well. */
-#pragma auto_inline on
+/* get_title_name_global is the five-argument variant expanded in place (both
+ * carry the same "Line.719" / "Line.723" messages). */
 char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name);
 
 char *get_title_name_global(clRankLog *self)
@@ -761,7 +762,6 @@ char *get_title_name(clRankLog *self, int title, unsigned char count, int unused
     }
     return g_titleTextBuf;
 }
-#pragma auto_inline reset
 
 extern "C++" void clRankLog::initStartRace()
 {

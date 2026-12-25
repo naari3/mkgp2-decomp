@@ -54,11 +54,11 @@ extern const int g_pathFollowerCooldown;
 
 static inline void ResetFollower(PathFollower *self)
 {
-    void *data = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), self->path);
+    void *pathData = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), self->path);
     if (self->cursor.get()) {
-        PathCursor_ResetToPath(self->cursor.get(), data);
+        PathCursor_ResetToPath(self->cursor.get(), pathData);
     } else {
-        self->cursor.reset(new FollowerCursor(data));
+        self->cursor.reset(new FollowerCursor(pathData));
     }
     Vec3 position;
     Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(self->driver));
@@ -178,11 +178,11 @@ PathFollower::PathFollower(KartDriver *owner, int id)
     index = id;
     selection = driver->rank;
     path = PathVariant_Select(selection);
-    void *data = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), path);
+    void *pathData = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), path);
     if (cursor.get()) {
-        PathCursor_ResetToPath(cursor.get(), data);
+        PathCursor_ResetToPath(cursor.get(), pathData);
     } else {
-        cursor.reset(new FollowerCursor(data));
+        cursor.reset(new FollowerCursor(pathData));
     }
     Vec3 position;
     Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(driver));

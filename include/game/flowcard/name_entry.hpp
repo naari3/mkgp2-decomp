@@ -401,19 +401,19 @@ inline void NameEntry::BuildKeys() {
 }
 
 inline void NameEntry::Commit() {
-    unsigned short tmp[5];
-    CopyCardWide(tmp, &name.c[1], 5);
+    unsigned short entered[5];
+    CopyCardWide(entered, &name.c[1], 5);
     for (int i = 0; i < 5; i++) {
-        if (tmp[i] == 0x8162) {
-            tmp[i] = 0;
+        if (entered[i] == 0x8162) {
+            entered[i] = 0;
         }
     }
     unsigned short buf[6];
-    buf[0] = tmp[0];
-    buf[1] = tmp[1];
-    buf[2] = tmp[2];
-    buf[3] = tmp[3];
-    buf[4] = tmp[4];
+    buf[0] = entered[0];
+    buf[1] = entered[1];
+    buf[2] = entered[2];
+    buf[3] = entered[3];
+    buf[4] = entered[4];
     buf[5] = 0;
     int n;
     for (n = 0; n < 5; n++) {

@@ -20,7 +20,6 @@ extern HSD_DObj *HSD_DObjGetNext(HSD_DObj *);
 extern void ShadowTree_Free(HSD_JObj *, unsigned char);
 extern void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
 extern void __assert(char *, int, char *);
-static inline HSD_DObj *ShadowDObjNext(HSD_DObj *d) { return d ? d->next : 0; }
 static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & 0x4020) result = 0; else result = 1; return result; }
 static inline void ShadowSetupMatrix(HSD_JObj *j) {
     if (j) {

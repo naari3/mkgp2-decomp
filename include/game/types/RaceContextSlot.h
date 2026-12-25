@@ -3,6 +3,35 @@
 
 #include "game/types/Vec.h"
 
+/* RaceContextSlot::type: the kart slot a KartDriver was made for
+ * (KartDriver_Init's id: 0-3 the race karts, 4 the time-attack ghost, 6 a
+ * CPU kart), or an item. Items home in on and lock onto the race karts and
+ * the CPU karts. */
+enum RaceSlotType {
+    RACESLOT_FREE = -1,
+    RACESLOT_KART_FIRST = 0,
+    RACESLOT_KART_LAST = 3,
+    RACESLOT_CPU_KART = 6,
+    RACESLOT_ITEM = 7
+};
+
+/* RaceContextSlot::id of an item slot, as ItemTracker gives it. */
+enum RaceSlotItemId {
+    RACESLOT_ID_TRACKER = 0xD,  /* any tracked item but the Boo */
+    RACESLOT_ID_TERESA = 0xE
+};
+
+/* RaceContextSlot::phase. An item that locks on sets its own slot to
+ * LOCKED; a tracker marks the kart it caught, which no other item may then
+ * acquire until phase is back to NONE (480 frames for a tracker, until
+ * cleared for the Boo). */
+enum RaceSlotPhase {
+    RACESLOT_PHASE_NONE = 0,
+    RACESLOT_PHASE_CAUGHT = 1,
+    RACESLOT_PHASE_CAUGHT_BY_TERESA = 2,
+    RACESLOT_PHASE_LOCKED = 3
+};
+
 /* One of the 128 race slots used for kart and item targeting. */
 struct KartDriver;
 struct ItemObject;

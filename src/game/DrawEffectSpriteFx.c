@@ -1332,7 +1332,7 @@ void CarrotItemEffect_Render(ItemObject *self)
     int i;
     int k;
     int j;
-    Carrots *sub = (Carrots *)self->work;
+    Carrots *carrots = (Carrots *)self->work;
     Vec out[2][3][4];
     float m34[3][3][4];
     float m[3][4][4];
@@ -1340,7 +1340,7 @@ void CarrotItemEffect_Render(ItemObject *self)
     for (i = 0; i < 3; i++) {
         float depth[3] = {0.0f, 0.01f, 0.02f};
         Vec pos;
-        GetSpawnPosition(&pos, sub->pos[i].x, sub->pos[i].y, depth[i]);
+        GetSpawnPosition(&pos, carrots->pos[i].x, carrots->pos[i].y, depth[i]);
         Carrot_ToCamera(&pos, pos);
         Carrot_Billboard(m[i]);
         Mtx44_Translate_ByValue__CarrotItemEffect_Render(m[i], m[i], pos);
@@ -1365,8 +1365,8 @@ void CarrotItemEffect_Render(ItemObject *self)
         };
         int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
         float uv[2][2];
-        if (sub->names[1] != -1) {
-            if (!FaceEffect_IsEmblemId__Fi(sub->names[0])) {
+        if (carrots->names[1] != -1) {
+            if (!FaceEffect_IsEmblemId__Fi(carrots->names[0])) {
                 pts[0].y += 0.47f;
                 pts[1].y += 0.47f;
                 pts[2].y += 0.47f;
@@ -1388,8 +1388,8 @@ void CarrotItemEffect_Render(ItemObject *self)
             }
         }
         for (i = 1; i >= 0; i--) {
-            if (sub->names[i] != -1) {
-                if (!Resource_LoadTexUV(sub->names[i], uv, 0)) {
+            if (carrots->names[i] != -1) {
+                if (!Resource_LoadTexUV(carrots->names[i], uv, 0)) {
                     return;
                 }
                 for (j = 0; j < 3; j++) {

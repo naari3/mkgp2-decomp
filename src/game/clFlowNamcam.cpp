@@ -9,18 +9,13 @@
  *
  * One original TU: the three former units ui/FrameSelection_Methods.c,
  * game/fn_801C5C34.cpp and game/MileageFlow_Init.cpp. Built with
- * -inline deferred, which emits functions last-to-first, so the source runs
+ * -inline deferred,auto, which emits functions last-to-first, so the source runs
  * in reverse address order (constructor first). See docs/notes/rtti_classes.md.
  * The RTTI names "clFlowNamcam"/"clFlowProcess" (.rodata 0x8039B1F8) and the
  * typeinfos (.sdata 0x806CFDD0) belong to this TU too.
  *
- * Register-identity notes (docs/notes/frameselection-native-20261025.md):
- *   - Confirm: the post-early-return body is a static inline helper. Written
- *     inline, `this` takes r31; through the inlined helper the target's
- *     player=r31 / self=r30 coloring comes out. auto_inline is switched off
- *     around Confirm so Update keeps its bl.
- *   - Update: the NamCam capture pump is an inline NamCamCapture member, which puts
- *     the namcam pointer in r30 as in the target.
+ * Update: the NamCam capture pump is an inline NamCamCapture member, which puts
+ * the namcam pointer in r30 as in the target.
  */
 #include "game/sprite/Sprite.h"
 #include "game/MenuInput.h"
@@ -368,93 +363,84 @@ void clFlowNamcam::Draw() {
 /* ------------------------------------------------------------------ */
 /* Confirm (0x801C53A0)                                               */
 /* ------------------------------------------------------------------ */
-static inline int ConfirmTick(clFlowNamcam *self) {
+int clFlowNamcam::Confirm() {
     clInputInterface *player;
     u8 confirmed;
 
-    self->counter++;
-    if (self->counter == 0x168) {
-        Sprite *spr;
-
-        self->cursorL = new Sprite(0x5b, 1, 0);
-        self->cursorR = new Sprite(0x5b, 1, 0);
-        spr = self->cursorL;
-        spr->x = 124.0f;
-        spr->y = 148.0f;
-        spr = self->cursorR;
-        spr->x = 514.0f;
-        spr->y = 148.0f;
+    if (next != -1) {
+        return next;
     }
-    if (self->counter == 0x1e0) {
+    counter++;
+    if (counter == 0x168) {
+        cursorL = new Sprite(0x5b, 1, 0);
+        cursorR = new Sprite(0x5b, 1, 0);
+        cursorL->SetPos(124.0f, 148.0f);
+        cursorR->SetPos(514.0f, 148.0f);
+    }
+    if (counter == 0x1e0) {
         PlaySoundDSP(0x276);
     }
-    if (self->counter == 0x21c) {
+    if (counter == 0x21c) {
         PlaySoundDSP(0x277);
     }
-    if (self->counter == 0x258) {
+    if (counter == 0x258) {
         PlaySoundDSP(0x278);
     }
     confirmed = 0;
     player = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (self->cursorL != 0) {
-        if (self->cursorL->AdvanceAnim(0.0165f) == 0) {
+    if (cursorL != 0) {
+        if (cursorL->AdvanceAnim(0.0165f) == 0) {
             confirmed = 1;
         }
     }
-    if (self->namcam->ready != 0) {
+    if (namcam->ready != 0) {
         if (player->GetPressed(0x2000) != 0) {
             confirmed = 1;
         }
     }
-    if (self->cursorR != 0) {
-        self->cursorR->AdvanceAnim(0.0165f);
+    if (cursorR != 0) {
+        cursorR->AdvanceAnim(0.0165f);
     }
     if (confirmed != 0) {
         SetRumbleMode(0, 1, 1);
-        Sprite_Destroy(self->cursorL, 1);
-        Sprite_Destroy(self->cursorR, 1);
-        self->cursorL = 0;
-        self->cursorR = 0;
-        if (self->namcam->ready != 0) {
+        delete cursorL;
+        delete cursorR;
+        cursorL = 0;
+        cursorR = 0;
+        if (namcam->ready != 0) {
             void *ctx;
-            int cfgX;
+            /* cfgY before cfgX: the order decides whether `this` or cfgX is
+             * given r31. */
             int cfgY;
+            int cfgX;
 
             GX_BeginDraw();
             GXTexModeSync();
             cfgX = g_backupData.namCamOffsetX;
             cfgY = g_backupData.namCamOffsetY;
             ctx = GetDisplayContext(GetDisplayBufferIndex());
-            DrawNamCamImage(ctx, self->namcam->tex, 0x140, 0xf0, 6,
+            DrawNamCamImage(ctx, namcam->tex, 0x140, 0xf0, 6,
                             (int)FLOAT_NAMCAM_LEFT - cfgX - 7,
                             (int)FLOAT_NAMCAM_TOP - cfgY - 0xa,
                             (int)FLOAT_NAMCAM_RIGHT - cfgX - 7,
                             (int)FLOAT_NAMCAM_BOTTOM - cfgY - 0xa,
                             0x80, 0x80, 4);
             GX_EndDraw(0);
-            self->captured = 1;
+            captured = 1;
             SoundMgr_Play(0x16);
             g_namCamFlag = 1;
             g_confirmFlag = 1;
         }
-        g_consecutiveWinsTier = self->selection;
+        g_consecutiveWinsTier = selection;
         if (g_gameMode == GAMEMODE_GP) {
-            self->next = FLOW_CUP;
+            next = FLOW_CUP;
         } else if (g_gameMode == GAMEMODE_TA) {
-            self->next = FLOW_COURSE;
+            next = FLOW_COURSE;
         }
-        self->ticks = 0x50;
+        ticks = 0x50;
         return -1;
     }
-    return self->next;
-}
-
-/* Built with -inline deferred,noauto (configure.py): Confirm stays a call. */
-int clFlowNamcam::Confirm() {
-    if (next != -1) {
-        return next;
-    }
-    return ConfirmTick(this);
+    return next;
 }
 
 /* The camera frame's edges. Confirm converts them with fctiwz at run time.

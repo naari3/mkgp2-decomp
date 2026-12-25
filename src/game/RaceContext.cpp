@@ -2,11 +2,12 @@
 /* Observed slot view; the complete runtime class is not yet established. */
 extern "C" {
 #include "game/RaceContext.h"
+#include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
 
 static inline unsigned char Slot_IsAlive(RaceContextSlot* slot)
 {
-    return slot->type != -1;
+    return slot->type != RACESLOT_FREE;
 }
 
 RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
@@ -55,20 +56,20 @@ static inline float Vec_Distance(Vec *a, Vec *b)
 
 static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlot *other, float radius)
 {
-    if (self->phase != 3) {
+    if (self->phase != RACESLOT_PHASE_LOCKED) {
         radius *= self->scale;
         if (!(radius < Vec_Distance(&self->pos, &other->pos))) {
             self->target = index;
             self->targetSlot = other;
             self->targetKart = other->ownerKart;
-            self->phase = 3;
-            if (self->id == 0xD) {
+            self->phase = RACESLOT_PHASE_LOCKED;
+            if (self->id == RACESLOT_ID_TRACKER) {
                 other->modeTimer = 480;
-                other->phase = 1;
+                other->phase = RACESLOT_PHASE_CAUGHT;
             }
-            if (self->id == 0xE) {
+            if (self->id == RACESLOT_ID_TERESA) {
                 other->modeTimer = 0;
-                other->phase = 2;
+                other->phase = RACESLOT_PHASE_CAUGHT_BY_TERESA;
             }
         }
     }
@@ -124,17 +125,17 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
                 }
                 otherType = other->type;
                 type = slot->type;
-                if (type >= 0 && type <= 3 && otherType == 6) {
+                if (type >= RACESLOT_KART_FIRST && type <= RACESLOT_KART_LAST && otherType == RACESLOT_CPU_KART) {
                     ItemObject_TryAcquireTarget(slot, 300.0f, 20.0f, i, j, other);
                 }
-                if (otherType >= 0 && otherType <= 3 && type == 6) {
+                if (otherType >= RACESLOT_KART_FIRST && otherType <= RACESLOT_KART_LAST && type == RACESLOT_CPU_KART) {
                     ItemObject_TryAcquireTarget(slot, 260.0f, 24.0f, i, j, other);
                 }
-                if (type != 7) {
+                if (type != RACESLOT_ITEM) {
                     continue;
                 }
                 if (j == slot->ownerIndex) {
-                    if (slot->item != 0 && ItemClass_GetCategory(slot->item->kind) == 1) {
+                    if (slot->item != 0 && ItemClass_GetCategory(slot->item->kind) == ITEMCAT_HAMMER) {
                         continue;
                     }
                     slot->ownerLock--;
@@ -143,17 +144,17 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
                     }
                     continue;
                 }
-                if (otherType >= 0 && otherType <= 3) {
+                if (otherType >= RACESLOT_KART_FIRST && otherType <= RACESLOT_KART_LAST) {
                     Slot_TryLock(slot, j, other, 18.0f);
                 }
-                if (otherType == 6) {
+                if (otherType == RACESLOT_CPU_KART) {
                     Slot_TryLock(slot, j, other, 24.0f);
                 }
             }
             if (slot->modeTimer > 0) {
                 slot->modeTimer--;
                 if (slot->modeTimer <= 0) {
-                    slot->phase = 0;
+                    slot->phase = RACESLOT_PHASE_NONE;
                 }
             }
         }
@@ -173,9 +174,9 @@ int RaceContextSlot_Free(RaceContextSlot* slots, int index)
     }
     slot = &slots[index];
     if (Slot_IsAlive(slot) == 1) {
-        slot->type = -1;
+        slot->type = RACESLOT_FREE;
         slot->id = -1;
-        slot->phase = 0;
+        slot->phase = RACESLOT_PHASE_NONE;
         slot->modeTimer = 0;
         slot->srcMtx = 0;
         slot->driverIndex = 0;
@@ -195,7 +196,7 @@ static inline void Slot_InitItem(RaceContextSlot* slots, int index, int id,
     RaceContextSlot* slot = &slots[index];
     /* The external getter can invalidate the free-slot observation. */
     if (Slot_IsAlive(slot) != 1) {
-        slot->type = 7;
+        slot->type = RACESLOT_ITEM;
         slot->id = id;
         slot->srcMtx = 0;
         slot->srcPos = position;
@@ -215,7 +216,7 @@ int RaceContextSlot_AllocItem(RaceContextSlot* slots, int id, struct ItemObject*
 {
     int index;
     for (index = 0; index < 128; index++) {
-        if (slots[index].type == -1) {
+        if (slots[index].type == RACESLOT_FREE) {
             Slot_InitItem(slots, index, id, item, ownerIndex, ownerKart);
             return index;
         }
@@ -253,7 +254,7 @@ int RaceContextSlot_AllocDriver(RaceContextSlot* slots, int type, int id,
 {
     int index;
     for (index = 0; index < 128; index++) {
-        if (slots[index].type == -1) {
+        if (slots[index].type == RACESLOT_FREE) {
             Slot_InitDriver(slots, index, type, id, srcMtx, ownerKart, driverIndex);
             return index;
         }
@@ -263,9 +264,9 @@ int RaceContextSlot_AllocDriver(RaceContextSlot* slots, int type, int id,
 
 static inline void Slot_Clear(RaceContextSlot* slot)
 {
-    slot->type = -1;
+    slot->type = RACESLOT_FREE;
     slot->id = -1;
-    slot->phase = 0;
+    slot->phase = RACESLOT_PHASE_NONE;
     slot->modeTimer = 0;
     slot->srcMtx = 0;
     slot->driverIndex = 0;
@@ -356,7 +357,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
         angle -= 90.0f;
     }
 
-    if (target->phase != 0) {
+    if (target->phase != RACESLOT_PHASE_NONE) {
         return 0;
     }
     if (maxDist < dist) {
@@ -365,7 +366,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     if (angle < -halfAngle || halfAngle < angle) {
         return 0;
     }
-    if (target->type >= 0 && target->type <= 3 && target->lockedBy == selfIndex) {
+    if (target->type >= RACESLOT_KART_FIRST && target->type <= RACESLOT_KART_LAST && target->lockedBy == selfIndex) {
         self->target = targetIndex;
         self->targetDist = 0.0f;
         target->lockCount++;
@@ -391,9 +392,9 @@ extern "C++" RaceContextSlot::~RaceContextSlot() {}
  * as __ct__15RaceContextSlotFv, linked under RaceContextSlot_Init). */
 extern "C++" RaceContextSlot::RaceContextSlot()
 {
-    type = -1;
+    type = RACESLOT_FREE;
     id = -1;
-    phase = 0;
+    phase = RACESLOT_PHASE_NONE;
     modeTimer = 0;
     driver = 0;
     driverIndex = 0;

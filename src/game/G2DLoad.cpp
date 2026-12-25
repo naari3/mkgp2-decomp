@@ -520,7 +520,7 @@ static inline void SetMixFormatS56(clSprite *node) {
     if (node->depth) { const GXVtxAttrFmtList *table = mixDepthS56; GXSetVtxAttrFmtv(0, &table[offset]); }
     else { const GXVtxAttrFmtList *table = mixFlatS56; GXSetVtxAttrFmtv(0, &table[offset]); }
 }
-static inline TPLTexture *GetTextureEntriesS56(const clTPLLoad *bank) { return bank->data; }
+static inline TPLTexture *GetTextureEntriesS56(const clTPLLoad *bank) { return bank->textures; }
 static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
     clTPLLoad *bank = owner->p;
     TPLTexture *entries = GetTextureEntriesS56(bank);
@@ -594,7 +594,7 @@ static inline void SelectSpriteTextureU43(TPLHolder *owner, G2DSprite *s) {
     unsigned int last = count - 1;
     while (index >= count) index = last;
     s->texIndex = index;
-    TPLTexture *entries = owner->p->data;
+    TPLTexture *entries = owner->p->textures;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
     float h = s->texHeight;
@@ -640,7 +640,7 @@ static inline void SelectSpriteTexture(TPLHolder *owner, G2DSprite *s, unsigned 
     unsigned int last = count - 1;
     while (index >= count) index = last;
     s->texIndex = index;
-    TPLTexture *entries = owner->p->data;
+    TPLTexture *entries = owner->p->textures;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
     float h = s->texHeight;

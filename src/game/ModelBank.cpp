@@ -8,9 +8,9 @@ inline ModelPair::~ModelPair() {
     int i;
 
     for (i = 0; i < 2; i++) {
-        if (obj[i]) {
-            delete obj[i];
-            obj[i] = 0;
+        if (models[i]) {
+            delete models[i];
+            models[i] = 0;
         }
     }
 }
@@ -83,13 +83,13 @@ SHARED_STATIC const char destroyLog[] = "clCharSelTank _dt\n";
 
 #include "game/types/ModelBank.h"
 inline ModelPair::ModelPair(int n) : id(n) {
-    obj[0] = 0;
-    obj[1] = 0;
+    models[0] = 0;
+    models[1] = 0;
     const char *desc;
     for (int i = 0; i < 2; i++) {
         desc = 0;
         int index = id;
-        if (!obj[i]) {
+        if (!models[i]) {
             switch (i) {
             case 0:
                 if (!(index > -1 && index < 13)) index = 0;
@@ -100,7 +100,7 @@ inline ModelPair::ModelPair(int n) : id(n) {
                 desc = selectModels[index];
                 break;
             }
-            if (desc) obj[i] = new clNormal3D(desc, 0);
+            if (desc) models[i] = new clNormal3D(desc, 0);
         }
     }
 }

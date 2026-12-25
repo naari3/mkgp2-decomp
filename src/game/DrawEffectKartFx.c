@@ -1935,17 +1935,17 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
 /* children[0] is the effect both flames follow; [1] and [2] are the flames. */
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self)
 {
-    DrawEffectLinks *work = (DrawEffectLinks *)(&self->target);
+    DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
-            work->children[i + 1] = DrawEffect_SpawnDirect(EffectVfx29_30_Item4SubFlame_Tick);
-            if (work->children[i + 1] != 0) {
-                work->children[i + 1]->driver = work->driver;
-                work->children[i + 1]->children[0] = work->children[0];
-                work->children[i + 1]->variant = i;
+            links->children[i + 1] = DrawEffect_SpawnDirect(EffectVfx29_30_Item4SubFlame_Tick);
+            if (links->children[i + 1] != 0) {
+                links->children[i + 1]->driver = links->driver;
+                links->children[i + 1]->children[0] = links->children[0];
+                links->children[i + 1]->variant = i;
             }
         }
         self->state++;
@@ -1954,10 +1954,10 @@ void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self)
         break;
     }
     if (self->finished) {
-        DrawEffect_Free(work->children[1]);
-        DrawEffect_Free(work->children[2]);
-        work->children[1] = 0;
-        work->children[2] = 0;
+        DrawEffect_Free(links->children[1]);
+        DrawEffect_Free(links->children[2]);
+        links->children[1] = 0;
+        links->children[2] = 0;
         DrawEffect_Free(self);
     }
 }

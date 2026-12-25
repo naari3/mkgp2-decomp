@@ -16,6 +16,7 @@
 
 extern "C" {
 #include "game/clGameBattle.h"
+#include "game/GameIds.h"
 extern int g_totalLaps;
 extern int g_currentLap;
 #include "game/types/clDrawManager.h"
@@ -62,7 +63,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
     int i;
     int j;
 
-    if (g_currentSceneState >= 0x2C && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
+    if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (self->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
             Scene_DrawTransparentAndFog(&self->scene);

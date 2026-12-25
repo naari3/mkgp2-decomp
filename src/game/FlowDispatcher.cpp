@@ -66,7 +66,7 @@ extern "C" {
 #include "game/cLNormal3DWrap.h"
 #include "game/OSAlloc_Game.h"
 #include "game/PCBCheck.h"
-void DebugOverlay_KartPhysicsForLocalPlayer(void);
+#include "game/car.h"
 }
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 {
@@ -218,7 +218,7 @@ FlowDispatcher::~FlowDispatcher()
 #include "game/CreditHud.h"
 extern "C" {
 #include "game/types/BackupData.h"
-void Sci2Card_PollAndAdvanceState(void);
+#include "game/Sci2Card_PollAndAdvanceState.h"
 #include "game/BootDispatcher.h"
 #include "game/Scene_Draw.h"
 int Vtable_CallSlot2(FlowObject *); /* defined on a VtableSlot2 view (Vtable_CallSlot2.cpp); this unit passes its FlowObject */

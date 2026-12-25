@@ -8,6 +8,7 @@
  * tables; its rename block maps the two vtables and ms_instance to their
  * symbols.txt names); other units still store the two tables by hand. */
 #include "game/clMenuInput.h"
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
 
 #include "game/types/operator_new.h"
@@ -28,7 +29,7 @@ clMenuInput::~clMenuInput() {}
 extern "C" void *OpenFullServiceMenu(void)
 {
     ServiceButtonExtra_Set(1);
-    SetSyncTarget(0x35);
+    SetSyncTarget(SYNC_SERVICE_MENU);
     return new clTestMode(-1);
 }
 

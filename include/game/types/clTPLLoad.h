@@ -37,7 +37,7 @@ public:
 };
 class clTPLLoad : public clTPLexp {
 public:
-    TPLTexture *data;
+    TPLTexture *textures; /* one bound texture per palette entry */
     clTPLLoad(const char *name);
     virtual ~clTPLLoad();
 };

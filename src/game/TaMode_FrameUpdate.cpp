@@ -217,7 +217,7 @@ clGameTimeAttack::clGameTimeAttack() {
     HSD_RandSeedPtr = &g_taRandSeed;
     *HSD_RandSeedPtr = g_frameCounter;
     g_gameMode = GAMEMODE_TA;
-    SetSyncTarget(0x2a);
+    SetSyncTarget(SYNC_RACE_ENTER);
     g_isCommHost = 0;
     ItemUse_ResetAllKartUseSlots();
     RaceScene_ClearPlayerSlotPointers();
@@ -363,7 +363,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taAutoAccel = 0;
     long long timestamp = OSGetTime();
     g_taIdleSince = timestamp;
-    SetSyncTarget(0x2c);
+    SetSyncTarget(SYNC_RACE_RUN);
     PlayStats_IncTaPlay();
     DebugPrintf("---RACE ----------------------------------------\n");
 }
@@ -435,7 +435,7 @@ int clGameTimeAttack::Update()
 {
     clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_sceneTransitionTimer > 0 && --g_sceneTransitionTimer == 0) {
-        SetSyncTarget(0x2d);
+        SetSyncTarget(SYNC_RACE_EXIT);
         void *stats = RankLog_Get();
         if (stats) TitleStats_FinalizeRace_PlayCountThenTitle(stats);
         return 13;
@@ -657,7 +657,7 @@ int clGameTimeAttack::Update()
     } else if (finishFrames != 0) {
         if (++finishFrames > 300) demoCamera = 1;
         if (hud->ResultOverlayDone()) {
-            SetSyncTarget(0x2d);
+            SetSyncTarget(SYNC_RACE_EXIT);
             return 13;
         }
     }
