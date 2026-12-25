@@ -12973,6 +12973,23 @@ stays a call:
 
 Both units are `-inline deferred,auto` with their functions in reverse order.
 
+A mixture is the fifth: the same small function expanded in some callers and
+called in others. While a caller's expanded size is above 7000
+(inline_max_total_size) the limit is halved, so in a big function a callee with
+an estimate of 276 is over the limit of 256 and stays a call. RaceVoice.cpp had
+over 15 hand-written copies of VoiceQueue_Push, VoiceQueue_PushSimple,
+Voice_LookupCharacterLine, VoiceQueue_GetRemainingSeconds,
+RaceVoice_FindEntryByPlayer, RaceVoice_RemapVoiceId, VoiceStream_Play and
+VoiceStream_Poll next to calls of them. With the real functions called everywhere,
+`-inline deferred,auto` and the file in reverse order, the compiler makes the
+same choice in every place, and the constant argument (`variant`) of
+Voice_LookupCharacterLine folds away. Before writing an inline copy of a real
+function "because the target has it expanded here", try the call with automatic
+inlining on.
+
+PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
+(GrantMilageItem) is not expanded either; its lines stand in Construct.
+
 To work on a unit: build it `auto`, list the functions that differ, and use
 `tools/inltrace.py` for the statement count and the estimate of each callee
 that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
@@ -12980,6 +12997,9 @@ what is known:
 
 - clFlowNamcam.cpp: ConfirmTick merged into Confirm (59 statements) stays a call,
   registers differ (r31 for r30).
+- RankLog.cpp: DateTitle_GetMonthSeasonIndex has 29 statements and needs 31.
+- cLNormal3DWrap.cpp: in address order without deferred every function matches
+  (also without the auto_inline pragma), but the two class name strings swap.
 - clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
   reach 507 at most.
 - AnimState.c: AnimState_New is the constructor `AnimState::AnimState(void *)`

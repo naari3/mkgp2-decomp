@@ -485,13 +485,6 @@ static inline int RollRareItem(void) {
     return (rand() % 20 == 0) ? 1 : 0;
 }
 
-static inline void GrantMilageItem(int character) {
-    int item;
-    CardReward_PickForCategory(character);
-    item = CardReward_GetPicked();
-    g_playerData.GrantItem(item, 1);
-    DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);
-}
 
 
 #include "game/types/PlayerData.h"
@@ -629,7 +622,10 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
                     maximum = index;
                     entry = CoinMilestone_Get(index);
                     if (entry != 0 && entry->type == 1) {
-                        GrantMilageItem(character);
+                        CardReward_PickForCategory(character);
+                        int item = CardReward_GetPicked();
+                        g_playerData.GrantItem(item, 1);
+                        DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);
                     }
                 }
             }
