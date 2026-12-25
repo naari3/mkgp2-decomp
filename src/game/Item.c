@@ -255,19 +255,19 @@ Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(driver));
 Vec3_Subtract_DestFirst(&d, target, &kartPos);
 mag = Vec3_HorizontalMagnitude(&d);
 switch (driver->chara) {
-case 0: k = 1.0f; break;
-case 1: k = 1.0f; break;
-case 2: k = 1.1f; break;
-case 3: k = 1.0f; break;
-case 4: k = 1.2f; break;
-case 5: k = 1.0f; break;
-case 6: k = 1.2f; break;
-case 7: k = 1.0f; break;
-case 8: k = 1.0f; break;
-case 9: k = 1.0f; break;
-case 10: k = 1.0f; break;
-case 11: k = 1.0f; break;
-case 12: k = 1.0f; break;
+case CHARA_MARIO: k = 1.0f; break;
+case CHARA_LUIGI: k = 1.0f; break;
+case CHARA_WARIO: k = 1.1f; break;
+case CHARA_PEACH: k = 1.0f; break;
+case CHARA_BOWSER: k = 1.2f; break;
+case CHARA_TOAD: k = 1.0f; break;
+case CHARA_DK: k = 1.2f; break;
+case CHARA_YOSHI: k = 1.0f; break;
+case CHARA_PACMAN: k = 1.0f; break;
+case CHARA_MSPACMAN: k = 1.0f; break;
+case CHARA_BLINKY: k = 1.0f; break;
+case CHARA_WALUIGI: k = 1.0f; break;
+case CHARA_MAMETCH: k = 1.0f; break;
 default: k = 1.0f; break;
 }
 k = 15.0f * k;
@@ -999,19 +999,19 @@ item->sprite.alpha = 1.0f;
 break;
 }
 switch (item->common.driver->chara) {
-case 0: characterScale = (1.0f); break;
-case 1: characterScale = (1.0f); break;
-case 2: characterScale = (1.0f); break;
-case 3: characterScale = (1.0f); break;
-case 4: characterScale = (1.0f); break;
-case 5: characterScale = (0.8f); break;
-case 6: characterScale = (1.0f); break;
-case 7: characterScale = (1.0f); break;
-case 8: characterScale = (1.0f); break;
-case 9: characterScale = (1.0f); break;
-case 10: characterScale = (1.0f); break;
-case 11: characterScale = (1.0f); break;
-case 12: characterScale = (1.0f); break;
+case CHARA_MARIO: characterScale = (1.0f); break;
+case CHARA_LUIGI: characterScale = (1.0f); break;
+case CHARA_WARIO: characterScale = (1.0f); break;
+case CHARA_PEACH: characterScale = (1.0f); break;
+case CHARA_BOWSER: characterScale = (1.0f); break;
+case CHARA_TOAD: characterScale = (0.8f); break;
+case CHARA_DK: characterScale = (1.0f); break;
+case CHARA_YOSHI: characterScale = (1.0f); break;
+case CHARA_PACMAN: characterScale = (1.0f); break;
+case CHARA_MSPACMAN: characterScale = (1.0f); break;
+case CHARA_BLINKY: characterScale = (1.0f); break;
+case CHARA_WALUIGI: characterScale = (1.0f); break;
+case CHARA_MAMETCH: characterScale = (1.0f); break;
 default: characterScale = (0.0f); break;
 }
 item->scale = scale * characterScale;
@@ -1049,19 +1049,19 @@ float renderScale;
 float scale;
 if (item == 0) return;
 switch (item->common.driver->chara) {
-case 0: characterScale = (1.0f); break;
-case 1: characterScale = (1.0f); break;
-case 2: characterScale = (1.0f); break;
-case 3: characterScale = (1.0f); break;
-case 4: characterScale = (1.0f); break;
-case 5: characterScale = (0.8f); break;
-case 6: characterScale = (1.0f); break;
-case 7: characterScale = (1.0f); break;
-case 8: characterScale = (1.0f); break;
-case 9: characterScale = (1.0f); break;
-case 10: characterScale = (1.0f); break;
-case 11: characterScale = (1.0f); break;
-case 12: characterScale = (1.0f); break;
+case CHARA_MARIO: characterScale = (1.0f); break;
+case CHARA_LUIGI: characterScale = (1.0f); break;
+case CHARA_WARIO: characterScale = (1.0f); break;
+case CHARA_PEACH: characterScale = (1.0f); break;
+case CHARA_BOWSER: characterScale = (1.0f); break;
+case CHARA_TOAD: characterScale = (0.8f); break;
+case CHARA_DK: characterScale = (1.0f); break;
+case CHARA_YOSHI: characterScale = (1.0f); break;
+case CHARA_PACMAN: characterScale = (1.0f); break;
+case CHARA_MSPACMAN: characterScale = (1.0f); break;
+case CHARA_BLINKY: characterScale = (1.0f); break;
+case CHARA_WALUIGI: characterScale = (1.0f); break;
+case CHARA_MAMETCH: characterScale = (1.0f); break;
 default: characterScale = (0.0f); break;
 }
 scale = baseScale * characterScale;
@@ -1090,19 +1090,19 @@ Matrix4_PreMultiplyRotX(rotation->x, local, local);
 Matrix4_PreMultiplyRotZ(rotation->z, local, local);
 Matrix4_PreMultiplyRotY(rotation->y, local, local);
 switch (item->common.driver->chara) {
-case 0: height = (0.5f); break;
-case 1: height = (0.5f); break;
-case 2: height = (0.5f); break;
-case 3: height = (0.3f); break;
-case 4: height = (0.3f); break;
-case 5: height = (0.3f); break;
-case 6: height = (0.5f); break;
-case 7: height = (0.2f); break;
-case 8: height = (0.5f); break;
-case 9: height = (0.5f); break;
-case 10: height = (0.5f); break;
-case 11: height = (0.5f); break;
-case 12: height = (0.5f); break;
+case CHARA_MARIO: height = (0.5f); break;
+case CHARA_LUIGI: height = (0.5f); break;
+case CHARA_WARIO: height = (0.5f); break;
+case CHARA_PEACH: height = (0.3f); break;
+case CHARA_BOWSER: height = (0.3f); break;
+case CHARA_TOAD: height = (0.3f); break;
+case CHARA_DK: height = (0.5f); break;
+case CHARA_YOSHI: height = (0.2f); break;
+case CHARA_PACMAN: height = (0.5f); break;
+case CHARA_MSPACMAN: height = (0.5f); break;
+case CHARA_BLINKY: height = (0.5f); break;
+case CHARA_WALUIGI: height = (0.5f); break;
+case CHARA_MAMETCH: height = (0.5f); break;
 default: height = (0.0f); break;
 }
 renderScale = item->scale;
@@ -1144,19 +1144,19 @@ GabyouItem_Grow(item, 0.1f);
 break;
 }
 switch (item->common.driver->chara) {
-case 0: factor = (1.0f); break;
-case 1: factor = (1.0f); break;
-case 2: factor = (1.0f); break;
-case 3: factor = (1.0f); break;
-case 4: factor = (1.0f); break;
-case 5: factor = (0.8f); break;
-case 6: factor = (1.0f); break;
-case 7: factor = (1.0f); break;
-case 8: factor = (1.0f); break;
-case 9: factor = (1.0f); break;
-case 10: factor = (1.0f); break;
-case 11: factor = (1.0f); break;
-case 12: factor = (1.0f); break;
+case CHARA_MARIO: factor = (1.0f); break;
+case CHARA_LUIGI: factor = (1.0f); break;
+case CHARA_WARIO: factor = (1.0f); break;
+case CHARA_PEACH: factor = (1.0f); break;
+case CHARA_BOWSER: factor = (1.0f); break;
+case CHARA_TOAD: factor = (0.8f); break;
+case CHARA_DK: factor = (1.0f); break;
+case CHARA_YOSHI: factor = (1.0f); break;
+case CHARA_PACMAN: factor = (1.0f); break;
+case CHARA_MSPACMAN: factor = (1.0f); break;
+case CHARA_BLINKY: factor = (1.0f); break;
+case CHARA_WALUIGI: factor = (1.0f); break;
+case CHARA_MAMETCH: factor = (1.0f); break;
 default: factor = (0.0f); break;
 }
 item->scale = scale * factor;
@@ -1169,19 +1169,19 @@ handPosCopy = handPos;
 Mtx44_Translate(local, local, &handPosCopy);
 Matrix4_Identity(adjust);
 switch (item->common.driver->chara) {
-case 0: offset = (0.5f); break;
-case 1: offset = (0.5f); break;
-case 2: offset = (0.5f); break;
-case 3: offset = (0.3f); break;
-case 4: offset = (0.3f); break;
-case 5: offset = (0.3f); break;
-case 6: offset = (0.5f); break;
-case 7: offset = (0.2f); break;
-case 8: offset = (0.5f); break;
-case 9: offset = (0.5f); break;
-case 10: offset = (0.5f); break;
-case 11: offset = (0.5f); break;
-case 12: offset = (0.5f); break;
+case CHARA_MARIO: offset = (0.5f); break;
+case CHARA_LUIGI: offset = (0.5f); break;
+case CHARA_WARIO: offset = (0.5f); break;
+case CHARA_PEACH: offset = (0.3f); break;
+case CHARA_BOWSER: offset = (0.3f); break;
+case CHARA_TOAD: offset = (0.3f); break;
+case CHARA_DK: offset = (0.5f); break;
+case CHARA_YOSHI: offset = (0.2f); break;
+case CHARA_PACMAN: offset = (0.5f); break;
+case CHARA_MSPACMAN: offset = (0.5f); break;
+case CHARA_BLINKY: offset = (0.5f); break;
+case CHARA_WALUIGI: offset = (0.5f); break;
+case CHARA_MAMETCH: offset = (0.5f); break;
 default: offset = (0.0f); break;
 }
 Matrix4_PreMultiplyTranslation((0.0f), height * item->scale + offset, (0.0f), adjust, adjust);
@@ -1603,31 +1603,31 @@ struct SpriteSlot;
 static inline float Gabyou_HandHeight(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
-case 0:
+case CHARA_MARIO:
 return 0.5f;
-case 1:
+case CHARA_LUIGI:
 return 0.5f;
-case 2:
+case CHARA_WARIO:
 return 0.5f;
-case 3:
+case CHARA_PEACH:
 return 0.3f;
-case 4:
+case CHARA_BOWSER:
 return 0.3f;
-case 5:
+case CHARA_TOAD:
 return 0.3f;
-case 6:
+case CHARA_DK:
 return 0.5f;
-case 7:
+case CHARA_YOSHI:
 return 0.2f;
-case 8:
+case CHARA_PACMAN:
 return 0.5f;
-case 9:
+case CHARA_MSPACMAN:
 return 0.5f;
-case 10:
+case CHARA_BLINKY:
 return 0.5f;
-case 11:
+case CHARA_WALUIGI:
 return 0.5f;
-case 12:
+case CHARA_MAMETCH:
 return 0.5f;
 }
 return 0.0f;
@@ -1635,31 +1635,31 @@ return 0.0f;
 static inline float Gabyou_ClassScale(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
-case 0:
+case CHARA_MARIO:
 return 1.0f;
-case 1:
+case CHARA_LUIGI:
 return 1.0f;
-case 2:
+case CHARA_WARIO:
 return 1.0f;
-case 3:
+case CHARA_PEACH:
 return 1.0f;
-case 4:
+case CHARA_BOWSER:
 return 1.0f;
-case 5:
+case CHARA_TOAD:
 return 0.8f;
-case 6:
+case CHARA_DK:
 return 1.0f;
-case 7:
+case CHARA_YOSHI:
 return 1.0f;
-case 8:
+case CHARA_PACMAN:
 return 1.0f;
-case 9:
+case CHARA_MSPACMAN:
 return 1.0f;
-case 10:
+case CHARA_BLINKY:
 return 1.0f;
-case 11:
+case CHARA_WALUIGI:
 return 1.0f;
-case 12:
+case CHARA_MAMETCH:
 return 1.0f;
 }
 return 0.0f;
@@ -1863,19 +1863,19 @@ Mtx44_TransformVec3(out, m, &vCopy2);
 float KartCharacterParam_GetBoostFxSizeFactor(const KartDriver* self)
 {
 switch (self->chara) {
-case 0: return (1.0f);
-case 1: return (1.0f);
-case 2: return (1.1f);
-case 3: return (1.0f);
-case 4: return (1.2f);
-case 5: return (1.0f);
-case 6: return (1.2f);
-case 7: return (1.0f);
-case 8: return (1.0f);
-case 9: return (1.0f);
-case 10: return (1.0f);
-case 11: return (1.0f);
-case 12: return (1.0f);
+case CHARA_MARIO: return (1.0f);
+case CHARA_LUIGI: return (1.0f);
+case CHARA_WARIO: return (1.1f);
+case CHARA_PEACH: return (1.0f);
+case CHARA_BOWSER: return (1.2f);
+case CHARA_TOAD: return (1.0f);
+case CHARA_DK: return (1.2f);
+case CHARA_YOSHI: return (1.0f);
+case CHARA_PACMAN: return (1.0f);
+case CHARA_MSPACMAN: return (1.0f);
+case CHARA_BLINKY: return (1.0f);
+case CHARA_WALUIGI: return (1.0f);
+case CHARA_MAMETCH: return (1.0f);
 default: return (1.0f);
 }
 }
@@ -1886,76 +1886,76 @@ return (1.5f);
 float KartCharacterParam_GetFxSizeFactor(const KartDriver* self)
 {
 switch (self->chara) {
-case 0: return (1.0f);
-case 1: return (1.05f);
-case 2: return (1.1f);
-case 3: return (1.0f);
-case 4: return (1.15f);
-case 5: return (0.95f);
-case 6: return (1.15f);
-case 7: return (1.05f);
-case 8: return (0.9f);
-case 9: return (0.9f);
-case 10: return (0.9f);
-case 11: return (1.05f);
-case 12: return (0.9f);
+case CHARA_MARIO: return (1.0f);
+case CHARA_LUIGI: return (1.05f);
+case CHARA_WARIO: return (1.1f);
+case CHARA_PEACH: return (1.0f);
+case CHARA_BOWSER: return (1.15f);
+case CHARA_TOAD: return (0.95f);
+case CHARA_DK: return (1.15f);
+case CHARA_YOSHI: return (1.05f);
+case CHARA_PACMAN: return (0.9f);
+case CHARA_MSPACMAN: return (0.9f);
+case CHARA_BLINKY: return (0.9f);
+case CHARA_WALUIGI: return (1.05f);
+case CHARA_MAMETCH: return (0.9f);
 default: return (1.0f);
 }
 }
 float KartCharacterParam_GetVfxBindHeightOffset(const KartDriver* self)
 {
 switch (self->chara) {
-case 0: return (0.5f);
-case 1: return (0.5f);
-case 2: return (0.5f);
-case 3: return (0.3f);
-case 4: return (0.3f);
-case 5: return (0.3f);
-case 6: return (0.5f);
-case 7: return (0.2f);
-case 8: return (0.5f);
-case 9: return (0.5f);
-case 10: return (0.5f);
-case 11: return (0.5f);
-case 12: return (0.5f);
+case CHARA_MARIO: return (0.5f);
+case CHARA_LUIGI: return (0.5f);
+case CHARA_WARIO: return (0.5f);
+case CHARA_PEACH: return (0.3f);
+case CHARA_BOWSER: return (0.3f);
+case CHARA_TOAD: return (0.3f);
+case CHARA_DK: return (0.5f);
+case CHARA_YOSHI: return (0.2f);
+case CHARA_PACMAN: return (0.5f);
+case CHARA_MSPACMAN: return (0.5f);
+case CHARA_BLINKY: return (0.5f);
+case CHARA_WALUIGI: return (0.5f);
+case CHARA_MAMETCH: return (0.5f);
 default: return (0.0f);
 }
 }
 float KartCharacterParam_GetKinopioBoostBonus(const KartDriver* self)
 {
 switch (self->chara) {
-case 0: return (1.0f);
-case 1: return (1.0f);
-case 2: return (1.0f);
-case 3: return (1.0f);
-case 4: return (1.0f);
-case 5: return (0.8f);
-case 6: return (1.0f);
-case 7: return (1.0f);
-case 8: return (1.0f);
-case 9: return (1.0f);
-case 10: return (1.0f);
-case 11: return (1.0f);
-case 12: return (1.0f);
+case CHARA_MARIO: return (1.0f);
+case CHARA_LUIGI: return (1.0f);
+case CHARA_WARIO: return (1.0f);
+case CHARA_PEACH: return (1.0f);
+case CHARA_BOWSER: return (1.0f);
+case CHARA_TOAD: return (0.8f);
+case CHARA_DK: return (1.0f);
+case CHARA_YOSHI: return (1.0f);
+case CHARA_PACMAN: return (1.0f);
+case CHARA_MSPACMAN: return (1.0f);
+case CHARA_BLINKY: return (1.0f);
+case CHARA_WALUIGI: return (1.0f);
+case CHARA_MAMETCH: return (1.0f);
 default: return (0.0f);
 }
 }
 int KartCharacterParam_GetIdentityIndex(const KartDriver* self)
 {
 switch (self->chara) {
-case 0: return 0;
-case 1: return 1;
-case 2: return 2;
-case 3: return 3;
-case 4: return 4;
-case 5: return 5;
-case 6: return 6;
-case 7: return 7;
-case 8: return 8;
-case 9: return 9;
-case 10: return 10;
-case 11: return 11;
-case 12: return 12;
+case CHARA_MARIO: return 0;
+case CHARA_LUIGI: return 1;
+case CHARA_WARIO: return 2;
+case CHARA_PEACH: return 3;
+case CHARA_BOWSER: return 4;
+case CHARA_TOAD: return 5;
+case CHARA_DK: return 6;
+case CHARA_YOSHI: return 7;
+case CHARA_PACMAN: return 8;
+case CHARA_MSPACMAN: return 9;
+case CHARA_BLINKY: return 10;
+case CHARA_WALUIGI: return 11;
+case CHARA_MAMETCH: return 12;
 default: return 0;
 }
 }
@@ -2119,43 +2119,43 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Vec3_Subtract_DestFirst(&d2, &out, &kp2);
         m = Vec3_HorizontalMagnitude(&d2);
         switch ((unsigned int)target->chara) {
-        case 0:
+        case CHARA_MARIO:
             s = 1.0f;
             break;
-        case 1:
+        case CHARA_LUIGI:
             s = 1.0f;
             break;
-        case 2:
+        case CHARA_WARIO:
             s = 1.1f;
             break;
-        case 3:
+        case CHARA_PEACH:
             s = 1.0f;
             break;
-        case 4:
+        case CHARA_BOWSER:
             s = 1.2f;
             break;
-        case 5:
+        case CHARA_TOAD:
             s = 1.0f;
             break;
-        case 6:
+        case CHARA_DK:
             s = 1.2f;
             break;
-        case 7:
+        case CHARA_YOSHI:
             s = 1.0f;
             break;
-        case 8:
+        case CHARA_PACMAN:
             s = 1.0f;
             break;
-        case 9:
+        case CHARA_MSPACMAN:
             s = 1.0f;
             break;
-        case 10:
+        case CHARA_BLINKY:
             s = 1.0f;
             break;
-        case 11:
+        case CHARA_WALUIGI:
             s = 1.0f;
             break;
-        case 12:
+        case CHARA_MAMETCH:
             s = 1.0f;
             break;
         default:
