@@ -2,12 +2,13 @@
 #define GAME_TYPES_CLCSPLAYDEMODELETEVIEW_H
 
 #include "game/types/SceneRefObject.h"
+#include "game/types/clLineManager.h"
 #include "game/RaceContext.h"
 
 extern "C" {
 extern const char lbl_80369C94[], lbl_80369CCC[];
 extern struct ItemSelect *g_itemSelects[4];
-extern DeleteObject162 *g_courseData[2];
+extern clLineManager *g_courseData[2];
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
 void SceneFlow_SetPlayDemoActive(unsigned char);

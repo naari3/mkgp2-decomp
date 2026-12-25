@@ -22,12 +22,8 @@
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
 
-#include "game/types/Deletable.h"
+#include "game/types/clItemBoxManager.h"
 
-struct Destroyable {
-    virtual void v0();
-    virtual void Destroy(int flag);
-};
 
 #include "game/types/HSD_LObj.h"
 
@@ -117,7 +113,6 @@ Vec3 g_suikaCamInterest;
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 #include "sound/SoundChannels.h"
 #include "game/clGameMain.h"

@@ -36,7 +36,6 @@ extern "C" {
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern unsigned int g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -49,9 +48,7 @@ extern unsigned int __vt__9clCGameWC[];
 
 }
 /* --- native C++ island (deleting-destructor shape, see RivalRun.cpp) --- */
-struct RCVirtual {
-    virtual ~RCVirtual();
-};
+#include "game/types/clItemBoxManager.h"
 struct RCCarVirtual {
     virtual void key();
     virtual ~RCCarVirtual();
@@ -557,7 +554,7 @@ clCGameWC::~clCGameWC()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (RCVirtual *)g_itemBoxManager;
+        delete g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete g_screenEffect;

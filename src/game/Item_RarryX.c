@@ -186,8 +186,8 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 extern Vec g_rarryXHeldOffset;

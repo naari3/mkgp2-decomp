@@ -4,16 +4,11 @@
 
 #include "game/clsound/ClSound.h"
 #include "game/GameIds.h"
-struct HudDeleteView { virtual ~HudDeleteView(); };
 #include "game/types/clSceneInterface.h"
 struct HudRoot {
     HudRoot(); ~HudRoot();
     void *vptr; int pad_4; void *hostVptr; int pad_C;
     int state; clSceneInterface *child;
-};
-struct HudEnterView {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-    virtual void f4(); virtual void f5(); virtual void f6(); virtual void Enter(int);
 };
 #include "game/types/RoundResult.h"
 #include "game/types/clGameOver.h"

@@ -173,7 +173,7 @@ extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 #include "game/Cull_SphereInFrustum.h"
 extern void PSMTXScale(Mtx m, float x, float y, float z);
 struct clNormal3D;
-extern void Object_SetColorAlphaOnly(struct clNormal3D *model, float alpha, int idx);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 }
 
 void clWCBlossom::Draw() {

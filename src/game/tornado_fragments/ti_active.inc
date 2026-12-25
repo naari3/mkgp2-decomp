@@ -7,8 +7,8 @@ extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char streng
 extern short ItemAlias_HitRemapLookup();
 extern unsigned char ItemObject_RaycastWallStub();
 extern void SoundMgr_PlaySE_Positional();
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 #include "game/clGame.h"

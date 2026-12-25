@@ -11,7 +11,7 @@ struct ItemWorkCommon;
 extern "C" {
 #endif
 
-void ShellPile_Spawn(struct ItemObject *, struct ItemWorkCommon *);
+void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
 
 #ifdef __cplusplus
 }
