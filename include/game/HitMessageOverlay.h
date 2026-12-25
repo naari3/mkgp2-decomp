@@ -12,4 +12,18 @@ extern unsigned char g_hitMessageEnabled;
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int HitMessageOverlay_Show(struct KartDriver *src, struct KartDriver *dst, unsigned char playSe);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_HITMESSAGEOVERLAY_H */
