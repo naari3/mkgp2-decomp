@@ -138,7 +138,7 @@ int g_raceSceneContextSwitch;
 unsigned char g_fullThrottleHoldFlag;
 unsigned int g_prevFrameTimestampHi;
 unsigned int g_prevFrameTimestampLo;
-extern int g_frameCounter;
+#include "game/Backup.h"
 extern int g_vsPeerLap;
 extern class clCarObject *g_carObjects[4];
 extern int g_finalRacePosition;

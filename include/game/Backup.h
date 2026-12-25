@@ -13,6 +13,7 @@ extern "C" {
 void Backup_PublishShadowCopy(void);
 #endif
 int Backup_PublishShadowCopy_Inline(void);
+extern int g_frameCounter;
 void OperationClock_Commit(void);
 unsigned int PcbIdToIp_GetCached(int id);
 struct TaEntry *TaRecord_GetEntry_Current(int index);

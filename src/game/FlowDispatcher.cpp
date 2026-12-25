@@ -222,7 +222,7 @@ extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/Scene_Draw.h"
 int Vtable_CallSlot2(FlowObject *); /* defined on a VtableSlot2 view (Vtable_CallSlot2.cpp); this unit passes its FlowObject */
-void GXDrawDone();
+void GXDrawDone(); /* dolphin/gx/GXManage.h needs MSL's stdarg.h, not on the game units' include path */
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 #include "game/PCBCheck.h"

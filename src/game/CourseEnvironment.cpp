@@ -315,7 +315,7 @@ extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
 /* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-void PSMTXCopy(void *, void *);
+void PSMTXCopy(void *, void *); /* dolphin/mtx.h needs MSL's stdarg.h, not on the game units' include path */
 void Occluder_FreeAll(void);
 #include "game/clGame.h"
 void TransparentDraw_RemoveByOwner(void *); /* game/TransparentDraw.h takes the owner as an int; this unit passes a pointer */
@@ -341,7 +341,7 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
 #include "game/os_time.h"
 #include "game/Debug.h"
 #include "game/ShadowTree.h"
-void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
+void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int); /* game/WarpDashMgr.h needs MSL's vector, not on the game units' include path */
 #include "game/ShadowAreaMgr.h"
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;
