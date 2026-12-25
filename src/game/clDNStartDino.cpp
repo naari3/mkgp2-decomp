@@ -1270,7 +1270,9 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
      * components, products into the scale or into a third local, helpers
      * per component and per vector, component structs with constructors and
      * operators (12-24 and 12-25, about 6000 forms): 6 lines at best
-     * (`vx = sx * vx;`, only the operand order of the three products). */
+     * (`vx = sx * vx;`, only the operand order of the three products).
+     * 12-25 17:10Z (lane 3): stores or loads through a cursor advanced by
+     * hand (`*dst++ = ...`, `vx = *src++;`, both, with `*=`): 12 lines. */
     vx = ember->vel.x;
     vx = (float)(vx * sx);
     ember->pos.x = half * vx + position->x;

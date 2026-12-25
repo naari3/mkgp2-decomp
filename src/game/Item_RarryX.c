@@ -225,11 +225,11 @@ void Item_Tick_RarryX(ItemObject *self)
             break;
         case ITEM_STEP_RUN:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 w->timers[0] = 30;
                 w->u00.directHit = 0;
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 if (w->timers[0] == 0) {
                     o = ItemObject_AllocFromPool((void (*)())Item_Tick_RarryXSmoke);
                     if (o) {

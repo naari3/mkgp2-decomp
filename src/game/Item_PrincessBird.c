@@ -143,15 +143,15 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 2);
             Item_ShowFadingIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, -0.6108651f, 1.0f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
@@ -170,7 +170,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 0);
@@ -183,7 +183,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             snd1 = self->position;
             SoundMgr_PlaySE_Positional(0xAE, &snd1, 0);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 1);
                 self->subStep++;

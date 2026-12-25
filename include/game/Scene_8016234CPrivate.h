@@ -11,7 +11,6 @@ extern "C" {
 #include "game/CreditMgr.h"
 #include "game/types/BackupData.h"
 }
-struct ItemTransform162 { float x, y, z, scale; };
 extern "C" {
 extern const float lbl_806D8880, lbl_806D8884, lbl_806D8888, lbl_806D888C, lbl_806D8890, lbl_806D8894;
 extern const float lbl_806D8898, lbl_806D889C, lbl_806D88A0, lbl_806D88A4;
@@ -22,7 +21,8 @@ int Cup_GetSpriteResource(int course, int kind, int variant);
 const char *Course_GetName(int, int, int);
 const char *Round_GetName(int, int);
 #include "game/ItemTables.h"
-ItemTransform162 *ItemClass_GetColor(int);
+#include "game/types/ItemClassColor.h"
+ItemClassColor *ItemClass_GetColor(int);
 int Item_GetIconSprite(int, int);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 }

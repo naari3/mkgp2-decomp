@@ -201,6 +201,10 @@ struct KoopaFireball {
 };
 
 struct BossKoopa {
+    /* state / reqState: the animation playing, an index into anims (the
+     * _tamb, _frame, _damage_l and _damage_r models); STOPPED once the
+     * race is over. */
+    enum State { KOOPA_IDLE, KOOPA_FLAME, KOOPA_DAMAGE_L, KOOPA_DAMAGE_R, KOOPA_STOPPED };
     clNormal3D *anims[4];
     int state;
     int reqState;
@@ -227,6 +231,14 @@ struct BossKoopa {
  * the zone it must stay in. */
 struct EffectHandle;
 struct CoinShell {
+    /* state: what the shell is doing. It drops in from above, lands by the
+     * kart, is picked up (fading in while Koopa's rival aims it), rolls when
+     * thrown, and fades out after a hit or off the ground; a fireball hit
+     * while held drops it. */
+    enum State {
+        SHELL_NONE, SHELL_DROPPING, SHELL_LANDED, SHELL_HELD,
+        SHELL_ROLLING, SHELL_FADING, SHELL_DROPPED
+    };
     EffectHandle *effect;
     clNormal3D *model;
     int state;
@@ -254,7 +266,7 @@ struct CoinShell {
 };
 
 inline void CoinShell::Draw() {
-    if (this->state == 0) {
+    if (this->state == CoinShell::SHELL_NONE) {
         return;
     }
     if (this->alpha <= 0.0f) {
@@ -462,12 +474,12 @@ static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec3 &pos
 }
 
 inline unsigned char CoinShell::IsReady() {
-    if (this->state == 3 && this->t >= 60.0f) return 1;
+    if (this->state == CoinShell::SHELL_HELD && this->t >= 60.0f) return 1;
     return 0;
 }
 
 inline unsigned char CoinShell::IsFlying() {
-    if (this->state == 4) return 1;
+    if (this->state == CoinShell::SHELL_ROLLING) return 1;
     return 0;
 }
 
@@ -496,14 +508,14 @@ inline void CoinShell::Aim(const float *target) {
 }
 
 inline void CoinShell::UpdateAim(const float *target) {
-    if (this->state == 3) Aim(target);
+    if (this->state == CoinShell::SHELL_HELD) Aim(target);
 }
 
 inline void CoinShell::Arm(const float *target) {
-    if (this->state == 2) {
+    if (this->state == CoinShell::SHELL_LANDED) {
         Aim(target);
         this->effect->Arm();
-        this->state = 3;
+        this->state = CoinShell::SHELL_HELD;
         this->t = 0.0f;
         this->alpha = 0.0f;
         Shell_AttachToJoint(this);
@@ -526,8 +538,8 @@ inline unsigned char KoopaFireball::HitsPlayer(const Vec3 &pos) {
 }
 
 inline void CoinShell::EndFlight() {
-    if (this->state == 4) {
-        this->state = 5;
+    if (this->state == CoinShell::SHELL_ROLLING) {
+        this->state = CoinShell::SHELL_FADING;
         this->t = 0.0f;
         this->alpha = 1.0f;
         SoundMgr_PlaySE(0xC9);
@@ -555,7 +567,7 @@ inline void CoinShell::LaunchFromJoint() {
 inline void CoinShell::Launch() {
     if (IsReady()) {
         this->effect->Reset();
-        this->state = 4;
+        this->state = CoinShell::SHELL_ROLLING;
         this->t = 0.0f;
         this->alpha = 1.0f;
         this->landed = 0;
@@ -625,7 +637,7 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
             self->landed = 1;
         }
     } else if (pos.y < -110.0f || !self->ground->Contains(&pos)) {
-        self->state = 5;
+        self->state = CoinShell::SHELL_FADING;
         self->t = 0.0f;
     }
 }
@@ -682,7 +694,7 @@ struct PlayerDriver : KartDriver {
 inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
     effect = 0;
     model = 0;
-    state = 0;
+    state = SHELL_NONE;
     t = 0.0f;
     alpha = 0.0f;
     joint = 0;
@@ -773,8 +785,8 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
     anims[1] = 0;
     anims[2] = 0;
     anims[3] = 0;
-    state = 0;
-    reqState = 0;
+    state = KOOPA_IDLE;
+    reqState = KOOPA_IDLE;
     frame = 0.0f;
     justChanged = 1;
     timer = 0.0f;
@@ -966,40 +978,40 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
 }
 
 extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */
-    if (self->state == 0) {
+    if (self->state == CoinShell::SHELL_NONE) {
         return;
     }
     switch (self->state) {
-    case 3:
+    case CoinShell::SHELL_HELD:
         Shell_AttachToJoint(self);
         if (self->t < 60.0f) {
             self->t += 1.0f;
             self->alpha = Saturate_Double(self->t / 60.0f, 0.0f, 1.0f);
         }
         break;
-    case 1:
+    case CoinShell::SHELL_DROPPING:
         self->mtx[1][3] -= 0.2f;
         break;
-    case 4:
+    case CoinShell::SHELL_ROLLING:
         Shell_UpdateRolling(self);
         break;
-    case 5:
+    case CoinShell::SHELL_FADING:
         if (self->t < 30.0f) {
             self->t += 1.0f;
             self->alpha = -self->alpha * (self->t / 30.0f) + self->alpha;
         } else {
-            self->state = 0;
+            self->state = CoinShell::SHELL_NONE;
             self->t = 0.0f;
             self->alpha = 0.0f;
         }
         break;
-    case 6:
+    case CoinShell::SHELL_DROPPED:
         if (self->t < 30.0f) {
             self->t += 1.0f;
             Shell_AttachToJoint(self);
             self->alpha = -self->alpha * (self->t / 30.0f) + self->alpha;
         } else {
-            self->state = 0;
+            self->state = CoinShell::SHELL_NONE;
             self->t = 0.0f;
             self->alpha = 0.0f;
         }
@@ -1099,11 +1111,11 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
         this->frame = 0.0f;
         this->justChanged = 1;
         this->timer = 0.0f;
-        if (this->state == 0) {
+        if (this->state == BossKoopa::KOOPA_IDLE) {
             this->wait = (int)((this->waitMax - this->waitMin) * this->Rand64() + this->waitMin);
         }
     }
-    if (this->state == 4) {
+    if (this->state == BossKoopa::KOOPA_STOPPED) {
         return;
     }
     if (this->justChanged) {
@@ -1112,7 +1124,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
         this->timer += 1.0f;
     }
     switch (this->state) {
-    case 0:
+    case BossKoopa::KOOPA_IDLE:
         if (this->timer >= 60.0f) {
             this->timer = 0.0f;
         }
@@ -1121,7 +1133,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
             if (this->wait > 0) {
                 this->wait--;
             } else {
-                this->reqState = 1;
+                this->reqState = BossKoopa::KOOPA_FLAME;
                 r = this->Rand48();
                 if (r < 0.5f) {
                     this->attack = 0;
@@ -1133,18 +1145,18 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
             }
         }
         break;
-    case 1:
+    case BossKoopa::KOOPA_FLAME:
         switch (this->attack) {
         case 0:
             this->frame = this->timer;
             if (this->timer > 198.0f) {
-                this->reqState = 0;
+                this->reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
         case 1:
             this->frame = 1.2f * this->timer;
             if (this->timer > 165.0f) {
-                this->reqState = 0;
+                this->reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
         case 2:
@@ -1155,7 +1167,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
                 this->frame = 0.75f * (t - 60.0f) + 60.0f;
             }
             if (this->timer > 244.0f) {
-                this->reqState = 0;
+                this->reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
         case 3:
@@ -1168,23 +1180,23 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
                 this->frame = t - 100.0f;
             }
             if (this->timer > 298.0f) {
-                this->reqState = 0;
+                this->reqState = BossKoopa::KOOPA_IDLE;
             }
             break;
         }
         break;
-    case 2:
-    case 3:
+    case BossKoopa::KOOPA_DAMAGE_L:
+    case BossKoopa::KOOPA_DAMAGE_R:
         this->frame = this->timer;
         if (this->timer >= 69.0f) {
-            this->reqState = 1;
+            this->reqState = BossKoopa::KOOPA_FLAME;
             this->attack = 3;
         }
         break;
     }
     this->anims[this->state]->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->anims[this->state]);
-    if (this->state == 1 && this->frame >= 60.0f && this->frame <= 150.0f) {
+    if (this->state == BossKoopa::KOOPA_FLAME && this->frame >= 60.0f && this->frame <= 150.0f) {
         this->fireball->SetActive(1);
         if (!SoundMgr_IsActive(0x37)) {
             SoundMgr_PlaySE(0x37);
@@ -1323,11 +1335,11 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             } shell;
             shell.active = shellSet;
             switch (shell.active->state) {
-            case 0:
+            case CoinShell::SHELL_NONE:
                 if (shellWait > 0) {
                     shellWait--;
-                } else if (shell.active->state == 0) {
-                    shell.active->state = 1;
+                } else if (shell.active->state == CoinShell::SHELL_NONE) {
+                    shell.active->state = CoinShell::SHELL_DROPPING;
                     shell.active->t = 0.0f;
                     shell.active->alpha = 1.0f;
                     PSMTXRotRad(shell.active->mtx, 'Y', -1.5707964f);
@@ -1338,16 +1350,16 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     shell.active->mtx[2][3] = s_shellStart[2];
                 }
                 break;
-            case 1:
+            case CoinShell::SHELL_DROPPING:
                 if (shell.active->mtx[1][3] < 12.0f + kartMtx[1][3]) {
-                    if (shell.active->state == 1) {
-                        shell.active->state = 2;
+                    if (shell.active->state == CoinShell::SHELL_DROPPING) {
+                        shell.active->state = CoinShell::SHELL_LANDED;
                         shell.active->t = 0.0f;
                         shell.active->alpha = 0.0f;
                     }
                 }
                 break;
-            case 2:
+            case CoinShell::SHELL_LANDED:
                 if (rival->AnimHoldShell()) {
                     shellSet->Arm(s_laneTargets + laneTarget * 3);
                     shellWait = course->shellWait;
@@ -1355,7 +1367,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SetRumbleOutput(1, 1);
                 }
                 break;
-            case 3:
+            case CoinShell::SHELL_HELD:
                 if (!busy) {
                     if (shell.active->IsReady()
                         && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF))
@@ -1369,24 +1381,24 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     }
                 }
                 break;
-            case 4:
+            case CoinShell::SHELL_ROLLING:
                 shellPos.x = shell.active->mtx[0][3];
                 shellPos.y = shell.active->mtx[1][3];
                 shellPos.z = shell.active->mtx[2][3];
                 hit = debris->TriggerNear(&shellPos, 5.0f);
                 if (hit >= 0) {
                     ss = shellSet;
-                    if (ss->state == 4) {
-                        ss->state = 5;
+                    if (ss->state == CoinShell::SHELL_ROLLING) {
+                        ss->state = CoinShell::SHELL_FADING;
                         ss->t = 0.0f;
                         ss->alpha = 1.0f;
                         SoundMgr_PlaySE(0xC9);
                     }
                     if (hit == 0 || hit == 3) {
-                        koopa->reqState = 2;
+                        koopa->reqState = BossKoopa::KOOPA_DAMAGE_L;
                     }
                     if (hit == 1 || hit == 2) {
-                        koopa->reqState = 3;
+                        koopa->reqState = BossKoopa::KOOPA_DAMAGE_R;
                     }
                     SoundObj_PlaySE(audio, 0xB);
                     rival->AnimShellHit();
@@ -1473,12 +1485,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         hitFlame = fb->HitsPlayer(pos);
         if (hitFlame) {
             ss = shellSet;
-            if (ss->state == 3 && course->loseShellOnHit) {
+            if (ss->state == CoinShell::SHELL_HELD && course->loseShellOnHit) {
                 SetRumbleOutput(0, 0);
                 SetRumbleOutput(1, 0);
                 ss = shellSet;
-                if (ss->state == 3) {
-                    ss->state = 6;
+                if (ss->state == CoinShell::SHELL_HELD) {
+                    ss->state = CoinShell::SHELL_DROPPED;
                     ss->t = 0.0f;
                     ss->effect->Reset();
                 }
@@ -1597,7 +1609,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 SetCoinCount(coins);
             }
             if (defeated) {
-                koopa->reqState = 4;
+                koopa->reqState = BossKoopa::KOOPA_STOPPED;
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
@@ -1606,7 +1618,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
             } else {
-                koopa->reqState = 4;
+                koopa->reqState = BossKoopa::KOOPA_STOPPED;
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }

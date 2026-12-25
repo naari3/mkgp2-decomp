@@ -109,14 +109,14 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
     int collision;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             switch (sub->launch) {
             case 1:
                 sub->launch = 0;

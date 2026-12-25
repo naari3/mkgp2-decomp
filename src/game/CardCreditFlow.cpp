@@ -130,7 +130,7 @@ void clMnCardRenew::Eject() {
     InputState *in=MenuInput_Get();
     switch(this->subState) {
     case SUB_EJECT_START:
-        if((unsigned char)(this->text->state==0)==1) {
+        if((unsigned char)(this->text->state==FlowPanel::STATE_CLOSED)==1) {
             this->text->autoClose=0;
             this->subState=SUB_EJECTING;
             this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
@@ -146,7 +146,7 @@ void clMnCardRenew::Eject() {
             }
         } break;
     case SUB_EJECT_FADE: this->fader->Step(); if(in->held==1 || this->fader->Done()) this->subState=SUB_EJECT_CLOSE; break;
-    case SUB_EJECT_CLOSE: if(this->text->state==0) this->subState=SUB_FINISH; break;
+    case SUB_EJECT_CLOSE: if(this->text->state==FlowPanel::STATE_CLOSED) this->subState=SUB_FINISH; break;
     case SUB_FINISH: this->state=STATE_FINISH; this->subState=SUB_FINISHED; break;
     }
 }
@@ -155,7 +155,7 @@ void clMnCardRenew::Create() {
     InputState *in=MenuInput_Get();
     switch(this->subState) {
     case SUB_SAVE_START:
-        if(this->text->state==0) {
+        if(this->text->state==FlowPanel::STATE_CLOSED) {
             card_save_trigger(1);
             this->text->Close();
             clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEWED);
@@ -171,7 +171,7 @@ void clMnCardRenew::Create() {
             case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE: this->text->Close(); if(this->choice) ChoicePanel_Close(this->choice); this->state=STATE_DONE; break;
             }
         } else if(card_rw_get_substate()==CARDCMD_EJECT_START && this->mode==1) {
-            if((unsigned char)(this->text->state==0)==1) clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_OLD_CARD);
+            if((unsigned char)(this->text->state==FlowPanel::STATE_CLOSED)==1) clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_OLD_CARD);
         } else if(card_rw_get_substate()==CARDCMD_EJECT) {
             if(this->text->layout!=2) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_CARD); }
         } else if(g_cardRenewWriteStep==0) {
@@ -183,7 +183,7 @@ void clMnCardRenew::Create() {
         this->fader->Step();
         if(in->held==1 || this->fader->Done()) { this->text->Close(); this->subState=SUB_FINISH; } break;
     case SUB_FINISH:
-        if(this->text->state==0) { this->state=STATE_FINISH; this->subState=SUB_FINISHED; } break;
+        if(this->text->state==FlowPanel::STATE_CLOSED) { this->state=STATE_FINISH; this->subState=SUB_FINISHED; } break;
     }
 }
 
@@ -211,7 +211,7 @@ void clMnCardRenew::Update() {
         this->state=STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
-        if(this->text->state==0) {
+        if(this->text->state==FlowPanel::STATE_CLOSED) {
             if(pressed) clButtonLamp_GetInstance()->SetLamp0(0); else clButtonLamp_GetInstance()->SetLamp0(1);
             this->fader->Step();
             if(this->fader->Done() || pressed) {
@@ -225,7 +225,7 @@ void clMnCardRenew::Update() {
             }
         } break;
     case STATE_RECEIPT_NOTICE:
-        if(this->text->state==0) {
+        if(this->text->state==FlowPanel::STATE_CLOSED) {
             if(pressed) clButtonLamp_GetInstance()->SetLamp0(0); else clButtonLamp_GetInstance()->SetLamp0(1);
             this->fader->Step();
             if(this->delay!=0) --this->delay;
@@ -239,7 +239,7 @@ void clMnCardRenew::Update() {
             }
         } break;
     case STATE_OPEN_CHOICE:
-        if(this->text->state==0) {
+        if(this->text->state==FlowPanel::STATE_CLOSED) {
             if(!this->choice) this->choice=new ChoicePanel(0,0,5);
             this->fader->Set(0,30,30);
             this->state=STATE_START;

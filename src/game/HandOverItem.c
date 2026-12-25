@@ -63,12 +63,12 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         self->subStep = 0;
     case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
@@ -90,7 +90,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 1);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&sub->offset, inv, self->position);
@@ -111,7 +111,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 }
             }
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m), 0.785398f, 70.0f);
             if (sub->target != 0) {
                 self->step++;
@@ -154,12 +154,12 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         pb.y = pb.y + KartCharacterParam_GetVfxBindHeightOffset(sub->driver);
         pb.y += 3.0f;
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             sub->blend = 0.0f;
             self->subStep++;
             self->mode = 0;
-        case 1:
+        case ITEM_STEP_RUN:
             switch (self->mode) {
             case 0:
                 Item_StartSpriteAnim(self, 2);

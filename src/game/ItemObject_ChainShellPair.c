@@ -159,16 +159,16 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
     int res;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.5235987f, 0.7f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
@@ -185,7 +185,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
@@ -196,7 +196,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             sub->phase = 0;
             self->subStep++;
             self->mode = 0;
-        case 1:
+        case ITEM_STEP_RUN:
             switch (self->sprite.anim) {
             case 1:
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -462,22 +462,22 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             ItemObject_ChainShell_BoundOrbit_Sub(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             ChainShell_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             ChainShell_FallAndFade(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             ChainShell_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             ChainShell_FallAndFade(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             ChainShell_FallAndFade(self, sub);
             break;
         }

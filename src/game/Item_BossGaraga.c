@@ -87,14 +87,14 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     float w;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->timers[1] = 10;
         Item_StopNoShadow(self);
         self->step++;
         self->subStep = 0;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             sub->u14.t = 0.0f;
             sub->fx = DrawEffect_SpawnDirect(Effect_SeC2_PositionalUpdate);
             sub->u18.animSpeed = 0.0f;
@@ -103,7 +103,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             t.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             sub->u14.t += 0.05f;
             if (1.0f < sub->u14.t) {
                 sub->u14.t = 1.0f;
@@ -295,17 +295,17 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     Vec b;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.0f;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             b = g_bossGaragaHeldRotation;
             a = g_bossGaragaHeldOffset;
             Item_RenderHandheldByCharacter(self, &a, &b, 2, 1.6f);

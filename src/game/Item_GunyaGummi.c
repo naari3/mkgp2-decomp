@@ -45,11 +45,11 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
     float groundY;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u14.groundY = 0.0f;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
         self->rotation.x += 0.034906577f;
         if (1.570796f < self->rotation.x) {
@@ -121,10 +121,10 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->offset, &sub->anchor, &sub->timers[0]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         if (sub->timers[0] == 0) {
             if (sub->directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
@@ -378,14 +378,14 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
     Mtx44 m;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         AnimState_SetGlobalScale(w->anim, 1.5f);
         Item_BeginFadeIn(self);
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
         if (w->anim) {
             struct AnimState *anim;

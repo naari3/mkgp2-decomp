@@ -135,14 +135,14 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         mode = 2;
     }
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
         w->fx = (void *)DrawEffect_SpawnDirect(VfxLaughInner_Tick);
         w->timers[1] = 10;
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 4);
             GetSpawnPosition(&self->rotation, 0.0f, 0.0f, 0.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
@@ -161,7 +161,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
                 w->timers[0] = 480;
             }
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             t = w->t;
             w->offset.y = w->offset.y * (1.0f - t) + home.y * t;
             m0 = Vec3_HorizontalMagnitude(&w->offset);
@@ -371,16 +371,16 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     Vec n;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.56f, self, 1);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {

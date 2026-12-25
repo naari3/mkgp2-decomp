@@ -272,7 +272,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         /* fall through */
     case ITEM_STEP_RUN:
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
         Item_StartSpriteAnim(self, 0);
         sub->timers[0] = 0x384;
@@ -280,7 +280,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[2] = 0;
         ItemHitRegistry_AddEntry(self, (unsigned char)self->subStep++);
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         self->velocity.y += (-0.1f);
         Item_HomingScanAndSteer(self, &self->rotation.y, 1);
         break;

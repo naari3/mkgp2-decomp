@@ -357,7 +357,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     ItemObject *it;  /* also holds the burst effect below */
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->timers[0] = 600;
         sub->swing = 0.0f;
         sub->swingRight = 0;
@@ -366,7 +366,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         sub->fire = 0;
         sub->timers[2] = 60;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         sub->mount += 0.1f;
         if (1.0f < sub->mount) {
             sub->mount = 1.0f;
@@ -505,11 +505,11 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
     ItemObject *o;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         self->sprite.alpha = 0.0f;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         GabyouItem_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, 1);
         switch (sub->launch) {
         case 1:

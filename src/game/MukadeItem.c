@@ -67,14 +67,14 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
         Item_NextStep(item);
     case ITEM_STEP_RUN:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             state->timers[0] = 20;
             state->u14.groundY = 0.0f;
             state->u18.lift = 11.0f;
             state->u1C.gravity = 0.0f;
             state->wobble = 0.0f;
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             item->rotation.y = BuildOrientationFromYaw(0.34906578063964844f + item->rotation.y);
             state->wobble = BuildOrientationFromYaw(0.5235986709594727f + state->wobble);
             item->rotation.x = 0.26179933547973633f * (float)sin(state->wobble);
@@ -150,12 +150,12 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
         break;
     case 2:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             if (state->u00.count == 0) state->u14.groundY = 2.0f;
             item->rotation.x = BuildOrientationFromYaw(0.17453289031982422f + item->rotation.x);
             state->timers[0] = 10;
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
         default:
             break;
         }
@@ -174,12 +174,12 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
         break;
     case 3:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_StopNoShadow(item);
             state->u14.groundY = 0.0f;
             state->u18.lift = item->scale;
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
         default:
             break;
         }
@@ -214,10 +214,10 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         Item_NextStep(item);
     case ITEM_STEP_RUN:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_ShowFadingIn(item);
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             bind = g_mukadeBindOffset;
@@ -244,7 +244,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         break;
     case 2:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
             {
@@ -256,7 +256,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             state->u18.lift = 0.0f;
             item->subStep++;
             item->mode = 0;
-        case 1:
+        case ITEM_STEP_RUN:
         default:
             break;
         }

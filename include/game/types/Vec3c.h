@@ -9,8 +9,8 @@
  * its exception tables. Copies from a Vec3 or another Vec3c copy the base
  * as a block (three words), the three-float constructor stores floats.
  * C++ only.
- * VEC3C_PLAIN: a unit that has taken Vec3.h in a C region (car.cpp,
- * ShadowBillboard.c) has Vec3 as a C struct, which cannot be a base class;
+ * VEC3C_PLAIN: a unit that has taken Vec3.h in a C region
+ * (ShadowBillboard.c) has Vec3 as a C struct, which cannot be a base class;
  * it uses the plain form. */
 #ifdef VEC3C_PLAIN
 struct Vec3c {

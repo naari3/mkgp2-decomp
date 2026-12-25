@@ -104,9 +104,9 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
     float yaw;
 
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(item);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(item, 2);
@@ -232,16 +232,16 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
     }
     Item_DecayVelocityScalar(item, 3.0f);
     switch (item->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
         break;
     }
@@ -297,16 +297,16 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 {
     Vec wall;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(item);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;

@@ -251,7 +251,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->variant != 0) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
@@ -262,14 +262,14 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             break;
         }
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             w->gabyou = ItemObject_AllocGabyou();
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, w->gabyou, 1, 0.8f, 0.5235987f, 1.0f);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
@@ -296,7 +296,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->groundY = self->position.y - w->groundY;
@@ -336,7 +336,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             }
             w->seCh = -1;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);

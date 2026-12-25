@@ -63,7 +63,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *eff;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->velocity.y = 0.0f;
         sub->u14.height = 0.0f;
         sub->u18.angle = 0.0f;
@@ -89,7 +89,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         if (sub->timers[1] == 0) {
             for (i = 0; i < 0x80; i++) {
                 slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
@@ -137,12 +137,12 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     double s;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         Item_BeginFadeIn(self);
         sub->u14.angle = 0.0f;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         sub->u14.angle = BuildOrientationFromYaw(sub->u14.angle + g_heartCarryPhaseStep);
         rot.x = g_heartCarryRot.x;
         rot.y = g_heartCarryRot.y;

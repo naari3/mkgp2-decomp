@@ -29,7 +29,7 @@ int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
 
 #include "sysdolphin/baselib/mtx.h"
-void HSD_TObjSetUVMtx(float (*m)[4]);
+#include "sysdolphin/baselib/tobj.h"
 }
 
 class ModelHandle {

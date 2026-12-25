@@ -312,14 +312,14 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     int off;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->u14.angle = 0.0f;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 2.0f);
         sub->applyTransform = 0;
         Item_PropagateHitToAllDrivers(self, sub->driver);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             sub->timers[0] = 180;
             Item_StartSpriteAnim(self, 2);
@@ -573,12 +573,12 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
     DrawEffect *e;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 1);
         sub->u14.angle = 0.0f;
         sub->timers[0] = 0;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         if (6.283184f < sub->u14.angle) {
             sub->u14.angle -= 6.283184f;
             self->step++;

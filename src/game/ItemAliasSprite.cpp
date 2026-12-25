@@ -46,7 +46,12 @@ static inline void DrawPrimarySprite(ItemAliasSprite *self) {
  * 12-25 (lane 3): one more call level for the colour (a helper taking the
  * handle and the colour, or the sprite), the primary draw nested one level
  * deeper, a `T *const` receiver, bool/int/unsigned char show and three
- * spellings of the final flag (432 forms): 86 lines at best. */
+ * spellings of the final flag (432 forms): 86 lines at best.
+ * 12-25 17:30Z (lane 3, colouring trace): the receiver has to be a
+ * temporary of an inline that copy propagation cannot fold into `this`
+ * (here the loop's `last`). A getter or a helper returning its argument,
+ * with or without a local, is folded (92 lines); `p = 0; if (s) p = s;`
+ * gives the target's registers but keeps the test (14 lines). */
 static inline ItemAliasSprite *DrawPrimarySprites(ItemAliasSprite *sprites, int count) {
     ItemAliasSprite *last = 0;
     while (count-- > 0) {

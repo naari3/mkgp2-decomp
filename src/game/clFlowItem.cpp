@@ -40,6 +40,9 @@ struct ItemGridState {
     SpriteAnimHandle *groups[7];
     int handle;
     TextManager *texts[3][4];
+    /* phase: OPEN fades the grid in, CHOOSE moves the cursor, CLOSE plays
+     * the decision and ends in DONE (with done set). */
+    enum Phase { PHASE_DONE = -1, PHASE_IDLE, PHASE_OPEN, PHASE_CHOOSE, PHASE_CLOSE };
     int selected, timer, phase;
     unsigned char done, automatic, pad5e[2];
     int itemIndices[3];
@@ -652,7 +655,7 @@ ItemGridState::ItemGridState() {
     int row;
     int col;
     this->selected=0;
-    this->phase=0;
+    this->phase=PHASE_IDLE;
     this->done=0;
     this->automatic=0;
     this->groups[0]=0; this->groups[1]=0; this->groups[2]=0;
@@ -686,8 +689,8 @@ ItemGridState::ItemGridState() {
 extern "C" void ItemGrid_Update(ItemGridState *self) {
     InputState *input = MenuInput_Get();
     switch (self->phase) {
-    case 0: break;
-    case 1:
+    case ItemGridState::PHASE_IDLE: break;
+    case ItemGridState::PHASE_OPEN:
         if (self->timer == 6) {
             SpriteAnimHandle_Flush(self->groups[0]);
             SpriteHandle_SetActiveFlag(self->handle, 1);
@@ -700,10 +703,10 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
         }
         if (self->timer >= 15) {
             self->groups[6]->sprite->alpha = 1.0f;
-            self->phase = 2;
+            self->phase = ItemGridState::PHASE_CHOOSE;
         }
         break;
-    case 2: {
+    case ItemGridState::PHASE_CHOOSE: {
         float alpha = self->groups[3]->sprite->alpha;
         int textAlpha = (int)(255.0f * alpha);
         int direction = MenuInput_Get()->dir;
@@ -745,11 +748,11 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             self->groups[self->selected + 1]->Reload(0x59);
             if (self->selected == 1) PresentationParams(self);
             self->timer = 0;
-            self->phase = 3;
+            self->phase = ItemGridState::PHASE_CLOSE;
         }
         break;
     }
-    case 3:
+    case ItemGridState::PHASE_CLOSE:
         if (self->timer >= 7 && self->timer <= 15 && self->selected == 1) {
             float k = 0.125f;
             int alpha = (int)(255.0f * (1.0f - (self->timer - 7) * k));
@@ -772,7 +775,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             self->groups[6]->sprite->alpha = 0.0f;
             SpriteHandle_SetActiveFlag(self->handle, 0);
             self->done = 1;
-            self->phase = -1;
+            self->phase = ItemGridState::PHASE_DONE;
         }
         break;
     }
@@ -836,7 +839,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
     }
     PresentationParams(self);
     self->timer = 0;
-    self->phase = 1;
+    self->phase = ItemGridState::PHASE_OPEN;
 }
 
 ItemSelectState::ItemSelectState() {
