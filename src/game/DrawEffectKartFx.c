@@ -263,7 +263,7 @@ static inline float sinf(float x)
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
 
-extern struct clScreenEffect *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect; /* game/types/clScreenEffect.h, which declares it, is C++ only */
 
 #include "game/TransitionEffect.h"
 
@@ -413,7 +413,7 @@ typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *chil
 
 
 
-extern float Mtx44_GetPitchOfNegX(const void *);
+extern float Mtx44_GetPitchOfNegX(const void *); /* MathLib.c defines it on a float[3][4]; this unit passes other matrix views */
 
 
 
@@ -576,7 +576,7 @@ struct Vec;
 
 
 
-extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst);
+extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst); /* mtx_fns.h takes a float[3][4]; this unit passes other matrix views */
 
 
 void EffectItemChainIndicator_Tick(DrawEffect *self);
@@ -752,8 +752,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
-void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
-                                    float x, float y, float z, float depth);
+#include "game/clDrawManager.h"
 
 static inline void RenderIfUnmasked(VfxSlot *self)
 {
