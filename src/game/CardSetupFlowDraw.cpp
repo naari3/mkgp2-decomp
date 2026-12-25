@@ -160,6 +160,7 @@ void *__dynamic_cast(void *, int, const void *, const void *, int);
 
 
 
+/* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
 #include "game/CardSession.h"

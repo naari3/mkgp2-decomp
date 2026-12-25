@@ -35,6 +35,7 @@ typedef clInputInterface InputPlayer;
 
 #include "game/clMnBackTask.h"
 extern "C" {
+/* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
 struct InputManager;
