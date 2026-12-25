@@ -695,7 +695,11 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
  * function; a helper with its own index or one helper call per child
  * renumbers it as well. The ends as two separate Vec locals passed as
  * `&left, &right` (no array) lose the saved register that holds &ends[1]
- * and renumber the function (444 lines, 12-24 20:30Z). */
+ * and renumber the function (444 lines, 12-24 20:30Z).
+ * 12-25 (fable thread): 1130 more forms (Chain_UpdateEnds with one or two
+ * pointers, constant or not, a shared build-and-update helper, the end's
+ * address as a local in or ahead of the loop, while and do loops): the same
+ * two swapped instructions at best. */
 static inline void Chain_UpdateChildren(DrawEffectLinks *c, const Vec *pos, float matrix[4][4],
                                         Vec ends[2], int *index)
 {

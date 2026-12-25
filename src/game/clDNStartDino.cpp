@@ -1274,7 +1274,12 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
      * on the stack (148 lines); the velocity through a `float *` gives
      * the same 13 (12-24 20:35Z).
      * 12-25 (fable thread): g_emberScale static, and 0.5f as this file's own
-     * static const, do not help (same count or worse). */
+     * static const, do not help (same count or worse).
+     * Later that day: exact without volatile when vx, vy and vz are each
+     * assigned twice (`vx = vx;`, docs/thread_tips.md), which reads no
+     * better. Loading the three velocities ahead of the products gives 14
+     * lines in every declaration and load order; helpers per component
+     * (values, references, pointers, 1260 forms) 24; vector helpers 26. */
     const volatile Vec3f &velocity = ember->vel;
     vx = velocity.x;
     px = position->x;

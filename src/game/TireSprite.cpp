@@ -169,7 +169,11 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
      * 12-25 (lane 2, after the item/sprite declaration changes): the indexed
      * loop with tv then tu as locals is 24 lines; tu first 40, operands
      * swapped 24, both declared first and assigned 28 or 36, a row pointer
-     * 40, the sums written into both calls 54. */
+     * 40, the sums written into both calls 54.
+     * 12-25 (fable thread): 2900 more forms (every declaration order of the
+     * two offsets and two sums, compound sums, helpers by value, reference
+     * and pointer, the table as a reference): 24 lines at best, all with
+     * the V sum in f3 and the U offset in f0. */
     const char *vertex = reinterpret_cast<const char *>(s);
     for (int i = 0; i < 4; ++i) {
         float uOffset = uv[0];

@@ -791,7 +791,10 @@ static inline void ShiftWindow__DList_WorldQuads(Vec *older, Vec *newer, Vec *he
      * the address is CSE'd with `older` (&pos[1], kept in r25), so the
      * read is `lfs f5,0(r25)` where the target reads 20(r1). The same with
      * a float local, `head[0].x =`, or `Vec *const next = head + 1`;
-     * `older->x` or `newer[-1].x` give 12 lines, `*head = *older` 30. */
+     * `older->x` or `newer[-1].x` give 12 lines, `*head = *older` 30.
+     * 12-25 (fable thread): 1300 forms with a copy helper (its parameters
+     * constant or not, `older` and `newer` as locals of the function, of
+     * the strip branch, constant, or absent): that one word at best. */
 #ifdef __MWERKS__
     head->x = *(float *)(size_t)&head[1];
 #else
