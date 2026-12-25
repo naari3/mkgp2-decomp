@@ -183,7 +183,7 @@ static const signed char kAppCode[3] = { 'M', 'K', 'A' };
 /* Legacy card decoder: fills a LegacyCardData from the bitpack. The row
  * loops keep their byte pointers (a typed dest->gpResult[g][i] loop gives a
  * different strength reduction); the comments name the members. */
-extern u32 isJapanese(void);
+#include "game/BootDispatcher.h"
 extern void *memset(void *, int, unsigned int);
 extern u16 CardChar_ToSjis(u16);
 #include "game/clGame.h"

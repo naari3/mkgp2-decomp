@@ -37,8 +37,7 @@ extern InputState *g_pInputState;
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
 extern BackupData g_backupData;
-unsigned char ServiceEnable_Get();
-unsigned char ServiceValue_Get();
+#include "game/BootDispatcher.h"
 void SetLocalPcbRole(int);
 int SetupBgSprites(unsigned char);
 }

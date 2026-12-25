@@ -32,7 +32,7 @@ struct HSD_JObj;
 
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/TextRenderer_Draw.h"
-int isJapanese();
+#include "game/BootDispatcher.h"
 }
 /* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
 
