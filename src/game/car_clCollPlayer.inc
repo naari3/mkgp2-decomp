@@ -1,14 +1,13 @@
 /* clCollPlayer's functions (included by car.cpp before MainUpdate). The unit
  * is built with -sym on: they get the .text of this file, which the target
  * has behind car.cpp's own functions (docs/thread_tips.md, "car.cpp under
- * -sym on"). The `exceptions reset` ends car.cpp's `exceptions off` region.
+ * -sym on"). RunCollisionSweep is inline and generated behind MainUpdate.
  * The bitset is std::vector<bool>; its weak members (init, test_bit, set,
  * max_size and the destructor) are generated after RunCollisionSweep. The
  * inner iterator is declared in the loop: assigning list.begin() to an outer
  * one copies the list<T*> iterator through the stack. The vtable, the base
  * list and the RTTI of clCollPlayer come with the destructor. */
-#pragma exceptions reset
-void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSweep__12clCollPlayerFv */
+inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSweep__12clCollPlayerFv */
     int i;
     int j;
 

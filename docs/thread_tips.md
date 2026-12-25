@@ -12768,3 +12768,47 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
   right for all pages and clTaskInterface (Update, IsDone, Draw defined first
   in the file), but the vtables get key functions and come out after
   clCSPartsNamcam2's, where the image has them before.
+
+## car.cpp: tables in the original order (12-25)
+
+car.cpp needed a declared extab order of 95 functions and two hand-written
+exception tables (Tick, MainUpdate). Both are gone; every table is the
+compiler's and stands where the target has it. What it took, in the order it
+was found:
+
+- **A target order that jumps is a walk over inline functions.** An inline
+  function too big to expand is generated behind its first user, and its own
+  callees behind it. Reading the target's extab as such a walk tells which
+  functions were inline: ItemSecondaryLane::Handle, ItemEffectTable's
+  members, ItemEffect_Dispatch and ItemStateBlock's members, all generated
+  behind UseItem and its callees. They are `inline` in files of their own
+  (car_ItemEffectTable.inc, car_ItemStateBlock.inc, car_ItemTables.inc) read
+  before UseItem; -sym on gives each file its .text, so the text order holds.
+- clCollPlayer::RunCollisionSweep is inline too: MainUpdate, its first user,
+  is followed by it in the target's tables.
+- **Template functions follow the headers, not their users.** remove_if,
+  erase, insert (std::list) and init (std::vector<bool>) are generated at
+  the end of the unit in the order <list> and <vector> are included. The
+  target has the list's first, so `#include <list>` stands before
+  `#include <vector>`. Moving the users around changed nothing.
+- A function that has its own body in the image and is expanded in other
+  functions as well (ApplyBoost) needs an inline copy both use
+  (Car_ApplyBoost); the member calls it.
+- MainUpdate expands ItemEffectTable::Apply and the switch on its result only
+  while the estimate stays under the limit (512, see "Header inline
+  functions"). Passing the result on as an argument,
+  `Car_ApplyWaitingItem(this, bus, effectTable->Apply(...))`, keeps it under
+  and gives the registers.
+- **A table with one range too many** (Tick): objects with a destructor were
+  declared ahead of a call (`cos()`) the target leaves unprotected. Declared
+  inside the block behind the call, the range goes away.
+- `const unsigned int &x = intMember` makes a temporary in memory; that is
+  where Tick's terrain values at sp+0xc / sp+0x10 come from.
+- Rotating and scaling a Vec3c through an inline function gives the target's
+  load order. The same code on hand-written locals cannot: a scheduler tie
+  depends on whether the operand has a non-zero offset inside its object.
+- A class with a destructor keeps its stores even when nobody reads them.
+
+`#pragma exceptions on / reset` around the first functions is gone as well:
+the unit is built with -Cpp_exceptions on. Still declared: car.cpp's data
+order (tools/data_order.json).

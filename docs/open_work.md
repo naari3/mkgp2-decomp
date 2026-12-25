@@ -67,11 +67,10 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   (text order of clTaskInterface's five members only; the extab order entry
   and `noauto` are gone since 12-25; thread_tips "clCSSceneAttract: the
   exception tables in order"),
-  car.cpp (data and extab order: one consistent generation order; MainUpdate
-  has no always_inline any more, but its inline CmuStateBody and an inline
-  ItemEffectTable::Apply do not go together, thread_tips "car.cpp generation
-  order: one list, no contradiction"; the text order needs no table since
-  12-23 night: -sym on and four files of its own, thread_tips "car.cpp
+  car.cpp (data order only: the .data / .rodata / .sdata entry in
+  tools/data_order.json; the extab order entry and the last two hand-written
+  tables are gone since 12-25, thread_tips "car.cpp: tables in the original
+  order"; the text order needs none since 12-23, thread_tips "car.cpp
   under -sym on"; since 12-23 the unit is car.cpp
   again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
   functions members; an MslObject using the real std::vector<bool> and
@@ -151,7 +150,7 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | hand-written extern data declarations in a source file | 304 | 249 | 55 | 74 | 110 | 106 | 71 | 0 | 17 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, KartMovement.cpp 15, clMnYesNoWindow.cpp 10 |
 | type defined again in another file | 35 | 35 | 0 | 17 | 0 | 2 | 0 | 0 | 33 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
 | code-generation and inlining pragmas | 33 | 32 | 1 | 26 | 9 | 2 | 5 | 2 | 15 | THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2, DebuggerDriver.c 2 |
-| order tables (text / data / extab entries) | 336 | 336 | 0 | 5 | 108 | 219 | 9 | 0 | 0 | clCSSceneAttract.cpp 192, car.cpp 108, KartMovement.cpp 27, clEzMenu.cpp 6, clMnPopup.cpp 3 |
+| order tables (text / data entries; no extab order is declared any more, 12-25) | 120 | 120 | 0 | 5 | 13 | 98 | 4 | 0 | 0 | clCSSceneAttract.cpp 98, car.cpp 13, clEzMenu.cpp 6, clMnPopup.cpp 3 |
 | fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, NamCamFlow.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
 
 Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 16:20Z: 263, 410
@@ -210,7 +209,7 @@ covers game units only (library units fail it unchanged).
 | `extern` data declared by hand in more than one file | 12 names in 8 owners (933 local lines, 12-25 07:10Z; 45 in 12 on 12-24 12:45Z) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (158 local copies of what an included header already says, in 58 units, 12-25 07:10Z; in lane 1's range the rest need another prototype than the header's). clGame.c (28) is lane 1's. Left on 12-24 by lane 2 because the users disagree on the type: g_drawManager (TornadoEffect.c: clCSSceneAttract says `VObj *` and deletes it, DbgMenu `DbgModel *`), g_screenEffect (car.cpp: TaMode_FrameUpdate `Deletable *`), g_courseData (PathCursor.cpp: `Deletable *` / `void *`; PathCursor.h also clashes with clEnemyRunInterface's Vec3_Normalize), __OSCurrHeap (`volatile` in NamCam and the SDK). Lines that declare several names (`extern float a[], b[];`) are not seen by the tool; clFlowCourse's g_flowHint lines stay because it re-exports them from a namespace. The card command state (once sdata_806CF0D0.c) is Sci2Card_BuildRetryReceiptLine.c's since 12-24. dup_decls in the card units: clFlowCard.cpp keeps 32 of its 33 copies because the headers that make them are included further down, after the first users; Sci2Card.cpp, Sci2Card_SendCmds.c (memset), PlayerData.cpp and Sci2Card_BuildRetryReceiptLine.c do not build or do not match without theirs (not looked into further). Lane 2, 12-24 15:15Z: removed in 15 card, menu and race units and in StrPcbDevice (33) and RivalRun (dup_decls 274 before, 191 after); left: clFlowCard (all 32 are used above the include), clCGameDK (its copies take void * where the headers take HSD_JObj * and other types), BattleContinueScene, JyugemuReverseFlag, Sci2Card.cpp, CarBodyDamage, clNormal3D, GameMode_TitleSelect (no single name builds and matches), LapBanner.c's __assert (the host build needs it). Lane 3, 12-24 20:40Z (data_header survey then 18 names in 10 owners): new include/game/clFlowItem.h (g_flowCardFader) in 11 users, new include/sysdolphin/baselib/random.h (HSD_RandSeedPtr) in 2, ThinkBoxCreate.h (g_pathSystem) in clEnemyThink/clEnemyRunInterface, clMnSetting.h in ContinueScene; clMnCardT00/T02 and BattleContinueScene keep their own g_countdownFrames/g_mnProceedButtons (other types or a clashing local type). |
 | Marked fakematches | 63 comments in 48 files (12-25 11:40Z; 140 in 76 on 12-23) | see "Fakematch marks" below |
 | Units reordered after compiling | text 2 units / 209 functions (car, clCSSceneAttract; STLContainer needs none since it uses the real std::map, 12-23); data 3 units / 19 symbols (auto_ONKARTHIT_block, clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
-| Units with a declared extab order | 1 (car.cpp) | not counted as fakematch; parked |
+| Units with a declared extab order | 0 since 12-25 (KartMovement, clCSSceneAttract and car.cpp were the last three) | done |
 | Code-generation pragmas | 13 in src/game by restoration.py (12-25 11:40Z), 48 in 37 files over all sources with inlining pragmas (`left`); 41 in 32 on 12-23 | the unmarked 13 are file settings (BootDispatcher, clRecDisp, CollisionFile, ItemSelectAllowed, clCSOrgKartModel) or in parked units (Sci2Card, CardCreate_Page) plus Backup, CardSaveData_Parser, VolumeCalibration and two `on` lines in csSceneCoinMilage |
 | Units still NonMatching | 0 | |
 
@@ -774,8 +773,8 @@ Most marks: car.cpp 12, clEnemyRunInterface 6, clEnemyThink 5,
 KartMovement 5, NamCamFlow 4, DListUtil 4, acsocket 4.
 Not in the 145: the reorder tables, tools/text_order.json (clCSSceneAttract;
 96 entries) and tools/data_order.json (car.cpp, clMnPopup, clEzMenu;
-21 entries). Pages lists them apart. tools/extab_order.json is a repair of
-hand-written tables and is not a fakematch.
+21 entries). Pages lists them apart. tools/extab_order.json is empty since
+12-25.
 
 The count was 122 at 04:52Z and has gone up, not down, during 12-23:
 pragmas that used to carry no comment got one (amsrv, amnet, THPDec,
@@ -797,9 +796,7 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | clEzMenu.cpp | data_order .data/.rodata/.sdata | 13 |
 | HudFlow, HudResultFlow, HudAlternate, resultscene, clGame.c | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
 | car.cpp | data_order (.data 13, .rodata 11, .sdata 7) | 31 |
-| car.cpp | hand-written extab (`.extab_user`): KartItem_Tick, MainUpdate (ApplyImpactImpulseAndRumble's is compiler-made since 12-24 18:00Z) | 2 |
-| car.cpp | extab_order | 95 |
-| clCSSceneAttract.cpp | extab_order, text_order | 94, 96 |
+| clCSSceneAttract.cpp | text_order | 98 |
 
 ## Pool order above 0x801D0000 (lane 1, 12-23)
 
