@@ -7129,6 +7129,13 @@ before), then tools/fix_at_keys.py on the users and a full link:
   find the next ones: count pairs of consecutive call statements across
   src/game with the usual work-pointer names (self, item, w, sub, work)
   replaced by one placeholder, and keep pairs seen in 6 or more files.
+- 06:00Z: `Item_Stop` (84), `Item_StartActiveWithPriority` (39),
+  `Item_Discard(item, &w->launch)` (33), `Item_FlyFreeFor(item,
+  &w->timers[n], frames)` (32), `Item_BeginOrbitHitterFor` (29),
+  `Item_Throw(item, &w->launch, d, bend, origin)` (21) and `Item_FadeOut`
+  (7). The fade-outs that `return;` right after Item_Finish (30) do not
+  fold: `if (Item_FadeOut(...)) return;` with an int-returning inline
+  changes their code.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
