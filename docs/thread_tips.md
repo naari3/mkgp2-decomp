@@ -7541,6 +7541,17 @@ forms:
   all values are locals of one function and their declaration order can be
   chosen freely.
 
+A value that must be coloured after everything else (it gets the register the
+others leave over) is a named local of the function itself: declare it there
+and pass it to the inline by reference. clNormal3D::DriveAnimAndSkin
+(12-25) needed `Quat *rotation` that way; as a parameter or a local of the
+restoring inline it took the register before the later loops got theirs.
+"Most recently introduced" also counts across the function: a loop index in
+one block takes whatever register the inlines before it brought in last, so
+moving one value a level deeper in the first loop changes the others.
+Order of the `addi`s at a loop's end: explicit steps first (in the order
+written), then the offsets the compiler made from `[i]`.
+
 ## An unrolled run of clears before a wrong epilogue order: nested loops (12-25 11:45Z, fable thread)
 
 PlayerData::Reset and CardData_InitDefaults had every instruction right and
