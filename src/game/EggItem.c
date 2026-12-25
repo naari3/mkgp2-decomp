@@ -265,8 +265,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            Item_Stop(self);
+            Item_HitOffAndStop(self);
             EggItem_StopRollSE(sub);
             Item_React(self, 4);
             return;
@@ -279,8 +278,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 wallVec = wallResult;
                 Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0xcb, 3);
             } else {
-                Item_HitOff(self);
-                Item_Stop(self);
+                Item_HitOffAndStop(self);
                 EggItem_StopRollSE(sub);
                 Item_React(self, 7);
                 return;

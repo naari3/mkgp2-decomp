@@ -193,15 +193,13 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
-            Item_HitOff(self);
-            Item_Stop(self);
+            Item_HitOffAndStop(self);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
-                Item_HitOff(self);
-                Item_Stop(self);
+                Item_HitOffAndStop(self);
                 Item_React(self, 8);
                 return;
             }

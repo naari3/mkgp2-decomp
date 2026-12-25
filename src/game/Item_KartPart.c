@@ -331,8 +331,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
-            Item_HitOff(self);
-            Item_Stop(self);
+            Item_HitOffAndStop(self);
             Item_React(self, 7);
             return;
         }
