@@ -18,71 +18,24 @@
 /* --- extern decls: callees referenced from C bodies --- */
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
-extern void Mtx44_GetTranslation_RowMajor(float *out, float *mtx);
-extern void Vec3_Subtract_DestFirst(float *dst, float *a, float *b);
-extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
-extern void Vec3_Copy(float *dst, float *src);
-#ifdef __MWERKS__
-extern void GetSpawnPosition(float x, float y, float z, float *out);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void GetSpawnPosition(float *, float, float, float);
-static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition(out, x, y, z); }
-#define GetSpawnPosition GetSpawnPosition_Reordered
-#endif
-extern float BuildOrientationFromYaw(float yaw);
-extern void Item_DecayVelocityScalar(struct ItemObject *item, float scalar);
+#include "game/MathLib.h"
+#include "game/Item.h"
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
-#ifdef __MWERKS__
-extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_OrbitAnchorKart(struct ItemObject *, float *, int, float, float);
-static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self, float *offset, int timer) { return Item_OrbitAnchorKart(self, offset, timer, k1, k2); }
-#define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
-#endif
-extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
-extern void Matrix4_Identity(float *mtx);
-extern void Mtx44_Scale_Uniform(float scale, float *mtx, float *dst);
-extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);
-extern void Matrix4_PreMultiplyRotX(float angle, float *mtx, float *dst);
-extern void Matrix4_PreMultiplyRotY(float angle, float *mtx, float *dst);
-extern void Mtx44_Translate(float *mtx, float *dst, float *pos);
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
 /* --- extern decls: callees used only by TickActive --- */
-extern float AngleStepForward_OrSnap(float current, float target, float step);
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
-extern float FAbs_FloatAsDouble(float x);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, struct ItemObject *self, int mode);
 #include "game/ItemAlias.h"
-extern int ItemCollision_Check(struct ItemObject *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 struct Vec;
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
-extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *kart, Vec *pos, Vec *prevVel);
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-extern float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
-extern float Rand_RangeFloat(float lo, float hi);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int flag);
-extern void Vec2_RotateX(float *dst, float *src, float angle);
-extern void Vec2_RotateY(float *dst, float *src, float angle);
-extern float Vec3_Magnitude_Wrapper(float *v);
-extern void Vec3_Scale(float s, float *dst, float *src);
-extern void Vec3_ScaleXZ(float *dst, float *src, float s);
-extern float Vec3_ToYaw(float *v);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
@@ -111,10 +64,10 @@ static void PowItem_SpawnHitFlash(Vec *pos, void *owner)
     for (i = 0; i < 8; i++) {
         fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
         if (fx != 0) {
-            Vec3_Copy(&fx->pos.x, (float *)pos);
-            GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), &fx->vel.x);
-            Vec2_RotateX(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-            Vec2_RotateY(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+            Vec3_Copy(&fx->pos, pos);
+            GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+            Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+            Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
             fx->variant = 0;
             fx->driver = owner;
             fx->target = 0;
@@ -128,10 +81,10 @@ static void PowItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor.x, &self->position.x,
-                                &self->hitBy->position.x);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
+                                &self->hitBy->position);
         sub->timers[0] = 0x1e;
         self->step++;
         break;
@@ -139,8 +92,7 @@ static void PowItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
-    code = Item_OrbitAnchorKart(0.26179934f, 0.26179934f, self, &sub->anchor.x,
-                                sub->timers[0]);
+    code = Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f);
     if (code != 0) {
         Item_Finish(self);
     }
@@ -152,7 +104,7 @@ static void PowItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
@@ -185,11 +137,11 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[0] = 0;
         }
         if (sub->target != 0) {
-            Mtx44_GetTranslation_RowMajor((float *)&kartTrans,
+            Mtx44_GetTranslation_RowMajor(&kartTrans,
                                           KartDriver_GetKartRootMtx(sub->target));
-            Vec3_Subtract_DestFirst(&sub->anchor.x, &self->position.x, (float *)&kartTrans);
-            Vec3_Copy(&sub->vel.x, &self->velocity.x);
-            GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
+            Vec3_Copy(&sub->vel, &self->velocity);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         self->step++;
         break;
@@ -228,10 +180,10 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         }
     } else {
         PowItem_Fall(&sub->vel.y, -0.1f);
-        Vec3_Add_DestFirst(&sub->anchor.x, &sub->anchor.x, &sub->vel.x);
-        Mtx44_GetTranslation_RowMajor((float *)&anchorTrans,
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&anchorTrans,
                                       KartDriver_GetKartRootMtx(sub->target));
-        Vec3_Add_DestFirst(&self->position.x, (float *)&anchorTrans, &sub->anchor.x);
+        Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
     }
     if (FinalLapCoinJump_CheckActiveForObject(sub->target) != 0) {
         self->sprite.animated = 0;
@@ -354,8 +306,8 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 sub->homing = 0;
                 velA = self->velocity;
                 posA = self->position;
-                Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self), &posA, &velA);
-                self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &posA, &velA);
+                self->rotation.y = Vec3_ToYaw(&self->velocity);
                 ItemTracker_SetTrackPhase(self, 0);
                 sub->timers[2] = 5;
                 break;
@@ -440,7 +392,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
              * each of the 28 declaration positions it is 61 lines or more. */
             sub->child = (ItemObject *)(long)(j = 0);
             if (self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->hitImpulse.x);
+                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 Item_PopUp(self, 0.2f);
                 posD = self->position;
                 SoundMgr_PlaySE_Positional(0x8e, &posD, 0);
@@ -448,10 +400,10 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 for (i = 0; i < 8; i++) {
                     fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
                     if (fx != 0) {
-                        Vec3_Copy(&fx->pos.x, (float *)&posE);
-                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), &fx->vel.x);
-                        Vec2_RotateX(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                        Vec2_RotateY(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                        Vec3_Copy(&fx->pos, &posE);
+                        GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+                        Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                        Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                         fx->variant = 0;
                         fx->driver = 0;
                         fx->target = 0;
@@ -465,11 +417,11 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             for (; j < 8; j++) {
                 fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
                 if (fx != 0) {
-                    Vec3_Copy(&fx->pos.x, (float *)&posF);
+                    Vec3_Copy(&fx->pos, &posF);
                     if (owner == 0) {
-                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), &fx->vel.x);
-                        Vec2_RotateX(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                        Vec2_RotateY(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                        GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+                        Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                        Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                     }
                     fx->variant = 0;
                     fx->driver = 0;
@@ -482,9 +434,9 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (self->subStep != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
             bounce = wallNormal;
             Item_BounceOffWall(0.2f, 0.0f, self, &bounce, 0x8e, 2);
-            self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
-        Vec3_Add_DestFirst((float *)&sum, &self->position.x, &self->velocity.x);
+        Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         probe = sum;
         if (ItemObject_GetGroundTypeAt(&probe, &groundY, 0) != 0) {
         switch (self->subStep) {
@@ -493,11 +445,11 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 posG = self->position;
                 SoundMgr_PlaySE_Positional(0x8e, &posG, 0);
                 self->position.y = 1.2f * self->scale + groundY;
-                Vec3_ScaleXZ(&self->velocity.x, &self->velocity.x, 0.5f);
+                Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                 self->velocity.y = 0.0f;
                 sub->effect = DrawEffect_SpawnDirect(EffectVfx4E_TextSplash_Tick);
                 if (sub->effect != 0) {
-                    Vec3_Copy(&sub->effect->pos.x, &self->position.x);
+                    Vec3_Copy(&sub->effect->pos, &self->position);
                 }
                 if (sub->child != 0) {
                     ((ItemWorkCommon *)sub->child->work)->aliased = sub->aliased;
@@ -522,7 +474,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
             self->position.y = 1.2f * self->scale + groundY;
             if (sub->effect != 0) {
-                Vec3_Copy(&sub->effect->pos.x, &self->position.x);
+                Vec3_Copy(&sub->effect->pos, &self->position);
             }
             posH = self->position;
             pitch = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posH, self->rotation.y, 2.0f, 1.2f * self->scale));
@@ -542,13 +494,13 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             posI = self->position;
             self->rotation.x = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posI, self->rotation.y, 2.0f, 1.2f * self->scale));
             if (sub->effect != 0) {
-                Vec3_Copy(&sub->effect->pos.x, &self->position.x);
+                Vec3_Copy(&sub->effect->pos, &self->position);
             }
-            excess = Vec3_Magnitude_Wrapper(&self->velocity.x) - 0.3f;
+            excess = Vec3_Magnitude_Wrapper(&self->velocity) - 0.3f;
             if (0.0f < excess) {
-                Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity.x)), &self->velocity.x, &self->velocity.x);
+                Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity, &self->velocity);
             } else {
-                GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->subStep = 4;
             }
             break;
@@ -576,7 +528,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             if (((ItemWorkCommon *)child->work)->timers[0] != 0) {
                 ((ItemWorkCommon *)child->work)->timers[0] = ((ItemWorkCommon *)child->work)->timers[0] - 1;
             }
-            Vec3_Copy(&sub->child->position.x, &self->position.x);
+            Vec3_Copy(&sub->child->position, &self->position);
             sub->child->position.y = sub->child->position.y - 1.2f * self->scale;
         }
         break;
@@ -586,7 +538,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
 void PowItem_Update(ItemObject *self)
 {
     Vec posCopy;
-    float mtx[16];
+    float mtx[4][4];
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -627,7 +579,7 @@ void PowItem_Update(ItemObject *self)
         Item_Dispose(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (sub->u00.matrixEnabled != 0) {
         Matrix4_Identity(mtx);
         Mtx44_Scale_Uniform(self->scale, mtx, mtx);
@@ -635,8 +587,8 @@ void PowItem_Update(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, mtx, mtx);
         Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
         posCopy = self->position;
-        Mtx44_Translate(mtx, mtx, (float *)&posCopy);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, (float (*)[4])mtx);
+        Mtx44_Translate(mtx, mtx, &posCopy);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mtx);
     }
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;

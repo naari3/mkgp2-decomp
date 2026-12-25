@@ -13,7 +13,7 @@
 
 #include "game/ItemTracker.h"
 struct Vec;
-extern void Item_BendVelocityByGroundProbe(struct Vec *vel, float *pos, float yaw, float k1, float k2);
+extern void Item_BendVelocityByGroundProbe(struct Vec *vel, const struct Vec *pos, float yaw, float k1, float k2);
 #include "game/ItemObjectManager.h"
 extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
@@ -155,7 +155,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         bendPos = self->position;
-        Item_BendVelocityByGroundProbe(&self->velocity, (float *)&bendPos, self->rotation.y, speedCap, 0.0f);
+        Item_BendVelocityByGroundProbe(&self->velocity, &bendPos, self->rotation.y, speedCap, 0.0f);
         Item_HitOn(self);
         self->sprite.castShadow = 1;
         posCopy = self->position;
