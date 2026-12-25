@@ -53,7 +53,7 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
 void DrawEffect_TickAndCull(void);
-void VfxSlotMgr_Shutdown(void);
+void VfxSlotMgr_Shutdown();
 #ifdef __cplusplus
 }
 #endif
