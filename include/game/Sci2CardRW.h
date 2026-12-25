@@ -5,6 +5,26 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
+/* g_cardPrintErrorCode: the outcome of the last card R/W command. The
+ * texts are CardRW_ErrorDisplay's and the card printer checker's. */
+enum CardRwResult {
+    CARDRW_PENDING = 0,            /* not determined yet */
+    CARDRW_OK = 1,
+    CARDRW_CARD_EMPTY = 2,         /* CARD R/W CARD EMPTY (the reader reports status 3 '5') */
+    CARDRW_CARD_USED_UP = 3,       /* read, but no plays left or an unfinished update */
+    CARDRW_CARD_UNREADABLE = 4,    /* PlayerData_LoadFromCard refused the track data */
+    CARDRW_CARD_UNUSABLE = 5,      /* THIS CARD CAN NOT BE USED */
+    CARDRW_NO_CARD = 6,            /* ERROR : NO CARD */
+    CARDRW_CARD_INSIDE = 7,        /* ERROR : IN CARD */
+    CARDRW_ERR_EJECT_JAM = 100,    /* shown as E53 */
+    CARDRW_ERR_LINK = 101,         /* E51 CARD R/W LINK ERROR */
+    CARDRW_ERR_WRITE = 102,        /* E52 CARD R/W DATA WRITE ERROR */
+    CARDRW_ERR_UNUSABLE_CARD = 103, /* THIS CARD CAN NOT BE USED (status 2 '1') */
+    CARDRW_ERR_JAM = 104,          /* E53 CARD R/W CARD JAM ERROR */
+    CARDRW_ERR_PRINTER = 105,      /* E54 CARD R/W PRINTER ERROR */
+    CARDRW_ERR_SYSTEM = 106        /* E55 CARD R/W SYSTEM ERROR */
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

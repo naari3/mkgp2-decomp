@@ -34,12 +34,12 @@ unsigned char card_save_trigger(unsigned char mode)
 {
     Sci2Card *card;
 
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -50,12 +50,12 @@ unsigned char card_save_trigger(unsigned char mode)
         g_playerData.update = 1;
         if (g_abortReceiptPending != 1) {
             g_cardSaveStartTick = OSGetTick();
-            g_cardPrintErrorCode = 0;
+            g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
             g_cardCmdRetriesLeft = 5;
             if (!ServiceLatch_CheckTriggered()) {
-                g_cardPrintErrorCode = 1;
+                g_cardPrintErrorCode = CARDRW_OK;
             } else {
                 g_cardEjected = 0;
                 g_cardCmdStep = 0;

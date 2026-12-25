@@ -6,7 +6,7 @@
 /* 0x80092B18: start a space command and remember whether it was sent. */
 unsigned char Sci2Card_BeginSpace(void)
 {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;

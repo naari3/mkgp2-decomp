@@ -15,7 +15,7 @@ unsigned char Sci2Card_WaitPingStatus(void)
         return 0;
     }
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardUnpackStatus = 0;
         if (Sci2Card_IsNoCard(card) == 1) {
             g_cardInReader = 0;
@@ -23,7 +23,7 @@ unsigned char Sci2Card_WaitPingStatus(void)
             g_cardInReader = 1;
         }
         g_cardCmdBusy = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;
         return 1;
     }

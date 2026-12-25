@@ -31,7 +31,7 @@ void CardRegister_Session_Tick(void)
         g_cardRegisterWaitRw = 0;
     } else if (g_registerReceiptStep > 5) {
         if (Receipt_PollState() == 1) {
-            if (g_cardPrintErrorCode == 1) {
+            if (g_cardPrintErrorCode == CARDRW_OK) {
                 g_receiptErrorSource = 1;
             }
             g_registerReceiptStep = 0;

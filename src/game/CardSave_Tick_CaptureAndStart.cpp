@@ -88,22 +88,22 @@ typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
 unsigned char CardSave_Tick_CaptureAndStart(void)
 {
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     if (card_rw_state_machine() == 1) {
         unsigned char result = 0;
         switch (g_cardPrintErrorCode) {
-        case 0:
-        case 7:
+        case CARDRW_PENDING:
+        case CARDRW_CARD_INSIDE:
             if (g_abortReceiptPending != 1) {
                 g_cardSaveStartTick = OSGetTick();
-                g_cardPrintErrorCode = 0;
+                g_cardPrintErrorCode = CARDRW_PENDING;
                 g_cardCmdBusy = 1;
                 g_cardCmdResult = 0;
                 g_cardCmdRetriesLeft = 5;
                 if (!ServiceLatch_CheckTriggered()) {
-                    g_cardPrintErrorCode = 1;
+                    g_cardPrintErrorCode = CARDRW_OK;
                 } else {
                     g_cardEjected = 0;
                     g_cardCmdStep = 0;
@@ -112,8 +112,8 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 }
             }
             break;
-        case 1:
-        case 3:
+        case CARDRW_OK:
+        case CARDRW_CARD_USED_UP:
             {
                 /* fakematch (hand): the snapshot copy is written in the pieces the target's
                  * code shows. `dst` is derived from &captured in two steps so that it stays a
@@ -143,17 +143,17 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             }
             card_backup();
             g_cardSaveStep = 1;
-            g_cardPrintErrorCode = 0;
+            g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
             g_cardCmdRetriesLeft = 5;
             g_cardCmdResult = Sci2Card_SendCmdCleaning(Sci2Card_Singleton_Get());
             g_cardCmdSubStep = 4;
             break;
-        case 2:
-        case 5:
-        case 100:
-        case 101:
+        case CARDRW_CARD_EMPTY:
+        case CARDRW_CARD_UNUSABLE:
+        case CARDRW_ERR_EJECT_JAM:
+        case CARDRW_ERR_LINK:
         default:
             result = 1;
             break;
