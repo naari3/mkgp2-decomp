@@ -3261,3 +3261,4 @@ lbl_806D09A8	clYTaskInterface_RTTI_806D09A8
 lbl_806D09B0	clMnTaskInterface_RTTI_806D09B0
 mapeffect_data_806CFAD0	clMapEffect_RTTI_806CFAD0
 ```
+2026-12-25 (lane 2): vtable renames (symbols.txt): clMenuInput_data_803FDF28 -> teSingleton_clMenuInput_vtable_803FDF28, CarObjectManager_vtable_803F7690 -> teSingleton_clCollPlayer_vtable_803F7690, lbl_804EE898 -> clCounterInterface_vtable_804EE898 (the classes their __vt__ keys in tools/extab_user_renames.json name).

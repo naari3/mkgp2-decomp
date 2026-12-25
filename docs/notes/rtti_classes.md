@@ -2280,7 +2280,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   `static void *ProbeCounter() { return new clCounter; }` placed last in
   the source (generated right after clNameDisp's functions). That gives the
   table, record and name in exactly the target places with no reorder. The
-  table is renamed `lbl_804EE898` (unique, so the link keeps it next to
+  table is renamed `clCounterInterface_vtable_804EE898` (unique, so the link keeps it next to
   HitMessageOverlay's 3-word `__vt__18clCounterInterface`); the dead
   function's only other reference, `__vt__9clCounter`, is renamed onto
   `__vt__8clNoDisp` so the link resolves before the function is stripped.
@@ -3010,7 +3010,7 @@ autodata `data_803F56D0.c` is gone.
   have had the same symbol name. Candidates: a class with internal linkage
   (local class or anonymous namespace; its RTTI name is still the plain
   "clCounterInterface") whose inline ctor some function here used. In our
-  tree it would need a rename to a unique name (`lbl_804EE898`) so the link
+  tree it would need a rename to a unique name (`clCounterInterface_vtable_804EE898`) so the link
   keeps it, and the 12 zero bytes a force_active zero array.
   Probed next (`docs/wip/linker/anon_ns.cpp`, `local_class.cpp`, GC/1.3.2
   and 2.6): a class in an anonymous namespace gets the RTTI name

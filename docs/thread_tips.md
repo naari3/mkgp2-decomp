@@ -10546,7 +10546,7 @@ vtables whose register is reused, loop end pointers. What was left:
   strings and tables of RarryX, KannsyakuDama, PetitMonster, BossGaraga and
   Killer2Shot sit in WaraiBukuro's .rodata range, but in .text order with no
   padding, so separate units fit too. clCSPartsPlayDemo reads two strings of
-  clCSScenePlayDemo (lane 3's range). Five units read clMenuInput_data_803FDF28
+  clCSScenePlayDemo (lane 3's range). Five units read teSingleton_clMenuInput_vtable_803FDF28
   and two read clTimeupDisp_data_804ECAC0: shared globals, not one file.
 - The `sSpeedCurves` copies (63 of them, each at the start of a unit's
   .rodata) are not a reliable unit boundary: units that never included the

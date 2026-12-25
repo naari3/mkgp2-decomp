@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *clMenuInput_data_803FDF28[];
+extern void *teSingleton_clMenuInput_vtable_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
 #include "game/types/clJobRunner.h"
 
 extern "C" {
-extern void *clMenuInput_data_803FDF28[];
+extern void *teSingleton_clMenuInput_vtable_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 extern unsigned char g_flowTitleActive;
 #include "game/MemoryManager_Alloc.h"
@@ -18,7 +18,7 @@ extern unsigned char g_flowTitleActive;
 static inline void CreateInputState() {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        *(void **)p = clMenuInput_data_803FDF28; /* the base, then the class table, as `new clMenuInput` would */
+        *(void **)p = teSingleton_clMenuInput_vtable_803FDF28; /* the base, then the class table, as `new clMenuInput` would */
         g_pInputState = p;
         *(void **)p = clMenuInput_vtable_803FDF40; /* the base, then the class table, as `new clMenuInput` would */
         p->enabled = 0;

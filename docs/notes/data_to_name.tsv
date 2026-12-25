@@ -149,7 +149,7 @@ CourseEnvironment_data_803F6F94	.data	0x24	1	0	src/game/CourseEnvironment_tables
 CourseEnvironment_data_803F6FB8	.data	0x30	1	0	src/game/CourseEnvironment_tables.inc
 CarObject_HandleItemEffect_data_803F75D0	.data	0x1c	1	0	src/game/car.cpp
 lbl_803F776C	.data	0x14	0	0	src/game/autodata/data_803F776C.c
-clMenuInput_data_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
+teSingleton_clMenuInput_vtable_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
 clMenuInput_vtable_803FDF40	.data	0x10	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
 g_steerCheckerLines	.data	0x140	1	0	include/game/nsWakeup/clSteerChecker.h include/game/types/nsWakeup.h
 g_buttonCheckerLines	.data	0xc0	1	0	include/game/nsWakeup/clButtonChecker.h include/game/types/nsWakeup.h

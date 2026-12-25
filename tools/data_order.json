@@ -6,7 +6,7 @@
       "__vt__11clCarObject",
       "jumptable_803F7640",
       "jumptable_803F7668",
-      "CarObjectManager_vtable_803F7690",
+      "teSingleton_clCollPlayer_vtable_803F7690",
       "CarObject_data_803F769C",
       "__vt__12clCollPlayer",
       "logic_error_bases",
