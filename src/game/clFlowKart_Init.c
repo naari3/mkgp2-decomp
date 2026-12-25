@@ -151,7 +151,7 @@ clFlowKart::clFlowKart() {
     PreloadResource(0x167f);
     selection = 1;
     result = -1;
-    state = 0;
+    state = STATE_OPEN;
     pending = 0;
     drivers[0] = 0;
     drivers[1] = 0;
@@ -230,7 +230,7 @@ int clFlowKart::Update() {
     }
     frame += 1;
     switch (state) {
-    case 0:
+    case STATE_OPEN:
         if (frame == 1) {
             sprites[0] = new Sprite(0x16A, 1, 240.0f, 312.0f,
                 1.0f, 1.0f, 0.0f, 1.0f);
@@ -248,7 +248,7 @@ int clFlowKart::Update() {
             pending = 1;
         }
         break;
-    case 1: {
+    case STATE_SELECT: {
         int previous = selection;
         if (MenuInput_Get()) {
             ApplyFlowInput(this, MenuInput_Get());
@@ -273,7 +273,7 @@ int clFlowKart::Update() {
         }
         break;
     }
-    case 2:
+    case STATE_CLOSE:
         if (frame == 50) {
             FlowGuide_Close();
             FlowCaption_Close(0);
@@ -298,11 +298,11 @@ int clFlowKart::Update() {
             SetRumbleOutput(0, 0);
         }
         break;
-    case 3:
+    case STATE_WAIT:
         if (frame == 52)
             pending = 1;
         break;
-    case 4:
+    case STATE_DONE:
         return result;
     }
     if (sprites[0])
@@ -339,7 +339,7 @@ void clFlowKart::Draw() {
         }
         SetCourseScene3D(0);
     }
-    if (state == 0 || state == 1 || state == 2) {
+    if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_CLOSE) {
         SprSlot_Create(0x16ad, 4, 0, 0, 0);
         SprSlot_SetPos(240.0f, 347.0f);
         SprSlot_Commit();
