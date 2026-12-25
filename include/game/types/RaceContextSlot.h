@@ -27,7 +27,7 @@ struct RaceContextSlot {
     /* 0x088 */ unsigned int word88;
     /* 0x08C */ unsigned int word8C;
     /* 0x090 */ int target;
-    /* 0x094 */ int index94;
+    /* 0x094 */ int lockedBy;  /* index of the slot locked onto this one (-1: none) */
     /* 0x098 */ int lockCount;
     /* 0x09C */ RaceContextSlot *targetSlot;
     /* 0x0A0 */ float targetDist;
