@@ -602,7 +602,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 
 #include "game/CoinMilage.h"
-int MiniGame_GetTargetDistance();
 
 #include "game/CObjLineBuffer.h"
 }

@@ -327,7 +327,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 
 /* constructor */
 void SoundChannels_ClearAll();
-void ItemObjectManager_Init();
+#include "game/ItemObjectManager.h"
 void CourseObjectManager_Init();
 void* GetCourseDataPtr();
 #include "sysdolphin/baselib/lobj.h"
@@ -377,7 +377,6 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/FlowScene.h"
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
-#include "game/ItemObjectManager.h"
 #include "game/singleton/ScreenEffect.h"
 extern "C" {
 }

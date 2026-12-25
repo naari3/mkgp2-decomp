@@ -67,7 +67,7 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/clFlowCourse.h"
 #include "game/PCBCheck.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
+#include "game/InputMgr.h"
 #include "game/InputMgr.h"
 }
 
