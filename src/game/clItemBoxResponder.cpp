@@ -6,7 +6,7 @@
 extern "C" {
 #include "game/clItemBoxManager.h"
 }
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 /* Arm the responder's command timer and fetch the world position through
  * its vtable. */

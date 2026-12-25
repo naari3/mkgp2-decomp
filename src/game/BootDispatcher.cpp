@@ -268,7 +268,7 @@ static const char sBackupBufferAlignError[0x2C] = "clLibrary::backupBuffer error
 static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error buffer size over\n";
 
 #ifdef __MWERKS__
-void *operator new(size_t);
+#include "game/types/operator_new.h"
 #else
 inline void *operator new(size_t n) { return Alloc(n); }
 inline void operator delete(void *p) { MemoryManager_TimedFree(p); }

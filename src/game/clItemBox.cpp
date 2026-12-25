@@ -15,8 +15,7 @@
  * constant (0x803F9C60) before the XYZ one (0x803F9C6C), as in the target.
  */
 #include "game/types/size_t.h"
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/Debug.h"

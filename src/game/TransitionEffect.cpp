@@ -16,14 +16,13 @@
 #include "game/TransitionEffectPrivate.h"
 #include "game/singleton.h"
 
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/clTPLLoad.h"
 extern void *__vt__14clScreenEffect[];
 }
-void *operator new(size_t);
 
 #include "game/types/clScreenEffect.h"
 inline clScreenEffect *clScreenEffect::Create()

@@ -116,7 +116,7 @@ static const Vec3 s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 C_REGION_END
 #pragma cplusplus on
 
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 extern "C" {
 void HSD_CObjEndCurrent(void *);

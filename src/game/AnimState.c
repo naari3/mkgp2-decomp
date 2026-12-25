@@ -372,8 +372,7 @@ unsigned int g_animStatePool[32];
 
 C_REGION_END
 #pragma cplusplus on
-void* operator new(size_t);
-void operator delete(void*) throw();
+#include "game/types/operator_new.h"
 
 struct PoolAnimState {
     unsigned char opaque00[0x28];

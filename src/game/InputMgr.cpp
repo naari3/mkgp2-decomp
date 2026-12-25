@@ -1,7 +1,6 @@
 #include "game/InputMgr.h"
 #include "game/types/size_t.h"
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 #include "game/types/InputManager.h"
 
 /* ---- InputMgr_GetPlayer.c ---- */

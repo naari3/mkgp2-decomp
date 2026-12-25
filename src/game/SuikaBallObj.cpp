@@ -12,8 +12,7 @@ extern "C" {
 #include "game/types/Vec3.h"
 }
 #include "game/types/size_t.h"
-void *operator new(size_t size);
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 #include "game/types/clNormal3D.h"
 extern "C" {
 struct HSD_JObj;

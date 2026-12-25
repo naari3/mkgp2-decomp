@@ -279,7 +279,7 @@ void ItemObjectManager_Update(void)
 #include "game/types/clNormal3D.h"
 #include "game/types/ItemObjectManager.h"
 
-void *operator new(size_t);
+#include "game/types/operator_new.h"
 extern "C" {
 void AnimStatePool_ZeroInit(void);
 void ItemHitRegistry_Reset(void);

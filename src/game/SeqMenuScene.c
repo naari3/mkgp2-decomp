@@ -1,7 +1,7 @@
 /* clMenu: deferred generation, definitions in reverse target order. */
 #include "game/types/clMenu.h"
 
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 #include "game/types/clInputInterface.h"
 

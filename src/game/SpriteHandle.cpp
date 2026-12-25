@@ -338,9 +338,8 @@ extern int g_spriteHandleTypeCounts[];
 #include "game/types/SpriteNode.h"
 
 #include "game/types/size_t.h"
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 void *operator new[](size_t size);
-void operator delete(void *p) throw();
 
 struct SpriteList {
     int capacity;

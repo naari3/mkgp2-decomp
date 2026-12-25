@@ -121,8 +121,7 @@ void OrthoCam_Release(void) {
 
 } /* extern "C" */
 
-void *operator new(size_t size);
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 struct OrthoCamObj {
     unsigned char active;

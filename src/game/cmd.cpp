@@ -172,7 +172,7 @@ void InputCmd::PushSample(int code, float x, float y, float z) {
 #include "game/types/size_t.h"
 void *operator new[](size_t);
 void operator delete[](void *);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 InputCmd::~InputCmd()
 {

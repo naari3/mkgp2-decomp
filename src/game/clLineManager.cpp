@@ -1,7 +1,6 @@
 /* Course path-table constructor; memory-table and file loading paths. */
 #include "game/types/size_t.h"
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *memcpy(void *, const void *, unsigned long);

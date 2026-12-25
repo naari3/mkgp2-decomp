@@ -349,7 +349,7 @@ void *CourseVariantTableLookup();
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
-void *operator new(size_t);
+#include "game/types/operator_new.h"
 
 /* The direction of the round, from the reverse flag. As an enum the
  * conditional and the comparison with it are each turned into 0/1 by the

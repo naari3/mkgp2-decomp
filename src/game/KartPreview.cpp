@@ -28,8 +28,7 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
 
-void *operator new(size_t size);
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 #include "game/types/clCSModel.h"
 

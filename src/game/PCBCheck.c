@@ -1111,7 +1111,7 @@ C_REGION_END
 /* The 0xD8-byte boot-check display context; new-expression cleanup frees
  * it (operator delete = MemoryManager_TimedFree) if the constructor throws. */
 #include "game/types/size_t.h"
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 
 extern "C" int BootPCBCheck_Init(void) {
     if (g_bootPcbCheckDisplay != 0) {
