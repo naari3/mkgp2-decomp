@@ -468,7 +468,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
 }
 
 /* Packed card integrity check; the first argument is unused by this format. */
-extern void bitpack_write_field(Bitpack *, u32, const char *, int);
+#include "util/bitpack.h"
 
 int Card_VerifyChecksum(void *unused, u8 *raw)
 {
@@ -513,8 +513,6 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
  * Keep usage queries as call arguments for right-to-left evaluation. */
 extern "C" {
 void *memcpy(void *, const void *, unsigned long);
-int bitpack_get_used_bytes(void *);
-int bitpack_get_used_bits(void *);
 #include "game/MemoryManager_Alloc.h"
 extern PlayerData g_playerData;
 }
