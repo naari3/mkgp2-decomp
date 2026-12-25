@@ -48,11 +48,11 @@ extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, f
  * of HitKart's 11. The split into these three functions is ASSUMED. */
 static void Drop(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
         state->u14.groundY = self->position.y - state->u14.groundY;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         Item_DecayVelocityScalar(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
         {
@@ -69,13 +69,13 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
 
 static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&state->anchor, &self->position, &self->hitBy->position);
         state->timers[0] = 30;
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -88,11 +88,11 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
 
 static void Fade(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->rotation.z = 0.785398f;
         state->timers[0] = 10;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         self->velocity.y += (-0.1f);
         Item_DecayVelocityScalar(self, 2.0f);
         if (state->timers[0] == 0) {
@@ -347,7 +347,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         Item_SetStep(self, 0);
     case 1:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 Item_ShowFadingIn(self);
@@ -381,7 +381,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_MameBlock_Seek(self, state);
             break;
         }

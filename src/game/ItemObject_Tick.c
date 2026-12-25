@@ -164,7 +164,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 self->sprite.alpha += 0.1f;
@@ -200,7 +200,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
             }
             Item_RenderHandheldByCharacter(self, s_hornHeldOffset, s_hornHeldRotations, 0, 1.4f);
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             switch (self->subStep) {
             case 0:
                 self->sprite.alpha += 0.1f;

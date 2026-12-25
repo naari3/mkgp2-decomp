@@ -187,7 +187,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->mode) {
             case 0:
             case 4:
@@ -211,7 +211,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
                 break;
             }
             self->step++;
-        case 1:
+        case ITEM_STEP_RUN:
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
