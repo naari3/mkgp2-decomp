@@ -3084,3 +3084,4 @@ callers stay void *.
 2026-12-25 (lane 1): clStream_IsPlaying: 1 declaration(s) now take the definition's form `unsigned char clStream_IsPlaying(unsigned int id)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneCardBrowse.cpp.
 2026-12-25 (lane 1): clMnTimeSprTask_Create: 2 declaration(s) now take the definition's form `clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id)` (all of them).
 2026-12-25 (lane 1): clMnLabel_Add: 1 declaration(s) now take the definition's form `int clMnLabel_Add(int cur)` (all of them).
+2026-12-25 (lane 1): YesNo_Finish: 2 declaration(s) now take the definition's form `int YesNo_Finish(void)` (all of them).

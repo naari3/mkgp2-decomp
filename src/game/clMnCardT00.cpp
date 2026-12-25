@@ -13,7 +13,7 @@ extern unsigned char g_yesNoHideButtonText;
 void YesNo_ShowButtonText(int);
 int CardErr_CheckCleaning(int, int);
 void MsgPopup_Finish();
-void YesNo_Finish();
+int YesNo_Finish(void);
 int CardErr_CheckPing();
 void YesNo_Close();
 unsigned char YesNo_IsOpen();
