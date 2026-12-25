@@ -75,7 +75,6 @@ unsigned char CardPrintJob_TickFontTransfer(void *);
 void ServiceLatchAux96_Set(int);
 void ServiceLatchAux97_Set(int);
 #include "game/BootDispatcher.h"
-void VBlankValue_Set(int);
 void VBlankEnable_Set(int);
 void ServiceButtonExtra_Set(int);
 unsigned char ServiceEnable_Get();
