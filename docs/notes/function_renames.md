@@ -3305,3 +3305,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 2): g_cardSaveMode is g_cardSaveRewrite (card_save_trigger(1) rewrites the card in the reader, (0) writes a new card). The card R/W result and read status values are enums in include/game/CardRwResult.h (CardRwResult for g_cardPrintErrorCode, CardReadStatus for g_cardUnpackStatus).
 2026-12-25 (fable thread): the lamp status bits belong to clButtonLamp.cpp, not clAdjustment.cpp: g_lamp0StatusBit / g_lamp1StatusBit -> file-local s_lamp0StatusBit / s_lamp1StatusBit, and .sdata2 0x806DA260..0x806DA268 moves with them. StatusOutput_Update needs no gotos any more.
 2026-12-25 (lane 1): CHARA_* case labels in the per-character switches of Item.c (KartCharacterParam etc.) and DrawEffectKartFx.
+2026-12-25 (lane 1): clCGameKP KPCourseData koopaA/koopaB are koopaWaitMin/koopaWaitMax; s_defaultCourse is a KPCourseData (KPDefaultCourse removed).
