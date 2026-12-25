@@ -142,13 +142,13 @@ int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int 
 }
 
 /* --- C function: bitpack_get_used_bytes @ 0x80088BA8 (leaf accessor) --- */
-unsigned int bitpack_get_used_bytes(int self) {
-    return *(unsigned int *)(self + 0x14);
+int bitpack_get_used_bytes(Bitpack *self) {
+    return self->total_bytes;
 }
 
 /* --- C function: bitpack_get_used_bits @ 0x80088BB0 (leaf accessor) --- */
-unsigned int bitpack_get_used_bits(int self) {
-    return *(unsigned int *)(self + 0x10);
+int bitpack_get_used_bits(Bitpack *self) {
+    return self->total_bits;
 }
 
 /* --- C function: bitpack_init @ 0x80088BB8, size 0xC4 --- */
