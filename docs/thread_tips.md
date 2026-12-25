@@ -7165,6 +7165,20 @@ before), then tools/fix_at_keys.py on the users and a full link:
   copies (game/JObjMtxDirty.h). What is left from the pair count is mostly
   runs whose operands differ per item (ground probes through differently
   named copies, RaceVoice result calls followed by different fields).
+- 08:00Z, globals at 0x801D0000 and up: the local extern lines that a
+  header already declares mostly go (clGame.h, ThinkBoxCreate.h,
+  RoundResult.h, clFlow.h, RankLog.h, ...). Kept on purpose: clFlowItem's
+  `long g_characterId` (int changes ItemSelect_FillRemainingSlots' registers;
+  long in clGame.h breaks clGame.c and three users), clEzTop's
+  `volatile int g_raceCounter` (its text grows without it) and
+  KartChoiceFinish's `signed char GetDisplayBufferIndex()` (clGame.c's int
+  changes its code, so it cannot take clGame.h). GlyphLookup, clMnCardT00/T02,
+  BattleContinueScene and clEnemyRunInterface do not compile with the owning
+  header (FlowScene.h, clMnSetting.h, PathCursor.h clash with their own
+  declarations). g_totalLaps, g_raceTimeRemaining, g_currentLap and
+  g_finalRacePosition sit in .sbss 0x806D1328..0x806D1358, which no unit in
+  splits.txt owns, so they have no owner header yet. The `PcbLink` singleton
+  was clButtonLamp's (clButtonLamp_GetInstance / g_buttonLamp now).
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
