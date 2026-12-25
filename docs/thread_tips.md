@@ -7292,6 +7292,19 @@ Six locals are about a minute with four workers.
 Reads repeated after a store through a pointer mean a helper took that input
 as a non-const pointer, even where the function's own parameter is const.
 
+## A copy and an operation merged into one stand-in: try them as two helpers
+
+CarBodyDamage.cpp had a marked helper that copied a vector and stored a cross
+product over the copy, because "copy, then Cross in place" never matched. It
+matches with a copy helper that reads the source into locals in the order z,
+y, x and stores x, y, z, followed by the ordinary three-argument
+`CrossVector(&axis, &v, &axis)`. The two-argument in-place version of the same
+cross product does not match, nor do the copy constructor, `Set` or
+member-wise copies. So vary the copy and the operation separately, and give
+the operation its out, a, b form even when out is one of the inputs.
+clMrrDisp2::CalcCenter: the copy followed by a scale that reads the *source*
+(`Scale(&projection, &end, amount)`) goes from 12 lines to 2.
+
 ## A local assigned twice is not folded into its use
 
 MWCC puts a single-assignment local back into the expression that uses it, so
