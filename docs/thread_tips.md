@@ -7150,6 +7150,14 @@ before), then tools/fix_at_keys.py on the users and a full link:
   address for all of them. clCGameKP's three copies stay: folded, its Draw
   changes in main.dol (3 words) while the object's .text compares equal,
   so check the linked dol, not only the object.
+- 06:50Z: `RaceGame_StartWithCamera(&shadow)` (template, 7 units),
+  `Item_PlaceSpriteVia(item, &pos, &rot)` (the 13 placements
+  Item_PlaceSprite could not take: the inline writes through the caller's
+  own locals, so the frame layout stays) and `DemoScene_SeekCamera(scene,
+  time)` (7 demo units). Two tricks cover most of the "text differs"
+  failures: a member the caller reads after a call goes in by address,
+  and a local the caller keeps goes in by address instead of living in
+  the inline.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
