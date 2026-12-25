@@ -7450,6 +7450,12 @@ has no effect.
   wrong order, or one register of the first block is off, add such a line
   as a probe. If it matches, stop permuting statement orders: the original
   had something that leaves no code.
+- 12-25 10:32Z: a real statement that does it is a local assigned twice whose
+  first value is a zero: `int index = 0; index += id; mgrId = index;` matches
+  clWarpAutoRun's constructor without the pragma (id is a parameter, the
+  addition folds to a move and leaves the `li` dead). A bool or unsigned char
+  local does not. It does not help clCab::Update, whose values all come from
+  memory or calls (11000 forms).
 - It is a probe, not a fix. Both marks stay until the real statement is
   known. Terrain_GetGroundHeightWithPenetration's two pairs do not react.
 - `tools/helpers/formbatch.py` compiles thousands of bodies of one function

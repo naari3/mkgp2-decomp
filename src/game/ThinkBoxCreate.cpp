@@ -242,7 +242,11 @@ void clEnemyParam_Release();
  * then only the driver store sits one slot early in each of the four
  * unrolled records (8 lines); a `KartDriver *empty` local, a chained
  * `= 0`, a default argument for the -1, a reference parameter or the
- * constructor's ResetRecord give the swap back. */
+ * constructor's ResetRecord give the swap back.
+ * 12-25 (400 forms): every field moved to every other place, the 0 or the -1
+ * as a local assigned twice, setters taking (0, -1) by value, pointer or
+ * reference, the rest of the reset in a helper of its own: the swap, or the
+ * driver store early. */
 static inline void ResetRecordSlot(AIPairRecord *p)
 {
     KartDriver *empty = 0;
