@@ -144,7 +144,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
-| Zero data (.bss / .sbss) no source defines | 17 ranges (12-25 06:55Z, `tools/zero_data_survey.py`; 19 at 01:25Z; 25 on 12-24, 33 on 12-23) | section "Zero data" below; owned on 12-25 (lane 2): g_rankLog (car.cpp), g_itemBoxManager (clItemBoxManager.cpp), g_specialFaceMesh (clPlaneHitManager.cpp), g_displayContext (DisplayContext.c); owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
+| Zero data (.bss / .sbss) no source defines | 14 ranges (12-25 07:05Z, `tools/zero_data_survey.py`; 19 at 01:25Z; 25 on 12-24, 33 on 12-23) | section "Zero data" below; owned on 12-25 (lane 2): g_rankLog (car.cpp), g_itemBoxManager (clItemBoxManager.cpp), g_specialFaceMesh (clPlaneHitManager.cpp), g_displayContext (DisplayContext.c); owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
 | Data symbols with a name | 8475 of 9822 that need one (86.3 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
@@ -288,9 +288,15 @@ CardCreditFlow. Left there, with the reason:
 - NamCamFlow's delay and guard (0x806D1960): looks like a function-local
   static, but the initializer is 0 (a static init needs no guard); the
   unit is GC/1.3.2.
-- RoundResult .bss 0x80679DE8: 0x18 unnamed bytes before
-  g_roundResultBuffer. The 0x20 bytes after clEnemyFace's requests
-  (0x80679CC0) are read by nothing.
+- The 0x20 bytes after clEnemyFace's requests (0x80679CC0) are read by
+  nothing. (RoundResult's 0x18 bytes at 0x80679DE8 were alignment: done
+  12-25, see below.)
+Done 12-25 (lane 1): three unnamed .bss gaps that end on a 32-byte boundary
+were the alignment of the next unit's first object: RoundResult's
+g_roundResultBuffer (0x80679DE8), jvsio's command buffer (0x8067E288) and
+amsrv's LinkA (0x80699218) are declared `__attribute__((aligned(32)))` and
+their .bss split starts at the gap. The same for the .sbss singletons of
+CupRoundTable and clYokome.
 Done 12-22 (lane 1): car.cpp (.sbss 0x806D1080..0x806D10A0),
 Terrain_FlagsToTypeId (.bss g_terrainDebugString), clMnSystem (g_cardMode),
 ThinkBoxCreate (.bss g_aiItemSlots..Read_U32 and .sbss 0x806D1920..),
@@ -353,8 +359,7 @@ Sci2Card_BuildRetryReceiptLine.c the card state on both sides of its own
 g_cardRegisterWaitRw as a plain byte); clFlowItem.cpp g_flowCardFader;
 CoinSystem.c g_coinChallengeBonusPending at the end of its .sbss. Left:
 g_dvdLoadCallback (0x806D2238) lies between wobj.c and class.c, and no
-unit between them uses it; the unnamed .bss gaps 0x8067E288 and
-0x80699218 are read by nothing; Debug_BBA, __global_destructor_chain and
+unit between them uses it; Debug_BBA, __global_destructor_chain and
 errno belong to the runtime libraries. The race timers 0x806D1328..0x806D1358 (g_raceHud ..
 g_lapChangePending) sit between Rand.c's and clGameMain.cpp's .sbss, two
 units that are next to each other in text and each hold one 8-byte slot,
