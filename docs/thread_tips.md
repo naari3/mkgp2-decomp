@@ -7119,6 +7119,16 @@ before), then tools/fix_at_keys.py on the users and a full link:
   unit's declarations, just before the function that uses them. Passing
   the camera to fold `SetActiveCamera(0, shadow); g_raceCamera = shadow;`
   as well changes every unit (the member is read again after the call).
+- 05:25Z, item tick idioms: `Item_ReportHitKeepTarget(item, &w->driver,
+  &w->target)` (game/ItemHitInline.h, 24; the driver goes by address,
+  because the ticks read it after the tracker call), `Item_HitOffAndReact`
+  (62), `Item_StopNoShadow` (game/ItemOrbitInline.h, 35),
+  `Item_ShowFadingIn` (game/ItemSpriteInline.h, 14), `Item_DetachAndLaunch`
+  (game/ItemLaunchInline.h, 25), `Item_Move` (52), `Item_ApplyHitImpulse`
+  (28) and `Item_KnockUp` (18) in game/ItemMotionInline.h. A quick way to
+  find the next ones: count pairs of consecutive call statements across
+  src/game with the usual work-pointer names (self, item, w, sub, work)
+  replaced by one placeholder, and keep pairs seen in 6 or more files.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
