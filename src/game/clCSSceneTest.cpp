@@ -26,7 +26,6 @@ void operator delete(void *) throw();
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
-extern int g_characterId, g_ccClass, g_cupId;
 class clRankLog;
 #include "game/singleton/RankLog.h"
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
@@ -36,17 +35,15 @@ unsigned char PlayerData_AllCupsCleared3rd(PlayerData *, int);
 #include "game/clGame.h"
 void HSD_StateInvalidate(int state);
 char *get_title_name(clRankLog *, int, unsigned char, int, int);
-char *Chara_GetName(int, int);
 void GXDrawDone();
 void PreviewModel_ClearLists();
-void *ItemRes_LookupByKey_Thunk(int);
-unsigned int Item_GetTier(unsigned int itemDestId);
-unsigned int Item_GetOverlayIcon(unsigned int itemDestId);
+#include "game/ItemTables.h"
+/* CourseTables.h functions; that header is not included because it declares
+ * Item_GetDisplayXform on ShowXform, and this file copies those records as
+ * ParamEntry words (below). */
+char *Chara_GetName(int, int);
 float *ItemClass_GetColor(int);
 int Cup_GetModelResource(int, int);
-unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
-char *Item_GetLocalizedName(int);
-char *Item_GetLocalizedVariantText(int, int);
 }
 struct clCSModel;
 
@@ -353,7 +350,7 @@ public:
             Draw2D_SpriteRGBA(layer, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
             Draw2D_TextF1RGBA(layer, 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f, "新しいアイテムを獲得しました！！");
             if (params) {
-                char *name = Item_GetLocalizedName(item);
+                const char *name = Item_GetLocalizedName(item);
                 Draw2D_TextF1ScaledRGBA(layer, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3], name);
             }
             Draw2D_TextF0RGBA(layer, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 0));
