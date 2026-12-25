@@ -225,8 +225,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         w->approach = 0;
         Item_ComputeYawRelativeApproach_ByValue(&self->velocity, ItemTracker_GetTargetKart(self),
                                         self->position, self->velocity);
-        Item_FaceVelocityOffTrack(self);
-        w->timers[1] = 5;
+        Item_FlyFreeFor(self, &w->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -305,8 +304,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                         &localPos, &localVel);
-        Item_FaceVelocityOffTrack(self);
-        sub->timers[1] = 5;
+        Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);

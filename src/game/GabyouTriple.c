@@ -304,8 +304,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             posCopy4 = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             &posCopy4, &velCopy);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[2] = 5;
+            Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         }
         if (hit == 1) {

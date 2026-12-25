@@ -206,8 +206,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            w->timers[1] = 5;
+            Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);

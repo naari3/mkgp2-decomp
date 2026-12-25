@@ -555,8 +555,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);

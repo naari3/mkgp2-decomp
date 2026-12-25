@@ -278,8 +278,7 @@ static inline void DeflectSpeaker(ItemObject *item, ItemWorkCommon *state)
     vel = item->velocity;
     pos = item->position;
     Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &pos, &vel);
-    Item_FaceVelocityOffTrack(item);
-    state->timers[1] = 5;
+    Item_FlyFreeFor(item, &state->timers[1], 5);
 }
 
 static inline void PlayImpactSound(ItemObject *item)

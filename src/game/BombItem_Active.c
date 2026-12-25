@@ -195,8 +195,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 3 && self->subStep == 1) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                Item_FaceVelocityOffTrack(self);
-                w->timers[1] = 5;
+                Item_FlyFreeFor(self, &w->timers[1], 5);
                 break;
             }
             if (hit == 1) {

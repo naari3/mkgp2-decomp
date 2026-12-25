@@ -296,8 +296,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 velA = self->velocity;
                 posA = self->position;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &posA, &velA);
-                Item_FaceVelocityOffTrack(self);
-                sub->timers[2] = 5;
+                Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
             if (hit == 1) {

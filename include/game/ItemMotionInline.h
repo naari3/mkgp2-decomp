@@ -48,6 +48,14 @@ static inline void Item_FaceVelocityOffTrack(ItemObject *item)
     ItemTracker_SetTrackPhase(item, 0);
 }
 
+/* Face the velocity, off the track, for `frames` frames counted down in
+ * `*timer` (the tick puts the item back on the track when it runs out). */
+static inline void Item_FlyFreeFor(ItemObject *item, unsigned int *timer, unsigned int frames)
+{
+    Item_FaceVelocityOffTrack(item);
+    *timer = frames;
+}
+
 /* The item was struck: take the hit's push, then throw it up keeping
  * `keep` of its ground speed. */
 static inline void Item_KnockUp(ItemObject *item, float keep)

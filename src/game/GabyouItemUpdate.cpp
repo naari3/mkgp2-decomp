@@ -200,8 +200,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
                     ItemTracker_GetTargetKart(item), item->position, item->velocity);
-                Item_FaceVelocityOffTrack(item);
-                context->timers[1] = 5;
+                Item_FlyFreeFor(item, &context->timers[1], 5);
                 break;
             } else {
                 if (collision == 1)

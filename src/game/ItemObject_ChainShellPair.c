@@ -272,8 +272,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             if ((sub->phase == 0 || sub->phase == 1) && res == 3) {
                 sub->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                Item_FaceVelocityOffTrack(self);
-                sub->timers[1] = 5;
+                Item_FlyFreeFor(self, &sub->timers[1], 5);
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);

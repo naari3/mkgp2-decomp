@@ -140,8 +140,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-        Item_FaceVelocityOffTrack(self);
-        sub->timers[1] = 5;
+        Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);

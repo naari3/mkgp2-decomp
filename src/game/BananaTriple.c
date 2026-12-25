@@ -442,8 +442,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
-                Item_FaceVelocityOffTrack(self);
-                w->timers[2] = 5;
+                Item_FlyFreeFor(self, &w->timers[2], 5);
                 break;
             }
             Item_HitOffKeepTarget(self, &w->target);

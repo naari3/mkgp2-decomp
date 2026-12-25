@@ -376,8 +376,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             RaceVoice_OnItemResult3(context->driver, ItemTracker_GetTargetKart(item));
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
-            Item_FaceVelocityOffTrack(item);
-            context->timers[2] = 5;
+            Item_FlyFreeFor(item, &context->timers[2], 5);
             break;
         }
         case 5: ItemTracker_SetTrackPhase(item, 1); break;

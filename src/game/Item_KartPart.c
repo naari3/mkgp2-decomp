@@ -309,8 +309,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            w->timers[1] = 5;
+            Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);

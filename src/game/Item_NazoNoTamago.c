@@ -165,8 +165,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             if (hit == 3 && self->subStep == 1) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                Item_FaceVelocityOffTrack(self);
-                sub->timers[1] = 5;
+                Item_FlyFreeFor(self, &sub->timers[1], 5);
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);
