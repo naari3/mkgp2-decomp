@@ -7,8 +7,8 @@ typedef struct MObjClassView MObjClassView;
 struct MObjClassView {
     /* 0x000 */ void (*info_init)(void);
     /* 0x004 */ unsigned char base[0x3C];
-    /* 0x040 */ int (*load) (MObjView *, void *);  /* also: initMember */
-    /* 0x044 */ void *(*setupTev) (MObjView *, void *, void **);
+    /* 0x040 */ int (*load) (MObjView *mobj, void *desc);  /* also: initMember */
+    /* 0x044 */ void *(*setupTev) (MObjView *mobj, void *tobjTop, void **list);  /* make_texp in HSD_MObjInfo */
     /* 0x048 */ unsigned char tail[0xC];
 };
 

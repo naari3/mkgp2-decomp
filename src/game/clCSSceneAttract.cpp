@@ -189,7 +189,7 @@ void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
 #include "game/MathLib.h"
 void PSMTXCopy(const void *src, void *dst);
-void RenderObj_ItemStateMachine_Timed(struct KartDriver *o, int a, float b, float c);
+void RenderObj_ItemStateMachine_Timed(struct KartDriver *obj, int input, float steering, float spin);
 void SceneRender_SetViewportRect(void *cam, float a, float b, float c, float d, float e, float f);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(struct Vec eye, struct Vec target);

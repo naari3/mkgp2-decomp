@@ -644,7 +644,7 @@ extern struct clCarObject *GetPlayerCarObject(void);
 #include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
-void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
+void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int itemId)
 {
     clCarObject *car = GetPlayerCarObject();
     clRubStar *target;
@@ -652,14 +652,14 @@ void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
     if (car != 0) {
         target = car->GetDriver()->rubStar;
         if (target != 0) {
-            target->OnItem(param, item);
+            target->OnItem(itemId, item);
         }
     }
     if (item->localPlayer && item->rubDisp != 0) {
         if (item->rubDispId == -1) {
-            item->rubDisp->Show(param);
+            item->rubDisp->Show(itemId);
         }
-        item->rubDispId = param;
+        item->rubDispId = itemId;
     }
 }
 
@@ -2003,7 +2003,7 @@ static inline void SetJointY(HSD_JObj *joint, float value) {
     if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !MatrixDirty(joint))
         HSD_JObjSetMtxDirtySub(joint);
 }
-extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steering, float spin) {
+extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float steering, float spin) {
     float neutralFrame;
     if (!obj->model || !obj->driver) return 0;
     if (obj->visible == 0) return 0;
@@ -2258,7 +2258,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
     if (obj->throwBack == 1)
         RenderObj_CleanupItem(obj, 6);
     else if (obj->currentItemId == ITEM_KLAXON)
-        ItemHandler_Star(obj, (void *)arg);
+        ItemHandler_Star(obj, (void *)input);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_BIYOYON_PUNCH)
         ItemHandler_Shell(obj);
     else if (obj->currentState == 0x2E && obj->currentItemId == ITEM_NINNIKU)
@@ -2370,12 +2370,12 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
 
 
 extern "C"{
-int RenderObj_ItemStateMachine_p28(KartDriver *obj, int arg, float a, float b);
+int RenderObj_ItemStateMachine_p28(KartDriver *obj, int input, float steering, float spin);
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int arg, float a, float b) {
+extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int input, float steering, float spin) {
     ScopedTimer timer(22);
-    return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
+    return RenderObj_ItemStateMachine_p28(obj, input, steering, spin);
 }
 
 

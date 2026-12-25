@@ -609,7 +609,7 @@ void *g_savedMObjDefaultClass;
 #include "sysdolphin/baselib/texp.h"
 typedef struct HSD_TExp HSD_TExp;
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list);
+extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 /* The two DObj getters are ordinary functions, the first two of the file:
  * with -inline deferred they are the last two in .text (0x801869C8, 0x801869E0),
  * and the walkers below inline them until the depth runs out. */
@@ -648,7 +648,7 @@ extern "C" void AdjustColorMObj_InitClass(void);
 
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
 
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list);
+extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -1787,8 +1787,8 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     return 0;
 }
 
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list) {
-    HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, arg, list);
+extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list) {
+    HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, tobjTop, list);
     HSD_TExp *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, (HSD_TExp **)list);
     HSD_TExp *c2 = HSD_TExpCnst(&mobj->ext.color[3], 6, 0, (HSD_TExp **)list);
     HSD_TExp *tev = HSD_TExpTev((HSD_TExp **)list);
