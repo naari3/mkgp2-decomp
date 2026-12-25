@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/MathLib.h"
@@ -482,9 +483,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(item));
             work->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            item->velocity.y = 2.0f;
-            item->velocity.x *= 0.1f;
-            item->velocity.z *= 0.1f;
+            Item_PopUp(item, 0.1f);
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
@@ -518,9 +517,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             if (item->hitSource == 1) {
                 Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                item->velocity.y = 2.0f;
-                item->velocity.x *= 0.2f;
-                item->velocity.z *= 0.2f;
+                Item_PopUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);
                 Item_React(item, 4);

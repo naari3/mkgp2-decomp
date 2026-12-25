@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
@@ -719,18 +720,14 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemHit_Dispatch(self, 0, 0, 0);
             Item_HitOff(self);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_PopUp(self, 0.2f);
             Item_React(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_PopUp(self, 0.2f);
             self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
             Item_React(self, 1);
             return;
@@ -760,9 +757,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_PopUp(self, 0.2f);
                 self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_React(self, 4);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
@@ -230,9 +231,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-            item->velocity.y = 2.0f;
-            item->velocity.x *= 0.2f;
-            item->velocity.z *= 0.2f;
+            Item_PopUp(item, 0.2f);
             Item_React(item, 4);
             return;
         }

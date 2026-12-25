@@ -1,5 +1,6 @@
 /* ---- Item_GunyaGummi.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -327,9 +328,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.05f;
-            self->velocity.z *= 0.05f;
+            Item_PopUp(self, 0.05f);
             sePos = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
             Item_React(self, 4);

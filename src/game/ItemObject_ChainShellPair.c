@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -333,9 +334,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             if ((int)self->hitSource == 1) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_PopUp(self, 0.2f);
                 Item_React(self, 4);
             } else {
                 Item_React(self, 6);

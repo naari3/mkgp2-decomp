@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
@@ -286,9 +287,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_PopUp(self, 0.2f);
                 Item_React(self, 4);
                 return;
             }

@@ -14,6 +14,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -387,9 +388,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOff(self);
             if ((int)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_PopUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
                 Item_React(self, 4);
                 return;
