@@ -540,6 +540,7 @@ unsigned char *g_printGlyphs[64] = {
     g_printGlyph56, g_printGlyph57, g_printGlyph58, g_printGlyph59, g_printGlyph60, g_printGlyph61, g_printGlyph62, 0,
 };
 
+#include "game/Sci2Card_ReceiptTables.h"
 
 char *Sci2Card_GetReceiptStringEntry(int index)
 {

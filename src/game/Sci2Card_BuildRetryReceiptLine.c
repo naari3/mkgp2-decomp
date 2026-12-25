@@ -104,6 +104,7 @@ extern int g_registerReceiptStep;
 extern int g_receiptPartAtSave;
 extern int g_cardReceiptMode;
 extern int g_cardReceiptLine;
+/* defined further down in this file, with its other zero data */
 extern unsigned char g_registerReceiptPending;
 extern int g_receiptHighlightLine;
 static inline void Sci2Card_SetFailCode(void) {
@@ -244,6 +245,9 @@ extern const char *Sci2Card_GetReceiptStringEntry_p0(int);
 extern void Sci2Card_SendCmdLedSet(Sci2Card *, int, int);
 extern void Sci2Card_SendCmdRegister(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 
+/* g_receiptDigitGlyphs is the table defined above as lbl_803FFDF0_p19
+ * (tools/extab_user_renames.json joins the names); the other two are defined
+ * further down in this file */
 extern const char *g_receiptDigitGlyphs[];
 extern const char *g_receiptRetryTitle[2];
 extern char g_receiptNumberText[7];
@@ -404,9 +408,11 @@ extern const char *g_receiptDigitGlyphs[26];
 struct clRankLog;
 #include "game/singleton/RankLog.h"
 
+/* second names for Sci2Card_SendCmdLedSet / SendCmdRegister with byte
+ * arguments (tools/extab_user_renames.json maps them back) */
 extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsigned char);
 extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
-extern char *Sci2Card_GetReceiptStringEntry(int);
+#include "game/Sci2Card_ReceiptTables.h"
 #include "game/PlayerData.h"
 #include "game/RankLog.h"
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
@@ -689,8 +695,7 @@ static inline unsigned char Receipt_Advance_p2(void) {
 
 
 #include "game/PlayerDataCard.h"
-extern unsigned char card_send_track_data(Sci2Card *card, void *data, int size, int flags);
-extern unsigned char card_eject(Sci2Card *card);
+/* defined further down in this file, with its other zero data */
 extern unsigned char g_cardTrackBuf[];
 unsigned char Sci2Card_WriteTrackData_PollState(void) {
     Sci2Card *card;
@@ -1075,6 +1080,7 @@ unsigned char option);
 #define STOPWATCH_DTOR_EXTERN
 #include "game/types/Stopwatch.h"
 extern "C" {
+/* defined further down in this file, with its other zero data */
 extern struct Stopwatch g_cardSaveStartTick;
 unsigned char card_rw_kick_state_machine(void) {
     if (g_abortReceiptPending == 1) {
@@ -1127,7 +1133,6 @@ unsigned char card_send_read_cmd_init(void) {
 } /* extern "C" */
 #pragma inline_max_size(10000)
 extern "C" {
-extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 #include "game/clGame.h"
 static inline void CardSM_Snapshot(void)
@@ -1652,6 +1657,7 @@ void Sci2Card_ResetRetryAndStatus(void) {
 extern const char *lbl_803FFDF0_p19[10];
 
 
+/* defined further down in this file, with its other zero data */
 extern char g_itemGetReceiptText[64];
 #include "game/ItemAlias.h"
 

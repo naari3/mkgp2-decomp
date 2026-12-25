@@ -151,6 +151,7 @@ int g_sprSlotSpecialIds[24] = {
     6419, 7659, 5254, 5255, 5256, 5257, 5258, 7660
 };
 
+/* defined further down in this file, with its other zero data */
 extern SprMgr g_sprSlotState;
 
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);

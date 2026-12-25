@@ -1,8 +1,8 @@
 #include "game/Sci2CardReceipt.h"
 
-extern void *CardPrintJob_GetFontPagePayload(int page);
+#include "game/Sci2Card_ReceiptTables.h"
 #include "game/Sci2Card_Status.h"
-extern unsigned char Sci2Card_SendCmdPrint(struct Sci2Card *card, int page, void *payload);
+#include "game/Sci2Card.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */

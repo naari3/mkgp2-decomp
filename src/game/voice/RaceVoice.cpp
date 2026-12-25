@@ -948,6 +948,7 @@ short g_itemCallItem = -1;
 unsigned char g_voiceBoostCallPlayed = 1;
 int g_currentRaceEventPlayer = -1;
 extern OSTime g_voiceLastTime;
+/* defined further down in this file, with its other zero data */
 extern VoiceQueueEntry g_voiceQueue[64];
 extern int g_voiceQueueHead;
 extern unsigned char g_voiceQueueMuted;
@@ -3528,7 +3529,6 @@ typedef struct Speaker {
     unsigned char flag;
 } Speaker;
 extern Speaker g_raceCurrentSpeakerId_p30;
-extern RaceEntry g_raceEntryArray[];
 int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char flag) {
     if (!g_voiceSystemInitDone) {
         return 0;

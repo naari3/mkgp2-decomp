@@ -13,6 +13,13 @@ extern "C" {
 unsigned char Sci2Card_SendCmdCleaning(struct Sci2Card *);
 struct Sci2Card *Sci2Card_Singleton_Get(void);
 
+/* Sci2Card member functions by the C names the link gives them
+ * (tools/extab_user_renames.json); Sci2Card.cpp defines them as methods. */
+unsigned char Sci2Card_SendCmdPrint(struct Sci2Card *card, int page, void *payload);
+unsigned char card_send_track_data(struct Sci2Card *card, void *data, int size, int flags);
+unsigned char card_eject(struct Sci2Card *card);
+void Sci2Card_GetResponsePayload(struct Sci2Card *card, void *payload);
+
 #ifdef __cplusplus
 }
 #endif
