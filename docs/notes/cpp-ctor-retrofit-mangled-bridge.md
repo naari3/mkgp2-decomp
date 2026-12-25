@@ -178,7 +178,7 @@ When splitting a C++ TU, an anonymous-namespace class vtable reference can becom
 ## c2_i1_mapeffect_20261105
 Source: Codex worker c2_i1_mapeffect_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 43 fn / 17296 B.
 
-After a C++ split, compiler RTTI symbols can stay STB_LOCAL even for external-linkage classes. A fallback TU cannot resolve such definitions by global name. Existing postprocess bridge supports global:<target> values; mapeffect uses __RTTI__11clMapEffect -> global:mapeffect_data_806CFAD0. Audit the intersection of fallback undefined names and source local defined names; payload bytes stay unchanged.
+After a C++ split, compiler RTTI symbols can stay STB_LOCAL even for external-linkage classes. A fallback TU cannot resolve such definitions by global name. Existing postprocess bridge supports global:<target> values; mapeffect uses __RTTI__11clMapEffect -> global:clMapEffect_RTTI_806CFAD0. Audit the intersection of fallback undefined names and source local defined names; payload bytes stay unchanged.
 
 ## c2_b4_8020f44c_20261105
 Source: Codex worker c2_b4_8020f44c_20261105 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 15 fn / 7744 B.

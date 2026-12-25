@@ -59,7 +59,7 @@
     ".sdata": [
       "__RTTI__16clSceneInterface",
       "__RTTI__8clEzMenu",
-      "data_804E5248_data_806D0000",
+      "clCounterInterface_RTTI_806D0000",
       "__RTTI__12clIntCounter"
     ]
   }
