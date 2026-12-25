@@ -45,7 +45,7 @@ static const int kBgmIdList_Cup8[2] = { BGM_STG8, BGM_STG8_S };
 static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 extern unsigned char WeatherSystem_PickVariant(int x);
-extern unsigned char clStream_IsPlaying(int);
+extern unsigned char clStream_IsPlaying(unsigned int id);
 extern void clStream_stop(int);
 extern void ClSound_FadeOutGroup(int, int);
 #include "game/MemoryManager_Alloc.h"
