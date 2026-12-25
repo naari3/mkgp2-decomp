@@ -17,13 +17,11 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/Sci2Card_Status.h"
 #include "game/Debug.h"
-void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
+#include "game/CardPrinterChecker_Draw.h"
 #include "game/MemoryManager_Alloc.h"
-int Sci2Card_ClassifyStatusToCode(void);
 #include "game/Sci2Card_WaitCleaningComplete.h"
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_BeginReset.h"
-void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
 #include "game/Backup.h"
 }
 
