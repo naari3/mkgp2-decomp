@@ -825,18 +825,18 @@ clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
     coin = 0;
     name = 0;
     print = 0;
-    state = 0;
+    state = STATE_READ;
     buy = 0;
     entry = 0;
     newCard = 0;
     readOk = 0;
-    SetSyncTarget(9);
+    SetSyncTarget(FLOW_CARD);
     next = -1;
     InitBGM();
     SetupBgSprites(0);
     SetupBgSprites(1);
     if (!IsCardValid()) {
-        state = 6;
+        state = STATE_DONE;
     }
     InitRumbleController(1);
 }
@@ -857,7 +857,7 @@ clFlowCard::~clFlowCard() {
 int clFlowCard::Update() {
     sprites->Advance();
     RumbleUpdate();
-    if (state == 0) {
+    if (state == STATE_READ) {
         CardRead_Update(read);
         if (read->IsDone() == 1) {
             newCard = read->newCard;
@@ -867,25 +867,25 @@ int clFlowCard::Update() {
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (ServiceValue_Get() == 1 || !ServiceEnable_Get()) {
-                state = 6;
+                state = STATE_DONE;
             } else if (g_gameMode == GAMEMODE_VS) {
-                state = 6;
+                state = STATE_DONE;
             } else if (readOk == 1) {
                 entry = new CardEntry(0);
-                state = 5;
+                state = STATE_ENTRY;
             } else if (newCard == 1) {
                 buy = new CardBuy(0);
-                state = 4;
+                state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {
                 print = new clFlowCardCheck();
-                state = 3;
+                state = STATE_CHECK;
                 sprites->show = 0;
             } else {
                 coin = new CoinWait();
-                state = 1;
+                state = STATE_COIN;
             }
         }
-    } else if (state == 4) {
+    } else if (state == STATE_BUY) {
         CardBuy_Update(buy);
         if (buy->IsDone() == 1) {
             delete buy;
@@ -894,13 +894,13 @@ int clFlowCard::Update() {
             clRom_PurgeAll();
             if (Sci2Card_IsCardInReader() == 1) {
                 print = new clFlowCardCheck();
-                state = 3;
+                state = STATE_CHECK;
                 sprites->show = 0;
             } else {
-                state = 6;
+                state = STATE_DONE;
             }
         }
-    } else if (state == 5) {
+    } else if (state == STATE_ENTRY) {
         CardEntry_Update(entry);
         if (entry->IsDone() == 1) {
             if (entry->ok == 0) {
@@ -912,16 +912,16 @@ int clFlowCard::Update() {
             clRom_PurgeAll();
             if (newCard == 1) {
                 buy = new CardBuy(1);
-                state = 4;
+                state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {
                 print = new clFlowCardCheck();
-                state = 3;
+                state = STATE_CHECK;
                 sprites->show = 0;
             } else {
-                state = 6;
+                state = STATE_DONE;
             }
         }
-    } else if (state == 1) {
+    } else if (state == STATE_COIN) {
         CoinWait_Update(coin);
         if (coin->IsDone() == 1) {
             delete coin;
@@ -931,28 +931,28 @@ int clFlowCard::Update() {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
                 name = new NameEntry(IsAsciiKeyboard());
                 sprites->show = 0;
-                state = 2;
+                state = STATE_NAME;
             } else {
-                state = 6;
+                state = STATE_DONE;
             }
         }
-    } else if (state == 2) {
+    } else if (state == STATE_NAME) {
         name->Update();
         if (name->IsDone() == 1) {
             delete name;
             name = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
-            state = 3;
+            state = STATE_CHECK;
             sprites->show = 0;
             print = new clFlowCardCheck();
         }
-    } else if (state == 3) {
+    } else if (state == STATE_CHECK) {
         if (print->Update() != -1) {
-            state = 6;
+            state = STATE_DONE;
         }
     }
-    if (state == 6) {
+    if (state == STATE_DONE) {
         next = FLOW_CLASS;
     }
     return next;

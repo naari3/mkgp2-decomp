@@ -20,6 +20,18 @@ struct CardBuy;
 struct CardEntry;
 
 struct clFlowCard : clFlowProcess {
+    /* Steps of the card flow: read the card, then wait for coins, take a
+     * name, buy or register a card (CardBuy / CardEntry) and show the card
+     * check pages (clFlowCardCheck); DONE goes on to FLOW_CLASS. */
+    enum State {
+        STATE_READ = 0,
+        STATE_COIN = 1,
+        STATE_NAME = 2,
+        STATE_CHECK = 3,
+        STATE_BUY = 4,
+        STATE_ENTRY = 5,
+        STATE_DONE = 6
+    };
     int next;
     Own<SpritePair> sprites;
     CardRead *read;
