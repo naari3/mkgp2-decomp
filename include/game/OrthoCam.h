@@ -7,10 +7,10 @@
 typedef struct CamView {
     unsigned char active;
     void *cobj;
-    float a;
-    float b;
-    float c;
-    float d;
+    float left;   /* the frustum handed to HSD_CObjSetFrustum */
+    float right;
+    float top;
+    float bottom;
 #ifdef __cplusplus
     float GetFov();
     float GetAspect();
