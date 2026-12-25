@@ -35,7 +35,7 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
 }
 
 clTitleDisp2::clTitleDisp2(int layer_)
-    : layer(layer_), count(0), state(-1), title(-1), titleParam(0), titleName(-1),
+    : layer(layer_), count(0), state(STATE_WAIT), title(-1), titleParam(0), titleName(-1),
       slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
     int i;
     Tween_Set(scale.get(), 1, 1.0f, 1.0f);
@@ -129,40 +129,40 @@ void clTitleDisp2::Update() {
         return;
     }
     switch (state) {
-    case -1:
+    case STATE_WAIT:
         if (g_countdownPhase <= 3) {
-            state = 0;
+            state = STATE_SLIDE_IN;
         }
         return;
-    case 0:
+    case STATE_SLIDE_IN:
         slide->Step();
         if (slide->Done()) {
-            state = 1;
+            state = STATE_READY;
         }
         break;
-    case 1:
+    case STATE_READY:
         if (g_countdownPhase <= 2) {
             Tween_Set(scale.get(), 4, 1.0f, 1.2f);
-            state = 2;
+            state = STATE_POP;
         }
         break;
-    case 2:
+    case STATE_POP:
         if (scale->Done()) {
             if (1.0f == Tween_GetValue(scale.get())) {
-                state = 3;
+                state = STATE_SHOWN;
             }
         }
         break;
-    case 3:
+    case STATE_SHOWN:
         break;
-    case 4:
+    case STATE_SLIDE_OUT:
         slide->Step();
         if (slide->Done()) {
-            state = 5;
+            state = STATE_HIDDEN;
             return;
         }
         break;
-    case 5:
+    case STATE_HIDDEN:
         return;
     default:
         return;
@@ -171,7 +171,7 @@ void clTitleDisp2::Update() {
         id--;
         if (id <= 0) {
             id = 0;
-            state = 4;
+            state = STATE_SLIDE_OUT;
             Tween_Set(slide.get(), 7, 0.0f, 320.0f);
         }
     }
@@ -195,7 +195,7 @@ void clTitleDisp2::Draw() {
 
 
 void clTitleDisp2::SetDelay(int n) {
-    if (state < 4) {
+    if (state < STATE_SLIDE_OUT) {
         id = n + 1;
     }
 }
