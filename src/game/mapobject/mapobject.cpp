@@ -12,22 +12,7 @@ static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *translate) {
     *translate = jobj->translate;
 }
 
-static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char clean;
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    flags = jobj->flags;
-    clean = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        clean = 1;
-    }
-    if (!clean) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
+#include "game/JObjMtxDirty.h"
 
 static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
     if (jobj == 0) {
@@ -38,7 +23,7 @@ static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
     }
     jobj->rotate.x = x;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        HSD_JObjSetMtxDirty(jobj);
+        JObj_SetMtxDirtyAsserted(jobj);
     }
 }
 
@@ -51,7 +36,7 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        HSD_JObjSetMtxDirty(jobj);
+        JObj_SetMtxDirtyAsserted(jobj);
     }
 }
 
@@ -64,7 +49,7 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
     }
     jobj->rotate.z = z;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        HSD_JObjSetMtxDirty(jobj);
+        JObj_SetMtxDirtyAsserted(jobj);
     }
 }
 
@@ -77,7 +62,7 @@ static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec3f *translate) 
     }
     jobj->translate = *translate;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        HSD_JObjSetMtxDirty(jobj);
+        JObj_SetMtxDirtyAsserted(jobj);
     }
 }
 

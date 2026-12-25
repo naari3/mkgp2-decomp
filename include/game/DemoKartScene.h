@@ -184,4 +184,14 @@ static inline void DemoScene_FinishSetup(clACamera **scene, clNormal3D **normal,
     SetResourceLoadingFlag(1);
 }
 
+/* Jump the camera animation to frame `t`, unless the camera or `t` is
+ * before the start; the next Tick then shows that frame as is. */
+static inline void DemoScene_SeekCamera(clACamera *s, float t)
+{
+    if (!(s->frame < 0.0f) && !(t < 0.0f)) {
+        s->restart = 1;
+        s->frame = t;
+    }
+}
+
 #endif

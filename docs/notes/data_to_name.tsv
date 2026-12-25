@@ -149,7 +149,7 @@ CourseEnvironment_data_803F6F94	.data	0x24	1	0	src/game/CourseEnvironment_tables
 CourseEnvironment_data_803F6FB8	.data	0x30	1	0	src/game/CourseEnvironment_tables.inc
 CarObject_HandleItemEffect_data_803F75D0	.data	0x1c	1	0	src/game/car.cpp
 lbl_803F776C	.data	0x14	0	0	src/game/autodata/data_803F776C.c
-clMenuInput_data_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
+teSingleton_clMenuInput_vtable_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
 clMenuInput_vtable_803FDF40	.data	0x10	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
 g_steerCheckerLines	.data	0x140	1	0	include/game/nsWakeup/clSteerChecker.h include/game/types/nsWakeup.h
 g_buttonCheckerLines	.data	0xc0	1	0	include/game/nsWakeup/clButtonChecker.h include/game/types/nsWakeup.h
@@ -178,8 +178,8 @@ DMAChannelManager_Init_data_806CEF20	.sdata	0x4	0	1	src/game/SceneDrawList.cpp
 SetCourseParams_data_806CF10C	.sdata	0x4	0	2	src/game/clGame.c
 BtMode_Init_data_806CF14C	.sdata	0x4	0	1	src/game/clGameBattle.cpp
 GameModeBase_RTTI_806CF1A0	.sdata	0x8	0	0	src/game/autodata/sdata_806CF198.c
-RankLog_data_806CF228	.sdata	0x8	0	0	src/game/RankLog.cpp
-ShadowAreaMgr_data_806CF248	.sdata	0x8	0	0	src/game/RankLog.cpp
+teSingleton_clRankLog_RTTI_806CF228	.sdata	0x8	0	0	src/game/RankLog.cpp
+teSingleton_clShadowManager_RTTI_806CF248	.sdata	0x8	0	0	src/game/RankLog.cpp
 data_8041A4F8_data_806CF324	.sdata	0x8	2	0	src/game/autodata/data_8041C7E0.c src/game/autodata/sdata_806CF2F8.c
 clMenuNode_RTTI_806CFE88	.sdata	0x8	3	0	src/game/PlayerData.cpp src/game/autodata/data_8049B550.c
 clJobRunner_RTTI_806CFE98	.sdata	0x8	0	0	src/game/PlayerData.cpp

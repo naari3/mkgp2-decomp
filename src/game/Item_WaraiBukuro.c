@@ -57,14 +57,7 @@ WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
     { { 680.0f, 693.0f, 702.0f, 713.0f, 726.0f, 734.0f, 750.0f, 761.0f, 770.0f }, { 1.2f, 0.8f, 1.2f, 0.84f, 1.2f, 0.83f, 1.2f, 0.84f, 1.2f } }
 };
 
-static inline unsigned char Bus_TestFlag(ItemEffectBus *bus, ItemEffectMask mask)
-{
-    if ((bus->mask & mask) == 0) {
-        return 0;
-    } else {
-        return 1;
-    }
-}
+#include "game/ItemEffectBusInline.h"
 
 static inline float LerpF(float a, float b, float t)
 {
@@ -129,7 +122,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
     Mtx44_GetTranslation_ColMajor(&root, m);
     boost = 0;
     bus = w->target->itemBus;
-    if (Bus_TestFlag(bus, 0x10000)) {
+    if (ItemEffectBus_HasFlag(bus, 0x10000)) {
         boost = 1;
     }
     flags = bus->mask;

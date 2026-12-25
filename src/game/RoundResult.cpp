@@ -10,7 +10,7 @@
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
 extern "C" {
-unsigned char g_roundResultBuffer[0x24]; /* the one RoundResult */
+unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one RoundResult */
 extern int g_finalRacePosition;
 #include "game/types/PlayerData.h"
 extern PlayerData g_playerData;

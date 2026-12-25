@@ -102,7 +102,7 @@ unsigned char ItemClass_GetCategory(int id)
     return g_itemClassTable[id].category;
 }
 
-unsigned char ItemClass_GetFlagByte0(int id)
+unsigned char ItemClass_IsSelectable(int id)
 {
     return g_itemClassTable[id].selectable;
 }

@@ -261,19 +261,7 @@ void clNormal3D::SetJObjFlagsAll(unsigned int flags) {
 }
 
 
-static inline void update_matrix(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char skip;
-
-    flags = jobj->flags;
-    skip = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        skip = 1;
-    }
-    if (!skip) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
+#include "game/JObjMtxDirty.h"
 
 void JObj_SetRotationQuat(clNormal3D *object, float x, float y, float z) {
     HSD_JObj *jobj = object->root;
@@ -295,7 +283,7 @@ void JObj_SetRotationQuat(clNormal3D *object, float x, float y, float z) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -316,7 +304,7 @@ void Object_SetJObjRotationZ(clNormal3D *object, float rotation) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -336,7 +324,7 @@ void Object_SetJObjRotationY(clNormal3D *object, float rotation) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -356,7 +344,7 @@ void Object_SetJObjRotationX(clNormal3D *object, float rotation) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -376,7 +364,7 @@ void Object_SetJObjScaleXYZ(clNormal3D *object, float scale_x, float scale_y,
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -398,7 +386,7 @@ void clNormal3D::SetJObjScaleVec(float *scale) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -415,7 +403,7 @@ void clNormal3D::SetJObjPositionZ(float value) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -432,7 +420,7 @@ void clNormal3D::SetJObjPositionY(float position) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -449,7 +437,7 @@ void clNormal3D::SetJObjPositionX(float position) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -469,7 +457,7 @@ void Object_SetJObjPositionXYZ(clNormal3D *object, float position_x,
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -492,7 +480,7 @@ void Object_SetJObjPositionVec(clNormal3D *object, const Vec *position) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x25D, "jobj");
             }
-            update_matrix(jobj);
+            JObj_SetMtxDirtyUnchecked(jobj);
         }
     }
 }
@@ -910,7 +898,7 @@ static inline void ConvertRotationLoop(clNormal3D *self, size_t &offset) {
 
 static inline void ConvertRotations(clNormal3D *self, size_t &offset) {
     ConvertRotationLoop(self, offset);
-    self->flag_01 = 1;
+    self->quatRotations = 1;
 }
 
 static inline int HasDObjExec(HSD_JObj *joint) {
@@ -963,7 +951,7 @@ static inline void ClearFlagsAndRestoreRotations(clNormal3D *self, int &index,
     }
 
     index = 0;
-    self->flag_01 = index;
+    self->quatRotations = index;
     rotationOffset = index;
     rotation = self->savedRotation;
     for (; index < self->count; ++rotation, rotationOffset += sizeof(*self->table), ++index) {
@@ -1014,7 +1002,7 @@ extern "C" int clNormal3D_Exec(clNormal3D *self)
     }
     AnimRow *row=self->row;
     if (!First(row->joint) && !First(row->material) && !First(row->shape)) return 1;
-    if (!self->flag_01) {
+    if (!self->quatRotations) {
         JointAnimationPass pass;
         pass.cursor = 0;
         pass.joint = 0;
@@ -1054,7 +1042,7 @@ static inline void SaveRotations(clNormal3D *self, HSD_JObj *&joint, int &index)
 static inline void RestoreRotations(clNormal3D *self) {
     int i=0;
     HSD_JObj *joint;
-    self->flag_01=i;
+    self->quatRotations=i;
     Quat *rotation=self->savedRotation;
     for (;i<self->count;rotation++,i++) {
         joint=self->table[i];
@@ -1174,7 +1162,7 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
         AnimateAllDrive(this);
     }
     ConvertRotations(this);
-    this->flag_01=1;
+    this->quatRotations=1;
     return 1;
 }
 
@@ -1524,7 +1512,7 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     mtx        = 0;
     animMtx    = 0;
     savedRotation = 0;
-    flag_01    = 0;
+    quatRotations    = 0;
     root       = 0;   /* intentional double-store */
     model      = 0;
     flag_38    = 0;

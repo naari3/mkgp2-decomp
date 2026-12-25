@@ -34,7 +34,7 @@ int strcmp(const char *a, const char *b);
 void HSD_ArchiveFree(void *archive);
 #include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive);
-void SpecialFaceMesh_AddFace(clPlaneHitManager *mesh, SpecialFaceSource *face);
+void clPlaneHitManager_AddFace(clPlaneHitManager *mesh, SpecialFaceSource *face);
 
 HSD_JObj *JObj_GetNext(HSD_JObj *self)
 {
@@ -202,7 +202,7 @@ extern "C" void Object_ReleaseAnimResource_Impl(clRom *p)
     p->archive = data;
 }
 
-static inline clPlaneHitManager *SpecialFaceMesh_Get(void)
+static inline clPlaneHitManager *clPlaneHitManager_Get(void)
 {
     clPlaneHitManager *m = g_specialFaceMesh;
     if (m == 0) {
@@ -218,10 +218,10 @@ extern "C" int Collision_RegisterSpecialFaces(void)
     int count;
     int i;
 
-    if (SpecialFaceMesh_Get() == 0) {
+    if (clPlaneHitManager_Get() == 0) {
         return -1;
     }
-    mesh = SpecialFaceMesh_Get();
+    mesh = clPlaneHitManager_Get();
     cd = g_collisionData.grid;
     count = 0;
     for (i = 0; cd->cells[i].tris != 0; i++) {
@@ -240,7 +240,7 @@ extern "C" int Collision_RegisterSpecialFaces(void)
                 face.vertices[2].y = f->verts[2].y;
                 face.vertices[2].z = f->verts[2].z;
                 face.count = 3;
-                SpecialFaceMesh_AddFace(mesh, &face);
+                clPlaneHitManager_AddFace(mesh, &face);
                 count++;
             }
             f++;

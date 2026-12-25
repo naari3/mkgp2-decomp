@@ -843,13 +843,9 @@ extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-unsigned char DList_SetSequentialIndices(DListPObj *pobj, int attr);
 
-int DList_SetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count);
 
-unsigned char DList_GetIndices(DListPObj *pobj, int attr, unsigned short *indices, int count);
 
-int DList_CountVertices(DListPObj *pobj);
 
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius);
 

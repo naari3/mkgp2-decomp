@@ -137,11 +137,11 @@ extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
 /* The frame end (Frame.c, ServiceButton_Handler) copies this colour into
  * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
-void Frame_SetClearColor(unsigned char a, unsigned char b, unsigned char c, unsigned char d) {
-    g_frameClearColor.r = a;
-    g_frameClearColor.g = b;
-    g_frameClearColor.b = c;
-    g_frameClearColor.a = d;
+void Frame_SetClearColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+    g_frameClearColor.r = r;
+    g_frameClearColor.g = g;
+    g_frameClearColor.b = b;
+    g_frameClearColor.a = a;
 }
 
 unsigned char BootConfigFlag_Get(void) {

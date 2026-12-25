@@ -255,9 +255,7 @@ clCGameWC::clCGameWC() {
     environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
-    SetActiveCamera(0, shadow);
-    g_raceCamera = shadow;
-    RaceGame_StartRace();
+    RaceGame_StartWithCamera(&shadow);
     GetSpawnPosition(&pos, 0.0f, 0.0f, 0.0f);
     car = (clCarObject *)new RCPlayerCar(&pos, g_characterId);
     car->SetPosition(&pos);

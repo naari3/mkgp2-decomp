@@ -512,7 +512,6 @@ static inline int CupIndex(void) {
     return cup;
 }
 
-extern "C" int IsUraCourseFromSubMode(void);
 
 /* The unit is compiled with -inline deferred: functions are generated in
  * reverse source order, so the definitions below run from the last address

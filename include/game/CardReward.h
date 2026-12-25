@@ -13,7 +13,7 @@ extern "C" {
 int CardReward_GetPicked(void);
 int CardReward_PickForCategory(int character);
 int CardReward_GetItem(void);
-int CardReward_Pick(int course, int stage);
+int CardReward_Pick(int cup, int round);
 void CardReward_RollRandomItem(void);
 
 #ifdef __cplusplus

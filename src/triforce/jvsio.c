@@ -10,7 +10,7 @@
 #include "triforce/jvsio_access.h"
 #include <triforce/jvsio_packet_private.h>
 
-SHARED_BSS JvsCmd cmd;
+SHARED_BSS JvsCmd cmd __attribute__((aligned(32)));
 SHARED_BSS JvsTx tx;
 
 #define R tx.ring

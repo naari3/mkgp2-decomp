@@ -37,6 +37,11 @@ def header_names(path, cache={}):
         names = set()
         for line in t.split("\n"):
             for m in re.finditer(r"([A-Za-z_]\w*)\s*\([^;{}]*\)\s*(?:const\s*)?[;{]", line):
+                # a declaration has a type in front of the name; a call
+                # (`f(x);`, `return f(x);`, `a = f(x);`) in an inline body does not
+                pre = line[:m.start()].rstrip()
+                if not pre or not re.search(r"[\w*&]$", pre) or re.search(r"\b(return|else|do|case)$", pre):
+                    continue
                 names.add(m.group(1))
         cache[path] = names
     return cache[path]

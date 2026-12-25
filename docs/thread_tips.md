@@ -7150,11 +7150,20 @@ before), then tools/fix_at_keys.py on the users and a full link:
   address for all of them. clCGameKP's three copies stay: folded, its Draw
   changes in main.dol (3 words) while the object's .text compares equal,
   so check the linked dol, not only the object.
+- 06:50Z: `RaceGame_StartWithCamera(&shadow)` (template, 7 units),
+  `Item_PlaceSpriteVia(item, &pos, &rot)` (the 13 placements
+  Item_PlaceSprite could not take: the inline writes through the caller's
+  own locals, so the frame layout stays) and `DemoScene_SeekCamera(scene,
+  time)` (7 demo units). Two tricks cover most of the "text differs"
+  failures: a member the caller reads after a call goes in by address,
+  and a local the caller keeps goes in by address instead of living in
+  the inline.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
   sizes stay, but main.dol changes (161 misplaced data keys), even with
-  the inline only defined and not called.
+  the inline only defined and not called. As a template taking
+  &g_drawManager it changes main.dol the same way once called.
 - Left: clDNStartDino's jobj inlines assert with the lbl_806DB574 strings
   of an autodata unit (a literal adds a string); mapeffect's
   JObjSetupMatrix has no assert; Draw2D's PackColor takes unsigned char;
@@ -7199,6 +7208,22 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Score every caller of a helper at once
+
+`SoundMgr_Play` had a mark for a cursor passed into two helpers, and
+ClSound.c had three copies of the same queue removal, each fitted to its own
+callers. Searching the helper's form with the sum over all six callers as the
+score (12-25) gave one removal helper for five of them in a minute, and
+showed that the rest of the mark was in `SoundMgr_Play` itself:
+
+- a scan whose counter had to be a member of a struct passed by address is a
+  loop written straight into the function, with the function's own `i`;
+- a helper that needs its cursor from the caller may only need the plain
+  indexed loop (`for (i = 0; ...) if (g_soundQueue[i].id == ...)`).
+
+So when a helper takes a pointer to a counter or a cursor, first write its
+body into the caller and let the loops share one index.
+
 ## `!f(x)` against `f(x) == 0`, and `int` against `long`
 
 Two spellings with the same meaning that replaced a function pragma
@@ -7220,6 +7245,8 @@ Two spellings with the same meaning that replaced a function pragma
 So before keeping a pragma or a register mark, try both `int` and `s32` for
 each local, and both forms of each zero test. `tools/helpers/spell.py` does
 that and a dozen similar rewrites over a function and its helpers.
+`tools/helpers/typeclimb.py` flips the types of every name the function uses,
+members in headers included (the compile gets changed copies of the headers).
 Swept 12-25 with no change: clWarpAutoRun, clCab::Update, AmCoin_ApplyConfigBytes,
 clCSSceneCourceAdj::Update, both PCBCheck marks, KartController_Update,
 clRipple's MorphNode, clEzNamCam2, PowItem_TickActive, Terrain's height
@@ -10546,7 +10573,7 @@ vtables whose register is reused, loop end pointers. What was left:
   strings and tables of RarryX, KannsyakuDama, PetitMonster, BossGaraga and
   Killer2Shot sit in WaraiBukuro's .rodata range, but in .text order with no
   padding, so separate units fit too. clCSPartsPlayDemo reads two strings of
-  clCSScenePlayDemo (lane 3's range). Five units read clMenuInput_data_803FDF28
+  clCSScenePlayDemo (lane 3's range). Five units read teSingleton_clMenuInput_vtable_803FDF28
   and two read clTimeupDisp_data_804ECAC0: shared globals, not one file.
 - The `sSpeedCurves` copies (63 of them, each at the start of a unit's
   .rodata) are not a reliable unit boundary: units that never included the
@@ -12119,3 +12146,12 @@ More from the later passes (12-24 morning):
   the namespace makes `view10::X`, so leave the forward declaration outside;
 - return types count too: about 100 copies returned `void *` where the
   definition returns `T *` (GetInputManager alone 54).
+
+## Unnamed zero-data gap that ends on a 32-byte boundary (lane 1, 2026-12-25)
+
+A .bss / .sbss gap of 1..0x1F bytes that no source names, followed by an
+object at a 32-byte aligned address, is usually that object's alignment:
+declare it `__attribute__((aligned(32)))` and start its unit's split at the
+gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
+later by its storage in the same unit, align the storage (CupRoundTable,
+clYokome). Check with `objdump -h` that the section says `2**5`.

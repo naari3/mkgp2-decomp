@@ -61,7 +61,7 @@ void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 #include "game/WrapInRange.h"
 #include "game/CupRoundTable.h"
 int CupRoundTable_GetRound(void *, int, int);
-signed char ItemClass_GetFlagByte0(int);
+signed char ItemClass_IsSelectable(int);
 #include "game/Profiler.h"
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
@@ -352,7 +352,7 @@ void clEzTopForText::Update() {
                         this->items[0]++;
                         if (this->items[0] >= 277) this->items[0] = 1;
                     }
-                } while (ItemClass_GetFlagByte0(this->items[0]) == 0);
+                } while (ItemClass_IsSelectable(this->items[0]) == 0);
             }
         }
         break;
@@ -379,7 +379,7 @@ void clEzTopForText::Update() {
                         this->items[1]++;
                         if (this->items[1] >= 277) this->items[1] = 1;
                     }
-                } while (ItemClass_GetFlagByte0(this->items[1]) == 0);
+                } while (ItemClass_IsSelectable(this->items[1]) == 0);
             }
         }
         break;
@@ -406,7 +406,7 @@ void clEzTopForText::Update() {
                         this->items[2]++;
                         if (this->items[2] >= 277) this->items[2] = 1;
                     }
-                } while (ItemClass_GetFlagByte0(this->items[2]) == 0);
+                } while (ItemClass_IsSelectable(this->items[2]) == 0);
             }
         }
         break;
