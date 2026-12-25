@@ -1891,11 +1891,11 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (kart < 0 || kart >= 8) return 0;
     active = MarkItemEntry(kart, item);
     category = GetItemDataEntry_Bounded(item)->category;
-    if (category == 5)
+    if (category == ITEMCAT_THROW)
         g_raceEntryArray[kart].rank = 1;
-    else if (category == 6)
+    else if (category == ITEMCAT_PIE)
         g_raceEntryArray[kart].rank = 2;
-    else if (category == 7)
+    else if (category == ITEMCAT_DROP)
         g_raceEntryArray[kart].rank = 2;
     else if (item == ITEM_DENGEKI_STICK)
         g_raceEntryArray[kart].rank = 3;
@@ -1930,7 +1930,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
     if (g_goalFanfareTriggered) return 1;
     if ((signed char)g_bgmStateId != 0) return 1;
     if (!RaceVoice_CanQueue(11)) return 1;
-    if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetCategory(item) == 7) {
+    if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetCategory(item) == ITEMCAT_DROP) {
         int i;
         float distance;
         float best = 10000.0f;
@@ -1966,7 +1966,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             }
         }
     }
-    if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetCategory(item) == 5 &&
+    if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetCategory(item) == ITEMCAT_THROW &&
         item != ITEM_JIGEN_BAKUDAN_SMALL && item != ITEM_JIGEN_BAKUDAN_BIG && item != ITEM_MEMAI_KIN && item != ITEM_HANDLE_KIN) {
         for (i = 0; i < 8; i++) {
             if (g_raceEntryArray[i].id != -1 &&

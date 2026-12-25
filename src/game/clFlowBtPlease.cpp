@@ -252,7 +252,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     if (this->scene->Ready()) {
         this->lights->ApplyForCObj();
         this->scene->DebugFlush();
-        KartDriver_RenderTimed(this->driver.p, 0, 1);
+        KartDriver_RenderTimed(this->driver.p, KART_RENDER_ALL, 1);
         this->scene->Render();
         SetCourseScene3D(0);
     }

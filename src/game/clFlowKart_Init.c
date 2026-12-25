@@ -333,7 +333,7 @@ void clFlowKart::Draw() {
             LObjList_ApplyForCObj(model);
             scene->DebugFlush();
             if (drivers[selection] != 0) {
-                KartDriver_RenderTimed(drivers[selection], 0, 1);
+                KartDriver_RenderTimed(drivers[selection], KART_RENDER_ALL, 1);
             }
             scene->Render();
         }
