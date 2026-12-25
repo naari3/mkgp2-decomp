@@ -147,9 +147,9 @@ static inline void interpolate(DrawEffect **child, float *row, float age) {
 static inline void updateChild(float *row, DrawEffectLinks *group, DrawEffect *effect, int i) {
     if (group->children[i]) {
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
-        if (row[0] <= group->param[0] && group->param[0] < row[2]) {
+        if (row[0] <= group->clock.time && group->clock.time < row[2]) {
             { int stage; for (stage = 0; stage < 2; ++stage) {
-                interpolate(&group->children[i], row + stage, group->param[0]);
+                interpolate(&group->children[i], row + stage, group->clock.time);
             } }
         } else {
             group->children[i]->scale = 0.0f;
@@ -225,7 +225,7 @@ void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x3E, 0);
         VfxSlot_SetUVScroll(&self->slot, 0.0f, 0.033333335f);
         self->slot.visible = 0;
-        self->param[0] = 0.0f;
+        self->fade.level = 0.0f;
         self->timers[0] = 0;
         self->state++;
         break;
@@ -256,11 +256,11 @@ void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, const Vec *or
         Vec3_Scale(speed * (2.0f * (1.0f / Vec3_Magnitude_Wrapper(&delta))), &delta, &delta);
         Vec3_Add_DestFirst(&self->pos, origin, &delta);
         self->scale = 1.5f * speed;
-        self->param[0] += 0.02f;
-        if (1.0f < self->param[0]) {
-            self->param[0] = 1.0f;
+        self->fade.level += 0.02f;
+        if (1.0f < self->fade.level) {
+            self->fade.level = 1.0f;
         }
-        self->slot.alpha = alpha * self->param[0];
+        self->slot.alpha = alpha * self->fade.level;
         VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
@@ -316,14 +316,14 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
         GetSpawnPosition(&self->vel, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.7f, 1.3f));
         Vec2_RotateX(&self->vel, &self->vel, pitch);
         Vec2_RotateY(&self->vel, &self->vel, yaw);
-        self->param[0] = 0.0f;
-        self->param[1] = Rand_RangeFloat(0.8f, 1.2f);
+        self->flash.t = 0.0f;
+        self->flash.size = Rand_RangeFloat(0.8f, 1.2f);
         self->state++;
         break;
     }
 
-    self->param[0] += 0.05f;
-    if (1.0f < self->param[0]) {
+    self->flash.t += 0.05f;
+    if (1.0f < self->flash.t) {
         DrawEffect_Free(self);
         return;
     }
@@ -331,10 +331,10 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
     offsetIn = self->offset;
     Mtx44_TransformVec3(&self->pos, root, &offsetIn);
-    self->scale = self->param[0] * self->param[1];
+    self->scale = self->flash.t * self->flash.size;
     VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    self->slot.alpha = 2.0f * (1.0f - self->param[0]);
+    self->slot.alpha = 2.0f * (1.0f - self->flash.t);
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
     }
@@ -429,7 +429,7 @@ void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x4B);
         self->slot.visible = 0;
-        self->param[0] = 0.0f;
+        self->ramp.t = 0.0f;
         self->state = 1;
         break;
     case DRAWEFFECT_STATE_RUN:
@@ -446,12 +446,12 @@ void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
         Mtx44_GetTranslation_RowMajor(&self->pos, mtx);
         self->rot.x = Mtx44_GetPitchOfPosZ_Padded(mtx);
         self->rot.y = Mtx44_GetYawOfPosZ_Padded(mtx);
-        self->param[0] += 0.05f;
-        if (1.0f < self->param[0]) {
-            self->param[0] = 1.0f;
+        self->ramp.t += 0.05f;
+        if (1.0f < self->ramp.t) {
+            self->ramp.t = 1.0f;
         }
-        self->scale = self->param[0];
-        self->slot.alpha = 0.2f * self->param[0];
+        self->scale = self->ramp.t;
+        self->slot.alpha = 0.2f * self->ramp.t;
         VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetRotationXYZ(&self->slot, BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
@@ -483,12 +483,12 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x4A, 0);
         Vec3_Subtract_DestFirst(&self->offset, &self->pos, &kartPos);
-        self->param[0] = 0.2f;
-        self->param[1] = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
-        self->param[2] = 1.0f;
-        self->param[3] = 0.6f * Rand_RangeFloat(0.6f, 1.0f);
+        self->impactRing.grow = 0.2f;
+        self->impactRing.size = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
+        self->impactRing.fade = 1.0f;
+        self->impactRing.peakAlpha = 0.6f * Rand_RangeFloat(0.6f, 1.0f);
         self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->param[4] = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        self->impactRing.spin = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
         self->timers[0] = 20;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -496,18 +496,18 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
     }
 
     if (self->timers[0] == 0) {
-        self->param[2] -= 0.1f;
-        if (self->param[2] < 0.0f) {
+        self->impactRing.fade -= 0.1f;
+        if (self->impactRing.fade < 0.0f) {
             DrawEffect_Free(self);
             return;
         }
     }
     Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &kartPos, &self->offset);
-    self->param[0] += 0.05f;
-    self->scale = self->param[0] * self->param[1];
-    self->slot.alpha = self->param[2] * self->param[3];
-    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[4]);
+    self->impactRing.grow += 0.05f;
+    self->scale = self->impactRing.grow * self->impactRing.size;
+    self->slot.alpha = self->impactRing.fade * self->impactRing.peakAlpha;
+    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->impactRing.spin);
     {
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
@@ -648,7 +648,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
             GetSpawnPosition(&self->slot.color, 1.0f, 0.8f, 0.0f);
             break;
         }
-        self->param[0] = 0.0f;
+        self->orb.alpha = 0.0f;
         self->flags[1] = 1;
         self->flags[2] = 0;
         self->state++;
@@ -659,15 +659,15 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
             GetSpawnPosition(&self->origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                              Rand_RangeFloat(-1.0f, 1.0f));
             Vec3_Scale(16.0f, &self->origin, &self->origin);
-            self->param[0] = 0.0f;
-            self->param[1] = 8.0f * Rand_RangeFloat(0.7f, 1.3f);
-            self->param[2] = 0.3f;
+            self->orb.alpha = 0.0f;
+            self->orb.size = 8.0f * Rand_RangeFloat(0.7f, 1.3f);
+            self->orb.grow = 0.3f;
             {
                 PeriodTable periods = { { 30.0f, 45.0f, 60.0f, 75.0f } };
                 if (self->flags[2] == 0) {
-                    self->param[3] = 1.0f / (periods.v[self->flags[0]] + Rand_RangeFloat(-10.0f, 10.0f));
+                    self->orb.rate = 1.0f / (periods.v[self->flags[0]] + Rand_RangeFloat(-10.0f, 10.0f));
                 } else {
-                    self->param[3] = 1.0f / Rand_RangeFloat(70.0f, 80.0f);
+                    self->orb.rate = 1.0f / Rand_RangeFloat(70.0f, 80.0f);
                 }
             }
             self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
@@ -691,17 +691,17 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
             break;
         }
         Vec3_Add_DestFirst(&self->pos, &self->offset, &self->origin);
-        self->param[2] = self->param[2] + self->param[3];
-        self->scale = self->param[1] * self->param[2];
-        if (self->param[2] < 1.0f) {
-            self->param[0] += 0.05f;
-            if (1.0f < self->param[0]) {
-                self->param[0] = 1.0f;
+        self->orb.grow = self->orb.grow + self->orb.rate;
+        self->scale = self->orb.size * self->orb.grow;
+        if (self->orb.grow < 1.0f) {
+            self->orb.alpha += 0.05f;
+            if (1.0f < self->orb.alpha) {
+                self->orb.alpha = 1.0f;
             }
         } else {
-            self->param[0] = self->param[0] - 2.0f * self->param[3];
-            if (self->param[0] < 0.0f) {
-                self->param[0] = 0.0f;
+            self->orb.alpha = self->orb.alpha - 2.0f * self->orb.rate;
+            if (self->orb.alpha < 0.0f) {
+                self->orb.alpha = 0.0f;
                 self->step = 0;
             }
         }
@@ -713,23 +713,23 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         case DRAWEFFECT_STATE_RUN:
             break;
         }
-        self->param[0] -= 0.05f;
-        if (self->param[0] < 0.0f) {
+        self->orb.alpha -= 0.05f;
+        if (self->orb.alpha < 0.0f) {
             DrawEffect_Free(self);
             return;
         }
         Vec3_Scale(0.9f, &self->vel, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        self->param[2] = 3.0f * self->param[3] + self->param[2];
-        self->scale = self->param[1] * self->param[2];
+        self->orb.grow = 3.0f * self->orb.rate + self->orb.grow;
+        self->scale = self->orb.size * self->orb.grow;
         break;
     case 3:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
             GetSpawnPosition(&self->vel, 0.0f, 0.0f, 0.0f);
-            self->param[1] = 0.0f;
-            self->param[2] = self->scale;
-            self->param[3] = 0.017453289f * Rand_RangeFloat(-5.0f, 5.0f);
+            self->orbAbsorb.t = 0.0f;
+            self->orbAbsorb.startScale = self->scale;
+            self->orbAbsorb.spin = 0.017453289f * Rand_RangeFloat(-5.0f, 5.0f);
             if (self->flags[0] == 0) {
                 self->flags[1] = 0;
             }
@@ -737,8 +737,8 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         case DRAWEFFECT_STATE_RUN:
             break;
         }
-        self->param[1] += 0.04f;
-        if (1.0f < self->param[1]) {
+        self->orbAbsorb.t += 0.04f;
+        if (1.0f < self->orbAbsorb.t) {
             DrawEffect_Free(self);
             return;
         }
@@ -747,13 +747,13 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
             KartDriver_GetJoint13_WorldPos(&joint, self->driver);
             Vec3_Subtract_DestFirst(&self->vel, &joint, &self->pos);
         }
-        Vec3_Scale(self->param[1], &self->vel, &self->vel);
+        Vec3_Scale(self->orbAbsorb.t, &self->vel, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[3]);
-        self->scale = self->param[2] * (1.0f - self->param[1]);
-        self->param[0] += 0.03f;
-        if (1.0f < self->param[0]) {
-            self->param[0] = 1.0f;
+        self->rot.z = BuildOrientationFromYaw(self->rot.z + self->orbAbsorb.spin);
+        self->scale = self->orbAbsorb.startScale * (1.0f - self->orbAbsorb.t);
+        self->orb.alpha += 0.03f;
+        if (1.0f < self->orb.alpha) {
+            self->orb.alpha = 1.0f;
         }
         break;
     case 4:
@@ -766,8 +766,8 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
             break;
         }
         if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
-            self->param[0] -= 0.05f;
-            if (self->param[0] < 0.0f) {
+            self->orb.alpha -= 0.05f;
+            if (self->orb.alpha < 0.0f) {
                 DrawEffect_HideAndFree(self);
                 return;
             }
@@ -784,9 +784,9 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         if (d < 0.0f) {
             d = 0.0f;
         }
-        self->slot.alpha = self->param[0] * d;
+        self->slot.alpha = self->orb.alpha * d;
     } else {
-        self->slot.alpha = self->param[0];
+        self->slot.alpha = self->orb.alpha;
     }
     VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_UpdateSlotRotScale(self);
@@ -845,7 +845,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
         Vec3_Scale(10.0f, &self->vel, &dirs[self->variant]);
         self->slot.alpha = 1.0f;
         self->timers[0] = 10;
-        self->param[0] = self->scale / 20.0f;
+        self->shrink.step = self->scale / 20.0f;
         if (self->driver != 0) {
             Mtx44_GetTranslation_RowMajor(&self->kartPos, KartDriver_GetKartRootMtx(self->driver));
         }
@@ -855,7 +855,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     }
 
     if (self->timers[0] == 0) {
-        self->scale = self->scale - self->param[0];
+        self->scale = self->scale - self->shrink.step;
         if (self->scale < 0.0f) {
             self->slot.visible = 0;
             self->state = 3;
@@ -895,7 +895,7 @@ void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
         VfxSlot_BindResource(&effect->slot, 0x76);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
         effect->rot.z = 0.0f;
-        effect->param[0] = 0.0f;
+        effect->wave.phase = 0.0f;
         effect->scale = 1.0f;
         effect->slot.visible = 0;
         ++effect->state;
@@ -915,8 +915,8 @@ void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, const void *matrix
 
     if (self != 0) {
         self->rot.z = BuildOrientationFromYaw(0.17453289f + self->rot.z);
-        self->param[0] = BuildOrientationFromYaw(0.5235987f + self->param[0]);
-        pulse = (float)sin(self->param[0]);
+        self->wave.phase = BuildOrientationFromYaw(0.5235987f + self->wave.phase);
+        pulse = (float)sin(self->wave.phase);
         Mtx_TransposeToMtx44(world, matrix);
         Matrix4_Identity(spin);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, -3.2f, spin, spin);
@@ -943,7 +943,7 @@ void Effect_Res7Eor62_Variant_Init(DrawEffect *effect) {
             VfxSlot_SetAnimSpeed(&effect->slot, 1.0f);
         }
         effect->slot.visible = 0;
-        effect->param[0] = 0.0f;
+        effect->fade.level = 0.0f;
         ++effect->state;
         break;
     case 1:
@@ -959,14 +959,14 @@ void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, const Vec *position,
 {
     if (self != 0) {
         if (self->flags[0] != 0) {
-            self->param[0] += 0.05f;
-            if (1.0f < self->param[0]) {
-                self->param[0] = 1.0f;
+            self->fade.level += 0.05f;
+            if (1.0f < self->fade.level) {
+                self->fade.level = 1.0f;
             }
         } else {
-            self->param[0] -= 0.1f;
-            if (self->param[0] < 0.0f) {
-                self->param[0] = 0.0f;
+            self->fade.level -= 0.1f;
+            if (self->fade.level < 0.0f) {
+                self->fade.level = 0.0f;
             }
         }
         Vec3_Copy(&self->pos, position);
@@ -974,7 +974,7 @@ void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, const Vec *position,
         self->scale = scale;
         VfxSlot_SetScaleVec3(&self->slot, 2.0f * self->scale,
                             2.2f * self->scale, self->scale);
-        self->slot.alpha = self->param[0] * alpha;
+        self->slot.alpha = self->fade.level * alpha;
         self->slot.visible = 1;
     }
 }
@@ -1036,13 +1036,13 @@ void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
                 }
             }
         }
-        group->param[0] = 0.0f;
+        group->clock.time = 0.0f;
         ++effect->state;
         break;
     case 1: break;
     }
-    group->param[0] += 0.5f;
-    if (7.0f < group->param[0]) {
+    group->clock.time += 0.5f;
+    if (7.0f < group->clock.time) {
         DrawEffect_Free(group->children[0]); DrawEffect_Free(group->children[1]); DrawEffect_Free(group->children[2]);
         group->children[0] = 0; group->children[1] = 0; group->children[2] = 0;
         DrawEffect_Free(effect); return;
@@ -1137,8 +1137,8 @@ void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
         if (effect->variant == 0) VfxSlot_BindResource(&effect->slot, 0x77);
         else VfxSlot_BindResource(&effect->slot, 0x78);
         VfxSlot_SetUVScroll(&effect->slot, 0.0f, 0.02f);
-        effect->param[0] = effect->scale;
-        effect->param[1] = 0.0f;
+        effect->scaled.base = effect->scale;
+        effect->scaled.grow = 0.0f;
         effect->slot.alpha = 1.0f;
         if (effect->variant != 0) {
             Vec3_Subtract_DestFirst(&direction, &g_drawEffectCamera.eye, &effect->pos);
@@ -1148,9 +1148,9 @@ void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
         ++effect->state;
         /* fall through: the first growth step runs in the same update */
     case 1:
-        effect->param[1] += 0.2f;
-        if (1.0f < effect->param[1]) {
-            effect->param[1] = 1.0f;
+        effect->scaled.grow += 0.2f;
+        if (1.0f < effect->scaled.grow) {
+            effect->scaled.grow = 1.0f;
             if (effect->finished != 0 || effect->variant != 0) ++effect->state;
         }
         break;
@@ -1163,7 +1163,7 @@ void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
         }
         break;
     }
-    effect->scale = 3.0f * (effect->param[0] * effect->param[1]);
+    effect->scale = 3.0f * (effect->scaled.base * effect->scaled.grow);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
 }
@@ -1181,8 +1181,8 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
         effect->rot.x = Item_ProbeForwardGroundPitch(effect->pos, 0.0f, 10.0f, 0.0f);
         effect->rot.z = Item_ProbeLateralGroundPitch(effect->pos, 0.0f, 10.0f, 0.0f);
         effect->pos.y += 2.0f;
-        effect->param[0] = effect->scale;
-        effect->param[1] = 0.0f;
+        effect->scaled.base = effect->scale;
+        effect->scaled.grow = 0.0f;
         effect->timers[0] = 5;
         ++effect->state;
         break;
@@ -1195,8 +1195,8 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
             return;
         }
     }
-    effect->param[1] += 0.1f;
-    effect->scale = 3.0f * (effect->param[0] * effect->param[1]);
+    effect->scaled.grow += 0.1f;
+    effect->scale = 3.0f * (effect->scaled.base * effect->scaled.grow);
     Matrix4_Identity(matrix);
     Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
     Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
@@ -1248,7 +1248,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
         Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
         Mtx44_Translate(matrix, matrix, effect->pos);
         DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
-        effect->param[0] = 0.0f;
+        effect->ramp.t = 0.0f;
         effect->flags[0] = -1;
         ++effect->state;
         break;
@@ -1256,9 +1256,9 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
     case 1: break;
     }
     maximum = 1.0f;
-    effect->param[0] += 0.033333335f;
-    if (maximum <= effect->param[0]) {
-        effect->param[0] = maximum;
+    effect->ramp.t += 0.033333335f;
+    if (maximum <= effect->ramp.t) {
+        effect->ramp.t = maximum;
         effect->slot.alpha -= 0.1f;
         if (effect->slot.alpha <= 0.0f) {
             DrawEffect_Free(effect);
@@ -1266,7 +1266,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
         }
     }
     oldJoint = effect->flags[0];
-    effect->flags[0] = (signed char)(14.0f * effect->param[0]);
+    effect->flags[0] = (signed char)(14.0f * effect->ramp.t);
     if ((unsigned int)effect->flags[0] >= 15U) effect->flags[0] = 14;
     if (oldJoint != effect->flags[0]) VfxSlot_ResolveJoint(&effect->slot, g_driftExplosionJointNames[effect->flags[0]]);
     ItemObject_TickTimers(effect->timers);
@@ -1350,7 +1350,7 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, const Vec *po
         int i;
         float childScale;
         Vec3_Copy(&self->pos, position);
-        group->param[0] = BuildOrientationFromYaw(0.26179934f + group->param[0]);
+        group->turn.yaw = BuildOrientationFromYaw(0.26179934f + group->turn.yaw);
         childScale = 0.2f * scale;
         for (i = 0; i < 2; i++) {
             if (group->children[i] != 0) {
@@ -1359,16 +1359,16 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, const Vec *po
                 group->children[i]->pos.y += Rand_RangeFloat(-0.5f, 0.5f);
                 group->children[i]->pos.z += Rand_RangeFloat(-0.5f, 0.5f);
                 if (i != 0) {
-                    group->children[i]->rot.z = group->param[0];
+                    group->children[i]->rot.z = group->turn.yaw;
                 } else {
-                    group->children[i]->rot.z = -group->param[0];
+                    group->children[i]->rot.z = -group->turn.yaw;
                 }
                 group->children[i]->scale = childScale;
                 if (i != 0) {
-                    float pulse = (float)sin(group->param[0]);
+                    float pulse = (float)sin(group->turn.yaw);
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 } else {
-                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796f + group->param[0]));
+                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796f + group->turn.yaw));
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 }
                 group->children[i]->slot.alpha = alpha;
@@ -1461,7 +1461,7 @@ void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
         VfxSlot_SetAnimSpeed(&effect->slot, 4.0f);
         effect->rot.x = 3.141592f;
         effect->scale *= 0.12f;
-        effect->param[0] = 0.0f;
+        effect->ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->driver, 15));
         effect->pos.y = 4.0f * KartFxParam_GetConst1p5(effect->driver) + joint.y;
         Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &root);
@@ -1478,11 +1478,11 @@ void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
             return;
         }
     }
-    effect->param[0] += 0.3f;
+    effect->ramp.t += 0.3f;
     Vec3_Add_DestFirst(&effect->pos, &root, &effect->offset);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationXYZFromVec_ByValue(&effect->slot, effect->rot);
-    VfxSlot_SetScaleVec3(&effect->slot, effect->scale, effect->scale * effect->param[0], effect->scale);
+    VfxSlot_SetScaleVec3(&effect->slot, effect->scale, effect->scale * effect->ramp.t, effect->scale);
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
     ItemObject_TickTimers(effect->timers);
 }

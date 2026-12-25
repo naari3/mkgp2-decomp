@@ -8,16 +8,16 @@
         struct {
             float base;  /* scale = base * grow */
             float grow;
-        } scaled;  /* spark descend, flat burst, spark tiers, dust ring */
+        } scaled;  /* spark descend, flat burst, spark tiers, dust ring, resources 0x77 to 0x79 */
         struct {
             float base;        /* scale = base * grow */
             float grow;
             float fadeFrames;  /* frames the alpha takes to fade out */
         } scaledFade;  /* timed smoke ring */
         struct {
-            float t;     /* 0 to 1 over the flash; alpha is 1 - t */
-            float size;  /* scale = 2 * t * size */
-        } flash;  /* hit flash */
+            float t;     /* 0 to 1 over the flash; the alpha falls as it rises */
+            float size;  /* the scale is t times this (times 2 for the hit flash) */
+        } flash;  /* hit flash, wheel smoke orbital */
         struct {
             float x, y;  /* added to rot.x / rot.y each frame */
         } spin;  /* rotating sparkle */
@@ -29,7 +29,7 @@
         } turn;  /* resource 0x25 (Effect_BuildYawPitchScaleMtx_48) */
         struct {
             float t;  /* grows a step each frame; the scale follows it */
-        } ramp;  /* kart trail resource 0x3A, four-spark, Cluster16 group spread (0 to 1) */
+        } ramp;  /* kart trail 0x3A, four-spark, Cluster16 spread, kart wheel triple child, resources 0x4B / 0x7A / 0x7B */
         struct {
             float base;       /* scale = base * grow */
             float fadeStep;   /* alpha lost per frame when fading */
@@ -69,8 +69,8 @@
             float homing;   /* rate for Item_AdvanceTrackedHomingState */
         } hitBurst;  /* hit flash (Effect_HitFlash_Update) */
         struct {
-            float time;  /* 0 to 11 in half steps; picks the dust curve stage */
-        } clock;  /* four-puff dust burst group (Effect_DustBurst4) */
+            float time;  /* counts up in half steps (to 11 or 7); picks the curve stage of the children */
+        } clock;  /* four-puff dust burst group, kart joint 12 three-stage group */
         struct {
             float reach;  /* how far from the cloud centre the puff may drift */
             float fade;   /* 1 down to 0, times the cloud's alpha */
@@ -92,3 +92,28 @@
         struct {
             float level;  /* 0 to 1: sprite alpha, or the twin overlay's width while it fades */
         } fade;  /* twin sprite overlay, banner sequence, sprite popups */
+        struct {
+            float grow;       /* scale factor, starts at 0.2 and grows */
+            float size;
+            float fade;       /* 1 down to 0 once the timer ran out */
+            float peakAlpha;  /* alpha = fade * peakAlpha */
+            float spin;       /* added to rot.z each frame */
+        } impactRing;  /* kart impact ring (DrawEffect_Cb_KartImpactRing_Tick) */
+        struct {
+            float alpha;
+            float size;
+            float grow;  /* scale = size * grow; adds rate each frame */
+            float rate;
+        } orb;  /* kart item trail, states 1, 2 and 4 */
+        struct {
+            float alpha;
+            float t;           /* 0 to 1 while the orb is pulled into the kart */
+            float startScale;  /* scale when the pull began */
+            float spin;        /* added to rot.z each frame */
+        } orbAbsorb;  /* kart item trail, state 3 */
+        struct {
+            float step;  /* taken off the scale each frame (a twentieth of the start scale) */
+        } shrink;  /* rally smoke variant */
+        struct {
+            float phase;  /* angle of the scale's sine pulse */
+        } wave;  /* resource 0x76 matrix-source child */
