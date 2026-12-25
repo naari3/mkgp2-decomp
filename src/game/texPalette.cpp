@@ -23,7 +23,7 @@ int DVDOpen(const char *, DVDFileInfo *);
 void DVDClose(DVDFileInfo *);
 void *OSAllocFromHeap(int, unsigned int);
 void OSFreeToHeap(int, void *);
-unsigned char DVDLoad_ReadFileTimed(const char *, void *, unsigned int, unsigned int, int);
+#include "game/DVDLoad.h"
 unsigned char DVDLoad_ReadChunkHandle(DVDFileInfo *, void *, unsigned int, unsigned int, int);
 void ZlibInflate_BufferToBuffer(void *, void *, unsigned int);
 void DCFlushRange(void *, unsigned int);
