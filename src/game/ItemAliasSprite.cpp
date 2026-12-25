@@ -149,7 +149,6 @@ int GetCourseSectionType(int idx) {
 
 #include "game/types/PlayerData.h"
 /* Find a table row by the player-resolved ID. The special ID 0x24 has no row. */
-extern PlayerData g_playerData;
 #include "game/PlayerData.h"
 
 int ItemUnlockGrid_FindRow(int id)

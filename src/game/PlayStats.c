@@ -16,8 +16,6 @@
 
 PlayStats g_playStats;
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
-extern PlayerData g_playerData;
 unsigned char g_playStatsEnabled = 1;
 int g_playStatsFinishRank = -1;
 int g_playSessionStartSeconds; /* session start seconds */

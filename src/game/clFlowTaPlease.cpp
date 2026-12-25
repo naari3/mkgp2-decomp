@@ -333,7 +333,6 @@ clFlowTaPlease::~clFlowTaPlease() {
 
 extern "C" {
 void SpritePairOwner_Tick(void *);
-extern PlayerData g_playerData;
 static inline void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
 }

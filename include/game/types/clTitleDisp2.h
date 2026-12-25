@@ -22,8 +22,6 @@ inline TextManager::~TextManager() {}
 class clRankLog;
 
 extern "C" {
-extern PlayerData g_playerData;
-extern clRankLog *g_rankLog;
 const char *get_title_name_global(clRankLog *log);
 char *strncpy(char *dst, const char *src, unsigned long n);
 #include "game/clGame.h"

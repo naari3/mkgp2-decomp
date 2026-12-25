@@ -315,7 +315,6 @@ typedef struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 } Carrots;
-extern PlayerData g_playerData;
 #include "game/SoundMgr_SE.h"
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__

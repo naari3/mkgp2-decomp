@@ -21,7 +21,6 @@
 class clRankLog;
 
 extern "C" {
-extern clRankLog *g_rankLog;
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);

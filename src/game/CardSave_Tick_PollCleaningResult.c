@@ -8,7 +8,6 @@ extern int g_cardCmdSubStep;
 extern unsigned char g_cardSaveMode;
 extern unsigned char g_cardSaveCleaning;
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 
 static inline void Cleaning_MarkFailed(void)
 {

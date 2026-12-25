@@ -9,6 +9,7 @@
 #include "game/types/ItemObject.h"
 #include "game/ItemTracker.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemMotionInline.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -38,6 +39,13 @@ static inline void Item_HitOnWithShadow(ItemObject *item)
 {
     Item_HitOn(item);
     item->sprite.castShadow = 1;
+}
+
+/* Stop hitting and stop moving. */
+static inline void Item_HitOffAndStop(ItemObject *item)
+{
+    Item_HitOff(item);
+    Item_Stop(item);
 }
 
 /* Stop hitting and go to reaction `mode`. */

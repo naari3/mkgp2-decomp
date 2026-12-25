@@ -30,7 +30,6 @@ void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
 }
 
 #include "game/types/PlayerData.h"
-extern "C" PlayerData g_playerData;
 
 #include "game/types/ResCtrl.h"
 

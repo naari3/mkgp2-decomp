@@ -626,7 +626,6 @@ C_REGION_BEGIN
 #include "game/types/RoundResult.h"
 #include "game/singleton.h"
 
-extern PlayerData g_playerData;
 struct clRankLog;
 
 #include "game/PlayerDataCard.h"

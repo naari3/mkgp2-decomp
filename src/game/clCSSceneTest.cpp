@@ -27,7 +27,6 @@ extern "C" {
 void clTitleDisp2_Unload(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
-extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;
 class clRankLog;
 #include "game/singleton/RankLog.h"

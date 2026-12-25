@@ -16,7 +16,6 @@ extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
 #include "game/Sci2Card_Status.h"
-extern BackupData g_backupData;
 #include "game/Debug.h"
 void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
 #include "game/MemoryManager_Alloc.h"

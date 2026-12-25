@@ -160,8 +160,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
-        Item_HitOff(self);
-        Item_Stop(self);
+        Item_HitOffAndStop(self);
         Item_React(self, 7);
         return;
     }
@@ -196,8 +195,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         self->sprite.animated = 1;
         sub->launch = 0;
-        SpriteSlot_Container_Free(sub->child);
-        sub->child = 0;
+        Item_FreeAndClear(&sub->child);
         for (i = 0; i < 6; i++) {
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e) {
@@ -215,8 +213,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         sub->launch = 0;
-        SpriteSlot_Container_Free(sub->child);
-        sub->child = 0;
+        Item_FreeAndClear(&sub->child);
         self->sprite.alpha = 0.0f;
         Item_SetState(self, ITEM_STATE_DONE);
         break;

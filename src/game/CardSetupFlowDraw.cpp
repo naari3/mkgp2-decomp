@@ -255,7 +255,6 @@ void clRsCard::Receipt() {
 
 
 #include "game/types/PlayerData.h"
-extern "C" { extern PlayerData g_playerData, g_playerDataBackup; }
 void clRsCard::Result() {
     clMnTaskInterface *task = this->list->Find(2);
     if (task) {

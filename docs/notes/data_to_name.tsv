@@ -58,8 +58,6 @@ data_8048FE08_rodata_80368990	.rodata	0x10	0	0	include/game/resultscene_shared.h
 Scene_80164614_rodata_80369798	.rodata	0x3fc	0	0	include/game/Scene_80164614Private.h src/game/clCSScenePlayDemo.cpp
 EffectFA_Ctor_rodata_8036D960	.rodata	0x3fc	0	0	include/game/EffectFA_private.h src/game/mapeffect/MapEffectFA.cpp
 sUnusedDefs_803733D8	.rodata	0x38	0	0	src/game/mapobject/mapobject.cpp
-DListUtil_rodata_80376F60	.rodata	0x3c	3	0	include/game/DListBoundsPrivate.h src/game/miyazakishare/DListUtil.c
-AdjustColorMObj_InitClass_rodata_80376FD8	.rodata	0x58	1	0	src/game/miyazakishare/DListUtil.c
 ClSound_SetPosXYZ_rodata_8037CEC4	.rodata	0x60	1	0	src/game/clsound/ClSound.c
 DebugOverlay_KartPhysics_rodata_8037DD78	.rodata	0x50	0	0	src/game/kartmove/DebugOverlay_KartPhysics.cpp
 clFlowCard_rodata_80399870	.rodata	0x124	0	0	src/game/clFlowCard.cpp

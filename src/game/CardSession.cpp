@@ -16,7 +16,6 @@ unsigned char g_cardSessionEjectRequested;
 unsigned char g_cardSessionFinished;
 int g_cardSessionRwError;
 int g_cardSessionEjectError;
-extern PlayerData g_playerData;
 #include "game/Sci2CardRW.h"
 unsigned char Sci2Card_EjectAndFinalize_Step(void);
 void CardSession_OnServiceTriggerAbort(void);

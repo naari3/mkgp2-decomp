@@ -391,8 +391,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             return;
         }
         if (Item_CheckWallCollision(item, 0, 0)) {
-            Item_HitOff(item);
-            Item_Stop(item);
+            Item_HitOffAndStop(item);
             Recover(item, 7);
             return;
         }

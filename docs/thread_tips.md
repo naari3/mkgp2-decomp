@@ -7147,7 +7147,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - `Scene_DrawTransparentAndFog(&scene)` (game/SceneDrawInline.h, 11 units)
   is a template over the camera type: the scenes' camera members have
   different types, and a template is the one way to take the member by
-  address for all of them. clCGameKP's three copies stay: folded, its Draw
+  address for all of them. clCGameKP keeps the copy on defeatDemo->scene: folded, its Draw
   changes in main.dol (3 words) while the object's .text compares equal,
   so check the linked dol, not only the object.
 - 06:50Z: `RaceGame_StartWithCamera(&shadow)` (template, 7 units),
@@ -7158,6 +7158,13 @@ before), then tools/fix_at_keys.py on the users and a full link:
   failures: a member the caller reads after a call goes in by address,
   and a local the caller keeps goes in by address instead of living in
   the inline.
+- 07:20Z: `Item_HitOffAndStop` (27), `Item_FreeAndClear(&w->child)` (15),
+  the file-local `Bus_TestFlag` / `Ise_HasFlag` (ItemEffectBus_HasFlag),
+  `ItemBoxMgr` / `Transition` (game/singleton ItemBoxManager_Get /
+  ScreenEffect_Get), `RotMtx` (game/FaceRotMtx.h) and the jobj dirty
+  copies (game/JObjMtxDirty.h). What is left from the pair count is mostly
+  runs whose operands differ per item (ground probes through differently
+  named copies, RaceVoice result calls followed by different fields).
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
@@ -7208,6 +7215,26 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Smart pointers: `->` or `get()`, not `.p`
+
+Reading an `AIOwn`/`auto_ptr` member as `this->table.p` numbers the pointer
+value ahead of the arguments of an inline function called with it, so the
+expansion gets other registers and looks as if it needed its own text. In
+car.cpp three hand-made copies of "take the running item off the kart"
+(each under a fakematch mark) became one member function,
+`ItemEffectTable::Clear`, as soon as the callers wrote
+`this->effectTable->Clear()`. Things that went with it:
+
+- the smart pointers inside the inline function itself keep `.p` there;
+- a value read through one more pointer (`driver->itemBus`,
+  `table->run18`) had to come from a small getter when the caller also
+  expands other inline functions;
+- `id = a < 0 ? obj->kind : a;` instead of the `if`/`else` put the id and the
+  next value in the target's registers.
+
+An unmarked file that writes the same block out several times is worth the
+same try: the two hit handlers lost about 120 lines.
+
 ## Score every caller of a helper at once
 
 `SoundMgr_Play` had a mark for a cursor passed into two helpers, and
@@ -12155,3 +12182,17 @@ declare it `__attribute__((aligned(32)))` and start its unit's split at the
 gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
 later by its storage in the same unit, align the storage (CupRoundTable,
 clYokome). Check with `objdump -h` that the section says `2**5`.
+
+## Order of a unit's .rodata under `-inline deferred -rostr` (lane 1, 2026-12-25, DListUtil)
+
+Measured on DListUtil.c (GC/2.6): constants for initialised locals and
+function-local statics are made while the function is parsed (source
+order); string literals are made when the function is compiled, and with
+`-inline deferred` the file is compiled from the bottom up (the .text order),
+so literals come out in .text order; a literal inside a static inline is
+made at the first compiled use. File-scope objects come out where they are
+defined. So a pool "vectors, named strings, literals" is: initialised locals
+in the functions, the named strings defined after the last function, the
+rest as literals. A pointer into the pool passed around by hand (`messages
++ 0x3c`) was the TU's own base register: functions that touch three or more
+of these objects address them from one register anyway.

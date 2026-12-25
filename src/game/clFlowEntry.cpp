@@ -35,7 +35,6 @@ int SetTimerModeEnabled(int);
 #include "game/types/BackupData.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
-extern BackupData g_backupData;
 #include "game/BootDispatcher.h"
 void SetLocalPcbRole(int);
 int SetupBgSprites(unsigned char);

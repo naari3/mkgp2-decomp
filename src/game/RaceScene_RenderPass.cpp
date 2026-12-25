@@ -141,7 +141,6 @@ unsigned int g_prevFrameTimestampLo;
 extern int g_frameCounter;
 extern int g_vsPeerLap;
 extern class clCarObject *g_carObjects[4];
-extern PlayerData g_playerData;
 extern int g_finalRacePosition;
 extern float g_bestLapTime;
 extern float g_currentLapTime;

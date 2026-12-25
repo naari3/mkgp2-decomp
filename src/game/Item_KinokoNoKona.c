@@ -122,16 +122,14 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                SpriteSlot_Container_Free(sub->child);
-                sub->child = 0;
+                Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 SpriteSlot_SetScale(&self->sprite, 1.0f);
                 Item_NextStep(self);
                 break;
             case 2:
                 sub->launch = 0;
-                SpriteSlot_Container_Free(sub->child);
-                sub->child = 0;
+                Item_FreeAndClear(&sub->child);
                 Item_Finish(self);
                 break;
             }
@@ -193,15 +191,13 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
-            Item_HitOff(self);
-            Item_Stop(self);
+            Item_HitOffAndStop(self);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
-                Item_HitOff(self);
-                Item_Stop(self);
+                Item_HitOffAndStop(self);
                 Item_React(self, 8);
                 return;
             }

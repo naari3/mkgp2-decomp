@@ -18,7 +18,6 @@ extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 #include "game/Debug.h"
 
-extern BackupData g_backupData;
 extern char g_debugTextBuffer[0x2010];
 extern unsigned char g_profilerBuf[0x2004];
 extern unsigned short sDeadCounterB[4];

@@ -157,7 +157,7 @@ signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit)
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
-extern ItemAliasEntry g_itemAliasTable[155];
+extern ItemAliasEntry g_itemAliasTable[156];
 extern ItemClassRow g_itemClassTable[];
 
 static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *))

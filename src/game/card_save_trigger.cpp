@@ -9,8 +9,6 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 #include "game/BootDispatcher.h"
-extern PlayerData g_playerData;
-extern BackupData g_backupData;
 
 
 extern unsigned char g_cardCmdBusy, g_cardCmdResult, g_cardSaveMode, g_cardSaveCleaning;

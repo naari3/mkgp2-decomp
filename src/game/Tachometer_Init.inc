@@ -9,7 +9,6 @@ extern unsigned char PreloadResource(int id);
 #include "game/clGame.h"
 extern int g_tachometer_ccOffset;
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 
 C_REGION_END
 #pragma cplusplus on

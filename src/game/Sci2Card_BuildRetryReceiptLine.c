@@ -121,7 +121,6 @@ extern unsigned char g_registerReceiptPending;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
 extern int g_receiptHighlightLine;
-extern PlayerData g_playerData;
 static inline void Sci2Card_SetFailCode(void) {
     Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;
@@ -807,7 +806,6 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
 } /* extern "C" */
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 #include "game/Backup.h"
 
 
@@ -1149,7 +1147,6 @@ unsigned char card_send_read_cmd_init(void) {
 #pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char g_cardInReader;
-extern PlayerData g_playerDataBackup;
 extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);

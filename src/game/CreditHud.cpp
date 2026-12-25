@@ -15,7 +15,6 @@ void CreditHud::Draw() {
 extern "C" {
 int g_creditHudMode;
 int g_creditHudSlot;
-extern BackupData g_backupData;
 unsigned int CreditMgr_PollAcceptor(void);
 }
 

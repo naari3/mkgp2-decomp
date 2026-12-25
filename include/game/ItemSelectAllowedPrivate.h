@@ -12,7 +12,6 @@ enum RoundIndex {
 };
 extern int g_cupId, g_roundIndex;
 extern unsigned char g_roundItemChoices[3], g_cardUse;
-extern PlayerData g_playerData;
 extern unsigned char PlayerData_HasItem(PlayerData *, int, int);
 extern void DebugPrintf(const char *, ...);
 

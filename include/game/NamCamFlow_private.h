@@ -173,7 +173,6 @@ void SetSyncTarget(int);
 unsigned char Sci2Card_IsCardInReader();
 void TexMgr_SetTextureW(TextManager *, const void *, ...);
 void TexMgr_SetScale(TextManager *, float, float);
-extern PlayerData g_playerData;
 extern const char lbl_806DA5AC[1];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
 extern const int lbl_806DA850, lbl_806DA84C;

@@ -11,15 +11,15 @@ typedef float (*MtxPtr)[4];
 #include "game/types/HSD_PObj.h"
 extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
-extern const char DListUtil_rodata_80376F60[];
 extern void DList_SetupVtxLayout(VtxDesc *verts);
+extern const char lbl_80376F9C[], lbl_80376FB0[];
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void PSMTXMultVec(MtxPtr, const BoundsVec *, BoundsVec *);
 extern void Vec3_Subtract(const BoundsVec *, const BoundsVec *, BoundsVec *);
 extern float PSVECSquareMag(BoundsVec *);
 extern float Vec3_Magnitude(BoundsVec *);
-static inline unsigned int CmdSize__Bounds(unsigned char *p, const char *messages) {
+static inline unsigned int CmdSize__Bounds(unsigned char *p) {
     switch (*p) {
     case 0x00:
         return 1;
@@ -48,7 +48,7 @@ static inline unsigned int CmdSize__Bounds(unsigned char *p, const char *message
     case 0xb8:
         return 0;
     }
-    OSPanic(messages + 0x3c, 0x103, messages + 0x50);
+    OSPanic(lbl_80376F9C, 0x103, lbl_80376FB0);
     return 0;
 }
 

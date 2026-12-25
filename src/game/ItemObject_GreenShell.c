@@ -287,16 +287,14 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 self->sprite.animated = 1;
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                SpriteSlot_Container_Free(w->gabyou);
-                w->gabyou = 0;
+                Item_FreeAndClear(&w->gabyou);
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
                 Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
-                SpriteSlot_Container_Free(w->gabyou);
-                w->gabyou = 0;
+                Item_FreeAndClear(&w->gabyou);
                 Item_Finish(self);
                 break;
             default:

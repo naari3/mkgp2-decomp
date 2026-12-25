@@ -97,7 +97,6 @@ int BootNotice_CheckEnterCondition();
 #include "game/DisplayContext.h"
 extern void (*g_dvdLoadCallback)();
 
-extern BackupData g_backupData;
 
 /* The file's zero data, in address order (.bss 0x804FE060, .sbss 0x806D0F88). */
 GXTexObj g_backupBufferTexObj;

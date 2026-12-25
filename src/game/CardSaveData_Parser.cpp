@@ -514,7 +514,6 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
 extern "C" {
 void *memcpy(void *, const void *, unsigned long);
 #include "game/MemoryManager_Alloc.h"
-extern PlayerData g_playerData;
 }
 void *operator new(size_t);
 void operator delete(void *);
@@ -591,7 +590,6 @@ struct AliasRow { int source; int ownedIndex; int result; };
 #include "game/types/LegacyCardData.h"
 extern "C" {
 extern const int *g_variantItemTables[6];
-extern PlayerData g_playerData;
 #include "game/ItemAlias.h"
 }
 static inline int OwnedAlias(LegacyCardData* self, const AliasRow* row, int item) {

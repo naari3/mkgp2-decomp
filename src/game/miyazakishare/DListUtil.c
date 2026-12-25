@@ -18,16 +18,14 @@ C_REGION_BEGIN
 #include <game/dlistutil_extract_private.h>
 #include "game/DListGeometryPrivate.h"
 
-/* .rodata 0x80376F60..0x80377030 */
-const char DListUtil_rodata_80376F60[60] = { 0 };
-const char lbl_80376F9C[] = "miyazakishare.cpp";
-const char lbl_80376FB0[] = "Unknown DLCommand \n";
-const char lbl_80376FC4[] = "my class library";
-const char AdjustColorMObj_InitClass_rodata_80376FD8[88] =
-    "adjustment color mobj\0\0\0"
-    "GX_VA_POS\n\0\0"
-    "  GX_DIRECT is not support \n\0\0\0\0"
-    "  who is this \n\0\0\0\0";
+/* .rodata 0x80376F60..0x80377030, in the compiler's order: the zero vectors
+ * of DObj_ExtendBounds and DObj_GetBoundingSphere (made while the functions
+ * are parsed), then the four named strings defined at the end of the file,
+ * then DList_SetupVtxLayout's literals (made when it is compiled, last since
+ * -inline deferred compiles the file from the bottom up). Functions that
+ * reach three or more of them do so from one base register. */
+extern const char lbl_80376F9C[], lbl_80376FB0[], lbl_80376FC4[], lbl_80376FD8[];
+
 /* .data 0x80491988..0x80495BB0: miyazakishare's shared tables (the 12-bit
  * sine table, the random tables the effects read) and the class of the
  * adjustment-colour MObj. */
@@ -606,8 +604,6 @@ VtxAttrEntry g_dlistVtxAttrs[22];
 unsigned int g_dlistVtxSize;
 void *g_savedMObjDefaultClass;
 }
-extern "C" const char lbl_80376FC4[];
-extern "C" const char AdjustColorMObj_InitClass_rodata_80376FD8[];
 #include "sysdolphin/baselib/class.h"
 #include "sysdolphin/baselib/mobj.h"
 #include "sysdolphin/baselib/texp.h"
@@ -662,8 +658,6 @@ extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-extern const char lbl_80376F9C[];
-extern const char lbl_80376FB0[];
 static inline unsigned char HasAttr__DList_Indices(int attr) {
     int i;
     if (g_dlistVtxSize == 0) {
@@ -831,7 +825,6 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec
         }
     }
 }
-extern const char DListUtil_rodata_80376F60[];
 #include "game/Debug.h"
 
 C_REGION_END
@@ -898,11 +891,6 @@ float LookupCos(float a) {
 }
 
 void DList_SetupVtxLayout(VtxDesc *verts) {
-    /* fakematch: reads its debug format strings at offsets into the TU's
-     * hand-ordered .rodata block instead of naming the objects there.
-     * natural: string literals
-     * (docs/matching_rules.md section 5, "Pooled base registers"). */
-    const char *messages = DListUtil_rodata_80376F60;
     int i;
     g_dlistVtxSize = 0;
     if (verts == 0) return;
@@ -918,8 +906,8 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
             if (verts->type == 3) g_dlistVtxSize += 2;
             else if (verts->type == 2) g_dlistVtxSize += 1;
             else {
-                DebugPrintf(messages + 0x90);
-                DebugPrintf(messages + 0x9c);
+                DebugPrintf("GX_VA_POS\n");
+                DebugPrintf("  GX_DIRECT is not support \n");
                 g_dlistVtxSize = 0;
                 return;
             }
@@ -946,7 +934,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
             break;
         case 255: return;
         default:
-            DebugPrintf(messages + 0xbc);
+            DebugPrintf("  who is this \n");
             g_dlistVtxSize = 0;
             return;
         }
@@ -1292,18 +1280,16 @@ advance:
 }
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
-    /* fakematch: reads its zero vector at offsets into the TU's
-     * hand-ordered .rodata block instead of naming the objects there.
-     * natural: aggregate-initialised local vectors, their constants placed by the compiler
-     * (docs/matching_rules.md section 5, "Pooled base registers"). */
-    const char *messages=DListUtil_rodata_80376F60;
+    /* A function-local static: an initialised local `v` would be copied
+     * before the null checks, the target copies after them. */
+    static const BoundsVec zero = {0.0f, 0.0f, 0.0f};
     BoundsVec v;
     HSD_PObj *pobj;
     unsigned int n;
     unsigned char *p, *end;
     unsigned int size, i;
     if (!d || !lo || !hi) return 0;
-    v=*(const BoundsVec *)messages;
+    v = zero;
     pobj=d ? d->pobj : 0;
     if (!pobj) return 0;
     for (; pobj; pobj=pobj->next) {
@@ -1312,7 +1298,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
         DList_SetupVtxLayout(pobj->verts);
         if (!g_dlistVtxSize) return 0;
         while (p<end) {
-            size=CmdSize__Bounds(p,messages);
+            size=CmdSize__Bounds(p);
             if (size) { p+=size; continue; }
             n=GXDATA_U16(p+1);
             p+=3;
@@ -1332,15 +1318,10 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
 }
 
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius) {
-    /* fakematch: reads its zero vector initialisers at offsets into the TU's
-     * hand-ordered .rodata block instead of naming the objects there.
-     * natural: aggregate-initialised local vectors, their constants placed by the compiler
-     * (docs/matching_rules.md section 5, "Pooled base registers"). */
-    const char *messages=DListUtil_rodata_80376F60;
-    BoundsVec v=*(const BoundsVec *)(messages+0x0c);
-    BoundsVec lo=*(const BoundsVec *)(messages+0x18);
-    BoundsVec hi=*(const BoundsVec *)(messages+0x24);
-    BoundsVec center=*(const BoundsVec *)(messages+0x30);
+    BoundsVec v = {0.0f, 0.0f, 0.0f};
+    BoundsVec lo = {0.0f, 0.0f, 0.0f};
+    BoundsVec hi = {0.0f, 0.0f, 0.0f};
+    BoundsVec center = {0.0f, 0.0f, 0.0f};
     HSD_PObj *pobj;
     unsigned char *p, *end;
     unsigned int size,n,i;
@@ -1353,7 +1334,7 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
         DList_SetupVtxLayout(pobj->verts);
         if (!g_dlistVtxSize) return 0;
         while (p<end) {
-            size=CmdSize__Bounds(p,messages);
+            size=CmdSize__Bounds(p);
             if (size) { p+=size; continue; }
             n=GXDATA_U16(p+1);
             p+=3;
@@ -1789,7 +1770,7 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, int v) {
 }
 
 extern "C" void AdjustColorMObj_InitClass(void) {
-    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, lbl_80376FC4, AdjustColorMObj_InitClass_rodata_80376FD8, 0x54, 0x24);
+    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, lbl_80376FC4, lbl_80376FD8, 0x54, 0x24);
     g_adjustColorMObjClass.load = AdjustColorMObj_Load;
     g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
 }
@@ -2005,3 +1986,9 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
         HSD_StateInvalidate(0x7e);
     }
 }
+
+/* After every function, so that they follow the zero vectors in .rodata. */
+const char lbl_80376F9C[] = "miyazakishare.cpp";
+const char lbl_80376FB0[] = "Unknown DLCommand \n";
+const char lbl_80376FC4[] = "my class library";
+const char lbl_80376FD8[] = "adjustment color mobj";
