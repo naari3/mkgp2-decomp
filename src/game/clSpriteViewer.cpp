@@ -9,7 +9,6 @@
 #include "game/BootDispatcher.h"
 
 extern "C" {
-const char *ResourceTable_GetName(int entry);
 }
 
 /* Parameter list handed to the sprite (one value, -1 terminated); Update and

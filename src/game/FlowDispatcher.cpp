@@ -60,8 +60,7 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 
 #include "game/types/PlayerData.h"
 extern "C" {
-float MetricsTable_Get(int);
-float Profiler_DrawBar(int, int, int);
+#include "game/Metrics.h"
 #include "game/Profiler.h"
 int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();

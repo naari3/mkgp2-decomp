@@ -20,6 +20,7 @@ void clMnPopupManager_Free();
 void clMnYesNoManager_Free();
 void clMnPopupManager_Draw();
 void clMnYesNoManager_Draw();
+/* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int);
 void clMnPopupManager_Update();
 void clMnYesNoManager_Update();

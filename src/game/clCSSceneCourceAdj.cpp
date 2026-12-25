@@ -15,6 +15,7 @@ extern "C" {
  * include path), and no shared game header declares these. */
 void GXDrawDone();
 #include "game/clNormal3D.h"
+/* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int);
 }
 #include "game/Scene_8015B790_private.h"
@@ -73,6 +74,7 @@ extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSScen
 void clCSSceneCourceAdj::Destroy() { delete this; }
 extern "C" {
 
+/* baselib/cobj.h does not declare HSD_CObjSetRoll */
 void HSD_CObjSetRoll(void *, float);
 }
 

@@ -10,12 +10,7 @@ extern "C" {
 /* The update callback of each DrawEffect type, read by the spawn functions. */
 void CelebPop17_SpawnAll(struct DrawEffect *);
 void CharaPop12_SpawnAll(struct DrawEffect *);
-void DrawEffect_Cb_KartFlatBurst_Spawner(struct DrawEffect *);
-void DrawEffect_Cb_KartHaloPlate_Init(struct DrawEffect *);
-void DrawEffect_Cb_KartRotatingSparkle_Tick(struct DrawEffect *);
-void DrawEffect_Cb_KartSparkleSpray_Spawner(struct DrawEffect *);
-void DrawEffect_Cb_KartTwoPlaneRing_Tick(struct DrawEffect *);
-void DrawEffect_Splatter_Update(struct DrawEffect *);
+#include "game/DrawEffectBurstFx.h"
 void KartFootEffect_Spawn(struct DrawEffect *);
 void KartFx_MasterTick(struct DrawEffect *);
 void VfxBannerSequence_Tick(struct DrawEffect *);

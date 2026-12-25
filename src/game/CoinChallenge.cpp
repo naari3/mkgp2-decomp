@@ -327,7 +327,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 
 /* constructor */
 void SoundChannels_ClearAll();
-void ItemObjectManager_Init();
+#include "game/ItemObjectManager.h"
 void CourseObjectManager_Init();
 void* GetCourseDataPtr();
 #include "sysdolphin/baselib/lobj.h"
@@ -377,7 +377,6 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/FlowScene.h"
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
-#include "game/ItemObjectManager.h"
 #include "game/singleton/ScreenEffect.h"
 extern "C" {
 }
@@ -527,7 +526,7 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
     int *cursor;
     int i;
     if (sprites->exiting != 0) {
-        if (sprites->slide >= 1.0f) goto sprites_done;
+        if (sprites->slide >= 1.0f) return;
         float accelerator = 640.0f;
         const float *positions = g_coinChallengeHudPos;
         cursor = sprites->icons;
@@ -536,11 +535,9 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
             SpriteHandle_SetPos(*cursor, accelerator * sprites->slide + positions[0], positions[1]);
     }
     {
-        for (i = 0; i < 9; ++i, sprites = (CoinIcons *)((char *)sprites + 4))
-            SpriteHandle_RecomputeCull(sprites->icons[0]);
+        for (i = 0; i < 9; ++i)
+            SpriteHandle_RecomputeCull(sprites->icons[i]);
     }
-sprites_done:
-    return;
 }
 
 #include "game/ChallengeInput.h"

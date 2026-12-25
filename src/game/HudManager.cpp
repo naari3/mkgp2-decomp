@@ -491,8 +491,8 @@ HudManager::~HudManager() {
 extern "C" {
 #include "game/clItemBoxManager.h"
 #include "libc/string.h"
-void clCSResultChallenge_Load(void);
-void clCSResultGP_Load(void);
+#include "game/clCSResultChallenge.h"
+#include "game/clCSResultGP.h"
 }
 
 HudManager::HudManager(PathManager *path_) : list(new clCTaskManager)

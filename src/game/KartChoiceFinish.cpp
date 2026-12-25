@@ -27,7 +27,7 @@ void ResEntry_ReleaseAll();
 void SetSyncTarget(int);
 void ProcessSystemTick(const char *msg);
 void PlayStats_EndPlaySession();
-signed char GetDisplayBufferIndex();
+signed char GetDisplayBufferIndex(); /* clGame.h says int, but the caller takes the byte without a sign extension of its own, so this file keeps its own declarations instead of clGame.h */
 void *GetDisplayContext(int);
 void *memset(void *, int, unsigned long);
 }

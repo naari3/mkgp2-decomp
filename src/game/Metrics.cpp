@@ -1,3 +1,4 @@
+#include "game/Metrics.h"
 #include "game/ProfilerMetrics.h"
 
 /* Slot names, in slot order, for the on-screen list. */

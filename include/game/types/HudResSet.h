@@ -29,6 +29,8 @@ struct HudResSet : HudResState {
     void Update();
     void AnimResult();
     void AnimExtra();
+    void SetScale(int first, int end, float scale);        /* of res[first..end) */
+    void SetColor(int first, int end, unsigned int color);
 };
 
 #endif /* GAME_TYPES_HUDRESSET_H */

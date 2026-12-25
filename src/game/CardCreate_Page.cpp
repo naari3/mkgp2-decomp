@@ -1094,7 +1094,7 @@ extern "C"{
 #include "game/WrapInRange.h"
 
 #include "game/card_save_trigger.h"
-unsigned char CardSave_Tick(void);
+#include "game/CardSave_Tick.h"
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 }
 
@@ -1599,13 +1599,12 @@ static inline void DestroyImage(void)
 C_REGION_BEGIN
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
+/* sysdolphin state functions: no header in include/ declares them */
 extern void HSD_StateInvalidate(unsigned int);
 extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
 extern struct FlashVectors lbl_8030E598_p27;
-extern signed char g_flashUpAngleInit;
-extern float g_flashUpAngle;
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v);
 
 C_REGION_END
@@ -1710,8 +1709,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 #include "game/types/clJobRunner.h"
 extern "C"{
 extern void PcbComm_Shutdown(void);
-extern void FreeMediaBuffers(void);
-extern void InitGlobalTimer(void);
+#include "game/TCPConn.h"
 extern void PCBComm_Init(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 
@@ -5281,7 +5279,12 @@ int UI_PageDispatcher(TestPage *self, int phase)
  * order inside one function"), and the ten pages expand it. The unit is
  * -inline deferred,noauto, which leaves the calls as `bl`; `inline` expands
  * them but numbers the string inside each page; the whole unit with
- * auto inlining does not match (12-24, lane 2). This replaces an uncalled
+ * auto inlining does not match (12-24, lane 2): one function is in the way,
+ * SystemInfo_UI, which then goes into UI_PageDispatcher. It would stay a call
+ * with 31 statements (it has 22) or an estimate over 512 (it has 309); every
+ * other function already comes out right with `-inline deferred,auto`
+ * (12-25; TestPage_DrawItems as a macro adds 6 statements but changes 22
+ * pages). This replaces an uncalled
  * stand-in that only held the string.
  * natural: the same function without the pragma. */
 #pragma push

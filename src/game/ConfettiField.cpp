@@ -24,6 +24,7 @@ const unsigned int kConfettiColors[6] = {
 
 
 
+/* sysdolphin state function: only another unit's private header declares it */
 extern void HSD_StateSetCullMode(int mode);
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/cobj.h"

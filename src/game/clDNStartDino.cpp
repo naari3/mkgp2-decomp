@@ -83,6 +83,7 @@ extern const char lbl_806DB57C[5];
 void __assert(const char *file, int line, const char *cond);
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 }

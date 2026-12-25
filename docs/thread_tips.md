@@ -5179,6 +5179,17 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
   calls, is over the estimate because of a real inline callee we do not
   have; or the function it calls is itself a candidate (30 statements or
   fewer) and big, which puts the caller over 512.
+- Solved this way on 12-25 (clCSResultChallenge::TickHud, 5 statements, kept
+  out of Update by `#pragma auto_inline off`): it calls HudResSet::Update,
+  which calls AnimExtra and AnimResult. With all three `inline` and their
+  repeated loops as members of the panel (`SetScale(5, 9, s)`,
+  `SetColor(5, 11, color)`), the two Anim steps are over 512, so Update and
+  TickHud are as well: four functions stay, no pragma. Before the members the
+  steps were 485 and 496 and went into Update: a near miss like that asks
+  for one more small inline inside them, not for another idea.
+- Order to try: `inltrace.py UNIT 'INLCHK.*NAME'` without the pragma; is the
+  callee's own callee an ordinary function of more than 30 statements? Then
+  make that one inline (its text position does not change) and look again.
 - Solved this way on 12-23: the three continue and card tasks. Their
   constructors call `new ChoicePanel(...)`, an inline function of 514.
 - clMnYesNoWindow_Create (`return new clMnYesNoWindow(...)`, estimate 22):

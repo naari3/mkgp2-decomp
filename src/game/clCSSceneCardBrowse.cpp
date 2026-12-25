@@ -35,6 +35,8 @@ typedef clInputInterface InputPlayer;
 
 #include "game/clMnBackTask.h"
 extern "C" {
+#include "game/SpriteHandle.h"
+/* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
 struct InputManager;
@@ -169,10 +171,9 @@ extern void PreviewModel_FreeLists(void);
 /* ---- formerly game/Scene_8015AFCC.cpp ---- */
 
 extern "C" {
-void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
+void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
-unsigned char PreloadResource(int);
 }
 
 void clCSSceneCardBrowse::Destroy() { delete this; }

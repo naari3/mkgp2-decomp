@@ -80,6 +80,7 @@ clTPLLoad::~clTPLLoad() {
 C_REGION_BEGIN
 #include "game/types/NamCamTexture.h"
 
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 void GXGetCullMode(int *mode);
 void GXGetProjectionv(float *proj);
 void GXGetViewportv(float *viewport);
@@ -142,6 +143,7 @@ OverlayView g_overlayView;
 RotData g_overlayRotation;
 float g_overlayViewMtx[3][4];
 }
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 extern "C" void GXSetCullMode(int);
 extern "C" void GXSetViewport(float,float,float,float,float,float);
 extern "C" void C_MTXOrtho(float [4][4],float,float,float,float,float,float);

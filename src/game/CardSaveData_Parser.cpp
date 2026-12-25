@@ -187,7 +187,7 @@ static const signed char kAppCode[3] = { 'M', 'K', 'A' };
  * different strength reduction); the comments name the members. */
 #include "game/BootDispatcher.h"
 extern void *memset(void *, int, unsigned int);
-extern u16 CardChar_ToSjis(u16);
+#include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
 
 /* `flag` is declared before `progress` so that, with copy propagation off,

@@ -11,7 +11,7 @@ void *PathFollower_EnsureGlobalAlloc(void);
 void *PathData_GetByContext(void *, int);
 void PathCursor_ResetToPath(PathCursor *, void *);
 #include "game/KartItem.h"
-int Waypoint_FindNearest(PathCursor *, int, float, float, float, float);
+int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 void PathCursor_SetIndex(PathCursor *, int);
 void Waypoint_Advance(PathCursor *);
 }

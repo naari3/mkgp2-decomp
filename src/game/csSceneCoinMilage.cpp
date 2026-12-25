@@ -82,6 +82,7 @@ struct Int5 {
 extern "C" {
 #include "game/MenuInput.h"
 #include "game/types/FlashFx.h"
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 int rand(void);
 double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);

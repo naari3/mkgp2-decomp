@@ -14,7 +14,7 @@ int g_cardT02WaitStep;
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
 #include "game/card_save_trigger.h"
-unsigned char CardSave_Tick();
+#include "game/CardSave_Tick.h"
 #include "game/Sci2CardRW.h"
 int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);

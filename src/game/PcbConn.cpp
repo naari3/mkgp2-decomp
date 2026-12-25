@@ -4,6 +4,7 @@
  * class PcbConn below still spells the same layout with its own names. */
 
 /* Declared in C++ mode so that class PcbConn below can derive from TCPConn. */
+#include "game/PcbConn.h"
 #include "game/types/PcbLinkSlot.h"
 #include "triforce/acsocket.h"
 #include "game/Backup.h"

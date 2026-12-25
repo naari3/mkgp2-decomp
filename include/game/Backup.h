@@ -23,4 +23,24 @@ void card_backup(void);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/TaEntry.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void Backup_ClearAll(void);
+unsigned int OperationClock_GetLifetimeSeconds(void);
+const char *PcbIdToIpString(int id);
+void ServiceMode_UpdateScheduleGate(void);
+int TaRecord_GetLastInsertedRank(void);
+float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_BACKUP_H */

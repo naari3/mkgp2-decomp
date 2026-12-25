@@ -39,6 +39,7 @@ void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(void *, unsigned int);
+/* baselib/dobj.h would redefine types/HSD_DObj.h */
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/clGame.h"
