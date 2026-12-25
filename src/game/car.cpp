@@ -52,7 +52,7 @@ void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
 
 void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObjectFi */
     int se;
-    if (this->driver->chara == 12) {
+    if (this->driver->chara == CHARA_MAMETCH) {
         if (result == 0) se = 0x13; else se = 4;
     } else {
         if (result == 0) se = 0x13; else se = 0xf;
@@ -3736,7 +3736,7 @@ int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int duration) { /
     ItemEffectDesc *desc;
 
     if (owner->stateBlock->guard.get()->IsActive() == 0 &&
-        run14 <= 0 && itemId == 0x17) {
+        run14 <= 0 && itemId == ITEM_DASH_KINOKO) {
         owner->ApplyBoost(5, lbl_806D26F0);
         return 2;
     }
@@ -4341,9 +4341,9 @@ int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 si
         if (this->curItemId >= 0) {
             return 2;
         }
-        if (itemId == 0x44 || itemId == 0x43) {
+        if (itemId == ITEM_BLOCK_M || itemId == ITEM_BLOCK_L) {
             int st = this->owner->driver->chara;
-            if (st == 0 || st == 1) {
+            if (st == CHARA_MARIO || st == CHARA_LUIGI) {
                 return 2;
             }
         }

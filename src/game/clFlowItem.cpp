@@ -167,7 +167,7 @@ static inline Sprite *GroupSprite(void *group) { return ((SpriteAnimHandle *)gro
 static inline int RefillItem(int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     const int (*items)[10] = g_itemGridIds;
     return items[row][column];
@@ -178,7 +178,7 @@ static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
 static inline int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
 }
@@ -337,7 +337,7 @@ static inline int ChoiceItem(RefillChoice *self) {
     int row = self->row;
     int column = self->column;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return g_itemGridIds[row][column];
 }
@@ -377,7 +377,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
 static inline int ChoiceItemRC(int row, int column) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return g_itemGridIds[row][column];
 }
@@ -495,7 +495,7 @@ static inline void ItemSel_Ready(ItemSelectState *sel) {
 static inline int ChoiceCharacter() {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     return character;
 }
 RefillChoice::RefillChoice() {
@@ -889,7 +889,7 @@ ItemSelectState::ItemSelectState() {
    int idx=row*11+col;
    long character=g_characterId;
    unsigned int resource=0x1422;
-   if(character<0)character=0;if(character>=13)character=0;
+   if(character<0)character=0;if(character >= CHARA_COUNT)character=0;
    int index;
    if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
    if(player->unlockFlags[index]==1)resource=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
