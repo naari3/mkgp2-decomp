@@ -7552,13 +7552,19 @@ loop written in the destructor. The constructor uses the same inline, so the
 original very likely had one reset function. When two functions of a class
 clear the same table, write the whole clear once and call it from both.
 
+The same fixed PCBCheck_ProcessLinks (it had `opt_dead_assignments off` and a
+dead `base = 0;`): no pointer to the array is kept anywhere, the loop takes
+`&g_pcbLinkSlots[i]` and PCBCheck_ResetAll takes no argument and indexes the
+array with its own counter. A base pointer handed around between inlines is a
+decompiler's variable: the compiler makes it itself from the indexed form.
+
 ## The remaining marks by cause (12-25 11:45Z, fable thread)
 
 One mark can fit two rows; it is listed where the last difference is.
 
 | Cause | Marks |
 |---|---|
-| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), PCBCheck (page), RivalRun (search helper), Terrain (height), ThinkBoxCreate, TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), clGame |
+| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), RivalRun (search helper), Terrain (height), ThinkBoxCreate, TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), clGame |
 | Instruction order inside a block | DrawEffectKartFx, clRipple (both: the cursor copy comes after the stack addresses), NamCamFlow (label), PCBCheck (record copy), RivalRun (rubber band), Terrain (penetration pairs) |
 | A statement that leaves no code (second scheduling pass) | WarpDashMgr, VolumeCalibration, KartMovement |
 | Block cut inside a long structure copy | CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine |
