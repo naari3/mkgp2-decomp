@@ -17,7 +17,7 @@ extern "C" {
 extern "C" {
 struct HSD_JObj;
 extern unsigned char JObjTree_GetBounds(struct HSD_JObj *jobj, Vec3 *min, Vec3 *max);
-extern void PSMTXIdentity(float m[3][4]); /* SDK; dolphin headers need MSL C */
+#include "game/types/mtx_fns.h"
 }
 
 /* The constructor (0x80124984) loads the suika ball model and sizes it from

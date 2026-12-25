@@ -859,7 +859,7 @@ extern "C" {
 #endif
 #include "game/ItemEffectBus.h"
 #include "game/StrPcbDevice.h"
-extern float Vec3_Dot(const Vec *a, const Vec *b);
+#include "game/types/mtx_fns.h"
 extern void Vec3_Normalize(const Vec *v, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 extern void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 
@@ -970,7 +970,6 @@ extern "C++" void RIRival::Update() {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float PSVECSquareMag(const Vec *v);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -1335,7 +1334,6 @@ extern "C++" void RIRival::Tactics() {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float Vec3_Magnitude(const Vec *v);
 
 /* --- extern decls: sda21-referenced data --- */
 
