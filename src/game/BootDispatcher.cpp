@@ -77,7 +77,6 @@ void Sci2Card_Tick(struct Sci2Card *);
 #include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
-void AcLib_DisableCoinInput(void);
 /* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
@@ -85,7 +84,6 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
 void Sci2Card_Shutdown(void);
-void AcLib_Shutdown(void);
 void AmBoot_Reboot(int,void *);
 void *DVDGetFSTLocation();
 #include "triforce/acsocket.h"
