@@ -456,7 +456,7 @@ SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
     EnemyItemTable_Get();
     this->kart = kart;
     this->effect = effect;
-    state = 0;
+    state = POSTURE_NORMAL;
     hold = 0;
     pad18 = 0;
     scale = 1.0f;
@@ -506,8 +506,8 @@ void SteerMgr::Update() {
     clEnemyHitPostureInterface *a;
     this->rot.Identity();
     this->trans.Identity();
-    if (this->state == 7 && !this->hold) {
-        this->state = 6;
+    if (this->state == POSTURE_AIR && !this->hold) {
+        this->state = POSTURE_PRESS;
         this->cur = this->a6.get();
         this->cur->Start(0);
         this->timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), this->savedItem);
@@ -529,7 +529,7 @@ void SteerMgr::Update() {
         if (!(unsigned char)active) {
             this->kart->itemBus->slipYawRate = 0.0f;
             this->cur = 0;
-            this->state = 0;
+            this->state = POSTURE_NORMAL;
         }
     }
     if (this->timer > 0) {
@@ -587,7 +587,7 @@ static inline void ForceAction(SteerMgr *self, int state) {
             self->state = state;
             self->cur = self->actions[state];
             t = self->cur->Start(self->item);
-            if (state == 8) {
+            if (state == POSTURE_SLIP) {
                 bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
             }
             self->item = 2;
@@ -596,7 +596,7 @@ static inline void ForceAction(SteerMgr *self, int state) {
 }
 
 void SteerMgr::ForcePosture(int state) {
-    if (state <= 0 || state >= 11 || state == 7) {
+    if (state <= POSTURE_NORMAL || state >= POSTURE_COUNT || state == POSTURE_AIR) {
         return;
     }
     ForceAction(this, state);
@@ -607,7 +607,7 @@ void SteerMgr::ApplyItemHit(int item, char *other) {
     EnemyItemTable *tbl;
     int st;
     int t;
-    if (this->state != 0) {
+    if (this->state != POSTURE_NORMAL) {
         return;
     }
     if (this->item != 0) {
@@ -625,7 +625,7 @@ void SteerMgr::ApplyItemHit(int item, char *other) {
         ItemEffectBus_OrMask(bus, 0x20000000000ULL);
     }
     if (this->hold) {
-        this->state = 7;
+        this->state = POSTURE_AIR;
         this->savedItem = this->item;
         this->cur = this->a7.get();
         this->cur->Start(0);
@@ -646,7 +646,7 @@ void SteerMgr::ApplyItemHit(int item, char *other) {
     this->state = st;
     this->cur = this->actions[st];
     t = this->cur->Start(this->item);
-    if (st == 8) {
+    if (st == POSTURE_SLIP) {
         bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
     }
     this->timer = EnemyItemTable_GetDuration(tbl, this->item);
@@ -677,7 +677,7 @@ void SteerMgr::ClearItem() {
 #include "game/types/DriveBehavior.h"
 
 extern "C" {
-extern const int kEnemyPostureDurations[11] = {0, 30, 60, 90, 60, 0, 30, 0, 1, 120, 0};
+extern const int kEnemyPostureDurations[POSTURE_COUNT] = {0, 30, 60, 90, 60, 0, 30, 0, 1, 120, 0};
 
 }
 
