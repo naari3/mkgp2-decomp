@@ -152,7 +152,7 @@ typedef struct TECnst {
 
 
 #include "sysdolphin/baselib/debug.h"
-extern void GXPixModeSync(void);
+extern void GXPixModeSync(void); /* dolphin/gx/GXManage.h needs MSL's stdarg.h, not on the game units' include path */
 /* dolphin/gx/GXTev.h clashes with this unit's own u32 */
 extern void GXSetTevColor(int id, GXColor color);
 extern void GXSetTevKColor(int id, GXColor color);

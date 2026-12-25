@@ -40,13 +40,13 @@ int AmSys_IsStarted();
 #include "game/acLib.h"
 #include "game/SceneFlow.h"
 #include "game/SceneFlow.h"
-void *OSGetArenaHi();
-void *OSGetArenaLo();
+void *OSGetArenaHi(); /* dolphin/os.h clashes with this unit's own GXTexObj */
+void *OSGetArenaLo(); /* dolphin/os.h clashes with this unit's own GXTexObj */
 #include "dolphin/os/OSAlloc.h"
-void OSSetArenaLo(void *);
+void OSSetArenaLo(void *); /* dolphin/os.h clashes with this unit's own GXTexObj */
 void HSD_SetInitParameter(int, ...);
 void HSD_InitComponent(void *);
-void VIWaitForRetrace();
+void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GXTexObj */
 #include "game/Backup.h"
 #include "game/PlayStats.h"
 void RaceContext_EnsureSingleton(void);
@@ -85,7 +85,7 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/TCPConn.h"
 void Sci2Card_Shutdown(void);
 void AmBoot_Reboot(int,void *);
-void *DVDGetFSTLocation();
+void *DVDGetFSTLocation(); /* with dolphin/dvd.h the code changes */
 #include "triforce/acsocket.h"
 void AmSrv_LinkARequest106();
 void BootPCBCheck_Init(void);

@@ -34,7 +34,7 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
 };
 #include "game/VfxSlot.h"
 #include "game/Mtx_TransposeToMtx44.h"
-signed char Cull_SphereVisibleEx(Vec *sphere, float *viewPos, float radius);
+signed char Cull_SphereVisibleEx(Vec *sphere, float *viewPos, float radius); /* game/Cull_SphereInFrustum.h declares it with other types than this unit uses */
 
 /* Callback of an effect that only holds a model for its owner. */
 void DrawEffect_NoopUpdate(DrawEffect *self)

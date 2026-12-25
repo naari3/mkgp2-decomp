@@ -9,16 +9,16 @@
 #include "game/BootDispatcher.h"
 #include "game/StrPcbDevice.h"
 
-extern int SoundMgr_Stop(unsigned int id);
-extern int SoundMgr_PlaySE(unsigned int id);
-extern int SoundMgr_SetPos(unsigned int id, const void *pos);
-extern void SoundMgr_SetPitch();
+extern int SoundMgr_Stop(unsigned int id); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
+extern int SoundMgr_PlaySE(unsigned int id); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
+extern int SoundMgr_SetPos(unsigned int id, const void *pos); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
+extern void SoundMgr_SetPitch(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
 extern unsigned char SoundMgr_IsActive(unsigned int id);
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/ItemAlias.h"
 #include "game/MemoryManager_Alloc.h"
-extern void WeatherSystem_SetDuckLoopCA();
-extern void WeatherSystem_SetDuckLoopA8();
+extern void WeatherSystem_SetDuckLoopCA(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
+extern void WeatherSystem_SetDuckLoopA8(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
 
 /* Surface sound of a ground type; the list ends with ground 0. */
 typedef struct SurfaceSE {

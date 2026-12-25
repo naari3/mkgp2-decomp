@@ -11,8 +11,8 @@ typedef struct StrPcbChanStatus {
 } StrPcbChanStatus;
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
-extern long AmJvs_GetNodeCount(void);
-extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status);
+extern long AmJvs_GetNodeCount(void); /* triforce/amjvs.h declares it with other types than this unit uses */
+extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* triforce/amjvs.h declares it with other types than this unit uses */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
 /* kept local: with triforce/amuart.h in place of the local copies this unit does not build */

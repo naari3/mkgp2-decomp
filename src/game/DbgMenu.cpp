@@ -222,7 +222,7 @@ extern void ModelView_Draw(DbgModel *p);
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
-extern void GXSetCullMode(int a);
+extern void GXSetCullMode(int a); /* dolphin/gx/GXCull.h declares it with other types than this unit uses */
 #include "dolphin/gx/GXTransform.h"
 /* dolphin/mtx.h clashes with this unit's own Vec */
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
@@ -246,19 +246,19 @@ extern char g_dbgParticleUsed[500];
 
 extern "C" {
 extern void GXSetBlendMode(int a, int b, int c, int d);
-extern void GXSetNumTexGens(int n);
-extern void GXSetTexCoordGen2(int a, int b, int c, int d, int e, int f);
-extern void GXSetNumChans(int n);
-extern void GXSetNumTevStages(int n);
-extern void GXSetTevOrder(int a, int b, int c, int d);
-extern void GXSetTevOp(int a, int b);
-extern void GXSetTevColorIn(int a, int b, int c, int d, int e);
-extern void GXSetTevColorOp(int a, int b, int c, int d, int e, int f);
-extern void GXSetTevAlphaIn(int a, int b, int c, int d, int e);
-extern void GXSetTevAlphaOp(int a, int b, int c, int d, int e, int f);
-extern void GXClearVtxDesc(void);
-extern void GXSetVtxDesc(int a, int b);
-extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e);
+extern void GXSetNumTexGens(int n); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetTexCoordGen2(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetNumChans(int n); /* dolphin/gx/GXLighting.h declares it with other types than this unit uses */
+extern void GXSetNumTevStages(int n); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevOrder(int a, int b, int c, int d); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevOp(int a, int b); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevColorIn(int a, int b, int c, int d, int e); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevColorOp(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevAlphaIn(int a, int b, int c, int d, int e); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevAlphaOp(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXClearVtxDesc(void); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetVtxDesc(int a, int b); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
 /* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXLoadTlut(void *obj, int id);
