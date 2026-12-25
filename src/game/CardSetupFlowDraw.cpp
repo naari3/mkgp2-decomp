@@ -421,7 +421,7 @@ void clRsCardT1::Update() {
         break;
     case PHASE_PRINT: CheckErrors(); break;
     case PHASE_WAIT_EJECT:
-        if (card_rw_get_substate() == 5) {
+        if (card_rw_get_substate() == CARDCMD_DONE) {
             this->kart->Close();
             this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->phase = PHASE_FADE_OUT;

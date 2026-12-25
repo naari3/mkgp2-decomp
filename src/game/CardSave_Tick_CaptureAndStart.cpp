@@ -107,7 +107,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 } else {
                     g_cardEjected = 0;
                     g_cardCmdStep = 0;
-                    g_cardRwSubState = 0;
+                    g_cardRwSubState = CARDRWSUB_IDLE;
                     card_rw_state_machine();
                 }
             }
@@ -148,7 +148,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             g_cardCmdResult = 0;
             g_cardCmdRetriesLeft = 5;
             g_cardCmdResult = Sci2Card_SendCmdCleaning(Sci2Card_Singleton_Get());
-            g_cardCmdSubStep = 4;
+            g_cardCmdSubStep = CARDCMD_CLEANING;
             break;
         case CARDRW_CARD_EMPTY:
         case CARDRW_CARD_UNUSABLE:

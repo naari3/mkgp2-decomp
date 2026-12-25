@@ -767,7 +767,7 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
     case 3:
         return 0;
     case 4:
-        g_cardCmdSubStep = 2;
+        g_cardCmdSubStep = CARDCMD_EJECT_START;
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
@@ -779,11 +779,11 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
             g_cardCmdResult = card_eject(Sci2Card_Singleton_Get());
             g_receiptSkipHeader = 0;
         }
-        g_cardRwSubState = 1;
+        g_cardRwSubState = CARDRWSUB_EJECTING;
         g_cardCmdStep++;
     case 5:
         if (Eject_IsPending() == 1) {
-            g_cardCmdSubStep = 3;
+            g_cardCmdSubStep = CARDCMD_EJECT;
         }
         if (card_eject_state_machine() == 1) {
             if (g_cardPrintErrorCode != CARDRW_PENDING && g_cardPrintErrorCode != CARDRW_OK) {
@@ -791,8 +791,8 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
                 return 0;
             }
             g_receiptErrorSource = 3;
-            g_cardCmdSubStep = 5;
-            g_cardRwSubState = 2;
+            g_cardCmdSubStep = CARDCMD_DONE;
+            g_cardRwSubState = CARDRWSUB_EJECTED;
             return 1;
         }
         break;
@@ -954,7 +954,7 @@ unsigned char card_rw_state_machine_short(void)
     switch (g_cardCmdStep) {
     case 0:
         CardSM_WriteStart();
-        g_cardCmdSubStep = 0;
+        g_cardCmdSubStep = CARDCMD_WRITE;
         g_cardCmdStep++;
         /* fall through */
     case 1:
@@ -964,7 +964,7 @@ unsigned char card_rw_state_machine_short(void)
         if (g_cardPrintErrorCode != CARDRW_OK) {
             return 1;
         }
-        g_cardCmdSubStep = 1;
+        g_cardCmdSubStep = CARDCMD_PRINT;
         g_cardCmdStep++;
         /* fall through */
     case 2:
@@ -987,7 +987,7 @@ unsigned char card_rw_state_machine_short(void)
         }
 
         g_receiptErrorSource = 3;
-        g_cardCmdSubStep = 5;
+        g_cardCmdSubStep = CARDCMD_DONE;
         g_cardCmdStep++;
         return 1;
     default:
@@ -1009,7 +1009,7 @@ unsigned char card_rw_state_machine(void)
 
     case 0:
         CardSM_WriteStart();
-        g_cardCmdSubStep = 0;
+        g_cardCmdSubStep = CARDCMD_WRITE;
         g_cardCmdStep++;
         /* fall through */
     case 1:
@@ -1019,7 +1019,7 @@ unsigned char card_rw_state_machine(void)
         if (g_cardPrintErrorCode != CARDRW_OK) {
             return 1;
         }
-        g_cardCmdSubStep = 1;
+        g_cardCmdSubStep = CARDCMD_PRINT;
         g_cardCmdStep++;
         /* fall through */
     case 2:
@@ -1041,7 +1041,7 @@ unsigned char card_rw_state_machine(void)
             }
         }
 
-            g_cardCmdSubStep = 2;
+            g_cardCmdSubStep = CARDCMD_EJECT_START;
         g_cardCmdStep++;
         /* fall through */
     case 4:
@@ -1056,12 +1056,12 @@ unsigned char card_rw_state_machine(void)
             g_cardCmdResult = card_eject(Sci2Card_Singleton_Get());
             g_receiptSkipHeader = 0;
         }
-        g_cardRwSubState = 1;
+        g_cardRwSubState = CARDRWSUB_EJECTING;
         g_cardCmdStep++;
         /* fall through */
     case 5:
         if (Eject_IsPending() == 1) {
-            g_cardCmdSubStep = 3;
+            g_cardCmdSubStep = CARDCMD_EJECT;
         }
         if (card_eject_state_machine() == 1) {
             if (g_cardPrintErrorCode != CARDRW_PENDING && g_cardPrintErrorCode != CARDRW_OK) {
@@ -1069,8 +1069,8 @@ unsigned char card_rw_state_machine(void)
                 return 0;
             }
             g_receiptErrorSource = 3;
-            g_cardCmdSubStep = 5;
-            g_cardRwSubState = 2;
+            g_cardCmdSubStep = CARDCMD_DONE;
+            g_cardRwSubState = CARDRWSUB_EJECTED;
             return 1;
         }
         break;
@@ -1110,7 +1110,7 @@ unsigned char card_rw_kick_state_machine(void) {
     }
     g_cardEjected = 0;
     g_cardCmdStep = 0;
-    g_cardRwSubState = 0;
+    g_cardRwSubState = CARDRWSUB_IDLE;
     card_rw_state_machine();
     return 1;
 }
@@ -1891,9 +1891,9 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
 } /* extern "C" */
 extern "C" {
 /* .sdata 0x806CF0D0..0x806CF100: the card command settings, in this order. */
-int g_cardCmdSubStep = 5;
+int g_cardCmdSubStep = CARDCMD_DONE;
 unsigned char g_receiptSkipHeader = 1;
-int g_cardRwSubState = 1;
+int g_cardRwSubState = CARDRWSUB_EJECTING;
 int g_registerReceiptStep = -1;
 int g_abortReceiptStep = -1;
 int g_cardCmdRetriesLeft = 2;

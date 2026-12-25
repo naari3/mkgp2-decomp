@@ -115,13 +115,13 @@ extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
             self->state = CardBuy::STATE_CLOSE;
             break;
         }
-    } else if (CardRW_GetSubState() == 1) {
+    } else if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
         if (self->msg->layout != FLOWMSG_TAKE_OLD_CARD) {
             self->msg.p->Close();
             clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_OLD_CARD);
             self->msg->autoClose = 0;
         }
-    } else if (CardRW_GetSubState() == 2) {
+    } else if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
         if (self->msg->state != 0) {
             self->msg.p->Close();
         }
@@ -130,15 +130,15 @@ extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
 
 extern "C" inline void CardBuy_TickRewrite(CardBuy *self) {
     switch (card_rw_get_substate()) {
-    case 0:
-    case 1:
+    case CARDCMD_WRITE:
+    case CARDCMD_PRINT:
         if (self->msg->layout != FLOWMSG_SAVING) {
             self->msg.p->Close();
             clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_SAVING);
         }
         break;
-    case 2:
-    case 3:
+    case CARDCMD_EJECT_START:
+    case CARDCMD_EJECT:
         if (self->msg->layout != FLOWMSG_TAKE_CARD) {
             self->msg.p->Close();
             clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);

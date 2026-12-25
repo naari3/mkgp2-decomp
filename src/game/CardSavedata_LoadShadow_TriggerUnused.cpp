@@ -20,7 +20,7 @@ unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
         } else {
             g_cardEjected = 0;
             g_cardCmdStep = 0;
-            g_cardRwSubState = 0;
+            g_cardRwSubState = CARDRWSUB_IDLE;
             card_rw_state_machine();
         }
     }

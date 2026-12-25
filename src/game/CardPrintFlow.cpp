@@ -67,15 +67,15 @@ void clRsCardT1::CheckErrors() {
         SetError(this, CardSession_GetRwError());
     }
     switch (card_rw_get_substate()) {
-    case 0:
-    case 1:
+    case CARDCMD_WRITE:
+    case CARDCMD_PRINT:
         if (this->kart->layout != FLOWMSG_SAVING) {
             this->kart->Close();
             clFlowKart_SetupTextLayout(this->kart.get(), FLOWMSG_SAVING);
         }
         break;
-    case 2:
-    case 3:
+    case CARDCMD_EJECT_START:
+    case CARDCMD_EJECT:
         if (this->kart->layout != FLOWMSG_TAKE_CARD) {
             this->kart->Close();
             clFlowKart_SetupTextLayout(this->kart.get(), FLOWMSG_TAKE_CARD);

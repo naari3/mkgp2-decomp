@@ -170,14 +170,14 @@ void clMnCardRenew::Create() {
             case CARDACT_NONE: { this->subState=6; this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); CreditMgr_TryConfirmPlay(this->slot); break; }
             case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE: this->text->Close(); if(this->choice) ChoicePanel_Close(this->choice); this->state=-1; break;
             }
-        } else if(card_rw_get_substate()==2 && this->mode==1) {
+        } else if(card_rw_get_substate()==CARDCMD_EJECT_START && this->mode==1) {
             if((unsigned char)(this->text->state==0)==1) clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_OLD_CARD);
-        } else if(card_rw_get_substate()==3) {
+        } else if(card_rw_get_substate()==CARDCMD_EJECT) {
             if(this->text->layout!=2) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_CARD); }
         } else if(g_cardRenewWriteStep==0) {
-            if(CardRW_GetSubState()==1) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_CARD); g_cardRenewWriteStep=1; }
+            if(CardRW_GetSubState()==CARDRWSUB_EJECTING) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_CARD); g_cardRenewWriteStep=1; }
         } else if(g_cardRenewWriteStep==1) {
-            if(CardRW_GetSubState()==2) { this->text->Close(); g_cardRenewWriteStep=2; }
+            if(CardRW_GetSubState()==CARDRWSUB_EJECTED) { this->text->Close(); g_cardRenewWriteStep=2; }
         } break;
     case 6:
         this->fader->Step();

@@ -193,12 +193,12 @@ void clMnCardT02::Save() {
             }
         } else {
             if (g_cardT02WaitStep == 0) {
-                if (CardRW_GetSubState() == 1) {
+                if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
                     MsgPopup_Open(1);
                     g_cardT02WaitStep = 1;
                 }
             } else if (g_cardT02WaitStep == 1) {
-                if (CardRW_GetSubState() == 2) {
+                if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
                     MsgPopup_Finish();
                     g_cardT02WaitStep = 2;
                 }
