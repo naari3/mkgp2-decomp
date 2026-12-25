@@ -105,10 +105,10 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
                     else VfxSlot_BindResourceEx(&group->children[index]->slot,0x2A,0);
                     group->children[index]->slot.visible=0;
                     switch(index) {
-                    case 0: group->param[index]=0.0f; break;
-                    case 1: group->param[index]=45.0f; break;
-                    case 2: group->param[index]=0.0f; break;
-                    case 3: group->param[index]=30.0f; break;
+                    case 0: group->coinJump.childPhase[index]=0.0f; break;
+                    case 1: group->coinJump.childPhase[index]=45.0f; break;
+                    case 2: group->coinJump.childPhase[index]=0.0f; break;
+                    case 3: group->coinJump.childPhase[index]=30.0f; break;
                     }
                 }
             }
@@ -119,7 +119,7 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
                 VfxSlot_BindResourceEx(&group->children[4]->slot,0x2C,0);
                 VfxSlot_SetUVScroll(&group->children[4]->slot,0.0f,(-0.033333335f));
                 group->children[4]->slot.visible=0;
-                group->param[4]=0.0f;
+                group->coinJump.spin=0.0f;
             }
         }
         ++effect->state;
@@ -160,29 +160,29 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                     child->scale=particleScale;
                     child->slot.alpha=alpha;
                     if(i==0) {
-                        group->param[index]+=0.5f;
-                        if(90.0f<group->param[index]) group->param[index]-=90.0f;
-                        child->rot.z=BuildOrientationFromYaw(0.017453289f*((-6.0f)*group->param[index]));
-                        child->scale*=(-0.006666667f)*group->param[index]+1.0f;
-                        if(0.0f<=group->param[index] && group->param[index]<=15.0f)
-                            child->slot.alpha*=0.06666667f*group->param[index];
-                        else if(15.0f<=group->param[index] && group->param[index]<=70.0f) { }
-                        else if(70.0f<=group->param[index] && group->param[index]<=90.0f)
-                            child->slot.alpha*=(-0.05f)*(group->param[index]-70.0f)+1.0f;
+                        group->coinJump.childPhase[index]+=0.5f;
+                        if(90.0f<group->coinJump.childPhase[index]) group->coinJump.childPhase[index]-=90.0f;
+                        child->rot.z=BuildOrientationFromYaw(0.017453289f*((-6.0f)*group->coinJump.childPhase[index]));
+                        child->scale*=(-0.006666667f)*group->coinJump.childPhase[index]+1.0f;
+                        if(0.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=15.0f)
+                            child->slot.alpha*=0.06666667f*group->coinJump.childPhase[index];
+                        else if(15.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=70.0f) { }
+                        else if(70.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=90.0f)
+                            child->slot.alpha*=(-0.05f)*(group->coinJump.childPhase[index]-70.0f)+1.0f;
                     } else {
                         Vec delta;
                         float inv;
-                        group->param[index]+=0.5f;
-                        if(60.0f<group->param[index]) group->param[index]-=60.0f;
+                        group->coinJump.childPhase[index]+=0.5f;
+                        if(60.0f<group->coinJump.childPhase[index]) group->coinJump.childPhase[index]-=60.0f;
                         Vec3_Subtract_DestFirst(&delta,&g_drawEffectCamera.eye,&child->pos);
                         inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
                         Vec3_Scale(scale*(5.0f*inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
-                        if(0.0f<=group->param[index] && group->param[index]<=30.0f)
-                            child->scale*=(-0.003333334f)*group->param[index]+1.0f;
-                        else child->scale*=(-0.026666665f)*(group->param[index]-30.0f)+0.9f;
-                        if(0.0f<=group->param[index] && group->param[index]<=15.0f)
-                            child->slot.alpha*=0.06666667f*group->param[index];
+                        if(0.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=30.0f)
+                            child->scale*=(-0.003333334f)*group->coinJump.childPhase[index]+1.0f;
+                        else child->scale*=(-0.026666665f)*(group->coinJump.childPhase[index]-30.0f)+0.9f;
+                        if(0.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=15.0f)
+                            child->slot.alpha*=0.06666667f*group->coinJump.childPhase[index];
                     }
                     VfxSlot_SetPositionFromVec_ByValue(&child->slot,child->pos);
                     DrawEffect_UpdateSlotRotScale(child);
@@ -198,13 +198,13 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                 Vec3_Copy(&child->pos,position);
                 child->scale=1.2f*scale;
                 child->slot.alpha=alpha;
-                group->param[4]+=1.0f;
-                if(360.0f<group->param[4]) group->param[4]-=360.0f;
+                group->coinJump.spin+=1.0f;
+                if(360.0f<group->coinJump.spin) group->coinJump.spin-=360.0f;
                 Vec3_Subtract_DestFirst(&delta,&g_drawEffectCamera.eye,&child->pos);
                 inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
                 Vec3_Scale(scale*(6.0f*inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
-                child->rot.z=BuildOrientationFromYaw(0.017453289f*(-group->param[4]));
+                child->rot.z=BuildOrientationFromYaw(0.017453289f*(-group->coinJump.spin));
                 VfxSlot_SetPositionFromVec_ByValue(&child->slot,child->pos);
                 DrawEffect_UpdateSlotRotScale(child);
                 child->slot.visible=1;
@@ -279,13 +279,13 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
         }
         effect->scale *= 0.8f;
         if(group->driver) Vec3_Subtract_DestFirst(&group->offset,&effect->pos,&root);
-        group->param[0]=0.0f;
+        group->ramp.t=0.0f;
         ++effect->state;
         break;
     case 1: break;
     }
-    group->param[0] += 1.0f;
-    if(24.0f < group->param[0]) {
+    group->ramp.t += 1.0f;
+    if(24.0f < group->ramp.t) {
         for(i=0;i<4;++i) { DrawEffect_Free(group->children[i]); group->children[i]=0; }
         DrawEffect_Free(effect);
         return;
@@ -297,7 +297,7 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
         if(group->children[i]) {
             switch((unsigned char)group->children[i]->slot.resource) {
             case 0x68: {
-                float t=group->param[0] / 6.0f;
+                float t=group->ramp.t / 6.0f;
                 if(0.0f<=t && t<=1.0f) {
                     Vec3_Copy(&group->children[i]->pos,&effect->pos);
                     group->children[i]->rot.z=3.141592f*t;
@@ -310,7 +310,7 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
                 break;
             }
             case 0x65: {
-                float t=(group->param[0]-6.0f)/6.0f;
+                float t=(group->ramp.t-6.0f)/6.0f;
                 if(0.0f<=t && t<=1.0f) {
                     float threshold;
                     Vec3_Copy(&group->children[i]->pos,&effect->pos);
@@ -327,7 +327,7 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
                 break;
             }
             case 0x66: {
-                float t=(group->param[0]-12.0f)/6.0f;
+                float t=(group->ramp.t-12.0f)/6.0f;
                 if(0.0f<=t && t<=1.0f) {
                     Vec3_Copy(&group->children[i]->pos,&effect->pos);
                     group->children[i]->rot.z=1.570796f*t;
@@ -340,7 +340,7 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
                 break;
             }
             case 0x67: {
-                float t=(group->param[0]-12.0f)/12.0f;
+                float t=(group->ramp.t-12.0f)/12.0f;
                 if(0.0f<=t && t<=1.0f) {
                     Vec3_Copy(&group->children[i]->pos,&effect->pos);
                     group->children[i]->rot.z=6.283184f*t;
@@ -525,8 +525,8 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
                 group->children[i]->slot.visible = 0;
             }
         }
-        group->param[0] = 0.0f;
-        group->param[1] = 0.0f;
+        group->twoChild.fade = 0.0f;
+        group->twoChild.turn = 0.0f;
         group->flags[0] = 0;
         ++effect->state;
         break;
@@ -545,21 +545,21 @@ void Effect_TwoChildRotate_FromPhase150(DrawEffect *effect, Vec *position, float
     if (effect) {
         DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
         if (group->flags[0]) {
-            group->param[0] += 0.05f;
-            if (1.0f < group->param[0]) group->param[0] = 1.0f;
+            group->twoChild.fade += 0.05f;
+            if (1.0f < group->twoChild.fade) group->twoChild.fade = 1.0f;
         } else {
-            group->param[0] -= 0.05f;
-            if (group->param[0] < 0.0f) group->param[0] = 0.0f;
+            group->twoChild.fade -= 0.05f;
+            if (group->twoChild.fade < 0.0f) group->twoChild.fade = 0.0f;
         }
-        group->param[1] += 0.0033333334f;
-        if (1.0f < group->param[1]) group->param[1] -= 1.0f;
+        group->twoChild.turn += 0.0033333334f;
+        if (1.0f < group->twoChild.turn) group->twoChild.turn -= 1.0f;
         { int i; for (i = 0; i < 2; ++i) {
             if (group->children[i]) {
                 Vec3_Copy(&group->children[i]->pos, position);
-                if (i == 0) group->children[i]->rot.z = -18.849552f * group->param[1];
-                else group->children[i]->rot.z = -31.41592f * group->param[1];
+                if (i == 0) group->children[i]->rot.z = -18.849552f * group->twoChild.turn;
+                else group->children[i]->rot.z = -31.41592f * group->twoChild.turn;
                 group->children[i]->scale = scale;
-                group->children[i]->slot.alpha = group->param[0] * alpha;
+                group->children[i]->slot.alpha = group->twoChild.fade * alpha;
                 group->children[i]->slot.visible = 1;
                 VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot, group->children[i]->pos);
                 VfxSlot_SetRotationZ(group->children[i]->rot.z, &group->children[i]->slot);

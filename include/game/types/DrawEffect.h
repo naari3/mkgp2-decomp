@@ -54,42 +54,8 @@ struct DrawEffect {
     /* 0x138 */ Vec kartPos;
     /* 0x144 */ unsigned char pad_144[0xC];
     /* 0x150 */ union {
-        float param[6];  /* per effect: grow, base scale, spin, phase... */
-        struct {
-            float time;       /* frames x 2/3 since the spawn */
-            float keyOffset;  /* added to the key times (footBase) */
-        } foot;  /* KartFootEffect */
-        struct {
-            float base;  /* scale = base * grow */
-            float grow;
-        } scaled;  /* spark descend, flat burst, spark tiers, dust ring */
-        struct {
-            float base;        /* scale = base * grow */
-            float grow;
-            float fadeFrames;  /* frames the alpha takes to fade out */
-        } scaledFade;  /* timed smoke ring */
-        struct {
-            float t;     /* 0 to 1 over the flash; alpha is 1 - t */
-            float size;  /* scale = 2 * t * size */
-        } flash;  /* hit flash */
-        struct {
-            float x, y;  /* added to rot.x / rot.y each frame */
-        } spin;  /* rotating sparkle */
-        struct {
-            float step;  /* added to rot.z each frame */
-        } roll;  /* spin burst */
-        struct {
-            float yaw;  /* turned a step each frame */
-        } turn;  /* resource 0x25 (Effect_BuildYawPitchScaleMtx_48) */
-        struct {
-            float t;  /* grows a step each frame; the scale follows it */
-        } ramp;  /* kart trail resource 0x3A */
-        struct {
-            float base;       /* scale = base * grow */
-            float fadeStep;   /* alpha lost per frame when fading */
-            float peakAlpha;  /* alpha it fades in to */
-            float grow;
-        } sparkle;  /* sparkle spray */
+        float param[6];  /* per effect; the named views are below */
+#include "game/types/DrawEffectParamViews.inc"
     };
     /* 0x168 */ unsigned char pad_168[0x8];
     /* 0x170 */ union {
@@ -114,7 +80,10 @@ typedef struct DrawEffectLinks {
     /* 0x60 */ Vec origin;
     /* 0x6C */ Vec kartPos;
     /* 0x78 */ unsigned char pad_78[0xC];
-    /* 0x84 */ float param[6];
+    /* 0x84 */ union {
+        float param[6];
+#include "game/types/DrawEffectParamViews.inc"
+    };
     /* 0x9C */ unsigned char pad_9C[0x18];
     /* 0xB4 */ unsigned int timers[4];
     /* 0xC4 */ signed char flags[4];
