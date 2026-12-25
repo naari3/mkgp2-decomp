@@ -16,6 +16,16 @@ PMF_TYPE(UpdFn, clDNBress, void, (BressParticle *p));
 
 /* The DN course dinosaur's breath (clDNBress.cpp). */
 struct clDNBress : clMapEffectParts {
+    /* state: the fire breath's cycle (frames per type in
+     * g_dnBressPhaseFrames) */
+    enum State {
+        STATE_WAIT_KART = 0,   /* until a kart comes near */
+        STATE_WINDUP = 1,
+        STATE_BREATHE = 2,     /* Breathe */
+        STATE_RECOVER = 3,
+        STATE_REST = 4,
+        STATE_OFF = 5
+    };
     clNormal3D *model;
     int type;
     unsigned char xc;
