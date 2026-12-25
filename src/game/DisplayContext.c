@@ -8,6 +8,11 @@ extern "C" {
 #include "game/types/va_list.h"
 #include "game/types/DisplayContext.h"
 
+/* The boot code's console (BootDispatcher, PCBCheck, the card screens use
+ * it); defined here although this file does not read it, the .sbss slot
+ * behind clButtonLamp's lies between this unit's neighbours. */
+DisplayContext *g_displayContext;
+
 static const unsigned short sDebugColors[] = {
     0x000F, 0x00FF, 0x0F0F, 0x0FFF, 0xF00F, 0xF0FF, 0xFF0F, 0xFFFF, 0x888F
 };

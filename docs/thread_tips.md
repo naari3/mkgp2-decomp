@@ -3606,6 +3606,10 @@ Second round (2026-12-18), corrections to the list above:
   not follow the text order of their classes' units: 0x806D109C..0x806D10B0
   holds three of them around a TornadoEffect.c counter. Probably template
   static members emitted where first used; left alone.
+  12-25 (lane 2): g_rankLog is car.cpp's (first reader in link order),
+  g_itemBoxManager and g_specialFaceMesh are their classes' units' (an
+  explicit `template <> T *teSingleton<T>::ms_instance;`); g_shadowAreaMgr
+  and g_pInputState fit neither rule.
 - clGame.c owns .sbss 0x806D1258..0x806D12E8 (46 globals most of the game
   reads; 2026-12-18): defined in the file's first C++ region in address
   order. The singleton pointer in the middle of the range is the template's
