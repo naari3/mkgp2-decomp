@@ -170,13 +170,28 @@ extern int ReleaseResource(int id);
 #include "game/types/clRaceCountNum.h"
 
 struct clCSPartsGetTitle : clCTaskInterface {
+    /* Update's steps: the title appears (rumble), stays for 300 frames or a
+     * button; without a held title it fades out and saves; with one it asks
+     * whether to swap (a timed choice), closes the panel and fades out. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_RUMBLE = 1,
+        STATE_SHOWN = 2,
+        STATE_FADE_OUT = 3,
+        STATE_SAVE = 4,
+        STATE_ASK_IN = 5,
+        STATE_ASK = 6,
+        STATE_ASK_CLOSE = 7,
+        STATE_ASK_FADE_OUT = 8,
+        STATE_DONE = 99
+    };
     clCSPartsGetTitle(int a, int b);
     virtual void Draw();
     virtual void Update();
     virtual ~clCSPartsGetTitle();
     virtual void Finish();
     int mode;
-    int state;
+    int state;  /* enum State */
     float timer;
     unsigned char flag;
     char pad1d[3];

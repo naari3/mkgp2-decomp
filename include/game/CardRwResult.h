@@ -66,6 +66,12 @@ enum CardRwSubState {
     CARDRWSUB_EJECTED = 2
 };
 
+/* g_cardCmdRetriesLeft at the start of a card command: the link retries
+ * before the command gives up. */
+enum CardCmdRetries {
+    CARDCMD_RETRIES = 5
+};
+
 /* g_cardSaveStep: which half of the card save CardSave_Tick runs. */
 enum CardSaveStep {
     CARDSAVE_START = 0,   /* CardSave_Tick_CaptureAndStart: snapshot the player and start the write */
@@ -94,6 +100,16 @@ enum CardErrorNo {
     CARDERRNO_JAM = 53,     /* CARDRW_ERR_JAM, CARDRW_ERR_EJECT_JAM */
     CARDERRNO_PRINTER = 54, /* CARDRW_ERR_PRINTER */
     CARDERRNO_SYSTEM = 55   /* CARDRW_ERR_SYSTEM */
+};
+/* Sci2Card_ClassifyStatusToCode: the boot check's reading of the reader
+ * status, CARDERRNO_* - 50 (the row of g_printerErrorLabels, plus one). */
+enum PrinterStatusCode {
+    PRINTERSTAT_OK = 0,
+    PRINTERSTAT_LINK = 1,    /* retries used up: E51 */
+    PRINTERSTAT_WRITE = 2,   /* E52 */
+    PRINTERSTAT_JAM = 3,     /* E53 */
+    PRINTERSTAT_PRINTER = 4, /* E54 */
+    PRINTERSTAT_SYSTEM = 5   /* anything else: E55 */
 };
 enum CardErrorTex {
     CARDERRTEX_JAM = 0x9A,

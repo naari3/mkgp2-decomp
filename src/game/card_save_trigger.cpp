@@ -39,7 +39,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
     g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
-    g_cardCmdRetriesLeft = 5;
+    g_cardCmdRetriesLeft = CARDCMD_RETRIES;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -55,7 +55,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
             g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
-            g_cardCmdRetriesLeft = 5;
+            g_cardCmdRetriesLeft = CARDCMD_RETRIES;
             if (!ServiceLatch_CheckTriggered()) {
                 g_cardPrintErrorCode = CARDRW_OK;
             } else {

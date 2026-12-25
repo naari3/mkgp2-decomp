@@ -42,7 +42,11 @@ static inline void DrawPrimarySprite(ItemAliasSprite *self) {
  * `last` is.
  * 12-25 (fable thread): 1200 more forms (types and double assignments of
  * colour, show and the final flag, constant pointer and reference
- * receivers): 92 lines, the same three registers. */
+ * receivers): 92 lines, the same three registers.
+ * 12-25 (lane 3): one more call level for the colour (a helper taking the
+ * handle and the colour, or the sprite), the primary draw nested one level
+ * deeper, a `T *const` receiver, bool/int/unsigned char show and three
+ * spellings of the final flag (432 forms): 86 lines at best. */
 static inline ItemAliasSprite *DrawPrimarySprites(ItemAliasSprite *sprites, int count) {
     ItemAliasSprite *last = 0;
     while (count-- > 0) {

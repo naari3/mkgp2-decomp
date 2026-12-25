@@ -56,7 +56,7 @@ unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
     }
     this->slot = -1;
     this->queuedItem = -1;
-    this->state = 0;
+    this->usesLeft = 0;
     this->timer = 0;
     if (this->hud != 0) {
         this->hud->SetItem(-1, 0);
@@ -82,7 +82,7 @@ unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsign
     this->lastSlot = 3;
     this->timer = 1;
     this->active = 1;
-    this->state = 1;
+    this->usesLeft = 1;
     switch (this->slots[3].itemId) {
     case ITEM_TRIPLE_SHELL:
     case ITEM_TRIPLE_BANANA:
@@ -97,7 +97,7 @@ unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsign
     case ITEM_TRIPLE_RAKUGAKI_PEN:
     case ITEM_TRIPLE_TATUMAKI:
     case ITEM_TRIPLE_KURO_KOURA:
-        this->state = 3;
+        this->usesLeft = 3;
         break;
     }
     return 1;
@@ -107,7 +107,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
     if (this->queuedItem != -1) {
         return -1;
     }
-    if (this->state != 0) {
+    if (this->usesLeft != 0) {
         return -1;
     }
     if (IsBusy(kart) == 1) {
@@ -136,7 +136,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
     if (this->playSE != 0) {
         SoundMgr_PlaySE(0x4d);
     }
-    this->state = -2;
+    this->usesLeft = ITEMSELECT_USES_PENDING;
     this->active = 1;
     this->spinning = 1;
     return this->slot;
@@ -174,7 +174,7 @@ static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     self->lastSlot = 3;
     self->timer = 1;
     self->active = 1;
-    self->state = 1;
+    self->usesLeft = 1;
     switch (self->slots[3].itemId) {
     case ITEM_TRIPLE_SHELL:
     case ITEM_TRIPLE_BANANA:
@@ -189,7 +189,7 @@ static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     case ITEM_TRIPLE_RAKUGAKI_PEN:
     case ITEM_TRIPLE_TATUMAKI:
     case ITEM_TRIPLE_KURO_KOURA:
-        self->state = 3; break;
+        self->usesLeft = 3; break;
     }
 }
 static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot, float value) {
@@ -236,7 +236,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             int item;
             int count;
             this->slot = this->lastSlot;
-            if (this->state == -2) {
+            if (this->usesLeft == ITEMSELECT_USES_PENDING) {
                 switch (this->slots[this->slot].itemId) {
                 case ITEM_TRIPLE_SHELL:
                 case ITEM_TRIPLE_BANANA:
@@ -254,7 +254,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                     count = 3; break;
                 default: count = 1; break;
                 }
-                this->state = count;
+                this->usesLeft = count;
             }
             if (KartMovement_EquipItem(kart, this->slots[this->slot].itemId) == 1) {
                 this->cooldown = 0;
@@ -266,7 +266,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             if (this->hud) {
                 this->hud->OnItemDecided();
                 item = this->slots[this->slot].itemId;
-                count = this->state;
+                count = this->usesLeft;
                 switch (item) {
                 case ITEM_TRIPLE_SHELL: item = g_multiItemByCount[0][count - 1]; break;
                 case ITEM_TRIPLE_BANANA: item = g_multiItemByCount[1][count - 1]; break;
@@ -316,8 +316,8 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
         this->result = -1;
         if (car->IsJumping() != 1 && this->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
             if (UseItem(this, car, this->slot, value) == 1) {
-                this->state--;
-                if (this->state <= 0) {
+                this->usesLeft--;
+                if (this->usesLeft <= 0) {
                     this->slot = -1;
                     if (this->hud) this->hud->SetItem(-1, 0);
                 } else this->timer = 1;
@@ -390,7 +390,7 @@ extern "C++" ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
     result = -1;
     timer = 0;
     pad_68 = 0;
-    state = 0;
+    usesLeft = 0;
     active = 1;
     spinning = 0;
     pad_74 = 0;

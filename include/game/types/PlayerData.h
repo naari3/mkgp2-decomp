@@ -11,7 +11,8 @@
 enum PlayerDataSize {
     PLAYERDATA_ITEM_COUNT = 0x79,  /* unlockFlags entries, the card's item list */
     PLAYERDATA_EXTRA_COUNT = 0x69, /* extraFlags entries (GET-ITEM-LIST) */
-    PLAYERDATA_NO_LAST_ITEM = 0x7F /* lastGetItem with no item */
+    PLAYERDATA_NO_LAST_ITEM = 0x7F, /* lastGetItem with no item */
+    PLAYERDATA_CARD_PLAYS = 50     /* playsLeft of a newly written card */
 };
 
 /* PlayerData::cardState: the card's format version, read from the card
@@ -64,7 +65,7 @@ struct PlayerData {
     /* 0x1A4 */ unsigned int country; /* COUNTRY, isJapanese() at reset */
     /* 0x1A8 */ unsigned char allItems; /* set when every item is unlocked */
     /* 0x1AC */ int playCount; /* PLAYCOUNT-TAG */
-    /* 0x1B0 */ unsigned char special; /* PlayerData_Construct `special` */
+    /* 0x1B0 */ unsigned char special; /* PlayerData::Construct's locTest (the card-create pages' LOC TEST row): no plays left, no rewards granted */
     /* 0x1B1 */ unsigned char titleName; /* third TitleDecode output */
     /* 0x1B4 */ int coinMilage; /* COIN_MILAGE_TAG */
     /* 0x1B8 */ signed char variant; /* LAST_CHARA_TAG */
@@ -78,8 +79,8 @@ struct PlayerData {
     void MarkCourseCompleted();
     void MarkCourseVisited();
     void Construct(int character, int count, int clears100, int clears150,
-                   unsigned char freePlay, unsigned char allRare, unsigned char special,
-                   int wins, int coins, unsigned char allItems);
+                   unsigned char used, unsigned char gold, unsigned char locTest,
+                   int wins, int mileage, unsigned char allItems);
     void RefreshAllCupsComplete();
     void RecordRoundClear(int cup, int round, unsigned char update);
     void SetMissGp();

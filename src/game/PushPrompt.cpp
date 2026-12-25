@@ -43,7 +43,7 @@ struct clCSPartsMsgWindow;
 #define LERP(a, b, t) ((a) + ((b) - (a)) * (t))
 
 clCSPartsMsgWindow::clCSPartsMsgWindow() {
-    state = 0;
+    state = STATE_OPEN;
     t = 0.0f;
     prompts = new MnPromptPair(0);
     px = 320.0f;
@@ -78,12 +78,12 @@ void clCSPartsMsgWindow::Update()
 {
     float k;
 
-    if (this->state == 3) {
+    if (this->state == STATE_DONE) {
         return;
     }
     this->t += 1.0f;
     switch (this->state) {
-    case 0:
+    case STATE_OPEN:
         if (this->t < 10.0f) {
             k = 0.1f * this->t;
             this->px2 = 20.0f * k;
@@ -107,12 +107,12 @@ void clCSPartsMsgWindow::Update()
         }
         this->fade = 1.0f;
         if (this->t >= 15.0f) {
-            this->state = 1;
+            this->state = STATE_SHOWN;
             this->t = 0.0f;
             this->prompts->ShowPedalAlt();
         }
         break;
-    case 1:
+    case STATE_SHOWN:
         this->px = 0.0f;
         this->py = 0.0f;
         this->px2 = 0.0f;
@@ -124,13 +124,13 @@ void clCSPartsMsgWindow::Update()
         this->fade = 1.0f;
         if (this->t >= 180.0f || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
             InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
-            this->state = 2;
+            this->state = STATE_CLOSE;
             this->t = 0.0f;
             this->prompts->ClosePedal();
             SetRumbleMode(0, 1, 1);
         }
         break;
-    case 2:
+    case STATE_CLOSE:
         if (this->t < 5.0f) {
             k = 0.2f * this->t;
             this->px2 = 20.0f * k;
@@ -154,7 +154,7 @@ void clCSPartsMsgWindow::Update()
         }
         this->fade = 1.0f - (1.0f / 15.0f) * this->t;
         if (this->t >= 15.0f) {
-            this->state = 3;
+            this->state = STATE_DONE;
             this->t = 0.0f;
             this->finished = 1;
         }
@@ -167,7 +167,7 @@ void clCSPartsMsgWindow::Update()
 }
 
 void clCSPartsMsgWindow::Draw() {
-    if (state != 3) {
+    if (state != STATE_DONE) {
         Draw2D_SpriteScaledAlpha(obj, px, py, sx, sy, fade, 0x57F, 0);
         DrawMessage();
         prompts->Update();

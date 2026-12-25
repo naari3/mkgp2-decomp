@@ -5,18 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-/* Credit slots: what a credit is spent on (each has its own start cost;
- * the test menu can make the card slots free). */
-#include "game/CreditPlayState.h"
-
-enum CreditSlot {
-    CREDIT_SLOT_ACTIVE = -1,      /* the slot CreditMgr_SetActiveSlot chose */
-    CREDIT_SLOT_GAME = 0,
-    CREDIT_SLOT_NEXT_RACE = 1,    /* one more race (clCSSceneGetRace, clCSSceneNextRace) */
-    CREDIT_SLOT_CARD_BUY = 2,     /* BUY A CARD (g_backupData.freeCardBuy) */
-    CREDIT_SLOT_CARD_RENEW = 3,   /* RENEW A CARD (freeCardRenew) */
-    CREDIT_SLOT_CARD_REWRITE = 4  /* a card rewrite (freeCardRewrite) */
-};
+#include "game/CreditIds.h"
 
 #ifdef __cplusplus
 extern "C" {

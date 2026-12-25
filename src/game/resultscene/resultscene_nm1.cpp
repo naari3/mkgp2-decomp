@@ -41,7 +41,7 @@ clCSSceneGetTitle::~clCSSceneGetTitle() {
 void clCSSceneGetTitle::Update() {
         if (!started) started = 1;
         sub->Update();
-        if (sub->state == 99) done = 1;
+        if (sub->state == clCSPartsGetTitle::STATE_DONE) done = 1;
     }
 
 void clCSSceneGetTitle::Draw() {
@@ -53,7 +53,7 @@ void clCSSceneGetTitle::Draw() {
 
 clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     mode = a;
-    state = 0;
+    state = STATE_OPEN;
     timer = 0.0f;
     flag = Card_IsCardInReader();
     timer2 = 0.0f;
@@ -148,7 +148,7 @@ void clCSPartsGetTitle::Update() {
     int i;
     if (pressed == 1) SetRumbleMode(0, 1, 1);
     switch (s->state) {
-    case 0:
+    case STATE_OPEN:
         if (0.0f == s->timer) s->prompt->SetFrontHandleActive(1);
         {
             float a = s->timer / 15.0f;
@@ -161,20 +161,20 @@ void clCSPartsGetTitle::Update() {
             s->anims[0]->Reload(0x1c1);
             s->anims[1]->sprite->alpha = 1.0f;
             s->texts[0]->color = 0xFFFFFFFF;
-            s->state = 1;
+            s->state = STATE_RUMBLE;
             s->timer = 0.0f;
         }
         break;
-    case 1:
+    case STATE_RUMBLE:
         SetRumbleOutput(0, 1);
-        s->state = 2;
+        s->state = STATE_SHOWN;
         s->timer = 0.0f;
         break;
-    case 2:
+    case STATE_SHOWN:
         if (s->timer >= 300.0f || pressed) {
             RSSub_DeletePrompt(s);
             if (s->hasTitle) {
-                s->state = 5;
+                s->state = STATE_ASK_IN;
                 SpriteHandle_SetCornerAlpha(s->sprite, 0);
                 SpriteHandle_SetActiveFlag(s->sprite, 1);
                 s->anims[2]->Reload(0xc7);
@@ -185,25 +185,25 @@ void clCSPartsGetTitle::Update() {
                 s->prompt->SetBackPos(193.0f, 450.0f);
                 s->prompt->SetBackHandlePos(244.0f, 450.0f);
             } else {
-                s->state = 3;
+                s->state = STATE_FADE_OUT;
             }
             s->timer = 0.0f;
         }
         break;
-    case 3:
+    case STATE_FADE_OUT:
         s->alpha = s->timer / 20.0f;
         if (s->timer >= 20.0f) {
-            s->state = 4;
+            s->state = STATE_SAVE;
             g_flashFx->Hide();
         }
         break;
-    case 4:
+    case STATE_SAVE:
         s->titleChanged = 1;
-        s->state = 99;
+        s->state = STATE_DONE;
         s->timer = 0.0f;
         RSSub_SaveTitle(s);
         break;
-    case 5:
+    case STATE_ASK_IN:
         if (s->timer <= 10.0f) {
             float y = (-118.0f) * (s->timer / 10.0f) + 240.0f;
             s->anims[0]->sprite->y = y;
@@ -219,7 +219,7 @@ void clCSPartsGetTitle::Update() {
             SpriteHandle_SetCornerAlpha(s->sprite, v);
         }
         if (s->timer >= 30.0f) {
-            s->state = 6;
+            s->state = STATE_ASK;
             s->timer = 0.0f;
             s->anims[2]->Reload(0x1dd);
             s->anims[2]->SetAnimParamCached(0x1ad4, 0x1ada);
@@ -228,7 +228,7 @@ void clCSPartsGetTitle::Update() {
             s->scale = 10.0f;
         }
         break;
-    case 6:
+    case STATE_ASK:
         if (!s->detail) {
             s->detail = new ChoicePanel(0, 1, 0);
             RSDetail_SetPos(s->detail, 213.0f, 320.0f, 426.0f, 320.0f);
@@ -241,23 +241,23 @@ void clCSPartsGetTitle::Update() {
         }
         if (RSDetail_Mode(s->detail) != 2 || s->scale <= 0.0f) {
             s->titleChanged = RSDetail_Accept(s->detail);
-            s->state = 7;
+            s->state = STATE_ASK_CLOSE;
             s->timer = 0.0f;
             s->scale = (-1.0f);
             RSSub_SaveTitle(s);
         }
         break;
-    case 7:
+    case STATE_ASK_CLOSE:
         if (s->timer >= 50.0f && s->detail->Closed() == 1) {
-            s->state = 8;
+            s->state = STATE_ASK_FADE_OUT;
             s->timer = 0.0f;
         }
         break;
-    case 8:
+    case STATE_ASK_FADE_OUT:
         s->alpha = s->timer / 20.0f;
         if (s->timer >= 20.0f) {
             SpriteHandle_SetActiveFlag(s->sprite, 0);
-            s->state = 99;
+            s->state = STATE_DONE;
             s->timer = 0.0f;
             g_flashFx->Hide();
             RSSub_DeletePrompt(s);
@@ -271,7 +271,7 @@ void clCSPartsGetTitle::Update() {
     }
     if (s->prompt) SpritePairOwner_Tick(s->prompt);
     if (s->detail) {
-        if (s->state == 6) ChoicePanel_Update(s->detail, in->dir, RSInput_Pressed(in));
+        if (s->state == STATE_ASK) ChoicePanel_Update(s->detail, in->dir, RSInput_Pressed(in));
         else ChoicePanel_Update(s->detail, 0, 0);
     }
     SpriteHandle_RecomputeCull(s->sprite);
@@ -290,7 +290,7 @@ int g_titleResultGroup2Id[1] = { 200 };
 
 void clCSPartsGetTitle::Draw() {
     int i;
-    if (state == 99) return;
+    if (state == STATE_DONE) return;
     for (i = 0; i < 3; i++) {
         if (anims[i]) anims[i]->sprite->Draw();
     }

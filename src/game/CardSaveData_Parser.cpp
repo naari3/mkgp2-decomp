@@ -686,7 +686,7 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     }
     data->language = isJapanese();
     data->chara = -1;
-    data->remain = 50;
+    data->remain = PLAYERDATA_CARD_PLAYS;
     data->update = 0;
     data->volume = 2;
     memset(data, 0, 0xC);
