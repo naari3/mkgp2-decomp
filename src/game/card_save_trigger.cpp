@@ -12,8 +12,7 @@ extern "C" {
 
 
 extern unsigned char g_cardCmdBusy, g_cardCmdResult, g_cardSaveMode, g_cardSaveCleaning;
-extern unsigned char g_abortReceiptPending, g_cardEjected, g_receiptSkipHeader;
-extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
+extern unsigned char g_receiptSkipHeader;
 extern int g_cardSaveStep, g_cardCmdSubStep, g_receiptErrorSource;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"

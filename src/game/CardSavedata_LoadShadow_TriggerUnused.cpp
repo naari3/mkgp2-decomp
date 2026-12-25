@@ -1,8 +1,6 @@
 #include "game/CardLoadShadowMatchPrivate.h"
 #include "game/BootDispatcher.h"
 extern "C" {
-extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
-extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 

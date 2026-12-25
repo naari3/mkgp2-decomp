@@ -58,6 +58,9 @@ extern unsigned char g_cardInReader;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardReceiptTestFlag;
 extern int g_cardUnpackStatus;
+extern int g_cardRwSubState;
+extern unsigned char g_cardEjected;
+extern unsigned char g_abortReceiptPending;
 #ifdef __cplusplus
 }
 #endif
