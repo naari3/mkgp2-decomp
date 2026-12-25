@@ -236,6 +236,31 @@ cannot be made natural. On 12-23 the unmarked ones were: 3 one-step loops, 6
 `do {} while (0)`, 4 `+ 0`, 1 `(void)`, 6 intrinsics and 57 volatiles, most of
 which are the natural MSL `sqrtf` idiom or hardware registers.
 
+## Low-range prototypes and data externs left (lane 1, 12-25 15:10Z)
+
+`python3 -I tools/restoration.py left --area game_lo`: hand-written
+prototypes 1680 -> 1371, data externs 392 -> 173 since 11:25Z. Done by:
+owner headers given the definitions' declarations (owner_header.py write
+--min-users=1, each line rewritten to the definition's form, every includer
+built against main.dol), new headers PcbConn.h, DrawEffectBurstFx.h,
+Metrics.h, ItemEffectState.h, ShadowTree.h, KartParamSets.h, BananaTriple.h,
+Item_WaraiBukuro.h, TaMode_FrameUpdate.h, RenderTargetSingleton.h,
+clCGameDK.h, and the shared game/types/operator_new.h (lane 3),
+mem_fns.h and math_fns.h. Many `use` attempts had failed only because the
+include moved the unit's @N: when extab_renumber says stale with 0 RISKY,
+`--write` and keep the change. What stops the rest:
+- Item.h / MathLib.h users with by-value `Vec` prototypes (C and C++ both
+  refuse the pointer form beside them; see lane 2's note above).
+- SDK headers (mtx, GX, OS): units keep their own copies of SDK types
+  (game/types/GXTexObj.h and others) that clash with GXStruct.h; 74 pairs
+  tried, none builds.
+- Scalar-type callers (u8 vs int returns and parameters) whose code changes
+  with the header's type; DbgMenu / clCGame* write vtables by hand
+  (`extern void *__vt__...[]`), which only a class restoration removes.
+- Headers that declare memset without `extern "C"` (Scene_80164614Private.h,
+  ServiceButtonPrivate.h, StrPcbLifetimePrivate.h, acLib_private.h) make
+  mem_fns.h ambiguous on the host in C++ units that include both.
+
 ## mkgp2-pc patches made unnecessary from here (lane 3, 12-24)
 
 Checked against mkgp2-pc main 231c321c0 (44 files in `port/patches/`). The
