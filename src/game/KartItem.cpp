@@ -1867,35 +1867,35 @@ int KartDriver::Render(int mode) {
         return 1;
     }
     if (!IsRaceStarted()) {
-        if (mode == 0 || mode == 1 || mode == 4) {
+        if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
             Object_RenderJObjTree(this->model, 7);
             if (this->tireFX != 0) {
                 this->tireFX->ApplyAndRender();
             }
         }
     } else if (this->lodFar != 0 && dist >= 78400.0f) {
-        if (mode == 0 || mode == 1 || mode == 4) {
+        if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
             Object_BindMatrixSource(this->lodFar, this->matrixSource, 0);
             Object_DriveAnimMatrix(this->lodFar);
             Object_RenderJObjTree(this->lodFar, 7);
         }
     } else if (this->lodMid != 0 && dist >= 40000.0f) {
-        if (mode == 0 || mode == 1 || mode == 4) {
+        if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
             Object_BindMatrixSource(this->lodMid, this->matrixSource, 0);
             Object_DriveAnimMatrix(this->lodMid);
             Object_RenderJObjTree(this->lodMid, 7);
         }
     } else {
-        if (mode == 0 || mode == 1 || mode == 4) {
+        if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
             Object_RenderJObjTree(this->model, 7);
         }
-        if (mode == 0 || mode == 2) {
+        if (mode == KART_RENDER_ALL || mode == KART_RENDER_TIRES) {
             if (this->tireFX != 0) {
                 this->tireFX->ApplyAndRender();
             }
         }
     }
-    if (mode == 0 || mode == 1 || mode == 3) {
+    if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_DRIVER) {
         Object_RenderJObjTree(this->driver, 7);
         if (this->accessory != 0 && this->showAccessory != 0) {
             Object_RenderJObjTree(this->accessory, 7);

@@ -2185,17 +2185,17 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi
             TornadoEffect_SetSecondaryVisualState(this->tornado.get(), 10, 0);
         }
         KartItem_DispatchEffectRenderByState(this->tornado.get());
-        KartDriver_RenderTimed(this->driver.get(), 3, 1);
+        KartDriver_RenderTimed(this->driver.get(), KART_RENDER_DRIVER, 1);
         if (this->kartType > 1) {
             HSD_TObjSetReflectionOffset(this->postFxU, this->postFxV);
         }
-        KartDriver_RenderTimed(this->driver.get(), 4, 1);
+        KartDriver_RenderTimed(this->driver.get(), KART_RENDER_KART, 1);
         KartItem_EndRenderOverride(this->tornado.get());
         if (this->kartType > 1) {
             HSD_TObjClearReflectionOffset();
         }
         KartItem_FlushRenderIfReady(this->tornado.get());
-        KartDriver_RenderTimed(this->driver.get(), 2, 1);
+        KartDriver_RenderTimed(this->driver.get(), KART_RENDER_TIRES, 1);
         KartItem_FlushPendingRender(this->tornado.get());
     }
     TornadoEffect_SubmitRender(this->tornado.get());
