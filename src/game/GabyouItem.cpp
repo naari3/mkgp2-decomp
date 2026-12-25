@@ -21,12 +21,18 @@
 struct GabyouReturnMatrix { float m[4][4]; };
 struct GabyouReturnTable { float value[11]; };
 extern "C" {
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_BEND_BY_VALUE
+#endif
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_LOCALY0_BY_VALUE
+#endif
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_PROBE_BY_VALUE
+#endif
+#include "game/Item.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 struct KartDriver;
-int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
-float KartFxParam_GetConst1p5(void *);
-void Item_DecayVelocityScalar(struct ItemObject *, float);
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 extern const GabyouReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 
 /* Complete ASM-derived flight/lock-on state machine. Ghidra unavailable.
@@ -34,44 +40,26 @@ extern const GabyouReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f
  * Vec value arguments use the native C++ ABI and compiler-owned copies.
  * Text and compiler-owned EH match the target exactly. */
 extern "C" {
-#ifdef __MWERKS__
-void Item_BendVelocityByGroundProbe(Vec *,Vec,float,float,float);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BendVelocityByGroundProbe(Vec *, Vec *, float, float, float);
 static inline void Item_BendVelocityByGroundProbe_ByValue(Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
-#ifdef __MWERKS__
-void KartDriver_TransformWorldToLocalY0(Vec *,Vec,struct KartDriver *);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_TransformWorldToLocalY0(Vec *, Vec *, struct KartDriver *);
 static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec world, struct KartDriver *kart) { KartDriver_TransformWorldToLocalY0(out, &world, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 struct SpriteSlot;
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-ItemObject *ItemObject_AllocGabyou();
-void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
-void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-void Item_AccelClampVelocity(ItemObject *,float,float);
-void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-void Item_DecayVelocityScalar(struct ItemObject *, float);
-int ItemCollision_Check(ItemObject *);
 #include "game/ItemAlias.h"
-void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 struct Vec;
-int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
-int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 #include "game/types/math_fns.h"
-int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #include "game/ItemFinish.h"
@@ -79,11 +67,8 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#ifdef __MWERKS__
-float Item_ProbeForwardGroundPitch(Vec,float,float,float);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
@@ -115,10 +100,6 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
 void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
-void Item_DecayVelocityScalar(struct ItemObject *, float);
-void ItemObject_DecrementCategoryBudget(ItemObject *);
 #ifdef __MWERKS__
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
 #else
@@ -239,8 +220,6 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
 
 /* Fall recovery state. Layouts describe only fields observed in this function. */
 extern "C" {
-void Item_DecayVelocityScalar(struct ItemObject *, float);
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
 void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 {
