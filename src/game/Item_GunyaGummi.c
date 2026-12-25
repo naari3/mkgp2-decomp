@@ -1,5 +1,6 @@
 /* ---- Item_GunyaGummi.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
@@ -412,8 +413,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
                 AnimStatePool_Free(w->anim);
             }
             w->anim = 0;
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-            Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
+            Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->anchor);
             Item_NextStep(self);
             return;
         case 2:

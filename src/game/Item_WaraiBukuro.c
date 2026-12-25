@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
@@ -393,8 +394,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->offset);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->offset);
                 Item_NextStep(self);
                 break;
             case 2:

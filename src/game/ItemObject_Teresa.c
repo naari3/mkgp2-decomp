@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -271,8 +272,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             case 1:
                 sub->launch = 0;
                 self->sprite.flags &= ~2;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
                 Item_NextStep(self);
                 break;
             case 2:

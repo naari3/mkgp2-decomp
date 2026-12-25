@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -422,8 +423,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             case 1:
                 item->sprite.animated = 1;
                 work->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, item, &work->anchor);
+                Item_DetachAndLaunch(item, 5.0f, 0.0f, &work->anchor);
                 Item_NextStep(item);
                 return;
             case 2:

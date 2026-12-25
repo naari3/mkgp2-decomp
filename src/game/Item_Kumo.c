@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -489,8 +490,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->offset);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->offset);
                 Item_NextStep(self);
                 break;
             case 2:

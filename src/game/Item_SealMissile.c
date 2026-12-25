@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteAnim.h"
@@ -635,8 +636,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
+                Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->anchor);
                 Item_NextStep(self);
                 break;
             case 2:

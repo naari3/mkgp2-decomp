@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
@@ -149,8 +150,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, -0.17453289f, self, &w->launchPos);
+                Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &w->launchPos);
                 Item_NextStep(self);
                 break;
             case 2:

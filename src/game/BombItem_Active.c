@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
@@ -151,8 +152,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+                Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
                 Item_NextStep(self);
                 break;
             case 2:

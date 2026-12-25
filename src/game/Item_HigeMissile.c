@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
@@ -210,8 +211,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
                 GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
             }
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-        Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
+        Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
         Item_NextStep(self);
         break;
     case 2:
