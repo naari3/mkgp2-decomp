@@ -326,15 +326,16 @@ static inline void GXTexCoord2f32(float s, float t) { GXWGFifo.f32 = s; GXWGFifo
 static inline void GXColor1u32(unsigned int c) { GXWGFifo.u32 = c; }
 
 extern "C" {
+/* .bss just ahead of this unit's section (docs/open_work.md, g_spriteProfileTimes) */
 extern float g_spriteProfileTimes[];
 }
 
 #include "game/types/SpriteHandle.h"
-extern "C" SpriteHandle g_SpriteHandlePool[];
+extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this file */
 #define POOL_ENTRY(i) (&g_SpriteHandlePool[i])
 
 extern "C" {
-extern int g_spriteHandleTypeCounts[];
+extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
 }
 
 #include "game/types/SpriteNode.h"
@@ -407,7 +408,7 @@ struct SpriteUVTable {
 extern "C" {
 void SpriteHandle_Begin2D(unsigned char posMode);
 #include "sysdolphin/baselib/state.h"
-extern SavedGXState g_spriteSavedGXState;
+extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
 void SpriteHandle_DrawDefault(SpriteHandle *h);
 }
 
