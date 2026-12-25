@@ -95,6 +95,16 @@ enum CardErrorNo {
     CARDERRNO_PRINTER = 54, /* CARDRW_ERR_PRINTER */
     CARDERRNO_SYSTEM = 55   /* CARDRW_ERR_SYSTEM */
 };
+/* Sci2Card_ClassifyStatusToCode: the boot check's reading of the reader
+ * status, CARDERRNO_* - 50 (the row of g_printerErrorLabels, plus one). */
+enum PrinterStatusCode {
+    PRINTERSTAT_OK = 0,
+    PRINTERSTAT_LINK = 1,    /* retries used up: E51 */
+    PRINTERSTAT_WRITE = 2,   /* E52 */
+    PRINTERSTAT_JAM = 3,     /* E53 */
+    PRINTERSTAT_PRINTER = 4, /* E54 */
+    PRINTERSTAT_SYSTEM = 5   /* anything else: E55 */
+};
 enum CardErrorTex {
     CARDERRTEX_JAM = 0x9A,
     CARDERRTEX_LINK = 0x9B,
