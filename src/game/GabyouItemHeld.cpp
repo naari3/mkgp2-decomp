@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTimer.h"
 #include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/GameIds.h"
@@ -742,10 +743,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         }
         break;
     }
-    if (context->timers[0]) --context->timers[0];
-    if (context->timers[1]) --context->timers[1];
-    if (context->timers[2]) --context->timers[2];
-    if (context->timers[3]) --context->timers[3];
+    ItemObject_TickTimers(context->timers);
 }
 }
 

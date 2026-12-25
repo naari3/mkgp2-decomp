@@ -1,6 +1,7 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
 #include "game/types/KartFxState.h"
+#include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/GameIds.h"
@@ -3676,10 +3677,7 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
         VfxSlot_SetPositionFromVec_ByValue(&payload->children[childIndex]->slot, payload->children[childIndex]->pos);
         VfxSlot_SetScaleUniform(payload->children[childIndex]->scale, &payload->children[childIndex]->slot);
     }
-    if (payload->timers[0]) --payload->timers[0];
-    if (payload->timers[1]) --payload->timers[1];
-    if (payload->timers[2]) --payload->timers[2];
-    if (payload->timers[3]) --payload->timers[3];
+    ItemObject_TickTimers(payload->timers);
 }
 
 void KartFx_Slot50_RingExplodeTick(DrawEffect *effect) {
@@ -4107,10 +4105,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
         }
         break;
     }
-    if (e->timers[0]) --e->timers[0];
-    if (e->timers[1]) --e->timers[1];
-    if (e->timers[2]) --e->timers[2];
-    if (e->timers[3]) --e->timers[3];
+    ItemObject_TickTimers(e->timers);
 }
 
 void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {

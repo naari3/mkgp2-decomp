@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/ItemTimer.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -1204,10 +1205,7 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
     Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
     DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 /* ---- Effect_DriftExplosion_Res7A_JointChain_Update (0x800C6F94) ---- */
@@ -1273,10 +1271,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
     effect->flags[0] = (signed char)(14.0f * effect->param[0]);
     if ((unsigned int)effect->flags[0] >= 15U) effect->flags[0] = 14;
     if (oldJoint != effect->flags[0]) VfxSlot_ResolveJoint(&effect->slot, g_driftExplosionJointNames[effect->flags[0]]);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 /* ---- Effect_Spark_Res72_Update (0x800C6DB4) ---- */
@@ -1312,10 +1307,7 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
     effect->vel.y -= 0.15f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 /* ---- Effect_TwoChild_Res8F_Update (0x800C6CB0) ---- */
@@ -1424,10 +1416,7 @@ void Effect_Burst_Res8F_Update(DrawEffect *effect) {
     effect->scale = Rand_RangeFloat(0.2f, 0.5f);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }
 
 void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
@@ -1460,10 +1449,7 @@ void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
         VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
         break;
     }
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
@@ -1500,8 +1486,5 @@ void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
     VfxSlot_SetRotationXYZFromVec_ByValue(&effect->slot, effect->rot);
     VfxSlot_SetScaleVec3(&effect->slot, effect->scale, effect->scale * effect->param[0], effect->scale);
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
 }

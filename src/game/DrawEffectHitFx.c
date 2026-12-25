@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
@@ -215,10 +216,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     if (effect->finished) {
         ReleaseSprayChildren(effect, group);
     } else {
-        if (group->timers[0]) --group->timers[0];
-        if (group->timers[1]) --group->timers[1];
-        if (group->timers[2]) --group->timers[2];
-        if (group->timers[3]) --group->timers[3];
+        ItemObject_TickTimers(group->timers);
     }
 }
 
@@ -448,10 +446,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     }
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
@@ -527,9 +522,6 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         scale = effect->scale;
         VfxSlot_SetScaleVec3(&effect->slot, scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
-    if (effect->timers[0]) --effect->timers[0];
-    if (effect->timers[1]) --effect->timers[1];
-    if (effect->timers[2]) --effect->timers[2];
-    if (effect->timers[3]) --effect->timers[3];
+    ItemObject_TickTimers(effect->timers);
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
