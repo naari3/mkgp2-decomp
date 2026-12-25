@@ -64,7 +64,7 @@ int g_podiumPropRefs;
 extern void __assert(const char *file, int line, const char *expr);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clNormal3D.h"
-extern float Sinf_LUT_Wrap(float deg);
+#include "game/LUT_Trig.h"
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXIdentity(Mtx m);
