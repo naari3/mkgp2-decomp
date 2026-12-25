@@ -16,6 +16,15 @@ struct BoomerangReturnState {
  * through the states in `state` / `step`; everything a kind needs beyond the
  * common header lives in `work`, whose layout each kind defines itself. */
 typedef struct ItemObject ItemObject;
+/* ItemObject::hitState. ItemObjectManager's pair test skips an item whose
+ * state is OFF, and marks both items of a hit HIT for that frame; the item
+ * code arms it (ACTIVE) once the item is out. */
+enum ItemHitState {
+    ITEMHIT_OFF = 0,
+    ITEMHIT_ACTIVE = 1,
+    ITEMHIT_HIT = 2
+};
+
 struct ItemObject {
     /* 0x000 */ signed char inUse;
     /* 0x001 */ unsigned char pad_001[0x3];
@@ -28,7 +37,7 @@ struct ItemObject {
     /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
     /* 0x080 */ unsigned char pad_080[0xC];
     /* 0x08C */ signed char hitPriority;  /* the lower one is pushed away */
-    /* 0x08D */ signed char hitState;  /* 2 = hit this frame */
+    /* 0x08D */ signed char hitState;  /* ITEMHIT_* */
     /* 0x08E */ char hitSource;  /* 1 = another item, 2 = a kart */
     /* 0x08F */ unsigned char pad_08F[0x1];
     /* 0x090 */ Vec hitImpulse;

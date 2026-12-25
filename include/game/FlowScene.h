@@ -26,9 +26,7 @@ void operator delete[](void *p) throw();
 
 extern "C" InputState *g_pInputState;
 
-static inline InputState *GetInput() {
-    return g_pInputState == 0 ? (InputState *)0 : g_pInputState;
-}
+#include "game/MenuInput.h"
 
 /* Owning pointer whose dtor deletes through the virtual dtor. */
 extern "C++" { /* includers may wrap this header in extern "C" */

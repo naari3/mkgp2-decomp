@@ -113,7 +113,6 @@ extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 #include "game/SpriteHandle.h"
-void *SceneCache_AcquireNormal(class SprScene *set, int id);
 void *SceneCache_AcquireModel(class SprScene *set, int id);
 void *SceneCache_AcquireACamera(class SprScene *set, int id);
 char *AmSys_GetInfo(void);
@@ -371,7 +370,6 @@ struct AttractScriptEntry {
 
 class clCSPartsSales2;
 
-void *clCSPartsSales_Create(int a);
 void clCSSceneAttract_DebugPrint(void);
 void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode);
@@ -578,10 +576,8 @@ int CreditMgr_GetCreditCount(int);
 void CreditMgr_SetActiveSlot(int);
 void SetLocalPcbRole(int);
 void SetResourceLoadingFlag(int);
-void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
-void *clCSPartsExplain_Create(void);
 
 }
 
@@ -1327,11 +1323,11 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
 #define COURSE_DRAW(id, flags, x, y, a) \
     this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
 
-extern "C" void *clCSPartsExplain_Create(void);
-extern "C" void *SceneCache_AcquireNormal(SprScene *set, int id);
+extern "C" clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
+extern "C" clNormal3D *SceneCache_AcquireNormal(SprScene *set, int id);
 extern "C" void *SceneCache_AcquireModel(SprScene *set, int id);
 extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
-extern "C" void *clCSPartsSales_Create(int a);
+extern "C" clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
@@ -1521,7 +1517,7 @@ inline void clCSPartsExplain::Update() {
     }
     this->cam = (clACamera *)SceneCache_AcquireACamera(this->cache, this->phase);
     this->lobjs = (LObjList *)SceneCache_AcquireModel(this->cache, this->phase);
-    this->scene = (clNormal3D *)SceneCache_AcquireNormal(this->cache, this->phase);
+    this->scene = SceneCache_AcquireNormal(this->cache, this->phase);
 
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->phaseT);
@@ -1899,7 +1895,7 @@ inline void clCSPartsSales::Update() {
     }
     this->cam = (clACamera *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
     this->lobjs = (LObjList *)SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
-    this->scene = (clNormal3D *)SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->scene = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
         CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
         CamAnim_Tick((CourseCamAnim *)this->cam);
@@ -3681,13 +3677,13 @@ void clCSSceneAttract::Update() {
             break;
         case 2:
             if (firstLoop) {
-                scene = (clTaskInterface *)clCSPartsSales_Create(0);
+                scene = clCSPartsSales_Create(0);
             } else {
-                scene = (clTaskInterface *)clCSPartsSales_Create(1);
+                scene = clCSPartsSales_Create(1);
             }
             break;
         case 3:
-            scene = (clTaskInterface *)clCSPartsExplain_Create();
+            scene = clCSPartsExplain_Create();
             break;
         case 4:
             if (table[index].arg == 1 && course != 0 && course != 3) {
@@ -3885,7 +3881,7 @@ clCSPartsSales::clCSPartsSales(int a)
         clNormal3D *o;
         SceneCache_AcquireACamera(list, g_salesCameraKeys[j].id);
         SceneCache_AcquireModel(list, g_salesCameraKeys[j].id);
-        if ((o = (clNormal3D *)SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
+        if ((o = SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
@@ -3895,7 +3891,7 @@ clCSPartsSales::clCSPartsSales(int a)
     PreloadItemResources(0x39);
     PreloadItemResources(8);
 }
-extern "C" void *clCSPartsSales_Create(int a) {
+extern "C" clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
@@ -3963,8 +3959,8 @@ extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsig
     set->scenes.push_back(entry);
     return entry.obj;
 }
-extern "C" inline void *SceneCache_AcquireNormal(SprScene *set, int id) {
-    return SceneCache_Acquire(set, id, 0);
+extern "C" inline clNormal3D *SceneCache_AcquireNormal(SprScene *set, int id) {
+    return (clNormal3D *)SceneCache_Acquire(set, id, 0);
 }
 clCSPartsExplain::clCSPartsExplain()
 {
@@ -4007,13 +4003,13 @@ clCSPartsExplain::clCSPartsExplain()
     SceneCache_AcquireModel(cache, 12);
     {
         clNormal3D *o;
-        if ((o = (clNormal3D *)SceneCache_AcquireNormal(cache, 10)) != 0) {
+        if ((o = SceneCache_AcquireNormal(cache, 10)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if ((o = (clNormal3D *)SceneCache_AcquireNormal(cache, 11)) != 0) {
+        if ((o = SceneCache_AcquireNormal(cache, 11)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if ((o = (clNormal3D *)SceneCache_AcquireNormal(cache, 12)) != 0) {
+        if ((o = SceneCache_AcquireNormal(cache, 12)) != 0) {
             clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
@@ -4029,7 +4025,7 @@ clCSPartsExplain::clCSPartsExplain()
         }
     }
 }
-extern "C" void *clCSPartsExplain_Create(void)
+extern "C" clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void)
 {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
@@ -4065,7 +4061,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     ClSound_SetAttractMode(1);
     switch (mode) {
     case 0:
-        scene = (clTaskInterface *)clCSPartsSales_Create(1);
+        scene = clCSPartsSales_Create(1);
         break;
     case 1:
         Frame_PostDrawOverlay();
@@ -4089,7 +4085,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
         scene = (clTaskInterface *)clCSPartsPlayDemo_Create(arg);
         break;
     case 6:
-        scene = (clTaskInterface *)clCSPartsExplain_Create();
+        scene = clCSPartsExplain_Create();
         break;
     }
 }

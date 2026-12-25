@@ -46,7 +46,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         DebugPrintf("Cancel !!\n");
         return;
     }
-    strncpy(name, get_title_name_global(GetRankLog()), 0x200);
+    strncpy(name, get_title_name_global(RankLog_Get()), 0x200);
     Tween_Set(slide.get(), 7, 320.0f, 0.0f);
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;

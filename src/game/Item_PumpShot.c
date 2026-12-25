@@ -160,7 +160,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_BendVelocityByGroundProbe(&self->velocity, (float *)&bendPos, self->rotation.y, speedCap, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         posCopy = self->position;
         ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
@@ -194,7 +194,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
             }
         }
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         sePos = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos, 0);
         self->state = ITEM_STATE_REACT;
@@ -219,9 +219,9 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == 2) {
+    if ((int)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if ((int)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             sePos4 = self->position;
@@ -238,7 +238,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -252,7 +252,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         return;
@@ -261,7 +261,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     ItemTracker_ReleaseLock(self);
-    self->hitState = 0;
+    self->hitState = ITEMHIT_OFF;
     self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
@@ -281,7 +281,7 @@ void Item_Tick_PumpShot(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x99);
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
@@ -324,7 +324,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
 
 #include "game/AnimState.h"
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *);
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);

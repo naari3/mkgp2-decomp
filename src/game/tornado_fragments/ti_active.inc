@@ -7,9 +7,9 @@ extern void DrawEffect_ItemHitBurst_Spawn();
 extern short ItemAlias_HitRemapLookup();
 extern unsigned char ItemObject_RaycastWallStub();
 extern void SoundMgr_PlaySE_Positional();
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
-extern void SpriteSlot_SetScale(void *, float);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 #include "game/clGame.h"
 

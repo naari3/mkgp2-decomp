@@ -69,7 +69,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         SpriteSlot_InitLoop(&self->sprite, 0x61);
         w->active = 1;
         self->hitPriority = 1;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         ItemHitRegistry_AddEntry(self);
@@ -78,7 +78,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
@@ -106,7 +106,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
@@ -115,7 +115,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
@@ -124,9 +124,9 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
@@ -138,7 +138,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
         } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0x87, self->position, 0);
             SpriteSlot_Container_Free(self);
         }

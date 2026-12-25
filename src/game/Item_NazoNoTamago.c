@@ -144,7 +144,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             sub->timers[0] = 900;
             ItemHitRegistry_AddEntry(self);
@@ -190,7 +190,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (hit == 1) {
                 sub->directHit = 1;
             } else {
@@ -214,9 +214,9 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
@@ -241,7 +241,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 }
             } else {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
@@ -250,7 +250,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (ItemHitRegistry_RemoveEntry(self, (int)sub->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             ItemObject_DecrementCategoryBudget(self);
             SpriteSlot_Container_Free(self);
         }
@@ -310,7 +310,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         {
             /* Outcome of the egg (0 = direct hit, 1 = hit and explosion,
              * 2 = item): in battle the fixed sequence, in turn. */

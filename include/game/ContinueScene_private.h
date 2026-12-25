@@ -66,9 +66,7 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-static inline clRankLog *GetRankLog() {
-    return g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
-}
+#include "game/singleton/RankLog.h"
 
 static inline bool IsNoCredit() {
     if (CreditMgr_GetPlayState(0) == 3) {

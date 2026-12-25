@@ -35,9 +35,7 @@ float Tween_GetValue(clCounterInterface *fader);
 void DebugPrintf(const char *fmt, ...);
 }
 
-static inline clRankLog *GetRankLog() {
-    return g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
-}
+#include "game/singleton/RankLog.h"
 
 #include "game/types/clCDispInterface.h"
 

@@ -7,8 +7,8 @@ extern void SoundMgr_PlaySE_Positional();
 #endif
 extern void SoundMgr_PlaySE_WithChannel();
 extern void SoundMgr_StopSE_OrSpecial();
-extern void SpriteSlot_InitNonLoop();
-extern void SpriteSlot_SetJointVisibilityByName();
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetPositionFromVec();
 extern void SpriteSlot_SetRotationQuatFromVec();
 extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);

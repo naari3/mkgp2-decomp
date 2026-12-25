@@ -64,7 +64,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             if (ITEM(sub, i) != 0) {
                 ItemTracker_AcquireLock(ITEM(sub, i));
                 ItemTracker_SetTrackPhase(ITEM(sub, i), 1);
-                ITEM(sub, i)->hitState = 1;
+                ITEM(sub, i)->hitState = ITEMHIT_ACTIVE;
                 ITEM(sub, i)->sprite.castShadow = 1;
                 WORK(ITEM(sub, i))->timers[0] = 0;
             }
@@ -108,7 +108,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
                         WORK(n)->target = sub->hitKart;
                     }
                     ItemTracker_ReleaseLock(ITEM(sub, j));
-                    ITEM(sub, j)->hitState = 0;
+                    ITEM(sub, j)->hitState = ITEMHIT_OFF;
                     ITEM(sub, j)->sprite.animated = 0;
                 }
             }
@@ -132,7 +132,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             WORK(ITEM(sub, i))->timers[0]--;
         }
 
-        if ((signed char)ITEM(sub, i)->hitState == 2) {
+        if ((signed char)ITEM(sub, i)->hitState == ITEMHIT_HIT) {
             for (j = 0; j < 3; j++) {
                 if (ITEM(sub, j) != 0) {
                     if ((signed char)ITEM(sub, i)->hitSource == 1) {
@@ -152,7 +152,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
                         }
                     }
                     ItemTracker_ReleaseLock(ITEM(sub, j));
-                    ITEM(sub, j)->hitState = 0;
+                    ITEM(sub, j)->hitState = ITEMHIT_OFF;
                     ITEM(sub, j)->sprite.animated = 0;
                 }
             }
@@ -222,7 +222,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
                     }
                 }
                 ItemTracker_ReleaseLock(ITEM(sub, j));
-                ITEM(sub, j)->hitState = 0;
+                ITEM(sub, j)->hitState = ITEMHIT_OFF;
                 ITEM(sub, j)->sprite.animated = 0;
             }
         }
@@ -315,7 +315,7 @@ void Item_Tick_BananaTrain(ItemObject *self)
                 SpriteSlot_InitNonLoop(&ITEM(sub, i)->sprite, 0x96);
                 ITEM(sub, i)->sprite.flags = 4;
                 ITEM(sub, i)->hitPriority = 3;
-                ITEM(sub, i)->hitState = 0;
+                ITEM(sub, i)->hitState = ITEMHIT_OFF;
             }
         }
         self->state = ITEM_STATE_ACTIVE;

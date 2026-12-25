@@ -452,7 +452,7 @@ int clGameTimeAttack::Update()
     clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_sceneTransitionTimer > 0 && --g_sceneTransitionTimer == 0) {
         SetSyncTarget(0x2d);
-        void *stats = TitleStats();
+        void *stats = RankLog_Get();
         if (stats) TitleStats_FinalizeRace_PlayCountThenTitle(stats);
         return 13;
     }
@@ -489,7 +489,7 @@ int clGameTimeAttack::Update()
             if (KartMovement_GetCurrentItemId(render) != -1) {
                 if (!(g_carObjects[0])->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
-                        clRankLog *stats = TitleStats();
+                        clRankLog *stats = RankLog_Get();
                         if (stats) stats->OnPlayerVictory(GetDisplayBufferIndex(), 0);
                         (g_carObjects[0])->ApplyBoost(5, 3.0f);
                         --g_taBoostItemsLeft;
@@ -621,7 +621,7 @@ int clGameTimeAttack::Update()
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount((g_carObjects[0])->GetDriver()->coins);
-    TransitionEffect_Tick(Transition());
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         hud->ShowFinalLap();
@@ -648,7 +648,7 @@ int clGameTimeAttack::Update()
                     }
                 }
             } else if (g_ccClass == CCCLASS_100 && rank < 3) (&g_playerData)->IncStreak();
-            clRankLog *stats = TitleStats();
+            clRankLog *stats = RankLog_Get();
             if (stats) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
                 stats->CaptureRoundContext(rank, g_totalRaceTime);
@@ -666,7 +666,7 @@ int clGameTimeAttack::Update()
                 WeatherSystem_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(lapBanner);
             } else WeatherSystem_OnLap();
-            clRankLog *stats = TitleStats();
+            clRankLog *stats = RankLog_Get();
             if (stats) stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             g_lapChangePending = 0;
         }
@@ -678,7 +678,7 @@ int clGameTimeAttack::Update()
         }
     }
     hud->FrameUpdate();
-    clItemBoxManager_Update(ItemBoxMgr());
+    clItemBoxManager_Update(ItemBoxManager_Get());
     if (g_weatherSystem) g_weatherSystem->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;

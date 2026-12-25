@@ -667,10 +667,7 @@ unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
 void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
 #include "game/Terrain.h"
-}
-static inline struct clRankLog *CoinRankLog()
-{
-    return SINGLETON_INSTANCE(g_rankLog);
+#include "game/singleton/RankLog.h"
 }
 static inline void CoinFill(CoinSpawn *table, int mode)
 {
@@ -730,7 +727,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     }
     if (g_coinRowCount == 0) goto fail;
     {
-        struct clRankLog *log = CoinRankLog();
+        struct clRankLog *log = RankLog_Get();
         if (log) RankLog_UpdateTechnicalFlag(log, g_coinRowCount);
     }
     g_coinRows = (Coin *)AllocArray(g_coinRowCount * sizeof(Coin));

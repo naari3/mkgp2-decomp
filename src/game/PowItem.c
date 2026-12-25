@@ -50,7 +50,7 @@ extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotX(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotY(float angle, float *mtx, float *dst);
 extern void Mtx44_Translate(float *mtx, float *dst, float *pos);
-extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 /* --- extern decls: callees used only by TickActive --- */
 extern float AngleStepForward_OrSnap(float current, float target, float step);
@@ -328,7 +328,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             sub->timers[0] = 0x384;
             sub->timers[1] = 0;
@@ -373,7 +373,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.5f;
             self->velocity.z *= 0.5f;
@@ -391,7 +391,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             PowItem_DropChildren(sub);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -437,9 +437,9 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 ItemTracker_SetTrackPhase(sub->child, 1);
             }
         }
-        if (self->hitState == 2) {
+        if (self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             fx = sub->effect;
             if (fx != 0) {
                 fx->finished = 1;
@@ -578,7 +578,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             PowItem_DropChildren(sub);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -587,7 +587,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (sub->effect != 0) {
                 DrawEffect_Free(sub->effect);
             }
@@ -624,7 +624,7 @@ void PowItem_Update(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.matrixEnabled = 1;
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = ITEM_STEP_SETUP;
         /* fallthrough */
@@ -667,7 +667,7 @@ void PowItem_Update(ItemObject *self)
         Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
         posCopy = self->position;
         Mtx44_Translate(mtx, mtx, (float *)&posCopy);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mtx);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, (float (*)[4])mtx);
     }
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;

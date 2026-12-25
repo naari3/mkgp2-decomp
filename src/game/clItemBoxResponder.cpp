@@ -1,6 +1,7 @@
 #include "game/singleton.h"
 
 #include "game/types/clItemBoxResponder.h"
+#include "game/singleton/ItemBoxManager.h"
 
 extern "C" {
 extern struct clItemBoxManager *g_itemBoxManager;
@@ -33,16 +34,16 @@ float *clItemBoxResponder::GetBoundPosVec3() {
 }
 
 clItemBoxResponder::~clItemBoxResponder() {
-    if (SINGLETON_INSTANCE(g_itemBoxManager) != 0) {
-        clItemBoxManager_UnregisterResponder(SINGLETON_INSTANCE(g_itemBoxManager), this);
+    if (ItemBoxManager_Get() != 0) {
+        clItemBoxManager_UnregisterResponder(ItemBoxManager_Get(), this);
     }
 }
 
 clItemBoxResponder::clItemBoxResponder(float *pos) {
     boundPos = pos;
     cmdTimer = 0;
-    if (SINGLETON_INSTANCE(g_itemBoxManager) == 0) {
+    if (ItemBoxManager_Get() == 0) {
         return;
     }
-    clItemBoxManager_RegisterResponder(SINGLETON_INSTANCE(g_itemBoxManager), this);
+    clItemBoxManager_RegisterResponder(ItemBoxManager_Get(), this);
 }

@@ -32,7 +32,7 @@ void CoinRows_DrawTimed();
 void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 }
 
-static inline clItemBoxManager *BoxManager() { return g_itemBoxManager == 0 ? 0 : g_itemBoxManager; }
-static inline struct clScreenEffect *Transition() { return g_screenEffect == 0 ? 0 : g_screenEffect; }
+#include "game/singleton/ItemBoxManager.h"
+#include "game/singleton/ScreenEffect.h"
 
 #endif

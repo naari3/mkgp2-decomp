@@ -40,9 +40,7 @@ static inline void DeleteSprite(Sprite *&s) {
     }
 }
 
-static inline InputState *GetInput() {
-    return g_pInputState == 0 ? (InputState *)0 : g_pInputState;
-}
+#include "game/MenuInput.h"
 
 #include "game/types/clSceneInterface.h"
 

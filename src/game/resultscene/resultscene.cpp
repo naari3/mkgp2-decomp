@@ -226,7 +226,7 @@ void clAccoladeTask::Update() {
     if (!soundStarted) {
         if (SoundMgr_Play(sound)) soundStarted = 1;
     }
-    bool pressed = PopupInput_Get()->held == 1;
+    bool pressed = MenuInput_Get()->held == 1;
     switch (stage) {
     case 0: {
         unsigned int c = (unsigned char)(int)(255.0f * (1.0f - timer / 30.0f));

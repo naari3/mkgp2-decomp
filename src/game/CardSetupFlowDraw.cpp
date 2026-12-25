@@ -90,7 +90,7 @@ extern "C" {
 extern const int g_cardFadeFrames;
 }
 static inline void SetInput(unsigned char enabled) {
-    InputState *in = GetInput();
+    InputState *in = MenuInput_Get();
     in->enabled = enabled;
     in->held = 0;
     in->edge = 0;
@@ -185,7 +185,7 @@ void CardEntry_Draw(SetupReceipt *);
 }
 void clRsCard::Update() {
     if (!this->done) {
-        InputState *input = GetInput();
+        InputState *input = MenuInput_Get();
         switch (this->state) {
         case 0: Initial(); break;
         case 2:
@@ -273,7 +273,7 @@ void clRsCard::Result() {
             FlowSceneList *list = this->list.get();
             list->Add((clMnTaskInterface *)new clRsCardT1, 0);
             this->state = 6;
-        } else if ((int)g_playerData.cardState == 2) {
+        } else if ((int)g_playerData.cardState == CARDVER_CURRENT) {
             this->state = 13;
         } else {
             PlayerData *player = &g_playerData;
@@ -343,7 +343,7 @@ void clRsCard::Initial() {
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = 3;
         }
-    } else if ((int)g_playerData.cardState != 2) this->state = 12;
+    } else if ((int)g_playerData.cardState != CARDVER_CURRENT) this->state = 12;
     else if (Sci2Card_GetUnpackStatusCode() == 5) {
         if (Sci2Card_GetReceiptTestFlag()) {
             FlowSceneList *list = this->list.get();
@@ -370,13 +370,13 @@ static inline int IsAsciiKeyboard() {
 void clRsCard::Destroy() { delete this; }
 extern "C" clRsCard *clRsCard_Create() { return new clRsCard; }
 clRsCard::~clRsCard() {
-    if (GetInput()) SetInput(0);
+    if (MenuInput_Get()) SetInput(0);
     delete name;
     list->KillAll();
 }
 clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
     state(0), selection(0), name(0), kart(new FlowPanel), receipt(0) {
-    if (GetInput()) SetInput(1);
+    if (MenuInput_Get()) SetInput(1);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new NameEntry(IsAsciiKeyboard());
     kart->showBg = 1;
@@ -388,7 +388,7 @@ void clRsCardT1::Draw() {
 }
 
 void clRsCardT1::Update() {
-    InputState *input = GetInput();
+    InputState *input = MenuInput_Get();
     switch (this->phase) {
     case 0:
         if (!CardSession_IsRwStarted()) DebugPrintf(g_rsCardWaitPrinterMsg);

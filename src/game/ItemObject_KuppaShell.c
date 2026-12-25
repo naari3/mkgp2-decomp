@@ -178,7 +178,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             w->timers[0] = 600;
             w->timers[2] = 0;
@@ -217,7 +217,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             KuppaShell_StopRollSE(w);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -230,9 +230,9 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         if (w->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             KuppaShell_StopRollSE(w);
             self->state = ITEM_STATE_REACT;
@@ -248,7 +248,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 Item_BounceOffWall(0.5f, 0.0f, self, n, 0xCB, 3);
             } else {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 KuppaShell_StopRollSE(w);
                 self->state = ITEM_STATE_REACT;
@@ -275,7 +275,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             KuppaShell_StopRollSE(w);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -284,7 +284,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             KuppaShell_StopRollSE(w);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -333,7 +333,7 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 4;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:

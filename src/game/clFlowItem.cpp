@@ -167,7 +167,7 @@ static inline Sprite *GroupSprite(void *group) { return ((SpriteAnimHandle *)gro
 static inline int RefillItem(int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     const int (*items)[10] = g_itemGridIds;
     return items[row][column];
@@ -178,7 +178,7 @@ static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
 static inline int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
 }
@@ -337,7 +337,7 @@ static inline int ChoiceItem(RefillChoice *self) {
     int row = self->row;
     int column = self->column;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return g_itemGridIds[row][column];
 }
@@ -377,7 +377,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
 static inline int ChoiceItemRC(int row, int column) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return g_itemGridIds[row][column];
 }
@@ -399,6 +399,7 @@ extern void SetSyncTarget(int id);
 
 #include "game/types/clFlowItem.h"
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 
 static inline void ItemMsg_Destroy(void) {
     if (g_flowCardFader != 0) {
@@ -410,7 +411,7 @@ static inline void ItemMsg_Destroy(void) {
 static inline InputState *GetInput(void) {
     /* inverted-cond spelling: false arm (li 0) lays out first, matching the
      * target's bne-to-value branch shape */
-    return SINGLETON_INSTANCE(g_pInputState);
+    return MenuInput_Get();
 }
 
 /* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
@@ -494,7 +495,7 @@ static inline void ItemSel_Ready(ItemSelectState *sel) {
 static inline int ChoiceCharacter() {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     return character;
 }
 RefillChoice::RefillChoice() {
@@ -555,7 +556,7 @@ void RefillChoice::Update() {
         }
         phase = 0;
     } else {
-        InputState *input = SINGLETON_INSTANCE(g_pInputState);
+        InputState *input = MenuInput_Get();
         horizontal = input->dir;
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(this);
@@ -703,7 +704,7 @@ ItemGridState::ItemGridState() {
 }
 
 extern "C" void ItemGrid_Update(ItemGridState *self) {
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = MenuInput_Get();
     switch (self->phase) {
     case 0: break;
     case 1:
@@ -725,7 +726,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
     case 2: {
         float alpha = self->groups[3]->sprite->alpha;
         int textAlpha = (int)(255.0f * alpha);
-        int direction = SINGLETON_INSTANCE(g_pInputState)->dir;
+        int direction = MenuInput_Get()->dir;
         if (self->automatic) {
             alpha = 0.0f;
             direction = 1;
@@ -888,7 +889,7 @@ ItemSelectState::ItemSelectState() {
    int idx=row*11+col;
    long character=g_characterId;
    unsigned int resource=0x1422;
-   if(character<0)character=0;if(character>=13)character=0;
+   if(character<0)character=0;if(character >= CHARA_COUNT)character=0;
    int index;
    if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
    if(player->unlockFlags[index]==1)resource=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
@@ -946,7 +947,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     int m;
     int q;
     if (self->doneFlag == 1) return;
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = MenuInput_Get();
     PlayerData *playerData = &g_playerData;
     switch (self->phase) {
     case 0: break;

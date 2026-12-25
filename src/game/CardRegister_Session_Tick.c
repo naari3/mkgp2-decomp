@@ -19,7 +19,7 @@ void CardRegister_Session_Tick(void)
     if (g_cardRegisterWaitRw == 1 && !card_rw_state_machine_short()) {
         return;
     }
-    if (g_playerData.cardState != 2) {
+    if (g_playerData.cardState != CARDVER_CURRENT) {
         return;
     }
     if (++g_registerReceiptStep == 5) {

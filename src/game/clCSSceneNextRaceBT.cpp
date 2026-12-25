@@ -38,7 +38,7 @@ void clCSSceneNextRaceBT::Update() {
     bool pressed;
     InputState *in;
     float t = PcbSyncTable_LookupValueByState(g_localPcbRole);
-    in = GetInput();
+    in = MenuInput_Get();
     pressed = in->held == 1;
     if (state >= 1) {
         if (pressed == 1) {
@@ -139,7 +139,7 @@ void clCSSceneNextRaceBT::Update() {
                 g_continueAsBattleGuest = 0;
             }
             waiter->BeginClose();
-            clRankLog *log = GetRankLog();
+            clRankLog *log = RankLog_Get();
             if (log) {
                 RankLog_OnRoundComplete(log);
                 log->ResetRaceStagingState();
@@ -297,7 +297,7 @@ static SpriteBox *MakeTitle(ResCtrl *rc) {
 }
 
 void NetJoinPopup::Update() {
-    InputState *in = GetInput();
+    InputState *in = MenuInput_Get();
     bool pressed = in->held == 1;
     switch (state) {
     case 0:
@@ -391,8 +391,8 @@ NetJoinPopup::NetJoinPopup() {
     for (int i = 0; i < 3; i++) {
         boxes[i]->Cull();
     }
-    if (GetRankLog()) {
-        (GetRankLog())->ResetRaceStagingState();
+    if (RankLog_Get()) {
+        (RankLog_Get())->ResetRaceStagingState();
     }
     SetPcbSub(0);
 }

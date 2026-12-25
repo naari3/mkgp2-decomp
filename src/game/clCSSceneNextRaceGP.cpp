@@ -25,19 +25,15 @@ extern clRankLog *g_rankLog;
 #include "game/PlayStats.h"
 }
 
-static inline InputState *GetInput() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
 
-static inline clRankLog *GetRankLog() {
-    return SINGLETON_INSTANCE(g_rankLog);
-}
 
 #include "game/types/clSceneInterface.h"
 #include "game/RankLog.h"
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
+#include "game/MenuInput.h"
+#include "game/singleton/RankLog.h"
 
 struct clCSSceneNextRaceGP : clSceneInterface {
     int state;
@@ -60,7 +56,7 @@ static void NextRaceGP_CountFrame(float *time)
 }
 
 void clCSSceneNextRaceGP::Update() {
-    bool pressed = GetInput()->held == 1;
+    bool pressed = MenuInput_Get()->held == 1;
     if (done == 1) {
         return;
     }
@@ -113,9 +109,9 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     if (g_ccClass == CCCLASS_150) {
         g_cc150RaceCount++;
     }
-    if (GetRankLog()) {
-        RankLog_OnRoundComplete(GetRankLog());
-        (GetRankLog())->ResetRaceStagingState();
+    if (RankLog_Get()) {
+        RankLog_OnRoundComplete(RankLog_Get());
+        (RankLog_Get())->ResetRaceStagingState();
     }
     PlayStats_IncPlayCount();
 }

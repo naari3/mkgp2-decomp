@@ -300,10 +300,10 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     pack = 0;
     memcpy(copy, raw, 0x45);
     if (self->cardState >= 0) {
-        if (self->cardState == 2) {
+        if (self->cardState == CARDVER_CURRENT) {
             pack = new Bitpack(g_cardFieldLayout, 0x49, copy, 0);
             if (bitpack_get_used_bytes(pack) <= 0x45) result = card_unpack(self, pack, publish);
-        } else if (self->cardState == 1 || self->cardState == 0) {
+        } else if (self->cardState == CARDVER_LEGACY_1 || self->cardState == CARDVER_LEGACY_0) {
             CardData_InitDefaults(&legacy, 1);
             result = card_unpack_legacy_dispatch(&legacy, raw, 0);
             if (result == 0) DebugPrintf(messages + 0x19E0);

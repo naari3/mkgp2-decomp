@@ -846,6 +846,7 @@ extern struct clDrawManager *g_drawManager;
 
 #include "game/cLNormal3DWrap.h"
 #include "game/SoundMgr_SE.h"
+#include "game/singleton/DrawManager.h"
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -860,7 +861,7 @@ static inline void RenderIfUnmasked(VfxSlot *self)
         void *manager;
         if (self->alpha <= 0.0f) return;
         cLNormal3DWrap_Slot_GetOrLoadJointTransform(self->slot, &position);
-        manager = SINGLETON_INSTANCE(g_drawManager);
+        manager = DrawManager_Get();
         clDrawMan_AddSorted_DepthRange(manager, (void (*)(void *))EffectVfx_KartChild_SetRotQuatAndRender,
                                        self, position.x, position.y, position.z, 0.0f);
         break;

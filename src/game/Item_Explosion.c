@@ -95,7 +95,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitPriority = 1;
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
         EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_SpawnerSwarm);
         if (EFFECT) {
@@ -154,7 +154,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             }
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             if (hit != 4) {
@@ -171,9 +171,9 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 Vec3_Scale(0.2f, &self->velocity, &self->velocity);
@@ -189,7 +189,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         }
         if (ItemHitRegistry_RemoveEntry(self, (int)w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             EFFECT->finished = 1;
             EFFECT = 0;
             SpriteSlot_Container_Free(self);

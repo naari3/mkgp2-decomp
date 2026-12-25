@@ -164,6 +164,8 @@ void *memset(void *p, int c, unsigned long n);
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
+#include "game/singleton/ScreenEffect.h"
+#include "game/singleton/DrawManager.h"
 extern float g_raceTimeRemaining;
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
@@ -307,7 +309,7 @@ void clCGamePC::Draw()
         return;
     }
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         this->scene->DebugFlush();
         SceneFog_Apply();
@@ -318,16 +320,16 @@ void clCGamePC::Draw()
         BiribiriDrawObstacles(this->obstacles);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         this->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
     this->hud->DrawAll();
-    TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
     HSD_StateInvalidate(0x7f);
 }
 int clCGamePC::Update()
@@ -404,7 +406,7 @@ int clCGamePC::Update()
     this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
     this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
     this->hud->FrameUpdate();
-    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
+    TransitionEffect_Tick(ScreenEffect_Get());
     if (this->finished) {
         if (this->resultTimer == 0) {
             int time;

@@ -38,6 +38,7 @@ int GetDisplayBufferIndex(void);
 #include "game/FlowGpPleaseItemInfo.h"
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->SetAlpha(tracks[0].value);
@@ -63,7 +64,7 @@ clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(37);
     active = 0; timer = 0; next = -1;
     SetupBgSprites(0);
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    InputState *input = MenuInput_Get();
     input->enabled = 1; input->held = 0; input->edge = 0;
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = 320.0f; sprite->y = 240.0f;
@@ -119,7 +120,7 @@ clFlowGpPlease::~clFlowGpPlease() {
     for (GpNodeList::iterator it = list.begin(); it != list.end(); ++it) {
         delete *it;
     }
-    InputState *input = GetInput();
+    InputState *input = MenuInput_Get();
     input->enabled = 0;
     input->held = 0;
     input->edge = 0;
@@ -178,7 +179,7 @@ int clFlowGpPlease::Poll() {
     int character;
     int slot;
     if (next != -1) return next;
-    InputState *input = GetInput();
+    InputState *input = MenuInput_Get();
     unsigned char pressed = input->held == 1;
     ++timer;
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
@@ -200,7 +201,7 @@ int clFlowGpPlease::Poll() {
         g_rendererGateFlag = 1;
         g_playerData.variant = g_characterId;
         next = 42;
-        InputState *input = GetInput(); input->enabled = 0; input->held = 0; input->edge = 0;
+        InputState *input = MenuInput_Get(); input->enabled = 0; input->held = 0; input->edge = 0;
     }
     return next;
 }
