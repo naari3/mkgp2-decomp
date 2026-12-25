@@ -28,33 +28,17 @@
 /* --- extern decls: callees referenced from C bodies --- */
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
+#include "game/Item.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
-extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-extern struct ItemObject *ItemObject_AllocGabyou(void);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
-extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
-extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
-extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
-extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
-extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
-extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
-extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
@@ -115,7 +99,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel.x, &sub->anchor.x, (int *)(&sub->timers[0]));
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, (unsigned int *)&sub->timers[0]);
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:
@@ -256,7 +240,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 Item_FreeAndClear(&sub->child);
-                Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor.x);
+                Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
@@ -338,8 +322,8 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->homing = 0;
             localVel = self->velocity;
             localPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                            (float *)&localPos, (float *)&localVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            &localPos, &localVel);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -364,7 +348,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
+        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             Item_HitOff(self);
             Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0xcb, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
