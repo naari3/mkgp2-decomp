@@ -663,7 +663,7 @@ void GXGetViewportv(float *);
 extern unsigned int g_spriteCachedTexSlots[];
 extern ResEntry g_spriteResSlots[600];
 extern int g_spriteResRefCounts[600];
-void DisplayBuffers_Reset(void);
+#include "game/DisplayBuffer.h"
 #include "game/LUT_Trig.h"
 signed char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *x, float *y);
