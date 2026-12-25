@@ -4395,11 +4395,7 @@ C_REGION_END
  * the static initializer follows it (types/StrippedHeaderFunction.h). */
 #define STRIPPED_HEADER_FUNCTION clGame_StrippedHeaderFunction
 #include "game/types/StrippedHeaderFunction.h"
-class clGame : public teSingleton<clGame> {
-public:
-    clGame();
-    virtual ~clGame();
-};
+#include "game/types/clGame.h"
 static inline void SetDefaultCourseParams(void);
 C_REGION_BEGIN
 /* ==== RaceContext_EnsureSingleton.c ==== */

@@ -113,4 +113,10 @@ extern int g_syncCupId;
 }
 #endif
 
+#if defined(__cplusplus) && !defined(CLGAME_OWNER)
+/* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
+extern "C++" { class clGame; }
+extern "C" clGame *g_clGameInstance;
+#endif
+
 #endif /* GAME_CLGAME_H */

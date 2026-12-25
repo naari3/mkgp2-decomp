@@ -78,6 +78,7 @@ void AcLib_DisableCoinInput();
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
 #include "game/clGame.h"
+#include "game/types/clGame.h"
 #include "game/TCPConn.h"
 void Sci2Card_Shutdown();
 void InputMgr_Shutdown();
@@ -131,7 +132,6 @@ unsigned char g_backupBufferCopyEnabled = 1;
 #define SAFE (1.0f / 60.0f)
 extern BootVI HSD_VIData;
 BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
-extern void *g_clGameInstance;
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
@@ -278,7 +278,6 @@ struct BootTextBuffer {
     BootTextBuffer() { field4=0; field8=0; width=11; height=14; field0=0; }
 };
 extern "C" BootTextBuffer *g_bootTextBuffer;
-struct BootShutdownObject { virtual void Destroy(int); };
 
 static inline unsigned char BootState_IsDue(void)
 {
@@ -354,7 +353,7 @@ static inline void Shutdown()
     g_bootTextChars=0;
     PlayStats_ShutdownStub();
     Backup_Shutdown();
-    if (g_clGameInstance) ((BootShutdownObject *)g_clGameInstance)->Destroy(1);
+    delete g_clGameInstance;
     g_clGameInstance=0;
     AcLib_Shutdown();
     char *tail=(char *)OSGetArenaHi()-256;
