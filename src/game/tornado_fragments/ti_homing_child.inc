@@ -6,7 +6,6 @@ static inline void Tornado_SetBusPosition(float *v, float x, float y, float z)
     v[2] = z;
 }
 
-#pragma exceptions on
 void Tornado_HomingChildTick(ItemObject *self)
 {
     Vec kartPos;
@@ -45,4 +44,3 @@ void Tornado_HomingChildTick(ItemObject *self)
         SpriteSlot_Container_Free(self);
     }
 }
-#pragma exceptions reset

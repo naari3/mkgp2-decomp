@@ -41,7 +41,6 @@ static const char tornadoHeldJoint3[] = "tornado_item_tornado_item3_joint";
 #include "src/game/tornado_fragments/ti_homing_child.inc"
 #include "game/ItemStateInline.h"
 
-#pragma exceptions on
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
 {
     switch (self->step) {

@@ -13,7 +13,6 @@ extern "C" {
 extern const float g_handlePromptX, g_handlePromptY;
 extern const float g_pedalPromptX, g_pedalPromptY;
 
-#pragma exceptions on
 
 void MnPromptPair::CloseHandle() {
     if (this->handle) {

@@ -5,7 +5,6 @@
  * constants pooled) first, then inlined into TornadoLaunch_Tick and dropped. */
 extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
 
-#pragma exceptions on
 static void TornadoLaunch_Tether(ItemObject *self, ItemWorkCommon *work)
 {
     switch (self->step) {
@@ -100,4 +99,3 @@ static inline void TornadoLaunch_FadeOut(ItemObject *self, ItemWorkCommon *work)
     Slow(self);
 }
 
-#pragma exceptions reset

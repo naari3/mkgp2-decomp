@@ -13029,6 +13029,14 @@ are JvsInput.cpp now. So a small function that stays a call can also mean a file
 boundary: look at whether it, its neighbours and their data sit at the end of
 the unit's ranges.
 
+`#pragma exceptions on` in a unit whose flag is off: compile the unit once with
+the pragmas removed and `-Cpp_exceptions on`, and compare the section sizes. If
+.extab and extabindex keep theirs, it is the unit's flag (12-25: bitpack.c,
+MnPromptPair, BiribiriLand, TornadoFlight, TornadoItem, main.c). If the flag adds
+tables (ShadowBillboard, Tachometer, RivalRun, ItemAliasSprite, TextRenderer_Draw,
+texconfig, BananaTriple, LampTester, extlib), some functions with calls really have
+none, so the unit still joins files of two settings.
+
 PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
 (GrantMilageItem) is not expanded either; its lines stand in Construct.
 

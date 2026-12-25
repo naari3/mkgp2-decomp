@@ -13,7 +13,6 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 #include "game/clGame.h"
 
-#pragma exceptions on
 void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 {
     Vec probes[2];
@@ -317,4 +316,3 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         break;
     }
 }
-#pragma exceptions reset

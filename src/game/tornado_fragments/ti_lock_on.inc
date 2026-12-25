@@ -8,7 +8,6 @@ extern short ItemAlias_HitRemapLookup();
 
 #include "game/clGame.h"
 
-#pragma exceptions on
 void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
 {
     Vec pos;
@@ -142,4 +141,3 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         break;
     }
 }
-#pragma exceptions reset
