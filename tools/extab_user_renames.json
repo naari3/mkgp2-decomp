@@ -8140,10 +8140,10 @@
     "@73": "@eti_800290F0"
   },
   "src/game/ItemSelectAllowed.c": {
-    "@128": "lbl_803DC504",
-    "@129": "lbl_803DC518",
     "@130": "@etb_8001CAAC",
-    "@131": "@eti_8002AD70"
+    "@131": "@eti_8002AD70",
+    "@128": "lbl_803DC504",
+    "@129": "lbl_803DC518"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
     "IsRunning__6SpriteFv": "SpriteAnim_IsPlaying2",
