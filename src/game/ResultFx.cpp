@@ -38,7 +38,6 @@ extern "C" {
 inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
-extern const char *Course_GetTexture(int cup, int line, int lang); /* CourseTables.c returns void *; this unit reads it as a string */
 #include "game/types/str_fns.h"
 
 extern void clMnPedalSprTask_Close(void *self); /* with clMnBackTask.h in place of this copy the unit does not build the same */

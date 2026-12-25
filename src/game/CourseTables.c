@@ -605,7 +605,7 @@ int Chara_GetIconId(int id) {
 #include "game/BootDispatcher.h"
 #include "game/SpriteGroupCreate.h"
 
-void *Course_GetTexture(int course, int kind, int lang)
+const char *Course_GetTexture(int course, int kind, int lang)
 {
     int idx;
     const CourseTexRow *row;
