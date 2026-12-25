@@ -7100,6 +7100,13 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
   (53 places in 16 HUD units). As an inline taking the handle, every
   place changes: the handle (`sprites[i]`) is read once instead of twice.
+- Not foldable either: the `#ifdef __MWERKS__` by-value extern blocks of
+  Item_ProbeLateralGroundPitch / Item_ProbeForwardGroundPitch /
+  Item_RenderHandheldByCharacter in eleven item units. Replaced by the
+  game/byvalue/ header (whose helper copies the Vec and passes its
+  address), every one of those units changes: under MWCC these units
+  pass the struct by value to the extern directly, and that is the code
+  the target has.
 - A new inline header should declare the few functions it calls rather
   than include their owner header: many item units keep by-value
   declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
