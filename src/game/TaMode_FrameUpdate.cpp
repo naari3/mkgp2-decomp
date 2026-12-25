@@ -192,7 +192,7 @@ void HitMessageOverlay_Destroy(void);
 void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);
 #include "game/CalcSoundDirection.h"
-void SceneDrawList_Reset(void);
+#include "game/SceneDrawList.h"
 void clRom_PurgeAll(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/teSingleton.h"

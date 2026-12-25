@@ -133,7 +133,7 @@ extern struct InputManager *GetInputManager(void);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
 #include "game/BootDispatcher.h"
 extern void DrawManager_GetOrCreate(void);
-extern void DMAChannelManager_Init(void);
+#include "game/SceneDrawList.h"
 extern void SoundChannels_ClearAll(void);
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
@@ -320,7 +320,6 @@ static const char *s_testCourseJointNames[10] = {
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
 extern void ClRomTable_PurgeAll(void);
-extern void SceneDrawList_Reset(void);
 extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
