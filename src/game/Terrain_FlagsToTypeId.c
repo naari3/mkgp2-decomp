@@ -5,7 +5,7 @@
 #include "game/types/TerrainTypeEntry.h"
 #include "game/clGame.h"
 
-TerrainTypeEntry g_terrainTypeTable[9] = {
+TerrainTypeEntry g_terrainTypeTable[9] __attribute__((aligned(32))) = {
     { 3, 1 },
     { 0x24, 3 },
     { 0x40, 4 },

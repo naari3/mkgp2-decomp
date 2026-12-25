@@ -19,7 +19,7 @@ extern "C" {
  * .data start on a 32-byte boundary (0x803F7780). */
 extern unsigned char g_kartItemFlashImage[] __attribute__((aligned(32)));
 /* The flash material: a 128x128 CMPR image and its HSD descriptors. */
-BuiltinImageDesc g_kartItemFlashImageDesc = {
+BuiltinImageDesc g_kartItemFlashImageDesc __attribute__((aligned(32))) = {
     g_kartItemFlashImage, 128, 128, 0xE, 0, 0.0f, 0.0f
 };
 BuiltinTObjDesc g_kartItemFlashTObjDesc = {

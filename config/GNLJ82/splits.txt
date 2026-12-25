@@ -345,7 +345,7 @@ game/KartItemRender.cpp:
 	extab       start:0x80007564 end:0x800075FC
 	extabindex  start:0x80020708 end:0x800207EC
 	.text       start:0x80056388 end:0x80056CB0
-	.data       start:0x803F7780 end:0x803F9880
+	.data       start:0x803F776C end:0x803F9880
 	.sdata2     start:0x806D28A8 end:0x806D28C8
 
 game/TornadoEffect.c:
@@ -957,7 +957,7 @@ game/Terrain_FlagsToTypeId.c:
 	extabindex  start:0x80022394 end:0x800223A0
 	.text       start:0x800A51F8 end:0x800A5578
 	.rodata     start:0x80322120 end:0x80322188
-	.data       start:0x8040F100 end:0x8040F148
+	.data       start:0x8040F0E8 end:0x8040F148
 	.bss        start:0x805D2B40 end:0x805D2F40
 	.sdata2     start:0x806D48B0 end:0x806D4908
 
@@ -3195,7 +3195,7 @@ game/NamCamFlow.cpp:
 	extabindex  start:0x80028D24 end:0x80028E44
 	.text       start:0x801F2B70 end:0x801F4EB0
 	.rodata     start:0x803BDF20 end:0x803BE6BC
-	.data       start:0x804E52C0 end:0x804E53B0
+	.data       start:0x804E52B4 end:0x804E53B0
 	.sdata      start:0x806D0010 end:0x806D0050
 	.sbss       start:0x806D1960 end:0x806D1968
 
@@ -3230,7 +3230,7 @@ game/G2DLoad.cpp:
 	extabindex  start:0x80028F1C end:0x8002906C
 	.text       start:0x801F6BD0 end:0x801F8A34
 	.ctors      start:0x802E8934 end:0x802E8938
-	.rodata     start:0x803BEDC0 end:0x803BF0A0
+	.rodata     start:0x803BEDB0 end:0x803BF0A0
 	.data       start:0x804E5518 end:0x804E5590
 	.bss        start:0x806796F0 end:0x80679748
 	.sdata      start:0x806D00A0 end:0x806D00C0
@@ -5043,7 +5043,7 @@ musyx/runtime/hw_aramdma.c:
 
 musyx/runtime/hw_dolphin.c:
 	.text       start:0x802BB460 end:0x802BB9B0
-	.data       start:0x804F9160 end:0x804FB020
+	.data       start:0x804F9150 end:0x804FB020
 	.bss        start:0x806CAF10 end:0x806CCF80
 	.sdata      start:0x806D0C70 end:0x806D0C78
 	.sbss       start:0x806D2080 end:0x806D20B0

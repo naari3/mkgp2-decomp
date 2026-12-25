@@ -12182,6 +12182,11 @@ declare it `__attribute__((aligned(32)))` and start its unit's split at the
 gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
 later by its storage in the same unit, align the storage (CupRoundTable,
 clYokome). Check with `objdump -h` that the section says `2**5`.
+The same holds for initialised data: dtk's `pad_*` objects in
+`auto_*_data` / `auto_*_rodata` units (`grep auto_ build/GNLJ82/config.json`)
+that are zero and end on a 32-byte boundary went away the same way on
+12-25 (KartItemRender, Terrain_FlagsToTypeId, G2DLoad, hw_dolphin's
+dspSlave; NamCamFlow's array was already aligned, only its split moved).
 
 ## Order of a unit's .rodata under `-inline deferred -rostr` (lane 1, 2026-12-25, DListUtil)
 
