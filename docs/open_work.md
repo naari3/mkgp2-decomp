@@ -157,6 +157,17 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | order tables (text / data / extab entries) | 336 | 336 | 0 | 5 | 108 | 219 | 9 | 0 | 0 | clCSSceneAttract.cpp 192, car.cpp 108, KartMovement.cpp 27, clEzMenu.cpp 6, clMnPopup.cpp 3 |
 | fakematch marks (comments) | 63 | 63 | 0 | 48 | 23 | 13 | 22 | 2 | 3 | clCSSceneAccoladeTA.cpp 3, clNormal3D.cpp 3, NamCamFlow.cpp 2, PCBCheck.c 2, RivalRun.cpp 2 |
 
+Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 12:00Z), by why:
+SDK functions (mtx, GX, OS; about 160): the SDK headers include libc/stdio.h
+and friends, which need the MSL headers that game units are built without
+(adding `-i` for MSL to a unit is a configure.py change per unit, untried);
+owners below 0x801D0000 (about 110, lanes 1 and 2); operator new/delete and
+memset/memcpy (about 60, same MSL reason); the rest disagree with the owner
+header on a type (`int` handle against `void *`, two names for one struct)
+and go one at a time, as MilageItem/CoinMilestone and clNameDisp's context did.
+Owner headers that are C++ only (ItemAliasSprite.h pulls `<memory>`) cannot
+take C users.
+
 The lbl_ names of compiler-made data stay by rule (no name in the original).
 The lbl_ names of real data outside src/game are musyx chorus_fx.c's asm
 labels (original asm, 25). Offsets outside src/game are the SDK's own
