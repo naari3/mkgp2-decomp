@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/SceneFog.h"
+#include "game/DrawManagerFrame.h"
 #include "game/clGameMain.h"
 #include "game/clItemBoxManager.h"
 #include "game/types/clItemBoxManager.h"
@@ -861,8 +862,7 @@ void clGameSingle::Draw()
         g_carObjects[0]->Render(0);
         CoinRows_DrawTimed();
         clItemBoxManager_Draw(ItemBoxManager_Get());
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         this->environment->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
         TransitionEffect_RenderPass(ScreenEffect_Get(), 3);

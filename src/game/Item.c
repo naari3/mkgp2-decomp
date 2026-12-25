@@ -626,7 +626,7 @@ extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
 signed char effect, const Vec *normal);
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
 const Vec *normal);
-extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
+#include "game/ItemObjectManager.h"
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
 {
 Vec soundPosition;
@@ -713,7 +713,6 @@ item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
 #include "game/types/Float3.h"
-extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 #include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
@@ -1752,8 +1751,7 @@ JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_
 }
 
 /* ==== game/ItemObject_AllocGabyou.c (0x800dc418) ==== */
-extern ItemObject *ItemObject_AllocFromPool(void (*update)(void));
-extern void ItemObject_NullTick(void);
+extern void ItemObject_NullTick(struct ItemObject *self);
 ItemObject *ItemObject_AllocGabyou(void)
 {
 ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);

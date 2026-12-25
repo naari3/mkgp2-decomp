@@ -22,6 +22,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
@@ -179,8 +180,7 @@ void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
 void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
-void HSD_TObjSetReflectionOffset(float u, float v);
-void HSD_TObjClearReflectionOffset(void);
+#include "sysdolphin/baselib/tobj.h"
 int CObj_GetInterest(clCamera *cam, void *out);
 int CObj_GetEyePosition(clCamera *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
@@ -1446,8 +1446,7 @@ inline void clCSPartsExplain::Draw() {
         Object_RenderJObjTree(this->scene, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         if (this->t < 300.0f) {
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         }
@@ -1766,8 +1765,7 @@ inline void clCSPartsSales::Draw() {
         Object_RenderJObjTree(this->scene, 7);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         if (this->flare != 0) {
             this->flare->Draw();
         }
@@ -2983,8 +2981,7 @@ void clCSPartsSales2::Draw() {
             }
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(DrawManager_Get());
-            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            DrawManager_FlushFrame();
             this->objs[this->mode]->End();
             HSD_LObjDeleteCurrentAll(0);
         }

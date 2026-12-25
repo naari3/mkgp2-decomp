@@ -22,11 +22,11 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *ka
 #include "game/ItemAlias.h"
 struct Vec;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-extern ItemObject *ItemObject_AllocFromPool(void *update);
+#include "game/ItemObjectManager.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemStateInline.h"
-extern unsigned int CourseInteractMover_Update[];
-extern unsigned int KartAttachedSpin_Update[];
+extern void CourseInteractMover_Update(struct ItemObject *self);
+extern void KartAttachedSpin_Update(struct ItemObject *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 #ifdef __MWERKS__
 extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float a, float b);
@@ -37,7 +37,6 @@ static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec p
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
-extern void SpriteSlot_Container_Free(struct ItemObject *self);
 
 #define ITEM(sub, i) ((sub)->items[i])
 #define WORK(o) ((ItemWorkCommon *)(o)->work)

@@ -15,7 +15,7 @@ extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
 #include "game/SpriteSlot.h"
 extern double sin(double);
 
-extern void ItemObject_NullTick(void);
+extern void ItemObject_NullTick(struct ItemObject *self);
 
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
 #pragma exceptions on

@@ -268,7 +268,6 @@ extern "C" CoinSpawn *g_coinChallengeCoinSets[3][2] = {
 };
 
 #include "game/types/Vec3.h"
-struct SpriteHandle;
 
 #include "game/types/HsdObj.h"
 
@@ -301,8 +300,8 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
-void SpriteHandle_DrawSingleLayer(int);
 void HSD_StateInvalidate(int);
+#include "game/SpriteHandle.h"
 
 /* Update */
 #include "game/clGame.h"
@@ -312,25 +311,20 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
-void SpriteLayer_SetResource(void *, int);
 #include "game/SpriteGroupCreate.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-void SpriteHandle_SetPos(void *, float, float);
-void SpriteHandle_RecomputeCull(void *);
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"
 
 /* destructor */
 #include "game/BootDispatcher.h"
-void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
-void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 
 /* constructor */
@@ -360,7 +354,7 @@ struct CICar {
 
 /* Coin counter sprites: [4] tens digit, [5] ones digit. */
 struct CoinIcons {
-    SpriteHandle *icons[9];
+    int icons[9];
     unsigned char exiting;
     float slide;
     CoinIcons(int goal);
@@ -389,9 +383,6 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/ItemObjectManager.h"
 #include "game/singleton/ScreenEffect.h"
 extern "C" {
-unsigned char PreloadResource(int id);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
 }
 
 /* Last in .text (0x802151C8), so first under -inline deferred. */
@@ -402,43 +393,43 @@ CoinIcons::CoinIcons(int n) {
     ResCtrl rc;
     rc.resId = 0x14B9;
     rc.Show(g_coinChallengeHudPos[0], g_coinChallengeHudPos[1], 1.0f);
-    icons[0] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[0] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C6;
     rc.Show(g_coinChallengeHudPos[2], g_coinChallengeHudPos[3], 1.0f);
-    icons[1] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[1] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C8;
     rc.Show(g_coinChallengeHudPos[4], g_coinChallengeHudPos[5], 1.0f);
-    icons[2] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[2] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C5;
     rc.Show(g_coinChallengeHudPos[6], g_coinChallengeHudPos[7], 1.0f);
-    icons[3] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[3] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14BA;
     rc.Show(g_coinChallengeHudPos[8], g_coinChallengeHudPos[9], 1.0f);
-    icons[4] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[4] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14BA;
     rc.Show(g_coinChallengeHudPos[10], g_coinChallengeHudPos[11], 1.0f);
-    icons[5] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[5] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = 0x14C4;
     float s = 0.8f;
     rc.Show(g_coinChallengeHudPos[12], g_coinChallengeHudPos[13], 1.0f);
     rc.SetScale(s);
-    icons[6] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[6] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = n / 10 + 0x14BA;
     rc.Show(g_coinChallengeHudPos[14], g_coinChallengeHudPos[15], 1.0f);
     rc.SetScale(0.6f);
-    icons[7] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[7] = SpriteHandle_CreateDefault(&rc, 0);
     ResCtrl_Clear(&rc);
     rc.resId = n % 10 + 0x14BA;
     rc.Show(g_coinChallengeHudPos[16], g_coinChallengeHudPos[17], 1.0f);
     rc.SetScale(0.6f);
-    icons[8] = (SpriteHandle *)SpriteHandle_CreateDefault(&rc, 0);
+    icons[8] = SpriteHandle_CreateDefault(&rc, 0);
     exiting = 0;
     slide = 0.0f;
 }
@@ -543,7 +534,7 @@ static inline void SetCoinIcons(CoinIcons *sprites, int shown) {
 }
 
 static inline void UpdateCoinIcons(CoinIcons *sprites) {
-    SpriteHandle **cursor;
+    int *cursor;
     int i;
     if (sprites->exiting != 0) {
         if (sprites->slide >= 1.0f) goto sprites_done;

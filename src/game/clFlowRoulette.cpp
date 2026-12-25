@@ -11,6 +11,7 @@
    defined below in reverse address order. The weak FlowChildOwner dtor
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
+#define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #include "game/ItemDisplay.h"
 #include "game/SpriteAnimParamBlock.h"
 #include "game/TextRenderer_Draw.h"
@@ -45,16 +46,10 @@ extern PlayerData g_playerData;
 
 
 
-unsigned char PreloadResource(int id);
+#include "game/SpriteHandle.h"
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
 
 
-void ResCtrl_Clear(ResCtrl *);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-void SpriteHandle_SetCornerAlpha(int, int);
-void SpriteHandle_RecomputeCull(int h);
-void SpriteHandle_Destroy(int h);
 
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
@@ -69,7 +64,6 @@ int Item_GetTier(int);
 void UI_PlaySeDecide(void);
 void UI_PlaySeClSound4D();
 void UI_PlaySeToggle(int);
-void SpriteHandle_ResetAll();
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */

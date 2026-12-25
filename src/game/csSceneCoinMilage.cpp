@@ -202,8 +202,8 @@ static inline void SetInput(unsigned char en) {
     in->edge = 0;
 }
 
-static inline unsigned int PackColor(int r, int g, int b, int a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
+static inline unsigned int PackColor(int r, int g, int b, unsigned char a) {
+    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
 }
 
 #include "game/CoinMilageFadeTrack.h"
@@ -920,28 +920,10 @@ void ItemWnd::Open() {
     }
     }
 }
-/* fakematch (pragma): opt_propagation off opt_lifetimes off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * Measured 12-24 without the pragmas: 27 lines, all in the two fade cases.
- * The target starts both colours from one constant (`li r4, -0x100;
- * mr r5, r4`) and puts the alpha byte into each with its own rlwimi.
- * Writing the label as `(labelColor & 0xFFFFFF00u) | (unsigned char)a`
- * gives the two rlwimi (15 lines left; the same expression as the text
- * colour is merged into one). What is left is the copy: the constant is
- * always propagated into a second li, whether the start is a chained
- * assignment, two statements, initializers, PackColor(0xFF, 0xFF, 0xFF, 0)
- * or set inside a one-pass loop; a signed or long label is worse (65).
- * Later the same day: with the start held in an enum-typed local (`enum
- * FadeBase { FADE_WHITE = 0xFFFFFF00 }; FadeBase base = FADE_WHITE;` and
- * both colours set from it) the code as written here needs no
- * opt_propagation pragma: 6 lines are left, the same 6 as with only
- * opt_lifetimes on. The trace shows them: when the text colour is
- * reassigned its new value starts from a fresh `LI -256` and not from a
- * copy of the old register, so the label's `MR` becomes an `LI` too.
- * With lifetimes off the text colour stays one register and RLWIMI works
- * in place on it. */
-#pragma opt_propagation off
-#pragma opt_lifetimes off
+/* The colour with its alpha byte replaced. */
+static inline unsigned int WithAlpha(unsigned int color, int alpha) {
+    return (color & 0xFFFFFF00u) | (alpha & 0xFF);
+}
 void ItemWnd::ShowItem() {
     float f = 0.0f;
     bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;
@@ -1021,15 +1003,17 @@ void ItemWnd::ShowItem() {
         break;
     }
     case 1: {
-        unsigned int textColor, labelColor;
-        labelColor = textColor = 0xFFFFFF00;
+        /* const, so that both colours start as copies of one register */
+        const unsigned int white = 0xFFFFFF00;
+        unsigned int textColor = white;
+        unsigned int labelColor = white;
         float alpha = timer / 15.0f;
         SetItemSprites(this, alpha);
         f = alpha;
         int a = (int)(255.0f * f);
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
-        labelColor |= a & 0xFF;
-        textColor = (textColor & 0xFFFFFF00u) | (a & 0xFF);
+        labelColor = (labelColor & 0xFFFFFF00u) | (unsigned char)a;
+        textColor = WithAlpha(textColor, a);
         texts[4].color = textColor;
         texts[5].color = textColor;
         texts[6].color = textColor;
@@ -1050,15 +1034,16 @@ void ItemWnd::ShowItem() {
         }
         break;
     case 3: {
-        unsigned int textColor, labelColor;
-        labelColor = textColor = 0xFFFFFF00;
+        const unsigned int white = 0xFFFFFF00;
+        unsigned int textColor = white;
+        unsigned int labelColor = white;
         float alpha = 1.0f - timer / 10.0f;
         SetItemSprites(this, alpha);
         f = alpha;
         int a = (int)(255.0f * f);
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
-        labelColor |= a & 0xFF;
-        textColor = (textColor & 0xFFFFFF00u) | (a & 0xFF);
+        labelColor = (labelColor & 0xFFFFFF00u) | (unsigned char)a;
+        textColor = WithAlpha(textColor, a);
         texts[4].color = textColor;
         texts[5].color = textColor;
         texts[6].color = textColor;
@@ -1085,8 +1070,6 @@ void ItemWnd::ShowItem() {
         PreviewModel_Queue(kart, 5);
     }
 }
-#pragma opt_propagation on
-#pragma opt_lifetimes on
 void ItemWnd::ShowTicket() {
     bool pressed = GetInput()->held == 1;
     switch (sub) {

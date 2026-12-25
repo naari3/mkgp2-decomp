@@ -1,5 +1,6 @@
 /* ---- ItemObject_NullTick.c ---- */
-void ItemObject_NullTick(void) {
+struct ItemObject;
+void ItemObject_NullTick(struct ItemObject *self) {
 }
 
 /* ---- ItemAlias.c ---- */

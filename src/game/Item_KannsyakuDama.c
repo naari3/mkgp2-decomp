@@ -320,7 +320,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimers(sub->timers);
 }
 
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
+extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
 extern char g_kansakuPurpleJointName[];
 
 void Item_Tick_KannsyakuDama(ItemObject *self)
@@ -352,7 +352,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
             self->sprite.animated = 1;
             if (w->launch == 1) {
                 for (i = 0; i < 5; i++) {
-                    o = ItemObject_AllocFromPool((void (*)())Item_KannsyakuDama_PieceTick);
+                    o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {
                         o->variant = (signed char)i;
                         *(unsigned char *)&o->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */

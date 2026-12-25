@@ -1,6 +1,7 @@
 /* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
 #define CLMENUINPUT_CONSTRUCTED
 #include "game/types/KartModelFiles.h"
+#include "game/DrawManagerFrame.h"
 #include "game/types/EffectHandle.h"
 #include "game/Scene3D.h"
 #include "game/ClRomTable_PurgeAll.h"
@@ -1700,8 +1701,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             Object_RenderJObjTree(demo->effect, 7);
             demoVfx->Draw();
             particles->Draw();
-            clDrawMan_EndFrame_NoOp(DrawManager_Get());
-            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            DrawManager_FlushFrame();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
             defeatDemo->scene->Render();
@@ -1717,8 +1717,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             env->RenderObjects_Timed();
             env->RenderSubsystemPass2_Timed();
             demoVfx->Draw();
-            clDrawMan_EndFrame_NoOp(DrawManager_Get());
-            clDrawMan_Buckets_Dispatch(DrawManager_Get());
+            DrawManager_FlushFrame();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
             scene->Render();
@@ -1749,8 +1748,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         this->koopa->Draw();
         DrawEffect_TickAndCull();
         this->demoVfx->Draw();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         this->env->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
         TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
@@ -1773,8 +1771,7 @@ extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
         SceneFog_Apply();
         self->demoVfx->Draw();
         self->particles->Draw();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         self->defeatDemo->scene->Render();
     }
 }

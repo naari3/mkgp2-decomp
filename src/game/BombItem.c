@@ -328,7 +328,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     }
 }
 
-extern void DrawEffect_NoopUpdate(void);
+#include "game/DrawEffectPool.h"
 
 void BombExplosion_InitOrDestroy(ItemObject *self)
 {
@@ -340,7 +340,7 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
         self->released = 0;
         self->kind = 0x53;
         self->sprite.cls = 0x9B;
-        work->fx[0] = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         if (work->fx[0] != 0) {
             VfxSlot_BindResource(&work->fx[0]->slot, 0x4F);
             VfxSlot_SetMatrixSourceEnabled(&work->fx[0]->slot, 1);
@@ -349,7 +349,7 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
             work->fx[0]->slot.visible = 0;
         }
         for (i = 1; i < 4; i++) {
-            work->fx[i] = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+            work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->fx[i] != 0) {
                 VfxSlot_BindResource(&work->fx[i]->slot, 0x8A);
                 VfxSlot_SetMatrixSourceEnabled(&work->fx[i]->slot, 1);

@@ -35,7 +35,7 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { Vfx
 
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 
-extern void DrawEffect_NoopUpdate(DrawEffect *self);
+#include "game/DrawEffectPool.h"
 
 double atan2(double, double);
 

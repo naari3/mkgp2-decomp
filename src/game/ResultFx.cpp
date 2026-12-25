@@ -1,4 +1,5 @@
 extern "C" {
+#define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteAnimParamBlock.h"
 #include "game/SpriteGroupCreate.h"
@@ -27,9 +28,7 @@ typedef float Mtx[3][4];
 
 extern "C" {
 #include "game/clGame.h"
-extern unsigned char PreloadResource(int id);
-extern int ReleaseResource(int id);
-extern void SpriteHandle_Destroy(int h);
+#include "game/SpriteHandle.h"
 }
 
 #include "game/types/InputPlayer.h"
@@ -39,16 +38,11 @@ extern void SpriteHandle_Destroy(int h);
 inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
-extern unsigned char SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 extern const char *Course_GetTexture(int cup, int line, int lang);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 
 extern void clMnPedalSprTask_Close(void *h);
-extern void SpriteHandle_SetScale(int h, float x, float y);
-extern void SpriteHandle_SetCornerAlpha(int h, int a);
-extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-extern void SpriteHandle_RecomputeCull(int h);
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/types/BackupData.h"

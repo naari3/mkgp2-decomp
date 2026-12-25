@@ -6,6 +6,7 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
 #include "game/Terrain.h"
@@ -46,12 +47,7 @@ clCGameDemoYI::clCGameDemoYI() {
     tornado = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    SetResourceLoadingFlag(0);
-    DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    DemoScene_InitManagers();
     scene = new clACamera(g_demoYIDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_demoYIDatName, 0);
@@ -101,14 +97,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     delete normal;
     delete tornado;
     delete driver;
-    ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
-    ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
-    SetResourceLoadingFlag(0);
-    clRom_PurgeAll();
+    DemoScene_ReleaseManagers();
 }
 
 int clCGameDemoYI::Update() {
@@ -182,8 +171,7 @@ void clCGameDemoYI::Draw() {
         CoinRows_DrawTimed();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

@@ -8,7 +8,7 @@
 #include "game/types/ModelDesc.h"
 
 
-typedef struct Tev Tev;
+typedef struct HSD_TExp HSD_TExp;
 
 extern HSD_JObjInfo hsdJObj;
 extern MObjClassView hsdMObj;
@@ -21,13 +21,8 @@ extern void hsdInitClassInfo(void *, void *, const char *, const char *, unsigne
 extern void *HSD_JObjLoadJoint(void *);
 extern void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shapeAnim);
 extern void HSD_JObjAddChild(void *, void *);
-extern Tev *HSD_TExpCnst(unsigned char *, int, int, void *);
-extern Tev *HSD_TExpTev(void *);
-extern void HSD_TExpOrder(Tev *, int, int);
-extern void HSD_TExpColorOp(Tev *, int, int, int, int);
-extern void HSD_TExpColorIn(Tev *, int, Tev *, int, int, int, Tev *, int, Tev *);
-extern void HSD_TExpAlphaOp(Tev *, int, int, int, int);
-extern void HSD_TExpAlphaIn(Tev *, int, Tev *, int, int, int, Tev *, int, Tev *);
+#include "sysdolphin/baselib/texp.h"
+extern void HSD_TExpOrder(HSD_TExp *, int, int);
 extern void __assert(const char *file, int line, const char *cond);
 
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
@@ -90,12 +85,12 @@ void MObj1_ClassInit(void) {
 }
 
 void *MObj1_TEVStateInit(MObjView *self, void *arg, void **list) {
-    Tev *parent = g_modelMObjClassInfo.setupTev(self, arg, list);
+    HSD_TExp *parent = g_modelMObjClassInfo.setupTev(self, arg, list);
     /* the word at 0x20 is the address of the owning MJObj's rgba */
-    Tev *color = HSD_TExpCnst((unsigned char *)self->ext.owner, 1, 0, list);
-    Tev *result;
-    Tev *alpha = HSD_TExpCnst((unsigned char *)self->ext.owner + 3, 6, 0, list);
-    result = HSD_TExpTev(list);
+    HSD_TExp *color = HSD_TExpCnst((unsigned char *)self->ext.owner, 1, 0, (HSD_TExp **)list);
+    HSD_TExp *result;
+    HSD_TExp *alpha = HSD_TExpCnst((unsigned char *)self->ext.owner + 3, 6, 0, (HSD_TExp **)list);
+    result = HSD_TExpTev((HSD_TExp **)list);
     HSD_TExpOrder(result, 0, 4);
     HSD_TExpColorOp(result, 1, 0, 1, 1);
     HSD_TExpColorIn(result, 1, parent, 7, 0, 1, color, 1, parent);

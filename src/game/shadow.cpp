@@ -59,8 +59,7 @@ typedef struct SRViewingRect {
 } SRViewingRect;
 #include "sysdolphin/baselib/cobj.h"
 void HSD_CObjGetUpVector(HSD_CObj *cobj, Vec *out);
-void HSD_StartRender(int pass);
-void HSD_EndRender(void);
+#include "sysdolphin/baselib/initialize.h"
 void HSD_MtxGetTranslate(void *mtx, Vec *out);
 void HSD_ShadowInit(HSD_Shadow *shadow);
 void HSD_ShadowStartRender(HSD_Shadow *shadow);
