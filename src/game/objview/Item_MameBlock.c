@@ -349,8 +349,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         case 0:
             switch (self->subStep) {
             case 0:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                Item_BeginFadeIn(self);
+                Item_ShowFadingIn(self);
                 self->subStep++;
                 break;
             case 1:

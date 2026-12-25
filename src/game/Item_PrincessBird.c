@@ -149,8 +149,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case 0:
             Item_StartSpriteAnim(self, 2);
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            Item_BeginFadeIn(self);
+            Item_ShowFadingIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, -0.6108651f, 1.0f, self, 1);

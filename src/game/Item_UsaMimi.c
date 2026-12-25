@@ -268,8 +268,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
             switch (self->subStep) {
             case 0:
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                Item_BeginFadeIn(self);
+                Item_ShowFadingIn(self);
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.7925262f, 1.5f, self, 1);

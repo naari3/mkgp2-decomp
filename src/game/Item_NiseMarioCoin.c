@@ -192,8 +192,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 
     switch (self->subStep) {
     case 0:
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        Item_BeginFadeIn(self);
+        Item_ShowFadingIn(self);
         sub->phase = 0.0f;
         self->subStep++;
     case 1:

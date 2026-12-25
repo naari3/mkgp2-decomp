@@ -218,8 +218,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
-            Item_BeginFadeIn(item);
+            Item_ShowFadingIn(item);
             item->subStep++;
         case 1:
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
