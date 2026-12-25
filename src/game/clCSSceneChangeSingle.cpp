@@ -46,7 +46,7 @@ struct clCSSceneChangeSingle : clSceneInterface {
     void Draw();
 };
 
-extern "C" clCSSceneChangeSingle *clCSSceneChangeSingle_Create(void) {
+extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) {
     return new clCSSceneChangeSingle;
 }
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {

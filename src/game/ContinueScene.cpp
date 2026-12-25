@@ -398,7 +398,7 @@ clRsContinue00::~clRsContinue00() {
     ItemDisplay_GetOrCreate()->Hide();
 }
 
-extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
+extern "C" clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
 
 void clRsContinue00::Update() {

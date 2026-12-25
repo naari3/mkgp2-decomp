@@ -265,7 +265,7 @@ void clCSSceneNextRaceBT::Destroy() {
     delete this;
 }
 
-extern "C" clCSSceneNextRaceBT *clCSSceneNextRaceBT_Create(void) {
+extern "C" clSceneInterface *clCSSceneNextRaceBT_Create(void) {
     return new clCSSceneNextRaceBT;
 }
 

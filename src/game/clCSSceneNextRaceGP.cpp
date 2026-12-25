@@ -122,6 +122,6 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     PlayStats_IncPlayCount();
 }
 
-extern "C" clCSSceneNextRaceGP *clCSSceneNextRaceGP_Create(void) {
+extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) {
     return new clCSSceneNextRaceGP;
 }
