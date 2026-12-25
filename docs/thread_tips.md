@@ -8854,6 +8854,30 @@ A look at every `#pragma` in src/game that has no fakematch mark above it.
 
 ## The order of class tables at the end of a unit (clEzMenu, 12-24 15:50Z, fable thread)
 
+UPDATE 12-25 17:30Z: the unit is built with `-inline deferred` and its source
+runs the other way round (constructor first, the PMF table's functions
+last). With that, extab, .rodata, .sdata, .sdata2 and .data come out in the
+target's order by themselves, `virtual void Destroy() { delete this; }` in
+the class included. One thing is left in tools/data_order.json: the dropped
+clCounterInterface table, which the target has behind clIntCounter's. The
+measurements below were made without `deferred`; the rules hold, the "does
+not fit yet" part is answered except for that table. Checking the direction
+first is the lesson: a destructor in front of its constructor, last states
+in front of first ones.
+
+clMnPopup, same day (still 3 names in data_order.json). The unit is already
+deferred and reversed. The target pops Coin, clMnPopup, clMnTaskManager and
+only then (if at all) the clYTaskManager<> table; MWCC pushes that weak
+table while clMnPopupManager_Load is generated, so it is popped before
+clMnPopup. Popping writes the class's own name before its bases' names,
+which is the target's Manager, template order. No change from: the template
+destructor out of class (plain, inline, or only declared), ~clMnTaskManager
+implicit or inline in the class (before or after Update), no constructor
+written out. In the compiler source (CDecl.c) a template instance always gets
+a weak table; an explicit specialization does not (untested). The 4 bytes in
+front of the clMnTaskManager name fit a dropped object whose size is 4 mod
+8: the linker closes such a gap only in steps of 8.
+
 clEzMenu.cpp lost its stand-ins (types/clIntCounter801F.h with a keyed
 `~clIntCounter` and a `Holder801F2724` class renamed to std::auto_ptr's
 destructor). It now has the counters' destructors inline like every other

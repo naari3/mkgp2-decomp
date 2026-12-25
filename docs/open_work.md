@@ -122,7 +122,7 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | hand-written extern data declarations in a source file | 304 | 249 | 55 | 74 | 110 | 106 | 71 | 0 | 17 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, KartMovement.cpp 15, clMnYesNoWindow.cpp 10 |
 | type defined again in another file | 35 | 35 | 0 | 17 | 0 | 2 | 0 | 0 | 33 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
 | code-generation and inlining pragmas | 33 | 32 | 1 | 26 | 9 | 2 | 5 | 2 | 15 | THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2, DebuggerDriver.c 2 |
-| order tables (text / data entries; no extab order is declared any more, 12-25) | 107 | 107 | 0 | 5 | 0 | 98 | 4 | 0 | 0 | clCSSceneAttract.cpp 98, clEzMenu.cpp 6, clMnPopup.cpp 3 |
+| order tables (text / data entries; no extab order is declared any more, 12-25) | 107 | 107 | 0 | 5 | 0 | 98 | 4 | 0 | 0 | clCSSceneAttract.cpp 98, clEzMenu.cpp 3, clMnPopup.cpp 3 |
 | fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, NamCamFlow.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
 
 Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 16:20Z: 263, 410
@@ -764,7 +764,7 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | Unit | What is declared | Entries |
 |---|---|---|
 | clMnPopup.cpp | data_order .rodata | 3 |
-| clEzMenu.cpp | data_order .data/.rodata/.sdata | 13 |
+| clEzMenu.cpp | data_order .data | 3 |
 | HudFlow, HudResultFlow, HudAlternate, resultscene, clGame.c | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
 | clCSSceneAttract.cpp | text_order | 98 |
 
