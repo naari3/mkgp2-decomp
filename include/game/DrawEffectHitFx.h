@@ -16,7 +16,7 @@ void Effect_ExplosionPiece_Update(struct DrawEffect *);
 void Effect_HitFlash_Update(struct DrawEffect *);
 void Effect_KartOrbitSpark_Update(struct DrawEffect *);
 void Effect_SparkSprayCompound_Update(struct DrawEffect *);
-void Effect_SparkSpray_PlaceChildren(unsigned char *, struct Vec *, float, float);
+void Effect_SparkSpray_PlaceChildren(struct DrawEffect *effect, const struct Vec *position, float scale, float alpha);
 
 #ifdef __cplusplus
 }

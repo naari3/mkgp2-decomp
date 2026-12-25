@@ -210,7 +210,7 @@ void ShellPilePiece_Tick(ItemObject *self)
 
 extern void ShellPilePiece_Tick(ItemObject *self);
 #include "game/DrawEffectSpawn.h"
-extern void Effect_ExplosionPiece_Update(struct DrawEffect *);
+#include "game/DrawEffectHitFx.h"
 
 void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
 {
