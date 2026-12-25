@@ -36,6 +36,9 @@ int g_coinSeAlternate;
 signed char g_coinSeAlternateInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
 struct clScreenEffect *g_screenEffect;
+/* teSingleton<clRankLog>::ms_instance: the first unit that reads it in link
+ * order holds it, behind its own globals (see thread_tips, singleton pointers) */
+class clRankLog *g_rankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
 
@@ -108,7 +111,6 @@ struct ItemStateBlock {
 };
 
 class clRankLog;
-extern clRankLog *g_rankLog;
 extern unsigned char KartMovement_CanReceiveItem(KartDriver *, int);
 struct ItemSecondaryLane;
 extern unsigned char RenderObj_UseItem(KartDriver *, unsigned char, unsigned char);
@@ -332,7 +334,6 @@ extern unsigned char g_lakituDropStarted;
 #include "game/clGameMain.h"
 extern unsigned int g_ezTopUseMenuSystem;
 extern class clShadowManager *g_shadowAreaMgr;
-extern clRankLog *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E8;
 extern const float lbl_806D26EC; /* 0.0f */

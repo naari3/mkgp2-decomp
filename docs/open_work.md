@@ -144,7 +144,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
-| Zero data (.bss / .sbss) no source defines | 25 ranges (12-24 12:55Z; 33 on 12-23) | section "Zero data" below; owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
+| Zero data (.bss / .sbss) no source defines | 19 ranges (12-25 01:25Z, `tools/zero_data_survey.py`; 25 on 12-24, 33 on 12-23) | section "Zero data" below; owned on 12-25 (lane 2): g_rankLog (car.cpp), g_itemBoxManager (clItemBoxManager.cpp), g_specialFaceMesh (clPlaneHitManager.cpp), g_displayContext (DisplayContext.c); owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
 | Data symbols with a name | 8475 of 9822 that need one (86.3 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
@@ -331,6 +331,25 @@ with that file's Camera (MgrVec has a user constructor) it adds a static
 initializer the original does not have. g_itemBoxManager is the
 teSingleton<clItemBoxManager> instance (left with the template);
 DisplayContext.c does not use g_displayContext.
+
+Lane 2, 12-25 01:25Z: recount with `tools/zero_data_survey.py`: 19
+ranges, 16 autodata files (each with its reason above and
+below, none changed by the 12-24 merges and member conversions). Owned now:
+the teSingleton instance pointers g_rankLog (behind car.cpp's .sbss: car.cpp
+is the first unit in link order that reads it, as g_screenEffect in front of
+it), g_itemBoxManager (clItemBoxManager.cpp, the class's own unit and its
+first reader) and g_specialFaceMesh (clPlaneHitManager.cpp, the class's own
+unit, although clRom.cpp reads it earlier); the two in the class's unit are
+`template <> T *teSingleton<T>::ms_instance;` as in clGame.c. And
+g_displayContext in DisplayContext.c, the only unit between the .sbss
+neighbours, although it does not read the pointer. Left: g_shadowAreaMgr and
+g_pInputState (0x806D1060..0x806D1070) lie between PathCursor's and NamCam's
+.sbss, where only CourseEnvironment.cpp and YamanaScene_Create.c are, and
+neither reads them or is the class's unit (ShadowAreaMgr.cpp, clMenuInput);
+g_vsPeerLap (0x806D1050) between PathManager's and PathCursor's, where
+LakituStart.cpp and KartItem.cpp read nothing of it; the other ranges keep
+the reasons below. The eight remaining ranges with no symbol, or with
+Debug_BBA, __global_destructor_chain and errno, are pads or runtime data.
 
 Lane 2, 12-24 midday: Backup.cpp defines its .bss (g_backupData,
 g_backupShadowCopy, g_operationClock, g_backupReadDesc, 0x80598A60..);
