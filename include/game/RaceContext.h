@@ -21,6 +21,7 @@ void RankingTable_Init(struct RaceContextSlot *slots);
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+struct ItemObject;
 struct KartDriver;
 
 #ifdef __cplusplus
@@ -30,6 +31,7 @@ extern "C" {
 int RaceContextSlot_AllocDriver(struct RaceContextSlot *slots, int type, int id,
                                 float (*srcMtx)[3][4], struct KartDriver *ownerKart,
                                 int driverIndex);
+int RaceContextSlot_AllocItem(struct RaceContextSlot *slots, int id, struct ItemObject *item, int ownerIndex, struct KartDriver *ownerKart);
 int RaceContextSlot_Free(struct RaceContextSlot *slots, int index);
 
 #ifdef __cplusplus

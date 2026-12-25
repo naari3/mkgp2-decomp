@@ -78,7 +78,7 @@ unsigned int IsCardValid(void) {
         if (p->cabinet != 1 &&
             (int)PcbSlot_GetSceneByIndex(0) > 0 &&
             (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
-            ((PcbSlot_GetByIndex(0)[3] >> 4) & 1) == 0) {
+            ((((unsigned char *)PcbSlot_GetByIndex(0))[3] >> 4) & 1) == 0) {
             return 0;
         }
     }
@@ -89,6 +89,6 @@ unsigned int IsCardValid(void) {
 /* Local PCB status bit, with the saved status as the offline fallback. */
 #include "game/types/BackupData.h"
 extern "C" unsigned int VsBonus_IsEnabled(void) {
-    if (PcbSlot_IsReadyByIndex(0)) { unsigned int bit = PcbSlot_GetByIndex(0)[3] & 1; return (0U - bit | bit) >> 31; }
+    if (PcbSlot_IsReadyByIndex(0)) { unsigned int bit = ((unsigned char *)PcbSlot_GetByIndex(0))[3] & 1; return (0U - bit | bit) >> 31; }
     else return g_backupData.vsBonus;
 }

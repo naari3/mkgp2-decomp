@@ -87,9 +87,12 @@ extern void Effect_SparkSpray_PlaceChildren(DrawEffect *, Vec *, float, float);
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &pos, scale, alpha); }
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/SpriteSlot.h"
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

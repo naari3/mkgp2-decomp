@@ -33,7 +33,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
-extern int g_tamagoPickCursor;
+extern int g_tamagoPickCursor; /* .sbss 0x806D134C, which no unit defines yet (clGameBattle writes it) */
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {

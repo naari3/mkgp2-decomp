@@ -9,8 +9,8 @@ extern "C" {
 
 typedef struct wString {
     wchar_t* buffer;
-    size_t field_0x4;
-    size_t field_0x8;
+    size_t capacity; /* characters the buffer holds */
+    size_t length;   /* characters written so far */
 } wString;
 
 size_t wcslen(const wchar_t*);

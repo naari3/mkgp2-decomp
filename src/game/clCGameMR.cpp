@@ -88,7 +88,7 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
-extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
+extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius); /* SuikaBallObj.cpp has no header for it */
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -100,15 +100,11 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern unsigned int lbl_806D72E0;
-extern unsigned int lbl_806D72E4;
-extern unsigned int lbl_806D72E8;
 Vec3 g_suikaCamEye;
 Vec3 g_suikaCamInterest;
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-extern char __vt__9clCGameMR[];
 #include "sound/SoundChannels.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
@@ -116,7 +112,6 @@ extern char __vt__9clCGameMR[];
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clCGameDK.h"
-extern void *__vt__13clCGameMRCoin[];
 #include "game/Terrain.h"
 
 #pragma section R ".extab_user"

@@ -10,6 +10,7 @@ struct PlayerData;
 extern "C" {
 #endif
 
+unsigned char PlayerData_IsCurrentCupStageCleared(struct PlayerData *p);
 unsigned char PlayerData_HasReachedRound(struct PlayerData *p, int cc, int cup, int round);
 unsigned char RoundCupIsCompleted(struct PlayerData *, int, int, int);
 unsigned char RoundIsUnlocked(struct PlayerData *,int);

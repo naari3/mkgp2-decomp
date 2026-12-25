@@ -38,7 +38,7 @@ void *AmBoot_GetRenderMode(int);
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
-void SceneFlow_InitCleanupList();
+#include "game/SceneFlow.h"
 #include "game/SceneFlow.h"
 void *OSGetArenaHi();
 void *OSGetArenaLo();
@@ -47,17 +47,17 @@ void OSSetArenaLo(void *);
 void HSD_SetInitParameter(int, ...);
 void HSD_InitComponent(void *);
 void VIWaitForRetrace();
-void GameBoot_Init();
-void PlayStats_LoadOrInitForBoot();
-void RaceContext_EnsureSingleton();
-void Sci2Card_FlagReceiptTestEnable();
-void InputMgr_Init();
+#include "game/Backup.h"
+#include "game/PlayStats.h"
+void RaceContext_EnsureSingleton(void);
+void Sci2Card_FlagReceiptTestEnable(void);
+#include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 #include "game/TextRenderer_Draw.h"
-void SpriteHandle_InitSystem();
+void SpriteHandle_InitSystem(void);
 
 
 #include "sysdolphin/baselib/initialize.h"
@@ -74,31 +74,24 @@ void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
 #include "game/Sci2Card.h"
 void Sci2Card_Tick(struct Sci2Card *);
-void FrameUpdate();
 #include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
-void AcLib_DisableCoinInput();
 /* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
 #include "game/clGame.h"
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
-void Sci2Card_Shutdown();
-void InputMgr_Shutdown();
-void PlayStats_ShutdownStub();
-void Backup_Shutdown();
-void AcLib_Shutdown();
+void Sci2Card_Shutdown(void);
 void AmBoot_Reboot(int,void *);
 void *DVDGetFSTLocation();
 #include "triforce/acsocket.h"
 void AmSrv_LinkARequest106();
-void BootPCBCheck_Init();
-void BootPCBCheck_Display();
-unsigned char BootPCBCheck_Poll();
+void BootPCBCheck_Init(void);
+void BootPCBCheck_Display(void);
+unsigned char BootPCBCheck_Poll(void);
 #include "game/PCBCheck.h"
-int BootNotice_CheckEnterCondition();
 #include "game/DisplayContext.h"
 extern void (*g_dvdLoadCallback)();
 

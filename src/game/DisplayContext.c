@@ -108,8 +108,7 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
     }
 }
 
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-extern void C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, float f);
+#include "game/types/mtx_fns.h"
 /* GX, as the C code called it (no prototypes in scope there). */
 void GXGetCullMode(int *mode);
 void GXGetProjectionv(float *p);
@@ -135,8 +134,6 @@ void GXSetVtxAttrFmtv(int fmt, const void *list);
 void GXSetArray(int attr, void *base, int stride);
 void GXSetProjectionv(float *p);
 extern void GXSetViewport(float left, float top, float width, float height, float nearZ, float farZ);
-extern void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXIdentity(Mtx m);
 void GXSetTexCoordGen2(int dst, int func, int src, int mtx, int normalize, int postmtx);
 
 void DisplayContext_Flush(DisplayContext *self)

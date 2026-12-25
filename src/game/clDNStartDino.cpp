@@ -82,9 +82,7 @@ extern const char lbl_806DB57C[5];
 void __assert(const char *file, int line, const char *cond);
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
+#include "game/types/mtx_fns.h"
 }
 #pragma pop
 
@@ -1272,7 +1270,9 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
      * components, products into the scale or into a third local, helpers
      * per component and per vector, component structs with constructors and
      * operators (12-24 and 12-25, about 6000 forms): 6 lines at best
-     * (`vx = sx * vx;`, only the operand order of the three products). */
+     * (`vx = sx * vx;`, only the operand order of the three products).
+     * 12-25 17:10Z (lane 3): stores or loads through a cursor advanced by
+     * hand (`*dst++ = ...`, `vx = *src++;`, both, with `*=`): 12 lines. */
     vx = ember->vel.x;
     vx = (float)(vx * sx);
     ember->pos.x = half * vx + position->x;

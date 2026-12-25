@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-size_t wcstoul(wchar_t* param_1, wchar_t** param_2, int param_3);
+size_t wcstoul(wchar_t* str, wchar_t** end, int base);
 
-size_t wcstol(wchar_t* param_1, wchar_t** param_2, int param_3);
+size_t wcstol(wchar_t* str, wchar_t** end, int base);
 
 #ifdef __cplusplus
 }

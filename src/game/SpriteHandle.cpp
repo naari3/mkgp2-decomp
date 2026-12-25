@@ -28,10 +28,10 @@ int g_tlutNameIds[16] = {
 #include "game/types/ResourceSlot.h"
 
 extern unsigned char IsValidResourceId(int id);
-extern int ResourceTable_GetSlotIndex(int id);
+extern int ResourceTable_GetSlotIndex(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
 #include "game/ResourceTable_GetFlagsByte.h"
-extern int ResourceTable_GetGroupKey(int id);
-extern int ResourceTable_GetChainNextId(int id);
+extern int ResourceTable_GetGroupKey(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
+extern int ResourceTable_GetChainNextId(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
 #include "game/texPalette.h"
 extern void GXLoadTlut(GXTlutObj *obj, unsigned int name); /* SDK; dolphin headers need MSL C */
 extern void GXLoadTexObj(GXTexObj *obj, int map); /* SDK; dolphin headers need MSL C */
@@ -664,7 +664,7 @@ extern unsigned int g_spriteCachedTexSlots[];
 extern ResEntry g_spriteResSlots[600];
 extern int g_spriteResRefCounts[600];
 #include "game/LUT_Trig.h"
-signed char ResourceTable_GetFlagsByte(int id);
+signed char ResourceTable_GetFlagsByte(int id); /* the definition returns unsigned char; with the definitions' types for the four ResourceTable_* the unit's code changes */
 /* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 }
 struct SpriteListHolder {

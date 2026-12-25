@@ -264,10 +264,7 @@ extern "C" {
 
 extern "C" {
 #include "game/Debug.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-double sin(double);
-double cos(double);
-double atan2(double, double);
+#include "game/types/math_fns.h"
 }
 
 #include "game/types/clMrrDisp2.h"

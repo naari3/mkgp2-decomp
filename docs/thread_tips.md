@@ -12742,3 +12742,85 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
   is generated at the end of the unit and never expanded.
 - Still open: `Turn` in KartMovement_ApplyYaw has an estimate of about 690 and
   keeps a local `inline_max_size(1000)`.
+
+## clCSSceneAttract: the exception tables in order, the text order still declared (12-25)
+
+- `noauto` was not needed: `-inline deferred` gives the same 98 functions.
+- ~clTaskInterface came too early (right behind clCSSceneAttract(int, void *))
+  because clCSPartsExplain_Create, clCSPartsSales_Create and the two page
+  constructors were plain functions. As `inline` functions (too large to be
+  expanded) they are generated behind their first user, last statement first
+  and depth first: case 6 (Explain, whose own first statement names the
+  destructor), then case 3 (Namcam), then case 0 (Sales). That is the image's
+  order, so the entry in tools/extab_order.json is gone. Sign to look for: a
+  target table order that is a depth-first walk of one function's calls.
+- A virtual function that is called through a pointer (`scene->Draw()`) and is
+  inline is generated in the order of those calls: users in generation order,
+  inside a user last statement first. The calls decide, not the class body or
+  the order of the definitions; members nobody calls follow in class order.
+- Left, with `-sym on` and no text order entry: Update and IsDone of
+  clTaskInterface are swapped (image Draw, IsDone, Update, destructor,
+  Release), and the header's block (destructor, Release) comes behind the one
+  of <list> instead of in front. Both would follow from a function that calls
+  clTaskInterface::Update, is generated before the lists' constructors and was
+  dropped by the linker; nothing in the image shows it.
+- Ruled out: the pages' members as plain functions. The text order is then
+  right for all pages and clTaskInterface (Update, IsDone, Draw defined first
+  in the file), but the vtables get key functions and come out after
+  clCSPartsNamcam2's, where the image has them before.
+
+## car.cpp: the source runs backwards (12-25)
+
+car.cpp needed 95 extab order entries, 31 data order entries, two
+hand-written exception tables and 56 named pool constants. All are gone; the
+unit's text, tables, .data, .rodata, .sdata and .sdata2 come out of the
+compiler in the target's order. The one cause behind nearly all of it: **the
+unit was built with `-inline deferred`, and deferred functions are generated
+from the last to the first.** The image has the functions the other way round,
+so the source has to be reversed (constructor, destructor, ApplyInput, ... with
+SetReverse at the end).
+
+Signs of such a unit, readable from the target alone:
+
+- the destructor stands in front of the constructor, and setters and small
+  getters stand behind the big functions;
+- its class tables (.data, RTTI names in .rodata) stand in front of the jump
+  tables of functions that come early in .text;
+- its pool does not follow the text order.
+
+What else it took, each found by reading one remaining difference:
+
+- **Automatic inlining sees the whole file.** An ordinary function is expanded
+  in callers defined before it, so copies such as Car_ApplyBoost or
+  HIE_Cancel are not needed: the callers call `owner->ApplyBoost(...)` and
+  `owner->CancelEffects()`.
+- **A constant that stands too early in the pool belongs to an ordinary
+  function that every caller expands** and that the linker then drops.
+  -7.0f ahead of Tick's constants is StartDrift (between Tick and
+  ApplyImpact), -1.0f ahead of everything is ShakeWheel (last in the file).
+  The names are ours; the places and what they contain come from the pool and
+  from the repeated code.
+- **Helpers that only differ in the stride of a table are one function
+  template.** The five ItemTable_Find* are `template <class T> int
+  ItemTable_Find(const T *, int, int)`: generated in the unit's order of
+  first use and never expanded. Two tables with the same layout but separate
+  copies have two row types.
+- **A small function that is called although everything else is expanded
+  returns a class with a destructor**: CarObject_GetWallPoint returns Vec3c.
+- `v * 0.5f` with the constant as the second operand of the fmuls is
+  `v / 2.0f`; `x = x * s` through an inline function keeps
+  the multiplication by 0.0f that a literal folds away (Car_ScaleSpeed).
+- **Template members follow the headers, not their users**: remove_if, erase,
+  insert (std::list) and init (std::vector<bool>) are generated at the end in
+  the order <list> and <vector> are included.
+- A target extab order that jumps is a walk over inline functions: one too
+  big to expand is generated behind its first user, its callees behind it.
+  They sit in files of their own (car_*.inc), and -sym on gives each file its
+  .text.
+- A table with one range too many (Tick): objects with a destructor were
+  declared ahead of a call the target leaves unprotected.
+- `const unsigned int &x = intMember` makes a temporary in memory (Tick's
+  terrain values). Rotating a Vec3c through an inline function gives the load
+  order that hand-written locals could not.
+
+Earlier sections that call car.cpp's order unsolved are overtaken by this one.

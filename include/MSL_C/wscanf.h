@@ -14,7 +14,7 @@ typedef struct {
     size_t CharsWritten;
 } __OutStrCtrl;
 
-wchar_t __wStringRead(wString* src, wchar_t param_1, wchar_t param_2);
+wchar_t __wStringRead(wString* src, wchar_t ch, wchar_t action);
 
 #ifdef __cplusplus
 }

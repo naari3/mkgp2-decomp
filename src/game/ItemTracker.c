@@ -6,8 +6,6 @@
 
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-extern int RaceContextSlot_AllocItem(RaceContextSlot *slots, int id, ItemObject *item,
-                                    int ownerIndex, KartDriver *ownerKart);
 
 
 KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {

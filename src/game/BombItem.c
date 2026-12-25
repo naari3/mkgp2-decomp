@@ -377,7 +377,7 @@ typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
 extern void BombExplosion_InitOrDestroy(ItemObject *self);
-extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t);
+extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx34 */
 
 void BombItem_Tick(ItemObject *self)
 {

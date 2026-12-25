@@ -72,7 +72,7 @@ struct InputManager;
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
-extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
+extern void VfxSlotMgr_Update(Vec3 *, Vec3 *); /* on this unit's Vec3; DrawEffectPool.c takes Vec * */
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"
 extern float g_raceTimeRemaining;
@@ -116,7 +116,7 @@ struct KoopaFireball;
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
 class clMenuInput;
-void CGameCoin_ProcessInput(clMenuInput *s);
+void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
 
 }
 

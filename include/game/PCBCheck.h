@@ -5,6 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct PcbSyncSnapshot;
+struct PcbLinkSlot;
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,9 +32,9 @@ int ResetIOPorts(void);
 #ifndef PCBCHECK_OWNER
 /* The callers read the slot as bytes; PCBCheck.c defines it returning
  * PcbLinkSlot * (types/PcbLinkSlot.h) and defines PCBCHECK_OWNER. */
-unsigned char *PcbSlot_GetByIndex(int pcbIdx);
+struct PcbLinkSlot *PcbSlot_GetByIndex(int pcbIdx);
 #endif
-unsigned int PcbSlot_GetSceneByIndex(int pcbIdx);
+int PcbSlot_GetSceneByIndex(int pcbIdx);
 #ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */
 unsigned char PcbSlot_IsReadyByIndex(int);
 #endif
@@ -99,6 +100,21 @@ extern "C" {
 #endif
 
 extern unsigned char g_pcbSyncReady;
+
+#ifdef __cplusplus
+}
+#endif
+
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int BootNotice_CheckEnterCondition(void);
+void DebugOverlay_DumpPcbState(void);
 
 #ifdef __cplusplus
 }

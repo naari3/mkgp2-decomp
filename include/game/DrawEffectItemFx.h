@@ -14,6 +14,8 @@ extern "C" {
 
 void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
+void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(struct DrawEffect *self);
+void DrawEffect_Cb_UVScroll_Tick(struct DrawEffect *self);
 void VfxEffect_UpdateChildSpinMatrix_Helper(struct DrawEffect *self, const void *matrix);
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(struct DrawEffect *self, const struct Vec *position, float scale, float alpha);
 
