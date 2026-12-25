@@ -1529,7 +1529,7 @@ void CardPrintJob_KickFontTransfer(void);
 #include "game/Sci2Card_BeginSpace.h"
 #include "game/Sci2Card_WaitPingStatus.h"
 void UI_PageDispatcher_p23(TestPage *, int, int);
-int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg);
+int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor);
 }
 
 /* ==== game/SpeakerTest_Page.cpp (0x8006fa1c) ==== */
@@ -1835,7 +1835,7 @@ void clTestMode::Draw()
 }
 extern "C" {
 
-int GameTestTopMenu_Page(TestPage *self, int mode, int arg)
+int GameTestTopMenu_Page(TestPage *self, int mode, int startCursor)
 {
     InputPlayer *player;
     int selected;
@@ -1886,7 +1886,7 @@ int GameTestTopMenu_Page(TestPage *self, int mode, int arg)
 C_REGION_BEGIN
 
 
-int GameSetting_Page(TestPage *self, int phase, int arg)
+int GameSetting_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
@@ -2041,7 +2041,7 @@ int GameSetting_Page(TestPage *self, int phase, int arg)
 }
 
 
-int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
+int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
@@ -2221,7 +2221,7 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
 }
 
 
-int GameSetting_Page_VariantA(TestPage *self, int phase, int arg)
+int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
@@ -2352,14 +2352,16 @@ C_REGION_END
 #pragma cplusplus on
 
 
-extern "C" int MonitorTest_Page(TestPage *self, int phase, int arg)
+/* The test pages take the line to open on (startCursor, -1 for the page's
+ * default); most ignore it. */
+extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == 0) {
-        if (arg == -1) {
+        if (startCursor == -1) {
             self->cursor = 4;
         } else {
-            self->cursor = arg;
+            self->cursor = startCursor;
         }
     }
     if (phase == 1) {
@@ -2397,7 +2399,7 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int HandleInitialize_Page(TestPage *self, int phase, int arg)
+extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
 {
     int steer;
     int accel;
@@ -2470,7 +2472,7 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int arg)
 }
 /* The three readings are s32 (long): as int the compiler copies the
  * undivided accelerator value forward and the pedals trade registers. */
-extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
+extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     unsigned short coin = g_jvsOperatorBits[12];
@@ -2562,7 +2564,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int arg)
+extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == 0) {
@@ -2699,7 +2701,7 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
 }
 
 
-extern "C" int CameraTest_Page(TestPage *self, int phase, int arg)
+extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 {
     CameraImage *img;
     InputPlayer *pl;
@@ -2880,7 +2882,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int LampTest_Page(TestPage *self, int phase, int arg)
+extern "C" int LampTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == 0) {
@@ -2928,7 +2930,7 @@ extern "C" int LampTest_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int SpeakerTest_Page(TestPage *self, int phase, int arg)
+extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
 {
     int streams[2] = {5, 0};
     InputPlayer *pl;
@@ -3078,15 +3080,15 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int arg)
 }
 extern "C" {
 
-int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
+int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->tick = 0;
         self->error = CARDRW_OK;
-        if (arg == -1)
+        if (startCursor == -1)
             self->cursor = 9;
         else
-            self->cursor = arg;
+            self->cursor = startCursor;
         if (g_printFontSent == 0) CardPrintJob_KickFontTransfer();
     }
     if (phase == 1) {
@@ -3172,7 +3174,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
 }
 }
 
-extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -3255,7 +3257,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -3353,7 +3355,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -3430,7 +3432,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -3514,7 +3516,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
+extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == 0) {
@@ -3648,7 +3650,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
+extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == 0) {
@@ -3790,7 +3792,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -3916,7 +3918,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -4015,7 +4017,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -4120,7 +4122,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
     return 1;
 }
 
-extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
+extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) {
         self->sub = 1;
@@ -4239,7 +4241,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int CardCreate_Page(TestPage *self, int phase, int arg)
+extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
 {
 
     CardCreateState *st;
@@ -4381,7 +4383,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int CabinetSetting_Page(TestPage *self, int phase, int arg)
+extern "C" int CabinetSetting_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
@@ -4439,7 +4441,7 @@ extern "C" int CabinetSetting_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int ClockSetting_Page(TestPage *self, int phase, int arg)
+extern "C" int ClockSetting_Page(TestPage *self, int phase, int startCursor)
 {
     OSCalendarTime t;
     int y;
@@ -4541,7 +4543,7 @@ extern "C" int ClockSetting_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int OperationTime_Page(TestPage *self, int phase, int arg)
+extern "C" int OperationTime_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     PlayStats *st;
@@ -4597,7 +4599,7 @@ extern "C" int OperationTime_Page(TestPage *self, int phase, int arg)
 }
 extern "C" {
 
-int Bookkeeping_CardPage(TestPage *self, int phase, int arg)
+int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
 {
     if (phase == 0) self->cursor = 0;
     if (phase == 1) {
@@ -4657,7 +4659,7 @@ int Bookkeeping_CardPage(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg)
+extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     PlayStats *st;
@@ -4711,7 +4713,7 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg)
 }
 extern "C" {
 
-int Bookkeeping_VersusPage(TestPage *self, int phase, int arg)
+int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
     if (phase == 0) self->cursor = 0;
@@ -4887,7 +4889,7 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 }
 extern "C" {
 
-int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int arg)
+int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int startCursor)
 {
     PlayStats *s;
     if (mode == 0) {
@@ -4939,7 +4941,7 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int arg)
 }
 extern "C" {
 
-int Bookkeeping_CharacterPage(TestPage *self, int phase, int arg)
+int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
     if (phase == 0) self->cursor = 0;
@@ -5018,7 +5020,7 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
+extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == 0) {
@@ -5156,7 +5158,7 @@ extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
 }
 
 
-extern "C" int SystemInfo_UI(TestPage *self, int phase, int arg)
+extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
 {
     OSCalendarTime t;
     void *boot;
