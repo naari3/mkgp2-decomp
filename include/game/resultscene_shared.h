@@ -360,7 +360,7 @@ void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 
 extern "C" {
 #include "game/CreditMgr.h"
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 
 #include "game/MenuInput.h"
 

@@ -251,13 +251,7 @@ clCGameWC::clCGameWC() {
     Vec3 pos;
     float camA, camB;
 
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
@@ -477,14 +471,14 @@ int clCGameWC::Update()
     return -2;
 }
 
+#include "game/SceneDrawInline.h"
+
 void clCGameWC::Draw()
 {
     if (started) {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawManager_Get());
-            TransparentDraw_SortAndDispatch();
-            scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             environment->RenderObjects_Timed();

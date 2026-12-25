@@ -1324,11 +1324,11 @@ break;
 }
 
 /* ==== game/ItemObject_TargetFirstHomingMatch.c (0x800db2b0) ==== */
-extern ItemObject g_itemObjectManager[0x100];
+#include "game/ItemObjectPool.h"
 static inline ItemObject *find_homing(ItemObject *self, void *target) {
 int i;
 for (i = 0; i < 0x100; i++) {
-ItemObject *item = &g_itemObjectManager[i];
+ItemObject *item = &g_itemObjectManager.slots[i];
 if (item->inUse && item->released == 0 && item != self) {
 unsigned char kind = item->kind;
 if ((unsigned char)(kind - 0x2E) <= 2 || kind == 0x31) {
@@ -1980,7 +1980,6 @@ C_REGION_END
 
 extern "C" {
 extern ItemClassRow g_itemClassTable[];
-extern CameraView g_drawEffectCamera;
 extern unsigned char g_finalLapCoinJumpEnabled;
 
 extern int ItemAlias_SourceToDest(unsigned char id);

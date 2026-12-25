@@ -9,7 +9,7 @@ extern "C" {
 #include "game/CupRoundTable.h"
 void JobRunner_Destroy(void);
 void wcsncpy(void *, const void *, int);
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 }
 #include "game/types/clMnSetting.h"
 #include "game/BootDispatcher.h"

@@ -268,10 +268,7 @@ int clCGameDemoKP::Update() {
 void clCGameDemoKP::Draw()
 {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(extra, 7);
         KartDriver_RenderTimed(driver, 0, 1);

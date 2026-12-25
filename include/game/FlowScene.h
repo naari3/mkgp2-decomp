@@ -22,9 +22,7 @@ void operator delete[](void *p) throw();
 
 #include "game/types/VObject.h"
 
-#include "game/types/InputState.h"
-
-extern "C" InputState *g_pInputState;
+#include "game/MenuInput.h"
 
 #include "game/MenuInput.h"
 

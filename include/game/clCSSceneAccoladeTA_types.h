@@ -193,7 +193,7 @@ extern const float lbl_806DB140;
 extern const float lbl_806DB144;
 extern const float lbl_806DB148;
 extern const float lbl_806DB158;
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 extern char lbl_806DB088[4];
 extern char lbl_806DB138[8];
 extern TaEntry g_taRaceRecord;

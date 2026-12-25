@@ -298,6 +298,8 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
  * of Draw's 0x806D7320. */
 static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_cast<clCGamePC *>(p); }
 #pragma exceptions on
+#include "game/SceneDrawInline.h"
+
 void clCGamePC::Draw()
 {
 
@@ -306,17 +308,13 @@ void clCGamePC::Draw()
     }
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
         Object_RenderJObjIfWithinRange(this->lakitu);
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
         BiribiriDrawObstacles(this->obstacles);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         this->environment->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
         TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
@@ -622,13 +620,7 @@ clCGamePC::clCGamePC() {
     unused.x = 0.0f;
     unused.y = 0.0f;
     unused.z = 0.0f;
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);

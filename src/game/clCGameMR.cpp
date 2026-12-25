@@ -407,13 +407,7 @@ clCGameMR::clCGameMR() {
     float camA, camB;
 
     courseData = MiniGame_GetCourseData();
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
@@ -713,6 +707,8 @@ int clCGameMR::Update()
     return -2;
 }
 
+#include "game/SceneDrawInline.h"
+
 void clCGameMR::Draw()
 {
     if (this->active == 0) {
@@ -720,9 +716,7 @@ void clCGameMR::Draw()
     }
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
         Object_RenderJObjIfWithinRange(this->lakitu);
         this->environment->RenderObjects_Timed();

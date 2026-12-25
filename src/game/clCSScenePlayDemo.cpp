@@ -152,8 +152,8 @@ DemoRace::~DemoRace() {
     SceneDrawList_Reset();
     delete g_screenEffect;
     g_screenEffect = 0;
-    delete g_courseData[0];
-    g_courseData[0] = 0;
+    delete g_courseData;
+    g_courseData = 0;
     ProcessSystemTick(0);
     SetResourceLoadingFlag(0);
     HSD_FObjForceLinearInterp(0);
@@ -167,13 +167,13 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
+#include "game/SceneDrawInline.h"
+
 void DemoRace::Draw() {
     if (this->done != 1 && this->ready) {
         if (this->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawManager_Get());
-            TransparentDraw_SortAndDispatch();
-            this->scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&this->scene);
             clCamera_DebugDraw(this->scene);
             Object_RenderJObjIfWithinRange(this->lakitu);
             Jyugemu_Flag_Render(this->flag);

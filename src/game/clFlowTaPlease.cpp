@@ -7,7 +7,6 @@
 /* Private to this file: prototypes as this unit calls them, and the
  * inline constructors of the badge sprite. */
 extern "C" {
-extern InputState *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/clGame.h"
 #include "game/ItemTables.h"

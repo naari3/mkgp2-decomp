@@ -36,7 +36,7 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 extern PlayerData g_playerData;
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

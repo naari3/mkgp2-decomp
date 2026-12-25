@@ -1574,8 +1574,6 @@ void clEnemyRunInterface::SetBrake(unsigned char value) {
 extern "C" {
 /* clEnemyRunInterface::AccelInterpolate: step the current accel values at +0x6C/+0x74
  * toward the requested a/b by the kart's tuned accel rate. */
-extern int g_roundIndex;
-extern int g_cupId;
 
 static inline float AccelRate(KartTuningEntry *entry) {
     return 1000.0f * entry->accelRate;

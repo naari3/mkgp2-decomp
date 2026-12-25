@@ -19,7 +19,7 @@
 #include "game/SoundMgr_SE.h"
 
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 
 
 

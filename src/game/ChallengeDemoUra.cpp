@@ -57,11 +57,7 @@ clCGameDemoRB::clCGameDemoRB() {
         obj = new clNormal3D(g_roboMarioWFile, 0);
     }
     clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    g_raceCamera = 0;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
-    SetResourceLoadingFlag(1);
+    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
 clCGameDemoRB::~clCGameDemoRB() {
@@ -138,15 +134,10 @@ int clCGameDemoRB::Update() {
 
 void clCGameDemoRB::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         KartDriver_RenderTimed(driver, 0, 1);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         Object_RenderJObjTree(obj, 7);
         float t = time;
         unsigned char alpha = 0;

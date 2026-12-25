@@ -7136,6 +7136,20 @@ before), then tools/fix_at_keys.py on the users and a full link:
   (7). The fade-outs that `return;` right after Item_Finish (30) do not
   fold: `if (Item_FadeOut(...)) return;` with an int-returning inline
   changes their code.
+- 06:25Z, demo scenes (game/DemoKartScene.h): `DemoScene_BeginDraw(&scene)`
+  and `DemoScene_FinishSetup(&scene, &normal, &drawHandle)`, 7 units each.
+  Members go in by address because the scenes read them after the calls
+  (a value argument loads them first). clCSScenePlayDemo gets the header
+  through another one: settle its data keys after a change to it. Not
+  foldable: the eye / interest / ItemObjectManager_Update /
+  VfxSlotMgr_Update(eye, target) run, with locals in the inline or with
+  the caller's eye and target by address.
+- `Scene_DrawTransparentAndFog(&scene)` (game/SceneDrawInline.h, 11 units)
+  is a template over the camera type: the scenes' camera members have
+  different types, and a template is the one way to take the member by
+  address for all of them. clCGameKP's three copies stay: folded, its Draw
+  changes in main.dol (3 words) while the object's .text compares equal,
+  so check the linked dol, not only the object.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
@@ -7185,6 +7199,32 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## `!f(x)` against `f(x) == 0`, and `int` against `long`
+
+Two spellings with the same meaning that replaced a function pragma
+(12-25):
+
+- In an inline helper, `result = !f(x);` leaves one value fewer alive than
+  `result = f(x) == 0;`, so the registers are handed out differently.
+  `HSD_CObjSetUpVector` had `optimization_level 3` for this reason alone.
+- `int` and `s32` (long) are separate types to copy propagation: a value read
+  as `s32` and divided into another local is not copied forward the way an
+  `int` is. `SwitchTest_Page` had propagation off for this reason alone; the
+  three pedal readings are `s32`.
+
+- The same holds for struct members. With `MsgPopupState`'s two members as
+  `s32`, `clMnPopupManager_Update` matches in its plain form (state read by
+  name, the open flag inside the helper), where 90 forms with `int` members
+  did not. Try the member types in the header, not only the locals.
+
+So before keeping a pragma or a register mark, try both `int` and `s32` for
+each local, and both forms of each zero test. `tools/helpers/spell.py` does
+that and a dozen similar rewrites over a function and its helpers.
+Swept 12-25 with no change: clWarpAutoRun, clCab::Update, AmCoin_ApplyConfigBytes,
+clCSSceneCourceAdj::Update, both PCBCheck marks, KartController_Update,
+clRipple's MorphNode, clEzNamCam2, PowItem_TickActive, Terrain's height
+function, DList_GetPObjWorldQuads, clNormal3D_Exec and ~AISystem.
+
 ## Test a function pragma as a file setting with the setting really in force (12-25 06:10Z, fable thread)
 
 Five marks were function-local optimiser pragmas that hold for the whole

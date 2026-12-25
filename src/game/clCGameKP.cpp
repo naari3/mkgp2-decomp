@@ -81,7 +81,7 @@ extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
@@ -873,17 +873,13 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     flash = ResolveJointByName(effect, "kpch_maguma_fluid_parts_chmf_in_joint");
 }
 
+#include "game/RaceGameSetup.h"
+
 clCGameKP::clCGameKP() {
     float x, y, z;
 
     InitFields();
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     env = new CourseEnvironment;
     m60 = 0;
     lights = 0;

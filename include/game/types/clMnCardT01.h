@@ -16,7 +16,7 @@
 struct ChoicePanel;
 
 extern "C" {
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 #include "game/clFlowItem.h"
 #include "game/UISeHelpers.h"
 extern const char *g_noCardWarningText[][3];

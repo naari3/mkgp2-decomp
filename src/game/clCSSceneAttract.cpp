@@ -1422,9 +1422,7 @@ inline void clCSPartsExplain::Draw() {
             }
         }
         Object_RenderJObjTree(this->scene, 7);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         if (this->t < 300.0f) {
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         }
@@ -1741,9 +1739,7 @@ inline void clCSPartsSales::Draw() {
             }
         }
         Object_RenderJObjTree(this->scene, 7);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         if (this->flare != 0) {
             this->flare->Draw();
         }
@@ -2957,9 +2953,7 @@ void clCSPartsSales2::Draw() {
             if (this->mode < 0x14 || this->timer < 0xB4) {
                 Object_RenderJObjTree(this->models[this->mode], 7);
             }
-            ItemObjectManager_Render();
-            DrawEffect_TickAndCull();
-            DrawManager_FlushFrame();
+            Scene_DrawItemsAndFlush();
             this->objs[this->mode]->End();
             HSD_LObjDeleteCurrentAll(0);
         }

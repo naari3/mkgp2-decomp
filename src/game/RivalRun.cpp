@@ -680,13 +680,13 @@ extern void HSD_StateInvalidate(int);
 
 #pragma exceptions on
 
+#include "game/SceneDrawInline.h"
+
 void clCGameRB::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
-            TransparentDraw_SortAndDispatch();
-            scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             environment->RenderObjects_Timed();
@@ -1618,13 +1618,7 @@ clCGameRB::clCGameRB() {
     won = 0;
     resultFrames = 0;
     course = (void *)MiniGame_GetCourseData();
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     SetReverseRoundFlag(0);
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(6, 0, 0);

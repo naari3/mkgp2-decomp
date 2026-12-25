@@ -1134,7 +1134,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
  * others drive a child effect from a named joint. */
 
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);

@@ -22,7 +22,7 @@ void operator delete(void *p) throw();
 #include "game/types/RoundResult.h"
 
 extern "C" {
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"

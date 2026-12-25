@@ -76,7 +76,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     float update;
     float draw;
     float other;
-    int total, used, count;
+    long total, used, count;
     switch (self->overlay) {
     case 1:
         frame = MetricsTable_Get(0);

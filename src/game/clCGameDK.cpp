@@ -373,13 +373,7 @@ clCGameDK::clCGameDK() {
     const float *course;
     float speed;
 
-    DrawManager_GetOrCreate();
-    SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
-    TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
-    ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    RaceGame_InitManagers();
     input = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
@@ -650,6 +644,8 @@ int clCGameDK::Update()
     return -2;
 }
 
+#include "game/SceneDrawInline.h"
+
 void clCGameDK::Draw()
 {
     if (x34 == 0) {
@@ -658,9 +654,7 @@ void clCGameDK::Draw()
     if (scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
         clDrawMan_SetMaxClipZ(DrawManager_Get(), 2000.0f);
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&scene);
         car->Render(0);
         Object_RenderJObjIfWithinRange(lakitu);
         input->RenderObjects_Timed();

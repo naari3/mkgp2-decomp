@@ -822,6 +822,8 @@ int clGameSingle::Update()
     return -2;
 }
 
+#include "game/SceneDrawInline.h"
+
 void clGameSingle::Draw()
 {
     int i;
@@ -831,9 +833,7 @@ void clGameSingle::Draw()
     }
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&this->scene);
         if (g_cupId == 0) {
             IsTimerModeEnabled();
         }
