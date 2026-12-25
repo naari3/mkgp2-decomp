@@ -10,7 +10,9 @@ struct Quat;
  * Object_DtorWithGXSync. */
 struct clNormal3D {
     unsigned char _pad_00;        /* +0x00 */
-    unsigned char flag_01;        /* +0x01 */
+    unsigned char quatRotations;  /* +0x01: the joint rotations were converted to
+                                   * quaternions (Exec then drives savedRotation);
+                                   * cleared when they are put back */
     unsigned char changed;        /* +0x02: frame was set since the last Exec */
     unsigned char animated;       /* +0x03: an animation row is attached (the joints
                                    * then need no dependency check) */
