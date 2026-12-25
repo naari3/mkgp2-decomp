@@ -428,7 +428,7 @@ static inline int BurnCharacter(KartDriver *kart) {
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1)&3U)<2U) return -1;
+        if ((((unsigned int)((unsigned char *)PcbSlot_GetByIndex(kart->slot))[6] >> 1)&3U)<2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
         if (g_cupId >= CUP_MR_CHALLENGE) return -1;
@@ -478,7 +478,7 @@ static inline int CharacterIndex(KartDriver *kart) {
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1) & 3U) < 2U) return -1;
+        if ((((unsigned int)((unsigned char *)PcbSlot_GetByIndex(kart->slot))[6] >> 1) & 3U) < 2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
         if (g_cupId >= CUP_MR_CHALLENGE) return -1;
@@ -509,7 +509,7 @@ static inline int KartFx_GetCharacter(KartDriver *driver)
         return -1;
     }
     if (g_gameMode == GAMEMODE_VS) {
-        if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
+        if (((unsigned int)((unsigned char *)PcbSlot_GetByIndex(slot))[6] >> 1 & 3) < 2) {
             return -1;
         }
     } else {
@@ -604,7 +604,7 @@ static inline int Chain_GetColorIndex(KartDriver *kart)
         return -1;
     }
     if (g_gameMode == GAMEMODE_VS) {
-        if ((unsigned int)((PcbSlot_GetByIndex(ch)[6] >> 1) & 3) < 2) {
+        if ((unsigned int)((((unsigned char *)PcbSlot_GetByIndex(ch))[6] >> 1) & 3) < 2) {
             return -1;
         }
     } else if (g_kartVariant < 2) {

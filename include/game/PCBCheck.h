@@ -5,6 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct PcbSyncSnapshot;
+struct PcbLinkSlot;
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,7 +32,7 @@ int ResetIOPorts(void);
 #ifndef PCBCHECK_OWNER
 /* The callers read the slot as bytes; PCBCheck.c defines it returning
  * PcbLinkSlot * (types/PcbLinkSlot.h) and defines PCBCHECK_OWNER. */
-unsigned char *PcbSlot_GetByIndex(int pcbIdx);
+struct PcbLinkSlot *PcbSlot_GetByIndex(int pcbIdx);
 #endif
 int PcbSlot_GetSceneByIndex(int pcbIdx);
 #ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */
