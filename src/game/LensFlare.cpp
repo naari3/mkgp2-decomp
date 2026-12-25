@@ -30,6 +30,9 @@ struct GXRenderModeObj {
 #include "game/types/clLensFlare.h"
 
 extern "C" {
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern GXRenderModeObj HSD_VIData;
 void __assert(char *, int, char *);
 #include "game/Debug.h"
@@ -39,6 +42,7 @@ void MObj_SetRenderModeFlags(void *, unsigned int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/clGame.h"
+/* SDK and C library prototypes; see the note above */
 void PSMTXMultVec(void *, Vec3f *, Vec3f *);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);

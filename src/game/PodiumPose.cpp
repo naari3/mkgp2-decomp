@@ -61,10 +61,14 @@ HSD_JObj *g_podiumPropJointA;
 HSD_JObj *g_podiumPropJointB;
 int g_podiumPropRefs;
 
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern void __assert(const char *file, int line, const char *expr);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clNormal3D.h"
 #include "game/LUT_Trig.h"
+/* SDK and C library prototypes; see the note above */
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXIdentity(Mtx m);

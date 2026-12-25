@@ -8,6 +8,9 @@
 #include "game/types/Vec3f.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void *operator new(size_t);
 void operator delete(void *) throw();
 typedef float Mtx[3][4];
@@ -29,11 +32,13 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
+/* SDK and C library prototypes; see the note above */
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(const Mtx, const Mtx, Mtx);
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
+/* SDK and C library prototypes; see the note above */
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
 extern void __assert(char *, int, char *);

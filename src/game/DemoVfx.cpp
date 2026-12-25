@@ -14,14 +14,19 @@ typedef float Mtx[3][4];
 #include "game/types/clNormal3D.h"
 #include "game/types/DemoVfx.h"
 
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void operator delete(void *);
 
 #include "game/types/GXChannel.h"
 
 extern "C" {
 #include "game/clGame.h"
+/* SDK and C library prototypes; see the note above */
 double tan(double);
 #include "sysdolphin/baselib/jobj.h"
+/* SDK and C library prototypes; see the note above */
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
