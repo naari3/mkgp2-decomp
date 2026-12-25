@@ -16,7 +16,8 @@ extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status);
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern int AmUart_PutByte(int chan, u8 data);
-#include "game/types/mem_fns.h"
+extern void *memcpy(void *dst, const void *src, unsigned long n);
+extern void *memmove(void *dst, const void *src, unsigned long n);
 #define OS_BUS_CLOCK (*(unsigned int *)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToMicroseconds(ticks) (((ticks) * 8) / (OS_TIMER_CLOCK / 125000))
