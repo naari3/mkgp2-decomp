@@ -167,6 +167,7 @@ bool sndPopGroup(void);
 void sndSetSampleDataUploadCallback(void* (*callback)(u32 offset, u32 bytes), u32 chunkSize);
 #endif
 
+/* game/clsound_s25_private.h copies this for the game units, which cannot include musyx.h (it needs C library headers they do not have) */
 typedef struct SND_HOOKS {
   void* (*malloc)(size_t addr);
   void (*free)(void* addr);
@@ -573,6 +574,7 @@ typedef struct _SND_REVHI_WORK {
   f32* preDelayPtr[3];
 } _SND_REVHI_WORK;
 
+/* game/clsound_s25_private.h copies this for the game units, which cannot include musyx.h (it needs C library headers they do not have) */
 typedef struct SND_AUX_REVERBHI {
   _SND_REVHI_WORK rv;
   bool8 tempDisableFX;
@@ -649,6 +651,7 @@ typedef struct _SND_CHORUS_WORK {
   _SND_CHORUS_SRCINFO src;
 } _SND_CHORUS_WORK;
 
+/* game/clsound_s25_private.h copies this for the game units, which cannot include musyx.h (it needs C library headers they do not have) */
 typedef struct SND_AUX_CHORUS {
   _SND_CHORUS_WORK work;
 
