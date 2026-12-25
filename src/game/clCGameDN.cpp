@@ -598,7 +598,7 @@ void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LakituStart.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
-static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
+static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSlotMgr_Update(&position, &target); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 
 #include "game/CoinMilage.h"
@@ -865,7 +865,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
-void KartMovement_PhysicsStep(KartMovement *km, float a, float b, float c, int flag);
+void KartMovement_PhysicsStep(KartMovement *km, float steering, float throttle, float brake, int flag);
 }
 
 static inline float WrapAngle(float a) {

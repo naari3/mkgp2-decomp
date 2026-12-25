@@ -658,7 +658,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
 #include "game/types/AIItemSlot.h"
 extern "C"{
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
-void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
+void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
 void AI_SetYaw(struct clEnemyThink *kart, float v);
@@ -974,7 +974,7 @@ float AI_GetYaw(struct clEnemyThink *);
 int AI_GetItemType(struct clEnemyThink *);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern unsigned char AI_CheckTargetInRange(int, Vec3 *, Vec3 *, float);
-static inline unsigned char AI_CheckTargetInRange_ByValue(int a0, Vec3 a1, Vec3 a2, float a3) { return AI_CheckTargetInRange(a0, &a1, &a2, a3); }
+static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec3 from, Vec3 to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
 #define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
 unsigned char AI_RollItemUseProbability(int);
 int GetCourseSectionType(int);
@@ -1173,7 +1173,7 @@ void clEnemyThinkBoxVSsvr::Update() {
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
 extern "C"{
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
-void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
+void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
 void AI_SetYaw(struct clEnemyThink *kart, float v);
@@ -1459,7 +1459,7 @@ void clEnemyThinkBoxVScli::Update() {
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
-void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
+void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
 void AI_SetYaw(struct clEnemyThink *kart, float v);

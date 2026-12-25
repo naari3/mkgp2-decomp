@@ -34,7 +34,7 @@ void CoinSystem_TimedUpdate(void);
 void CoinSystem_Shutdown(void);
 void CoinRows_CollectAll(void);
 #include "game/clGame.h"
-void CoinSystem_Init(DemoCoinSet *coins, int arg);
+void CoinSystem_Init(DemoCoinSet *coins, int mode);
 }
 
 clCGameDemoYI::clCGameDemoYI() {

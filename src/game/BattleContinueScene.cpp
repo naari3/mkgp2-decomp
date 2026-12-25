@@ -64,7 +64,7 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
 #include "game/ContinueScene.h"
-void CourseBanner_Update(CourseBanner *b);
+void CourseBanner_Update(CourseBanner *self);
 float PcbSyncTable_LookupValueByState(int state);
 struct InputManager;
 struct InputManager *GetInputManager(void);
