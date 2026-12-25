@@ -533,7 +533,7 @@ static int WaitSync(clFlowBtPlease *self) {
             g_autoAccelerate = 0;
             g_rendererGateFlag = 1;
             g_playerData.variant = g_characterId;
-            self->state = 0x2A;
+            self->state = FLOW_FINISHED;
         }
     }
     return self->state;
