@@ -1,5 +1,6 @@
 /* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteInline.h"
 #include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
@@ -259,11 +260,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
     }
@@ -388,11 +385,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         }
         SpriteSlot_SetScaleXYZ(&self->sprite, sp->x, sp->y, sp->z);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->driver);
 }
 
 /* ItemObject_Tick_Kind28_BananaTrioChild (0x800E076C): one of the three
@@ -482,11 +475,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
     ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
@@ -568,11 +557,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     if (w->driver != 0) {
         self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
     }
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
 }
 
 /* ItemObject_Tick_Kind27_TimedDrop (0x800E0DE4): item that circles the
@@ -656,11 +641,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
         }
         sub->timers[0] = 2;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->driver);
 }
 
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
@@ -691,11 +672,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_TransformVec3_ByValue(&self->position, root, sub->offset);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->driver);
 }
 
 /* ItemObject_Tick_Kind2426_FastDrop (0x800E10E8): DrawEffect tick for the
@@ -888,11 +865,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
         Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_handheldPosesKind24[self->variant].scale);
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
@@ -1113,11 +1086,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
         rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
     }
     Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0, g_handheldPosesKind1E[self->variant].scale);
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
     SpriteSlot_TickAnim(&self->sprite);
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     if (w->fx != 0) {
@@ -1317,11 +1286,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         w->u14.fade = 1.0f;
     }
     self->sprite.alpha = w->u14.fade;
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
     switch (self->kind) {
     case ITEM_MIRACLE_KINOKO:
         if (w->fx != 0) {
@@ -1536,11 +1501,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
         Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0, g_handheldItemPoses[self->variant].scale);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
     SpriteSlot_TickAnim(&self->sprite);
     switch (self->kind) {
     case ITEM_OISII_BANANA:

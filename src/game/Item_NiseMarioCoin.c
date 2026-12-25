@@ -214,11 +214,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
         Matrix4_PreMultiplyRotY(self->rotation.y, m0, m0);
         Matrix4_Multiply(m1, m0, m1);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m1);
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
         switch (sub->launch) {
         case 1:
             self->sprite.animated = 1;

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/ItemTracker.h"
@@ -105,11 +106,7 @@ void GabyouTripleParent_Update(ItemObject *self)
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.animated = self->sprite.animated;

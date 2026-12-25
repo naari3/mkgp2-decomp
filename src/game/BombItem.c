@@ -5,6 +5,7 @@
  * explosion item (0x67) in front of the kart once the countdown runs out and
  * frees the bomb.  All four item timers tick down every frame. */
 #include "game/types/Vec.h"
+#include "game/ItemSpriteInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 
@@ -403,11 +404,7 @@ void BombItem_Tick(ItemObject *self)
             self->step++;
         case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(self->common.driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, self->common.driver);
             switch (self->common.launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -465,11 +462,7 @@ void BombItem_Tick(ItemObject *self)
                 }
                 break;
             }
-            if (FinalLapCoinJump_CheckActiveForObject(self->common.driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, self->common.driver);
             Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->common.driver));
             Matrix4_Identity(local);
             Matrix4_PreMultiplyRotX(0.087266445f, local, local);

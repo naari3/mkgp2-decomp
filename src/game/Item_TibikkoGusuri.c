@@ -240,11 +240,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.9670591f, 1.2f, self, 1);
-                if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                    self->sprite.animated = 0;
-                } else {
-                    self->sprite.animated = 1;
-                }
+                Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     self->sprite.animated = 1;

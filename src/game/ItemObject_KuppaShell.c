@@ -145,11 +145,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

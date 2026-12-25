@@ -175,11 +175,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

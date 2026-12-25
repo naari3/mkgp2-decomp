@@ -156,11 +156,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             self->subStep++;
         case 1:
             Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

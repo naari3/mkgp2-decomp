@@ -1,5 +1,6 @@
 /* ---- Item_RarryX.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -216,11 +217,7 @@ void Item_Tick_RarryX(ItemObject *self)
             {
                 Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
             }
-            if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

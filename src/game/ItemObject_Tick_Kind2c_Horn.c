@@ -3,6 +3,7 @@
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
 #include "game/types/ItemObject.h"
+#include "game/ItemSpriteInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/GameIds.h"
 #include "game/types/HornWork.h"
@@ -148,9 +149,5 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn5_joint", scale[0], scale[1], scale[2]);
         SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)"horn_chn6_joint", scale[3], scale[4], scale[5]);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, w->driver);
 }

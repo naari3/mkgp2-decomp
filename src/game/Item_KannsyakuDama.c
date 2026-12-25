@@ -347,11 +347,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         if (w->child) {
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, w->child->sprite.frame);
         }
-        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, w->driver);
         if (w->launch) {
             self->sprite.animated = 1;
             if (w->launch == 1) {

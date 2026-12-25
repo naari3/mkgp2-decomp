@@ -77,11 +77,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
@@ -158,11 +154,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * KartFxParam_GetConst1p5(sub->driver);
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->driver);
         break;
     case 3:
         Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, 0xC));
@@ -231,11 +223,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             }
             break;
         case 4:
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             Vec3_Copy(&self->position, &pb);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {

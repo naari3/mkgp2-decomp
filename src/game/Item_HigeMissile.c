@@ -197,11 +197,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->driver);
     switch (sub->launch) {
     case 1:
         self->sprite.animated = 1;

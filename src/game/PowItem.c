@@ -185,11 +185,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
                                       KartDriver_GetKartRootMtx(sub->target));
         Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target) != 0) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->target);
 }
 
 static inline void PowItem_DropChildren(ItemWorkCommon *sub)
@@ -248,11 +244,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             /* fall through */
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(1.2f, (-0.26179934f), 2.0f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver) != 0) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;

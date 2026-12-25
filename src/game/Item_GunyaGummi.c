@@ -411,11 +411,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
             Matrix4_Multiply(m, scale, m);
             DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
         }
-        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, w->driver);
         switch (w->launch) {
         case 1:
             self->sprite.animated = 1;

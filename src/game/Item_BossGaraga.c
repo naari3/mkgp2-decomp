@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
@@ -183,11 +184,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
                 return;
             }
         }
-        if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
-            self->sprite.animated = 0;
-        } else {
-            self->sprite.animated = 1;
-        }
+        Item_HideDuringCoinJump(self, sub->target);
         if (sub->fx) {
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotX(-1.570796f, m, m);
@@ -320,11 +317,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             b = g_bossGaragaHeldRotation;
             a = g_bossGaragaHeldOffset;
             Item_RenderHandheldByCharacter(self, &a, &b, 2, 1.6f);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;

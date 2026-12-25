@@ -155,11 +155,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
     Item_DecayVelocityScalar(self, 2.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target) != 0) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideDuringCoinJump(self, sub->target);
 }
 
 void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
@@ -255,11 +251,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case 1:
             Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f,
                                       1.0f);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver) != 0) {
-                self->sprite.animated = 0;
-            } else {
-                self->sprite.animated = 1;
-            }
+            Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
