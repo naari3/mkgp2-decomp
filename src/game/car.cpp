@@ -293,8 +293,6 @@ extern void TornadoEffect_SetSpinAngle(TornadoEffect *, float);
 extern void TornadoEffect_SetTargetLean(TornadoEffect *, float);
 extern void TornadoEffect_SetSecondaryVisualState(TornadoEffect *, int, int);
 extern void TornadoEffect_SetSteer(TornadoEffect *obj, float v);
-extern void TornadoEffect_SetModelMatrix(TornadoEffect *obj, float *m);
-extern void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *obj, float x, float y, float z);
 extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
 extern void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *fx, float scale);
 extern void __unexpected();

@@ -7,7 +7,7 @@ extern "C" {
 extern int g_cupId, g_longRoundFlag;
 #include "game/clNormal3D.h"
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3 *, Vec3 *);
-float Vec3_Magnitude(Vec3 *);
+#include "game/types/mtx_fns.h"
 }
 extern "C++" {
 void *operator new(size_t);

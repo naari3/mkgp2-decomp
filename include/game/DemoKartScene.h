@@ -72,13 +72,7 @@ void __assert(char *file, int line, char *expr);
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-void PSMTXIdentity(Mtx m);
-void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-void PSVECCrossProduct(const Vec *a, const Vec *b, Vec *axb);
-void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
-float Vec3_Magnitude(const Vec *v);
-void Vec3_Normalize(const Vec *v, Vec *out);
+#include "game/types/mtx_fns.h"
 double asin(double x);
 #include "sysdolphin/baselib/jobj.h"
 void HSD_StateInvalidate(int state);

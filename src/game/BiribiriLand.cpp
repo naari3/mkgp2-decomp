@@ -150,7 +150,7 @@ struct clCGame;
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-void Vec3_Subtract(Vec *a, Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+#include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }
@@ -222,7 +222,6 @@ extern "C" {
  * below. It is too large to be expanded, so its one copy is emitted behind
  * its first user, clCGamePC::Update, while its two local initialisers are
  * written here, where it is parsed: ahead of the class names in .rodata. */
-float PSVECSquareMag(Vec *v);
 
 inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
 {

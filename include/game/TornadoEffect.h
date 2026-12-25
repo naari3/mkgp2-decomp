@@ -23,6 +23,8 @@ void TornadoEffect_SuppressTireEffect(struct TornadoEffect *t);
 void TornadoEffect_SetTireStrengthAndRate(struct TornadoEffect *obj, float a, float b);
 void TornadoEffect_SubmitRender(struct TornadoEffect *fx);
 void TornadoEffect_Tick(struct TornadoEffect *obj, int score);
+void TornadoEffect_SetMatrixRow0_5c(struct TornadoEffect *e, float x, float y, float z);
+void TornadoEffect_SetModelMatrix(struct TornadoEffect *e, const float *m);
 
 #ifdef __cplusplus
 }

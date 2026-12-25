@@ -196,7 +196,7 @@ struct InputManager;
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
 #include "sysdolphin/baselib/debug.h"
-void Vec3_Subtract(Vec *a, Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+#include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSlotMgr_Update(&position, &target); }

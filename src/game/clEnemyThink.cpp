@@ -20,12 +20,11 @@
 #include "game/types/Vec3c.h"
 #include "game/types/clEnemyItemDegu.h"
 
-void *operator new(size_t);
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
+#include "game/clGame.h"
 extern "C" {
 #include "game/Mtx4x4_TransposeTo4x3.h"
-extern int g_roundIndex, g_cupId;
 }
 
 /* ---- the object's parts -------------------------------------------------- */
@@ -155,12 +154,10 @@ struct KCMatrix {
 };
 extern "C" {
 extern class clShadowManager *g_shadowAreaMgr;
-struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char);
-int WarpZone_FindContaining(struct WarpDashMgr *,float,float,float);
-void WarpZone_CalcExitPosition(struct WarpDashMgr *, int, float *, float *, float *, float *, float, float, float);
-void RenderObj_ToggleLapSegment(KartDriver *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
-void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
-void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *,float,float,float),TornadoEffect_SetModelMatrix(TornadoEffect *,const KCMatrix *);
+#include "game/WarpDashMgr.h"
+#include "game/clEnemyRunInterface.h"
+#include "game/types/mtx_fns.h"
+#include "game/TornadoEffect.h"
 #include "game/ShadowAreaMgr.h"
 #include "game/Profiler.h"
 }
@@ -279,7 +276,7 @@ extern const int kEnemyItemVariants[3] = {73,43,62};
 }
 
 static inline void TransformOffset(const KCMatrix *matrix, Vec *offset) {
-    float mtx[12];
+    float mtx[3][4];
     Mtx4x4_TransposeTo4x3(matrix,mtx);
     PSMTXMultVec(mtx,offset,offset);
 }
@@ -362,7 +359,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     mat=scaled;
     Vec rotation,bounds,center,velocity;
     HalfStep(self,velocity);
-    PSMTXMultVec(KartDriver_GetKartRootMtx(self->driver.p),&sKartCentreOffset,&center);
+    PSMTXMultVec((const float (*)[4])KartDriver_GetKartRootMtx(self->driver.p),&sKartCentreOffset,&center);
     PSVECAdd(&center,&velocity,&center);
     bounds=sKartBounds;
     PSVECScale(&bounds,&bounds,self->fa4);
@@ -382,7 +379,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     offset.x=offsetData->x; offset.y=offsetData->y; offset.z=offsetData->z;
     TransformOffset(&mat,&offset);
     TornadoEffect_SetMatrixRow0_5c(tornado,offset.x,offset.y,offset.z);
-    TornadoEffect_SetModelMatrix(tornado,&mat);
+    TornadoEffect_SetModelMatrix(tornado,&mat.m[0][0]);
     TornadoEffect_Tick(self->tornado.p,6);
     if(ShadowAreaMgr_QueryPoint(g_shadowAreaMgr,mat.m[3][0],mat.m[3][1],mat.m[3][2])==1) TornadoEffect_TriggerShadowArea(self->tornado.p);
     AI_UpdateItemEffects(self);

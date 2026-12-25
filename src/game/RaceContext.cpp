@@ -43,10 +43,7 @@ typedef float Mtx[3][4];
 #include "game/ItemAlias.h"
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
-/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-extern void PSMTXIdentity(Mtx *m);
-extern void PSMTXCopy(Mtx *src, Mtx *dst);
-extern void PSMTXTranspose(Mtx *src, Mtx *dst);
+#include "game/types/mtx_fns.h"
 
 static inline float Vec_Distance(Vec *a, Vec *b)
 {
@@ -91,18 +88,18 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
         slot = &slots[k];
         if (Slot_IsAlive(slot) == 1) {
             if (slot->srcMtx != 0) {
-                PSMTXCopy(slot->srcMtx, &slot->srcCopy);
+                PSMTXCopy(*slot->srcMtx, slot->srcCopy);
                 slot->srcCopy[0][3] = 0.0f;
                 slot->srcCopy[1][3] = 0.0f;
                 slot->srcCopy[2][3] = 0.0f;
-                PSMTXTranspose(&slot->srcCopy, &slot->mtx);
+                PSMTXTranspose(slot->srcCopy, slot->mtx);
                 slot->pos.x = (*slot->srcMtx)[0][3];
                 slot->pos.y = (*slot->srcMtx)[1][3];
                 slot->pos.z = (*slot->srcMtx)[2][3];
             }
             if (slot->srcPos != 0) {
-                PSMTXIdentity(&slot->mtx);
-                PSMTXIdentity(&slot->srcCopy);
+                PSMTXIdentity(slot->mtx);
+                PSMTXIdentity(slot->srcCopy);
                 slot->pos.x = slot->srcPos->x;
                 slot->pos.y = slot->srcPos->y;
                 slot->pos.z = slot->srcPos->z;
@@ -337,8 +334,6 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
 #include "game/MathInline.h"
 #include "game/types/RaceContextSlot.h"
 
-/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-extern void PSMTXMultVec(float mtx[3][4], const Vec3f *in, Vec3f *out);
 #include "game/types/math_fns.h"
 
 int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle,

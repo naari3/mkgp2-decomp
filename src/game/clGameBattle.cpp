@@ -161,7 +161,6 @@ extern HudManager* g_raceHud;
 extern PathManager* g_vsPathManager;
 
 /* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
@@ -202,7 +201,7 @@ void VSMode_Init(void* self_)
     clGameBattle* self = (clGameBattle*)self_;
     ProcessSystemTick("start battle load!");
     HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
-    *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1B];
+    *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
@@ -453,7 +452,7 @@ void VSMode_Init(void* self_)
         s_vsIdleSince[i] = time;
     }
     ProcessSystemTick("OK live setting");
-    g_humanPlayerCount = *(int*)(SyncSlot_GetRecv() + 4);
+    g_humanPlayerCount = SyncSlot_GetRecv()->commonItem;
     self->finalObject = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_vsPathManager;
@@ -650,10 +649,10 @@ static inline void VsSeedRandom(void)
 {
     memset(g_vsRandSeed, 0, 4);
     HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
-    *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1b];
-    Rand_SetSeedDebug(SyncSlot_GetRecv()[0x1b]);
-    g_tamagoPickCursor = SyncSlot_GetRecv()[0x1b];
-    g_vsSharedSeed = SyncSlot_GetRecv()[0x1b];
+    *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
+    Rand_SetSeedDebug(SyncSlot_GetRecv()->randomSeed);
+    g_tamagoPickCursor = SyncSlot_GetRecv()->randomSeed;
+    g_vsSharedSeed = SyncSlot_GetRecv()->randomSeed;
     ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
 }
 

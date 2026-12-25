@@ -8,22 +8,9 @@
 #include "game/types/FlowEntry.h"
 
 #include "game/ChallengeDemo_Create.h"
-extern struct FlowObject *DbgScene00_SpriteViewer_Ctor(void);
-extern struct FlowObject *GameMode_CharacterSelect_Ctor(void);
-extern struct FlowObject *GameMode_DispatchSceneInit(void);
-extern struct FlowObject *GameMode_StageSelect_Ctor(void);
-extern struct FlowObject *GameMode_Title_Ctor(void);
-extern struct FlowObject *MiniGame_CreateByCourseid(void);
-extern struct FlowObject *OpenFullServiceMenu(void);
-extern struct FlowObject *VSModeIntro_Ctor(void);
-extern struct FlowObject *VolumeCalibration_Ctor(void);
-extern struct FlowObject *YamanaScene_Create(void);
-extern struct FlowObject *clEzTop_Create(void);
 #include "game/clFlashViewer.h"
-extern struct FlowObject *clLiveTest_Create(void);
-extern struct FlowObject *clMiyazaki_Create(void);
-extern struct FlowObject *clMiyoshiCardCreate_Ctor(void);
 #include "game/RaceHudTransition.h"
+#include "game/SceneCreators.h"
 #include "game/clSpriteViewer.h"
 #include "game/clYokome.h"
 
