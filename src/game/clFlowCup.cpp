@@ -109,7 +109,7 @@ CupName g_cupNames[9] = {
 #include "game/SpriteGroupCreate.h"
 #include "game/PCBCheck.h"
 #include "game/clGame.h"
-extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int idx, int n);
+#include "game/PlayerDataCard.h"
 
 
 /* === clFlowCup::Update === */
@@ -902,7 +902,6 @@ unsigned char clFlowCup::TickSlot(int index) {
  * open. Under -inline deferred it is generated last, so it comes first in
  * .text. */
 extern PlayerData g_playerData;
-#include "game/PlayerDataCard.h"
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
 typedef enum {
     FIGURE_LABEL_CUP_FIRST = 0x1EA2,
