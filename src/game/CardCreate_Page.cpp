@@ -2436,7 +2436,7 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
             self->data->posCalib = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
             StrPcb_SetPositionTarget(StrPcb_GetInstance(), self->data->posCalib);
             Backup_PublishShadowCopy_Inline();
-            self->next = TESTPAGE_SWITCH;
+            self->next = TESTPAGE_SWITCH_TEST;
             SwitchTest_Page(self, 0, -1);
         }
     }
@@ -2498,7 +2498,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
             self->flash--;
         }
         if (pl->IsHeld(0x1000) && pl->IsHeld(0x800)) {
-            self->next = TESTPAGE_MONITOR;
+            self->next = TESTPAGE_IO_TEST;
             MonitorTest_Page(self, 0, 1);
         }
     }
@@ -2604,7 +2604,7 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
             if (self->cursor == 2) {
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
-                self->next = TESTPAGE_MONITOR;
+                self->next = TESTPAGE_IO_TEST;
                 MonitorTest_Page(self, 0, 2);
             }
         }
@@ -2757,7 +2757,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                 if (self->cursor == 2) {
                     DestroyImage();
                     Backup_PublishShadowCopy_Inline();
-                    self->next = TESTPAGE_MONITOR;
+                    self->next = TESTPAGE_IO_TEST;
                     MonitorTest_Page(self, 0, 3);
                 }
             }
@@ -3197,7 +3197,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
                     self->tick = g_cleaningTestSteps[self->step].tick;
                     self->error = CARDRW_OK;
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 0);
                 }
             }
@@ -3217,7 +3217,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
                     if (self->tick == 0) {
                         Backup_PublishShadowCopy();
                         Backup_PublishShadowCopy_Inline();
-                        self->next = TESTPAGE_CARDRW_TOP;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 0);
                     }
                 }
@@ -3292,7 +3292,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
                         self->step = 0;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 1);
                 }
             }
@@ -3313,7 +3313,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
                         backup->printCount = self->keptPrintCount;
                         backup->receiptTest = self->keptReceiptTest;
                         Backup_PublishShadowCopy_Inline();
-                        self->next = TESTPAGE_CARDRW_TOP;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 1);
                     }
                 }
@@ -3384,7 +3384,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
                         self->step = 0;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 2);
                 }
             }
@@ -3398,7 +3398,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
                     ++self->step;
                     self->tick = g_dispenseTestSteps[self->step].tick;
                     if (self->tick == 0) {
-                        self->next = TESTPAGE_CARDRW_TOP;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 2);
                     }
                 }
@@ -3461,7 +3461,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 3);
                 }
             }
@@ -3475,7 +3475,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
                     ++self->step;
                     self->tick = g_printTestSteps[self->step].tick;
                     if (self->tick == 0) {
-                        self->next = TESTPAGE_CARDRW_TOP;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 3);
                     }
                 }
@@ -3572,7 +3572,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 4);
                 }
             }
@@ -3600,7 +3600,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
                 backup->printCount = self->keptPrintCount;
                 backup->receiptTest = self->keptReceiptTest;
                 Backup_PublishShadowCopy_Inline();
-                self->next = TESTPAGE_CARDRW_TOP;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 4);
             }
         }
@@ -3681,7 +3681,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 5);
                 }
             }
@@ -3722,7 +3722,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
                 done = 0;
             }
             if (!CardDataTransfer_IsError(self) || done) {
-                self->next = TESTPAGE_CARDRW_TOP;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 5);
             }
         }
@@ -3829,13 +3829,13 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
                         self->step = 100;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 6);
                 }
             }
         } else if (self->step >= 100) {
             if (++self->step >= 280) {
-                self->next = TESTPAGE_CARDRW_TOP;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 6);
             }
         } else {
@@ -3860,7 +3860,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Reprint_HasFatalError(self) || leave) {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 6);
                 }
             }
@@ -3949,7 +3949,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 7);
                 }
             }
@@ -3975,7 +3975,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Reprint_HasFatalError(self) || leave) {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 7);
                 }
             }
@@ -4038,14 +4038,14 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
                     self->step = 1;
                     self->blink = 0;
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 8);
                 }
             }
         } else if (self->initError != 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (input->IsPressed(0x1000)) {
-                self->next = TESTPAGE_CARDRW_TOP;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 8);
             }
         } else if (self->step == 1) {
@@ -4079,7 +4079,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
             if (CardPrintJob_TickFontTransfer() == 1) ++self->step;
         } else {
             if (++self->step >= 63) {
-                self->next = TESTPAGE_CARDRW_TOP;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 8);
             }
         }
@@ -4153,7 +4153,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 9);
                 }
             }
@@ -4184,7 +4184,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Renew_HasFatalError(self) || leave) {
-                    self->next = TESTPAGE_CARDRW_TOP;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 9);
                 }
             }
@@ -4343,7 +4343,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
         st->timer++;
         if (st->phase == 3) {
             MemoryManager_TimedFree(self->createState);
-            self->next = TESTPAGE_CARDRW_TOP;
+            self->next = TESTPAGE_CARD_TEST;
             CardRW_TestTopMenu_Page(self, 0, 10);
         }
     }
@@ -4953,7 +4953,7 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
         }
         if (input->IsPressed(0x1000)) {
             if (self->cursor == 0) {
-                self->next = TESTPAGE_OPERATION_TIME;
+                self->next = TESTPAGE_BOOKKEEPING;
                 OperationTime_Page(self, 0, -1);
             } else
                 self->next = TESTPAGE_TOP;
@@ -5199,7 +5199,7 @@ int UI_PageDispatcher(TestPage *self, int phase)
     case TESTPAGE_TOP:
         GameTestTopMenu_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_GAME_SETTING:
+    case TESTPAGE_GAME_OPTIONS:
         if (self->variant == 0) {
             GameSetting_Page(self, phase, -1);
         } else if (self->variant == 1) {
@@ -5208,28 +5208,28 @@ int UI_PageDispatcher(TestPage *self, int phase)
             GameSetting_Page_VariantA(self, phase, -1);
         }
         return 1;
-    case TESTPAGE_MONITOR:
+    case TESTPAGE_IO_TEST:
         MonitorTest_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_HANDLE_INIT:
+    case TESTPAGE_IF_INIT:
         HandleInitialize_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_SWITCH:
+    case TESTPAGE_SWITCH_TEST:
         SwitchTest_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_LAMP_INDIV:
+    case TESTPAGE_LAMP_TEST:
         LampTestIndiv_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_CAMERA:
+    case TESTPAGE_CAMERA_TEST:
         CameraTest_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_LAMP:
+    case TESTPAGE_MONITOR_TEST:
         LampTest_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_SPEAKER:
+    case TESTPAGE_SOUND_SETTING:
         SpeakerTest_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_CARDRW_TOP:
+    case TESTPAGE_CARD_TEST:
         CardRW_TestTopMenu_Page(self, phase, -1);
         return 1;
     case TESTPAGE_CARDRW_CLEANING:
@@ -5265,13 +5265,13 @@ int UI_PageDispatcher(TestPage *self, int phase)
     case TESTPAGE_CARD_CREATE:
         CardCreate_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_CABINET_SETTING:
+    case TESTPAGE_CARD_COST:
         CabinetSetting_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_CLOCK:
+    case TESTPAGE_CLOSE_SETTING:
         ClockSetting_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_OPERATION_TIME:
+    case TESTPAGE_BOOKKEEPING:
         OperationTime_Page(self, phase, -1);
         return 1;
     case TESTPAGE_BOOK_CARD:
@@ -5292,10 +5292,10 @@ int UI_PageDispatcher(TestPage *self, int phase)
     case TESTPAGE_BOOK_CHARACTER:
         Bookkeeping_CharacterPage(self, phase, -1);
         return 1;
-    case TESTPAGE_BACKUP_INIT:
+    case TESTPAGE_DATA_CLEAR:
         BackupMemoryInitialize_Page(self, phase, -1);
         return 1;
-    case TESTPAGE_SYSTEM_INFO:
+    case TESTPAGE_OTHERS:
         SystemInfo_UI(self, phase, -1);
         return 1;
     case TESTPAGE_NONE:
