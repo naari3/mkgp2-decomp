@@ -28,6 +28,17 @@ typedef struct TripleBladeRing TripleBladeRing;
 
 #include "game/types/DrawEffect.h"
 
+/* The blade state from +0xCC: the two child effects, the phases and the
+ * world matrix. */
+typedef struct TripleBladeRingFx {
+    DrawEffect *slotA;      /* +0x00: child effect A (blade model 0x90) */
+    DrawEffect *slotB;      /* +0x04: child effect B (blade model 0x91) */
+    float masterPhase;      /* +0x08: counts 0..90 by one a frame */
+    float phaseSin;         /* +0x0C: sin-shaped phase */
+    float phases[3];        /* +0x10: per-arm blade phases */
+    float mtx[16];          /* +0x1C: world matrix (4x4) */
+} TripleBladeRingFx;
+
 struct TripleBladeRing {
     unsigned char _pad00[0x2C];
     float angle;                            /* 0x2C: world yaw written by SetWorldYaw */
@@ -41,23 +52,8 @@ struct TripleBladeRing {
     unsigned char _padB5[0xC9 - 0xB5];
     char termFlag;                          /* 0xC9 */
     unsigned char _padCA[0xCC - 0xCA];
-    DrawEffect *slotA;                      /* 0xCC: child effect A (blade model 0x90) */
-    DrawEffect *slotB;                      /* 0xD0: child effect B (blade model 0x91) */
-    float masterPhase;                      /* 0xD4: counts 0..90 by one a frame */
-    float phaseSin;                         /* 0xD8: sin-shaped phase */
-    float phases[3];                        /* 0xDC..0xE4: per-arm blade phases */
-    float mtx[16];                          /* 0xE8: world matrix (4x4) */
+    TripleBladeRingFx fx;                   /* 0xCC: the blades Draw works on */
 };
-
-/* Sub-view of the fields from +0xCC, used by Draw via a base pointer. */
-typedef struct TripleBladeRingFx {
-    DrawEffect *slotA;      /* +0x00 (self+0xCC) */
-    DrawEffect *slotB;      /* +0x04 */
-    float masterPhase;           /* +0x08 */
-    float phaseSin;         /* +0x0C */
-    float phases[3];        /* +0x10 */
-    float mtx[16];          /* +0x1C (self+0xE8) */
-} TripleBladeRingFx;
 
 void TripleBladeRing_Draw(TripleBladeRing *self);
 void TripleBladeRing_DrawCb(TripleBladeRing *self);

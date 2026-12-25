@@ -3309,3 +3309,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): DKCourseData {nokoSpeed, targetCount} and KPCourseData (moved from clCGameKP.cpp) live in game/MiniGame.h; MiniGame.c's MiniGameDKParams/MiniGameKPParams are those types; clCGameDK and ResultFx read the DK record through it.
 2026-12-25 (lane 1): RIRivalInfo (RivalRun) moved to game/MiniGame.h; it is the RB course record (MiniGame.c's MiniGameRBParams removed).
 2026-12-25 (lane 1): SuikaBallObj::scale is radius; params[6] are inner, outer, restitution, gravity, airDrag, groundDrag (SetParams takes them by name). SuikaBallObj_UpdatePhysics takes a SuikaBallObj (SuikaBallPhysics removed from SuikaBallObjPhysicsPrivate.h; its damp is SuikaBallObj::goal). MRCourseData (game/MiniGame.h) types MiniGame.c's g_mg*MR_* tables and clCGameMR::courseData.
+2026-12-25 (lane 1): TripleBladeRing's fields from +0xCC are one member fx (TripleBladeRingFx); Draw no longer casts &self->slotA.
