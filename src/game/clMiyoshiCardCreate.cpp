@@ -93,7 +93,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
-int WrapInRange(int, int, int);
+#include "game/WrapInRange.h"
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 #include "game/card_save_trigger.h"
 extern PlayerData g_playerData;

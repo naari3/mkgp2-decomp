@@ -1095,7 +1095,7 @@ extern "C"{
 
 extern PlayerData g_playerData;
 #include "game/MemoryManager_Alloc.h"
-int WrapInRange(int v, int lo, int hi);
+#include "game/WrapInRange.h"
 
 #include "game/card_save_trigger.h"
 unsigned char CardSave_Tick(void);
