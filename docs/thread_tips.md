@@ -7310,6 +7310,17 @@ itself, 2 to 12 lines remain. Two files wanting the same copy helper suggests
 that the original shared one; try it wherever a vector copy is off by
 registers.
 
+## `T *const` parameters keep the stores that `T *` parameters lose
+
+`static inline void Get(const Bus *b, float *x, float *y, float *z)` called
+with the addresses of three locals leaves no trace: the locals live in
+registers. When the target stores the values to the stack and never reads them
+back, declare the parameters `float *const x` (in C) or make them references
+(in C++, where a reference is such a pointer): the stores stay, and the locals
+lie in descending order (x highest). The same goes for `T *const p = &local;`
+in the function itself. TornadoEffect_ComposeRenderMatrix matches this way; it
+had a marked z/y/x struct before.
+
 ## A local assigned twice is not folded into its use
 
 MWCC puts a single-assignment local back into the expression that uses it, so
