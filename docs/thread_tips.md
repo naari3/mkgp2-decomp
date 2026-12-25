@@ -7098,6 +7098,18 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - game/JObjTree.h's JObjChild / JObjNext replace the file-local copies
   in clRBShootingStar, clPCGrass and clRBSatellite; clRBBubble's copies
   stay (its text changes with the header).
+- 04:20Z: `Item_BeginReturnToOwner(item, &w->u14.tether, &w->u18.tetherScale)`
+  (game/ItemOrbitInline.h), 18 of 18; `DrawEffect_HideAndFree(e)`
+  (game/DrawEffectSlotInline.h), 11 of 11; `ItemEffectBus_HasFlag`
+  (game/ItemEffectBusInline.h) for the has_flag copies of DrawEffectKartFx
+  and ItemObject_Teresa (car.cpp has a third).
+- The file-local `int GetChara() { return g_characterId; }` (clCGameDK,
+  clCGameMR, clCGameDN), `KartVariant_Get` (TaMode_FrameUpdate) and
+  `TA_kart` / `TA_chara` (clCSSceneAccoladeTA) are not removable: with
+  the global read in place of the call each unit changes (in
+  clCSSceneAccoladeTA the .text bytes stay but 34 words of the link
+  differ). Compare the linked main.dol, not only the object's .text,
+  before keeping a change.
 - Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
   (53 places in 16 HUD units). As an inline taking the handle, every
   place changes: the handle (`sprites[i]`) is read once instead of twice.
