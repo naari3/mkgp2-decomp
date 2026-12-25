@@ -632,9 +632,9 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 #define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
-signed char effect, const Vec *normal);
+signed char effect, const Vec *normal); /* DrawEffectCallbacks.c reads no second argument (void *unused); this file passes the velocity */
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
-const Vec *normal);
+const Vec *normal); /* MathLib.c defines it on Vec3f */
 #include "game/ItemObjectManager.h"
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
 {
