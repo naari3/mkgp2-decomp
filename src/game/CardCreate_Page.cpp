@@ -271,7 +271,7 @@ struct MenuItem g_gameSettingItemsA[27] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_monitorTestItems[9] = {
+struct MenuItem g_ioTestItems[9] = {
     {3, 1, "               I/O TEST         "},
     {3, 4, "GO TO [I/F] INITIALIZE          "},
     {3, 5, "SWITCH TEST                     "},
@@ -327,7 +327,7 @@ struct MenuItem g_cameraTestItems[6] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_lampTestItems[9] = {
+struct MenuItem g_monitorTestItems[9] = {
     {3, 1, "              MONITOR TEST      "},
     {3, 3, "GRADATION PATTERN               "},
     {3, 4, "CROSSHATCH PATTERN              "},
@@ -486,7 +486,7 @@ struct MenuItem g_renewItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cabinetSettingItems[8] = {
+struct MenuItem g_cardCostItems[8] = {
     {3, 1, "           CARD COST SETTING    "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "  BUY A CARD          FREE      "},
@@ -496,7 +496,7 @@ struct MenuItem g_cabinetSettingItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_clockSettingItems[5] = {
+struct MenuItem g_closeSettingItems[5] = {
     {3, 1, "             CLOSE SETTING      "},
     {3, 3, "  CLOCK                         "},
     {3, 17, "      SELECT WITH SERVICE BUTTON"},
@@ -939,7 +939,7 @@ void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3);
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
 int BackupMemoryInitialize_Page(TestPage *, int, int);
-int CabinetSetting_Page(TestPage *, int, int);
+int CardCostSetting_Page(TestPage *, int, int);
 int CameraTest_Page(TestPage *, int, int);
 int CardCreate_Page(TestPage *, int, int);
 int CardDataCheck_UI(TestPage *, int, int);
@@ -953,15 +953,15 @@ int CardRW_ReadWriteTest_Page(TestPage *, int, int);
 int CardRW_Renew_Page(TestPage *, int, int);
 int CardRW_Reprint_Page(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int ClockSetting_Page(TestPage *, int, int);
+int CloseSetting_Page(TestPage *, int, int);
 int GameSetting_Page(TestPage *, int, int);
 int GameSetting_Page_VariantA(TestPage *, int, int);
 int GameSetting_Page_VariantB(TestPage *, int, int);
 int GameTestTopMenu_Page(TestPage *, int, int);
 int HandleInitialize_Page(TestPage *, int, int);
 int LampTestIndiv_Page(TestPage *, int, int);
-int LampTest_Page(TestPage *, int, int);
 int MonitorTest_Page(TestPage *, int, int);
+int IoTest_Page(TestPage *, int, int);
 int Bookkeeping_StaffGhostPage(TestPage *, int, int);
 int Bookkeeping_VersusPage(TestPage *, int, int);
 int Bookkeeping_CardPage(TestPage *, int, int);
@@ -1781,7 +1781,7 @@ clTestMode::clTestMode(int pageId_)
         this->pageState = 1;
         this->pageId = pageId_;
         this->openedByExtra = 1;
-        UI_PageDispatcher((TestPage *)this, 0);
+        UI_PageDispatcher((TestPage *)this, TESTPHASE_ENTER);
         Backup_PublishShadowCopy_Inline();
         delete g_pInputState;
         g_pInputState = 0;
@@ -1820,7 +1820,7 @@ int clTestMode::Update()
         OperationClock_Commit();
         this->clockTimer = 0;
     }
-    UI_PageDispatcher((TestPage *)this, 1);
+    UI_PageDispatcher((TestPage *)this, TESTPHASE_INPUT);
     this->blinkTimer = this->blinkTimer + 1;
     if (this->blinkTimer > 0x32) {
         this->blinkTimer = 0;
@@ -1830,7 +1830,7 @@ int clTestMode::Update()
 
 void clTestMode::Draw()
 {
-    UI_PageDispatcher((TestPage *)this, 2);
+    UI_PageDispatcher((TestPage *)this, TESTPHASE_DRAW);
     DisplayContext_Flush(this->displayCtx);
 }
 extern "C" {
@@ -1865,7 +1865,7 @@ int GameTestTopMenu_Page(TestPage *self, int mode, int startCursor)
             }
             self->next = self->pageCursor + 1;
             self->cursor = 0;
-            UI_PageDispatcher(self, 0);
+            UI_PageDispatcher(self, TESTPHASE_ENTER);
         }
     }
     if (mode == 2) {
@@ -1891,8 +1891,8 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
     InputPlayer *pl;
     BackupData *cs;
     int joined;
-    if (phase == 0) self->cursor = 7;
-    if (phase == 1) {
+    if (phase == TESTPHASE_ENTER) self->cursor = 7;
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (GameSetting_Pressed(pl, 0x800)) {
             self->blink = 0x1F;
@@ -1958,11 +1958,11 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
                 VBlankValue_Set(self->data->camera == 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         joined = PcbSync_CountJoinedPcbs();
         TestPage_DrawItems(self, g_gameSettingItems, self->cursor + 3);
         if (self->text != 0) {
@@ -2046,8 +2046,8 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
     InputPlayer *pl;
     BackupData *cs;
     int joined;
-    if (phase == 0) self->cursor = 8;
-    if (phase == 1) {
+    if (phase == TESTPHASE_ENTER) self->cursor = 8;
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (GameSetting_Pressed(pl, 0x800)) {
             self->blink = 0x1F;
@@ -2122,11 +2122,11 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
                 VBlankValue_Set(self->data->camera == 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         joined = PcbSync_CountJoinedPcbs();
         TestPage_DrawItems(self, g_gameSettingItemsB, self->cursor + 3);
         if (self->text != 0) {
@@ -2226,8 +2226,8 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
     InputPlayer *pl;
     BackupData *cs;
     int joined;
-    if (phase == 0) self->cursor = 6;
-    if (phase == 1) {
+    if (phase == TESTPHASE_ENTER) self->cursor = 6;
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (GameSetting_Pressed(pl, 0x800)) {
             self->blink = 0x1F;
@@ -2283,11 +2283,11 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
                 VBlankValue_Set(self->data->camera == 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         joined = PcbSync_CountJoinedPcbs();
         TestPage_DrawItems(self, g_gameSettingItemsA, self->cursor + 3);
         if (self->text != 0) {
@@ -2354,17 +2354,17 @@ C_REGION_END
 
 /* The test pages take the line to open on (startCursor, -1 for the page's
  * default); most ignore it. */
-extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
+extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         if (startCursor == -1) {
             self->cursor = 4;
         } else {
             self->cursor = startCursor;
         }
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (pl->IsPressed(0x800)) {
             self->blink = 0x1F;
@@ -2378,15 +2378,15 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
         }
         if (pl->IsPressed(0x1000)) {
             if (self->cursor == 4) {
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             } else {
                 self->next = self->cursor + 11;
-                UI_PageDispatcher(self, 0);
+                UI_PageDispatcher(self, TESTPHASE_ENTER);
             }
         }
     }
-    if (phase == 2) {
-        TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
+    if (phase == TESTPHASE_DRAW) {
+        TestPage_DrawItems(self, g_ioTestItems, self->cursor + 1);
         if (!MonitorTest_IsSettled()) {
             DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, "CAMERA CHECK (WAIT %02d)", g_bootCountdownFrames / 60);
         } else if (self->cursor != 3) {
@@ -2404,7 +2404,7 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
     int steer;
     int accel;
     int brake;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         if (self->ready == 0) {
             StrPcb_BeginTimedNeutral(StrPcb_GetInstance());
         }
@@ -2412,7 +2412,7 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
         self->accel = g_jvsOperatorBits[5];
         self->brake = g_jvsOperatorBits[6];
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (self->ready == 0) {
             self->status = StrPcb_TimerTick(StrPcb_GetInstance());
             if (self->status != 0) {
@@ -2436,11 +2436,11 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
             self->data->posCalib = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
             StrPcb_SetPositionTarget(StrPcb_GetInstance(), self->data->posCalib);
             Backup_PublishShadowCopy_Inline();
-            self->next = 0xC;
+            self->next = TESTPAGE_SWITCH_TEST;
             SwitchTest_Page(self, 0, -1);
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         if (self->ready == 0) {
             if (self->blink <= 0x1E) {
                 DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, "HANDLE INITIALIZE WAIT");
@@ -2479,7 +2479,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
     s32 steer;
     s32 accel;
     s32 brake;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->steer = self->data->steerCalib;
         self->accel = self->data->accelCalib;
         self->brake = self->data->brakeCalib;
@@ -2487,7 +2487,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
         self->coins = 0;
         self->flash = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (coin == self->lastCoin + 1) {
             self->lastCoin = coin;
@@ -2498,11 +2498,11 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
             self->flash--;
         }
         if (pl->IsHeld(0x1000) && pl->IsHeld(0x800)) {
-            self->next = 2;
-            MonitorTest_Page(self, 0, 1);
+            self->next = TESTPAGE_IO_TEST;
+            IoTest_Page(self, 0, 1);
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         steer = g_jvsOperatorBits[4] - self->steer;
         accel = g_jvsOperatorBits[5] - self->accel;
@@ -2567,14 +2567,14 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
 extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 2;
         self->itemLamp = 0;
         self->cancelLamp = 0;
         StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
         StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (pl->IsPressed(0x800)) {
             self->blink = 0x1F;
@@ -2604,12 +2604,12 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
             if (self->cursor == 2) {
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
-                self->next = 2;
-                MonitorTest_Page(self, 0, 2);
+                self->next = TESTPAGE_IO_TEST;
+                IoTest_Page(self, 0, 2);
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_lampTestIndivItems, self->cursor + 2);
         if (self->text != 0) {
             if (self->itemLamp == 1) {
@@ -2705,13 +2705,13 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 {
     CameraImage *img;
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 2;
         self->sub = 0;
         self->timer = -1;
         DestroyImage();
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (!StrPcb_IsInErrorState(StrPcb_GetInstance())) {
             return 1;
         }
@@ -2757,8 +2757,8 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                 if (self->cursor == 2) {
                     DestroyImage();
                     Backup_PublishShadowCopy_Inline();
-                    self->next = 2;
-                    MonitorTest_Page(self, 0, 3);
+                    self->next = TESTPAGE_IO_TEST;
+                    IoTest_Page(self, 0, 3);
                 }
             }
         } else {
@@ -2793,7 +2793,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             }
         }
     }
-    if (phase == 2 && self->text != 0) {
+    if (phase == TESTPHASE_DRAW && self->text != 0) {
         if (!StrPcb_IsInErrorState(StrPcb_GetInstance())) {
             if (self->blink <= 0x1E) {
                 DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, "CAMERA IP INITIALIZE WAIT");
@@ -2882,16 +2882,16 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-extern "C" int LampTest_Page(TestPage *self, int phase, int startCursor)
+extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 4;
         self->sub = -1;
         self->lampTester = new clAdjustment(0);
         SpriteHandle_ResetAll();
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->sub == -1 && pl->IsPressed(0x800)) {
             self->blink = 0x1F;
@@ -2903,7 +2903,7 @@ extern "C" int LampTest_Page(TestPage *self, int phase, int startCursor)
             if (self->cursor == 4) {
                 delete self->lampTester;
                 self->lampTester = 0;
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
             if (self->sub == -1) {
                 self->sub = self->cursor;
@@ -2918,9 +2918,9 @@ extern "C" int LampTest_Page(TestPage *self, int phase, int startCursor)
             self->lampTester->Update();
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         if (self->sub == -1) {
-            TestPage_DrawItems(self, g_lampTestItems, self->cursor + 1);
+            TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
         } else if (self->lampTester != 0) {
             self->lampTester->Draw();
         }
@@ -2934,12 +2934,12 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
 {
     int streams[2] = {5, 0};
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 7;
         self->sub = 0;
         self->timer = -1;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->timer == -1) {
             if (pl->IsPressed(0x800)) {
@@ -2968,7 +2968,7 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
                 }
                 if (self->cursor == 7) {
                     Backup_PublishShadowCopy_Inline();
-                    self->next = 0;
+                    self->next = TESTPAGE_TOP;
                 }
             }
         } else if (self->timer == 0) {
@@ -3017,7 +3017,7 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_speakerTestItems, self->cursor + 2);
         if (self->text != 0) {
             DrawText(self->text, 0x16C, 0x30, 2, 1.0f, "GREEN");
@@ -3082,7 +3082,7 @@ extern "C" {
 
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->tick = 0;
         self->error = CARDRW_OK;
         if (startCursor == -1)
@@ -3091,10 +3091,10 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
             self->cursor = startCursor;
         if (g_printFontSent == 0) CardPrintJob_KickFontTransfer();
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->error != CARDRW_OK) {
-            if (input->IsPressed(0x1000)) self->next = 0;
+            if (input->IsPressed(0x1000)) self->next = TESTPAGE_TOP;
             return 1;
         }
         if (g_printFontSent == 0) {
@@ -3146,7 +3146,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
         }
         if (input->IsPressed(0x1000)) {
             if (self->cursor == 9)
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             else {
                 self->step = 0;
                 int selected = self->cursor;
@@ -3155,7 +3155,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         if (self->error != CARDRW_OK) {
             int blink = self->blink;
             self->blink = 31;
@@ -3176,13 +3176,13 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 
 extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
         self->error = CARDRW_OK;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
@@ -3197,7 +3197,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
                     self->tick = g_cleaningTestSteps[self->step].tick;
                     self->error = CARDRW_OK;
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 0);
                 }
             }
@@ -3217,14 +3217,14 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
                     if (self->tick == 0) {
                         Backup_PublishShadowCopy();
                         Backup_PublishShadowCopy_Inline();
-                        self->next = 5;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 0);
                     }
                 }
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         Cleaning_DrawItems(self, g_cleaningTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -3259,7 +3259,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
 
 extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
@@ -3271,7 +3271,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
         self->keptPrintCount = backup->printCount;
         self->keptReceiptTest = backup->receiptTest;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
@@ -3292,7 +3292,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
                         self->step = 0;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 1);
                 }
             }
@@ -3313,14 +3313,14 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
                         backup->printCount = self->keptPrintCount;
                         backup->receiptTest = self->keptReceiptTest;
                         Backup_PublishShadowCopy_Inline();
-                        self->next = 5;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 1);
                     }
                 }
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         ReadWrite_DrawItems(self, g_readWriteTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -3357,13 +3357,13 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
 
 extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
         self->error = CARDRW_OK;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
@@ -3384,7 +3384,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
                         self->step = 0;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 2);
                 }
             }
@@ -3398,14 +3398,14 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
                     ++self->step;
                     self->tick = g_dispenseTestSteps[self->step].tick;
                     if (self->tick == 0) {
-                        self->next = 5;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 2);
                     }
                 }
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         Dispense_DrawItems(self, g_dispenseTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -3434,13 +3434,13 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
 
 extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
         self->error = CARDRW_OK;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
@@ -3461,7 +3461,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 3);
                 }
             }
@@ -3475,14 +3475,14 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
                     ++self->step;
                     self->tick = g_printTestSteps[self->step].tick;
                     if (self->tick == 0) {
-                        self->next = 5;
+                        self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 3);
                     }
                 }
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         Print_DrawItems(self, g_printTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -3519,7 +3519,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
 extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
@@ -3531,7 +3531,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
         self->keptPrintCount = backup->printCount;
         self->keptReceiptTest = backup->receiptTest;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
             if (self->error == CARDRW_OK && pl->IsPressed(0x800)) {
@@ -3572,7 +3572,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 4);
                 }
             }
@@ -3600,12 +3600,12 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
                 backup->printCount = self->keptPrintCount;
                 backup->receiptTest = self->keptReceiptTest;
                 Backup_PublishShadowCopy_Inline();
-                self->next = 5;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 4);
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         CardDataCheck_DrawItems(self);
         if (self->text != 0) {
             unsigned char status3;
@@ -3653,7 +3653,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
@@ -3661,7 +3661,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
         self->failed = 0;
         PlayerData_ResetForFlow();
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
             if (self->error == CARDRW_OK && pl->IsPressed(0x800)) {
@@ -3681,7 +3681,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 5);
                 }
             }
@@ -3722,12 +3722,12 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
                 done = 0;
             }
             if (!CardDataTransfer_IsError(self) || done) {
-                self->next = 5;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 5);
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         CardDataTransfer_DrawItems(self, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3;
@@ -3794,14 +3794,14 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 
 extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
         self->error = CARDRW_OK;
         self->failed = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
             if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
@@ -3829,13 +3829,13 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
                         self->step = 100;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 6);
                 }
             }
         } else if (self->step >= 100) {
             if (++self->step >= 280) {
-                self->next = 5;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 6);
             }
         } else {
@@ -3860,13 +3860,13 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Reprint_HasFatalError(self) || leave) {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 6);
                 }
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         Reprint_DrawItems(self, g_dataRepairItems, self->sub + 4);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -3920,14 +3920,14 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
 
 extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
         self->error = CARDRW_OK;
         self->failed = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
             if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
@@ -3949,7 +3949,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 7);
                 }
             }
@@ -3975,13 +3975,13 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Reprint_HasFatalError(self) || leave) {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 7);
                 }
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         Reprint_DrawItems(self, g_reprintItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -4019,13 +4019,13 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
 
 extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->initError = 0;
         self->tick = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (input->IsPressed(0x800)) {
@@ -4038,14 +4038,14 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
                     self->step = 1;
                     self->blink = 0;
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 8);
                 }
             }
         } else if (self->initError != 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (input->IsPressed(0x1000)) {
-                self->next = 5;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 8);
             }
         } else if (self->step == 1) {
@@ -4079,12 +4079,12 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
             if (CardPrintJob_TickFontTransfer() == 1) ++self->step;
         } else {
             if (++self->step >= 63) {
-                self->next = 5;
+                self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 8);
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         HardwareInit_DrawItems(self, g_cardRwInitItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -4124,14 +4124,14 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
 
 extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
         self->error = CARDRW_OK;
         self->failed = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
             if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
@@ -4153,7 +4153,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
                         self->step = 0;
                     }
                 } else {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 9);
                 }
             }
@@ -4184,13 +4184,13 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Renew_HasFatalError(self) || leave) {
-                    self->next = 5;
+                    self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 9);
                 }
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         Renew_DrawItems(self, g_renewItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
@@ -4251,7 +4251,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
     DisplayContext *text;
     int coins;
     int y;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         st = (CardCreateState *)Alloc(sizeof(CardCreateState));
         if (st != 0) {
             st->character = 0;
@@ -4270,7 +4270,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
         }
         self->createState = st;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         up = 0;
         ok = 0;
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -4281,7 +4281,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
             ok = 1;
         }
         st = self->createState;
-        if (st->phase == 0) {
+        if (st->phase == TESTPHASE_ENTER) {
             if (up == 1) {
                 st->cursor = WrapInRange(st->cursor + 1, 0, 10);
             } else if (ok == 1) {
@@ -4330,12 +4330,12 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
                     break;
                 }
             }
-        } else if (st->phase == 1) {
+        } else if (st->phase == TESTPHASE_INPUT) {
             if (CardSave_Tick() == 1) {
                 st->phase = 2;
                 card_rw_kick_state_machine();
             }
-        } else if (st->phase == 2) {
+        } else if (st->phase == TESTPHASE_DRAW) {
             if (card_rw_state_machine() == 1) {
                 st->phase = 3;
             }
@@ -4343,11 +4343,11 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
         st->timer++;
         if (st->phase == 3) {
             MemoryManager_TimedFree(self->createState);
-            self->next = 5;
+            self->next = TESTPAGE_CARD_TEST;
             CardRW_TestTopMenu_Page(self, 0, 10);
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         text = self->text;
         if (text != 0) {
             st = self->createState;
@@ -4383,14 +4383,14 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-extern "C" int CabinetSetting_Page(TestPage *self, int phase, int startCursor)
+extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 2;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (pl->IsPressed(0x800)) {
             self->blink = 0x1F;
@@ -4417,12 +4417,12 @@ extern "C" int CabinetSetting_Page(TestPage *self, int phase, int startCursor)
             }
             if (self->cursor == 2) {
                 Backup_PublishShadowCopy_Inline();
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
         }
     }
-    if (phase == 2) {
-        TestPage_DrawItems(self, g_cabinetSettingItems, self->cursor + 2);
+    if (phase == TESTPHASE_DRAW) {
+        TestPage_DrawItems(self, g_cardCostItems, self->cursor + 2);
         if (self->text != 0) {
             DrawText(self->text, 0x16C, 0x30, 2, 1.0f, "GREEN");
             if (self->data->freeCardBuy != 0) {
@@ -4441,17 +4441,17 @@ extern "C" int CabinetSetting_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-extern "C" int ClockSetting_Page(TestPage *self, int phase, int startCursor)
+extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
 {
     OSCalendarTime t;
     int y;
     InputPlayer *pl;
     int i;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 7;
         self->sub = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->sub == 0) {
             if (pl->IsPressed(0x800)) {
@@ -4465,7 +4465,7 @@ extern "C" int ClockSetting_Page(TestPage *self, int phase, int startCursor)
                     self->sub = 1;
                 } else {
                     Backup_PublishShadowCopy_Inline();
-                    self->next = 0;
+                    self->next = TESTPAGE_TOP;
                 }
             }
         } else {
@@ -4487,9 +4487,9 @@ extern "C" int ClockSetting_Page(TestPage *self, int phase, int startCursor)
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
-        TestPage_DrawItems(self, g_clockSettingItems, -1);
+        TestPage_DrawItems(self, g_closeSettingItems, -1);
         if (self->text != 0) {
             for (i = 0; i < 7; i++) {
                 if (i != self->cursor || self->sub != 0 || self->blink <= 0x1E) {
@@ -4551,10 +4551,10 @@ extern "C" int OperationTime_Page(TestPage *self, int phase, int startCursor)
     unsigned int play;
     unsigned int avg;
     float ratio;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (pl->IsPressed(0x800)) {
             self->blink = 0x1F;
@@ -4565,14 +4565,14 @@ extern "C" int OperationTime_Page(TestPage *self, int phase, int startCursor)
         if (pl->IsPressed(0x1000)) {
             OperationClock_Commit();
             if (self->cursor == 0) {
-                self->next = 0x1A;
+                self->next = TESTPAGE_BOOK_CARD;
                 Bookkeeping_CardPage(self, 0, -1);
             } else {
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_operationTimeItems, self->cursor + 8);
         if (self->text != 0) {
             life = OperationClock_GetLifetimeSeconds();
@@ -4601,8 +4601,8 @@ extern "C" {
 
 int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
 {
-    if (phase == 0) self->cursor = 0;
-    if (phase == 1) {
+    if (phase == TESTPHASE_ENTER) self->cursor = 0;
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (input->IsPressed(0x800)) {
             self->blink = 31;
@@ -4610,13 +4610,13 @@ int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
         }
         if (input->IsPressed(0x1000)) {
             if (self->cursor == 0) {
-                self->next = 27;
+                self->next = TESTPAGE_BOOK_GRANDPRIX;
                 Bookkeeping_GrandPrixPage(self, 0, -1);
             } else
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         BackupData *data = self->data;
         unsigned int total = data->stats.playCount;
         float cardShare = (float)data->stats.cardPlays / (float)total;
@@ -4666,10 +4666,10 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCur
     unsigned int total;
     float ratio;
     int row;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (pl->IsPressed(0x800)) {
             self->blink = 0x1F;
@@ -4679,14 +4679,14 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCur
         }
         if (pl->IsPressed(0x1000)) {
             if (self->cursor == 0) {
-                self->next = 0x1C;
+                self->next = TESTPAGE_BOOK_VERSUS;
                 Bookkeeping_VersusPage(self, 0, -1);
             } else {
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         st = &self->data->stats;
         total = st->gpByCc[0] + st->gpByCc[1] + st->gpByCc[2];
         ratio = (float)st->gpCardPlays / (float)total;
@@ -4716,8 +4716,8 @@ extern "C" {
 int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
-    if (phase == 0) self->cursor = 0;
-    if (phase == 1) {
+    if (phase == TESTPHASE_ENTER) self->cursor = 0;
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (input->IsPressed(0x800)) {
             self->blink = 31;
@@ -4725,13 +4725,13 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
         }
         if (input->IsPressed(0x1000)) {
             if (self->cursor == 0) {
-                self->next = 29;
+                self->next = TESTPAGE_BOOK_TIMEATTACK;
                 Bookkeeping_TimeAttackPage(self, 0, -1);
             } else
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         float total = (float)VersusPlayCount(self);
         PlayStats *stats = &self->data->stats;
         float ratio0 = (float)stats->vsCardPlays / total;
@@ -4805,8 +4805,8 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 {
     char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
-    if (phase == 0) self->cursor = 0;
-    if (phase == 1) {
+    if (phase == TESTPHASE_ENTER) self->cursor = 0;
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (input->IsPressed(0x800)) {
             self->blink = 31;
@@ -4814,13 +4814,13 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
         }
         if (input->IsPressed(0x1000)) {
             if (self->cursor == 0) {
-                self->next = 30;
+                self->next = TESTPAGE_BOOK_STAFF_GHOST;
                 Bookkeeping_StaffGhostPage(self, 0, -1);
             } else
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         PlayStats *stats = &self->data->stats;
         float total = (float)(stats->ta100cc + stats->ta150cc);
         float ratio0 = (float)stats->taCardPlays / total;
@@ -4905,10 +4905,10 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int startCursor)
         }
         if (player->IsPressed(0x1000)) {
             if (self->cursor == 0) {
-                self->next = 0x1F;
+                self->next = TESTPAGE_BOOK_CHARACTER;
                 Bookkeeping_CharacterPage(self, 0, -1);
             } else {
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
             }
         }
     }
@@ -4944,8 +4944,8 @@ extern "C" {
 int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
-    if (phase == 0) self->cursor = 0;
-    if (phase == 1) {
+    if (phase == TESTPHASE_ENTER) self->cursor = 0;
+    if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (input->IsPressed(0x800)) {
             self->blink = 31;
@@ -4953,13 +4953,13 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
         }
         if (input->IsPressed(0x1000)) {
             if (self->cursor == 0) {
-                self->next = 8;
+                self->next = TESTPAGE_BOOKKEEPING;
                 OperationTime_Page(self, 0, -1);
             } else
-                self->next = 0;
+                self->next = TESTPAGE_TOP;
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         PlayStats *stats = &self->data->stats;
         float noCardChar0 = (float)stats->charPlays[0][1] / (float)stats->nonCardPlays;
         float noCardChar1 = (float)stats->charPlays[1][1] / (float)stats->nonCardPlays;
@@ -5023,11 +5023,11 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
-    if (phase == 0) {
+    if (phase == TESTPHASE_ENTER) {
         self->cursor = 3;
         self->sub = 0;
     }
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->sub == 0) {
             if (pl->IsPressed(0x800)) {
@@ -5039,7 +5039,7 @@ extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startC
             if (pl->IsPressed(0x1000)) {
                 self->blink = 0x1F;
                 if (self->cursor == 3) {
-                    self->next = 0;
+                    self->next = TESTPAGE_TOP;
                 } else {
                     self->sub = 1;
                 }
@@ -5073,7 +5073,7 @@ extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startC
             self->sub = 0;
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_backupInitItems, -1);
         if (self->text != 0) {
             if (self->cursor == 0) {
@@ -5162,12 +5162,12 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
 {
     OSCalendarTime t;
     void *boot;
-    if (phase == 1) {
+    if (phase == TESTPHASE_INPUT) {
         if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x1000)) {
-            self->next = 0;
+            self->next = TESTPAGE_TOP;
         }
     }
-    if (phase == 2) {
+    if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_systemInfoItems, 4);
         if (self->text != 0) {
             const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
@@ -5196,10 +5196,10 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
 int UI_PageDispatcher(TestPage *self, int phase)
 {
     switch (((unsigned int)self->next)) {
-    case 0:
+    case TESTPAGE_TOP:
         GameTestTopMenu_Page(self, phase, -1);
         return 1;
-    case 1:
+    case TESTPAGE_GAME_OPTIONS:
         if (self->variant == 0) {
             GameSetting_Page(self, phase, -1);
         } else if (self->variant == 1) {
@@ -5208,97 +5208,97 @@ int UI_PageDispatcher(TestPage *self, int phase)
             GameSetting_Page_VariantA(self, phase, -1);
         }
         return 1;
-    case 2:
-        MonitorTest_Page(self, phase, -1);
+    case TESTPAGE_IO_TEST:
+        IoTest_Page(self, phase, -1);
         return 1;
-    case 11:
+    case TESTPAGE_IF_INIT:
         HandleInitialize_Page(self, phase, -1);
         return 1;
-    case 12:
+    case TESTPAGE_SWITCH_TEST:
         SwitchTest_Page(self, phase, -1);
         return 1;
-    case 13:
+    case TESTPAGE_LAMP_TEST:
         LampTestIndiv_Page(self, phase, -1);
         return 1;
-    case 14:
+    case TESTPAGE_CAMERA_TEST:
         CameraTest_Page(self, phase, -1);
         return 1;
-    case 3:
-        LampTest_Page(self, phase, -1);
+    case TESTPAGE_MONITOR_TEST:
+        MonitorTest_Page(self, phase, -1);
         return 1;
-    case 4:
+    case TESTPAGE_SOUND_SETTING:
         SpeakerTest_Page(self, phase, -1);
         return 1;
-    case 5:
+    case TESTPAGE_CARD_TEST:
         CardRW_TestTopMenu_Page(self, phase, -1);
         return 1;
-    case 15:
+    case TESTPAGE_CARDRW_CLEANING:
         CardRW_CleaningTest_Page(self, phase, -1);
         return 1;
-    case 16:
+    case TESTPAGE_CARDRW_READ_WRITE:
         CardRW_ReadWriteTest_Page(self, phase, -1);
         return 1;
-    case 17:
+    case TESTPAGE_CARDRW_DISPENSE:
         CardRW_DispenseTest_Page(self, phase, -1);
         return 1;
-    case 18:
+    case TESTPAGE_CARDRW_PRINT:
         CardRW_PrintTest_Page(self, phase, -1);
         return 1;
-    case 19:
+    case TESTPAGE_CARD_DATA_CHECK:
         CardDataCheck_UI(self, phase, -1);
         return 1;
-    case 20:
+    case TESTPAGE_CARD_DATA_TRANSFER:
         CardDataTransfer_UI(self, phase, -1);
         return 1;
-    case 21:
+    case TESTPAGE_CARDRW_DATA_REPAIR:
         CardRW_DataRepair_Page(self, phase, -1);
         return 1;
-    case 22:
+    case TESTPAGE_CARDRW_REPRINT:
         CardRW_Reprint_Page(self, phase, -1);
         return 1;
-    case 23:
+    case TESTPAGE_CARDRW_HARDWARE_INIT:
         CardRW_HardwareInit_Page(self, phase, -1);
         return 1;
-    case 24:
+    case TESTPAGE_CARDRW_RENEW:
         CardRW_Renew_Page(self, phase, -1);
         return 1;
-    case 25:
+    case TESTPAGE_CARD_CREATE:
         CardCreate_Page(self, phase, -1);
         return 1;
-    case 6:
-        CabinetSetting_Page(self, phase, -1);
+    case TESTPAGE_CARD_COST:
+        CardCostSetting_Page(self, phase, -1);
         return 1;
-    case 7:
-        ClockSetting_Page(self, phase, -1);
+    case TESTPAGE_CLOSE_SETTING:
+        CloseSetting_Page(self, phase, -1);
         return 1;
-    case 8:
+    case TESTPAGE_BOOKKEEPING:
         OperationTime_Page(self, phase, -1);
         return 1;
-    case 26:
+    case TESTPAGE_BOOK_CARD:
         Bookkeeping_CardPage(self, phase, -1);
         return 1;
-    case 27:
+    case TESTPAGE_BOOK_GRANDPRIX:
         Bookkeeping_GrandPrixPage(self, phase, -1);
         return 1;
-    case 28:
+    case TESTPAGE_BOOK_VERSUS:
         Bookkeeping_VersusPage(self, phase, -1);
         return 1;
-    case 29:
+    case TESTPAGE_BOOK_TIMEATTACK:
         Bookkeeping_TimeAttackPage(self, phase, -1);
         return 1;
-    case 30:
+    case TESTPAGE_BOOK_STAFF_GHOST:
         Bookkeeping_StaffGhostPage(self, phase, -1);
         return 1;
-    case 31:
+    case TESTPAGE_BOOK_CHARACTER:
         Bookkeeping_CharacterPage(self, phase, -1);
         return 1;
-    case 9:
+    case TESTPAGE_DATA_CLEAR:
         BackupMemoryInitialize_Page(self, phase, -1);
         return 1;
-    case 10:
+    case TESTPAGE_OTHERS:
         SystemInfo_UI(self, phase, -1);
         return 1;
-    case 32:
+    case TESTPAGE_NONE:
         return 1;
     }
     return 0;

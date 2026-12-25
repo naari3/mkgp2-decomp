@@ -28,14 +28,14 @@ void CreditHud::Update() {
         *per10 = 0x1ECD;
         *per1 = 0x1ECD;
     } else {
-        int mode = g_creditHudSlot;
-        if (mode == 2 && g_backupData.freeCardBuy == 1) {
+        int slot = g_creditHudSlot;
+        if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
             free = 1;
         }
-        if (mode == 3 && g_backupData.freeCardRenew == 1) {
+        if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCardRenew == 1) {
             free = 1;
         }
-        if (mode == 4 && g_backupData.freeCardRewrite == 1) {
+        if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCardRewrite == 1) {
             free = 1;
         }
         int coins = CreditMgr_GetCoinCount(0, -1);

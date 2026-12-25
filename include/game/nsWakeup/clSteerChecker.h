@@ -32,12 +32,12 @@ struct clSteerChecker : clInterface {
     int StepStatus() {
         WelcomeObject *self=this;
         switch (int status = StrPcb_TimerTick(StrPcb_GetInstance())) {
-        case 0: return 1;
-        case 1: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); self->result = 0; return 2;
-        case 2: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return 3;
+        case 0: return CHECK_BUSY;
+        case 1: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); self->result = 0; return CHECK_OK;
+        case 2: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return CHECK_ERROR;
         default:
             DebugPrintf(g_printerExecModeErrorMsg, status);
-            self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 3; return 3;
+            self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 3; return CHECK_ERROR;
         }
     }
     int StepCommCheck() {
@@ -45,13 +45,13 @@ struct clSteerChecker : clInterface {
         StrPcb *pcb = StrPcb_GetInstance();
         StrPcb_GetErrorCodeString(pcb);
         if (StrPcb_HasError(pcb) == 1 || StrPcb_GetCommErrorFlag(pcb) == 1) {
-            self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return 3;
+            self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return CHECK_ERROR;
         }
-        return 2;
+        return CHECK_OK;
     }
     int StepInputCheck() {
         InputMgr_GetPlayer(GetInputManager(), 0);
-        return 3;
+        return CHECK_ERROR;
     }
     virtual ~clSteerChecker();
     virtual unsigned char Ready();

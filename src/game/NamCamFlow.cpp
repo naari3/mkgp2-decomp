@@ -193,7 +193,13 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
      * reassigned local (the FlowPanel form, docs/thread_tips.md); `&text[1]`
      * and a local for the text; an inline wrapper taking the floats by value
      * or by reference, for the first label or for both; a pointer stepped
-     * over the table. */
+     * over the table.
+     * 12-25 (fable thread): exact without volatile when y is assigned twice
+     * in ways that leave no code (`y = y;`, an adjustment loop that runs zero
+     * times, `y = c ? y + 1.0f : y` in a helper called with false); none of
+     * them reads better, so the volatile stays. A reference to an {x, y} pair
+     * gives the order, with X read at 0(r4) instead of from the pool base
+     * (4 lines). Loops over the two labels are not unrolled. */
     if (!isJapanese()) {
         float y = (const volatile float &)kNamCamEnglish[1];
         (text + 1)->SetPos(kNamCamEnglish[0], y);
@@ -309,7 +315,8 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
         id -= 2;
     } while (number > 0);
     --self->timer;
-    /* fakematch (regalloc): the counted reload gives self one more interference edge.
+    /* fakematch (regalloc): the time is added to a zero, which gives self one more
+     * interference edge. Plain C, but not shown to be the original's wording.
      * natural: UiSE_TimeVoice(self->timer);
      * Measured 12-24: the natural call has the target's instructions, the
      * reload of the timer included; only the saved registers are permuted
@@ -332,9 +339,18 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
      * a local for the manager, a second task local, the new object kept in
      * a local before Add. 12-25 (lane 1): int/long flips of the 10 names
      * the function reaches, headers included (typeclimb.py, 1024 sets): no
-     * change. */
-    int timer = (const volatile int &)self->timer;
-    UiSE_TimeVoice(timer);
+     * change.
+     * 12-25 (fable thread): a local that is assigned twice is not folded into
+     * the call (docs/thread_tips.md), so the volatile read is gone. `|=` works
+     * as `+=` does; `t = t`, `t += 0` and a helper with an unused adjustment
+     * do not. `UiSE_TimeVoice(--self->timer)` also gives every register, but
+     * passes the value on without the reload (5 lines). No effect: the scene
+     * as clEzNamCam2 with its holders, `n * 60` and `n * 2` for time and id,
+     * helpers for the end test, and other wordings of clEzNamCamCount's
+     * constructor. */
+    int voiceTime = 0;
+    voiceTime += self->timer;
+    UiSE_TimeVoice(voiceTime);
     bool finish = false;
     if (self->capture->ready && self->timer <= lbl_806DA854 && input->IsPressed(0x2000))
         finish = true;

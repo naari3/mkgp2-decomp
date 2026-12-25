@@ -13,23 +13,23 @@ struct clCardPrinterChecker : clInterface {
     int StepStart() {
         PrintObject *self=this;
         Sci2Card *card = Sci2Card_Singleton_Get();
-        if (!Sci2Card_IsIdleOrExhausted(card)) return 1;
+        if (!Sci2Card_IsIdleOrExhausted(card)) return CHECK_BUSY;
         if (Sci2Card_IsReplyOk(card)==1) {
             DebugPrintf(g_printerFontTransferMsg);
             self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepWaitFontTransfer);
             self->started=OSGetTick();
             CardPrintJob_KickFontTransfer();
-            return 1;
+            return CHECK_BUSY;
         }
         return self->CleaningError();
     }
     int StepNoCardPrinter() {
-        DebugPrintf(g_printerJobMsgs); return 4;
+        DebugPrintf(g_printerJobMsgs); return CHECK_NG;
     }
     int StepWaitFontTransfer() {
         PrintObject *self=this;
         const char *messages=kMsgChecking;
-        if (!CardPrintJob_TickFontTransfer(Sci2Card_Singleton_Get())) return 1;
+        if (!CardPrintJob_TickFontTransfer(Sci2Card_Singleton_Get())) return CHECK_BUSY;
         if (Sci2Card_GetPrintErrorCode()!=1) {
             DebugPrintf(messages+0x608);
             return self->CleaningError();
@@ -39,31 +39,31 @@ struct clCardPrinterChecker : clInterface {
         DebugPrintf(messages+0x638);
         if (!Sci2Card_BeginSpace()) self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitStatus);
         else self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::SetupCleaning);
-        return 1;
+        return CHECK_BUSY;
     }
     int WaitStatus() {
         PrintObject *self=this;
         DebugPrintf(g_printerCheckerMsgs);
         if (!Sci2Card_BeginSpace()) self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitStatus);
         else self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::SetupCleaning);
-        return 1;
+        return CHECK_BUSY;
     }
     int SetupCleaning() {
         PrintObject *self=this;
         const char *messages=kMsgChecking;
-        if (!Sci2Card_WaitPingStatus()) return 1;
+        if (!Sci2Card_WaitPingStatus()) return CHECK_BUSY;
         if (Sci2Card_GetPrintErrorCode()!=1) return self->CleaningError();
         if (!Sci2Card_IsCardInReader()) return self->SelectCleaning(messages);
         DebugPrintf(messages+0x680);
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::RemainCardJobEnd); self->result=4;
-        card_eject_init(); return 1;
+        card_eject_init(); return CHECK_BUSY;
     }
     int RemainCardJobEnd() {
         PrintObject *self=this;
         const char *messages=kMsgChecking;
-        if (!card_eject_state_machine()) return 1;
+        if (!card_eject_state_machine()) return CHECK_BUSY;
         if (Sci2Card_GetPrintErrorCode()!=1) {
-            if (Sci2Card_IsCardInReader()==1) { card_eject_init(); return 1; }
+            if (Sci2Card_IsCardInReader()==1) { card_eject_init(); return CHECK_BUSY; }
             return self->CleaningError();
         }
         DebugPrintf(messages+0x68C);
@@ -73,7 +73,7 @@ struct clCardPrinterChecker : clInterface {
     int RetryEject() {
         card_eject_init();
         step=PMF_OF_AS(CardStep, &clCardPrinterChecker::RemainCardJobEnd);
-        return 1;
+        return CHECK_BUSY;
     }
     int SelectCleaning(const char *messages) {
         PrintObject *self=this;
@@ -82,10 +82,10 @@ struct clCardPrinterChecker : clInterface {
         if (isJapanese()==0) {
             if (g_backupData.printCount>=100) needsCleaning=1;
         } else if (Backup_GetMinutesSinceBoot(0xA8)==1) needsCleaning=1;
-        if (!needsCleaning) { self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::Finish); return 2; }
+        if (!needsCleaning) { self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::Finish); return CHECK_OK; }
         DebugPrintf(messages+0x66C);
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::CleaningSelectInput); self->result=5;
-        return 1;
+        return CHECK_BUSY;
     }
     int CleaningSelectInput() {
         PrintObject *self=this;
@@ -97,7 +97,7 @@ struct clCardPrinterChecker : clInterface {
             if (self->choice!=-1) self->selected=1;
         }
         if (self->choice==0) {
-            DebugPrintf("cancel\n"); self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::Finish); return 2;
+            DebugPrintf("cancel\n"); self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::Finish); return CHECK_OK;
         }
         if (self->choice==1) {
             DebugPrintf(g_printerCleaningMsg);
@@ -105,12 +105,12 @@ struct clCardPrinterChecker : clInterface {
             card_send_cleaning_cmd_init();
             self->job->StartCleaning();
         }
-        return 1;
+        return CHECK_BUSY;
     }
     int ExecCleaning() {
         PrintObject *self=this;
-        if (!self->job->IsRunning()) return 1;
-        if (self->job->IsSuccess()==1) return 2;
+        if (!self->job->IsRunning()) return CHECK_BUSY;
+        if (self->job->IsSuccess()==1) return CHECK_OK;
         DebugPrintf(g_printerCleaningErrorMsg);
         return self->CleaningError();
     }
@@ -118,9 +118,9 @@ struct clCardPrinterChecker : clInterface {
         CardTaskObject *self=this; return self->state; }
     int WaitHandle() {
         PrintObject *self=this;
-        if (!InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) return 3;
+        if (!InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) return CHECK_ERROR;
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::ReadCleaningChoice); self->result=2;
-        return 3;
+        return CHECK_ERROR;
     }
     int ReadCleaningChoice() {
         return InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x2400) == 0 ? 3 : 4;
@@ -130,7 +130,7 @@ struct clCardPrinterChecker : clInterface {
         self->error=Sci2Card_ClassifyStatusToCode();
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitHandle); self->result=1;
         ServiceLatchAux96_Set(1); ServiceValue_Set(1); ServiceButtonExtra_Set(1);
-        return 3;
+        return CHECK_ERROR;
     }
     virtual ~clCardPrinterChecker();
     virtual void Init();

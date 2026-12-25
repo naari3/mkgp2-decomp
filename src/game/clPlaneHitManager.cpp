@@ -206,55 +206,33 @@ unsigned char SpecialFaceNative::RaycastSegment(
     return 1;
 }
 
+static inline void SubtractFrom(Vec3f *v, Vec3f *other) {
+    v->x -= other->x;
+    v->y -= other->y;
+    v->z -= other->z;
+}
+
+/* `high` holds the other end on entry. */
+static inline void SortBounds(float first, float &low, float &high) {
+    if (first < high) low = first;
+    else {
+        low = high;
+        high = first;
+    }
+}
+
 unsigned char clPlaneHitManager::Raycast(
         const Vec3f *from, const Vec3f *to, Vec3f *out, Vec3f *normal) {
     FaceRaySegment ray;
     float endY, endX, startZ, startY, startX, endZ;
-    float directionStartZ, directionStartY, directionStartX;
-    /* fakematch: preserve MWCC's separate reads for the stored start and ray direction.
-     * natural: copy the endpoints and subtract the two input vectors.
-     * The target reads `to` once and every component of `from` twice,
-     * and it keeps the dead `delta = to` stores: under GC/2.6 that is a
-     * const `to`, a non-const `from` and stores made through a pointer
-     * in between. Tried 12-23, sizes for 396: plain member-wise code with
-     * any mix of const, 384 (one read of `from`); the subtraction in an
-     * inline writing through a pointer, with exactly one of the inputs
-     * const, 396 but in another order (37 words); the same with the
-     * difference computed first into a temporary, 400; a helper filling
-     * the whole segment through a pointer, 384. 12-24 (lane 2): pointer
-     * locals (`Vec3f *d = &ray.delta`, `Vec3c *e = ray.endpoints`), the
-     * endpoints by Vec3c::Set or member-wise and `ray.delta = *to` first:
-     * 384 each (one read of `from`); assigning `*from` to a Vec3c builds a
-     * temporary, 456. 12-25 (lane 2, the fable thread's const forms):
-     * plain `const Vec3f &` for both references 49 lines, `const Vec3f
-     * *const` locals bound to them 33, only `to` non-volatile 8. With
-     * tools/helpers/formclimb.py (648 forms: the segment filled in place, by a
-     * free or a reference inline, inputs as pointers, const pointers or
-     * references, endpoints member-wise / Set / copied, delta copied then
-     * subtracted or subtracted, either first) the best is 38 lines.
-     * 12-25 (fable thread): 20 lines, all of them register numbers, the
-     * instructions and their order being right. No volatile anywhere:
-     * `to` const and `from` not; e = to->x, z, y and s = from->y, x, z into
-     * float locals; delta = e, endpoints[0] = s, endpoints[1] = e
-     * member-wise; `delta -= from` in an inline that writes through a
-     * pointer; both bounds by one inline `Sort2(first, min, max)`. Left over:
-     * from->x / from->y trade f6 and f7, and the X sort's first / min trade
-     * f2 and f0. About 5500 forms around it (orders of the twelve floats,
-     * 16 ways to sort, 4 ways to fill the bounds) do not get below that. */
-    const volatile Vec3f &sampledEnd = *to;
-    const volatile Vec3f &sampledStart = *from;
     endZ = to->z;
-    endX = sampledEnd.x;
-    endY = sampledEnd.y;
-    startZ = sampledStart.z;
-    directionStartX = sampledStart.x;
-    directionStartY = sampledStart.y;
-    directionStartZ = from->z;
-    volatile float &initialDeltaX = ray.delta.x;
-    initialDeltaX = endX;
+    endX = to->x;
+    endY = to->y;
     startX = from->x;
-    ray.delta.y = endY;
     startY = from->y;
+    startZ = from->z;
+    ray.delta.y = endY;
+    ray.delta.x = endX;
     ray.delta.z = endZ;
     ray.endpoints[0].x = startX;
     ray.endpoints[0].y = startY;
@@ -262,17 +240,12 @@ unsigned char clPlaneHitManager::Raycast(
     ray.endpoints[1].x = endX;
     ray.endpoints[1].y = endY;
     ray.endpoints[1].z = endZ;
-    ray.delta.x = endX - directionStartX;
-    ray.delta.y = endY - directionStartY;
-    ray.delta.z = endZ - directionStartZ;
+    /* The helper reads `from` again: its parameter is not const. */
+    SubtractFrom(&ray.delta, (Vec3f *)from);
 
-    float minX, minZ, firstX;
-    float maxZ = endZ;
-    if (startZ < maxZ) minZ = startZ;
-    else {
-        minZ = maxZ;
-        maxZ = startZ;
-    }
+    float minX, minZ, firstX, maxZ, maxX;
+    maxZ = endZ;
+    SortBounds(startZ, minZ, maxZ);
     /* fakematch: the X bound uses a separate temporary across the comparison.
      * natural: read the first endpoint's X coordinate directly.
      * 12-24 (lane 3): without the cast the bounds' scratch FPRs are
@@ -282,9 +255,13 @@ unsigned char clPlaneHitManager::Raycast(
      * the natural read is 18 lines, and a hill climb over the order of the
      * twelve floats gets 12 (minZ before minX): firstX and minX still trade
      * f2 and f0. Reading endpoints[0].x twice, comparing against endX /
-     * startX, or setting maxX in both branches: 12 to 22. */
+     * startX, or setting maxX in both branches: 12 to 22.
+     * 12-25 (fable thread): with the segment filled as above this is all
+     * that is left (12 lines, f2 and f0). A helper that returns the
+     * coordinate as double does the same as the cast; SortBounds, a double
+     * local or parameter, swaps and min / max helpers do not. */
     firstX = (double)ray.endpoints[0].x;
-    float maxX = ray.endpoints[1].x;
+    maxX = ray.endpoints[1].x;
     if (firstX < maxX) minX = firstX;
     else {
         minX = maxX;

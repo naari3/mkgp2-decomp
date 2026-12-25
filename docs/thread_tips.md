@@ -879,6 +879,10 @@ trees take about 10 GB with `--keep`.
   it, even units that never use the type (CardCreate_Page.cpp lost its
   RTTI-name relocations that way): snapshot all includers, not only the
   files you edit.
+  Renaming functions (tools/rename_fn.py) leaves the labels as they are,
+  but `apply` can still renumber keys from the old names (12-25: two extab
+  keys in CardCreate_Page.cpp, extab 93 %): when the report drops after
+  `apply`, drop its change to tools/extab_user_renames.json.
 
 ### Effect callbacks 0x800C80C0..0x800CE4C4 are one file (12-03)
 
@@ -7275,6 +7279,37 @@ block, put the test in an inline predicate written with two returns
 returns stay apart (clMiyoshi::Update, a goto before). The same predicate as
 one expression (`return state->status == 3;`) or with a result variable does
 not do it. The same goes for a mark that keeps an `if/else` apart with gotos.
+
+## Same instructions, other registers: sweep every declaration order
+
+clPlaneHitManager::Raycast needed volatile reads until 12-25. Without them the
+instructions were right and only FPR numbers differed, for all of a hill climb
+of 5500 forms. What solved it was fixing the load order to the target's and
+then compiling all 720 declaration orders of the six locals loaded there: one
+of them matched. A climb moves one position at a time and does not reach it.
+Six locals are about a minute with four workers.
+
+Reads repeated after a store through a pointer mean a helper took that input
+as a non-const pointer, even where the function's own parameter is const.
+
+## A local assigned twice is not folded into its use
+
+MWCC puts a single-assignment local back into the expression that uses it, so
+`int t = p->timer; f(t);` is the same as `f(p->timer);`. A local with two
+assignments keeps its own statement and its own register, even when one of the
+two leaves no code. That is what a volatile read was doing in several marks:
+the value is loaded where the statement stands, and there is one more merged
+copy for the register allocator to count.
+
+- Integers: `int t = 0; t += p->timer; f(t);` (or `|=`). No instruction is
+  added. `t = t` and `t += 0` are removed too early to help.
+- Floats: `0.0f + y` is not removed, so the sum does not work. `y = y;` does,
+  as does `y = c ? y + 1.0f : y` in a helper called with a false constant.
+
+NamCam_TickCountdown and the read of the hold frames in RIRival's constructor
+lost their volatile this way (12-25). When a mark says "the volatile read keeps the
+load first" or "gives one more edge", try this before anything else, and look
+for a natural sum or adjustment behind it.
 
 ## A constant read from memory may be this file's own `static const`
 

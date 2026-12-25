@@ -11,6 +11,12 @@
 #include "game/types/ResCtrl.h"
 
 struct CourseBanner {
+    enum State {
+        STATE_FADE_IN = 0,
+        STATE_SHOWN = 1,
+        STATE_FADE_OUT = 2,
+        STATE_HIDDEN = 3
+    };
     int state;
     int timer;
     ResCtrl main;

@@ -198,10 +198,10 @@ int CardTaskManager::Tick() {
     task = this->entries[this->current].task;
     task->state = task->Tick();
     state = task->state;
-    if (state == 2 || state == 4 || state == 5) {
+    if (state == CHECK_OK || state == CHECK_NG || state == CHECK_ABORT) {
         task->After();
         ServiceButtonExtra_Set(0);
-        if (state == 5) {
+        if (state == CHECK_ABORT) {
             return 3;
         }
         this->current++;

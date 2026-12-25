@@ -64,7 +64,7 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
 #include "game/ContinueScene.h"
-void CourseBanner_Update(CourseBanner *b);
+void CourseBanner_Update(CourseBanner *self);
 float PcbSyncTable_LookupValueByState(int state);
 struct InputManager;
 struct InputManager *GetInputManager(void);
@@ -101,7 +101,7 @@ static inline float ElapsedMs(OSTime start) {
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 
-inline CourseBanner::CourseBanner() : state(3), timer(0) {
+inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.mode = 2;
     main.SetSize(640.0f, 480.0f);
     main.Show(320.0f, 240.0f, 1.0f);
@@ -310,8 +310,8 @@ confirmed_:
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
     {
         CourseBanner *p = panel.get();
-        if (p->state == 3) {
-            p->state = 0;
+        if (p->state == CourseBanner::STATE_HIDDEN) {
+            p->state = CourseBanner::STATE_FADE_IN;
             p->timer = 0;
         }
     }
@@ -377,8 +377,8 @@ void clRsContinueTaskBT::Update() {
             if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / 1000.0f >= 0.5f) {
                 if (PCBComm_ConfirmHostBattle() == 1) {
                     CourseBanner *p = panel.get();
-                    if (p->state == 0 || p->state == 1) {
-                        p->state = 2;
+                    if (p->state == CourseBanner::STATE_FADE_IN || p->state == CourseBanner::STATE_SHOWN) {
+                        p->state = CourseBanner::STATE_FADE_OUT;
                         p->timer = 0;
                     }
                     g_continueChosen = 1;
@@ -459,7 +459,7 @@ void clRsContinueTaskBT::Draw() {
     }
     {
         CourseBanner *p = panel.get();
-        if (p->state != 3) {
+        if (p->state != CourseBanner::STATE_HIDDEN) {
             SpriteHandle_DrawOnce(&p->main, 6);
             SpriteHandle_DrawOnce(&p->labels[0], 6);
             SpriteHandle_DrawOnce(&p->labels[1], 6);

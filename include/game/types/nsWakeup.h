@@ -8,6 +8,16 @@
 #include "libc/stdarg.h"
 
 namespace nsWakeup {
+/* What a check's Tick returns (clInterface::state); the overlay shows
+ * g_cardTaskStateNames for it: NG, CHECKING..., OK, Error, NG, NG. */
+enum CheckState {
+    CHECK_NOT_RUN = 0,
+    CHECK_BUSY = 1,
+    CHECK_OK = 2,
+    CHECK_ERROR = 3,     /* shown until the operator presses a button */
+    CHECK_NG = 4,        /* skipped or given up */
+    CHECK_ABORT = 5      /* CardTaskManager::Tick stops the checks */
+};
 struct clInterface {
     virtual unsigned char Ready();
     virtual ~clInterface();

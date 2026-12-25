@@ -108,7 +108,7 @@ void TexMgr_Apply(void *mgr);
 
 
 
-void CardSession_Start(int a);
+void CardSession_Start(int force);
 void CardSession_AbortForService(void);
 #include "game/CardReward.h"
 int GetCoinMilageBeforeRace(void);
@@ -119,7 +119,7 @@ int GetWinBonus(void);
 int GetBaseCoins(void);
 int CoinMilestone_PopUnlocked(void);
 void CheckEarnedCoinMilestones(PlayerData *pd);
-short CoinTicket_GetAnimId(int a);
+short CoinTicket_GetAnimId(int i);
 const char *CoinTicket_GetText(int id);
 int CoinMilestone_GetChara(int id);
 int CoinMilestone_GetTicket(int id);

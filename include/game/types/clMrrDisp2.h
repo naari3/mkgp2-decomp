@@ -10,6 +10,15 @@ struct clMrrFace;
 struct RivalPosition;
 class clMrrDisp2 : public clCDispInterface {
 public:
+    /* state: WAIT for the countdown, fade the faces in, show them until
+     * Start or the timer in id fades them out, then release the resources. */
+    enum State {
+        STATE_WAIT = -1,
+        STATE_FADE_IN = 0,
+        STATE_SHOWN = 1,
+        STATE_FADE_OUT = 2,
+        STATE_RELEASE = 3
+    };
     int layer;
     int state;
     unsigned char active;
@@ -18,7 +27,7 @@ public:
     int order[8];
     KartDriver *karts[8];
     clMrrFace *markers[8];
-    clMrrDisp2(int layer_) : layer(layer_), state(-1), active(1),
+    clMrrDisp2(int layer_) : layer(layer_), state(STATE_WAIT), active(1),
         fade(new clFloatCounter(0.0f)), path(0) {
         for (int i=0; i<8; ++i) {
             order[i]=i; karts[i]=0; markers[i]=0;

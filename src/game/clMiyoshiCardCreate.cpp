@@ -46,23 +46,30 @@ MiyoshiState *g_miyoshiState;
 #include "game/MemoryManager_Alloc.h"
 }
 struct MiyoshiState {
-    int status, selection, counter, character, cc0, cc1, cc2;
-    unsigned char flag0, flag1, flag2, reserved1f;
-    int kart, points;
-    unsigned char flag3;
+    /* The menu rows, in the order DrawMenu lists them. */
+    enum Row {
+        ROW_CHARACTER, ROW_CLEARS50, ROW_CLEARS100, ROW_CLEARS150, ROW_USED, ROW_GOLD,
+        ROW_LOCATION_TEST, ROW_WINS, ROW_MILEAGE, ROW_ITEMS, ROW_EXIT
+    };
+    /* status: the menu, then save the card and write it. */
+    enum Status { STATUS_MENU, STATUS_SAVE, STATUS_WRITE, STATUS_DONE };
+    int status, selection, counter, character, clears50, clears100, clears150;
+    unsigned char used, gold, locTest, reserved1f;
+    int winsIndex, mileage;
+    unsigned char allItems;
     MiyoshiState() {
         character = 0;
-        cc0 = 0;
-        cc1 = 0;
-        cc2 = 0;
-        flag0 = 0;
-        flag1 = 0;
-        flag2 = 0;
-        kart = 0;
-        points = 0;
-        selection = 0;
-        flag3 = 0;
-        status = 0;
+        clears50 = 0;
+        clears100 = 0;
+        clears150 = 0;
+        used = 0;
+        gold = 0;
+        locTest = 0;
+        winsIndex = 0;
+        mileage = 0;
+        selection = ROW_CHARACTER;
+        allItems = 0;
+        status = STATUS_MENU;
         counter = 0;
     }
 };
@@ -106,7 +113,7 @@ clMiyoshi::~clMiyoshi() {
     }
 }
 static inline bool MiyoshiState_IsDone(const MiyoshiState *state) {
-    if (state->status != 3) return false;
+    if (state->status != MiyoshiState::STATUS_DONE) return false;
     return true;
 }
 
@@ -116,64 +123,64 @@ int clMiyoshi::Update() {
     unsigned char next = input->IsPressed(0x80);
     MiyoshiState *state = g_miyoshiState;
 
-    if (state->status == 0) {
+    if (state->status == MiyoshiState::STATUS_MENU) {
         if (next == 1) {
-            state->selection = WrapInRange(state->selection + 1, 0, 10);
+            state->selection = WrapInRange(state->selection + 1, MiyoshiState::ROW_CHARACTER, MiyoshiState::ROW_EXIT);
         } else if (decide == 1) {
             switch (state->selection) {
-            case 0:
+            case MiyoshiState::ROW_CHARACTER:
                 state->character = WrapInRange(state->character + 1, 0, 12);
                 break;
-            case 1:
-                state->cc0 = WrapInRange(state->cc0 + 1, 0, 2);
+            case MiyoshiState::ROW_CLEARS50:
+                state->clears50 = WrapInRange(state->clears50 + 1, 0, 2);
                 break;
-            case 2:
-                state->cc1 = WrapInRange(state->cc1 + 1, 0, 2);
+            case MiyoshiState::ROW_CLEARS100:
+                state->clears100 = WrapInRange(state->clears100 + 1, 0, 2);
                 break;
-            case 3:
-                state->cc2 = WrapInRange(state->cc2 + 1, 0, 2);
+            case MiyoshiState::ROW_CLEARS150:
+                state->clears150 = WrapInRange(state->clears150 + 1, 0, 2);
                 break;
-            case 4:
-                state->flag0 = state->flag0 != 1;
+            case MiyoshiState::ROW_USED:
+                state->used = state->used != 1;
                 break;
-            case 5:
-                state->flag1 = state->flag1 != 1;
+            case MiyoshiState::ROW_GOLD:
+                state->gold = state->gold != 1;
                 break;
-            case 6:
-                state->flag2 = state->flag2 != 1;
+            case MiyoshiState::ROW_LOCATION_TEST:
+                state->locTest = state->locTest != 1;
                 break;
-            case 7:
-                state->kart = WrapInRange(state->kart + 1, 0, 16);
+            case MiyoshiState::ROW_WINS:
+                state->winsIndex = WrapInRange(state->winsIndex + 1, 0, 16);
                 break;
-            case 8:
-                state->points = WrapInRange(state->points + 1, 0, 40);
+            case MiyoshiState::ROW_MILEAGE:
+                state->mileage = WrapInRange(state->mileage + 1, 0, 40);
                 break;
-            case 9:
-                state->flag3 = state->flag3 != 1;
+            case MiyoshiState::ROW_ITEMS:
+                state->allItems = state->allItems != 1;
                 break;
-            case 10: {
-                int points;
-                if (state->points <= 0) {
-                    points = 0;
+            case MiyoshiState::ROW_EXIT: {
+                int mileage;
+                if (state->mileage <= 0) {
+                    mileage = 0;
                 } else {
-                    points = state->points * 100 - 1;
+                    mileage = state->mileage * 100 - 1;
                 }
-                g_playerData.Construct(state->character, state->cc0, state->cc1, state->cc2, state->flag0,
-                                     state->flag1, state->flag2, sMiyWins[state->kart], points, state->flag3);
+                g_playerData.Construct(state->character, state->clears50, state->clears100, state->clears150, state->used,
+                                     state->gold, state->locTest, sMiyWins[state->winsIndex], mileage, state->allItems);
                 card_save_trigger(0);
-                state->status = 1;
+                state->status = MiyoshiState::STATUS_SAVE;
                 break;
             }
             }
         }
-    } else if (state->status == 1) {
+    } else if (state->status == MiyoshiState::STATUS_SAVE) {
         if (CardSave_Tick() == 1) {
-            state->status = 2;
+            state->status = MiyoshiState::STATUS_WRITE;
             card_rw_kick_state_machine();
         }
-    } else if (state->status == 2) {
+    } else if (state->status == MiyoshiState::STATUS_WRITE) {
         if (card_rw_state_machine() == 1) {
-            state->status = 3;
+            state->status = MiyoshiState::STATUS_DONE;
         }
     }
     state->counter++;
@@ -182,28 +189,28 @@ int clMiyoshi::Update() {
 }
 static inline void Miyoshi_DrawMenu(DisplayContext *context) {
     MiyoshiState *state;
-    int points;
+    int mileage;
     int y;
 
     state = g_miyoshiState;
     DrawText(context, 14, 24, 7, 1.0f, "CARD CREATE");
     DrawText(context, 28, 72, 7, 1.0f, "CHR           %s", sMiyChara[state->character]);
-    DrawText(context, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sMiyCC0[state->cc0]);
-    DrawText(context, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sMiyCC1[state->cc1]);
-    DrawText(context, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sMiyCC2[state->cc2]);
-    DrawText(context, 28, 168, 7, 1.0f, "USED          %s", sMiyUsedNames[state->flag0 != 0]);
-    DrawText(context, 28, 192, 7, 1.0f, "GOLD          %s", sMiyGoldNames[state->flag1 != 0]);
-    DrawText(context, 28, 216, 7, 1.0f, "LOCATION TEST %s", sMiyLocTestNames[state->flag2 != 0]);
-    DrawText(context, 28, 240, 7, 1.0f, "WINS          %d", sMiyWins[state->kart]);
-    if (state->points <= 0) {
-        points = 0;
+    DrawText(context, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sMiyCC0[state->clears50]);
+    DrawText(context, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sMiyCC1[state->clears100]);
+    DrawText(context, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sMiyCC2[state->clears150]);
+    DrawText(context, 28, 168, 7, 1.0f, "USED          %s", sMiyUsedNames[state->used != 0]);
+    DrawText(context, 28, 192, 7, 1.0f, "GOLD          %s", sMiyGoldNames[state->gold != 0]);
+    DrawText(context, 28, 216, 7, 1.0f, "LOCATION TEST %s", sMiyLocTestNames[state->locTest != 0]);
+    DrawText(context, 28, 240, 7, 1.0f, "WINS          %d", sMiyWins[state->winsIndex]);
+    if (state->mileage <= 0) {
+        mileage = 0;
     } else {
-        points = state->points * 100 - 1;
+        mileage = state->mileage * 100 - 1;
     }
-    DrawText(context, 28, 264, 7, 1.0f, "MILAGE        %d", points);
-    DrawText(context, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sMiyItemModeNames[state->flag3 != 0]);
+    DrawText(context, 28, 264, 7, 1.0f, "MILAGE        %d", mileage);
+    DrawText(context, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sMiyItemModeNames[state->allItems != 0]);
     DrawText(context, 28, 312, 7, 1.0f, "EXIT");
-    if (state->selection == 10) {
+    if (state->selection == MiyoshiState::ROW_EXIT) {
         y = 312;
     } else {
         y = (state->selection + 3) * 24;
