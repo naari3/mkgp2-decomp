@@ -12294,3 +12294,9 @@ the inline above a function swapped two .sbss2 initialisers); all-zero
 aggregates go to .sbss2. A pointer into the pool passed around by hand (`messages
 + 0x3c`) was the TU's own base register: functions that touch three or more
 of these objects address them from one register anyway.
+
+- A `?:` whose both arms are enum constants has the enum's type, and MWCC
+  then generates different code than for int literals
+  (CardTaskManager::Tick `linger <= 0 ? BOOTRUN_DONE : BOOTRUN_RUNNING`
+  broke the unit's data match). Cast both arms to int, or keep the
+  literals. Plain `return ENUM;` and compares are unaffected.
