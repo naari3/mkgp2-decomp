@@ -5,6 +5,16 @@
  * their own header so that only their users carry the inlines. */
 
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern int g_ccClass;
+void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
+#ifdef __cplusplus
+}
+#endif
 
 /* Throw the item up (it was hit): a fixed upward speed, and the ground
  * speed cut to `keep` of what it was. */
@@ -13,6 +23,15 @@ static inline void Item_PopUp(ItemObject *item, float keep)
     item->velocity.y = 2.0f;
     item->velocity.x *= keep;
     item->velocity.z *= keep;
+}
+
+/* Accelerate the item, with the step and the cap of the current class:
+ * 1 and `cap50` in 50cc, 2 and `cap` otherwise. */
+static inline void Item_AccelForClass(ItemObject *item, float cap50, float cap)
+{
+    float range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+    float speedCap = (g_ccClass == CCCLASS_50) ? cap50 : cap;
+    Item_AccelClampVelocity(item, speedCap, range);
 }
 
 #endif /* GAME_ITEMMOTIONINLINE_H */

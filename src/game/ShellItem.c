@@ -224,7 +224,6 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     int collision;
     float speedCap;
     float scaleF;
-    float range;
     float dist;
 
     switch (self->step) {
@@ -293,16 +292,12 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
-            range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-            Item_AccelClampVelocity(self, speedCap, range);
+            Item_AccelForClass(self, 17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position.x);
             break;
         case ITEM_GENKAKU_KINOKO:
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-            range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
-            Item_AccelClampVelocity(self, speedCap, range);
+            Item_AccelForClass(self, 12.0f, 17.0f);
             break;
         case 0x49:
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);

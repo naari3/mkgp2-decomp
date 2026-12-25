@@ -1,5 +1,6 @@
 /* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
@@ -147,7 +148,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     Vec localVel;
     Vec sePos4;
     Vec sePos7;
-    float range;
     float speedCap;
     int collision;
     DrawEffect *e;
@@ -169,9 +169,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
-    Item_AccelClampVelocity(self, speedCap, range);
+    Item_AccelForClass(self, 12.0f, 17.0f);
     Item_DecayVelocityScalar(self, 3.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {

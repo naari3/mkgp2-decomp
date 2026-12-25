@@ -123,8 +123,6 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     Vec apPos;
     Vec apVel;
     Vec se;
-    float range;
-    float speedCap;
     int hit;
 
     switch (self->step) {
@@ -171,9 +169,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case ITEM_STEP_RUN:
             break;
         }
-        range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-        speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-        Item_AccelClampVelocity(self, speedCap, range);
+        Item_AccelForClass(self, 17.0f, 22.0f);
         self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
         Item_DecayVelocityScalar(self, 5.0f);
         hit = ItemCollision_Check(self);

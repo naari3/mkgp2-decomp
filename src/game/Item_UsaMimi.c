@@ -161,8 +161,6 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
-    float range;
-    float speedCap;
     int collision;
 
     switch (self->subStep) {
@@ -178,9 +176,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-    Item_AccelClampVelocity(self, speedCap, range);
+    Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
     Item_DecayVelocityScalar(self, 2.0f);
     collision = ItemCollision_Check(self);

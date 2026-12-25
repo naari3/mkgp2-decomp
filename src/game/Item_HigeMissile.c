@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
@@ -98,8 +99,6 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec posCopy;
-    float range;
-    float speedCap;
     int collision;
 
     switch (self->subStep) {
@@ -115,9 +114,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-    Item_AccelClampVelocity(self, speedCap, range);
+    Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_DecayVelocityScalar(self, 2.0f);

@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/ItemEffectBus.h"
@@ -471,8 +472,6 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 {
-    float range;
-    float speedCap;
     int hit;
 
     switch (self->step) {
@@ -524,9 +523,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             }
             break;
         case 2:
-            range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
-            Item_AccelClampVelocity(self, speedCap, range);
+            Item_AccelForClass(self, 17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
