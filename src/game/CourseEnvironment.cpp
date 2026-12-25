@@ -318,7 +318,7 @@ extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 void PSMTXCopy(void *, void *);
 void Occluder_FreeAll();
 #include "game/clGame.h"
-void TransparentDraw_RemoveByOwner(void *);
+void TransparentDraw_RemoveByOwner(void *); /* game/TransparentDraw.h takes the owner as an int; this unit passes a pointer */
 /* The special-face manager (game/types/clPlaneHitManager.h) as far as this
  * unit uses it: the header needs <vector>, which this unit cannot include. */
 class clPlaneHitManager {
