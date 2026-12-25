@@ -10,7 +10,6 @@
 
 extern "C" {
 #include "game/PathCursor.h"
-Waypoint *Path_GetWaypointPtr(PathCursor *path, int idx);
 }
 
 void PathFollower::RequestPath(int value) {
