@@ -30,14 +30,11 @@
 extern "C" {
 void GXBegin(int, int, unsigned short);
 void __assert(const char *, int, const char *);
-void PSMTXScale(float[3][4], float, float, float);
-void PSMTXTransApply(const float[3][4], float[3][4], float, float, float);
+#include "dolphin/mtx.h"
 void GXLoadTexMtxImm(const float[3][4], int, int);
 void G2DSprite_GetWrapSize(float *, float *);
 double sin(double);
 double cos(double);
-void PSMTXCopy(const float src[3][4], float dst[3][4]);
-void PSMTXIdentity(float m[3][4]);
 void GXSetBlendMode(int, int, int, int);
 void GXSetNumTexGens(int);
 void GXSetNumChans(int);

@@ -451,7 +451,6 @@ struct AIFramePosition : Vec {
 extern "C"{
 int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 int Path_GetTotalCount(struct PathCursor *path);
-struct GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *, int, int, int);
 struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
 float clEnemyParam4Player_GetLeadGap(struct clEnemyParam4Player *);
 float clEnemyParam4Player_GetTrailGap(struct clEnemyParam4Player *);
@@ -661,7 +660,6 @@ void clEnemyThinkBoxGrandPrix::Update() {
 /* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
 #include "game/types/AIItemSlot.h"
 extern "C"{
-float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);

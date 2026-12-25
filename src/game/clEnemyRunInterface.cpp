@@ -298,9 +298,7 @@ extern "C" {
 #include "game/ThinkBoxCreate.h"
 extern struct clLineManager *g_courseData;
 extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
-float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(int kart);
-int PseudoRandom_NextIndex();
 int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);

@@ -43,7 +43,7 @@ const char *Course_GetName(int, int, int);
 unsigned char FaceEffect_IsSlotActive(int);
 #include "game/RankLog.h"
 short FaceEffect_GetEmblemId(int);
-int FaceEffect_GetEmblemRes(int);
+#include "game/FaceEffect.h"
 void RenderObj_ItemStateMachine_Timed(KartDriver *, int, float, float);
 #include "game/LObjList.h"
 void KartDriver_RenderTimed(KartDriver *, int, int);

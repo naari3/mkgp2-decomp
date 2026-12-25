@@ -19,7 +19,7 @@ void _restgpr_27();
 double atan2(double, double);
 double asin(double);
 double acos(double);
-f32 PSVECSquareMag(Vec3*);
+#include "dolphin/mtx.h"
 double cos(double);
 
 #define EPSILON 0.0000000001f
