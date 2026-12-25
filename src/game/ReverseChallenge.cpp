@@ -128,8 +128,6 @@ struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/KartItem.h"
-extern void KartMovement_ResetOnGoal(struct KartDriver *obj);
-extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);
 #include "game/MathLib.h"
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"

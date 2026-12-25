@@ -141,9 +141,6 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
-void KartMovement_ResetOnGoal(struct KartDriver *obj);
-void KartMovement_ResetOnTimeout(struct KartDriver *obj);
-void KartReaction_Rear(struct KartDriver *obj);
 int MiniGame_GetTimerValue(void);
 #include "game/types/CoinTable.h"
 /* MiniGame.c's challenge helpers, as MiniGame.h declares them, except that

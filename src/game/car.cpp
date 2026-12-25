@@ -111,9 +111,8 @@ struct ItemStateBlock {
 };
 
 class clRankLog;
-extern unsigned char KartMovement_CanReceiveItem(KartDriver *, int);
+#include "game/KartItem.h"
 struct ItemSecondaryLane;
-extern unsigned char RenderObj_UseItem(KartDriver *, unsigned char, unsigned char);
 #include "game/ItemAlias.h"
 extern void RankLog_OnPlayerVictory(clRankLog *, int, int);
 
@@ -252,16 +251,12 @@ extern void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *snd, int a, int 
 extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);
 extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
 extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
-extern float *KartDriver_GetKartRootMtx(KartDriver *driver);
-extern void KartDriver_RenderTimed(KartDriver *driver, int mode, int context);
 extern void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
-extern int KartItem_CancelIfNotForced(KartDriver *driver);
 #include "game/KartItemRender.h"
 extern void KartItem_SetVelocity(KartDriver *kart, Vec3 *vec);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
-extern int KartMovement_GetCurrentItemId(KartDriver *driver);
 extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active);
 extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw);
 extern void KartReaction_Front(KartDriver *);
@@ -272,10 +267,8 @@ extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 extern void RankLog_OnHit(clRankLog *, int);
 extern void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);
 extern void RankLog_OnPlayerDefeated(clRankLog *, int);
-extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int buttons, float steering, float spin);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
-extern void SetAnimSpin(KartDriver *);
 extern unsigned char ShadowAreaMgr_QueryPoint(class clShadowManager *mgr, float x, float y, float z);
 extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
 extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);

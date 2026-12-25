@@ -21,10 +21,10 @@ void *KartDriver_GetJointByIdx(void *kart, int idx);
 void KartDriver_GetJointPosition(struct KartDriver *, int, struct Vec *);
 float *KartDriver_GetKartRootMtx(struct KartDriver *kart);
 void KartDriver_RenderTimed(struct KartDriver *driver, int mode, int context);
-void KartItem_CancelAndQueueDefault(struct KartDriver *kart);
+int KartItem_CancelAndQueueDefault(struct KartDriver *kart);
 int KartItem_CancelIfNotForced(struct KartDriver *render);
 struct ISESlot *KartItem_GetCurrentISESlot(struct KartDriver *obj);
-void KartItem_IsAtStartSlot(struct KartDriver *kart);
+int KartItem_IsAtStartSlot(struct KartDriver *kart);
 void KartItem_SetParticipantIndex(struct KartDriver *kart, int slot);
 void KartItem_SetRankIcon(struct KartDriver *renderObj, int displayIdx);
 void KartItem_SetPlayerName(struct KartDriver *renderObj, unsigned short *name);
@@ -36,12 +36,12 @@ float KartMovement_GetVelocityMagnitude(struct KartDriver *kart);
 struct Vec *KartMovement_GetVelocityPtr(struct KartDriver *kart);
 void KartMovement_ResetOnGoal(struct KartDriver *);
 void KartMovement_ResetOnTimeout(struct KartDriver *);
-void KartReaction_Rear(struct KartDriver *obj);
-void RenderObj_ItemStateMachine_Timed(struct KartDriver *, void *, float, float);
+int KartReaction_Rear(struct KartDriver *self);
+int RenderObj_ItemStateMachine_Timed(struct KartDriver *obj, int arg, float a, float b);
 unsigned char RenderObj_UseItem(struct KartDriver *driver, unsigned char a, unsigned char b);
-void SetAnimSpin(struct KartDriver *d);
-void SetAnimWallHitA(struct KartDriver *);
-void SetAnimWallHitB(struct KartDriver *);
+int SetAnimSpin(struct KartDriver *kart);
+int SetAnimWallHitA(struct KartDriver *kart);
+int SetAnimWallHitB(struct KartDriver *kart);
 
 #ifdef __cplusplus
 }
