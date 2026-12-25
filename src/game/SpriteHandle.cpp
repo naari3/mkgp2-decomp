@@ -4,6 +4,7 @@
 #include "game/clItemBoxManager.h"
 #define SPRITEHANDLE_OWNER
 #include "game/SpriteHandle.h"
+#include "game/DisplayBuffer.h"
 extern "C" {
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
@@ -147,7 +148,6 @@ extern void GXInitTexObjLOD(GXTexObj *obj, unsigned int minFilt, unsigned int ma
 
 #include "game/types/ResourceSlot.h"
 
-extern TEXPalette *DisplayBuffer_GetByIndex(int index);
 #include "game/MemoryManager_Alloc.h"
 
 extern unsigned char g_spriteCachedPosMode;
@@ -652,6 +652,7 @@ typedef ResourceSlot ResEntry;
 
 #include "game/types/SpriteHandle.h"
 
+#include "game/DisplayBuffer.h"
 extern "C" {
 void SpriteHandle_DrawLayer(int type);
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
@@ -663,7 +664,6 @@ void GXGetViewportv(float *);
 extern unsigned int g_spriteCachedTexSlots[];
 extern ResEntry g_spriteResSlots[600];
 extern int g_spriteResRefCounts[600];
-#include "game/DisplayBuffer.h"
 #include "game/LUT_Trig.h"
 signed char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *x, float *y);
