@@ -195,8 +195,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[2] = 5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             Item_React(self, 3);
             return;
         case 5:

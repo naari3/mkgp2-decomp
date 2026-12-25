@@ -366,8 +366,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             DeflectSpeaker(item, state);
             break;
         case 4:
-            RaceVoice_OnItemResult4(state->driver, ItemTracker_GetTargetKart(item));
-            Item_HitOffKeepTarget(item, &state->target);
+            Item_ReportHitKeepTarget(item, &state->driver, &state->target);
             Item_React(item, 3);
             return;
         case 5:

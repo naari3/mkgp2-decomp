@@ -9,6 +9,14 @@
 #include "game/types/ItemObject.h"
 #include "game/ItemTracker.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+int RaceVoice_OnItemResult4(struct KartDriver *kart, struct KartDriver *target);
+#ifdef __cplusplus
+}
+#endif
+
 /* Take the tracker lock and start hitting. */
 static inline void Item_HitOn(ItemObject *item)
 {
@@ -37,6 +45,16 @@ static inline void Item_HitOffKeepTarget(ItemObject *item, struct KartDriver **t
 {
     *target = ItemTracker_GetTargetKart(item);
     Item_HitOff(item);
+}
+
+/* The item reached the kart it was locked on: tell the announcer
+ * (`*driver` used it on that kart; read after the tracker, as the item
+ * ticks do), keep that kart in `target`, give the lock back and stop
+ * hitting. */
+static inline void Item_ReportHitKeepTarget(ItemObject *item, struct KartDriver **driver, struct KartDriver **target)
+{
+    RaceVoice_OnItemResult4(*driver, ItemTracker_GetTargetKart(item));
+    Item_HitOffKeepTarget(item, target);
 }
 
 #endif /* GAME_ITEMHITINLINE_H */
