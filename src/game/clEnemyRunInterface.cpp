@@ -211,7 +211,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* Native reconstruction. */
 
 extern "C" {
-extern int g_roundIndex, g_cupId;
 }
 /* The world matrix reset: zero and one are loaded once and stored. */
 static inline void smoothingReset(EnemyRunMatrix &matrix) {

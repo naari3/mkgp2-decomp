@@ -56,7 +56,6 @@ extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f
 extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
 
 
-extern class clShadow *g_raceCamera;
 extern float g_raceTimeRemaining;
 
 #include "game/clDrawManager.h"
@@ -177,7 +176,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 
 
 extern "C" {
-extern class clShadow *g_raceCamera;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 #include "game/ClRomTable_PurgeAll.h"

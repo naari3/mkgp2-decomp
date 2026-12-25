@@ -47,7 +47,8 @@ void PathFollower::AdvanceWaypoint() {
     Waypoint_Advance(this->cursor.get());
 }
 extern "C" {
-extern int g_gameMode, g_totalLaps;
+#include "game/clGame.h"
+extern int g_totalLaps;
 extern const int g_pathFollowerCooldown;
 extern AIPairRecord g_aiPairRecords[];
 int PathRule_FindNext(int, int);

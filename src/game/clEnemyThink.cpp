@@ -25,7 +25,6 @@ void operator delete(void *) throw();
 
 extern "C" {
 #include "game/Mtx4x4_TransposeTo4x3.h"
-extern int g_roundIndex, g_cupId;
 }
 
 /* ---- the object's parts -------------------------------------------------- */
