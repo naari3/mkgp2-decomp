@@ -1129,7 +1129,7 @@ void TextManager::SetTextureW(const void *format, ...) {
     vsprintf(buffer, (const char *)narrowFormat, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    DecodeText((TextManager *)this, buffer);
+    DecodeText(this, buffer);
 }
 
 void TextManager::SetTexture(const char *format, ...) {
@@ -1140,7 +1140,7 @@ void TextManager::SetTexture(const char *format, ...) {
     vsprintf(buffer, format, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    DecodeText((TextManager *)this, buffer);
+    DecodeText(this, buffer);
 }
 
 void TextManager::SetAngle(float angle) {
