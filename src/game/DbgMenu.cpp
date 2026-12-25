@@ -51,8 +51,8 @@ public:
     virtual void Draw();
     virtual ~clHidaka();
     int sel;
-    DbgScene *sub;
-    clHidaka() { sel = 8; sub = 0; }
+    DbgScene *scene; /* the debug scene picked from g_dbgSceneEntries, while it runs */
+    clHidaka() { sel = 8; scene = 0; }
 };
 typedef clHidaka DbgMenu;
 
@@ -1914,7 +1914,7 @@ extern "C" SceneWords *DbgScene00_SpriteViewer_Ctor(void)
 
 int clHidaka::Update()
 {
-    if (sub == 0) {
+    if (scene == 0) {
         InputPlayer *pad = Pad0();
         int i;
 
@@ -1928,15 +1928,15 @@ int clHidaka::Update()
             sel = (sel + g_dbgSceneCount + 1) % g_dbgSceneCount;
         }
         if (pad->IsPressed(1) == 1) {
-            sub = g_dbgSceneEntries[sel].ctor();
+            scene = g_dbgSceneEntries[sel].ctor();
         }
         OverlayText(2, 0, sel, "->");
         for (i = 0; i < g_dbgSceneCount; i++) {
             OverlayText(2, 2, i, "%s", g_dbgSceneEntries[i].name);
         }
-    } else if (sub->Update()) {
-        delete sub;
-        sub = 0;
+    } else if (scene->Update()) {
+        delete scene;
+        scene = 0;
         Frame_SetClearColor(0, 0, 0, 0);
     }
     return -2;
@@ -1944,14 +1944,14 @@ int clHidaka::Update()
 
 void clHidaka::Draw()
 {
-    if (sub != 0) {
-        sub->Draw();
+    if (scene != 0) {
+        scene->Draw();
     }
 }
 
 clHidaka::~clHidaka()
 {
-    if (sub != 0) delete sub;
+    if (scene != 0) delete scene;
 }
 
 /* The debug menu's scene list: constructor and label of each row. The
