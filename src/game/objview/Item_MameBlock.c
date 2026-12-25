@@ -20,28 +20,23 @@ struct KartDriver;
 #include "game/KartItem.h"
 /* Item.h functions; Item.h is not included because it declares
  * FindNearestDriverWithinConeAndRadius by pointer (see below) */
-extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
-#ifdef __MWERKS__
-#else
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_NEAREST_BY_VALUE
+#endif
+#include "game/Item.h"
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 /* Item.h functions, see the note at the top */
-extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
-extern void KartItem_ApplyEffectToTarget(ItemObject *, struct KartDriver *, int);
 #include "game/ItemAlias.h"
 /* Item.h */
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectItemFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 /* Item.h */
-extern void Item_DecayVelocityScalar(ItemObject *, float);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 
-extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemStateInline.h"
@@ -233,15 +228,11 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
 #include "game/clGame.h"
 /* the call passes the position by value, unlike Item.h's pointer form;
  * see docs/notes/port_abi.md */
-#ifdef __MWERKS__
-extern void *FindNearestDriverWithinConeAndRadius(Vec, void *, int, float, float, float);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, float, float);
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
@@ -324,8 +315,6 @@ float g_mameBlockHeldScale = 2.0f;
 #include "game/ItemSpriteInline.h"
 /* Item.h functions, see the note at the top */
 struct SpriteSlot;
-extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, const Vec *rotation, int mode, float baseScale);
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
 extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
 void Item_Tick_MameBlock(ItemObject *self) {
