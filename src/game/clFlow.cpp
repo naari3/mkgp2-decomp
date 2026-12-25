@@ -251,30 +251,25 @@ inline Sprite::Sprite(int a, int b, float x, float y) {
     float scale = 1.0f;
     Sprite_CreateWithParams(this, a, b, x, y, scale, scale, 0.0f, 0.0f);
 }
-struct CourseInputImpl {
-    void *vt;
-    unsigned char enabled, flag5, flag6;
-    int fields[8];
-};
 extern "C"{ extern void *clMenuInput_data_803FDF28[], *clMenuInput_vtable_803FDF40[]; void *Alloc(unsigned long); }
 inline void CourseEnsureInput() {
     if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
-        CourseInputImpl *p = (CourseInputImpl *)Alloc(0x28);
+        InputState *p = (InputState *)Alloc(0x28);
         if (p) {
-            p->vt = clMenuInput_data_803FDF28;
-            g_pInputState = (InputState *)p;
-            p->vt = clMenuInput_vtable_803FDF40;
+            *(void **)p = clMenuInput_data_803FDF28;
+            g_pInputState = p;
+            *(void **)p = clMenuInput_vtable_803FDF40;
             p->enabled = 0;
             p->flag5 = 1;
-            p->flag6 = 1;
-            p->fields[0] = 0;
-            p->fields[1] = 0;
-            p->fields[2] = 0;
-            p->fields[3] = 0;
-            p->fields[4] = 0;
-            p->fields[5] = 0;
-            p->fields[6] = 0;
-            p->fields[7] = 0;
+            p->armed = 1;
+            p->notch = 0;
+            p->idleTimer = 0;
+            p->cooldown = 0;
+            p->dir = INPUT_STEP_NONE;
+            p->held = 0;
+            p->edge = 0;
+            p->buttons = 0;
+            p->prevButtons = 0;
         }
     }
     StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
@@ -282,7 +277,7 @@ inline void CourseEnsureInput() {
 }
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
-    delete (VObject *)g_pInputState;
+    delete g_pInputState;
     g_pInputState = 0;
     PcbLink_Destroy();
     SpriteHandle_ResetAll();
@@ -435,7 +430,7 @@ clFlow::~clFlow() {
         delete g_flowTimerRingSprites[j];
         g_flowTimerRingSprites[j] = 0;
     }
-    delete (VObject *)g_pInputState;
+    delete g_pInputState;
     g_pInputState = 0;
     PcbLink_Destroy();
     SpriteHandle_ResetAll();

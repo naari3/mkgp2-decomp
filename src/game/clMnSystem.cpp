@@ -68,7 +68,7 @@ clMnSystem::~clMnSystem() {
     }
     SpriteHandle_ResetAll();
     PcbLink_Destroy();
-    delete (VObject *)g_pInputState;
+    delete g_pInputState;
     g_pInputState = 0;
 }
 
