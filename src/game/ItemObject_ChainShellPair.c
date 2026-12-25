@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
@@ -31,8 +32,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 3);
         Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
@@ -50,8 +50,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Item_StartSpriteAnim(self, 3);
         sub->groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
@@ -355,8 +354,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 }
             }
             if (res == 0 && sub->phase != 0) {
-                Item_HitOff(self);
-                Item_React(self, 9);
+                Item_HitOffAndReact(self, 9);
                 return;
             }
         }

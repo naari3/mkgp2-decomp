@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/DossunWork.h"
@@ -26,8 +27,7 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->groundY = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
@@ -345,8 +345,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                     self->subStep = 2;
                     self->mode = 0;
                 } else {
-                    Item_HitOff(self);
-                    Item_React(self, 0);
+                    Item_HitOffAndReact(self, 0);
                     return;
                 }
                 return;

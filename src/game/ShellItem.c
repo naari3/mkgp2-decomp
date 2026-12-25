@@ -14,6 +14,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -71,8 +72,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
                                 &self->hitBy->position);
         sub->timers[0] = 0x1e;
@@ -94,8 +94,7 @@ static void ShellItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         sub->u14.groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step = (unsigned char)self->step + 1;
@@ -385,8 +384,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] != 0) {
             return;
         }
-        Item_HitOff(self);
-        Item_React(self, 5);
+        Item_HitOffAndReact(self, 5);
         return;
     }
 }

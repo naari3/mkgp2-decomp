@@ -220,8 +220,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
                 }
             }
         } else {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
     }

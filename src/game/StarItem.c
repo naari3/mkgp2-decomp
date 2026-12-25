@@ -469,8 +469,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(item), alias, 0);
             work->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
-            Item_HitOff(item);
-            Item_React(item, 0);
+            Item_HitOffAndReact(item, 0);
             return;
         }
         case 2:
@@ -537,13 +536,11 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
-            Item_HitOff(item);
-            Item_React(item, 9);
+            Item_HitOffAndReact(item, 9);
             return;
         }
         if (work->timers[0] == 0 && item->subStep == 2) {
-            Item_HitOff(item);
-            Item_React(item, 5);
+            Item_HitOffAndReact(item, 5);
         }
         break;
     }

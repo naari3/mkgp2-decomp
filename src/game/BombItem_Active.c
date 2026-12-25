@@ -203,8 +203,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 1) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
             }
-            Item_HitOff(self);
-            Item_React(self, 0);
+            Item_HitOffAndReact(self, 0);
             return;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
@@ -241,8 +240,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                     }
                 }
             } else {
-                Item_HitOff(self);
-                Item_React(self, 9);
+                Item_HitOffAndReact(self, 9);
                 return;
             }
         }

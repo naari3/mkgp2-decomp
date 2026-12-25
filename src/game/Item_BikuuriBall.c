@@ -148,19 +148,16 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            Item_HitOff(self);
-            Item_React(self, 7);
+            Item_HitOffAndReact(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            Item_HitOff(self);
-            Item_React(self, 8);
+            Item_HitOffAndReact(self, 8);
             return;
         }
         if (sub->timers[0] == 0) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }

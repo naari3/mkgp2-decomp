@@ -166,15 +166,13 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        Item_HitOff(self);
-        Item_React(self, 5);
+        Item_HitOffAndReact(self, 5);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOff(self);
-    Item_React(self, 5);
+    Item_HitOffAndReact(self, 5);
 }
 
 

@@ -7,6 +7,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemTracker.h"
 #include "game/types/ItemObject.h"
@@ -81,8 +82,7 @@ static void PowItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
                                 &self->hitBy->position);
         sub->timers[0] = 0x1e;
@@ -104,8 +104,7 @@ static void PowItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         sub->u14.groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;

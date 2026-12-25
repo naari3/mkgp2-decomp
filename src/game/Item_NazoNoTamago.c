@@ -211,8 +211,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                     self->subStep = 2;
                 }
             } else {
-                Item_HitOff(self);
-                Item_React(self, 9);
+                Item_HitOffAndReact(self, 9);
                 return;
             }
         }

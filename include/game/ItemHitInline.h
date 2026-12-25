@@ -8,6 +8,7 @@
 
 #include "game/types/ItemObject.h"
 #include "game/ItemTracker.h"
+#include "game/ItemStateInline.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,6 +38,13 @@ static inline void Item_HitOnWithShadow(ItemObject *item)
 {
     Item_HitOn(item);
     item->sprite.castShadow = 1;
+}
+
+/* Stop hitting and go to reaction `mode`. */
+static inline void Item_HitOffAndReact(ItemObject *item, int mode)
+{
+    Item_HitOff(item);
+    Item_React(item, mode);
 }
 
 /* The hit is over: keep the kart the tracker was locked on in `target`,

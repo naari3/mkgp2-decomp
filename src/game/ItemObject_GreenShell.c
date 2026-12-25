@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/GameIds.h"
@@ -165,8 +166,7 @@ static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&w->launchPos, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
@@ -183,8 +183,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->groundY = 0.0f;
         w->spin = self->scale;
         self->step++;

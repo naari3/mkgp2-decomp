@@ -90,8 +90,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case 0:
         sub->timers[1] = 10;
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         self->step++;
         self->subStep = 0;
     case 1:
@@ -395,18 +394,15 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if (Item_CheckWallCollision(self, &n, 0)) {
             Item_BounceOffWall(0.1f, 1.0f, self, n, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_HitOff(self);
-            Item_React(self, 7);
+            Item_HitOffAndReact(self, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (sub->timers[0] == 0) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }

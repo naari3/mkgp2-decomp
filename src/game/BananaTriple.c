@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -70,8 +71,7 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         Vec3_Subtract_DestFirst(&state->delta, &item->position, &item->hitBy->position);
         state->timers[0] = 30;
         item->step++;
@@ -89,8 +89,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         state->height = 0.0f;
         state->u18.lift = item->scale;
         item->step++;

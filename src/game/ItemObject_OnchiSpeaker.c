@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
@@ -52,8 +53,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *stat
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         Item_StartSpriteAnim(item, 0);
         Vec3_Subtract_DestFirst(&state->delta, &item->position, &item->hitBy->position);
         state->timer = 30;
@@ -71,8 +71,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, OnchiSpeakerTickState *s
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         Item_StartSpriteAnim(item, 0);
         state->height = 0.0f;
         state->lift = item->scale;
@@ -107,8 +106,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(item, 2);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-            item->sprite.castShadow = 0;
+            Item_StopNoShadow(item);
             state->u14.t = 0.0f;
             state->u18.angle = 0.0f;
             state->timers[0] = 1800;
@@ -352,8 +350,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit, 0);
             state->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
-            Item_HitOff(item);
-            Item_React(item, 0);
+            Item_HitOffAndReact(item, 0);
             return;
         }
         case 2:
@@ -393,13 +390,11 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
-            Item_HitOff(item);
-            Item_React(item, 9);
+            Item_HitOffAndReact(item, 9);
             return;
         }
         if (state->timers[0] == 0) {
-            Item_HitOff(item);
-            Item_React(item, 5);
+            Item_HitOffAndReact(item, 5);
         }
         break;
     }

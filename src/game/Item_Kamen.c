@@ -276,8 +276,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] != 0) {
         return;
     }
-    Item_HitOff(self);
-    Item_React(self, 5);
+    Item_HitOffAndReact(self, 5);
 }
 
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);

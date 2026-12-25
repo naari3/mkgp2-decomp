@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -70,8 +71,7 @@ static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->tether = 0.0f;
         w->tetherScale = self->scale;
         self->step++;

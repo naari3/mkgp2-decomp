@@ -1,4 +1,5 @@
 #include "game/types/BoomerangWork.h"
+#include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/MathLib.h"
@@ -525,8 +526,7 @@ void BoomerangItem_Tick(ItemObject *self)
         case 3:
             switch (self->step) {
             case ITEM_STEP_SETUP:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
+                Item_StopNoShadow(self);
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
                 if (w->sub != 0) {

@@ -135,8 +135,7 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
+        Item_StopNoShadow(self);
         w->u18.groundY = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
@@ -340,13 +339,11 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 9);
+            Item_HitOffAndReact(self, 9);
             return;
         }
         if (w->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOff(self);
-            Item_React(self, 5);
+            Item_HitOffAndReact(self, 5);
         }
         break;
     }

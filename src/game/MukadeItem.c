@@ -177,8 +177,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
     case 3:
         switch (item->subStep) {
         case 0:
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-            item->sprite.castShadow = 0;
+            Item_StopNoShadow(item);
             state->u14.groundY = 0.0f;
             state->u18.lift = item->scale;
             item->subStep++;
