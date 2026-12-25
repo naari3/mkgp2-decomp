@@ -43,21 +43,16 @@ static inline void InitIcons(FlowPanel *panel) {
     }
 }
 
-/* The texts' scale and advance, English and Japanese. They are read, not
- * folded: the definitions are at the end of the file. */
-extern "C" const float g_flowPanelTextScale, g_flowPanelTextAdvance;
-extern "C" const float g_flowPanelTextAdvanceJP, g_flowPanelTextScaleJP;
+/* The texts' advance and scale, English or Japanese. Defined at the end of
+ * the file (generated first, so its literals open the pool) and expanded
+ * here. */
+void FlowPanel_GetTextStyle(float &scale, float &spacing);
 
 FlowPanel::FlowPanel() {
     InitIcons(this);
     float scale;
     float spacing;
-    spacing = g_flowPanelTextScale;
-    scale = g_flowPanelTextAdvance;
-    if (isJapanese()) {
-        scale = g_flowPanelTextAdvanceJP;
-        spacing = g_flowPanelTextScaleJP;
-    }
+    FlowPanel_GetTextStyle(scale, spacing);
     for (int i = 0; i < 3; i++) {
         texts[i] = new TextManager;
         texts[i]->SetTexture("");
@@ -383,7 +378,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         FKPlaceText(this->texts[2], p);
     }
     float scale;
-    if (isJapanese() == 0) scale=g_flowPanelTextScale; else scale=g_flowPanelTextScaleJP;
+    if (isJapanese() == 0) scale=0.9f; else scale=0.75f;
     for(i=0;i<3;++i) {
         this->texts[i]->SetScale(scale,scale);
         this->texts[i]->ApplyAlign();
@@ -409,7 +404,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         this->labelB->layer=6;
         FKSetSpritePos(this->labelB,g_flowKartPositions[0]+g_flowKartPositions[7]);
     }
-    if (this->layout==13) this->icons[1]->SetScale(g_flowPanelTextScale);
+    if (this->layout==13) this->icons[1]->SetScale(0.9f);
     UiSE_PanelOpen();
     return 1;
 }
@@ -495,8 +490,11 @@ void FlowPanel::SetText(const char *text, int idx) {
     this->texts[idx]->SetTexture(text);
 }
 
-/* Defined last, so that no use folds them. */
-extern "C" const float g_flowPanelTextScale = 0.9f;
-extern "C" const float g_flowPanelTextAdvance = -4.0f;
-extern "C" const float g_flowPanelTextAdvanceJP = -2.3f;
-extern "C" const float g_flowPanelTextScaleJP = 0.75f;
+void FlowPanel_GetTextStyle(float &scale, float &spacing) {
+    spacing = 0.9f;
+    scale = -4.0f;
+    if (isJapanese()) {
+        scale = -2.3f;
+        spacing = 0.75f;
+    }
+}

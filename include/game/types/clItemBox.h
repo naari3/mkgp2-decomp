@@ -25,6 +25,17 @@ typedef struct clItemBoxStep {
 typedef Vec3f Vec3c;
 #endif
 
+/* clItemBox::state, the index of its step function in g_itemBoxStepTable:
+ * the box grows in, bobs until a kart hits it and bursts into debris; when
+ * the burst ends it is GONE (IsPickedUp) until Idle starts it growing in
+ * again. */
+enum ItemBoxState {
+    ITEMBOX_POP_OUT = 0,
+    ITEMBOX_BOBBING = 1,
+    ITEMBOX_DEBRIS = 2,
+    ITEMBOX_GONE = 3
+};
+
 struct clItemBox {
     float baseHeight;
     DebrisBurst *debris;

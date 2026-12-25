@@ -379,7 +379,7 @@ clWarpAutoRun::~clWarpAutoRun() {}
 clWarpAutoRun::clWarpAutoRun(bool id) {
     int index = 0;
     index += id;
-    state = 0;
+    state = WARPRUN_IDLE;
     zone = -1;
     timer = 0.0f;
     mgrId = index;
@@ -398,10 +398,10 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
         this->vel.x = 0.0f;
         this->vel.y = 0.0f;
         this->vel.z = 0.0f;
-        if (this->state == 1) {
-            this->state = 2;
+        if (this->state == WARPRUN_DRIVING) {
+            this->state = WARPRUN_ENDED;
         } else {
-            this->state = 0;
+            this->state = WARPRUN_IDLE;
         }
         return this->state;
     }
@@ -438,7 +438,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
         }
     }
     this->yaw = angle;
-    return 1;
+    return WARPRUN_DRIVING;
 }
 
 int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
@@ -478,7 +478,7 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
     this->vel.x = vx;
     this->vel.y = vy;
     this->vel.z = vz;
-    this->state = 1;
+    this->state = WARPRUN_DRIVING;
 }
 
 /* The manager must be a local of an inline function that is loaded straight

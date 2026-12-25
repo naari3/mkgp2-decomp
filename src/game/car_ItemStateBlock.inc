@@ -15,17 +15,17 @@ int ItemTable_Find(const T *tbl, int count, int itemId) {
 
 static inline void ItemVecSet(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
 
-inline int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  TryStart__14ItemStateBlockFiPv */
-    return this->TryStartByCategory(itemId, arg);
+inline int ItemStateBlock::TryStart(int itemId, void *source) { /* 0x800512E4 size:0x20  TryStart__14ItemStateBlockFiPv */
+    return this->TryStartByCategory(itemId, source);
 }
 
 /* The category tables are file-local .rodata (see the definitions near the
  * top), so the table walk is addressed off the section anchor
  * (addi r0,r31,K; add; lwz 4/8). The boss-grab branch is an inline: inlining
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
-static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
+static inline void TryStartBossGrab(ItemStateBlock *self, void *source, int idx) {
     clPlayCamera *bb2;
-    ItemEffect_BossGrab(self->guard.get(), self->owner->movement->orientation[0], arg, sBossGrabItems[idx].valA);
+    ItemEffect_BossGrab(self->guard.get(), self->owner->movement->orientation[0], source, sBossGrabItems[idx].valA);
     bb2 = self->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb2, 4);
     {
@@ -58,7 +58,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
     self->activeId = sBossGrabItems[idx].valB;
     self->activeFlag = sBossGrabItems[idx].valC;
 }
-inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 size:0x344  TryStartByCategory__14ItemStateBlockFiPv */
+inline int ItemStateBlock::TryStartByCategory(int itemId, void *source) { /* 0x80051304 size:0x344  TryStartByCategory__14ItemStateBlockFiPv */
     int idx;
 
     idx = ItemTable_Find(sProjectileItems, 0x1a, itemId);
@@ -73,7 +73,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
             }
         }
         this->curItemId = itemId;
-        this->Projectile(idx, arg);
+        this->Projectile(idx, source);
         return 0;
     }
     idx = ItemTable_Find(sTrapItems, 0xb, itemId);
@@ -82,7 +82,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
             return 2;
         }
         this->curItemId = itemId;
-        this->Trap(idx, arg);
+        this->Trap(idx, source);
         return 0;
     }
     idx = ItemTable_Find(sExplosionItems, 0x9, itemId);
@@ -91,7 +91,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
             return 2;
         }
         this->curItemId = itemId;
-        this->Explosion(idx, arg);
+        this->Explosion(idx, source);
         return 0;
     }
     idx = ItemTable_Find(sTornadoItems, 0x1, itemId);
@@ -140,7 +140,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x8005
             return 2;
         }
         this->curItemId = itemId;
-        TryStartBossGrab(this, arg, idx);
+        TryStartBossGrab(this, source, idx);
         return 0;
     }
     return 1;
@@ -182,11 +182,11 @@ static inline void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
     ItemVecFrom(out, &velocity.x);
 }
 
-/* const arg: GC/2.6 then hoists the velocity loads into the prologue. The
+/* const source: GC/2.6 then hoists the velocity loads into the prologue. The
  * three vectors have destructors; p is declared where it is filled, so its
  * cleanup range starts there as in the target's table. */
-inline void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  Explosion__14ItemStateBlockFiPCv */
-    const ItemObject *obj = (const ItemObject *)arg;
+inline void ItemStateBlock::Explosion(int idx, const void *source) { /* 0x80051648 size:0x1EC  Explosion__14ItemStateBlockFiPCv */
+    const ItemObject *obj = (const ItemObject *)source;
     Vec3c a(0.0f, 20.0f, 0.0f); /* sp+0x24 */
     Vec3c d; /* sp+0x18 */
     clPlayCamera *bb;
@@ -241,11 +241,11 @@ inline void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 
 /* Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv: matched 2026-11-10, see regalloc_patterns §83
  * (literal 1/60, multiplier through Proj_scale, id/flag pair copied as a struct). */
 static inline void Proj_scale(float *v, float k) { v[0] = v[0] * k; v[1] = v[1] * k; v[2] = v[2] * k; }
-inline void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  Trap__14ItemStateBlockFiPv */
+inline void ItemStateBlock::Trap(int idx, void *source) { /* 0x80051834 size:0x23C  Trap__14ItemStateBlockFiPv */
     float scale = 1.0f;
     int i;
-    if (arg != 0) {
-        ItemObject *o = (ItemObject *)arg;
+    if (source != 0) {
+        ItemObject *o = (ItemObject *)source;
         float mtx[16];
         float d[3];
         float dir[3];
@@ -288,8 +288,8 @@ inline void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C 
 }
 
 /* Throws the owner's guard in the item's direction, at the owner's speed. */
-inline void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  Projectile__14ItemStateBlockFiPv */
-    const ItemObject *obj = (const ItemObject *)arg;
+inline void ItemStateBlock::Projectile(int idx, void *source) { /* 0x80051A70 size:0x248  Projectile__14ItemStateBlockFiPv */
+    const ItemObject *obj = (const ItemObject *)source;
     Vec3c d;
     ItemVecSet(&d.x, obj->velocity.x, obj->velocity.y, obj->velocity.z);
     ItemVecNormalize(&d.x);

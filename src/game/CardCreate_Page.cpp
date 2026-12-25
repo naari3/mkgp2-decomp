@@ -1606,14 +1606,11 @@ C_REGION_END
 
 /* ==== game/LampTestIndiv_Page.cpp (0x800712d8) ==== */
 #pragma cplusplus on
-extern "C"{
-
-}
+#include "game/JvsInput.h"
 
 
 /* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
 extern "C" {
-extern unsigned short g_jvsOperatorBits[16];
 
 }
 static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)

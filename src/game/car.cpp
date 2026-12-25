@@ -62,11 +62,11 @@ struct ItemStateBlock {
     int curItemId;              /* 0x8 */
     int activeId;               /* 0xc */
     int activeFlag;             /* 0x10 */
-    int TryStart(int itemId, void *arg);
-    int TryStartByCategory(int itemId, void *arg);
-    void Explosion(int idx, const void *arg);
-    void Trap(int idx, void *arg);
-    void Projectile(int idx, void *arg);
+    int TryStart(int itemId, void *source);
+    int TryStartByCategory(int itemId, void *source);
+    void Explosion(int idx, const void *source);
+    void Trap(int idx, void *source);
+    void Projectile(int idx, void *source);
     inline void ClearActive();
     inline int GetCurItemId() const;
     inline void CancelCurItem();
@@ -78,7 +78,7 @@ class clRankLog;
 #include "game/KartItem.h"
 struct ItemSecondaryLane;
 #include "game/ItemAlias.h"
-extern void RankLog_OnPlayerVictory(clRankLog *, int, int);
+#include "game/RankLog.h"
 
 #include "game/ItemEffectBusInline.h"
 
@@ -100,7 +100,7 @@ static inline clRankLog *rank_log(void) {
 #include "game/MemoryManager_Alloc.h"
 #include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
-extern void CoinSystem_RemoveCoins(KartDriver *, int);
+#include "game/CoinSystem.h"
 #include "game/Debug.h"
 extern bool EffectSpeed_ApplySpeedScale(struct SpeedInitOwner *o, float sec, float value);
 extern float EffectSpeed_TickAndGet(EffectSteering *obj);
@@ -132,7 +132,7 @@ extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel
 extern void ItemEffectImpact_TryArm(C7ItemOwners *guard, float *vec, float *mtx, int mode);
 extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int param);
 extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
-extern unsigned char ItemObject_GetWorkByte(struct ItemObject *itemObj, int idx);
+#include "game/ItemTracker.h"
 #include "game/ItemSelect.h"
 struct Matrix44;
 extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
@@ -144,19 +144,12 @@ extern void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
 #include "game/KartItemRender.h"
-extern void KartItem_SetVelocity(KartDriver *kart, Vec3 *vec);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active);
 extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw);
-extern void KartReaction_Front(KartDriver *);
-extern void KartReaction_Side(KartDriver *);
 extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
 extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
-extern void RankLog_OnHit(clRankLog *, int);
-extern void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);
-extern void RankLog_OnPlayerDefeated(clRankLog *, int);
-extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
 extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
@@ -169,12 +162,6 @@ extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
 extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
 extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
 #include "game/Tachometer.h"
-extern void TitleStats_IncCurrentRaceScore(clRankLog *, int, int);
-extern void TitleStats_IncPerfectCount(clRankLog *stats, int score, signed char flag);
-extern void TitleStats_IncTotalRaces(clRankLog *stats, int score);
-extern void TitleStats_MarkAllCoursesClearedIfDistance(clRankLog *, int, float dist);
-extern void TitleStats_OnItemBoxHit(clRankLog *, int);
-extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
 #ifdef __MWERKS__
 extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, int mode, float r, float g, float b);
@@ -194,16 +181,14 @@ extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
 extern void KartMovement_PitchUpAndLift(KartMovement *mv, float, float, float);
 extern void __ct__15CollisionObjectFii(void *, int, int);
-extern char *strcpy(char *, const char *);
+#include "libc/string.h"
 extern double cos(double x);
-extern double sin(double x);
+#include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
-extern void HSD_FObjForceLinearInterp(int);
+#include "sysdolphin/baselib/fobj.h"
 extern void HSD_MtxGetRotation(void *, void *);
 #include "sysdolphin/baselib/random.h"
 extern int HSD_Randi(int range);
-extern void *memset(void *, int, unsigned long);
-extern unsigned long strlen(const char *);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_lakituDropStarted;
@@ -1156,7 +1141,6 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
 }
 
 #include "game/types/clShadow.h"
-extern "C" clShadow *g_raceCamera; /* the race's course shadow (clCSSceneAttract.cpp sets it) */
 
 static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
     SpeedTable *e;
@@ -1725,7 +1709,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
                             this->movement->yaw, this->movement->velocity.x, this->movement->velocity.y,
                             this->movement->velocity.z);
         if (this->isPlayer == 1) {
-            CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.2f, 6);
+            CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.2f, SCREENFX_ROULETTE);
         }
         if (this->inWarpZone == 0 && this->isPlayer == 1) {
             SoundObj_PlaySE(this->audio.get(), 0x12);
@@ -1739,7 +1723,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
     }
     dash = this->autoRun.get()->ProcessAutoRun(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
                                    this->movement->yaw);
-    if (dash == 1) {
+    if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
         KartMovement *m = this->movement.get();
         m->velocity.x = 0.0f;
@@ -1759,7 +1743,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
         this->accelInput = 1.0f;
         this->brakeInput = 0.0f;
         KartBody_SetWarpTransitFlag(this->tornado.get(), 1);
-    } else if (dash == 2) {
+    } else if (dash == WARPRUN_ENDED) {
         KartBody_SetWarpTransitFlag(this->tornado.get(), 0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);

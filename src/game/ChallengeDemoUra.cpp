@@ -129,7 +129,7 @@ void clCGameDemoRB::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
-        KartDriver_RenderTimed(driver, 0, 1);
+        KartDriver_RenderTimed(driver, KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
         Object_RenderJObjTree(obj, 7);
         float t = time;

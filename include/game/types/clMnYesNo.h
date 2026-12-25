@@ -19,7 +19,7 @@
 extern "C" {
 
 #include "game/types/YesNoPos.h"
-extern const YesNoPos lbl_806DAAF8;
+extern const YesNoPos g_yesNoArrowStartPos;
 
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
@@ -201,7 +201,7 @@ struct clMnCdAllow : clMnTaskInterface {
     bool visible;
     clMnCdAllow(int layer_)
         : clMnTaskInterface(0xA), list(new clMnTaskManager), timer(new clIntCounter), layer(layer_),
-          x(lbl_806DAAF8.x), y(lbl_806DAAF8.y), visible(1) {
+          x(g_yesNoArrowStartPos.x), y(g_yesNoArrowStartPos.y), visible(1) {
         PreloadResource(0x8A3);
         timer->Set(0, 0x3C, 0x3C);
     }

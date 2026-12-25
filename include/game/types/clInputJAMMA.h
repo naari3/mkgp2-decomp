@@ -24,8 +24,6 @@ public:
     static void Tick();
     static void Finalize();
     static void Initialize();
-    static int Poll();
-    static void ClearBuffers();
 
     int mPort;
     unsigned int mPressed;     /* 0x08 */

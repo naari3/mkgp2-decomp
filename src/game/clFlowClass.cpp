@@ -257,10 +257,10 @@ int clFlowClass::Update() {
             }
         }
         if (this->extra) this->extra->AdvanceAnim(0.0165f);
-        if (g_currentSceneState==12) {
+        if (g_currentSceneState==FLOW_CLASS + 1) {
             SetSyncTarget(FLOW_CLASS + 1);
             if (IsSyncReached()) { g_ccClass=(SyncSlot_GetRecv()[1] >> 1) & 3; this->result=FLOW_CHARA; }
-            if (this->result != 12) {
+            if (this->result != FLOW_CLASS + 1) {
                 Sprite_Destroy(this->extra,1); this->extra=0;
                 this->selection=g_ccClass; this->advance=1; this->ticks=0; this->fading=0;
                 EndScreenFade(0);

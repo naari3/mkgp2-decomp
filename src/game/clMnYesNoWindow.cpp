@@ -9,11 +9,12 @@
 #define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clMnYesNo.h"
 #include "game/TextRenderer_Draw.h"
-/* The window's default position and the two button offset pairs: named
- * objects, the head of the .sdata2 pool (0x806DAAF8..0x806DAB10). */
-const YesNoPos lbl_806DAAF8 = { 314.0f, 242.0f };
-const float lbl_806DAB00[2] = { 10.0f, 0.0f };
-const float lbl_806DAB08[2] = { 10.0f, 0.0f };
+/* clMnCdAllow's start position, and the x / y offsets of the two button
+ * sprites (0x72F, then 0x72E): named objects, the head of the .sdata2 pool
+ * (0x806DAAF8..0x806DAB10). */
+const YesNoPos g_yesNoArrowStartPos = { 314.0f, 242.0f };
+const float g_yesNoButtonSpriteX[2] = { 10.0f, 0.0f };
+const float g_yesNoButtonSpriteY[2] = { 10.0f, 0.0f };
 #include "game/shared_param_table.h"
 static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoWindow *>(task);
@@ -109,14 +110,14 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     float f = Tween_GetValue(button->fade.get());
     ResCtrl_Clear(&c);
     c.resId = 0x72F;
-    PlaceButtonSprite(button, c, col, lbl_806DAB00[0], lbl_806DAB08[0]);
+    PlaceButtonSprite(button, c, col, g_yesNoButtonSpriteX[0], g_yesNoButtonSpriteY[0]);
     SpriteHandle_DrawOnce(&c, lay);
     ResCtrl_Clear(&c);
     c.resId = 0x72E;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
-    float px = ButtonX(button, lbl_806DAB00[1] + f);
-    float py = SpriteY(button, lbl_806DAB08[1]);
+    float px = ButtonX(button, g_yesNoButtonSpriteX[1] + f);
+    float py = SpriteY(button, g_yesNoButtonSpriteY[1]);
     c.Show(px, py, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
 }
@@ -151,16 +152,16 @@ static inline void DrawBackground(clMnSelYes *button) {
     c.resId = 0x72F;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
-    float px = SpriteX(button, lbl_806DAB00[0]);
-    float py = SpriteY(button, lbl_806DAB08[0]);
+    float px = SpriteX(button, g_yesNoButtonSpriteX[0]);
+    float py = SpriteY(button, g_yesNoButtonSpriteY[0]);
     c.Show(px, py, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
     ResCtrl_Clear(&c);
     c.resId = 0x72E;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
-    float px2 = SlidingX(button, lbl_806DAB00[1], f);
-    float py2 = SpriteY(button, lbl_806DAB08[1]);
+    float px2 = SlidingX(button, g_yesNoButtonSpriteX[1], f);
+    float py2 = SpriteY(button, g_yesNoButtonSpriteY[1]);
     c.Show(px2, py2, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
 }

@@ -6,6 +6,15 @@
 /* The drive after a warp (WarpDashMgr.cpp); one per kart, owned by
  * clCarObject (car.cpp). The name is from the unit's own error message,
  * "error clWarpAutoRun::getParam". */
+/* clWarpAutoRun::state and what ProcessAutoRun returns: OnEnter starts the
+ * drive; the frame it runs out ProcessAutoRun reports ENDED once, then
+ * IDLE. */
+enum WarpAutoRunState {
+    WARPRUN_IDLE = 0,
+    WARPRUN_DRIVING = 1,
+    WARPRUN_ENDED = 2
+};
+
 typedef struct clWarpAutoRun {
 #ifdef __cplusplus
     clWarpAutoRun(bool);

@@ -243,7 +243,7 @@ struct clMnCard : clSceneInterface {
     std::auto_ptr<FlowSceneList> seq;
     int step;
     clMnCard() : seq(new clMnTaskManager), step(0) {
-        SetSyncTarget(9);
+        SetSyncTarget(FLOW_CARD);
         g_cardMenuStep = 0;
         TextRenderer_GetInstance();
         clMnYesNoManager_Load(6);

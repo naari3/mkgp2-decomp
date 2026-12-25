@@ -333,7 +333,7 @@ void clFlowKart::Draw() {
             LObjList_ApplyForCObj(model);
             scene->DebugFlush();
             if (drivers[selection] != 0) {
-                KartDriver_RenderTimed(drivers[selection], 0, 1);
+                KartDriver_RenderTimed(drivers[selection], KART_RENDER_ALL, 1);
             }
             scene->Render();
         }
@@ -399,12 +399,12 @@ int clFlowKart::HandleConfirm() {
         }
         if (!flag) {
             if (g_gameMode == GAMEMODE_GP) {
-                result = 0x15;
+                result = FLOW_CUP;
             } else {
-                result = 0x17;
+                result = FLOW_COURSE;
             }
         } else {
-            result = 0x13;
+            result = FLOW_NAMCAM;
         }
         timeLeft = (-1.0f);
         PlayDecideSE();

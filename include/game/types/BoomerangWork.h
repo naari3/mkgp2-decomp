@@ -14,7 +14,7 @@ struct BoomerangWork {
     /* 0x020 */ unsigned char pad_020[0x2C];
     /* 0x04C */ struct DrawEffect *fx;
     /* 0x050 */ unsigned char pad_050[0xC];
-    /* 0x05C */ struct ItemObject *sub;  /* hand part, kind 0x57 */
+    /* 0x05C */ struct ItemObject *hand;  /* hand part, kind 0x57 */
     /* 0x060 */ unsigned char pad_060[0x1C];
     /* 0x07C */ struct KartDriver *homing;
     /* 0x080 */ unsigned char pad_080[0x10];
