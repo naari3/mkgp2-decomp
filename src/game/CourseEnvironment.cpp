@@ -338,7 +338,7 @@ int strcmp(const char *, const char *);
 #include "game/Terrain.h"
 struct FaceSourceGroup;
 void clPlaneHitManager_Create(struct FaceSourceGroup *, int);
-void Collision_RegisterSpecialFaces(void);
+#include "game/clRom.h"
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
 #include "game/Cull_SphereInFrustum.h"
 #include "game/os_time.h"

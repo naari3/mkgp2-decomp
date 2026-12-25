@@ -62,7 +62,7 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 extern "C" {
 #include "game/Metrics.h"
 #include "game/Profiler.h"
-int clRom_GetActiveCount(void);
+#include "game/clRom.h"
 int cLNormal3DWrap_Mgr_GetPeakActiveCount(void);
 #include "game/OSAlloc_Game.h"
 void DebugOverlay_DumpPcbState(void);
