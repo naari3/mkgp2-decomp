@@ -29,11 +29,8 @@ unsigned char Sci2Card_BeginCleaning();
 unsigned char Sci2Card_WaitResetComplete();
 unsigned char Sci2Card_WriteTrackData_PollState();
 unsigned char Sci2Card_WriteTrackData_StartFlow();
-unsigned char card_cleaning_state_machine();
-unsigned char card_eject_init();
-unsigned char card_eject_state_machine();
+#include "game/Sci2CardRW.h"
 unsigned char card_read_state_machine();
-unsigned char card_send_cleaning_cmd_init();
 unsigned char card_send_read_cmd_init_dup_unused();
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 #include "game/types/text_word.h"
@@ -1112,8 +1109,6 @@ struct RenewCount {
 extern "C"{
 
 
-int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_IsCardInReader();
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }

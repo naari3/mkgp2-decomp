@@ -421,7 +421,7 @@ struct clRankLog;
 extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsigned char);
 extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 extern char *Sci2Card_GetReceiptStringEntry(int);
-extern int GetCoinMilage(PlayerData *);
+#include "game/PlayerData.h"
 #include "game/RankLog.h"
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);

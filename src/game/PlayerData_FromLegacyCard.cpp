@@ -7,7 +7,7 @@ extern "C" {
 #include "game/CardSaveData_Parser.h"
 #include "game/ItemAlias.h"
 #include "game/singleton/RankLog.h"
-unsigned char get_title_result(clRankLog *, int *, int *, int *);
+#include "game/RankLog.h"
 }
 static inline clRankLog *GetSnapshotRankLog() {
     return SINGLETON_INSTANCE(g_rankLog);
