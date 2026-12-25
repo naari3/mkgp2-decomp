@@ -8,14 +8,10 @@ extern "C" {
 #include "game/DrawEffectPool.h"
 
 /* The update callback of each DrawEffect type, read by the spawn functions. */
-void CelebPop17_SpawnAll(struct DrawEffect *);
-void CharaPop12_SpawnAll(struct DrawEffect *);
+#include "game/DrawEffectSpriteFx.h"
 #include "game/DrawEffectBurstFx.h"
 void KartFootEffect_Spawn(struct DrawEffect *);
 void KartFx_MasterTick(struct DrawEffect *);
-void VfxBannerSequence_Tick(struct DrawEffect *);
-void VfxSpritePopup_TickType0(struct DrawEffect *);
-void VfxSpritePopup_TickType1(struct DrawEffect *);
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
     KartFx_MasterTick,

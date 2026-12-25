@@ -10,10 +10,9 @@
 #include "game/Item.h"
 #include "game/ItemObjectManager.h"
 
-extern void DrawEffect_Cb_KartVfx4B_StubInit(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemStateInline.h"
-extern void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, float m[3][4]);
 
 void KartImpactRingItem_Update(ItemObject *self)
 {
