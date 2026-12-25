@@ -149,7 +149,7 @@ extern float g_tachometer_maxSpeedRef;
 extern float g_tachometer_offsetX;
 extern float g_tachometer_offsetY;
 extern float g_tachometer_slideX;
-extern int g_gameMode;
+#include "game/clGame.h"
 extern float g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
 extern unsigned char g_tachUnit;
