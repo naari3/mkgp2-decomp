@@ -11,7 +11,7 @@ extern "C" {
 #include "game/BootDispatcher.h"
 
 
-extern int g_receiptErrorSource;
+extern int g_receiptPartAtSave;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"
@@ -82,7 +82,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
         g_playerData.GrantSpecialItems(goldTarai, goldKoura, goldBanana, 0);
         CaptureSnapshot();
     }
-    g_receiptErrorSource = 3;
+    g_receiptPartAtSave = RECEIPT_FULL;
     return 1;
 }
 }

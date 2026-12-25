@@ -66,4 +66,16 @@ enum CardRwSubState {
     CARDRWSUB_EJECTED = 2
 };
 
+/* g_cardReceiptMode (the mode Sci2Card_PrintReceipt_StartFlow takes): which
+ * lines of the score receipt to print. The receipt can be printed in parts:
+ * the name when the card is registered, the stats if the game is aborted,
+ * and the rest when the card is saved. g_receiptPartAtSave holds the part
+ * still to print at the save. */
+enum ReceiptPart {
+    RECEIPT_HEADER = 0,  /* lines 0-1: the name */
+    RECEIPT_BODY = 1,    /* lines 2-8: title, mileage, wins, items, ranks */
+    RECEIPT_RECORDS = 2, /* line 9 */
+    RECEIPT_FULL = 3     /* lines 0-9 */
+};
+
 #endif /* GAME_CARDRWRESULT_H */

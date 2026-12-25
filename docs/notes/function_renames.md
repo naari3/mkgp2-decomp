@@ -3336,3 +3336,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): clCSSceneAccolade::State (STATE_FADE_IN .. STATE_DONE, 19 steps of Update) for its state.
 2026-12-25 (lane 1): clCSResultTA::State (STATE_RANK .. STATE_DONE) in game/types/clCSResultTA.h for its state.
 2026-12-25 (lane 1): item ticks: the remaining two-case step switches (setup, then run) use ITEM_STEP_SETUP / ITEM_STEP_RUN (28 switches in 16 files).; Item_MameBlock and Item.c (homing target match, Item_AdvanceTrackedHomingState) use ITEM_STATE_* for item states.
+2026-12-25 (lane 2): g_receiptErrorSource is g_receiptPartAtSave: it holds the receipt part still to print at the card save (enum ReceiptPart in game/CardRwResult.h, also the values of g_cardReceiptMode), not an error source.

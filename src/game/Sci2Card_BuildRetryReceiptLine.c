@@ -111,7 +111,7 @@ extern int Sci2Card_BuildRetryReceiptLine(int line);
 extern int g_cardPrintErrorCode;
 extern int g_registerReceiptStep;
 extern int g_cardCmdRetriesLeft;
-extern int g_receiptErrorSource;
+extern int g_receiptPartAtSave;
 extern int g_cardReceiptMode;
 extern int g_cardUnpackStatus;
 extern int g_cardReceiptLine;
@@ -159,11 +159,11 @@ static inline void Sci2Card_SetFailCode(void) {
 }
 static inline unsigned char Receipt_IsDone(int line) {
     unsigned char done = 0;
-    if (line >= 9 && g_cardReceiptMode == 1) {
+    if (line >= 9 && g_cardReceiptMode == RECEIPT_BODY) {
         done = 1;
     } else if (line >= 10) {
         done = 1;
-    } else if (line >= 2 && g_cardReceiptMode == 0) {
+    } else if (line >= 2 && g_cardReceiptMode == RECEIPT_HEADER) {
         done = 1;
     }
     return done;
@@ -205,14 +205,14 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     g_cardReceiptLine = 0;
     g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
-    if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
+    if (g_cardReceiptMode == RECEIPT_HEADER || g_cardReceiptMode == RECEIPT_FULL) {
         if (header == 1) {
             Receipt_BuildLine(-3);
         } else {
             Receipt_BuildLine(0);
         }
     } else {
-        g_cardReceiptLine = g_cardReceiptMode == 2 ? 9 : 2;
+        g_cardReceiptLine = g_cardReceiptMode == RECEIPT_RECORDS ? 9 : 2;
         if (Receipt_Advance() == 1) {
             return 1;
         }
@@ -670,11 +670,11 @@ static inline void Sci2Card_SetFailCode_p2(void) {
 }
 static inline unsigned char Receipt_IsDone_p2(int line) {
     unsigned char done = 0;
-    if (line >= 9 && g_cardReceiptMode == 1) {
+    if (line >= 9 && g_cardReceiptMode == RECEIPT_BODY) {
         done = 1;
     } else if (line >= 10) {
         done = 1;
-    } else if (line >= 2 && g_cardReceiptMode == 0) {
+    } else if (line >= 2 && g_cardReceiptMode == RECEIPT_HEADER) {
         done = 1;
     }
     return done;
@@ -790,7 +790,7 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
                 g_cardCmdStep--;
                 return 0;
             }
-            g_receiptErrorSource = 3;
+            g_receiptPartAtSave = RECEIPT_FULL;
             g_cardCmdSubStep = CARDCMD_DONE;
             g_cardRwSubState = CARDRWSUB_EJECTED;
             return 1;
@@ -827,14 +827,14 @@ static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned 
     g_cardReceiptLine = 0;
     g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
-    if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
+    if (g_cardReceiptMode == RECEIPT_HEADER || g_cardReceiptMode == RECEIPT_FULL) {
         if (header == 1) {
             Receipt_BuildLine_p2(-3);
         } else {
             Receipt_BuildLine_p2(0);
         }
     } else {
-        g_cardReceiptLine = g_cardReceiptMode == 2 ? 9 : 2;
+        g_cardReceiptLine = g_cardReceiptMode == RECEIPT_RECORDS ? 9 : 2;
         if (Receipt_Advance_p2() == 1) {
             return 1;
         }
@@ -968,7 +968,7 @@ unsigned char card_rw_state_machine_short(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        CardSM_ReceiptStart(g_receiptErrorSource, g_receiptSkipHeader != 1, 0);
+        CardSM_ReceiptStart(g_receiptPartAtSave, g_receiptSkipHeader != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
@@ -986,7 +986,7 @@ unsigned char card_rw_state_machine_short(void)
             }
         }
 
-        g_receiptErrorSource = 3;
+        g_receiptPartAtSave = RECEIPT_FULL;
         g_cardCmdSubStep = CARDCMD_DONE;
         g_cardCmdStep++;
         return 1;
@@ -1023,7 +1023,7 @@ unsigned char card_rw_state_machine(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        CardSM_ReceiptStart(g_receiptErrorSource, g_receiptSkipHeader != 1, 0);
+        CardSM_ReceiptStart(g_receiptPartAtSave, g_receiptSkipHeader != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
@@ -1068,7 +1068,7 @@ unsigned char card_rw_state_machine(void)
                 g_cardCmdStep--;
                 return 0;
             }
-            g_receiptErrorSource = 3;
+            g_receiptPartAtSave = RECEIPT_FULL;
             g_cardCmdSubStep = CARDCMD_DONE;
             g_cardRwSubState = CARDRWSUB_EJECTED;
             return 1;
@@ -1897,8 +1897,8 @@ int g_cardRwSubState = CARDRWSUB_EJECTING;
 int g_registerReceiptStep = -1;
 int g_abortReceiptStep = -1;
 int g_cardCmdRetriesLeft = 2;
-int g_receiptErrorSource = 3;
-int g_cardReceiptMode = 3;
+int g_receiptPartAtSave = RECEIPT_FULL;
+int g_cardReceiptMode = RECEIPT_FULL;
 const char *g_receiptRetryTitle[2] = { g_receiptRetryTitleJa, g_receiptRetryTitleEn };
 int g_cardEjectRetriesLeft[2] = { 5, 0 };
 /* The card state the card units share: this unit's .sbss runs from
