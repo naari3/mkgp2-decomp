@@ -121,6 +121,10 @@ Sci2Card_IsStatus1OneTwoThree	Sci2Card_IsCardInside
 Sci2Card_IsStatus1OneTwoThree_p12	Sci2Card_IsCardInside_p12
 Sci2Card_IsStatus3Zero	Sci2Card_IsCommandDone
 Sci2Card_IsStatusOk02	Sci2Card_IsReplyNoCard
+MonitorTest_Page	IoTest_Page
+LampTest_Page	MonitorTest_Page
+CabinetSetting_Page	CardCostSetting_Page
+ClockSetting_Page	CloseSetting_Page
 Sci2Card_IsStatusOkNonTerm	Sci2Card_IsReplyOk
 SelectYes__13clMnCardRenewFv	ChooseNo__13clMnCardRenewFv
 SelectNo__13clMnCardRenewFv	ChooseYes__13clMnCardRenewFv
@@ -3321,3 +3325,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): DrawEffect param views (types struct DrawEffectParams_<view> in include/game/types/DrawEffectParams.h, members listed in DrawEffectParamViews.inc, in the param unions of DrawEffect and DrawEffectLinks) now used in DrawEffectBurstFx, Callbacks, CoinFx, HitFx, SmokeFx, SpriteFx, ItemFx and KartFx: param[i] reads become scaled, scaledFade, flash, spin, roll, turn, ramp, sparkle, coinJump, twoChild, pulse, twinkle, piece, hitBurst, clock, puff, pulseFan, splash, tumble, fade, impactRing, orb, orbAbsorb, shrink, wave, aura, settle, driftRing, swell, smokeSpark, flame, spark, orbit, streak, trail, ray, charge, glow, steer, streamer, tint, fadeOut, starTrail members. Layout unchanged.
 2026-12-25 (lane 1): DrawEffect callbacks read the followed item's position as self->item->position (was V_(self->target, 0xA0)); DrawEffectAccess.h no longer defines V_ / SLOT.
 2026-12-25 (lane 1): KartFxState.h: KartFx_StateOf(controller) (macro) gives the KartFxState of a kart effect controller; the sub-flame and star aura effects read its state bytes, travel and speed through it (were child[0xD4] / +0xE4 / +0xF0).
+2026-12-25 (lane 2): test menu pages renamed after their titles: MonitorTest_Page (I/O TEST) is IoTest_Page, then LampTest_Page (MONITOR TEST) is MonitorTest_Page, CabinetSetting_Page is CardCostSetting_Page, ClockSetting_Page is CloseSetting_Page; their item tables likewise (g_monitorTestItems -> g_ioTestItems, then g_lampTestItems -> g_monitorTestItems, g_cabinetSettingItems -> g_cardCostItems, g_clockSettingItems -> g_closeSettingItems). The page ids and phase are enums in game/types/TestPage.h.

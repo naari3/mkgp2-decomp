@@ -271,7 +271,7 @@ struct MenuItem g_gameSettingItemsA[27] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_monitorTestItems[9] = {
+struct MenuItem g_ioTestItems[9] = {
     {3, 1, "               I/O TEST         "},
     {3, 4, "GO TO [I/F] INITIALIZE          "},
     {3, 5, "SWITCH TEST                     "},
@@ -327,7 +327,7 @@ struct MenuItem g_cameraTestItems[6] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_lampTestItems[9] = {
+struct MenuItem g_monitorTestItems[9] = {
     {3, 1, "              MONITOR TEST      "},
     {3, 3, "GRADATION PATTERN               "},
     {3, 4, "CROSSHATCH PATTERN              "},
@@ -486,7 +486,7 @@ struct MenuItem g_renewItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_cabinetSettingItems[8] = {
+struct MenuItem g_cardCostItems[8] = {
     {3, 1, "           CARD COST SETTING    "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "  BUY A CARD          FREE      "},
@@ -496,7 +496,7 @@ struct MenuItem g_cabinetSettingItems[8] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_clockSettingItems[5] = {
+struct MenuItem g_closeSettingItems[5] = {
     {3, 1, "             CLOSE SETTING      "},
     {3, 3, "  CLOCK                         "},
     {3, 17, "      SELECT WITH SERVICE BUTTON"},
@@ -939,7 +939,7 @@ void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3);
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
 int BackupMemoryInitialize_Page(TestPage *, int, int);
-int CabinetSetting_Page(TestPage *, int, int);
+int CardCostSetting_Page(TestPage *, int, int);
 int CameraTest_Page(TestPage *, int, int);
 int CardCreate_Page(TestPage *, int, int);
 int CardDataCheck_UI(TestPage *, int, int);
@@ -953,15 +953,15 @@ int CardRW_ReadWriteTest_Page(TestPage *, int, int);
 int CardRW_Renew_Page(TestPage *, int, int);
 int CardRW_Reprint_Page(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int ClockSetting_Page(TestPage *, int, int);
+int CloseSetting_Page(TestPage *, int, int);
 int GameSetting_Page(TestPage *, int, int);
 int GameSetting_Page_VariantA(TestPage *, int, int);
 int GameSetting_Page_VariantB(TestPage *, int, int);
 int GameTestTopMenu_Page(TestPage *, int, int);
 int HandleInitialize_Page(TestPage *, int, int);
 int LampTestIndiv_Page(TestPage *, int, int);
-int LampTest_Page(TestPage *, int, int);
 int MonitorTest_Page(TestPage *, int, int);
+int IoTest_Page(TestPage *, int, int);
 int Bookkeeping_StaffGhostPage(TestPage *, int, int);
 int Bookkeeping_VersusPage(TestPage *, int, int);
 int Bookkeeping_CardPage(TestPage *, int, int);
@@ -2354,7 +2354,7 @@ C_REGION_END
 
 /* The test pages take the line to open on (startCursor, -1 for the page's
  * default); most ignore it. */
-extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
+extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == TESTPHASE_ENTER) {
@@ -2386,7 +2386,7 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
+        TestPage_DrawItems(self, g_ioTestItems, self->cursor + 1);
         if (!MonitorTest_IsSettled()) {
             DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, "CAMERA CHECK (WAIT %02d)", g_bootCountdownFrames / 60);
         } else if (self->cursor != 3) {
@@ -2499,7 +2499,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
         }
         if (pl->IsHeld(0x1000) && pl->IsHeld(0x800)) {
             self->next = TESTPAGE_IO_TEST;
-            MonitorTest_Page(self, 0, 1);
+            IoTest_Page(self, 0, 1);
         }
     }
     if (phase == TESTPHASE_DRAW) {
@@ -2605,7 +2605,7 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
                 self->next = TESTPAGE_IO_TEST;
-                MonitorTest_Page(self, 0, 2);
+                IoTest_Page(self, 0, 2);
             }
         }
     }
@@ -2758,7 +2758,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                     DestroyImage();
                     Backup_PublishShadowCopy_Inline();
                     self->next = TESTPAGE_IO_TEST;
-                    MonitorTest_Page(self, 0, 3);
+                    IoTest_Page(self, 0, 3);
                 }
             }
         } else {
@@ -2882,7 +2882,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-extern "C" int LampTest_Page(TestPage *self, int phase, int startCursor)
+extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     if (phase == TESTPHASE_ENTER) {
@@ -2920,7 +2920,7 @@ extern "C" int LampTest_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         if (self->sub == -1) {
-            TestPage_DrawItems(self, g_lampTestItems, self->cursor + 1);
+            TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
         } else if (self->lampTester != 0) {
             self->lampTester->Draw();
         }
@@ -4383,7 +4383,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-extern "C" int CabinetSetting_Page(TestPage *self, int phase, int startCursor)
+extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
@@ -4422,7 +4422,7 @@ extern "C" int CabinetSetting_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        TestPage_DrawItems(self, g_cabinetSettingItems, self->cursor + 2);
+        TestPage_DrawItems(self, g_cardCostItems, self->cursor + 2);
         if (self->text != 0) {
             DrawText(self->text, 0x16C, 0x30, 2, 1.0f, "GREEN");
             if (self->data->freeCardBuy != 0) {
@@ -4441,7 +4441,7 @@ extern "C" int CabinetSetting_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-extern "C" int ClockSetting_Page(TestPage *self, int phase, int startCursor)
+extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
 {
     OSCalendarTime t;
     int y;
@@ -4489,7 +4489,7 @@ extern "C" int ClockSetting_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
-        TestPage_DrawItems(self, g_clockSettingItems, -1);
+        TestPage_DrawItems(self, g_closeSettingItems, -1);
         if (self->text != 0) {
             for (i = 0; i < 7; i++) {
                 if (i != self->cursor || self->sub != 0 || self->blink <= 0x1E) {
@@ -5209,7 +5209,7 @@ int UI_PageDispatcher(TestPage *self, int phase)
         }
         return 1;
     case TESTPAGE_IO_TEST:
-        MonitorTest_Page(self, phase, -1);
+        IoTest_Page(self, phase, -1);
         return 1;
     case TESTPAGE_IF_INIT:
         HandleInitialize_Page(self, phase, -1);
@@ -5224,7 +5224,7 @@ int UI_PageDispatcher(TestPage *self, int phase)
         CameraTest_Page(self, phase, -1);
         return 1;
     case TESTPAGE_MONITOR_TEST:
-        LampTest_Page(self, phase, -1);
+        MonitorTest_Page(self, phase, -1);
         return 1;
     case TESTPAGE_SOUND_SETTING:
         SpeakerTest_Page(self, phase, -1);
@@ -5266,10 +5266,10 @@ int UI_PageDispatcher(TestPage *self, int phase)
         CardCreate_Page(self, phase, -1);
         return 1;
     case TESTPAGE_CARD_COST:
-        CabinetSetting_Page(self, phase, -1);
+        CardCostSetting_Page(self, phase, -1);
         return 1;
     case TESTPAGE_CLOSE_SETTING:
-        ClockSetting_Page(self, phase, -1);
+        CloseSetting_Page(self, phase, -1);
         return 1;
     case TESTPAGE_BOOKKEEPING:
         OperationTime_Page(self, phase, -1);

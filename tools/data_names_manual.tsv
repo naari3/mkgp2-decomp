@@ -157,3 +157,7 @@ lbl_806D09A8	clYTaskInterface_RTTI_806D09A8	type_info record (tools/extab_user_r
 lbl_806D09B0	clMnTaskInterface_RTTI_806D09B0	type_info record (tools/extab_user_renames.json __RTTI__ key)
 mapeffect_data_806CFAD0	clMapEffect_RTTI_806CFAD0	type_info record (tools/extab_user_renames.json __RTTI__ key)
 g_cardSaveMode	g_cardSaveRewrite	card_save_trigger(1) rewrites the card in the reader, (0) writes a new one
+g_monitorTestItems	g_ioTestItems	the I/O TEST menu (renamed first)
+g_lampTestItems	g_monitorTestItems	the MONITOR TEST menu
+g_cabinetSettingItems	g_cardCostItems	the CARD COST SETTING menu
+g_clockSettingItems	g_closeSettingItems	the CLOSE SETTING menu
