@@ -70,18 +70,17 @@ struct clMnCardT0 : clMnTaskInterface {
 
 #include "game/types/clInputInterface.h"
 #include "game/clMnLabel.h"
+#include "game/clMnBackTask.h"
 extern "C" {
 #include "game/clMnSetting.h"
 struct InputManager;
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 
-void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
 void *clMnCardT01_Create(int);
 #include "game/BootDispatcher.h"
-clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 void *clMnCardT00_Create(int);
 }
 

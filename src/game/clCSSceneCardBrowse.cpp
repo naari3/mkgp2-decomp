@@ -33,6 +33,7 @@ typedef clInputInterface InputPlayer;
 
 /* TOP-END */
 
+#include "game/clMnBackTask.h"
 extern "C" {
 void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
@@ -44,7 +45,6 @@ void clStream_setVolume(int ch, int vol);
 unsigned char clStream_IsPlaying(int ch);
 int ClSound_GetBgmVolume(void);
 #include "game/UISeHelpers.h"
-void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
 #include "game/GetTextureByIdAndLang.h"
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
