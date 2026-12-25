@@ -20,4 +20,19 @@ unsigned char Cull_SphereVisibleEx(Vec3f *p, Vec3f *out, float r);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/HSD_JObj.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void Occluder_CollectFromJObj(struct HSD_JObj *root);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CULL_SPHEREINFRUSTUM_H */
