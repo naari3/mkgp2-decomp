@@ -343,7 +343,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 
 
 unsigned char Input_IsItemButtonPressed(void *input);
-int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
+unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
  * with five the state machine no longer auto-inlines this handler. The
@@ -1031,7 +1031,7 @@ extern float g_kartAnimUseCat09Weight;
 void SetAnimState(void *self, int state, int param, unsigned char loop,
 float speed, float blendIn, float blendOut, float weight);
 
-int RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack) {
+unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack) {
     ItemClassRow *data;
     ItemUseStats *stats;
     if (!force) {

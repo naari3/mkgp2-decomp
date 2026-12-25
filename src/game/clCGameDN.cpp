@@ -895,7 +895,7 @@ extern "C" {
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 #include "game/InputMgr.h"
-unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
+unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
 float KartMovement_GetVelocityMagnitude(KartDriver *driver);
 float *KartMovement_GetVelocityPtr(KartDriver *driver);
 float Vec3_Dot(const void *a, const Vec3 *b);
