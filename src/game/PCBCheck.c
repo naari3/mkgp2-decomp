@@ -156,7 +156,7 @@ extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
 extern void TCPConn_Close(TCPConn*);
 extern int TCPConn_Reset(TCPConn*);
 extern void TCPConn_Init(TCPConn*, int, int, unsigned int);
-extern int PCBCheck_StateSet(TCPListenState *);
+#include "game/PcbListener.h"
 
 static inline void PCBCheck_ClearSlotData(PcbLinkSlot* slot, int index)
 {
@@ -1635,7 +1635,6 @@ int SyncSlot_ApplyCourseChoice(void) {
 
 
 #include "game/Profiler.h"
-extern const char *PcbListener_GetStateName(TCPListenState *listener);
 /* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 extern const char *PcbConn_GetStateName(TCPConn *conn);
 #include "game/DVDLoad.h"
@@ -1779,12 +1778,10 @@ struct Sync {
 };
 extern "C" {
 long long OSGetTime(void);
-u8 TCPListen_Poll(TCPListenState *, u8);
 #include "game/Backup.h"
 /* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 void TCPConn_Close(TCPConn *);
 void TCPConn_Init(TCPConn *, int, int, u32);
-int PcbListener_TakeAcceptedSocket(TCPListenState *);
 /* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 int PcbConn_RecycleIfOver(TCPConn *);
 int PCBCheck_ProcessLinks(void);
