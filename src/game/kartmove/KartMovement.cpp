@@ -224,6 +224,9 @@ void KartMovement::SetPosition(Vec3 *pos, u8 flag) {
 
 
 extern "C" {
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern double atan2(double y, double x);
 }
 
@@ -1048,6 +1051,7 @@ float Car_Vec3Length(const Vec3 *);
 float Car_Vec3CrossInPlace(Vec3 *, const Vec3 *);
 void Car_Mtx44PreRotateY(Matrix44 *, float);
 void Car_Mtx44TransformPoint(const Matrix44 *, Vec3 *, const Vec3 *);
+/* SDK and C library prototypes; see the note above */
 double asin(double);
 void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);
 void KartMovement_ApplyYaw(MovementInit *);

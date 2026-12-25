@@ -98,8 +98,12 @@ float g_nokonokoHitRadius;
 struct clNormal3D *g_nokonokoModels[4];
 Vec g_nokonokoHitPos;
 
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
 #include "game/Terrain.h"
+/* SDK and C library prototypes; see the note above */
 extern float Vec3_Dot(Vec *a, Vec *b);
 extern float Vec3_Magnitude(Vec *v);
 extern void Vec3_Normalize(Vec *src, Vec *dst);
@@ -306,6 +310,7 @@ void NokoNoko::Update() {
 extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 
+/* SDK and C library prototypes; see the note above */
 extern double atan2(double, double);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_SpawnWithDescriptor(int, Vec *);
@@ -556,6 +561,7 @@ void NokoNoko_UpdateAll(void) {
 }
 
 extern struct clNormal3D *g_nokonokoModels[4];
+/* SDK and C library prototypes; see the note above */
 extern unsigned int OSGetTick(void);
 #include "game/MemoryManager_Alloc.h"
 
