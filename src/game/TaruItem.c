@@ -18,16 +18,14 @@
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */
 
-extern void Item_AccelClampVelocity(struct ItemObject *, float accel, float maxv);
-extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_PROBE_BY_VALUE
+#endif
+#define ITEM_RENDER_BY_VALUE
+#include "game/Item.h"
 #include "game/byvalue/Item_BounceOffWall.h"
-extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
@@ -38,12 +36,9 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #endif
 #define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
-extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 struct KartDriver;
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ShellPile.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
-extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
 {
@@ -163,7 +158,6 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, ItemWorkCommon *sub)
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCallbacks.h"
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
@@ -171,13 +165,9 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *ka
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern int ItemCollision_Check(ItemObject *self);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(float *vel, void *target, Vec pos, Vec curVel) { Item_ComputeYawRelativeApproach(vel, target, &pos, &curVel); }
+static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *vel, void *target, Vec pos, Vec curVel) { Item_ComputeYawRelativeApproach(vel, target, &pos, &curVel); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
-extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -221,7 +211,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 sub->u00.directHit = 1;
-                Item_InitLaunchFromKart(5.0f, (-0.17453289f), self, &sub->anchor.x);
+                Item_InitLaunchFromKart(5.0f, (-0.17453289f), self, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
@@ -277,7 +267,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
@@ -364,7 +354,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 void TaruItem_Dispatch_25(ItemObject *item)
 {
     ItemWorkCommon *state = (ItemWorkCommon *)item->work;

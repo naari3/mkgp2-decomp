@@ -22,23 +22,16 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
+#include "game/Item.h"
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 struct Vec;
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #include "game/ItemHitRegistry.h"
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
-extern int Item_AdvanceFallingDrop(ItemObject *self, float clearance, int *landed, int *hit);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
 #else
@@ -46,7 +39,6 @@ extern int Item_AdvanceFallingDrop(ItemObject *self, float clearance, int *lande
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -55,8 +47,6 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/ItemSpriteInline.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
-extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 #ifdef __MWERKS__
 extern Vec JointByName_GetWorldPosition(void *, const char *);
 #else
@@ -131,7 +121,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
 {
     int hit;
     int landed;
-    int bounced;
+    float groundY;
     Vec n;
 
     switch (self->step) {
@@ -224,7 +214,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
             }
-            if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &bounced)) {
+            if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
