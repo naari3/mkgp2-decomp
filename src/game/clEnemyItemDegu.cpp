@@ -22,7 +22,7 @@ static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/clGame.h"
 #include "game/KartItem.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
-    kart = (KartDriver *)o; x8=a; xC=b; x10=c;
+    kart = (KartDriver *)o; tornado=a; kartId=b; characterId=c;
     targetId=-1; pendingItem=0; state=STATE_EMPTY; grantedItem=0; cooldown=0;
     for (int i=0; i<0x80; i++) {
         RaceContextSlot *p=RaceContextSlot_GetIfAlive(GetRaceContextPtr(),i);
@@ -32,7 +32,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
 extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex=0; }
 
 void clEnemyItemDegu::Tick() {
-    RaceContextSlot *obj;
+    RaceContextSlot *slot;
     RaceContextSlot *link;
     KartDriver *kart;
 
@@ -44,18 +44,18 @@ void clEnemyItemDegu::Tick() {
             if (KartMovement_CanReceiveItem(kart, 0)) {
                 state = STATE_EMPTY;
                 grantedItem = pendingItem;
-                obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
-                if (obj->targetSlot != 0) {
-                    obj->targetSlot->index94 = 0;
-                    link = obj->targetSlot;
+                slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+                if (slot->targetSlot != 0) {
+                    slot->targetSlot->lockedBy = 0;
+                    link = slot->targetSlot;
                     if (link->lockCount > 0) {
                         link->lockCount--;
                     }
                 }
-                obj->target = -1;
-                obj->targetDist = 0.0f;
-                obj->targetSlot = 0;
-                obj->targetKart = 0;
+                slot->target = -1;
+                slot->targetDist = 0.0f;
+                slot->targetSlot = 0;
+                slot->targetKart = 0;
                 targetId = -1;
                 pendingItem = 0;
             }
@@ -69,9 +69,9 @@ unsigned char clEnemyItemDegu::IsIdle() { return state==STATE_EMPTY; }
 
 void clEnemyItemDegu::SetItem(int item, int arg) {
     if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
-        RaceContextSlot *obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
         pendingItem = item;
-        obj->target = 0;
+        slot->target = 0;
         if (KartMovement_EquipItem(kart, item)) {
             state = STATE_HELD;
             g_deguItemIndex++;
@@ -79,7 +79,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
             cooldown = g_deguItemCooldownSecs[g_deguItemIndex] * 60 + 120;
             cooldown = 60;
         }
-        obj->target = -1;
+        slot->target = -1;
         return;
     }
     if (state == STATE_EMPTY) {
@@ -91,8 +91,8 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
 }
 
 inline void clEnemyItemDegu::Equip(int item) {
-    RaceContextSlot *obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
-    obj->target = 0;
+    RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+    slot->target = 0;
     if (KartMovement_EquipItem(kart, item)) {
         state = STATE_HELD;
         g_deguItemIndex++;
@@ -100,7 +100,7 @@ inline void clEnemyItemDegu::Equip(int item) {
         cooldown = g_deguItemCooldownSecs[g_deguItemIndex] * 60 + 120;
         cooldown = 60;
     }
-    obj->target = -1;
+    slot->target = -1;
 }
 
 void clEnemyItemDegu::Cancel() { if (state==STATE_HELD) { KartItem_CancelIfNotForced(kart); KartItem_CancelAndQueueDefault(kart); state=STATE_EMPTY; } }
@@ -151,7 +151,7 @@ void clEnemyItemDegu::Update()
             src->targetSlot = dst;
             src->targetKart = dst->ownerKart;
             src->targetDist = Vec3_Distance(&b, &a);
-            dst->index94 = selfId;
+            dst->lockedBy = selfId;
             dst->lockCount++;
             if (RenderObj_UseItem(k, 0, 0)) {
                 state = STATE_USED;
@@ -162,13 +162,13 @@ void clEnemyItemDegu::Update()
 
 void clEnemyItemDegu::SetTarget(unsigned int id) {
     int i;
-    RaceContextSlot *obj;
+    RaceContextSlot *slot;
 
     if (state == STATE_HELD) {
         targetId = -1;
         for (i = 0; i < 0x80; i++) {
-            obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-            if (obj != 0 && (unsigned int)obj->ownerKart == id) {
+            slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+            if (slot != 0 && (unsigned int)slot->ownerKart == id) {
                 targetId = i;
                 return;
             }

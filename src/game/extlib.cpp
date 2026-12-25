@@ -43,8 +43,8 @@ extern const PObjSetupFlag g_lightingSetupFlags;
 
 #include "game/types/mtx_fns.h"
 extern u32 PSMTXInvXpose(Mtx src, Mtx dst);
-extern void HSD_JObjMakePositionMtx(HSD_JObj *jobj, MtxPtr vmtx, Mtx pmtx);
-extern void HSD_LObjSetupSpecularInit(Mtx pmtx);
+extern void HSD_JObjMakePositionMtx(HSD_JObj *jobj, MtxPtr vmtx, Mtx pmtx); /* sysdolphin/baselib/displayfunc.h with the definition's declaration did not replace this here (tried 12-25) */
+extern void HSD_LObjSetupSpecularInit(Mtx pmtx); /* sysdolphin/baselib/lobj.h with the definition's declaration did not replace this here (tried 12-25) */
 /* dolphin/gx/GXTransform.h clashes with this unit's own u32 */
 extern void GXSetCurrentMtx(u32 id);
 extern void GXLoadPosMtxImm(Mtx mtx, u32 id);
@@ -152,7 +152,7 @@ typedef struct TECnst {
 
 
 #include "sysdolphin/baselib/debug.h"
-extern void GXPixModeSync(void);
+extern void GXPixModeSync(void); /* dolphin/gx/GXManage.h needs MSL's stdarg.h, not on the game units' include path */
 /* dolphin/gx/GXTev.h clashes with this unit's own u32 */
 extern void GXSetTevColor(int id, GXColor color);
 extern void GXSetTevKColor(int id, GXColor color);

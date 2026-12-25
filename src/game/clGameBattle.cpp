@@ -180,7 +180,7 @@ void KartItem_SetRankIcon(struct KartDriver *, int);
 /* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
 void CommBroadcast_SetKartRankNibble(int, int);
 #include "game/Tachometer.h"
-void HitMessageOverlay_Init(void);
+void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 
 
 #include "game/CalcSoundDirection.h"
@@ -470,7 +470,7 @@ extern PathManager *g_vsPathManager;
 #include "game/ItemShowcase.h"
 
 #include "game/ClRomTable_PurgeAll.h"
-void HitMessageOverlay_Destroy(void);
+void HitMessageOverlay_Destroy(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 
 }
 clGameBattle::~clGameBattle() {

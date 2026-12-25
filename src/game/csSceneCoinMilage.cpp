@@ -223,6 +223,19 @@ struct clGetCoinLine : FadeObj {
     clGetCoinLine(const char *label, int n, float y, clCSModel *m);
     ~clGetCoinLine() {}
     void Layout(float y);
+    void Flash(int &a);
+    void SetGlow(int a) {
+        for (int i = 0; i < 3; i++) {
+            glow[i] = digits[i];
+            glow[i].mode = 3;
+            glow[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
+        }
+    }
+    void SetDigitScale(float s) {
+        digits[0].SetScale(s);
+        digits[1].SetScale(s);
+        digits[2].SetScale(s);
+    }
     void Draw();
     void Bump(int n) {
         add = n;
@@ -331,6 +344,8 @@ struct ItemWnd {
             item = 0;
         }
     }
+    void LoadItem();
+    void LoadKart();
     void Setup(int n, CoinMilestone *e);
     void Update();
     void Open();
@@ -390,6 +405,11 @@ struct NextWnd {
                 spr[i] = 0;
             }
         }
+    }
+    void SetDigits() {
+        digits[0].resId = value % 10 + 0x1931;
+        digits[1].resId = value / 10 % 10 + 0x1931;
+        digits[2].resId = value / 100 % 10 + 0x1931;
     }
     void Start(int n);
     void Update();
@@ -1581,6 +1601,41 @@ void clCSSceneCoinMilage::StateCoins() {
         model->SetRotation(0.0f, 0.0f, 0.0f);
     }
 }
+/* The flash after Bump: the digits grow and shrink, the count takes
+ * the added coins at the peak; a becomes the alpha of the glow. */
+inline void clGetCoinLine::Flash(int &a) {
+    if (flashTimer < 12) {
+        a = 0;
+    } else if (flashTimer <= 19) {
+        float f = (flashTimer - 12) / 7.0f;
+        int v = (int)(300.0f * f);
+        if (v > 0xFF) {
+            v = 0xFF;
+        }
+        a = v & 255;
+        float s = 0.4f * f + 0.8f;
+        SetDigitScale(s);
+    } else if (flashTimer <= 23) {
+        a = 0xFF;
+        SetDigitScale(1.2f);
+    } else if (flashTimer <= 30) {
+        float f = (flashTimer - 23) / 7.0f;
+        int v = (int)(300.0f * (1.0f - f));
+        if (v > 0xFF) {
+            v = 0xFF;
+        }
+        a = v & 255;
+        float s = 0.2f * (1.0f - f) + 0.8f;
+        SetDigitScale(s);
+    }
+    if (flashTimer == 19) {
+        value += add;
+        add = 0;
+    }
+    if (flashTimer >= 30) {
+        flash = 0;
+    }
+}
 void clGetCoinLine::Layout(float y) {
     int a = (int)(255.0f * ((timer - 70) / 10.0f));
     if (timer < 70) {
@@ -1588,8 +1643,7 @@ void clGetCoinLine::Layout(float y) {
     }
     for (int i = 0; i < 3; i++) {
         ResCtrl_Clear(&digits[i]);
-        digits[i].scaleX = 0.8f;
-        digits[i].scaleY = 0.8f;
+        digits[i].SetScale(0.8f);
         digits[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
     }
     int h = value / 100 % 10;
@@ -1605,57 +1659,8 @@ void clGetCoinLine::Layout(float y) {
     digits[0].resId = (short)(value % 10 + 0x14BA);
     digits[0].Show(584.5f, y - 1.0f, 1.0f);
     if (flash == 1) {
-        if (flashTimer < 12) {
-            a = 0;
-        } else if (flashTimer <= 19) {
-            float f = (flashTimer - 12) / 7.0f;
-            int v = (int)(300.0f * f);
-            if (v > 0xFF) {
-                v = 0xFF;
-            }
-            a = v & 255;
-            float s = 0.4f * f + 0.8f;
-            digits[0].scaleX = s;
-            digits[0].scaleY = s;
-            digits[1].scaleX = s;
-            digits[1].scaleY = s;
-            digits[2].scaleX = s;
-            digits[2].scaleY = s;
-        } else if (flashTimer <= 23) {
-            a = 0xFF;
-            digits[0].scaleX = 1.2f;
-            digits[0].scaleY = 1.2f;
-            digits[1].scaleX = 1.2f;
-            digits[1].scaleY = 1.2f;
-            digits[2].scaleX = 1.2f;
-            digits[2].scaleY = 1.2f;
-        } else if (flashTimer <= 30) {
-            float f = (flashTimer - 23) / 7.0f;
-            int v = (int)(300.0f * (1.0f - f));
-            if (v > 0xFF) {
-                v = 0xFF;
-            }
-            a = v & 255;
-            float s = 0.2f * (1.0f - f) + 0.8f;
-            digits[0].scaleX = s;
-            digits[0].scaleY = s;
-            digits[1].scaleX = s;
-            digits[1].scaleY = s;
-            digits[2].scaleX = s;
-            digits[2].scaleY = s;
-        }
-        if (flashTimer == 19) {
-            value += add;
-            add = 0;
-        }
-        if (flashTimer >= 30) {
-            flash = 0;
-        }
-        for (int i = 0; i < 3; i++) {
-            glow[i] = digits[i];
-            glow[i].mode = 3;
-            glow[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
-        }
+        Flash(a);
+        SetGlow(a);
     }
 }
 clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
@@ -1882,6 +1887,43 @@ void clCSSceneCoinMilage::StateSum() {
     }
     sum->value = counter;
 }
+inline void ItemWnd::LoadItem() {
+    KartPose *pose = Item_GetDisplayXform(itemId);
+    if (kart) {
+        delete kart;
+        kart = 0;
+    }
+    kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+    kart->SetScreenScale(0.0f, 1.0f);
+    kart->SetScreenPos(200.0f, 262.0f);
+    kart->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
+    kart->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
+    float s = 0.02f * pose->scale;
+    kart->SetScale(s, s, s);
+    TextSprite tmp;
+    tmp.font = 0;
+    TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
+    TexMgr_Apply(&tmp);
+    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 0));
+    TexMgr_Apply(&tmp);
+    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 1));
+    TexMgr_Apply(&tmp);
+    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 2));
+    TexMgr_Apply(&tmp);
+}
+inline void ItemWnd::LoadKart() {
+    int k = CoinMilestone_GetChara(entry->param);
+    if (item) {
+        delete item;
+        item = 0;
+    }
+    item = new clCSOrgKartModel(k, 2, 0, 1);
+    item->SetViewOffset(kItemPoses[k].x, kItemPoses[k].y);
+    ObjGroup_SetRotation(item, 0.017453292f * kItemPoses[k].rot[0], 0.017453292f * kItemPoses[k].rot[1],
+                0.017453292f * kItemPoses[k].rot[2]);
+    ObjGroup_SetScale(item, kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
+    ObjGroup_SetAlpha(item, 0.0f);
+}
 void ItemWnd::Setup(int n, CoinMilestone *e) {
     if (e != 0) {
         coins = n;
@@ -1896,40 +1938,9 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
                 state = STATE_IDLE;
                 return;
             }
-            KartPose *pose = Item_GetDisplayXform(itemId);
-            if (kart) {
-                delete kart;
-                kart = 0;
-            }
-            kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
-            kart->SetScreenScale(0.0f, 1.0f);
-            kart->SetScreenPos(200.0f, 262.0f);
-            kart->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
-            kart->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
-            float s = 0.02f * pose->scale;
-            kart->SetScale(s, s, s);
-            TextSprite tmp;
-            tmp.font = 0;
-            TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
-            TexMgr_Apply(&tmp);
-            TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 0));
-            TexMgr_Apply(&tmp);
-            TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 1));
-            TexMgr_Apply(&tmp);
-            TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 2));
-            TexMgr_Apply(&tmp);
+            LoadItem();
         } else if (e->type == 3 || e->type == 4) {
-            int k = CoinMilestone_GetChara(entry->param);
-            if (item) {
-                delete item;
-                item = 0;
-            }
-            item = new clCSOrgKartModel(k, 2, 0, 1);
-            item->SetViewOffset(kItemPoses[k].x, kItemPoses[k].y);
-            ObjGroup_SetRotation(item, 0.017453292f * kItemPoses[k].rot[0], 0.017453292f * kItemPoses[k].rot[1],
-                        0.017453292f * kItemPoses[k].rot[2]);
-            ObjGroup_SetScale(item, kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
-            ObjGroup_SetAlpha(item, 0.0f);
+            LoadKart();
         }
     }
 }
@@ -1974,9 +1985,7 @@ void NextWnd::Start(int n) {
             ResCtrl_Clear(&digits[i]);
             digits[i].SetColor(0xFFFFFF00);
         }
-        digits[0].resId = value % 10 + 0x1931;
-        digits[1].resId = value / 10 % 10 + 0x1931;
-        digits[2].resId = value / 100 % 10 + 0x1931;
+        SetDigits();
         if (value < 100) {
             if (isJapanese() == 0) {
                 digits[0].Show(323.5f, 295.0f, 1.0f);
@@ -2036,30 +2045,10 @@ void clCSSceneCoinMilage::StateNext() {
     }
 }
 
-/* fakematch (pragma): auto_inline on for this one helper. The pool opens
- * with 0.0, 1.0 and 1/30 ahead of every literal of the scene: the fade-in
- * that Update starts at timer 90 (case 7) is an ordinary function defined
- * last, so under -inline deferred it is generated first. The unit is
- * -inline deferred,noauto, which leaves the call a `bl` (measured 12-24 by
- * the fable thread); with auto_inline on here Update expands it and its
- * code is unchanged (lane 2, 12-24). This replaces an uncalled stand-in
- * that only held the three values.
- * natural: the same function without the pragma.
- * 12-25 (fable thread): the unit was probably -inline deferred,auto. Built
- * that way without the pragma, every function matches except the callers
- * of four small ones, which automatic inlining expands: StateItems (25
- * statements, 30 is the limit), StateNext (26), clGetCoinLine::Draw (27)
- * and the clGetCoinLine constructor (25, estimate 431 of 512). Five or six
- * more locals that leave no code keep the first three out without
- * changing any code. The constructor has to pass the estimate instead: as
- * soon as it has over 30 statements StateLines expands the clGetSumLine
- * constructor that calls it. SetLayer, a SetFont and a SetSpacing member
- * bring it to 459. Nothing says which wording was there, so the pragma
- * stays (docs/thread_tips.md, "auto_inline on" helper). */
-#pragma push
-#pragma auto_inline on
+/* The fade-in that Update starts at timer 90 (case 7). An ordinary function,
+ * defined last and so generated first (-inline deferred): the pool opens with
+ * its 0.0, 1.0 and 1/30. Update expands it, the linker drops this copy. */
 void CoinMilage_FadeIn(FadeTrack *track)
 {
     track->Set(0.0f, 1.0f, 0.033333335f);
 }
-#pragma pop

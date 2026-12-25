@@ -40,7 +40,7 @@ struct clDNBress : clMapEffectParts {
     unsigned char sePlaying;
     int cooldown;
     int state;
-    int x4c;
+    int phase;              /* the g_dnBressPhaseFrames row of the current step (0 windup, 1 breath, 2 recover); written, never read */
     int timer;
     float x54;
     Vec3f x58;

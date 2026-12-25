@@ -93,9 +93,11 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
         g_adjViewerModel = new clNormal3D(resId, 0);
 
         if (!g_adjViewerScene || !g_adjViewerModel) return;
-        g_adjEyePos.x = 0.0f;
-        g_adjEyePos.y = scale;
-        g_adjEyePos.z = 0.0f;
+        ViewerVec eye;
+        eye.x = 0.0f;
+        eye.y = scale;
+        eye.z = 0.0f;
+        g_adjEyePos = eye;
         void *camera = g_adjViewerScene->cobj;
         if (camera) {
             ViewerVec interest;

@@ -51,8 +51,8 @@ public:
     virtual void Draw();
     virtual ~clHidaka();
     int sel;
-    DbgScene *sub;
-    clHidaka() { sel = 8; sub = 0; }
+    DbgScene *scene; /* the debug scene picked from g_dbgSceneEntries, while it runs */
+    clHidaka() { sel = 8; scene = 0; }
 };
 typedef clHidaka DbgMenu;
 
@@ -222,7 +222,7 @@ extern void ModelView_Draw(DbgModel *p);
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
-extern void GXSetCullMode(int a);
+extern void GXSetCullMode(int a); /* dolphin/gx/GXCull.h declares it with other types than this unit uses */
 #include "dolphin/gx/GXTransform.h"
 /* dolphin/mtx.h clashes with this unit's own Vec */
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
@@ -246,19 +246,19 @@ extern char g_dbgParticleUsed[500];
 
 extern "C" {
 extern void GXSetBlendMode(int a, int b, int c, int d);
-extern void GXSetNumTexGens(int n);
-extern void GXSetTexCoordGen2(int a, int b, int c, int d, int e, int f);
-extern void GXSetNumChans(int n);
-extern void GXSetNumTevStages(int n);
-extern void GXSetTevOrder(int a, int b, int c, int d);
-extern void GXSetTevOp(int a, int b);
-extern void GXSetTevColorIn(int a, int b, int c, int d, int e);
-extern void GXSetTevColorOp(int a, int b, int c, int d, int e, int f);
-extern void GXSetTevAlphaIn(int a, int b, int c, int d, int e);
-extern void GXSetTevAlphaOp(int a, int b, int c, int d, int e, int f);
-extern void GXClearVtxDesc(void);
-extern void GXSetVtxDesc(int a, int b);
-extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e);
+extern void GXSetNumTexGens(int n); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetTexCoordGen2(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetNumChans(int n); /* dolphin/gx/GXLighting.h declares it with other types than this unit uses */
+extern void GXSetNumTevStages(int n); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevOrder(int a, int b, int c, int d); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevOp(int a, int b); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevColorIn(int a, int b, int c, int d, int e); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevColorOp(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevAlphaIn(int a, int b, int c, int d, int e); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXSetTevAlphaOp(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
+extern void GXClearVtxDesc(void); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetVtxDesc(int a, int b); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
 /* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXLoadTlut(void *obj, int id);
@@ -378,11 +378,11 @@ public:
     unsigned char next;
     unsigned char save;
     unsigned char inc;
-    unsigned char dec;
-    unsigned char b11;
-    unsigned char b12;
-    unsigned char b13;
-    unsigned char b14;
+    unsigned char dec;      /* inc / dec: steer pressed with the stick on X; */
+    unsigned char pitchInc; /* the pitch and zoom pairs: with it on Y or Z */
+    unsigned char pitchDec;
+    unsigned char zoomInc;
+    unsigned char zoomDec;
     unsigned char pad15[3];
     float yawP;
     float yawN;
@@ -1067,10 +1067,10 @@ void clHidaka_test02::PollInput()
     this->save = 0;
     this->inc = 0;
     this->dec = 0;
-    this->b11 = 0;
-    this->b12 = 0;
-    this->b13 = 0;
-    this->b14 = 0;
+    this->pitchInc = 0;
+    this->pitchDec = 0;
+    this->zoomInc = 0;
+    this->zoomDec = 0;
     this->yawP = 0.0f;
     this->yawN = 0.0f;
     this->pitchP = 0.0f;
@@ -1115,19 +1115,19 @@ void clHidaka_test02::PollInput()
     }
     if (useZ) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            this->b13 = 1;
+            this->zoomInc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            this->b14 = 1;
+            this->zoomDec = 1;
         }
         this->zoomP = vn;
         this->zoomN = vp;
     } else if (useY) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            this->b11 = 1;
+            this->pitchInc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            this->b12 = 1;
+            this->pitchDec = 1;
         }
         this->pitchP = vn;
         this->pitchN = vp;
@@ -1914,7 +1914,7 @@ extern "C" SceneWords *DbgScene00_SpriteViewer_Ctor(void)
 
 int clHidaka::Update()
 {
-    if (sub == 0) {
+    if (scene == 0) {
         InputPlayer *pad = Pad0();
         int i;
 
@@ -1928,15 +1928,15 @@ int clHidaka::Update()
             sel = (sel + g_dbgSceneCount + 1) % g_dbgSceneCount;
         }
         if (pad->IsPressed(1) == 1) {
-            sub = g_dbgSceneEntries[sel].ctor();
+            scene = g_dbgSceneEntries[sel].ctor();
         }
         OverlayText(2, 0, sel, "->");
         for (i = 0; i < g_dbgSceneCount; i++) {
             OverlayText(2, 2, i, "%s", g_dbgSceneEntries[i].name);
         }
-    } else if (sub->Update()) {
-        delete sub;
-        sub = 0;
+    } else if (scene->Update()) {
+        delete scene;
+        scene = 0;
         Frame_SetClearColor(0, 0, 0, 0);
     }
     return -2;
@@ -1944,14 +1944,14 @@ int clHidaka::Update()
 
 void clHidaka::Draw()
 {
-    if (sub != 0) {
-        sub->Draw();
+    if (scene != 0) {
+        scene->Draw();
     }
 }
 
 clHidaka::~clHidaka()
 {
-    if (sub != 0) delete sub;
+    if (scene != 0) delete scene;
 }
 
 /* The debug menu's scene list: constructor and label of each row. The

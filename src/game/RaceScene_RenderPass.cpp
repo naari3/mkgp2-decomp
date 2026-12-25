@@ -170,7 +170,7 @@ extern HudManager *g_raceHud;
 #include "game/PlayStats.h"
 #include "game/Debug.h"
 #include "game/Tachometer.h"
-void HitMessageOverlay_Init(void);
+void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 long long OSGetTime(void);
 #include "game/OSAlloc_Game.h"
 #include "game/CardReward.h"
@@ -197,7 +197,7 @@ struct InputManager;
 extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-void HitMessageOverlay_FrameUpdate(void);
+void HitMessageOverlay_FrameUpdate(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 
 
 #include "game/CObjLineBuffer.h"
@@ -211,7 +211,7 @@ void HSD_StateInvalidate(int mask);
 
 extern class clLineManager *g_courseData;
 
-void HitMessageOverlay_Destroy(void);
+void HitMessageOverlay_Destroy(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"

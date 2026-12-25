@@ -3,7 +3,7 @@
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern int vsprintf(char *, const char *, va_list);
+extern int vsprintf(char *, const char *, va_list); /* MSL_C/printf.h needs MSL's ansi_files.h, not on the game units' include path */
 
 #include "game/types/BackupData.h"
 

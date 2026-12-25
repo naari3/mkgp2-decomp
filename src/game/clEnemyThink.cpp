@@ -211,7 +211,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     arg7 = arg;
     maxSpeed = 0.0f;
     minSpeed = 0.0f;
-    flag94 = 0;
+    itemBoxHit = 0;
     restoreTimer = 0; restoreItem = 0; cooldown = 0; timer22 = 0; timer52 = 0; speedTimer = 0;
     fa4 = 1.0f;
     timer1B = 0; timer1D = 0; timer1A = 0; timer1C = 0;
@@ -432,7 +432,7 @@ int AI_GetCollidedObject(clEnemyThink *self) {
 }
 
 unsigned char AI_HasItemBoxHit(clEnemyThink *self) {
-    return self->flag94;
+    return self->itemBoxHit;
 }
 
 unsigned int AI_GetItemType(const clEnemyThink *self) {
@@ -494,7 +494,7 @@ void KartController_SetTargetSpeed(clEnemyThink *self, float min, float max) {
 }
 
 void AI_SetItemBoxHit(clEnemyThink *self, unsigned char v) {
-    self->flag94 = v;
+    self->itemBoxHit = v;
 }
 
 void AI_SetItemRestore(clEnemyThink *self, int enable) {
@@ -875,6 +875,6 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (current == 0x9D) {
         return 0;
     }
-    flag94 = 1;
+    itemBoxHit = 1;
     return 1;
 }

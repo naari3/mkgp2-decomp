@@ -27,7 +27,6 @@ void VfxSlot_SetUVScroll(void* slot, float dx, float dy)
 /* Attach or detach the VfxSlot's own matrix as its model's matrix source. */
 
 #include "game/cLNormal3DWrap.h"
-extern void cLNormal3DWrap_Slot_ClearMatrixSource(struct cLNormal3DWrap_Slot *model);
 
 void VfxSlot_SetMatrixSourceEnabled(VfxSlot *self, signed char enable)
 {
@@ -42,7 +41,6 @@ void VfxSlot_SetMatrixSourceEnabled(VfxSlot *self, signed char enable)
     }
 }
 
-extern void cLNormal3DWrap_Slot_SetScaleVec3(struct cLNormal3DWrap_Slot *model, float x, float y, float z);
 
 void VfxSlot_SetScaleVec3(VfxSlot* vfx, float x, float y, float z)
 {
@@ -62,7 +60,6 @@ void VfxSlot_SetScaleUniform(float scale, VfxSlot *self)
     }
 }
 
-extern void cLNormal3DWrap_Slot_SetRotationZ(struct cLNormal3DWrap_Slot * slot, float rotation);
 
 void VfxSlot_SetRotationZ(float rotation, VfxSlot* vfx)
 {
@@ -73,7 +70,6 @@ void VfxSlot_SetRotationZ(float rotation, VfxSlot* vfx)
 
 /* Rotate a bound VfxSlot's model from a vector. */
 
-extern void cLNormal3DWrap_Slot_SetRotationXYZ(struct cLNormal3DWrap_Slot *model, float x, float y, float z);
 
 void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, const Vec3 *rot)
 {
@@ -84,7 +80,6 @@ void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, const Vec3 *rot)
     }
 }
 
-extern void cLNormal3DWrap_Slot_SetRotationXYZ(struct cLNormal3DWrap_Slot * slot, float x, float y, float z);
 
 void VfxSlot_SetRotationXYZ(VfxSlot* vfx, float x, float y, float z)
 {
@@ -95,7 +90,6 @@ void VfxSlot_SetRotationXYZ(VfxSlot* vfx, float x, float y, float z)
 
 /* Position a bound VfxSlot's model from a vector. */
 
-extern void cLNormal3DWrap_Slot_SetPositionXYZ(struct cLNormal3DWrap_Slot *model, float x, float y, float z);
 
 void VfxSlot_SetPositionFromVec(VfxSlot *self, const Vec3 *pos)
 {
@@ -127,7 +121,6 @@ void VfxSlot_SetAnimFrame(VfxSlot *self, float frame)
 
 extern void *g_normal3DWrapMgr;
 struct clNormal3DNodeManager;
-extern void cLNormal3DWrap_Mgr_ReleaseSlot(struct clNormal3DNodeManager *mgr, struct cLNormal3DWrap_Slot *model);
 
 void VfxSlot_Release(VfxSlot *self)
 {
@@ -142,10 +135,7 @@ void VfxSlot_Release(VfxSlot *self)
 
 #include "game/singleton/DrawManager.h"
 void VfxSlot_Render(VfxSlot *self);
-extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
-                                           float x, float y, float z, float depth);
-extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj,
-                                            float x, float y, float z, float depth);
+#include "game/clDrawManager.h"
 
 
 void VfxSlot_RegisterDraw(VfxSlot *self)
@@ -172,7 +162,6 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
 }
 
 /* Push the slot's rotation and UV scroll to its model, then render it. */
-extern void cLNormal3DWrap_Slot_AdvanceUVScrollWrapped(struct cLNormal3DWrap_Slot *model, float u, float v);
 
 void VfxSlot_Render(VfxSlot *self)
 {
@@ -184,9 +173,6 @@ void VfxSlot_Render(VfxSlot *self)
     cLNormal3DWrap_Slot_Render(model);
 }
 
-extern void cLNormal3DWrap_Slot_AdvanceAnimFrame(struct cLNormal3DWrap_Slot *);
-extern void cLNormal3DWrap_Slot_SetAnimFrame(struct cLNormal3DWrap_Slot *, float);
-extern void cLNormal3DWrap_Slot_SetAnimSpeed(struct cLNormal3DWrap_Slot *, float);
 
 /* Same guarded operation as VfxSlot_SetAnimFrame. */
 void VfxSlot_TickAnim(VfxSlot *self, int update)
@@ -232,7 +218,6 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
 
 struct clNormal3DNodeManager;
 extern struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(struct clNormal3DNodeManager *mgr, unsigned char resource, unsigned char flag);
-extern void cLNormal3DWrap_Slot_SetAnimSpeed(struct cLNormal3DWrap_Slot *slot, float speed);
 extern void VfxSlot_RegisterDraw(VfxSlot *self);
 
 void VfxSlot_BindResource(VfxSlot *self, int resource)
@@ -256,7 +241,6 @@ void VfxSlot_BindResource(VfxSlot *self, int resource)
 /* Bind a VFX slot to a model resource like VfxSlot_BindResource; an unlit
  * slot (lit == 0) also gets render flag 0x800. */
 
-extern void cLNormal3DWrap_Slot_SetRenderFlags(struct cLNormal3DWrap_Slot *slot, int flags);
 
 void VfxSlot_BindResourceEx(VfxSlot *self, int resource, int lit)
 {

@@ -4274,7 +4274,7 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   `__dt__12clIntCounterFv` names the two tables). In-class counter
   destructors emit nothing (no reference); NamCamCounters.h's fully inline
   classes give clCounterInterface, clIntCounter, clEzMenu (the reverse).
-  The FlowFader rename at the top of the unit is only there because the
+  The FlowFader rename at the top of the unit is only there because
   header is included at the end.
 - clEzMenu, second round (12-22). What the target's tail says: text is
   [.cpp functions][Destroy][~clIntCounter][~VHolder<clIntCounter>][sinit];
@@ -5829,7 +5829,7 @@ the C++ conversion first.
   self;` is a destructor even when no user has a `__dt__` key for it (the
   users then call it by its C name). Done that way: FlowDispatcher
   (FlowDispatcher.cpp), KartPreview (KartPreviewObj.cpp, both members; the
-  users' key names the class `KPRival`, which does not matter because the
+  users' key names the class `KPRival`, which does not matter because
   link name is the old C name), FlowPanel and CardTaskManager (lane 2;
   BootDispatcher's `card`/`other` locals are unsigned char, which is why the
   call passes them without clrlwi), AISystem and KartDriver (lane 2;
@@ -10019,7 +10019,7 @@ the registers (px first: 0 lines; by first: 21 lines, x and y move).
 
 ## Two constants compared in registers: loops that run once (12-24)
 
-RainScreen::Draw was held by `#pragma opt_propagation off` because the
+RainScreen::Draw was held by `#pragma opt_propagation off` because
 target loads two zeros and compares them (`li r0,0 ... li r4,0; cmpw r4,r0;
 bne`). Those are two loop counters. The class has `dobjs[1]`, and the
 source loops over the layers twice:
@@ -10834,7 +10834,7 @@ copies with guessed names. Method that kept every step byte-identical:
   by hand, and in C++ an earlier error can make a local look undefined.
 - Then turn the temporary names into member paths, drop the view, and
   switch the file's `Vec3` to `Vec` (ItemObject and DrawEffect use Vec).
-- Signedness is visible: ItemObject::hitSource is plain `char` because the
+- Signedness is visible: ItemObject::hitSource is plain `char` because
   item code compares it without `extsb`.
 
 ## Declarations and unnamed data, lane 1 (12-23)
@@ -12918,3 +12918,65 @@ All four are gone; the unit owns `.sdata2` 0x806DB018-0x806DB188.
 - Changing a header shifts the `@N` keys of every unit that includes it. For a
   unit with `extern:` / `global:` entries in tools/extab_user_renames.json,
   shift those keys by hand; do not regenerate them from the target object.
+
+## A function the compiler expanded still leaves its constants at its own place (12-25, fable thread)
+
+An ordinary function (no `inline`, not a member defined in the class) that
+automatic inlining expands into its caller is still generated at the place
+where it is defined. Its literals and its int-to-float conversion constants
+enter the .sdata2 pool there, and the linker drops the unused copy. So a pool
+whose order fits none of the unit's functions (a conversion constant ahead of
+the literals, two literals swapped) can mean a small dropped function defined
+ahead of them:
+
+- DisplayContext.c: `DrawGlyph` (the unsigned conversion constant opens the pool);
+- Tachometer.c: `Tach_GetDigitSpeed` and `Tach_PlaceFrame`, two steps of
+  Tachometer_RenderDigits (0.5, 1.6, 612, 443, 559, 427 stand ahead of
+  UpdateDisplaySpeed's values);
+- KartMovement.cpp: `KartMovement_ProbeGround` (10.0 ahead of 0.1).
+
+The names are ours; that such functions existed is what the pool order shows.
+
+## Leaving `-inline noauto`: which functions automatic inlining takes (12-25, fable thread)
+
+A function not marked inline is a candidate when it has at most 30 statements,
+and a call to a candidate is expanded when its size estimate is at most 512.
+A small function that the target keeps as a call therefore fails one of two tests:
+
+- More than 30 statements as written. Assignments to locals that leave no code
+  count. csSceneCoinMilage, clFlowRoulette (`n` computed ahead of SetKey),
+  clCSSceneCourceAdj (the eye position set in a local, then copied), Tachometer
+  (UpdateDisplaySpeed), CardCreate_Page.
+- An estimate above 512 with 30 statements or fewer: the body sits in inline
+  members it calls, and the estimate counts them expanded. RacePopups
+  (`clStartNum::SetVisible`), csSceneCoinMilage (`NextWnd::SetDigits`,
+  `ItemWnd::LoadItem`).
+
+A third reason: without `-inline deferred` a function defined after its caller
+cannot be expanded. clPCGrass.cpp was written backwards with `-inline deferred`;
+in address order, without it, Float_Abs comes after Update and stays a call.
+And a chain that looked like a helper can be what makes the caller long:
+ISESlot's `remap_item` stands in ItemSpawner_TimedRemapAndSpawn (over 30
+statements), so FrameUpdate calls that one.
+
+To work on a unit: build it `auto`, list the functions that differ, and use
+`tools/inltrace.py` for the statement count and the estimate of each callee
+that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
+what is known:
+
+- BBox.cpp: Clear and ~BBox are recursive (`delete next; delete child;`), and
+  what looked like DeleteOuter / DeleteInner written out by hand is the compiler
+  expanding the recursion. With that form everything matches except Insert,
+  where FindOctant has to stand in the function (37 statements): same
+  instructions, other registers.
+- clFlowNamcam.cpp: ConfirmTick merged into Confirm (59 statements) stays a call,
+  registers differ (r31 for r30).
+- clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
+  reach 507 at most.
+- AnimState.c: AnimState_New is the constructor `AnimState::AnimState(void *)`
+  and AnimStatePool_Alloc is `new AnimState(data)` with it expanded
+  (PoolAnimState is the same constructor written twice); the class is 0xE8 bytes
+  (`d[4]`). That needs AnimState_Init to have over 30 statements, so the entry
+  walk stands in it; written so, Init's shared zero register differs.
+- clInputJAMMA.cpp: in address order without deferred everything matches except
+  that the two class name strings come last in .rodata, not first.

@@ -62,8 +62,8 @@ void clCSAnim::update(float x, float y, float alpha) {
     unsigned int c;
     float px;
     float py;
-    float u10;
-    float u14;
+    float holdScaleX;
+    float holdScaleY;
 
     if (this->next) {
         this->next->update(x, y, alpha);
@@ -122,10 +122,10 @@ void clCSAnim::update(float x, float y, float alpha) {
                 this->res.x = px;
                 this->res.y = py;
                 this->res.z = 1.0f;
-                u10 = k->scaleX;
-                u14 = k->scaleY;
-                this->res.scaleX = u10;
-                this->res.scaleY = u14;
+                holdScaleX = k->scaleX;
+                holdScaleY = k->scaleY;
+                this->res.scaleX = holdScaleX;
+                this->res.scaleY = holdScaleY;
                 c = CSAnim_Pack2(k->r, k->g, k->b, 255.0f * k->a * alpha);
                 this->res.SetColor(c);
                 return;

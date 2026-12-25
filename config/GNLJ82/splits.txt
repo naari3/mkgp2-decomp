@@ -1015,9 +1015,6 @@ game/ShadowAreaMgr.cpp:
 	.sdata      start:0x806CF248 end:0x806CF258
 	.sdata2     start:0x806D4E28 end:0x806D4E48
 
-game/autodata/sdata2_806D4E48.c:
-	.sdata2     start:0x806D4E48 end:0x806D4E60
-
 game/Tachometer.c:
 	extab       start:0x8000A074 end:0x8000A0C4
 	extabindex  start:0x80022730 end:0x80022760
@@ -1026,7 +1023,7 @@ game/Tachometer.c:
 	.bss        start:0x805D3320 end:0x805D3338
 	.sdata      start:0x806CF258 end:0x806CF260
 	.sbss       start:0x806D1458 end:0x806D1478
-	.sdata2     start:0x806D4E60 end:0x806D4E88
+	.sdata2     start:0x806D4E48 end:0x806D4E88
 
 game/ZlibInflate_BufferToBuffer.c:
 	extab       start:0x8000A0C4 end:0x8000A0CC
@@ -2768,9 +2765,6 @@ game/objview/Item_MameBlock.c:
 	.sdata      start:0x806CFCF8 end:0x806CFD00
 	.sdata2     start:0x806D9690 end:0x806D96D0
 
-game/autodata/sdata2_806D96D0.c:
-	.sdata2     start:0x806D96D0 end:0x806D97D8
-
 game/kartmove/DebugOverlay_KartPhysics.cpp:
 	extab       start:0x800125F8 end:0x80012600
 	extabindex  start:0x800273C8 end:0x800273D4
@@ -2783,6 +2777,7 @@ game/kartmove/KartMovement.cpp:
 	.text       start:0x801999D0 end:0x8019F5BC
 	.rodata     start:0x8037DDC8 end:0x8037DDE0
 	.data       start:0x804963F8 end:0x80496428
+	.sdata2     start:0x806D96D0 end:0x806D97D8
 
 game/sprite/Sprite.cpp:
 	extab       start:0x80012980 end:0x80012A60
@@ -3055,15 +3050,13 @@ game/clButtonLamp.cpp:
 	.sbss       start:0x806D1878 end:0x806D1880
 	.sdata2     start:0x806DA260 end:0x806DA268
 
-game/autodata/sdata2_806DA268.c:
-	.sdata2     start:0x806DA268 end:0x806DA290
-
 game/DisplayContext.c:
 	extab       start:0x800156C4 end:0x800156EC
 	extabindex  start:0x80028298 end:0x800282D4
 	.text       start:0x801DAF38 end:0x801DB800
 	.rodata     start:0x8039FD18 end:0x8039FD8C
 	.sbss       start:0x806D1880 end:0x806D1888
+	.sdata2     start:0x806DA268 end:0x806DA290
 
 game/EnemyItemTable.c:
 	extab       start:0x800156EC end:0x800156FC

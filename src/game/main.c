@@ -30,9 +30,9 @@
 extern void BootDispatcher(void *scratch);
 #include "game/Profiler.h"
 #include "game/types/FlowEntry.h"
-extern struct FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int mode);
-extern void MainGameLoop(REG_ARGS1(void *scene));
-extern void FlowDispatcher_Dtor(void *scene, int flag);
+extern struct FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int mode); /* game/FlowDispatcher.h with the definition's declaration did not replace this here (tried 12-25) */
+extern void MainGameLoop(REG_ARGS1(void *scene)); /* game/FlowDispatcher.h with the definition's declaration did not replace this here (tried 12-25) */
+extern void FlowDispatcher_Dtor(void *scene, int flag); /* game/FlowDispatcher.h with the definition's declaration did not replace this here (tried 12-25) */
 
 extern const FlowEntry g_sceneDefs[];
 

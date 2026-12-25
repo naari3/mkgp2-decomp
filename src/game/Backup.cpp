@@ -69,7 +69,7 @@ unsigned char g_scheduleGateValue = 1;
 /* kept local: with triforce/amcoin.h in place of the local copies this unit does not build */
 extern void AmCoin_GetStats(CoinCounters *out);
 #include "game/types/mem_fns.h"
-extern unsigned int wcslen(const wchar *s);
+extern unsigned int wcslen(const wchar *s); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/PlayStats.h"
 #include "game/OperationClockState.h"
 extern unsigned char PcbSync_AlwaysZero_Stub(void);

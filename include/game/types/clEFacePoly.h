@@ -55,7 +55,7 @@ public:
     unsigned char done;
     float alpha;
     int anim;
-    Vec3c vF0;
+    Vec3c riseOffset; /* moved by RiseStart / RiseStep (TYPE_KAMEN), added to the overlay matrices */
     KartDriver *owner;
 
     clEFacePolyEffect(KartDriver *o) : timer(0), state(0), type(0), sub(0) {
@@ -70,7 +70,7 @@ public:
         pos.x = pos.y = pos.z = 0.0f;
         rot.x = rot.y = rot.z = 0.0f;
         pos2.x = pos2.y = pos2.z = 0.0f;
-        vF0.x = vF0.y = vF0.z = 0.0f;
+        riseOffset.x = riseOffset.y = riseOffset.z = 0.0f;
         PSMTXIdentity(mtx[0]);
         PSMTXIdentity(mtx[1]);
         PSMTXIdentity(mtxC);
@@ -93,7 +93,7 @@ public:
         pos.x = pos.y = pos.z = 0.0f;
         rot.x = rot.y = rot.z = 0.0f;
         pos2.x = pos2.y = pos2.z = 0.0f;
-        vF0.x = vF0.y = vF0.z = 0.0f;
+        riseOffset.x = riseOffset.y = riseOffset.z = 0.0f;
         PSMTXIdentity(mtx[0]);
         PSMTXIdentity(mtx[1]);
         PSMTXIdentity(mtxC);
