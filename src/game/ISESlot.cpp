@@ -15,7 +15,7 @@ extern "C" {
 #include "game/ItemObjectManager.h"
 int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                         Vec *out, float magnitude);
-void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled);
+#include "game/ShadowBillboard.h"
 }
 
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
