@@ -2,7 +2,6 @@
 #include "game/types/PlayerData.h"
 
 #include "game/Sci2CardRW.h"
-extern unsigned char g_receiptSkipHeader;
 extern unsigned char g_cardRegisterWaitRw;
 
 /* 0x80092460: print the registration receipt after a card session.

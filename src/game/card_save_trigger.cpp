@@ -11,9 +11,7 @@ extern "C" {
 #include "game/BootDispatcher.h"
 
 
-extern unsigned char g_cardCmdBusy, g_cardCmdResult, g_cardSaveMode, g_cardSaveCleaning;
-extern unsigned char g_receiptSkipHeader;
-extern int g_cardSaveStep, g_cardCmdSubStep, g_receiptErrorSource;
+extern int g_receiptErrorSource;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"

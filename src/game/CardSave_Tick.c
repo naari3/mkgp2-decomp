@@ -1,6 +1,6 @@
 /* Card save state machine tick: runs the current step and returns its
  * result (0 when idle). */
-extern int g_cardSaveStep;
+#include "game/Sci2CardRW.h"
 extern int CardSave_Tick_CaptureAndStart(void);
 extern int CardSave_Tick_PollCleaningResult(void);
 

@@ -78,7 +78,6 @@ typedef char CheckPackedSize[sizeof(struct CardPackedWords) == 0x18 ? 1 : -1];
 extern struct CardPlayerSnapshot g_playerData;
 extern struct CardBackupSnapshot g_backupData;
 
-extern int g_cardSaveStep, g_cardCmdSubStep;
 unsigned int OSGetTick(void);
 #include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"

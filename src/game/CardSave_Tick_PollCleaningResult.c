@@ -3,10 +3,7 @@
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 #include "game/Backup.h"
-extern int g_cardCmdSubStep;
 #include "game/Sci2CardRW.h"
-extern unsigned char g_cardSaveMode;
-extern unsigned char g_cardSaveCleaning;
 #include "game/types/BackupData.h"
 
 static inline void Cleaning_MarkFailed(void)
