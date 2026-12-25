@@ -512,6 +512,7 @@ void JumpGauge::Update(clCarObject *car) {
 }
 
 extern "C" {
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/SpriteGroupCreate.h"
 }
@@ -602,7 +603,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 
 #include "game/CoinMilage.h"
-int MiniGame_GetTargetDistance();
 
 #include "game/CObjLineBuffer.h"
 }
@@ -697,8 +697,8 @@ static inline void UpdateTimer(TimerDisplay *timer) {
     }
     {
         int j;
-        for (j = 0; j < 7; j++, timer = (TimerDisplay *)((char *)timer + 4)) {
-            SpriteHandle_RecomputeCull(timer->digits[0]);
+        for (j = 0; j < 7; j++) {
+            SpriteHandle_RecomputeCull(timer->digits[j]);
         }
     }
 }

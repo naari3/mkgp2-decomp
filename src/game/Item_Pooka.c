@@ -252,7 +252,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 
 extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void Effect_FourSpark_Res65_68_Update(struct DrawEffect *);
+#include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemDispose.h"

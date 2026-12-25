@@ -250,6 +250,9 @@ static inline unsigned char Receipt_PollState(void) {
     }
     return 0;
 }
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern void *memset(void *, int, unsigned long);
 extern int sprintf(char *, const char *, ...);
 extern char *strcat(char *, const char *);
@@ -421,7 +424,7 @@ struct clRankLog;
 extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsigned char);
 extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 extern char *Sci2Card_GetReceiptStringEntry(int);
-extern int GetCoinMilage(PlayerData *);
+#include "game/PlayerData.h"
 #include "game/RankLog.h"
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
@@ -1150,7 +1153,7 @@ extern "C" {
 extern unsigned char g_cardInReader;
 extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
-extern void PlayerData_ResetForFlow(void);
+#include "game/clGame.h"
 static inline void CardSM_Snapshot(void)
 {
     CardBackup_Capture(&g_backupData.card, &g_playerData);
@@ -1780,7 +1783,6 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
 }
 
 /* ==== game/Sci2Card_PopulateRankRowByMode.c (0x800997e4) ==== */
-#include "game/clGame.h"
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode) {
     PlayerData *alt = &g_playerDataBackup;
     PlayerData *data = &g_playerData;

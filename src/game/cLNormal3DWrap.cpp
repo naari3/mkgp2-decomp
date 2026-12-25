@@ -420,5 +420,10 @@ extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount(void)
  * end of the unit, and the image has them built with automatic inlining
  * (__tree::destroy expands itself three levels deep, 0x3C8 bytes), while no
  * function of this file is inlined automatically (-inline noauto). How the
- * original build had both is not known. natural: no pragma. */
+ * original build had both is not known. With `-inline deferred,auto` and no
+ * pragma only the one-line members of ModelHandle are in the way: they are
+ * expanded, where the image calls them (12-25; nothing else in the file
+ * decides between auto and noauto). A ModelHandle.cpp of its own does not fit
+ * either: its code lies between this file's functions and the map members.
+ * natural: no pragma. */
 #pragma auto_inline on

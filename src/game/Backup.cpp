@@ -69,9 +69,7 @@ unsigned char g_scheduleGateValue = 1;
 extern void AmCoin_GetStats(CoinCounters *out);
 extern void *memset(void *dst, int c, unsigned long n);
 extern unsigned int wcslen(const wchar *s);
-extern void PlayStats_Clear(void);
-extern void PlayStats_AddTotalPlaySeconds(unsigned int);
-extern void PlayStats_PublishStatsBlockShadow(void);
+#include "game/PlayStats.h"
 extern void OperationClockState_CommitDelta(OperationClockState *state);
 extern void OperationClockState_RefreshCurrent(OperationClockState *state);
 extern void OperationClockState_Reset(OperationClockState *state);

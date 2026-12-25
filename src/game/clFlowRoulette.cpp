@@ -26,6 +26,9 @@
 #include "game/types/InputState.h"
 #include "game/types/SpriteAnimSample.h"
 
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void operator delete(void *) throw();
 
 #define SPRITE_HANDLE_OUTLINE
@@ -54,6 +57,7 @@ extern "C" {
 #include "game/ItemTables.h"
 #include "game/PlayerData.h"
 void SpritePairOwner_Tick(SpritePairOwner *);
+/* SDK and C library prototypes; see the note above */
 unsigned int OSGetTick();
 #include "game/Rand.h"
 void UI_PlaySeClSound4D();

@@ -736,6 +736,9 @@ short RaceVoice_RemapVoiceId(short id) {
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern float Vec3_Magnitude(Vec3 *v);
 extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);

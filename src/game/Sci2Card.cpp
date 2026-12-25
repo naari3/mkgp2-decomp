@@ -16,6 +16,9 @@
 extern "C" {
 void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *ptr);
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
 unsigned int strlen(const char *s);

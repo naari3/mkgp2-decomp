@@ -26,7 +26,7 @@ extern int ItemCollision_Check(ItemObject *self);
 struct KartDriver;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectSpawn.h"
-extern void TwinSpriteOverlay_Update(struct DrawEffect *);
+#include "game/DrawEffectSpriteFx.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -305,10 +305,8 @@ extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, fl
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
-extern void KartBurstShard_SpawnSet(struct DrawEffect *);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
-extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/Mtx_TransposeToMtx44.h"

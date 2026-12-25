@@ -203,7 +203,7 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(const float
 #endif
 extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
                                             float x, float y, float z, float bias);
-extern void DrawEffect_NoopUpdate(struct DrawEffect *self);
+#include "game/DrawEffectPool.h"
 extern struct clDrawManager *g_drawManager;
 #include "game/DrawEffectPool.h"
 extern int Rand_RangeInt(int lo, int hi);

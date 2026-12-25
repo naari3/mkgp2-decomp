@@ -24,7 +24,6 @@ void MsgPopup_Finish();
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
 void clMnSetting_Destroy();
-struct clMnSetting *clMnSetting_GetInstance();
 unsigned char YesNo_IsOpen();
 }
 

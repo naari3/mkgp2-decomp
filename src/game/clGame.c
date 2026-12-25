@@ -4428,8 +4428,8 @@ C_REGION_BEGIN
 C_REGION_END
 
 extern "C" {
-void ItemTable_PopulateAliasedSlots(void);
-void *TitleTracker_GetOrCreateSingleton(void);
+#include "game/ItemAlias.h"
+#include "game/RankLog.h"
 void *memset(void *, int, unsigned long);
 extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];

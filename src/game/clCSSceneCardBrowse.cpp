@@ -40,10 +40,7 @@ void PreviewModel_RenderLayer(int i);
 struct InputManager;
 #include "game/InputMgr.h"
 void SetSyncTarget(int id);
-int WeatherSystem_PickVariant(int sel);
-void clStream_setVolume(int ch, int vol);
-unsigned char clStream_IsPlaying(int ch);
-int ClSound_GetBgmVolume(void);
+#include "game/clsound/ClSound.h"
 #include "game/UISeHelpers.h"
 #include "game/GetTextureByIdAndLang.h"
 #include "game/ItemTables.h"
@@ -175,8 +172,7 @@ extern "C" {
 void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
-unsigned char PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
-unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();
+unsigned char PreloadResource(int);
 }
 
 void clCSSceneCardBrowse::Destroy() { delete this; }

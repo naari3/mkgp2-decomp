@@ -137,7 +137,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemHitRegistry.h"
-extern void Effect_SmokeRing3_Update(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"

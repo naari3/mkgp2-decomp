@@ -26,10 +26,14 @@ struct HSD_JObj;
 
 extern "C" {
 #include "game/Debug.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
 #include "sysdolphin/baselib/jobj.h"
+/* SDK and C library prototypes; see the note above */
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 #include "game/clNormal3D.h"

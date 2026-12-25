@@ -35,4 +35,17 @@ void Occluder_CollectFromJObj(struct HSD_JObj *root);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CULL_SPHEREINFRUSTUM_H */

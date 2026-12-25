@@ -28,6 +28,7 @@ void __assert(const char *file, int line, const char *expr);
 #include "game/PreviewLight.h"
 #include "game/clNormal3D.h"
 #include "game/clGame.h"
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 int sprintf(char *buf, const char *fmt, ...);
 }
 

@@ -12,6 +12,9 @@ extern "C" {
 
 
 extern int g_receiptPartAtSave;
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"

@@ -14,7 +14,7 @@
 #include "game/types/ItemObject.h"
 #include "game/DrawEffectAccess.h"
 
-extern void Effect_KartWaveGlow_Update(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 
 #include "game/SoundMgr_SE.h"

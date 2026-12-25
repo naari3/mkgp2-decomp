@@ -29,7 +29,9 @@ BlossomEmitter kEmitters[7] = {
 
 extern "C" {
 #include "game/clGame.h"
-extern void *AllocArray(unsigned long);
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern void Vec3_Normalize(const Vec3f *, Vec3f *);
 }
 clWCBlossom::clWCBlossom() {
@@ -70,7 +72,7 @@ clWCBlossom::~clWCBlossom() {
 }
 
 extern "C" {
-struct clCamera *GetCourseScene3D(void);
+/* SDK and C library prototypes; see the note above */
 float PSVECSquareMag(const Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
@@ -171,9 +173,9 @@ typedef struct HSD_DObj HSD_DObj;
 extern "C" {
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 #include "game/Cull_SphereInFrustum.h"
+/* SDK and C library prototypes; see the note above */
 extern void PSMTXScale(Mtx m, float x, float y, float z);
 struct clNormal3D;
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 }
 
 void clWCBlossom::Draw() {

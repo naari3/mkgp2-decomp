@@ -25,8 +25,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/ItemObjectManager.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemStateInline.h"
-extern void CourseInteractMover_Update(struct ItemObject *self);
-extern void KartAttachedSpin_Update(struct ItemObject *self);
+#include "game/DrawEffectSpriteFx.h"
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int flag);
 #ifdef __MWERKS__
 extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float speed, float pitch);

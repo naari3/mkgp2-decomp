@@ -92,14 +92,6 @@ clFlowClass::clFlowClass() {
     EndScreenFade(0);
 }
 
-extern "C" {
-
-
-
-extern unsigned char *SyncSlot_GetRecv(void);
-
-
-}
 clFlowClass::~clFlowClass() {
         EndScreenFade(1);
         if (MenuInput_Get()) {

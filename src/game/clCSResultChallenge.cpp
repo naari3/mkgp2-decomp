@@ -37,8 +37,10 @@ extern void CardName_ReleaseTexture();
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
 #include "game/Debug.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern unsigned long strlen(const char *);
-void clCSResultChallenge_Load(void);
 
 }
 
@@ -118,15 +120,6 @@ static inline unsigned int HudColor_SetAlpha(unsigned int c, int a) {
 }
 static inline int HudColor_SetAlpha(int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
-}
-static inline void HudTexts_SetColor(HudResSet *o, int c, int a) {
-    c = (c & ~0xFF) | (a & 0xFF);
-    for (int i = 0; i < 3; i++) {
-        o->texts[i].color = c;
-    }
-}
-static inline void HudRes_SetColor(ResCtrl *r, unsigned int c) {
-    r->SetColor(c);
 }
 
 static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
@@ -427,151 +420,126 @@ static void Record_Rise(clCSResultChallenge *self) {
     }
 }
 
-void HudResSet::AnimExtra() {
-    HudResSet *o = this;
+/* The panel's functions are inline: Update and the two Anim steps are over the
+ * compiler's size limit for expansion, so each stays a function, and so does
+ * TickHud, whose size counts theirs (docs/thread_tips.md, "the 30 statement
+ * rule"). */
+inline void HudResSet::SetScale(int first, int end, float scale) {
+    for (int i = first; i < end; i++) {
+        res[i].SetScale(scale);
+    }
+}
 
-    if (o->timer < 20) {
-        float t = o->timer / 20.0f;
+inline void HudResSet::SetColor(int first, int end, unsigned int color) {
+    for (int i = first; i < end; i++) {
+        res[i].SetColor(color);
+    }
+}
+
+inline void HudResSet::AnimExtra() {
+    if (timer < 20) {
+        float t = timer / 20.0f;
         int a = (int)(3.0f * (255.0f * t));
         if (a > 255) {
             a = 255;
         }
         float s = 0.2f * t + 1.0f;
-        for (int i = 5; i < 9; i++) {
-            o->res[i].scaleX = s;
-            o->res[i].scaleY = s;
-        }
+        SetScale(5, 9, s);
         unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
-        for (int i = 5; i < 11; i++) {
-            HudRes_SetColor(&o->res[i], color);
-        }
-    } else if (o->timer >= 30) {
-        if (o->timer < 45) {
-            int a = (int)(255.0f * (1.0f - (o->timer - 30) / 15.0f));
-            float s = 0.2f * (1.0f - (o->timer - 30) / 15.0f) + 1.0f;
-            for (int i = 5; i < 9; i++) {
-                o->res[i].scaleX = s;
-                o->res[i].scaleY = s;
-            }
-            for (int i = 5; i < 8; i++) {
-                HudRes_SetColor(&o->res[i], 0xFFFFFFFF);
-            }
+        SetColor(5, 11, color);
+    } else if (timer >= 30) {
+        if (timer < 45) {
+            int a = (int)(255.0f * (1.0f - (timer - 30) / 15.0f));
+            float s = 0.2f * (1.0f - (timer - 30) / 15.0f) + 1.0f;
+            SetScale(5, 9, s);
+            SetColor(5, 8, 0xFFFFFFFF);
             unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
-            for (int i = 8; i < 11; i++) {
-                HudRes_SetColor(&o->res[i], color);
-            }
-        } else if (o->timer >= 90) {
-            o->state = 3;
-            o->timer = 0;
+            SetColor(8, 11, color);
+        } else if (timer >= 90) {
+            state = 3;
+            timer = 0;
         }
     }
 }
 
-void HudResSet::AnimResult() {
-    HudResSet *o = this;
-
-    if (1 == o->timer) {
+inline void HudResSet::AnimResult() {
+    if (1 == timer) {
         SoundMgr_Play(0x71);
     }
-    if (o->timer < 20) {
-        float t = o->timer / 20.0f;
+    if (timer < 20) {
+        float t = timer / 20.0f;
         int a = (int)(3.0f * (255.0f * t));
         if (a > 255) {
             a = 255;
         }
         float s = 0.2f * t + 1.1f;
-        for (int i = 1; i < 5; i++) {
-            o->res[i].scaleX = s;
-            o->res[i].scaleY = s;
-        }
+        SetScale(1, 5, s);
         unsigned int color;
         color = HudColor_SetAlpha(0xFFFFFF00, a);
-        for (int i = 1; i < 5; i++) {
-            HudRes_SetColor(&o->res[i], color);
-        }
-    } else if (o->timer >= 30) {
-        if (o->timer < 45) {
-            float t = (o->timer - 30) / 15.0f;
+        SetColor(1, 5, color);
+    } else if (timer >= 30) {
+        if (timer < 45) {
+            float t = (timer - 30) / 15.0f;
             int a = (int)(255.0f * (t = 1.0f - t));
             float s = 0.2f * t + 1.1f;
-            for (int i = 1; i < 5; i++) {
-                o->res[i].scaleX = s;
-                o->res[i].scaleY = s;
-            }
-            for (int i = 1; i < 3; i++) {
-                HudRes_SetColor(&o->res[i], 0xFFFFFFFF);
-            }
+            SetScale(1, 5, s);
+            SetColor(1, 3, 0xFFFFFFFF);
             unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
-            for (int i = 3; i < 5; i++) {
-                HudRes_SetColor(&o->res[i], color);
-            }
-        } else if (o->timer >= 90) {
-            { o->state = 4;
-            o->timer = 0; }
+            SetColor(3, 5, color);
+        } else if (timer >= 90) {
+            state = 4;
+            timer = 0;
         }
     }
 }
 
-void HudResSet::Update() {
-    HudResSet *o = this;
-
-    switch (o->state) {
+inline void HudResSet::Update() {
+    switch (state) {
     case 0:
-        if (o->timer <= 15) {
-            HudTail_SetScale(o, 1.0f, o->timer / 15.0f);
-        } else if (o->timer >= 45) {
-            o->state = 1;
-            o->timer = 0;
+        if (timer <= 15) {
+            HudTail_SetScale(this, 1.0f, timer / 15.0f);
+        } else if (timer >= 45) {
+            state = 1;
+            timer = 0;
         }
         break;
     case 1:
-        if (o->timer <= 20) {
-            int a = (int)(255.0f * (o->timer / 20.0f));
+        if (timer <= 20) {
+            int a = (int)(255.0f * (timer / 20.0f));
             unsigned int color = HudColor_SetAlpha(0xFFFFFF00u, a);
             for (int i = 0; i < 3; i++) {
-                o->texts[i].color = HudColor_SetAlpha((int)0xFFFFFF00, a);
+                texts[i].color = HudColor_SetAlpha((int)0xFFFFFF00, a);
             }
-            o->res[0].SetColor(color);
-        } else if (o->timer >= 80) {
-            o->state = 2;
-            o->timer = 0;
-            if (o->skipCheck == 0) {
-                o->state = 3;
+            res[0].SetColor(color);
+        } else if (timer >= 80) {
+            state = 2;
+            timer = 0;
+            if (skipCheck == 0) {
+                state = 3;
             }
         }
         break;
     case 2:
-        this->AnimExtra();
+        AnimExtra();
         break;
     case 3:
-        this->AnimResult();
+        AnimResult();
         break;
     case 4: {
         clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
         if (!(in->GetAccelerator() >= 0.7f)) {
             in->IsPressed(0x2000);
         }
-        o->state = 5;
-        o->timer = 0;
+        state = 5;
+        timer = 0;
         break;
     }
     case 5:
         return;
     }
-    o->timer++;
+    timer++;
 }
 
-/* fakematch (pragma): Update calls this function; with the unit's automatic
- * inlining it is expanded there (Update 1280 bytes instead of 1244). natural:
- * unknown. A local, a helper, an early return and a switch were tried; with
- * -inline deferred,noauto instead, PtrHolder's destructor is not expanded in
- * the class destructor (368 bytes instead of 456), or, declared inline, it is
- * generated behind the constructor and not last (docs/thread_tips.md).
- * 12-24 (lane 3): the unit is one TU (one .sdata2 pool, 0.0f once), so no
- * boundary separates TickHud from Update. With `step` a std::auto_ptr (two
- * inline accessors deep) and no pragma, TickHud is still expanded in Update
- * (36 bytes longer) and Draw takes r28 for r29. */
-#pragma auto_inline off
 void clCSResultChallenge::TickHud() {
     this->step.p->Update();
     if (this->step.p->state == 5) {
@@ -579,7 +547,6 @@ void clCSResultChallenge::TickHud() {
         this->state = STATE_EXIT_WAIT;
     }
 }
-#pragma auto_inline reset
 
 /* Views of the HudResSet sub-objects touched by the intro steps. */
 

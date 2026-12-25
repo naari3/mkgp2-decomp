@@ -29,11 +29,8 @@ unsigned char Sci2Card_BeginCleaning();
 unsigned char Sci2Card_WaitResetComplete();
 unsigned char Sci2Card_WriteTrackData_PollState();
 unsigned char Sci2Card_WriteTrackData_StartFlow();
-unsigned char card_cleaning_state_machine();
-unsigned char card_eject_init();
-unsigned char card_eject_state_machine();
+#include "game/Sci2CardRW.h"
 unsigned char card_read_state_machine();
-unsigned char card_send_cleaning_cmd_init();
 unsigned char card_send_read_cmd_init_dup_unused();
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 #include "game/types/text_word.h"
@@ -1112,8 +1109,6 @@ struct RenewCount {
 extern "C"{
 
 
-int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_IsCardInReader();
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }
@@ -1543,7 +1538,6 @@ extern "C"{
 extern Sprite *g_testModeSprite;
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
-void SpriteHandle_DrawAllLayersThunk1(void);
 }
 class CameraImage {
   public:
@@ -5287,7 +5281,12 @@ int UI_PageDispatcher(TestPage *self, int phase)
  * order inside one function"), and the ten pages expand it. The unit is
  * -inline deferred,noauto, which leaves the calls as `bl`; `inline` expands
  * them but numbers the string inside each page; the whole unit with
- * auto inlining does not match (12-24, lane 2). This replaces an uncalled
+ * auto inlining does not match (12-24, lane 2): one function is in the way,
+ * SystemInfo_UI, which then goes into UI_PageDispatcher. It would stay a call
+ * with 31 statements (it has 22) or an estimate over 512 (it has 309); every
+ * other function already comes out right with `-inline deferred,auto`
+ * (12-25; TestPage_DrawItems as a macro adds 6 statements but changes 22
+ * pages). This replaces an uncalled
  * stand-in that only held the string.
  * natural: the same function without the pragma. */
 #pragma push

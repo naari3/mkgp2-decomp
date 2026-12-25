@@ -44,10 +44,10 @@ extern int g_vsSharedSeed;
 extern void PlayerData_RefreshDerivedStats(clRankLog *rec);
 extern void card_force_backup_now(void);
 #include "game/clDrawManager.h"
-extern void PlayStats_AccumulateCcClassPlay(void);
+#include "game/PlayStats.h"
 #include "game/PlayStats.h"
 #include "game/PathCursor.h"
-extern void *CourseData_GetDefaultPathKey(struct clLineManager *p);
+#include "game/clLineManager.h"
 }
 
 #include "game/types/clDrawManager.h"

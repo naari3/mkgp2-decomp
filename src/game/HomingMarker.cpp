@@ -269,7 +269,6 @@ inline void RefSub::Blend(float scale, float rotation, const float *rgb, float a
     color[3] = Approach(color[3], alpha, t);
 }
 extern "C" {
-float ClampFloat(float, float, float);
 float WrapFloat(float, float, float);
 }
 extern const float kColorCyan[4], kColorWhite[4], kColorRed[4];

@@ -95,7 +95,6 @@ extern int g_maxCoins;
 
 PlayerData g_playerDataAtRaceStart;
 
-extern RankEntry *RaceResult_GetRankEntry(int i);
 #include "game/Debug.h"
 void DetermineTitle(unsigned char mode);
 extern char *g_rankLogEmptyText;
@@ -841,11 +840,11 @@ extern "C++" void clRankLog::ResetRaceStagingState()
     initStartRace();
 }
 
-void TitleTracker_Empty_PreFinalizeHook(void)
+void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot)
 {
 }
 
-void TitleStats_FinalizeRace_WithRankSnapshot(void)
+void TitleStats_FinalizeRace_WithRankSnapshot(clRankLog *self)
 {
     if (g_totalScore <= 0) {
         g_playCount = 0;
@@ -869,7 +868,7 @@ void TitleStats_FinalizeRace_PlayCountThenTitle(void)
     DetermineTitle(0);
 }
 
-void race_result_handler(clRankLog *self, int result)
+void race_result_handler(clRankLog *self, int result, int running)
 {
     PlayerData *pd = &g_playerData;
 
@@ -889,7 +888,7 @@ void race_result_handler(clRankLog *self, int result)
     DetermineTitle(0);
 }
 
-void Empty_NokoNokoHook(void)
+void Empty_NokoNokoHook(int hook, int value, int text)
 {
 }
 
@@ -903,7 +902,7 @@ extern "C++" void clRankLog::CaptureRoundContext(int v, float f)
     g_titleRoundReverse = g_reverseRoundFlag;
 }
 
-void PlayerData_RefreshDerivedStats(void)
+void PlayerData_RefreshDerivedStats(clRankLog *self)
 {
     g_playerData.IncPlayCount();
 }
@@ -1062,9 +1061,9 @@ extern "C++" void clRankLog::SetRaceResult(int slot, int result, int score)
     }
 }
 
-void TitleTracker_OnAttract_Stub(void) {}
+void TitleTracker_OnAttract_Stub(clRankLog *self) {}
 
-void TitleTracker_OnRaceStart_Stub(void) {}
+void TitleTracker_OnRaceStart_Stub(clRankLog *self) {}
 }
 
 /* Title-check tables; defined last so that they follow the
@@ -1110,7 +1109,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
 clRankLog::~clRankLog() {}
 
 extern "C" {
-void RankLog_UpdatePerFrame(void)
+void RankLog_UpdatePerFrame(clRankLog *self)
 {
     int section;
     int air;

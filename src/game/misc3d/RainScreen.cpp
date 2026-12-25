@@ -43,6 +43,9 @@ void RainScreen::Draw() {
 TexWrap g_rainScreenParams[2] = {
     {-1.0f, 2, 1, {0, 0}, 0.0f, -0.1f},
     {-150.0f, 3, 3, {0, 0}, 0.0f, -0.1f},
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 };
 extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);

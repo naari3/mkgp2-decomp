@@ -617,7 +617,7 @@ C_REGION_END
 /* TOP-END */
 
 extern "C" {
-void MemoryManager_Free(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 }
 
@@ -658,10 +658,9 @@ extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYId
 struct clRankLog;
 extern int g_coinsCollectedBySlot[4];
 #include "game/SpriteGroupCreate.h"
-CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
-void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
+#include "game/RankLog.h"
 #include "game/Terrain.h"
 #include "game/singleton/RankLog.h"
 }

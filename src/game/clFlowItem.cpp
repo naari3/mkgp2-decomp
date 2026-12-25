@@ -607,21 +607,21 @@ void RefillChoice::Update() {
         text[2]->color = 0xffffff00;
         text[3]->color = 0xffffff00;
     }
-    RefillChoice *cursor;
+    struct SpriteAnimHandle **group;
     const float *xs;
     const float *ys;
     int i;
-    cursor = this;
+    group = groups;
     ys = choiceY;
     xs = choiceX;
-    for (i = 0; i < 4; ++i, cursor = (RefillChoice *)((char *)cursor + 4)) {
-        if (cursor->groups[0]) {
-            Sprite *sprite = cursor->groups[0]->sprite;
+    for (i = 0; i < 4; ++i, ++group) {
+        if (*group) {
+            Sprite *sprite = (*group)->sprite;
             float y = ys[row];
             float x = xs[column];
             sprite->x = x;
             sprite->y = y;
-            cursor->groups[0]->sprite->AdvanceAnim(0.0165f);
+            (*group)->sprite->AdvanceAnim(0.0165f);
         }
     }
 }
@@ -1066,6 +1066,8 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     }
     choice->groups[0]->sprite->alpha = 0.0f;
     int i;
+    /* A text[i] index or a TextManager ** walk changes the code: the target
+     * steps a RefillChoice pointer by one slot and stores through text[0]. */
     RefillChoice *cursor = choice;
     for (i = 0; i < 4; ++i, cursor = (RefillChoice *)((char *)cursor + 4)) {
         cursor->text[0] = new TextManager;

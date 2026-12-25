@@ -51,4 +51,20 @@ extern unsigned char g_memoryManagerReady;
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *BootStateStruct_Get(void);
+void DebugLog_LvIdMsg(int lv, int id, const char *msg);
+unsigned char ServiceButtonExtra_Get(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_BOOTDISPATCHER_H */

@@ -19,24 +19,19 @@
 extern "C" {
 /* Entry-screen animation for 0..4 peers. */
 int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
-extern int g_gameMode, g_localPcbRole;
 #include "game/Sci2CardRW.h"
-int CountPeersWithRole(int);
-
-float PcbSyncTable_GetMyValue();
+#include "game/PCBCheck.h"
 #include "game/clFlow.h"
 
 struct InputManager;
 #include "game/InputMgr.h"
 
-void SetSyncTarget(int);
+#include "game/clGame.h"
 unsigned char PCBComm_ConfirmHostLobby();
-int SetTimerModeEnabled(int);
 #include "game/types/BackupData.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
 #include "game/BootDispatcher.h"
-void SetLocalPcbRole(int);
 }
 
 clFlowEntry::clFlowEntry() {
@@ -159,7 +154,6 @@ void clFlowEntry::Draw() {
 
 /* ---- clFlowEntry::Poll (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/types/reg_args.h"
-#include "game/PCBCheck.h"
 typedef clInputInterface InputPlayer;
 
 struct CardReader {
@@ -177,7 +171,6 @@ struct CardReader {
 
 extern "C" {
 #include "game/InputMgr.h"
-#include "game/clGame.h"
 }
 
 /* Update calls this and does not inline it: the unit is built with

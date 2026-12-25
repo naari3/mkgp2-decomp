@@ -167,7 +167,7 @@ extern HudManager *g_raceHud;
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/clEnemyParam.h"
-void PlayStats_OnRaceSceneInit_Stub(void);
+#include "game/PlayStats.h"
 #include "game/Debug.h"
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
@@ -184,7 +184,6 @@ Vec g_raceCamInterest;
 #include "game/ItemShowcase.h"
 int rand(void);
 #include "game/PathManager.h"
-void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
@@ -202,7 +201,6 @@ void HitMessageOverlay_FrameUpdate(void);
 
 
 #include "game/CObjLineBuffer.h"
-void PlayStats_OnRace1stPlace_Stub(void);
 #include "game/CoinSystem.h"
 
 #include "game/types/clDrawManager.h"
@@ -607,7 +605,7 @@ int clGameSingle::Update()
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer <= 0) {
                 g_pathManager->RefreshFinishPositions();
-                void *stats = RankLog_Get();
+                clRankLog *stats = RankLog_Get();
                 if (stats != 0) {
                     TitleStats_FinalizeRace_WithRankSnapshot(stats);
                 }

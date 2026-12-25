@@ -144,6 +144,7 @@ MapEffectFA::~MapEffectFA() {
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
 #include "game/clGame.h"
+/* byte result, as this file reads it (see mapeffect/WeatherSystem.h) */
 unsigned char SoundMgr_PlaySE(int);
 
 void MapEffectFA::Update() {

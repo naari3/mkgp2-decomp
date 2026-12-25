@@ -38,11 +38,16 @@ struct DebrisSpawn {
 #include "game/types/CastleDebris.h"
 
 extern "C" {
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
+/* SDK and C library prototypes; see the note above */
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MemoryManager_Alloc.h"
+/* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
 void Vec3_Subtract(Vec3f *, const Vec3f *, Vec3f *);
 float PSVECSquareMag(Vec3f *);

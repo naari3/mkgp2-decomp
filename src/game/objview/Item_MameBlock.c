@@ -226,7 +226,6 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
 
 
 #include "game/clGame.h"
-extern void Item_AccelClampVelocity(ItemObject *, float, float);
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec, void *, int, float, float, float);
 #else

@@ -31,10 +31,15 @@ struct DrawEffect;
 extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
+/* the runtime's assert hook; no shared header declares it */
 void __assert(const char *, int, const char *);
 #include "sysdolphin/baselib/jobj.h"
+/* DrawEffectPool.h is not included: its inline functions renumber this
+ * unit's compiler labels. */
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetVariant(DrawEffect *, unsigned char);
+/* WeatherSystem.cpp's sound wrappers as this file reads them (byte results,
+ * int pan); WeatherSystem.h's declarations change the code here. */
 unsigned char SoundMgr_PlaySE(int id);
 unsigned char SoundMgr_IsActive(unsigned int id);
 int SoundMgr_Stop(unsigned int id);

@@ -9,9 +9,13 @@ extern int g_longRoundFlag, g_reverseRoundFlag;
 #include "game/Debug.h"
 int HSD_GetNbBits(unsigned int);
 #include "game/MemoryManager_Alloc.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 int sprintf(char *, const char *, ...);
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
+/* SDK and C library prototypes; see the note above */
 void __assert(const char *, int, const char *);
 }
 

@@ -648,7 +648,6 @@ extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
 
 
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -821,7 +820,6 @@ C_REGION_END
 #pragma cplusplus on
 
 
-extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 
 #pragma cplusplus reset
 C_REGION_BEGIN

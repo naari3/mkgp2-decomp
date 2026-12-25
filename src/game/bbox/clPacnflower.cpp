@@ -83,10 +83,13 @@ clPacnflower::~clPacnflower() {
 
 extern "C" {
 
+/* the sound wrappers as this file reads them (see mapeffect/WeatherSystem.h),
+ * and the vector helpers no shared header declares */
 extern unsigned char SoundMgr_IsActive(unsigned int id);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, Vec *, int);
 #include "game/KartItem.h"
+/* as above */
 extern void Vec3_Subtract(Vec *, Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
 extern unsigned char SoundMgr_IsReady(int);

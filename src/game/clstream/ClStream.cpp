@@ -49,6 +49,8 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void *memcpy(void *, const void *, unsigned long);
 #include "game/Debug.h"
+/* MusyX stream calls: musyx/musyx.h needs the MSL C headers (math.h,
+ * stdint.h), which this unit builds without. */
 extern void sndStreamMixParameter(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void sndStreamFrq(unsigned int, unsigned int);
 extern void sndStreamADPCMParameter(unsigned int, void *);
@@ -171,6 +173,7 @@ void ClStream_UpdateAll(void) {
 
 #include "game/types/DVDFileInfo.h"
 
+/* MSL string.h is not available to this unit */
 extern void *memset(void *, int, unsigned long);
 
 void ClStream::FillChunk() {
@@ -212,7 +215,6 @@ void ClStream::FillChunk() {
     }
 }
 
-extern ClStream g_ClStreams[];
 
 int ClStream_IsActive(unsigned int i) {
     if (!g_ClStream_Initialized) {
@@ -255,6 +257,7 @@ int ClStream_SetVolume(unsigned int i, unsigned char vol) {
     return 1;
 }
 
+/* MusyX, see the note above sndStreamMixParameter */
 extern void sndStreamMixParameter(unsigned int stid, unsigned char vol, unsigned char pan, unsigned char span, unsigned char fxvol);
 extern void sndStreamDeactivate(unsigned int stid);
 
@@ -316,6 +319,7 @@ int ClStream_FadeOut(unsigned int index, unsigned char speed) {
 }
 
 
+/* dolphin/os.h needs the MSL C headers too */
 extern int OSRestoreInterrupts(int level);
 
 static inline void Lock(void) {
@@ -462,6 +466,7 @@ void ClStream_SetGameVolume(unsigned char v) {
     }
 }
 
+/* MusyX, see the note above sndStreamMixParameter */
 extern void sndStreamFree(unsigned int handle);
 
 void ClStream_Shutdown(void) {
@@ -486,6 +491,7 @@ void ClStream_Shutdown(void) {
 }
 
 
+/* MusyX, see the note above sndStreamMixParameter */
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
     unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
     unsigned int, int (*)(int, unsigned int, int, unsigned int, ClStream *), ClStream *, unsigned int);

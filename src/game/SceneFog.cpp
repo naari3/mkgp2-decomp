@@ -21,6 +21,7 @@ typedef struct HsdFog {
 } HsdFog;
 
 HsdFog *g_sceneFog;
+/* sysdolphin has no fog header here; HsdFog above is this file's view of HSD_Fog */
 extern void HSD_FogSet(HsdFog *);
 extern HsdFog *HSD_FogLoadDesc(void *);
 extern HsdFog *HSD_FogAlloc(void);

@@ -107,6 +107,7 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
     }
 }
 
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 extern void C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, float f);
 /* GX, as the C code called it (no prototypes in scope there). */
 void GXGetCullMode(int *mode);
@@ -195,6 +196,7 @@ void DisplayContext_Flush(DisplayContext *self)
 }
 
 
+/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
@@ -237,6 +239,8 @@ DisplayContext::~DisplayContext() { /* DisplayContext_Dtor */
     }
 }
 
+/* This unit's .sdata2 pool is still autodata/sdata2_806DA268.c: as literals
+ * the pool comes out in another order (docs/open_work.md, .sdata2 pools). */
 extern "C" const float lbl_806DA288;
 extern "C" void *memset(void *dst, int c, unsigned long n);
 extern "C" unsigned short OSGetFontEncode(void);
