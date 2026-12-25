@@ -194,7 +194,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
         case 3:
             if (collision == 3)
-                RaceVoice_OnItemResult3(context->driver, ItemTracker_GetTargetKart(item));
+                RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
             if ((int)(unsigned char)item->subStep == 1 && collision == 3) {
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,

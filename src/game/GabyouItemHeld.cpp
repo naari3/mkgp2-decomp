@@ -359,23 +359,23 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->kind), 0);
         }
-        case 2:
-            if (collision == 2) RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
-        case 4:
-            if (collision == 4) RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
+        case ITEMCOLL_BLOCKED:
+            if (collision == ITEMCOLL_BLOCKED) RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
+        case ITEMCOLL_HELD:
+            if (collision == ITEMCOLL_HELD) RaceVoice_OnItemHeld(context->driver, ItemTracker_GetTargetKart(item));
             Item_HitOffKeepTarget(item, &context->target);
-            if (collision == 1) { Item_SetStep(item, 3); return; }
-            if (collision == 2) { Recover(item, 1); return; }
+            if (collision == ITEMCOLL_HIT) { Item_SetStep(item, 3); return; }
+            if (collision == ITEMCOLL_BLOCKED) { Recover(item, 1); return; }
             Recover(item, 3);
             return;
-        case 3: {
-            RaceVoice_OnItemResult3(context->driver, ItemTracker_GetTargetKart(item));
+        case ITEMCOLL_DEFLECTED: {
+            RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             Item_FlyFreeFor(item, &context->timers[2], 5);
             break;
         }
-        case 5: ItemTracker_SetTrackPhase(item, 1); break;
+        case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item, 1); break;
         }
         if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {

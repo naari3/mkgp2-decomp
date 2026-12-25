@@ -297,7 +297,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             /* fall through */
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (self->subStep != 4 && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
@@ -340,12 +340,12 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 /* fall through */
             case ITEMCOLL_DEFLECTED:
                 if (hit2 == ITEMCOLL_DEFLECTED) {
-                    RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+                    RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
             case ITEMCOLL_HELD:
                 if (hit2 == ITEMCOLL_HELD) {
-                    RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+                    RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
             case ITEMCOLL_NO_HIT:

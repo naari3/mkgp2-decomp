@@ -152,7 +152,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         }
     case ITEMCOLL_DEFLECTED:
         if (hit == ITEMCOLL_DEFLECTED) {
-            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         }
         if (self->subStep == 1 && hit == ITEMCOLL_DEFLECTED) {
             sub->homing = 0;

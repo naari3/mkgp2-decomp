@@ -193,7 +193,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);

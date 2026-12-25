@@ -410,7 +410,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
         case ITEMCOLL_DEFLECTED:
             if (ItemCollision_Check(self) == 3) {
-                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             ItemTracker_SetTrackPhase(self, 1);
             if (w->landed == 0) {

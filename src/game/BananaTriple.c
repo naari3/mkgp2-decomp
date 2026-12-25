@@ -435,9 +435,9 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             /* fallthrough */
         case ITEMCOLL_DEFLECTED:
             if (result == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
-            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemHeld(w->driver, ItemTracker_GetTargetKart(self));
             if (self->subStep != 3 && result == ITEMCOLL_DEFLECTED) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),

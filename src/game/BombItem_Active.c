@@ -186,7 +186,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == 1) {
                 w->approach = 0;

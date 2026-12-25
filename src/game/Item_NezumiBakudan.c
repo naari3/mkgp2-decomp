@@ -125,7 +125,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
         w->yaw = BuildOrientationFromYaw(3.141592f + w->yaw);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;

@@ -112,7 +112,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             self->state = ITEM_STATE_DONE;
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             ItemTracker_SetTrackPhase(ITEM(sub, i), 0);
             WORK(ITEM(sub, i))->timers[0] = 5;
             break;

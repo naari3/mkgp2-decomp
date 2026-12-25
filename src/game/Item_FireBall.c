@@ -253,7 +253,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             Item_React(self, ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);

@@ -273,7 +273,7 @@ static inline void SetLaunchGround(ItemObject *item, ItemWorkCommon *state)
 static inline void DeflectSpeaker(ItemObject *item, ItemWorkCommon *state)
 {
     Vec vel, pos;
-    RaceVoice_OnItemResult3(state->driver, ItemTracker_GetTargetKart(item));
+    RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(item));
     state->counter = 0;
     vel = item->velocity;
     pos = item->position;

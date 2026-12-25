@@ -168,7 +168,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             case 2:
                 RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(self));
             case 3:
-                if (result == 3) RaceVoice_OnItemResult3(state->driver, ItemTracker_GetTargetKart(self));
+                if (result == 3) RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(self));
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 break;
             case 5:

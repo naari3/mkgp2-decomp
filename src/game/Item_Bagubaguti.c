@@ -115,7 +115,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[1] = 30;
         break;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->u14.angle = BuildOrientationFromYaw(3.141592f + sub->u14.angle);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;

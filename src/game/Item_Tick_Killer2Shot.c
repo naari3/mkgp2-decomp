@@ -101,7 +101,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         }
     case ITEMCOLL_HELD:
         if (collision == ITEMCOLL_HELD) {
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
         }
         Item_HitOffKeepTarget(self, &sub->target);
         if (collision == ITEMCOLL_HIT) {
@@ -116,7 +116,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         Item_React(self, ITEM_REACT_TETHER);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[0], 5);
         break;
