@@ -67,7 +67,7 @@ void HSD_FogSet(HSD_Fog* fog)
 
     if (fog == NULL) {
         GXColor color = { 0 };
-        GXSetFog(0, 0.0F, 0.0F, 0.0F, 0.0F, color);
+        GXSetFog(GX_FOG_NONE, 0.0F, 0.0F, 0.0F, 0.0F, color);
         return;
     }
     cobj = HSD_CObjGetCurrent();
@@ -122,10 +122,10 @@ void HSD_FogSet(HSD_Fog* fog)
             }
         }
         GXInitFogAdjTable(&tbl, width, pmtx);
-        GXSetFogRangeAdj(1, range, &tbl);
+        GXSetFogRangeAdj(GX_TRUE, range, &tbl);
         return;
     }
-    GXSetFogRangeAdj(0, 0, NULL);
+    GXSetFogRangeAdj(GX_FALSE, 0, NULL);
 }
 
 HSD_Fog* HSD_FogAlloc(void)

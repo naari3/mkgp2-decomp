@@ -87,7 +87,7 @@ void HSD_SetupChannel(HSD_Chan* ch)
     if (ch->enable != GX_DISABLE && ch->amb_src == GX_SRC_REG) {
         if (prev_amb_invalid[no] != 0) {
             prev_amb_invalid[no] = 0;
-            GXSetChanAmbColor(no + 4, ch->amb_color);
+            GXSetChanAmbColor(GX_COLOR0A0 + no, ch->amb_color);
             prev_ch[no].amb_color = ch->amb_color;
         } else if (chan == GX_COLOR0A0 || chan == GX_COLOR1A1) {
             if (CompareRGBA(&ch->amb_color, &prev_ch[no].amb_color)) {
@@ -109,7 +109,7 @@ void HSD_SetupChannel(HSD_Chan* ch)
     if (ch->mat_src == GX_SRC_REG) {
         if (prev_mat_invalid[no] != 0) {
             prev_mat_invalid[no] = 0;
-            GXSetChanMatColor(no + 4, ch->mat_color);
+            GXSetChanMatColor(GX_COLOR0A0 + no, ch->mat_color);
             prev_ch[no].mat_color = ch->mat_color;
         } else if (chan == GX_COLOR0A0 || chan == GX_COLOR1A1) {
             if (CompareRGBA(&ch->mat_color, &prev_ch[no].mat_color)) {
@@ -180,7 +180,7 @@ void HSD_DisableChannel(GXChannelID chan)
             prev_ch[idx + 2].mat_src = mat_src;
             prev_ch[idx + 2].diff_fn = diff_fn;
             prev_ch[idx + 2].attn_fn = attn_fn;
-            GXSetChanCtrl(chan, GX_DISABLE, amb_src, mat_src, 0, diff_fn,
+            GXSetChanCtrl(chan, GX_DISABLE, amb_src, mat_src, GX_LIGHT_NULL, diff_fn,
                           attn_fn);
         }
         break;
@@ -189,7 +189,7 @@ void HSD_DisableChannel(GXChannelID chan)
             prev_ch[idx].enable = GX_DISABLE;
             prev_ch[idx].light_mask = 0;
             GXSetChanCtrl(chan, GX_DISABLE, prev_ch[idx].amb_src,
-                          prev_ch[idx].mat_src, 0, prev_ch[idx].diff_fn,
+                          prev_ch[idx].mat_src, GX_LIGHT_NULL, prev_ch[idx].diff_fn,
                           prev_ch[idx].attn_fn);
         }
         break;
