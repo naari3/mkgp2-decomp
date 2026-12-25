@@ -698,7 +698,7 @@ extern unsigned char sndFXKeyOff(unsigned int);
 extern unsigned int sndFXStartEx(unsigned short, unsigned int, unsigned char, unsigned char);
 extern void sndFXCtrl(unsigned int, unsigned char, unsigned int);
 extern void sndFXCtrl14(unsigned int, unsigned char, unsigned short);
-extern int Clamp_Int(int,int,int);
+#include "game/StrPcbDevice.h"
 
 static inline void ResetVoice(ClSoundVoice* voice) {
     voice->id=-1;
@@ -838,7 +838,6 @@ void ClSound_UpdateVoices(void) {
 /* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
  * over-split per-function files (ClSound_Update3DVoice needs the listener pool that
  * ClSound_Calc3DParams owns: .data 0x80495F20..0x80495F48). */
-extern float Saturate_Double(float v, float lo, float hi);
 
 /* A 0..1 volume scale as a 0..128 volume. Its constants stand in front of the
  * 3D voice ones in the pool, so it is defined here, ahead of them. */
