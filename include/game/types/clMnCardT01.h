@@ -40,6 +40,7 @@ static inline clTimerDisp *ItemMsg_Get() {
 struct clMnCardT01 : clMnCardT0Interface {
     /* Buy a card: yes writes a new one (card_save_trigger(0)). */
     enum State {
+        STATE_CLOSED = -1, /* finished, or given up on a link / device error */
         STATE_OPEN,
         STATE_FADE_IN,
         STATE_MAIN,        /* the yes / no choice (Select) */
@@ -49,6 +50,12 @@ struct clMnCardT01 : clMnCardT0Interface {
         STATE_SAVE,        /* write the new card */
         STATE_FINISH,
         STATE_DONE
+    };
+    /* subState while saving (STATE_SAVE). */
+    enum SaveStep {
+        SAVE_WRITE = 1,    /* write the card */
+        SAVE_SHOW_ITEM,    /* the item message, until a press or the fade */
+        SAVE_WAIT_POPUP
     };
     int resumeState;
     unsigned char creditOnly; char pad2D[3];
@@ -61,7 +68,7 @@ struct clMnCardT01 : clMnCardT0Interface {
     ChoicePanel *detail;
     std::auto_ptr<FlowPanel> window;
     CoinPromptHolder prompt;
-    clMnCardT01(int);
+    clMnCardT01(int id);
     virtual ~clMnCardT01();
     virtual void Finish();
     virtual void Update();

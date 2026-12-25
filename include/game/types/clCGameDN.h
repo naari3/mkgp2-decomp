@@ -83,6 +83,15 @@ struct LandingGrid {
 };
 
 struct clCGameDN : clCGame {
+    /* state: UpdateGameplay's steps of the jump */
+    enum State {
+        STATE_DRIVE = 0,      /* on the ground before the start zone */
+        STATE_HOP = 1,        /* off the ground elsewhere: the gauge runs */
+        STATE_FLIGHT = 2,     /* left the start zone; the landing is predicted */
+        STATE_LANDED = 3,     /* steered on to the second line */
+        STATE_STOPPING = 4,   /* braking to a stop */
+        STATE_FINISHED = 5
+    };
     struct clCarObject *car;
     LakituStart *lakitu;
     CourseEnvironment *env;

@@ -14,7 +14,7 @@ extern "C" {
 struct KartDriver;
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 void *FindNearestDriverWithinConeAndRadius(const Vec *pos, void *kart, int flag, float yaw, float cone, float radius);
-void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, struct ItemObject *self, int flag);
+void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
 void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 struct ItemObject *ItemObject_AllocGabyou(void);
@@ -22,7 +22,7 @@ void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
 int Item_AdvanceFallingDrop(struct ItemObject *self, float clearance, int *landed, float *outGroundY);
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, struct ItemObject *self, float *height);
-int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *tether);
+int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, struct ItemObject *self, float *tether);
 int Item_AdvanceTrackedHomingState(struct ItemObject *item, Vec *velocity, float step);
 void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float speed, float pitch);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, struct ItemObject *self, const Vec *normal, unsigned int sound, signed char effect);
@@ -37,7 +37,7 @@ float Item_ProbeForwardGroundPitch(const Vec *origin, float yaw, float distance,
 float Item_ProbeLateralGroundPitch(const Vec *origin, float yaw, float distance, float heightAdjustment);
 void Item_PropagateHitToDriversInRadius(struct ItemObject *self, struct KartDriver *kart);
 void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, const void *offset, const void *euler, int mode, float scale);
-void Item_RenderFlyingFromKart(struct ItemObject *self, void *obj, int a, float x, float y, float z);
+void Item_RenderFlyingFromKart(struct ItemObject *self, void *obj, int mode, float x, float y, float z);
 void Item_RenderHandheldByCharacter(struct ItemObject *self, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);
 int KartCharacterParam_GetIdentityIndex(const struct KartDriver*self);

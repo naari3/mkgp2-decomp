@@ -14,7 +14,7 @@ void SpriteHandle_SetRot(int,float);
 static const float sRankPos[2] = { 582.5f, 58.5f };
 
 clRnkDisp::clRnkDisp(int layer_)
-    : layer(layer_), state(-1), position(0), offset((-220.0f)), countdown(0),
+    : layer(layer_), state(STATE_WAIT), position(0), offset((-220.0f)), countdown(0),
       fade(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)),
       rotation(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
     PreloadResource(0xB23);
@@ -53,47 +53,47 @@ void clRnkDisp::SetPosition(int newPosition) {
 }
 void clRnkDisp::Update() {
     switch(state) {
-    case -1: if(g_countdownPhase<4) state=0; return;
-    case 0:
+    case STATE_WAIT: if(g_countdownPhase<4) state=STATE_SLIDE_IN; return;
+    case STATE_SLIDE_IN:
         offset=Tween_GetValue(fade.get());
         fade->Step();
-        if(fade->Done()) { offset=0.0f; state=1; }
+        if(fade->Done()) { offset=0.0f; state=STATE_READY; }
         break;
-    case 1:
-        if(g_countdownPhase<=2) { Tween_Set(scale.get(),4,1.0f,1.2f); state=2; }
+    case STATE_READY:
+        if(g_countdownPhase<=2) { Tween_Set(scale.get(),4,1.0f,1.2f); state=STATE_POP; }
         break;
-    case 2:
-        if(scale->Done() && 1.0f==Tween_GetValue(scale.get())) state=3;
+    case STATE_POP:
+        if(scale->Done() && 1.0f==Tween_GetValue(scale.get())) state=STATE_SHOWN;
         break;
-    case 7:
-        if(--countdown==0) { state=3; alpha->Set(0,255,2); }
+    case STATE_DELAY:
+        if(--countdown==0) { state=STATE_SHOWN; alpha->Set(0,255,2); }
         break;
-    case 4:
+    case STATE_SPIN_OUT:
         if(scale->Done()) {
-            state=5;
+            state=STATE_SHRINK;
             Tween_Set(scale.get(),15,1.5f,0.95f);
             Tween_Set(rotation.get(),1,0.0f,0.0f);
         }
         break;
-    case 5:
-        if(scale->Done()) { state=6; Tween_Set(fade.get(),5,0.95f,0.1f); }
+    case STATE_SHRINK:
+        if(scale->Done()) { state=STATE_FADE_OUT; Tween_Set(fade.get(),5,0.95f,0.1f); }
         break;
-    case 6:
+    case STATE_FADE_OUT:
         if(scale->Done()) {
-            state=8;
+            state=STATE_HIDDEN;
             ReleaseResource(0xB23);
             for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],0); SpriteHandle_RecomputeCull(sprites[i]); }
             return;
         }
         break;
-    case 8: return;
+    case STATE_HIDDEN: return;
     default: return;
-    case 3: break;
+    case STATE_SHOWN: break;
     }
     if(id>0) {
         id--;
         if(id<=0) {
-            id=0; state=4;
+            id=0; state=STATE_SPIN_OUT;
             Tween_Set(scale.get(),15,1.0f,1.5f);
             Tween_Set(rotation.get(),15,0.0f,6.2744584f);
         }
@@ -130,5 +130,5 @@ void clRnkDisp::Update() {
     }
 }
 
-void clRnkDisp::Draw() { if (state == 8) return; }
-void clRnkDisp::Finish() { if (state < 4) id = 1; }
+void clRnkDisp::Draw() { if (state == STATE_HIDDEN) return; }
+void clRnkDisp::Finish() { if (state < STATE_SPIN_OUT) id = 1; }

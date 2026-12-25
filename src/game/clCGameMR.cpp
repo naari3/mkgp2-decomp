@@ -406,7 +406,7 @@ clCGameMR::clCGameMR() {
     Vec3 pos;
     float camA, camB;
 
-    courseData = MiniGame_GetCourseData();
+    courseData = (const MRCourseData *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
     environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
@@ -452,7 +452,7 @@ clCGameMR::clCGameMR() {
         suikaBall->SetPos(1950.6f, (-195.0f), 539.1f);
         AddBallToCamera(g_raceCamera);
         if (courseData != 0) {
-            suikaBall->SetParams(courseData[0], courseData[1], courseData[2], courseData[3], courseData[4], courseData[5]);
+            suikaBall->SetParams(courseData->inner, courseData->outer, courseData->restitution, courseData->gravity, courseData->airDrag, courseData->groundDrag);
         }
     }
     sea = new clSea;

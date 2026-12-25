@@ -18,7 +18,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/UISeHelpers.h"
 extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
-extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *c, float x, float y);
+extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *self, float x, float y);
 extern clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 /* The yes and no buttons: where they rest, their colours when picked and
  * not, and how far each rests from the middle of the window (320, 262),

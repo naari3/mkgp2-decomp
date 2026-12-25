@@ -384,7 +384,7 @@ extern Sprite *g_flowTimerDigitSprites[3];
 extern Sprite *g_flowTimerRingSprites[4];
 extern "C" InputState *g_pInputState;
 int ReleaseResource(int id);
-void FlowCoinDisplay_Show(int arg);
+void FlowCoinDisplay_Show(int player);
 void SpriteHandle_ResetAll(void);
 }
 clFlow::~clFlow() {

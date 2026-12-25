@@ -36,7 +36,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
+static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
@@ -54,7 +54,7 @@ extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
@@ -749,7 +749,7 @@ extern void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__

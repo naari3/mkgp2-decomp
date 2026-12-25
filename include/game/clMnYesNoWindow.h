@@ -12,7 +12,7 @@ extern "C" {
 unsigned char YesNo_GetPromptActive(void);
 void YesNo_Open(int, int);
 void YesNo_SetChoice(int);
-void YesNo_SetPromptActive(int arg);
+void YesNo_SetPromptActive(int v);
 
 #ifdef __cplusplus
 }

@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 void NamCam_End(void);
-int NamCam_GetImageHandle(void *out, int arg);
+int NamCam_GetImageHandle(void *out, int outSize);
 void NamCam_Init(void);
 void NamCam_LoadImage(void *handle, void *buf, void *out);
 

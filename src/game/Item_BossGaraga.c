@@ -27,7 +27,7 @@ typedef float Mtx44[4][4];
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 extern void Effect_SeC2_PositionalUpdate(struct DrawEffect *);
-extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *e, Mtx44 m, float speed);
+extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, Mtx44 m, float speed);
 
 #include "game/DrawEffectPool.h"
 

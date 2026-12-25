@@ -542,7 +542,7 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
         if (bitpack_get_used_bytes(pack) <= 0x45)
             result = card_unpack_v1(dest, pack, publish);
         dest->remain = 0;
-        if (publish == 1) g_playerData.legacyCard = 1;
+        if (publish == 1) g_playerData.locTestCard = 1;
       } else if (version == 1) {
         pack = new Bitpack(g_cardFieldsV1, 0x40, copy, 0);
         if (bitpack_get_used_bytes(pack) <= 0x45)

@@ -27,7 +27,7 @@ void Sprite_Destroy(void *, int);
 int Round_GetLabelAnimId(int);
 short Cup_GetPanelSpriteId(int);
 void CardReward_RollRandomItem();
-int CardReward_Pick(int a, int b);
+int CardReward_Pick(int cup, int round);
 
 
 }

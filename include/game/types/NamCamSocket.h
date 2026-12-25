@@ -13,7 +13,7 @@ typedef struct NamCamSocket {
     /* 0x08 */ unsigned char zero[0x8];
     /* 0x10 */ char state;
     /* 0x11 */ char step;
-    /* 0x12 */ unsigned char pad12[2];
+    /* 0x12 */ unsigned char unused12[2];  /* cleared by NamCam_Init, never read */
     /* 0x14 */ int socket;
     /* 0x18 */ unsigned char ready;
     /* 0x19 */ unsigned char pad19[3];

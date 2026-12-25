@@ -56,7 +56,7 @@ extern int ItemCollision_Check(ItemObject *self);
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
-extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float a, float b, float c);
+extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float targetHeight, float heightStep, float gravity);
 
 static inline float sinf(float x)
 {
@@ -71,15 +71,15 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
     }
 }
 
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 extern void Effect_SpinBurst_Update(struct DrawEffect *);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
-extern void Item_PrepareHitRebound(ItemObject *self, struct Vec *a, struct Vec *b, void *c);
+extern void Item_PrepareHitRebound(ItemObject *self, struct Vec *rebound, struct Vec *oldPosition, void *state);
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
+static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
@@ -88,15 +88,15 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *e, Vec pos, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *, Vec *, float, float);
-static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(e, &pos, scale, alpha); }
+static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &pos, scale, alpha); }
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
 #ifdef __MWERKS__

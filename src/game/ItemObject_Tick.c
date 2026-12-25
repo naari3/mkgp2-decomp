@@ -132,11 +132,11 @@ static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) {
 extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
-extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, int c, float d);
+extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, float);
-static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int c, float d) { Item_RenderHandheldByCharacter(self, &ofs, &rot, c, d); }
+static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale) { Item_RenderHandheldByCharacter(self, &ofs, &rot, mode, baseScale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 extern void *memcpy(void *dst, const void *src, unsigned long n);
@@ -277,7 +277,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int an
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);
-static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
+static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec *pos);
@@ -747,22 +747,22 @@ extern void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork 
 extern void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub);
 #ifdef __MWERKS__
-extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *e, Vec pos, float scale, float alpha);
+extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *, Vec *, float, float);
-static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(e, &pos, scale, alpha); }
+static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(effect, &pos, scale, alpha); }
 #define Effect_TwoChildPlace_AndForward_E4 Effect_TwoChildPlace_AndForward_E4_ByValue
 #endif
 #ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *e, Vec pos, float scale, float alpha);
+extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCoinFx.h"
-static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, alpha); }
+static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(effect, &pos, scale, alpha); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
-extern void Effect_ApplyParentToChildPair_DcDe(DrawEffect *e, float m[4][4], float alpha);
+extern void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float m[4][4], float alpha);
 
 static inline float sinf(float x)
 {
@@ -983,11 +983,11 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
 extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 extern void Effect_BindRes31or34_Init(struct DrawEffect *);
 #ifdef __MWERKS__
-extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *e, Vec pos, float scale, float alpha);
+extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *, Vec *, float, float);
-static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(e, &pos, scale, alpha); }
+static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(effect, &pos, scale, alpha); }
 #define Effect_ApplyUvScrollAlong_E4 Effect_ApplyUvScrollAlong_E4_ByValue
 #endif
 
@@ -1139,12 +1139,12 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/types/DrawEffect.h"
 extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(struct DrawEffect *);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode);
 #ifdef __MWERKS__
-extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *e, Vec pos, float scale, float alpha);
+extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(e, &pos, scale, alpha); }
+static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(effect, &pos, scale, alpha); }
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif
 #include "game/byvalue/Mtx44_Translate.h"
@@ -1562,7 +1562,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #endif
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern int SoundMgr_CountActiveSEInstances(int se);
-extern void DrawEffect_KartItemTrail_ExplodeAndPropagate(unsigned char *e, void *mtx, float alpha);
+extern void DrawEffect_KartItemTrail_ExplodeAndPropagate(unsigned char *self, void *mtx, float alpha);
 
 static inline void Shell_TrailSE(ItemObject *self)
 {

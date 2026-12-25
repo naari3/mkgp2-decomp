@@ -192,7 +192,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     local.y = 360.0f;
     local.z = 1.0f;
     sprite[0] = SpriteHandle_CreateDefault(&local, 5);
-    if ((character = g_characterId) < 0 || character >= 13) character = 0;
+    if ((character = g_characterId) < 0 || character >= CHARA_COUNT) character = 0;
     {
         PlayerData *pd = &g_playerData;
         for (i = 0; i < 5; ++i)

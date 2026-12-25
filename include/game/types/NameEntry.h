@@ -76,6 +76,16 @@ struct NameBuf {
 };
 
 struct NameEntry {
+    /* Steps: the frame animates in, then the player picks keys (KEYS) or
+     * moves to the row of mode / back / end buttons (MENU); COMMITTED is the
+     * frame after the name is written to the card data. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_KEYS = 1,
+        STATE_MENU = 3,
+        STATE_COMMITTED = 4,
+        STATE_DONE = 5
+    };
     KeyBoard board;
     NameBuf name;
     unsigned char started;
@@ -110,7 +120,7 @@ struct NameEntry {
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
     }
-    bool IsDone() { return state == 5 ? true : false; }
+    bool IsDone() { return state == STATE_DONE ? true : false; }
 };
 
 #endif /* GAME_TYPES_NAMEENTRY_H */

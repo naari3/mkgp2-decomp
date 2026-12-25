@@ -38,7 +38,7 @@ extern int g_figurePeerAnimIds[];
 
 
 clFlowFigure::clFlowFigure() {
-    SetSyncTarget(6);
+    SetSyncTarget(FLOW_FIGURE);
     SetLocalPcbRole(0);
     PreloadResource(0x1B4C);
     PreloadResource(0x1E86);

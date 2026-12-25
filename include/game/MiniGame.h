@@ -7,6 +7,46 @@
 #include "game/types/CoinTable.h"
 struct clCGame;
 
+/* What MiniGame_GetCourseData returns for the MR course (clCGameMR: the
+ * watermelon ball's physics, SuikaBallObj::SetParams), for the DK course
+ * (clCGameDK, ResultFx) and for the KP course (clCGameKP). */
+typedef struct MRCourseData {
+    float inner;
+    float outer;
+    float restitution;
+    float gravity;
+    float airDrag;
+    float groundDrag;
+} MRCourseData;
+
+typedef struct DKCourseData {
+    float nokoSpeed;  /* NokoNoko_Init */
+    int targetCount;  /* icons to collect, also shown on the result */
+} DKCourseData;
+
+typedef struct KPCourseData {
+    int shellWait;                /* 0x00 */
+    float speed;                  /* 0x04 */
+    int koopaWaitMin;             /* 0x08: BossKoopa's wait range */
+    int koopaWaitMax;             /* 0x0C */
+    unsigned char loseShellOnHit; /* 0x10 */
+} KPCourseData;
+
+/* What MiniGame_GetCourseData returns for the RB course: the rival's tuning
+ * (RivalRun: RIRival::RIRival copies the two timers; the rival AI reads the
+ * rest). */
+typedef struct RIRivalInfo {
+    int holdFrames;     /* 0x00 */
+    float driftBoost;   /* 0x04: > 0 makes the rival a fast one */
+    float accelFar;     /* 0x08 */
+    float accelMid;     /* 0x0C */
+    float accelNear;    /* 0x10 */
+    int itemCooldown;   /* 0x14 */
+    int aimFrames;      /* 0x18 */
+    int nearWeight[3];  /* 0x1C */
+    int farWeight[3];   /* 0x28 */
+} RIRivalInfo;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

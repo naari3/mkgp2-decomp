@@ -179,7 +179,10 @@ void clCSSceneCourceAdj::Update() {
            `g_adjCourse[g_adjCourseModels]`, one inline accessor (by value,
            by const reference, returning a pointer or a reference, taking
            the table), a non-const entry or table, one-element rows.
-           12-25 (lane 1): g_adjCourse declared long, unsigned int or short. */
+           12-25 (lane 1): g_adjCourse declared long, unsigned int or short.
+           12-25 (fable thread), same swap: the drawing in an inline taking the
+           entry, the index or its three fields, a table class with operator[],
+           byte arithmetic in one expression in either order. */
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;

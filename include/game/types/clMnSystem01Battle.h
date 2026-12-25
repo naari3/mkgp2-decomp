@@ -31,13 +31,13 @@ SyncSlot *SyncSlot_GetRecv(void);
 SyncSlot *SyncSlot_GetHostSend(void);
 void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
-void clMnLabelManager_Load(int arg);
+void clMnLabelManager_Load(int layer);
 int clMnLabel_Add(int cur);
-clMnTaskInterface *clMnBackTask_Create(int arg);
+clMnTaskInterface *clMnBackTask_Create(int id);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"
 clSceneInterface *clMnCard_Create(void);
-clSceneInterface *clEzNamCam2_Create(int chara, int arg);
+clSceneInterface *clEzNamCam2_Create(int chara, int mode);
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 unsigned char Sci2Card_IsCardInReader(void);

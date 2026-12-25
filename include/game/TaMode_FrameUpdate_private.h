@@ -38,7 +38,7 @@ void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void ItemObjectManager_Update(void);
 #ifdef __MWERKS__
-void VfxSlotMgr_Update(Vec a, Vec b);
+void VfxSlotMgr_Update(Vec position, Vec target);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);

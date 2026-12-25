@@ -149,7 +149,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
-extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *e, void *m);
+extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, void *m);
 extern char g_itemCenterJointName[];
 
 void Item_Tick_Killer2Shot(ItemObject *self)

@@ -11,7 +11,7 @@ extern "C" {
 
 struct KartDriver;
 struct ItemObject;
-void EffectActor_BindKartTargetPair(struct ItemObject *o, struct KartDriver *a, struct KartDriver *b);
+void EffectActor_BindKartTargetPair(struct ItemObject *o, struct KartDriver *kart, struct KartDriver *target);
 void KartPair3ArmUpdate(struct ItemObject *self);
 
 #ifdef __cplusplus

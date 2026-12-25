@@ -7265,6 +7265,20 @@ register swaps, and those went away with an inline getter for the item bus and
 the rotation matrix set in one inline (`TE_MtxRotationZ`). So: index first,
 then try declaration orders and small getters for what is left.
 
+## A constant read from memory may be this file's own `static const`
+
+A one-byte or float constant that is loaded from `.sdata2` instead of being
+folded does not have to come from another file. `static const unsigned char`
+at file scope is not folded either, and the compiler treats it differently from
+an `extern const`: it knows nothing else can change it. In
+`StatusOutput_Update` the plain `if (out) on |= bit; else off |= bit;` was
+compiled as two tests with `extern` constants and as one test with the
+constants defined in the file. More than 9000 rewrites of the statement had
+not found that, because the declaration was taken as given. So when a mark is
+about load order, repeated tests or merged branches around a named constant,
+first check who defines it: a small `.sdata2` range given to a neighbour that
+does not read it is a sign that it belongs to the file that does.
+
 ## Score every caller of a helper at once
 
 `SoundMgr_Play` had a mark for a cursor passed into two helpers, and

@@ -11,6 +11,17 @@ struct clNormal3D;
 
 class clFaceEffect {
 public:
+    /* state: UpdateSpecial's steps for the face icon a hit puts up */
+    enum State {
+        STATE_IDLE = 0,
+        STATE_START = 1,       /* Force / Request */
+        STATE_GLOW_IN = 2,     /* fades in with a pulsing glow */
+        STATE_PEN = 3,         /* mode 6: the pen draws on the face (sub 0-4) */
+        STATE_SHOW = 4,        /* held for 600 frames */
+        STATE_SHOWN = 5,
+        STATE_FADE_OUT = 6,    /* FadeOut */
+        STATE_RESET = 7        /* Hide */
+    };
     virtual ~clFaceEffect();
     KartDriver *kart;
     int prio;

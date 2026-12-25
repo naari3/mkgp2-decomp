@@ -3632,7 +3632,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
                 break;
             case 5:
             case 6:
-                if (g_playerData.legacyCard) {
+                if (g_playerData.locTestCard) {
                     DrawText(self->text, 0x54, 0xC0, 7, 1.0f, "THIS CARD IS A SPECIAL CARD");
                 } else if (g_playerData.update) {
                     DrawText(self->text, 0x54, 0xC0, 7, 1.0f, "THIS CARD IS NO LONGER VALID");

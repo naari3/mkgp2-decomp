@@ -1,5 +1,6 @@
 #include "game/sprite/Sprite.h"
 #include "game/FlowCardCheckPages_private.h"
+#include "game/GameIds.h"
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -964,7 +965,7 @@ clFlowCCGP::~clFlowCCGP() {
     for (int i = 0; i < 2; i++) {
         SpriteHandle_Destroy(handles[i]);
     }
-    if (cc == 2) {
+    if (cc == CCCLASS_150) {
         for (int i = 0; i < 4; i++) {
             if (i < 3) {
                 TextDraw_ReleaseLargeGlyphs(text[i]);
@@ -1230,7 +1231,7 @@ void clFlowCCBattle::OnHidden() {}
 void clFlowCCBattle::Unk14() {}
 
 clFlowCardCheck::clFlowCardCheck()
-    : stickLatch(0), page(0), prevPage(-1), timer(0), state(0), timeLeft(30.0f), result(-1), indicator(0) {
+    : stickLatch(0), page(PAGE_DATE), prevPage(-1), timer(0), state(STATE_START), timeLeft(30.0f), result(-1), indicator(0) {
     PlayerData *pd = &g_playerData;
     pages[0] = 0;
     pages[1] = 0;
@@ -1302,53 +1303,53 @@ static inline void ClearPage(clFlowCCInterface **pages, const int &index) {
 int clFlowCardCheck::Update() {
     InputState *in = input_state();
     switch (state) {
-    case 0:
-        state = 1;
+    case STATE_START:
+        state = STATE_OPEN;
         break;
-    case 1:
-        pages[0] = new clFlowCCDate();
+    case STATE_OPEN:
+        pages[PAGE_DATE] = new clFlowCCDate();
         pages[page]->Open(18);
-        state = 2;
+        state = STATE_BROWSE;
         SetRumbleOutput(0, 1);
         SetRumbleOutput(1, 1);
         if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() >= 0.5f) {
             stickLatch = 1;
         }
         break;
-    case 2:
+    case STATE_BROWSE:
         if (in->held == 3) {
             SetRumbleMode(1, 1, 1);
             UiSE_SelectChange();
             if (prevPage < 0) {
                 prevPage = page;
                 pages[page]->Close(18);
-                if (++page >= 8) {
-                    page = 0;
+                if (++page >= PAGE_COUNT) {
+                    page = PAGE_DATE;
                 }
                 if (pages[page] == 0) {
                     switch (page) {
-                    case 0:
+                    case PAGE_DATE:
                         pages[page] = new clFlowCCDate();
                         break;
-                    case 1:
+                    case PAGE_ITEM:
                         pages[page] = new clFlowCCItem();
                         break;
-                    case 2:
+                    case PAGE_CHARA_1:
                         pages[page] = new clFlowCCCharaItem(0);
                         break;
-                    case 3:
+                    case PAGE_CHARA_2:
                         pages[page] = new clFlowCCCharaItem(1);
                         break;
-                    case 4:
-                        pages[page] = new clFlowCCGP(0);
+                    case PAGE_GP_50:
+                        pages[page] = new clFlowCCGP(CCCLASS_50);
                         break;
-                    case 5:
-                        pages[page] = new clFlowCCGP(1);
+                    case PAGE_GP_100:
+                        pages[page] = new clFlowCCGP(CCCLASS_100);
                         break;
-                    case 6:
-                        pages[page] = new clFlowCCGP(2);
+                    case PAGE_GP_150:
+                        pages[page] = new clFlowCCGP(CCCLASS_150);
                         break;
-                    case 7:
+                    case PAGE_BATTLE:
                         pages[page] = new clFlowCCBattle();
                         break;
                     }
@@ -1377,18 +1378,18 @@ int clFlowCardCheck::Update() {
                 (InputMgr_GetPlayer(mgr, 0)->GetAccelerator() >= 0.5f && stickLatch == 0) || timeLeft <= 0.0f) {
                 timeLeft = -1.0f;
                 UiSE_Decide2();
-                state = 3;
+                state = STATE_EXIT;
                 SetRumbleOutput(0, 0);
                 SetRumbleOutput(1, 0);
             }
         }
         break;
-    case 3:
-        state = 0;
-        result = 11;
+    case STATE_EXIT:
+        state = STATE_START;
+        result = FLOW_CLASS;
         break;
     }
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < PAGE_COUNT; i++) {
         clFlowCCInterface *p = pages[i];
         if (p != 0 && p->active == 1) {
             p->Update();

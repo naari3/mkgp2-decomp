@@ -315,6 +315,13 @@ struct clGetCoinSum : FadeObj {
 
 /* Window that shows one unlocked item (0x1190). */
 struct ItemWnd {
+    /* state: what Update runs */
+    enum State {
+        STATE_IDLE = 0,
+        STATE_OPEN = 1,     /* Open */
+        STATE_SHOW = 2,     /* ShowItem / ShowTicket / ShowKart / ShowOther */
+        STATE_CLOSE = 3
+    };
     int coins;
     int state;
     int timer;
@@ -382,6 +389,14 @@ struct ItemWnd {
 
 /* "N more coins to the next item" window (0x1CC). */
 struct NextWnd {
+    enum State {
+        STATE_IDLE = 0,
+        STATE_FADE_IN = 1,
+        STATE_INTRO = 2,     /* spr[0] plays its opening animation */
+        STATE_COUNT = 3,     /* Count */
+        STATE_OUTRO = 4,     /* spr[0] plays its closing animation */
+        STATE_FADE_OUT = 5
+    };
     Sprite *spr[2];
     ResCtrl back;
     ResCtrl label;
@@ -407,7 +422,7 @@ struct NextWnd {
         digits[2].SetColor(c);
     }
     void Draw() {
-        if (state != 0) {
+        if (state != STATE_IDLE) {
             SpriteHandle_DrawOnce(&back, 3);
             SpriteHandle_DrawOnce(&label, 4);
             int i;
@@ -438,6 +453,18 @@ struct MilageCoin {
 typedef clSceneInterface SceneBase;
 
 struct clCSSceneCoinMilage : SceneBase {
+    /* state: the step Update runs */
+    enum State {
+        STATE_INTRO = 0,     /* waits for the item display */
+        STATE_COINS = 1,     /* StateCoins */
+        STATE_LINES = 2,     /* StateLines */
+        STATE_SUM = 3,       /* StateSum */
+        STATE_ITEMS = 4,     /* StateItems */
+        STATE_NEXT = 5,      /* StateNext */
+        STATE_SYNC = 6,      /* versus: wait for the other cabinets */
+        STATE_FADE_OUT = 7,
+        STATE_DONE = 8
+    };
     MilageCoin coins[30];
     int numCoins;
     clCSModel *model;
@@ -705,7 +732,7 @@ ItemWnd::ItemWnd()
     texts[5].advance = (-1.0f);
     texts[6].advance = (-1.0f);
 }
-NextWnd::NextWnd() : value(0), state(0), timer(0) {
+NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;
     spr[1] = 0;
     spr[0] = new Sprite(0x12, 1, 0);
@@ -731,7 +758,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     : numCoins(0), model(new clCSModel((void *)"mario_coin.dat", 1)), startMilage(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
       hasBonus2(0), counter(0), itemIndex(-1), state(0), sub(0), timer(0), wait(0), sum(0), wnd(0), next(0) {
     if (!IsCardValid()) {
-        state = 8;
+        state = STATE_DONE;
         done = 1;
         return;
     }
@@ -869,7 +896,7 @@ void ItemWnd::Open() {
         if (timer >= 15) {
             sub = 0;
             timer = 0;
-            state = 2;
+            state = STATE_SHOW;
             if (spr[2] != 0) {
                 delete spr[2];
                 spr[2] = 0;
@@ -1051,7 +1078,7 @@ void ItemWnd::ShowItem() {
             label.resId = -1;
             sub = 0;
             timer = 0;
-            state = 3;
+            state = STATE_CLOSE;
             if (spr[1] != 0) {
                 delete spr[1];
                 spr[1] = 0;
@@ -1116,7 +1143,7 @@ void ItemWnd::ShowTicket() {
         spr[2]->alpha = f;
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 10) {
-            state = 3;
+            state = STATE_CLOSE;
             sub = 0;
             timer = 0;
             if (spr[1] != 0) {
@@ -1225,7 +1252,7 @@ void ItemWnd::ShowOther() {
             }
         }
         if (timer >= 10) {
-            state = 3;
+            state = STATE_CLOSE;
             sub = 0;
             label.SetColor(0xFFFFFF00);
             label.resId = 0x1ECD;
@@ -1287,7 +1314,7 @@ void ItemWnd::ShowKart() {
         label.SetColor(c);
         SetTextAlpha(c);
         if (timer >= 10) {
-            state = 3;
+            state = STATE_CLOSE;
             sub = 0;
             TexMgr_SetTexture(&texts[0], "");
             TexMgr_SetTexture(&texts[1], "");
@@ -1301,12 +1328,12 @@ void ItemWnd::ShowKart() {
 }
 void ItemWnd::Update() {
     switch (state) {
-    case 0:
+    case STATE_IDLE:
         return;
-    case 1:
+    case STATE_OPEN:
         Open();
         break;
-    case 2:
+    case STATE_SHOW:
         switch (entry->type) {
         case 1:
             ShowItem();
@@ -1323,7 +1350,7 @@ void ItemWnd::Update() {
             break;
         }
         break;
-    case 3:
+    case STATE_CLOSE:
         switch (sub) {
         case 0:
             sub++;
@@ -1345,7 +1372,7 @@ void ItemWnd::Update() {
             if (timer >= 20) {
                 sub = 0;
                 timer = 0;
-                state = 0;
+                state = STATE_IDLE;
             }
             break;
         }
@@ -1375,7 +1402,7 @@ void NextWnd::Count() {
         SetDigitColor(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
     }
     if (timer >= 260) {
-        state = 4;
+        state = STATE_OUTRO;
         timer = 0;
         spr[0]->SetupAnim(0x11, 1, 0);
         spr[1]->alpha = 0.0f;
@@ -1385,44 +1412,44 @@ void NextWnd::Count() {
 }
 void NextWnd::Update() {
     switch (state) {
-    case 0:
+    case STATE_IDLE:
         return;
-    case 1: {
+    case STATE_FADE_IN: {
         int a = (int)(144.0f * (timer / 10.0f));
         back.SetColor((unsigned char)a);
         if (timer >= 10) {
-            state = 2;
+            state = STATE_INTRO;
             timer = 0;
             spr[0]->SetupAnim(0x12, 1, 0);
             spr[0]->alpha = 1.0f;
         }
         break;
     }
-    case 2:
+    case STATE_INTRO:
         if (spr[0]->IsPlaying() == 0) {
             spr[0]->Release();
-            state = 3;
+            state = STATE_COUNT;
             timer = 0;
             spr[1]->SetAnimTime(0.0f);
             spr[1]->alpha = 0.0f;
             label.SetColor(0xFFFFFFFF);
         }
         break;
-    case 3:
+    case STATE_COUNT:
         Count();
         break;
-    case 4:
+    case STATE_OUTRO:
         if (spr[0]->IsPlaying() == 0) {
             timer = 0;
-            state = 5;
+            state = STATE_FADE_OUT;
             spr[0]->alpha = 0.0f;
         }
         break;
-    case 5: {
+    case STATE_FADE_OUT: {
         int a = (int)(144.0f * (1.0f - timer / 10.0f));
         back.SetColor((unsigned char)a);
         if (timer >= 10) {
-            state = 0;
+            state = STATE_IDLE;
             timer = 0;
         }
         break;
@@ -1438,60 +1465,60 @@ void NextWnd::Update() {
 void CoinMilage_FadeIn(FadeTrack *track);
 void clCSSceneCoinMilage::Update() {
     switch (state) {
-    case 0:
+    case STATE_INTRO:
         if (timer == 30) {
             ItemDisplay_GetOrCreate()->Start(0x1ADB);
         }
         if (ItemDisplay_GetOrCreate()->state == 2) {
             timer = 0;
-            state = 1;
+            state = STATE_COINS;
         }
         break;
-    case 1:
+    case STATE_COINS:
         StateCoins();
         break;
-    case 2:
+    case STATE_LINES:
         StateLines();
         break;
-    case 3:
+    case STATE_SUM:
         StateSum();
         break;
-    case 4:
+    case STATE_ITEMS:
         StateItems();
         break;
-    case 5:
+    case STATE_NEXT:
         StateNext();
         break;
-    case 6:
+    case STATE_SYNC:
         SetSyncTarget(0x2F);
         if (IsSyncReached() == 1) {
             timer = 0;
             wait = 0;
-            state = 7;
+            state = STATE_FADE_OUT;
         }
         break;
-    case 7:
+    case STATE_FADE_OUT:
         if (timer == 90) {
             CoinMilage_FadeIn(&nodes.at(0)->tracks[0]);
         }
         if (timer >= 120) {
             timer = 0;
             wait = 0;
-            state = 8;
+            state = STATE_DONE;
             done = 1;
             ItemDisplay_GetOrCreate()->Stop();
             g_flashFx->Hide();
         }
         break;
-    case 8:
+    case STATE_DONE:
         done = 1;
         break;
     }
     timer++;
-    if (state == 4) {
+    if (state == STATE_ITEMS) {
         wnd->Update();
     }
-    if (state == 5) {
+    if (state == STATE_NEXT) {
         next->Update();
     }
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
@@ -1506,16 +1533,16 @@ void clCSSceneCoinMilage::Draw() {
     std::vector<FadeObj *>::iterator it;
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
-    if (state == 4) {
+    if (state == STATE_ITEMS) {
         wnd->Draw();
     }
-    if (state == 5) {
+    if (state == STATE_NEXT) {
         next->Draw();
     }
     for (it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Render();
     }
-    if (state == 1) {
+    if (state == STATE_COINS) {
         for (int i = 0; i < numCoins; i++) {
             model->SetPos(0.0f, 0.0f, coins[i].z);
             model->SetScreenPos(coins[i].x, coins[i].y);
@@ -1571,7 +1598,7 @@ void clCSSceneCoinMilage::StateCoins() {
         timer = 0;
         sub = 0;
         wait = 0;
-        state = 2;
+        state = STATE_LINES;
         model->SetPos(0.0f, 0.0f, 0.0f);
         model->SetRotation(0.0f, 0.0f, 0.0f);
     }
@@ -1752,7 +1779,7 @@ void clCSSceneCoinMilage::StateLines() {
             timer = 0;
             wait = 0;
             sub = 0;
-            state = 3;
+            state = STATE_SUM;
         }
         return;
     }
@@ -1800,7 +1827,7 @@ void clCSSceneCoinMilage::StateLines() {
         timer = 0;
         wait = 0;
         sub = 0;
-        state = 3;
+        state = STATE_SUM;
     }
 }
 clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
@@ -1871,7 +1898,7 @@ void clCSSceneCoinMilage::StateSum() {
             timer = 0;
             sub = 0;
             wait = 0;
-            state = 4;
+            state = STATE_ITEMS;
         }
         break;
     }
@@ -1881,14 +1908,14 @@ void ItemWnd::Setup(int n, MilageItem *e) {
     if (e != 0) {
         coins = n;
         entry = e;
-        state = 1;
+        state = STATE_OPEN;
         timer = 0;
         sub = 0;
         if (e->type == 1) {
             itemId = CoinMilestone_PopUnlocked();
             if (itemId <= 0) {
                 DebugPrintf("Get Item Scene Error!!, %s - %d\n", "csSceneCoinMilage.cpp", 950);
-                state = 0;
+                state = STATE_IDLE;
                 return;
             }
             KartPose *pose = Item_GetDisplayXform(itemId);
@@ -1929,7 +1956,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
     }
 }
 void clCSSceneCoinMilage::StateItems() {
-    if (wnd->state == 0) {
+    if (wnd->state == ItemWnd::STATE_IDLE) {
         unsigned char end = 0;
         if (itemIndex != CoinMilestone_FindIndex(milage)) {
             MilageItem *e = CoinMilestone_Get(itemIndex);
@@ -1949,13 +1976,13 @@ void clCSSceneCoinMilage::StateItems() {
             timer = 0;
             wait = 0;
             if (CoinMilestone_Get(CoinMilestone_FindIndex(milage)) == 0) {
-                int s = 7;
+                int s = STATE_FADE_OUT;
                 if (g_gameMode == GAMEMODE_VS) {
-                    s = 6;
+                    s = STATE_SYNC;
                 }
                 state = s;
             } else {
-                state = 5;
+                state = STATE_NEXT;
             }
         }
     }
@@ -1964,7 +1991,7 @@ void NextWnd::Start(int n) {
     if (n > 0) {
         value = n;
         timer = 0;
-        state = 1;
+        state = STATE_FADE_IN;
         for (int i = 0; i < 3; i++) {
             ResCtrl_Clear(&digits[i]);
             digits[i].SetColor(0xFFFFFF00);
@@ -2020,12 +2047,12 @@ void clCSSceneCoinMilage::StateNext() {
             }
         }
     }
-    if (next->state == 0) {
-        int s = 7;
+    if (next->state == NextWnd::STATE_IDLE) {
+        int s = STATE_FADE_OUT;
         timer = 0;
         wait = 0;
         if (g_gameMode == GAMEMODE_VS) {
-            s = 6;
+            s = STATE_SYNC;
         }
         state = s;
     }

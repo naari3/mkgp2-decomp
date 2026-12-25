@@ -50,7 +50,7 @@ void RaceSlot_ResetAll(void);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 struct RankSlot *RankSlot_GetByIndex(int i);
 void SetCardUse(unsigned char);
-int SetCourseParams(int course, int a, int b, int c);
+int SetCourseParams(int course, int longRound, int variant, int reverse);
 void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
 void SetLocalPcbRole(int role);

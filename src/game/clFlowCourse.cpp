@@ -59,17 +59,6 @@ short g_cupMapIds[8][2] = {
 namespace course_sel {
 extern "C" {
 /* Course select: applies the cup/variant pair at index and loads its course. */
-typedef struct CupNames {
-    short first;
-    short second;
-} CupNames;
-
-
-#ifdef __MWERKS__
-extern CupNames g_cupMapIds[8];
-#else /* this namespace sees g_cupMapIds with another type: a view of the same object */
-static CupNames *const g_cupMapIds = (CupNames *)course_data::g_cupMapIds;
-#endif
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 
 }
@@ -1005,8 +994,8 @@ void clFlowCourse::SetCourse(int index) {
     int cup = index / 2;
     int cupId;
 
-    *this->mapIdA = course_sel::g_cupMapIds[cup].first;
-    *this->mapIdB = course_sel::g_cupMapIds[cup].second;
+    *this->mapIdA = course_data::g_cupMapIds[cup][0];
+    *this->mapIdB = course_data::g_cupMapIds[cup][1];
     ResCtrl_Clear(&this->preview);
     switch (cup) {
     case 0:

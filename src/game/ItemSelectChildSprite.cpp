@@ -186,59 +186,59 @@ static inline unsigned char HasOverlayFlag(ItemEffectBus *status) {
 }
 void ItemSelectChildSprite::Update(int active) {
     switch (this->state) {
-    case -1:
+    case STATE_WAIT:
         if (g_countdownPhase < 4) {
-            this->state = 0;
+            this->state = STATE_SLIDE_IN;
             SpriteHandle_SetActiveFlag(this->handle, 1);
             SpriteHandle_RecomputeCull(this->handle);
         }
         break;
-    case 0:
+    case STATE_SLIDE_IN:
         this->y = Tween_GetValue(this->slide.get());
         this->slide->Step();
         if (this->slide->Done()) {
-            this->state = 1;
+            this->state = STATE_READY;
             this->y = 0.0f;
         }
         break;
-    case 1:
+    case STATE_READY:
         if (g_countdownPhase <= 2) {
-            this->state = 2;
+            this->state = STATE_POP_GROW;
             Tween_Set(this->slide.get(), 4, 1.0f, 1.2f);
         }
         break;
-    case 2:
+    case STATE_POP_GROW:
         this->scale = Tween_GetValue(this->slide.get());
         this->slide->Step();
         if (this->slide->Done()) {
-            this->state = 3;
+            this->state = STATE_POP_SHRINK;
             Tween_Set(this->slide.get(), 4, 1.2f, 1.0f);
             this->scale = 1.2f;
         }
         break;
-    case 3:
+    case STATE_POP_SHRINK:
         this->scale = Tween_GetValue(this->slide.get());
         this->slide->Step();
         if (this->slide->Done()) {
-            this->state = 4;
+            this->state = STATE_SHOWN;
             this->scale = 1.0f;
         }
         break;
-    case 4:
+    case STATE_SHOWN:
         if (g_raceEnded) {
-            this->state = 5;
+            this->state = STATE_SLIDE_OUT;
             Tween_Set(this->slide.get(), 7, 0.0f, 220.0f);
         }
         break;
-    case 5:
+    case STATE_SLIDE_OUT:
         this->y = Tween_GetValue(this->slide.get());
         this->slide->Step();
         if (this->slide->Done()) {
-            this->state = 6;
+            this->state = STATE_HIDDEN;
             this->y = 220.0f;
         }
         break;
-    case 6: return;
+    case STATE_HIDDEN: return;
     default: return;
     }
     if (this->phase != 0) {
@@ -322,7 +322,7 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
 }
 ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     : item(0), effect(0), overlay(0), slide(new clFloatCounter(0.0f)), timer(new clIntCounter) {
-    state = -1;
+    state = STATE_WAIT;
     phase = 0;
     y = 220.0f;
     scale = 1.0f;

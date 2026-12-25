@@ -21,7 +21,6 @@ public:
 extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
 extern const float g_kartChoicePos[2][2];
-extern int g_gameMode, g_countdownPhase;
 unsigned char PreloadResource(int id);
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);

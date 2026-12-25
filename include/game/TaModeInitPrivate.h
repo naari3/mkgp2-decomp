@@ -107,7 +107,7 @@ void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 #include "sysdolphin/baselib/lobj.h"
-void CoinSystem_Init(int a, int b);
+void CoinSystem_Init(int table, int mode);
 int GetKartStartSlot(int displayIdx);
 struct KartDriver;
 void KartItem_SetPlayerName(struct KartDriver *renderObj, PlayerData *playerData);

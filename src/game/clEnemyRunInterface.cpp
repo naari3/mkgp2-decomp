@@ -1335,9 +1335,9 @@ static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3
     position.z = previous.z + movement.z;
 }
 
-static inline unsigned char HasCollisionFlag(unsigned long long flags, unsigned long long mask)
+static inline unsigned char HasCollisionFlag(const ItemEffectBus *bus, unsigned long long mask)
 {
-    if ((flags & mask) == 0) return 0;
+    if ((bus->mask & mask) == 0) return 0;
     return 1;
 }
 
@@ -1403,8 +1403,10 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     ItemEffectBus *effects = render->itemBus;
     TornadoEffect *reaction = self->tornado;
     unsigned long long flags = effects->mask;
-    /* fakematch (branch layout): switching on the byte preserves the mask
-     * result in r5 across the join in GC/1.3.2.
+    /* fakematch (branch layout): collecting the one test with `|=` keeps the
+     * helper's result as a byte in r5 across the join in GC/1.3.2. It would
+     * be ordinary code if more tests had been collected here, but nothing
+     * shows that; a switch on the byte gives the same.
      * natural: if (HasCollisionFlag(flags, 0x10000000ULL)) return 1;
      * Tried 12-24 (target 344 lines): the target keeps the helper's two
      * returns apart (`bne set; b join; set: li r5,1; join: clrlwi. r0,r5,24`,
@@ -1419,13 +1421,14 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
      * 12-25, 900 more forms (helper as result variable, argument and return
      * types, 20 ways to test it): `if (HasCollisionFlag(...) & 0xFF)` matches
      * as well, an int result tested `> 0` is one branch off (ble); every
-     * plain truth test is folded. */
-    switch (HasCollisionFlag(flags, 0x10000000ULL)) {
-    case 0:
-        break;
-    default:
-        return 1;
-    }
+     * plain truth test is folded.
+     * 12-25 (fable thread): with a helper that takes the ItemEffectBus and a
+     * result variable set to 0 first, a plain `if` keeps the byte test and is
+     * 5 lines off (`beq` over the `li r5,1` instead of `bne; b`); an int or
+     * unsigned result tested `== 1` is 2 instructions off. */
+    unsigned char immune = 0;
+    immune |= HasCollisionFlag(effects, 0x10000000ULL);
+    if (immune) return 1;
     ItemEffectBus *otherEffects = ((KartDriver *)self->collidedKart)->itemBus;
     if ((otherEffects->mask & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
     Vec3c movement;

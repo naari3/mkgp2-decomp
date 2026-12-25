@@ -6,6 +6,7 @@
  * docs/notes/rtti_classes.md, "clEzNamCam2 family".
  * The root cleanup uses __dt__16clSceneInterfaceFv via the per-TU EH name bridge. */
 #include "game/NamCamFlow_private.h"
+#include "game/GameIds.h"
 #include "game/NamCamFlow_layout_private.h"
 #include "game/NamCamFlow_missing_private.h"
 
@@ -161,7 +162,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     if (!GetVBlankFlag()) camera = 0;
     else if (VBlankValue_Get() == 1) camera = 0;
     else camera = 1;
-    SetSyncTarget(19);
+    SetSyncTarget(FLOW_NAMCAM);
     TextRenderer_GetInstance();
     PreloadResource(0x50B);
     PreloadResource(0x50C);

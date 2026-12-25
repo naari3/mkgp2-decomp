@@ -591,7 +591,7 @@ extern void TireSprite_Queue(void);
 struct Vec;
 
 #ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
+extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 #endif
 
@@ -831,12 +831,12 @@ static inline void RenderIfUnmasked(VfxSlot *self)
 
 
 #ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
+extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 #endif
 
 #ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
+extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 #else
 #endif
 
@@ -859,7 +859,7 @@ void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
 void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);
 void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value);
 void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right);
-void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b);
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right);
 DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
@@ -3043,17 +3043,17 @@ void KartFx_BoostChargeIconTick(DrawEffect *effect) {
         VfxSlot_SetAnimSpeed(&effect->slot, 1.0f);
         effect->scale = 1.0f;
         switch ((unsigned int)effect->driver->chara) {
-        case 0: effect->flags[0] = 0; break;
-        case 1: effect->flags[0] = 1; break;
-        case 2: effect->flags[0] = 2; break;
-        case 3: effect->flags[0] = 3; break;
-        case 4: effect->flags[0] = 4; break;
-        case 5: effect->flags[0] = 5; break;
-        case 6: effect->flags[0] = 6; break;
-        case 7: effect->flags[0] = 7; break;
-        case 8: effect->flags[0] = 8; break;
-        case 9: effect->flags[0] = 9; break;
-        case 10: effect->flags[0] = 10; break;
+        case CHARA_MARIO: effect->flags[0] = 0; break;
+        case CHARA_LUIGI: effect->flags[0] = 1; break;
+        case CHARA_WARIO: effect->flags[0] = 2; break;
+        case CHARA_PEACH: effect->flags[0] = 3; break;
+        case CHARA_BOWSER: effect->flags[0] = 4; break;
+        case CHARA_TOAD: effect->flags[0] = 5; break;
+        case CHARA_DK: effect->flags[0] = 6; break;
+        case CHARA_YOSHI: effect->flags[0] = 7; break;
+        case CHARA_PACMAN: effect->flags[0] = 8; break;
+        case CHARA_MSPACMAN: effect->flags[0] = 9; break;
+        case CHARA_BLINKY: effect->flags[0] = 10; break;
         }
         Vec3_Copy(&effect->offset, &g_boostChargePlacements[effect->flags[0]].offset);
         Vec3_Copy(&effect->origin, &g_boostChargePlacements[effect->flags[0]].scale);
@@ -4511,17 +4511,17 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
         VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
         self->slot.alpha = 0.0f;
         switch ((unsigned int)self->driver->chara) {
-        case 0: self->variant = 0; break;
-        case 1: self->variant = 1; break;
-        case 5: self->variant = 2; break;
-        case 4: self->variant = 3; break;
-        case 2: self->variant = 4; break;
-        case 3: self->variant = 5; break;
-        case 7: self->variant = 6; break;
-        case 6: self->variant = 7; break;
-        case 8: self->variant = 8; break;
-        case 9: self->variant = 9; break;
-        case 10: self->variant = 10; break;
+        case CHARA_MARIO: self->variant = 0; break;
+        case CHARA_LUIGI: self->variant = 1; break;
+        case CHARA_TOAD: self->variant = 2; break;
+        case CHARA_BOWSER: self->variant = 3; break;
+        case CHARA_WARIO: self->variant = 4; break;
+        case CHARA_PEACH: self->variant = 5; break;
+        case CHARA_YOSHI: self->variant = 6; break;
+        case CHARA_DK: self->variant = 7; break;
+        case CHARA_PACMAN: self->variant = 8; break;
+        case CHARA_MSPACMAN: self->variant = 9; break;
+        case CHARA_BLINKY: self->variant = 10; break;
         }
         self->param[0] = 0.0f;
         self->timers[0] = 0;
@@ -5243,11 +5243,11 @@ DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value)
     return self;
 }
 
-void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b)
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right)
 {
     if (self != 0) {
-        a += b;
-        ((KartFxState *)&self->target)->charge = a / 2.0f;
+        left += right;
+        ((KartFxState *)&self->target)->charge = left / 2.0f;
     }
 }
 

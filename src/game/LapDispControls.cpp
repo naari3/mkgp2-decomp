@@ -10,7 +10,7 @@ static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73
 #include "game/types/clLapDisp.h"
 #include "game/SpriteHandle.h"
 clLapDisp::clLapDisp(int mode_, int layer_)
-    : layer(layer_), state(-1), position(mode_),
+    : layer(layer_), state(STATE_WAIT), position(mode_),
       fade(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)),
       currentLap(0), currentLapFloor(1) {
     PreloadResource(0xB3B);
@@ -52,43 +52,43 @@ void clLapDisp::SetTotalLaps(int totalLaps) {
 }
 void clLapDisp::Update() {
     switch(state) {
-    case -1:
-        if(g_countdownPhase<4) state=0;
+    case STATE_WAIT:
+        if(g_countdownPhase<4) state=STATE_SLIDE_IN;
         return;
-    case 0:
+    case STATE_SLIDE_IN:
         fade->Step();
-        if(fade->Done()) state=1;
+        if(fade->Done()) state=STATE_READY;
         break;
-    case 1:
-        if(g_countdownPhase<=2) { state=2; Tween_Set(scale.get(),4,1.0f,1.2f); }
+    case STATE_READY:
+        if(g_countdownPhase<=2) { state=STATE_POP_GROW; Tween_Set(scale.get(),4,1.0f,1.2f); }
         break;
-    case 2:
+    case STATE_POP_GROW:
         scale->Step();
-        if(scale->Done()) { state=3; Tween_Set(scale.get(),4,1.2f,1.0f); }
+        if(scale->Done()) { state=STATE_POP_SHRINK; Tween_Set(scale.get(),4,1.2f,1.0f); }
         break;
-    case 3:
+    case STATE_POP_SHRINK:
         scale->Step();
-        if(scale->Done()) state=4;
+        if(scale->Done()) state=STATE_SHOWN;
         break;
-    case 5:
+    case STATE_SLIDE_OUT:
         fade->Step();
         if(fade->Done()) {
-            state=6;
+            state=STATE_HIDDEN;
             for(int i=0;i<3;i++) { SpriteHandle_SetActiveFlag(sprites[i],0); SpriteHandle_RecomputeCull(sprites[i]); }
         }
         break;
-    case 6: return;
+    case STATE_HIDDEN: return;
     default: return;
-    case 4: break;
+    case STATE_SHOWN: break;
     }
     if(id>0) {
         id--;
         if(id<=0) {
-            id=0; state=5;
+            id=0; state=STATE_SLIDE_OUT;
             Tween_Set(fade.get(),7,0.0f,(-220.0f));
         }
     }
-    if(state!=4) {
+    if(state!=STATE_SHOWN) {
         int position=this->position;
         float offset=Tween_GetValue(fade.get());
         float scale=Tween_GetValue(this->scale.get());
@@ -99,5 +99,5 @@ void clLapDisp::Update() {
     }
     for(int i=0;i<3;i++) { SpriteHandle_SetActiveFlag(sprites[i],1); SpriteHandle_RecomputeCull(sprites[i]); }
 }
-void clLapDisp::IsDone() { if (state == 6) return; }
-void clLapDisp::SetTimeout(int time) { if (state < 5) id = time + 1; }
+void clLapDisp::IsDone() { if (state == STATE_HIDDEN) return; }
+void clLapDisp::SetTimeout(int time) { if (state < STATE_SLIDE_OUT) id = time + 1; }

@@ -191,7 +191,7 @@ extern void ItemObject_WritePositionTo(ItemObject *item, const Vec *position);
 static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
 extern void ItemObject_SetDirection(ItemObject *item, Vec direction); /* by value, as ItemTracker.c defines it */
-extern void ItemObject_SetOwner(struct ItemObject *obj, int a, KartDriver *kart);
+extern void ItemObject_SetOwner(struct ItemObject *obj, int ownerSlot, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(struct ItemObject *obj, KartDriver *kart);
 #include "game/types/RearTarget.h"
 extern RearTarget *ItemEffectMgr_GetPickedSlot(RearTargetPicker *state);

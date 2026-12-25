@@ -109,11 +109,11 @@ void CoinCounter::Update() {
 clRsContinueTask::clRsContinueTask(int id)
     : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
       counter(0), detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
-    state = 0;
+    state = STATE_INIT;
     timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);
     fader->Set(0, 0x1E, 0x1E);
-    state = 1;
+    state = STATE_FADE_IN;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
     TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
@@ -170,7 +170,7 @@ void clRsContinueTask::Select() {
     if (noCred && noCredit != noCred && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
-        state = 3;
+        state = STATE_CANCEL;
     }
     if (in->held == 1) {
         if (cursor == 0) {
@@ -180,7 +180,7 @@ void clRsContinueTask::Select() {
                 }
             } else if (!noCred) {
                 g_continueChosen = 0;
-                state = 5;
+                state = STATE_COIN_COUNT;
                 counter->Show();
                 if (!active) {
                     if (retries < 1) {
@@ -192,7 +192,7 @@ void clRsContinueTask::Select() {
             }
         } else {
             g_continueChosen = 0;
-            state = 7;
+            state = STATE_CLOSE;
             {
                 clRankLog *log = RankLog_Get();
                 if (log) {
@@ -205,9 +205,9 @@ void clRsContinueTask::Select() {
         g_continueChosen = 0;
         if (cursor == 0) {
             fader->Set(0, 0xF, 0xF);
-            state = 4;
+            state = STATE_CONFIRM;
         } else {
-            state = 7;
+            state = STATE_CLOSE;
             ChoicePanel_Close(detail);
         }
         {
@@ -249,7 +249,7 @@ confirmed:
             g_continueAsBattleGuest = 1;
         }
     }
-    state = 7;
+    state = STATE_CLOSE;
     {
         clRankLog *log = RankLog_Get();
         if (log) {
@@ -265,7 +265,7 @@ void clRsContinueTask::Cancel() {
     fader->Step();
     if (fader->Done()) {
         cursor = 0;
-        state = 2;
+        state = STATE_SELECT;
     }
 }
 
@@ -275,7 +275,7 @@ void clRsContinueTask::Confirm() {
     fader->Step();
     if (fader->Done()) {
         cursor = 1;
-        state = 7;
+        state = STATE_CLOSE;
     }
     ItemDisplay_GetOrCreate()->Hide();
 }
@@ -291,32 +291,32 @@ void clRsContinueTask::Update() {
     }
     switch (this->state) {
     case -1: break;
-    case 0: break;
-    case 1:
+    case STATE_INIT: break;
+    case STATE_FADE_IN:
         this->fader->Step();
         if (this->fader->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) this->timer = g_continueTimerStart + 1;
             this->coins = coins;
             this->noCredit = IsNoCredit();
-            this->state = 2;
+            this->state = STATE_SELECT;
             this->prompt.p->FadeIn();
         }
         break;
-    case 2: Select(); break;
-    case 3: Cancel(); break;
-    case 4: Confirm(); break;
-    case 5:
-        if (this->counter->done == 1) this->state = 2;
+    case STATE_SELECT: Select(); break;
+    case STATE_CANCEL: Cancel(); break;
+    case STATE_CONFIRM: Confirm(); break;
+    case STATE_COIN_COUNT:
+        if (this->counter->done == 1) this->state = STATE_SELECT;
         break;
-    case 7:
+    case STATE_CLOSE:
         TimerDisp_GetOrCreate()->Reset();
         this->prompt.p->FadeOut();
         ChoicePanel_Close(this->detail);
-        this->state = 8;
+        this->state = STATE_FINISH;
         ItemDisplay_GetOrCreate()->Hide();
         break;
-    case 8:
+    case STATE_FINISH:
         if (this->list->Count() <= 0) {
             if (detail->Closed() == 1) {
                 this->finishState = 1;
@@ -328,7 +328,7 @@ void clRsContinueTask::Update() {
     this->list->Update();
     SpritePairOwner_Tick(this->prompt.p);
     if (this->detail) {
-        if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
+        if (this->state == STATE_COIN_COUNT) ChoicePanel_Update(this->detail, 0, 0);
         else {
             InputState *in = MenuInput_Get();
             ChoicePanel_Update(this->detail, in->dir, 0);

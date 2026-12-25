@@ -14,6 +14,26 @@ int rand(void);
 
 class clEFacePolyEffect {
 public:
+    /* type: the Upd* step Update runs (1-8, from the hit posture), or the
+     * item whose own animation it plays (9-15, from the item id). */
+    enum Type {
+        TYPE_NONE = 0,
+        TYPE_DROP_SMALL = 1,      /* UpdDrop, POSTURE_SMALL */
+        TYPE_DROP_MEDIUM = 2,     /* UpdDrop, POSTURE_MEDIUM */
+        TYPE_BOUNCE = 3,
+        TYPE_SPIN = 4,
+        TYPE_SQUASH = 5,
+        TYPE_STAR = 6,
+        TYPE_BANANA = 7,
+        TYPE_WOBBLE = 8,
+        TYPE_PIE = 9,
+        TYPE_PUMP = 10,
+        TYPE_RAKUGAKI_PEN = 11,
+        TYPE_DODEKA_ENPITU = 12,
+        TYPE_KAMEN = 13,
+        TYPE_HIGE_MISSILE = 14,
+        TYPE_HANAKUSO_BAKUDAN = 15
+    };
     virtual ~clEFacePolyEffect();
 
     int timer;

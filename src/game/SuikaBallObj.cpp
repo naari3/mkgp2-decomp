@@ -36,23 +36,23 @@ SuikaBallObj::SuikaBallObj(const char *file)
     spinAxis.x = 0.0f;
     spinAxis.y = 0.0f;
     spinAxis.z = 0.0f;
-    scale = 5.0f;
+    radius = 5.0f;
     spin = 0.0f;
     hit = 0;
     goal = 0;
-    params[0] = 0.3f;
-    params[1] = 0.4f;
-    params[2] = 0.8f;
-    params[3] = 0.1f;
-    params[4] = 0.98f;
-    params[5] = 0.96f;
+    inner = 0.3f;
+    outer = 0.4f;
+    restitution = 0.8f;
+    gravity = 0.1f;
+    airDrag = 0.98f;
+    groundDrag = 0.96f;
     clNormal3D *p = new clNormal3D(file, 0);
     obj = p;
     if (p != 0) {
         Vec3 min = { 0.0f, 0.0f, 0.0f };
         Vec3 max = { 0.0f, 0.0f, 0.0f };
         if (JObjTree_GetBounds(Archive_GetRootJObj(obj), &min, &max)) {
-            scale = 0.5f * (max.x - min.x);
+            radius = 0.5f * (max.x - min.x);
         }
         PSMTXIdentity(mtx);
         Object_BindMatrixSource(obj, mtx, 0);
@@ -68,7 +68,7 @@ SuikaBallObj::~SuikaBallObj()
     obj = 0;
 }
 extern "C" {
-void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velocity, float radius)
+void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity, float radius)
 {
  Mtx kick_rotation;
  Vec contact, normal, delta, work, center, right, forward;
@@ -78,9 +78,9 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
  int i, j;
  ball->hit = 0;
  distance = radius + ball->radius;
- old_x = ball->position.x;
- old_y = ball->position.y;
- old_z = ball->position.z;
+ old_x = ball->pos.x;
+ old_y = ball->pos.y;
+ old_z = ball->pos.z;
  if (kart && kart_velocity) {
   right.x=kart[0][0];
   right.y=kart[1][0];
@@ -91,14 +91,14 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
   center.x=kart[0][3];
   center.y=kart[1][3];
   center.z=kart[2][3];
-  Vec3_Subtract(&ball->position,&center,&delta);
+  Vec3_Subtract(&ball->pos,&center,&delta);
   if (Vec3_Magnitude(&delta)<distance) {
    float side_abs, side, speed;
    ball->hit=1;
    Vec3_Normalize(&delta,&delta);
-   ball->position.x=delta.x*distance+center.x;
-   ball->position.y=delta.y*distance+center.y;
-   ball->position.z=delta.z*distance+center.z;
+   ball->pos.x=delta.x*distance+center.x;
+   ball->pos.y=delta.y*distance+center.y;
+   ball->pos.z=delta.z*distance+center.z;
    Vec3_Normalize(&ball->velocity,&work);
    if (Vec3_Dot(&delta,&work)<0.0f) {
     PSVECScale(&delta,&work,-2.0f*Vec3_Dot(&delta,&ball->velocity));
@@ -129,9 +129,9 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
       ball->spin=0.0f;
      } else {
       ball->spin=speed;
-      if(side>0.0f) ball->spin_axis.y=1.0f; else ball->spin_axis.y=-1.0f;
-      ball->spin_axis.x=0.0f;
-      ball->spin_axis.z=0.0f;
+      if(side>0.0f) ball->spinAxis.y=1.0f; else ball->spinAxis.y=-1.0f;
+      ball->spinAxis.x=0.0f;
+      ball->spinAxis.z=0.0f;
       ball->velocity.x=0.0f;
       ball->velocity.z=0.0f;
      }
@@ -148,7 +148,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
    ball->velocity.z*=scale;
   }
  }
- PSVECAdd(&ball->position,&ball->velocity,&ball->position);
+ PSVECAdd(&ball->pos,&ball->velocity,&ball->pos);
  BallProbes old_points = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
  old_points.v[0].x=old_x+ball->radius;
  old_points.v[0].y=old_y;
@@ -164,24 +164,24 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
  old_points.v[3].z=old_z-ball->radius;
  BallProbes new_points = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
  Mtx rolling_rotation;
- new_points.v[0].x=ball->position.x+ball->radius;
- new_points.v[0].y=ball->position.y;
- new_points.v[0].z=ball->position.z;
- new_points.v[1].x=ball->position.x-ball->radius;
- new_points.v[1].y=ball->position.y;
- new_points.v[1].z=ball->position.z;
- new_points.v[2].x=ball->position.x;
- new_points.v[2].y=ball->position.y;
- new_points.v[2].z=ball->position.z+ball->radius;
- new_points.v[3].x=ball->position.x;
- new_points.v[3].y=ball->position.y;
- new_points.v[3].z=ball->position.z-ball->radius;
+ new_points.v[0].x=ball->pos.x+ball->radius;
+ new_points.v[0].y=ball->pos.y;
+ new_points.v[0].z=ball->pos.z;
+ new_points.v[1].x=ball->pos.x-ball->radius;
+ new_points.v[1].y=ball->pos.y;
+ new_points.v[1].z=ball->pos.z;
+ new_points.v[2].x=ball->pos.x;
+ new_points.v[2].y=ball->pos.y;
+ new_points.v[2].z=ball->pos.z+ball->radius;
+ new_points.v[3].x=ball->pos.x;
+ new_points.v[3].y=ball->pos.y;
+ new_points.v[3].z=ball->pos.z-ball->radius;
  wall_hit=0;
  for(i=0;i<4;i++) {
   if(Terrain_RaycastWall(&old_points.v[i],&new_points.v[i],&contact,&normal)==1) {
    Vec3_Subtract(&contact,&new_points.v[i],&delta);
    delta.y=0.0f;
-   PSVECAdd(&ball->position,&delta,&ball->position);
+   PSVECAdd(&ball->pos,&delta,&ball->pos);
    for(j=i;j<4;j++) PSVECAdd(&new_points.v[j],&delta,&new_points.v[j]);
    wall_hit=1;
   }
@@ -196,17 +196,17 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
   }
  }
  on_ground=0;
- if(Terrain_GetGroundHeight(&ball->position,&ground,0,0)) {
-  if(ball->position.y-ball->radius<ground) {
-   ball->position.y=ground+ball->radius;
+ if(Terrain_GetGroundHeight(&ball->pos,&ground,0,0)) {
+  if(ball->pos.y-ball->radius<ground) {
+   ball->pos.y=ground+ball->radius;
    ball->velocity.y*=-ball->restitution;
   }
-  if(ball->position.y<1.0f+(ground+ball->radius) && ball->position.y>(ground+ball->radius)-1.0f) on_ground=1;
+  if(ball->pos.y<1.0f+(ground+ball->radius) && ball->pos.y>(ground+ball->radius)-1.0f) on_ground=1;
  }
- if(ball->object) {
+ if(ball->obj) {
   if(ball->spin!=0.0f) {
-   PSMTXRotAxisRad(rolling_rotation,&ball->spin_axis,0.01f*(3.1415927f*ball->spin));
-   PSMTXConcat(rolling_rotation,ball->matrix,ball->matrix);
+   PSMTXRotAxisRad(rolling_rotation,&ball->spinAxis,0.01f*(3.1415927f*ball->spin));
+   PSMTXConcat(rolling_rotation,ball->mtx,ball->mtx);
   } else {
    float speed;
    work.x=ball->velocity.z;
@@ -215,23 +215,23 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
    speed=Vec3_Magnitude(&work);
    if(speed>0.0f) {
     PSMTXRotAxisRad(rolling_rotation,&work,0.01f*(3.1415927f*speed));
-    PSMTXConcat(rolling_rotation,ball->matrix,ball->matrix);
+    PSMTXConcat(rolling_rotation,ball->mtx,ball->mtx);
    }
   }
-  ball->matrix[0][3]=ball->position.x;
-  ball->matrix[1][3]=ball->position.y;
-  ball->matrix[2][3]=ball->position.z;
-  Object_DriveAnimMatrix(ball->object);
+  ball->mtx[0][3]=ball->pos.x;
+  ball->mtx[1][3]=ball->pos.y;
+  ball->mtx[2][3]=ball->pos.z;
+  Object_DriveAnimMatrix(ball->obj);
  }
- if(ball->damp) {
+ if(ball->goal) {
   ball->velocity.x*=0.9f;
   ball->velocity.z*=0.9f;
  } else if(on_ground) {
-  ball->velocity.x*=ball->ground_drag;
-  ball->velocity.z*=ball->ground_drag;
+  ball->velocity.x*=ball->groundDrag;
+  ball->velocity.z*=ball->groundDrag;
  } else {
-  ball->velocity.x*=ball->air_drag;
-  ball->velocity.z*=ball->air_drag;
+  ball->velocity.x*=ball->airDrag;
+  ball->velocity.z*=ball->airDrag;
  }
  ball->velocity.y-=ball->gravity;
  ball->spin*=0.98f;
