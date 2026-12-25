@@ -33,8 +33,7 @@ extern "C" {
 #include "game/StrPcbDevice.h"
 #include "game/car.h"
 class clPlaneHitManager;
-unsigned char clPlaneHitManager_RaycastThunk(clPlaneHitManager *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
-extern clPlaneHitManager *g_specialFaceMesh;
+#include "game/clPlaneHitManager.h"
 double cos(double);
 double sin(double);
 }

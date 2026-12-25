@@ -324,7 +324,7 @@ class clPlaneHitManager {
 public:
     virtual ~clPlaneHitManager();
 };
-extern clPlaneHitManager *g_specialFaceMesh;
+#include "game/clPlaneHitManager.h"
 void WarpDashMgr_Cleanup();
 void ShadowAreaMgr_Destroy();
 const char **GetJointNameTable();
