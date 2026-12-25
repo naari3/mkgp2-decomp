@@ -68,7 +68,7 @@ void PSMTXRotRad(float*, int, float);
 #include "game/KartItem.h"
 #include "game/GetTextureByIdAndLang.h"
 #include "game/BootDispatcher.h"
-int GetCoinMilage(PlayerData *);
+#include "game/PlayerData.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
