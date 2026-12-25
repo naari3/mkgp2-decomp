@@ -28,7 +28,7 @@ BlossomEmitter kEmitters[7] = {
 };
 
 extern "C" {
-extern int g_courseVariantIdx;
+#include "game/clGame.h"
 extern void *AllocArray(unsigned long);
 extern void Vec3_Normalize(const Vec3f *, Vec3f *);
 }

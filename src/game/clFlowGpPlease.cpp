@@ -18,8 +18,6 @@
 #include "game/singleton.h"
 
 extern "C" {
-extern int g_cupId, g_roundIndex, g_characterId, g_itemChoiceMode;
-extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 #include "game/clGame.h"
 int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
