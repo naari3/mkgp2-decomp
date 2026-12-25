@@ -21,7 +21,7 @@ int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);
 void MsgPopup_Finish();
 void YesNo_Finish();
-int CardRW_GetSubState();
+#include "game/CardRW_GetSubState.h"
 int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"

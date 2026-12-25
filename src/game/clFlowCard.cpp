@@ -269,7 +269,7 @@ extern const char lbl_806D9AB4[4];
 #include "game/CreditMgr.h"
 #include "game/card_save_trigger.h"
 unsigned char CardSave_Tick(void);
-int CardRW_GetSubState(void);
+#include "game/CardRW_GetSubState.h"
 }
 
 
