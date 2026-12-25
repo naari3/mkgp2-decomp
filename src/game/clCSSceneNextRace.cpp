@@ -30,7 +30,7 @@ extern "C" {
 class clRankLog;
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
-void RankLog_OnRoundComplete(clRankLog *);
+#include "game/RankLog.h"
 }
 
 

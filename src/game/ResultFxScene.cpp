@@ -25,7 +25,7 @@ typedef float Mtx[3][4];
 extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-extern const char *GetTextureByIdAndLang(unsigned int id, int lang);
+#include "game/GetTextureByIdAndLang.h"
 #include "game/CourseTables.h"
 }
 
