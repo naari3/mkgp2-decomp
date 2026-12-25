@@ -40,7 +40,6 @@ typedef unsigned short u16;
 extern "C" {
 
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/G2DLoad.h"
 void GXTexModeSync(void);

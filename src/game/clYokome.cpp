@@ -20,7 +20,6 @@ unsigned int OSGetTick(void);
 #include "game/Profiler.h"
 #include "game/clRom.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 }
 
 /* ---- job runner singleton ---- */

@@ -78,7 +78,6 @@ extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
 #include "game/clGame.h"

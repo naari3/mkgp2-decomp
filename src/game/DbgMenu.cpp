@@ -128,7 +128,6 @@ typedef struct ScaleVec {
 
 extern "C" {
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/Profiler.h"
 #include "game/BootDispatcher.h"

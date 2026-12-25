@@ -37,7 +37,6 @@ extern "C" {
 void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/clGame.h"
 int WeatherSystem_PickVariant(int sel);

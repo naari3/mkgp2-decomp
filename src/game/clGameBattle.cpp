@@ -607,7 +607,6 @@ void CommBroadcast_ClearTable(void);
 void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"

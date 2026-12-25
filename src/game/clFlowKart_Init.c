@@ -72,7 +72,6 @@ unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
 #include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/MenuInput.h"

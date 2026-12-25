@@ -90,7 +90,6 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"

@@ -329,7 +329,6 @@ struct CoinWait {
 extern "C" {
 extern int g_gameMode;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 }
 

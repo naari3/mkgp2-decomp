@@ -188,7 +188,6 @@ int rand(void);
 #include "game/PathManager.h"
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"

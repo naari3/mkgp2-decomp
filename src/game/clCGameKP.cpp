@@ -59,7 +59,6 @@ extern void HSD_StateInvalidate(int);
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 #include "game/cmd.h"

@@ -12,7 +12,6 @@ extern unsigned char g_gameOverReturned;
 class clRankLog;
 extern clRankLog *g_rankLog;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void SpriteHandle_DrawAllLayersThunk2();
 void SetKartVariant(int);

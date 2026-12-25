@@ -22,7 +22,6 @@ extern const int g_mnProceedButtons;
 #include "game/UISeHelpers.h"
 extern PlayerData g_playerData;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
 void MsgPopup_Close(void);

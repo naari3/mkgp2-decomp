@@ -723,7 +723,6 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/MiniGame.h"
 #include "game/PathManager.h"

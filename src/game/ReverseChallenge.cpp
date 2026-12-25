@@ -125,7 +125,6 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"

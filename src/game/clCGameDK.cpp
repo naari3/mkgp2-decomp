@@ -194,7 +194,6 @@ extern "C" {
 Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 float *KartDriver_GetKartRootMtx(struct KartDriver *);
 #include "game/ChallengeGoalCamera.h"

@@ -5,7 +5,6 @@
 extern "C" {
 extern const int g_mnProceedButtons;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 }

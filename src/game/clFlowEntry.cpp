@@ -27,7 +27,6 @@ float PcbSyncTable_GetMyValue();
 void FlowTimer_Set(float);
 
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
 void SetSyncTarget(int);
@@ -181,7 +180,6 @@ struct CardReader {
 };
 
 extern "C" {
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/clGame.h"
 }

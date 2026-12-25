@@ -90,7 +90,6 @@ static inline void Miyoshi_EnsureContext() {
 extern "C" {
 unsigned char CardSave_Tick();
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
 #include "game/WrapInRange.h"

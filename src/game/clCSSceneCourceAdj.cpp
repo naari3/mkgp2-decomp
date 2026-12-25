@@ -19,7 +19,6 @@ void HSD_StateInvalidate(int);
 
 extern "C" {
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;

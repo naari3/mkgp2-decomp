@@ -14,7 +14,6 @@ extern "C" {
 
 extern "C" {
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 }
 

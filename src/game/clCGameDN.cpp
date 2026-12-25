@@ -894,7 +894,6 @@ void clCGameDN::Draw() {
 extern "C" {
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
 float KartMovement_GetVelocityMagnitude(KartDriver *driver);

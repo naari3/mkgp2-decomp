@@ -229,7 +229,6 @@ extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, flo
 extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
 #include "game/clGame.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 extern void GetKartParamBlock();
 #include "game/cmd.h"
 #include "game/InputMgr.h"

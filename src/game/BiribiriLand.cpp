@@ -137,7 +137,6 @@ extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"

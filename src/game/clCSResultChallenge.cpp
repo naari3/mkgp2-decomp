@@ -29,7 +29,6 @@ const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"

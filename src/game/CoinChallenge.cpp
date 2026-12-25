@@ -308,7 +308,6 @@ void HSD_StateInvalidate(int);
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
@@ -335,12 +334,17 @@ void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 
 /* constructor */
-void SoundChannels_ClearAll(); void ItemObjectManager_Init();
-void CourseObjectManager_Init(); void SetReverseRoundFlag(int on);
-void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
-int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
+void SoundChannels_ClearAll();
+void ItemObjectManager_Init();
+void CourseObjectManager_Init();
+void SetReverseRoundFlag(int on);
+void* GetCourseDataPtr();
+HSD_LObj* HSD_LObjLoadDesc(void*);
+int GetStartPosition(int,float*,float*,float*);
+float GetCourseStartYaw();
 struct CICar;
-int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
+int MiniGame_GetTimerValue();
+void PreloadEffectResources(int);
 
 void CourseObjects_Activate();
 }

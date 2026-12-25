@@ -39,7 +39,6 @@ const char *GetTextureByIdAndLang(unsigned int id, int lang);
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 struct RankSlot *RankSlot_GetByIndex(int i);

@@ -141,7 +141,6 @@ struct InputState;
 extern struct InputState *g_pInputState;
 extern PlayerData g_playerData;
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 }
 

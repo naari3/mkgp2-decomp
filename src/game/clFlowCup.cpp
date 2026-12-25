@@ -114,7 +114,6 @@ extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int id
 
 /* === clFlowCup::Update === */
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/MenuInputEnable.h"
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
