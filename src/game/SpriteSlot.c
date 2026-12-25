@@ -327,10 +327,7 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 
 #include "game/singleton/DrawManager.h"
 extern void SpriteSlot_Render(void *object);
-extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
-                                           float x, float y, float z, float depth);
-extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj,
-                                            float x, float y, float z, float depth);
+#include "game/clDrawManager.h"
 
 
 void SpriteSlot_RegisterDraw(SpriteSlot *self)
