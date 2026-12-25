@@ -396,7 +396,7 @@ static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b,
     GXFIFO.u8 = a;
 }
 #define PARTICLES(self) ((BurstParticle *)(self)->target)  /* the effect keeps its particle array there */
-extern void HSD_StateInitDirect(int a, int flags);
+#include "sysdolphin/baselib/displayfunc.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/singleton/DrawManager.h"
 void ParticleBurst_Draw(DrawEffect *self);
