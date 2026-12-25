@@ -134,7 +134,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 
 ## C. Source restoration
 
-`python3 -I tools/restoration.py left`, 2026-12-25 11:40Z, over every tracked
+`python3 -I tools/restoration.py left`, 2026-12-25 11:40Z (after lane 3 moved 152 prototypes into owner headers), over every tracked
 source (libraries too; autodata and MSL headers left out). "With a reason"
 means a comment on the line or just above it (for declarations: above their
 block); order table entries count as explained when docs/open_work.md names
@@ -150,8 +150,8 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original) | 1644 | 1644 | 0 | 63 | 317 | 360 | 392 | 557 | 18 | KartMovement.cpp 239, car.cpp 237, clCSSceneAccoladeTA.cpp 126, clDNStartDino.cpp 93, clFlowCard.cpp 82 |
 | unk / field_ members | 44 | 22 | 22 | 14 | 1 | 11 | 0 | 15 | 17 | stdio.h 13, KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, carobject_private.h 2 |
 | reads and writes by byte offset | 56 | 13 | 43 | 11 | 0 | 0 | 2 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9, displayfunc.c 5, os.h 3 |
-| hand-written function prototypes in a source file | 3293 | 553 | 2740 | 390 | 1723 | 661 | 588 | 96 | 225 | clCSSceneAttract.cpp 111, ThinkBoxCreate.cpp 94, clMiyazaki.cpp 92, car.cpp 85, Item.c 81 |
-| hand-written extern data declarations in a source file | 671 | 164 | 507 | 128 | 410 | 135 | 97 | 0 | 29 | GetKartParamBlock.c 141, clFlowCard.cpp 68, KartItem.cpp 58, car.cpp 40, clDNStartDino.cpp 30 |
+| hand-written function prototypes in a source file | 3114 | 520 | 2594 | 382 | 1720 | 647 | 436 | 92 | 219 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, Item.c 81, ItemClassTable.c 78 |
+| hand-written extern data declarations in a source file | 671 | 163 | 508 | 128 | 410 | 135 | 97 | 0 | 29 | GetKartParamBlock.c 141, clFlowCard.cpp 68, KartItem.cpp 58, car.cpp 40, clDNStartDino.cpp 30 |
 | type defined again in another file | 38 | 27 | 11 | 18 | 0 | 2 | 0 | 0 | 36 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, MWRTTI.cpp 2 |
 | code-generation and inlining pragmas | 48 | 30 | 18 | 37 | 14 | 4 | 7 | 2 | 21 | GXPerf.c 5, THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2 |
 | order tables (text / data / extab entries) | 336 | 336 | 0 | 5 | 108 | 219 | 9 | 0 | 0 | clCSSceneAttract.cpp 192, car.cpp 108, KartMovement.cpp 27, clEzMenu.cpp 6, clMnPopup.cpp 3 |
