@@ -22,34 +22,34 @@ void clCSSceneGetRace::Update() {
         pressed = true;
     }
     switch (state) {
-    case 0:
+    case STATE_FADE_IN:
         SpriteHandle_SetCornerAlpha(fade, (int)(255.0f * (timer / 30.0f)));
         if (timer >= 30) {
-            state = 1;
+            state = STATE_SHOW_IN;
             timer = 0;
         }
         break;
-    case 1:
+    case STATE_SHOW_IN:
         spr[0]->alpha = timer / 20.0f;
         if (timer >= 20) {
-            state = 2;
+            state = STATE_SHOW;
             timer = 0;
         }
         break;
-    case 2:
+    case STATE_SHOW:
         if (timer >= 120 || pressed) {
-            state = 3;
+            state = STATE_SHOW_OUT;
             timer = 0;
         }
         break;
-    case 3:
+    case STATE_SHOW_OUT:
         spr[0]->alpha = 1.0f - timer / 20.0f;
         if (timer >= 20) {
-            state = 4;
+            state = STATE_FADE_OUT;
             timer = 0;
         }
         break;
-    case 4:
+    case STATE_FADE_OUT:
         {
             float alpha = 0.0f;
             SpriteHandle_SetCornerAlpha(fade, (int)alpha);
@@ -83,7 +83,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
     obj = 0;
     xc = 0;
     timer = 0;
-    state = 0;
+    state = STATE_FADE_IN;
     spr[0] = 0;
     obj = new SpritePairOwner(-1, -1, -1, -1, 5);
     bool show = false;
@@ -92,12 +92,12 @@ clCSSceneGetRace::clCSSceneGetRace() {
     }
     if (RoundResult_GetInstance()->ending >= 0) {
         done = 1;
-        state = 4;
+        state = STATE_FADE_OUT;
     }
     CreditMgr_SetActiveSlot(1);
     InitRumbleController(1);
     if (!show) {
-        state = 4;
+        state = STATE_FADE_OUT;
         done = 1;
     }
     Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, 320.0f, 220.0f);
