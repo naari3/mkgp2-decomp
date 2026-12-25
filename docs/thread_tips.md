@@ -12764,8 +12764,9 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
   it a float.
 - A class template's member that is defined outside the class without `inline`
   is generated at the end of the unit and never expanded.
-- Still open: `Turn` in KartMovement_ApplyYaw has an estimate of about 690 and
-  keeps a local `inline_max_size(1000)`.
+- `Turn` in KartMovement_ApplyYaw (estimate about 690) is not an inline
+  function: written out in ApplyYaw it needs no larger limit. See "Dropping
+  inline_max_size and opt_propagation" at the end of this file.
 
 ## clCSSceneAttract: the text order comes out by itself (12-25 17:35Z)
 
@@ -13081,3 +13082,27 @@ what is known:
   generation order (`deferred`) gives both, and `deferred,auto` expands
   ModelHandle's one-line members. Still `noauto,deferred` with the
   `auto_inline on` line for the map members.
+
+## Dropping inline_max_size and opt_propagation (12-25, fable thread)
+
+Three files lost `inline_max_size` and one lost a file-wide `#pragma
+opt_propagation off`. What did it:
+
+- An "inline" over the 512 limit was never one. Write its body out at the
+  call site (BootDispatcher `ServiceFrame`, KartMovement `Turn`). Splitting it
+  does not help, the estimate counts nested inlines. Locals of an inline are
+  numbered in reverse declaration order, locals of the caller are not, so
+  reverse the declarations when the body moves.
+- Look for the file's own small extern functions inside the big one:
+  `-inline auto` expands them. BootDispatcher's `g_serviceEnable` tests are
+  `ServiceEnable_Set`, `VBlankEnable_Set` and `ServiceValue_Set`.
+- What looks like "propagation is off" is often a value the source copies:
+  * `T *p = (T *)&global;` (same type) keeps the address in a register;
+    without the cast each access forms it again.
+  * `int a = (int)b;` keeps a copy of `b`.
+  * `x = y = expr;` keeps `y` apart from `x`: `enabled = mode = 1` gives both
+    names one register, `z = qz = v*s` fixes the evaluation order of products
+    that are passed on later.
+- 0/1 stored in a byte: `x == 0` and `x ? 0 : 1` narrow with `rlwinm
+  ,27,24,31`. `if (x) b = 0; else b = 1;` gives `cntlzw; srwi 5`, and so does
+  an `int` argument that goes through `flag ? value : 1`.
