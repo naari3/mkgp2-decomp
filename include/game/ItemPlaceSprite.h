@@ -1,12 +1,19 @@
 #ifndef GAME_ITEMPLACESPRITE_H
 #define GAME_ITEMPLACESPRITE_H
 
-/* The sprite placement that ends many item ticks. Apart from
- * game/ItemSpriteInline.h because it needs game/SpriteSlot.h, which
- * some item units cannot take beside their own declarations. */
+/* The sprite placement that ends many item ticks. In its own header so
+ * that only its users carry the inline. */
 
 #include "game/types/ItemObject.h"
-#include "game/SpriteSlot.h"
+
+struct SpriteSlot;
+#ifdef __cplusplus
+extern "C" {
+#endif
+void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
+#ifdef __cplusplus
+}
+#endif
 
 /* Place the sprite at the item's position and rotation, at its scale. */
 static inline void Item_PlaceSprite(ItemObject *item)
