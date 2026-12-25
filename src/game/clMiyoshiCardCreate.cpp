@@ -38,8 +38,7 @@ struct MiyoshiCardCmd sMiyCardCmds[4] = {
 };
 /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
 } /* extern "C" */
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 struct MiyoshiState;
 extern "C" {
 MiyoshiState *g_miyoshiState;
