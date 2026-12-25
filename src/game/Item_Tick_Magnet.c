@@ -6,7 +6,7 @@
 #include "game/DrawEffectSpawn.h"
 extern void TripleBladeRing_Update(void);
 #include "game/MathLib.h"
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void TripleBladeRing_SetWorldYaw(DrawEffect *e, void *mtx, float yaw);
 #include "game/types/CameraView.h"
 #include "game/Item.h"

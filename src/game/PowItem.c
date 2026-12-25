@@ -49,7 +49,7 @@ extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotX(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotY(float angle, float *mtx, float *dst);
 extern void Mtx44_Translate(float *mtx, float *dst, float *pos);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
 /* --- extern decls: callees used only by TickActive --- */
 extern float AngleStepForward_OrSnap(float current, float target, float step);

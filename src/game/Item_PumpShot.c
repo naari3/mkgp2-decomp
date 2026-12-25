@@ -305,7 +305,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
 
 #include "game/AnimState.h"
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
