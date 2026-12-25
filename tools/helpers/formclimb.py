@@ -16,7 +16,7 @@ compared: build the unit and main.dol afterwards). When the build renames the
 function after compiling (tools/extab_user_renames.json), pass the compiler's
 name as rawfn. See docs/thread_tips.md,
 "Write the surroundings as functions first"."""
-import difflib, glob, os, random, re, subprocess, threading, time
+import difflib, glob, os, random, re, shutil, subprocess, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
@@ -104,7 +104,8 @@ def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formc
 
 
 def scorer(src, fn, workers=3, tmp='/tmp/formclimb'):
-    """(score(text), diff(text)) for whole source texts, safe to call from `workers` threads"""
+    """(score(text), diff(text)) for whole source texts, safe to call from `workers` threads;
+    `over` = {header path: text} compiles with changed headers"""
     unit, ext = src[4:].rsplit('.', 1)
     cmd = subprocess.run(['ninja', '-t', 'commands', 'build/GNLJ82/src/%s.o' % unit], cwd=ROOT,
                          capture_output=True, text=True).stdout.strip().split('\n')[-1].split(' && ')[0]
@@ -120,7 +121,7 @@ def scorer(src, fn, workers=3, tmp='/tmp/formclimb'):
     if not target:
         raise SystemExit('%s is not in the build object' % fn)
 
-    def diff(text):
+    def diff(text, over=None):
         with lock:
             i = ids.pop()
         try:
@@ -132,6 +133,12 @@ def scorer(src, fn, workers=3, tmp='/tmp/formclimb'):
             open(q, 'w', errors='surrogateescape').write(text)
             c = re.sub(r' -o build/GNLJ82/src/\S*', ' -o ' + d, cmd)
             c = re.sub(r' -c src/\S+', ' -i ' + os.path.dirname(src) + ' -c ' + q, c).replace(' -MMD', '')
+            shutil.rmtree(d + '/include', ignore_errors=True)
+            for h, body in (over or {}).items():
+                os.makedirs(os.path.dirname(d + '/' + h), exist_ok=True)
+                open(d + '/' + h, 'w', errors='surrogateescape').write(body)
+            if over:
+                c = c.replace(' -i include ', ' -i %s/include -i include ' % d, 1)
             p = subprocess.run(['bash', '-c', c], capture_output=True, text=True, cwd=ROOT)
             o = glob.glob(d + '/*.o')
             r = dis(o[0]) if o else None
@@ -143,11 +150,11 @@ def scorer(src, fn, workers=3, tmp='/tmp/formclimb'):
         return [x for x in difflib.unified_diff(target, r, lineterm='', n=0)
                 if x[0] in '+-' and x[:3] not in ('+++', '---')], ''
 
-    def score(text):
-        d, e = diff(text)
+    def score(text, over=None):
+        d, e = diff(text, over)
         return 9999 if d is None else len(d)
 
-    def show(text):
-        d, e = diff(text)
+    def show(text, over=None):
+        d, e = diff(text, over)
         return e if d is None else '\n'.join(d)
     return score, show

@@ -1231,13 +1231,10 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
 
 /* ==== game/AI_CalcTargetSpeed_PairTracking.c (0x801e9a84) ==== */
 extern "C" {
-/* s32 (long) in the original: the int conversion of the cup and round
- * reads keeps them in their own registers without opt_propagation off. */
-
 extern void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *, int);
 static inline float PairLapBonus(struct clEnemyThink *ctrl, int kart, int rank, int lap) {
     int difference = AI_GetLapDifference(ctrl);
-    return AI_CalcLapSpeedBonus(kart, (long)g_totalLaps - lap, difference, rank);
+    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
 static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
     AIPairRecord *record;
@@ -1253,9 +1250,12 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
  * numbered after every declared local; the target's register is that of a
  * local declared here, between `round` and `cup` (docs/thread_tips.md, "A
  * value in the wrong saved register"). The start phase through an inline
- * helper like SetInitialSpeed gives 10 lines. */
-    unsigned int scaleOffset;
+ * helper like SetInitialSpeed gives 10 lines.
+ * 12-25 (about 2000 forms, here and in Speed below, which needs the same
+ * offset local): GPInitialSpeed(kart) for the start phase and the rest in a
+ * helper of its own is as close as the natural form gets, the same 3 lines. */
     int cup;
+    unsigned int scaleOffset;
     clEnemyParam *param;
     int drank;
     struct clEnemyThink **p;
@@ -1272,8 +1272,8 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
         float imin, imax, scale;
         scaleOffset = kart * sizeof(float);
         ictrl = Read_U32[scaleOffset / sizeof(float)];
-        icup = (long)g_cupId;
-        iround = (long)g_roundIndex;
+        icup = g_cupId;
+        iround = g_roundIndex;
         imin = GetBaseSpeedMin(GetEnemyParam(), icup, iround);
         imax = GetBaseSpeedMax(GetEnemyParam(), icup, iround);
         scale = *(float *)((char *)EnemyParam_GetKartSpeedScales() + scaleOffset);
@@ -1284,9 +1284,7 @@ static inline void Pair(clEnemyThinkBoxVSsvr *self, int kart) {
         ctrl = Read_U32[kart];
         record = &g_aiPairRecords[kart];
         param = GetEnemyParam();
-        cup = (long)g_cupId;
-        round = (long)g_roundIndex;
-        min = GetBaseSpeedMin(param, cup, round);
+        min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
         max = GetBaseSpeedMax(param, cup, round);
         drank = KartController_GetRenderObj(ctrl)->rank;
         usePrimary = 1;

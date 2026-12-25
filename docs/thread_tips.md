@@ -7229,6 +7229,8 @@ Two spellings with the same meaning that replaced a function pragma
 So before keeping a pragma or a register mark, try both `int` and `s32` for
 each local, and both forms of each zero test. `tools/helpers/spell.py` does
 that and a dozen similar rewrites over a function and its helpers.
+`tools/helpers/typeclimb.py` flips the types of every name the function uses,
+members in headers included (the compile gets changed copies of the headers).
 Swept 12-25 with no change: clWarpAutoRun, clCab::Update, AmCoin_ApplyConfigBytes,
 clCSSceneCourceAdj::Update, both PCBCheck marks, KartController_Update,
 clRipple's MorphNode, clEzNamCam2, PowItem_TickActive, Terrain's height
