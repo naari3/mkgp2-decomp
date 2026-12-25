@@ -24,8 +24,8 @@ extern "C" {
 extern "C" {
 #include "game/TaMode_FrameUpdate.h"
 extern class clCarObject *g_taGhostCar;
-extern struct clDrawManager *g_drawManager;
-extern struct clScreenEffect *g_screenEffect;
+#include "game/singleton/DrawManager.h"
+#include "game/singleton/ScreenEffect.h"
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
