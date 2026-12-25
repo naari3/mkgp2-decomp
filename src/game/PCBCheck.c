@@ -73,7 +73,7 @@ extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
-extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE, g_isPcbHost;
+extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE;
 extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;

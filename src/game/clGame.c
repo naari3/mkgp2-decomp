@@ -4436,7 +4436,6 @@ extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
 extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
-extern signed char g_isPcbHost;
 extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
 extern unsigned char g_playConfirmed, g_attractKind13Seen, g_gameOverReturned;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
