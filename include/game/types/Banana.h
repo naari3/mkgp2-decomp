@@ -3,8 +3,16 @@
 
 #include "game/types/Vec.h"
 
+/* Banana::state: a course banana (BananaField) lies until a kart hits it,
+ * then bounces away and fades for 20 frames and is gone for the race. */
+enum BananaState {
+    BANANA_IDLE = 0,
+    BANANA_HIT = 1,
+    BANANA_GONE = 2
+};
+
 typedef struct Banana {
-    int state;
+    int state; /* BananaState */
     Vec pos;
     float angle;
     float timer;
