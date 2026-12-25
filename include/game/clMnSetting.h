@@ -17,6 +17,7 @@ extern "C" {
 
 int MenuInput_GetDir(clInputInterface *input);
 struct clMnSetting *clMnSetting_GetInstance(void);
+void clMnSetting_Destroy(void);
 
 #ifdef __cplusplus
 }

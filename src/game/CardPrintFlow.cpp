@@ -7,9 +7,8 @@
 #include "game/CardRwResult.h"
 inline TextManager::~TextManager() {}
 extern "C" {
-#include "game/types/PrintErrorCaption.h"
+#include "game/CardSetupFlowDraw.h"
 #include "game/SpriteHandle.h"
-extern PrintErrorCaption g_printErrorCaptions[];
 #include "game/GetTextureByIdAndLang.h"
 }
 /* Shows a control at full size. An ordinary function in front of DrawError:
