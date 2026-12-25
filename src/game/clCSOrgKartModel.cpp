@@ -28,8 +28,7 @@ void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"
 #include "game/clNormal3D.h"
-KartModelFiles *GetKartModelNameEntry(int character, int variant);
-CharacterData *GetCharacterDataEntry(int character);
+#include "game/clGame.h"
 int sprintf(char *buf, const char *fmt, ...);
 }
 

@@ -37,7 +37,7 @@ extern int clNormal3D_Exec(struct clNormal3D *self);
 extern void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void Object_SetJObjRotationY(clNormal3D *, float);
 extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-extern KartDriver *RaceSlot_GetDriverPtr(int);
+#include "game/clGame.h"
 #include "game/KartItem.h"
 extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
 extern float PSVECSquareMag(Vec3f *);

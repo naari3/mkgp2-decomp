@@ -44,15 +44,12 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/G2DLoad.h"
 void GXTexModeSync(void);
-int GetDisplayBufferIndex(void);
-void *GetDisplayContext(int index);
 void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
 #include "game/PCBCheck.h"
 void ResetIOPorts(void);
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
-void SetSyncTarget(int);
 #include "game/PlayerData.h"
 int rand(void);
 #include "game/SpriteGroupCreate.h"

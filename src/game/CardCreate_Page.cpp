@@ -1255,7 +1255,7 @@ static inline BackupData *Repair_GetBackup(TestPage *self)
 extern "C"{
 
 
-void PlayerData_ResetForFlow(void);
+#include "game/clGame.h"
 }
 static inline unsigned char CardDataTransfer_IsError(TestPage *self)
 {

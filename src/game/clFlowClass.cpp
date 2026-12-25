@@ -33,7 +33,6 @@ extern InputState *g_pInputState;
 #include "game/SpriteHandle.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
-void SetSyncTarget(int target);
 }
 
 clFlowClass::clFlowClass() {

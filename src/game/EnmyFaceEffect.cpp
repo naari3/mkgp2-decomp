@@ -966,7 +966,7 @@ void GXSetCurrentMtx(int);
 void GXLoadPosMtxImm(FaceMtx,int);
 void GXBegin(int,int,int);
 void HSD_StateInvalidate(int);
-clCamera *GetCourseScene3D();
+#include "game/clGame.h"
 void HSD_CObjGetViewingMtx(void *,FaceMtx);
 void PSMTXScale(FaceMtx,float,float,float);
 void PSMTXTrans(FaceMtx,float,float,float);

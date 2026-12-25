@@ -324,7 +324,7 @@ extern void *HSD_LObjLoadDesc(void *desc);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 struct HSD_JObj;
-extern CharacterData *GetCharacterDataEntry(int chara);
+#include "game/clGame.h"
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 
@@ -354,7 +354,6 @@ typedef struct KPStrings {
     char hidden[20][0x18];     /* 0x180 */
 } KPStrings;
 
-extern KartModelFiles *GetKartModelNameEntry(int chara, int kind);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);

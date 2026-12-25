@@ -143,7 +143,6 @@ extern PlayerData g_playerData;
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-extern void SetKartVariant(int v);
 }
 
 /* ------------------------------------------------------------------ */
@@ -151,7 +150,6 @@ extern void SetKartVariant(int v);
 extern "C" {
 
 #include "game/clGame.h"
-extern int SetCourseParams(int, int, int, int);
 extern unsigned char PreloadResource(int id);
 #include "game/PlayerData.h"
 #include "game/SpriteGroupCreate.h"
@@ -197,7 +195,6 @@ extern "C" {
 
 #include "game/clRom.h"
 extern "C" {
-struct KartModelFiles *GetKartModelNameEntry(int, int);
 void PSMTXScale(CharaMatrix*, float, float, float);
 void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);

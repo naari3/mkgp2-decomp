@@ -36,7 +36,7 @@ extern clRankLog *g_rankLog;
  * this call would truncate g_characterId, which the target does not. */
 void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *, int);
-void SetCourseParams(unsigned int, int, int, int);
+#include "game/clGame.h"
 void HSD_StateInvalidate(int state);
 char *get_title_name(clRankLog *, int, unsigned char, int, int);
 char *Chara_GetName(int, int);
