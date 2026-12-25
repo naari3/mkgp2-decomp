@@ -31,9 +31,7 @@
 
 extern "C" {
 void CardName_ReleaseTexture();
-int TextRenderer_GetInstance();
-void TextRenderer_Draw(int, TextManager *, int);
-void TexMgr_Apply(void *mgr);
+#include "game/TextRenderer_Draw.h"
 }
 
 static const char *internationalLabels[13] = {
@@ -85,7 +83,7 @@ public:
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clFloatCounter> fade;
     TextManager *text;
-    int context;
+    void *context;
     clNameDisp(int layer_);
     virtual ~clNameDisp();
     virtual void Update();
