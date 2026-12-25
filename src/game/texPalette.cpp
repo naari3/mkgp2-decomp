@@ -23,7 +23,7 @@ int DVDOpen(const char *, DVDFileInfo *);
 void DVDClose(DVDFileInfo *);
 #include "game/DVDLoad.h"
 unsigned char DVDLoad_ReadChunkHandle(DVDFileInfo *, void *, unsigned int, unsigned int, int);
-void ZlibInflate_BufferToBuffer(void *, void *, unsigned int);
+void ZlibInflate_BufferToBuffer(void *, void *, unsigned int); /* defined as void *(const unsigned char *, void *, int); this unit calls it with these types */
 /* dolphin/os/OSCache.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 void DCFlushRange(void *, unsigned int);
 #include "game/Debug.h"

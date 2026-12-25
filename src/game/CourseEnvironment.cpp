@@ -332,7 +332,7 @@ const char **GetJointNameTable();
 const char *GetCourseModelFilename();
 const char *GetCollisionBinFilename();
 CourseObject *GetCourseObjectTable();
-void *SceneDrawList_RegisterArchive(clRom *, int);
+void *SceneDrawList_RegisterArchive(clRom *, int); /* defined returning int; this unit keeps the result as a pointer (archiveRegistration) */
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *, const char *);
 #include "game/Terrain.h"
