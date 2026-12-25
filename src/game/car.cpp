@@ -2481,22 +2481,6 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
         }
     }
 }
-/* fakematch (hand): `by` is assigned twice and every component goes through
- * (float)(double); the second web of `by` is a late temporary, which gives the
- * target's load order and registers.
- * natural: o = a x b written with three plain float locals.
- * 12-24 (lane 1): plain locals, const locals, const pointer parameters or
- * the members read in the products all give MainUpdate 68 more diff lines. */
-static inline void CmuVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
-    float by = (float)(double)b->x;
-    float bx = by;
-    float bz = (float)(double)b->z;
-    by = (float)(double)b->y;
-    float x = a->y * bz - a->z * by;
-    float y = a->z * bx - a->x * bz;
-    float z = a->x * by - a->y * bx;
-    PfsVecSet(o, x, y, z);
-}
 static inline float CmuCosf(float x) { return (float)cos(x); }
 static inline float CmuSinf(float x) { return (float)sin(x); }
 static inline void CmuQuatAxisAngle(CmuQuat *q, const Vec3c *axis, float angle) {
@@ -2621,9 +2605,9 @@ static inline void CmuUpright(clCarObject *self) {
         Vec3c colY;
         Vec3c up;
         PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
-        PfsVecSet(&up, 0.0f, 1.0f, 0.0f);
+        PfsVecCopy(&up, &axis);
         PfsVecSet(&colY, a2.f[4], a2.f[5], a2.f[6]);
-        CmuVecCross(&axis, &colY, &up);
+        PfsVecCross(&axis, &colY, &up);
         PfsVecNormalize(&axis);
         CmuRotateByAxis(&a2, &b, t, row, &axis);
         self->movement.p->SetRotation(a2.f);
