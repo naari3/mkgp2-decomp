@@ -144,7 +144,7 @@ extern void Effect_SmokeRing3_Update(struct DrawEffect *);
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
+extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 

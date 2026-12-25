@@ -3,7 +3,7 @@
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
-extern void DrawEffect_ItemHitBurst_Spawn();
+extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
 extern short ItemAlias_HitRemapLookup();
 extern unsigned char ItemObject_RaycastWallStub();
 extern void SoundMgr_PlaySE_Positional();

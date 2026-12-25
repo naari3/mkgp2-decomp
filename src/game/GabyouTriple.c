@@ -62,7 +62,7 @@ extern float AngleStepTowards_Shortest(float current, float target, float step);
 #endif
 extern double atan(double x);
 extern double sin(double x);
-extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
+extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind);
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
