@@ -155,7 +155,7 @@ static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(RearTargetPicker *state, int id);
+#include "game/ItemEffectState.h"
 
 static inline void ClearCurrentItem(KartDriver *kart)
 {
@@ -194,7 +194,6 @@ extern void ItemObject_SetDirection(ItemObject *item, Vec direction); /* by valu
 extern void ItemObject_SetOwner(struct ItemObject *obj, int ownerSlot, KartDriver *kart);
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
-extern RearTarget *ItemEffectMgr_GetPickedSlot(RearTargetPicker *state);
 
 int AnimState_UpdateEquipped(KartDriver *kart)
 {
@@ -1933,7 +1932,6 @@ void PSMTXCopy(const Mtx, Mtx);
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
-void ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *);
 float (*CObj_GetViewMatrix_Cached(struct clCamera *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
 }

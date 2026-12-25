@@ -1,3 +1,4 @@
+#include "game/ItemEffectState.h"
 #include "game/KartMovement.h"
 #include "game/KartItem.h"
 #include "game/ItemEffectBusPrivate.h"

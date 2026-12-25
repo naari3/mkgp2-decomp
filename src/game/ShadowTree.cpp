@@ -27,6 +27,7 @@ int ShadowTree_GetJObjCount(void) {
  * tools/extab_user_renames.json.
  */
 
+#include "game/ShadowTree.h"
 #include "game/types/HSD_JObj.h"
 extern "C" {
 #include "sysdolphin/baselib/dobj.h"
