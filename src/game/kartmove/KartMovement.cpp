@@ -656,7 +656,9 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
                  * FPU, so every matrix coefficient and the 1.0f argument below are
                  * loaded before the first multiply, and the block is scheduled again
                  * afterwards (docs/regalloc_patterns.md section 112).
-                 * natural: unknown; some unused value computed from the old velocity. */
+                 * natural: unknown; some unused value computed from the old velocity.
+                 * 12-25: reading the coefficients through a pointer advanced by hand
+                 * does not load them early (58 lines). */
 #ifdef __MWERKS__
                 float slope = __fabsf(vx / vz);
 #endif

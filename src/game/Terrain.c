@@ -59,7 +59,9 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
  * Capture X before writing through the potentially aliasing height.
  * Retried 2026-12-04 under GC/2.6 with plain reads in the orders
  * (store, x, z), (x, z, store) and (x, store, z): none gives the target's
- * K, x, store, z sequence. */
+ * K, x, store, z sequence.
+ * 12-25: 192 forms with pointers advanced by hand and self-assigned locals:
+ * none is closer. */
 static inline float Terrain_InitHeight(const float *pos, float *height)
 {
     const volatile float &sentinel = lbl_806D2398;
