@@ -8,6 +8,7 @@
 #include "game/UISeHelpers.h"
 struct clMnCardT00 : clMnCardT0Interface {
     enum State {
+        STATE_DONE = -1,       /* closed, or given up on a link / device error */
         STATE_OPEN,            /* open the yes / no prompt and start a cleaning */
         STATE_FADE_IN,
         STATE_CLEAN,           /* the choice while the cleaning runs (CleanCard) */
@@ -20,8 +21,19 @@ struct clMnCardT00 : clMnCardT0Interface {
         STATE_FINISH,
         STATE_CLOSE
     };
+    /* subState while reading (ReadCard). */
+    enum ReadStep {
+        READ_WAIT,             /* the read command runs */
+        READ_CHECK,            /* look at its result */
+        READ_SHOW_ERROR,       /* the error popup, then eject the card */
+        READ_EJECT,
+        READ_TAKE_CARD,        /* "Take card.", then retry or give up */
+        READ_RETRY,            /* back to the cleaning and the prompt */
+        READ_OK,
+        READ_END
+    };
     clMnCardT00(int id) : clMnCardT0Interface(id), resumeState(STATE_CLEAN), retries(0), reading(0), flash(0) {
-        state = 0; subState = 0; timer = g_cardMenuTimeouts[0] + 1;
+        state = STATE_OPEN; subState = READ_WAIT; timer = g_cardMenuTimeouts[0] + 1;
     }
     virtual ~clMnCardT00();
     virtual void Finish(); virtual void Update(); virtual void Draw();
