@@ -7086,6 +7086,24 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## File-local inlines with equal bodies (12-25 02:40Z, fable thread)
+
+`python3 tools/helpers/samebody.py` (per file, inlines whose bodies are
+equal once the parameters are renamed) lists 29 groups in src/game.
+Folded into one inline each, same object: RaceVoice.cpp (Countdown_Push +
+RaceEvent_Push -> VoiceQueue_PushInline; ClipPlayed -> RaceVoice_ClipPlayed,
+now a plain index), clEnemyRunInterface.cpp (WrapHitRadians ->
+groundedAngle, ScaleGroundCorner -> ScaleTransit), clFlowCup.cpp (SetXY ->
+SetPos), clMnYesNoWindow.cpp (LocalX/LocalY -> SpriteX/SpriteY). Not
+foldable: different parameter types behind the same text (KartMovement
+Curve*KV, Cull_SphereInFrustum, clFlowCourse, clEnemyParam), a different
+object (EnmyFaceEffect MakeMtxVec, TransitionEffect cameras, TextRow
+PackColorB). clEzMenu.cpp DrawFirstSprites -> DrawSprites6 gives the same
+section hashes in the object but main.dol then differs in ~clEzMenu and
+.sdata even after fix_at_keys: left as it is (the unit's dropped
+constructor mark depends on what is generated where). The card, PlayerData
+and Sci2Card groups are lane 2's.
+
 ## Lookup variants made per call site often fold into the indexed loop (12-25 02:30Z, fable thread)
 
 RaceVoice.cpp had seven copies of one table lookup (ItemVoice,

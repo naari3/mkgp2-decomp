@@ -1661,6 +1661,18 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Equal file-local inlines folded (12-25 02:40Z, fable thread)
+
+File-local inlines only, no linked function renamed. RaceVoice.cpp:
+`Countdown_Push` and `RaceEvent_Push` -> `VoiceQueue_PushInline`;
+`ClipPlayed(table, id)` -> `RaceVoice_ClipPlayed(0, id)`;
+`FindNearestVoiceKart801B` -> `FindNearestVoiceKart`, `ItemVoiceLength801B`
+-> `ItemVoiceLength`. clEnemyRunInterface.cpp: `WrapHitRadians` ->
+`groundedAngle`, `ScaleGroundCorner` -> `ScaleTransit`. clFlowCup.cpp:
+`SetXY` -> `SetPos`. clMnYesNoWindow.cpp: `LocalX`/`LocalY` ->
+`SpriteX`/`SpriteY`. Of these only RaceVoice.cpp is patched by the port
+(failing hunks 5 -> 5).
+
 ## RaceVoice.cpp item voice lookups (12-25 02:30Z, fable thread)
 
 File-local inlines only, no linked function renamed: `EventItemVoice`,
