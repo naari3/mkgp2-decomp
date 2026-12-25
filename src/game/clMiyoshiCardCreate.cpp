@@ -94,8 +94,7 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
 int WrapInRange(int, int, int);
-void card_rw_kick_state_machine();
-unsigned char card_rw_state_machine();
+#include "game/Sci2Card_BuildRetryReceiptLine.h"
 void card_save_trigger(int);
 extern PlayerData g_playerData;
 }

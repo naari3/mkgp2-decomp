@@ -1099,8 +1099,7 @@ int WrapInRange(int v, int lo, int hi);
 
 void card_save_trigger(int);
 unsigned char CardSave_Tick(void);
-void card_rw_kick_state_machine(void);
-unsigned char card_rw_state_machine(void);
+#include "game/Sci2Card_BuildRetryReceiptLine.h"
 }
 
 
