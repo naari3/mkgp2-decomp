@@ -6996,7 +6996,7 @@ adjacent, is the home.
   sites. All of them inline to the same code, so one accessor serves:
   `MenuInput_Get` (game/MenuInput.h, it existed), `RankLog_Get`,
   `ScreenEffect_Get`, `ItemBoxManager_Get`, `DrawManager_Get`
-  (include/game/singleton/X.h). 57 units and 12 headers use them now;
+  (include/game/singleton/X.h). 50 source files and 11 headers changed;
   every unit's object is the same.
 - Each accessor has its own header (the MenuInput.h note applies: an
   inline in a widely included header renumbers the @N names of every
