@@ -2765,9 +2765,6 @@ game/objview/Item_MameBlock.c:
 	.sdata      start:0x806CFCF8 end:0x806CFD00
 	.sdata2     start:0x806D9690 end:0x806D96D0
 
-game/autodata/sdata2_806D96D0.c:
-	.sdata2     start:0x806D96D0 end:0x806D97D8
-
 game/kartmove/DebugOverlay_KartPhysics.cpp:
 	extab       start:0x800125F8 end:0x80012600
 	extabindex  start:0x800273C8 end:0x800273D4
@@ -2780,6 +2777,7 @@ game/kartmove/KartMovement.cpp:
 	.text       start:0x801999D0 end:0x8019F5BC
 	.rodata     start:0x8037DDC8 end:0x8037DDE0
 	.data       start:0x804963F8 end:0x80496428
+	.sdata2     start:0x806D96D0 end:0x806D97D8
 
 game/sprite/Sprite.cpp:
 	extab       start:0x80012980 end:0x80012A60

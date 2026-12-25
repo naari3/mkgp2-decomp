@@ -713,6 +713,12 @@ void KartMovement::OrientFromCorners() {
     Mtx34_Orthonormalize(&this->orientation[0][0]);
 }
 
+/* Ground query with the usual depth. An ordinary function that its callers
+ * expand; the linker drops its own copy, which leaves 10.0f in front of
+ * KartMovement_UpdateSuspension's 0.1f in the pool. */
+unsigned char KartMovement_ProbeGround(Vec3 *pos, float *height, Vec3 *normal, unsigned int *terrain) {
+    return Terrain_GetGroundHeightWithPenetration(pos, height, normal, terrain, 10.0f);
+}
 /* ---- KartMovement_UpdateSuspension ---- */
 extern "C" {
 
@@ -778,7 +784,7 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
     unsigned char inverted;
     if (up.y < 0.0f) inverted = 1;
     else inverted = 0;
-    if (Terrain_GetGroundHeightWithPenetration(&k->pos, &height, &normal, &terrain, 1e+01f) == 1) {
+    if (KartMovement_ProbeGround(&k->pos, &height, &normal, &terrain) == 1) {
         k->terrainL = terrain;
         k->terrainR = terrain;
         if (k->airborne == 0) {
@@ -1445,7 +1451,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     gripScale = 1.0f; scale = 1.0f;
     positionOffset.Set(0.0f, 0.0f, 0.0f);
     GroundHeight ground;
-    if (Terrain_GetGroundHeightWithPenetration(&pos, &ground.value, 0, 0, 10.0f) == 1) {
+    if (KartMovement_ProbeGround(&pos, &ground.value, 0, 0) == 1) {
         pos.y = ground.value; prev.y = ground.value;
     }
     wallDamping = 0.7f; reverseSteer = 0;
