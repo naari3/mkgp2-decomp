@@ -5,6 +5,7 @@
     python3 -I tools/owner_header.py plan OWNER             # names, chosen declaration, users
     python3 -I tools/owner_header.py write OWNER HEADER     # write the header
     python3 -I tools/owner_header.py use HEADER FILE [--loose]  # FILE: drop its local copies, include HEADER
+    --min-users=1 (with survey / plan / write): every name another file declares by hand, not only repeated ones
                                                             # (--loose: also those that differ only in pointer types)
 
 OWNER is a source path (src/game/Item.c). A function counts when symbols.txt
@@ -112,6 +113,9 @@ def normalize(decl):
     return d
 
 
+MIN_USERS = 2      # --min-users N: also names fewer other files declare (1 = every hand copy)
+
+
 def plan(owner, own=None, decls=None):
     own = own or owners()
     if decls is None:
@@ -121,7 +125,7 @@ def plan(owner, own=None, decls=None):
         if own.get(n) != owner:
             continue
         users = {f for f, _, _ in uses if f != owner}
-        if len(users) < 2:
+        if len(users) < MIN_USERS:
             continue
         forms = collections.Counter(normalize(t) for f, _, t in uses if f != owner)
         best = max(forms.items(), key=lambda kv: (kv[1], "(" in kv[0] and not kv[0].endswith("();")))[0]
@@ -155,6 +159,11 @@ def header_text(guard, names):
 
 
 def main():
+    global MIN_USERS
+    for a in list(sys.argv):
+        if a.startswith("--min-users="):
+            MIN_USERS = int(a.split("=", 1)[1])
+            sys.argv.remove(a)
     cmd = sys.argv[1]
     if cmd == "survey":
         own = owners()
@@ -162,7 +171,7 @@ def main():
         cnt = collections.Counter()
         for n, uses in decls.items():
             o = own.get(n)
-            if o and len({f for f, _, _ in uses if f != o}) >= 2:
+            if o and len({f for f, _, _ in uses if f != o}) >= MIN_USERS:
                 cnt[o] += 1
         for o, k in cnt.most_common(int(sys.argv[2]) if len(sys.argv) > 2 else 40):
             print("%4d %s" % (k, o))
