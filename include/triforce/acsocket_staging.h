@@ -21,7 +21,11 @@ static inline u8* AcSocket_GetStagingBuffer(s32 n, u32* off) {
      * 12-25: 5200 helper forms (index by value, pointer, reference or local,
      * five integer types) and 80 zero-valued index expressions: none keeps
      * the add of 0, the closest is acInetAddr 5 lines off,
-     * with and without the file's `opt_lifetimes off`. */
+     * with and without the file's `opt_lifetimes off`.
+     * 12-25 (fable thread): 4900 forms with the offset, the index or a base
+     * pointer as a local assigned twice, the helper taking the AcSock and
+     * doing the whole sum, and the callers' `off` in one or two steps:
+     * acInetAddr 3 lines off, always without the add of 0. */
     typedef u8 (AcIPRequest::*AddressField)[0x40];
     AddressField address = &AcIPRequest::address;
     *off = (u32)&(((AcIPRequest*)State.bufOff)->*address)[n];
