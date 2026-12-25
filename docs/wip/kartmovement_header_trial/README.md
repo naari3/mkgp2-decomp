@@ -1,3 +1,5 @@
+Superseded 2026-12-25: the unit is done in the tree (docs/thread_tips.md, "Header inline functions: the caller sets the limit").
+
 # KartMovement without the size knob: trial state (12-23, lane 1)
 
 Apply with `git apply docs/wip/kartmovement_header_trial/trial.patch` and copy

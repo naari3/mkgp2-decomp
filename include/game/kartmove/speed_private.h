@@ -14,15 +14,13 @@ typedef struct KartForceState {
     unsigned char pad64[0x1f8 - 0x64];
     Vec3 impulse;
 } KartForceState;
-extern const float lbl_806D96D0, lbl_806D96D4, lbl_806D96DC;
-extern const double lbl_806D96E0, lbl_806D96E8;
 #define KART_SPEED_ROOT(x) do { \
     volatile float y; \
-    if ((x) > lbl_806D96D0) { \
+    if ((x) > 0.0f) { \
         double g = __frsqrte(x); \
-        g = lbl_806D96E0 * g * (lbl_806D96E8 - (x) * (g * g)); \
-        g = lbl_806D96E0 * g * (lbl_806D96E8 - (x) * (g * g)); \
-        g = lbl_806D96E0 * g * (lbl_806D96E8 - (x) * (g * g)); \
+        g = 0.5 * g * (3.0 - (x) * (g * g)); \
+        g = 0.5 * g * (3.0 - (x) * (g * g)); \
+        g = 0.5 * g * (3.0 - (x) * (g * g)); \
         y = (float)((x) * g); \
         (x) = y; \
     } \

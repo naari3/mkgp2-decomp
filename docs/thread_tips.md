@@ -4762,6 +4762,7 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   order does not matter).
 - Function templates are different: without deferred they are generated at
   the end of the unit, after every plain function.
+- (KartMovement was solved this way on 12-25, see the end of this file.)
 - KartMovement.cpp fits this exactly. With the eleven helpers moved into
   four headers as `inline` (vector, matrix, speed curve, curve) ahead of
   KartMovement_PhysicsStep and -sym on, the tables come in the target
@@ -5234,6 +5235,9 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
   than a plain struct.
 
 ## KartMovement without the size knob: three near misses (12-23)
+
+Solved 12-25, see "Header inline functions: the caller sets the limit" at the
+end of this file; what follows is the way there.
 
 Newer state (12-23 evening, lane 1): `docs/wip/kartmovement_header_trial/README.md`.
 Text and extab order now come out right with no declaration and only
@@ -12703,3 +12707,38 @@ A leftover of functions that were converted from C. `tools/helpers/this_alias.py
 change only when the unit's code is the same. On 12-25 it removed 94 of 97 in
 19 files; two in car.cpp decide registers and stay, one in clFloatCntScheduler.cpp
 is a real list cursor.
+
+## Header inline functions: the caller sets the limit (KartMovement, 12-25)
+
+KartMovement.cpp is built with plain `-inline auto -sym on` now: no file-wide
+size pragma, no extab order entry. What was needed, for the next unit of this
+kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
+
+- The limit for one call is an estimate of 512, but in a very long caller
+  (PhysicsStep) it falls to 128. The same inline function is therefore
+  expanded in short callers and called in the long one. "The target calls it
+  there" does not mean that it is not inline, and "the target expands it here"
+  does not mean that there are two versions.
+- Such a function is generated right behind its first user that calls it,
+  followed at once by the ones it calls itself. If the target has a group of
+  helpers in that order, they are header inline functions, one header per
+  `.text` block under `-sym on`.
+- A block is created by the first function generated from its header, also one
+  the linker drops later. So a weak destructor used early (Vec3c, MovementQuat)
+  puts its header's block first: the class and the free functions next to it in
+  the image belong in the same header. That is why Car_Vec3* are in
+  types/Vec3c.h and Car_Mtx44* are next to MovementQuat in KartMatrix.h.
+- A dropped weak function leaves no table, so the target cannot say where it
+  was. The reading "the target has the destructors last" was wrong.
+- A named local raises the estimate without changing the code. Use that when a
+  function must stay above a limit and its text is right: the four curve
+  weights as locals, `const Vec3 &v = *b;` and a `sum` in the cross product.
+  A callee's estimate counts into its caller's.
+- Literals passed to an inline function keep their operand order
+  (`ScaleOffset(x, 0.5f, 0.3f)`). `speed *= 3.6f; return speed;` gives the
+  value-first fmuls. `static inline float sinf(float)` keeps the constant beside
+  it a float.
+- A class template's member that is defined outside the class without `inline`
+  is generated at the end of the unit and never expanded.
+- Still open: `Turn` in KartMovement_ApplyYaw has an estimate of about 690 and
+  keeps a local `inline_max_size(1000)`.
