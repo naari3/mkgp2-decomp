@@ -15,7 +15,7 @@ struct clMapEffectYI : clMapEffect {
     virtual void Update();
     virtual void Draw(int mask);
 
-    clMapEffectYI(clNormal3D *root, int arg);
+    clMapEffectYI(clNormal3D *root, int zones);
 };
 
 #endif /* GAME_TYPES_CLMAPEFFECTYI_H */

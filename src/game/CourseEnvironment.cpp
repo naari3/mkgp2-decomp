@@ -337,7 +337,7 @@ int strcmp(const char *, const char *);
 struct FaceSourceGroup;
 void clPlaneHitManager_Create(struct FaceSourceGroup *, int);
 void Collision_RegisterSpecialFaces();
-clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int arg);
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
 void Occluder_CollectFromJObj(HSD_JObj *);
 unsigned long long OSGetTime();
 #include "game/Debug.h"

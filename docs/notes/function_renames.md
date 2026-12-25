@@ -3330,3 +3330,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): parameter names: MObj make_texp / load overrides (MObj1_TEVStateInit, MObj_InitMember, AdjustColorMObj_SetupTev, MObjClassView) take tobjTop / desc (was arg); KartItem_BroadcastParamToCarAndISE(item, itemId); RenderObj_ItemStateMachine(_Timed / _p28)(obj, input, steering, spin); AnimState counters a/b/c/j/n -> posCount, rotCount, scaleCount, valueCount, keyedCount.
 2026-12-25 (lane 1): clCSSceneNextRace a/b/c/d -> cup, round, course, variant; its credit slot calls use CREDIT_SLOT_NEXT_RACE / CREDIT_SLOT_GAME. Cup_GetSpriteResource(course, kind, variant) (was course, a, b).
 2026-12-25 (lane 1): ClStream_PlayStereo(left, right, rate), ClStream_PlayMono(path, rate, bus) (were a / b); clCSResultTA_DrawRank(self, alpha).
+2026-12-25 (lane 1): clMapEffect_CreateForCup and the clMapEffect* constructors take (root, zones): the course's ZoneVisibility passed as an int (was arg).
