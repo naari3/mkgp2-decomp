@@ -3055,15 +3055,13 @@ game/clButtonLamp.cpp:
 	.sbss       start:0x806D1878 end:0x806D1880
 	.sdata2     start:0x806DA260 end:0x806DA268
 
-game/autodata/sdata2_806DA268.c:
-	.sdata2     start:0x806DA268 end:0x806DA290
-
 game/DisplayContext.c:
 	extab       start:0x800156C4 end:0x800156EC
 	extabindex  start:0x80028298 end:0x800282D4
 	.text       start:0x801DAF38 end:0x801DB800
 	.rodata     start:0x8039FD18 end:0x8039FD8C
 	.sbss       start:0x806D1880 end:0x806D1888
+	.sdata2     start:0x806DA268 end:0x806DA290
 
 game/EnemyItemTable.c:
 	extab       start:0x800156EC end:0x800156FC
