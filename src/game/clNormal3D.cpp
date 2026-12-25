@@ -486,7 +486,7 @@ void Object_SetJObjPositionXYZ(clNormal3D *object, float position_x,
 }
 
 
-void Object_SetJObjPositionVec(clNormal3D *object, Vec *position) {
+void Object_SetJObjPositionVec(clNormal3D *object, const Vec *position) {
     HSD_JObj *jobj = object->root;
 
     if (jobj != 0) {
