@@ -144,7 +144,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
-| Zero data (.bss / .sbss) no source defines | 19 ranges (12-25 01:25Z, `tools/zero_data_survey.py`; 25 on 12-24, 33 on 12-23) | section "Zero data" below; owned on 12-25 (lane 2): g_rankLog (car.cpp), g_itemBoxManager (clItemBoxManager.cpp), g_specialFaceMesh (clPlaneHitManager.cpp), g_displayContext (DisplayContext.c); owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
+| Zero data (.bss / .sbss) no source defines | 17 ranges (12-25 06:55Z, `tools/zero_data_survey.py`; 19 at 01:25Z; 25 on 12-24, 33 on 12-23) | section "Zero data" below; owned on 12-25 (lane 2): g_rankLog (car.cpp), g_itemBoxManager (clItemBoxManager.cpp), g_specialFaceMesh (clPlaneHitManager.cpp), g_displayContext (DisplayContext.c); owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
 | Data symbols with a name | 8475 of 9822 that need one (86.3 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
@@ -258,7 +258,7 @@ KartPreview. Left there, with the reason:
   0x20 further on, so the target's section starts after it.
 - lbl_805DF3D0 (.bss 0x805DF3D0, 0x98 bytes): read by four of the seven
   DrawEffect*Fx files; which one defines it is open.
-- Above 0x801D0000 (lane 1, 12-24 21:20Z): NamCamFlow's 0x806D1960..0x806D1968 is a function-local static with its guard (done). CupRoundTable 0x806D1980..0x806D19A8 and clYokome's 0x806D1A00..0x806D1A28 have the same shape: the singleton pointer, then its storage 0x20 further on. Defined in the unit, the storage lands at +0x4 (own_zero_data.py --write), so something else fills 0x1984..0x199F (0x1A04..0x1A1F); open.
+- Above 0x801D0000 (lane 1, 12-24 21:20Z): NamCamFlow's 0x806D1960..0x806D1968 is a function-local static with its guard (done). CupRoundTable 0x806D1980..0x806D19A8 and clYokome's 0x806D1A00..0x806D1A28 (the singleton pointer, then its storage 0x20 further on): done 12-25 06:55Z, the storage is declared `__attribute__((aligned(32)))`; nothing fills the gap.
 - DbgMenu's .bss 0x80638068..0x80638300 (lane 1, 12-24 21:40Z): it follows g_dbgParticles, which DbgScene_InitAnimSlotArray.cpp (DbgMenu's own static initializer) defines, so that file is the place. Not done: the two palette sets are 0x50 and 0x54 apart while the PaletteSet the code reads is 0x14 bytes, so 0x3C bytes behind each are unaccounted for (a bigger type whose rest nothing reads, or objects nothing reads); defining only the three objects packs them.
 - DemoFlow_ResetTwoFlags .sbss 0x806D14A4 shares its 8-byte slot with
   clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
@@ -272,8 +272,6 @@ KartPreview. Left there, with the reason:
   function-local static with a run-time initialiser, but both a plain
   `static int` (no guard) and a static object with a constructor (guard
   emitted first, before the value) give another layout (12-23).
-- CupRoundTable and clYokome: a singleton pointer, 0x1C empty bytes, then
-  the storage, all used by the one unit; what fills the gap is open.
 Done for text 0x801D0000 and up (lane 2, 12-18): clMnSetting, clMnLabel,
 clMnPopup, clMnYesNoWindow, ItemDisplay, CardSession, CoinMilage (.sbss and
 .bss), CreditHud, clButtonLamp, EnemyItemTable, EnemyItemTableAux,
@@ -281,9 +279,6 @@ PathData, PathFollowerAux, clEnemyParam (+ g_tableVariant), EnemyParamAux,
 clEnemyItemDegu, TextRenderer_GetInstance, CollisionFile, clMnCardT02,
 clEnemyRunInterface (two function-local statics), clEnemyFace,
 CardCreditFlow. Left there, with the reason:
-- clYokome (g_jobRunner 0x806D1A00, storage 0x806D1A20) and CupRoundTable
-  (0x806D1980, storage 0x806D19A0): 0x1C bytes between the pointer and
-  its storage that no unit names.
 - g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
   slot. (g_cardMenuStep is clMnCardT0's and g_cardErrorCode / Action
   clMnCardErr's since 12-24: each is the first user after the .sbss
