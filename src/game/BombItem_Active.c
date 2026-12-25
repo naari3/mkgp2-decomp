@@ -156,8 +156,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 Item_NextStep(self);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;

@@ -223,8 +223,7 @@ void Item_Tick_RarryX(ItemObject *self)
                 Item_SetStep(self, 1);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;

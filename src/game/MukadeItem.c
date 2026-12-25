@@ -239,8 +239,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
                 Item_NextStep(item);
                 break;
             case 2:
-                state->launch = 0;
-                Item_Finish(item);
+                Item_Discard(item, &state->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));

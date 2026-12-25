@@ -195,8 +195,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 self->subStep = 0;
                 return;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,

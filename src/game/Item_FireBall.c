@@ -185,8 +185,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 Item_NextStep(self);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));

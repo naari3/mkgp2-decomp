@@ -238,8 +238,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 Item_NextStep(self);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;

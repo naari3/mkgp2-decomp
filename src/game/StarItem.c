@@ -427,8 +427,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 Item_NextStep(item);
                 return;
             case 2:
-                work->launch = 0;
-                Item_Finish(item);
+                Item_Discard(item, &work->launch);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));

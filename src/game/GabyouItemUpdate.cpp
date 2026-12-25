@@ -156,8 +156,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 item->subStep = 0;
                 break;
             case 2:
-                context->launch = 0;
-                Item_Finish(item);
+                Item_Discard(item, &context->launch);
                 break;
             }
             break;

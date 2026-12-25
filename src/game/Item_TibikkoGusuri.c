@@ -246,8 +246,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
                     Item_NextStep(self);
                     break;
                 case 2:
-                    sub->launch = 0;
-                    Item_Finish(self);
+                    Item_Discard(self, &sub->launch);
                     break;
                 default:
                     Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));

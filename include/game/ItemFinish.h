@@ -15,4 +15,13 @@ static inline void Item_Finish(ItemObject *item)
     item->step = ITEM_STEP_SETUP;
 }
 
+/* A held item that is let go of without being used: clear the pending
+ * launch request (`*launch`, the holder's throw / drop / discard choice)
+ * and end the object. */
+static inline void Item_Discard(ItemObject *item, signed char *launch)
+{
+    *launch = 0;
+    Item_Finish(item);
+}
+
 #endif /* GAME_ITEMFINISH_H */
