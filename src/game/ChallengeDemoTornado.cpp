@@ -134,9 +134,7 @@ void clCGameDemoPC::Draw() {
         DemoScene_BeginDraw(&scene);
         Object_RenderJObjTree(normal, 7);
         KartDriver_RenderTimed(driver, 0, 1);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         Object_RenderJObjTree(obj, 7);
         float t = time;
         unsigned char alpha = 0;

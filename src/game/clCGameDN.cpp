@@ -842,9 +842,7 @@ void clCGameDN::Draw() {
             itemSlot->Draw();
             clItemBoxManager_Draw(ItemBoxManager_Get());
             env->RenderSubsystemPass2_Timed();
-            ItemObjectManager_Render();
-            DrawEffect_TickAndCull();
-            DrawManager_FlushFrame();
+            Scene_DrawItemsAndFlush();
             env->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
             TransitionEffect_RenderPass(ScreenEffect_Get(), 4);

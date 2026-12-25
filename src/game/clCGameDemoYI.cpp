@@ -165,9 +165,7 @@ void clCGameDemoYI::Draw() {
         Object_RenderJObjTree(normal, 7);
         KartDriver_RenderTimed(driver, 0, 1);
         CoinRows_DrawTimed();
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

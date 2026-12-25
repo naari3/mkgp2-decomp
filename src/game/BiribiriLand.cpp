@@ -314,9 +314,7 @@ void clCGamePC::Draw()
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
         BiribiriDrawObstacles(this->obstacles);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         this->environment->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
         TransitionEffect_RenderPass(ScreenEffect_Get(), 4);

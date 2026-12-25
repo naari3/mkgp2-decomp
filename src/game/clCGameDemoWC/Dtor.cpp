@@ -111,9 +111,7 @@ void clCGameDemoWC::Draw()
         Object_RenderJObjTree(this->normal, 7);
         KartDriver_RenderTimed(this->driver, 0, 1);
         this->blossom->Draw();
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         alpha = 0;
         frame = this->frame;
         if (frame < 30.0f)

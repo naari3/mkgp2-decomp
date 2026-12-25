@@ -149,9 +149,7 @@ void clCGameDemoDN::Draw() {
             (*o)->Draw();
         }
         KartDriver_RenderTimed(driver, 0, 1);
-        ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
-        DrawManager_FlushFrame();
+        Scene_DrawItemsAndFlush();
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {
