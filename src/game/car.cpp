@@ -2526,7 +2526,15 @@ static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *
  * natural: unknown; the limit says CmuStateBody is one inline function of
  * more than 1600 estimated nodes (it calls ItemEffectTable::Apply, which
  * the target does not expand, so in the original Apply is either not inline
- * or not visible there). */
+ * or not visible there).
+ * Measured 12-25: without the pragma everything expands when each function
+ * stays under the 512 estimate: a guard step returning 0/1/2 with the item
+ * drop as its own inline, the hit start one level deeper, and CmuUpright's
+ * text in MainUpdate itself with the previous orientation copied by an
+ * inline. 8 lines are then left with the row cursor taken by reference (only
+ * the order of three adds: no copy is coalesced away), or 20 with the copy
+ * function returning the row pointer (the order is right, the cursor is
+ * r27 where the target has r26, coloured after the item id). */
 static inline void CmuUpright(clCarObject *self) {
     float t[16]; CmuMtx b; CmuMtx a2;
     KartMovement *mv = self->movement.p;
