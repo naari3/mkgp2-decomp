@@ -38,6 +38,7 @@
 
 #include "game/types/Bitpack.h"
 
+/* C library functions as this unit calls them: <string.h> is MSL's, which this unit is built without (docs/open_work.md) */
 extern int strcmp(const char *a, const char *b);
 extern void *memset(void *dst, int c, unsigned long n);
 

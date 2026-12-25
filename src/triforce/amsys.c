@@ -99,6 +99,7 @@ typedef struct AmBackupDesc {
 } AmBackupDesc;
 
 
+/* ambackup.h, amcoin.h and amjvs.h type these on their own structs (BackupConfig, CoinConfig, JvsOutCfg), and BackupInit clashes with this unit's descriptor outright (checked 12-25); this unit passes its own AmBackup and buffers. */
 extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
 extern u32 BackupRead(s32 a, AmBackup* bk);
 extern void AmBackup_Shutdown(void);
@@ -114,11 +115,13 @@ extern void AmJvs_SetBaseOutput(void* p);
 extern void AmJvs_Shutdown(void);
 extern s32 AmJvs_Init(void);
 
+/* this unit's own data, defined at the end of the file (where its .bss order puts it) */
 extern AmThread g_amSendThread;
 extern AmThread g_amIrqThread;
 extern AmBackup g_amBackup;
 extern AmSys g_amSys;
 
+/* as the block above: defined at the end of the file */
 extern u32 g_amSysNetRetries;
 extern u32 g_amSysNetWaitTicks;
 extern u8 g_amSysNetChan;

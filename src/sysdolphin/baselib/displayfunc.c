@@ -17,6 +17,7 @@
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 
+/* MSL's float.h declares these int[]; this unit reads them as float */
 extern float __float_epsilon[];
 #undef FLT_EPSILON
 #define FLT_EPSILON (*__float_epsilon)

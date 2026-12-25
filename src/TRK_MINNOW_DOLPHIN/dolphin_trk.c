@@ -1,6 +1,7 @@
 #include "PowerPC_EABI_Support/MetroTRK/trk.h"
 #include "Dolphin/ar.h"
 
+/* a symbol that the linker script defines */
 extern u8 _db_stack_addr[];
 #define EXCEPTIONMASK_ADDR 0x80000044
 

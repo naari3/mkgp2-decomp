@@ -63,6 +63,7 @@ typedef long ptrdiff_t;
 
 local int crc_table_empty = 1;
 local unsigned long FAR crc_table[TBLS][256];
+/* zlib's own forward declaration of a function defined below. */
 local void make_crc_table OF((void));
 #ifdef MAKECRCH
    local void write_table OF((FILE *, const unsigned long FAR *));

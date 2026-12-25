@@ -10,6 +10,7 @@
 #include "triforce/jvsio_access.h"
 #include <triforce/jvsio_packet_private.h>
 
+/* this unit's own buffers, 32-byte aligned for DMA */
 SHARED_BSS JvsCmd cmd __attribute__((aligned(32)));
 SHARED_BSS JvsTx tx;
 

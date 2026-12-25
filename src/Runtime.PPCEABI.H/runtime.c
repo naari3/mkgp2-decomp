@@ -30,6 +30,7 @@ ASM void __cvt_sll_flt(void);
 ASM void __cvt_ull_flt(void);
 ASM void __cvt_dbl_usll(void);
 
+/* The entry points of the asm save and restore sequences below: an `entry` label needs its name declared as a function first. */
 void SAVE_FPR(14)(void);
 void SAVE_FPR(15)(void);
 void SAVE_FPR(16)(void);
@@ -48,7 +49,6 @@ void SAVE_FPR(28)(void);
 void SAVE_FPR(29)(void);
 void SAVE_FPR(30)(void);
 void SAVE_FPR(31)(void);
-
 void RESTORE_FPR(14)(void);
 void RESTORE_FPR(15)(void);
 void RESTORE_FPR(16)(void);
@@ -67,7 +67,6 @@ void RESTORE_FPR(28)(void);
 void RESTORE_FPR(29)(void);
 void RESTORE_FPR(30)(void);
 void RESTORE_FPR(31)(void);
-
 void SAVE_GPR(14)(void);
 void SAVE_GPR(15)(void);
 void SAVE_GPR(16)(void);
@@ -86,7 +85,6 @@ void SAVE_GPR(28)(void);
 void SAVE_GPR(29)(void);
 void SAVE_GPR(30)(void);
 void SAVE_GPR(31)(void);
-
 void RESTORE_GPR(14)(void);
 void RESTORE_GPR(15)(void);
 void RESTORE_GPR(16)(void);

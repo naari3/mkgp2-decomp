@@ -123,6 +123,7 @@ static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
     (_sb = (SubBlock*)((char*)(ths) + 16)),                                                        \
         SubBlock_is_free(_sb) && SubBlock_size(_sb) == Block_size((ths)) - 24
 
+/* the platform hooks the allocator calls (GCN_mem_alloc.c); MSL's pool_alloc.h, which declares them, is not on this unit's include path */
 void* __sys_alloc(unsigned long size);
 void __sys_free(void* ptr);
 

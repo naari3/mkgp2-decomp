@@ -6,7 +6,6 @@
 
 #include "triforce/dvdlow_private.h"
 
-extern BOOL __OSInIPL;
 
 static u32 KeyReady = TRUE;
 static BOOL KeyDone0;

@@ -15,9 +15,7 @@
  * pad at +0x00 just to fix the 8-byte stride.
  */
 
-#include "game/types/ClRomEntry.h"
-
-extern struct ClRomEntry g_clRomTable[40];
+#include "game/ClRomTable_PurgeAll.h"
 
 void SoundChannels_ClearAll(void) {
     g_clRomTable[0].path = (void *)0;

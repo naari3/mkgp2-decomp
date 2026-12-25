@@ -1,3 +1,4 @@
+/* The startup code includes no SDK or MSL header (only the linker symbols), so what it calls is declared here; memcpy and memset as void, since it ignores their results. */
 extern void __init_hardware(void);
 extern void DBInit(void);
 extern void OSInit(void);
@@ -12,6 +13,7 @@ extern void __flush_cache(void *addr, unsigned long size);
 
 #include "PowerPC_EABI_Support/Runtime/__ppc_eabi_linker.h"
 
+/* as above */
 extern void OSResetSystem(int reset, unsigned long reset_code, int force_menu);
 extern unsigned char Debug_BBA;
 
