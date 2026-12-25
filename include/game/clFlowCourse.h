@@ -40,6 +40,21 @@ struct clFlowCourse : clFlowProcess {
         STATE_SCROLL_NEXT = 98, /* to the second page */
         STATE_SCROLL_PREV = 99
     };
+    /* CourseSlot::state (SetRowState, AdvanceRow). Each state plays the
+     * row animation of the same number; when an animation ends, APPEAR
+     * moves on to IDLE and CHOSEN to SELECTED, while LEAVE and DISMISS
+     * free the sprite. IDLE can be set on an empty row; APPEAR only on an
+     * empty one, every other state only on a shown one. */
+    enum RowState {
+        ROW_NONE = 0,
+        ROW_APPEAR = 1,
+        ROW_SELECTED = 2,   /* under the cursor */
+        ROW_CHOSEN = 3,
+        ROW_LEAVE = 4,      /* the chosen row leaves with the screen */
+        ROW_IDLE = 5,
+        ROW_UNSELECTED = 6, /* the cursor left it */
+        ROW_DISMISS = 7     /* another row was chosen: goes away */
+    };
     unsigned char decided, advance, exiting, pad07;  /* decided: leave to the default next flow */
     int selection, state, timer;
     float scrollX, timeLeft;
