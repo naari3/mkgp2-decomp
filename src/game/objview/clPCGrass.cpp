@@ -52,7 +52,7 @@ clPCGrass::~clPCGrass() {
     }
 }
 extern "C" void __assert(char *, int, char *);
-extern "C" void HSD_JObjSetMtxDirtySub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 
 static inline HSD_JObj *Child(HSD_JObj *j) { if (j == 0) return 0; return j->child; }

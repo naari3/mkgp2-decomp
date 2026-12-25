@@ -322,11 +322,9 @@ extern void HSD_LObjAddCurrent(void *rt);
 extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
 extern void __assert(char *file, int line, char *expr);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
 #include "game/clGame.h"
-extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
-extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 
 
 }
@@ -355,8 +353,6 @@ typedef struct KPStrings {
 } KPStrings;
 
 extern int sprintf(char *buf, const char *fmt, ...);
-extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned). The ctor addresses everything
  * from the section start, so the tables it reads are statics. */

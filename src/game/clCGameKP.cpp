@@ -42,7 +42,7 @@ extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGame.h"
-extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 #include "game/KartItemRender.h"
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
@@ -62,8 +62,6 @@ extern void HSD_StateInvalidate(int);
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 struct InputManager;
-extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
-extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 #include "game/cmd.h"
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
@@ -86,8 +84,6 @@ extern InputState *g_pInputState;
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
-extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
-extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
 extern float Saturate_Double(float, float, float);
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern float Vec3_Dot(Vec3 *, Vec3 *);
@@ -102,7 +98,6 @@ int g_koopaFireballCooldown;
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
-void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"

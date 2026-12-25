@@ -14,8 +14,7 @@ void __assert(char *, int, char *);
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
 #include "game/Debug.h"
-void HSD_JObjClearFlagsAll(HSD_JObj *, int);
-void HSD_JObjSetFlagsAll(HSD_JObj *, int);
+#include "sysdolphin/baselib/jobj.h"
 }
 
 #include "game/JObjInline.h"
