@@ -71,14 +71,7 @@ struct DrawEffect;
 extern void EffectVfx7F_PulseFan_Tick(struct DrawEffect *);
 extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, struct ItemObject *self, float *time);
-#ifdef __MWERKS__
-extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *anchor, float a, float b, int timer);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_OrbitAnchorKart(struct ItemObject *, Vec *, int, float, float);
-static inline int Item_OrbitAnchorKart_Reordered(void *self, Vec *anchor, float a, float b, int timer) { return Item_OrbitAnchorKart(self, anchor, timer, a, b); }
-#define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
-#endif
+extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void Matrix4_Identity(Mtx44 m);
 extern void Mtx44_Scale_Uniform(float scale, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
@@ -568,8 +561,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_DecayVelocityScalar(self, 1.5f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, 0.26179934f, 0.26179934f,
-                             sub->timers[0]) != 0) {
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
 }

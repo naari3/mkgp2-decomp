@@ -28,8 +28,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
-static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
-#define GetSpawnPosition GetSpawnPosition_Reordered
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
@@ -55,14 +53,7 @@ extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 #include "game/ItemPlaceSprite.h"
 extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
-#ifdef __MWERKS__
-extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern int Item_OrbitAnchorKart(struct ItemObject *, float *, int, float, float);
-static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self, float *offset, int timer) { return Item_OrbitAnchorKart(self, offset, timer, k1, k2); }
-#define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
-#endif
+extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
@@ -80,7 +71,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
                                 &self->hitBy->position);
@@ -91,8 +82,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
-    code = Item_OrbitAnchorKart(0.26179934f, 0.26179934f, self, &sub->anchor.x,
-                                (int)sub->timers[0]);
+    code = Item_OrbitAnchorKart(self, &sub->anchor, (int)sub->timers[0], 0.26179934f, 0.26179934f);
     if (code != 0) {
         Item_Finish(self);
     }
@@ -104,7 +94,7 @@ static void ShellItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
