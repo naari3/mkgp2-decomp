@@ -400,7 +400,8 @@ public:
     float yaw;
     float pitch;
     float dist;
-    int mode;
+    enum Mode { MODE_MOVE_ALL, MODE_MOVE_TARGET, MODE_MOVE_START, MODE_MOVE_END, MODE_TEST };
+    int mode; /* the viewer mode the overlay names (Draw) */
     int savedMode;
     Vec3 saved;
     float t;
@@ -1277,7 +1278,7 @@ void clHidaka_test02::UpdateCamera()
         OrbitOffset(&this->target, this, this->dist);
         Vec3_Add_DestFirst(&this->target, &this->pos, &this->target);
         this->obj = new clNormal3D(g_itemDescriptorTable[14].model, 1);
-        this->mode = 0;
+        this->mode = MODE_MOVE_ALL;
         Vec3_Copy(&this->c, &this->target);
         Vec3_Copy(&this->a, &this->pos);
         Vec3_Copy(&this->b, &this->pos);
@@ -1286,10 +1287,10 @@ void clHidaka_test02::UpdateCamera()
     }
     if (this->next) {
         this->mode = (this->mode + 1) % 4;
-        if (this->mode == 2) {
+        if (this->mode == MODE_MOVE_START) {
             Vec3_Copy(&this->pos, &this->a);
         }
-        if (this->mode == 3) {
+        if (this->mode == MODE_MOVE_END) {
             Vec3_Copy(&this->pos, &this->b);
         }
         this->yaw = Vec3_HorizontalYawTo(&this->pos, &this->target);
@@ -1297,7 +1298,7 @@ void clHidaka_test02::UpdateCamera()
         this->dist = Vec3_DistanceSqrt(&this->pos, &this->target);
     }
     switch (this->mode) {
-    case 0: {
+    case MODE_MOVE_ALL: {
         int changed = TurnYawPitch(this);
         if (0.1f < this->zoomP || 0.1f < this->zoomN) {
             Vec3 v;
@@ -1317,7 +1318,7 @@ void clHidaka_test02::UpdateCamera()
         }
         break;
     }
-    case 1: {
+    case MODE_MOVE_TARGET: {
         int changed = Zoom(this, TurnYawPitch(this));
         if (changed) {
             Vec3 v;
@@ -1327,14 +1328,14 @@ void clHidaka_test02::UpdateCamera()
         }
         break;
     }
-    case 2:
-    case 3: {
+    case MODE_MOVE_START:
+    case MODE_MOVE_END: {
         int changed = Zoom(this, TurnYawPitch(this));
         if (changed) {
             Vec3 v;
             OrbitOffset(&v, this, this->dist);
             Vec3_Subtract_DestFirst(&this->pos, &this->target, &v);
-            if (this->mode == 2) {
+            if (this->mode == MODE_MOVE_START) {
                 Vec3_Copy(&this->a, &this->pos);
             } else {
                 Vec3_Copy(&this->b, &this->pos);
@@ -1342,7 +1343,7 @@ void clHidaka_test02::UpdateCamera()
         }
         break;
     }
-    case 4: {
+    case MODE_TEST: {
         LerpPos(this, this->b, this->a);
         this->t += 0.008333334f;
         if (1.0f < this->t) {
@@ -1352,28 +1353,28 @@ void clHidaka_test02::UpdateCamera()
         break;
     }
     }
-    if (this->mode != 4 && this->save) {
+    if (this->mode != MODE_TEST && this->save) {
         this->savedMode = this->mode;
         Vec3_Copy(&this->saved, &this->pos);
-        this->mode = 4;
+        this->mode = MODE_TEST;
         this->t = 0.0f;
     }
     row = 0;
     OverlayText(2, 0, row++, "[viewer]");
     switch (this->mode) {
-    case 0:
+    case MODE_MOVE_ALL:
         OverlayText(2, 0, row++, "move all");
         break;
-    case 1:
+    case MODE_MOVE_TARGET:
         OverlayText(2, 0, row++, "move target_pos");
         break;
-    case 2:
+    case MODE_MOVE_START:
         OverlayText(2, 0, row++, "move start_pos");
         break;
-    case 3:
+    case MODE_MOVE_END:
         OverlayText(2, 0, row++, "move end_pos");
         break;
-    case 4:
+    case MODE_TEST:
         OverlayText(2, 0, row++, "test");
         break;
     }
