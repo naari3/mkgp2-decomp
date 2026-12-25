@@ -1,9 +1,9 @@
 /*
  * bitpack: schema-driven bitstream packer.
  *
- * Layout of the bitpack context (param_1 in Ghidra; 0x18 bytes wide):
+ * Layout of the bitpack context (struct Bitpack, 0x18 bytes wide):
  *   0x00  void *schema      schema entry table, 0x10 bytes / entry
- *                            +0x00  tag (u32, fed to FUN_80278FD8 for match)
+ *                            +0x00  name (const char *, compared with strcmp)
  *                            +0x04  bit-width per slot
  *                            +0x08  slot count
  *                            +0x0C  per-entry bit offset (filled by init)
