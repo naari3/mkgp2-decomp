@@ -59,7 +59,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         expired = 0;
         multiple = g_backupData.coin;
         confirmed = 0;
-        CreditMgr_SetActiveSlot(1);
+        CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     }
     virtual ~clCSPartsYNWindowNR();
     virtual bool IsReady() {
@@ -225,12 +225,12 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
         }
         CupRoundTable_Destroy();
     }
-    CreditMgr_SetActiveSlot(1);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     InitRumbleController(1);
 }
 void clCSSceneNextRace::Destroy() { delete this; }
 clCSPartsYNWindowNR::~clCSPartsYNWindowNR() {
-    CreditMgr_SetActiveSlot(0);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
 }
 clCSSceneNextRace::~clCSSceneNextRace() {
     SpriteHandle_ResetAll();
