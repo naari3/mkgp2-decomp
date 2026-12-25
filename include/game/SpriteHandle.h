@@ -22,12 +22,24 @@ unsigned char SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_ResetAll(void);
-#ifndef SPRITEHANDLE_OWNER
-/* The callers pass an int (no truncation at the call); the definition
+#if defined(SPRITEHANDLE_ACTIVE_UCHAR)
+/* KartAlertPanel and Sprite.cpp truncate the flag at the call, as the
+ * definition's unsigned char asks; they define SPRITEHANDLE_ACTIVE_UCHAR. */
+void SpriteHandle_SetActiveFlag(int sprite, unsigned char active);
+#elif !defined(SPRITEHANDLE_OWNER)
+/* The other callers pass an int (no truncation at the call); the definition
  * takes unsigned char. SpriteHandle.cpp defines SPRITEHANDLE_OWNER. */
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 #endif
+#ifdef SPRITEHANDLE_ALPHA_INT
+/* The callers that pass the alpha as an int (no truncation at the call:
+ * KartAlertPanel, Sprite.cpp, clFlowRoulette, ResultFx, ...) define
+ * SPRITEHANDLE_ALPHA_INT; clCrsDisp, HudManager, SpeedHud and ItemBanner
+ * truncate, as the definition's unsigned char asks. Both forms are in the binary. */
+void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
+#else
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
+#endif
 void SpriteHandle_SetPos(int sprite, float x, float y);
 void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
 void SpriteHandle_SetScale(int sprite, float sx, float sy);
