@@ -7103,6 +7103,27 @@ before), then tools/fix_at_keys.py on the users and a full link:
   (game/DrawEffectSlotInline.h), 11 of 11; `ItemEffectBus_HasFlag`
   (game/ItemEffectBusInline.h) for the has_flag copies of DrawEffectKartFx
   and ItemObject_Teresa (car.cpp has a third).
+- 04:30Z: `Item_FaceVelocityOffTrack(item)` (game/ItemMotionInline.h), 32
+  places; one header each for the file-local copies of `IsIdleInput`
+  (game/ChallengeInput.h `Input_IsIdle`), `SetPos` on a Sprite
+  (game/SpritePosInline.h `Sprite_SetPos`), `PackColor` with int arguments
+  (game/ColorPack.h `Color_PackRGBA`), `ItemAlias_FindSource`
+  (game/ItemAliasInline.h) and `DegToRad` (game/DegToRad.h);
+  ItemEffectBus_HasFlag also took RaceVoice's HasFlag and KartAlertPanel's
+  TestFlag; clCSSceneAttract uses game/JObjInline.h.
+- The clCGame* scenes share `RaceGame_ReleaseManagers()`
+  (game/RaceGameTeardown.h, 8 units) and `RaceGame_StartRace()`
+  (game/RaceGameSetup.h, 7 units). The units declare the called functions
+  with different types (int or void returns, unsigned char or int
+  flags), so these headers declare nothing and are included after the
+  unit's declarations, just before the function that uses them. Passing
+  the camera to fold `SetActiveCamera(0, shadow); g_raceCamera = shadow;`
+  as well changes every unit (the member is read again after the call).
+- Left: clDNStartDino's jobj inlines assert with the lbl_806DB574 strings
+  of an autodata unit (a literal adds a string); mapeffect's
+  JObjSetupMatrix has no assert; Draw2D's PackColor takes unsigned char;
+  the two `Item_TickFallFade` copies use different fields; WrapAngle,
+  Clamp, Lerp, InRect and Dot copies differ in shape.
 - The file-local `int GetChara() { return g_characterId; }` (clCGameDK,
   clCGameMR, clCGameDN), `KartVariant_Get` (TaMode_FrameUpdate) and
   `TA_kart` / `TA_chara` (clCSSceneAccoladeTA) are not removable: with
