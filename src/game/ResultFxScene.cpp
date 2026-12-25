@@ -92,7 +92,7 @@ static inline float Lerp(float a, float b, float r) {
 #include "game/types/clCSPartsConquer.h"
 
 void clCSPartsConquer::Stop() {
-    if (state >= 0 && state != 6 && state >= 2 && state < 4) {
+    if (state >= STATE_GROW && state != STATE_DONE_6 && state >= STATE_TO_SLOT && state < STATE_FADE) {
         trophy->Draw();
     }
 }
@@ -117,12 +117,12 @@ void clCSPartsConquer::Update() {
     float r;
     int i;
 
-    if (state < 0) {
+    if (state < STATE_GROW) {
         return;
     }
     ResCtrl rc;
     switch (state) {
-    case 0:
+    case STATE_GROW:
         if (t <= 18.0f) {
             s = (t / 18.0f) * (1.1f * s_cupScale[slot]);
         } else {
@@ -134,40 +134,40 @@ void clCSPartsConquer::Update() {
         anims[3]->sprite->alpha = u;
         anims[4]->sprite->alpha = u;
         if (22.0f == t) {
-            state = 1;
+            state = STATE_SPIN;
             t = 0.0f;
         }
         break;
-    case 1:
+    case STATE_SPIN:
         trophy->SetRotationY(0.017453292f * (3.0f * t));
         if (t >= 360.0f) {
-            state = 2;
+            state = STATE_TO_SLOT;
             t = 0.0f;
         }
         break;
-    case 2:
+    case STATE_TO_SLOT:
         anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
         r = t / 30.0f;
         sc = (1.0f - r) * s_cupScale[slot];
         trophy->SetScreenPos(Lerp(320.0f, pos.x, r), Lerp(300.0f, pos.y, r));
         trophy->SetScale(sc, sc, sc);
         if (t >= 30.0f) {
-            state = 3;
+            state = STATE_STAMP;
             t = 0.0f;
             SpriteGroup_CreateOrInit(&anims[2], &sResultSceneMarkerId, 0, pos.x, pos.y);
             anims[2]->SetAnimParamCached(0x1EA2, s_cupParam[slot][frameOff]);
             anims[2]->SetAnimParamCached(0x1EAA, s_cupParam[slot][frameOn]);
         }
         break;
-    case 3:
+    case STATE_STAMP:
         if (!anims[2]->sprite->IsPlaying()) {
             anims[1]->SetAnimParamCached(s_cupParam[slot][frameOff], s_cupParam[slot][frameOn]);
             t = 0.0f;
-            state = 4;
+            state = STATE_FADE;
             SpriteAnimHandle_Flush(anims[2]);
         }
         break;
-    case 4:
+    case STATE_FADE:
         if (t > 70.0f) {
             u = 1.0f - (t - 70.0f) / 10.0f;
             anims[1]->sprite->alpha = u;
@@ -183,7 +183,7 @@ void clCSPartsConquer::Update() {
                     anims[i] = 0;
                 }
             }
-            state = -1;
+            state = STATE_DONE;
         }
         break;
     }
@@ -203,7 +203,7 @@ void clCSPartsConquer::Update() {
 }
 
 unsigned char clCSPartsConquer::IsDone() {
-    if (state < 0 || state == 6) {
+    if (state < STATE_GROW || state == STATE_DONE_6) {
         return 1;
     }
     return 0;
@@ -235,7 +235,7 @@ clCSPartsConquer::clCSPartsConquer() {
     int need;
     int i;
 
-    state = -1;
+    state = STATE_DONE;
     t = 0.0f;
     cupTextId = -1;
     slot = -1;
@@ -272,7 +272,7 @@ clCSPartsConquer::clCSPartsConquer() {
     trophy->SetScreenPos(320.0f, 300.0f);
     trophy->SetScale(0.0f, 0.0f, 0.0f);
     trophy->SetColor(1.17f, 1.17f, 1.17f, 1.0f);
-    state = 0;
+    state = STATE_GROW;
     t = 0.0f;
     for (i = 0; i < 5; i++) {
         anims[i] = 0;
