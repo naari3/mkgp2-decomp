@@ -115,20 +115,20 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     Vec3 to;
     float dist;
     float dot;
-    int a;
-    int b;
+    int point;
+    int prev;
 
     if (path->points == 0) {
         return (-1.0f);
     }
-    a = PathCursor_Wrap(path, step);
-    b = PathCursor_Wrap(path, step - 1);
-    dir.x = path->points[b].x - path->points[a].x;
+    point = PathCursor_Wrap(path, step);
+    prev = PathCursor_Wrap(path, step - 1);
+    dir.x = path->points[prev].x - path->points[point].x;
     dir.y = 0.0f;
-    dir.z = path->points[b].z - path->points[a].z;
-    to.x = x - path->points[a].x;
+    dir.z = path->points[prev].z - path->points[point].z;
+    to.x = x - path->points[point].x;
     to.y = 0.0f;
-    to.z = z - path->points[a].z;
+    to.z = z - path->points[point].z;
     dist = Vec3_Magnitude(&to);
     Vec3_Normalize(&dir, &dir);
     Vec3_Normalize(&to, &to);
