@@ -2712,6 +2712,8 @@ parameter, and the parameter is reassigned once (`index = f(index)`).
 
 ## 96. Epilogue restores in the wrong order, everything else equal: the last block must be scheduled again after register allocation (fn_801D7610, 99.94 -> 100, fakematch, 11-10)
 
+(12-25: solved without a mark, the clears are a nested loop over cupRank[3][8]; docs/thread_tips.md, "An unrolled run of clears before a wrong epilogue order".)
+
 Target epilogue `lwz r31; lwz r0; lwz r30`, ours `lwz r31; lwz r30; lwz r0`.
 `mwsched.py resched` said the diff disappears when the last block is scheduled
 again after register allocation (mwcc_internals "Post-RA scheduler": a block

@@ -713,8 +713,15 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     if (applyVolume == 1) {
         SetCardUse(data->volumeFlag);
     }
-    for (i = 0; i < 0x30; i++) {
-        data->gpResult[0][i] = 0;
+    for (int cup = 0; cup < 6; cup++) {
+        for (int slot = 0; slot < 4; slot++) {
+            data->gpResult[cup][slot] = 0;
+        }
+    }
+    for (int cup = 0; cup < 6; cup++) {
+        for (int slot = 0; slot < 4; slot++) {
+            data->gpRule[cup][slot] = 0;
+        }
     }
     data->playSundayCount = 0;
     data->playCount = 0;
@@ -723,27 +730,5 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     data->uraReset = data->ura;
     data->byte198 = 0;
     data->byte17F = 0;
-    /* fakematch: testing the unrolled loop's final count makes MWCC
-     * reschedule the restores and load LR before r31 and r30.
-     * natural: fall through after clearing byte17F.
-     * Tried 12-24 (lane 2), none loads LR first (two keep the natural order,
-     * two move more): `unsigned int i`, an explicit `return;`, byte17F
-     * cleared before byte198, the 0x30 loop through an `unsigned char *` cast;
-     * returning the gpResult pointer (PlayerData::Reset's form) makes the
-     * zero r4 and still restores before LR.
-     * 12-25 (lane 2, tools/helpers/formclimb.py, 6912 forms): const `data`
-     * and `applyVolume`, the 0x30 loop as int / unsigned / byte pointer /
-     * flat index, the name loop as memset, getItemList by i / j / unsigned j,
-     * the first memset moved, the last three stores reordered, `!= 0` for
-     * applyVolume, an explicit return: none below these 2 lines.
-     * 12-25 (fable thread): what counts is a branch to the end that the code
-     * generator removes late. `if (!data) return;` at the end gives the
-     * order too, but leaves its compare (1 line). Folded earlier, so without
-     * effect: empty loops, `if (applyVolume) {}`, an empty switch, the last
-     * stores in an inline, a dead instruction for a second scheduling pass;
-     * the 0x30 loop as the last statement moves the stores. */
-    if (i == sizeof(data->gpResult) * 2) {
-        return;
-    }
 }
 }

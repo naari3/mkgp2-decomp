@@ -7472,6 +7472,57 @@ has no effect.
   second for a 300 line one). Use it before formclimb when the function does
   not depend on what comes before it in the file.
 
+- 12-25 11:45Z: a natural source of such a dead instruction is an array
+  cleared by nested loops, see the next section. Two of the four functions
+  with this sign (PlayerData::Reset, CardData_InitDefaults) were that.
+
+## An unrolled run of clears before a wrong epilogue order: nested loops (12-25 11:45Z, fable thread)
+
+PlayerData::Reset and CardData_InitDefaults had every instruction right and
+only the restores (`lwz r31` / `lwz r0` / `lwz r30`) in another order. Both
+match when the run of `stb` before the end is a nested loop over the
+two-dimensional array:
+
+    for (int cc = 0; cc < 3; cc++) {
+        for (int cup = 0; cup < 8; cup++) {
+            this->cupRank[cc][cup] = 0;
+        }
+    }
+
+The compiler unrolls both loops completely. The row offset (`cc * 8`) leaves
+an instruction that only the code generator removes, and that makes it
+schedule the last block a second time. What decides:
+
+- The loop variables have to be new ones (declared in the `for` or in the
+  block). With the function's own `i` and `j`, used by earlier loops, it does
+  not happen (2 lines off).
+- They have to be `int`; `unsigned int` does not do it.
+- A single loop over the flat array, or the stores written out, does not.
+- With two arrays side by side, two nested loops one after the other
+  (gpResult[6][4], then gpRule[6][4]). One loop pair over both arrays gives
+  another order of stores.
+- A length that is not a multiple of the inner one (0x30 bytes from a
+  [6][4] array) says that the run covers two arrays.
+
+So look for runs of equal stores into a two-dimensional array before trying
+statement orders. clCab::Update (loads and compares in the first block) and
+clWarpAutoRun's constructor do not react to nested loops (270 forms).
+
+## The remaining marks by cause (12-25 11:45Z, fable thread)
+
+One mark can fit two rows; it is listed where the last difference is.
+
+| Cause | Marks |
+|---|---|
+| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), PCBCheck (page), RivalRun (search helper), Terrain (height), ThinkBoxCreate (2), TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), PowItem, clGame |
+| Instruction order inside a block | DrawEffectKartFx, clRipple (both: the cursor copy comes after the stack addresses), NamCamFlow (label), PCBCheck (record copy), RivalRun (rubber band), Terrain (penetration pairs) |
+| A statement that leaves no code (second scheduling pass) | WarpDashMgr, VolumeCalibration, KartMovement |
+| Block cut inside a long structure copy | CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine |
+| Address or code shape | acsocket_staging.h, DListUtil, clEnemyRunInterface, clEnemyThink (2) |
+| What gets inlined, and when | CardCreate_Page, car.cpp, clCSResultChallenge, cLNormal3DWrap, clMnYesNoWindow, clNormal3D (draw), csSceneCoinMilage |
+| Function pragma only | EnmyFaceEffect, THPDec (1) |
+| Guessed stand-in or data layout | StrippedHeaderFunction.h, LavaSplash, clCSSceneAccoladeTA (2), clDNBress, clEzMenu, clEzTop |
+
 ## Write the surroundings as functions first (12-25 04:15Z, fable thread)
 
 Five marks on one statement or one helper went away only when the code
