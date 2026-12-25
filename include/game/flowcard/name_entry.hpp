@@ -1,14 +1,200 @@
 #ifndef GAME_FLOWCARD_NAME_ENTRY_HPP
 #define GAME_FLOWCARD_NAME_ENTRY_HPP
 
-/* NameEntry: the name entry screen (the original header; NameEntry::Commit's assert names it). Members are inline: the target has
- * them in a .text group of their own behind clFlowCard's (a header's section
- * under -sym on), each generated behind its first user. Included by
- * game/clFlowCard.cpp after the class definitions. */
+/* NameEntry: the name entry screen (the original header; NameEntry::Commit's
+ * assert names it). clFlowCard.cpp and clCSSceneAccoladeTA.cpp include it: both
+ * have its tables, and the linker keeps the first unit's copies of the inline
+ * members. Under -sym on they are in a .text group of their own behind
+ * clFlowCard's, each generated behind its first user.
+ *
+ * The includer sets up the sprite and menu node classes first
+ * (OwnedSprite, FadeObj; flowcard/menu_input.hpp). */
+#include "game/BootDispatcher.h"
+#include "game/clFlow.h"
+#include "game/Rumble.h"
+#include "game/UISeHelpers.h"
+#include "game/GlyphLookup.h"
+#include "game/types/size_t.h"
+#include "game/types/sjis_word.h"
+#include "game/types/KeyBoard.h"
+#include "game/flowcard/name_tables.h"
 
+inline int KeyBoard::PeekAction() {
+    if (shift == 0) {
+        return ACTION_NONE;
+    }
+    if (group == GROUP_BACK) {
+        return ACTION_BACK;
+    }
+    if (group == GROUP_END) {
+        return ACTION_END;
+    }
+    return g_keyboardPageTargets[page][group];
+}
+
+inline int KeyBoard::TakeAction() {
+    if (shift == 0) {
+        return ACTION_NONE;
+    }
+    shift = 0;
+    if (group == GROUP_BACK) {
+        return ACTION_BACK;
+    }
+    if (group == GROUP_END) {
+        return ACTION_END;
+    }
+    return page = g_keyboardPageTargets[page][group];
+}
+
+inline void KeyBoard::RestoreLayout() {
+    for (int i = 0; i < groups.size(); i++) {
+        groups.at(i) = g_keyboardDefaultGroups[i];
+    }
+}
+
+
+typedef nsMenuUtil::clSpriteNode ResNode;
+
+#include "game/types/NameEntry.h"
+
+static inline int FindCol(const KeyGroup &kg, int dir) {
+    if (dir == 0) {
+        return -1;
+    }
+    if (dir < 0) {
+        for (int i = 0; i < 4; i++) {
+            if (kg.cols[i] != 100) {
+                return kg.cols[i];
+            }
+        }
+    } else if (dir > 0) {
+        for (int i = 3; i > 0; i--) {
+            if (kg.cols[i] != 100) {
+                return kg.cols[i];
+            }
+        }
+    }
+    return -1;
+}
+
+static inline int PickCol(const KeyGroup &kg, const int &col) {
+    for (int i = 0; i < 4; i++) {
+        if (kg.cols[i] == col) {
+            return col;
+        }
+    }
+    return kg.cols[0];
+}
+
+static inline int IsAsciiKeyboard() {
+    return isJapanese() == 0 ? 1 : 0;
+}
+
+struct KanaOut {
+    unsigned short c;
+};
+
+static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out) {
+    int type = -1;
+    if (ch == 0x814A) {
+        type = 0;
+    }
+    if (ch == 0x818B) {
+        type = 1;
+    }
+    if (prev == 0x8162 && type < 0) {
+        *(unsigned short *)out = ch;
+        return 1;
+    }
+    if (type < 0) {
+        *(unsigned short *)out = ch;
+        return 1;
+    }
+    for (int t = 0; t < 4; t++) {
+        for (int i = 0; i < 60; i++) {
+            if (prev == SJIS_WORD(&g_kanaMarkTables[t].chars[i]) && SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]) != 0x8140) {
+                *(unsigned short *)out = SJIS_WORD(&g_kanaMarkTables[t].marks[type][i]);
+                return 0;
+            }
+        }
+    }
+    return -1;
+}
+
+extern "C" {
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
+double sin(double x);
+}
+
+static inline float CardSinF(float x) {
+    return sin(x);
+}
+
+static inline void DrawKeyGroup(KeyBoard &board, int g) {
+    int res;
+    if (g < 3) {
+        res = g_keyboardPageKeySprites[g_keyboardPageTargets[board.page][g]];
+    } else {
+        res = g + 0x190D;
+    }
+    int sel = g == board.group ? 1 : 0;
+    KeyGroup &kg = board.groups.at(g);
+    int n = (bool)sel == true ? 1 : 0;
+    {
+        ResCtrl rc;
+        rc.resId = kg.img[n].res;
+        rc.Show(kg.img[n].x, kg.img[n].y, 1.0f);
+        SpriteHandle_DrawOnce(&rc, 7);
+    }
+    {
+        ResCtrl lc;
+        lc.resId = res;
+        lc.Show(kg.label.x, kg.label.y, 1.0f);
+        SpriteHandle_DrawOnce(&lc, 7);
+    }
+}
+
+static inline void DrawKeyGroups(KeyBoard &board) {
+    int g = 0;
+    if (board.ascii == 0) {
+        g = 2;
+    }
+    for (; (unsigned long)g < (unsigned long)board.groups.size(); g++) {
+        DrawKeyGroup(board, g);
+    }
+}
+
+extern "C" {
+/* The game library copies 16-bit code units on every host. Keep its C symbol
+ * separate from the host CRT's wchar_t overload in this C++ file. */
+#ifdef __MWERKS__
+#define CopyCardWide wcsncpy
+/* MSL's wcsncpy (its <wchar.h> is not on the game units' include path) */
+unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n);
+#elif defined(_MSC_VER) && !defined(__clang__)
+#if defined(_M_IX86)
+#pragma comment(linker, "/alternatename:_CopyCardWide=_wcsncpy")
+#else
+#pragma comment(linker, "/alternatename:CopyCardWide=wcsncpy")
+#endif
+#else
+#define CARD_SYMBOL_TEXT_(x) #x
+#define CARD_SYMBOL_TEXT(x) CARD_SYMBOL_TEXT_(x)
+/* the same function bound to the host CRT's wcsncpy symbol */
+unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n)
+    __asm__(CARD_SYMBOL_TEXT(__USER_LABEL_PREFIX__) "wcsncpy");
+#undef CARD_SYMBOL_TEXT
+#undef CARD_SYMBOL_TEXT_
+#endif
+}
+
+#ifdef FADETRACK_EXTERN_CTOR
 /* ASSUMED place: the target has this constructor at the end of this
  * header's .text, behind NameEntry's constructor. */
 inline FadeTrack::FadeTrack() : speed(0.0f), t(0.0f) {}
+#endif
 
 inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(STATE_OPEN), mode((unsigned char)ascii == 1 ? 0 : 2),
       col(0), row(0), timeLeft(99.0f) {

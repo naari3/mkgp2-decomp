@@ -17,7 +17,6 @@
 #include <vector>
 #include "game/types/size_t.h"
 #include "game/singleton.h"
-#include "game/types/KeyBoard.h"
 #include "game/types/PlayerData.h"
 
 /*
@@ -25,8 +24,6 @@
  * base __vt__16clSceneInterface). Shows the lap time and rank, lets a new record enter
  * its name, then offers the coin continue panel.
  *
- * clCSSceneAccoladeTA.cpp owns the rodata 0x803C5400..0x803C65E0
- * (src/game/clCSSceneAccoladeTA_rodata.inc, then the compiler's literal pool).
  */
 
 extern "C++" {
@@ -145,57 +142,7 @@ struct RecName {
 struct ItemDisplay;
 
 extern "C" {
-extern const float lbl_806DB064[2];
-extern const float lbl_806DB06C[2];
-extern const float lbl_806DB074;
-extern const float lbl_806DB078;
-extern const float lbl_806DB07C;
-extern const float lbl_806DB084;
-extern const float lbl_806DB08C;
-extern const float lbl_806DB090;
-extern const float lbl_806DB094;
-extern const float lbl_806DB098;
-extern const float lbl_806DB09C;
-extern const float lbl_806DB0A0;
-extern const float lbl_806DB0A4;
-extern const float lbl_806DB0A8;
-extern const float lbl_806DB0AC;
-extern const float lbl_806DB0B0;
-extern const float lbl_806DB0B4;
-extern const float lbl_806DB0B8;
-extern const float lbl_806DB0C8;
-extern const float lbl_806DB0CC;
-extern const float lbl_806DB0D0;
-extern const float lbl_806DB0D4;
-extern const float lbl_806DB0D8;
-extern const float lbl_806DB0DC;
-extern const float lbl_806DB0E0;
-extern const float lbl_806DB0E4;
-extern const float lbl_806DB0E8;
-extern const float lbl_806DB0EC;
-extern const float lbl_806DB0F0;
-extern const float lbl_806DB0F4;
-extern const float lbl_806DB0FC;
-extern const float lbl_806DB100;
-extern const float lbl_806DB104;
-extern const float lbl_806DB108;
-extern const float lbl_806DB110;
-extern const float lbl_806DB114;
-extern const float lbl_806DB118;
-extern const float lbl_806DB11C;
-extern const float lbl_806DB120;
-extern const float lbl_806DB124;
-extern const float lbl_806DB128;
-extern const float lbl_806DB12C;
-extern const float lbl_806DB130;
-extern const float lbl_806DB134;
-extern const float lbl_806DB140;
-extern const float lbl_806DB144;
-extern const float lbl_806DB148;
-extern const float lbl_806DB158;
 #include "game/MenuInput.h"
-extern char lbl_806DB088[4];
-extern char lbl_806DB138[8];
 extern TaEntry g_taRaceRecord;
 #include "game/clFlowItem.h"
 #include "game/types/FlashFx.h"
@@ -230,7 +177,6 @@ float TaRecord_GetTime_Current(int idx);
 RecName *TaRecord_GetEntry_Current(int rank);
 unsigned char has_title_changed(void);
 float Saturate_Double(float x, float lo, float hi);
-unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 }
 
 static inline void SetCourseAnim(Sprite *s, int key, int idx) {
@@ -241,20 +187,7 @@ static inline int IsReverse() {
     return g_reverseRoundFlag == 1;
 }
 
-static inline InputState *GetInput() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
-
-static inline void SetInput(unsigned char en) {
-    InputState *in = GetInput();
-    in->enabled = en;
-    in->held = 0;
-    in->edge = 0;
-}
-
-static inline clTimerDisp *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
-}
+#include "game/flowcard/menu_input.hpp"
 
 /* NameEntry's sprite owner. clFlowCard.cpp uses std::auto_ptr<Sprite>; here
  * the inlined ~NameEntry needs Own<Sprite>: with auto_ptr the destructor's
@@ -323,58 +256,20 @@ struct Blink {
     }
 };
 
-#define FADETRACK_ZERO lbl_806DB074
-#define FADETRACK_ONE lbl_806DB07C
 #include "game/types/FadeTrack.h"
 
 /* The menu rows are nsMenuUtil::clMenuNode (keyed in game/clCSPartsTARanking.cpp). */
-#define MENUNODE_FRAME_DT lbl_806DB0E4
+#define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
-/* After clMenuNode is complete: ~NameEntry deletes its nodes through the
- * virtual destructor. */
-#include "game/types/NameEntry.h"
+#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
+#include "game/types/nsMenuUtilNodes.h"
+#define NSMENUUTIL_STRINGNODE_INLINE
+#include "game/types/nsMenuUtilStringNode.h"
+typedef nsMenuUtil::clStringNode TextNode;
+#include "game/flowcard/name_entry.hpp"
 
-struct FadeText : FadeObj {
-    TextSprite text;
-    int layer;
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    float scale;
-    FadeText(const unsigned short *s, float x) : FadeObj(0, 20) {
-        tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
-        tracks[4].Set(x, x, lbl_806DB07C);
-        text.font = 1;
-        TexMgr_SetAlign(text.tm(), 1);
-        TexMgr_SetTextureW(&text, s);
-        TexMgr_ApplyAlign(text.tm());
-        r = 0xFF;
-        g = 0xFF;
-        b = 0xFF;
-        scale = lbl_806DB07C;
-        layer = 7;
-    }
-    FadeText(const char *s, float x) : FadeObj(0, 20) {
-        tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
-        tracks[4].Set(x, x, lbl_806DB07C);
-        text.font = 1;
-        TexMgr_SetAlign(text.tm(), 1);
-        TexMgr_SetTexture(text.tm(), s);
-        TexMgr_ApplyAlign(text.tm());
-        r = 0xFF;
-        g = 0xFF;
-        b = 0xFF;
-        scale = lbl_806DB07C;
-        layer = 7;
-    }
-    virtual void _keyT();
-    void SetSpacing(float sp) {
-        text.advance = sp;
-        TexMgr_ApplyAlign(text.tm());
-    }
-};
 
 /* Coin continue panel (0x1C bytes). */
 struct CoinContinue {

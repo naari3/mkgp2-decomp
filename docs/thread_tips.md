@@ -7755,7 +7755,7 @@ One mark can fit two rows; it is listed where the last difference is.
 | Address or code shape | acsocket_staging.h, DListUtil, clEnemyRunInterface, clEnemyThink (2) |
 | What gets inlined, and when | CardCreate_Page, car.cpp, clCSResultChallenge, cLNormal3DWrap, clMnYesNoWindow, clNormal3D (draw), csSceneCoinMilage |
 | Function pragma only | EnmyFaceEffect, THPDec (1) |
-| Guessed stand-in or data layout | StrippedHeaderFunction.h, LavaSplash, clCSSceneAccoladeTA (2), clDNBress, clEzMenu, clEzTop |
+| Guessed stand-in or data layout | StrippedHeaderFunction.h, LavaSplash, clDNBress, clEzMenu, clEzTop |
 
 ## Write the surroundings as functions first (12-25 04:15Z, fable thread)
 
@@ -12890,3 +12890,31 @@ What else it took, each found by reading one remaining difference:
   order that hand-written locals could not.
 
 Earlier sections that call car.cpp's order unsolved are overtaken by this one.
+
+## clCSSceneAccoladeTA: the pool stand-ins go once the name entry header is shared
+
+2026-12-25 (fable thread). The unit had two never-called functions that put
+literals into `.rodata` / `.sdata2`, a table `.inc` and an autodata pool file.
+All four are gone; the unit owns `.sdata2` 0x806DB018-0x806DB188.
+
+- clFlowCard and this unit include one header set: game/flowcard/
+  name_entry.hpp (members), name_tables.h (static key tables),
+  menu_input.hpp. The weak NameEntry and KeyBoard functions generated here
+  are dropped by the linker, but their literals stay: they are the pool
+  entries no code of the unit reads.
+- `FadeText` was nsMenuUtil::clStringNode with a delay of 20. The class has
+  two constructors: a Shift-JIS line (TexMgr_SetTextureW) and a plain string
+  (TexMgr_SetTexture).
+- A unit that sees NameEntry but has no key tables (CardSetupFlowDraw) must
+  not include name_tables.h: static tables in a header are emitted even when
+  unused, and add an initializer. So the KeyBoard members that read them are
+  declared in KeyBoard.h and defined in name_entry.hpp.
+- extab_padding is consumed entry by entry, before the linker drops the weak
+  copies: a new weak function with a padded entry ahead of the kept one needs
+  one more pair in configure.py.
+- `x / 8.0f` and `x * 0.125f` give the same pool value and nearly the same
+  code; the register of the int-to-float constant tells them apart (here the
+  division).
+- Changing a header shifts the `@N` keys of every unit that includes it. For a
+  unit with `extern:` / `global:` entries in tools/extab_user_renames.json,
+  shift those keys by hand; do not regenerate them from the target object.
