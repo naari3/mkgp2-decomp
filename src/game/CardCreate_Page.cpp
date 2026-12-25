@@ -1543,7 +1543,6 @@ extern "C"{
 extern Sprite *g_testModeSprite;
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
-void SpriteHandle_DrawAllLayersThunk1(void);
 }
 class CameraImage {
   public:

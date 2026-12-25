@@ -38,7 +38,6 @@ extern void CardName_ReleaseTexture();
 #include "game/CoinMilage.h"
 #include "game/Debug.h"
 extern unsigned long strlen(const char *);
-void clCSResultChallenge_Load(void);
 
 }
 
