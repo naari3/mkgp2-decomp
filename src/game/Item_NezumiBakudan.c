@@ -30,7 +30,7 @@ extern "C" {
 
 #include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSpawn.h"
-extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
+extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -168,14 +168,14 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 #ifdef __MWERKS__
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec pos, float scale, float alpha);
+extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, float, float);
 static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *self, Vec pos, float scale, float alpha) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(self, &pos, scale, alpha); }
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
-extern void Effect_Burst_Res8F_Update(struct DrawEffect *);
+extern void Effect_Burst_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
 {

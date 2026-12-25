@@ -398,7 +398,7 @@ struct DrawEffect;
 extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec *, float, float);
+#include "game/DrawEffectItemFx.h"
 static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(struct DrawEffect *self, Vec origin, float speed, float alpha) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(self, &origin, speed, alpha); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif

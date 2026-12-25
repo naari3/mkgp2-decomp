@@ -90,7 +90,7 @@ struct InputManager;
 #include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
 #include "game/PathCursor.h"
-extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+#include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Update(&eye, &at); }

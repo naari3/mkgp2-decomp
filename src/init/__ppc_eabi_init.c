@@ -34,7 +34,6 @@ loop:
     blr
 }
 
-#pragma peephole off
 
 typedef void (*voidfunctionptr)(void);
 

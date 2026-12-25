@@ -16,28 +16,22 @@
 
 #include "game/ItemTracker.h"
 struct Vec;
-extern void Item_BendVelocityByGroundProbe(struct Vec *vel, const struct Vec *pos, float yaw, float k1, float k2);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_NEAREST_BY_VALUE
+#endif
+#include "game/Item.h"
 #include "game/ItemObjectManager.h"
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 struct KartDriver;
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSpriteFx.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
+extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag) { SoundMgr_PlaySE_Positional(se, (float *)&pos, flag); }
-extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
-extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 #include "game/clGame.h"
 
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
@@ -198,8 +192,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->homing = 0;
         localVel = self->velocity;
         localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                        (float *)&localPos, (float *)&localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                        &localPos, &localVel);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -246,7 +240,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/SpriteSlot.h"
 extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 void Item_Tick_PumpShot(ItemObject *self)
 {
@@ -296,16 +289,11 @@ void Item_Tick_PumpShot(ItemObject *self)
 
 #include "game/AnimState.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-#ifdef __MWERKS__
-extern void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, float, float);
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
-extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/byvalue/Mtx44_Translate.h"
@@ -509,8 +497,6 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     }
 }
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *obj);
 
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 {

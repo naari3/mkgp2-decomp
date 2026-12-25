@@ -580,8 +580,8 @@ static const int kDemoKartCharas[2] = {6, 0};
 /* the logo quad's width and height */
 static const float kLogoSize[2] = {269.0f, 16.0f};
 /* the logo quads' material colour (white; the alpha is the fade) */
-static const GXColorB kNintendoLogoColor = {0xFF, 0xFF, 0xFF, 0};
-static const GXColorB kNamcoLogoColor = {0xFF, 0xFF, 0xFF, 0};
+static const GXColor kNintendoLogoColor = {0xFF, 0xFF, 0xFF, 0};
+static const GXColor kNamcoLogoColor = {0xFF, 0xFF, 0xFF, 0};
 static const PairPos kPairPos = {320.0f, -50.0f};
 /* two frame clear colours, RGB */
 static const unsigned char kClearColors[8] = {0, 0, 0, 255, 255, 255, 0, 0};

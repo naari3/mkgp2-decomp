@@ -138,6 +138,7 @@ extern "C" {
 #endif
 extern PcbLinkSlot g_pcbLinkSlots[4]; /* one per cabinet, PCBCheck.c */
 PcbLinkSlot *PcbSlot_GetByIndex(int index);
+PcbSyncSnapshot *SyncSlot_GetRecv(void);
 #ifdef __cplusplus
 }
 #endif

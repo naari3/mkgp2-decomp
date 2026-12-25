@@ -10,7 +10,7 @@
 #include "game/ItemObjectManager.h"
 
 #ifdef __MWERKS__
-extern void Effect_KartOrbitSpark_Update(struct DrawEffect *);
+extern void Effect_KartOrbitSpark_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #else /* with its parameter, as the definition has it */
 #include "game/DrawEffectHitFx.h"
 #endif
@@ -85,7 +85,7 @@ typedef struct SparkOffsets {
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 #endif
 #ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectHitFx.h"
@@ -94,14 +94,13 @@ static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect
 #endif
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
 #include "game/ItemStateInline.h"
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
 #include "game/SpriteSlot.h"
+#ifndef __MWERKS__
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

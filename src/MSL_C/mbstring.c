@@ -3,6 +3,7 @@
 
 #include "global.h"
 
+/* needed: without it the image changes (checked 12-25) */
 #pragma auto_inline off
 static int is_utf8_complete(const char* s, size_t n)
 {

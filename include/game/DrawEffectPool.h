@@ -5,6 +5,7 @@
 #include "game/types/DrawEffect.h"
 
 extern DrawEffect g_drawEffectSlots[0x200];
+extern DrawEffectCallback g_drawEffectTypeCallbacks[18];
 /* The camera the pool builds each frame (DrawEffectPool.cpp) and the effects
  * draw with. */
 #include "game/types/CameraView.h"

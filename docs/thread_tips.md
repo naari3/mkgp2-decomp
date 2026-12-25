@@ -10811,6 +10811,13 @@ copies with guessed names. Method that kept every step byte-identical:
 
 ## Declarations and unnamed data, lane 1 (12-23)
 
+- `tools/helpers/decl_to_header.py UNIT... [--write]` replaces a unit's
+  hand-written declarations by the owners' headers and keeps a change only
+  when the unit's code stays the same (PSMTX* / PSVEC* and the Vec3_* helpers
+  are in `include/game/types/mtx_fns.h`). When code changes, the usual causes
+  are a parameter the header types `bool` (the caller then normalises an
+  `unsigned char`: type the member `bool`), and an inline member the header
+  shows that the unit called out of line.
 - Owner headers: `tools/owner_header.py` (functions) and `tools/data_header.py`
   (`extern` data) write a unit's header from its users' own declarations and
   move the users onto it one unit at a time (`use HEADER FILE`; `--loose` lets

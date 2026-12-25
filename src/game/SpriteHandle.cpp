@@ -655,8 +655,7 @@ typedef ResourceSlot ResEntry;
 
 extern "C" {
 void SpriteHandle_DrawLayer(int type);
-void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *); /* SDK; dolphin headers need MSL C */
-void C_MTXOrtho(float (*)[4], float, float, float, float, float, float); /* SDK; dolphin headers need MSL C */
+#include "game/types/mtx_fns.h"
 void GXGetCullMode(int *); /* SDK; dolphin headers need MSL C */
 void GXGetProjectionv(float *); /* SDK; dolphin headers need MSL C */
 void GXGetScissor(unsigned int *, unsigned int *, unsigned int *, unsigned int *); /* SDK; dolphin headers need MSL C */

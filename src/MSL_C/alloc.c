@@ -93,6 +93,7 @@ static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
 #define SubBlock_size(ths) ((ths)->size & 0xFFFFFFF8)
 #define SubBlock_block(ths) ((Block*)((unsigned long)((ths)->block) & ~0x1))
 #define Block_size(ths) ((ths)->size & 0xFFFFFFF8)
+/* The allocator's block headers and trailers: sizes and flag bits packed around the client memory, not struct members. */
 #define Block_start(ths) (*(SubBlock**)((char*)(ths) + Block_size((ths)) - sizeof(unsigned long)))
 
 #define SubBlock_set_free(ths)                                                                     \
@@ -114,6 +115,7 @@ static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
 #define FixBlock_client_size(ths) ((ths)->client_size_)
 #define FixSubBlock_size(ths) (FixBlock_client_size((ths)->block_))
 
+/* as above */
 #define classify(ptr) (*(unsigned long*)((char*)(ptr) - sizeof(unsigned long)) & 1)
 #define __msize_inline(ptr)                                                                        \
     (!classify(ptr) ? FixSubBlock_size(FixSubBlock_from_pointer(ptr)) :                            \
@@ -254,6 +256,7 @@ static SubBlock* SubBlock_merge_prev(SubBlock* ths, SubBlock** start) {
     SubBlock* p;
 
     if (!(ths->size & 0x04)) {
+/* as above */
         prevsz = *(unsigned long*)((char*)ths - sizeof(unsigned long));
         if (prevsz & 0x2)
             return ths;

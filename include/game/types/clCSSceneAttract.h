@@ -29,7 +29,7 @@ public:
     int credits;
     unsigned char creditChanged;
     int f38;
-    unsigned char rumble;
+    bool rumble;
     int rogoShown;
 
     clCSSceneAttract(int mode, void *arg);

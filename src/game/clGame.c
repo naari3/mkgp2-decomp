@@ -4430,9 +4430,8 @@ C_REGION_END
 extern "C" {
 #include "game/ItemAlias.h"
 #include "game/RankLog.h"
-/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
-void *memset(void *, int, unsigned long);
-extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
+#include "game/types/mem_fns.h"
+extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 }
@@ -6599,7 +6598,6 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
 /* ==== RaceSys_8009BAC4.c ==== */
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
 
-extern int g_raceFrameCounterLo2digits;
 
 
 RankSlot *RankSlot_GetByIndex(int i)

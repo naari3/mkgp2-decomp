@@ -18,7 +18,7 @@ unsigned int g_texPaletteTotalLoadedSize;
 /* 1: palette files are compressed */
 #include "game/texconfig.h"
 
-int sprintf(char *dst, const char *fmt, ...);
+#include "game/types/str_fns.h"
 int DVDOpen(const char *, DVDFileInfo *);
 void DVDClose(DVDFileInfo *);
 #include "game/DVDLoad.h"

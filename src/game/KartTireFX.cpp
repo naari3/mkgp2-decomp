@@ -25,10 +25,9 @@ typedef float Mtx[3][4];
 #include "game/types/operator_new.h"
 
 extern "C" {
-void __assert(const char *file, int line, const char *cond);
+#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-void PSMTXCopy(const Mtx src, Mtx dst);
+#include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
 
 float g_kartTireFxScaleByKind[13] = {

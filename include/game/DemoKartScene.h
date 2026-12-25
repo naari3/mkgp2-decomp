@@ -72,13 +72,7 @@ void __assert(char *file, int line, char *expr);
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-void PSMTXIdentity(Mtx m);
-void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-void PSVECCrossProduct(const Vec *a, const Vec *b, Vec *axb);
-void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
-float Vec3_Magnitude(const Vec *v);
-void Vec3_Normalize(const Vec *v, Vec *out);
+#include "game/types/mtx_fns.h"
 double asin(double x);
 #include "sysdolphin/baselib/jobj.h"
 void HSD_StateInvalidate(int state);
@@ -94,11 +88,8 @@ int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void Object_DtorWithGXSync(void *n, int del);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
-struct clRom;
-int SceneDrawList_RegisterArchive(struct clRom *archive, int layer);
-void SceneDrawList_Reset(void);
-void TransparentDraw_RemoveByOwner(int handle);
-void TransparentDraw_SortAndDispatch(void);
+#include "game/SceneDrawList.h"
+#include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
 void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);

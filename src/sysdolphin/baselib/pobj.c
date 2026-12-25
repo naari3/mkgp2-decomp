@@ -835,6 +835,7 @@ static void interpretShapeAnimDisplayList(HSD_PObj* pobj, float (*vertex)[3],
 
 #define pobj_min(x, y) (x < y ? x : y)
 
+/* needed: without dont_inline here the image changes (checked 12-25) */
 #pragma push
 #pragma dont_inline on
 static void drawShapeAnim(HSD_PObj* pobj)

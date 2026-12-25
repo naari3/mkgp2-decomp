@@ -15,10 +15,10 @@
 #include "game/types/ZoneVolume.h"
 
 extern "C" {
-extern float Vec3_Magnitude(const Vec3 *v); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
-extern void Vec3_Normalize(const Vec3 *in, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
-extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
-extern float Vec3_Dot(const Vec3 *a, const Vec3 *b);
+extern float Vec3_Magnitude(const Vec3 *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
+extern void Vec3_Normalize(const Vec3 *in, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
+extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
+#include "game/types/mtx_fns.h"
 extern void *clCSSceneAttract_Create(void);
 }
 

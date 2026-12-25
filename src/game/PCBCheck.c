@@ -73,10 +73,10 @@ extern BroadcastSlot g_pcbBroadcastSlot;
 extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE;
 extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
-extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
+#include "game/clGame.h"
 struct InputManager;
 #include "game/InputMgr.h"
-extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
+#include "game/BootDispatcher.h"
 #include "game/clGame.h"
 #include "game/QuantizeInput.h"
 extern int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
@@ -722,7 +722,7 @@ int PCBComm_ComputeSyncState(void)
 
 /* Two adjacent timestamp words: high at 11C8, low at 11CC. */
 extern long long g_pcbSyncPhaseStartTime;
-extern long long OSGetTime(void);
+#include "game/os_time.h"
 extern long long __div2i(long long numerator, long long denominator);
 
 int PCBComm_UpdateSyncPhase5(void)
@@ -1777,7 +1777,6 @@ struct Sync {
     u8 tail[3];
 };
 extern "C" {
-long long OSGetTime(void);
 #include "game/Backup.h"
 /* kept local: with game/PcbConn.h in place of the local copies this unit does not build */
 void TCPConn_Close(TCPConn *);

@@ -42,7 +42,7 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, V
 #endif
 struct SpriteSlot;
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-extern void Effect_Cluster16_Update(struct DrawEffect *);
+extern void Effect_Cluster16_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectSpawn.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
@@ -67,7 +67,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 }
 
 
-extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
+extern void Effect_SparkSprayCompound_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
@@ -80,7 +80,7 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) 
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *, Vec *, float, float);

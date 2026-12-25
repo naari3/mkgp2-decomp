@@ -4,7 +4,7 @@
 
 #include "game/types/OSCalendarTime.h"
 
-long long OSGetTime(void);
+#include "game/os_time.h"
 void OSTicksToCalendarTime(long long ticks, OSCalendarTime *td);
 
 #include "game/types/OperationClockState.h"

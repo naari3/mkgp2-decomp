@@ -9,8 +9,7 @@
 #include "game/GameIds.h"
 #include "game/types/clEnemyParam.h"
 
-void *operator new(size_t size);
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/Debug.h"
@@ -275,7 +274,6 @@ int AI_CheckTargetInRange(int item, const Vec *from, const Vec *to, float headin
 
 extern int g_enemyRandRangeCount;
 extern RangeEntry g_enemyRandRangeTable[];
-extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
 int EnemyParam_RollRandRange(void) {
     int i;

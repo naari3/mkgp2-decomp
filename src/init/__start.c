@@ -31,6 +31,7 @@ __declspec(section ".init") unsigned char __get_debug_bba(void) {
     return Debug_BBA;
 }
 
+/* needed: without it the image changes (checked 12-25) */
 #pragma scheduling off
 
 __declspec(section ".init") static void __init_registers(void);

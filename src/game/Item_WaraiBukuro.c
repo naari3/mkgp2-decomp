@@ -21,8 +21,10 @@
 
 extern void VfxLaughInner_Tick(struct DrawEffect *);
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
@@ -356,7 +358,6 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
     }
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
@@ -475,21 +476,15 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsigned char *name, float x, float y, float z);
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #ifdef __MWERKS__
 struct DrawEffect;
 extern void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
@@ -572,7 +567,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
             }
         }
     }
-    SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)sChain6Joint, scale.x, scale.y, scale.z);
+    SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scale.x, scale.y, scale.z);
     SpriteSlot_TickAnim(&self->sprite);
     if (w->fx != 0) {
         JointByName_GetWorldPosition(&jp, &self->sprite, sEffectJoint);

@@ -77,7 +77,7 @@ extern "C" {
 
 #include "game/DrawEffectPoolFns.h"
 #include "game/TransitionEffect.h"
-void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 }
 
 
@@ -112,7 +112,7 @@ struct InputManager;
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-extern void Vec3_Subtract(void *a, void *b, void *out);
+#include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }

@@ -45,10 +45,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/KartItemRender.h"
-/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
-extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
-extern void PSMTXRotRad(float (*)[4], char, float);
-extern void PSMTXScale(float (*)[4], float, float, float);
+#include "game/types/mtx_fns.h"
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -71,25 +68,17 @@ struct InputManager;
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
-/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
-extern void PSMTXCopy(float (*)[4], float (*)[4]);
-extern void PSMTXTrans(float (*)[4], float, float, float);
-extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
-extern void Vec3_Normalize(Vec3 *, Vec3 *); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
-extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
-extern float Saturate_Double(float, float, float);
-extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *); /* SDK; dolphin headers need MSL C */
-extern float Vec3_Dot(Vec3 *, Vec3 *);
+extern float Saturate_Double(float, float, float); /* with StrPcbDevice.h in place of this copy the unit does not build the same */
 extern float g_koopaFlameScaleMin;
 extern float g_koopaFlameScaleRange;
 extern float g_koopaFlameVelScale;
@@ -104,7 +93,7 @@ int g_koopaFireballCooldown;
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-void StrPcb_ForceRun_Neutral(void *pcb);
+void StrPcb_ForceRun_Neutral(void *pcb); /* with StrPcbDevice.h in place of this copy the unit does not build the same */
 /* The steering wheel force board, StrPcb (game/StrPcbLifetimePrivate.h);
  * this unit reads only its gain. */
 struct CoinStrPcb {
@@ -117,7 +106,6 @@ extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
 extern unsigned long OSGetTick(void); /* SDK; dolphin headers need MSL C */
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
-extern void PSMTXIdentity(float (*)[4]); /* SDK; dolphin headers need MSL C */
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
 #include "game/CoinInputConst.h"

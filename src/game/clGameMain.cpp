@@ -37,7 +37,7 @@ extern void CardRegister_Session_Tick(void);
 extern void RankLog_UpdatePerFrame(void *);
 struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
-extern void HSD_FObjForceLinearInterp(int);
+#include "sysdolphin/baselib/fobj.h"
 extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"

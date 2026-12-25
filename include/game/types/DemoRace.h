@@ -54,7 +54,7 @@ struct DemoRace {
     int heldItemFrames;       /* 0x54 */
     int pad58;
 #ifdef __cplusplus
-    DemoRace(void *desc, int record); /* desc is the demo entry index */
+    DemoRace(int demo, int record); /* demo: index into demoEntries */
     ~DemoRace();
     unsigned char Tick();
     void Draw();

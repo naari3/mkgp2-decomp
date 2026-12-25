@@ -3,86 +3,8 @@
 
 /* Item names for the debug menus (.rodata 0x8032D370..0x8032D9C8). */
 
-extern void BananaTriple_Dispatch_32to36(struct ItemObject *);
-extern void BombItem_DropAndSpawnExplosionTick(struct ItemObject *);
-extern void BombItem_Tick(struct ItemObject *);
-extern void BombItem_Update(struct ItemObject *);
-extern void BoomerangItem_Tick(struct ItemObject *);
-extern void EggItem_Dispatch_3B3C(struct ItemObject *);
-extern void GabyouItem_Dispatch_2Eto31(struct ItemObject *);
-extern void GabyouItem_Tick(struct ItemObject *);
-extern void GabyouItem_Update(struct ItemObject *);
-extern void GabyouTripleParent_Update(struct ItemObject *);
-extern void HandOverItem_Tick(struct ItemObject *);
-extern void HeartCompoundItem_Update(struct ItemObject *);
-extern void ItemObject_TickHornBlastShockwave(struct ItemObject *);
-extern void ItemObject_Tick_AwaitInitThenFree(struct ItemObject *);
-extern void ItemObject_Tick_Dispatch16To1d(struct ItemObject *);
-extern void ItemObject_Tick_Dispatch1eTo23(struct ItemObject *);
-extern void ItemObject_Tick_Dispatch24To29(struct ItemObject *);
-extern void ItemObject_Tick_DispatchShellGroup(struct ItemObject *);
-extern void ItemObject_Tick_DispatchcTo15(struct ItemObject *);
-extern void ItemObject_Tick_Kind2b_Teresa(struct ItemObject *);
-extern void ItemObject_Tick_Kind2c_Horn(struct ItemObject *);
-extern void ItemObject_Tick_Kind2d_ChainShellPair(struct ItemObject *);
-extern void ItemObject_Tick_Kind3b_Dossun(struct ItemObject *);
-extern void ItemObject_Tick_Kind3c_OnchiSpeaker(struct ItemObject *);
-extern void ItemObject_Tick_Kind3dTo3f_GreenShell(struct ItemObject *);
-extern void ItemObject_Tick_Kind40_Enraku(struct ItemObject *);
-extern void ItemObject_Tick_Kind41_KuppaShell(struct ItemObject *);
-extern void KartImpactRingItem_Update(struct ItemObject *);
-extern void MukadeItem_Dispatch_3839(struct ItemObject *);
-extern void PowItem_Update(struct ItemObject *);
-extern void ShellItem_Update(struct ItemObject *);
-extern void StarItem_Tick(struct ItemObject *);
-extern void TaruItem_Dispatch_25(struct ItemObject *);
-extern void TornadoItem_HoldTick(struct ItemObject *);
-extern void TornadoLaunch_Tick(struct ItemObject *);
 #include "game/ItemAlias.h"
-extern void Item_Tick_KinokoNoKona(struct ItemObject *);
-extern void Item_Tick_SealMissile(struct ItemObject *);
-extern void Item_Tick_KartPart(struct ItemObject *);
-extern void Item_Tick_WaraiBukuro(struct ItemObject *);
-extern void Item_Tick_FireBall(struct ItemObject *);
-extern void Item_Tick_RarryX(struct ItemObject *);
-extern void Item_Tick_BikuuriBallBurst(struct ItemObject *);
-extern void Item_Tick_SwarmCloud(struct ItemObject *);
-extern void Item_Tick_Explosion(struct ItemObject *);
-extern void Item_Tick_KannsyakuDama(struct ItemObject *);
-extern void Item_Tick_PetitMonster(struct ItemObject *);
-extern void Item_Tick_BossGaraga(struct ItemObject *);
-extern void Item_Tick_Killer2Shot(struct ItemObject *);
-extern void Item_Tick_Hou2(struct ItemObject *);
-extern void Item_Tick_Kumo(struct ItemObject *);
-extern void Item_Tick_ItemFuuinMisile(struct ItemObject *);
-extern void Item_Tick_HanakusoBakudan(struct ItemObject *);
-extern void Item_Tick_Pooka(struct ItemObject *);
-extern void Item_Tick_NazoNoTamago(struct ItemObject *);
-extern void Item_Tick_PrincessBird(struct ItemObject *);
-extern void Item_Tick_BikuuriBall(struct ItemObject *);
-extern void Item_Tick_Bero(struct ItemObject *);
-extern void Item_Tick_Triple(struct ItemObject *);
-extern void Item_Tick_SuperStar(struct ItemObject *);
-extern void Item_Tick_HigeMissile(struct ItemObject *);
-extern void Item_Tick_PumpShot(struct ItemObject *);
-extern void Item_Tick_Pump(struct ItemObject *);
-extern void Item_Tick_UsaMimi(struct ItemObject *);
-extern void Item_Tick_GunyaGummi(struct ItemObject *);
-extern void Item_Tick_EiyoDrink(struct ItemObject *);
-extern void Item_Tick_NezumiBakudan(struct ItemObject *);
-extern void Item_Tick_NiseMarioCoin(struct ItemObject *);
-extern void Item_Tick_BikuriHako(struct ItemObject *);
-extern void Item_Tick_Magnet(struct ItemObject *);
-extern void Item_Tick_BananaTrain(struct ItemObject *);
-extern void Item_Tick_OjamaFrame(struct ItemObject *);
-extern void Item_Tick_Kamen(struct ItemObject *);
-extern void Item_Tick_MameDrink(struct ItemObject *);
-extern void Item_Tick_TibikkoGusuri(struct ItemObject *);
-extern void Item_Tick_UniboAttached(struct ItemObject *);
-extern void Item_Tick_Unibo(struct ItemObject *);
-extern void Item_Tick_Bagubaguti(struct ItemObject *);
-extern void Item_Tick_MameBlock(struct ItemObject *);
-
+#include "game/ItemTicks.h"
 
 ItemClassRow g_itemClassTable[278] = {
     { ItemObject_Tick_AwaitInitThenFree, 0, 0, 0, 0, -1, { 0, 0, 0 }, "test", 0, { 0, 0, 0 } },

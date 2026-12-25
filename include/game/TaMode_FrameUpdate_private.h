@@ -85,8 +85,7 @@ int KartMovement_GetCurrentItemId(KartDriver *);
 unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
 void RankLog_OnPlayerVictory(clRankLog *, int, int);
 TaBookend *TaMode_GetDemoCameraBookend(void);
-void Vec3_Subtract(const Vec *, const Vec *, Vec *);
-void Vec3_Normalize(const Vec *, Vec *);
+#include "game/types/mtx_fns.h"
 int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
 
 void PlayStats_IncTaBestRecord(void);

@@ -117,7 +117,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/Vec3.h"
 
-extern void __assert(const char *file, int line, const char *expr);
+#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 
 static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
@@ -184,16 +184,11 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->homingMarker->Stop();
 }
 
-/* dolphin/mtx.h clashes with this unit's own Vec */
-extern void PSMTXCopy(const Mtx src, Mtx dst);
-extern void PSMTXRotRad(Mtx m, char axis, float rad);
-extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
+#include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void ItemObject_WritePositionTo(ItemObject *item, const Vec *position);
+#include "game/ItemObjectAccess.h"
 static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
-extern void ItemObject_SetDirection(ItemObject *item, Vec direction); /* by value, as ItemTracker.c defines it */
-extern void ItemObject_SetOwner(struct ItemObject *obj, int ownerSlot, KartDriver *kart);
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
 
@@ -1842,8 +1837,6 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/ItemEffectBusPrivate.h"
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
 extern struct clCamera *GetCourseScene3D(void);
-/* dolphin/mtx.h clashes with this unit's own Vec */
-extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
 extern unsigned char IsRaceStarted(void);
@@ -1937,7 +1930,6 @@ extern "C"{
 /* dolphin/mtx.h clashes with this unit's own Vec */
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
-void PSMTXCopy(const Mtx, Mtx);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */

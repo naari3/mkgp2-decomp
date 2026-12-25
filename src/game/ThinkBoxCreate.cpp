@@ -63,8 +63,7 @@ public:
 #include "game/types/c_region.h"
 #include "game/types/KartTuningEntry.h"
 C_REGION_BEGIN
-typedef int s32;
-s32 EnemyParam_GetStartPhaseSeconds();
+#include "game/EnemyParamAux.h"
 int g_pseudoRandomCounter;
 void *g_aiCollisionMgr;
 struct PathManager *g_pathSystem;
@@ -80,15 +79,15 @@ C_REGION_END
 #include "game/types/AIItemSlot.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-void *operator new(size_t);
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
+#define AIITEMSLOT_POSITION_AS_INT
+#include "game/AIItemSlot.h"
+#include "game/PathCursor.h"
 extern "C"{
 AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 struct clEnemyThink *Read_U32[8];
 #include "game/clGame.h"
-int Path_GetTotalCount(struct PathCursor *path);
-void AIItemSlot_ResetAll();
 #include "game/MemoryManager_Alloc.h"
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
@@ -128,20 +127,15 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
 }
 
 /* ==== game/AI_SystemInit.cpp (0x801ebc8c) ==== */
-void *operator new(size_t);
-void operator delete(void *) throw();
 #include "game/types/clEnemyThink.h"
 #include "game/clEnemyThink.h"
 extern "C"{
-extern int g_pseudoRandomCounter;
 #include "game/ThinkBoxCreate.h"
-extern void *g_aiCollisionMgr;
-void *PathFollower_EnsureGlobalAlloc();
-void PathFollower_EnsureAuxAlloc();
-void EnemyItemTable_GetAux();
-void EnemyParam_GetAux();
+#include "game/PathData.h"
+#include "game/PathFollowerAux.h"
+#include "game/EnemyItemTableAux.h"
 #include "game/clEnemyParam.h"
-KartDriver *CarObjects_FindByEventType(int, int *);
+#include "game/clGameMain.h"
 }
 #include "game/types/AISystem.h"
 static inline void ResetPairRecords()
@@ -248,14 +242,9 @@ AISystem::~AISystem()
 #include "game/EnemyParamAux.h"
 extern "C"{
 extern int g_totalLaps;
-extern void KartController_SetTargetSpeed(struct clEnemyThink *, float, float);
 static inline void SetSpeed(struct clEnemyThink *ctrl, float min, float max) {
     KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
-}
-extern "C"{
-clCarObject *GetPlayerCarBySlot(int);
-void AIItemSlot_UpdateAll();
 }
 extern "C"{
 static inline clCarObject *FindLast() {
@@ -340,7 +329,6 @@ C_REGION_END
 #pragma cplusplus off
 C_REGION_BEGIN
 #include "game/types/PcbLinkSlot.h"
-extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 float PseudoRandom_Next(void) {
     float tbl[16] = {0.625f, 0.25f, 1.0f, 0.0625f, 0.125f, 0.75f, 0.4375f, 0.9375f,
         0.375f, 0.6875f, 0.1875f, 0.875f, 0.5625f, 0.8125f, 0.3125f, 0.5f};
@@ -362,15 +350,8 @@ C_REGION_END
 /* ==== game/AI_UpdatePerFrameState.cpp (0x801eadc8) ==== */
 #include "game/types/Vec.h"
 typedef float Mtx[3][4];
+#include "game/types/mtx_fns.h"
 extern "C"{
-void PSMTXIdentity(Mtx m);
-void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-void PSMTXRotRad(Mtx m, char axis, float rad);
-void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
-void PSVECScale(const Vec *src, Vec *dst, float scale);
-float PSVECSquareDistance(const Vec *a, const Vec *b);
-void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
-#include "game/PathCursor.h"
 }
 struct AIFramePosition : Vec {
     AIFramePosition(float a, float b, float c) {
@@ -380,11 +361,6 @@ struct AIFramePosition : Vec {
     }
     ~AIFramePosition() {}
 };
-extern "C"{
-int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
-int Path_GetTotalCount(struct PathCursor *path);
-int GroupBonusRule_Find();
-}
 static inline void FrameVecSubtract(Vec *v, const Vec *p) {
     v->x -= p->x;
     v->y -= p->y;
@@ -598,6 +574,8 @@ static inline float StartSpeed(int kart) {
     return 10.0f * (1000.0f * TuningFactor(kart));
 }
 extern "C"{
+/* The two calls here set a third argument (0) that the definition in Rand.c,
+ * and so Rand.h, does not have. */
 int ReplayRandCursor_Advance(void *, int, int);
 }
 static inline int *ItemList(int kart) {
@@ -874,10 +852,7 @@ C_REGION_END
 #include "game/types/Vec3.h"
 #include "game/clNormal3D.h"
 #include "game/car.h"
-#define AIITEMSLOT_POSITION_AS_INT
-#include "game/AIItemSlot.h"
 extern "C"{
-extern int g_totalLaps;
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec3 from, Vec3 to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
 #define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
@@ -1072,9 +1047,6 @@ void clEnemyThinkBoxVSsvr::Update() {
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
 extern "C"{
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
-}
-extern "C"{
-int ReplayRandCursor_Advance(void *, int, int);
 }
 extern "C"{
 }

@@ -274,14 +274,14 @@ void card_backup(void)
     }
 }
 
-void *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
+struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
     if (cc == CCCLASS_50) return 0;
     if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0;
     if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0;
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
-    return &g_backupData.d.names[cc - 1][cup][longRound][reverse][index];
+    return (struct TaEntry *)&g_backupData.d.names[cc - 1][cup][longRound][reverse][index];
 }
 
 void *TaRecord_GetEntry_Current(int index) {
