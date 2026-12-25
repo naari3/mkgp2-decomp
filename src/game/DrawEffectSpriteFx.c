@@ -147,7 +147,7 @@ void CelebPop17_Update(DrawEffect *e);
  * first static object of .rodata (the speed table) with addi+lwzx. The pop
  * number is the effect's variant and its countdown timers[0].
  */
-static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(struct VfxSlot *a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
+static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(struct VfxSlot *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 /* ---- CharaPop12_SpawnAll.c ---- */
 #ifdef __MWERKS__
 extern void CharaPop12_Update();

@@ -726,7 +726,7 @@ extern int g_dbgMenuX, g_dbgMenuY;
 extern void DbgMenu_Pop(void);
 extern void DbgConsole_Printf(int, int, const char *, ...);
 
-int MiyazakiConsole_OnNumberMenu(int msg, int a1, int arg, int a3, int sub) {
+int MiyazakiConsole_OnNumberMenu(int msg, int, int arg, int, int sub) {
     int ofs;
     Node *node;
     int x;
