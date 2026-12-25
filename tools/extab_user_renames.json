@@ -7967,16 +7967,16 @@
     "@352": "global:lbl_80378058"
   },
   "src/game/objview/clRBSatellite.cpp": {
-    "@51": "global:lbl_80378078",
-    "@53": "global:lbl_80378088",
-    "@52": "global:data_80491988_data_80495E80",
-    "@80": "global:lbl_8037809C",
     "@81": "@etb_80011FB4",
     "@82": "@eti_80026F9C",
     "@87": "@etb_80011FBC",
     "@88": "@eti_80026FA8",
     "__RTTI__16clMapEffectParts": "data_80491988_data_806CFC30",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@51": "global:lbl_80378078",
+    "@53": "global:lbl_80378088",
+    "@52": "global:data_80491988_data_80495E80",
+    "@80": "global:lbl_8037809C"
   },
   "src/game/VolumeCalibration.cpp": {
     "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
