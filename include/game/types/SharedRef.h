@@ -10,7 +10,18 @@
  * members are defined in the units that use them (HomingMarker.cpp,
  * HomingTarget_Update.cpp). */
 struct SharedRef {
-    int id;
+    /* id: the marker's phase. Update steps APPEAR to SEARCH; while active
+     * (the marker reached its kart) SEARCH goes on to LOCKING and LOCKED;
+     * losing the kart from either plays RELEASE, back to SEARCH. */
+    enum Phase {
+        PHASE_OFF = -1,
+        PHASE_APPEAR = 0,
+        PHASE_SEARCH = 1,
+        PHASE_LOCKING = 2,
+        PHASE_LOCKED = 3,
+        PHASE_RELEASE = 4
+    };
+    int id; /* Phase */
     float t;
     unsigned char active;
     Vec3f pos;
