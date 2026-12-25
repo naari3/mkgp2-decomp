@@ -787,17 +787,17 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
     }
 }
 
-void PlayerData::GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d) {
-    if (a == 1) {
-        GrantItem(0x3A, 1);
+void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana, int unused) {
+    if (goldTarai == 1) {
+        GrantItem(ITEM_GOLD_TARAI, 1);
     }
-    if (b == 1) {
-        GrantItem(0x3F, 1);
+    if (goldKoura == 1) {
+        GrantItem(ITEM_GOLD_KOURA, 1);
     }
-    if (c == 1) {
-        GrantItem(0x33, 1);
+    if (goldBanana == 1) {
+        GrantItem(ITEM_GOLD_BANANA, 1);
     }
-    if (a == 1 || b == 1 || c == 1) {
+    if (goldTarai == 1 || goldKoura == 1 || goldBanana == 1) {
         SoundMgr_Play(1);
         if (this->title == 0) {
             this->title = 0x72;
@@ -805,7 +805,7 @@ void PlayerData::GrantSpecialItems(unsigned char a, unsigned char b, unsigned ch
     }
     this->volumeFlag = 1;
     SetCardVolumeFlagByte(this->volumeFlag);
-    if (d == 0) {
+    if (unused == 0) {
         return;
     }
 }

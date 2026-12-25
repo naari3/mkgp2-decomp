@@ -74,7 +74,7 @@ struct PlayerData {
     void RefreshAllCupsComplete();
     void RecordRoundClear(int cup, int round, unsigned char update);
     void SetMissGp();
-    void GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d);
+    void GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana, int unused);
     void IncPlayCount();
     void SetVariant(int v);
     void IncStreak();
