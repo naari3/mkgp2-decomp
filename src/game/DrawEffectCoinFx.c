@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/VfxSlot.h"
@@ -182,8 +183,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                             child->slot.alpha*=0.06666667f*group->param[index];
                     }
                     VfxSlot_SetPositionFromVec_ByValue(&child->slot,child->pos);
-                    VfxSlot_SetRotationZ(child->rot.z, &child->slot);
-                    VfxSlot_SetScaleUniform(child->scale, &child->slot);
+                    DrawEffect_UpdateSlotRotScale(child);
                     child->slot.visible=1;
                 }
             }
@@ -204,8 +204,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                 Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
                 child->rot.z=BuildOrientationFromYaw(0.017453289f*(-group->param[4]));
                 VfxSlot_SetPositionFromVec_ByValue(&child->slot,child->pos);
-                VfxSlot_SetRotationZ(child->rot.z, &child->slot);
-                VfxSlot_SetScaleUniform(child->scale, &child->slot);
+                DrawEffect_UpdateSlotRotScale(child);
                 child->slot.visible=1;
             }
         }
@@ -697,8 +696,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];
@@ -762,8 +760,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
     }
     effect->scale=effect->param[0]*effect->param[1];
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot,effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     if(effect->timers[0]) --effect->timers[0];
     if(effect->timers[1]) --effect->timers[1];
     if(effect->timers[2]) --effect->timers[2];

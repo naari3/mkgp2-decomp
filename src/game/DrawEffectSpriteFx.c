@@ -18,6 +18,7 @@ C_REGION_BEGIN
 
 #include "game/DrawEffectAccess.h"
 #include "game/types/DrawEffect.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/types/text_word.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
@@ -1551,8 +1552,7 @@ void KartBurstShard_Update(DrawEffect *self)
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }
 

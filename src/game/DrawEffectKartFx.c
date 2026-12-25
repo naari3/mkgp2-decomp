@@ -1,4 +1,5 @@
 #include "game/types/KartFxState.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -1100,8 +1101,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
@@ -2340,8 +2340,7 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
     self->scale = self->param[0] * self->param[1];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->timers[i]);
     }
@@ -2417,8 +2416,7 @@ void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
     self->scale = 0.4f * self->param[0];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
@@ -3019,8 +3017,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         VfxSlot_SetUVScroll(&e->slot,f,0.0f);
     }
     VfxSlot_SetPositionFromVec_ByValue(&e->slot,e->pos);
-    VfxSlot_SetRotationZ(e->rot.z, &e->slot);
-    VfxSlot_SetScaleUniform(e->scale, &e->slot);
+    DrawEffect_UpdateSlotRotScale(e);
     if(FinalLapCoinJump_CheckActiveForObject(e->driver)) e->slot.active|=2;
     else e->slot.active&=~2;
     cursor=(BurnChildCursor *)((unsigned char *)e+0xD0);
@@ -3493,8 +3490,7 @@ void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->timers);
 }
 
@@ -3616,8 +3612,7 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     else effect->param[0] -= 0.02f;
     effect->scale = effect->param[0] * effect->param[1];
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->timers);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
@@ -3652,8 +3647,7 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
     effect->slot.alpha = 2.0f * (1.0f - effect->param[0]);
     if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
 }
@@ -3821,8 +3815,7 @@ void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->driver, 15));
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->offset);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
     DrawEffect_TickTimers(effect->timers);
@@ -4240,8 +4233,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->timers);
 }
 
@@ -4436,8 +4428,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
     self->slot.alpha = self->param[2];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {
@@ -4995,8 +4986,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
     }
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }
 
@@ -5071,8 +5061,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     }
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }
 
