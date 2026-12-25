@@ -108,8 +108,6 @@ void SpriteHandle_SetPos(int h, float x, float y);
 int ReleaseResource(int id);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 #include "game/BootDispatcher.h"
-void UiSE_Decide();
-void UiSE_KeyPress();
 #include "game/UISeHelpers.h"
 #include "game/TimerDisp.h"
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
