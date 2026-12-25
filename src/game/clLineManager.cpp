@@ -65,13 +65,11 @@ extern "C" void *CourseData_GetDefaultPathKey(clLineManager *p) {
 
 extern "C" int CourseData_ResolveByKey(clLineManager *p, const Waypoint *path) {
     Waypoint **keys = (Waypoint **)p->keys;
-    int i = 0;
-    while (*keys != 0) {
-        if (*keys == path) {
+    int i;
+    for (i = 0; keys[i] != 0; i++) {
+        if (keys[i] == path) {
             return p->values[i];
         }
-        keys++;
-        i++;
     }
     return -1;
 }

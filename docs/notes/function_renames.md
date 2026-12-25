@@ -1661,6 +1661,17 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## RaceVoice.cpp item voice lookups (12-25 02:30Z, fable thread)
+
+File-local inlines only, no linked function renamed: `EventItemVoice`,
+`EventItemVoiceIdx`, `ItemVoiceAttack801B` and the old three-argument
+`ItemVoice(data, item, response)` are now one `ItemVoice(item, response)`;
+`EventItemVoiceWalk` and `ItemVoiceAttackRef801B` are `ItemVoiceWalk(map,
+item, response)` (reference parameter); `ItemMaps`, `AdvanceItemMap` and
+`AdvanceItemVoiceMap801B` are gone. clLineManager.cpp:
+CourseData_ResolveByKey's loop is indexed. Both files are patched by the
+port; the failing hunk counts of its patches are unchanged (5 and 0).
+
 ## Item_SetStep (12-25 02:05Z, fable thread)
 
 New inline `Item_SetStep(ItemObject *item, int step)` (`step = n; subStep =

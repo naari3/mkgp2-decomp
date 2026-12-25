@@ -3719,63 +3719,29 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
 extern unsigned char g_voiceSystemInitDone, g_goalFanfareTriggered, g_bgmStateId;
 extern signed char g_itemCallTauntPlayed, g_itemCallAttacker, g_itemCallTarget, g_itemCallAttackerPlayer, g_itemCallTargetPlayer;
 extern short g_itemCallItem;
-static inline short ItemVoice(RaceVoiceData *data, int item, int response) {
-    VoiceItemMap *map = g_voiceItemMap;
-    int i = 0;
-    while (map->item != -1) {
-        if (item == map->item) {
-            VoiceItemMap *base = g_voiceItemMap;
-            if (response) return base[i].response;
-            return base[i].attack;
+/* The voice clip an item is announced with (g_voiceItemMap, ended by item
+ * -1): the response clip or the attack clip; -1 when the item has none. */
+static inline short ItemVoice(int item, int response) {
+    int i;
+    for (i = 0; g_voiceItemMap[i].item != -1; i++) {
+        if (item == g_voiceItemMap[i].item) {
+            if (response) return g_voiceItemMap[i].response;
+            return g_voiceItemMap[i].attack;
         }
-        map++;
-        i++;
     }
     return -1;
 }
-static inline VoiceItemMap *ItemMaps(RaceVoiceData *data) {
-    return g_voiceItemMap;
-}
-static inline void AdvanceItemMap(VoiceItemMap **map, int i) {
-*map += i;
-}
-static inline short EventItemVoice(VoiceItemMap *map, int item, int response) {
-    int i = 0;
-    while (map->item != -1) {
-        if (item == map->item) {
-            VoiceItemMap *base = g_voiceItemMap;
-            AdvanceItemMap(&base, i);
-            if (response) return base->response;
-            return base->attack;
-        }
-        map++;
-        i++;
-    }
-    return -1;
-}
-static inline short EventItemVoiceWalk(VoiceItemMap **map, int item, int response) {
-    int i = 0;
-    while ((*map)->item != -1) {
-        if (item == (*map)->item) {
-            VoiceItemMap *base = g_voiceItemMap;
-            AdvanceItemMap(&base, i);
-            if (response) return base->response;
-            return base->attack;
-        }
-        (*map)++;
-        i++;
-    }
-    return -1;
-}
-static inline short EventItemVoiceIdx(VoiceItemMap *map, int item, int response) {
-    int i = 0;
-    while (map->item != -1) {
+/* The same lookup continuing from the caller's cursor, which it leaves at
+ * the entry found (the callers test with ItemVoice first and then queue
+ * the clip through this one; with ItemVoice in both places the object
+ * differs). */
+static inline short ItemVoiceWalk(VoiceItemMap *&map, int item, int response) {
+    int i;
+    for (i = 0; map->item != -1; map++, i++) {
         if (item == map->item) {
             if (response) return g_voiceItemMap[i].response;
             return g_voiceItemMap[i].attack;
         }
-        map++;
-        i++;
     }
     return -1;
 }
@@ -3842,7 +3808,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
     if ((signed char)g_bgmStateId == 0x6E) {
         if (g_itemCallTarget == -1) {
             if (g_itemCallAttacker == kart->raceSlot && voice == g_itemCallItem) {
-                voice = EventItemVoice(g_voiceItemMap, voice, 1);
+                voice = ItemVoice(voice, 1);
                 g_itemCallTarget = target->raceSlot;
                 if (voice != -1 && g_voicePlayCountTable[voice].playCount == 0) {
                     VoiceQueue_Push(RaceVoice_Character(0, g_raceEntryArray[g_itemCallTarget].character, g_raceEntryArray[g_itemCallTarget].id), 11, 1, 1);
@@ -3927,13 +3893,13 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
         if (targetId >= 0 && targetId != 0) {
             if (voice == 0x30 || voice == 0x31) {
                 VoiceQueue_Push(RaceVoice_Character(0, g_raceEntryArray[target->raceSlot].character, targetId), 9, 0, 1);
-                VoiceQueue_Push(EventItemVoice(g_voiceItemMap, voice, 0), 9, 0, 0);
+                VoiceQueue_Push(ItemVoice(voice, 0), 9, 0, 0);
                 VoiceQueue_Push(0x1D4, 9, 0, 0);
                 VoiceQueue_Push(0x1DE, 9, 0, 0);
                 return 1;
             } else if (voice == 0x2E || voice == 0x2F) {
                 VoiceQueue_Push(RaceVoice_Character(0, g_raceEntryArray[target->raceSlot].character, targetId), 9, 0, 1);
-                VoiceQueue_Push(EventItemVoice(g_voiceItemMap, voice, 0), 9, 0, 0);
+                VoiceQueue_Push(ItemVoice(voice, 0), 9, 0, 0);
                 VoiceQueue_Push(0x1D4, 9, 0, 0);
                 VoiceQueue_Push(0x1DF, 9, 0, 0);
                 return 1;
@@ -3944,9 +3910,9 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
     if (g_raceEntryArray[target->raceSlot].participant) {
         VoiceItemMap *maps = g_voiceItemMap;
         int item_p34x = voice;
-        if (EventItemVoiceIdx(maps, item_p34x, 1) != -1) {
+        if (ItemVoice(item_p34x, 1) != -1) {
             VoiceQueue_Push(RaceVoice_Character(0, g_raceEntryArray[target->raceSlot].character, g_raceEntryArray[target->raceSlot].id), 13, 1, 1);
-            VoiceQueue_Push(EventItemVoiceWalk(&maps, item_p34x, 1), 13, 1, 1);
+            VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 1), 13, 1, 1);
             return 1;
         }
     }
@@ -3956,9 +3922,9 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
         if (g_raceEntryArray[g_itemCallAttacker].participant || g_raceEntryArray[g_itemCallTarget].participant) {
             VoiceItemMap *maps = g_voiceItemMap;
             int item_p34x = voice;
-            if (EventItemVoice(maps, item_p34x, 0) != -1) {
+            if (ItemVoice(item_p34x, 0) != -1) {
                 if (VoiceQueue_Push(RaceVoice_Character(0, g_raceEntryArray[g_itemCallTarget].character, g_raceEntryArray[g_itemCallTarget].id), 14, 1, 1)) {
-                    VoiceQueue_Push(EventItemVoiceWalk(&maps, item_p34x, 0), 14, 1, 1);
+                    VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 0), 14, 1, 1);
                     PushOneOf2(0x1D4, 0x1D5, 14);
                     g_bgmStateId = 14;
                     g_itemCallAttackerPlayer = g_raceEntryArray[g_itemCallAttacker].player;
@@ -3974,9 +3940,9 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
         if (g_raceEntryArray[g_itemCallAttacker].participant || g_raceEntryArray[g_itemCallTarget].participant) {
             VoiceItemMap *maps = g_voiceItemMap;
             int item_p34x = voice;
-            if (EventItemVoice(maps, item_p34x, 0) != -1) {
+            if (ItemVoice(item_p34x, 0) != -1) {
                 if (VoiceQueue_Push(RaceVoice_Character(0, g_raceEntryArray[g_itemCallTarget].character, g_raceEntryArray[g_itemCallTarget].id), 15, 1, 1)) {
-                    VoiceQueue_Push(EventItemVoiceWalk(&maps, item_p34x, 0), 15, 1, 1);
+                    VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 0), 15, 1, 1);
                     PushOneOf2(0x1ED, 0x1EE, 15);
                     g_bgmStateId = 15;
                     g_itemCallAttackerPlayer = g_raceEntryArray[g_itemCallAttacker].player;
@@ -4265,35 +4231,6 @@ static inline short ItemVoice_BaseItem(short item) {
     }
     return item;
 }
-static inline void AdvanceItemVoiceMap801B(VoiceItemMap **map, int index) {
-*map += index;
-}
-static inline short ItemVoiceAttackRef801B(VoiceItemMap **map, int item) {
-    int i = 0;
-    while ((*map)->item != -1) {
-        if (item == (*map)->item) {
-            VoiceItemMap *match = g_voiceItemMap;
-            AdvanceItemVoiceMap801B(&match, i);
-            return match->attack;
-        }
-        (*map)++;
-        i++;
-    }
-    return -1;
-}
-static inline short ItemVoiceAttack801B(VoiceItemMap *map, int item) {
-    int i = 0;
-    while (map->item != -1) {
-        if (item == map->item) {
-            VoiceItemMap *match = g_voiceItemMap;
-            AdvanceItemVoiceMap801B(&match, i);
-            return match->attack;
-        }
-        map++;
-        i++;
-    }
-    return -1;
-}
 static inline float ItemVoiceLength801B(RaceVoiceData *data, short voice) {
     return 2.0f + (g_voicePlayCountTable[0x1C5].length + g_voicePlayCountTable[voice].length);
 }
@@ -4381,9 +4318,9 @@ int RaceVoice_OnItemUse(int kart, int item) {
         FindNearestVoiceKart801B(&nearest);
         if (nearest != -1) {
             maps = g_voiceItemMap;
-            if (ItemVoiceAttack801B(maps, item) != -1) {
+            if (ItemVoice(item, 0) != -1) {
                 if (VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[g_taMinLapPlayerIndex].character, g_raceEntryArray[g_taMinLapPlayerIndex].id), 7, 1, 1)) {
-                    VoiceQueue_Push(ItemVoiceAttackRef801B(&maps, item), 7, 1, 1);
+                    VoiceQueue_Push(ItemVoiceWalk(maps, item, 0), 7, 1, 1);
                     VoiceQueue_Push(0x1D6, 7, 1, 1);
                     g_bgmStateId = 7;
                     now = OSGetTime();
@@ -4410,7 +4347,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
                 if (VoiceQueue_Push(voice, 11, 1, 1)) {
                     variant = g_voiceTickCounter % 3;
                     if (variant == 0) {
-                        VoiceQueue_Push(ItemVoiceAttack801B(g_voiceItemMap, item), 11, 1, 1);
+                        VoiceQueue_Push(ItemVoice(item, 0), 11, 1, 1);
                         VoiceQueue_Push(0x1C5, 11, 1, 1);
                     } else if (variant == 1)
                         VoiceQueue_Push(0x17B, 11, 1, 1);
@@ -4452,7 +4389,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             if (VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 11, 1, 1)) {
                 variant = g_voiceTickCounter % 3;
                 if (variant == 0) {
-                    VoiceQueue_Push(ItemVoiceAttack801B(g_voiceItemMap, item), 11, 1, 1);
+                    VoiceQueue_Push(ItemVoice(item, 0), 11, 1, 1);
                     VoiceQueue_Push(0x204, 11, 1, 1);
                 } else if (variant == 1)
                     VoiceQueue_Push(0x205, 11, 1, 1);
@@ -4508,7 +4445,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         VoiceQueue_Push(RaceVoice_Character(data, g_raceEntryArray[kart].character, g_raceEntryArray[kart].id), 22, 0, 1);
         variant = g_voiceTickCounter % 3;
         if (variant == 0) {
-            VoiceQueue_Push(ItemVoiceAttack801B(g_voiceItemMap, item), 22, 0, 0);
+            VoiceQueue_Push(ItemVoice(item, 0), 22, 0, 0);
             VoiceQueue_Push(0x204, 22, 0, 0);
         } else if (variant == 1)
             VoiceQueue_Push(0x205, 22, 0, 0);

@@ -7086,6 +7086,25 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Lookup variants made per call site often fold into the indexed loop (12-25 02:30Z, fable thread)
+
+RaceVoice.cpp had seven copies of one table lookup (ItemVoice,
+EventItemVoice, EventItemVoiceIdx, EventItemVoiceWalk, ItemVoiceAttack801B,
+ItemVoiceAttackRef801B, plus two "advance" helpers), each written with a
+hand-walked pointer and a counter in a slightly different way to match
+one call site. Written the plain way,
+
+    for (i = 0; g_voiceItemMap[i].item != -1; i++)
+        if (item == g_voiceItemMap[i].item) ...
+
+one inline `ItemVoice(item, response)` gives the same object at 10 of the
+14 call sites; the other 4 (a second lookup right after a successful
+test) need the walking form over the caller's cursor (`ItemVoiceWalk`,
+one copy, reference parameter). The same indexed `for` replaced the
+walked pointer in CourseData_ResolveByKey (clLineManager.cpp). Worth
+trying wherever a unit has helpers that differ only by a suffix (801B,
+Idx, Ref, Walk): find them with
+`grep -n "static inline .*\(801[0-9A-F]\|Idx\|Ref\|Walk\)(" src/game`.
 
 ## Cursor registers in a loop over several arrays: name the entries as references first (12-25 02:10Z, fable thread)
 
