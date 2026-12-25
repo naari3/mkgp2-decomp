@@ -127,7 +127,7 @@ void DrawEffect_SmokePuff_Update(DrawEffect *self)
 
 void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
 {
-    DrawEffectLinks *work = (DrawEffectLinks *)(&self->target);
+    DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
     float dist[2] = { 6.0f, -6.0f };
     float alpha[2] = { 0.5f, 0.1f };
     float scale[2] = { 6.0f, 5.0f };
@@ -136,12 +136,12 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
-            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (work->children[i] != 0) {
-                VfxSlot_BindResourceEx(&work->children[i]->slot, 0x8B, 0);
-                work->children[i]->slot.alpha = alpha[i];
-                work->children[i]->scale = scale[i];
-                VfxSlot_SetScaleUniform(work->children[i]->scale, &work->children[i]->slot);
+            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            if (links->children[i] != 0) {
+                VfxSlot_BindResourceEx(&links->children[i]->slot, 0x8B, 0);
+                links->children[i]->slot.alpha = alpha[i];
+                links->children[i]->scale = scale[i];
+                VfxSlot_SetScaleUniform(links->children[i]->scale, &links->children[i]->slot);
             }
         }
         self->state++;
@@ -150,14 +150,14 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     }
 
     for (i = 0; i < 2; i++) {
-        if (work->children[i] != 0) {
+        if (links->children[i] != 0) {
             Vec d;
             Vec p;
             Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
             Vec3_Scale(dist[i] * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
-            Vec3_Add_DestFirst(&work->children[i]->pos, &self->pos, &d);
-            p = work->children[i]->pos;
-            VfxSlot_SetPositionFromVec(&work->children[i]->slot, &p);
+            Vec3_Add_DestFirst(&links->children[i]->pos, &self->pos, &d);
+            p = links->children[i]->pos;
+            VfxSlot_SetPositionFromVec(&links->children[i]->slot, &p);
         }
     }
 }

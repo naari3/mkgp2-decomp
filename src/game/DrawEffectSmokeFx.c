@@ -802,22 +802,22 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
 
 void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
 {
-    DrawEffectLinks *work = (DrawEffectLinks *)(&self->target);
+    DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; i++) {
-            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (work->children[i] != 0) {
+            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            if (links->children[i] != 0) {
                 if (i == 0) {
-                    VfxSlot_BindResourceEx(&work->children[i]->slot, 0x55, 0);
+                    VfxSlot_BindResourceEx(&links->children[i]->slot, 0x55, 0);
                 } else {
-                    VfxSlot_BindResourceEx(&work->children[i]->slot, 0x54, 0);
+                    VfxSlot_BindResourceEx(&links->children[i]->slot, 0x54, 0);
                 }
-                work->children[i]->slot.visible = 0;
+                links->children[i]->slot.visible = 0;
                 if (i == 2) {
-                    work->children[i]->ramp.t = 0.5f;
+                    links->children[i]->ramp.t = 0.5f;
                 }
             }
         }
@@ -825,7 +825,7 @@ void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
     case DRAWEFFECT_STATE_RUN:
         if (self->finished) {
             for (i = 0; i < 3; i++) {
-                DrawEffect_FreeAndClear(&work->children[i]);
+                DrawEffect_FreeAndClear(&links->children[i]);
             }
             DrawEffect_Free(self);
         }

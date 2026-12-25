@@ -514,22 +514,22 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
 
 void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
 {
-    DrawEffectLinks *work = (DrawEffectLinks *)(&self->target);
+    DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
-            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if (work->children[i] != 0) {
+            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            if (links->children[i] != 0) {
                 if (i == 0) {
-                    VfxSlot_BindResource(&work->children[i]->slot, 0x29);
+                    VfxSlot_BindResource(&links->children[i]->slot, 0x29);
                 } else {
-                    VfxSlot_BindResource(&work->children[i]->slot, 0x28);
+                    VfxSlot_BindResource(&links->children[i]->slot, 0x28);
                 }
-                VfxSlot_SetMatrixSourceEnabled(&work->children[i]->slot, 1);
-                work->children[i]->scale = 1.0f;
-                work->children[i]->slot.visible = 0;
+                VfxSlot_SetMatrixSourceEnabled(&links->children[i]->slot, 1);
+                links->children[i]->scale = 1.0f;
+                links->children[i]->slot.visible = 0;
             }
         }
         self->state++;
@@ -538,10 +538,10 @@ void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
         break;
     }
     if (self->finished) {
-        DrawEffect_Free(work->children[0]);
-        DrawEffect_Free(work->children[1]);
-        work->children[0] = 0;
-        work->children[1] = 0;
+        DrawEffect_Free(links->children[0]);
+        DrawEffect_Free(links->children[1]);
+        links->children[0] = 0;
+        links->children[1] = 0;
         DrawEffect_Free(self);
     }
 }
@@ -552,7 +552,7 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
     float inv[4][4];
     Vec local;
     Vec eye;
-    DrawEffectLinks *work;
+    DrawEffectLinks *links;
     int i;
 
     if (self != 0) {
@@ -567,13 +567,13 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
         DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
         self->slot.alpha = alpha;
-        work = (DrawEffectLinks *)(&self->target);
+        links = (DrawEffectLinks *)(&self->target);
         for (i = 0; i < 2; i++) {
-            if (work->children[i] != 0) {
-                Mtx_Copy(work->children[i]->slot.mtx, self->slot.mtx);
-                Vec3_Copy(&work->children[i]->pos, &self->pos);
-                work->children[i]->slot.alpha = self->slot.alpha;
-                work->children[i]->slot.visible = 1;
+            if (links->children[i] != 0) {
+                Mtx_Copy(links->children[i]->slot.mtx, self->slot.mtx);
+                Vec3_Copy(&links->children[i]->pos, &self->pos);
+                links->children[i]->slot.alpha = self->slot.alpha;
+                links->children[i]->slot.visible = 1;
             }
         }
     }
@@ -581,17 +581,17 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
 
 void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self)
 {
-    DrawEffectLinks *work = (DrawEffectLinks *)(&self->target);
+    DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 12; i++) {
-            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_4Phase);
-            if (work->children[i] != 0) {
-                work->children[i]->variant = self->variant;
-                Vec3_Copy(&work->children[i]->offset, &self->pos);
-                work->children[i]->flags[0] = i % 4;
+            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_4Phase);
+            if (links->children[i] != 0) {
+                links->children[i]->variant = self->variant;
+                Vec3_Copy(&links->children[i]->offset, &self->pos);
+                links->children[i]->flags[0] = i % 4;
             }
         }
         self->state++;
@@ -600,18 +600,18 @@ void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self)
         break;
     }
     for (i = 0; i < 16; i++) {
-        if (work->children[i] != 0) {
-            Vec3_Copy(&work->children[i]->offset, &self->pos);
+        if (links->children[i] != 0) {
+            Vec3_Copy(&links->children[i]->offset, &self->pos);
         }
     }
     if (self->finished) {
         for (i = 0; i < 16; i++) {
-            if (work->children[i] != 0) {
-                work->children[i]->driver = work->driver;
-                work->children[i]->target = work->target;
-                Vec3_Copy(&work->children[i]->vel, &self->vel);
-                work->children[i]->finished = (unsigned char)self->finished;
-                work->children[i] = 0;
+            if (links->children[i] != 0) {
+                links->children[i]->driver = links->driver;
+                links->children[i]->target = links->target;
+                Vec3_Copy(&links->children[i]->vel, &self->vel);
+                links->children[i]->finished = (unsigned char)self->finished;
+                links->children[i] = 0;
             }
         }
         DrawEffect_Free(self);
