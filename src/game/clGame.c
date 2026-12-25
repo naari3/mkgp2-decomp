@@ -6743,13 +6743,6 @@ extern unsigned int wcslen(const unsigned short *);
 extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
 
 
-/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
-extern int strcmp(const void *, const void *);
-extern int strncmp(const void *, const void *, unsigned int);
-extern void *strstr(const void *, const void *);
-/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
-extern void *strcpy(void *, const void *);
-extern void *strcat(void *, const void *);
 #include "game/types/namecode_str.h"
 /* The bracket pairs and the separators the banned-word scan looks for. */
 NameDelimiterPair g_nameDelimiterPairs[12] = {

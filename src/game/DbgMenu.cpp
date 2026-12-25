@@ -196,20 +196,7 @@ ScrollEntry g_scrollListEntries[6] = {
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
-extern void *__vt__8clHidaka[];
 extern void *__vt__13clHidaka_base[];
-extern void *clHidaka_test13_vtable_8041C9F4[];
-extern void *__vt__15clHidaka_test12[];
-extern void *__vt__15clHidaka_test11[];
-extern void *__vt__15clHidaka_test10[];
-extern void *__vt__15clHidaka_test09[];
-extern void *__vt__15clHidaka_test08[];
-extern void *__vt__15clHidaka_test07[];
-extern void *__vt__15clHidaka_test06[];
-extern void *__vt__15clHidaka_test05[];
-extern void *__vt__15clHidaka_test03[];
-extern void *__vt__15clHidaka_test02[];
-extern void *__vt__15clHidaka_test01[];
 int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
@@ -233,7 +220,6 @@ typedef struct SceneJoint {
 extern "C" {
 extern void ModelView_Draw(DbgModel *p);
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
-extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
 extern void GXSetCullMode(int a);
@@ -249,7 +235,6 @@ extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];
-extern void *__vt__15clHidaka_test04[];
 }
 
 #include "game/types/WGPipe.h"

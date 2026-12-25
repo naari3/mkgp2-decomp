@@ -770,7 +770,6 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *);
 
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
 
-extern struct clDrawManager *g_drawManager;
 
 #include "game/cLNormal3DWrap.h"
 #include "game/SoundMgr_SE.h"
