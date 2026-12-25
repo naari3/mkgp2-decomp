@@ -838,7 +838,6 @@ extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int
  */
 
 void *operator new(size_t);
-void operator delete(void *);
 
 
 /* clACamera: the 3D scene that plays its camera animation. */
