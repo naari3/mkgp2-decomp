@@ -151,6 +151,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemFinish.h"
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -164,7 +165,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -187,7 +188,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (collision == 1) {
             sub->u00.directHit = 1;
         } else {
@@ -200,7 +201,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->velocity.x *= 0.6f;
         self->velocity.z *= 0.6f;
         self->velocity.y = 2.0f;
@@ -224,9 +225,9 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == 2) {
+    if ((int)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if ((int)self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
@@ -245,7 +246,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         Item_BounceOffWall(0.1f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         self->state = ITEM_STATE_REACT;
@@ -255,17 +256,15 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->hitState = ITEMHIT_OFF;
+        Item_Finish(self);
         return;
     }
     if (sub->timers[0] != 0) {
         return;
     }
     ItemTracker_ReleaseLock(self);
-    self->hitState = 0;
+    self->hitState = ITEMHIT_OFF;
     self->velocity.y = 2.0f;
     self->velocity.x *= 0.1f;
     self->velocity.z *= 0.1f;
@@ -289,7 +288,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x8E);
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
@@ -321,9 +320,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 }
                 break;

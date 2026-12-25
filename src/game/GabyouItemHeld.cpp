@@ -23,6 +23,7 @@ ItemObject *ItemObject_SpawnWithAlias(int, int);
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
+#include "game/ItemFinish.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };
@@ -31,7 +32,7 @@ extern CameraView g_drawEffectCamera;
 void ItemObject_NullTick(ItemObject *);
 ItemObject *ItemObject_AllocFromPool(void (*)(ItemObject *));
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
-void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 void SpriteSlot_Container_Free(ItemObject *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -42,8 +43,8 @@ extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-void SpriteSlot_TickAnim(struct SpriteSlot *);
-void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
+void SpriteSlot_TickAnim(struct SpriteSlot *slot);
+extern "C" void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 #ifdef __MWERKS__
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
 #else
@@ -61,11 +62,6 @@ static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *effect
 #define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
 #endif
 
-static inline void Finish(ItemObject *item) {
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
-}
 
 
 static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
@@ -82,7 +78,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
     }
     Item_DecayVelocityScalar(item, 1.0f);
     if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f)) {
-        Finish(item);
+        Item_Finish(item);
         return;
     }
     switch (item->kind) {
@@ -106,7 +102,7 @@ static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
-        Finish(item);
+        Item_Finish(item);
 }
 
 void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
@@ -169,7 +165,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
         }
         break;
     }
-    Finish(item);
+    Item_Finish(item);
 }
 }
 
@@ -223,7 +219,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         decrement = 0.05f;
         item->sprite.alpha = lifetime - decrement;
         if (item->sprite.alpha < 0.0f) {
-            Finish(item);
+            Item_Finish(item);
             return;
         }
     }
@@ -262,9 +258,9 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
 #include "game/ItemEffectBus.h"
 #include "game/clGame.h"
 extern "C" {
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
+void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, signed char, float);
-void SpriteSlot_SetScale(SpriteSlot *, float);
+void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
@@ -343,7 +339,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         case 0:
             ItemTracker_AcquireLock(item);
             ItemTracker_SetTrackPhase(item, 1);
-            item->hitState = 1;
+            item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 5, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
@@ -379,7 +375,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             if (collision == 4) RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             if (collision == 1) { item->step = 3; item->subStep = 0; return; }
             if (collision == 2) { Recover(item, 1); return; }
             Recover(item, 3);
@@ -396,9 +392,9 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         case 5: ItemTracker_SetTrackPhase(item, 1); break;
         }
         if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
-        if ((int)item->hitState == 2) {
+        if ((int)item->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             if ((int)item->hitSource == 1) {
                 GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
                 Recover(item, 4);
@@ -409,20 +405,20 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         }
         if (Item_CheckWallCollision(item, 0, 0)) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
             Recover(item, 7);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->u14.t)) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             Recover(item, 9);
             return;
         }
         if (context->timers[1] == 0) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0;
+            item->hitState = ITEMHIT_OFF;
             Recover(item, 5);
         }
         break;
@@ -643,7 +639,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             break;
         }
         item->hitPriority = 3;
-        item->hitState = 0;
+        item->hitState = ITEMHIT_OFF;
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
@@ -715,7 +711,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
                 Matrix4_Identity(rotationMatrix.m);
                 Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix.m, rotationMatrix.m);
                 Matrix4_Multiply(jointMatrix.m, rotationMatrix.m, jointMatrix.m);
-                DbgScene_CopyMatrix3x4Transpose(context->children[i]->sprite.matrix, &jointMatrix);
+                DbgScene_CopyMatrix3x4Transpose(context->children[i]->sprite.matrix, jointMatrix.m);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if ((unsigned int)context->children[i]->sprite.anim != digit) {

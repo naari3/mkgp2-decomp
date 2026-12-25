@@ -14,6 +14,7 @@
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
 extern double sin(double);
 
 
@@ -22,9 +23,7 @@ static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -42,9 +41,7 @@ static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub)
     }
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -62,7 +59,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     case 0:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         sub->timers[0] = 900;
         sub->timers[1] = 0;
@@ -90,7 +87,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!lastHit);
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -99,7 +96,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -117,9 +114,9 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == 2) {
+    if ((int)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((int)self->hitSource == 1) {
             self->state = ITEM_STATE_REACT;
@@ -151,7 +148,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     self->position.y = self->position.y + (1.8000000715255737 * s + 1.8000000715255737);
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
@@ -191,7 +188,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         SpriteSlot_SetScale(&self->sprite, -1.0f);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_null_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
@@ -222,9 +219,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 }
                 break;
@@ -258,9 +253,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 }
                 se0 = self->position;
                 SoundMgr_PlaySE_Positional(0xCE, &se0, 0);
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             }
             break;
@@ -270,9 +263,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             Vec3_Copy(&e->vel, &self->velocity);
             se1 = self->position;
             SoundMgr_PlaySE_Positional(0xBB, &se1, 0);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 4:
             e = DrawEffect_SpawnDirect(DebrisArray_Update);
@@ -280,9 +271,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             Vec3_Copy(&e->vel, &self->velocity);
             se4 = self->position;
             SoundMgr_PlaySE_Positional(0xBB, &se4, 0);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 6:
             Item_BikuriHako_OrbitBack(self, sub);

@@ -260,7 +260,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     float accel;
     switch (self->subStep) {
     case 0:
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
         state->u14.groundY = self->position.y - state->u14.groundY;
@@ -277,16 +277,16 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Item_DecayVelocityScalar(self, 2.0f);
     state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0, Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
     if (state->target != 0) {
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         ItemTracker_ReleaseLock(self);
         self->state = 2;
         self->step = 0;
         self->mode = MAMEBLOCK_HIT_KART;
         return;
     }
-    if (self->hitState == 2) {
+    if (self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.x *= 0.2f;
@@ -305,7 +305,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     }
     if (Item_CheckWallCollision(self, &wall, 0)) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
         self->state = 2;
@@ -315,7 +315,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     }
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;
@@ -323,7 +323,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     }
     if (state->timers[0] == 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = 2;
         self->step = 0;
         self->mode = MAMEBLOCK_TIMEOUT;
@@ -350,7 +350,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x85);
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = 1;
         self->step = 0;
         self->subStep = 0;

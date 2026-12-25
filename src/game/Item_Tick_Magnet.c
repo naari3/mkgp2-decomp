@@ -6,7 +6,7 @@
 #include "game/DrawEffectSpawn.h"
 extern void TripleBladeRing_Update(void);
 #include "game/MathLib.h"
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void TripleBladeRing_SetWorldYaw(DrawEffect *e, void *mtx, float yaw);
 #include "game/types/CameraView.h"
 #include "game/Item.h"
@@ -39,7 +39,7 @@ void Item_Tick_Magnet(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m[0]);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
         if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
             self->sprite.animated = 0;
         } else {

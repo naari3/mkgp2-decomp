@@ -158,7 +158,7 @@ extern "C" inline void CardEntry_TickChoice(CardEntry *self) {
         self->msg->autoClose = 1;
         self->ok = 1;
         if (self->withItems == 0) {
-            g_playerData.cardState = 2;
+            g_playerData.cardState = CARDVER_CURRENT;
         }
     }
 }

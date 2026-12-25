@@ -167,7 +167,7 @@ static inline Sprite *GroupSprite(void *group) { return ((SpriteAnimHandle *)gro
 static inline int RefillItem(int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     const int (*items)[10] = g_itemGridIds;
     return items[row][column];
@@ -178,7 +178,7 @@ static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
 static inline int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
 }
@@ -246,9 +246,6 @@ static inline float SlideX(int offset, float x) {
     float slide = 640.0f * (offset * k);
     return slide + x;
 }
-static inline clTimerDisp *GetTimerDisp() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
-}
 static inline void ApplyFade(ItemSelectState *self, float fade) {
     int alpha = 255.0f * fade;
     SpriteHandle_SetCornerAlpha(self->sprites[1], alpha);
@@ -284,10 +281,6 @@ static inline unsigned int MakeCell(unsigned int resource,const float *y) {
  cell.colors[0]=0xc3cdf0ff;cell.colors[1]=0xc3cdf0ff;cell.colors[2]=0xc3cdf0ff;cell.colors[3]=0xc3cdf0ff;
  cell.scaleX=0.6f;cell.scaleY=0.6f;
  return SpriteHandle_CreateDefault(&cell,6);
-}
-static inline void PresentationScale(Sprite *sprite, float scale) {
-    sprite->scaleX = scale;
-    sprite->scaleY = scale;
 }
 static inline void PresentationParams(ItemGridState *self) {
     if (self->groups[2]) {
@@ -337,7 +330,7 @@ static inline int ChoiceItem(RefillChoice *self) {
     int row = self->row;
     int column = self->column;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return g_itemGridIds[row][column];
 }
@@ -377,7 +370,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
 static inline int ChoiceItemRC(int row, int column) {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return g_itemGridIds[row][column];
 }
@@ -400,6 +393,7 @@ extern void SetSyncTarget(int id);
 #include "game/types/clFlowItem.h"
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
+#include "game/singleton/TimerDisp.h"
 
 static inline void ItemMsg_Destroy(void) {
     if (g_flowCardFader != 0) {
@@ -495,7 +489,7 @@ static inline void ItemSel_Ready(ItemSelectState *sel) {
 static inline int ChoiceCharacter() {
     int character = g_characterId;
     if (character < 0) character = 0;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     return character;
 }
 RefillChoice::RefillChoice() {
@@ -741,8 +735,8 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             int other = (~self->selected) & 1;
             self->groups[self->selected + 1]->Reload(0x1a8);
             self->groups[other + 1]->Reload(0x1a7);
-            PresentationScale(self->groups[self->selected + 1]->sprite, 1.0f);
-            PresentationScale(self->groups[other + 1]->sprite, 0.8f);
+            (self->groups[self->selected + 1]->sprite)->SetScale(1.0f);
+            (self->groups[other + 1]->sprite)->SetScale(0.8f);
             PresentationParams(self);
             if (self->selected == 0) self->groups[6]->sprite->rot = 0.0f;
             else self->groups[6]->sprite->rot = 0.017453292f * sGridCursorFlipDeg;
@@ -818,8 +812,8 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
     self->groups[4]->sprite->layer = 6;
     self->groups[5]->sprite->layer = 6;
     self->groups[6]->sprite->layer = 6;
-    PresentationScale(self->groups[2]->sprite, 0.8f);
-    PresentationScale(self->groups[6]->sprite, 0.6f);
+    self->groups[2]->sprite->SetScale(0.8f);
+    self->groups[6]->sprite->SetScale(0.6f);
     self->groups[3]->SetAnimParamCached(0x13b9, self->resources[0]);
     self->groups[4]->SetAnimParamCached(0x13b9, self->resources[1]);
     self->groups[5]->SetAnimParamCached(0x13b9, self->resources[2]);
@@ -889,7 +883,7 @@ ItemSelectState::ItemSelectState() {
    int idx=row*11+col;
    long character=g_characterId;
    unsigned int resource=0x1422;
-   if(character<0)character=0;if(character>=13)character=0;
+   if(character<0)character=0;if(character >= CHARA_COUNT)character=0;
    int index;
    if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
    if(player->unlockFlags[index]==1)resource=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
@@ -1032,7 +1026,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
         break;
     }
     case 6:
-        GetTimerDisp()->SetTime(-1.0f);
+        TimerDisp_GetOrCreate()->SetTime(-1.0f);
         if (self->resultCode == 90) self->doneFlag = 1;
         break;
     }
@@ -1205,8 +1199,8 @@ clFlowItem::clFlowItem() {
         this->hudSpr[3] = SpriteHandle_CreateDefault(&desc, 7);
         SpriteHandle_SetActiveFlag(this->hudSpr[3], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[3]);
-        GetTimerDisp();
-        GetTimerDisp()->prio = 6;
+        TimerDisp_GetOrCreate();
+        TimerDisp_GetOrCreate()->prio = 6;
         ItemDisplay_GetOrCreate();
         ItemDisplay_GetOrCreate()->Start(0x1AE6);
         InitRumbleController(1);
@@ -1221,7 +1215,7 @@ clFlowItem::~clFlowItem() {
     int i;
 
     DestroyRumbleController();
-    GetTimerDisp()->prio = 4;
+    TimerDisp_GetOrCreate()->prio = 4;
     ItemMsg_Destroy();
     ItemDisplay_Destroy();
     for (i = 0; i < 2; i++) {
@@ -1340,7 +1334,7 @@ int clFlowItem::Update() {
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
         this->fadeAlpha = (-1.0f);
-        GetTimerDisp()->SetTime(-1.0f);
+        TimerDisp_GetOrCreate()->SetTime(-1.0f);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     (int)(255.0f * ((float)this->frameCounter / 40.0f)));
         if (this->frameCounter >= 0x28) {
@@ -1372,7 +1366,7 @@ int clFlowItem::Update() {
         if (this->fadeAlpha < 0.0f) {
             this->fadeAlpha = (-1.0f);
         }
-        GetTimerDisp()->SetTime(this->fadeAlpha);
+        TimerDisp_GetOrCreate()->SetTime(this->fadeAlpha);
     }
     ItemDisplay_GetOrCreate()->Update();
     return this->nextSceneId;
@@ -1394,5 +1388,5 @@ void clFlowItem::Draw() {
         ItemGrid_Draw(this->itemGrid);
     }
     ItemDisplay_GetOrCreate()->Draw();
-    GetTimerDisp()->Draw();
+    TimerDisp_GetOrCreate()->Draw();
 }

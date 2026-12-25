@@ -83,10 +83,11 @@ extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
 #include "game/byvalue/Mtx44_Translate.h"
-extern void DbgScene_CopyMatrix3x4Transpose(float *dst, const Mtx44 src);
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
+#include "game/ItemFinish.h"
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
@@ -208,7 +209,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.flag = 1;
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = ITEM_STEP_SETUP;
         /* fall through */
@@ -317,7 +318,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case 0:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
@@ -358,7 +359,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->velocity.y = 2.0f;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
@@ -369,7 +370,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case 4:
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         self->state = ITEM_STATE_REACT;
@@ -383,9 +384,9 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[2] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if (self->hitState == 2) {
+    if (self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         if (self->hitSource == 1) {
@@ -464,7 +465,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
     } else {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         self->state = ITEM_STATE_REACT;
@@ -474,7 +475,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         DrawEffect_Free(sub->fx);
@@ -518,9 +519,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             return;
         }
     }
@@ -574,9 +573,7 @@ static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }
 
@@ -597,8 +594,6 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 1.5f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, 0.26179934f, 0.26179934f,
                              sub->timers[0]) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }

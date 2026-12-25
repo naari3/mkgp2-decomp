@@ -1,0 +1,18 @@
+#ifndef GAME_ITEMFINISH_H
+#define GAME_ITEMFINISH_H
+
+/* The end of an item object: its sprite stops animating and the object
+ * is marked done, with the step back at setup; the item manager removes
+ * done objects on its next pass. In its own header so that only its
+ * users carry the inline. */
+
+#include "game/types/ItemObject.h"
+
+static inline void Item_Finish(ItemObject *item)
+{
+    item->sprite.animated = 0;
+    item->state = ITEM_STATE_DONE;
+    item->step = ITEM_STEP_SETUP;
+}
+
+#endif /* GAME_ITEMFINISH_H */

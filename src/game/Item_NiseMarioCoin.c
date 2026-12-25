@@ -25,6 +25,7 @@ extern "C" {
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
 extern double sin(double);
 
 }
@@ -58,9 +59,7 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
     }
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -78,9 +77,7 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub)
     }
     Item_DecayVelocityScalar(self, 0.8f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -95,7 +92,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     case 0:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         w->timers[0] = 900;
         w->timers[1] = 0;
@@ -128,7 +125,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -146,9 +143,9 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     if (w->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((signed char)self->hitState == 2) {
+    if ((signed char)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
             self->state = ITEM_STATE_REACT;
@@ -185,7 +182,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
@@ -243,9 +240,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
             break;
         case 2:
             sub->launch = 0;
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         }
         break;
@@ -266,7 +261,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x82);
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
@@ -289,9 +284,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 4:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
@@ -300,9 +293,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 6:
             Item_NiseMarioCoin_OrbitBack(self, sub);

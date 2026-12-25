@@ -32,6 +32,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
+#include "game/ItemFinish.h"
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
@@ -59,9 +60,7 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
     code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether);
     if (code != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }
 
@@ -82,9 +81,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
         ShellPile_Spawn(self, sub);
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
@@ -119,9 +116,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             return;
         }
     }
@@ -212,9 +207,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 return;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,
@@ -227,7 +220,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             sub->timers[0] = 600;
             sub->timers[2] = 0;
@@ -260,7 +253,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             EggItem_StopRollSE(sub);
             if (collision == 1) {
                 sub->u00.directHit = 1;
@@ -285,7 +278,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             EggItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -298,9 +291,9 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((int)self->hitState == 2) {
+        if ((int)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
             EggItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
@@ -317,7 +310,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0xcb, 3);
             } else {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
                 EggItem_StopRollSE(sub);
                 self->state = ITEM_STATE_REACT;
@@ -362,7 +355,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             }
         } else {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             EggItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -373,7 +366,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         EggItem_StopRollSE(sub);
         self->state = ITEM_STATE_REACT;
         self->step = ITEM_STEP_SETUP;
@@ -394,7 +387,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggJointName, JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggShardJointName, JOBJ_HIDDEN, 1);
         self->hitPriority = 4;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = ITEM_STEP_SETUP;
         /* fallthrough */
@@ -411,15 +404,11 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
             break;
         case 4:
             ShellPile_Spawn(self, sub);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             break;
         case 7:
             ShellPile_Spawn(self, sub);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             break;
         case 9:
             EggItem_OnGroundDriftTick_3B3C(self, sub);

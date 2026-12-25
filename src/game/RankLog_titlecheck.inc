@@ -37,7 +37,7 @@ int DetermineNameId(int score, int chara)
         }
     }
     normal = 1;
-    if (chara == 3 || chara == 9) {
+    if (chara == CHARA_PEACH || chara == CHARA_MSPACMAN) {
         normal = 0;
     }
     for (thr = 0x60, id = 0x1C; thr >= 0x3C; thr -= 4, id--) {

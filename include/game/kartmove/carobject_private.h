@@ -66,13 +66,13 @@ struct MovementInit {
     float wheelValues[4];
     Vec3c supportPoint, liftVelocity, supportNormal;
     unsigned char jumping, airborne, landed, pad2bf;
-    int field2c0, flagsL, flagsR, pad2cc, pad2d0;
+    int field2c0, terrainL, terrainR, pad2cc, pad2d0;
     float maxFallSpeed, speedScale;
     unsigned char yawThresholdExceeded, pad2dd[3];
     float coinBonus, boostSpeed, boostAccel, boostGrip, mueScale, spdScale, gripScale;
-    unsigned char field2fc, field2fd, atTargetSpeed, pad2ff;
+    unsigned char jumpBoost, field2fd, atTargetSpeed, pad2ff;
     float scale;
-    Vec3c v304, positionOffset;
+    Vec3c wallPoint, positionOffset;
     int pad31c;
     void *audioChannel;
     MovementInit(void *, unsigned char *, void *, float, float, float);

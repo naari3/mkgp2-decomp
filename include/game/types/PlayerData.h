@@ -14,6 +14,16 @@ enum PlayerDataSize {
     PLAYERDATA_NO_LAST_ITEM = 0x7F /* lastGetItem with no item */
 };
 
+/* PlayerData::cardState: the card's format version, read from the card
+ * (PlayerData_ReadCardVersion). PlayerData_LoadFromCard unpacks CURRENT with
+ * the bit-packed layout and the two older versions through
+ * card_unpack_legacy_dispatch. */
+enum PlayerCardVersion {
+    CARDVER_LEGACY_0 = 0,
+    CARDVER_LEGACY_1 = 1,
+    CARDVER_CURRENT = 2
+};
+
 typedef struct PlayerData PlayerData;
 struct PlayerData {
     /* 0x000 */ unsigned short name[6]; /* NAME, six UTF-16 units */

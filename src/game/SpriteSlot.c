@@ -134,6 +134,7 @@ extern void KartDriver_GetJointMatrix4x3(struct KartDriver *driver, int joint, f
 static inline void Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/singleton/DrawManager.h"
 extern void PSMTXScale(float m[3][4], float x, float y, float z);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 
@@ -342,14 +343,6 @@ extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void
 extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj,
                                             float x, float y, float z, float depth);
 
-static inline void *DrawMan_Get__SpriteSlot_RegisterDraw(void)
-{
-    void *man = g_drawManager;
-    if (man == 0) {
-        man = 0;
-    }
-    return man;
-}
 
 void SpriteSlot_RegisterDraw(SpriteSlot *self)
 {
@@ -367,9 +360,9 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
     object = self->object;
     Object_GetJObjPositionVec(object, &pos);
     if (!(self->flags & 1)) {
-        clDrawMan_AddSorted_DepthRange(DrawMan_Get__SpriteSlot_RegisterDraw(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
+        clDrawMan_AddSorted_DepthRange(DrawManager_Get(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     } else {
-        clDrawMan_AddSorted_NoDepthBias(DrawMan_Get__SpriteSlot_RegisterDraw(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
+        clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(), SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     }
 }
 

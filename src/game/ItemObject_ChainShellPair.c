@@ -12,6 +12,7 @@
 #include "game/types/ChainScaleKey.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
+#include "game/ItemFinish.h"
 
 /* ItemObject_ChainShell_BoundOrbit_Sub (0x800E5380): per-frame motion of a
  * chain shell bound to a kart. State 0 picks a hit rebound or captures the
@@ -21,7 +22,7 @@
 
 
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
@@ -40,9 +41,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
     }
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -61,9 +60,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -112,9 +109,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
         if (w->timers[0] == 0) {
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 return;
             }
         }
@@ -139,7 +134,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemHitRegistry.h"
 extern void Effect_SmokeRing3_Update(struct DrawEffect *);
@@ -191,9 +186,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->u34.anchor, KartDriver_GetJointByIdx(sub->driver, 12));
@@ -205,7 +198,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
@@ -298,7 +291,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
@@ -322,7 +315,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
@@ -338,9 +331,9 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((int)self->hitState == 2) {
+        if ((int)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (sub->smoke != 0) {
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
@@ -390,7 +383,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             }
             if (res == 0 && sub->phase != 0) {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
@@ -400,7 +393,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         if (sub->phase == 3) {
             if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 if (sub->smoke != 0) {
                     ((DrawEffect *)sub->smoke)->finished = 1;
                 }
@@ -459,9 +452,7 @@ static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -512,7 +503,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:

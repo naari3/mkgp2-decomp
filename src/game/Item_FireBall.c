@@ -65,14 +65,15 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
 }
 
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemObjectManager.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemFinish.h"
 
 
 
@@ -92,9 +93,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
     }
     Item_DecayVelocityScalar(self, 1.2f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -111,9 +110,7 @@ static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -137,9 +134,7 @@ static void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -197,9 +192,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));
@@ -213,7 +206,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->bounces = 8;
@@ -259,7 +252,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                         ItemAlias_HitRemapLookup(self->kind), 0);
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (hit == 1) {
                 w->bounces = 1;
             } else {
@@ -273,7 +266,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 1;
@@ -289,7 +282,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
@@ -301,9 +294,9 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if (w->timers[3] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
@@ -340,7 +333,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 } else {
                     GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                     ItemTracker_ReleaseLock(self);
-                    self->hitState = 0;
+                    self->hitState = ITEMHIT_OFF;
                     self->state = ITEM_STATE_REACT;
                     self->step = 0;
                     self->mode = 7;
@@ -369,7 +362,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             } else {
                 self->position.y += self->velocity.y;
                 ItemTracker_ReleaseLock(self);
-                self->hitState = 0;
+                self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
@@ -378,7 +371,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
@@ -414,9 +407,7 @@ static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
         Item_FireBall_SpawnHitFlash(self, w, 5, self->rotation.y);
         break;
     }
-    self->sprite.animated = 0;
-    self->state = ITEM_STATE_DONE;
-    self->step = 0;
+    Item_Finish(self);
 }
 
 static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
@@ -435,9 +426,7 @@ static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
             ItemHit_Dispatch(self, 0, 0, w->target);
         }
         Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
     Mtx44_GetTranslation_RowMajor(&tp, KartDriver_GetKartRootMtx(w->target));
@@ -464,7 +453,7 @@ void Item_Tick_FireBall(ItemObject *self)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 6, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 0.5f);
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;

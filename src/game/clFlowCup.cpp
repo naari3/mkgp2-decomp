@@ -170,10 +170,6 @@ static inline void SetPos(Sprite *spr, float x, float y) {
     spr->y = y;
 }
 
-static inline void SetScale(Sprite *spr, float sx, float sy) {
-    spr->scaleX = sx;
-    spr->scaleY = sy;
-}
 
 
 /* === extracted from auto_clFlowCup_Dtor_text === */
@@ -252,10 +248,6 @@ static inline void SetXY(Sprite *s, float x, float y) {
     s->y = y;
 }
 
-static inline void SetScale(Sprite *s, float v) {
-    s->scaleX = v;
-    s->scaleY = v;
-}
 
 clFlowCup::clFlowCup() {
     int i;
@@ -350,7 +342,7 @@ clFlowCup::clFlowCup() {
         icons[k] = new Sprite(0x180, 1, 0);
         Sprite_SetAnimParam(icons[k], 0x1777, g_cupIconIds[k].label);
         SetXY(icons[k], 640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
-        SetScale(icons[k], 0.7f);
+        icons[k]->SetScale(0.7f);
     }
     switchBack = new Sprite(0x18F, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     switchTitle = new Sprite(0x18E, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -985,5 +977,5 @@ static void CreateMusic(clFlowCup *self) {
 
 static void TurnArrow(Sprite **arrow, float deg) {
     (*arrow)->rot = 0.017453292519943295 * deg;
-    SetScale(*arrow, 0.7f, 0.7f);
+    (*arrow)->SetScale(0.7f, 0.7f);
 }

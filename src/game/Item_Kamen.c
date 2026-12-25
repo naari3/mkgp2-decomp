@@ -23,6 +23,7 @@
 #include "game/SoundMgr_SE.h"
 
 #include "game/MathInline.h"
+#include "game/ItemFinish.h"
 
 static inline void PlaySE(ItemObject *self)
 {
@@ -53,9 +54,7 @@ static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
         }
         break;
     }
@@ -75,9 +74,7 @@ static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -94,9 +91,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             }
         }
         break;
@@ -172,9 +167,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
                 }
             }
             PlaySE(self);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -208,7 +201,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         posCopy = self->position;
         ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
@@ -232,7 +225,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
                     (short)ItemAlias_HitRemapLookup(self->kind), 0);
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
@@ -240,7 +233,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->velocity.x *= 0.2f;
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
@@ -264,9 +257,9 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == 2) {
+    if ((int)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if ((int)self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.x *= 0.2f;
@@ -285,7 +278,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         self->state = ITEM_STATE_REACT;
@@ -296,10 +289,8 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->position.y = self->position.y - 1.5f * (float)sin(sub->u18.angle);
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->hitState = ITEMHIT_OFF;
+        Item_Finish(self);
         return;
     }
     sub->u18.angle = BuildOrientationFromYaw(0.26179934f + sub->u18.angle);
@@ -308,7 +299,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     ItemTracker_ReleaseLock(self);
-    self->hitState = 0;
+    self->hitState = ITEMHIT_OFF;
     self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
@@ -348,7 +339,7 @@ void Item_Tick_Kamen(ItemObject *self)
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
@@ -379,9 +370,7 @@ void Item_Tick_Kamen(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 default:
                     Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));

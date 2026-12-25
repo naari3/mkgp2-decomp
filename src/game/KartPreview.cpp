@@ -467,7 +467,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         bonePose = new clNormal3D((const char *)cd->bone_model, 0);
         clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
-        case 3:
+        case CHARA_PEACH:
             ponytailJoint = ResolveJointByName(driver, sKPPonyJoint);
             ponytail = new clNormal3D(sKPPonyModel, flag);
             clNormal3D_SetAnimLoop(ponytail, 0.0f, 0, 1.0f, 0.0f, 30.0f);

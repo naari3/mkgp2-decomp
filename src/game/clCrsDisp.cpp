@@ -12,34 +12,34 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     int cup = CupIndex();
     int longRound = g_longRoundFlag;
     switch (cup) {
-    case 1:
+    case CUP_MR:
         resId = longRound == 0 ? 0xC0C : 0xC0E;
         break;
-    case 2:
+    case CUP_DK:
         resId = longRound == 0 ? 0xC04 : 0xC06;
         break;
-    case 3:
+    case CUP_WC:
         resId = longRound == 0 ? 0xC00 : 0xC02;
         break;
-    case 4:
+    case CUP_PC:
         resId = longRound == 0 ? 0xC10 : 0xC12;
         if (resId == 0xC12) {
             PreloadResource(0xC14);
         }
         break;
-    case 5:
+    case CUP_KP:
         resId = longRound == 0 ? 0xC08 : 0xC0A;
         break;
-    case 6:
+    case CUP_RB:
         PreloadResource(0xC16);
         resId = longRound == 0 ? 0xC18 : 0xC1A;
         PreloadResource(resId);
         resId = 0xC16;
         break;
-    case 7:
+    case CUP_YI:
         resId = longRound == 0 ? 0xC20 : 0xC22;
         break;
-    case 8:
+    case CUP_DN:
         resId = longRound == 0 ? 0xC1C : 0xC1E;
         break;
     default:
@@ -53,7 +53,7 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     for (int i = 0; i < 4; i++) {
         PreloadResource(i + 0xBCD);
     }
-    if (CupIndex() == 6) {
+    if (CupIndex() == CUP_RB) {
         variant = 0;
     } else {
         variant = g_longRoundFlag;
@@ -102,10 +102,10 @@ clCrsDisp::~clCrsDisp() {
     delete[] order;
     ReleaseResource(resId);
     switch (CupIndex()) {
-    case 4:
+    case CUP_PC:
         ReleaseResource(0xC14);
         break;
-    case 6:
+    case CUP_RB:
         ReleaseResource(0xC16);
         break;
     }
@@ -306,10 +306,10 @@ void clCrsDisp::Update() {
     case 5:
         ReleaseResource(resId);
         switch (CupIndex()) {
-        case 4:
+        case CUP_PC:
             ReleaseResource(0xC14);
             break;
-        case 6:
+        case CUP_RB:
             ReleaseResource(0xC16);
             break;
         }
@@ -328,7 +328,7 @@ void clCrsDisp::Update() {
     if (self != 0) {
         int cup = CupIndex();
         int longRound = g_longRoundFlag;
-        if (cup == 4) {
+        if (cup == CUP_PC) {
             if (longRound == 1) {
                 if (self->lapSegment == 0) {
                     variant = 1;
@@ -338,7 +338,7 @@ void clCrsDisp::Update() {
                     resId = 0xC14;
                 }
             }
-        } else if (cup == 6) {
+        } else if (cup == CUP_RB) {
             if (self->lapSegment == 0) {
                 variant = 0;
                 resId = 0xC16;
@@ -355,11 +355,11 @@ void clCrsDisp::Update() {
         int cup = CupIndex();
         int longRound = g_longRoundFlag;
         res = resId;
-        if (cup == 4) {
+        if (cup == CUP_PC) {
             if (longRound == 1) {
                 Layout();
             }
-        } else if (cup == 6) {
+        } else if (cup == CUP_RB) {
             Layout();
         }
         SpriteHandle_SetPos(sprites[0], x - slideX, y);

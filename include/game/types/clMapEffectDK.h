@@ -8,9 +8,9 @@ struct clNormal3D;
 
 struct clMapEffectDK : clMapEffect {
     PartsList *parts;
-    int x08;
-    int x0c;
-    int x10;
+    int seDelay;      /* frames until the ambient SE 0x27 may play again */
+    int volumeRand;   /* index into g_randTable64 for its delay and volume */
+    int panRand;      /* index into g_randTable48 for its pan */
     unsigned char done;
 
     virtual ~clMapEffectDK();

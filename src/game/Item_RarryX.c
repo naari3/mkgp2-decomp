@@ -17,6 +17,7 @@ extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
+#include "game/ItemFinish.h"
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -47,9 +48,7 @@ static inline void Item80107040_Smoke(ItemObject *self)
     case 1:
         self->scale -= 0.4f;
         if (self->scale < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
         }
         break;
     }
@@ -69,7 +68,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         SpriteSlot_InitLoop(&self->sprite, 0x61);
         w->active = 1;
         self->hitPriority = 1;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         ItemHitRegistry_AddEntry(self);
@@ -78,7 +77,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->scale = 0.0f;
             w->timers[0] = 900;
             self->sprite.castShadow = 1;
@@ -106,7 +105,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
@@ -115,7 +114,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
@@ -124,9 +123,9 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
@@ -138,7 +137,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
         } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0x87, self->position, 0);
             SpriteSlot_Container_Free(self);
         }
@@ -160,9 +159,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
                 break;
             }
             if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.0f, 0.0f, self, &w->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             }
             break;
         case 4:
@@ -181,9 +178,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
             Item_DecayVelocityScalar(self, 2.0f);
             if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.0f, 0.0f)) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             }
             break;
         case 5:
@@ -254,9 +249,7 @@ void Item_Tick_RarryX(ItemObject *self)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             }
             break;

@@ -15,8 +15,9 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 #include "game/byvalue/Mtx44_Translate.h"
+#include "game/ItemFinish.h"
 
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *src);
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
@@ -33,9 +34,7 @@ static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -75,9 +74,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         }
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -89,9 +86,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         }
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -156,9 +151,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
     case 2:
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -219,7 +212,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
     case 2:
         w->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (hit == 1) {
             w->directHit = 1;
         } else {
@@ -284,7 +277,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         posCopy = self->position;
         ItemObject_GetGroundTypeAt((Vec *)&posCopy, &sub->u14.groundY, 0);
@@ -312,7 +305,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         }
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (collision == 1) {
             sub->directHit = 1;
         } else {
@@ -340,9 +333,9 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == 2) {
+    if ((int)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if ((int)self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
@@ -362,7 +355,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         wallVec = wallResult;
         Item_BounceOffWall(0.05f, 2.0f, self, &wallVec, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -374,7 +367,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 9;
@@ -384,7 +377,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         return;
     }
     ItemTracker_ReleaseLock(self);
-    self->hitState = 0;
+    self->hitState = ITEMHIT_OFF;
     self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
@@ -468,9 +461,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
                 AnimStatePool_Free(w->anim);
             }
             w->anim = 0;
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -494,7 +485,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x92);
         self->hitPriority = 2;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;

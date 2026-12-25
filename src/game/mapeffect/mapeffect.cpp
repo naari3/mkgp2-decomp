@@ -612,9 +612,9 @@ inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int arg) {
 
 inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int arg) {
     parts = 0;
-    x08 = 0;
-    x0c = 0;
-    x10 = 0;
+    seDelay = 0;
+    volumeRand = 0;
+    panRand = 0;
     done = 0;
     parts = new PartsList();
     if (parts) {
@@ -808,23 +808,23 @@ inline void clMapEffectDK::Update() {
     if (parts) {
         parts->Update();
     }
-    if (x08 > 0) {
-        x08--;
+    if (seDelay > 0) {
+        seDelay--;
     } else if (!SoundMgr_IsActive(0x27)) {
         unsigned char vol;
         int pan;
 
-        x08 = (int)(1000.0f * g_randTable64[x0c]) + 60;
-        vol = (int)(64.0f * g_randTable64[x0c]) + 64;
-        pan = (int)(127.0f * g_randTable48[x10]);
+        seDelay = (int)(1000.0f * g_randTable64[volumeRand]) + 60;
+        vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
+        pan = (int)(127.0f * g_randTable48[panRand]);
         SoundMgr_PlaySE(0x27);
         SoundMgr_SetVolume(0x27, vol);
         SoundMgr_SetPan(0x27, pan);
-        if (++x0c >= 0x40) {
-            x0c = 0;
+        if (++volumeRand >= 0x40) {
+            volumeRand = 0;
         }
-        if (++x10 >= 0x30) {
-            x10 = 0;
+        if (++panRand >= 0x30) {
+            panRand = 0;
         }
     }
     if (!IsRaceStarted()) {

@@ -164,9 +164,7 @@ extern void SpriteHandle_Destroy(void *h);
 extern int ReleaseResource(int id);
 }
 
-static inline clTimerDisp *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
-}
+#include "game/singleton/TimerDisp.h"
 
 /* clYTaskInterface, clCTaskInterface: their tables stay in the interface unit. */
 #include "game/types/clRaceCountNum.h"
@@ -257,10 +255,6 @@ static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {
     s->y = y;
 }
 
-static inline void PopupSprite_SetScale(Sprite *s, float k) {
-    s->scaleX = k;
-    s->scaleY = k;
-}
 
 static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
@@ -484,9 +478,6 @@ static inline bool RSDetail_Accept(ChoicePanel *d) {
     return RSDetail_Mode(d) == 0;
 }
 
-static inline unsigned char RSDetail_Done(ChoicePanel *d) {
-    return d->state == 6;
-}
 
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
     clRankLog *t = RankLog_Get();

@@ -83,7 +83,7 @@ void clMnCardRenew::Select() {
             UiSE_Decide2();
             clMnSetting_Destroy();
             g_cardRenewSaving=0;
-            if((int)g_playerData.cardState==2) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
+            if((int)g_playerData.cardState==CARDVER_CURRENT) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
             else this->state=11;
             this->subState=0;
             this->timer=-1;
@@ -101,7 +101,7 @@ void clMnCardRenew::Select() {
         if(this->cursor==0) { this->fader->Set(0,15,15); this->state=7; this->subState=0; }
         else {
             UiSE_Decide2();
-            if((int)g_playerData.cardState==2) { this->state=this->mode==1 ? 9 : 11; this->subState=0; }
+            if((int)g_playerData.cardState==CARDVER_CURRENT) { this->state=this->mode==1 ? 9 : 11; this->subState=0; }
             else this->state=11;
         }
         g_cardRenewSaving=0;

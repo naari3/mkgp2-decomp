@@ -116,7 +116,7 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
-    ItemMsg_Get()->SetTime((float)timer / 60.0f);
+    TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
     prompt.p->SetFrontPos(346.0f, 454.0f);
     prompt.p->SetFrontHandlePos(400.0f, 450.0f);
     prompt.p->SetBackPos(193.0f, 450.0f);
@@ -165,7 +165,7 @@ void clRsContinueTask::Select() {
     if (timer > 0) {
         timer--;
     }
-    ItemMsg_Get()->SetTime((float)timer / 60.0f);
+    TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
     UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
@@ -310,7 +310,7 @@ void clRsContinueTask::Update() {
         if (this->counter->done == 1) this->state = 2;
         break;
     case 7:
-        ItemMsg_Get()->Reset();
+        TimerDisp_GetOrCreate()->Reset();
         this->prompt.p->FadeOut();
         ChoicePanel_Close(this->detail);
         this->state = 8;

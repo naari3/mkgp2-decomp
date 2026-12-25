@@ -493,7 +493,7 @@ float LateralOffset_GetMagnitude(int kart) {
 static inline int CourseTuning_Index(void) {
     int cup = g_cupId;
     int round = g_roundIndex;
-    if (cup < 1 || cup >= 9) {
+    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         return 0;
     }
     return (cup - 1) * 0x18 + g_ccClass * 8 + round;
@@ -3762,7 +3762,7 @@ ItemList *AI_GetItemList(clEnemyParam *param, int mode, int cup, int round, int 
 
 static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
     int mode = g_gameMode;
-    if (cup < 1 || cup >= 9) {
+    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         cup = 0;
     } else if (mode == 0) {
         cup = (cup - 1) * 192 + g_ccClass * 64 + round * 8 + kart;
@@ -3791,7 +3791,7 @@ KartTuningEntry *GetKartTuningEntry(clEnemyParam *param, int cup, int round, int
 static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
     int mode = g_gameMode;
     const AIBaseSpeed *p;
-    if (cup < 1 || cup >= 9) {
+    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         cup = 0;
     } else if (mode == 0) {
         cup = (cup - 1) * 24 + g_ccClass * 8 + round;

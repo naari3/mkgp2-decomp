@@ -6,6 +6,7 @@
 #include "game/ItemModelTables.h"
 #include "game/SpriteSlot.h"
 #include "game/MathLib.h"
+#include "game/singleton/DrawManager.h"
 
 struct cLNormal3DWrap_Slot;
 extern void cLNormal3DWrap_Slot_ResolveJoint(struct cLNormal3DWrap_Slot * slot, void* joint);
@@ -147,14 +148,6 @@ extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void
 extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj,
                                             float x, float y, float z, float depth);
 
-static inline void *DrawMan_Get(void)
-{
-    void *man = g_drawManager;
-    if (man == 0) {
-        man = 0;
-    }
-    return man;
-}
 
 void VfxSlot_RegisterDraw(VfxSlot *self)
 {
@@ -173,9 +166,9 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
         Vec3_Copy(&pos, &self->fixedPos);
     }
     if (!(*(signed char *)&self->active & 1)) {  /* the flags byte is read signed here */
-        clDrawMan_AddSorted_DepthRange(DrawMan_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
+        clDrawMan_AddSorted_DepthRange(DrawManager_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
     } else {
-        clDrawMan_AddSorted_NoDepthBias(DrawMan_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
+        clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
     }
 }
 

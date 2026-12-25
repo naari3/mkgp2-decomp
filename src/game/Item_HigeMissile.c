@@ -21,6 +21,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/ItemFinish.h"
 
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
@@ -45,9 +46,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
         }
     }
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-    self->sprite.animated = 0;
-    self->state = ITEM_STATE_DONE;
-    self->step = 0;
+    Item_Finish(self);
 }
 
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g2)
@@ -65,9 +64,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g
     }
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
         return;
     }
     *g2 = self->position;
@@ -92,9 +89,7 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -109,7 +104,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 1;
+        self->hitState = ITEMHIT_ACTIVE;
         self->sprite.castShadow = 1;
         posCopy = self->position;
         ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
@@ -138,7 +133,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         }
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if (collision == 1) {
             sub->u00.directHit = 1;
         } else {
@@ -163,9 +158,9 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == 2) {
+    if ((int)self->hitState == ITEMHIT_HIT) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         if ((int)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
@@ -180,7 +175,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
@@ -189,7 +184,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 5;
@@ -199,7 +194,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         return;
     }
     ItemTracker_ReleaseLock(self);
-    self->hitState = 0;
+    self->hitState = ITEMHIT_OFF;
     self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
@@ -288,7 +283,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x80);
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;

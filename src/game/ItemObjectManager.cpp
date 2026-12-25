@@ -68,12 +68,12 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     }
 
     if (item->hitPriority == 1 || item->hitPriority == 2 || item->hitPriority == 3) {
-        item->hitState = 2;
+        item->hitState = ITEMHIT_HIT;
         item->hitSource = 2;
         GetSpawnPosition(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
         item->hitBy = this;
     } else if (item->hitPriority == 4) {
-        this->hitState = 2;
+        this->hitState = ITEMHIT_HIT;
         this->hitSource = 1;
         GetSpawnPosition(&this->hitImpulse, 0.0f, 0.0f, 0.0f);
     }
@@ -122,7 +122,7 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
 
         for (i = 0; i < 2; i++) {
             if (hit[i] != 0) {
-                obj[i]->hitState = 2;
+                obj[i]->hitState = ITEMHIT_HIT;
                 obj[i]->hitSource = 1;
                 Vec3_Subtract_DestFirst(&d, &pos[i], &pos[1 - i]);
                 Vec3_Scale(rad[1 - i] * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);

@@ -565,7 +565,6 @@ extern unsigned char g_vsIdleAutoSteer[4];
 #include "game/singleton.h"
 #include "game/types/CommRing.h"
 #include "game/types/AIItemSlot.h"
-#include "game/types/ItemSelectView.h"
 #include "game/types/KartDriver.h"
 #include "game/KartMovement.h"
 #include "game/types/clInputInterface.h"

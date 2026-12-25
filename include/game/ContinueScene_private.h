@@ -62,9 +62,7 @@ unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int mode);
 }
 
-static inline clTimerDisp *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
-}
+#include "game/singleton/TimerDisp.h"
 
 #include "game/singleton/RankLog.h"
 

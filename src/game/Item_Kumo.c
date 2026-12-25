@@ -106,6 +106,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
+#include "game/ItemFinish.h"
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
@@ -166,9 +167,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
     }
     Item_DecayVelocityScalar(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -187,9 +186,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -286,9 +283,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
         if (self->sprite.alpha < 0.0f) {
             DrawEffect_Free(sub->fx);
             sub->fx = 0;
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -317,9 +312,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
                 }
                 sub->seLoop = 0;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         switch (self->kind) {
@@ -462,9 +455,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -515,9 +506,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->offset, KartDriver_GetJointByIdx(sub->driver, 0xC));
@@ -531,7 +520,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = 1;
+            self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
@@ -574,7 +563,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             }
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if (hit == 1) {
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
@@ -604,9 +593,9 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if ((signed char)self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             if ((signed char)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->state = ITEM_STATE_REACT;
@@ -621,7 +610,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
@@ -631,7 +620,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) &&
             self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
@@ -639,7 +628,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         }
         if (sub->timers[0] == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
-            self->hitState = 0;
+            self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
@@ -681,7 +670,7 @@ void Item_Tick_Kumo(ItemObject *self)
         }
         self->sprite.flags = 4;
         self->hitPriority = 3;
-        self->hitState = 0;
+        self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
     case ITEM_STATE_ACTIVE:
@@ -694,27 +683,21 @@ void Item_Tick_Kumo(ItemObject *self)
             break;
         case 1:
             Item_Kumo_Burst(self, sub);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 3:
             Item_Kumo_TetherToKart(self, sub);
             break;
         case 4:
             Item_Kumo_Burst(self, sub);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 6:
             Item_Kumo_OrbitBack(self, sub);
             break;
         case 7:
             Item_Kumo_Burst(self, sub);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 9:
             Item_TickFallFade(self, sub);

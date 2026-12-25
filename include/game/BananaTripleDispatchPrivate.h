@@ -18,7 +18,7 @@ extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float 
 extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 static inline void Mtx44_Translate_ByValue(float a0[4][4], float a1[4][4], Vec a2) { Mtx44_Translate(a0, a1, &a2); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-extern void DbgScene_CopyMatrix3x4Transpose(void *, float [4][4]);
+extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(ItemObject *, Vec, float, float);
 #else

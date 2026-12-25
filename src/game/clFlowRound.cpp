@@ -143,10 +143,6 @@ static inline void SetPos(Sprite *spr, float x, float y) {
     spr->y = y;
 }
 
-static inline void SetScale(Sprite *spr, float x, float y) {
-    spr->scaleX = x;
-    spr->scaleY = y;
-}
 
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
@@ -749,7 +745,7 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
     Sprite_SetAnimParam(slot->spr, 0x1A1E, res->a);
     slot->spr->Preload();
     SetPos(slot->spr, pos->x, pos->y + dy);
-    SetScale(slot->spr, scale, scale);
+    slot->spr->SetScale(scale, scale);
 }
 
 static void UpdateTile(clFlowRound *self, int j) {

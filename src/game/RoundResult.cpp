@@ -7,6 +7,7 @@
  */
 
 #include "game/RoundResult.h"
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
 extern "C" {
 unsigned char g_roundResultBuffer[0x24]; /* the one RoundResult */
@@ -40,7 +41,7 @@ static inline bool ShouldShowResult() {
     int cup = g_cupId;
     int round = g_roundIndex;
     if (mode == 0) {
-        if (cup >= 1 && cup <= 8) {
+        if (cup >= CUP_MR && cup <= CUP_DN) {
             if (round >= 0 && round <= 2 && g_finalRacePosition == 0) {
                 return 1;
             }
