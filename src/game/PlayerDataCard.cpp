@@ -282,7 +282,6 @@ u8 card_unpack(PlayerData *, void *, u8);
 #include "game/MemoryManager_Alloc.h"
 extern BitpackEntry g_cardFieldLayout[];
 }
-/* SDK and C library prototypes; see the note above */
 #include "game/types/operator_new.h"
 extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
     const char *messages = PlayerData_GrantItem_rodata_8039C718;
