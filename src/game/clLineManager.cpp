@@ -3,7 +3,7 @@
 #include "game/types/operator_new.h"
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void *memcpy(void *, const void *, unsigned long);
+#include "game/types/mem_fns.h"
 #include "game/Debug.h"
 struct Waypoint;
 #include "game/PathCursor.h"

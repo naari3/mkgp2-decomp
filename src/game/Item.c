@@ -1979,7 +1979,7 @@ extern "C" {
 #include "game/ItemClassTable.h"
 
 extern int ItemAlias_SourceToDest(unsigned char id);
-extern void *memcpy(void *dst, const void *src, size_t n);
+#include "game/types/mem_fns.h"
 extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
 extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
 }

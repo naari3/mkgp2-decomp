@@ -331,7 +331,7 @@ unsigned char g_ringBufferBase[64][0xDC];
 unsigned char g_pcbHostSnapshots[2][0x1C];
 #pragma cplusplus reset
 C_REGION_BEGIN
-extern void* memcpy(void*, const void*, unsigned long);
+#include "game/types/mem_fns.h"
 extern int TCPConn_PollRecvComplete(TCPConn*);
 extern unsigned short TCPConn_PeekRxMessage(TCPConn*, unsigned short*, unsigned char**);
 extern unsigned char TCPConn_ConsumeRxMessage(TCPConn*);
@@ -1786,7 +1786,6 @@ int PCBComm_ComputeSyncState(void);
 int PCBComm_SendToAllPeers(void);
 int PCBCheck_RecvLinkData(u8);
 TCPConn *PcbConn_Close(TCPConn *, short);
-void *memcpy(void *, const void *, unsigned long);
 }
 #include "game/types/ScopedTimer.h"
 #ifdef __MWERKS__

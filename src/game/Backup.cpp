@@ -67,7 +67,7 @@ unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
 extern void AmCoin_GetStats(CoinCounters *out);
-extern void *memset(void *dst, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 extern unsigned int wcslen(const wchar *s);
 #include "game/PlayStats.h"
 extern void OperationClockState_CommitDelta(OperationClockState *state);
@@ -680,7 +680,6 @@ extern "C" {
 BootDescriptor g_backupReadDesc;
 void CreditMgr_ResetState(int);
 int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
-void *memcpy(void *, const void *, unsigned long);
 }
 #define g_backupData (*(BootBackup *)&g_backupData)
 #define g_backupShadowCopy (*(BootBackup *)&g_backupShadowCopy)

@@ -139,7 +139,7 @@ extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, floa
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale) { Item_RenderHandheldByCharacter(self, &ofs, &rot, mode, baseScale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
-extern void *memcpy(void *dst, const void *src, unsigned long n);
+#include "game/types/mem_fns.h"
 struct KartDriver;
 extern void Item_PropagateHitToDriversInRadius(void *item, struct KartDriver *driver);
 extern float KartCharacterParam_GetKinopioBoostBonus(struct KartDriver *driver);

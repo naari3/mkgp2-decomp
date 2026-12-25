@@ -13748,5 +13748,13 @@
     "@315": "@eti_8002291C",
     "@329": "@etb_8000A4A8",
     "@330": "@eti_80022928"
+  },
+  "src/game/Terrain_FlagsToTypeId.c": {
+    "@153": "@etb_80009C94",
+    "@154": "@eti_80022394"
+  },
+  "src/game/ZlibInflate_BufferToBuffer.c": {
+    "@35": "@etb_8000A0C4",
+    "@36": "@eti_80022760"
   }
 }
