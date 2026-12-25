@@ -1650,6 +1650,13 @@ fail on the same number of hunks as before (2, 3, 2, 3, 3, 2);
 clCSScenePlayDemo.cpp, clFlowItem.cpp and clFlowTitle.cpp still apply.
 No patch names one of the old accessors.
 
+## DrawMan_Get copies folded (12-25 00:42Z, fable thread)
+
+Inline functions only. `DrawMan_Get` (DrawEffectSpriteFx.c, VfxSlot.c)
+and `DrawMan_Get__SpriteSlot_RegisterDraw` (SpriteSlot.c) are gone; the
+units call `DrawManager_Get` from game/singleton/DrawManager.h. The port
+patches none of the three files.
+
 ## Clock accessor and member calls (12-25 00:40Z, fable thread)
 
 Inline functions only. `ItemMsg_Get` (ContinueScene_private.h,

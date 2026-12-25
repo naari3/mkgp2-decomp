@@ -7023,6 +7023,15 @@ adjacent, is the home.
   on the same section hashes; the same for written-out reads, one
   singleton at a time per unit.
 
+## A third spelling of the singleton read (12-25 00:42Z, fable thread)
+
+- `void *man = g_drawManager; if (man == 0) { man = 0; } return man;`
+  (DrawEffectSpriteFx.c, SpriteSlot.c, VfxSlot.c, each under a
+  `DrawMan_Get` name) gives the same code as `SINGLETON_INSTANCE`: all
+  three call `DrawManager_Get()` from game/singleton/DrawManager.h now,
+  same objects. When a unit reads a manager through a local with an
+  empty-looking null test, try the accessor first.
+
 ## Free inlines that repeat a member function; the shared clock accessor (12-25 00:40Z, fable thread)
 
 - A file-local `static inline void X(Sprite *s, float k) { s->scaleX = k;

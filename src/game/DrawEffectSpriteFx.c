@@ -352,14 +352,6 @@ static inline int Ribbon_GetKind(int id)
 /* ---- KartShellRibbon_DrawCb.c ---- */
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);
-static inline void *DrawMan_Get(void)
-{
-    void *man = g_drawManager;
-    if (man == 0) {
-        man = 0;
-    }
-    return man;
-}
 typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
 /* callees */
 extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
@@ -1002,7 +994,7 @@ void KartShellRibbon_DrawCb(DrawEffect *self)
     Vec3_Subtract_DestFirst((Vec *)&dir, (const Vec *)&g_drawEffectCamera.eye, (const Vec *)&self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper((const Vec *)&dir), (Vec *)&dir, (const Vec *)&dir);
     Vec3_Add_DestFirst((Vec *)&at, (const Vec *)&self->pos, (const Vec *)&dir);
-    clDrawMan_AddSorted_DepthRange(DrawMan_Get(), (void (*)(void *))KartShellRibbonDraw, self, at.x, at.y, at.z, 0.0f);
+    clDrawMan_AddSorted_DepthRange(DrawManager_Get(), (void (*)(void *))KartShellRibbonDraw, self, at.x, at.y, at.z, 0.0f);
 }
 
 /* KartShellRibbonDraw's tables (copied into locals): panel corners (back
