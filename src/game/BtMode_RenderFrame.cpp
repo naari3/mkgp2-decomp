@@ -35,7 +35,7 @@ extern struct clScreenEffect *g_screenEffect;
 #include "game/Scene3D.h"
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
-void Jyugemu_ReverseFlag_Render(void *p);
+#include "game/JyugemuReverseFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 #include "game/CalcSoundDirection.h"
