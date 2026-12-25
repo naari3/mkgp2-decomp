@@ -1,5 +1,6 @@
 /* ---- Item_GunyaGummi.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
@@ -25,9 +26,7 @@ static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:

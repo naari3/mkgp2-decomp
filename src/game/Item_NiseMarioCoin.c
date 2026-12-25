@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemOrbitInline.h"
 #include "game/Item.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -72,9 +73,7 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:

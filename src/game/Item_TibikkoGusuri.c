@@ -1,4 +1,5 @@
 #include "game/SoundMgr_SE.h"
+#include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
@@ -44,9 +45,7 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:

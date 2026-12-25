@@ -1,5 +1,6 @@
 /* ---- Item_RarryX.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -155,9 +156,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         case 6:
             switch (self->step) {
             case ITEM_STEP_SETUP:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+                Item_BeginOrbitHitter(self, &w->anchor);
                 w->timers[0] = 30;
                 self->step++;
             case ITEM_STEP_RUN:

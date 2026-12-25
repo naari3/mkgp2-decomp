@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -85,9 +86,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &w->anchor);
         w->timers[0] = 30;
         Item_FireBall_SpawnHitFlash(self, w, 6, 0.0f);
         self->step++;

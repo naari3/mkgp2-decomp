@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
@@ -40,9 +41,7 @@ static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
+        Item_BeginOrbitHitter(item, &state->anchor);
         state->timers[0] = 30;
         item->step++;
     case ITEM_STEP_RUN:
