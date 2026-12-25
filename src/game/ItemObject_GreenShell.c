@@ -21,39 +21,34 @@
 
 #ifdef __MWERKS__
 struct Vec;
-extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float speed, float pitch);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_BEND_BY_VALUE
+#endif
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_LOCALY0_BY_VALUE
+#endif
+#include "game/Item.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, float);
 static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 #ifdef __MWERKS__
 struct KartDriver;
-extern void KartDriver_TransformWorldToLocalY0(struct Vec *dst, Vec src, struct KartDriver *kart);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_TransformWorldToLocalY0(struct Vec *, Vec *, struct KartDriver *);
 static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 struct SpriteSlot;
-extern struct ItemObject *ItemObject_AllocGabyou(void);
-extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 extern void Effect_Cluster16_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 #include "game/types/math_fns.h"
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float targetHeight, float heightStep, float gravity);
@@ -71,14 +66,10 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
     }
 }
 
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 #include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
-extern void Item_PrepareHitRebound(ItemObject *self, struct Vec *rebound, struct Vec *oldPosition, void *state);
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -88,9 +79,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) 
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
@@ -99,8 +87,7 @@ extern void Effect_SparkSpray_PlaceChildren(DrawEffect *, Vec *, float, float);
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &pos, scale, alpha); }
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
-#ifdef __MWERKS__
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/SpriteSlot.h"
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }

@@ -24,16 +24,11 @@ struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectSpawn.h"
-extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
+#define ITEM_RENDER_BY_VALUE
+#include "game/Item.h"
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 struct Vec;
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
@@ -41,11 +36,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
-extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 static inline void Enraku_KillSmoke(EnrakuWork *w)
 {
@@ -249,9 +240,6 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
 #include "game/BananaTriple.h"
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else

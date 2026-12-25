@@ -18,9 +18,11 @@
 
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemFinish.h"
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_PROBE_BY_VALUE
+#endif
+#include "game/Item.h"
 
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 
 /* A plain static helper of ItemObject_Tick_Kind3b_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
@@ -148,12 +150,8 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
  * hit registry entry is gone. A kart hit while airborne kicks the item
  * back into the drop state. */
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode);
 struct Vec;
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 #include "game/SoundMgr_SE.h"
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitRegistry.h"
@@ -165,31 +163,22 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 #include "game/DrawEffectItemFx.h"
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
 {
@@ -441,7 +430,6 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
 
 extern void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
 extern void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
 
 void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
 {

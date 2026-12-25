@@ -14,24 +14,19 @@ typedef float Mtx44[4][4];
 
 #include "game/MathLib.h"
 struct ItemObject;
-extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
-extern int ItemCollision_Check(struct ItemObject *self);
-extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_BEND_BY_VALUE
+#endif
+#include "game/Item.h"
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
 struct Vec;
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ItemObjectManager.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectSpriteFx.h"
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int flag);
-#ifdef __MWERKS__
-extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float speed, float pitch);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, float);
 static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif

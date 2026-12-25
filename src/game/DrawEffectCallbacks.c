@@ -9,8 +9,10 @@
 
 
 struct ItemObject;
-/* kept local: with game/Item.h in place of the local copies this unit does not build */
-extern int Item_AdvanceTrackedHomingState(struct ItemObject *item, Vec *offset, float k);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_PROBE_BY_VALUE
+#endif
+#include "game/Item.h"
 
 
 /* The three tiers share the TU's data-section base register. */
@@ -20,22 +22,14 @@ Vec g_groundTint2 = { 1.0f, 1.0f, 0.9f };
 
 Vec g_groundTint3 = { 0.65f, 0.55f, 0.25f };
 
-#ifdef __MWERKS__
-/* kept local: with game/Item.h in place of the local copies this unit does not build */
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 
-#ifdef __MWERKS__
-/* kept local: with game/Item.h in place of the local copies this unit does not build */
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
