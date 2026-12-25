@@ -505,7 +505,7 @@ DSError TRKTargetAddStopInfo(MessageBuffer* b)
 	int t;
 
 	memset(&reply, 0, 0x40);
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.commandID.b  = 0x90;
 	reply.replyError.r = gTRKCPUState.Default.PC;
 	TRKTargetReadInstruction(&t, gTRKCPUState.Default.PC);
@@ -528,7 +528,7 @@ void TRKTargetAddExceptionInfo(MessageBuffer* b)
 
 	memset(&reply, 0, 0x40);
 
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.commandID.b  = 0x91;
 	reply.replyError.r = gTRKExceptionStatus.exceptionInfo.PC;
 

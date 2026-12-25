@@ -73,7 +73,7 @@ DSError TRKStandardACK(MessageBuffer* buffer, MessageCommandID commandID, DSRepl
 
 	memset(&reply, 0, sizeof(CommandReply));
 	reply.commandID.b  = commandID;
-	reply._00          = 0x40;
+	reply.msgLength = sizeof(CommandReply);
 	reply.replyError.b = replyError;
 	TRKWriteUARTN(&reply, sizeof(CommandReply));
 	return DS_NoError;
@@ -205,7 +205,7 @@ DSError TRKDoReadMemory(MessageBuffer* buffer)
 		CommandReply reply;
 		memset(&reply, 0, sizeof(CommandReply));
 		reply.replyError.b = result;
-		reply._00          = tempLength + 0x40;
+		reply.msgLength = tempLength + sizeof(CommandReply);
 		reply.commandID.b  = DSMSG_ReplyACK;
 		TRKAppendBuffer(buffer, &reply, sizeof(CommandReply));
 
@@ -275,7 +275,7 @@ DSError TRKDoWriteMemory(MessageBuffer* b)
 	if (result == DS_NoError) {
 		CommandReply reply;
 		memset(&reply, 0, sizeof(CommandReply));
-		reply._00          = 0x40;
+		reply.msgLength = sizeof(CommandReply);
 		reply.commandID.b  = DSMSG_ReplyACK;
 		reply.replyError.b = result;
 		result             = TRKAppendBuffer(b, &reply, sizeof(CommandReply));
@@ -330,7 +330,7 @@ DSError TRKDoReadRegisters(MessageBuffer* b)
 	}
 
 	reply.commandID.b = DSMSG_ReplyACK;
-	reply._00         = 0x468;
+	reply.msgLength = 0x468;
 
 	TRKResetBuffer(b, 0);
 	MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", b->length);
@@ -440,7 +440,7 @@ DSError TRKDoWriteRegisters(MessageBuffer* b)
 	if (error == DS_NoError) {
 		CommandReply reply;
 		memset(&reply, 0, sizeof(CommandReply));
-		reply._00          = 0x40;
+		reply.msgLength = sizeof(CommandReply);
 		reply.commandID.b  = DSMSG_ReplyACK;
 		reply.replyError.b = error;
 		error                 = TRKAppendBuffer(b, (u8*)&reply, sizeof(CommandReply));
