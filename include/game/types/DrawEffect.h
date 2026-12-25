@@ -53,7 +53,13 @@ struct DrawEffect {
     /* 0x12C */ Vec origin;
     /* 0x138 */ Vec kartPos;
     /* 0x144 */ unsigned char pad_144[0xC];
-    /* 0x150 */ float param[6];  /* per effect: grow, base scale, spin, phase... */
+    /* 0x150 */ union {
+        float param[6];  /* per effect: grow, base scale, spin, phase... */
+        struct {
+            float time;       /* frames x 2/3 since the spawn */
+            float keyOffset;  /* added to the key times (footBase) */
+        } foot;  /* KartFootEffect */
+    };
     /* 0x168 */ unsigned char pad_168[0x8];
     /* 0x170 */ union {
         int id;     /* texture / sprite id, -1 = none */

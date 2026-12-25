@@ -35,20 +35,20 @@ void KartFootEffect_Tick(DrawEffect *self) {
         self->slot.resource=g_kartFootResources[BANK][ROLE][SLOT];
         VfxSlot_BindResourceEx(&self->slot,(unsigned char)self->slot.resource,0);
         if (ROLE==1) self->rot.z=0.017453289f*footRoleScale[SLOT];
-        self->param[0]=0.0f;
-        self->param[1]=footBase[BANK][SLOT];
+        self->foot.time=0.0f;
+        self->foot.keyOffset=footBase[BANK][SLOT];
         if(self->driver) Vec3_Subtract_DestFirst(&self->offset,&self->pos,&parent);
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    self->param[0]+=0.6666667f;
-    phase=self->param[0];
+    self->foot.time+=0.6666667f;
+    phase=self->foot.time;
     if(20.0f<phase) { DrawEffect_Free(self); return; }
     {int k=footKeyIdx[BANK][ROLE][SLOT];
-    t0=self->param[1]+footKeys[k][0];
-    t1=self->param[1]+footKeys[k][1];
-    t2=self->param[1]+footKeys[k][2];
+    t0=self->foot.keyOffset+footKeys[k][0];
+    t1=self->foot.keyOffset+footKeys[k][1];
+    t2=self->foot.keyOffset+footKeys[k][2];
     s0=footKeys[k][3];s1=footKeys[k][4];s2=footKeys[k][5];a0=footKeys[k][6];a1=footKeys[k][7];a2=footKeys[k][8];}
     if(phase<t0) { self->scale=0.0f; self->slot.alpha=0.0f; }
     else if(phase<t1) {
