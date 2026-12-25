@@ -454,7 +454,7 @@ clCGameYI::clCGameYI() {
     env=new CourseEnvironment;
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
-    SetActiveCamera(0,shadow); g_raceCamera=shadow; RaceGame_StartRace();
+    RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabled=0;
     {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}
