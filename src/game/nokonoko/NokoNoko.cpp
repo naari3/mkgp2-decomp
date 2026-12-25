@@ -601,7 +601,6 @@ extern Vec g_nokonokoHitPos;
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
-unsigned int OSGetTick(void);
 unsigned char IsSpawnTableTerminator(const SpawnRow *);
 }
 static inline void DestroyNormals() {

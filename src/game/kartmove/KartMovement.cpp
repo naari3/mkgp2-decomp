@@ -264,10 +264,6 @@ void KartMovement::SetMatrix(float *m) {
 #include "game/types/V3.h"
 
 
-extern "C" {
-extern double atan2(double y, double x);
-}
-
 
 void KartMovement::SetRotation(float *m) {
     int i;
