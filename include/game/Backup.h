@@ -32,12 +32,19 @@ void card_backup(void);
 extern "C" {
 #endif
 
+int Backup_ClearBookkeeping(void);
+int Backup_ClearHiScores(void);
 void Backup_ClearAll(void);
+int PcbIdToIpAndModify(int id);
 unsigned int OperationClock_GetLifetimeSeconds(void);
 const char *PcbIdToIpString(int id);
 void ServiceMode_UpdateScheduleGate(void);
 int TaRecord_GetLastInsertedRank(void);
 float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse);
+
+/* __TIME__ and __DATE__ of the build, set by the backup init */
+extern const char *g_buildTime;
+extern const char *g_buildDate;
 
 #ifdef __cplusplus
 }

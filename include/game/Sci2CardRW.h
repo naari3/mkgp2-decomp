@@ -12,6 +12,10 @@ extern "C" {
 #endif
 
 unsigned char Sci2Card_EjectAndFinalize_Step(void);
+unsigned char Sci2Card_WriteTrackData_PollState(void);
+unsigned char Sci2Card_WriteTrackData_StartFlow(void);
+unsigned char card_read_state_machine(void);
+unsigned char card_send_read_cmd_init_dup_unused(void);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_GetReceiptTestFlag(void);
 int Sci2Card_GetUnpackStatusCode(void);

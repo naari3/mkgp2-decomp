@@ -12,4 +12,14 @@ extern void *clMenuInput_vtable_803FDF40[];
 }
 #endif
 
+/* The post-race score entry flow, without and with the card save. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void PostRace_StartScoreEntryFlow(void);
+void PostRace_StartScoreEntryFlow_WithCardSave(void);
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLMENUINPUT_H */

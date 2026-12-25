@@ -1,6 +1,7 @@
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 #include "game/Sci2CardRW.h"
+#include "game/CardSession_PollFsmStatus.h"
 
 
 #include "game/Sci2CardFailCode.h"

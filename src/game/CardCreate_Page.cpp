@@ -18,20 +18,15 @@
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-unsigned char CardSavedata_LoadShadow_TriggerUnused();
-unsigned char CardSession_PollFsmStatus();
-void PostRace_StartScoreEntryFlow();
-void PostRace_StartScoreEntryFlow_WithCardSave();
-unsigned char Sci2Card_BeginCleaning();
+#include "game/CardSavedata_LoadShadow_TriggerUnused.h"
+#include "game/CardSession_PollFsmStatus.h"
+#include "game/clMenuInput.h"
+#include "game/Sci2Card_BeginCleaning.h"
 #include "game/Sci2Card_BeginReset.h"
 #include "game/Sci2Card_PrintReceipt.h"
 #include "game/Sci2Card_WaitCleaningComplete.h"
-unsigned char Sci2Card_WaitResetComplete();
-unsigned char Sci2Card_WriteTrackData_PollState();
-unsigned char Sci2Card_WriteTrackData_StartFlow();
+#include "game/Sci2Card_WaitResetComplete.h"
 #include "game/Sci2CardRW.h"
-unsigned char card_read_state_machine();
-unsigned char card_send_read_cmd_init_dup_unused();
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 #include "game/types/text_word.h"
 
@@ -995,18 +990,14 @@ static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
 #include <dolphin/os.h>
 extern "C"{
 
-extern const char *g_buildTime;
-extern const char *g_buildDate;
-void *BootStateStruct_Get(void);
+#include "game/Backup.h"
+#include "game/BootDispatcher.h"
 }
 
 
 /* ==== game/BackupMemoryInitialize_Page.cpp (0x80066e10) ==== */
 extern "C"{
 
-void Backup_ClearHiScores(void);
-void Backup_ClearBookkeeping(void);
-void Backup_ClearAll(void);
 #include "game/Backup.h"
 }
 
@@ -1060,7 +1051,7 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 /* ==== game/OperationTime_Page.cpp (0x8006a160) ==== */
 extern "C"{
 
-unsigned int OperationClock_GetLifetimeSeconds(void);
+#include "game/Backup.h"
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
@@ -1164,8 +1155,10 @@ static inline unsigned char Renew_HasFatalError(TestPage *self)
 
 extern "C"{
 
+/* A second name for CardPrintJob_KickFontTransfer (tools/extab_user_renames.json
+ * maps it back): this page reads its result. */
 unsigned char CardPrintJob_KickFontTransfer_p14();
-unsigned char CardPrintJob_TickFontTransfer(void);
+#include "game/CardPrintJob_TickFontTransfer.h"
 }
 static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
@@ -1512,9 +1505,11 @@ extern "C"{
 extern int g_printFontSent;
 
 
-void CardPrintJob_KickFontTransfer(void);
+#include "game/CardPrintJob_KickFontTransfer.h"
 #include "game/Sci2Card_BeginSpace.h"
 #include "game/Sci2Card_WaitPingStatus.h"
+/* A second name for UI_PageDispatcher (tools/extab_user_renames.json maps it
+ * back): this page passes it a third argument. */
 void UI_PageDispatcher_p23(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor);
 }
@@ -1661,7 +1656,9 @@ static inline unsigned char MonitorTest_IsSettled(void)
 
 extern "C"{
 
-void PcbIdToIpAndModify(int);
+#include "game/Backup.h"
+/* PCBCheck.h cannot be included here: it declares PcbSlot_GetByIndex as
+ * unsigned char *, types/PcbLinkSlot.h (which this file uses) as PcbLinkSlot *. */
 unsigned char PcbSlot_IsReadyByIndex(int);
 int PcbSync_CountJoinedPcbs(void);
 void VBlankValue_Set(int);
@@ -1708,9 +1705,10 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
+/* PCBCheck.h's functions as this page calls them (see the PcbSlot note above) */
 extern void PcbComm_Shutdown(void);
-#include "game/TCPConn.h"
 extern void PCBComm_Init(void);
+#include "game/TCPConn.h"
 extern unsigned int AmJvs_GetBaseStatus(void);
 
 extern unsigned char g_testModeActive;
