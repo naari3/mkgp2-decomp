@@ -15,8 +15,7 @@
  * when wrapped in #pragma exceptions on/reset, same pattern as HUD_*.
  */
 
-extern void *g_langTextFallback;
-extern const char *g_langTexts[0xA0][2];
+#include "game/CourseTables.h"
 
 const char *GetTextureByIdAndLang(unsigned int id, int lang) {
     if (id >= 0xA0) {
