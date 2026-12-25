@@ -579,7 +579,7 @@ extern void GXSetTevSwapModeTable(int id, int r, int g, int b, int a);
 extern void GXSetTevSwapMode(int stage, int sel, int swap);
 #include "sysdolphin/baselib/mobj.h"
 struct DrawEffect;
-extern void DrawEffect_ReleaseCallbackResources(struct DrawEffect *drawEffect);
+#include "game/DrawEffectKartFx.h"
 extern void HSD_MObjClearOverride(void);
 }
 

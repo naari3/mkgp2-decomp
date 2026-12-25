@@ -11,7 +11,7 @@ extern "C" {
 #include "game/DrawEffectSpriteFx.h"
 #include "game/DrawEffectBurstFx.h"
 void KartFootEffect_Spawn(struct DrawEffect *);
-void KartFx_MasterTick(struct DrawEffect *);
+#include "game/DrawEffectKartFx.h"
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
     KartFx_MasterTick,
