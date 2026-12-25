@@ -39,11 +39,7 @@ clCGameDemoWC::clCGameDemoWC()
     joint = ResolveJointByName(normal, g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
-    g_raceCamera = 0;
-    g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
-    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
-    SetResourceLoadingFlag(1);
+    DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
 #include "game/JObjInline.h"

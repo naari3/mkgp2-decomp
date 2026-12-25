@@ -171,4 +171,17 @@ static inline void DemoScene_BeginDraw(clACamera **scene)
     SceneFog_Apply();
 }
 
+/* The end of a demo scene's constructor: no race camera, the Lakitu
+ * start not played, the camera made the course scene, the course model
+ * put on draw layer 4 (its handle in *drawHandle) and resource loading on.
+ * The members go by address: the constructors read them after the calls. */
+static inline void DemoScene_FinishSetup(clACamera **scene, clNormal3D **normal, int *drawHandle)
+{
+    g_raceCamera = 0;
+    g_lakituStartAnimDone = 0;
+    SetCourseScene3D(*scene);
+    *drawHandle = SceneDrawList_RegisterArchive((*normal)->archive, 4);
+    SetResourceLoadingFlag(1);
+}
+
 #endif
