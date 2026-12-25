@@ -12,6 +12,7 @@ extern "C" {
 #include "game/RaceContext.h"
 int g_deguItemIndex;
 #include "game/KartItem.h"
+/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 float Vec3_Distance(Vec3 *, Vec3 *);
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};

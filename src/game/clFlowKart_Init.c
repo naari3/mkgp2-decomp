@@ -12,8 +12,7 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 
-void* operator new(size_t);
-void operator delete(void*);
+#include "game/types/operator_new.h"
 #include "game/types/clCamera.h"
 #include "game/types/KartDriver.h"
 #define TEXTMANAGER_EXTERN_CTOR
