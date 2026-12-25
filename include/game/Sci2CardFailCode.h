@@ -1,0 +1,50 @@
+#ifndef GAME_SCI2CARDFAILCODE_H
+#define GAME_SCI2CARDFAILCODE_H
+/* The card session ticks and the receipt flow inline this when the reader
+ * reports a failure. */
+#include "game/Sci2Card_Status.h"
+
+extern struct Sci2Card *Sci2Card_Singleton_Get(void);
+extern int g_cardPrintErrorCode;
+
+/* Map the card's failure status to an error code (0 = not determined). */
+static inline void Sci2Card_SetFailCode(void)
+{
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
+    unsigned char status1;
+    unsigned char status2;
+    unsigned char status3;
+
+    g_cardPrintErrorCode = 0;
+    if (Sci2Card_IsStatus3Five(card) == 1) {
+        g_cardPrintErrorCode = 2;
+    }
+    if (Sci2Card_IsRetryExhausted(card) == 1) {
+        g_cardPrintErrorCode = 101;
+    }
+    if (Sci2Card_IsStatus2Two(card) == 1) {
+        g_cardPrintErrorCode = 102;
+    }
+    if (Sci2Card_IsStatus2One(card) == 1) {
+        g_cardPrintErrorCode = 103;
+    }
+    if (Sci2Card_IsStatus2Three(card) == 1) {
+        g_cardPrintErrorCode = 104;
+    }
+    if (Sci2Card_IsStatus2Five(card) == 1) {
+        g_cardPrintErrorCode = 105;
+    }
+    if (Sci2Card_IsStatus2A(card) == 1) {
+        g_cardPrintErrorCode = 106;
+    }
+    if (g_cardPrintErrorCode == 0) {
+        Sci2Card_GetResponseStatus(card, &status1, &status2, &status3);
+        if (status3 == 50) {
+            g_cardPrintErrorCode = 100;
+        } else {
+            g_cardPrintErrorCode = 1;
+        }
+    }
+}
+
+#endif
