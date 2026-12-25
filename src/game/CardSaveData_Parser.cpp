@@ -538,13 +538,13 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
     if (version < 0) return 0;
     memcpy(copy, raw, CARD_TRACK_BYTES);
     if (version >= 0) {
-      if (version == 0) {
+      if (version == CARDVER_LEGACY_0) {
         pack = new Bitpack(g_cardFieldsV0, 0x37, copy, 0);
         if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
             result = card_unpack_v1(dest, pack, publish);
         dest->remain = 0;
         if (publish == 1) g_playerData.locTestCard = 1;
-      } else if (version == 1) {
+      } else if (version == CARDVER_LEGACY_1) {
         pack = new Bitpack(g_cardFieldsV1, 0x40, copy, 0);
         if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
             result = CardSaveData_Parser(dest, pack, publish);
@@ -644,9 +644,9 @@ extern "C" unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData* self, int want
                     else if ((signed char)resolvedFlag == 0 && (signed char)0 == wantedFlag) found = 1;
                     else if ((signed char)1 == resolvedFlag && wantedFlag == 1) found = 1;
                 }
-                if (0x3F == wanted && 0x3D == source) found = 1;
-                if (0x3A == wanted && source == 0x39) found = 1;
-                if (0x33 == wanted && 0x32 == source) found = 1;
+                if (ITEM_GOLD_KOURA == wanted && ITEM_MIDORI_KOURA == source) found = 1;
+                if (ITEM_GOLD_TARAI == wanted && source == ITEM_TARAI) found = 1;
+                if (ITEM_GOLD_BANANA == wanted && ITEM_BANANA == source) found = 1;
             }
             if (found == 1) return 1;
         }
