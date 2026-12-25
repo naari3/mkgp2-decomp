@@ -37,6 +37,7 @@ extern "C" const char g_rttiName_clYTaskInterface[] = "clYTaskInterface";
 extern "C" const char g_rttiName_clMnTaskInterface[] = "clMnTaskInterface";
 extern "C" const char g_rttiName_clMnPedalSprTask[] = "clMnPedalSprTask";
 extern "C" const char g_rttiName_clMnHandleTask[] = "clMnHandleTask";
+#include "game/CardSetupFlowDraw.h"
 extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
     { CARDERRNO_LINK, CARDERRTEX_LINK },
@@ -89,7 +90,6 @@ template <class T> struct PrintOwn {
 #include "game/types/clTimerDisp.h"
 extern "C" {
 #include "game/clFlowItem.h"
-extern const int g_cardFadeFrames;
 }
 static inline void SetInput(unsigned char enabled) {
     InputState *in = MenuInput_Get();
@@ -164,14 +164,11 @@ void *__dynamic_cast(void *, int, const void *, const void *, int);
 void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
 #include "game/CardSession.h"
-void CardSession_RequestEject();
 #include "game/SpriteHandle.h"
 }
 extern "C" {
 
 
-unsigned char CardSession_IsRwDone();
-unsigned char CardSession_IsRwStarted();
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"
 /* read-only for the card flow views (only CardPrintConfig writes it, with its own
@@ -346,7 +343,7 @@ void clRsCard::Select() {
 extern "C" {
 
 extern int g_cardMenuStep;
-clMnTaskInterface *clMnCardT01_Create(int);
+#include "game/clMnCardT01.h"
 }
 void clRsCard::Initial() {
     if (!Sci2Card_IsCardInReader()) {
@@ -363,7 +360,7 @@ void clRsCard::Initial() {
         } else {
             g_cardMenuStep = 5;
             FlowSceneList *list = this->list.get();
-            list->Add(clMnCardT01_Create(TASK_SELECT), 40);
+            list->Add((clMnTaskInterface *)clMnCardT01_Create(TASK_SELECT), 40);
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = STATE_SELECT;
         }

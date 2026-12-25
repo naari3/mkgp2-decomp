@@ -57,8 +57,7 @@ extern double atan2(double, double);
 
 #include "game/types/size_t.h"
 /* SDK and C library prototypes; see the note above */
-void *operator new(size_t);
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 static const char *sModelName = "DKA_bbird.dat";
 static const MarkerPath sPaths[3] = {

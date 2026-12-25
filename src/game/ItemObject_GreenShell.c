@@ -75,7 +75,7 @@ extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchSt
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
-extern void Effect_SpinBurst_Update(struct DrawEffect *);
+#include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 extern void Item_PrepareHitRebound(ItemObject *self, struct Vec *rebound, struct Vec *oldPosition, void *state);
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);

@@ -5,6 +5,7 @@
 #include "game/CardRwResult.h"
 #include "game/ChoicePanelClass.h"
 #include "game/types/clMnCardT01.h"
+#include "game/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"

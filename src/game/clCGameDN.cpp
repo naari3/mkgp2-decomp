@@ -179,7 +179,10 @@ extern "C" {
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 #include "game/ClRomTable_PurgeAll.h"
-void SpriteHandle_ResetAll(void);
+/* int alpha and colour, as ItemAliasSprite.h and SpritePairOwner.h above */
+#define SPRITEHANDLE_ALPHA_INT
+#define SPRITEHANDLE_RGB_INT
+#include "game/SpriteHandle.h"
 }
 
 

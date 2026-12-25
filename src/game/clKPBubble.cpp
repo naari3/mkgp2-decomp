@@ -19,8 +19,7 @@ void HSD_DObjSetFlags(HSD_DObj *,int);
 void __assert(char *,int,char *);
 }
 /* the runtime's operators; no shared header declares them */
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"

@@ -81,7 +81,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern void CarrotItemEffect_Update(ItemObject *self);
+#include "game/DrawEffectSpriteFx.h"
 extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"

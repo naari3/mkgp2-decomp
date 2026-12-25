@@ -7541,6 +7541,41 @@ forms:
   all values are locals of one function and their declaration order can be
   chosen freely.
 
+How to read the levels straight off the target (12-25, clNormal3D.cpp: both
+marks of clNormal3D_Exec, one of them `opt_lifetimes off`, and the function
+pointer in DriveAnimAndSkin went in one hour this way after 7500 blind forms):
+1. Get every instruction right first with plain inlines and no pragma; only
+   register numbers are left.
+2. List each block's values with the target's registers. A new saved register
+   is brought in only when all the ones so far are taken, so the first value
+   with r28 has to come after every value that got r29 although r28 was open.
+   That sorts the values into levels: here r30 count, table and index, then
+   r29 index and joint, r28 joint and offset, r27/r26 cursors.
+3. Give each value the inline depth of its level (the outermost inline's own
+   locals are level 0; pass them inwards by reference). Levels go in order over
+   the whole function, statement order inside a level.
+The prediction was right at the first try but for one declaration order
+(`int count; HSD_JObj **table;` gives count another register than the reverse).
+A named local of the function itself, passed by reference, is coloured after
+all of these and takes the register brought in last.
+The order also tells whether a body stood in the function or in an inline: a
+value the compiler shares by itself (`kart << 2` for two tables, created in
+IRO_CommonSubs) is coloured after every inline's locals but before the
+function's own. The two CalcTargetSpeed of ThinkBoxCreate.cpp had it in r26
+with r25 and r24 following, so what follows are the function's own locals: the
+whole body as an `inline Speed(self, kart)` was the mistake, and with the body
+in the member function the plain `table[kart]` matches (own locals go in
+declaration order, 2000 forms of the inline had not).
+Extra temporaries from IRO_FindLoops or IRO_CommonSubs that the target cannot
+have (it colours by number, the candidate by cost) can be conversions: a value
+of one integer width passed to a parameter of another inside a loop is hoisted
+as a new value. SpriteAnim_DrawFrames needed `opt_loop_invariants off` only
+because SprSlot_SetColorOffset and the function itself were declared with
+`int` colour offsets; with `short` in both it matches as written. Compare
+`TEMPNEW` lists with and without the pragma and ask what each extra one holds.
+Order of the `addi`s at a loop's end: explicit steps first (in the order
+written), then the offsets the compiler made from `[i]`.
+
 ## An unrolled run of clears before a wrong epilogue order: nested loops (12-25 11:45Z, fable thread)
 
 PlayerData::Reset and CardData_InitDefaults had every instruction right and

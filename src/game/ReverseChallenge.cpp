@@ -112,7 +112,7 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
-extern float Vec3_Dot(Vec3 *a, Vec3 *b);
+#include "game/PathCursor.h"
 extern void Vec3_Subtract(void *a, void *b, void *out);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
@@ -170,7 +170,6 @@ extern "C" {
 #include "sysdolphin/baselib/lobj.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-extern void Vec3_Normalize(void *src, void *dst);
 
 /* --- extern decls: sda21-referenced data --- */
 

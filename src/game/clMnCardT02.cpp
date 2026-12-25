@@ -5,7 +5,6 @@
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
-void MsgPopup_Close();
 }
 #include "game/clMnSetting.h"
 extern "C" {
@@ -18,12 +17,10 @@ int g_cardT02WaitStep;
 #include "game/Sci2CardRW.h"
 int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);
-void MsgPopup_Finish();
 #include "game/CardRW_GetSubState.h"
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
-void clMnSetting_Destroy();
 unsigned char YesNo_IsOpen();
 }
 

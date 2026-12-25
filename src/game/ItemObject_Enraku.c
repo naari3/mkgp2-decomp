@@ -22,7 +22,7 @@ extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-extern void Effect_SmokeCloud_Update(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectSpawn.h"
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
 struct KartDriver;
@@ -261,7 +261,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha);
 
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
 {

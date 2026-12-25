@@ -24,7 +24,7 @@ extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
-extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 #ifdef __MWERKS__
 struct SpriteSlot;
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);

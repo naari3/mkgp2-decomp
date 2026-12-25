@@ -134,10 +134,10 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 
 ## C. Source restoration
 
-`python3 -I tools/restoration.py left`, 2026-12-25 11:40Z (after lane 3 moved 152 prototypes into owner headers), over every tracked
+`python3 -I tools/restoration.py left`, 2026-12-25 14:20Z (lanes 1-3 moving prototypes into owner headers since 11:40Z), over every tracked
 source (libraries too; autodata and MSL headers left out). "With a reason"
-means a comment on the line or just above it (for declarations: above their
-block); order table entries count as explained when docs/open_work.md names
+means a comment on the line or just above it (for declarations: on their
+own line or above their block); order table entries count as explained when docs/open_work.md names
 the unit, and every mark is its own reason. `left --area game_hi` (or
 game_lo, game_mid, game_shared, libs) lists the files of one range, the most
 unexplained first. Ranges: below 0x80140000 lane 1, 0x80140000-0x801D0000
@@ -146,25 +146,38 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | Kind | Count | With a reason | Without | Files | Below 0x80140000 | 0x80140000-0x801D0000 | 0x801D0000 and up | Shared game headers | Outside src/game | Most in |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | fn_ address names of functions (in code) | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | Scene_80163C68Private.h 1 |
-| lbl_ address names of data that needs a name (in code) | 63 | 7 | 56 | 13 | 10 | 11 | 8 | 7 | 27 | chorus_fx.c 25, Sci2Card_BuildRetryReceiptLine.c 7, clCSSceneAccoladeTA_rodata.inc 6, RaceVoice.cpp 6, MapAnim.cpp 4 |
-| lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original) | 1644 | 1644 | 0 | 63 | 317 | 360 | 392 | 557 | 18 | KartMovement.cpp 239, car.cpp 237, clCSSceneAccoladeTA.cpp 126, clDNStartDino.cpp 93, clFlowCard.cpp 82 |
+| lbl_ address names of data that needs a name (in code) | 49 | 8 | 41 | 9 | 10 | 2 | 3 | 7 | 27 | chorus_fx.c 25, Sci2Card_BuildRetryReceiptLine.c 7, clCSSceneAccoladeTA_rodata.inc 6, BootDispatcher.cpp 3, clCSSceneAccolade.cpp 2 |
+| lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original) | 1632 | 1632 | 0 | 63 | 317 | 348 | 392 | 557 | 18 | car.cpp 237, KartMovement.cpp 227, clCSSceneAccoladeTA.cpp 126, clDNStartDino.cpp 93, clFlowCard.cpp 82 |
 | unk / field_ members | 44 | 22 | 22 | 14 | 1 | 11 | 0 | 15 | 17 | stdio.h 13, KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, carobject_private.h 2 |
 | reads and writes by byte offset | 56 | 13 | 43 | 11 | 0 | 0 | 2 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9, displayfunc.c 5, os.h 3 |
-| hand-written function prototypes in a source file | 3114 | 520 | 2594 | 382 | 1720 | 647 | 436 | 92 | 219 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, Item.c 81, ItemClassTable.c 78 |
-| hand-written extern data declarations in a source file | 671 | 163 | 508 | 128 | 410 | 135 | 97 | 0 | 29 | GetKartParamBlock.c 141, clFlowCard.cpp 68, KartItem.cpp 58, car.cpp 40, clDNStartDino.cpp 30 |
+| hand-written function prototypes in a source file | 2738 | 888 | 1850 | 358 | 1574 | 538 | 315 | 92 | 219 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, ItemClassTable.c 78, Item.c 76 |
+| hand-written extern data declarations in a source file | 426 | 196 | 230 | 112 | 185 | 121 | 91 | 0 | 29 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, DbgMenu.cpp 18, PlayerData.cpp 18 |
 | type defined again in another file | 38 | 27 | 11 | 18 | 0 | 2 | 0 | 0 | 36 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, MWRTTI.cpp 2 |
-| code-generation and inlining pragmas | 48 | 30 | 18 | 37 | 14 | 4 | 7 | 2 | 21 | GXPerf.c 5, THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2 |
+| code-generation and inlining pragmas | 44 | 28 | 16 | 33 | 12 | 3 | 6 | 2 | 21 | GXPerf.c 5, THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2 |
 | order tables (text / data / extab entries) | 336 | 336 | 0 | 5 | 108 | 219 | 9 | 0 | 0 | clCSSceneAttract.cpp 192, car.cpp 108, KartMovement.cpp 27, clEzMenu.cpp 6, clMnPopup.cpp 3 |
-| fakematch marks (comments) | 63 | 63 | 0 | 48 | 23 | 13 | 22 | 2 | 3 | clCSSceneAccoladeTA.cpp 3, clNormal3D.cpp 3, NamCamFlow.cpp 2, PCBCheck.c 2, RivalRun.cpp 2 |
+| fakematch marks (comments) | 49 | 49 | 0 | 37 | 14 | 10 | 20 | 2 | 3 | clCSSceneAccoladeTA.cpp 3, clNormal3D.cpp 3, NamCamFlow.cpp 2, RivalRun.cpp 2, Terrain.c 2 |
 
-Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 12:00Z), by why:
-SDK functions (mtx, GX, OS; about 160): the SDK headers include libc/stdio.h
-and friends, which need the MSL headers that game units are built without
-(adding `-i` for MSL to a unit is a configure.py change per unit, untried);
-owners below 0x801D0000 (about 110, lanes 1 and 2); operator new/delete and
-memset/memcpy (about 60, same MSL reason); the rest disagree with the owner
-header on a type (`int` handle against `void *`, two names for one struct)
-and go one at a time, as MilageItem/CoinMilestone and clNameDisp's context did.
+Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 14:20Z: 315, 410
+at 12:00Z): SDK, C library and sysdolphin functions carry a one-line reason
+where they stay (the SDK headers include libc/stdio.h and friends, which need
+the MSL headers that game units are built without; adding `-i` for MSL to a
+unit is a configure.py change per unit, untried). operator new/delete come
+from game/types/operator_new.h (24 units there; 81 game units had their own
+copies). The owners below 0x801D0000 got the callers' functions in their
+headers (lanes 1 and 2, 12:40Z-13:30Z), and the callers here include them
+where the image stays the same. A caller that keeps its own prototype says
+why on the line, checked by building with the header's form: KartChoiceFinish
+(GetDisplayBufferIndex as signed char: no sign extension at the call),
+clCSPartsContPlayerBT (PcbSlot_GetSceneByIndex compared signed), clEzTop
+(volatile g_raceCounter), clFlowItem (long g_characterId), clFlowBtPlease
+(PCBCheck.h's PcbSlot_GetByIndex view), clCGameDemoYI and csSceneCoinMilage
+(other views of the frustum, coin table and text objects). Scene factories
+(clMnSystem_Create, clRsContinueTA/BT/00_Create, clCSSceneNextRaceBT/GP_Create,
+clCSSceneChangeSingle_Create, clCSSceneAccoladeTA_Create) return the
+clSceneInterface * their callers hold (same image). Left without a reason:
+ThinkBoxCreate, clEnemy* (fable thread), the card units (lane 2), and
+SpriteHandle users that wait for SPRITEHANDLE_RGB_INT (clCGameDN,
+ItemSelectChildSprite).
 Owner headers that are C++ only (ItemAliasSprite.h pulls `<memory>`) cannot
 take C users.
 

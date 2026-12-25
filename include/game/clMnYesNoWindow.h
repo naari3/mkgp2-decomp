@@ -10,6 +10,9 @@ extern "C" {
 #endif
 
 unsigned char YesNo_GetPromptActive(void);
+void clMnYesNoManager_Free(void);
+void clMnYesNoManager_Draw(void);
+void clMnYesNoManager_Update(void);
 void YesNo_Open(int, int);
 void YesNo_SetChoice(int);
 void YesNo_SetPromptActive(int v);

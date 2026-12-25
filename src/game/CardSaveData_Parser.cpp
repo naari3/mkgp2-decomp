@@ -520,8 +520,7 @@ void *memcpy(void *, const void *, unsigned long);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 
 extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw, u8 publish)

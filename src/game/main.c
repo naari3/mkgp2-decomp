@@ -28,7 +28,7 @@
  */
 
 extern void BootDispatcher(void *scratch);
-extern void DeadCounters_PostBootReset(void);
+#include "game/Profiler.h"
 #include "game/types/FlowEntry.h"
 extern struct FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int mode);
 extern void MainGameLoop(REG_ARGS1(void *scene));
