@@ -3,6 +3,9 @@
 
 #include <stdarg.h>
 
+/* MSL's FILE as the SDK headers carry it. No unit in this tree reads its
+ * fields, so they keep placeholder names; making the type incomplete changes
+ * the image, though (checked 12-25), so the layout stays. */
 typedef struct
 {
     int unk0;

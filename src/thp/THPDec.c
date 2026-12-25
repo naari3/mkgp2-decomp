@@ -1950,7 +1950,7 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling off
-#pragma opt_propagation off
+#pragma opt_propagation off /* the third of the settings above */
 /* Unscheduled: GC/1.2.5's scheduler always orders two stores through a pointer
  * (no offset check, docs/mwcc_internals.md "GC/1.x backend"), so the target's
  * addi-before-stw tails are code-generation order. The separate q/n pointers keep
