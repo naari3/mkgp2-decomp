@@ -37,8 +37,9 @@ extern "C" {
 void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
 struct InputManager;
+struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-#include "game/clGame.h"
+void SetSyncTarget(int id);
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
 unsigned char clStream_IsPlaying(int ch);
@@ -57,7 +58,7 @@ extern ItemColor *ItemClass_GetColor(int);
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
 class clRankLog;
-#include "game/RankLog.h"
+const char *get_title_name_global(clRankLog *log);
 extern clRankLog *g_rankLog;
 
 }
@@ -177,17 +178,11 @@ extern void PreviewModel_FreeLists(void);
 
 extern "C" {
 extern PlayerData g_playerData;
-void SpriteHandle_ResetAll();
-void PreviewModel_InitLists();
-clMnTimeSprTask *clMnTimeSprTask_Create(int,int);
-void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
+void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
+clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
-unsigned char PreloadResource(int);
-int Item_GetIconSprite(int,int);
-int Item_GetOverlayIcon(int);
-unsigned char clStream_IsPlaying(int);
-int WeatherSystem_PickVariant(int);
-int ClSound_GetBgmVolume();
+unsigned char PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
+unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();
 }
 
 void clCSSceneCardBrowse::Destroy() { delete this; }
