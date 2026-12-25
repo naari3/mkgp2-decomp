@@ -167,11 +167,11 @@ static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *))
 
 #include "game/ItemAliasInline.h"
 
-static inline ItemObject *ItemObject_CreateSpecial(int id, int arg)
+static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind)
 {
     ItemObject *obj = 0;
 
-    if (id == 0x10E || (id == 0x45 && arg == 0x10E)) {
+    if (id == 0x10E || (id == 0x45 && aliasKind == 0x10E)) {
         obj = ItemObject_Create(g_itemClassTable[0x45].tick);
         obj->kind = 0x45;
         obj->common.aliased = 1;
@@ -179,7 +179,7 @@ static inline ItemObject *ItemObject_CreateSpecial(int id, int arg)
     return obj;
 }
 
-static inline ItemObject *ItemObject_CreateAliased(int id, int arg)
+static inline ItemObject *ItemObject_CreateAliased(int id, int aliasKind)
 {
     ItemObject *obj;
     signed char found;
@@ -190,23 +190,23 @@ static inline ItemObject *ItemObject_CreateAliased(int id, int arg)
     if (obj) {
         obj->released = 0;
         obj->kind = id;
-        if (arg != 0 && arg != 0xFF) {
+        if (aliasKind != 0 && aliasKind != 0xFF) {
             obj->common.aliased = 1;
         } else {
             obj->common.aliased = found;
         }
-        obj->common.aliasKind = arg;
+        obj->common.aliasKind = aliasKind;
     }
     return obj;
 }
 
-ItemObject *ItemObject_SpawnWithAlias(int id, int arg)
+ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind)
 {
-    ItemObject *obj = ItemObject_CreateSpecial(id, arg);
+    ItemObject *obj = ItemObject_CreateSpecial(id, aliasKind);
     if (obj) {
         return obj;
     }
-    return ItemObject_CreateAliased(id, arg);
+    return ItemObject_CreateAliased(id, aliasKind);
 }
 
 /* ---- SpriteSlot_Container_Free.c ---- */
@@ -313,9 +313,9 @@ extern "C" {
 
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Item.h"
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
+static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
+static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 static inline void Mtx44_Translate_ByValue(float (*dst)[4], float (*src)[4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue

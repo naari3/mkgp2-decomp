@@ -511,7 +511,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     }
 }
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
+extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *obj);
 
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)

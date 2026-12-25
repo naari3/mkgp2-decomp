@@ -95,7 +95,7 @@ static G2DRect menuLevelIcon[6] = {
     {0.0f, 213.0f, 256.0f, 43.0f},
 };
 /* MWCC emits the default ptmf records and the .ctors initializer. */
-static clEzMenuMethod liveA[14] = {
+static clEzMenuMethod liveA[clEzMenu::STATE_COUNT] = {
     PMF_OF(&clEzMenu::TickTitleFadeIn),
     PMF_OF(&clEzMenu::TickTitleWait),
     PMF_OF(&clEzMenu::TickTitleToSelect),
@@ -111,7 +111,7 @@ static clEzMenuMethod liveA[14] = {
     PMF_OF(&clEzMenu::TickLevelFadeOut),
     PMF_OF(&clEzMenu::TickFinish)
 };
-static clEzMenuMethod liveB[14] = {
+static clEzMenuMethod liveB[clEzMenu::STATE_COUNT] = {
     PMF_OF(&clEzMenu::DrawTitle),
     PMF_OF(&clEzMenu::DrawTitle),
     PMF_OF(&clEzMenu::DrawTitleAndSelect),
@@ -209,7 +209,7 @@ void clEzMenu::TickLevelFadeOut() {
     if (this->fade->Done()) {
         for (int i = 26; i < 32; ++i) this->sprites[i].SetColor(255);
         for (int i = 32; i < 35; ++i) this->sprites[i].SetColor(255);
-        this->state = 13;
+        this->state = STATE_FINISH;
     }
 }
 
@@ -234,11 +234,11 @@ void clEzMenu::TickLevel() {
         this->fade->Set(0, 255, 22);
         SetColorRange(this, 6, 12, 0xFFFFFF00);
         SetColorRange(this, 19, 26, 0xFFFFFF00);
-        this->state = 10;
+        this->state = STATE_LEVEL_TO_OPTION;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
         this->fade->Set(255, 0, 22);
-        this->state = 12;
+        this->state = STATE_LEVEL_FADE_OUT;
     }
 }
 
@@ -284,7 +284,7 @@ void clEzMenu::TickLevelToOption() {
         i = 32;
         offset = 0x1280;
         for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
-        this->state = 8;
+        this->state = STATE_OPTION;
     }
 }
 
@@ -323,7 +323,7 @@ void clEzMenu::TickOptionToLevel() {
         i = 32;
         offset = 0x1280;
         for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
-        this->state = 11;
+        this->state = STATE_LEVEL;
     }
 }
 
@@ -340,13 +340,13 @@ void clEzMenu::TickOption() {
     if (input->IsPressed(2) == 1) {
         this->fade->Set(0, 255, 22);
         SetColorRange(this, 12, 19, 0xFFFFFF00);
-        this->state = 7;
+        this->state = STATE_OPTION_TO_SELECT;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
         this->fade->Set(0, 255, 22);
         SetColorRange(this, 26, 32, 0xFFFFFF00);
         SetColorRange(this, 32, 35, 0xFFFFFF00);
-        this->state = 9;
+        this->state = STATE_OPTION_TO_LEVEL;
     }
 }
 
@@ -364,7 +364,7 @@ void clEzMenu::TickOptionToSelect() {
     this->fade->Step();
     if (this->fade->Done()) {
         SetColorRange(this, 12, 26, 0xFFFFFFFF);
-        this->state = 5;
+        this->state = STATE_SELECT;
     }
 }
 
@@ -376,7 +376,7 @@ void clEzMenu::TickSelectToOption() {
     this->fade->Step();
     if (this->fade->Done()) {
         SetColorRange(this, 12, 26, 0xFFFFFFFF);
-        this->state = 8;
+        this->state = STATE_OPTION;
     }
 }
 
@@ -393,13 +393,13 @@ void clEzMenu::TickSelect() {
     if (input->IsPressed(2) == 1) {
         this->fade->Set(255, 0, 22);
         SetColorRange(this, 0, 6, 0xFFFFFF00);
-        this->state = 3;
+        this->state = STATE_SELECT_TO_TITLE;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
         this->fade->Set(0, 255, 22);
         SetColorRange(this, 19, 26, 0xFFFFFF00);
         SetOption(this);
-        this->state = 6;
+        this->state = STATE_SELECT_TO_OPTION;
     }
 }
 
@@ -419,7 +419,7 @@ void clEzMenu::TickSelectFadeIn() {
         for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
-        this->state = 5;
+        this->state = STATE_SELECT;
         DebugHook_SetPhase(2);
     }
 }
@@ -439,7 +439,7 @@ void clEzMenu::TickSelectToTitle() {
     if (this->fade->Done()) {
         SetColorRange(this, 0, 6, 0xFFFFFFFF);
         SetColorRange(this, 12, 19, 0xFFFFFF00);
-        this->state = 1;
+        this->state = STATE_TITLE_WAIT;
     }
 }
 
@@ -454,7 +454,7 @@ void clEzMenu::TickTitleToSelect() {
         SetColorRange(this, 12, 19, 0xFFFFFFFF);
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
-        this->state = 5;
+        this->state = STATE_SELECT;
         DebugHook_SetPhase(2);
     }
 }
@@ -476,7 +476,7 @@ void clEzMenu::TickTitleWait() {
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         this->fade->Set(255, 0, 22);
         this->sprites[18].SetCenter((Vec2f *)&menuSelectRects[this->selection], 1.0f);
-        this->state = 2;
+        this->state = STATE_TITLE_TO_SELECT;
     }
 }
 
@@ -492,18 +492,18 @@ void clEzMenu::TickTitleFadeIn() {
     this->fade->Step();
     if (this->fade->Done()) {
         SetColorRange(this, 0, 6, 0xFFFFFFFF);
-        this->state = 1;
+        this->state = STATE_TITLE_WAIT;
     }
 }
 
 void clEzMenu::Draw() {
     GX_EndDraw(0);
-    PMF_CALL(this, clEzMenu_data_804E51A0[this->state % 14])();
+    PMF_CALL(this, clEzMenu_data_804E51A0[this->state % STATE_COUNT])();
     GX_BeginDraw();
 }
 
 void clEzMenu::Update() {
-    PMF_CALL(this, clEzMenu_data_804E5050[this->state % 14])();
+    PMF_CALL(this, clEzMenu_data_804E5050[this->state % STATE_COUNT])();
 }
 
 clEzMenu::~clEzMenu() {

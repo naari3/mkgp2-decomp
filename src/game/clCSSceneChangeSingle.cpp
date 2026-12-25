@@ -26,6 +26,13 @@ extern "C" {
 #include "game/MenuInputEnable.h"
 
 struct clCSSceneChangeSingle : clSceneInterface {
+    /* state: shows one FlowPanel message, then is done */
+    enum State {
+        STATE_INTRO = 0,
+        STATE_MESSAGE = 1,   /* until the panel has closed */
+        STATE_OUTRO = 2,
+        STATE_DONE = 3
+    };
     int state;
     float xc;
     int x10;
@@ -42,7 +49,7 @@ extern "C" clCSSceneChangeSingle *clCSSceneChangeSingle_Create(void) {
     return new clCSSceneChangeSingle;
 }
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
-    state = 0;
+    state = STATE_INTRO;
     xc = 0.0f;
     x10 = 0;
     x14 = 1;
@@ -71,24 +78,24 @@ void clCSSceneChangeSingle::Update() {
     if (done == 1) {
         return;
     }
-    if (state == 3) {
+    if (state == STATE_DONE) {
         done = 1;
         return;
     }
     bool pressed = MenuInput_Get()->held == 1;
     switch (state) {
-    case 0:
+    case STATE_INTRO:
         clFlowKart_SetupTextLayout(panel, 0xf);
         panel->showBg = 0;
-        state = 1;
+        state = STATE_MESSAGE;
         break;
-    case 1:
-        if (panel->state == 0) {
-            state = 2;
+    case STATE_MESSAGE:
+        if (panel->state == FlowPanel::STATE_CLOSED) {
+            state = STATE_OUTRO;
         }
         break;
-    case 2:
-        state = 3;
+    case STATE_OUTRO:
+        state = STATE_DONE;
         g_continueAsBattleGuest = 0;
         SetLocalPcbRole(0);
         break;

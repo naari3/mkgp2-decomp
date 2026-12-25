@@ -1469,7 +1469,7 @@ void clCSSceneCoinMilage::Update() {
         if (timer == 30) {
             ItemDisplay_GetOrCreate()->Start(0x1ADB);
         }
-        if (ItemDisplay_GetOrCreate()->state == 2) {
+        if (ItemDisplay_GetOrCreate()->state == ItemDisplay::STATE_SHOWN) {
             timer = 0;
             state = STATE_COINS;
         }

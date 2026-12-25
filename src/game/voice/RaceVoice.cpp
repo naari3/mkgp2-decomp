@@ -856,7 +856,7 @@ struct CarObject;
 typedef struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
-    unsigned char pad02[0x2];
+    unsigned char unused02[0x2]; /* cleared with the entry, never read */
     int lastItem; /* 0x04: the item the kart used last (RaceVoice_OnItemUse), -1 none */
     int rank; /* 0x08 */
     int state; /* 0x0C */
@@ -2271,7 +2271,7 @@ extern int g_currentVoiceSubId;
 extern int g_voiceMidRaceCheckpoint;
 extern int g_lastPlayerIndexCrossingCheckpoint;
 
-extern int VoiceQueue_PushSimple(short id, short arg);
+extern int VoiceQueue_PushSimple(short id, short priority);
 extern short Voice_LookupCharacterLine(int character, int id, short variant);
 /* Queue a line at the mid-race priority, and a racer's name line. */
 #define QUEUE_VOICE(id) VoiceQueue_PushSimple((id), 4)
@@ -3426,11 +3426,11 @@ float VoiceQueue_GetRemainingSeconds(void) {
 }
 
 /* ==== game/fn_801B0F20.c (0x801b0f20) ==== */
-int VoiceQueue_PushSimple(short id, short arg) {
+int VoiceQueue_PushSimple(short id, short priority) {
     if (g_voiceQueueHead >= 0x40) return 0;
-    if (g_voiceQueueMuted && arg != -2) return 0;
+    if (g_voiceQueueMuted && priority != -2) return 0;
     g_voiceQueue[g_voiceQueueHead].id = id;
-    g_voiceQueue[g_voiceQueueHead].priority = arg;
+    g_voiceQueue[g_voiceQueueHead].priority = priority;
     g_voiceQueue[g_voiceQueueHead].flag = 0;
     g_voiceQueueHead++;
     return 1;
@@ -3494,15 +3494,15 @@ void RaceVoice_OnItemMove(void *pos) {
 
 /* ==== game/fn_801B12A0.c (0x801b12a0) ==== */
 extern unsigned char g_voiceSystemInitDone;
-static inline int Push(short id, short arg) {
+static inline int Push(short id, short priority) {
     if (g_voiceQueueHead >= 0x40) {
         return 0;
     }
-    if (g_voiceQueueMuted && arg != -2) {
+    if (g_voiceQueueMuted && priority != -2) {
         return 0;
     }
     g_voiceQueue[g_voiceQueueHead].id = id;
-    g_voiceQueue[g_voiceQueueHead].priority = arg;
+    g_voiceQueue[g_voiceQueueHead].priority = priority;
     g_voiceQueue[g_voiceQueueHead].flag = 0;
     g_voiceQueueHead++;
     return 1;
@@ -4957,8 +4957,8 @@ int VoiceSystem_Init(void) {
         entry->overtaken = 0;
         entry->silent = 0;
         entry->present = 0;
-        entry->pad02[1] = 0;
-        entry->pad02[0] = 0;
+        entry->unused02[1] = 0;
+        entry->unused02[0] = 0;
         entry->announced = 0;
     }
     {

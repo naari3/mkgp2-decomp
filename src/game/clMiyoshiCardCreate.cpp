@@ -105,6 +105,11 @@ clMiyoshi::~clMiyoshi() {
         g_displayContext = 0;
     }
 }
+static inline bool MiyoshiState_IsDone(const MiyoshiState *state) {
+    if (state->status != 3) return false;
+    return true;
+}
+
 int clMiyoshi::Update() {
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     unsigned char decide = input->IsPressed(1);
@@ -172,24 +177,7 @@ int clMiyoshi::Update() {
         }
     }
     state->counter++;
-    /* fakematch (hand): natural code is `return state->status == 3 ? -4 : -2;`.
-     * Every plain form lets the peephole hoist `li r3, -2` above the compare;
-     * the target keeps both `li` in their own blocks, which only the goto
-     * form (or `#pragma peephole off`, 3 lines) reproduces.
-     * Tried 12-23: `if (== 3) return -4; return -2;`, if/else, a result
-     * variable and `if (!= 3) return -2; return -4;` are all 4 bytes short
-     * (the hoist); `switch` forms are 4 bytes long. The unit as a whole is
-     * not built without the peephole pass: with it off this function still
-     * differs (`lwz r12, 0(r3)` for the target's forwarded `0(r31)`) and the
-     * constructor wrapper and the destructor grow by 4 and 8 bytes.
-     * Tried 12-24: the two values as enumerators of a result enum (the
-     * conditional, if/return and an enum-typed result local) hoist the
-     * `li r3, -2` the same way. */
-    if (state->status != 3) {
-        goto running;
-    }
-    return -4;
-running:
+    if (MiyoshiState_IsDone(state)) return -4;
     return -2;
 }
 static inline void Miyoshi_DrawMenu(DisplayContext *context) {

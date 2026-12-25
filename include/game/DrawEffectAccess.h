@@ -10,7 +10,7 @@
 #define SLOT(e) ((e) + 0x14)
 
 #include "game/DrawEffectSpawn.h"
-extern void DrawEffect_Free(struct DrawEffect *e);
+extern void DrawEffect_Free(struct DrawEffect *self);
 struct VfxSlot;
 extern void VfxSlot_BindResource(struct VfxSlot *slot, int res);
 extern void VfxSlot_BindResourceEx(struct VfxSlot *slot, unsigned int res, int flags);
@@ -23,7 +23,7 @@ extern float BuildOrientationFromYaw(float yaw);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
-extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
+extern void Matrix4_Multiply(float out[4][4], float left[4][4], float right[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);

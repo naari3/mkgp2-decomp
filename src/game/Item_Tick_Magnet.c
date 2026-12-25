@@ -7,7 +7,7 @@
 extern void TripleBladeRing_Update(void);
 #include "game/MathLib.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-extern void TripleBladeRing_SetWorldYaw(DrawEffect *e, void *mtx, float yaw);
+extern void TripleBladeRing_SetWorldYaw(DrawEffect *self, void *mtx, float yaw);
 #include "game/types/CameraView.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"

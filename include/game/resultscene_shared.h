@@ -309,7 +309,7 @@ struct ResultFlakes {
 extern "C" {
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(clCamera *s);
-extern void KartDriver_RenderTimed(struct KartDriver *d, int a, int b);
+extern void KartDriver_RenderTimed(struct KartDriver *driver, int mode, int context);
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
         if (e->on >= 0) {

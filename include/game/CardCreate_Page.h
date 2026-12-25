@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
+void FlashFadeOverlay_Draw(void *self, float x0, float y0, float x1, float y1, float u, float v);
 
 #ifdef __cplusplus
 }

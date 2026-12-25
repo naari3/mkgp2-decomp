@@ -109,7 +109,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int id, void *, int a);
+extern void SoundMgr_PlaySE_Positional(int id, void *, int ch);
 
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 {

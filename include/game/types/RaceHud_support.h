@@ -45,7 +45,7 @@ extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
-int FaceEffect_GetNameRes(int a, int b, int c);
+int FaceEffect_GetNameRes(int slot, int chara, int useSlot);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 extern const float g_resultGPSlotX[6];

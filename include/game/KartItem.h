@@ -14,7 +14,7 @@ struct clNormal3D;
 extern "C" {
 #endif
 
-unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, struct Vec *a, struct Vec *b);
+unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, struct Vec *from, struct Vec *to);
 void KartDriver_Dtor(void *, int);
 struct clNormal3D *KartDriver_GetJObjRootIfReady(struct KartDriver *);
 void *KartDriver_GetJointByIdx(void *kart, int idx);
@@ -38,7 +38,7 @@ void KartMovement_ResetOnGoal(struct KartDriver *);
 void KartMovement_ResetOnTimeout(struct KartDriver *);
 int KartReaction_Rear(struct KartDriver *self);
 int RenderObj_ItemStateMachine_Timed(struct KartDriver *obj, int arg, float a, float b);
-unsigned char RenderObj_UseItem(struct KartDriver *driver, unsigned char a, unsigned char b);
+unsigned char RenderObj_UseItem(struct KartDriver *driver, unsigned char force, unsigned char throwBack);
 int SetAnimSpin(struct KartDriver *kart);
 int SetAnimWallHitA(struct KartDriver *kart);
 int SetAnimWallHitB(struct KartDriver *kart);

@@ -370,7 +370,7 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
 clCGameDK::clCGameDK() {
     float x, z;
     float camA, camB;
-    const float *course;
+    const DKCourseData *course;
     float speed;
 
     RaceGame_InitManagers();
@@ -414,12 +414,12 @@ clCGameDK::clCGameDK() {
     PreloadEffectResources(2);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
-    course = MiniGame_GetCourseData();
+    course = (const DKCourseData *)MiniGame_GetCourseData();
     count = 15;
     speed = 1.0f;
     if (course != 0) {
-        speed = course[0];
-        count = ((int *)course)[1];
+        speed = course->nokoSpeed;
+        count = course->targetCount;
     }
     NokoNoko_Init(speed);
     icons = new IconSet(count, s_iconPos);

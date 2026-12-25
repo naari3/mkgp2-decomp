@@ -14,7 +14,7 @@ extern "C" {
 void VfxSlot_SetRotationZ(float angle, struct VfxSlot *slot);
 void VfxSlot_SetScaleUniform(float scale, struct VfxSlot *slot);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-void DrawEffect_Free(struct DrawEffect *e);
+void DrawEffect_Free(struct DrawEffect *self);
 #ifdef __cplusplus
 }
 #endif

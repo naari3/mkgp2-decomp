@@ -197,7 +197,7 @@ int GetCoinMilage(PlayerData *playerData);
 #include "game/CourseEnvironment.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);
-static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
+static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 void HitMessageOverlay_FrameUpdate(void);
 

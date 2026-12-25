@@ -30,13 +30,13 @@ void clMnSetting_SetCup(clMnSetting *mgr, int cup);
 int clMnLabel_Select(int sel);
 void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
-void clMnLabelManager_Load(int arg);
+void clMnLabelManager_Load(int layer);
 int clMnLabel_Add(int cur);
-clMnTaskInterface *clMnBackTask_Create(int arg);
+clMnTaskInterface *clMnBackTask_Create(int id);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"
 clSceneInterface *clMnCard_Create(void);
-clSceneInterface *clEzNamCam2_Create(int chara, int arg);
+clSceneInterface *clEzNamCam2_Create(int chara, int mode);
 clSceneInterface *clCSSceneCardBrowse_Create(void);
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"

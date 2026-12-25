@@ -608,7 +608,7 @@ int GetCoinMilage(PlayerData *playerData);
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
-void PCBComm_Process(int a, int b);
+void PCBComm_Process(int receive, int send);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 void race_result_handler(clRankLog *stats, int pos, int running);
 int CountPeersWithRole(int role);
@@ -626,14 +626,14 @@ signed char AIItemSlot_GetItemUse(int slot);
 #include "game/ItemSelect.h"
 
 #include "game/PathManager.h"
-unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
+unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *from, VsVec *to);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(VsVec *, VsVec *);
-static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Update(&a, &b); }
+static inline void VfxSlotMgr_Update_ByValue(VsVec position, VsVec target) { VfxSlotMgr_Update(&position, &target); }
 #undef VfxSlotMgr_Update
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 CommRingEntry *RingBuffer_GetEntryHead(void);

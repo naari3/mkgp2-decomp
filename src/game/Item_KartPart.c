@@ -22,7 +22,7 @@ static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-extern void VfxEffect_InitVariantAndResetPos(DrawEffect *e, int variant, float a, float b, float c);
+extern void VfxEffect_InitVariantAndResetPos(DrawEffect *self, int variant, float x, float y, float z);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 
@@ -57,7 +57,7 @@ extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *, Vec *, float, f
 static inline void DrawEffect_KartWheel_TripleChildUpdate_ByValue(void *child, Vec pos, float scale, float alpha) { DrawEffect_KartWheel_TripleChildUpdate(child, &pos, scale, alpha); }
 #define DrawEffect_KartWheel_TripleChildUpdate DrawEffect_KartWheel_TripleChildUpdate_ByValue
 #endif
-extern void DrawEffect_ApplyScaleAndIntensity(DrawEffect *e, Vec pos, float scale, float alpha);
+extern void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec pos, float scale, float alpha);
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */

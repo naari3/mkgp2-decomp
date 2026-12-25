@@ -162,8 +162,8 @@ static inline void SpriteSlot_SetTransform_ByValue__CharaPop12_Update(struct Spr
 #endif
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue__CharaPop12_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
+extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
 #define SpriteSlot_SetTransform_ByValue__KartAttachedSpin_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }
@@ -334,7 +334,7 @@ typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
 #include "game/ResourceTable_GetFlagsByte.h"
 extern unsigned int __cvt_fp2unsigned(float f);
 static inline void Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&v); }
-extern float FAbs_FloatAsDouble(float f);
+extern float FAbs_FloatAsDouble(float x);
 static inline int Ribbon_GetKind(int id)
 {
     switch (id) {
@@ -785,20 +785,20 @@ void ParticleBurst_Draw(DrawEffect *self) {
 void TripleBladeRing_Update(TripleBladeRing *self)
 {
     if (self->initFlag == 0) {
-        self->slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        VfxSlot_BindResource(&self->slotA->slot, 0x90);
-        VfxSlot_BindResource(&self->slotB->slot, 0x91);
-        self->slotA->slot.visible = 0;
-        self->slotB->slot.visible = 0;
-        self->masterPhase = 0.0f;
+        self->fx.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        self->fx.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        VfxSlot_BindResource(&self->fx.slotA->slot, 0x90);
+        VfxSlot_BindResource(&self->fx.slotB->slot, 0x91);
+        self->fx.slotA->slot.visible = 0;
+        self->fx.slotB->slot.visible = 0;
+        self->fx.masterPhase = 0.0f;
         self->drawFn = TripleBladeRing_DrawCb;
         self->drawArg = self;
         self->initFlag = self->initFlag + 1;
     }
     if (self->termFlag != 0) {
-        DrawEffect_Free(self->slotA);
-        DrawEffect_Free(self->slotB);
+        DrawEffect_Free(self->fx.slotA);
+        DrawEffect_Free(self->fx.slotB);
         DrawEffect_Free((DrawEffect *)self);  /* the ring is a DrawEffect entry; its members from 0xD4 are its own */
     }
 }
@@ -807,7 +807,7 @@ void TripleBladeRing_Update(TripleBladeRing *self)
 /*
  * TripleBladeRing_SetWorldYaw (0x800B3ED4 size:0x1C0)
  *
- * Per-frame pose setter: copies the kart world matrix into self->mtx,
+ * Per-frame pose setter: copies the kart world matrix into self->fx.mtx,
  * stores the yaw, derives the world position, and advances the master
  * phase + sin phase + 3 staggered per-arm blade phases (wrap-normalize
  * against sdata2 limits, staggers from rodata (*(TBRVec3 *)g_tripleBladeRingStagger)).
@@ -821,32 +821,32 @@ void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float ya
     int i;
 
     if (self != 0) {
-        Mtx_TransposeToMtx44((float (*)[4])self->mtx, worldMtx);
+        Mtx_TransposeToMtx44((float (*)[4])self->fx.mtx, worldMtx);
         self->angle = yaw;
-        Mtx44_GetTranslation_ColMajor((Vec *)&self->pos, (float (*)[4])self->mtx);
+        Mtx44_GetTranslation_ColMajor((Vec *)&self->pos, (float (*)[4])self->fx.mtx);
 
-        self->masterPhase++;
-        if (90.0f < self->masterPhase) {
-            self->masterPhase -= 90.0f;
+        self->fx.masterPhase++;
+        if (90.0f < self->fx.masterPhase) {
+            self->fx.masterPhase -= 90.0f;
         }
 
-        self->phaseSin = self->masterPhase;
-        while (30.0f < self->phaseSin) {
-            self->phaseSin -= 30.0f;
+        self->fx.phaseSin = self->fx.masterPhase;
+        while (30.0f < self->fx.phaseSin) {
+            self->fx.phaseSin -= 30.0f;
         }
-        self->phaseSin = self->phaseSin / 30.0f;
-        self->phaseSin = (float)sin(6.283184f * self->phaseSin);
+        self->fx.phaseSin = self->fx.phaseSin / 30.0f;
+        self->fx.phaseSin = (float)sin(6.283184f * self->fx.phaseSin);
 
         {
             float stag[3] = {0.0f, 15.0f, 30.0f};
 
             for (i = 0; i < 3; ++i) {
-                self->phases[i] = self->masterPhase + stag[i];
-                while (45.0f < self->phases[i]) {
-                    self->phases[i] -= 45.0f;
+                self->fx.phases[i] = self->fx.masterPhase + stag[i];
+                while (45.0f < self->fx.phases[i]) {
+                    self->fx.phases[i] -= 45.0f;
                 }
-                self->phases[i] = self->phases[i] / 45.0f;
-                self->phases[i] = 1.5f * (1.0f - self->phases[i]);
+                self->fx.phases[i] = self->fx.phases[i] / 45.0f;
+                self->fx.phases[i] = 1.5f * (1.0f - self->fx.phases[i]);
             }
         }
     }
@@ -900,8 +900,8 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
     float scale;
     DrawEffect *actor;
 
-    actor = self->slotB;
-    fx = (TripleBladeRingFx *)&self->slotA;
+    actor = self->fx.slotB;
+    fx = &self->fx;
     if (actor != 0) {
         slot = actor->slot.slot;
         cLNormal3DWrap_Slot_SetRotationQuat(slot, 1.0f, 1.0f, 1.0f, self->angle);

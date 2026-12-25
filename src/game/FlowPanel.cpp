@@ -27,7 +27,7 @@
 
 static inline void InitIcons(FlowPanel *panel) {
     FlowPanel *cursor = panel;
-    panel->state = 0;
+    panel->state = FlowPanel::STATE_CLOSED;
     panel->layout = 0;
     panel->timer = 0;
     panel->alpha = 0;
@@ -111,8 +111,8 @@ extern "C" {
 void UiSE_PanelClose();
 }
 static inline void ClosePanel(FlowPanel *self) {
-    if (self->state != 0 && self->state != 3) {
-        self->state = 3;
+    if (self->state != FlowPanel::STATE_CLOSED && self->state != FlowPanel::STATE_CLOSING) {
+        self->state = FlowPanel::STATE_CLOSING;
         self->timer = 0;
         self->alpha = 128;
         self->layout = -1;
@@ -133,8 +133,8 @@ static inline void ClosePanel(FlowPanel *self) {
 }
 void FlowPanel::Update(bool pressed) {
     switch (this->state) {
-    case 0: this->timer = 0; break;
-    case 1:
+    case STATE_CLOSED: this->timer = 0; break;
+    case STATE_OPENING:
         if (this->timer <= 10) {
             this->alpha = (int)(128.0f * (this->timer / 10.0f));
         }
@@ -147,7 +147,7 @@ void FlowPanel::Update(bool pressed) {
             this->texts[2]->color = c;
         }
         if (!this->labelA->IsPlaying()) {
-            this->state = 2;
+            this->state = STATE_OPEN;
             this->timer = 0;
             this->labelA->Release();
             this->icons[0]->resId = 0x1E86;
@@ -156,10 +156,10 @@ void FlowPanel::Update(bool pressed) {
             this->texts[2]->color = -1;
         }
         break;
-    case 2:
+    case STATE_OPEN:
         if ((this->timer >= 180 || pressed) && this->autoClose == 1) ClosePanel(this);
         break;
-    case 3:
+    case STATE_CLOSING:
         if (this->timer <= 15) {
             this->alpha = (int)(128.0f * (1.0f - this->timer / 15.0f));
         }
@@ -172,7 +172,7 @@ void FlowPanel::Update(bool pressed) {
             this->texts[2]->color = c;
         }
         if (!this->labelA->IsPlaying() || this->timer >= 20) {
-            this->state = 0;
+            this->state = STATE_CLOSED;
             this->timer = 0;
             this->labelA->Release();
             if (this->queued == 1) {
@@ -228,7 +228,7 @@ void FlowPanel::Draw() {
     }
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = this->icons[i];
-        if (icon != 0 && this->state == 2 && (int)icon->resId != -1) {
+        if (icon != 0 && this->state == STATE_OPEN && (int)icon->resId != -1) {
             SpriteHandle_DrawOnce(icon, this->layer);
         }
     }
@@ -351,14 +351,14 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     int i;
     FKPosition p;
-    if (this->state != 0) {
+    if (this->state != STATE_CLOSED) {
         memcpy(&this->pending,entry,0x1C);
         this->nextLayout=-1;
         this->queued=0;
         return 0;
     }
     this->layout=-1;
-    this->state=1;
+    this->state=STATE_OPENING;
     this->timer=0;
     this->alpha=0;
     this->mode=entry->mode;
@@ -427,10 +427,10 @@ void UiSE_PanelClose(void);
 void FlowPanel::Close() {
     int i;
 
-    if (this->state == 0 || this->state == 3) {
+    if (this->state == STATE_CLOSED || this->state == STATE_CLOSING) {
         return;
     }
-    this->state = 3;
+    this->state = STATE_CLOSING;
     this->timer = 0;
     this->alpha = 0x80;
     this->layout = -1;

@@ -151,7 +151,7 @@ extern SprMgr g_sprSlotState;
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
 int SprFile_Relocate(SpriteAnimData *f, short *params);
 void SprSlot_SetColorOffset(int r, int g, int b, int a);
-void SprSlot_SetUV(void *arg);
+void SprSlot_SetUV(void *uv);
 int SpriteAnimData_Free(SpriteAnimData *d);
 int SpriteAnimData_Preload(SpriteAnimData *d);
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params);
@@ -845,9 +845,9 @@ void SprSlot_SetColor(float r, float g, float b, float a) {
 
 extern void SpriteHandle_SetUV(int h, void *arg);
 
-void SprSlot_SetUV(void *arg) {
+void SprSlot_SetUV(void *uv) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], arg);
+        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], uv);
     }
 }
 

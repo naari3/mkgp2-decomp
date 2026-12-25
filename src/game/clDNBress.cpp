@@ -188,7 +188,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     randIdx = 0;
     sePlaying = 0;
     cooldown = 0;
-    state = 0;
+    state = STATE_WAIT_KART;
     x4c = 0;
     timer = 0;
     x54 = 0.0f;
@@ -325,7 +325,7 @@ void clDNBress::Breathe() {
         breathFrame = 0;
         timer = 0;
         sePlaying = 0;
-        state = 3;
+        state = STATE_RECOVER;
         anim->SeekMapAnims(0, g_dnBressPhaseFrames[1][type] + g_dnBressPhaseFrames[0][type]);
         SoundMgr_Stop(0x44);
     }
@@ -523,7 +523,7 @@ void clDNBress::Update() {
         return;
     }
     switch (state) {
-    case 0: {
+    case STATE_WAIT_KART: {
         KartDriver *kart = FindActiveKart();
         if (kart == 0 && GetPlayerCarObject()) {
             kart = (GetPlayerCarObject())->GetDriver();
@@ -538,12 +538,12 @@ void clDNBress::Update() {
             d.y = 0.0f;
             d.z = KartDriver_GetKartRootMtx(kart)[11] - d.z;
             if (PSVECSquareMag(&d) < g_dnBressTriggerDistSq[type]) {
-                state = 1;
+                state = STATE_WINDUP;
             }
         }
         break;
     }
-    case 1:
+    case STATE_WINDUP:
         anim->Update();
         Tick();
         if (timer == 0) {
@@ -563,7 +563,7 @@ void clDNBress::Update() {
                 SoundMgr_SetVolumeScale(0x3D, 0.9f);
             }
         } else if (timer >= g_dnBressPhaseFrames[0][type]) {
-            state = 2;
+            state = STATE_BREATHE;
             x4c = 1;
             timer = 0;
             anim->SeekMapAnims(0, g_dnBressPhaseFrames[0][type]);
@@ -571,31 +571,31 @@ void clDNBress::Update() {
         }
         timer++;
         break;
-    case 2:
+    case STATE_BREATHE:
         Breathe();
         break;
-    case 3:
+    case STATE_RECOVER:
         anim->Update();
         Tick();
         if (timer == 0) {
             x4c = 2;
         } else if (timer >= g_dnBressPhaseFrames[2][type]) {
-            state = 4;
+            state = STATE_REST;
             timer = 0;
             break;
         }
         timer++;
         break;
-    case 4:
+    case STATE_REST:
         Tick();
         if (timer != 0 && timer >= g_dnBressPhaseFrames[3][type]) {
-            state = 1;
+            state = STATE_WINDUP;
             timer = 0;
             break;
         }
         timer++;
         break;
-    case 5:
+    case STATE_OFF:
         break;
     }
     Object_DriveAnimMatrix(model);

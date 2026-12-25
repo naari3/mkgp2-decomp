@@ -7,25 +7,25 @@
  * game/clFlowCard.cpp after the class definitions. */
 
 inline CardBuy::CardBuy(unsigned char rw)
-    : coins(CreditMgr_GetCoinCount(0, -1)), state(0), timeLeft(lbl_806D9AB8), msg(new FlowPanel()),
+    : coins(CreditMgr_GetCoinCount(0, -1)), state(STATE_OPEN), timeLeft(lbl_806D9AB8), msg(new FlowPanel()),
       panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(3)), errTex(lbl_806D9AB4), errCode(0) {
     skip = 0;
     rewrite = rw;
     kicked = 0;
     msg->showBg = 1;
-    CreditMgr_SetActiveSlot(3);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_CARD_RENEW);
     FlowCoinDisplay_Show(-1);
     FlowCoinDisplay_Show(3);
     if (ServiceValue_Get()) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, 6);
-        state = 7;
+        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
+        state = STATE_NOTICE;
         timeLeft = lbl_806D9AB0;
         skip = 1;
     } else if (Sci2Card_GetReceiptTestFlag() == 1) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, 7);
-        state = 7;
+        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_NO_NEW_CARDS);
+        state = STATE_NOTICE;
         timeLeft = lbl_806D9AB0;
         skip = 1;
     } else {
@@ -60,26 +60,26 @@ extern "C" inline void CardBuy_TickChoice(CardBuy *self) {
         SetRumbleOutput(0, 0);
         self->msg->autoClose = 0;
         if (self->rewrite == 1) {
-            self->state = 3;
-            clFlowKart_SetupTextLayout(self->msg.p, 5);
+            self->state = CardBuy::STATE_REWRITE;
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_SAVING);
         } else {
             PlayerData_ResetForFlow();
-            self->state = 4;
+            self->state = CardBuy::STATE_EJECT;
             card_eject_init();
-            clFlowKart_SetupTextLayout(self->msg.p, 2);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         }
     } else if (self->panel->Choice() == 0) {
-        if (CreditMgr_GetCreditCount(3) > 0) {
+        if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_RENEW) > 0) {
             CoinCounter_Show(self->credit.p);
             self->panel->state = 1;
             if (GetInput()) {
                 SetInput(1);
             }
         } else {
-            self->state = 2;
+            self->state = CardBuy::STATE_CREATE;
             self->timeLeft = -1.0f;
             card_save_trigger(1);
-            clFlowKart_SetupTextLayout(self->msg.p, 10);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_RENEWED);
             self->msg->autoClose = 0;
             SetRumbleOutput(0, 0);
         }
@@ -89,39 +89,39 @@ extern "C" inline void CardBuy_TickChoice(CardBuy *self) {
 extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
     if (CardSave_Tick() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
-        case 0x66:
+        case CARDRW_ERR_WRITE:
             DebugPrintf("flow_card_renew - create - ERR_WRITE\n");
             break;
-        case 0x69:
+        case CARDRW_ERR_PRINTER:
             DebugPrintf("flow_card_renew - create - ERR_PRINT\n");
             break;
-        case 2:
+        case CARDRW_CARD_EMPTY:
             self->SetError(0, 0x9F);
             break;
-        case 0x64:
-        case 0x6A:
-            self->SetError(0x37, 0x9C);
+        case CARDRW_ERR_EJECT_JAM:
+        case CARDRW_ERR_SYSTEM:
+            self->SetError(55, 0x9C);
             break;
-        case 0x68:
-            self->SetError(0x35, 0x9A);
+        case CARDRW_ERR_JAM:
+            self->SetError(53, 0x9A);
             break;
-        case 0x65:
-            self->SetError(0x33, 0x9B);
+        case CARDRW_ERR_LINK:
+            self->SetError(51, 0x9B);
             break;
-        case 1:
+        case CARDRW_OK:
             DebugPrintf("flow_card_renew - create - ERR_NOTHING\n");
             CardBuy_Finish(self);
-            CreditMgr_TryConfirmPlay(3);
-            self->state = 5;
+            CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_RENEW);
+            self->state = CardBuy::STATE_CLOSE;
             break;
         }
-    } else if (CardRW_GetSubState() == 1) {
-        if (self->msg->layout != 3) {
+    } else if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
+        if (self->msg->layout != FLOWMSG_TAKE_OLD_CARD) {
             self->msg.p->Close();
-            clFlowKart_SetupTextLayout(self->msg.p, 3);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_OLD_CARD);
             self->msg->autoClose = 0;
         }
-    } else if (CardRW_GetSubState() == 2) {
+    } else if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
         if (self->msg->state != 0) {
             self->msg.p->Close();
         }
@@ -130,18 +130,18 @@ extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
 
 extern "C" inline void CardBuy_TickRewrite(CardBuy *self) {
     switch (card_rw_get_substate()) {
-    case 0:
-    case 1:
-        if (self->msg->layout != 5) {
+    case CARDCMD_WRITE:
+    case CARDCMD_PRINT:
+        if (self->msg->layout != FLOWMSG_SAVING) {
             self->msg.p->Close();
-            clFlowKart_SetupTextLayout(self->msg.p, 5);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_SAVING);
         }
         break;
-    case 2:
-    case 3:
-        if (self->msg->layout != 2) {
+    case CARDCMD_EJECT_START:
+    case CARDCMD_EJECT:
+        if (self->msg->layout != FLOWMSG_TAKE_CARD) {
             self->msg.p->Close();
-            clFlowKart_SetupTextLayout(self->msg.p, 2);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         }
         break;
     }
@@ -155,7 +155,7 @@ extern "C" inline void CardBuy_TickRewrite(CardBuy *self) {
         if (!CardBuy_RWError(self)) {
             PlayerData_ResetForFlow();
             CardBuy_Finish(self);
-            self->state = 5;
+            self->state = CardBuy::STATE_CLOSE;
         }
     }
 }
@@ -169,26 +169,26 @@ extern "C" inline void CardBuy_Finish(CardBuy *self) {
 extern "C" inline void CardBuy_TickEject(CardBuy *self) {
     if (card_eject_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
-        case 0x69:
+        case CARDRW_ERR_PRINTER:
             DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
             break;
-        case 2:
+        case CARDRW_CARD_EMPTY:
             DebugPrintf("flow_card_renew - eject - ERR_EMPTY_DISPENSER\n");
             break;
-        case 0x64:
-        case 0x6A:
-            self->SetError(0x37, 0x9C);
+        case CARDRW_ERR_EJECT_JAM:
+        case CARDRW_ERR_SYSTEM:
+            self->SetError(55, 0x9C);
             break;
-        case 0x68:
-            self->SetError(0x35, 0x9A);
+        case CARDRW_ERR_JAM:
+            self->SetError(53, 0x9A);
             break;
-        case 0x65:
-            self->SetError(0x33, 0x9B);
+        case CARDRW_ERR_LINK:
+            self->SetError(51, 0x9B);
             break;
-        case 1:
+        case CARDRW_OK:
             DebugPrintf("flow_card_renew - eject - ERR_NOTHING\n");
             CardBuy_Finish(self);
-            self->state = 5;
+            self->state = CardBuy::STATE_CLOSE;
             break;
         }
     }
@@ -196,54 +196,54 @@ extern "C" inline void CardBuy_TickEject(CardBuy *self) {
 
 extern "C" inline void CardBuy_Update(CardBuy *self) {
     switch (self->state) {
-    case 0:
+    case CardBuy::STATE_OPEN:
         if (self->panel->IsOpen() == 1) {
-            self->state = 1;
+            self->state = CardBuy::STATE_CHOICE;
             SetRumbleOutput(0, 1);
         }
         break;
-    case 1:
+    case CardBuy::STATE_CHOICE:
         CardBuy_TickChoice(self);
         break;
-    case 2:
+    case CardBuy::STATE_CREATE:
         CardBuy_TickCreate(self);
         break;
-    case 3:
+    case CardBuy::STATE_REWRITE:
         CardBuy_TickRewrite(self);
         break;
-    case 4:
+    case CardBuy::STATE_EJECT:
         CardBuy_TickEject(self);
         break;
-    case 5:
+    case CardBuy::STATE_CLOSE:
         if (self->skip != 0 || (self->credit->done != 0 && self->panel->state == 6)) {
             if (self->msg->state == 0) {
-                self->state = 6;
+                self->state = CardBuy::STATE_DONE;
             }
         }
         break;
-    case 6:
+    case CardBuy::STATE_DONE:
         break;
-    case 7:
+    case CardBuy::STATE_NOTICE:
         if (self->msg->state == 0) {
             PlayerData_ResetForFlow();
             self->msg->autoClose = 0;
             if (self->rewrite == 1) {
-                self->state = 3;
+                self->state = CardBuy::STATE_REWRITE;
                 card_rw_kick_state_machine();
             } else {
-                self->state = 4;
+                self->state = CardBuy::STATE_EJECT;
                 card_eject_init();
-                clFlowKart_SetupTextLayout(self->msg.p, 2);
+                clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
             }
         }
         break;
-    case 8:
+    case CardBuy::STATE_ERROR:
         g_flowHintFade = -1;
         return;
     }
     self->msg.p->Update(GetInput()->held == 1);
     if (self->skip == 0) {
-        if (self->state != 1) {
+        if (self->state != CardBuy::STATE_CHOICE) {
             ChoicePanel_Update(self->panel.p, 0, 0);
         }
         CoinCounter_Draw(self->credit.p);
@@ -258,7 +258,7 @@ inline CardBuy::~CardBuy() {
 }
 
 extern "C" inline void CardBuy_Draw(CardBuy *self) {
-    if (self->state == 8) {
+    if (self->state == CardBuy::STATE_ERROR) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
     } else {
         if (self->skip == 0) {

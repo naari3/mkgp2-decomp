@@ -25,20 +25,9 @@ extern "C" {
 #include "game/types/RRPathFollower.h"
 #include "game/types/KartDriver.h"
 
+#include "game/MiniGame.h"
+
 /* rival driver block (built by RivalRun_RivalInit) */
-/* A rival's tuning, one per course (RIRival::RIRival copies the two
- * timers; the rival AI reads the rest). */
-typedef struct RIRivalInfo {
-    int holdFrames;     /* 0x00 */
-    float driftBoost;   /* 0x04: > 0 makes the rival a fast one */
-    float accelFar;     /* 0x08 */
-    float accelMid;     /* 0x0C */
-    float accelNear;    /* 0x10 */
-    int itemCooldown;   /* 0x14 */
-    int aimFrames;      /* 0x18 */
-    int nearWeight[3];  /* 0x1C */
-    int farWeight[3];   /* 0x28 */
-} RIRivalInfo;
 struct PathManager;
 class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
@@ -724,16 +713,15 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
 #include "game/InputMgr.h"
-#include "game/MiniGame.h"
 #include "game/PathManager.h"
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
 #ifdef __MWERKS__
-extern void VfxSlotMgr_Update(Vec a, Vec b);
+extern void VfxSlotMgr_Update(Vec position, Vec target);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);
-static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
+static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 
@@ -1734,7 +1722,9 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * 12-25 (lane 1): tools/helpers/formclimb.py over 1867 forms (hold,
          * speed and zero as locals, const references, `const unsigned int &`,
          * const pointers; statement orders; `fast` as if / bool / ternary /
-         * helpers): best 6 lines. */
+         * helpers): best 6 lines. The zero as an extern, a static, a const
+         * or a literal, all with plain statements: 6 as well, so who owns
+         * the constant is not what decides it. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;

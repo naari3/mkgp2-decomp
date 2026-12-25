@@ -18,7 +18,7 @@ typedef struct FlowPanelEntry {
  * the card texts and the print messages): ctor FlowPanel::FlowPanel
  * (FlowPanel.cpp) with its members Open, Update, Close and Draw. */
 typedef struct FlowPanel {
-    /* 0x00 */ int state;  /* 0 closed, 1 opening, ..., 3 closing */
+    /* 0x00 */ int state;  /* State */
     /* 0x04 */ int layout;
     /* 0x08 */ int timer;
     /* 0x0C */ int pad0C;
@@ -36,6 +36,12 @@ typedef struct FlowPanel {
     /* 0x50 */ struct ResCtrl *icons[3];
     /* 0x5C */ struct TextManager *texts[3];
 #ifdef __cplusplus
+    enum State {
+        STATE_CLOSED = 0,
+        STATE_OPENING = 1,   /* Open: until the label animation ends */
+        STATE_OPEN = 2,
+        STATE_CLOSING = 3    /* Close */
+    };
     FlowPanel();
     ~FlowPanel();
     void Update(bool pressed);

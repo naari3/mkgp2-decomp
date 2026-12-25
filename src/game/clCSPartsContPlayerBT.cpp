@@ -69,7 +69,7 @@ int clCSPartsContPlayerBT::CountFlagged() {
 void clCSPartsContPlayerBT::BeginClose() {
     if (closing != 1) {
         closing = 1;
-        state = 2;
+        state = STATE_CLOSING;
     }
 }
 
@@ -111,10 +111,10 @@ void clCSPartsContPlayerBT::Update() {
     TeamIcon *ic;
     clCSPartsContPlayerBT *cursor;
     switch (state) {
-    case 0:
-        state = 1;
+    case STATE_INIT:
+        state = STATE_TRACK;
         break;
-    case 1: {
+    case STATE_TRACK: {
         int i = 0;
         for (cursor = this; i < 4; i++, cursor = (clCSPartsContPlayerBT *)((char *)cursor + sizeof(int))) {
             cursor->team[0] = QuerySlotTeam(i);
@@ -157,10 +157,10 @@ void clCSPartsContPlayerBT::Update() {
         }
         break;
     }
-    case 2:
+    case STATE_CLOSING:
         timer++;
         if (timer >= 15) {
-            state = 3;
+            state = STATE_CLOSED;
         }
         break;
     }
@@ -188,7 +188,7 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
 }
 
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
-    state = 0;
+    state = STATE_INIT;
     x1C = 0.0f;
     frame = 0;
     timer = 0;

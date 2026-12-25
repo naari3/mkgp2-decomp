@@ -26,6 +26,14 @@ typedef struct ItemDisplay {
     /* +0x0C */ int currentItemId;
     /* +0x10 */ int pendingItemId;
 #ifdef __cplusplus
+    /* state: Start plays the opening animation, then the item loops until
+     * Hide (or a pending Start) plays the closing one */
+    enum State {
+        STATE_IDLE = 0,
+        STATE_OPEN = 1,
+        STATE_SHOWN = 2,
+        STATE_CLOSE = 3
+    };
     void Stop();
     void Hide();
     void Start(int item);

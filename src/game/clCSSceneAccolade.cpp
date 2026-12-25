@@ -50,7 +50,7 @@ extern void HSD_StateInvalidate(int n);
 #include "game/FaceEffect.h"
 unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
 int Item_GetTier(int item);
-float *ItemClass_GetColor(int a);
+float *ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
 const char *Item_GetLocalizedName(int item);
 extern const char *g_accoladeWinnerText[4];

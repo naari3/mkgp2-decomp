@@ -10,7 +10,7 @@
  * header's .text, behind NameEntry's constructor. */
 inline FadeTrack::FadeTrack() : speed(lbl_806D9A74), t(lbl_806D9A74) {}
 
-inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(0), mode((unsigned char)ascii == 1 ? 0 : 2),
+inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(STATE_OPEN), mode((unsigned char)ascii == 1 ? 0 : 2),
       col(0), row(0), timeLeft(lbl_806D9A7C) {
     Sprite *f = frame.get();
     f->x = lbl_806D9A2C;
@@ -260,7 +260,7 @@ inline void NameEntry::Commit() {
         }
     }
     CopyCardWide((unsigned short *)&g_playerData, buf, 5);
-    state = 4;
+    state = STATE_COMMITTED;
     FlowGuide_Close();
     PlayNameDecideSE();
 }
@@ -270,16 +270,16 @@ inline void NameEntry::Update() {
     int c;
     int r;
     bool wrap;
-    if (state == 0) {
+    if (state == STATE_OPEN) {
         if ((frame.get())->AdvanceAnim(lbl_806D9A70) == 1) {
             return;
         }
         SetInput(1);
-        state = 1;
+        state = STATE_KEYS;
         keys[row][col]->Select();
         SetRumbleOutput(0, 1);
         SetRumbleOutput(1, 1);
-    } else if (state == 1) {
+    } else if (state == STATE_KEYS) {
         int dx = InputDir();
         int btn = InputHeld();
         if (dx != 0) {
@@ -322,7 +322,7 @@ inline void NameEntry::Update() {
                 keys[0][c]->Select();
                 r = 0;
             } else {
-                state = 3;
+                state = STATE_MENU;
                 board.SelectGroupOf(c);
                 board.lastCol = c;
             }
@@ -332,7 +332,7 @@ inline void NameEntry::Update() {
             keys[r][c]->Select();
         } else if (btn == 1) {
             if (!name.Add(keys[r][c]->code)) {
-                state = 3;
+                state = STATE_MENU;
                 board.SelectGroupOf(14);
                 board.lastCol = 14;
                 keys[row][col]->Deselect();
@@ -341,7 +341,7 @@ inline void NameEntry::Update() {
         }
         col = c;
         row = r;
-    } else if (state == 3) {
+    } else if (state == STATE_MENU) {
         if (!board.Navigate()) {
             int oc = col;
             int orow = row;
@@ -350,7 +350,7 @@ inline void NameEntry::Update() {
                 row = board.saveRow;
             }
             keys[row][col]->Select();
-            state = 1;
+            state = STATE_KEYS;
             if (col != oc || row != orow) {
                 PlayCursorMoveSE();
             }
@@ -372,10 +372,10 @@ inline void NameEntry::Update() {
                 break;
             }
         }
-    } else if (state == 4) {
-        state = 5;
+    } else if (state == STATE_COMMITTED) {
+        state = STATE_DONE;
     }
-    if (state == 1 || state == 3) {
+    if (state == STATE_KEYS || state == STATE_MENU) {
         if (GetInput()->held == 2) {
             name.Back();
             UiSE_Backspace();
@@ -386,7 +386,7 @@ inline void NameEntry::Update() {
         timeLeft = 0.0f;
     }
     GetFader()->SetTime(timeLeft);
-    if (state != 4 && state != 5 && timeLeft <= 0.0f) {
+    if (state != STATE_COMMITTED && state != STATE_DONE && timeLeft <= 0.0f) {
         Commit();
     }
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {

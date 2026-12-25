@@ -43,7 +43,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/G2DLoad.h"
 void GXTexModeSync(void);
-void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
+void DrawNamCamImage(void *ctx, void *tex, int w, int height, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 #include "game/CardCreate_Page.h"
 #include "game/PCBCheck.h"
 void ResetIOPorts(void);
