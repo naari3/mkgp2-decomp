@@ -3272,7 +3272,7 @@
     "@1570": "lbl_803C357C",
     "@1571": "data_804EC990_data_804EC990",
     "@1574": "lbl_803C35A0",
-    "@1573": "data_804EC990_data_804EC9E0"
+    "@1575": "data_804EC990_data_804EC9E0"
   },
   "src/game/ZoneVisibility.cpp": {
     "__nw__FUl": "Alloc",
