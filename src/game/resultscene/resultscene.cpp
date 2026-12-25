@@ -480,11 +480,11 @@ clCSSceneEnding::~clCSSceneEnding() {
     if (clStream_IsPlaying(BGM_SYS_END)) clStream_stop(BGM_SYS_END);
 }
 
-clStaffrollTask::clStaffrollTask(int n) {
+clStaffrollTask::clStaffrollTask(int cup) {
     SpriteHandle_ResetAll();
     region = Backup_GetRegion();
-    half = n / 2;
-    idx = n;
+    half = cup / 2;
+    idx = cup;
     timer = 0.0f;
     drawPending = 0;
     x18 = 0;

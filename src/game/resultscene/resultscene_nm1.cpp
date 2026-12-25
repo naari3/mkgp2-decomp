@@ -51,8 +51,8 @@ void clCSSceneGetTitle::Draw() {
         }
     }
 
-clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
-    mode = a;
+clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
+    this->mode = mode;
     state = STATE_OPEN;
     timer = 0.0f;
     flag = Card_IsCardInReader();

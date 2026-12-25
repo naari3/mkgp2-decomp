@@ -101,7 +101,7 @@ struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
  * crossfading pictures and the shooting stars. A button or the pedal fades
  * it out early. */
 struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
-    clStaffrollTask(int idx);
+    clStaffrollTask(int cup);
     virtual ~clStaffrollTask();
     virtual void Update();
     virtual void Draw();
