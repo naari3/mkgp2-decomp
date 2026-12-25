@@ -75,10 +75,19 @@ struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
     virtual void Update();
     virtual void Draw();
     virtual unsigned char IsFinished();
+    enum Stage {
+        STAGE_FADE_IN = 0,
+        STAGE_HOLD = 1,      /* 90 frames, or until the button */
+        STAGE_DIM = 2,       /* darken the podium */
+        STAGE_ACCOLADE = 3,  /* the accolade sprite plays (drawn from here on) */
+        STAGE_SHOW = 4,      /* 60 frames, or until the button */
+        STAGE_FADE_OUT = 5,
+        STAGE_DONE = 6
+    };
     int idx;
     int sound;
     unsigned char soundStarted;
-    int stage;              /* 0 fade in .. 5 fade out, 6 done */
+    int stage;              /* Stage */
     float timer;
     unsigned char drawPending; /* set by Update, cleared by Draw */
     ConfettiField *confetti;
