@@ -66,7 +66,7 @@ extern "C" {
 #include "game/cLNormal3DWrap.h"
 #include "game/OSAlloc_Game.h"
 #include "game/PCBCheck.h"
-void DebugOverlay_KartPhysicsForLocalPlayer(void);
+#include "game/car.h"
 }
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 {
