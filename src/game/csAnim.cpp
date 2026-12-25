@@ -213,7 +213,7 @@ void clCSAnim::Append(clCSAnim *add) {
 }
 
 } /* extern "C" */
-void operator delete(void *p);
+#include "game/types/operator_new.h"
 
 clCSAnim::~clCSAnim() {
     if (next) {

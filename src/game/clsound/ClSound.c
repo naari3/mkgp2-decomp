@@ -1526,6 +1526,8 @@ void ClSound_Update(void) {
 }
 
 #include "game/OSAlloc_Game.h"
+/* MusyX and SDK functions: musyx/musyx.h and the dolphin headers need MSL
+ * headers that are not on the game units' include path */
 extern void sndQuit(void);
 extern void ARReset(void);
 extern void AIReset(void);

@@ -37,7 +37,7 @@ extern "C" void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *, const Specia
 #include <vector>
 #include "game/singleton.h"
 
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 
 #include "game/types/clPlaneHitManager.h"

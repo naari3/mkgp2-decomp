@@ -322,8 +322,7 @@ typedef struct Carrots {
 static inline void SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, pos, ch); }
 #endif
 extern float Rand_RangeFloatMax(float max);
-extern double sin(double);
-extern double cos(double);
+#include "game/types/math_fns.h"
 /* ---- EffectActor_BindKartTargetPair.c ---- */
 /* ---- KartShellRibbonDraw.c ---- */
 typedef struct RibbonPts { Vec p[8]; } RibbonPts;
@@ -359,7 +358,6 @@ extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
 /* data */
 extern struct clDrawManager *g_drawManager;               /* draw manager instance */
 /* sdata2 literal pool constants */
-extern double sin(double x); /* sin */
 extern void DrawEffect_NoopUpdate(struct DrawEffect *self); /* draw-effect factory descriptor */
 /* ---- ParticleBurst.c ---- */
 /*
@@ -454,8 +452,7 @@ static inline void *GetDrawManager() {
 
 C_REGION_END
 #pragma cplusplus on
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 extern "C" void VfxSpritePopup_TickType0(DrawEffect *p);
 #pragma cplusplus reset

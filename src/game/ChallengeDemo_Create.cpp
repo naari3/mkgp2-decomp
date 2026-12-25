@@ -4,7 +4,7 @@
 #include "game/GameIds.h"
 #include "game/types/clCGameDemo.h"
 
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 
 /* The opening demos of the eight challenge cups; only their sizes and
  * constructors are needed here. */

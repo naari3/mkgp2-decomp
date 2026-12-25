@@ -6,6 +6,7 @@ extern "C" {
  * include path), and no shared game header declares these. */
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
+#include "game/CardSavedata_LoadShadow_TriggerUnused.h"
 
 unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
 {

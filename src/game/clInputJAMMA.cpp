@@ -13,7 +13,7 @@
 
 extern "C" {
 #include "game/Debug.h"
-void *memset(void *dest, int value, unsigned long size);
+#include "game/types/mem_fns.h"
 #include "game/MemoryManager_Alloc.h"
 int AmJvs_GetBaseStatus(void);
 int AmJvs_GetNodeCount(void);

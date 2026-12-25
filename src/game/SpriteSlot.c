@@ -424,8 +424,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 
-void* operator new(size_t);
-void operator delete(void*);
+#include "game/types/operator_new.h"
 
 extern "C" {
 

@@ -243,7 +243,7 @@ DisplayContext::~DisplayContext() { /* DisplayContext_Dtor */
 /* This unit's .sdata2 pool is still autodata/sdata2_806DA268.c: as literals
  * the pool comes out in another order (docs/open_work.md, .sdata2 pools). */
 extern "C" const float lbl_806DA288;
-extern "C" void *memset(void *dst, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 extern "C" unsigned short OSGetFontEncode(void);
 extern "C" int OSInitFont(void *fifo);
 

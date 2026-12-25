@@ -15,7 +15,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
-extern double sin(double);
+#include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemStateInline.h"

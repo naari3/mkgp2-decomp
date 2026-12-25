@@ -336,8 +336,7 @@ static inline InputPlayer *Pad0_unused(void)
     return InputMgr_GetPlayer(GetInputManager(), 0);
 }
 
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 class MenuJointView {
     char opaque[0x44];

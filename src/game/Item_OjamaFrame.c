@@ -19,8 +19,7 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern double cos(double);
-extern double sin(double);
+#include "game/types/math_fns.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it

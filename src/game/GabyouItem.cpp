@@ -70,7 +70,7 @@ void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struc
 struct Vec;
 int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
-double sin(double);
+#include "game/types/math_fns.h"
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"

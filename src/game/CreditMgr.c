@@ -29,7 +29,7 @@ void AmCoin_GetConfig(CoinConfig *out);
 #include "game/PlayStats.h"
 int CreditMgr_GetCreditCount(int slot);
 
-double fmod(double x, double y);
+#include "game/types/math_fns.h"
 
 void CreditMgr_PollInsertAndPlay(unsigned char silent);
 int CreditMgr_GetCoinCount(unsigned char noClamp);

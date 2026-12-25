@@ -116,7 +116,7 @@ CupName g_cupNames[9] = {
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/MenuInputEnable.h"
-extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
+#include "game/PlayerData_AllCupsCleared3rd.h"
 
 
 const CupSide g_cupArrowPositions[8] = {

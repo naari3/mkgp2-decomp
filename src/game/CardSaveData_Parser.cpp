@@ -226,7 +226,10 @@ static inline void StoreCardTotalResult(u8 *row,
 }
 
 /* opt_propagation off keeps `flag` in the two result inlines a variable of
- * its own. */
+ * its own. Without it only r3 and r4 trade places there (36 diff lines): the
+ * loads are then backend temporaries and coloured before `progress`. Tried
+ * 12-25, 470 forms (the award state by an inline or a conditional, the flags
+ * by an inline, any of the five values by value): 36 at best. */
 #pragma opt_propagation off
 u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 {
@@ -517,9 +520,6 @@ extern "C" {
 void *memcpy(void *, const void *, unsigned long);
 #include "game/MemoryManager_Alloc.h"
 }
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/operator_new.h"
 
 

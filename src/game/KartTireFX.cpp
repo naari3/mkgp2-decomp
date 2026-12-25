@@ -22,8 +22,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/clNormal3D.h"
 
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 extern "C" {
 void __assert(const char *file, int line, const char *cond);

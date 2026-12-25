@@ -53,6 +53,7 @@ void ResetIOPorts(void);
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
 #include "game/PlayerData.h"
+/* MSL's <stdlib.h> is not on the game units' include path */
 int rand(void);
 #include "game/SpriteGroupCreate.h"
 #include "game/MemoryManager_Alloc.h"

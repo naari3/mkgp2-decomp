@@ -69,6 +69,9 @@ struct TextManager;
 extern "C" {
 #include "game/MenuInput.h"
 #include "game/clFlowItem.h"
+/* clFlowCard's .sdata2 pool stays in autodata/sdata2_806D9988.c: own_pool.py
+ * refuses it (the run holds the g_flowCardKeys*Ptr pointers; docs/open_work.md),
+ * so the code reads its floats and strings as externs. */
 extern const float lbl_806D9A24;
 extern const float lbl_806D9A28;
 extern const float lbl_806D9A2C;
@@ -287,6 +290,7 @@ struct CardBuy {
 };
 
 extern "C" {
+/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
 extern const char lbl_806D9AB4[4];
 #include "game/CreditMgr.h"
 #include "game/card_save_trigger.h"
@@ -444,6 +448,7 @@ extern "C" unsigned char CardRead_ConsumeRetry(CardRead *self);
 
 
 extern "C" {
+/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
 extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
@@ -465,6 +470,7 @@ struct KeyLabel {
 };
 
 
+/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
 extern "C" const char lbl_806D9AE4[2];
 struct KeyTable {
     const unsigned short *chars;
@@ -701,6 +707,7 @@ static inline int IsAsciiKeyboard() {
 
 
 extern "C" {
+/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
 extern const float lbl_806D9A7C;
 extern const float lbl_806D9A80;
 extern const float lbl_806D9A84;
@@ -749,6 +756,7 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
 
 #include "game/GlyphLookup.h"
 extern "C" {
+/* from clFlowCard's pool in autodata/sdata2_806D9988.c (see the note at the top) */
 extern const float lbl_806D9A4C;
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its

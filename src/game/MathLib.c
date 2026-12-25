@@ -65,7 +65,7 @@ static inline float Angle_Abs(float a)
     return a < 0.0f ? -a : a;
 }
 
-extern double atan2(double, double);
+#include "game/types/math_fns.h"
 
 extern float PSVECSquareDistance(const Vec3f *a, const Vec3f *b);
 

@@ -121,7 +121,7 @@ ItemClassRow *GetItemDataEntry(int id)
 #include "game/types/ItemClassRow.h"
 #include "game/types/size_t.h"
 
-extern void *memcpy(void *dst, const void *src, size_t n);
+#include "game/types/mem_fns.h"
 
 #include "game/ItemAliasInline.h"
 

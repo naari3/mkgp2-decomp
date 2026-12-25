@@ -1066,7 +1066,6 @@ extern "C" {
 
 /* ==== game/CardReadCommand.c (0x8009755c) ==== */
 extern unsigned int OSGetTick(void);
-extern unsigned char card_read_state_machine(void);
 extern unsigned char Sci2Card_SendCmdOptions(Sci2Card *card, unsigned char read,
 unsigned char option);
 /* The tick stamp class of the card code (its destructor is the shared empty

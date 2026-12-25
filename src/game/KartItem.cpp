@@ -2719,7 +2719,7 @@ KartDriver::~KartDriver()
 /* ---- KartDriver::Init (0x80045B50, DisplayStruct_Init) ---- */
 /* Clears the members; both constructors below run it first. */
 #include "game/types/size_t.h"
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 
 
 #include "game/types/ISESlot.h"

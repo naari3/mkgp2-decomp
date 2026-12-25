@@ -33,6 +33,8 @@ extern "C" {
 #include "game/types/SpeedTable.h"
 
 
+/* KartMovement's .sdata2 pool is still parked in autodata/sdata2_806D96D0.c
+ * (an own_pool.py leftover, docs/open_work.md), so its floats are externs. */
 extern const float lbl_806D96D8;
 extern double __fabs(double);
 
@@ -91,6 +93,7 @@ float KartMovement::CalcSpeedWithCoinBonus(unsigned char bonus) const {
 #include "game/kartmove/carobject_private.h"
 #include "game/kartmove/speed_private.h"
 
+/* from the pool in autodata/sdata2_806D96D0.c (see the first note) */
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
 
 static inline void Identity(Matrix44 *a) {
@@ -722,6 +725,9 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
 
 
 extern "C" {
+/* QuadFrame.cpp takes float *, and Mtx34_Orthonormalize is a header inline
+ * (types/Mtx34Orthonormalize.h) that ShadowBillboard emits; this unit calls
+ * both out of line with its own Vec3c and float * views. */
 extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
 extern void Mtx34_Orthonormalize(float *mtx);
 }
@@ -763,6 +769,7 @@ extern "C" {
 
 #include "game/types/SuspParam.h"
 
+/* from the pool in autodata/sdata2_806D96D0.c (see the first note) */
 extern const float lbl_806D9740;
 
 void KartMovement_UpdateSuspension(struct KartMovement *car) {
@@ -799,11 +806,11 @@ void KartMovement_UpdateSuspension(struct KartMovement *car) {
 #include "game/kartmove/speed_private.h"
 
 extern SuspParam g_suspParams[2];
+/* from the pool in autodata/sdata2_806D96D0.c (see the first note) */
 extern const float lbl_806D9704, lbl_806D973C, lbl_806D9744;
 extern const float lbl_806D9748, lbl_806D974C, lbl_806D9728;
 extern "C" {
-float Terrain_GetTractionFactor(int);
-float Terrain_GetSlipFactor(int);
+#include "game/Terrain_FlagsToTypeId.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 }
@@ -922,6 +929,7 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
 #include "game/kartmove/rotation_private.h"
 #include "game/kartmove/speed_private.h"
 
+/* from the pool in autodata/sdata2_806D96D0.c (see the first note) */
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
 
 
@@ -1036,6 +1044,7 @@ void KartMovement::SyncPrevMatrices() {
 /* ---- KartMovement_PhysicsStep ---- */
 #include "game/kartmove/carobject_private.h"
 
+/* from the pool in autodata/sdata2_806D96D0.c (see the first note) */
 extern const float lbl_806D973C, lbl_806D9740, lbl_806D974C;
 extern const float lbl_806D9750, lbl_806D9754, lbl_806D9758, lbl_806D975C;
 extern const float lbl_806D9760, lbl_806D9764, lbl_806D9768, lbl_806D976C;
@@ -1427,6 +1436,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/types/SuspParam.h"
 /* g_suspParams, lbl_806D96D0/96D4 and lbl_806D973C are declared above. */
+/* from the pool in autodata/sdata2_806D96D0.c (see the first note) */
 extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D9728;
 }
 

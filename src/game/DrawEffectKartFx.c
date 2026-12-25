@@ -217,7 +217,7 @@ extern CameraView g_drawEffectCamera;
 
 
 
-extern double sin(double x);
+#include "game/types/math_fns.h"
 
 extern void KartFx_BurnoutChargeTick(DrawEffect *effect);
 
@@ -344,7 +344,6 @@ static inline void FreeBoostChildren(DrawEffectLinks *payload) {
 
 extern void KartFx_DriftPuffParticleTick(DrawEffect *effect);
 
-double atan2(double, double);
 
 
 
@@ -418,7 +417,6 @@ typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *chil
 
 extern int g_gameMode, g_kartVariant, g_cupId;
 
-double sin(double);
 
 
 
@@ -720,7 +718,6 @@ void KartFx_BoostExhaustRayTick(DrawEffect *);
 
 #include "game/LUT_Trig.h"
 
-extern double atan2(double, double);
 
 
 typedef struct RingColor { float value[3]; } RingColor;
@@ -810,7 +807,6 @@ extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, fl
 
 extern float KartFxParam_GetConst1p5(void *);
 
-extern double sin(double);
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 extern const char lbl_8032A890[];
@@ -819,7 +815,6 @@ extern const char lbl_8032A890[];
 
 
 
-extern double sin(double angle);
 
 void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
 void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);

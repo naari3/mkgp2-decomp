@@ -22,7 +22,7 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
-extern double sin(double);
+#include "game/types/math_fns.h"
 
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)

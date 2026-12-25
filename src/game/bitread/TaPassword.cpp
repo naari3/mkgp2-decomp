@@ -24,6 +24,7 @@ extern const int g_taPasswordSwaps[6][12][2] = {
         {{7, 16}, {18, 21}, {3, 20}, {5, 19}, {1, 4}, {9, 14}, {6, 10}, {17, 15}, {-1, -1}, {0, 0}, {0, 0}, {0, 0}},
         {{16, 10}, {12, 1}, {9, 11}, {5, 17}, {4, 18}, {6, 21}, {2, 14}, {20, 13}, {-1, -1}, {0, 0}, {0, 0}, {0, 0}},
 };
+/* defined further down (line order of the .bss); the code above uses them */
 extern unsigned char g_taPasswordBits[];
 extern unsigned char g_taPasswordText[];
 extern unsigned char g_taPasswordSavedText[];

@@ -16,14 +16,13 @@
 #include "game/TransitionEffectPrivate.h"
 #include "game/singleton.h"
 
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/clTPLLoad.h"
 extern void *__vt__14clScreenEffect[];
 }
-void *operator new(size_t);
 
 #include "game/types/clScreenEffect.h"
 inline clScreenEffect *clScreenEffect::Create()
@@ -43,8 +42,7 @@ inline clScreenEffect *clScreenEffect::Create()
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 extern "C" {
-double cos(double);
-double sin(double);
+#include "game/types/math_fns.h"
 #include "game/clGame.h"
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/clNormal3D.h"

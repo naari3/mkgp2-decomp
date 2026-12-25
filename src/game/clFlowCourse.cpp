@@ -63,6 +63,9 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 
 }
 }
+/* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
+ * (CourseIcon *), so this file keeps a void * view and cannot include
+ * SpriteHandle.h (PreloadResource and ResCtrl_Clear below come from it too). */
 extern "C" {
 unsigned char SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
@@ -139,6 +142,10 @@ static const ArrowLayout courseArrows[16] = {
     };
 
 using course_data::g_courseRowLayouts;
+/* This block is inside namespace course_update: the later sections of the
+ * merged file take these names from it with using-declarations
+ * (using course_update::g_playerData, ...), so they are declared here and
+ * not through the headers, which a namespace cannot include. */
 extern "C" {
 extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
@@ -149,6 +156,7 @@ short GetCourseShortIdByCupAndMirror(int, int);
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
+/* (still course_update's block; see the note above) */
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
@@ -240,10 +248,14 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 #include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
+/* PCBCheck.h (which returns int) cannot be included: it clashes with this
+ * file's CourseRecvSlot * view of PcbSlot_GetByIndex. */
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 #include "game/Debug.h"
+/* SpriteHandle.h's functions; see the SpriteHandle_DrawOnce note at the top */
 unsigned char PreloadResource(int id);
 #include "game/clGame.h"
+/* (SpriteHandle.h, as above) */
 void ResCtrl_Clear(ResCtrl *);
 #include "game/CourseUiTables.h"
 #include "game/MenuInput.h"

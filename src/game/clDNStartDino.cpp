@@ -1255,47 +1255,33 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
     float half;
     float vx, vy, vz;
     float sx, sy, sz;
-    float px, py, pz;
     half = lbl_806DB508;
     sx = g_emberScale.x;
     sy = g_emberScale.y;
     sz = g_emberScale.z;
     ember->vel.z = velocityZ;
-    /* fakematch (register allocation): reloading each velocity component keeps
-     * the scaled results in the scale vector's FPRs.
-     * natural: read ember->vel directly.
-     * Measured 12-24: direct reads give 13 lines, 11 with the scales
-     * declared sz, sy, sx; all float register numbers. The three velocity
-     * loads and the products then share f1, where the target has the loads
-     * in f4, f3, f2 and each product in its scale's register. The
-     * declaration order of the other locals (192 orders, also with separate
-     * locals for the products) changes nothing; one expression per
-     * component gives 22. `half` as the literal 0.5f instead of the extern
-     * (fable's literal view) makes it worse, with or without the direct reads
-     * (12-24). The scale as a by-value Vec3f parameter of an inline, or as
-     * a local `Vec3f scale = g_emberScale` scaled in place, puts the copy
-     * on the stack (148 lines); the velocity through a `float *` gives
-     * the same 13 (12-24 20:35Z).
-     * 12-25 (fable thread): g_emberScale static, and 0.5f as this file's own
-     * static const, do not help (same count or worse).
-     * Later that day: exact without volatile when vx, vy and vz are each
-     * assigned twice (`vx = vx;`, docs/thread_tips.md), which reads no
-     * better. Loading the three velocities ahead of the products gives 14
-     * lines in every declaration and load order; helpers per component
-     * (values, references, pointers, 1260 forms) 24; vector helpers 26. */
-    const volatile Vec3f &velocity = ember->vel;
-    vx = velocity.x;
-    px = position->x;
-    sx = vx * sx;
-    ember->pos.x = half * sx + px;
-    vy = velocity.y;
-    py = position->y;
-    sy = vy * sy;
-    ember->pos.y = half * sy + py;
-    vz = velocity.z;
-    pz = position->z;
-    sz = vz * sz;
-    ember->pos.z = half * sz + pz;
+    /* fakematch (register allocation): the cast changes nothing in the value,
+     * but the product then gets a register of its own (the scale's) instead
+     * of the velocity's. natural: `vx *= sx;`, 12 lines off, or the product
+     * written into the sum, 22; all float register numbers.
+     * The target loads each velocity component into a local that is scaled
+     * in place: a local that is only read once is folded into its use, and
+     * then the three velocity loads share f1. Until 12-25 the velocity was
+     * read through a volatile reference here.
+     * Tried without the cast: declaration orders, one local for the three
+     * components, products into the scale or into a third local, helpers
+     * per component and per vector, component structs with constructors and
+     * operators (12-24 and 12-25, about 6000 forms): 6 lines at best
+     * (`vx = sx * vx;`, only the operand order of the three products). */
+    vx = ember->vel.x;
+    vx = (float)(vx * sx);
+    ember->pos.x = half * vx + position->x;
+    vy = ember->vel.y;
+    vy = (float)(vy * sy);
+    ember->pos.y = half * vy + position->y;
+    vz = ember->vel.z;
+    vz = (float)(vz * sz);
+    ember->pos.z = half * vz + position->z;
 }
 
 static inline void DrawHinoko(Hinoko *h) {

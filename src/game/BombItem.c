@@ -95,7 +95,7 @@ extern void Item_PropagateHitToDriversInRadius(ItemObject *self, struct KartDriv
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to, Vec *hit, Vec *normal) { return ItemObject_RaycastWallStub(&from, &to, hit, normal); }
 #define ItemObject_RaycastWallStub ItemObject_RaycastWallStub_ByValue
-extern double atan2(double y, double x);
+#include "game/types/math_fns.h"
 #include "game/byvalue/Mtx44_Translate.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"

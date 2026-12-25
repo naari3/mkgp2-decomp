@@ -12,8 +12,7 @@
 #include "game/MathLib.h"
 
 #include "game/ItemHitRegistry.h"
-extern double sin(double);
-extern double cos(double);
+#include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"

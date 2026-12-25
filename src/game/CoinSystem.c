@@ -35,8 +35,7 @@ int g_coinSparkYIdx;
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
-double cos(double);
-double sin(double);
+#include "game/types/math_fns.h"
 void CourseObjects_Activate(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);

@@ -278,41 +278,21 @@ static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 extern const int kEnemyItemVariants[3] = {73,43,62};
 }
 
-#pragma inline_max_size(10000)
 static inline void TransformOffset(const KCMatrix *matrix, Vec *offset) {
     float mtx[12];
     Mtx4x4_TransposeTo4x3(matrix,mtx);
     PSMTXMultVec(mtx,offset,offset);
 }
-static inline void TransformRearPoint(const Vec &point, const KCMatrix &matrix,
-                                      float &x, float &y, float &z) {
-#ifdef __MWERKS__
-    /* fakematch: expand one complete contact before the next. Each expansion
-     * retains its own row cursor until the backend merges coefficient loads.
-     * Natural: transform the point with the four rows of this affine matrix.
-     * 12-25: about 800 forms of this and of the two ground queries below
-     * together (point by reference, pointer, value or component; matrix by
-     * row, pointer or flat; six ways to store the result; the two points as
-     * an array or not; the query in a helper with or without its own ground
-     * and color): 90 lines without this loop, 46 without the one below, 96
-     * at best without both. A helper with its own ground and color takes 8
-     * more bytes of stack for the second call. */
-    for (int offset = 0; offset < 1; ++offset) {
-#else
-    {
-        const int offset = 0;
-#endif
-        const float *firstRow = matrix.m[offset];
-        x = matrix.m[3 + offset][0] + (point.z * matrix.m[2 + offset][0] +
-            (firstRow[0] * point.x + point.y * matrix.m[1 + offset][0]));
-        y = matrix.m[3 + offset][1] + (point.z * matrix.m[2 + offset][1] +
-            (firstRow[1] * point.x + point.y * matrix.m[1 + offset][1]));
-        z = matrix.m[3 + offset][2] + (point.z * matrix.m[2 + offset][2] +
-            (point.x * firstRow[2] + point.y * matrix.m[1 + offset][2]));
-    }
+/* The point (x, y, z) times the row-vector matrix, written out through a
+ * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
+static inline void TransformPoint(const KCMatrix &mat, float x, float y, float z, Vec &out) {
+    float *dst = &out.x;
+    *dst++ = mat.m[3][0] + (z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]));
+    *dst++ = mat.m[3][1] + (z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]));
+    *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, unsigned int &color);
+static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
 extern "C" void KartController_Update(clEnemyThink *self) {
     if (!self->path) return;
@@ -396,10 +376,8 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     float speed=self->run.p->GetSpeed();
     float angular=self->run.p->GetAngularVelocity();
     RenderObj_ItemStateMachine_Timed(self->driver.p,0,angular,speed);
-    Vec offset,normal,right,left;
-    float ground;
-    unsigned int color;
-    TornadoEffect *tornado=UpdateTerrainColors(self,mat,left,right,normal,ground,color);
+    Vec offset;
+    TornadoEffect *tornado = UpdateTerrainColors(self, mat);
     const Vec *offsetData=&sKartAttachOffset;
     offset.x=offsetData->x; offset.y=offsetData->y; offset.z=offsetData->z;
     TransformOffset(&mat,&offset);
@@ -846,45 +824,19 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, unsigned int &color) {
-    TornadoEffect *tornado=self->tornado.p;
-    TornadoEffect_SetTireStrengthAndRate(tornado,0.0f,1.0f);
-    int c0,c1; // Inline locals permit the shared zero to coalesce.
-    c0=0; c1=0;
-    const Vec *coords=sKartCorners;
-    const Vec &a=coords[3], &b=coords[2];
-
-    float leftXWorld, leftYWorld, leftZWorld;
-    float rightXWorld, rightYWorld, rightZWorld;
-    TransformRearPoint(a, mat, leftXWorld, leftYWorld, leftZWorld);
-    TransformRearPoint(b, mat, rightXWorld, rightYWorld, rightZWorld);
-    left.x = leftXWorld;
-    left.y = leftYWorld;
-    left.z = leftZWorld;
-    right.x = rightXWorld;
-    right.y = rightYWorld;
-    right.z = rightZWorld;
-#ifdef __MWERKS__
-    /* fakematch: retain the left point's address as a separate value in r3.
-     * Natural: query the two transformed points individually.
-     * 12-24: the target forms `&left` (r3) and `&normal` (r5) before the
-     * two point transforms and `&ground` (r4) and `&color` (r6) after
-     * them, and keeps the corner table in r4. The plain call forms r3 and
-     * r4 first and r5, r6 last, table in r5 (41 lines, same length). The
-     * same with the point in a `Vec *` or `Vec *const` local; with
-     * `ground` and `color`, `color` alone, or `normal` too as locals of
-     * this function instead of parameters (41 to 53 lines).
-     * 12-25 (fable thread): the query as an inline helper, for one or both
-     * points, with the parameters as references, pointers or constant
-     * pointers and the colour returned or stored: 46 lines at best. */
-    for (int i = 0; i < 1; ++i) {
-        if (Terrain_GetGroundHeightWithPenetration(&left + i, &ground, &normal, &color, 10.0f)) c0 = color;
-    }
-#else
-    if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, 10.0f)) c0 = color;
-#endif
-    if(Terrain_GetGroundHeightWithPenetration(&right,&ground,&normal,&color,10.0f)) c1=color;
-    TornadoEffect_SetTerrainTypes(tornado,c0,c1);
+static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat) {
+    Vec left, right, normal;
+    unsigned int color;
+    float ground;
+    TornadoEffect *tornado = self->tornado.p;
+    TornadoEffect_SetTireStrengthAndRate(tornado, 0.0f, 1.0f);
+    int leftColor = 0;
+    int rightColor = 0;
+    TransformPoint(mat, sKartCorners[3].x, sKartCorners[3].y, sKartCorners[3].z, left);
+    TransformPoint(mat, sKartCorners[2].x, sKartCorners[2].y, sKartCorners[2].z, right);
+    if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, 10.0f)) leftColor = color;
+    if (Terrain_GetGroundHeightWithPenetration(&right, &ground, &normal, &color, 10.0f)) rightColor = color;
+    TornadoEffect_SetTerrainTypes(tornado, leftColor, rightColor);
     return tornado;
 }
 

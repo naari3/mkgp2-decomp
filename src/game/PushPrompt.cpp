@@ -25,6 +25,7 @@ extern "C" void *__va_arg(va_list v_list, int type);
 #endif
 
 extern "C" {
+/* MSL's <stdio.h> is not on the game units' include path */
 extern int vsprintf(char *buf, const char *fmt, va_list args);
 }
 

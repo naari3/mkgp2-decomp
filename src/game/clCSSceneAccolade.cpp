@@ -46,6 +46,8 @@ void ProcessSystemTick(const char *msg);
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
 #include "game/InputMgr.h"
+/* the C++ runtime's array destructor helper (no header on the game units' path),
+ * and ResourceTable_GetFlagsByte.c's face icon scale, which no public header declares */
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
@@ -59,13 +61,17 @@ extern void HSD_StateInvalidate(int n);
 #include "game/types/ShowXform.h"
 extern const char *g_accoladeWinnerText[4];
 #include "game/clRom.h"
+/* SpriteHandle.cpp's; SpriteHandle.h (included further down) does not declare it */
 extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
+/* clGame.c's and PCBCheck.c's: clGame.h declares g_ccClass as int (this unit
+ * uses long), and PCBCheck.h returns a PcbSyncSnapshot * */
 void PlayerData_ApplyItemUnlockById(int id);
 struct GtSync *SyncSlot_GetRecv(void);
 #include "game/resultscene/resultscene_nm1.h"
 
-int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
+#define ALLCUPSCLEARED3RD_INT
+#include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
 /* s32 (long) in the original: the conversion into the int local loads it

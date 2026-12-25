@@ -15,8 +15,7 @@
  * constant (0x803F9C60) before the XYZ one (0x803F9C6C), as in the target.
  */
 #include "game/types/size_t.h"
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/Debug.h"
@@ -284,8 +283,7 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 #include "game/types/DebrisResponder.h"
 
 extern "C" {
-double cos(double);
-double sin(double);
+#include "game/types/math_fns.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *p);
 }

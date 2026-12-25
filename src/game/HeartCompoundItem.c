@@ -25,7 +25,7 @@ typedef float Mtx34[3][4];
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSmokeFx.h"
-extern double sin(double x);
+#include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
 #include "game/byvalue/Mtx44_TransformVec3.h"

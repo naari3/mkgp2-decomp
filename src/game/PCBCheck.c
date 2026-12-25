@@ -331,7 +331,7 @@ unsigned char g_ringBufferBase[64][0xDC];
 unsigned char g_pcbHostSnapshots[2][0x1C];
 #pragma cplusplus reset
 C_REGION_BEGIN
-extern void* memcpy(void*, const void*, unsigned long);
+#include "game/types/mem_fns.h"
 extern int TCPConn_PollRecvComplete(TCPConn*);
 extern unsigned short TCPConn_PeekRxMessage(TCPConn*, unsigned short*, unsigned char**);
 extern unsigned char TCPConn_ConsumeRxMessage(TCPConn*);
@@ -1111,7 +1111,7 @@ C_REGION_END
 /* The 0xD8-byte boot-check display context; new-expression cleanup frees
  * it (operator delete = MemoryManager_TimedFree) if the constructor throws. */
 #include "game/types/size_t.h"
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 
 extern "C" int BootPCBCheck_Init(void) {
     if (g_bootPcbCheckDisplay != 0) {
@@ -1786,7 +1786,6 @@ int PCBComm_ComputeSyncState(void);
 int PCBComm_SendToAllPeers(void);
 int PCBCheck_RecvLinkData(u8);
 TCPConn *PcbConn_Close(TCPConn *, short);
-void *memcpy(void *, const void *, unsigned long);
 }
 #include "game/types/ScopedTimer.h"
 #ifdef __MWERKS__

@@ -21,7 +21,7 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern double sin(double);
+#include "game/types/math_fns.h"
 #include "game/DrawEffectItemFx.h"
 extern const float g_mukadeHeadHeights[];
 #ifdef __MWERKS__

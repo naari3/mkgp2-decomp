@@ -25,6 +25,7 @@ int PCBComm_Process(int receive, int send);
 #endif
 void PCBComm_SetEntryPressed(void);
 int PcbComm_Shutdown(void);
+void SyncSlot_Reset(void);
 #ifndef PCBCHECK_OWNER
 /* The callers read the slot as bytes; PCBCheck.c defines it returning
  * PcbLinkSlot * (types/PcbLinkSlot.h) and defines PCBCHECK_OWNER. */

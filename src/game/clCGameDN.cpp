@@ -418,7 +418,7 @@ extern "C" {
 }
 
 
-extern "C" { void *memcpy(void *,const void *,unsigned long); }
+#include "game/types/mem_fns.h"
 static inline float MultiplySpeed(float factor, float speed) {
     return factor * speed;
 }
@@ -515,8 +515,6 @@ void JumpGauge::Update(clCarObject *car) {
 }
 
 extern "C" {
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/SpriteGroupCreate.h"
 }
 

@@ -288,7 +288,17 @@ typedef struct Sci2Card {
      * slots (11 lines).
      * Measured again 12-24 with Tick a method in the joined Sci2Card.cpp
      * (the command senders after it): the natural SendBuffer, RecvByte and
-     * Receive still give 414 instructions where the target has 416. */
+     * Receive still give 414 instructions where the target has 416.
+     * 12-25 (fable thread): with the two pragmas around Tick off and the ENQ
+     * byte in a small inline of its own (`unsigned char c = SCI2_ENQ;
+     * SendBuffer(&c, 1);`), the natural members give the target's stack
+     * layout and are 20 diff lines off: the copy `p = data` in case 3 and
+     * the copy of `i` in the checksum loop. With `i` alone through a
+     * reference 15 lines. With case 3 written out in Tick over its own
+     * data / len / p, 16 lines, all in choosing r0 or r3 for `data`: the ENQ
+     * constant is loaded before the null test here and after it in the
+     * target, which so far only the `command` struct with an int behind the
+     * byte gives. The pragmas themselves are worth 3 lines in this form. */
     inline void ResolveTxBuffer(unsigned char *&data, int &len)
     {
         if (data == 0) {

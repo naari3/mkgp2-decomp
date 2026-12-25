@@ -6,7 +6,7 @@
 /* clDrawManager: the singleton that collects draw callbacks into depth
  * buckets and runs them back to front. 0x80079B24..0x8007ADC0. */
 
-void *operator new(size_t);
+#include "game/types/operator_new.h"
 void *operator new[](size_t);
 void operator delete[](void *);
 
