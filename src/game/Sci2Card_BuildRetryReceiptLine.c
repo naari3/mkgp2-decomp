@@ -1150,7 +1150,7 @@ extern "C" {
 extern unsigned char g_cardInReader;
 extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
-extern void PlayerData_ResetForFlow(void);
+#include "game/clGame.h"
 static inline void CardSM_Snapshot(void)
 {
     CardBackup_Capture(&g_backupData.card, &g_playerData);
@@ -1780,7 +1780,6 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
 }
 
 /* ==== game/Sci2Card_PopulateRankRowByMode.c (0x800997e4) ==== */
-#include "game/clGame.h"
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode) {
     PlayerData *alt = &g_playerDataBackup;
     PlayerData *data = &g_playerData;
