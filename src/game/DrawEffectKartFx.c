@@ -699,7 +699,10 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
  * 12-25 (fable thread): 1130 more forms (Chain_UpdateEnds with one or two
  * pointers, constant or not, a shared build-and-update helper, the end's
  * address as a local in or ahead of the loop, while and do loops): the same
- * two swapped instructions at best. */
+ * two swapped instructions at best. The same with the ends seen as a struct
+ * of two Vecs, the child from a getter, or a dead instruction for a second
+ * scheduling pass. The MorphNode constructor in clRipple.cpp has the same open
+ * point: a cursor copy that the target makes after the stack addresses. */
 static inline void Chain_UpdateChildren(DrawEffectLinks *c, const Vec *pos, float matrix[4][4],
                                         Vec ends[2], int *index)
 {
