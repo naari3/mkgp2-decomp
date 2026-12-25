@@ -547,7 +547,7 @@ const lbl_8037CEC4_Pool ClSound_SetPosXYZ_rodata_8037CEC4 = {
  * places this initializer ahead of every float constant of the file). */
 static const SND_HOOKS s_soundHooks = { SoundHeap_Alloc, SoundHeap_Free };
 
-extern SoundEvent g_soundQueue[37];
+extern SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
 
 unsigned int g_aramBlockLengths[2];
 unsigned char g_soundReverbOn;
@@ -706,19 +706,19 @@ static inline void ResetVoice(ClSoundVoice* voice) {
 }
 static inline void RemoveQueued(unsigned int id) {
     int i;
-    for (i=0;i<37;i++) {
+    for (i=0;i<SOUND_QUEUE_LEN;i++) {
         if (g_soundQueue[i].id == -1) break;
         if (id == g_soundQueue[i].id) {
             SoundEvent *q;
             SoundEvent *e;
-            g_soundQueue[i].state=3;
+            g_soundQueue[i].state=SOUNDEVENT_RELEASED;
             g_soundQueue[i].countdown=0;
             q=g_soundQueue;
             e=&q[i];
             for (;i>0;e--) {
                 SoundEvent tmp;
                 int k;
-                if (e[-1].state == 3) break;
+                if (e[-1].state == SOUNDEVENT_RELEASED) break;
                 k=i-1;
                 tmp=*e;
                 i--;
@@ -1073,16 +1073,16 @@ unsigned char ClSound_IsActive(unsigned int id) {
 static inline void SoundQueue_Stop(unsigned int id) {
     SoundEvent *e;
     int i;
-    for (i = 0; i < 37; i++) {
+    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
         if (g_soundQueue[i].id == 0xFFFFFFFF) break;
         if (id == g_soundQueue[i].id) {
-            g_soundQueue[i].state = 3;
+            g_soundQueue[i].state = SOUNDEVENT_RELEASED;
             g_soundQueue[i].countdown = 0;
             e = &g_soundQueue[i];
             for (; i > 0; e--) {
                 SoundEvent t;
                 int k;
-                if (e[-1].state == 3) break;
+                if (e[-1].state == SOUNDEVENT_RELEASED) break;
                 k = i - 1;
                 t = *e;
                 i--;
@@ -1171,16 +1171,16 @@ static inline void StopExistingVoice(unsigned int id) {
     SoundEvent *e;
     SoundEvent *prev;
     int i;
-    for (i = 0; i < 37; i++) {
+    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
         if (g_soundQueue[i].id == 0xFFFFFFFF) break;
         if (id == g_soundQueue[i].id) {
-            g_soundQueue[i].state = 3;
+            g_soundQueue[i].state = SOUNDEVENT_RELEASED;
             g_soundQueue[i].countdown = 0;
             e = &g_soundQueue[i];
             for (; i > 0; e--) {
                 SoundEvent t;
                 int k;
-                if (e[-1].state == 3) break;
+                if (e[-1].state == SOUNDEVENT_RELEASED) break;
                 k = i - 1;
                 prev = &g_soundQueue[k];
                 t = *e;
@@ -1197,7 +1197,7 @@ static inline void StopExistingVoice(unsigned int id) {
 
 static inline int SoundQueue_Find(unsigned int id) {
     int i;
-    for (i = 0; i < 37; i++) {
+    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
         if (g_soundQueue[i].id == 0xFFFFFFFF) return -1;
         if (id == g_soundQueue[i].id) return i;
     }
@@ -1209,7 +1209,7 @@ static inline void SoundQueue_RemoveAt(int found) {
     SoundEvent *src;
     int i = found;
     dst = &g_soundQueue[i];
-    for (; i < 36; i++) {
+    for (; i < SOUND_QUEUE_LEN - 1; i++) {
         src = &g_soundQueue[i + 1];
         dst->id = src->id;
         dst->state = src->state;
@@ -1224,10 +1224,10 @@ static inline void SoundQueue_Push(unsigned int id) {
     if (i >= 0) {
         SoundQueue_RemoveAt(i);
     }
-    for (i = 0; i < 37; i++) {
+    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
         if (g_soundQueue[i].id == 0xFFFFFFFF) {
             g_soundQueue[i].id = id;
-            g_soundQueue[i].state = 1;
+            g_soundQueue[i].state = SOUNDEVENT_PENDING;
             g_soundQueue[i].countdown = 10;
             break;
         }
@@ -1446,16 +1446,16 @@ static inline void DrawSoundEvents(void) {
     char text[64];
     row = 0;
     event = g_soundQueue;
-    for (i = row; i < 37; i++, event++) {
+    for (i = row; i < SOUND_QUEUE_LEN; i++, event++) {
         if (event->id == 0xffffffff) break;
         /* id with the bank field (bits 27..30) masked out, and the bank */
         sprintf(text, "ID:%03d(%d)", event->id & ~0x78000000, (event->id & 0x78000000) >> 27);
         switch (event->state) {
-        case 1:
+        case SOUNDEVENT_PENDING:
             OverlayText_SetColor(4);
             OverlayText(1, 1, row + 2, text);
             break;
-        case 2:
+        case SOUNDEVENT_ACTIVE:
             OverlayText_SetColor(7);
             OverlayText(1, 1, row + 2, text);
             break;
@@ -1481,16 +1481,16 @@ static inline void UpdateSoundEvents(void) {
     int i, j;
 
     i = 0;
-    while (i < 37) {
+    while (i < SOUND_QUEUE_LEN) {
         if (g_soundQueue[i].id == 0xffffffff) break;
-        if (g_soundQueue[i].state == 1) {
+        if (g_soundQueue[i].state == SOUNDEVENT_PENDING) {
             if (g_soundQueue[i].countdown != 0) g_soundQueue[i].countdown--;
-            else g_soundQueue[i].state = 2;
+            else g_soundQueue[i].state = SOUNDEVENT_ACTIVE;
         }
-        if (g_soundQueue[i].state == 3) {
+        if (g_soundQueue[i].state == SOUNDEVENT_RELEASED) {
             if (g_soundQueue[i].countdown != 0) g_soundQueue[i].countdown--;
             else {
-                for (j = i; j < 36; j++) {
+                for (j = i; j < SOUND_QUEUE_LEN - 1; j++) {
                     next = &g_soundQueue[j + 1];
                     g_soundQueue[j].id = next->id;
                     g_soundQueue[j].state = next->state;
@@ -1560,7 +1560,7 @@ void ClSound_Shutdown(void) {
 
 
 /* Separate objects let MWCC retain the shared BSS base and subobject addresses. */
-SoundEvent g_soundQueue[37];
+SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
 static SND_AUX_REVERBHI ClSound_ReverbHI;
 static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
@@ -1620,7 +1620,7 @@ static inline void PrepareEffects(SND_AUX_REVERBHI *reverb, SND_AUX_CHORUS *chor
 }
 static inline void ResetEvents(SoundEvent *events) {
     int i;
-    for (i = 0; i < 37; i++) events[i].id = -1;
+    for (i = 0; i < SOUND_QUEUE_LEN; i++) events[i].id = -1;
 }
 static inline void ResetStreams(ClStreamSlot *streams) {
     int i;
