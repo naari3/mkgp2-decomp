@@ -4479,56 +4479,37 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  Trap__
     }
 }
 
+/* Returns the length the vector had. */
+static inline float ItemVecNormalize(float *v) {
+    float len = KI_len3(v);
+    if (len <= 0.0f) {
+        v[0] = v[1] = v[2] = 0.0f;
+        return 0.0f;
+    }
+    float inv = 1.0f / len;
+    v[0] *= inv; v[1] *= inv; v[2] *= inv;
+    return len;
+}
+static inline void ItemVec3Set(Vec3 *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static inline void ItemVecFrom(Vec3c *const v, const float *const src) { v->x = src[0]; v->y = src[1]; v->z = src[2]; }
+
+/* The kart's velocity, through a plain copy. */
+static inline void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
+    Vec3 velocity;
+    ItemVec3Set(&velocity, mv->velocity.x, mv->velocity.y, mv->velocity.z);
+    ItemVecFrom(out, &velocity.x);
+}
+
+/* Throws the owner's guard in the item's direction, at the owner's speed. */
 void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  Projectile__14ItemStateBlockFiPv */
     const ItemObject *obj = (const ItemObject *)arg;
-    float mag2;
-    float mag;
     Vec3c d;
-    float vx;
-    float vy;
-    KartMovement *mv;
-    float vz;
-    float s;
-
-    vy = obj->velocity.y;
-    vx = obj->velocity.x;
-    vz = obj->velocity.z;
-    d.x = vx;
-    d.y = vy;
-    d.z = vz;
-    vx = d.z * d.z + (d.x * d.x + d.y * d.y); mag = ItemEffect_sqrtf(vx);
-    {
-        float *dp = &d.x;
-        if (mag <= lbl_806D26EC) {
-            dp[0] = dp[1] = dp[2] = lbl_806D26EC;
-        } else {
-            float inv = lbl_806D26FC / mag;
-            dp[0] = dp[0] * inv;
-            dp[1] = dp[1] * inv;
-            dp[2] = dp[2] * inv;
-        }
-    }
-    mv = this->owner->movement.get();
-    /* fakematch (hand): natural would be `Vec3c v(mv->velocity); float len =
-     * v.length();`. d and w2 are the two Vec3c the target's exception table
-     * destroys (sp+0x28, sp+0x1c); w, the plain copy of the velocity in between,
-     * has no destructor. The three loads reuse s/vy/vx and the sum reuses vz so
-     * that the sum is coloured after the y and z values (target f7), and 1/60 is
-     * a literal, not the extern, so its load is a backend temp coloured before
-     * the products. Measured 12-24: with 0.0f / 1.0f literals for the two
-     * externs in this function the marked form still matches, and a Vec3c
-     * built from the velocity (or from s/vy/vx) is 110 lines off either way. */
-    float *vel = &mv->velocity.x;
-    s = vel[0]; vy = vel[1]; vx = vel[2];
-    Vec3c w2;
-    float w[3];
-    w[0] = s; w[1] = vy; w[2] = vx;
-    { float *q = w; w2.x = q[0]; w2.y = q[1]; w2.z = q[2]; }
-    float *p = &w2.x;
-    vz = p[2] * p[2] + (p[0] * p[0] + p[1] * p[1]); mag2 = ItemEffect_sqrtf(vz);
-    d.x = d.x * mag2;
-    d.y = d.y * mag2;
-    d.z = d.z * mag2;
+    TickVecSet(&d.x, obj->velocity.x, obj->velocity.y, obj->velocity.z);
+    ItemVecNormalize(&d.x);
+    KartMovement *mv = this->owner->movement.get();
+    Vec3c ownVelocity;
+    ItemGetVelocity(&ownVelocity, mv);
+    Proj_scale(&d.x, KI_len3(&ownVelocity.x));
     Proj_scale(&d.x, 1.0f / 60.0f);
     Proj_scale(&d.x, sProjectileItems[idx].scaleA);
     ItemEffectImpact_TryArm(this->guard.get(), &d.x, this->owner->movement->orientation[0], sProjectileItems[idx].mode8);
