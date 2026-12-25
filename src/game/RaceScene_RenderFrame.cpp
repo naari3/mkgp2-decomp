@@ -53,21 +53,9 @@ static inline struct clDrawManager *DrawMan(void)
     return g_drawManager;
 }
 
-static inline clItemBoxManager *ItemBoxMgr(void)
-{
-    if (g_itemBoxManager == 0) {
-        return 0;
-    }
-    return g_itemBoxManager;
-}
+#include "game/singleton/ItemBoxManager.h"
 
-static inline struct clScreenEffect *Transition(void)
-{
-    if (g_screenEffect == 0) {
-        return 0;
-    }
-    return g_screenEffect;
-}
+#include "game/singleton/ScreenEffect.h"
 
 #include "game/SceneDrawInline.h"
 
@@ -111,12 +99,12 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             }
             g_carObjects[g_vsMyPcb]->Render(0);
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(ItemBoxMgr());
+            clItemBoxManager_Draw(ItemBoxManager_Get());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());
             self->environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(Transition(), 5);
-            TransitionEffect_RenderPass(Transition(), 3);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 3);
             if (IsRaceStarted() == 1) {
                 self->hud->DrawMasked(g_hudPartMask0);
             }
@@ -127,13 +115,13 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             self->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
             self->hud->DrawMasked(g_hudPartMask12);
-            TransitionEffect_RenderPass(Transition(), 2);
-            TransitionEffect_RenderPass(Transition(), 4);
-            TransitionEffect_RenderPass(Transition(), 6);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 6);
             self->scene->Render();
         }
         self->hud->DrawMasked(g_hudPartMask16);
-        TransitionEffect_RenderPass(Transition(), 1);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
         if (self->finalObject != 0) {
             ItemShowcase_Draw(self->finalObject);
         }

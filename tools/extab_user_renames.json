@@ -2111,8 +2111,8 @@
   "src/game/BtMode_RenderFrame.cpp": {
     "extab_BtMode_RenderFrame": "@etb_80009A60",
     "extabindex_BtMode_RenderFrame": "@eti_80022310",
-    "@546": "@etb_80009A60",
-    "@547": "@eti_80022310"
+    "@547": "@etb_80009A60",
+    "@548": "@eti_80022310"
   },
   "src/game/Backup_ClearAll.c": {
     "@8": "@etb_80008320",
@@ -11080,10 +11080,10 @@
     "@1225": "@eti_80023BA0",
     "@1453": "@etb_8000B464",
     "@1454": "@eti_80023BAC",
-    "@1521": "@etb_8000B46C",
-    "@1522": "@eti_80023BB8",
-    "@1672": "@etb_8000B474",
-    "@1673": "@eti_80023BC4",
+    "@1523": "@etb_8000B46C",
+    "@1524": "@eti_80023BB8",
+    "@1674": "@etb_8000B474",
+    "@1675": "@eti_80023BC4",
     "GabyouItem_BuildOrUpdateAttachTransform_p8": "GabyouItem_BuildOrUpdateAttachTransform",
     "@196": "jumptable_8041E8B0",
     "@641": "jumptable_8041E8E4",
@@ -12992,8 +12992,8 @@
   },
   "src/game/RaceScene_RenderFrame.cpp": {
     "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive",
-    "@583": "@etb_80009624",
-    "@584": "@eti_8002222C"
+    "@586": "@etb_80009624",
+    "@587": "@eti_8002222C"
   },
   "src/game/TextDraw_ReleaseGlyphs.cpp": {
     "@426": "@etb_800176D0",

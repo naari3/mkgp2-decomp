@@ -2200,19 +2200,12 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
 /* ---- KartItem_QueryEffectStateFromIse.c ---- */
 
 
-static inline unsigned char Ise_HasFlag(ItemEffectBus *ise, unsigned long long mask)
-{
-    if ((ise->mask & mask) == 0) {
-        return 0;
-    } else {
-        return 1;
-    }
-}
+#include "game/ItemEffectBusInline.h"
 
 int KartItem_QueryEffectStateFromIse(KartDriver *self)
 {
     ItemEffectBus *ise = self->itemBus;
-    unsigned char hit = Ise_HasFlag(ise, 0x0080000000000000ULL);
+    unsigned char hit = ItemEffectBus_HasFlag(ise, 0x0080000000000000ULL);
 
     if (hit) {
         return 2;
