@@ -224,14 +224,14 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
         Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             w->thrown = 0;
             if (w->sub != 0) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 0, 0.0f);
             }
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
             self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
             if (w->sub != 0) {
@@ -258,7 +258,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->hitState = ITEMHIT_ACTIVE;
             if (w->sub != 0) {
                 w->sub->hitState = ITEMHIT_ACTIVE;
@@ -266,7 +266,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             self->sprite.castShadow = 1;
             self->subStep++;
             ItemHitRegistry_AddEntry(self);
-        case 1:
+        case ITEM_STEP_RUN:
             self->velocity.y += -0.1f;
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             Item_DecayVelocityScalar(self, 4.5f);
@@ -313,7 +313,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
         break;
     case 3:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             if (w->sub != 0) {
@@ -326,7 +326,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             }
             self->subStep++;
             self->mode = 0;
-        case 1:
+        case ITEM_STEP_RUN:
             if (w->sub != 0) {
                 x = w->sub->sprite.frame;
                 k = Boomerang_LaunchAndTickStateMachine_rodata_80330794;

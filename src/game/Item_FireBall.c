@@ -162,16 +162,16 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             w->applyTransform = 1;
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, 1);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
@@ -195,7 +195,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->bounces = 8;
@@ -220,7 +220,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             }
             SoundMgr_PlaySE_Positional(0xA9, self->position, 0);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             self->velocity.y += -0.5f;
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);

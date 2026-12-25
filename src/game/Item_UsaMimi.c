@@ -40,9 +40,9 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
     float groundY;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         self->velocity.y += (-0.1f);
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y - 3.0f * self->scale < groundY) {
@@ -103,10 +103,10 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
@@ -263,11 +263,11 @@ void Item_Tick_UsaMimi(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
                 Item_ShowFadingIn(self);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.7925262f, 1.5f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {

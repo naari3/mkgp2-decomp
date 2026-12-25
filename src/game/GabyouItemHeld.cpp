@@ -280,7 +280,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         item->subStep = 0;
     case ITEM_STEP_RUN:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
@@ -288,7 +288,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->flags[0] = 1;
             context->timers[0] = 0;
             ++item->subStep;
-        case 1:
+        case ITEM_STEP_RUN:
             switch (item->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL:
                 GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);

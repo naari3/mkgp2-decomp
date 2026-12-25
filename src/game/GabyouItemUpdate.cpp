@@ -122,11 +122,11 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         /* Initialization continues through the holding state. */
     case ITEM_STEP_RUN:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             context->u00.launched = 0;
             Item_BeginFadeIn(item);
             ++item->subStep;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, (-0.26179934f), 1.0f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(context->driver))
                 item->sprite.animated = 0;
@@ -150,13 +150,13 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         break;
     case 2:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             context->timers[0] = 900;
             context->timers[1] = 0;
             ++item->subStep;
             ItemHitRegistry_AddEntry(item);
-        case 1:
+        case ITEM_STEP_RUN:
             Item_HomingScanAndSteer(item, &item->rotation.y, 1);
             break;
         case 2:

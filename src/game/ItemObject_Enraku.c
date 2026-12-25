@@ -130,11 +130,11 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
     int landed;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             w->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
             if (w->eff != 0) {
@@ -142,7 +142,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             }
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {

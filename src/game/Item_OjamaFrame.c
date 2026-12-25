@@ -288,10 +288,10 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_BeginFadeIn(self);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {

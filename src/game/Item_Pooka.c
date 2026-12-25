@@ -130,15 +130,15 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 0);
             Item_ShowFadingIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.8797927f, 1.2f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
@@ -157,7 +157,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
@@ -168,7 +168,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;

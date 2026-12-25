@@ -414,7 +414,7 @@ void BombItem_Tick(ItemObject *self)
             break;
         case 2:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 self->common.u14.tether = 0.0f;
                 if (self->common.aliased) {
                     self->common.timers[0] = 900;
@@ -423,7 +423,7 @@ void BombItem_Tick(ItemObject *self)
                 }
                 SoundMgr_PlaySE_Positional(0x83, self->position, 0);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 self->common.u14.tether += 0.1f;
                 if (1.0f < self->common.u14.tether) {
                     self->common.u14.tether = 1.0f;

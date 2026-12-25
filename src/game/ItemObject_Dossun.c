@@ -45,14 +45,14 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
 void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->mode != 9) {
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
         } else {
             w->groundY = self->position.y - 60.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->mode) {
         case 4:
             self->step++;
@@ -206,16 +206,16 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             w->buildMtx = 0;
             Item_BeginFadeIn(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(-1.0f, 2.8797927f, 1.0f, self, 1);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
@@ -235,14 +235,14 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->hitState = ITEMHIT_ACTIVE;
             self->sprite.castShadow = 1;
             w->timers[0] = 10;
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->u18.height = 0.0f;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             self->velocity.y += -0.1f;
             if (w->timers[0] == 0) {
                 self->subStep++;
@@ -292,7 +292,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         break;
     case 3:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             w->u18.yaw = Vec3_ToYaw(&w->dir);
@@ -300,7 +300,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             ItemHitRegistry_AddEntry(self);
             self->subStep = 1;
             self->mode = 0;
-        case 1:
+        case ITEM_STEP_RUN:
             switch (self->mode) {
             case 0:
                 w->landed = 0;

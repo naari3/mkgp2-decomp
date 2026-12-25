@@ -151,10 +151,10 @@ static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
     Vec p;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &w->offset, &w->anchor, &w->timers[0]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
         if (w->timers[0] == 0) {
             if (w->bounces) {
@@ -224,16 +224,16 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             w->applyTransform = 0;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->kind != ITEM_ONBORO_HANDLE) {
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, -0.785398f, 1.2f, self, 1);
             } else {
@@ -262,7 +262,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
@@ -272,7 +272,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->fx2 = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             VfxEffect_InitVariantAndResetPos(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
                 self->subStep++;

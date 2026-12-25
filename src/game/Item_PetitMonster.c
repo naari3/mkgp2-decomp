@@ -57,10 +57,10 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Vec pos;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         dir = sub->anchor;
         Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
         if (sub->timers[1] == 0) {
@@ -124,14 +124,14 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_ShowFadingIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(0.5f, 2.8797927f, 1.6666666f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {

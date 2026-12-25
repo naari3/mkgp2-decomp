@@ -111,11 +111,11 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sClampOffset);
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_Stop(self);
         self->step++;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 2);
@@ -150,7 +150,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         Vec3_Add_DestFirst(&fwd, &self->position, &fwd);
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.flags = 4;
@@ -167,7 +167,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             Vec3_Copy(&w->motion, &fwd);
             w->seCh = -1;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             dist = Vec3_DistanceSqrt(&w->anchor, &self->position);
             if (2.0f < dist) {
                 dist = 2.0f;
@@ -293,7 +293,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         break;
     case 3:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             self->sprite.flags = 0;
@@ -306,7 +306,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             Vec3_Copy(&w->motion, &self->velocity);
             Item_Stop(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
@@ -345,11 +345,11 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sClampOffset59);
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_Stop(self);
         self->step++;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 2);
@@ -383,7 +383,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         Vec3_Add_DestFirst(&fwd, &self->position, &fwd);
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", JOBJ_HIDDEN, 1);
             Item_StartSpriteAnim(self, 3);
             w->timers[0] = 1200;
@@ -394,7 +394,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             Vec3_Copy(&w->motion, &fwd);
             w->seCh = -1;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             dist = Vec3_DistanceSqrt(&w->anchor, &self->position);
             if (2.0f < dist) {
                 dist = 2.0f;
@@ -479,7 +479,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         break;
     case 3:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             GetSpawnPosition(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
@@ -490,7 +490,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             Vec3_Copy(&w->motion, &self->velocity);
             Item_Stop(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
@@ -604,16 +604,16 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     Vec n;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_RenderCharacterScaledFromJoint12(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
             } else {
@@ -636,7 +636,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->u14.height, 0);
             w->u14.height = self->position.y - w->u14.height;
@@ -644,7 +644,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             w->timers[0] = 300;
             w->timers[1] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;

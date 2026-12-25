@@ -110,14 +110,14 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
     DrawEffect *e;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_Stop(self);
         sub->u14.t = 0.0f;
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
         Mtx44_Inverse_GaussJordan(m, m);
         Mtx44_TransformVec3(&sub->anchor, m, self->position);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         sub->u14.t += 0.1f;
         l1 = MathInline_sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
         l2 = MathInline_sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
@@ -315,11 +315,11 @@ void Item_Tick_Kamen(ItemObject *self)
         switch (self->step) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;
-            case 1:
+            case ITEM_STEP_RUN:
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {

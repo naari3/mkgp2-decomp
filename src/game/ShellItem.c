@@ -224,13 +224,13 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         /* fallthrough */
     case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             sub->child = ItemObject_AllocGabyou();
             Item_BeginFadeIn(self);
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
-        case 1:
+        case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f,
                                       1.0f);
             Item_HideDuringCoinJump(self, sub->driver);

@@ -204,7 +204,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     ItemEffectBus *bus;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 3);
         Item_StopNoShadow(self);
         sub->u14.grow = 0.0f;
@@ -214,7 +214,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
         sub->seLoop = 0;
         sub->seCh = -1;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         sub->u14.grow += 0.05f;
         if (1.0f < sub->u14.grow) {
             sub->u14.grow = 1.0f;
@@ -470,16 +470,16 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     int hit;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
@@ -498,7 +498,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             Item_StartSpriteAnim(self, 1);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
@@ -506,7 +506,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;

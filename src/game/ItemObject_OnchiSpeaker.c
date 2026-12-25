@@ -104,9 +104,9 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
     float yaw;
 
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(item);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(item, 2);
@@ -297,16 +297,16 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 {
     Vec wall;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(item);
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             item->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
