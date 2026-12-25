@@ -48,7 +48,7 @@ void HSD_SetInitParameter(int, ...);
 void HSD_InitComponent(void *);
 void VIWaitForRetrace();
 #include "game/Backup.h"
-void PlayStats_LoadOrInitForBoot(void);
+#include "game/PlayStats.h"
 void RaceContext_EnsureSingleton(void);
 void Sci2Card_FlagReceiptTestEnable(void);
 void InputMgr_Init(void);
@@ -86,7 +86,6 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/TCPConn.h"
 void Sci2Card_Shutdown(void);
 void InputMgr_Shutdown(void);
-void PlayStats_ShutdownStub(void);
 void AcLib_Shutdown(void);
 void AmBoot_Reboot(int,void *);
 void *DVDGetFSTLocation();
