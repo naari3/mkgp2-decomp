@@ -404,7 +404,7 @@ struct SpriteUVTable {
 
 extern "C" {
 void SpriteHandle_Begin2D(unsigned char posMode);
-void HSD_StateInvalidate(int state);
+#include "sysdolphin/baselib/state.h"
 extern SavedGXState g_spriteSavedGXState;
 void SpriteHandle_DrawDefault(SpriteHandle *h);
 }

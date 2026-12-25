@@ -80,7 +80,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "sysdolphin/baselib/jobj.h"
 
 #include "game/CourseEnvironment.h"
-void HSD_StateInvalidate(int mask);
+#include "sysdolphin/baselib/state.h"
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"

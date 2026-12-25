@@ -58,7 +58,7 @@ extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"

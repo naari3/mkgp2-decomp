@@ -34,7 +34,7 @@ extern "C" {
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
-void HSD_StateInvalidate(int mask);
+#include "sysdolphin/baselib/state.h"
 
 float g_biribiriGlowYOffset = -20.0f;
 

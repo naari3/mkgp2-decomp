@@ -19,6 +19,7 @@ void *HSD_CObjGetViewingMtxPtr(void *cobj);
 void *HSD_CObjLoadDesc(void *desc);
 void HSD_CObjSetCurrent(void *cobj);
 void HSD_CObjSetEyePosition(void *, const void *);
+void HSD_CObjSetFrustum(void *cobj, float top, float bottom, float left, float right);
 void HSD_CObjSetInterest(void *, const void *);
 
 #ifdef __cplusplus

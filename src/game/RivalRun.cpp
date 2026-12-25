@@ -657,7 +657,7 @@ extern void DrawEffect_TickAndCull();
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
-extern void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 
 /* --- extern decls: sda21-referenced data --- */
 

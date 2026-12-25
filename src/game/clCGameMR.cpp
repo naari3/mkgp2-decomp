@@ -66,7 +66,7 @@ extern void GXSetCurrentMtx(unsigned int id);
 extern void GXSetNumChans(unsigned char n);
 #include "dolphin/gx/GXTev.h"
 #include "sysdolphin/baselib/cobj.h"
-extern void HSD_StateInvalidate(int state);
+#include "sysdolphin/baselib/state.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/car.h"
 #include "game/LakituStart.h"
