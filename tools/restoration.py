@@ -33,6 +33,8 @@ ADDR_NAME = re.compile(r'_8[0-9A-Fa-f]{7}(_|\b)')
 OFFSET_MACRO = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)\(([\w, ]*)\)[ \t]+(\(?\*?[ \t]*\([^()]*\*[ \t]*\)[ \t]*\(.*\+.*)$', re.M)
 OFFSET_CAST = re.compile(r'\*\s*\(\s*[\w ]+\*+\s*\)\s*\(\s*\(\s*(?:unsigned |signed )?(?:char|u8|s8)\s*\*\s*\)')
 # members nobody has named yet: unk_10, unk10, field_0x10, field10
+# argument and local names a decompiler made up: param_1, var_r31, temp_f1, local_18, uVar2
+GEN_NAME = re.compile(r'\b(?:param_\d+|var_[rf]\d+|temp_[rf]\d+|local_[0-9a-fA-F]+|[uif]Var\d+|pVar\d+|unaff_\w+|in_r\d+)\b')
 UNK_MEMBER = re.compile(r'\b(?:unk|field)_?(?:0x)?[0-9A-Fa-f]+\b\s*(?:\[[^\]\n]*\])*\s*(?::\s*\d+\s*)?;')
 # Comments that mark a fakematch (docs/matching_rules.md section 3).
 COMMENT = re.compile(r'/\*.*?\*/|//[^\n]*(?:\n[ \t]*//[^\n]*)*', re.S)
@@ -557,6 +559,7 @@ LEFT_KINDS = [
     ('addr_data', 'lbl_ address names of data that needs a name (in code)'),
     ('addr_made', 'lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original)'),
     ('unk_members', 'unk / field_ members'),
+    ('gen_names', 'decompiler-made argument and local names (param_1, var_r31, ...)'),
     ('offsets', 'reads and writes by byte offset'),
     ('hand_protos', 'hand-written function prototypes in a source file'),
     ('hand_data', 'hand-written extern data declarations in a source file'),
@@ -677,6 +680,8 @@ def left_numbers(root=ROOT):
                 add('addr_data', f, 1, _has_reason(lines, lineof(m.start()), 1))
         for m in UNK_MEMBER.finditer(t):
             add('unk_members', f, 1, _has_reason(lines, lineof(m.start()), 1))
+        for m in GEN_NAME.finditer(code):
+            add('gen_names', f, 1, _has_reason(lines, lineof(m.start()), 1))
         for m in OFFSET_CAST.finditer(t):
             add('offsets', f, 1, _has_reason(lines, lineof(m.start()), 2))
         for m in OFFSET_MACRO.finditer(t):
