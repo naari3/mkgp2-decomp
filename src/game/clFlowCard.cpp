@@ -268,7 +268,7 @@ extern "C" {
 extern const char lbl_806D9AB4[4];
 int CreditMgr_GetCoinCount(int a, int b);
 void CreditMgr_SetActiveSlot(int slot);
-void CreditMgr_TryConfirmPlay(int slot);
+int CreditMgr_TryConfirmPlay(int mode);
 void card_save_trigger(int a);
 unsigned char CardSave_Tick(void);
 int CardRW_GetSubState(void);

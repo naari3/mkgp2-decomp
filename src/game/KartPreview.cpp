@@ -335,7 +335,7 @@ extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 struct HSD_JObj;
 extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
-extern void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, struct HSD_JObj *a, struct HSD_JObj *b, float t, int);
+extern void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 extern CharacterData *GetCharacterDataEntry(int chara);
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);

@@ -134,8 +134,6 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_BounceOffWall.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 
 

@@ -326,7 +326,7 @@ void clCGamePC::Draw()
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
-    ((HudManager *)this->hud)->DrawAll();
+    this->hud->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }
@@ -523,7 +523,7 @@ clCGamePC::~clCGamePC()
         delete this->lakitu;
         delete this->goalCamera;
         SetPlayerCarObject(0);
-        delete (BiribiriCarVirtual *)this->car;
+        delete this->car;
         g_raceCamera = 0;
         BiribiriCameraRelease(this->shadow);
         if (this->lights)

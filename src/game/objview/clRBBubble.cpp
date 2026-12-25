@@ -100,7 +100,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBBubble\n");
     emitters = 0; count = 0; models = 0; parts = 0; rand64 = 0; rand48 = 0;
     if (root == 0) return;
-    HSD_JObj *joint = (HSD_JObj *)ResolveJointByName(root, sJointName);
+    HSD_JObj *joint = ResolveJointByName(root, sJointName);
     if (joint == 0) return;
     HSD_JObj *j;
     for (j = child(joint); j; j = next(j)) count++;

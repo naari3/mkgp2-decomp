@@ -191,8 +191,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"

@@ -216,8 +216,6 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#endif
 
 static inline void Item_Explode(ItemObject *self)
 {

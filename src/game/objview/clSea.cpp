@@ -113,7 +113,7 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     int i, bytes, attr;
     Reset();
     node = HSD_JObjGetDObj(joint);
-    handle = node ? (HSD_PObj *)node->pobj : 0;
+    handle = node ? node->pobj : 0;
     if (!handle) goto fail;
     original = handle->verts;
     for (i = 0; (attr = original[i].attr) != 255; i++) {

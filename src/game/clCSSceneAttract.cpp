@@ -158,7 +158,7 @@ extern const char *g_attractKindNames[];
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/TextRenderer_Draw.h"
-extern void JObj_Hide();
+extern void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 int clNormal3D_Exec(struct clNormal3D *self);
 void KartDriver_Dtor(void *p, int flag);
 void VisualEffectHolder_Dtor(void *p, int flag);
@@ -3863,7 +3863,7 @@ clCSPartsSales::clCSPartsSales(int a)
     }
     color = 1;
     stage = new clNormal3D("MR_highway_DEMO_A.dat", 0);
-    flare = (CourseFx *)new clLensFlare("halation.dat", (HSD_JObj *)ResolveJointByName(stage, (char *)"MR_highway_sun_joint"), 1.0f, 1.0f);
+    flare = (CourseFx *)new clLensFlare("halation.dat", ResolveJointByName(stage, (char *)"MR_highway_sun_joint"), 1.0f, 1.0f);
     stage->ReleaseAnimResource();
     confettiOn = 0;
     confetti = new ConfettiField;

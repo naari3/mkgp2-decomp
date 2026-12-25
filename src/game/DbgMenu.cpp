@@ -1918,7 +1918,7 @@ extern "C" SceneHdr *DbgScene06_SprMng2Test_Ctor(void)
 
 extern "C" DbgScene *DbgScene05_TplTest2_Ctor(void)
 {
-    return (DbgScene *)new clHidaka_test04;
+    return new clHidaka_test04;
 }
 
 extern "C" SceneHdr *DbgScene04_AnmTest_Ctor(void)

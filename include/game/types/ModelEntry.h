@@ -5,7 +5,7 @@
 
 typedef struct ModelEntry {
     const char *desc;
-    ModelDef *defs;
+    const ModelDef *defs;
 } ModelEntry;
 
 #endif /* GAME_TYPES_MODELENTRY_H */

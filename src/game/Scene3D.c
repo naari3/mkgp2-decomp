@@ -172,7 +172,7 @@ unsigned char clCamera::Ready() {
 
 void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
-    Cull_BeginFrame((float (*)[4])HSD_CObjGetViewingMtxPtr((HSD_CObj *)cobj), projection);
+    Cull_BeginFrame((float (*)[4])HSD_CObjGetViewingMtxPtr(cobj), projection);
 }
 
 void clCamera::Render() { HSD_CObjEndCurrent(this); }

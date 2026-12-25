@@ -39,7 +39,7 @@ void Object_DriveAnimMatrix(clNormal3D *n);
 int clNormal3D_Exec(struct clNormal3D *self);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
-void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);
+void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
 KartModelFiles *GetKartModelNameEntry(int character, int variant);
 CharacterData *GetCharacterDataEntry(int character);

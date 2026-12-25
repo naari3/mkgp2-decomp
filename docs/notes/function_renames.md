@@ -1630,7 +1630,7 @@ and its `game/types/DataBuf.h` include went with them.
 
 ## By-value helpers moved to include/game/byvalue/ (12-24 23:05Z, fable thread)
 
-No function was renamed or moved. 65 units under src/game lost their own
+No function was renamed or moved. 60 units under src/game lost their own
 `X_ByValue` helper lines for eleven functions and include
 `game/byvalue/X.h` instead (same helper name, same macro). Of the units
 the port patches, DrawEffectCoinFx.c, DrawEffectKartFx.c,
@@ -2945,3 +2945,5 @@ callers stay void *.
 2026-12-24 (lane 1): one prototype form for GetTextureByIdAndLang (10 files), clNormal3D_SetAnimLoop (`int (clNormal3D *, float, clNormal3D *source, float, float, float)`, 22 files incl. clNormal3D.h; the old third parameter `int`), GetDisplayBufferIndex (8; KartChoiceFinish's `signed char` and clEnemyFace.h's one-argument view are needed). Object_SetJObjPositionVec's definition takes `Vec *` (was `float *`); clNormal3D.h keeps `void *` because TransitionEffect sees dolphin's anonymous Vec.
 
 2026-12-24 (lane 1): one prototype form, the definition's: Object_RenderJObjTree (`int`, 39 files), clNormal3D_Exec (`int`, 23), Object_SetColorAlphaOnly (`(clNormal3D *, float, void *model)`, 14; clNormal3D.h, clWCBlossom and Cave16ACtor keep `int`, which a caller needs).
+
+2026-12-24 (lane 1): one prototype form, the definition's: JObj_Hide (`unsigned int flags`), ObjectTree_BlendOrCopy_Timed (last parameter `HSD_JObj *blend`), Object_GetJObjPositionVec (`int (clNormal3D *, Vec *)`; the definition took `float *`), Object_SetJObjPositionVec (`(clNormal3D *, Vec *)`; clKPChara and clWCYukinko keep `const Vec3f *` (a `const` parameter in the definition adds an anonymous object to clNormal3D.cpp), cLNormal3DWrap passes its float[3] and keeps `float *`). clNormal3D.h keeps `void *` for both (a `struct Vec *` there breaks the host build, where Vec is dolphin's anonymous typedef).

@@ -32,7 +32,7 @@ HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(const Mtx, const Mtx, Mtx);
 void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
+int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 int clNormal3D_Exec(struct clNormal3D *self);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "game/Cull_SphereInFrustum.h"

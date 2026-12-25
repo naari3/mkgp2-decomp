@@ -782,18 +782,18 @@ void KartMovement::OrientFromCorners() {
     Vec3c c[4];
     Vec3c axes[3];
     float h;
-    c[0].x = ((Vec3 *)&this->elems[1])->x;
-    c[0].y = ((Vec3 *)&this->elems[1])->y;
-    c[0].z = ((Vec3 *)&this->elems[1])->z;
-    c[1].x = ((Vec3 *)&this->elems[0])->x;
-    c[1].y = ((Vec3 *)&this->elems[0])->y;
-    c[1].z = ((Vec3 *)&this->elems[0])->z;
-    c[2].x = ((Vec3 *)&this->elems[3])->x;
-    c[2].y = ((Vec3 *)&this->elems[3])->y;
-    c[2].z = ((Vec3 *)&this->elems[3])->z;
-    c[3].x = ((Vec3 *)&this->elems[2])->x;
-    c[3].y = ((Vec3 *)&this->elems[2])->y;
-    c[3].z = ((Vec3 *)&this->elems[2])->z;
+    c[0].x = this->elems[1].x;
+    c[0].y = this->elems[1].y;
+    c[0].z = this->elems[1].z;
+    c[1].x = this->elems[0].x;
+    c[1].y = this->elems[0].y;
+    c[1].z = this->elems[0].z;
+    c[2].x = this->elems[3].x;
+    c[2].y = this->elems[3].y;
+    c[2].z = this->elems[3].z;
+    c[3].x = this->elems[2].x;
+    c[3].y = this->elems[2].y;
+    c[3].z = this->elems[2].z;
     QuadFrame_FromPackedCorners(c, axes, &h);
     this->posXYZ.y = h;
     this->orientation[0][0] = axes[0].x;
@@ -841,7 +841,7 @@ void KartMovement_UpdateSuspension(struct KartMovement *car) {
                 }
             }
             car->wheelValues[i] = v;
-            ((Vec3 *)&car->elems[i])->y += v;
+            car->elems[i].y += v;
         }
     }
 }
@@ -908,7 +908,7 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
     for (int i = 0; i < 4; i++) {
         float h, compression;
         Vec3 n;
-        Vec3 *corner = (Vec3 *)&k->elems[i];
+        Vec3 *corner = &k->elems[i];
         k->flags[i] = 1;
         TransformCorner(corner, &k->orientation, (Vec3 *)&k->config->box[i]);
         h = lbl_806D96D0;
@@ -942,13 +942,13 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
             }
         } else {
             DebugPrintf(lbl_8037DDD4);
-            h = ((Vec3 *)&k->elems[i])->y;
+            h = k->elems[i].y;
             compression = k->wheelValues[i];
         }
-        ((Vec3 *)&k->elems[i])->y = h;
+        k->elems[i].y = h;
         k->wheelValues[i] = compression;
     }
-    for (int j = 0; j < 4; j++) ((Vec3 *)&k->elems[j])->y += lift;
+    for (int j = 0; j < 4; j++) k->elems[j].y += lift;
     if (contact == 1) {
         k->fallVelocity.y += lbl_806D96D4;
         if (k->fallVelocity.y > 0.0f) k->fallVelocity.y = 0.0f;

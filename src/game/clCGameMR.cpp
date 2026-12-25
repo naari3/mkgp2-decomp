@@ -278,7 +278,7 @@ struct GoalLineSet {
     GoalLineSet(const Vec3 (*tbl)[2]) {
         next = 0;
         for (int i = 0; i < 4; i++) {
-            lines[i] = new GoalSegment(*(const Vec *)&tbl[i][0], *(const Vec *)&tbl[i][1]);
+            lines[i] = new GoalSegment(tbl[i][0], tbl[i][1]);
         }
     }
 };
@@ -797,7 +797,7 @@ void clCGameMR::Draw()
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
-    ((HudManager *)this->hud)->DrawAll();
+    this->hud->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }

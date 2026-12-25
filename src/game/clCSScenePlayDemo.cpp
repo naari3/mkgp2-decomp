@@ -292,7 +292,7 @@ unsigned char DemoRace::Tick() {
             g_carObjects[0]->OnFallOff();
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
             g_itemSelects[0]->Reset(0);
-            g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
+            g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */

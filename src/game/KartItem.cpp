@@ -67,7 +67,7 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
 }
 
 void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
-void JObj_Hide(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
+void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 
 
 /* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
@@ -1884,7 +1884,7 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 extern struct clCamera *GetCourseScene3D(void);
-extern void Object_GetJObjPositionVec(clNormal3D *obj, Vec *out);
+extern int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
@@ -1980,7 +1980,7 @@ void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
-void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
+void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 int clNormal3D_Exec(struct clNormal3D *self);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
@@ -2364,7 +2364,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
             camera.y = 0.0f;
             camera.z = -view[2][2];
             Vec3_Normalize(&camera, &camera);
-            float dot = Vec3_Dot((Vec3 *)&camera, (Vec3 *)&forward);
+            float dot = Vec3_Dot(&camera, &forward);
             if (dot > 0.25f) dot = 0.25f;
             if (dot < (-0.25f)) dot = (-0.25f);
             clMslDisp *overlay = obj->mslDisp;
@@ -2711,7 +2711,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->mslDisp=new clMslDisp();
         HUD28 *h28=(HUD28 *)this->fAllDisp;
         if (h28) { h28->x=390.0f; h28->y=350.0f; }
-        clMslDisp *h16=(clMslDisp *)this->mslDisp;
+        clMslDisp *h16=this->mslDisp;
         if (h16) { h16->x=310.0f; h16->y=180.0f; }
     } else { this->fAllDisp=0; this->mslDisp=0; }
     this->tireFX=new KartTireFX(characterId,mode,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);

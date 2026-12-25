@@ -1267,8 +1267,6 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad
     return 0;
 }
 
-#ifndef __MWERKS__ /* MWCC takes the implicit declaration */
-#endif
 int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max) {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
