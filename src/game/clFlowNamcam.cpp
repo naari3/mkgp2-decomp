@@ -109,7 +109,7 @@ static MileageEntry mileageEntries[10] = {
 };
 
 clFlowNamcam::clFlowNamcam() {
-    SetSyncTarget(0x13); PreloadResource(0x18dd);
+    SetSyncTarget(FLOW_NAMCAM); PreloadResource(0x18dd);
     for(int i=0;i<11;i++) available[i]=0;
     available[0]=1;
     if(GetCoinMilage(&g_playerData)<mileageEntries[0].miles) available[rand()%10+1]=1;

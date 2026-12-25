@@ -39,7 +39,7 @@ int clFlowTitle::PollEntry() {
             SetTimerModeEnabled(0);
             this->next = FLOW_CARD;
         } else {
-            SetSyncTarget(7);
+            SetSyncTarget(FLOW_ENTRY);
             SetLocalPcbRole(1);
             this->next = FLOW_ENTRY;
         }

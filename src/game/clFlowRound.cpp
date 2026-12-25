@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/MenuInput.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -195,7 +196,7 @@ clFlowRound::clFlowRound() {
 
     SpriteSystem_EnsureInit();
     cup = g_cupRoundResRow[g_cupId];
-    SetSyncTarget(0x1B);
+    SetSyncTarget(FLOW_ROUND);
     PreloadResource(g_cupBannerRes[cup]);
     PreloadResource(g_cupBannerRes[cup] + 12);
     PreloadResource(s_roundRes[cup][0].b);

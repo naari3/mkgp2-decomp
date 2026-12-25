@@ -142,7 +142,7 @@ static inline void StopRoll(RandomState *roll) {
 clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
 {
     int i, j, character;
-    SetSyncTarget(0x22);
+    SetSyncTarget(FLOW_ROULETTE);
     for (i = 0; i < 3; ++i)
         for (j = 0; j < 4; ++j) textures[i][j] = 0;
     for (i = 0; i < 3; ++i) {

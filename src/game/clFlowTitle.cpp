@@ -1,4 +1,5 @@
 #include "game/types/clFlowProcess.h"
+#include "game/GameIds.h"
 #include "game/StrPcbDevice.h"
 #include "game/singleton.h"
 
@@ -48,7 +49,7 @@ clJobRunner *clAttract_Create(void);
 
 clFlowTitle::clFlowTitle() {
     g_flowTitleActive = 1;
-    SetSyncTarget(2);
+    SetSyncTarget(FLOW_TITLE);
     child = clAttract_Create();
     next = -1;
     timer = 0xF;

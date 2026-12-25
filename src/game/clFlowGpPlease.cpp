@@ -61,7 +61,7 @@ public:
 };
 
 clFlowGpPlease::clFlowGpPlease() {
-    SetSyncTarget(37);
+    SetSyncTarget(FLOW_GP_PLEASE);
     active = 0; timer = 0; next = -1;
     SetupBgSprites(0);
     MenuInput_SetEnabled(1);
