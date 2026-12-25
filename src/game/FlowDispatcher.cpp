@@ -342,7 +342,6 @@ extern "C" const char g_emptyLabel[];
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 
 /* --- extern decls: sda21-referenced data --- */
 

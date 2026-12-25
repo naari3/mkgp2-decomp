@@ -4,8 +4,7 @@
 #include "game/singleton/ItemBoxManager.h"
 
 extern "C" {
-void clItemBoxManager_UnregisterResponder(struct clItemBoxManager *, clItemBoxResponder *);
-void clItemBoxManager_RegisterResponder(struct clItemBoxManager *, clItemBoxResponder *);
+#include "game/clItemBoxManager.h"
 }
 void operator delete(void *);
 

@@ -1349,7 +1349,7 @@ item->common.launch = 1;
 
 /* ==== game/ItemGroundExplosion.c (0x800db3c0) ==== */
 #include "game/DrawEffectHitFx.h"
-extern void Effect_KartJoint12_3Stage_Update(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)

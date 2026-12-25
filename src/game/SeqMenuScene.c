@@ -7,7 +7,7 @@ void operator delete(void *) throw();
 
 extern "C" {
 
-extern void DeadCounter_SetIfPositive(int);
+#include "game/Profiler.h"
 #include "game/Profiler.h"
 struct InputManager;
 #include "game/InputMgr.h"

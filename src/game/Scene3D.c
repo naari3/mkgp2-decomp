@@ -50,7 +50,7 @@ typedef struct LinePoint { float x, y, z; } LinePoint;
 extern void C_MTXMultVec(const float *, const LinePoint *, LinePoint *);
 extern double sin(double);
 extern double cos(double);
-extern void DebugTextOutput(int, const char *, ...);
+#include "game/Profiler.h"
 /* Inlined camera setters mirror CObjViewport.c's defensive wrappers. */
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
 #include "game/MathInline.h"

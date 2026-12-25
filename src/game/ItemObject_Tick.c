@@ -1556,7 +1556,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
 
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
-extern void DrawEffect_Cb_KartShadow_TwoSlot(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
@@ -1564,7 +1564,6 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #endif
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern int SoundMgr_CountActiveSEInstances(int se);
-extern void DrawEffect_KartItemTrail_ExplodeAndPropagate(struct DrawEffect *self, const void *mtx, float alpha);
 
 static inline void Shell_TrailSE(ItemObject *self)
 {

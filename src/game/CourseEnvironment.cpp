@@ -345,7 +345,7 @@ int ShadowTree_GetJObjCount(void *);
 int ShadowTree_GetDObjCount(void *);
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
 void *CourseVariantTableLookup();
-void ShadowAreaMgr_GetOrCreate(void *);
+#include "game/ShadowAreaMgr.h"
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }

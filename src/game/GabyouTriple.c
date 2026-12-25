@@ -51,7 +51,7 @@ extern double sin(double x);
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
-extern void EffectVfx7F_PulseFan_Tick(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Mtx_TransposeToMtx44.h"

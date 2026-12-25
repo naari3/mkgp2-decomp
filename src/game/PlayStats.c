@@ -637,7 +637,7 @@ void PlayStats_ShutdownStub(void) {
 #include "game/types/BackupData.h"
 #include "game/PCBCheck.h"
 extern char g_operationClock[];
-extern unsigned char ServiceButtonExtra_Get(void);
+#include "game/BootDispatcher.h"
 
 void PlayStats_LoadOrInitForBoot(void) {
     PlayStats_CopyStatsBlock((PlayStatsBlock *)&g_playStats, (const PlayStatsBlock *)&g_backupData.stats);
