@@ -3307,3 +3307,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): CHARA_* case labels in the per-character switches of Item.c (KartCharacterParam etc.) and DrawEffectKartFx.
 2026-12-25 (lane 1): clCGameKP KPCourseData koopaA/koopaB are koopaWaitMin/koopaWaitMax; s_defaultCourse is a KPCourseData (KPDefaultCourse removed).
 2026-12-25 (lane 1): DKCourseData {nokoSpeed, targetCount} and KPCourseData (moved from clCGameKP.cpp) live in game/MiniGame.h; MiniGame.c's MiniGameDKParams/MiniGameKPParams are those types; clCGameDK and ResultFx read the DK record through it.
+2026-12-25 (lane 1): RIRivalInfo (RivalRun) moved to game/MiniGame.h; it is the RB course record (MiniGame.c's MiniGameRBParams removed).

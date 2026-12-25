@@ -25,20 +25,9 @@ extern "C" {
 #include "game/types/RRPathFollower.h"
 #include "game/types/KartDriver.h"
 
+#include "game/MiniGame.h"
+
 /* rival driver block (built by RivalRun_RivalInit) */
-/* A rival's tuning, one per course (RIRival::RIRival copies the two
- * timers; the rival AI reads the rest). */
-typedef struct RIRivalInfo {
-    int holdFrames;     /* 0x00 */
-    float driftBoost;   /* 0x04: > 0 makes the rival a fast one */
-    float accelFar;     /* 0x08 */
-    float accelMid;     /* 0x0C */
-    float accelNear;    /* 0x10 */
-    int itemCooldown;   /* 0x14 */
-    int aimFrames;      /* 0x18 */
-    int nearWeight[3];  /* 0x1C */
-    int farWeight[3];   /* 0x28 */
-} RIRivalInfo;
 struct PathManager;
 class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
@@ -724,7 +713,6 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
 #include "game/InputMgr.h"
-#include "game/MiniGame.h"
 #include "game/PathManager.h"
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"

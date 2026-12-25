@@ -22,6 +22,21 @@ typedef struct KPCourseData {
     unsigned char loseShellOnHit; /* 0x10 */
 } KPCourseData;
 
+/* What MiniGame_GetCourseData returns for the RB course: the rival's tuning
+ * (RivalRun: RIRival::RIRival copies the two timers; the rival AI reads the
+ * rest). */
+typedef struct RIRivalInfo {
+    int holdFrames;     /* 0x00 */
+    float driftBoost;   /* 0x04: > 0 makes the rival a fast one */
+    float accelFar;     /* 0x08 */
+    float accelMid;     /* 0x0C */
+    float accelNear;    /* 0x10 */
+    int itemCooldown;   /* 0x14 */
+    int aimFrames;      /* 0x18 */
+    int nearWeight[3];  /* 0x1C */
+    int farWeight[3];   /* 0x28 */
+} RIRivalInfo;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
