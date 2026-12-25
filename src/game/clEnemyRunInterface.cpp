@@ -1163,19 +1163,11 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
 
 /* 0x801ED0E8..0x801ED798 (was PhysicsState_WallCollisionCheck.cpp) */
 
-static inline void SetScaledWallVector(Vec3c &out, float x, float y, float z, float scale) {
-    /* fakematch (component copies): keep the original values live across the
-     * unscaled stores so GC/2.6 gives both copies the target FPR order.
-     * natural: copy the vector, then scale its components in place.
-     * Tried 12-24: `v.Set(x, y, z)` followed by an in-place scale (as a
-     * helper, as operator*=, or `o = v * s` component by component) gives
-     * the corner offset (first use) as in the target; only the push vector
-     * (second use) differs, 11 lines: the target loads and multiplies the
-     * normal in the order x, z, y, the natural form in x, y, z. Building the
-     * vector with its copy constructor moves the first use too; an
-     * operator* returning a new vector is 6 instructions longer. */
-    out.Set(x, y, z);
-    out.Set(x * scale, y * scale, z * scale);
+/* `v` is const itself, not only what it points at: the compiler then keeps the
+ * loads in the order written here. */
+static inline void SetScaledWallVector(Vec3c &out, const Vec3 *const v, float scale) {
+    out.Set(v->x, v->y, v->z);
+    out.x *= scale; out.y *= scale; out.z *= scale;
 }
 
 static inline Vec3c *WallEndpoint(Vec3c &value) {
@@ -1272,7 +1264,7 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
     for (int corner = 0; corner < 4; ++corner) {
         Vec3c scaled;
         const Vec3 &offset = g_enemyRunGroundCorners[corner];
-        SetScaledWallVector(scaled, offset.x, offset.y, offset.z, self->scale);
+        SetScaledWallVector(scaled, &offset, self->scale);
         Vec3c correction;
         Vec3c normal;
         endpoint.x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
@@ -1298,7 +1290,7 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
                 if (corner < 2) force *= 0.5f;
                 else force *= 0.3f;
                 Vec3c push;
-                SetScaledWallVector(push, normal.x, normal.y, normal.z, force);
+                SetScaledWallVector(push, &normal, force);
                 self->collision.x += push.x;
                 self->collision.y += push.y;
                 self->collision.z += push.z;
