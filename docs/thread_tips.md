@@ -12119,3 +12119,12 @@ More from the later passes (12-24 morning):
   the namespace makes `view10::X`, so leave the forward declaration outside;
 - return types count too: about 100 copies returned `void *` where the
   definition returns `T *` (GetInputManager alone 54).
+
+## Unnamed zero-data gap that ends on a 32-byte boundary (lane 1, 2026-12-25)
+
+A .bss / .sbss gap of 1..0x1F bytes that no source names, followed by an
+object at a 32-byte aligned address, is usually that object's alignment:
+declare it `__attribute__((aligned(32)))` and start its unit's split at the
+gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
+later by its storage in the same unit, align the storage (CupRoundTable,
+clYokome). Check with `objdump -h` that the section says `2**5`.
