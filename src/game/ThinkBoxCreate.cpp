@@ -144,18 +144,21 @@ void EnemyParam_GetAux();
 KartDriver *CarObjects_FindByEventType(int, int *);
 }
 #include "game/types/AISystem.h"
-static inline void ResetRecord(AIPairRecord *p) {
-    p->kartId = -1;
-    p->driver = 0;
-    p->rankDifference = 0;
-    p->waypoint = 0;
-    p->catchupTimer = 0;
-    p->catchupDistanceSq = 0.0f;
-    p->nearestKart = -1;
-    p->nearestDriver = 0;
-    p->distanceSquared = 0.0f;
-    p->avoidState = 0;
-    p->avoidTimer = -1;
+static inline void ResetPairRecords()
+{
+    for (int i = 0; i < 8; i++) {
+        g_aiPairRecords[i].kartId = -1;
+        g_aiPairRecords[i].driver = 0;
+        g_aiPairRecords[i].rankDifference = 0;
+        g_aiPairRecords[i].waypoint = 0;
+        g_aiPairRecords[i].catchupTimer = 0;
+        g_aiPairRecords[i].catchupDistanceSq = 0.0f;
+        g_aiPairRecords[i].nearestKart = -1;
+        g_aiPairRecords[i].nearestDriver = 0;
+        g_aiPairRecords[i].distanceSquared = 0.0f;
+        g_aiPairRecords[i].avoidState = 0;
+        g_aiPairRecords[i].avoidTimer = -1;
+    }
 }
 static inline KartTuningEntry *GetSlotTuning(int i) {
     int cup;
@@ -193,7 +196,7 @@ static inline void InitializeSlot(int i, int flag) {
 AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     g_pseudoRandomCounter = 0;
     g_pathSystem = path;
-    for (int i = 0; i < 8; ++i) ResetRecord(&g_aiPairRecords[i]);
+    ResetPairRecords();
     if (g_gameMode != GAMEMODE_TA) {
         g_aiCollisionMgr = coll;
         GetEnemyParam();
@@ -221,57 +224,15 @@ void clEnemyParam_Release();
 #include "game/EnemyItemTable.h"
 }
 
-#pragma opt_propagation off
-/* fakematch (permuter): propagation off, the 0 held in a local and both
- * loops stepped by byte offset. natural: indexed loops over Read_U32 and
- * g_aiPairRecords with propagation on; that swaps the registers of the 0 and
- * -1 constants in the unrolled record reset.
- * Tried 12-24 with propagation on: the indexed loops give the target's code
- * for both loops, controller loop included; what is left is exactly that
- * swap (`li r4, -1; li r3, 0` for the target's `li r4, 0; li r3, -1`, 36
- * lines of stores follow). It does not depend on the first loop's zero, on
- * NULL for the pointers, on an inline around either loop, on a setter
- * taking (-1, 0) as arguments, or on the loop's shape (shared index,
- * unsigned, a pointer stepped beside the index). The constructor's copy of
- * the same reset (ResetRecord above) matches as written. Tried 12-24
- * (lane 3): writing driver before kartId gives the target's registers, and
- * then only the driver store sits one slot early in each of the four
- * unrolled records (8 lines); a `KartDriver *empty` local, a chained
- * `= 0`, a default argument for the -1, a reference parameter or the
- * constructor's ResetRecord give the swap back.
- * 12-25 (400 forms): every field moved to every other place, the 0 or the -1
- * as a local assigned twice, setters taking (0, -1) by value, pointer or
- * reference, the rest of the reset in a helper of its own: the swap, or the
- * driver store early. */
-static inline void ResetRecordSlot(AIPairRecord *p)
-{
-    KartDriver *empty = 0;
-    p->kartId = -1;
-    p->driver = empty;
-    p->rankDifference = 0;
-    p->waypoint = 0;
-    p->catchupTimer = 0;
-    p->catchupDistanceSq = 0.0f;
-    p->nearestKart = -1;
-    p->nearestDriver = 0;
-    p->distanceSquared = 0.0f;
-    p->avoidState = 0;
-    p->avoidTimer = -1;
-}
-
 AISystem::~AISystem()
 {
-    int offset = 7 * sizeof(Read_U32[0]);
-    for (int i = 7; i >= 0; --i, offset -= (int)sizeof(Read_U32[0])) {
-        clEnemyThink **slot = (clEnemyThink **)((char *)&Read_U32 + offset);
-        if (*slot) {
-            delete *slot;
-            *slot = 0;
+    for (int i = 7; i >= 0; i--) {
+        if (Read_U32[i] != 0) {
+            delete Read_U32[i];
+            Read_U32[i] = 0;
         }
     }
-    for (unsigned int offset = 0; offset < sizeof(g_aiPairRecords); offset += sizeof(AIPairRecord)) {
-        ResetRecordSlot((AIPairRecord *)((char *)&g_aiPairRecords + offset));
-    }
+    ResetPairRecords();
     EnemyParam_ReleaseAux();
     EnemyItemTable_ReleaseAux();
     PathFollower_ReleaseAuxAlloc();
@@ -282,7 +243,6 @@ AISystem::~AISystem()
     g_aiCollisionMgr = 0;
     g_pathSystem = 0;
 }
-#pragma opt_propagation reset
 
 /* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
 #include "game/EnemyParamAux.h"

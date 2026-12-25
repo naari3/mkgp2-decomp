@@ -3345,3 +3345,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 2): g_receiptErrorSource is g_receiptPartAtSave: it holds the receipt part still to print at the card save (enum ReceiptPart in game/CardRwResult.h, also the values of g_cardReceiptMode), not an error source.
 2026-12-25 (fable): PlayerData::Reset returns void (it returned a loop pointer only for the match); the rank and result clears in PlayerData::Reset and CardData_InitDefaults are nested loops.
 2026-12-25 (fable): PowItem.c passes its vectors by value; PowItem_SpawnTargetFlash is the kart-bound burst (was written out twice in PowItem_TickActive). Item.h leaves out two prototypes under ITEM_VECS_BY_VALUE.
+2026-12-25 (fable): ThinkBoxCreate.cpp: ResetPairRecords() is the one reset of g_aiPairRecords, used by AISystem's constructor and destructor (was ResetRecord and ResetRecordSlot).

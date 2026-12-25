@@ -7541,13 +7541,24 @@ one such test (a finished unrolled loop's counter compared with its end).
 Open in clRipple's MorphNode constructor; DrawEffectKartFx has the same sign.
 `-opt noschedule` on a copy of the unit shows the source order at once.
 
+## The whole loop in one inline, indexed on the global (12-25 11:50Z, fable thread)
+
+AISystem's destructor needed `#pragma opt_propagation off` and byte offsets,
+because an indexed reset of g_aiPairRecords swapped the registers of 0 and
+-1. It matches plainly when the loop AND the body are one inline without
+parameters that writes `g_aiPairRecords[i].field = ...`. A per-record helper
+taking `&g_aiPairRecords[i]` (400 forms before) does not, nor does the same
+loop written in the destructor. The constructor uses the same inline, so the
+original very likely had one reset function. When two functions of a class
+clear the same table, write the whole clear once and call it from both.
+
 ## The remaining marks by cause (12-25 11:45Z, fable thread)
 
 One mark can fit two rows; it is listed where the last difference is.
 
 | Cause | Marks |
 |---|---|
-| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), PCBCheck (page), RivalRun (search helper), Terrain (height), ThinkBoxCreate (2), TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), clGame |
+| Register allocation (numbering, coalescing, one register too many) | resultscene_shared.h, Sci2Card.h, ItemAliasSprite, NamCamFlow (camera), PCBCheck (page), RivalRun (search helper), Terrain (height), ThinkBoxCreate, TireSprite, TaPassword, clCSSceneCourceAdj, clDNStartDino, clNormal3D (2), clPlaneHitManager, Sprite, THPDec (1), clGame |
 | Instruction order inside a block | DrawEffectKartFx, clRipple (both: the cursor copy comes after the stack addresses), NamCamFlow (label), PCBCheck (record copy), RivalRun (rubber band), Terrain (penetration pairs) |
 | A statement that leaves no code (second scheduling pass) | WarpDashMgr, VolumeCalibration, KartMovement |
 | Block cut inside a long structure copy | CardSave_Tick_CaptureAndStart, Sci2Card_BuildRetryReceiptLine |
