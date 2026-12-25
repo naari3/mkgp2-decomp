@@ -3161,3 +3161,4 @@ callers stay void *.
 2026-12-25 (lane 1): src/game/UISeHelpers.c: 4 file(s) include game/UISeHelpers.h instead of their own copies of its functions' declarations (clCSPartsYNWindow.cpp, clCSSceneCardBrowse.cpp, clMnCardT01.cpp, clMnCardT02.cpp).
 2026-12-25 (lane 1): src/game/ContinueScene.cpp: 1 file(s) include game/ContinueScene.h instead of their own copies of its functions' declarations (clFlowCard.cpp).
 2026-12-25 (lane 1): src/dolphin/gx/GXTransform.c: 2 file(s) include dolphin/gx/GXTransform.h instead of their own copies of its functions' declarations (DbgMenu.cpp, SpriteHandle.cpp).
+2026-12-25 (lane 1): ItemBanner.cpp and CoinChallenge.cpp hold their sprite handles as `int` (clRubBack::sprite, clRubMark::sprites[4], the coin icons[9]) and include game/SpriteHandle.h instead of their own pointer-typed declarations.

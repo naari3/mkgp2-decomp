@@ -6,6 +6,7 @@
  */
 
 #include "game/FlowCountdown.h"
+#include "game/SpriteHandle.h"
 
 extern "C" {
 extern const int kItemBannerResIds[4][2];
@@ -16,16 +17,7 @@ const int kItemBannerResIds[4][2] = {
 const float kItemBannerOffsets[4][2] = {
     { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },
 };
-void *SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(void *sprite);
-void SpriteHandle_SetActiveFlag(void *sprite, int active);
-void SpriteHandle_RecomputeCull(void *sprite);
-void SpriteHandle_SetCornerAlpha(void *sprite, unsigned char alpha);
-void SpriteLayer_SetResource(void *sprite, int id);
-void SpriteHandle_SetPos(void *sprite, float x, float y);
-void SpriteHandle_SetScale(void *sprite, float sx, float sy);
 int ItemAlias_DestToSource(int item, int *out);
-int ReleaseResource(int id);
 }
 
 struct clRubBack {
@@ -33,7 +25,7 @@ struct clRubBack {
     unsigned char active;
     float x;
     float y;
-    void *sprite;
+    int sprite;
     int frame;
     int loop;
     int loops;
@@ -59,7 +51,7 @@ struct clRubMark {
     unsigned char active;
     float x;
     float y;
-    void *sprites[4];
+    int sprites[4];
     int item;
     int kind;
     int frame;
