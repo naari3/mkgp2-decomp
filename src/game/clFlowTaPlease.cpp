@@ -1,4 +1,5 @@
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
@@ -263,7 +264,7 @@ static inline void SetTrackLabels(clFlowTaPlease *self, unsigned int round, int 
 }
 inline void C8SetDigit(Sprite *s, int value, short *digit) { Sprite_SetAnimParam(s,*digit,(short)(value+0x1A9A)); }
 clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
-    SetSyncTarget(0x26);
+    SetSyncTarget(FLOW_TA_PLEASE);
     InputState *input=MenuInput_Get();
     input->enabled=1; input->held=0; input->edge=0;
     sprite=new Sprite(0x9F,0,0);

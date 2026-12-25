@@ -287,11 +287,9 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
 extern unsigned char g_coinChallengeBonusPending[8];
 extern float g_raceTimeRemaining;
-extern class clShadow *g_raceCamera;
-extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObjectLap;
+extern int g_courseObjectLap;
 
 /* Draw */
 #include "game/clDrawManager.h"

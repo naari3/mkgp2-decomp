@@ -7,7 +7,8 @@
 #include "game/types/clInputInterface.h"
 #include "game/RankLog.h"
 extern "C" {
-extern int g_gameMode, g_pendingEnding, g_cc150RaceCount;
+#include "game/RoundResult.h"
+extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
 class clRankLog;
 struct InputManager;
@@ -37,8 +38,8 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     ProcessSystemTick(0);
     PlayStats_EndPlaySession();
     ProcessSystemTick(0);
-    PcbLink_GetInstance()->SetLamp0(1);
-    PcbLink_GetInstance()->SetLamp1(0);
+    clButtonLamp_GetInstance()->SetLamp0(1);
+    clButtonLamp_GetInstance()->SetLamp1(0);
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(0);
     }
@@ -82,7 +83,7 @@ clGameOver::~clGameOver() {
     clRom_PurgeAll();
     SpriteSystem_End(0);
     StrPcb_WaitForState1(StrPcb_GetInstance());
-    PcbLink_GetInstance()->SetLamp0(0);
+    clButtonLamp_GetInstance()->SetLamp0(0);
 }
 
 void clGameOver::Update() {
@@ -105,7 +106,7 @@ void clGameOver::Update() {
             timer = 0;
             state = 2;
             SpriteHandle_SetActiveFlag(handle, 1);
-            PcbLink_GetInstance()->SetLamp0(0);
+            clButtonLamp_GetInstance()->SetLamp0(0);
         }
         break;
     case 2:

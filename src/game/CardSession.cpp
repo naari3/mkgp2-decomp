@@ -86,7 +86,7 @@ void CardSession_RequestEject(void) {
 
 void CardSession_Start(unsigned char force) {
     if (Sci2Card_IsCardInReader()) {
-        if (force || (Sci2Card_GetUnpackStatusCode() != 5 && g_playerData.cardState == CARDVER_CURRENT)) {
+        if (force || (Sci2Card_GetUnpackStatusCode() != CARDREAD_NO_PLAYS && g_playerData.cardState == CARDVER_CURRENT)) {
             g_cardSessionActive = 1;
         }
     }

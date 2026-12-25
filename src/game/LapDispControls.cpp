@@ -1,7 +1,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 extern "C" {
-extern int g_longRoundFlag, g_countdownPhase;
+#include "game/clGame.h"
 #include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
 }

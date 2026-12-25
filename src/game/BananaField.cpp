@@ -1,5 +1,6 @@
 /* clNormal3D and BananaField are C++ classes: declare them before the C part names them. */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/GameIds.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Banana.h"
 #include "game/types/BananaField.h"
@@ -82,7 +83,7 @@ extern "C" {
 #include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
-const Vec g_bananaKartHalfExtents[13] = {
+const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
     { 10.0f, 10.0f, 6.0f }, /* CHARA_MARIO */
     { 10.0f, 10.0f, 6.0f }, /* CHARA_LUIGI */
     { 11.0f, 10.0f, 7.0f }, /* CHARA_WARIO */

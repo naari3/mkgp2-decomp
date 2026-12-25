@@ -4130,6 +4130,10 @@ The copy is the row pointer: the multiply takes `row` BY VALUE and walks it, so 
 
 ## 130. Pointer loads that run between stores through another pointer, and no source form gives it: the unit is built with the wrong compiler version (TornadoEffect_ComposeRenderMatrix, asm -> C 100 %; game/TornadoEffect is GC/2.6)
 
+(12-25: superseded. With the matrix product written with indices the body
+needs none of these shapes; see docs/thread_tips.md, "A copy that is scheduled
+like an `addi`".)
+
 Four passes on this function stayed at 93.75 %. The target's first block reads `e->scale` (three `lfs 0xEC/0xF0/0xF4(r3)`) BETWEEN the sixteen zero stores through `out`, so the loads have no memory edge to the stores. Under GC/1.3.2 about forty source forms were tried (restrict, const, references, `this`, by-value structs, other scalar types, pragmas): only a non-escaping stack local ever gave an edge-free load.
 
 **The cause was not the source.** `game/TornadoEffect.c` had `mw_version` GC/1.3.2 (the default) in configure.py. Compiled with GC/2.6 the same draft went from 93.75 to 96.55 % with one change, `const void *e`:

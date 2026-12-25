@@ -579,17 +579,21 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     return p;
 }
 
-void PlayerData::Construct(int character, int count, int b, int c,
+/* count, clears100, clears150: cups cleared per class (1 the normal rounds,
+ * 2 also the URA rounds), 50cc first; every cleared round grants its reward
+ * item. The 50cc parameter is reused as the loop's count (a local of its own
+ * gets other registers). */
+void PlayerData::Construct(int character, int count, int clears100, int clears150,
     unsigned char freePlay, unsigned char allRare, unsigned char special,
-    int value, int coins, unsigned char allItems) {
+    int wins, int coins, unsigned char allItems) {
     strcpy((char *)this->name, g_defaultPlayerNames[character][isJapanese()]);
-    this->wins = value;
+    this->wins = wins;
     this->coinMilage = coins;
     this->special = special;
     if (freePlay == 1) this->playsLeft = 0;
     if (special == 1) this->playsLeft = 0;
     if (this->special != 1) {
-        int modes[3] = { count, b, c };
+        int modes[3] = { count, clears100, clears150 };
         int cc;
         int mode;
         int cup;

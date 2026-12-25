@@ -283,10 +283,10 @@ void clRsContinueTask::Confirm() {
 void clRsContinueTask::Update() {
     InputState *in = MenuInput_Get();
     if (in->held == 1) {
-        clButtonLamp *mode = PcbLink_GetInstance();
+        clButtonLamp *mode = clButtonLamp_GetInstance();
         mode->mode[0] = 4;
     } else {
-        clButtonLamp *mode = PcbLink_GetInstance();
+        clButtonLamp *mode = clButtonLamp_GetInstance();
         mode->mode[0] = 1;
     }
     switch (this->state) {
@@ -360,8 +360,7 @@ struct clRsContinue00 : clSceneInterface {
 struct ItemDisplay;
 class clRankLog;
 extern "C" {
-extern clRankLog *g_rankLog;
-extern unsigned char g_continueChosen;
+#include "game/clFlow.h"
 
 
 void HSD_StateInvalidate(unsigned int);

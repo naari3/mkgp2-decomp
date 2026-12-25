@@ -32,7 +32,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
         if (!Sci2Card_IsIdleOrExhausted(card)) {
             return 0;
         }
-        if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
+        if (Sci2Card_IsReplyOk(card) == 1) {
             g_cardCmdStep++;
             break;
         }
@@ -51,11 +51,11 @@ unsigned char CardPrintJob_TickFontTransfer(void)
         break;
     case 3:
         if (Sci2Card_IsIdleOrExhausted(card) == 1) {
-            if (!Sci2Card_IsStatusOkNonTerm(card)) {
+            if (!Sci2Card_IsReplyOk(card)) {
                 Sci2Card_SetFailCode();
                 return 1;
             }
-            if (Sci2Card_IsStatus3Zero(card) == 1) {
+            if (Sci2Card_IsCommandDone(card) == 1) {
                 g_printFontPage++;
             }
             g_cardCmdStep = 2;

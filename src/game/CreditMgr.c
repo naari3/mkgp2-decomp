@@ -357,17 +357,17 @@ int CreditMgr_GetCreditCount(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && g_backupData.freeCardBuy == 1) {
+    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
         return 0;
     }
-    if (slot == 3 && g_backupData.freeCardRenew == 1) {
+    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCardRenew == 1) {
         return 0;
     }
-    if (slot == 4 && g_backupData.freeCardRewrite == 1) {
+    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCardRewrite == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
-    if (slot == -1) {
+    if (slot == CREDIT_SLOT_ACTIVE) {
         slot = g_creditActiveSlot;
     }
     g_creditQueriedSlot = slot;
@@ -406,17 +406,17 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && g_backupData.freeCardBuy == 1) {
+    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
         return 0;
     }
-    if (slot == 3 && g_backupData.freeCardRenew == 1) {
+    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCardRenew == 1) {
         return 0;
     }
-    if (slot == 4 && g_backupData.freeCardRewrite == 1) {
+    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCardRewrite == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
-    if (slot == -1) {
+    if (slot == CREDIT_SLOT_ACTIVE) {
         slot = g_creditActiveSlot;
     }
     g_creditQueriedSlot = slot;

@@ -5,6 +5,7 @@
  */
 #include "game/PathFollowerPrivate.h"
 #include "game/GameIds.h"
+#include "game/ThinkBoxCreate.h"
 #include "game/types/AIPairRecord.h"
 
 extern "C" {
@@ -47,9 +48,9 @@ void PathFollower::AdvanceWaypoint() {
     Waypoint_Advance(this->cursor.get());
 }
 extern "C" {
-extern int g_gameMode, g_totalLaps;
+#include "game/clGame.h"
+extern int g_totalLaps;
 extern const int g_pathFollowerCooldown;
-extern AIPairRecord g_aiPairRecords[];
 int PathRule_FindNext(int, int);
 int PathRule_GetKind(int);
 int PathRule_GetPath(int);

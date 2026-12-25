@@ -365,8 +365,6 @@ static inline unsigned char DriftFlag(ItemEffectBus *state) {
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
-extern const DispatchFlames g_noDispatchFlames;
-
 extern void KartFx_HornBlastTick(DrawEffect *effect);
 
 extern void KartFx_DriftPuffTick(DrawEffect *effect);
@@ -466,7 +464,7 @@ extern float Mtx44_GetPitchOfNegX_Lean(float m[4][4]);
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
+static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 
@@ -477,7 +475,7 @@ extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
+static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 
@@ -486,7 +484,7 @@ extern float Item_ProbeLateralGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeLateralGroundPitch(&a0, a1, a2, a3); }
+static inline float Item_ProbeLateralGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 
@@ -3184,7 +3182,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     }
     if (payload->landDelay) --payload->landDelay;
     if (enabled) {
-        DispatchFlames flames = g_noDispatchFlames;
+        DispatchFlames flames = {0, 0};
         if ((motion->mask & 0x20ULL) != 0) {
             switch (motion->actionMode) {
             case 0: flames.side[0] = 1; flames.side[1] = 1; break;

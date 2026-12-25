@@ -86,7 +86,7 @@ struct MileageEntry {
 /* clFlowNamcam (0x801C5E00)                                          */
 /* ------------------------------------------------------------------ */
 /* Per-character (title, icon) animation ids, then the mileage frames. */
-static short mileageCharacter[13][2] = {
+static short mileageCharacter[CHARA_COUNT][2] = {
     {0x1cb7,0xc32}, /* CHARA_MARIO */
     {0x1cb8,0xc33}, /* CHARA_LUIGI */
     {0x1cc1,0xc3c}, /* CHARA_WARIO */
@@ -109,7 +109,7 @@ static MileageEntry mileageEntries[10] = {
 };
 
 clFlowNamcam::clFlowNamcam() {
-    SetSyncTarget(0x13); PreloadResource(0x18dd);
+    SetSyncTarget(FLOW_NAMCAM); PreloadResource(0x18dd);
     for(int i=0;i<11;i++) available[i]=0;
     available[0]=1;
     if(GetCoinMilage(&g_playerData)<mileageEntries[0].miles) available[rand()%10+1]=1;
@@ -152,8 +152,8 @@ clFlowNamcam::clFlowNamcam() {
     unsigned char allow=1;
     if(g_gameMode != GAMEMODE_VS && !g_playerData.camera) allow=0;
     if(!allow || !GetVBlankFlag() || VBlankValue_Get() == 1) {
-        if(g_gameMode == GAMEMODE_GP) next=0x15;
-        else if(g_gameMode == GAMEMODE_TA) next=0x17;
+        if(g_gameMode == GAMEMODE_GP) next=FLOW_CUP;
+        else if(g_gameMode == GAMEMODE_TA) next=FLOW_COURSE;
         skip=1; prompt=0; ticks=0xd2;
     } else {
         skip=0;
@@ -436,9 +436,9 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         }
         g_consecutiveWinsTier = self->selection;
         if (g_gameMode == GAMEMODE_GP) {
-            self->next = 0x15;
+            self->next = FLOW_CUP;
         } else if (g_gameMode == GAMEMODE_TA) {
-            self->next = 0x17;
+            self->next = FLOW_COURSE;
         }
         self->ticks = 0x50;
         return -1;

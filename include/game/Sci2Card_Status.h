@@ -21,7 +21,7 @@ unsigned char Sci2Card_IsCardUnusable(struct Sci2Card *card);
 unsigned char Sci2Card_IsCardJam(struct Sci2Card *card);
 unsigned char Sci2Card_IsWriteError(struct Sci2Card *card);
 unsigned char Sci2Card_IsCardEmpty(struct Sci2Card *);
-unsigned char Sci2Card_IsStatusOkNonTerm(struct Sci2Card *card);
+unsigned char Sci2Card_IsReplyOk(struct Sci2Card *card);
 void Sci2Card_ResetRetryCount(struct Sci2Card *card);
 unsigned char Sci2Card_SendCmdRetry(struct Sci2Card *, int);
 unsigned char Sci2Card_SendCmdSpace(struct Sci2Card *self);

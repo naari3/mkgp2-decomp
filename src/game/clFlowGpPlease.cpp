@@ -11,6 +11,7 @@
  *   the RTTI names in the target's order (clMenuNode before clItemInfoNode).
  */
 #include <list>
+#include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 #include "game/clFlowCourse.h"
 #include "game/FlowCardCheckScene.h"
@@ -60,7 +61,7 @@ public:
 };
 
 clFlowGpPlease::clFlowGpPlease() {
-    SetSyncTarget(37);
+    SetSyncTarget(FLOW_GP_PLEASE);
     active = 0; timer = 0; next = -1;
     SetupBgSprites(0);
     MenuInput_SetEnabled(1);
@@ -195,7 +196,7 @@ int clFlowGpPlease::Poll() {
         RaceSlot_SetItemSlotByte(slot, 2, g_roundItemChoices[2]);
         g_rendererGateFlag = 1;
         g_playerData.variant = g_characterId;
-        next = 42;
+        next = FLOW_FINISHED;
         MenuInput_SetEnabled(0);
     }
     return next;

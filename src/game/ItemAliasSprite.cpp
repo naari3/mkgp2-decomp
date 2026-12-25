@@ -198,7 +198,6 @@ unsigned char ItemUnlock_Contains(int id)
 #include "game/types/ItemDescriptor.h"
 #include "game/BootDispatcher.h"
 
-extern unsigned int g_itemIdToIndexTable[0x148];
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
  * path for a key. */
 extern const char *ItemRes_LookupDatPathByKey(int key);

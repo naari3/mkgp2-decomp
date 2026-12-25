@@ -14,7 +14,7 @@ struct clCardPrinterChecker : clInterface {
         PrintObject *self=this;
         Sci2Card *card = Sci2Card_Singleton_Get();
         if (!Sci2Card_IsIdleOrExhausted(card)) return 1;
-        if (Sci2Card_IsStatusOkNonTerm(card)==1) {
+        if (Sci2Card_IsReplyOk(card)==1) {
             DebugPrintf(g_printerFontTransferMsg);
             self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepWaitFontTransfer);
             self->started=OSGetTick();

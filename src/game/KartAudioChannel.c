@@ -4,6 +4,7 @@
 #include "game/types/KartAudioChannel.h"
 #include "game/KartAudioChannel.h"
 #include "game/types/SoundSource.h"
+#include "game/GameIds.h"
 #include "game/types/Vec3.h"
 #include "game/BootDispatcher.h"
 #include "game/StrPcbDevice.h"
@@ -27,7 +28,7 @@ typedef struct SurfaceSE {
 
 /* .rodata 0x802EDC70..0x802EDD54 */
 /* per-character voice base */
-const int kCharVoiceSeBase[13] = {
+const int kCharVoiceSeBase[CHARA_COUNT] = {
     0xD7, /* CHARA_MARIO */
     0xEC, /* CHARA_LUIGI */
     0x101, /* CHARA_WARIO */
@@ -457,7 +458,7 @@ void SoundObj_PlaySE(KartAudioChannel *self, int ofs)
 
     if (self->voicesOn != 0) {
         se = ofs + kCharVoiceSeBase[self->charId];
-        if (isJapanese() == 1 && self->charId == 10 && ofs == 0) {
+        if (isJapanese() == 1 && self->charId == CHARA_BLINKY && ofs == 0) {
             se = 0x1BF;
         }
         KartAudio_Play(self, se);

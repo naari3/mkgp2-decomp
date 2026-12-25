@@ -7165,6 +7165,20 @@ before), then tools/fix_at_keys.py on the users and a full link:
   copies (game/JObjMtxDirty.h). What is left from the pair count is mostly
   runs whose operands differ per item (ground probes through differently
   named copies, RaceVoice result calls followed by different fields).
+- 08:00Z, globals at 0x801D0000 and up: the local extern lines that a
+  header already declares mostly go (clGame.h, ThinkBoxCreate.h,
+  RoundResult.h, clFlow.h, RankLog.h, ...). Kept on purpose: clFlowItem's
+  `long g_characterId` (int changes ItemSelect_FillRemainingSlots' registers;
+  long in clGame.h breaks clGame.c and three users), clEzTop's
+  `volatile int g_raceCounter` (its text grows without it) and
+  KartChoiceFinish's `signed char GetDisplayBufferIndex()` (clGame.c's int
+  changes its code, so it cannot take clGame.h). GlyphLookup, clMnCardT00/T02,
+  BattleContinueScene and clEnemyRunInterface do not compile with the owning
+  header (FlowScene.h, clMnSetting.h, PathCursor.h clash with their own
+  declarations). g_totalLaps, g_raceTimeRemaining, g_currentLap and
+  g_finalRacePosition sit in .sbss 0x806D1328..0x806D1358, which no unit in
+  splits.txt owns, so they have no owner header yet. The `PcbLink` singleton
+  was clButtonLamp's (clButtonLamp_GetInstance / g_buttonLamp now).
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
@@ -7234,6 +7248,22 @@ car.cpp three hand-made copies of "take the running item off the kart"
 
 An unmarked file that writes the same block out several times is worth the
 same try: the two hit handlers lost about 120 lines.
+
+## A copy that is scheduled like an `addi`
+
+When the target copies a pointer with `mr` but issues it where an address
+computation would go, the copy is the start value the compiler makes for a
+strength-reduced index, not a copy in the source. Write the loop body with
+plain indices (`m[i][0] * right[j]`) instead of a cursor that is advanced by
+hand, and call it through a pointer to the matrix. In clEnemyThink.cpp that
+replaced two `ptr | ptr` expressions that only imitated the instruction.
+
+The same change took the body of `TornadoEffect_ComposeRenderMatrix` out of an
+`always_inline` helper with pointer locals and an extra inline level: with the
+three products indexed, the body written in place is right except for two
+register swaps, and those went away with an inline getter for the item bus and
+the rotation matrix set in one inline (`TE_MtxRotationZ`). So: index first,
+then try declaration orders and small getters for what is left.
 
 ## Score every caller of a helper at once
 

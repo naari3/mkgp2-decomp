@@ -154,7 +154,6 @@ struct AttractJoinState {
     int next;
 };
 extern "C" {
-extern unsigned int g_pcbCreditChanged;
 void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();
 int AttractJoin_Poll(void *figure) {

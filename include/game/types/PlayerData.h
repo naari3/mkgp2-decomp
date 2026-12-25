@@ -68,9 +68,9 @@ struct PlayerData {
 #ifdef __cplusplus
     void MarkCourseCompleted();
     void MarkCourseVisited();
-    void Construct(int character, int count, int b, int c,
+    void Construct(int character, int count, int clears100, int clears150,
                    unsigned char freePlay, unsigned char allRare, unsigned char special,
-                   int value, int coins, unsigned char allItems);
+                   int wins, int coins, unsigned char allItems);
     void RefreshAllCupsComplete();
     void RecordRoundClear(int cup, int round, unsigned char update);
     void SetMissGp();

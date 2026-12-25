@@ -1151,6 +1151,7 @@ game/DrawEffectKartFx.c:
 	.data       start:0x8041A1B8 end:0x8041A398
 	.sbss       start:0x806D14B8 end:0x806D14C0
 	.sdata2     start:0x806D51A0 end:0x806D51BC
+	.sbss2      start:0x806DCF30 end:0x806DCF38
 
 game/autodata/sdata2_806D51BC.c:
 	.sdata2     start:0x806D51BC end:0x806D52E0

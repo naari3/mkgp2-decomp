@@ -698,7 +698,7 @@ int PCBComm_ComputeSyncState(void)
     }
     if ((int)out->scene == 26 && out->commonItem == -1) {
         CardPointers cards = { 0, 0, 0, 0 };
-        u8 usedCharacters[13];
+        u8 usedCharacters[CHARA_COUNT];
         CardRow* card = (CardRow *)g_pcbCardSnapshots;
         firstPeer = g_pcbLinkSlots;
         peer = firstPeer;
@@ -720,10 +720,10 @@ int PCBComm_ComputeSyncState(void)
             }
         }
         characterCount = 0;
-        for (i = 0; i < 13; ++i) usedCharacters[i] = 0;
+        for (i = 0; i < CHARA_COUNT; ++i) usedCharacters[i] = 0;
         MarkUsedCharacters(firstPeer, usedCharacters, g_localPcbRole);
         do {
-            int character = rand() % 13;
+            int character = rand() % CHARA_COUNT;
             if (usedCharacters[character] == 0) {
                 usedCharacters[character] = 1;
                 out->randomCharacter[characterCount++] = character;

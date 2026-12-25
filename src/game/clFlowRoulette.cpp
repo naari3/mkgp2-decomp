@@ -142,7 +142,7 @@ static inline void StopRoll(RandomState *roll) {
 clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
 {
     int i, j, character;
-    SetSyncTarget(0x22);
+    SetSyncTarget(FLOW_ROULETTE);
     for (i = 0; i < 3; ++i)
         for (j = 0; j < 4; ++j) textures[i][j] = 0;
     for (i = 0; i < 3; ++i) {
@@ -315,6 +315,8 @@ int clFlowRoulette::Update() {
             SetRumbleOutput(0, 1);
         }
     }
+    /* Both loops walk the object four bytes at a time; written as this->random[i]
+     * and this->groups[i] they compile differently (tried 2026-12-25). */
     for (i = 0, cursor = this; i < 3; ++i, cursor = (clFlowRoulette *)((char *)cursor + 4)) {
         RandomState *roll = cursor->random[0];
         int item, value;
@@ -421,8 +423,8 @@ int clFlowRoulette::Decide() {
             SpriteHandle_SetCornerAlpha(this->sprite[0],0);
         } else if(this->countdown==0) {
             SetRumbleOutput(0,0);
-            if(g_gameMode==GAMEMODE_GP) this->result=37;
-            else this->result=39;
+            if(g_gameMode==GAMEMODE_GP) this->result=FLOW_GP_PLEASE;
+            else this->result=FLOW_BT_PLEASE;
         }
         if(this->countdown<=170 && this->countdown>=160) {
             unsigned char alpha=(int)(255.0f*(1.0f-(float)(this->countdown-160)/10.0f));

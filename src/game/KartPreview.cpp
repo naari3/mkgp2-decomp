@@ -390,7 +390,7 @@ const int g_kartPreviewAnimIds[4] = {0, 5, 42, 43};
 #define sKPHidden18 "cart_punk_tire_rl_joint"
 #define sKPHidden19 "cart_punk_tire_rr_joint"
 /* Character name stems of the preview model files (.data). */
-char *g_kartPreviewCharaNames[13] = {
+char *g_kartPreviewCharaNames[CHARA_COUNT] = {
     "mario",
     "luigi",
     "wario",

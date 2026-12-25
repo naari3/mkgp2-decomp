@@ -14,9 +14,9 @@ unsigned char Sci2Card_WaitPingStatus(void)
     if (!Sci2Card_IsIdleOrExhausted(card)) {
         return 0;
     }
-    if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
+    if (Sci2Card_IsReplyOk(card) == 1) {
         g_cardPrintErrorCode = CARDRW_OK;
-        g_cardUnpackStatus = 0;
+        g_cardUnpackStatus = CARDREAD_NONE;
         if (Sci2Card_IsNoCard(card) == 1) {
             g_cardInReader = 0;
         } else if (Sci2Card_IsCardInside(card) == 1) {

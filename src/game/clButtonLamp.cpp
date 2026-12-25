@@ -1,7 +1,7 @@
 /*
  * The button lamps (clButtonLamp, types/clButtonLamp.h), 0x801DABFC..
  * 0x801DAF38: StatusOutput_Update (steady and blinking modes), then the
- * singleton g_pcbLink's PcbLink_Destroy and PcbLink_GetInstance, which end
+ * singleton g_buttonLamp's clButtonLamp_Destroy and clButtonLamp_GetInstance, which end
  * the unit.
  */
 extern "C" {
@@ -81,10 +81,10 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
 
 
 
-extern "C" { clButtonLamp *g_pcbLink; }
+extern "C" { clButtonLamp *g_buttonLamp; }
 
 /* The destructor (expanded here): lamps off, then the "_dt" message. */
-static inline void DeletePcbLink(void *p) {
+static inline void DeleteButtonLamp(void *p) {
     if (p != 0) {
         if (StrPcb_GetInstance() != 0) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 0xC);
@@ -94,16 +94,16 @@ static inline void DeletePcbLink(void *p) {
     }
 }
 
-extern "C" void PcbLink_Destroy(void) {
-    if (g_pcbLink != 0) {
-        DeletePcbLink(g_pcbLink);
-        g_pcbLink = 0;
+extern "C" void clButtonLamp_Destroy(void) {
+    if (g_buttonLamp != 0) {
+        DeleteButtonLamp(g_buttonLamp);
+        g_buttonLamp = 0;
     }
 }
 
-extern "C" clButtonLamp *PcbLink_GetInstance(void) {
-    if (g_pcbLink == 0) {
-        g_pcbLink = new clButtonLamp;
+extern "C" clButtonLamp *clButtonLamp_GetInstance(void) {
+    if (g_buttonLamp == 0) {
+        g_buttonLamp = new clButtonLamp;
     }
-    return g_pcbLink;
+    return g_buttonLamp;
 }
