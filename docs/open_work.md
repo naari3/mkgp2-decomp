@@ -918,8 +918,7 @@ is.
   only ever set (SetCourseParams_data_806CF10C, BtMode_Init_*, VSMode_Init_*,
   NamCam_GetImageHandle_bss_806D1074, DMAChannelManager_Init_data_806CEF20,
   DemoFlow_ResetTwoFlags_bss_806D14A4, the TornadoEffect_bss_806D10A8
-  counter); objects only a static initializer sets (clFlowCard_bss_806D1860..
-  186C, clCSSceneAccoladeTA_bss_806D1A68..1A74); hand-built type_info of the
+  counter); hand-built type_info of the
   stand-in view classes (*_RTTI_*, whose real class names are not known);
   tables kept for their bytes (sUnusedDefs_803733D8, BootDispatcher's three,
   the autodata remnants in "Data left in src/game/autodata").

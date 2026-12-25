@@ -61,14 +61,18 @@ static const int sItemPoolNamco[5] = {
     ITEM_POWER_ESA, ITEM_PIKOPIKO_HAMMER, ITEM_RARRY_X, ITEM_FAIRY,
     ITEM_BOSS_GARAGA,
 };
-static const int CardSaveData_Parser_rodata_8031587C[44] = {
+/* Alias item ids (g_itemAliasTable's third column), nearly all of them the
+ * aliases of the normal pool's items in that pool's order (the first is
+ * RARRY_X's alias; 0x9F and 0x5E are plain ids). The six-entry table below
+ * holds the aliases of the Namco pool's items. */
+static const int sItemPoolNormalAlias[44] = {
     256, 169, 172, 176, 173, 174, 175, 185, 159, 160,
     161, 178, 179, 168, 180, 192, 181, 205, 177, 204,
     163, 186, 187, 189, 203, 182, 166, 162, 184, 190,
     191, 183, 170, 167, 197, 199, 200, 188, 196, 201,
     202, 194, 198, 94
 };
-static const int CardSaveData_Parser_rodata_8031592C[6] = {
+static const int sItemPoolNamcoAlias[6] = {
     258, 252, 254, 253, 257, 254
 };
 static const int sItemPoolTripleA[6] = {
@@ -83,11 +87,11 @@ static const int sItemPoolTripleB[6] = {
 static const struct CardPoolItemLists { int gold[3]; struct { const void *items; int count; } lists[7]; } sItemPoolLists = {
     {ITEM_GOLD_KOURA, ITEM_GOLD_BANANA, ITEM_GOLD_TARAI}, {
         {sItemPoolNormal, 61},
-        {CardSaveData_Parser_rodata_8031587C, 44},
+        {sItemPoolNormalAlias, 44},
         {sItemPoolTripleA, 6},
         {sItemPoolTripleB, 6},
         {sItemPoolNamco, 5},
-        {CardSaveData_Parser_rodata_8031592C, 6},
+        {sItemPoolNamcoAlias, 6},
         {&sItemPoolLists, 3},
     }
 };

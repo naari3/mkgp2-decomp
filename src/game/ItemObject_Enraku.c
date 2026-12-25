@@ -59,8 +59,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &w->anchor);
-        w->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
         Enraku_KillSmoke(w);
         self->step++;
     case ITEM_STEP_RUN:
@@ -110,10 +109,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
         break;
     }
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    self->sprite.alpha -= 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        Item_Finish(self);
-    }
+    Item_FadeOut(self, 0.1f);
 }
 
 static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
@@ -130,10 +126,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
     self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
     Item_DecayVelocityScalar(self, 2.0f);
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-        }
+        Item_FadeOut(self, 0.05f);
     }
 }
 
@@ -160,10 +153,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
-                Item_NextStep(self);
+                Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);
                 break;
             case 2:
                 w->launch = 0;
@@ -206,8 +196,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            w->timers[1] = 5;
+            Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
@@ -231,14 +220,14 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed != 0) {
                 Item_HitOff(self);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 Item_React(self, 8);
                 return;
             }
@@ -287,8 +276,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x44);
         self->sprite.flags = 4;
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Enraku_State1_Held(self, w);
         break;
@@ -333,10 +321,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
                 break;
             }
             Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                Item_Finish(self);
-            }
+            Item_FadeOut(self, 0.1f);
             break;
         }
         break;

@@ -42,8 +42,7 @@ static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &state->anchor);
-        state->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &state->anchor, &state->timers[0], 30);
         item->step++;
     case ITEM_STEP_RUN:
     default:
@@ -64,7 +63,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
     else item->sprite.animated = 1;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(item);
         if (item->kind == ITEM_TARAI) state->u00.count = 1;
         else state->u00.count = 3;
         Item_NextStep(item);
@@ -233,14 +232,10 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             }
             switch (state->launch) {
             case 1:
-                item->sprite.animated = 1;
-                state->launch = 0;
-                Item_DetachAndLaunch(item, 5.0f, 0.0f, &state->anchor);
-                Item_NextStep(item);
+                Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
             case 2:
-                state->launch = 0;
-                Item_Finish(item);
+                Item_Discard(item, &state->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
@@ -360,8 +355,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
     case ITEM_STATE_SPAWN:
         if (item->kind == ITEM_TARAI) SpriteSlot_InitNonLoop(&item->sprite, 0x3d);
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
-        item->hitPriority = 3;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         MukadeItem_TickHeldOrSnake_3839(item, state);
         break;

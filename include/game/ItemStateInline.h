@@ -42,4 +42,12 @@ static inline void Item_StartActive(ItemObject *item)
     Item_SetState(item, ITEM_STATE_ACTIVE);
 }
 
+/* Leave the setup state with hit priority `priority` (see
+ * ItemObject::hitPriority). */
+static inline void Item_StartActiveWithPriority(ItemObject *item, int priority)
+{
+    item->hitPriority = priority;
+    Item_StartActive(item);
+}
+
 #endif /* GAME_ITEMSTATEINLINE_H */

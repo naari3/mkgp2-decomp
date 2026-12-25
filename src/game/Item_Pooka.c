@@ -50,8 +50,7 @@ static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         sub->u18.scaleRatio = self->scale / sub->u14.size;
         self->step++;
     case ITEM_STEP_RUN:
@@ -143,14 +142,10 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
@@ -218,8 +213,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -231,7 +225,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 Item_React(self, 4);
                 return;
             }
@@ -240,7 +234,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 7);
             return;
         }

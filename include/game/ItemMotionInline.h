@@ -13,11 +13,18 @@ extern "C" {
 extern int g_ccClass;
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
 float Vec3_ToYaw(const Vec *v);
+void GetSpawnPosition(Vec *out, float x, float y, float z);
 void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 void ItemTracker_SetTrackPhase(struct ItemObject *self, int phase);
 #ifdef __cplusplus
 }
 #endif
+
+/* Stop the item: zero velocity (GetSpawnPosition sets a vector). */
+static inline void Item_Stop(ItemObject *item)
+{
+    GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+}
 
 /* Move the item by one frame of its velocity. */
 static inline void Item_Move(ItemObject *item)
@@ -46,6 +53,14 @@ static inline void Item_FaceVelocityOffTrack(ItemObject *item)
 {
     item->rotation.y = Vec3_ToYaw(&item->velocity);
     ItemTracker_SetTrackPhase(item, 0);
+}
+
+/* Face the velocity, off the track, for `frames` frames counted down in
+ * `*timer` (the tick puts the item back on the track when it runs out). */
+static inline void Item_FlyFreeFor(ItemObject *item, unsigned int *timer, unsigned int frames)
+{
+    Item_FaceVelocityOffTrack(item);
+    *timer = frames;
 }
 
 /* The item was struck: take the hit's push, then throw it up keeping

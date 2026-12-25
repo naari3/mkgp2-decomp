@@ -32,8 +32,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 1);
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -157,10 +156,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
             case 2:
                 Item_Finish(self);
@@ -230,8 +226,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             apVel = self->velocity;
             apPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -286,8 +281,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x73);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
         break;

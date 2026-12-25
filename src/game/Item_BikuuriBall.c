@@ -30,8 +30,7 @@ static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -74,10 +73,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 1.0f, -0.034906577f, 0);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 1.0f, -0.034906577f, 0);
                 break;
             case 2:
                 Item_Finish(self);
@@ -117,7 +113,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             Item_HitOffKeepTarget(self, &sub->target);
             if (collision != 4) {
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 Item_React(self, 0);
                 return;
             }
@@ -140,7 +136,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((int)self->hitSource == 1) {
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 Item_React(self, 4);
                 return;
             }
@@ -148,12 +144,12 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_HitOffAndReact(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_HitOffAndReact(self, 8);
             return;
         }
@@ -192,8 +188,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x74);
         Item_StartSpriteAnim(self, 3);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_BikuuriBall_HeldThrown(self, sub);
         break;

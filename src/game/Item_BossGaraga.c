@@ -51,8 +51,7 @@ static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -236,7 +235,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             Mtx44_GetTranslation_RowMajor(&kpos, KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
             Vec3_Copy(&sub->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         self->step++;
     case ITEM_STEP_RUN:
@@ -315,14 +314,10 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
@@ -364,8 +359,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
@@ -418,8 +412,7 @@ void Item_Tick_BossGaraga(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x6A);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_BossGaraga_HeldThrown(self, sub);
         break;

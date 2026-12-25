@@ -42,17 +42,24 @@ void DrawResultSprite(int layer, float x, float y, float alpha, int resource, in
 #include "src/game/clCSSceneAccoladeTA_rodata.inc"
 
 /* Start-up values (the unit's static initializer, 0x8021ED1C). The array is
- * the first object of the unit's .data. */
+ * the first object of the unit's .data. This unit has its own copy of the
+ * name entry keyboard that clFlowCard.cpp uses (g_flowCardKeys*,
+ * g_kanaMarkTables): the eight key rows, the four mark-row pointers that only
+ * the initializer sets, and the per-mode {chars, dakuten, handakuten} table. */
 extern "C" {
-extern const unsigned int lbl_806DB018, lbl_806DB01C, lbl_806DB020, lbl_806DB024;
-extern const unsigned int lbl_806DB028, lbl_806DB02C, lbl_806DB030, lbl_806DB034;
-unsigned int clCSSceneAccoladeTA_bss_806D1A68 = lbl_806DB030;
-unsigned int clCSSceneAccoladeTA_bss_806D1A6C = lbl_806DB030;
-unsigned int clCSSceneAccoladeTA_bss_806D1A70 = lbl_806DB034;
-unsigned int clCSSceneAccoladeTA_bss_806D1A74 = lbl_806DB034;
-unsigned int clCSSceneAccoladeTA_data_804EDD50[12] = {
-    lbl_806DB018, lbl_806DB01C, lbl_806DB020, lbl_806DB024, lbl_806DB028, lbl_806DB02C,
-    lbl_806DB030, lbl_806DB030, lbl_806DB030, lbl_806DB034, lbl_806DB034, lbl_806DB034,
+extern const unsigned int g_accoladeKeysHiraganaPtr, g_accoladeKeysHiraganaDakutenPtr;
+extern const unsigned int g_accoladeKeysHiraganaHandakutenPtr, g_accoladeKeysKatakanaPtr;
+extern const unsigned int g_accoladeKeysKatakanaDakutenPtr, g_accoladeKeysKatakanaHandakutenPtr;
+extern const unsigned int g_accoladeKeysUpperPtr, g_accoladeKeysLowerPtr;
+unsigned int g_accoladeKeysUpperDakutenPtr = g_accoladeKeysUpperPtr;
+unsigned int g_accoladeKeysUpperHandakutenPtr = g_accoladeKeysUpperPtr;
+unsigned int g_accoladeKeysLowerDakutenPtr = g_accoladeKeysLowerPtr;
+unsigned int g_accoladeKeysLowerHandakutenPtr = g_accoladeKeysLowerPtr;
+unsigned int g_accoladeKanaMarkTables[12] = {
+    g_accoladeKeysHiraganaPtr, g_accoladeKeysHiraganaDakutenPtr, g_accoladeKeysHiraganaHandakutenPtr,
+    g_accoladeKeysKatakanaPtr, g_accoladeKeysKatakanaDakutenPtr, g_accoladeKeysKatakanaHandakutenPtr,
+    g_accoladeKeysUpperPtr, g_accoladeKeysUpperPtr, g_accoladeKeysUpperPtr,
+    g_accoladeKeysLowerPtr, g_accoladeKeysLowerPtr, g_accoladeKeysLowerPtr,
 };
 }
 

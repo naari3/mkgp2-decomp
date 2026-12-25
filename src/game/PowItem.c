@@ -140,7 +140,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
                                           KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
             Vec3_Copy(&sub->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         self->step++;
         break;
@@ -253,8 +253,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 Item_NextStep(self);
                 break;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 break;
             }
             break;
@@ -297,8 +296,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 velA = self->velocity;
                 posA = self->position;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &posA, &velA);
-                Item_FaceVelocityOffTrack(self);
-                sub->timers[2] = 5;
+                Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
             if (hit == 1) {
@@ -485,7 +483,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             if (0.0f < excess) {
                 Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity, &self->velocity);
             } else {
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 self->subStep = 4;
             }
             break;
@@ -532,8 +530,7 @@ void PowItem_Update(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x4c);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.matrixEnabled = 1;
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         PowItem_TickActive(self, sub);

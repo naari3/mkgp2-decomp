@@ -66,8 +66,7 @@ static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -112,7 +111,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         sub->u14.t = 0.0f;
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
         Mtx44_Inverse_GaussJordan(m, m);
@@ -234,8 +233,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
-        Item_FaceVelocityOffTrack(self);
-        sub->timers[1] = 5;
+        Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -311,8 +309,7 @@ void Item_Tick_Kamen(ItemObject *self)
             break;
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -333,8 +330,7 @@ void Item_Tick_Kamen(ItemObject *self)
                     Item_NextStep(self);
                     break;
                 case 2:
-                    sub->launch = 0;
-                    Item_Finish(self);
+                    Item_Discard(self, &sub->launch);
                     break;
                 default:
                     Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));

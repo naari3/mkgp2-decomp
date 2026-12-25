@@ -149,14 +149,10 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &w->launchPos);
-                Item_NextStep(self);
+                Item_Throw(self, &w->launch, 5.0f, -0.17453289f, &w->launchPos);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, 12));
@@ -216,7 +212,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         }
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             KuppaShell_StopRollSE(w);
             Item_React(self, 4);
             return;
@@ -229,7 +225,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 Item_BounceOffWall(0.5f, 0.0f, self, n, 0xCB, 3);
             } else {
                 Item_HitOff(self);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 KuppaShell_StopRollSE(w);
                 Item_React(self, 7);
                 return;
@@ -304,8 +300,7 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x45);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 4;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         KuppaShell_State1_Held(self, w);
         break;

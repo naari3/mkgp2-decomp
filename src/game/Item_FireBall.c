@@ -86,8 +86,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &w->anchor);
-        w->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
         Item_FireBall_SpawnHitFlash(self, w, 6, 0.0f);
         self->step++;
     case ITEM_STEP_RUN:
@@ -185,8 +184,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 Item_NextStep(self);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));
@@ -296,12 +294,12 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
-                        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                        Item_Stop(self);
                         self->subStep = 2;
                         return;
                     }
                 } else {
-                    GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                    Item_Stop(self);
                     Item_HitOffAndReact(self, 7);
                     return;
                 }
@@ -320,7 +318,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
                         Vec3_Copy(&w->anchor, &self->velocity);
-                        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                        Item_Stop(self);
                         self->subStep = 2;
                         return;
                     }

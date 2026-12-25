@@ -87,8 +87,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 self->subStep = 0;
                 break;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 break;
             }
             break;

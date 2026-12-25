@@ -317,7 +317,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
             Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             Vec3_Copy(&w->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         Item_StartSpriteAnim(self, 0);
         self->step++;
@@ -392,14 +392,10 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &w->offset);
-                Item_NextStep(self);
+                Item_Throw(self, &w->launch, 5.0f, 0.0f, &w->offset);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->offset, KartDriver_GetJointByIdx(w->driver, 0xC));
@@ -445,8 +441,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             w->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            w->timers[1] = 5;
+            Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
@@ -530,8 +525,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x5D);
         self->sprite.flags = 4;
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;

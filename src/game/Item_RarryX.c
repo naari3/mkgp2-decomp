@@ -73,8 +73,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         self->kind = 0x62;
         SpriteSlot_InitLoop(&self->sprite, 0x61);
         w->active = 1;
-        self->hitPriority = 1;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 1);
         ItemHitRegistry_AddEntry(self);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -152,8 +151,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         case 6:
             switch (self->step) {
             case ITEM_STEP_SETUP:
-                Item_BeginOrbitHitter(self, &w->anchor);
-                w->timers[0] = 30;
+                Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
                 self->step++;
             case ITEM_STEP_RUN:
                 break;
@@ -223,8 +221,7 @@ void Item_Tick_RarryX(ItemObject *self)
                 Item_SetStep(self, 1);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;

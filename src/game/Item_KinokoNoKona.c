@@ -28,8 +28,7 @@ static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &w->anchor);
-        w->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -74,10 +73,7 @@ static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
         break;
     }
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    self->sprite.alpha -= 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        Item_Finish(self);
-    }
+    Item_FadeOut(self, 0.1f);
 }
 
 static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w)
@@ -93,10 +89,7 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w)
     self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
     Item_DecayVelocityScalar(self, 2.0f);
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-        }
+        Item_FadeOut(self, 0.05f);
     }
 }
 
@@ -177,8 +170,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
@@ -202,14 +194,14 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 7);
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
                 Item_HitOff(self);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 Item_React(self, 8);
                 return;
             }
@@ -244,8 +236,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x57);
         Item_StartSpriteAnim(self, 8);
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_KinokoNoKona_HeldThrown(self, w);
         break;

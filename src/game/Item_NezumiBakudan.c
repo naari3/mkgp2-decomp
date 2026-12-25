@@ -45,8 +45,7 @@ static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -122,7 +121,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 0);
         return;
     case 3:
@@ -140,7 +139,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     }
     if ((signed char)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         if ((signed char)self->hitSource == 1) {
             Item_React(self, 4);
             return;
@@ -158,7 +157,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     }
     if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         if (w->fx != 0) {
             w->fx->finished = 1;
         }
@@ -196,8 +195,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x8F);
         self->sprite.flags = 4;
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -213,14 +211,10 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
-                    self->sprite.animated = 1;
-                    sub->launch = 0;
-                    Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
-                    Item_NextStep(self);
+                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
                     break;
                 case 2:
-                    sub->launch = 0;
-                    Item_Finish(self);
+                    Item_Discard(self, &sub->launch);
                     break;
                 }
                 break;

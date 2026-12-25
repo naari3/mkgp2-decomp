@@ -57,8 +57,7 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -102,7 +101,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     OJAMAFRAME_ASSERT(self != 0);
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         sub->u14.angle = 0.0f;
         sub->timers[0] = 600;
         sub->timers[1] = 3;
@@ -286,8 +285,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
             sub->fx->driver = sub->driver;
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -307,8 +305,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
                     Item_NextStep(self);
                     break;
                 case 2:
-                    sub->launch = 0;
-                    Item_Finish(self);
+                    Item_Discard(self, &sub->launch);
                     break;
                 default:
                     Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));

@@ -1075,8 +1075,7 @@ C_REGION_BEGIN
  * CW auto-generates them.
  */
 
-extern unsigned int g_displayContext;   // .sbss size 0x8: notice overlay alloc slot
-extern void DisplayContext_Dtor(unsigned int p, int q);
+extern void DisplayContext_Dtor(struct DisplayContext *self, int del);
 
 int BootNotice_CheckEnterCondition(void) {
     if (g_bootPcbCheckDisplay == 0) {
@@ -1126,7 +1125,6 @@ int BootNotice_CheckEnterCondition(void) {
 #include "game/MemoryManager_Alloc.h"
 extern void DisplayContext_Init(REG_ARGS1(void *self));
 
-extern unsigned int g_displayContext;   // .sbss size 0x8: allocated state buffer ptr
 
 /* --- forward decl --- */
 int BootPCBCheck_Init(void);
@@ -1143,9 +1141,9 @@ extern "C" int BootPCBCheck_Init(void) {
         return 0;
     }
     if (g_displayContext == 0) {
-        g_displayContext = (unsigned int)new DisplayContext;
+        g_displayContext = new DisplayContext;
     }
-    g_bootPcbCheckDisplay = (DisplayContext *)g_displayContext;
+    g_bootPcbCheckDisplay = g_displayContext;
     if (g_displayContext == 0) {
         return 0;
     }

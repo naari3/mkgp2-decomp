@@ -131,7 +131,6 @@ unsigned char g_backupBufferCopyEnabled = 1;
 #define SAFE (1.0f / 60.0f)
 extern BootVI HSD_VIData;
 BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
-extern struct DisplayContext *g_displayContext;
 extern void *g_clGameInstance;
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;

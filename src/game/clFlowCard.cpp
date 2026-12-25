@@ -778,10 +778,10 @@ extern const unsigned short *const g_flowCardKeysKatakanaDakutenPtr;
 extern const unsigned short *const g_flowCardKeysKatakanaHandakutenPtr;
 extern const unsigned short *const g_flowCardKeysUpperPtr;
 extern const unsigned short *const g_flowCardKeysLowerPtr;
-const unsigned short *clFlowCard_bss_806D1860 = g_flowCardKeysUpperPtr;
-const unsigned short *clFlowCard_bss_806D1864 = g_flowCardKeysUpperPtr;
-const unsigned short *clFlowCard_bss_806D1868 = g_flowCardKeysLowerPtr;
-const unsigned short *clFlowCard_bss_806D186C = g_flowCardKeysLowerPtr;
+const unsigned short *g_flowCardKeysUpperDakutenPtr = g_flowCardKeysUpperPtr;
+const unsigned short *g_flowCardKeysUpperHandakutenPtr = g_flowCardKeysUpperPtr;
+const unsigned short *g_flowCardKeysLowerDakutenPtr = g_flowCardKeysLowerPtr;
+const unsigned short *g_flowCardKeysLowerHandakutenPtr = g_flowCardKeysLowerPtr;
 KeyTable g_kanaMarkTables[4] = {
     { g_flowCardKeysHiraganaPtr, { g_flowCardKeysHiraganaDakutenPtr, g_flowCardKeysHiraganaHandakutenPtr } },
     { g_flowCardKeysKatakanaPtr, { g_flowCardKeysKatakanaDakutenPtr, g_flowCardKeysKatakanaHandakutenPtr } },

@@ -97,7 +97,11 @@ SHARED_STATIC const int g_grantItemPoolNamco[5] = {
     ITEM_POWER_ESA, ITEM_PIKOPIKO_HAMMER, ITEM_RARRY_X, ITEM_FAIRY,
     ITEM_BOSS_GARAGA,
 };
-SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CC1C[44] = {
+/* Alias item ids (g_itemAliasTable's third column), nearly all of them the
+ * aliases of the normal pool's items in that pool's order (the first is
+ * RARRY_X's alias; 0x9F and 0x5E are plain ids). The six-entry table below
+ * holds the aliases of the Namco pool's items. */
+SHARED_STATIC const int g_grantItemPoolNormalAlias[44] = {
     256, 169, 172, 176, 173, 174, 175, 185,
     159, 160, 161, 178, 179, 168, 180, 192,
     181, 205, 177, 204, 163, 186, 187, 189,
@@ -105,7 +109,7 @@ SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CC1C[44] = {
     170, 167, 197, 199, 200, 188, 196, 201,
     202, 194, 198, 94,
 };
-SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CCCC[6] = {
+SHARED_STATIC const int g_grantItemPoolNamcoAlias[6] = {
     258, 252, 254, 253, 257, 254,
 };
 SHARED_STATIC const int g_grantItemPoolTripleA[6] = {
@@ -118,8 +122,8 @@ SHARED_STATIC const int g_grantItemPoolTripleB[6] = {
 };
 SHARED_STATIC const UnlockCategories g_grantItemPoolLists = {
     {ITEM_GOLD_KOURA, ITEM_GOLD_BANANA, ITEM_GOLD_TARAI}, {
-        {g_grantItemPoolNormal, 61}, {PlayerData_GrantItem_rodata_8039CC1C, 44}, {g_grantItemPoolTripleA, 6},
-        {g_grantItemPoolTripleB, 6}, {g_grantItemPoolNamco, 5}, {PlayerData_GrantItem_rodata_8039CCCC, 6},
+        {g_grantItemPoolNormal, 61}, {g_grantItemPoolNormalAlias, 44}, {g_grantItemPoolTripleA, 6},
+        {g_grantItemPoolTripleB, 6}, {g_grantItemPoolNamco, 5}, {g_grantItemPoolNamcoAlias, 6},
         {g_grantItemPoolLists.gold, 3}
     }
 };
@@ -916,17 +920,6 @@ int GetCoinMilage(PlayerData *p) {
  * just before PlayerDataCard's pool (autodata/sdata2_806DA080.c); the tables
  * may belong to one unit with PlayerDataCard.cpp, but PlayerData_AllCupsCleared3rd
  * between them is built with another compiler. */
-extern char clFlowBtPlease_data_806CFE88[];
-extern char __RTTI__Q214nsFlowBtPlease13clPlayerPlate[];
-extern char clJobRunner_RTTI_806CFE98[];
-extern char __RTTI__13clFlashViewer[];
-extern char clJobRunner_RTTI_806CFEAC[];
-extern char __RTTI__14clSpriteViewer[];
-extern char data_8049B530_data_806CFEC0[];
-extern char __RTTI__10clFlowKart[];
-extern char clFlowProcess_RTTI_806CFED8[];
-extern char __RTTI__12clFlowFigure[];
-extern char __RTTI__12clAdjustment[];
 extern char g_cardTagVersion[];
 extern char g_cardTagCountry[];
 extern char g_cardTagRemain[];

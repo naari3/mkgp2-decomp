@@ -141,8 +141,7 @@ static void StarItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &work->anchor);
-        work->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &work->anchor, &work->timers[0], 30);
         item->step++;
     case ITEM_STEP_RUN:
         break;
@@ -194,7 +193,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         endpoint = sZeroEndpoint;
         switch (item->subStep) {
         case 0:
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             Mtx44_Inverse_GaussJordan(inverse, joint);
             initialPosition = item->position;
             Mtx44_TransformVec3(&work->anchor, inverse, &initialPosition);
@@ -321,7 +320,7 @@ void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
             Mtx44_GetTranslation_RowMajor(&initialRoot, KartDriver_GetKartRootMtx(work->target));
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &initialRoot);
             Vec3_Copy(&work->vel, &item->velocity);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
         }
         item->step++;
         break;
@@ -421,14 +420,10 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             else item->sprite.animated = 1;
             switch (work->launch) {
             case 1:
-                item->sprite.animated = 1;
-                work->launch = 0;
-                Item_DetachAndLaunch(item, 5.0f, 0.0f, &work->anchor);
-                Item_NextStep(item);
+                Item_Throw(item, &work->launch, 5.0f, 0.0f, &work->anchor);
                 return;
             case 2:
-                work->launch = 0;
-                Item_Finish(item);
+                Item_Discard(item, &work->launch);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));
@@ -486,8 +481,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(item));
             work->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
-            Item_FaceVelocityOffTrack(item);
-            work->timers[1] = 5;
+            Item_FlyFreeFor(item, &work->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(item, &work->driver, &work->target);
@@ -521,7 +515,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - 0.3f), &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
@@ -573,8 +567,7 @@ void StarItem_Tick(ItemObject *item)
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x54);
-        item->hitPriority = 2;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
         StarItem_FlightAndLockOnTick(item, work);
         break;

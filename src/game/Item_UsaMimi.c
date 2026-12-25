@@ -22,8 +22,7 @@ static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -48,7 +47,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y - 3.0f * self->scale < groundY) {
                 self->position.y = groundY + 3.0f * self->scale;
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 sub->timers[0] = 10;
                 self->step++;
             }
@@ -206,8 +205,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
-        Item_FaceVelocityOffTrack(self);
-        sub->timers[1] = 5;
+        Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -259,8 +257,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x8E);
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -275,14 +272,10 @@ void Item_Tick_UsaMimi(ItemObject *self)
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
-                    self->sprite.animated = 1;
-                    sub->launch = 0;
-                    Item_DetachAndLaunch(self, 1e+01f, 0.0f, 0);
-                    Item_NextStep(self);
+                    Item_Throw(self, &sub->launch, 1e+01f, 0.0f, 0);
                     break;
                 case 2:
-                    sub->launch = 0;
-                    Item_Finish(self);
+                    Item_Discard(self, &sub->launch);
                     break;
                 }
                 break;

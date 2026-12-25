@@ -456,10 +456,7 @@ void BombItem_Tick(ItemObject *self)
                 }
                 break;
             case 3:
-                self->sprite.alpha -= 0.1f;
-                if (self->sprite.alpha < 0.0f) {
-                    Item_Finish(self);
-                }
+                Item_FadeOut(self, 0.1f);
                 break;
             }
             Item_HideDuringCoinJump(self, self->common.driver);

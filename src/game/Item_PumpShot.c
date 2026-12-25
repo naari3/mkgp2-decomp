@@ -105,8 +105,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
                 e->target = (unsigned char *)self->hitBy;
             }
         }
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     }
     case ITEM_STEP_RUN:
@@ -200,8 +199,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                         (float *)&localPos, (float *)&localVel);
-        Item_FaceVelocityOffTrack(self);
-        sub->timers[1] = 5;
+        Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -213,7 +211,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             sePos4 = self->position;
             SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos4, 0);
             Item_React(self, 4);
@@ -226,7 +224,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         self->rotation.y = Vec3_ToYaw(&wallN);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos7, 0);

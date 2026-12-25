@@ -155,8 +155,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x87);
-        self->hitPriority = 0;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 0);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -172,14 +171,10 @@ void Item_Tick_Bagubaguti(ItemObject *self)
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
-                    self->sprite.animated = 1;
-                    sub->launch = 0;
-                    Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
-                    Item_NextStep(self);
+                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
                     break;
                 case 2:
-                    sub->launch = 0;
-                    Item_Finish(self);
+                    Item_Discard(self, &sub->launch);
                     break;
                 }
                 break;

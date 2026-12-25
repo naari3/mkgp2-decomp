@@ -114,7 +114,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         state->u00.count = 3;
         Item_NextStep(self);
     case 1:
