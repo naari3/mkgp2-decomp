@@ -71,11 +71,11 @@ void clCSAnim::update(float x, float y, float alpha) {
     if (this->keys && (this->flags & 1)) {
         k = &this->keys[this->index];
         for (;;) {
-            if (k->type == 0) {
+            if (k->type == CSANIM_LABEL) {
                 this->index++;
                 this->frame = 0;
                 k = &this->keys[this->index];
-            } else if (k->type == 1) {
+            } else if (k->type == CSANIM_WAIT) {
                 if (this->frame < k->count) {
                     this->flags &= ~4;
                     if (this->flags & 2) {
@@ -88,7 +88,7 @@ void clCSAnim::update(float x, float y, float alpha) {
                 this->index++;
                 this->frame = 0;
                 k = &this->keys[this->index];
-            } else if (k->type == 2) {
+            } else if (k->type == CSANIM_TWEEN) {
                 if (this->frame < k->count) {
                     if (this->flags & 2) {
                         this->flags &= ~2;
@@ -100,19 +100,19 @@ void clCSAnim::update(float x, float y, float alpha) {
                 this->index++;
                 this->frame = 0;
                 k = &this->keys[this->index];
-            } else if (k->type == 3) {
+            } else if (k->type == CSANIM_GOTO) {
                 for (i = 0;; i++) {
-                    if (this->keys[i].type == 5) {
+                    if (this->keys[i].type == CSANIM_END) {
                         OSPanic("csAnim.cpp", 0x86, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
                     }
-                    if (this->keys[i].type == 0 && k->count == this->keys[i].count) {
+                    if (this->keys[i].type == CSANIM_LABEL && k->count == this->keys[i].count) {
                         this->index = i;
                         this->frame = 0;
                         k = &this->keys[this->index];
                         goto next;
                     }
                 }
-            } else if (k->type == 4) {
+            } else if (k->type == CSANIM_HOLD) {
                 this->flags |= kCSAnimFlagDone;
                 px = k->x;
                 py = k->y;
