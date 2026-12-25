@@ -221,7 +221,7 @@ extern "C" {
 void MetricsTable_ResetAll();
 void Sci2Card_PollAndAdvanceState();
 #include "game/BootDispatcher.h"
-void Scene_Draw(FlowObject *);
+#include "game/Scene_Draw.h"
 int Vtable_CallSlot2(FlowObject *);
 void GXDrawDone();
 void Flow_TransitionTo(FlowDispatcher *, int);
