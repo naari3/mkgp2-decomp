@@ -206,6 +206,19 @@ typedef nsMenuUtil::clStringNode TextNode;
 
 /* 0x30: "insert your card" step (main flow +0x24). */
 struct CardEntry {
+    /* Steps: wait for the panel, let the player keep the card or not
+     * (CHOICE), show the accepted message or eject the card, close. NOTICE
+     * shows a message (service mode, receipt test); ERROR an E5x code. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_CHOICE = 1,
+        STATE_ACCEPTED = 2,
+        STATE_EJECT = 3,
+        STATE_CLOSE = 4,
+        STATE_DONE = 5,
+        STATE_NOTICE = 6,
+        STATE_ERROR = 7
+    };
     int state;
     float timeLeft;
     Own<FlowPanel> msg;
@@ -219,11 +232,11 @@ struct CardEntry {
     unsigned char x2C;
     CardEntry(unsigned char withItems);
     ~CardEntry();
-    bool IsDone() { return state == 5 ? true : false; }
+    bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
         errTex = GetTextureByIdAndLang(tex, -1);
-        state = 7;
+        state = STATE_ERROR;
     }
 };
 
@@ -239,6 +252,21 @@ extern "C" void CardEntry_Finish(CardEntry *self);
 
 /* 0x24: "buy a new card" step (main flow +0x20). */
 struct CardBuy {
+    /* Steps: wait for the panel, let the player pay or skip (CHOICE), then
+     * write a new card (CREATE), rewrite the old one (REWRITE) or eject it,
+     * close. NOTICE shows a message (service mode, receipt test); ERROR an
+     * E5x code. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_CHOICE = 1,
+        STATE_CREATE = 2,
+        STATE_REWRITE = 3,
+        STATE_EJECT = 4,
+        STATE_CLOSE = 5,
+        STATE_DONE = 6,
+        STATE_NOTICE = 7,
+        STATE_ERROR = 8
+    };
     int coins;
     int state;
     float timeLeft;
@@ -252,11 +280,11 @@ struct CardBuy {
     unsigned char kicked;
     CardBuy(unsigned char rewrite);
     ~CardBuy();
-    bool IsDone() { return state == 6 ? true : false; }
+    bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
         errTex = GetTextureByIdAndLang(tex, -1);
-        state = 8;
+        state = STATE_ERROR;
     }
 };
 
@@ -302,6 +330,20 @@ static inline bool CardBuy_RWError(CardBuy *self) {
 
 /* 0x20: "insert coins" step (main flow +0x10). */
 struct CoinWait {
+    /* Steps: wait for the panel, let the player pay or skip (CHOICE; CREDIT
+     * while the coins are counted), save the card, close. NOTICE shows a
+     * message (service mode, receipt test); ERROR an E5x code. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_CHOICE = 1,
+        STATE_SAVE = 2,
+        STATE_FINISH = 3,
+        STATE_CLOSE = 4,
+        STATE_DONE = 5,
+        STATE_CREDIT = 6,
+        STATE_NOTICE = 7,
+        STATE_ERROR = 8
+    };
     OwnX<ChoicePanel> panel;
     int state;
     float timeLeft;
@@ -312,11 +354,11 @@ struct CoinWait {
     Own<FlowPanel> msg;
     CoinWait();
     ~CoinWait();
-    bool IsDone() { return state == 5 ? true : false; }
+    bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
         errTex = GetTextureByIdAndLang(tex, -1);
-        state = 8;
+        state = STATE_ERROR;
     }
 };
 

@@ -35,7 +35,7 @@ inline void nsMenuUtil::clStringNode::Draw() {
 }
 
 inline CardEntry::CardEntry(unsigned char items)
-    : state(0), timeLeft(lbl_806D9AB8), msg(new FlowPanel()), panel(new ChoicePanel(0, 0, 10)),
+    : state(STATE_OPEN), timeLeft(lbl_806D9AB8), msg(new FlowPanel()), panel(new ChoicePanel(0, 0, 10)),
       credit(new CoinCounter(3)) {
     withItems = items;
     x2C = 0;
@@ -106,22 +106,22 @@ inline CardEntry::CardEntry(unsigned char items)
 
 extern "C" inline void CardEntry_TickPanelOpen(CardEntry *self) {
     if (self->panel->IsOpen() == 1) {
-        if (Sci2Card_GetReceiptTestFlag() == 1 && Sci2Card_GetUnpackStatusCode() == 5) {
+        if (Sci2Card_GetReceiptTestFlag() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
             ChoicePanel_Choose(self->panel.p, 1, 0);
             self->msg->autoClose = 1;
             clFlowKart_SetupTextLayout(self->msg.p, 7);
-            self->state = 6;
+            self->state = CardEntry::STATE_NOTICE;
             self->timeLeft = lbl_806D9AB0;
             self->ok = 0;
         } else if (ServiceValue_Get()) {
             ChoicePanel_Choose(self->panel.p, 1, 0);
             self->msg->autoClose = 1;
             clFlowKart_SetupTextLayout(self->msg.p, 6);
-            self->state = 6;
+            self->state = CardEntry::STATE_NOTICE;
             self->timeLeft = lbl_806D9AB0;
             self->ok = 0;
         } else {
-            self->state = 1;
+            self->state = CardEntry::STATE_CHOICE;
             SetRumbleOutput(0, 1);
         }
     }
@@ -145,14 +145,14 @@ extern "C" inline void CardEntry_TickChoice(CardEntry *self) {
     if (self->panel->Choice() == 1 || self->timeLeft <= lbl_806D9A74) {
         PlayerData_ResetForFlow();
         ChoicePanel_Choose(self->panel.p, 1, 1);
-        self->state = 3;
+        self->state = CardEntry::STATE_EJECT;
         card_eject_init();
         clFlowKart_SetupTextLayout(self->msg.p, 2);
         self->msg->autoClose = 0;
         self->ok = 0;
     } else if (self->panel->Choice() == 0) {
         PlayStats_IncCardRewrite();
-        self->state = 2;
+        self->state = CardEntry::STATE_ACCEPTED;
         self->timeLeft = lbl_806D9AB0;
         clFlowKart_SetupTextLayout(self->msg.p, 0x18);
         self->msg->autoClose = 1;
@@ -166,7 +166,7 @@ extern "C" inline void CardEntry_TickChoice(CardEntry *self) {
 extern "C" inline void CardEntry_TickAccepted(CardEntry *self) {
     if (self->msg->state == 0) {
         CardEntry_Finish(self);
-        self->state = 4;
+        self->state = CardEntry::STATE_CLOSE;
     }
 }
 
@@ -192,7 +192,7 @@ static inline bool CardEntry_EjectDone(CardEntry *self) {
         break;
     case CARDRW_CARD_EMPTY:
         self->errTex = GetTextureByIdAndLang(0x9F, -1);
-        self->state = 7;
+        self->state = CardEntry::STATE_ERROR;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
@@ -214,43 +214,43 @@ extern "C" inline void CardEntry_TickEject(CardEntry *self) {
     if (card_eject_state_machine() == 1) {
         if (!CardEntry_EjectDone(self)) {
             CardEntry_Finish(self);
-            self->state = 4;
+            self->state = CardEntry::STATE_CLOSE;
         }
     }
 }
 
 extern "C" inline void CardEntry_Update(CardEntry *self) {
     switch (self->state) {
-    case 0:
+    case CardEntry::STATE_OPEN:
         CardEntry_TickPanelOpen(self);
         break;
-    case 1:
+    case CardEntry::STATE_CHOICE:
         CardEntry_TickChoice(self);
         break;
-    case 2:
+    case CardEntry::STATE_ACCEPTED:
         CardEntry_TickAccepted(self);
         break;
-    case 3:
+    case CardEntry::STATE_EJECT:
         CardEntry_TickEject(self);
         break;
-    case 4:
+    case CardEntry::STATE_CLOSE:
         if (self->credit->done != 0 && self->panel->state == 6 && self->msg->state == 0) {
-            self->state = 5;
+            self->state = CardEntry::STATE_DONE;
         }
         break;
-    case 7:
+    case CardEntry::STATE_ERROR:
         break;
-    case 6:
+    case CardEntry::STATE_NOTICE:
         if (self->msg->state == 0) {
             PlayerData_ResetForFlow();
-            self->state = 3;
+            self->state = CardEntry::STATE_EJECT;
             card_eject_init();
             clFlowKart_SetupTextLayout(self->msg.p, 2);
             self->msg->autoClose = 0;
         }
         break;
     }
-    if (self->state != 1) {
+    if (self->state != CardEntry::STATE_CHOICE) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
     self->msg.p->Update(GetInput()->held == 1);
@@ -285,7 +285,7 @@ inline CardEntry::~CardEntry() {
 }
 
 extern "C" inline void CardEntry_Draw(CardEntry *self) {
-    if (self->state == 7) {
+    if (self->state == CardEntry::STATE_ERROR) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
     } else {
         ChoicePanel_Draw(self->panel.p);
