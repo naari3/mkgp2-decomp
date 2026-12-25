@@ -23,7 +23,7 @@ void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt
 int Sci2Card_ClassifyStatusToCode(void);
 #include "game/Sci2Card_WaitCleaningComplete.h"
 #include "game/Sci2Card.h"
-unsigned char Sci2Card_BeginReset(void);
+#include "game/Sci2Card_BeginReset.h"
 void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
 #include "game/Backup.h"
 }

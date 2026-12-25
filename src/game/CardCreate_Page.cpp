@@ -22,7 +22,7 @@ unsigned char CardSession_PollFsmStatus();
 void PostRace_StartScoreEntryFlow();
 void PostRace_StartScoreEntryFlow_WithCardSave();
 unsigned char Sci2Card_BeginCleaning();
-unsigned char Sci2Card_BeginReset(void);
+#include "game/Sci2Card_BeginReset.h"
 #include "game/Sci2Card_PrintReceipt.h"
 #include "game/Sci2Card_WaitCleaningComplete.h"
 unsigned char Sci2Card_WaitResetComplete();
