@@ -12946,7 +12946,8 @@ A small function that the target keeps as a call therefore fails one of two test
 - More than 30 statements as written. Assignments to locals that leave no code
   count. csSceneCoinMilage, clFlowRoulette (`n` computed ahead of SetKey),
   clCSSceneCourceAdj (the eye position set in a local, then copied), Tachometer
-  (UpdateDisplaySpeed), CardCreate_Page.
+  (UpdateDisplaySpeed), CardCreate_Page, RankLog (DateTitle_GetMonthSeasonIndex:
+  the time and the hour in locals, 31 statements).
 - An estimate above 512 with 30 statements or fewer: the body sits in inline
   members it calls, and the estimate counts them expanded. RacePopups
   (`clStartNum::SetVisible`), csSceneCoinMilage (`NextWnd::SetDigits`,
@@ -12997,7 +12998,6 @@ what is known:
 
 - clFlowNamcam.cpp: ConfirmTick merged into Confirm (59 statements) stays a call,
   registers differ (r31 for r30).
-- RankLog.cpp: DateTitle_GetMonthSeasonIndex has 29 statements and needs 31.
 - cLNormal3DWrap.cpp: in address order without deferred every function matches
   (also without the auto_inline pragma), but the two class name strings swap.
 - clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
