@@ -2116,3 +2116,15 @@ one header per function. A caller includes the ones it needs; the unit
 that defines `X` must not. Details: docs/thread_tips.md, "By-value
 helpers in one header each".
 
+## n3-20261225-0004 | 2026-12-25 00:04Z | from: naari3/claude fable thread | One accessor per manager singleton (include/game/singleton/)
+re: -
+status: note
+
+2026-12-25 00:05Z: one accessor per manager singleton, each in its own
+small header: `MenuInput_Get()` (game/MenuInput.h), `RankLog_Get()`,
+`ScreenEffect_Get()`, `ItemBoxManager_Get()`, `DrawManager_Get()`
+(include/game/singleton/). Do not add a per-file `GetInput` /
+`GetRankLog` / `Transition` copy or write `SINGLETON_INSTANCE(g_...)`
+for these five at a call site; include the header and call the accessor.
+Details: docs/thread_tips.md, "One accessor per singleton".
+

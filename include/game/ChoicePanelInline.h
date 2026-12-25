@@ -71,12 +71,7 @@ static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
 }
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
-static inline InputState *PopupInput_Get() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
-static inline InputState *PopupInput_Peek() {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
+#include "game/MenuInput.h"
 static inline int Popup_CountIdle(ChoicePanel *o) {
     int cnt = 0;
     void **it;
@@ -327,8 +322,8 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
                 Sprite_SetupAnim(o->sprites.at(0), g_titlePopupAnims[info->a].pad4, 1, 0);
                 SpriteAnim_SetFlag(o->sprites.at(0), 1);
             }
-            if (PopupInput_Peek()) {
-                InputState *input = PopupInput_Get();
+            if (MenuInput_Get()) {
+                InputState *input = MenuInput_Get();
                 input->enabled = 1;
                 input->held = 0;
                 input->edge = 0;
@@ -396,8 +391,8 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             Sprite_SetupAnim((Sprite *)o->cursor.s, 0x9c, 1, 0);
             SpriteAnim_SetFlag((Sprite *)o->cursor.s, 1);
             o->state = 1;
-            if (PopupInput_Peek()) {
-                InputState *input = PopupInput_Get();
+            if (MenuInput_Get()) {
+                InputState *input = MenuInput_Get();
                 input->enabled = 1;
                 input->held = 0;
                 input->edge = 0;
@@ -409,8 +404,8 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
         if (!confirm) o->changed = 0;
         if (confirm == 1 && !o->changed) {
             o->state = 2;
-            if (PopupInput_Peek()) {
-                InputState *input = PopupInput_Get();
+            if (MenuInput_Get()) {
+                InputState *input = MenuInput_Get();
                 input->enabled = 0;
                 input->held = 0;
                 input->edge = 0;

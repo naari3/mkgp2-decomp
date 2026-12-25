@@ -113,9 +113,9 @@ clMiyazaki::clMiyazaki() {
         create_view::DbgMenu_AddItem(menu,"ModelViewer");
         create_view::DbgMenu_AddItem(menu,"ConsoleTest");
         create_view::DbgMenu_AddItem(menu,"Exit");
-        if (GetInput()==0) new clMenuInput;
-        if (GetInput()!=0) {
-            InputState *in=GetInput();
+        if (MenuInput_Get()==0) new clMenuInput;
+        if (MenuInput_Get()!=0) {
+            InputState *in=MenuInput_Get();
             in->enabled=1;
             in->held=0;
             in->edge=0;
@@ -167,7 +167,7 @@ int clMiyazaki::Update() {
  using namespace view10;
 
     view10::DbgConsole_Clear();
-    if (GetInput() != 0) view10::CGameCoin_ProcessInput(GetInput());
+    if (MenuInput_Get() != 0) view10::CGameCoin_ProcessInput(MenuInput_Get());
     if (g_miyazakiScene != 0) {
         unsigned char close = 0;
         if (view10::InputMgr_GetPlayer(view10::GetInputManager(), 0)->IsHeld(0x400)) {

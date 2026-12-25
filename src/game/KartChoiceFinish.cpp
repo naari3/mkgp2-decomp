@@ -40,8 +40,8 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     ProcessSystemTick(0);
     PcbLink_GetInstance()->SetLamp0(1);
     PcbLink_GetInstance()->SetLamp1(0);
-    if (GetInput()) {
-        InputState *input = GetInput();
+    if (MenuInput_Get()) {
+        InputState *input = MenuInput_Get();
         input->enabled = 0;
         input->held = 0;
         input->edge = 0;

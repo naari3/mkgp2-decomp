@@ -1628,6 +1628,28 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Singleton accessors folded (12-25 00:05Z, fable thread)
+
+Inline functions only; no symbol changed. Per-unit and per-header copies
+were removed and their calls renamed to the shared accessor:
+
+| old names (file-local inlines) | now | header |
+|---|---|---|
+| `GetInput`, `input_state`, `input`, `C8GetInput`, `PopupInput_Get`, `PopupInput_Peek` | `MenuInput_Get` | game/MenuInput.h |
+| `GetRankLog`, `TitleStats`, `VsTitleStats`, `RankingTitleSource`, `CoinRankLog`, `TitleTracker_Get` | `RankLog_Get` | game/singleton/RankLog.h |
+| `Transition`, `getTransition`, `GetTransition` | `ScreenEffect_Get` | game/singleton/ScreenEffect.h |
+| `ItemBoxMgr`, `GetItemBoxMan`, `BoxManager` | `ItemBoxManager_Get` | game/singleton/ItemBoxManager.h |
+| `DrawMan`, `GetDrawMan` | `DrawManager_Get` | game/singleton/DrawManager.h |
+
+`GetInput` still exists in clFlowCard.cpp (a different inline) and in
+clCSSceneAccoladeTA_types.h. Written-out `SINGLETON_INSTANCE(g_...)`
+reads of these five globals became the accessor call in the same units.
+Of the units the port patches, CoinChallenge.cpp, DrawEffectKartFx.c,
+TaMode_FrameUpdate.cpp, clFlow.cpp, clFlowEntry.cpp and clGameBattle.cpp
+fail on the same number of hunks as before (2, 3, 2, 3, 3, 2);
+clCSScenePlayDemo.cpp, clFlowItem.cpp and clFlowTitle.cpp still apply.
+No patch names one of the old accessors.
+
 ## By-value helpers moved to include/game/byvalue/ (12-24 23:05Z, fable thread)
 
 No function was renamed or moved. 60 units under src/game lost their own

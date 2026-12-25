@@ -5,9 +5,9 @@
 #include "game/types/clResultType01.h"
 #include "game/RaceHudMethodsPrivate.h"
 clResultInterface::clResultInterface() : state(RESULT_NONE),child(0) {
-    if(!GetInput()) CreateHudInput();
-    if(GetInput()) {
-        InputState *in=GetInput();
+    if(!MenuInput_Get()) CreateHudInput();
+    if(MenuInput_Get()) {
+        InputState *in=MenuInput_Get();
         in->enabled=1; in->held=0; in->edge=0;
     }
     PcbLink_GetInstance();
@@ -23,7 +23,7 @@ clResultInterface::~clResultInterface() {
     PcbLink_Destroy(); FlashFx_Destroy(); ItemDisplay_Destroy();
 }
 void clResultInterface::Update() {
-    if(GetInput()) { InputState *in=g_pInputState; CGameCoin_ProcessInput(SINGLETON_INSTANCE(in)); }
+    if(MenuInput_Get()) { InputState *in=g_pInputState; CGameCoin_ProcessInput(SINGLETON_INSTANCE(in)); }
     if(!this->done) {
         g_flashFx->Update();
         ItemDisplay_GetOrCreate()->Update();

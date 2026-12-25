@@ -376,10 +376,10 @@ int clFlowClass::TickConfirm() {
     if (this->result != -1) return this->result;
     this->timeLeft -= 0.016666668f;
     InputMgr_GetPlayer(GetInputManager(), 0);
-    if (GetInput()->held == 1 || this->timeLeft < 0.0f) {
+    if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
-        if (GetInput()) {
-            InputState *input = GetInput();
+        if (MenuInput_Get()) {
+            InputState *input = MenuInput_Get();
             input->enabled = 0;
             input->held = 0;
             input->edge = 0;

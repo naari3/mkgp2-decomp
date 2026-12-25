@@ -209,7 +209,7 @@ void clRsContinueTaskBT::Select() {
     if (confirmed == 1) {
         return;
     }
-    in = GetInput();
+    in = MenuInput_Get();
     mode = detail->Choice();
     active = mode != 0;
     cursor += in->dir;
@@ -328,7 +328,7 @@ void clRsContinueTaskBT::Confirm() {
 }
 
 void clRsContinueTaskBT::Update() {
-    InputState *in = GetInput();
+    InputState *in = MenuInput_Get();
     if (in->held == 1) {
         SetPcbMode(4);
     } else {

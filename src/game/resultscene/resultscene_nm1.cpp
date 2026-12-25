@@ -18,7 +18,7 @@ int has_title_changed(void) {
     int a;
     int c;
     int b;
-    clRankLog *t = TitleTracker_Get();
+    clRankLog *t = RankLog_Get();
     if (!t || !get_title_result(t, &a, &b, &c)) return 0;
     if (a == 0) return 0;
     if (a == g_playerData.title && b == g_playerData.titleParam && c == g_playerData.titleName) return 0;
@@ -68,7 +68,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     alpha = 0.0f;
     detail = 0;
     if (!g_playerData.title) hasTitle = 0;
-    clRankLog *tracker = TitleTracker_Get();
+    clRankLog *tracker = RankLog_Get();
     if (tracker) get_title_result(tracker, &title, &rank, &character);
     InitRumbleController(1);
     PreloadResource(0x1ad9);
@@ -84,7 +84,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     anims[1]->sprite->SetFlag(1);
     texts[0] = new TextManager;
     int charId = g_characterId;
-    texts[0]->SetTexture(get_title_name(TitleTracker_Get(), title, rank, charId, character));
+    texts[0]->SetTexture(get_title_name(RankLog_Get(), title, rank, charId, character));
     texts[0]->color = 0xFFFFFF00;
     texts[0]->font = 1;
     texts[0]->SetAlign(1);
@@ -94,7 +94,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     }
     texts[0]->ApplyAlign();
     texts[1] = new TextManager;
-    texts[1]->SetTexture(get_title_name_global(TitleTracker_Get()));
+    texts[1]->SetTexture(get_title_name_global(RankLog_Get()));
     texts[1]->color = 0xFFFFFF00;
     texts[1]->SetAlign(1);
     texts[1]->advance = (-1.0f);
@@ -143,7 +143,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
 
 void clCSPartsGetTitle::Update() {
     clCSPartsGetTitle *s = this;
-    InputState *in = PopupInput_Get();
+    InputState *in = MenuInput_Get();
     bool pressed = RSInput_Pressed(in);
     int i;
     if (pressed == 1) SetRumbleMode(0, 1, 1);

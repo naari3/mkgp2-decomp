@@ -58,20 +58,11 @@ void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
 void CoinSystem_TimedUpdate(void);
 }
 
-static inline clRankLog *TitleStats(void)
-{
-    return SINGLETON_INSTANCE(g_rankLog);
-}
+#include "game/singleton/RankLog.h"
 
-static inline struct clScreenEffect *Transition(void)
-{
-    return SINGLETON_INSTANCE(g_screenEffect);
-}
+#include "game/singleton/ScreenEffect.h"
 
-static inline clItemBoxManager *ItemBoxMgr(void)
-{
-    return SINGLETON_INSTANCE(g_itemBoxManager);
-}
+#include "game/singleton/ItemBoxManager.h"
 
 static inline float QuantizeInput(float v)
 {

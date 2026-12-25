@@ -27,9 +27,7 @@ void ResCtrl_Clear(ResCtrl *ctrl);
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 }
 
-static inline clRankLog *GetRankLog() {
-    return g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
-}
+#include "game/singleton/RankLog.h"
 
 #include "game/types/HudPart.h"
 

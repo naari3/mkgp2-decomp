@@ -50,7 +50,7 @@ clMnCardRenew::~clMnCardRenew() {
 }
 
 void clMnCardRenew::Select() {
-    InputState *in=GetInput();
+    InputState *in=MenuInput_Get();
     int oldCursor=this->cursor;
     this->cursor+=in->dir;
     int cursor=this->cursor;
@@ -125,7 +125,7 @@ void clMnCardRenew::SelectYes() {
 }
 
 void clMnCardRenew::Eject() {
-    InputState *in=GetInput();
+    InputState *in=MenuInput_Get();
     switch(this->subState) {
     case 0:
         if((unsigned char)(this->text->state==0)==1) {
@@ -150,7 +150,7 @@ void clMnCardRenew::Eject() {
 }
 
 void clMnCardRenew::Create() {
-    InputState *in=GetInput();
+    InputState *in=MenuInput_Get();
     switch(this->subState) {
     case 4:
         if(this->text->state==0) {
@@ -186,7 +186,7 @@ void clMnCardRenew::Create() {
 }
 
 void clMnCardRenew::Update() {
-    InputState *in=GetInput();
+    InputState *in=MenuInput_Get();
     bool pressed=in->held==1;
     int oldState=this->state;
     if(oldState!=1 && oldState!=9) {

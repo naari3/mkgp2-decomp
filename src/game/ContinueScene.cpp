@@ -50,7 +50,7 @@ CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     InputState *in;
     window = new FlowPanel;
     window->showBg = 1;
-    in = GetInput();
+    in = MenuInput_Get();
     in->enabled = 1;
     in->held = 0;
     in->edge = 0;
@@ -80,7 +80,7 @@ void CoinCounter::Draw() {
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(slot);
-    window->Update(GetInput()->held == 1);
+    window->Update(MenuInput_Get()->held == 1);
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;
         if (isJapanese() == 0) {
@@ -146,7 +146,7 @@ void clRsContinueTask::Select() {
     bool active;
     int mode;
     int c;
-    in = GetInput();
+    in = MenuInput_Get();
     mode = detail->Choice();
     active = mode != 0;
 
@@ -194,7 +194,7 @@ void clRsContinueTask::Select() {
             g_continueChosen = 0;
             state = 7;
             {
-                clRankLog *log = GetRankLog();
+                clRankLog *log = RankLog_Get();
                 if (log) {
                     TitleStats_ResetRaceStagingState(log);
                 }
@@ -211,7 +211,7 @@ void clRsContinueTask::Select() {
             ChoicePanel_Close(detail);
         }
         {
-            clRankLog *log = GetRankLog();
+            clRankLog *log = RankLog_Get();
             if (log) {
                 TitleStats_ResetRaceStagingState(log);
             }
@@ -251,7 +251,7 @@ confirmed:
     }
     state = 7;
     {
-        clRankLog *log = GetRankLog();
+        clRankLog *log = RankLog_Get();
         if (log) {
             RankLog_OnRoundComplete(log);
             TitleStats_ResetRaceStagingState(log);
@@ -281,7 +281,7 @@ void clRsContinueTask::Confirm() {
 }
 
 void clRsContinueTask::Update() {
-    InputState *in = GetInput();
+    InputState *in = MenuInput_Get();
     if (in->held == 1) {
         clButtonLamp *mode = PcbLink_GetInstance();
         mode->mode[0] = 4;
@@ -330,7 +330,7 @@ void clRsContinueTask::Update() {
     if (this->detail) {
         if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
         else {
-            InputState *in = GetInput();
+            InputState *in = MenuInput_Get();
             ChoicePanel_Update(this->detail, in->dir, 0);
         }
     }
@@ -377,7 +377,7 @@ clMnTaskInterface *clRsContinueTaskBT_Create(int);
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
 {
     ItemDisplay_GetOrCreate()->Start(0x1ADC);
-    InputState *in = GetInput();
+    InputState *in = MenuInput_Get();
     in->enabled = 1;
     in->held = 0;
     in->edge = 0;

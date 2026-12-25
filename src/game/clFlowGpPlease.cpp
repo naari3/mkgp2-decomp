@@ -120,7 +120,7 @@ clFlowGpPlease::~clFlowGpPlease() {
     for (GpNodeList::iterator it = list.begin(); it != list.end(); ++it) {
         delete *it;
     }
-    InputState *input = GetInput();
+    InputState *input = MenuInput_Get();
     input->enabled = 0;
     input->held = 0;
     input->edge = 0;
@@ -179,7 +179,7 @@ int clFlowGpPlease::Poll() {
     int character;
     int slot;
     if (next != -1) return next;
-    InputState *input = GetInput();
+    InputState *input = MenuInput_Get();
     unsigned char pressed = input->held == 1;
     ++timer;
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
@@ -201,7 +201,7 @@ int clFlowGpPlease::Poll() {
         g_rendererGateFlag = 1;
         g_playerData.variant = g_characterId;
         next = 42;
-        InputState *input = GetInput(); input->enabled = 0; input->held = 0; input->edge = 0;
+        InputState *input = MenuInput_Get(); input->enabled = 0; input->held = 0; input->edge = 0;
     }
     return next;
 }

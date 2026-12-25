@@ -119,7 +119,7 @@ int clFlowEntry::Update() {
                 ChoicePanel_Close(this->card);
                 this->cardDone = 1;
             } else {
-                InputState *input = GetInput();
+                InputState *input = MenuInput_Get();
                 if (input) {
                     dir = input->dir;
                     held = input->Decided();

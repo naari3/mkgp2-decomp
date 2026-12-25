@@ -170,7 +170,7 @@ int AttractJoin_Poll(void *figure) {
     if (player->IsHeld(0x400)) SetRumbleMode(1, 1, 1);
     unsigned char pressed = 0;
     if (self->inputDelay != 0) self->inputDelay--;
-    else if (GetInput()->held == 1) pressed = 1;
+    else if (MenuInput_Get()->held == 1) pressed = 1;
     if (g_noCreditAtTitle == 0) {
         if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) pressed = 1;
     }

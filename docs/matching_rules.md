@@ -24,6 +24,13 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-25 00:05Z: one accessor per manager singleton, each in its own
+  small header: `MenuInput_Get()` (game/MenuInput.h), `RankLog_Get()`,
+  `ScreenEffect_Get()`, `ItemBoxManager_Get()`, `DrawManager_Get()`
+  (include/game/singleton/). Do not add a per-file `GetInput` /
+  `GetRankLog` / `Transition` copy or write `SINGLETON_INSTANCE(g_...)`
+  for these five at a call site; include the header and call the accessor.
+  Details: docs/thread_tips.md, "One accessor per singleton".
 - 2026-12-24 23:05Z: the by-value helper copies of the item and effect
   units (`extern` + `static inline X_ByValue` + `#define X X_ByValue`, the
   same three lines in up to 30 files) live in `include/game/byvalue/X.h`,

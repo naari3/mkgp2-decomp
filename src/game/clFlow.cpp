@@ -472,7 +472,7 @@ extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, 
 
 int clFlow::Update() {
     if (finished) return 4;
-    if (GetInput()) CGameCoin_ProcessInput(GetInput());
+    if (MenuInput_Get()) CGameCoin_ProcessInput(MenuInput_Get());
     SprSlot_ClearAll();
     CardSession_Step();
     StatusOutput_Update(PcbLink_GetInstance());

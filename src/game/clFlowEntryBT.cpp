@@ -132,7 +132,7 @@ int clFlowEntryBT::Update() {
                     }
                     finished = 1;
                 } else {
-                    InputState *ip = GetInput();
+                    InputState *ip = MenuInput_Get();
                     if (ip != 0) {
                         bool e = ip->Decided();
                         dir = ip->dir;
@@ -185,8 +185,8 @@ clFlowEntryBT::~clFlowEntryBT() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (GetInput()) {
-        InputState *in = GetInput();
+    if (MenuInput_Get()) {
+        InputState *in = MenuInput_Get();
         in->enabled = 0;
         in->held = 0;
         in->edge = 0;
@@ -220,8 +220,8 @@ clFlowEntryBT::clFlowEntryBT() {
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         cleaning = 0;
     }
-    if (GetInput()) {
-        InputState *in = GetInput();
+    if (MenuInput_Get()) {
+        InputState *in = MenuInput_Get();
         in->enabled = 1;
         in->held = 0;
         in->edge = 0;
