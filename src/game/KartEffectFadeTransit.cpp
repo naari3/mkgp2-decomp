@@ -84,7 +84,7 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
         KartBody_SetWarpTransitFlag(this->body, 1);
         ShadowBillboard_BeginBoostScale(this->shadow);
         if (this->isPlayer == 1) {
-            CameraEffect_Apply(camera_effect(), 0.25f, 4);
+            CameraEffect_Apply(camera_effect(), 0.25f, SCREENFX_SHAKE);
             ShadowBillboard_SetHeightOffset(this->shadow, -3.0f);
         }
     }

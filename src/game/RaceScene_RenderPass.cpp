@@ -859,8 +859,8 @@ void clGameSingle::Draw()
         clItemBoxManager_Draw(ItemBoxManager_Get());
         DrawManager_FlushFrame();
         this->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 3);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FLASH);
         if (IsRaceStarted() == 1) {
             this->hud->DrawMasked(g_hudPartMask0);
         }
@@ -871,13 +871,13 @@ void clGameSingle::Draw()
         this->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                    g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
         this->hud->DrawMasked(g_hudPartMask12);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 6);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_ROULETTE);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
-    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
     if (this->overlay != 0) {
         ItemShowcase_Draw(this->overlay);
     }
