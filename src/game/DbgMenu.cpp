@@ -180,10 +180,10 @@ int data_8041A4F8_data_8041C894[3] = {
     0, 29, -2
 };
 AnimEntry g_dbgParticleResTree[4] = {
-    { 0, { 0, 0, 0 }, &data_8041A4F8_data_8041C894 },
-    { 8, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
-    { 9, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
-    { 13, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &data_8041A4F8_data_8041C894 },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
+    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 ScrollEntry g_scrollListEntries[6] = {
     { 2621, 63.899994f, 239.5f, 0.0f },

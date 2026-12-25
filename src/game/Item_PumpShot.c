@@ -572,13 +572,13 @@ float g_pumpAnimACh9Values[4] = { 1.0f, 2.0f, 1.0f, 1.0f };
 int g_pumpAnimACh10Keys[6] = { 0, 6, 10, 13, 15, -2 };
 float g_pumpAnimACh10Values[5] = { 1.0f, 2.0f, 1.2f, 1.0f, 1.0f };
 AnimEntry g_pumpAnimA[7] = {
-    { 0, { 0, 0, 0 }, &g_pumpAnimACh8Keys },
-    { 8, { 0, 0, 0 }, &g_pumpAnimACh8Values },
-    { 0, { 0, 0, 0 }, &g_pumpAnimACh9Keys },
-    { 9, { 0, 0, 0 }, &g_pumpAnimACh9Values },
-    { 0, { 0, 0, 0 }, &g_pumpAnimACh10Keys },
-    { 10, { 0, 0, 0 }, &g_pumpAnimACh10Values },
-    { 13, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimACh8Keys },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_pumpAnimACh8Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimACh9Keys },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_pumpAnimACh9Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimACh10Keys },
+    { ANIMTRACK_SCALE_Z, { 0, 0, 0 }, &g_pumpAnimACh10Values },
+    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
 float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
@@ -587,13 +587,13 @@ float g_pumpAnimBCh9Values[5] = { 1.0f, 0.25f, 1.625f, 0.84f, 1.0f };
 int g_pumpAnimBCh10Keys[6] = { 0, 5, 10, 12, 15, -2 };
 float g_pumpAnimBCh10Values[5] = { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f };
 AnimEntry g_pumpAnimB[7] = {
-    { 0, { 0, 0, 0 }, &g_pumpAnimBCh8Keys },
-    { 8, { 0, 0, 0 }, &g_pumpAnimBCh8Values },
-    { 0, { 0, 0, 0 }, &g_pumpAnimBCh9Keys },
-    { 9, { 0, 0, 0 }, &g_pumpAnimBCh9Values },
-    { 0, { 0, 0, 0 }, &g_pumpAnimBCh10Keys },
-    { 10, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
-    { 13, { 0, 0, 0 }, 0 }
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimBCh8Keys },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_pumpAnimBCh8Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimBCh9Keys },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_pumpAnimBCh9Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimBCh10Keys },
+    { ANIMTRACK_SCALE_Z, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
+    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
