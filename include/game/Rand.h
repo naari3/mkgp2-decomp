@@ -16,4 +16,18 @@ void Rand_SetSeedDebug(unsigned int);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned int ReplayRandCursor_Advance(void* self, unsigned int bound);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_RAND_H */

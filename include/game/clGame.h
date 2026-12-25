@@ -138,4 +138,29 @@ extern int g_raceFrameCounterLo2digits;
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/CoinSpawn.h"
+#include "game/types/RankEntry.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int BattleRoulette_TickAndGetCounter(void);
+const char *DebugOverlay_GetCupLabel(int i);
+const char *DebugOverlay_GetDaytimeLabel(int i);
+const char *DebugOverlay_GetLongRoundLabel(int i);
+const char *GetCharacterName(int i);
+struct CoinSpawn *GetCoinSpawnTable(void);
+void *GetCourseBgmFilePath(void);
+void PlayerData_ApplyItemUnlockById(int id);
+unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);
+struct RankEntry *RaceResult_GetRankEntry(int i);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLGAME_H */

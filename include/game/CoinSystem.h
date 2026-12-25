@@ -30,4 +30,20 @@ extern int g_coinsCollectedBySlot[4];
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/KartDriver.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CoinRows_CollectAll(void);
+int CoinSystem_RemoveCoins(struct KartDriver *owner, int n);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_COINSYSTEM_H */

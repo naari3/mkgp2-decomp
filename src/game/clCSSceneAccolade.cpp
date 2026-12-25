@@ -38,34 +38,32 @@
 #include "game/SpriteGroupCreate.h"
 extern "C" {
 #include "game/GetTextureByIdAndLang.h"
+/* declared in clGame.h too, which this unit cannot include: it reads
+ * g_ccClass as long (below), clGame.h as int */
 extern int g_cupId;
+struct RankSlot *RankSlot_GetByIndex(int i);
+void ProcessSystemTick(const char *msg);
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
 #include "game/InputMgr.h"
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 extern int g_gameMode;
+/* SpritePairOwner.h pulls in <memory> through FlowScene.h, and this unit
+ * builds without the MSL C++ headers. */
 void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
 #include "game/FaceEffect.h"
-unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
-int Item_GetTier(int item);
-float *ItemClass_GetColor(int id);
-const char *Chara_GetName(int id, int lang);
-const char *Item_GetLocalizedName(int item);
+#include "game/ItemTables.h"
+#include "game/CourseTables.h"
+#include "game/types/ShowXform.h"
 extern const char *g_accoladeWinnerText[4];
-int Item_GetOverlayIcon(int item);
-const char *Item_GetLocalizedVariantText(int item, int line);
 #include "game/clRom.h"
 extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
-const char *ItemRes_LookupByKey_Thunk(int key);
 void PlayerData_ApplyItemUnlockById(int id);
-void ProcessSystemTick(const char *msg);
 struct GtSync *SyncSlot_GetRecv(void);
-struct GtItemPose *Item_GetDisplayXform(int id);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
 
@@ -237,11 +235,13 @@ static const GtVec sPumpTrioRot[3] = {
     {9.5f, 340.5f, 358.0f},
 };
 static const float sPumpTrioScale[3] = {0.65f, 0.83f, 1.13f};
+/* no code reads this or lbl_80363C78; global so they stay in .rodata, names lost */
 extern "C" const float lbl_80363C54[3] = {0.0f, 1.0f, 1.0f};
 static const GtVec sPumpPairPos[2] = {
     {0.0f, -3.0f, 0.0f},
     {0.0f, -3.0f, 0.0f},
 };
+/* unread, see lbl_80363C54 */
 extern "C" const float lbl_80363C78[3] = {0.0f, 0.0f, 0.0f};
 static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 /* The title scene, reached through dynamic_cast from the scene factory. The
@@ -273,11 +273,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 #include "game/types/clCSPartsConquer.h"
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
-struct GtItemPose {
-    float pos[3];
-    float rot[3];
-    float scale;
-};
 struct GtSync {
     int f0;
     int item;
@@ -539,7 +534,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     /* local declaration order is load-bearing (register coloring) */
     int cup;
     unsigned char done;
-    GtItemPose *pose;
+    ShowXform *pose;
     RankSlot *slot;
     int cc;
     int n;

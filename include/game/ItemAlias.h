@@ -19,4 +19,21 @@ void ItemObject_NullTick(struct ItemObject *self);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned char ItemAliasTable_LookupSlotIndex(unsigned char source);
+int ItemAlias_SourceToDest(unsigned char id);
+signed char ItemClass_IsSelectable(int);
+void ItemTable_PopulateAliasedSlots(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_ITEMALIAS_H */

@@ -30,4 +30,34 @@ char *get_title_name_global(clRankLog *);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void Empty_NokoNokoHook(void);
+void PlayerData_RefreshDerivedStats(void);
+void RankLog_OnHit(clRankLog *, int);
+void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);
+void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
+void RankLog_OnPlayerDefeated(clRankLog *, int);
+void RankLog_OnPlayerVictory(clRankLog *, int, int);
+void RankLog_UpdatePerFrame(void);
+void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
+void TitleStats_IncCurrentRaceScore(clRankLog *, int, int);
+void TitleStats_IncPerfectCount(clRankLog *stats, int score, signed char flag);
+void TitleStats_IncTotalRaces(clRankLog *stats, int score);
+void TitleStats_MarkAllCoursesClearedIfDistance(clRankLog *, int, float dist);
+void TitleStats_OnItemBoxHit(clRankLog *, int);
+void TitleTracker_Empty_PreFinalizeHook(void);
+struct clRankLog *TitleTracker_GetOrCreateSingleton(void);
+void TitleTracker_OnAttract_Stub(void);
+int get_title_result(struct clRankLog *self, int *title, int *param, int *name);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_RANKLOG_H */

@@ -15,7 +15,6 @@ int CardErr_CheckCleaning(int, int);
 void MsgPopup_Finish();
 int CardErr_CheckPing();
 unsigned char YesNo_IsOpen();
-int Sci2Card_PollResponseStatusTri();
 #include "game/UISeHelpers.h"
 struct InputManager;
 #include "game/InputMgr.h"

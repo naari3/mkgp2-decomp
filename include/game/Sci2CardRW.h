@@ -11,14 +11,18 @@
 extern "C" {
 #endif
 
+unsigned char Sci2Card_EjectAndFinalize_Step(void);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_GetReceiptTestFlag(void);
 int Sci2Card_GetUnpackStatusCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
+int Sci2Card_PollResponseStatusTri(void);
 void Sci2Card_ResetRetryAndStatus(void);
 unsigned char card_cleaning_state_machine(void);
 unsigned char card_eject_init(void);
+void card_force_backup_now(void);
 unsigned char card_eject_state_machine(void);
+void card_ping_clear_pending_flag(void);
 unsigned char card_ping_state_machine(void);
 unsigned char card_read_tick(void);
 int card_rw_get_substate(void);

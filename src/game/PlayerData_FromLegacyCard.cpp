@@ -4,8 +4,7 @@
 #include "game/types/LegacyCardData.h"
 class clRankLog;
 extern "C" {
-int Items_ResolveOwnedAlias(LegacyCardData *, int);
-unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData *, int, unsigned char);
+#include "game/CardSaveData_Parser.h"
 #include "game/ItemAlias.h"
 #include "game/singleton/RankLog.h"
 unsigned char get_title_result(clRankLog *, int *, int *, int *);

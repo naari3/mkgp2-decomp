@@ -140,11 +140,11 @@ void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
 #include "game/ItemSelectChildSprite.h"
 extern "C"{
+#include "game/clMnSystem.h"
 #include "game/clYokome.h"
 #include "game/CupRoundTable.h"
 #include "game/DisplayBuffer.h"
 int GetTableVariant();
-clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void JobRunner_GetInstance();
 #include "game/AIItemSlot.h"
@@ -235,7 +235,6 @@ extern signed char g_flowHintVariant;
 extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
-void SpriteHandle_ResetAll();
 #include "game/PCBCheck.h"
 void SyncSlot_Reset();
 unsigned char PreloadResource(int);
@@ -384,7 +383,6 @@ extern Sprite *g_flowTimerRingSprites[4];
 extern "C" InputState *g_pInputState;
 int ReleaseResource(int id);
 void FlowCoinDisplay_Show(int player);
-void SpriteHandle_ResetAll(void);
 }
 clFlow::~clFlow() {
     ReleaseResource(0x186E);
@@ -454,7 +452,6 @@ extern "C"{
 void CGameCoin_ProcessInput(InputState *);
 void CardSession_Step();
 void GXDrawDone();
-void SpriteHandle_ResetAll();
 
 int FlowTimer_UpdateDigits();
 #include "game/CreditMgr.h"

@@ -684,20 +684,17 @@ VoiceClip g_voicePlayCountTable[642] = {
     { 0, { 0, 0, 0 }, 0.228f, "muon_08.dsp" },
     { 0, { 0, 0, 0 }, 0.632f, "muon_10.dsp" },
 };
-/* row layout read off the values (per column: all floats, all small integers, one byte, or
- * two 16-bit values), not from code */
-typedef struct lbl_80499F98_Row {
-    unsigned char b_00;
-    unsigned char pad_01[3];
-    float f_04;
-    float f_08;
-    float f_0C;
-    float f_10;
-} lbl_80499F98_Row;
-lbl_80499F98_Row g_voiceLinesCup2Long[1] = {
+/* A long cup's lap lines, four floats each; `last` ends the table
+ * (VoiceSystem_Init points g_voiceCupLongRoundTable at one of them). */
+typedef struct RaceVoiceCourseLine {
+    unsigned char last;
+    unsigned char pad1[3];
+    float line[4];
+} RaceVoiceCourseLine;
+RaceVoiceCourseLine g_voiceLinesCup2Long[1] = {
     { 1, { 0, 0, 0 }, -4334.237f, -2244.156f, -4552.057f, -2280.315f }
 };
-lbl_80499F98_Row g_voiceLinesCup4Long[6] = {
+RaceVoiceCourseLine g_voiceLinesCup4Long[6] = {
     { 0, { 0, 0, 0 }, 9249.821f, -915.042f, 9342.719f, -1694.73f },
     { 0, { 0, 0, 0 }, 7958.363f, -2071.808f, 7979.029f, -1293.819f },
     { 0, { 0, 0, 0 }, 8258.91f, -3109.238f, 7602.627f, -3530.044f },
@@ -705,11 +702,11 @@ lbl_80499F98_Row g_voiceLinesCup4Long[6] = {
     { 0, { 0, 0, 0 }, 9497.257f, -5492.166f, 8943.071f, -6041.803f },
     { 1, { 0, 0, 0 }, 9132.899f, -7055.892f, 9617.947f, -6444.214f }
 };
-lbl_80499F98_Row g_voiceLinesCup5Long[2] = {
+RaceVoiceCourseLine g_voiceLinesCup5Long[2] = {
     { 0, { 0, 0, 0 }, 3168.483f, -2379.038f, 2652.162f, -2444.631f },
     { 1, { 0, 0, 0 }, 3193.017f, 1594.263f, 2671.193f, 1605.02f }
 };
-lbl_80499F98_Row g_voiceLinesCup6Long[2] = {
+RaceVoiceCourseLine g_voiceLinesCup6Long[2] = {
     { 0, { 0, 0, 0 }, 2954.319f, -1229.039f, 3427.166f, -877.367f },
     { 1, { 0, 0, 0 }, 3524.14f, 753.554f, 4051.371f, 764.221f }
 };
@@ -1487,11 +1484,6 @@ typedef struct RaceVoiceData {
     VoiceClip clips[660]; /* 0x1534 */
 } RaceVoiceData;
 
-typedef struct RaceVoiceCourseLine {
-    unsigned char last;
-    unsigned char pad1[3];
-    float line[4];
-} RaceVoiceCourseLine;
 extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
 extern unsigned char CarObject_GetDrift(void *item, float *timer);
 static inline short RaceVoice_Character(RaceVoiceData *data, int character, int id) {
@@ -4925,13 +4917,13 @@ int VoiceSystem_Init(void) {
     g_voiceSoundOptionLevel = (float)(g_backupData.soundOption * 2);
     g_voiceCupLongRoundTable = 0;
     if (cup == 2 && g_longRoundFlag == 1)
-        g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup2Long);
+        g_voiceCupLongRoundTable = g_voiceLinesCup2Long;
     if (cup == 4 && g_longRoundFlag == 1)
-        g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup4Long);
+        g_voiceCupLongRoundTable = g_voiceLinesCup4Long;
     if (cup == 5 && g_longRoundFlag == 1)
-        g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup5Long);
+        g_voiceCupLongRoundTable = g_voiceLinesCup5Long;
     if (cup == 6 && g_longRoundFlag == 1)
-        g_voiceCupLongRoundTable = (RaceVoiceCourseLine *)((char *)g_voiceLinesCup6Long);
+        g_voiceCupLongRoundTable = g_voiceLinesCup6Long;
     for (i = 0; i < 8; i++) {
         RaceEntry *entry = g_raceEntryArray + i;
         entry->id = -1;

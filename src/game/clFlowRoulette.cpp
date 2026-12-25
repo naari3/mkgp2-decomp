@@ -51,16 +51,11 @@ extern "C" {
 
 
 
-int ItemUnlock_Get(int, int);
+#include "game/ItemTables.h"
 #include "game/PlayerData.h"
 void SpritePairOwner_Tick(SpritePairOwner *);
 unsigned int OSGetTick();
 #include "game/Rand.h"
-const char *Item_GetLocalizedName(int);
-const char *Item_GetLocalizedAsset(int, int);
-unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
-int Item_GetOverlayIcon(int);
-int Item_GetTier(int);
 void UI_PlaySeClSound4D();
 
 /* Weighted item tables of the three reels (id < 0: the character's own

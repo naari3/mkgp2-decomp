@@ -1412,7 +1412,21 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
      * 12-25 (fable thread): with a helper that takes the ItemEffectBus and a
      * result variable set to 0 first, a plain `if` keeps the byte test and is
      * 5 lines off (`beq` over the `li r5,1` instead of `bne; b`); an int or
-     * unsigned result tested `== 1` is 2 instructions off. */
+     * unsigned result tested `== 1` is 2 instructions off.
+     * 12-25, solved but for one register pair: the plain `if` keeps the
+     * byte test when the mask is read again behind it, so all three tests
+     * went through the helper and there was no `flags` local:
+     *   if (HasCollisionFlag(effects, 0x10000000ULL)) return 1;
+     *   if (HasCollisionFlag(other->itemBus, 0x80ULL)
+     *       || HasCollisionFlag(effects, 0x80ULL)) return 0;
+     * Every instruction matches; the target has the zero in r5 and
+     * `effects` in r6, this has them the other way round (18 lines). The
+     * colouring trace: the target's `effects` is a named local (coloured
+     * after the helper's result), here it is folded into its use. It stays
+     * a local when a store sits between it and the test, or when it is
+     * read as self->owner->itemBus ahead of `render` (then render takes
+     * r31 for r30, 14 lines). About 12000 forms of helpers, accessors and
+     * declaration orders give neither side alone. */
     unsigned char immune = 0;
     immune |= HasCollisionFlag(effects, 0x10000000ULL);
     if (immune) return 1;

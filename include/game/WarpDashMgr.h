@@ -25,4 +25,21 @@ struct WarpDashMgr {
     ~WarpDashMgr();
 };
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
+struct WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
+void WarpZone_CalcExitPosition(struct WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z);
+int WarpZone_FindContaining(struct WarpDashMgr *mgr, float x, float y, float z);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_WARPDASHMGR_H */

@@ -65,7 +65,7 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/Debug.h"
 #include "game/ContinueScene.h"
 #include "game/clFlowCourse.h"
-float PcbSyncTable_LookupValueByState(int state);
+#include "game/PCBCheck.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

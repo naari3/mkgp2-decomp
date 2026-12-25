@@ -274,8 +274,7 @@ extern "C" {
 void *memcpy(void *, const void *, unsigned long);
 int PlayerData_ReadCardVersion(void *, u8 *);
 u8 card_unpack(PlayerData *, void *, u8);
-void CardData_InitDefaults(LegacyCardData *, int);
-u8 card_unpack_legacy_dispatch(LegacyCardData *, const void *, u8);
+#include "game/CardSaveData_Parser.h"
 
 #include "game/MemoryManager_Alloc.h"
 extern BitpackEntry g_cardFieldLayout[];

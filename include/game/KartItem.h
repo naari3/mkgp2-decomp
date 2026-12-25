@@ -47,4 +47,31 @@ int SetAnimWallHitB(struct KartDriver *kart);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/KartDriver.h"
+#include "game/types/Vec3.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int GetAnimState(KartDriver *);
+void ItemCategoryBudget_Decrement(struct ItemUseStats *budget, int category);
+void ItemHit_CommonKnockdown(void *owner, int slot);
+void KartDriver_GetJointMatrix4x3(struct KartDriver *driver, int joint, float m[4][4]);
+void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
+void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
+void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
+int KartItem_GetOrAssignId(struct KartDriver *kart);
+void KartItem_SetVelocity(KartDriver *kart, Vec3 *vec);
+void KartReaction_Front(KartDriver *);
+void KartReaction_Side(KartDriver *);
+void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_KARTITEM_H */

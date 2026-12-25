@@ -17,7 +17,6 @@ void operator delete(void *p) throw();
 extern "C" {
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 #include "game/TextRenderer_Draw.h"
-void CardName_ReleaseTexture(void);
 }
 
 #include "game/ItemEffectBusPrivate.h"

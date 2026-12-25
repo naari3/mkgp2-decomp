@@ -55,4 +55,22 @@ extern int g_carPathIds[];
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/KartDriver.h"
+#include "game/types/clCarObject.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct KartDriver *CarObjects_FindByEventType(int type, int *outIndex);
+void *GameMode_DispatchSceneInit(void);
+struct clCarObject *GetPlayerCarBySlot(int slot);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLGAMEMAIN_H */

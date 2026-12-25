@@ -24,7 +24,7 @@ int g_figureBTPeerCountFrames[5] = {
 };
 struct InputManager;
 #include "game/InputMgr.h"
-int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
+#include "game/PCBCheck.h"
 #include "game/PlayStats.h"
 }
 

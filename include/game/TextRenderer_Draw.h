@@ -40,6 +40,7 @@ void *TextRenderer_GetInstance(void);
 extern "C" {
 #endif
 
+void CardName_ReleaseTexture(void);
 unsigned short CardChar_ToGlyphCode(unsigned short c);
 unsigned short CardChar_ToSjis(unsigned short);
 unsigned short wchar_to_card_char(const unsigned short *);

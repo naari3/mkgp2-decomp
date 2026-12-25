@@ -24,7 +24,7 @@ clRom *g_romListTail;
 int g_romActiveCount;     /* live count */
 int g_romActiveCountPeak; /* peak count */
 unsigned char g_resourceLoadingFlag;
-extern clPlaneHitManager *g_specialFaceMesh;
+#include "game/clPlaneHitManager.h"
 extern CollisionGlobals g_collisionData;
 int strcmp(const char *a, const char *b);
 #include "game/DVDLoad.h"
@@ -34,7 +34,6 @@ int strcmp(const char *a, const char *b);
 void HSD_ArchiveFree(void *archive);
 #include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive);
-void clPlaneHitManager_AddFace(clPlaneHitManager *mesh, SpecialFaceSource *face);
 
 HSD_JObj *JObj_GetNext(HSD_JObj *self)
 {
