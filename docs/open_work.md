@@ -157,6 +157,8 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Code-generation pragmas | 41 in 32 files (28 marked) | the unmarked 13 are file settings (BootDispatcher, clRecDisp, CollisionFile, ItemSelectAllowed, clCSOrgKartModel) or in parked units (Sci2Card, CardCreate_Page) plus Backup, CardSaveData_Parser, VolumeCalibration and two `on` lines in csSceneCoinMilage |
 | Units still NonMatching | 0 | |
 
+Fakematch marks on 12-25 00:45Z, counted as Pages counts them (`tools/restoration.py`): 105 comments in 63 files. Split for the retry after 12-24's shared inlines, members and declaration types: lane 2 takes the card / PlayerData / Item / Sprite files and the ones its own changes touched (Sprite.cpp, clPlaneHitManager, ItemAliasSprite, PowItem, TireSprite, ItemViewer, DrawEffectKartFx, CardSave_Tick_CaptureAndStart, CardSaveData_Parser, CarBodyDamage, PlayerData, Sci2Card_BuildRetryReceiptLine, Sci2Card.h, clMiyoshiCardCreate, TaPassword, bitpack.c, Backup, clMrrDisp2, RivalRun, ThinkBoxCreate, NamCamFlow); the fable thread the rest. Guessed stand-ins (StrippedHeaderFunction.h, csSceneCoinMilage, CardCreate_Page) stay marked.
+
 ### Fakematch marks (140, 2026-12-23)
 
 By kind, as the restoration page sorts them (approximate):
