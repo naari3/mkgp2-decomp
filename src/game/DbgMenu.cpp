@@ -378,11 +378,11 @@ public:
     unsigned char next;
     unsigned char save;
     unsigned char inc;
-    unsigned char dec;
-    unsigned char b11;
-    unsigned char b12;
-    unsigned char b13;
-    unsigned char b14;
+    unsigned char dec;      /* inc / dec: steer pressed with the stick on X; */
+    unsigned char pitchInc; /* the pitch and zoom pairs: with it on Y or Z */
+    unsigned char pitchDec;
+    unsigned char zoomInc;
+    unsigned char zoomDec;
     unsigned char pad15[3];
     float yawP;
     float yawN;
@@ -1067,10 +1067,10 @@ void clHidaka_test02::PollInput()
     this->save = 0;
     this->inc = 0;
     this->dec = 0;
-    this->b11 = 0;
-    this->b12 = 0;
-    this->b13 = 0;
-    this->b14 = 0;
+    this->pitchInc = 0;
+    this->pitchDec = 0;
+    this->zoomInc = 0;
+    this->zoomDec = 0;
     this->yawP = 0.0f;
     this->yawN = 0.0f;
     this->pitchP = 0.0f;
@@ -1115,19 +1115,19 @@ void clHidaka_test02::PollInput()
     }
     if (useZ) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            this->b13 = 1;
+            this->zoomInc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            this->b14 = 1;
+            this->zoomDec = 1;
         }
         this->zoomP = vn;
         this->zoomN = vp;
     } else if (useY) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            this->b11 = 1;
+            this->pitchInc = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            this->b12 = 1;
+            this->pitchDec = 1;
         }
         this->pitchP = vn;
         this->pitchN = vp;
