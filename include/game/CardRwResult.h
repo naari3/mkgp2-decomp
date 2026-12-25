@@ -66,6 +66,12 @@ enum CardRwSubState {
     CARDRWSUB_EJECTED = 2
 };
 
+/* g_cardSaveStep: which half of the card save CardSave_Tick runs. */
+enum CardSaveStep {
+    CARDSAVE_START = 0,   /* CardSave_Tick_CaptureAndStart: snapshot the player and start the write */
+    CARDSAVE_CLEANING = 1 /* CardSave_Tick_PollCleaningResult */
+};
+
 /* g_cardReceiptMode (the mode Sci2Card_PrintReceipt_StartFlow takes): which
  * lines of the score receipt to print. The receipt can be printed in parts:
  * the name when the card is registered, the stats if the game is aborted,

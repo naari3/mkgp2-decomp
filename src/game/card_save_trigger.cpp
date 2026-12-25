@@ -65,12 +65,12 @@ unsigned char card_save_trigger(unsigned char rewrite)
                 card_rw_state_machine();
             }
         }
-        g_cardSaveStep = 0;
+        g_cardSaveStep = CARDSAVE_START;
         g_receiptSkipHeader = 1;
     } else {
         unsigned char goldTarai, goldKoura, goldBanana;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
-        g_cardSaveStep = 1;
+        g_cardSaveStep = CARDSAVE_CLEANING;
         g_cardCmdSubStep = CARDCMD_CLEANING;
         g_receiptSkipHeader = 1;
         goldTarai = (bool)OneIn(20);

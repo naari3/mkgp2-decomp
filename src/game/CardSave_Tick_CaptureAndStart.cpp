@@ -142,7 +142,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 }
             }
             card_backup();
-            g_cardSaveStep = 1;
+            g_cardSaveStep = CARDSAVE_CLEANING;
             g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
