@@ -103,9 +103,11 @@ int g_koopaFireballCooldown;
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 void StrPcb_ForceRun_Neutral(void *pcb);
+/* The steering wheel force board, StrPcb (game/StrPcbLifetimePrivate.h);
+ * this unit reads only its gain. */
 struct CoinStrPcb {
     unsigned char pad0[0x48];
-    float speed;  /* coin wheel step speed */
+    float gain;  /* StrPcb::gain: wheel force factor, ramps to 1 after a reset */
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
