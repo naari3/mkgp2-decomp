@@ -5280,7 +5280,6 @@
     "SetAnimTime__6SpriteFf": "Sprite_SetAnimTime",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
-    "@305": "sPenOrigin",
     "FaceEffect_IsSlotActive__Fi": "FaceEffect_IsSlotActive",
     "FaceEffect_GetSlotRes__FPiPiPiii": "FaceEffect_GetSlotRes",
     "FaceEffect_GetRes__FPiPiPiiiUc": "FaceEffect_GetRes",
@@ -5314,7 +5313,8 @@
     "@722": "@etb_8001C26C",
     "@723": "@eti_8002AA34",
     "@725": "@etb_8001C274",
-    "@726": "@eti_8002AA40"
+    "@726": "@eti_8002AA40",
+    "@305": "sPenOrigin"
   },
   "src/game/FAllDisp.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
