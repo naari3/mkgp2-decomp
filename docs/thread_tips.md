@@ -7136,6 +7136,14 @@ before), then tools/fix_at_keys.py on the users and a full link:
   (7). The fade-outs that `return;` right after Item_Finish (30) do not
   fold: `if (Item_FadeOut(...)) return;` with an int-returning inline
   changes their code.
+- 06:25Z, demo scenes (game/DemoKartScene.h): `DemoScene_BeginDraw(&scene)`
+  and `DemoScene_FinishSetup(&scene, &normal, &drawHandle)`, 7 units each.
+  Members go in by address because the scenes read them after the calls
+  (a value argument loads them first). clCSScenePlayDemo gets the header
+  through another one: settle its data keys after a change to it. Not
+  foldable: the eye / interest / ItemObjectManager_Update /
+  VfxSlotMgr_Update(eye, target) run, with locals in the inline or with
+  the caller's eye and target by address.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
