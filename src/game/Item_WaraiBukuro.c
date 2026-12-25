@@ -529,8 +529,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x5D);
         self->sprite.flags = 4;
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;

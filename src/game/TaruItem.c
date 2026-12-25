@@ -381,8 +381,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, JOBJ_HIDDEN, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         state->u00.matrixEnabled = 1;
-        item->hitPriority = 4;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:
         TaruItem_Tick_HeldAndHoming_25(item, state);
         break;

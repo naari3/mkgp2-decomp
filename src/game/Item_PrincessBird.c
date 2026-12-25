@@ -286,8 +286,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x73);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
         break;

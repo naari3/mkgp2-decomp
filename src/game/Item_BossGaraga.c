@@ -417,8 +417,7 @@ void Item_Tick_BossGaraga(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x6A);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_BossGaraga_HeldThrown(self, sub);
         break;

@@ -155,8 +155,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x87);
-        self->hitPriority = 0;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 0);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

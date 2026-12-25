@@ -175,8 +175,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         SpriteSlot_SetScale(&self->sprite, -1.0f);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_null_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

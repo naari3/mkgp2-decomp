@@ -257,8 +257,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         self->kind = ITEM_KANNSYAKU_DAMA;
         SpriteSlot_InitNonLoop(&self->sprite, g_kannsyakuDamaSpriteAnims[self->variant]);
         sub->active = 1;
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_KannsyakuDama_PieceFlight(self, sub);
         break;

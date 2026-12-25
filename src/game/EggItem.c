@@ -347,8 +347,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x3c);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggJointName, JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggShardJointName, JOBJ_HIDDEN, 1);
-        self->hitPriority = 4;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 4);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         EggItem_Tick_HeldAndHoming_3B3C(self, sub);

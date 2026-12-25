@@ -303,8 +303,7 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x45);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 4;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         KuppaShell_State1_Held(self, w);
         break;

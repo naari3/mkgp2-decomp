@@ -192,8 +192,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x74);
         Item_StartSpriteAnim(self, 3);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_BikuuriBall_HeldThrown(self, sub);
         break;

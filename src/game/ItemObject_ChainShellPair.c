@@ -466,8 +466,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
                 sub->children[i]->sprite.animated = 0;
             }
         }
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         ItemObject_ChainShell_GrabAndArc_Sub(self, sub);
         break;

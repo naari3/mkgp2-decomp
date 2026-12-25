@@ -169,8 +169,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         self->kind = 0x70;
         SpriteSlot_InitNonLoop(&self->sprite, 0x6B);
         self->sprite.flags = 4;
-        self->hitPriority = 4;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         Item_Killer2Shot_Fly(self, sub);
         break;

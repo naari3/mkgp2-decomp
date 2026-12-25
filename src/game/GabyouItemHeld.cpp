@@ -625,8 +625,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             if (context->effect) Effect_TwoChild_Res3C_3D_Init(context->effect);
             break;
         }
-        item->hitPriority = 3;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         GabyouItem_Tick_HeldAndHoming_2Eto31(item, context);
         break;

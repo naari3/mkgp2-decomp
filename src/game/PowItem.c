@@ -531,8 +531,7 @@ void PowItem_Update(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x4c);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.matrixEnabled = 1;
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         PowItem_TickActive(self, sub);

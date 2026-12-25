@@ -171,8 +171,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x49);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.flag = 1;
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouTripleChild_TickActive(self, sub);

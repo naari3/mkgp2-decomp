@@ -405,8 +405,7 @@ void ShellItem_Update(ItemObject *self)
             SpriteSlot_InitNonLoop(&self->sprite, 0x17);
             break;
         }
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         ShellItem_TickActive(self, sub);
