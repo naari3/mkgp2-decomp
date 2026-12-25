@@ -316,8 +316,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Item_React(self, 0);
             return;
         case 4:
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &sub->target);
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
             PowItem_DropChildren(sub);
             Item_React(self, 3);
             return;

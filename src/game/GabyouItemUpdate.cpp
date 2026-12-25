@@ -212,8 +212,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 return;
             }
         case 4:
-            RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
-            Item_HitOffKeepTarget(item, &context->target);
+            Item_ReportHitKeepTarget(item, &context->driver, &context->target);
             Item_React(item, 3);
             return;
         case 5:

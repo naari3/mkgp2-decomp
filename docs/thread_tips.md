@@ -7196,6 +7196,15 @@ line alone had been hopeless (up to 516 forms).
 - csSceneCoinMilage ShowItem: both colours start from a const local and
   PackColor takes its alpha as unsigned char; two pragmas gone.
 
+Reading what is left (MainUpdate, 12-25): inside one expansion the last
+declared local is coloured first, and the locals of a function expanded one
+level deeper are coloured after those of the level above. A saved register
+that is one off is therefore fixed by one more or one less level of call,
+not by the declaration order in the caller. Main-level locals come last.
+A body over the 512 estimate can stay in the caller: its small parts still
+expand, and the stack slots then follow the caller's declaration order in
+reverse.
+
 `tools/helpers/formclimb.py` does the search: list the choices (parameter
 kinds, sum order, helper or in place, early return or not), and it climbs
 from a start. The impulse function took 93 builds, 25 seconds.
@@ -7243,7 +7252,11 @@ const pointer / const reference / value for parameters and locals):
 | ClSound SoundQueue_Push | 324 | 84 lines |
 | KartMovement_Init without the unroll limit: product as a function, a member, with the source pointer passed in | 4600 | 20 lines: the row pointer is set after the two trig calls (r7), the target has it before them (r30) |
 | clDNStartDino Hinoko::Spawn: the step per component as an inline (value, reference and pointer parameters) | 3800 | 12 lines: the product takes the velocity's register, not the scale's |
+| car.cpp MainUpdate without inline_max_size | 6000 | 8 lines (order of three adds) or 20 (one register), see the comment on the mark |
 | EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
+| clMrrDisp2 CalcCenter projection copy (lane 1) | 1556 | 12 lines (end.y / end.z in f6/f7 swapped) |
+| RivalRun RIRival ctor hold/speed volatile reads (lane 1) | 1867 | 6 lines (the speed load leads) |
+| TaPassword ShufflePacked row address (lane 1) | 300 | 10 lines (the natural form) |
 | PhysicsState HasCollisionFlag switch | 30 | none |
 | clDNStartDino SetEmberPosition | 72 | none |
 | BootDispatcher.cpp without its file-wide pragma | 226 | 19 lines, all in BootDispatcher(): `BackupData *const calibration` gives the kept config address; the error block's constants (`li r4, 1` before `li r0, 99`) and one `srwi` against `rlwinm` in the camera option stay |

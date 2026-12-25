@@ -1738,7 +1738,11 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * the reload of `info` (4 lines); the target has both after. With
          * the literal and no volatile, plain statements give hold, zero,
          * store, ..., speed, compare; an inline taking (hold, boost) or
-         * (boost, hold) loads the speed first. */
+         * (boost, hold) loads the speed first.
+         * 12-25 (lane 1): tools/helpers/formclimb.py over 1867 forms (hold,
+         * speed and zero as locals, const references, `const unsigned int &`,
+         * const pointers; statement orders; `fast` as if / bool / ternary /
+         * helpers): best 6 lines. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;

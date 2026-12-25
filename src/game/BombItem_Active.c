@@ -207,8 +207,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             Item_React(self, 0);
             return;
         case 4:
-            RaceVoice_OnItemResult4(w->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &w->target);
+            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
             Item_React(self, 3);
             return;
         case 5:

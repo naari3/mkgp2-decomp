@@ -201,7 +201,11 @@ static inline unsigned char ShufflePacked(unsigned int seed) {
      * target gives the table address: the row as a const local, an
      * enum-typed index, &row[0], *(table + i), i[table], byte-pointer
      * sums in both orders, table[0] + i * 12. With the schedule computed
-     * by the caller and passed in (index or row) 79 lines. */
+     * by the caller and passed in (index or row) 79 lines.
+     * 12-25 (lane 1): tools/helpers/formclimb.py over 300 forms (schedule
+     * as unsigned char / int / `const unsigned int &`, the row through a const
+     * table pointer, by-value and const-reference helpers, the swap loop as
+     * an inline, index or pointer walks): best 10 lines (the natural form). */
     {
         uintptr_t address = SwapRowOffset(schedule);
         address += (uintptr_t)g_taPasswordSwaps;

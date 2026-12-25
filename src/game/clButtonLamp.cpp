@@ -53,7 +53,11 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
          * reference 211; `*(out ? &on : &off) |= bit` through an inline
          * 212; `else if (!out)` 209; `out == 1` 213. The target sets the
          * first bit with a plain load into the mask register (`on = bit`),
-         * which the first `|=` on a zero mask also gives. */
+         * which the first `|=` on a zero mask also gives.
+         * 12-25, search over 9100 forms (both lamps in a loop, an inline per
+         * lamp by reference or pointer, a small mask class, mask types,
+         * operand and declaration orders): 12 instruction lines at best
+         * (a switch on the byte), 20 for the plain if/else. */
         if (!self->out[0]) goto output0_off;
         on |= g_lamp0StatusBit;
         goto output0_done;

@@ -491,8 +491,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             work->timers[1] = 5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(work->driver, ItemTracker_GetTargetKart(item));
-            Item_HitOffKeepTarget(item, &work->target);
+            Item_ReportHitKeepTarget(item, &work->driver, &work->target);
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
