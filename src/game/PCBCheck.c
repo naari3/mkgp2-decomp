@@ -285,15 +285,15 @@ int PCBCheck_ProcessLinks(void)
         if (slot->primary != 0) {
             if (TCPConn_Poll(slot->primary, 1) == 1) slot->flags.byte.sendUp = 1;
             else slot->flags.byte.sendUp = 0;
-            if (slot->primary->state == 0) recover = 1;
+            if (slot->primary->state == PCBCONN_CUTTING) recover = 1;
         }
         if (slot->secondary != 0) {
             if (TCPConn_Poll(slot->secondary, 1) == 1) slot->flags.byte.recvUp = 1;
             else slot->flags.byte.recvUp = 0;
-            if (slot->secondary->state == 0) recover = 1;
+            if (slot->secondary->state == PCBCONN_CUTTING) recover = 1;
             slot->timeout = 0;
         } else {
-            if (slot->primary != 0 && slot->primary->state == 6) {
+            if (slot->primary != 0 && slot->primary->state == PCBCONN_ACTIVE) {
                 if (++slot->timeout > 180) recover = 1;
             } else slot->timeout = 0;
         }
