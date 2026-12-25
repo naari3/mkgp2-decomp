@@ -283,7 +283,7 @@ int clCGameDemoKP::Update() {
 void clCGameDemoKP::Draw()
 {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(GetDrawMan());
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         SceneFog_Apply();
@@ -294,8 +294,8 @@ void clCGameDemoKP::Draw()
         DrawEffect_TickAndCull();
         Object_RenderJObjTree(effect, 7);
         vfx->Draw();
-        clDrawMan_EndFrame_NoOp(GetDrawMan());
-        clDrawMan_Buckets_Dispatch(GetDrawMan());
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         unsigned char alpha = 0;
         float frame = time;
         if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));

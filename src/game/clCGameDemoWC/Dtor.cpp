@@ -115,7 +115,7 @@ void clCGameDemoWC::Draw()
     unsigned char alpha;
     float frame;
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         this->scene->DebugFlush();
         SceneFog_Apply();
@@ -124,8 +124,8 @@ void clCGameDemoWC::Draw()
         this->blossom->Draw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         alpha = 0;
         frame = this->frame;
         if (frame < 30.0f)
