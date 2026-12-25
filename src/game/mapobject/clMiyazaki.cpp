@@ -1325,7 +1325,7 @@ clSceneInterface *clCSSceneEnding_Create(int);
 clSceneInterface *clCSScenePlayDemo_Create(int,int);
 clSceneInterface *clCSSceneTest_Create(int,int);
 void clMnLabelManager_Load(int);
-void clMnLabel_Add(int);
+int clMnLabel_Add(int cur);
 void *DbgMenu_OpenPopup(const char *,int);
 void DbgMenu_AddItem(void *,const char *);
 void DbgMenu_Pop();
