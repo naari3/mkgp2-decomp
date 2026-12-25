@@ -28,7 +28,7 @@ extern "C" {
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
-void *HSD_MObjGetTObj(void *mobj);
+#include "sysdolphin/baselib/mobj.h"
 void DCFlushRange(void *p, unsigned int n);
 #include "game/clNormal3D.h"
 #include "game/Debug.h"
