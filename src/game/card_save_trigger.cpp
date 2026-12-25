@@ -19,10 +19,9 @@ extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSu
 extern int g_cardSaveStep, g_cardCmdSubStep, g_receiptErrorSource;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
-void card_backup(void);
+#include "game/Backup.h"
 typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
-Sci2Card *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_SendCmdCleaning(Sci2Card *card);
+#include "game/Sci2Card.h"
 int rand(void);
 
 

@@ -1,5 +1,5 @@
 #include "game/types/BackupData.h"
-extern struct Sci2Card *Sci2Card_Singleton_Get(void);
+#include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 extern void Backup_PublishShadowCopy(void *backup);
 extern void Backup_PublishShadowCopy_Inline();

@@ -28,4 +28,11 @@ static inline void Item_NextStep(ItemObject *item)
     item->subStep = 0;
 }
 
+/* Jump to a given step of the current state, at its first sub-step. */
+static inline void Item_SetStep(ItemObject *item, int step)
+{
+    item->step = step;
+    item->subStep = 0;
+}
+
 #endif /* GAME_ITEMSTATEINLINE_H */

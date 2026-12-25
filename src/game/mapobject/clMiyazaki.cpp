@@ -1,3 +1,5 @@
+/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
+#define CLMENUINPUT_CONSTRUCTED
 /* Original console TU: 0x8017CE1C..0x8017FF10.
  * Deferred generation uses reverse source order. The namespaces retain the
  * existing external type views; per-TU ABI bridges keep the public symbols.

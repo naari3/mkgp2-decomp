@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 void DMAChannelManager_Init(void);
-void SceneDrawList_Reset(void);
+void SceneDrawList_Reset();
 
 #ifdef __cplusplus
 }

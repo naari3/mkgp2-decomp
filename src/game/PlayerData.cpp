@@ -475,7 +475,7 @@ extern int rand(void);
 extern const char *g_defaultPlayerNames[][2];
 #include "game/CardReward.h"
 #include "game/CoinMilage.h"
-extern void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 
 static inline int RollRareItem(void) {
     return (rand() % 20 == 0) ? 1 : 0;

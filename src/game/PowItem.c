@@ -49,7 +49,7 @@ extern void Matrix4_PreMultiplyRotZ(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotX(float angle, float *mtx, float *dst);
 extern void Matrix4_PreMultiplyRotY(float angle, float *mtx, float *dst);
 extern void Mtx44_Translate(float *mtx, float *dst, float *pos);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
 /* --- extern decls: callees used only by TickActive --- */
 extern float AngleStepForward_OrSnap(float current, float target, float step);
@@ -92,6 +92,7 @@ extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
@@ -289,8 +290,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case 0:
             sub->u00.matrixEnabled = 0;
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
             /* fall through */
         case 1:

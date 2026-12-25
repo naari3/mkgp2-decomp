@@ -29,6 +29,7 @@ extern "C" {
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 extern double sin(double);
 
 }
@@ -193,8 +194,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
     switch (self->subStep) {
     case 0:
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->sprite.animated = 1;
-        self->sprite.alpha = 0.0f;
+        Item_BeginFadeIn(self);
         sub->phase = 0.0f;
         self->subStep++;
     case 1:

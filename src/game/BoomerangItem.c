@@ -141,6 +141,7 @@ extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *lande
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
@@ -235,8 +236,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             if (w->sub != 0) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 0, 0.0f);
             }
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);

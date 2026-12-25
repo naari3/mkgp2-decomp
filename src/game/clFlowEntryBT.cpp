@@ -28,7 +28,6 @@ int g_entryBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 #include "game/Sci2CardRW.h"

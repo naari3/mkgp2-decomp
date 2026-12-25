@@ -37,6 +37,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 
@@ -152,8 +153,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             if (w->eff != 0) {
                 Vec3_Copy(&w->eff->pos, &self->position);
             }
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);

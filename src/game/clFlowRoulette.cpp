@@ -60,8 +60,7 @@ int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 void SpritePairOwner_Tick(SpritePairOwner *);
 unsigned int OSGetTick();
-void Rand_SetSeedDebug(unsigned int);
-int Rand15();
+#include "game/Rand.h"
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);

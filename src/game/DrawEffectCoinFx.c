@@ -63,10 +63,9 @@ unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
  * is the address of a copy, which the wrappers make explicit. */
 #include "game/byvalue/Mtx44_Translate.h"
 
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha);
+#include "game/DrawEffectHitFx.h"
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(DrawEffect *effect, Vec position, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &position, scale, alpha); }
 
-extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 
 
 

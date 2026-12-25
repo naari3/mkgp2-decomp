@@ -16,7 +16,6 @@ extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
 extern InputState *g_pInputState;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/clGame.h"
 unsigned char IsSyncReached();
@@ -33,7 +32,6 @@ extern InputState *g_pInputState;
 #include "game/SpriteHandle.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
-void SetSyncTarget(int target);
 }
 
 clFlowClass::clFlowClass() {

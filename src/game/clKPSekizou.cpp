@@ -8,7 +8,7 @@
 
 extern "C" {
 #include "game/clGame.h"
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 #include "game/Cull_SphereInFrustum.h"
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);

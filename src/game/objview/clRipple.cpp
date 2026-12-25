@@ -31,15 +31,14 @@ struct HSD_JObj;
 #include "game/types/Vec.h"
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
 #include "sysdolphin/baselib/jobj.h"
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
+#include "game/clNormal3D.h"
 #include "game/clGame.h"
 }
 
@@ -93,7 +92,11 @@ struct MorphNode {
          * sizes, node, handles (20 lines); walking h and sz and indexing
          * only the node gives the target's registers and again the copy
          * first (5 lines, with the cursor's step placed last). The loop as
-         * an inline member taking the two arrays is 19 instructions longer. */
+         * an inline member taking the two arrays is 19 instructions longer.
+         * 12-25: everything indexed with the handle, the size and the
+         * node's first array named as references at the top of the loop
+         * body (every subset and order, through `n` or `this`, 32 forms;
+         * the form that fixed clCSSceneAccolade's TripleHolder) differs. */
         cur=(MorphNode *)((uintptr_t)n | (uintptr_t)(void *)n);
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
             cur->original[0]=(*h)->verts;

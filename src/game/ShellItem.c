@@ -50,6 +50,7 @@ extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
 extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
 #ifdef __MWERKS__
@@ -129,8 +130,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         Vec3_AddNormalizedXZ(self, &sub->vel.x, sub->anchor);
         if (sub->timers[0] == 0) {
-            self->step = 2;
-            self->subStep = 0;
+            Item_SetStep(self, 2);
         }
         break;
     case 2:
@@ -246,8 +246,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
-            self->step = 2;
-            self->subStep = 0;
+            Item_SetStep(self, 2);
             return;
         }
         self->step = (unsigned char)self->step + 1;
@@ -258,8 +257,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             sub->child = ItemObject_AllocGabyou();
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
         case 1:

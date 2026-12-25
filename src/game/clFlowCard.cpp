@@ -102,7 +102,7 @@ extern const char lbl_806D9A44[4];
 extern PlayerData g_playerDataBackup;
 extern PlayerData g_playerData;
 
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/SpriteHandle.h"
 void TexMgr_SetTextureW(TextManager *t, const char *s, ...);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
@@ -266,12 +266,10 @@ struct CardBuy {
 
 extern "C" {
 extern const char lbl_806D9AB4[4];
-int CreditMgr_GetCoinCount(int a, int b);
-void CreditMgr_SetActiveSlot(int slot);
-int CreditMgr_TryConfirmPlay(int mode);
-void card_save_trigger(int a);
+#include "game/CreditMgr.h"
+#include "game/card_save_trigger.h"
 unsigned char CardSave_Tick(void);
-int CardRW_GetSubState(void);
+#include "game/CardRW_GetSubState.h"
 }
 
 
@@ -329,7 +327,6 @@ struct CoinWait {
 extern "C" {
 extern int g_gameMode;
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 }
 
@@ -378,9 +375,9 @@ struct CardRead {
 
 extern "C" {
 extern unsigned char g_cardUse;
-unsigned char Sci2Card_WaitPingStatus(void);
-unsigned char Sci2Card_BeginSpace(void);
-struct Sci2Card *Sci2Card_Singleton_Get(void);
+#include "game/Sci2Card_WaitPingStatus.h"
+#include "game/Sci2Card_BeginSpace.h"
+#include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }
 
@@ -400,7 +397,7 @@ extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
 #include "game/clRom.h"
-void CardRegister_KickoffArm(void);
+#include "game/CardRegister_KickoffArm.h"
 #include "game/SpriteGroupCreate.h"
 }
 

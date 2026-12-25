@@ -17,7 +17,7 @@
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
@@ -345,8 +345,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         sePos2 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
-        self->step = 2;
-        self->subStep = 0;
+        Item_SetStep(self, 2);
         return;
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
@@ -386,6 +385,7 @@ typedef float Mtx44[4][4];
 #include "game/AnimState.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
 {
@@ -398,8 +398,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         AnimState_SetGlobalScale(w->anim, 1.5f);
-        self->sprite.animated = 1;
-        self->sprite.alpha = 0.0f;
+        Item_BeginFadeIn(self);
         self->subStep++;
     case 1:
         GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);

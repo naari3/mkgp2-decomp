@@ -24,6 +24,7 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
 
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
@@ -193,8 +194,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->child = ItemObject_AllocGabyou();
-        self->sprite.animated = 1;
-        self->sprite.alpha = 0.0f;
+        Item_BeginFadeIn(self);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;

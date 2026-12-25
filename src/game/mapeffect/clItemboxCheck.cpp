@@ -7,7 +7,7 @@
 
 extern "C" {
 extern float PSVECSquareMag(const Vec *);
-extern void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 }
 

@@ -148,6 +148,7 @@ typedef float Mtx44[4][4];
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DrawEffectSpawn.h"
+#include "game/ItemSpriteInline.h"
 extern void SpawnRisingTextAndBurst(struct DrawEffect *);
 extern void DebrisArray_Update(struct DrawEffect *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -185,8 +186,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             switch (self->subStep) {
             case 0:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                self->sprite.animated = 1;
-                self->sprite.alpha = 0.0f;
+                Item_BeginFadeIn(self);
                 self->subStep++;
             case 1:
                 GabyouItem_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);

@@ -107,6 +107,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -238,8 +239,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
         case 0:
             switch (self->subStep) {
             case 0:
-                self->sprite.animated = 1;
-                self->sprite.alpha = 0.0f;
+                Item_BeginFadeIn(self);
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
                 self->subStep++;
             case 1:

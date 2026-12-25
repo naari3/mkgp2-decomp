@@ -13,8 +13,7 @@ extern "C" {
 
 
 extern void __assert(const char *file, int line, const char *expr);
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
+#include "game/clNormal3D.h"
 
 #include "game/JObjInline.h"
 void KartPreview::Draw() {
@@ -50,14 +49,8 @@ void KartPreview::Draw() {
 
 extern "C" {
 struct HSD_JObj;
-struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
 struct HSD_JObj;
-void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
-void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *part, int flag);
-void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
-void Object_StartAnim(struct clNormal3D *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
-int clNormal3D_Exec(struct clNormal3D *self);
 extern float g_kartSteerStep;
 }
 
@@ -328,8 +321,6 @@ extern char *mario_cart_tire_fl_joint[];
 extern char *mario_cart_tire_fr_joint[];
 extern char *mario_cart_tire_rl_joint[];
 extern char *mario_cart_tire_rr_joint[];
-HSD_JObj *ResolveJointByName(clNormal3D *obj, const char *name);
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {

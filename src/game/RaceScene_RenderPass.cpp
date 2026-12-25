@@ -157,7 +157,7 @@ extern HudManager *g_raceHud;
 #include "game/clGame.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
-void SoundChannels_ClearAll(void);
+#include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clLineManager.h"
 #include "sysdolphin/baselib/lobj.h"
@@ -188,7 +188,6 @@ int rand(void);
 #include "game/PathManager.h"
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"

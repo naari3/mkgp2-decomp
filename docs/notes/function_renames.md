@@ -1661,6 +1661,22 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## Item_SetStep (12-25 02:05Z, fable thread)
+
+New inline `Item_SetStep(ItemObject *item, int step)` (`step = n; subStep =
+0;`) in `include/game/ItemStateInline.h`, used at 17 places in 11 item
+units. No function renamed or moved. Units the port patches (GabyouItem.cpp,
+GabyouItemHeld.cpp, MukadeItem.c): failing hunk counts unchanged.
+
+## Item_BeginFadeIn (12-25 02:00Z, fable thread)
+
+New header `include/game/ItemSpriteInline.h` with the inline
+`Item_BeginFadeIn(ItemObject *item)` (`sprite.animated = 1; sprite.alpha =
+0.0f;`), used in 44 item units instead of the two written-out statements.
+No function renamed or moved. Units the port patches (GabyouItem.cpp,
+GabyouItemHeld.cpp, Item_HigeMissile.c, MukadeItem.c): the failing hunk
+count of each patch is unchanged.
+
 ## MenuInput_SetEnabled (12-25 01:40Z, fable thread)
 
 Inline functions only. clCSSceneChangeSingle.cpp's `SetInput` is gone;
@@ -3058,3 +3074,5 @@ callers stay void *.
 2026-12-25 (lane 1): SoundMgr_IsActive (`unsigned char (unsigned int id)`) and TexMgr_Apply (`void (void *)`): every declaration has the definition's form.
 2026-12-25 (lane 1): PreloadResource: 1 declaration(s) now take the definition's form `unsigned char PreloadResource(int id)`; kept as they were (the definition's form changes their code or does not compile there): DrawEffectSpriteFx.c.
 2026-12-25 (lane 1): Object_BindMatrixSource: 1 declaration(s) now take the definition's form `int Object_BindMatrixSource(clNormal3D *self, float (*mtx)[4], HSD_JObj *jobj)`; kept as they were (the definition's form changes their code or does not compile there): ObjectChainRenderPrivate.h, SpriteSlot.c, cLNormal3DWrap.cpp, clNormal3D.h.
+2026-12-25 (lane 1): clStream_setVolume: 1 declaration(s) now take the definition's form `int clStream_setVolume(unsigned int id, unsigned char vol)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneCardBrowse.cpp.
+2026-12-25 (lane 1): SoundMgr_SetSurround: 1 declaration(s) now take the definition's form `int SoundMgr_SetSurround(unsigned int id, unsigned char surround)`; kept as they were (the definition's form changes their code or does not compile there): SoundMgr_SE.c.

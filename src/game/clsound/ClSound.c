@@ -557,7 +557,7 @@ void *g_sndPoolData;
 unsigned char g_soundAttractMode;
 unsigned char ClSound_Initialized;
 extern ClStreamSlot ClSound_ActiveStreams[4];
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 
 
 int clStream_setVolume(unsigned int id, unsigned char vol) {
@@ -643,7 +643,6 @@ int clStream_fade(unsigned int id, unsigned int arg) {
 }
 
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
-extern void DebugPrintf(const char*, ...);
 static inline unsigned char StopBgm(unsigned int id) {
     int i;
     if (!ClSound_Initialized) return 1;
@@ -698,7 +697,7 @@ extern unsigned char sndFXKeyOff(unsigned int);
 extern unsigned int sndFXStartEx(unsigned short, unsigned int, unsigned char, unsigned char);
 extern void sndFXCtrl(unsigned int, unsigned char, unsigned int);
 extern void sndFXCtrl14(unsigned int, unsigned char, unsigned short);
-extern int Clamp_Int(int,int,int);
+#include "game/StrPcbDevice.h"
 
 static inline void ResetVoice(ClSoundVoice* voice) {
     voice->id=-1;
@@ -838,7 +837,6 @@ void ClSound_UpdateVoices(void) {
 /* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
  * over-split per-function files (ClSound_Update3DVoice needs the listener pool that
  * ClSound_Calc3DParams owns: .data 0x80495F20..0x80495F48). */
-extern float Saturate_Double(float v, float lo, float hi);
 
 /* A 0..1 volume scale as a 0..128 volume. Its constants stand in front of the
  * 3D voice ones in the pool, so it is defined here, ahead of them. */
@@ -1531,8 +1529,7 @@ void clSound_setSystemVolume(unsigned char v) {
 }
 
 extern int sprintf(char *, const char *, ...);
-extern void OverlayText_SetColor(int);
-extern void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 static inline void DrawSoundEvents(void) {
     SoundEvent *event;
     int row;
@@ -1662,7 +1659,6 @@ ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
 extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
 extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
-extern void DebugPrintf(const char *, ...);
 extern void *OSAllocFromHeap(int, unsigned long);
 extern void OSFreeToHeap(int, void *);
 extern unsigned int ARInit(unsigned int *, unsigned int);

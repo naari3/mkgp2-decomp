@@ -3,13 +3,11 @@
 typedef clInputInterface InputPlayer;
 
 struct InputManager;
-extern "C" struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern "C" float PcbSyncTable_GetMyValue(void);
 extern "C" unsigned char PcbSync_AnyJoinedPcbHasReadyFlagBit1(void);
 extern "C" int PcbSync_AnyPeerAtState5(void);
 extern "C" int PcbSync_CountJoinedPcbsAdvancedKarts(void);
-extern "C" void SetLocalPcbRole(int);
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 

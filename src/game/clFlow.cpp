@@ -141,15 +141,17 @@ void operator delete(void *) throw();
 extern "C"{
 extern PlayerData g_playerData;
 void __dt__21ItemSelectChildSpriteFv(MenuWidget *, int);
-void JobRunner_Destroy(); void CupRoundTable_Destroy();
-void DisplayBuffers_Reset(); int GetTableVariant();
+void JobRunner_Destroy();
+void CupRoundTable_Destroy();
+void DisplayBuffers_Reset();
+int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
-void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
-int SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
-int GetDisplayBufferIndex(void);
-void SetKartVariant(int); void SetTableVariant(int);
-void SpriteHandle_ResetAll(); void clRom_PurgeAll();
+void CupRoundTable_GetInstance();
+void JobRunner_GetInstance();
+void SetTableVariant(int);
+void SpriteHandle_ResetAll();
+#include "game/clRom.h"
 void __dt__11clJobRunnerFv(void *, int);
 }
 #include "game/FlowScene.h"
@@ -235,10 +237,12 @@ extern signed char g_flowHintVariant;
 extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 #include "game/BootDispatcher.h"
-void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
-void ProcessSystemTick(const char *msg); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
-unsigned char PreloadResource(int); int FlowTimer_Set(float);
-int CountPeersWithRole(int); void SetLocalPcbRole(int); int SetTimerModeEnabled(int);
+void PcbLink_Destroy();
+void SpriteHandle_ResetAll();
+#include "game/PCBCheck.h"
+void SyncSlot_Reset();
+unsigned char PreloadResource(int);
+int FlowTimer_Set(float);
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
 void FlowCoinDisplay_Show(int);
 }
@@ -247,30 +251,25 @@ inline Sprite::Sprite(int a, int b, float x, float y) {
     float scale = 1.0f;
     Sprite_CreateWithParams(this, a, b, x, y, scale, scale, 0.0f, 0.0f);
 }
-struct CourseInputImpl {
-    void *vt;
-    unsigned char enabled, flag5, flag6;
-    int fields[8];
-};
 extern "C"{ extern void *clMenuInput_data_803FDF28[], *clMenuInput_vtable_803FDF40[]; void *Alloc(unsigned long); }
 inline void CourseEnsureInput() {
     if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
-        CourseInputImpl *p = (CourseInputImpl *)Alloc(0x28);
+        InputState *p = (InputState *)Alloc(0x28);
         if (p) {
-            p->vt = clMenuInput_data_803FDF28;
-            g_pInputState = (InputState *)p;
-            p->vt = clMenuInput_vtable_803FDF40;
+            *(void **)p = clMenuInput_data_803FDF28;
+            g_pInputState = p;
+            *(void **)p = clMenuInput_vtable_803FDF40;
             p->enabled = 0;
             p->flag5 = 1;
-            p->flag6 = 1;
-            p->fields[0] = 0;
-            p->fields[1] = 0;
-            p->fields[2] = 0;
-            p->fields[3] = 0;
-            p->fields[4] = 0;
-            p->fields[5] = 0;
-            p->fields[6] = 0;
-            p->fields[7] = 0;
+            p->armed = 1;
+            p->notch = 0;
+            p->idleTimer = 0;
+            p->cooldown = 0;
+            p->dir = INPUT_STEP_NONE;
+            p->held = 0;
+            p->edge = 0;
+            p->buttons = 0;
+            p->prevButtons = 0;
         }
     }
     StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
@@ -278,7 +277,7 @@ inline void CourseEnsureInput() {
 }
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
-    delete (VObject *)g_pInputState;
+    delete g_pInputState;
     g_pInputState = 0;
     PcbLink_Destroy();
     SpriteHandle_ResetAll();
@@ -389,7 +388,6 @@ extern "C" InputState *g_pInputState;
 int ReleaseResource(int id);
 void FlowCoinDisplay_Show(int arg);
 void SpriteHandle_ResetAll(void);
-void clRom_PurgeAll(void);
 }
 clFlow::~clFlow() {
     ReleaseResource(0x186E);
@@ -432,7 +430,7 @@ clFlow::~clFlow() {
         delete g_flowTimerRingSprites[j];
         g_flowTimerRingSprites[j] = 0;
     }
-    delete (VObject *)g_pInputState;
+    delete g_pInputState;
     g_pInputState = 0;
     PcbLink_Destroy();
     SpriteHandle_ResetAll();
@@ -458,7 +456,8 @@ void SpriteHandle_DrawAllLayersThunk1();
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
 void CardSession_Step();
-void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
+void GXDrawDone();
+void SpriteHandle_ResetAll();
 
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);

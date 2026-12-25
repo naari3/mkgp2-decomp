@@ -15,7 +15,7 @@ void __assert(char *, int, char *);
 void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 int clNormal3D_Exec(struct clNormal3D *self);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, int);

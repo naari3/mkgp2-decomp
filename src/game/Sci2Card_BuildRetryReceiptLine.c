@@ -92,7 +92,7 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 };
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
-extern Sci2Card *Sci2Card_Singleton_Get(void);
+#include "game/Sci2Card.h"
 extern unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus3Five(Sci2Card *card);
@@ -107,8 +107,7 @@ extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a
 extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
 extern int Sci2Card_BuildRetryReceiptLine(int line);
-unsigned char Sci2Card_PrintReceipt_PollState(void);
-unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
+#include "game/Sci2Card_PrintReceipt.h"
 extern int g_cardPrintErrorCode;
 extern int g_registerReceiptStep;
 extern int g_cardCmdRetriesLeft;
@@ -423,7 +422,7 @@ extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsign
 extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 extern char *Sci2Card_GetReceiptStringEntry(int);
 extern int GetCoinMilage(PlayerData *);
-extern char *get_title_name_global(struct clRankLog *);
+#include "game/RankLog.h"
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
 static inline struct clRankLog *Receipt_TitleTracker(void) {
@@ -809,9 +808,8 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
 extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern void card_backup(void);
+#include "game/Backup.h"
 
-extern int Backup_PublishShadowCopy_Inline(void);
 
 static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned char retry)
 {

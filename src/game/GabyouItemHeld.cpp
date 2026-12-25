@@ -42,7 +42,7 @@ static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec 
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern "C" void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #ifdef __MWERKS__
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
 #else
@@ -266,6 +266,7 @@ void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 struct DrawEffect;
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
@@ -288,8 +289,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
-            item->sprite.animated = 1;
-            item->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(item);
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->flags[0] = 1;
             context->timers[0] = 0;
             ++item->subStep;
@@ -370,7 +370,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             if (collision == 4) RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            if (collision == 1) { item->step = 3; item->subStep = 0; return; }
+            if (collision == 1) { Item_SetStep(item, 3); return; }
             if (collision == 2) { Recover(item, 1); return; }
             Recover(item, 3);
             return;

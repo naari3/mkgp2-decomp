@@ -25,4 +25,19 @@ int Race_CompareKartProgress(struct PathManager *path, int a, int b);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+struct PathEntry;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int index);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_PATHMANAGER_H */

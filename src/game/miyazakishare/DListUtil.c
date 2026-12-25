@@ -837,7 +837,7 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec
     }
 }
 extern const char DListUtil_rodata_80376F60[];
-extern void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 
 C_REGION_END
 #pragma cplusplus on

@@ -125,7 +125,6 @@ extern "C" {
 #include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
@@ -188,7 +187,7 @@ extern "C" {
 #include "game/clGameMain.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/lobj.h"
-extern void SoundChannels_ClearAll();
+#include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 extern void Vec3_Normalize(void *src, void *dst);
 

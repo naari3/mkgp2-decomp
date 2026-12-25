@@ -27,12 +27,11 @@ void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
-struct KartDriver *RaceSlot_GetDriverPtr(int);
 #include "game/KartItem.h"
 #include "game/clGame.h"
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }

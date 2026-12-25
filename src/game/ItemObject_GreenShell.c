@@ -87,6 +87,7 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -270,8 +271,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 1;
-            self->step = 2;
-            self->subStep = 0;
+            Item_SetStep(self, 2);
             break;
         }
         Item_NextStep(self);
@@ -280,8 +280,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             w->gabyou = ItemObject_AllocGabyou();
-            self->sprite.animated = 1;
-            self->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
             Item_RenderFlyingFromKart(self, w->gabyou, 1, 0.8f, 0.5235987f, 1.0f);

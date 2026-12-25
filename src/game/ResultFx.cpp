@@ -50,7 +50,6 @@ extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 extern void SpriteHandle_RecomputeCull(int h);
 struct InputManager;
-extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;

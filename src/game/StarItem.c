@@ -379,13 +379,14 @@ int ItemAlias_HitRemapLookup(int srcId);
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 
 /* --- function index (1 fns, .text 0x800FE1EC..0x800FEA94) ---
  * [  0] 0x800FE1EC size:0x8A8   global StarItem_FlightAndLockOnTick
@@ -412,8 +413,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 2.0f);
-            item->sprite.animated = 1;
-            item->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(item);
             item->scale = 0.6f;
             item->subStep++;
         case 1:

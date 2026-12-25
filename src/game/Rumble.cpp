@@ -10,7 +10,7 @@
 
 extern "C" {
 RumbleState *g_rumble;
-extern void *Alloc(int size);
+#include "game/MemoryManager_Alloc.h"
 
 
 void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
@@ -52,7 +52,6 @@ void SetRumbleOutput(unsigned int ch, bool on) {
 }
 
 extern "C" {
-void MemoryManager_TimedFree(void *);
 }
 static inline void RumbleApply(RumbleState *r) {
     if (r->useJvs) {

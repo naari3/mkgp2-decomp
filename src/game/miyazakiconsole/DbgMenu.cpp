@@ -22,7 +22,6 @@ int g_dbgMenuY;
 char *strncat(char *, const char *, unsigned long);
 void DbgConsole_Printf(int, int, const char *, ...);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
 }

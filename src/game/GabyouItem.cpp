@@ -76,6 +76,7 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else
@@ -328,8 +329,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             item->scale=2.0f;
             item->sprite.alpha=1.0f;
             item->sprite.animated=1;
-            item->step=2;
-            item->subStep=0;
+            Item_SetStep(item, 2);
             return;
         }
         ++item->step;
@@ -339,8 +339,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite,1);
             context->child=ItemObject_AllocGabyou();
-            item->sprite.animated=1;
-            item->sprite.alpha=0.0f;
+            Item_BeginFadeIn(item);
             ++item->subStep;
         case 1:
             Item_RenderFlyingFromKart(item,context->child,1,0.0f,0.0f,0.9f);

@@ -9,7 +9,7 @@ extern "C" {
 #include "game/CupRoundTable.h"
 void JobRunner_Destroy(void);
 void wcsncpy(void *, const void *, int);
-extern char *g_pInputState;
+extern InputState *g_pInputState;
 }
 #include "game/types/clMnSetting.h"
 #include "game/BootDispatcher.h"
@@ -41,7 +41,7 @@ extern const float g_pedalPromptX = 315.0f;
 extern const float g_pedalPromptY = 457.0f;
 extern "C" int MenuInput_GetDir(void) {
     InputState *p;
-    p = (InputState *)SINGLETON_INSTANCE(g_pInputState);
+    p = SINGLETON_INSTANCE(g_pInputState);
     return p->dir;
 }
 void clMnCardInfo::Init() {

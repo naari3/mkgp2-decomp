@@ -18,7 +18,6 @@ struct C8SpriteBox {
     ~C8SpriteBox() { delete sprite; }
 };
 typedef TextManager C8Text;
-typedef InputState C8Input;
 struct clFlowTaPlease : clFlowProcess {
     int state,selection;
     Sprite *sprite;

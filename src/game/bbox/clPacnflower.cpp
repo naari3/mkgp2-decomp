@@ -2,7 +2,7 @@
 #include "game/GameIds.h"
 extern "C" {
 #include "game/clGame.h"
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 #include "game/MemoryManager_Alloc.h"
 }
@@ -87,7 +87,6 @@ extern "C" {
 extern unsigned char SoundMgr_IsActive(unsigned int id);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, Vec *, int);
-extern struct KartDriver *RaceSlot_GetDriverPtr(int);
 #include "game/KartItem.h"
 extern void Vec3_Subtract(Vec *, Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
@@ -95,7 +94,7 @@ extern unsigned char SoundMgr_IsReady(int);
 extern unsigned char SoundMgr_Calc3DParams(int, Vec *, unsigned char *, unsigned char *, unsigned char *);
 extern void SoundMgr_SetVolume(int, unsigned char);
 extern int SoundMgr_SetPan(unsigned int id, unsigned char pan);
-extern void SoundMgr_SetSurround(int, unsigned char);
+extern int SoundMgr_SetSurround(unsigned int id, unsigned char surround);
 }
 static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {
     step = frame->time + step;

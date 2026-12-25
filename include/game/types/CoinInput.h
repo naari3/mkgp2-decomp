@@ -1,26 +1,12 @@
 #ifndef GAME_TYPES_COININPUT_H
 #define GAME_TYPES_COININPUT_H
 #include "game/types/clInputInterface.h"
-/* The coin challenge's view of the input state, with its inline step
+#include "game/types/InputState.h"
+/* The menu input's per-frame step (game/types/InputState.h) as an inline
  * function. ASSUMED: a header of its own. clCGameKP.cpp (-sym on) is the
  * only user; the function's .text is a section of this file behind the coin
  * classes', and it is generated behind the last function clCGameKP::Update
  * names. The including unit declares what the body uses first. */
-struct CoinInput {
-    char pad0[4];
-    unsigned char active;      /* 0x04 */
-    char pad5;
-    unsigned char armed;       /* 0x06 */
-    char pad7;
-    int notch;                 /* 0x08 */
-    int idleTimer;             /* 0x0C */
-    int cooldown;              /* 0x10 */
-    int dir;                   /* 0x14 */
-    int cmd;                   /* 0x18 */
-    int lastCmd;               /* 0x1C */
-    unsigned int buttons;      /* 0x20 */
-    unsigned int prevButtons;  /* 0x24 */
-};
 
 static inline float CoinPcbSpeed(void)
 {
@@ -30,7 +16,7 @@ static inline float CoinPcbSpeed(void)
 /* Steering-wheel coin input: walks the wheel notch position one step at a
  * time towards the clamped stick position and turns notch crossings into
  * coin pulses, then latches the button command for this frame. */
-extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
+extern "C" inline void CGameCoin_ProcessInput(InputState *s)
 {
     clInputInterface *pl;
     int target;
@@ -48,11 +34,11 @@ extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
             }
         }
     }
-    if (!s->active) {
+    if (!s->enabled) {
         return;
     }
     pl = InputMgr_GetPlayer(GetInputManager(), 0);
-    s->dir = 0;
+    s->dir = INPUT_STEP_NONE;
     target = Clamp_Int((int)(3.0f * pl->GetSteering()), -3, 3);
     notch = s->notch;
     moved = 0;
@@ -109,9 +95,9 @@ extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
     }
     if (moved == 1) {
         if (target > 0) {
-            s->dir = 1;
+            s->dir = INPUT_STEP_NEXT;
         } else if (target < 0) {
-            s->dir = -1;
+            s->dir = INPUT_STEP_PREV;
         }
     }
     if (flipped == 1) {
@@ -140,16 +126,16 @@ extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
     } else if (pl->GetHeld(0x400)) {
         cmd = 3;
     }
-    if (cmd == s->lastCmd) {
-        s->lastCmd = cmd;
+    if (cmd == s->edge) {
+        s->edge = cmd;
         if (cmd != 1) {
             cmd = 0;
         }
     } else {
-        s->lastCmd = cmd;
+        s->edge = cmd;
     }
     s->prevButtons = s->buttons;
-    s->cmd = cmd;
+    s->held = cmd;
 }
 
 #endif /* GAME_TYPES_COININPUT_H */

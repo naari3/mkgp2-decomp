@@ -233,7 +233,6 @@ void DebugOverlay_Dispatch(FlowDispatcher *);
 unsigned char ServiceButton_Handler();
 void Profiler_ResetWriteIndex();
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get();

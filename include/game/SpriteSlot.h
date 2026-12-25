@@ -12,7 +12,7 @@ struct Vec;
 extern "C" {
 #endif
 
-void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
+void SpriteSlot_InitLoop(struct SpriteSlot *self, unsigned char modelIndex);
 void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);

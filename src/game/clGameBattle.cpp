@@ -173,7 +173,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/clLineManager.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/BootDispatcher.h"
-void SoundChannels_ClearAll();
+#include "sound/SoundChannels.h"
 void CourseObjectManager_Init();
 #include "game/RaceContext.h"
 #include "game/CoinSystem.h"
@@ -600,14 +600,13 @@ unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
 #include "game/DrawEffectPool.h"
-void Rand_SetSeedDebug(int seed);
+#include "game/Rand.h"
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
 void PcbSlot_ResetScratchAreas(void);
 void CommBroadcast_ClearTable(void);
 void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
@@ -632,9 +631,8 @@ signed char AIItemSlot_GetItemUse(int slot);
 #include "game/clObjCollChecker.h"
 #include "game/ItemSelect.h"
 
-float *Path_LookupCheckpointOffset(struct PathManager *path, int slot, int which);
+#include "game/PathManager.h"
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *a, VsVec *b);
-void PathManager_UpdateAll(PathManager *path);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"

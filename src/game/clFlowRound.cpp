@@ -32,7 +32,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/SpriteHandle.h"
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
@@ -129,10 +129,8 @@ static inline void DrawSprite(void *spr) {
 #include "game/types/CupCourseEntry.h"
 extern "C" {
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char IsItemSelectAllowed(void);
-int SetCourseParams(int cup, int longRound, int variant, int reverse);
 }
 
 static inline void SetPos(Sprite *spr, float x, float y) {

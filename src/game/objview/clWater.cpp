@@ -23,7 +23,7 @@
 struct HSD_JObj;
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/clNormal3D.h"
 void JObjTree_GetBounds(HSD_JObj *jobj, Vec3 *min, Vec3 *max);
 void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);

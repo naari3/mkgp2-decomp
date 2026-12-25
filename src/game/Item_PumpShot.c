@@ -40,7 +40,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, f
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
-extern void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -305,7 +305,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
 
 #include "game/AnimState.h"
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
@@ -321,7 +321,7 @@ extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
 #include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/byvalue/Mtx44_Translate.h"
-extern void Mtx_TransposeToMtx44(void *, void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
 int g_pumpSpriteClass = 151;

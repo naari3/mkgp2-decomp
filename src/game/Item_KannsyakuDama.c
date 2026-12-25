@@ -246,6 +246,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemSpriteInline.h"
 extern void Effect_KartAttach_Res59_Update(struct DrawEffect *);
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
@@ -342,8 +343,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x62);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_kansakuPurpleJointName, JOBJ_HIDDEN, 1);
-        self->sprite.animated = 1;
-        self->sprite.alpha = 0.0f;
+        Item_BeginFadeIn(self);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 0.0f);
         w->child = ItemObject_AllocGabyou();

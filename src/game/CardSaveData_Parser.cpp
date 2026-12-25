@@ -183,7 +183,7 @@ static const signed char kAppCode[3] = { 'M', 'K', 'A' };
 /* Legacy card decoder: fills a LegacyCardData from the bitpack. The row
  * loops keep their byte pointers (a typed dest->gpResult[g][i] loop gives a
  * different strength reduction); the comments name the members. */
-extern u32 isJapanese(void);
+#include "game/BootDispatcher.h"
 extern void *memset(void *, int, unsigned int);
 extern u16 CardChar_ToSjis(u16);
 #include "game/clGame.h"
@@ -468,7 +468,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
 }
 
 /* Packed card integrity check; the first argument is unused by this format. */
-extern void bitpack_write_field(Bitpack *, u32, const char *, int);
+#include "util/bitpack.h"
 
 int Card_VerifyChecksum(void *unused, u8 *raw)
 {
@@ -513,8 +513,6 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
  * Keep usage queries as call arguments for right-to-left evaluation. */
 extern "C" {
 void *memcpy(void *, const void *, unsigned long);
-int bitpack_get_used_bytes(void *);
-int bitpack_get_used_bits(void *);
 #include "game/MemoryManager_Alloc.h"
 extern PlayerData g_playerData;
 }

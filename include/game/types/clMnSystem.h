@@ -21,7 +21,7 @@
 
 #include "game/types/clCardErrCheck.h"
 
-#include "game/types/InputImpl.h"
+#include "game/types/InputState.h"
 
 extern "C" {
 extern int g_cardMode;
@@ -45,22 +45,22 @@ void clRom_DumpListOverlay(void);
 }
 
 static inline void CreateInputState() {
-    InputImpl *p = (InputImpl *)Alloc(0x28);
+    InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vt = clMenuInput_data_803FDF28;
-        g_pInputState = (InputState *)p;
-        p->vt = clMenuInput_vtable_803FDF40;
+        *(void **)p = clMenuInput_data_803FDF28;
+        g_pInputState = p;
+        *(void **)p = clMenuInput_vtable_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
-        p->flag6 = 1;
-        p->fields[0] = 0;
-        p->fields[1] = 0;
-        p->fields[2] = 0;
-        p->fields[3] = 0;
-        p->fields[4] = 0;
-        p->fields[5] = 0;
-        p->fields[6] = 0;
-        p->fields[7] = 0;
+        p->armed = 1;
+        p->notch = 0;
+        p->idleTimer = 0;
+        p->cooldown = 0;
+        p->dir = INPUT_STEP_NONE;
+        p->held = 0;
+        p->edge = 0;
+        p->buttons = 0;
+        p->prevButtons = 0;
     }
 }
 

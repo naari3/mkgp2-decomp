@@ -72,7 +72,6 @@ unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
 #include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
 struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/MenuInput.h"
@@ -80,14 +79,16 @@ struct InputManager *GetInputManager(void);
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-int LObjList_ApplyForCObj(struct LObjList *);
+#include "game/LObjList.h"
 void KartDriver_RenderTimed(KartDriver*,int,int);
 
 
 
-void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,short);
+void KartMovement_ResetOnGoal(KartDriver*);
+void* KartDriver_Dtor(KartDriver*,short);
 
-void MemoryManager_TimedFree(void*); int ReleaseResource(int);
+void MemoryManager_TimedFree(void*);
+int ReleaseResource(int);
 }
 static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
 static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }

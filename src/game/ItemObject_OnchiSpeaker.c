@@ -177,8 +177,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
             if (input->mask & 0x00010000ULL) {
                 DrawEffect_Free(state->effect);
                 state->effect = 0;
-                item->step = 2;
-                item->subStep = 0;
+                Item_SetStep(item, 2);
             }
         }
         break;
@@ -279,6 +278,7 @@ extern float Vec3_ToYaw(Vec *);
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
 
 static inline void SetLaunchGround(ItemObject *item, ItemWorkCommon *state)
 {
@@ -320,8 +320,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
-            item->sprite.animated = 1;
-            item->sprite.alpha = 0.0f;
+            Item_BeginFadeIn(item);
             item->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);

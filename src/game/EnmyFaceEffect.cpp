@@ -950,23 +950,32 @@ volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000);
 #define FIFO GXWGFifo
 extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
-void GXSetCullMode(int); void GXClearVtxDesc();
-void GXSetVtxDesc(int,int); void GXSetVtxAttrFmt(int,int,int,int,int);
-void GXSetNumChans(int); void GXSetChanCtrl(int,int,int,int,int,int,int);
-void GXSetNumTevStages(int); void GXSetBlendMode(int,int,int,int);
-void GXSetTevOrder(int,int,int,int); void GXSetTevOp(int,int);
-void GXSetNumTexGens(int); void GXSetTexCoordGen2(int,int,int,int,int,int);
-void GXSetCurrentMtx(int); void GXLoadPosMtxImm(FaceMtx,int);
-void GXBegin(int,int,int); void HSD_StateInvalidate(int);
-clCamera *GetCourseScene3D(); void HSD_CObjGetViewingMtx(void *,FaceMtx);
-void PSMTXScale(FaceMtx,float,float,float); void PSMTXTrans(FaceMtx,float,float,float);
+void GXSetCullMode(int);
+void GXClearVtxDesc();
+void GXSetVtxDesc(int,int);
+void GXSetVtxAttrFmt(int,int,int,int,int);
+void GXSetNumChans(int);
+void GXSetChanCtrl(int,int,int,int,int,int,int);
+void GXSetNumTevStages(int);
+void GXSetBlendMode(int,int,int,int);
+void GXSetTevOrder(int,int,int,int);
+void GXSetTevOp(int,int);
+void GXSetNumTexGens(int);
+void GXSetTexCoordGen2(int,int,int,int,int,int);
+void GXSetCurrentMtx(int);
+void GXLoadPosMtxImm(FaceMtx,int);
+void GXBegin(int,int,int);
+void HSD_StateInvalidate(int);
+#include "game/clGame.h"
+void HSD_CObjGetViewingMtx(void *,FaceMtx);
+void PSMTXScale(FaceMtx,float,float,float);
+void PSMTXTrans(FaceMtx,float,float,float);
 void PSMTXCopy(const float (*)[4],FaceMtx);
 void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
 unsigned char Resource_LoadTexUV(int,float *,float *);
-void clNormal3D_Exec(struct clNormal3D *); void Object_DriveAnimMatrix(void *);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+#include "game/clNormal3D.h"
 }
 
 static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {
@@ -1279,7 +1288,6 @@ static void ReportLoadErrors(int line) {
 
 /* clEFacePoly::Trigger (0x8022BF2C): start the item reaction on the face
  * polygon and reset both models. Last in the source, first in the text. */
-extern "C" int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 
 void clEFacePoly::Trigger(int item) {
     effect->Start(item);

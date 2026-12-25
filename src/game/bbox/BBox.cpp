@@ -56,7 +56,7 @@ extern "C" {
 /* Written in the reverse of their .sbss order: C++ places them backwards. */
 int g_bboxEntryCount;
 int g_bboxNodeCount;
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 void BBox::FreeEntries() {
     ShadowEntry *l = this->head;
@@ -73,7 +73,6 @@ void BBox::FreeEntries() {
 
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
 extern Vec3 g_bboxOctantDirs[8];
-extern void *Alloc(unsigned int);
 static inline ShadowEntry *NewEntry(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
     ShadowEntry *l = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
     if (l) {
