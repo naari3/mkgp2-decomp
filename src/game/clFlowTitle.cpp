@@ -6,8 +6,6 @@
 
 #include "game/types/clJobRunner.h"
 
-class InputOwner { public: virtual ~InputOwner(); };
-
 extern "C" {
 extern InputState *g_pInputState;
 extern void *clMenuInput_data_803FDF28[];
@@ -68,7 +66,7 @@ clFlowTitle::clFlowTitle() {
         StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
         StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
     }
-    delete (InputOwner *)g_pInputState;
+    delete g_pInputState;
     g_pInputState = 0;
 }
 

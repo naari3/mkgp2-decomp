@@ -7,11 +7,6 @@
 
 #include "game/types/clSceneInterface.h"
 
-/* g_pInputState is deleted through its virtual destructor. */
-struct InputStateObject {
-    virtual ~InputStateObject();
-};
-
 #include "game/types/InputState.h"
 
 #include "game/types/clJobRunner.h"

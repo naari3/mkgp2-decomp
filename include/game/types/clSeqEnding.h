@@ -9,7 +9,7 @@
 struct clSeqEnding : clJobRunner {
     virtual ~clSeqEnding()
     {
-        delete (InputStateObject *)g_pInputState;
+        delete g_pInputState;
         g_pInputState = 0;
         delete scene;
     }
