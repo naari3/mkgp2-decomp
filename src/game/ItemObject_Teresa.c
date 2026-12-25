@@ -229,6 +229,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
 {
@@ -452,8 +453,7 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
 

@@ -17,6 +17,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int fr
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
@@ -292,8 +293,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

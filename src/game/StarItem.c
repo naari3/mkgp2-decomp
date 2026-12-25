@@ -378,6 +378,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -624,8 +625,7 @@ void StarItem_Tick(ItemObject *item)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
 

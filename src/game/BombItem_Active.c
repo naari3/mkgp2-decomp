@@ -48,6 +48,7 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -262,8 +263,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 w->fx[0]->finished = 1;
             }
             w->fx[0] = 0;
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
         }
         break;
     }
@@ -330,8 +330,7 @@ void BombItem_Update(ItemObject *item)
     case ITEM_STATE_DONE:
         if (work->fx) ((ItemObject *)work->fx)->step = 1;
         work->fx = 0;
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

@@ -27,6 +27,7 @@
  * order, ahead of the joint names. */
 #include "game/speed_curves.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
 
 typedef struct PulseKey {
     float t[9];
@@ -190,8 +191,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                             w->sePlaying = 0;
                         }
                         self->sprite.animated = 0;
-                        ItemObject_DecrementCategoryBudget(self);
-                        SpriteSlot_Container_Free(self);
+                        Item_Dispose(self);
                         return;
                     }
                 }
@@ -229,8 +229,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                     }
                     self->sprite.alpha = 0.0f;
                     self->sprite.animated = 0;
-                    ItemObject_DecrementCategoryBudget(self);
-                    SpriteSlot_Container_Free(self);
+                    Item_Dispose(self);
                     return;
                 }
                 break;
@@ -255,8 +254,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                 w->sePlaying = 0;
             }
             self->sprite.animated = 0;
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
             return;
         }
         break;
@@ -945,8 +943,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
 
@@ -1105,8 +1102,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
             ((DrawEffect *)w->fx)->finished = 1;
         }
         w->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     self->sprite.alpha += 0.1f;
@@ -1281,8 +1277,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             ((DrawEffect *)w->fx)->finished = 1;
         }
         w->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
@@ -1527,8 +1522,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
             ((DrawEffect *)w->fx)->finished = 1;
         }
         w->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     self->sprite.alpha += 0.1f;
@@ -1753,8 +1747,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
             }
         }
         ItemTracker_ReleaseLock(self);
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     if (w->fired != 0) {

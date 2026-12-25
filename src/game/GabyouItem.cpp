@@ -75,6 +75,7 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else
@@ -556,8 +557,7 @@ void GabyouItem_Tick(ItemObject *item) {
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

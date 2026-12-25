@@ -36,6 +36,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 
@@ -354,8 +355,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         Enraku_KillSmoke(w);
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

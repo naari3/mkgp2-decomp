@@ -35,6 +35,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
@@ -400,8 +401,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

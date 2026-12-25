@@ -473,6 +473,7 @@ extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/ItemDispose.h"
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
@@ -553,8 +554,7 @@ void BoomerangItem_Tick(ItemObject *self)
     case ITEM_STATE_DONE:
         SpriteSlot_Container_Free(w->sub);
         w->sub = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

@@ -45,6 +45,7 @@ extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 #ifdef __MWERKS__
 extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec pos, float scale, float alpha);
 #else
@@ -440,8 +441,7 @@ void Item_Tick_KartPart(ItemObject *self)
             w->fx2->finished = 1;
         }
         w->fx2 = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

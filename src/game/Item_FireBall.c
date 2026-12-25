@@ -368,6 +368,7 @@ extern void SpriteSlot_SetRotationQuat(struct SpriteSlot *slot, float x, float y
 extern void SpriteSlot_SetScaleUniform(struct SpriteSlot *slot, float s);
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/ItemDispose.h"
 
 static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
 {
@@ -467,8 +468,7 @@ void Item_Tick_FireBall(ItemObject *self)
             w->fx->finished = 1;
         }
         w->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

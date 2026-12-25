@@ -186,6 +186,7 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/types/DrawEffect.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
@@ -370,8 +371,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                     self->mode = 0;
                 } else {
                     Item_HitOff(self);
-                    ItemObject_DecrementCategoryBudget(self);
-                    SpriteSlot_Container_Free(self);
+                    Item_Dispose(self);
                     return;
                 }
             }
@@ -487,8 +487,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
 

@@ -86,6 +86,7 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -524,8 +525,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         }
         w->eff = 0;
         w->spark = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

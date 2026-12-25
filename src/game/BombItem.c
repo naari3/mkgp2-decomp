@@ -18,6 +18,7 @@ const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 #include "game/SoundMgr_SE.h"
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 #include "game/byvalue/Mtx44_TransformVec3.h"
+#include "game/ItemDispose.h"
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
@@ -52,8 +53,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
                 blast->common.owner = self->common.owner;
                 blast->common.driver = self->common.driver;
             }
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
             return;
         }
         break;
@@ -493,8 +493,7 @@ void BombItem_Tick(ItemObject *self)
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     if (self->common.timers[0] != 0) {

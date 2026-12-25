@@ -167,6 +167,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *ka
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern int ItemCollision_Check(ItemObject *self);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *, Vec *);
@@ -419,8 +420,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

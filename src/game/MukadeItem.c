@@ -16,6 +16,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
 extern double sin(double);
 extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 extern const float g_mukadeHeadHeights[];
@@ -396,8 +397,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

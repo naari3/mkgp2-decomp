@@ -277,6 +277,7 @@ extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Effect_FourSpark_Res65_68_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemDispose.h"
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 
@@ -384,8 +385,7 @@ void Item_Tick_Pooka(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

@@ -17,6 +17,7 @@ extern double cos(double);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
@@ -136,8 +137,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
             sub->seCh = -1;
         }
         Item_HitOff(self);
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
     }
 }
 
@@ -205,8 +205,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

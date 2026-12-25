@@ -1665,7 +1665,9 @@ GabyouItemHeld.cpp fails on the same three hunks as before.
 
 No function renamed. 49 item units call `Item_HitOn` / `Item_HitOff`
 (game/ItemHitInline.h) where they wrote the tracker lock calls and the
-`hitState` store out. Port patches: GabyouItem.cpp and
+`hitState` store out, and 48 call `Item_Dispose` (game/ItemDispose.h)
+for the done state's two calls (MukadeItem.c is one of them; its patch
+still applies). Port patches: GabyouItem.cpp and
 objview/Item_MameBlock.c still apply; GabyouItemHeld.cpp and
 Item_HigeMissile.c fail on the same hunks as before (3 and 2).
 

@@ -385,6 +385,7 @@ typedef float Mtx44[4][4];
 
 #include "game/AnimState.h"
 #include "game/Mtx_TransposeToMtx44.h"
+#include "game/ItemDispose.h"
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
 {
@@ -504,8 +505,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

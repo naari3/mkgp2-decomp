@@ -92,6 +92,7 @@ extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
@@ -571,8 +572,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(sub->child);
             SpriteSlot_Container_Free(sub->child);
             sub->child = 0;
-            ItemObject_DecrementCategoryBudget(self);
-            SpriteSlot_Container_Free(self);
+            Item_Dispose(self);
             return;
         }
         child = sub->child;
@@ -629,8 +629,7 @@ void PowItem_Update(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);

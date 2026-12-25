@@ -20,6 +20,7 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
 #ifdef __MWERKS__
 struct SpriteSlot;
@@ -274,8 +275,7 @@ void Item_Tick_RarryX(ItemObject *self)
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     for (i = 0; i < 4; i++) {

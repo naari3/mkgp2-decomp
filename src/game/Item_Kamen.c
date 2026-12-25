@@ -190,6 +190,7 @@ extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern double sin(double);
 
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -387,8 +388,7 @@ void Item_Tick_Kamen(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

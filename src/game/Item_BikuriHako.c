@@ -17,6 +17,7 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern double sin(double);
 
 
@@ -138,8 +139,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
         Item_HitOff(self);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
     }
 }
 
@@ -268,8 +268,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

@@ -269,6 +269,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 struct DrawEffect;
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
@@ -676,8 +677,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             context->effect = 0;
             break;
         }
-        ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        Item_Dispose(item);
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);

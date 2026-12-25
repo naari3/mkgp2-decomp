@@ -375,6 +375,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
@@ -591,8 +592,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

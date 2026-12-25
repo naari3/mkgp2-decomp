@@ -31,6 +31,7 @@ extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 extern double sin(double);
 extern double cos(double);
 
@@ -161,8 +162,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
             w->fx->finished = 1;
         }
         w->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
     }
 }
 #ifdef __MWERKS__
@@ -276,8 +276,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
             sub->fx->finished = 1;
         }
         sub->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

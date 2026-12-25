@@ -329,6 +329,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 
 float g_mameBlockHeldScale = 2.0f;
 #include "game/SpriteSlot.h"
+#include "game/ItemDispose.h"
 struct SpriteSlot;
 extern void Item_RenderHandheldByCharacter(ItemObject *item, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
@@ -417,8 +418,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         }
         break;
     case 3:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

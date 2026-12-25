@@ -246,6 +246,7 @@ extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
+#include "game/ItemDispose.h"
 
 void Item_Tick_HigeMissile(ItemObject *self)
 {
@@ -318,8 +319,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
             DrawEffect_Free(sub->fx);
         }
         sub->fx = 0;
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);

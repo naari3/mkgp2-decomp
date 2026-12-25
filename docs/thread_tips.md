@@ -7047,8 +7047,13 @@ adjacent, is the home.
   game/ItemTracker.h; every unit's own prototypes agreed with it.
 - An inline that contains calls is as safe to try as one with only
   stores: the calls stay calls, nothing else moves.
-- Not done, from the same scan: `ItemObject_DecrementCategoryBudget(x);
-  SpriteSlot_Container_Free(x);` (66 times in 48 units),
+- `Item_Dispose(item)` (game/ItemDispose.h) is
+  `ItemObject_DecrementCategoryBudget(item);
+  SpriteSlot_Container_Free(item);`, what each item tick does in
+  ITEM_STATE_DONE: 66 of 67 places take it (one in BananaTriple.c
+  differs). The header declares the two functions itself, with the owner
+  headers' prototypes, so that units need not take Item.h for it.
+- Not done, from the same scan:
   `x->sprite.animated = 1; x->sprite.alpha = 0.0f;` (47),
   `x->hitState = ITEMHIT_OFF; Item_SetState(x, ITEM_STATE_ACTIVE);`
   (39), the input enable/disable triple `enabled = N; held = 0; edge =

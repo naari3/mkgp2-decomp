@@ -112,6 +112,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
 
 
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
@@ -344,8 +345,7 @@ void Item_Tick_PetitMonster(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     if (sub->timers[0] == 0) {

@@ -269,6 +269,7 @@ extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -360,8 +361,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         if (sub->fx != 0) {
             sub->fx->finished = 1;
         }
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        Item_Dispose(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
