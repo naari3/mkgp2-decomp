@@ -18,22 +18,14 @@
 /* Declarations both parts use, in the one form that fits both. */
 extern "C" {
 #include "game/OrthoCam.h"
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-extern void Object_SetColorRGBA(struct clNormal3D *obj, int, float r, float g, float b, float a);
-extern void Object_SetJObjRotationX(struct clNormal3D *obj, float r);
-extern void Object_SetJObjRotationY(struct clNormal3D *obj, float r);
-extern void Object_SetJObjScaleXYZ(struct clNormal3D *obj, float x, float y, float z);
+#include "game/clNormal3D.h"
 #include "game/PreviewLight.h"
-extern int clNormal3D_Exec(struct clNormal3D *self);
-extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 
 #include "game/types/clNormal3D.h"
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-extern void Object_SetJObjRotationZ(clNormal3D *obj, float r);
-extern void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 }
 
 void *operator new(size_t size);
@@ -329,17 +321,12 @@ extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
 extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 struct HSD_JObj;
-extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
-extern void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 extern CharacterData *GetCharacterDataEntry(int chara);
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-extern void Object_DtorWithGXSync(void *obj, int flag);
 
 
 }
@@ -368,7 +355,6 @@ typedef struct KPStrings {
 } KPStrings;
 
 extern KartModelFiles *GetKartModelNameEntry(int chara, int kind);
-extern HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);

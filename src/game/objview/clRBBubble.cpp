@@ -38,16 +38,12 @@ struct HSD_CObj;
 #include "game/types/GXChannel.h"
 
 extern "C" {
-HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
-HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
+#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 #include "sysdolphin/baselib/mobj.h"
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
-void Object_SetJObjPositionXYZ(clNormal3D *, float, float, float);
-void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
 HSD_CObj *HSD_CObjGetCurrent(void);
@@ -56,7 +52,6 @@ void PSMTXCopy(const Mtx src, Mtx dst);
 #include "game/Cull_SphereInFrustum.h"
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 #include "game/clGame.h"
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);

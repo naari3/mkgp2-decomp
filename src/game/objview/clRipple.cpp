@@ -38,8 +38,7 @@ void *memcpy(void *dst, const void *src, unsigned int n);
 #include "sysdolphin/baselib/jobj.h"
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
+#include "game/clNormal3D.h"
 #include "game/clGame.h"
 }
 

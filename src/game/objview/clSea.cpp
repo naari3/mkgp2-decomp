@@ -30,9 +30,7 @@ void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
 void *HSD_MObjGetTObj(void *mobj);
 void DCFlushRange(void *p, unsigned int n);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
-HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
+#include "game/clNormal3D.h"
 void DebugPrintf(const char *fmt, ...);
 #include "game/clGame.h"
 }

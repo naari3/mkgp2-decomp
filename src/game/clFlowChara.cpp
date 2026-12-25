@@ -26,9 +26,8 @@ static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
 
 extern "C" {
 extern signed char g_charaStatTable[3][13][3];
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
+#include "game/clNormal3D.h"
 struct HSD_JObj;
-struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char*);
 
 
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
@@ -180,8 +179,9 @@ extern "C" {
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); unsigned char SpriteHandle_DrawOnce(void*,int);
+void* TextRenderer_GetInstance();
+void TextRenderer_Draw(void*,TextManager*,int);
+unsigned char SpriteHandle_DrawOnce(void*,int);
 }
 
 /* ------------------------------------------------------------------ */
@@ -206,8 +206,6 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 
 
 
-int clNormal3D_Exec(struct clNormal3D *self);
-int Object_DriveAnimMatrix(clNormal3D*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
 void __assert(const char*, int, const char*);
@@ -240,7 +238,6 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
  * rightArrow and stats[3]. */
 
 extern "C" {
-extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
 extern int ReleaseResource(int id);
 

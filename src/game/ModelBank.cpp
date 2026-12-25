@@ -177,7 +177,7 @@ struct HSD_Obj;
 #include "game/types/ObjEntry.h"
 #include "game/types/ItemModelSet.h"
 extern "C" {
-void Object_DtorWithGXSync(clNormal3D *obj, int del);
+#include "game/clNormal3D.h"
 #include "game/BootDispatcher.h"
 #include "game/Debug.h"
 }
@@ -224,8 +224,6 @@ extern "C" void ItemModelSet_Destroy(void)
 #include "game/types/ObjEntry.h"
 extern "C" {
 const void *ItemRes_GetDatPathByKey(int);
-void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 }
 #include "game/types/ItemModelSet.h"
 inline ItemModelSet::ItemModelSet() {
