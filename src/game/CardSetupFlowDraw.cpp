@@ -1,4 +1,5 @@
 #include "game/ItemDisplay.h"
+#include "game/FlowPanelMsg.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
@@ -185,8 +186,8 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     kart->showBg = 1;
     kart->autoClose = 0;
-    if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((FlowPanel *)kart.get(), 2);
-    else clFlowKart_SetupTextLayout((FlowPanel *)kart.get(), 5);
+    if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((FlowPanel *)kart.get(), FLOWMSG_TAKE_CARD);
+    else clFlowKart_SetupTextLayout((FlowPanel *)kart.get(), FLOWMSG_SAVING);
     CardSession_AbortForService();
     CardSession_Start(1);
     CardSession_RequestEject();
@@ -354,12 +355,12 @@ void clRsCard::Initial() {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
-            clFlowKart_SetupTextLayout(this->kart.get(), 6);
+            clFlowKart_SetupTextLayout(this->kart.get(), FLOWMSG_CARDS_UNAVAILABLE);
         } else if (Sci2Card_GetReceiptTestFlag()) {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
-            clFlowKart_SetupTextLayout(this->kart.get(), 7);
+            clFlowKart_SetupTextLayout(this->kart.get(), FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;
             FlowSceneList *list = this->list.get();
@@ -436,7 +437,7 @@ void clRsCardT1::Update() {
     case PHASE_CHECK_PLAYS:
         if (this->kart->state == 0) {
             if (g_playerData.playsLeft <= 0) {
-                clFlowKart_SetupTextLayout(this->kart.get(), 8);
+                clFlowKart_SetupTextLayout(this->kart.get(), FLOWMSG_RENEW_DUE);
                 this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                 this->phase = PHASE_NO_PLAYS;
             } else { this->kart->Close(); this->phase = PHASE_CLOSE; }

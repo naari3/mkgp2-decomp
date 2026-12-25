@@ -21,7 +21,7 @@ inline CardRead::CardRead(unsigned char m)
     msg.p->SetLayer(5);
     if (ServiceValue_Get() || !ServiceEnable_Get()) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, 6);
+        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = lbl_806D9AB0;
         next = STATE_DONE;
@@ -103,7 +103,7 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
             SetInput(1);
         }
         if (self->timeLeft > lbl_806D9A74 && self->msg->state == 0) {
-            clFlowKart_SetupTextLayout(self->msg.p, 4);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_INSERT_CARD);
             SetInput(1);
             if (self->prompted == 0) {
                 self->prompted = 1;
@@ -130,7 +130,7 @@ extern "C" inline void CardRead_TickRead(CardRead *self) {
                 break;
             case CARDREAD_UPDATE_PENDING:
                 PlayerData_ResetForFlow();
-                self->Eject(0x11);
+                self->Eject(FLOWMSG_CARD_USED_UP);
                 break;
             case CARDREAD_NO_PLAYS:
                 if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
@@ -141,22 +141,22 @@ extern "C" inline void CardRead_TickRead(CardRead *self) {
                 self->state = CardRead::STATE_FINISH;
                 break;
             default:
-                self->Eject(0x12);
+                self->Eject(FLOWMSG_CARD_INVALID);
                 break;
             }
             break;
         case CARDRW_ERR_UNUSABLE_CARD:
-            self->Eject(0x15);
+            self->Eject(FLOWMSG_CHECK_CARD_SIDE);
             break;
         case CARDRW_CARD_UNREADABLE:
-            self->Eject(0x10);
+            self->Eject(FLOWMSG_TRY_OTHER_CARD);
             break;
         case CARDRW_CARD_UNUSABLE:
-            self->Eject(0x13);
+            self->Eject(FLOWMSG_DATA_CORRUPT);
             break;
         case CARDRW_CARD_EMPTY:
         default:
-            self->Eject(0x14);
+            self->Eject(FLOWMSG_READ_ERROR);
             break;
         }
     }
@@ -251,7 +251,7 @@ extern "C" inline unsigned char CardRead_ConsumeRetry(CardRead *self) {
         if (self->msg->state != 0) {
             self->msg.p->Close();
         }
-        clFlowKart_SetupTextLayout(self->msg.p, 0x19);
+        clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_START_WITHOUT_CARD);
         ChoicePanel_Choose(self->panel.p, 1, 0);
         return 1;
     }
@@ -259,8 +259,8 @@ extern "C" inline unsigned char CardRead_ConsumeRetry(CardRead *self) {
 }
 
 extern "C" inline void CardRead_TickEject(CardRead *self) {
-    if (self->msg->layout != 2 && self->msg->state == 0) {
-        clFlowKart_SetupTextLayout(self->msg.p, 2);
+    if (self->msg->layout != FLOWMSG_TAKE_CARD && self->msg->state == 0) {
+        clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         self->msg->autoClose = 0;
     }
     if (card_eject_state_machine()) {

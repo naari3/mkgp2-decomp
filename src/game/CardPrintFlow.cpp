@@ -2,6 +2,7 @@
  * panel, the error checks, the destructor and the static initializer of
  * the print message pointers that closes the file. */
 #include "CardPrintFlowView.h"
+#include "game/FlowPanelMsg.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/CardRwResult.h"
 inline TextManager::~TextManager() {}
@@ -68,16 +69,16 @@ void clRsCardT1::CheckErrors() {
     switch (card_rw_get_substate()) {
     case 0:
     case 1:
-        if (this->kart->layout != 5) {
+        if (this->kart->layout != FLOWMSG_SAVING) {
             this->kart->Close();
-            clFlowKart_SetupTextLayout(this->kart.get(), 5);
+            clFlowKart_SetupTextLayout(this->kart.get(), FLOWMSG_SAVING);
         }
         break;
     case 2:
     case 3:
-        if (this->kart->layout != 2) {
+        if (this->kart->layout != FLOWMSG_TAKE_CARD) {
             this->kart->Close();
-            clFlowKart_SetupTextLayout(this->kart.get(), 2);
+            clFlowKart_SetupTextLayout(this->kart.get(), FLOWMSG_TAKE_CARD);
         }
         break;
     }

@@ -1,4 +1,5 @@
 #include "game/ItemDisplay.h"
+#include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
 #include "game/CardCreditFlowPrivate.h"
 #include "game/ChoicePanelInline.h"
@@ -133,7 +134,7 @@ void clMnCardRenew::Eject() {
             this->text->autoClose=0;
             this->subState=1;
             this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
-            if(g_cardRenewSaving==1) clFlowKart_SetupTextLayout(this->text,3); else clFlowKart_SetupTextLayout(this->text,2);
+            if(g_cardRenewSaving==1) clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_OLD_CARD); else clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_CARD);
             card_eject_init();
             g_playerData.Reset(1);
         } break;
@@ -157,7 +158,7 @@ void clMnCardRenew::Create() {
         if(this->text->state==0) {
             card_save_trigger(1);
             this->text->Close();
-            clFlowKart_SetupTextLayout(this->text,10);
+            clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEWED);
             this->text->autoClose=0;
             this->subState=5;
             g_cardRenewSaving=1;
@@ -170,11 +171,11 @@ void clMnCardRenew::Create() {
             case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE: this->text->Close(); if(this->choice) ChoicePanel_Close(this->choice); this->state=-1; break;
             }
         } else if(card_rw_get_substate()==2 && this->mode==1) {
-            if((unsigned char)(this->text->state==0)==1) clFlowKart_SetupTextLayout(this->text,3);
+            if((unsigned char)(this->text->state==0)==1) clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_OLD_CARD);
         } else if(card_rw_get_substate()==3) {
-            if(this->text->layout!=2) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,2); }
+            if(this->text->layout!=2) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_CARD); }
         } else if(g_cardRenewWriteStep==0) {
-            if(CardRW_GetSubState()==1) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,2); g_cardRenewWriteStep=1; }
+            if(CardRW_GetSubState()==1) { this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TAKE_CARD); g_cardRenewWriteStep=1; }
         } else if(g_cardRenewWriteStep==1) {
             if(CardRW_GetSubState()==2) { this->text->Close(); g_cardRenewWriteStep=2; }
         } break;
@@ -198,11 +199,11 @@ void clMnCardRenew::Update() {
     switch(oldState) {
     case STATE_INTRO:
         if(this->mode==1) {
-            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,9); }
-            else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,12); }
+            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEW_NOT_SAVED); }
+            else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TEST_NOT_SAVED); }
         } else {
-            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,8); }
-            else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,12); }
+            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEW_DUE); }
+            else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TEST_NOT_SAVED); }
         }
         ItemDisplay_GetOrCreate()->Start(0x1ad6);
         CreditMgr_SetActiveSlot(this->slot);
@@ -216,7 +217,7 @@ void clMnCardRenew::Update() {
             if(this->fader->Done() || pressed) {
                 if(Sci2Card_GetReceiptTestFlag()) {
                     this->text->Close();
-                    clFlowKart_SetupTextLayout(this->text,7);
+                    clFlowKart_SetupTextLayout(this->text,FLOWMSG_NO_NEW_CARDS);
                     this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
                     this->delay=180;
                     this->state=STATE_RECEIPT_NOTICE;

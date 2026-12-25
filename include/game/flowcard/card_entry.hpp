@@ -109,14 +109,14 @@ extern "C" inline void CardEntry_TickPanelOpen(CardEntry *self) {
         if (Sci2Card_GetReceiptTestFlag() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
             ChoicePanel_Choose(self->panel.p, 1, 0);
             self->msg->autoClose = 1;
-            clFlowKart_SetupTextLayout(self->msg.p, 7);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_NO_NEW_CARDS);
             self->state = CardEntry::STATE_NOTICE;
             self->timeLeft = lbl_806D9AB0;
             self->ok = 0;
         } else if (ServiceValue_Get()) {
             ChoicePanel_Choose(self->panel.p, 1, 0);
             self->msg->autoClose = 1;
-            clFlowKart_SetupTextLayout(self->msg.p, 6);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_CARDS_UNAVAILABLE);
             self->state = CardEntry::STATE_NOTICE;
             self->timeLeft = lbl_806D9AB0;
             self->ok = 0;
@@ -147,14 +147,14 @@ extern "C" inline void CardEntry_TickChoice(CardEntry *self) {
         ChoicePanel_Choose(self->panel.p, 1, 1);
         self->state = CardEntry::STATE_EJECT;
         card_eject_init();
-        clFlowKart_SetupTextLayout(self->msg.p, 2);
+        clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         self->msg->autoClose = 0;
         self->ok = 0;
     } else if (self->panel->Choice() == 0) {
         PlayStats_IncCardRewrite();
         self->state = CardEntry::STATE_ACCEPTED;
         self->timeLeft = lbl_806D9AB0;
-        clFlowKart_SetupTextLayout(self->msg.p, 0x18);
+        clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_DATA_TRANSFERRED);
         self->msg->autoClose = 1;
         self->ok = 1;
         if (self->withItems == 0) {
@@ -245,7 +245,7 @@ extern "C" inline void CardEntry_Update(CardEntry *self) {
             PlayerData_ResetForFlow();
             self->state = CardEntry::STATE_EJECT;
             card_eject_init();
-            clFlowKart_SetupTextLayout(self->msg.p, 2);
+            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
             self->msg->autoClose = 0;
         }
         break;

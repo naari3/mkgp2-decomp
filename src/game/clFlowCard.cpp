@@ -1,4 +1,5 @@
 #include "game/ItemDisplay.h"
+#include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions

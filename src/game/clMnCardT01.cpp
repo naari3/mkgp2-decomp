@@ -1,6 +1,7 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/ItemDisplay.h"
+#include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
 #include "game/ChoicePanelClass.h"
 #include "game/types/clMnCardT01.h"
@@ -178,8 +179,8 @@ purchase:
     this->subState = 1;
     card_save_trigger(0);
     if (*(int *)this->window.get()) this->window->Close();
-    if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(this->window.get(), 1);
-    else clFlowKart_SetupTextLayout(this->window.get(), 0);
+    if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(this->window.get(), FLOWMSG_GOLD_ITEM);
+    else clFlowKart_SetupTextLayout(this->window.get(), FLOWMSG_BASIC_ITEM);
 }
 
 void clMnCardT01::ChooseYes() {
