@@ -427,7 +427,6 @@ struct CardRead {
 };
 
 extern "C" {
-extern unsigned char g_cardUse;
 #include "game/Sci2Card_WaitPingStatus.h"
 #include "game/Sci2Card_BeginSpace.h"
 #include "game/Sci2Card.h"
