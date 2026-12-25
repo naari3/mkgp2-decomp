@@ -12661,3 +12661,18 @@ set once. Its product stays in the local's register; `v = s * v;` or a cast on
 the product, `v = (float)(v * s);`, gives it a new one, and only the cast keeps
 the operand order. Try "loaded into a local, then scaled in place" wherever a
 volatile read keeps a component in a register of its own.
+
+Same day, ChoicePanel::SetRect (ChoicePanelInline.h): in
+clCSPartsGetTitle::Update two saved registers were swapped, and the cost count
+said that one more merged copy was missing. It came from two locals of the
+inline that are set once per label: `label = labels.at(n); offset = offs[n];
+x = ax + *offset++; y = ay + *offset++;`. One wording now matches in all three
+units that expand the function (it was three functions before, one with
+volatile reads). When an inline has several users, score every candidate
+against all of them: eight forms matched the first user, four the first two.
+With `labels.at(n)->SetPos(ax + offs[n][0], ...)` two of the three match, which
+had made that form look proven.
+clPlaneHitManager::Raycast: two loads through a pointer that moves between them
+stay in variables of their own, where a `(double)` cast was needed before.
+`tools/helpers/rekey.py` compiles HEAD's version with HEAD's headers since then,
+so it also carries the keys over a header change.

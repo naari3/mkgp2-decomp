@@ -225,14 +225,14 @@ void clCSPartsGetTitle::Update() {
             s->anims[2]->Reload(0x1dd);
             s->anims[2]->SetAnimParamCached(0x1ad4, 0x1ada);
             s->detail = new ChoicePanel(0, 1, 0);
-            RSDetail_SetPos(s->detail, 213.0f, 320.0f, 426.0f, 320.0f);
+            s->detail->SetRect(213.0f, 320.0f, 426.0f, 320.0f);
             s->scale = 10.0f;
         }
         break;
     case STATE_ASK:
         if (!s->detail) {
             s->detail = new ChoicePanel(0, 1, 0);
-            RSDetail_SetPos(s->detail, 213.0f, 320.0f, 426.0f, 320.0f);
+            s->detail->SetRect(213.0f, 320.0f, 426.0f, 320.0f);
         }
         s->scale -= 0.016666668f;
         if (s->scale <= 0.0f) {

@@ -68,9 +68,8 @@ struct ChoicePanel {
     }
     unsigned char IsOpen() { return state == 1; }
     unsigned char Closed() { return state == 6; }
-    /* Move both buttons, their labels and the cursor; the units that call
-     * it define it inline (game/clCSSceneAccoladeTA_types.h,
-     * game/BattleContinueScene.cpp). */
+    /* Move both buttons, their labels and the cursor
+     * (game/ChoicePanelInline.h). */
     void SetRect(float x0, float y0, float x1, float y1);
 };
 
