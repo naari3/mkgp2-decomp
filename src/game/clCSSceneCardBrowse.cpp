@@ -49,11 +49,9 @@ void SetSyncTarget(int id);
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 #include "game/types/ItemClassColor.h"
-/* CourseTables.h returns float * here and KartPreview.h queues a clCSModel *;
- * the browser uses its own void * views, so it cannot include
- * either header (Chara_GetName and the PreviewModel list calls below too). */
-extern ItemClassColor *ItemClass_GetColor(int);
-const char *Chara_GetName(int,int);
+#include "game/CourseTables.h"
+/* KartPreview.h queues a clCSModel *; the browser passes void *, so it keeps
+ * its own view of the PreviewModel list calls (below too). */
 void PreviewModel_Queue(void *,int);
 class clRankLog;
 #include "game/RankLog.h"
