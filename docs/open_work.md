@@ -134,7 +134,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 
 ## C. Source restoration
 
-`python3 -I tools/restoration.py left`, 2026-12-25 14:20Z (lanes 1-3 moving prototypes into owner headers since 11:40Z), over every tracked
+`python3 -I tools/restoration.py left`, 2026-12-25 16:20Z (lanes 1-3 moving prototypes into owner headers since 11:40Z), over every tracked
 source (libraries too; autodata and MSL headers left out). "With a reason"
 means a comment on the line or just above it (for declarations: on their
 own line or above their block); order table entries count as explained when docs/open_work.md names
@@ -146,19 +146,19 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | Kind | Count | With a reason | Without | Files | Below 0x80140000 | 0x80140000-0x801D0000 | 0x801D0000 and up | Shared game headers | Outside src/game | Most in |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | fn_ address names of functions (in code) | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | Scene_80163C68Private.h 1 |
-| lbl_ address names of data that needs a name (in code) | 49 | 8 | 41 | 9 | 10 | 2 | 3 | 7 | 27 | chorus_fx.c 25, Sci2Card_BuildRetryReceiptLine.c 7, clCSSceneAccoladeTA_rodata.inc 6, BootDispatcher.cpp 3, clCSSceneAccolade.cpp 2 |
+| lbl_ address names of data that needs a name (in code) | 49 | 10 | 39 | 9 | 10 | 2 | 3 | 7 | 27 | chorus_fx.c 25, Sci2Card_BuildRetryReceiptLine.c 7, clCSSceneAccoladeTA_rodata.inc 6, BootDispatcher.cpp 3, clCSSceneAccolade.cpp 2 |
 | lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original) | 1632 | 1632 | 0 | 63 | 317 | 348 | 392 | 557 | 18 | car.cpp 237, KartMovement.cpp 227, clCSSceneAccoladeTA.cpp 126, clDNStartDino.cpp 93, clFlowCard.cpp 82 |
-| unk / field_ members | 44 | 22 | 22 | 14 | 1 | 11 | 0 | 15 | 17 | stdio.h 13, KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, carobject_private.h 2 |
-| reads and writes by byte offset | 56 | 13 | 43 | 11 | 0 | 0 | 2 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9, displayfunc.c 5, os.h 3 |
-| hand-written function prototypes in a source file | 2738 | 888 | 1850 | 358 | 1574 | 538 | 315 | 92 | 219 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, ItemClassTable.c 78, Item.c 76 |
-| hand-written extern data declarations in a source file | 426 | 196 | 230 | 112 | 185 | 121 | 91 | 0 | 29 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, DbgMenu.cpp 18, PlayerData.cpp 18 |
-| type defined again in another file | 38 | 27 | 11 | 18 | 0 | 2 | 0 | 0 | 36 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, MWRTTI.cpp 2 |
-| code-generation and inlining pragmas | 44 | 28 | 16 | 33 | 12 | 3 | 6 | 2 | 21 | GXPerf.c 5, THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2 |
+| unk / field_ members | 43 | 22 | 21 | 13 | 1 | 11 | 0 | 15 | 16 | stdio.h 13, KartMovement.h 11, KartTuningEntry.h 4, autodata.h 3, carobject_private.h 2 |
+| reads and writes by byte offset | 54 | 54 | 0 | 10 | 0 | 0 | 0 | 0 | 54 | alloc.c 18, GXFifo.c 12, __gx.h 9, displayfunc.c 5, os.h 3 |
+| hand-written function prototypes in a source file | 2079 | 1297 | 782 | 288 | 1012 | 496 | 263 | 92 | 216 | clCSSceneAttract.cpp 111, clMiyazaki.cpp 92, car.cpp 85, ItemClassTable.c 78, runtime.c 72 |
+| hand-written extern data declarations in a source file | 304 | 249 | 55 | 74 | 110 | 106 | 71 | 0 | 17 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, KartMovement.cpp 15, clMnYesNoWindow.cpp 10 |
+| type defined again in another file | 35 | 35 | 0 | 17 | 0 | 2 | 0 | 0 | 33 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
+| code-generation and inlining pragmas | 33 | 32 | 1 | 26 | 9 | 2 | 5 | 2 | 15 | THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2, DebuggerDriver.c 2 |
 | order tables (text / data / extab entries) | 336 | 336 | 0 | 5 | 108 | 219 | 9 | 0 | 0 | clCSSceneAttract.cpp 192, car.cpp 108, KartMovement.cpp 27, clEzMenu.cpp 6, clMnPopup.cpp 3 |
-| fakematch marks (comments) | 49 | 49 | 0 | 37 | 14 | 10 | 20 | 2 | 3 | clCSSceneAccoladeTA.cpp 3, clNormal3D.cpp 3, NamCamFlow.cpp 2, RivalRun.cpp 2, Terrain.c 2 |
+| fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, NamCamFlow.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
 
-Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 14:20Z: 315, 410
-at 12:00Z): SDK, C library and sysdolphin functions carry a one-line reason
+Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 16:20Z: 263, 410
+at 12:00Z; none without a reason outside the fable thread's and lane 2's units): SDK, C library and sysdolphin functions carry a one-line reason
 where they stay (the SDK headers include libc/stdio.h and friends, which need
 the MSL headers that game units are built without; adding `-i` for MSL to a
 unit is a configure.py change per unit, untried). operator new/delete come
@@ -184,7 +184,15 @@ take C users.
 The lbl_ names of compiler-made data stay by rule (no name in the original).
 The lbl_ names of real data outside src/game are musyx chorus_fx.c's asm
 labels (original asm, 25). Offsets outside src/game are the SDK's own
-register and heap arithmetic (alloc.c, GXFifo.c, __gx.h).
+register and heap arithmetic (alloc.c, GXFifo.c, __gx.h), each with a
+comment. Outside src/game every hand prototype and pragma has a reason
+(12-25 16:00Z, lane 3): each one was checked by building without it or with
+the header that has the name. What stays is mostly SDK headers that pull
+libc/stdio.h (MSL's <stdarg.h>), the AM library's headers typing its
+functions on other structs, C math declarations whose removal changes the
+image, and zlib's own declarations; the pragmas that changed nothing
+(GXPerf's scheduling, __ppc_eabi_init's peephole) are gone. tools/host_check.py
+covers game units only (library units fail it unchanged).
 
 `python3 -I tools/restoration.py`, 2026-12-23 07:00Z (updated rows dated):
 
