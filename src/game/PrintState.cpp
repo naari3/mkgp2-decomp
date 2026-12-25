@@ -21,7 +21,7 @@ void DebugPrintf(const char *fmt, ...);
 void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
 #include "game/MemoryManager_Alloc.h"
 int Sci2Card_ClassifyStatusToCode(void);
-unsigned char Sci2Card_WaitCleaningComplete(void);
+#include "game/Sci2Card_WaitCleaningComplete.h"
 #include "game/Sci2Card.h"
 unsigned char Sci2Card_BeginReset(void);
 void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
