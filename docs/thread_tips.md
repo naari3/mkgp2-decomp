@@ -13020,6 +13020,15 @@ came out in two registers; `e = &entries[++k]` with k = 0 declared after the
 two signed char counters shares it. The order of the zero templates in .sbss2
 (Init's before Step's) said that the file is deferred and written in reverse.
 
+clInputJAMMA.cpp: Initialize calls the three-statement ClearBuffers, and nothing
+written in ClearBuffers stops the expansion (tried: static local, label, goto,
+try, loop, local class; estimates 13 to 30). The call is one into another file:
+the last two functions of the range, ClearBuffers and Poll, own its whole .bss,
+use nothing else of it, and other screens read the same arrays directly. They
+are JvsInput.cpp now. So a small function that stays a call can also mean a file
+boundary: look at whether it, its neighbours and their data sit at the end of
+the unit's ranges.
+
 PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
 (GrantMilageItem) is not expanded either; its lines stand in Construct.
 
@@ -13054,5 +13063,3 @@ what is known:
   generation order (`deferred`) gives both, and `deferred,auto` expands
   ModelHandle's one-line members. Still `noauto,deferred` with the
   `auto_inline on` line for the map members.
-- clInputJAMMA.cpp: in address order without deferred everything matches except
-  that the two class name strings come last in .rodata, not first.

@@ -168,15 +168,20 @@ game/InputMgr.cpp:
 	.sbss       start:0x806D1018 end:0x806D1020
 
 game/clInputJAMMA.cpp:
-	extab       start:0x80005E28 end:0x80005E78
-	extabindex  start:0x8001FA78 end:0x8001FAF0
-	.text       start:0x80039154 end:0x80039A78
+	extab       start:0x80005E28 end:0x80005E68
+	extabindex  start:0x8001FA78 end:0x8001FAD8
+	.text       start:0x80039154 end:0x80039780
 	.rodata     start:0x802E98E0 end:0x802E994C
 	.data       start:0x803F5720 end:0x803F5788
-	.bss        start:0x80598568 end:0x805985A8
 	.sdata      start:0x806CED78 end:0x806CED88
 	.sbss       start:0x806D1020 end:0x806D1038
 	.sdata2     start:0x806D2420 end:0x806D2440
+
+game/JvsInput.cpp:
+	extab       start:0x80005E68 end:0x80005E78
+	extabindex  start:0x8001FAD8 end:0x8001FAF0
+	.text       start:0x80039780 end:0x80039A78
+	.bss        start:0x80598568 end:0x805985A8
 
 game/clInputInterface.cpp:
 	extab       start:0x80005E78 end:0x80005E80
