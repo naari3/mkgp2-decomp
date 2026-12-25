@@ -879,6 +879,10 @@ trees take about 10 GB with `--keep`.
   it, even units that never use the type (CardCreate_Page.cpp lost its
   RTTI-name relocations that way): snapshot all includers, not only the
   files you edit.
+  Renaming functions (tools/rename_fn.py) leaves the labels as they are,
+  but `apply` can still renumber keys from the old names (12-25: two extab
+  keys in CardCreate_Page.cpp, extab 93 %): when the report drops after
+  `apply`, drop its change to tools/extab_user_renames.json.
 
 ### Effect callbacks 0x800C80C0..0x800CE4C4 are one file (12-03)
 
