@@ -916,17 +916,6 @@ int GetCoinMilage(PlayerData *p) {
  * just before PlayerDataCard's pool (autodata/sdata2_806DA080.c); the tables
  * may belong to one unit with PlayerDataCard.cpp, but PlayerData_AllCupsCleared3rd
  * between them is built with another compiler. */
-extern char clFlowBtPlease_data_806CFE88[];
-extern char __RTTI__Q214nsFlowBtPlease13clPlayerPlate[];
-extern char clJobRunner_RTTI_806CFE98[];
-extern char __RTTI__13clFlashViewer[];
-extern char clJobRunner_RTTI_806CFEAC[];
-extern char __RTTI__14clSpriteViewer[];
-extern char data_8049B530_data_806CFEC0[];
-extern char __RTTI__10clFlowKart[];
-extern char clFlowProcess_RTTI_806CFED8[];
-extern char __RTTI__12clFlowFigure[];
-extern char __RTTI__12clAdjustment[];
 extern char g_cardTagVersion[];
 extern char g_cardTagCountry[];
 extern char g_cardTagRemain[];

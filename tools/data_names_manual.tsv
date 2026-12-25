@@ -74,3 +74,5 @@ clFlowCard_bss_806D1860	g_flowCardKeysUpperDakutenPtr	name entry keyboard copy i
 clFlowCard_bss_806D1864	g_flowCardKeysUpperHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
 clFlowCard_bss_806D1868	g_flowCardKeysLowerDakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
 clFlowCard_bss_806D186C	g_flowCardKeysLowerHandakutenPtr	name entry keyboard copy in clCSSceneAccoladeTA / clFlowCard (static initializer, rows of g_kanaMarkTables)
+clFlowBtPlease_data_806CFE88	clMenuNode_RTTI_806CFE88	type_info record whose name is "nsMenuUtil::clMenuNode"
+data_8049B530_data_806CFEC0	clFlowProcess_RTTI_806CFEC0	type_info record pointing at the "clFlowProcess" string, clFlowKart_Init

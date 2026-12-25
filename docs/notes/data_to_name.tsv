@@ -181,10 +181,10 @@ GameModeBase_RTTI_806CF1A0	.sdata	0x8	0	0	src/game/autodata/sdata_806CF198.c
 RankLog_data_806CF228	.sdata	0x8	0	0	src/game/RankLog.cpp
 ShadowAreaMgr_data_806CF248	.sdata	0x8	0	0	src/game/RankLog.cpp
 data_8041A4F8_data_806CF324	.sdata	0x8	2	0	src/game/autodata/data_8041C7E0.c src/game/autodata/sdata_806CF2F8.c
-clFlowBtPlease_data_806CFE88	.sdata	0x8	3	0	src/game/PlayerData.cpp src/game/autodata/data_8049B550.c
+clMenuNode_RTTI_806CFE88	.sdata	0x8	3	0	src/game/PlayerData.cpp src/game/autodata/data_8049B550.c
 clJobRunner_RTTI_806CFE98	.sdata	0x8	0	0	src/game/PlayerData.cpp
 clJobRunner_RTTI_806CFEAC	.sdata	0x8	0	0	src/game/PlayerData.cpp
-data_8049B530_data_806CFEC0	.sdata	0x8	0	0	src/game/PlayerData.cpp
+clFlowProcess_RTTI_806CFEC0	.sdata	0x8	0	0	src/game/PlayerData.cpp
 clFlowProcess_RTTI_806CFED8	.sdata	0x8	0	0	src/game/PlayerData.cpp
 clSceneInterface_RTTI_806D0054	.sdata	0x8	0	0	include/game/MenuModeLane_private.h
 FlowTask_RTTI_806D02A0	.sdata	0x8	0	0	src/game/clMnYesNoWindow.cpp

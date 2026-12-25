@@ -2329,7 +2329,7 @@ RankingCtorTables_801D286C.h are gone.
   three zero tables, six more zero words) and `autodata/rodata_8039C600.c`
   (the three names and a zero word). Nothing references them, so
   `config/GNLJ82/config.yml` lists both under `force_active` (the first use
-  of that key). The clMenuNode record is renamed `global:clFlowBtPlease_data_806CFE88` so
+  of that key). The clMenuNode record is renamed `global:clMenuNode_RTTI_806CFE88` so
   the base lists can point at it. A real inline definition would need our
   mwld to zero-fill dropped weak tables instead of removing them, and the
   records would still come out of a GC/1.3.2 compile.
