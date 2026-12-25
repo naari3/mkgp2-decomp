@@ -329,9 +329,6 @@ public:
 void WarpDashMgr_Cleanup(void);
 void ShadowAreaMgr_Destroy(void);
 const char **GetJointNameTable(void);
-const char *GetCourseModelFilename(void);
-const char *GetCollisionBinFilename(void);
-CourseObject *GetCourseObjectTable(void);
 void *SceneDrawList_RegisterArchive(clRom *, int); /* defined returning int; this unit keeps the result as a pointer (archiveRegistration) */
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *, const char *);
@@ -347,7 +344,6 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
 int ShadowTree_GetJObjCount(void *);
 int ShadowTree_GetDObjCount(void *);
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
-void *CourseVariantTableLookup(void);
 #include "game/ShadowAreaMgr.h"
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;
