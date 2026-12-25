@@ -4482,7 +4482,9 @@ clGame::clGame() {
      * longer). 12-25: the five stores as an inline taking the index or
      * the slot pointer, called from the plain loop (and for slot 7), and
      * a do-while from 0 all differ the same way. int/long flips of the 18
-     * names the constructor reaches (typeclimb.py, 12348 sets): no change. */
+     * names the constructor reaches (typeclimb.py, 12348 sets): no change.
+     * 12-25: another 550 forms (field order, slot by reference or pointer,
+     * counter types) do not improve on the plain loop's shape. */
     g_raceKartSlots[0].driverId = 6;
     g_raceKartSlots[slot].charId = 1;
     g_raceKartSlots[slot].unused08 = 1;

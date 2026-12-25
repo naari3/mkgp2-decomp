@@ -231,7 +231,16 @@ unsigned char clPlaneHitManager::Raycast(
      * tools/helpers/formclimb.py (648 forms: the segment filled in place, by a
      * free or a reference inline, inputs as pointers, const pointers or
      * references, endpoints member-wise / Set / copied, delta copied then
-     * subtracted or subtracted, either first) the best is 38 lines. */
+     * subtracted or subtracted, either first) the best is 38 lines.
+     * 12-25 (fable thread): 20 lines, all of them register numbers, the
+     * instructions and their order being right. No volatile anywhere:
+     * `to` const and `from` not; e = to->x, z, y and s = from->y, x, z into
+     * float locals; delta = e, endpoints[0] = s, endpoints[1] = e
+     * member-wise; `delta -= from` in an inline that writes through a
+     * pointer; both bounds by one inline `Sort2(first, min, max)`. Left over:
+     * from->x / from->y trade f6 and f7, and the X sort's first / min trade
+     * f2 and f0. About 5500 forms around it (orders of the twelve floats,
+     * 16 ways to sort, 4 ways to fill the bounds) do not get below that. */
     const volatile Vec3f &sampledEnd = *to;
     const volatile Vec3f &sampledStart = *from;
     endZ = to->z;

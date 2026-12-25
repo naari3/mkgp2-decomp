@@ -1722,7 +1722,9 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * 12-25 (lane 1): tools/helpers/formclimb.py over 1867 forms (hold,
          * speed and zero as locals, const references, `const unsigned int &`,
          * const pointers; statement orders; `fast` as if / bool / ternary /
-         * helpers): best 6 lines. */
+         * helpers): best 6 lines. The zero as an extern, a static, a const
+         * or a literal, all with plain statements: 6 as well, so who owns
+         * the constant is not what decides it. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;
