@@ -136,6 +136,51 @@ static TachGlyphPos s_tachPos[40] = {
     { 26, 621.0f, 383.0f }
 };
 static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
+extern void SpriteHandle_RecomputeCull(int h);
+extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
+extern void SpriteLayer_SetResource(int h, int res);
+
+extern void SpriteHandle_SetScale(int h, float sx, float sy);
+
+extern void SpriteHandle_SetPos(int h, float x, float y);
+
+/* --- extern decls: sda21-referenced data --- */
+extern float g_tachometer_maxSpeedRef;
+extern float g_tachometer_offsetX;
+extern float g_tachometer_offsetY;
+extern float g_tachometer_slideX;
+extern int g_gameMode;
+extern float g_tachometer_displaySpeed;
+extern unsigned char g_tachometer_isInitialized;
+extern unsigned char g_tachUnit;
+
+/* --- extern decls: large-data refs (@ha/@l pairs) --- */
+extern int g_tachGlyphRes[38][2];
+extern unsigned int g_tachSprites[];
+
+/* Two steps of Tachometer_RenderDigits as ordinary functions, which it
+ * expands; the linker drops their own copies. They stand in front of
+ * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
+#pragma exceptions on
+/* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
+float Tach_GetDigitSpeed(void) {
+    float half = 0.5f;
+    if (g_tachUnit == 1) {
+        return g_tachometer_displaySpeed * half;
+    }
+    return g_tachometer_displaySpeed / 1.6f * half;
+}
+/* The needle and the dial. */
+void Tach_PlaceFrame(void) {
+    SpriteHandle_SetPos(g_tachSprites[0], 612.0f + g_tachometer_offsetX - g_tachometer_slideX,
+                        443.0f + g_tachometer_offsetY);
+    SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
+    SpriteHandle_SetPos(g_tachSprites[1], 559.0f + g_tachometer_offsetX - g_tachometer_slideX,
+                        427.0f + g_tachometer_offsetY);
+    SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
+}
+#pragma exceptions reset
+
 /* The remaining address-ordered members of the Tachometer unit. */
 #include "Tachometer_UpdateDisplaySpeed.inc"
 #include "Tachometer_RenderDigits.inc"
