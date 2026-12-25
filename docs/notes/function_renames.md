@@ -3157,3 +3157,4 @@ callers stay void *.
 2026-12-25 (lane 1): src/game/TextRenderer_Draw.cpp: 4 file(s) include game/TextRenderer_Draw.h instead of their own copies of its functions' declarations (clFlowBtPlease.cpp, clFlowCard.cpp, clFlowChara.cpp, clMnCardT0.cpp).
 2026-12-25 (lane 1): src/sysdolphin/baselib/cobj.c: 3 file(s) include sysdolphin/baselib/cobj.h instead of their own copies of its functions' declarations (DrawEffectSpriteFx.c, clCGameMR.cpp, clCSSceneCourceAdj.cpp).
 2026-12-25 (lane 1): src/sysdolphin/baselib/lobj.c: 5 file(s) include sysdolphin/baselib/lobj.h instead of their own copies of its functions' declarations (CoinChallenge.cpp, KartPreview.cpp, LObjList.cpp, RenderTargetSingleton.cpp, clCSSceneAttract.cpp).
+2026-12-25 (lane 1): src/game/SoundMgr_SE.c: 1 file(s) include game/SoundMgr_SE.h instead of their own copies of its functions' declarations (Item_SealMissile.c).
