@@ -1,8 +1,12 @@
 /* Triforce media board socket API (ac* calls and their buffer helpers).
  * One unit again since 2026-12-03; it used to be 16 pieces. */
 #include "triforce/acsocket_private.h"
-/* A file setting: the unit is built with an unroll budget of 16 instructions. */
+/* File settings: an unroll budget of 16 instructions and no live range
+ * splitting. Five functions depend on the second one (the four that stage a
+ * request in AcSocket_GetStagingBuffer and AcSock_WriteTxChunk's natural
+ * form), none of the others changes with it. */
 #pragma opt_unroll_instr_count 16
+#pragma opt_lifetimes off
 
 s32 acSocket(s32 domain, s32 type, s32 proto) {
     OSSemaphore* sem;
@@ -203,10 +207,6 @@ s32 acRecv(s32 s, u32 off, s32 len, s32 flags) {
 #endif
 #include "triforce/acsocket_staging.h"
 
-#pragma push
-/* fakematch (permuter): keeps the prepared board offset in r29.
- * natural: compute the offset while preparing the IP request buffer. */
-#pragma opt_lifetimes off
 #ifdef __cplusplus
 extern "C"
 #endif
@@ -241,7 +241,6 @@ s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     OSSignalSemaphore(sem);
     return k->result;
 }
-#pragma pop
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
@@ -272,10 +271,6 @@ s32 acListen(s32 s, s32 backlog) {
 #pragma cplusplus on
 #endif
 
-/* fakematch (permuter): keep the staged offset in r26 across the board call.
- * natural: compute the board address while clearing the staging buffer. */
-#pragma push
-#pragma opt_lifetimes off
 #ifdef __cplusplus
 extern "C"
 #endif
@@ -307,7 +302,6 @@ s32 acInetAddr(const char* str) {
     OSSignalSemaphore(sem);
     return k->result;
 }
-#pragma pop
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
@@ -338,10 +332,6 @@ s32 acGetLastError(s32 s) {
 #pragma cplusplus on
 #endif
 
-/* fakematch (permuter): keep the staged offset in a saved register.
- * natural: compute the board address while clearing the staging buffer. */
-#pragma push
-#pragma opt_lifetimes off
 #ifdef __cplusplus
 extern "C"
 #endif
@@ -380,7 +370,6 @@ s32 acConnect(s32 s, const void* addr, s32 len) {
     }
     return 0;
 }
-#pragma pop
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
@@ -410,11 +399,6 @@ s32 acClosesocket(s32 s) {
 #ifdef __MWERKS__
 #pragma cplusplus on
 #endif
-
-#pragma push
-/* fakematch (permuter): keeps each staged offset in the saved register used
- * by the board request. natural: compute the offset as each buffer is set up. */
-#pragma opt_lifetimes off
 
 #ifdef __cplusplus
 extern "C"
@@ -523,11 +507,9 @@ s32 acAccept(s32 s, void* addr, u32* len) {
     u32 lenOff;
     return Accept(s, addr, len, &lenOff, &addrOff);
 }
-#pragma pop
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
-
 
 s32 AcSock_CloseAll(void) {
     s32 i;
@@ -590,9 +572,8 @@ s32 AcSock_WriteTxBuf(u8* src, u32 off, s32 len) {
     return total;
 }
 
-static inline u32 TransmitAddress(u32 alignedOffset) {
-    u32 address = State.txOff + alignedOffset;
-    return address;
+static inline u32 RoundUp32(u32 n) {
+    return (n + 0x1F) & ~0x1Fu;
 }
 
 static inline void* TransmitBuffer(void* src, s32 misaligned) {
@@ -609,7 +590,6 @@ s32 AcSock_WriteTxChunk(u8* src, u32 off, s32 len, s32 tx, s32 rx) {
     u32 transferSize;
     u8* buffer;
     u32 alignedOffset;
-    u32 end;
 
     if (tx) {
         misaligned = 0;
@@ -618,10 +598,8 @@ s32 AcSock_WriteTxChunk(u8* src, u32 off, s32 len, s32 tx, s32 rx) {
         }
         buffer = TransmitBuffer(src, misaligned);
         alignedOffset = off & ~0x1Fu;
-        deviceAddress = TransmitAddress(alignedOffset);
-        transferSize = (u32)len + 0x1F;
-        end = off + transferSize;
-        transferSize = (end & ~0x1Fu) - alignedOffset;
+        deviceAddress = State.txOff + alignedOffset;
+        transferSize = RoundUp32(off + len) - alignedOffset;
         if ((misaligned && transferSize > 0x4000) || CheckRange(off, len, State.txSize)) {
             return -1;
         }

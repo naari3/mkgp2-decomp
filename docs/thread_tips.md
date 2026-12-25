@@ -7185,6 +7185,32 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Test a function pragma as a file setting with the setting really in force (12-25 06:10Z, fable thread)
+
+Five marks were function-local optimiser pragmas that hold for the whole
+file, and earlier checks had said they do not:
+
+- acsocket.c, `opt_lifetimes off` around four functions. As a file setting
+  it changes one other function, AcSock_WriteTxChunk, and that one matches
+  again in a more natural form (`RoundUp32(off + len) - alignedOffset`
+  instead of a reused size variable). So a function that objects to a file
+  setting is a reason to rewrite that function, not to drop the setting.
+- KartMovement.cpp, `ppc_unroll_instructions_limit 88` in front of
+  CarMovementInit. Every value from 68 to 90 gives the whole file.
+
+A `#pragma` in line 1 of the file proves nothing: a `pop` in a header, or
+the `push`/`pop` pairs around other functions, puts the old value back. Set
+it again behind every `#include` and every `#pragma pop` for the test, and
+delete the local lines of the same setting. Compare function by function
+against the object of the matching tree.
+
+Checked the same way and not file settings: clNormal3D.cpp `opt_lifetimes
+off` (ObjectTree_BlendOrCopy, plain code, needs it on), EnmyFaceEffect.cpp
+`opt_propagation off` (three functions with plain `models[i]` loops need it
+on; `opt_lifetimes off` alone would fit the file), PCBCheck.c
+`opt_dead_assignments off` (4 others), ThinkBoxCreate.cpp (9), CardCreate_Page.cpp
+(33), cobj.c level 3 (6), THPDec.c, CardSaveData_Parser.cpp (4).
+
 ## A dead instruction schedules the function twice (12-25 05:45Z, fable thread)
 
 Two functions carried `#pragma scheduling 603` as their only fakematch:

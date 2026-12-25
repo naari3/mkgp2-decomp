@@ -11,6 +11,13 @@
 #include "game/types/SuspParam.h"
 #include "game/KartMovement.h"
 
+/* A file setting: loops are unrolled up to this many instructions. Without
+ * it CarMovementInit's inlined matrix product is unrolled two columns at a
+ * time instead of four; the other functions come out the same. Any value
+ * from 68 to 90 gives this object, below that five functions change and
+ * above it UpdateSuspension does. */
+#pragma ppc_unroll_instructions_limit 80
+
 /* Debug messages for a kart that falls out of the course, and the two
  * suspension parameter sets. */
 extern "C" const char lbl_8037DDC8[] = "fall out 1\n";
@@ -1428,7 +1435,7 @@ int Curve_EvalCatmullRom(CurveKey *keys, int n, float t, float *out);
 KartMovement::~KartMovement() {}
 
 extern "C" {
-extern int g_gameMode;
+#include "game/clGame.h"
 #include "game/types/SuspParam.h"
 /* g_suspParams, lbl_806D96D0/96D4 and lbl_806D973C are declared above. */
 extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D9728;
@@ -1485,8 +1492,6 @@ inline MovementSettings::MovementSettings(int table, int curveCount, bool specia
     reverse = 0;
 }
 
-/* fakematch: expand four columns and two rows of the inlined product on GC/2.6. */
-#pragma ppc_unroll_instructions_limit 88
 CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float x, float z, float angle)
     : owner(o), config((const KartParamSet *)cfg), settings((int)config->speedCurves, config->numSpeedCurves, IsSpecialMovementMode()),
       state(1.5f, 0.95f)
