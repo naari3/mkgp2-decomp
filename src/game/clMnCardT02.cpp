@@ -30,7 +30,7 @@ void UiSE_SelectChange();
 void clMnSetting_Destroy();
 struct clMnSetting *clMnSetting_GetInstance();
 void UiSE_CountdownTick(int);
-void YesNo_Close();
+int YesNo_Close(void);
 unsigned char YesNo_IsOpen();
 }
 
