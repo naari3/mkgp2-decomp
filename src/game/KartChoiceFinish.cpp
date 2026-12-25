@@ -32,7 +32,7 @@ void *GetDisplayContext(int);
 void *memset(void *, int, unsigned long);
 }
 
-clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
+clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), handle(-1), timer(0) {
     SetSyncTarget(0x34);
     g_gameOverReturned = 1;
     ProcessSystemTick(0);
@@ -93,29 +93,29 @@ void clGameOver::Update() {
     pressed = 1;
     if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= 0.5f)) pressed = 0;
     switch (state) {
-    case 0:
-        if (!sprite->IsPlaying()) { state = 1; timer = 0; }
+    case STATE_PLAY:
+        if (!sprite->IsPlaying()) { state = STATE_WAIT; timer = 0; }
         if (pressed) {
-            state = 2;
+            state = STATE_FADE;
             timer = 0;
             SpriteHandle_SetActiveFlag(handle, 1);
         }
         break;
-    case 1:
+    case STATE_WAIT:
         if (timer >= 40 || pressed) {
             timer = 0;
-            state = 2;
+            state = STATE_FADE;
             SpriteHandle_SetActiveFlag(handle, 1);
             clButtonLamp_GetInstance()->SetLamp0(0);
         }
         break;
-    case 2:
+    case STATE_FADE:
         SpriteHandle_SetCornerAlpha(handle, 255.0f * (timer / 30.0f));
-        if (timer >= 30) state = 3;
+        if (timer >= 30) state = STATE_FINISH;
         break;
-    case 3:
+    case STATE_FINISH:
         done = 1;
-        state = -1;
+        state = STATE_DONE;
         break;
     }
     ++timer;
