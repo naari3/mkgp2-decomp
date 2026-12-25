@@ -1,55 +1,43 @@
-/* ---- ShadowTree_Counts.c ---- */
-extern "C" {
-/* in reverse: the unit was C here, which emits zero data last-defined first */
-int g_shadowJObjCount;
-int g_shadowDObjCount;
-
-/* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
- * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
-int ShadowTree_GetDObjCount(void) {
-    return g_shadowDObjCount;
-}
-
-int ShadowTree_GetJObjCount(void) {
-    return g_shadowJObjCount;
-}
-
-/* ---- ShadowCaster.cpp ---- */
-} /* extern "C" */
 /*
- * 0x801746A8..0x80174D94: a shadow caster bound to a model's joint tree.
- * Setup walks the tree once to optionally swap flagged joints for proxy
- * copies (restored by the proxy destructor), measures the model's bounds,
- * and registers every display object with the shadow set; draw, reset,
- * destructor and constructor follow; the tree free/clone helpers and
- * HSD_DObjGetNext come after it in this file.
- * Real C++ for the proxy ctor/dtor; mangled names are bridged in
- * tools/extab_user_renames.json.
+ * ShadowTree.cpp, 0x801746A8..0x801752B8: a shadow caster bound to a model's
+ * joint tree. Setup walks the tree once to optionally swap flagged joints for
+ * proxy copies (restored by the proxy destructor), measures the model's
+ * bounds, and registers every display object with the shadow set.
+ *
+ * Built with -inline deferred: the functions stand in the reverse of their
+ * address order. ShadowTree_Free calls itself; the compiler expands that call
+ * once, and the size it estimates for it (over the limit) is what keeps
+ * ~Proxy, FreeProxies, Clear, Setup and the caster's constructor and
+ * destructor calls.
  */
 
 #include "game/ShadowTree.h"
 #include "game/types/HSD_JObj.h"
-extern "C" {
-#include "sysdolphin/baselib/dobj.h"
-}
-
-
 #include "game/types/Vec3f.h"
 #include "game/types/BBox.h"
+#include "game/types/ShadowCaster.h"
+#include "game/JObjNav.h"
 
 extern "C" {
+#include "sysdolphin/baselib/dobj.h"
 #include "sysdolphin/baselib/jobj.h"
-unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec3f *, float *);
 #include "game/ShadowTree_private.h"
+unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec3f *, float *);
+unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
+
+/* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
+ * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
+int g_shadowJObjCount;
+int g_shadowDObjCount;
 }
 
 struct Proxy {
-    ~Proxy();
     Proxy *next;
     HSD_JObj *jobj;
     HSD_JObj *orig;
     unsigned int origFlags;
 
+    ~Proxy();
     Proxy(HSD_JObj *jobj) {
         next = 0;
         this->jobj = jobj;
@@ -77,93 +65,135 @@ struct Proxy {
     }
 };
 
-
-static inline HSD_DObj *DObjNext(HSD_DObj *d) {
-    if (d) {
-        return d->next;
-    }
-    return 0;
-}
-
-
-
-
-
-#include "game/types/ShadowCaster.h"
-#include "game/JObjNav.h"
-
-extern "C" {
-unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
-}
-
-
 extern "C" {
 
-void Caster::Cull() {
-    this->sub.Visible();
+HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
+    return dobj ? dobj->next : 0;
 }
 
-void Caster::InsertDObjs() {
-    if (this->root) {
-        HSD_DObj *dobj;
-        HSD_JObj *jobj = this->root;
-        int depth = 0;
-        HSD_JObj *next;
+void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
+    ShadowJointFields *s = (ShadowJointFields *)src;
+    ShadowJointFields *d = (ShadowJointFields *)dst;
+    if (!src || !dst || !parent) return;
+    d->parent = parent;
+    dst->flags = src->flags | 0x40;
+    if (!root) {
+        d->transform[0] = s->transform[0]; d->transform[1] = s->transform[1];
+        d->transform[2] = s->transform[2]; d->transform[3] = s->transform[3];
+        d->transform[4] = s->transform[4]; d->transform[5] = s->transform[5];
+        d->transform[6] = s->transform[6]; d->transform[7] = s->transform[7];
+        d->transform[8] = s->transform[8]; d->transform[9] = s->transform[9];
+    }
+    if (ShadowHasDObj(src)) {
+        HSD_DObj *p = HSD_JObjGetDObj(src);
+        HSD_DObj *prev = 0;
+        while (p) {
+            HSD_DObj *copy = HSD_DObjAlloc();
+            g_shadowDObjCount++;
+            if (!prev) HSD_JObjAddDObj(dst, copy);
+            else HSD_DObjInsertNext(prev, copy);
+            copy->flags = p->flags;
+            copy->mobj = p->mobj;
+            copy->pobj = p->pobj;
+            prev = copy;
+            p = HSD_DObjGetNext(p);
+        }
+    } else if (src->flags & 0x4000) dst->dobj = src->dobj;
+    else if (src->flags & 0x20) dst->dobj = src->dobj;
+    ShadowSetupMatrix(dst);
+    if (src->flags & 0x1000) dst->child = src->child;
+    else if (src->child) {
+        dst->child = HSD_JObjAlloc();
+        g_shadowJObjCount++;
+        ShadowTree_CloneJoint(src->child, dst->child, dst, 0);
+    } else dst->child = 0;
+    if (!root && src->next) {
+        dst->next = HSD_JObjAlloc();
+        g_shadowJObjCount++;
+        ShadowTree_CloneJoint(src->next, dst->next, parent, 0);
+    } else dst->next = 0;
+}
 
-        while (jobj) {
-            if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
-                if (HSD_JObjGetDObj(jobj)) {
-                    for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
-                        Vec3f pos;
-                        float r;
-
-                        if (DObj_GetBoundingSphere(jobj, dobj, &pos, &r)) {
-                            this->sub.Insert((FlagObject *)jobj, (FlagObject *)dobj, &pos, r);
-                        }
-                    }
-                }
-                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
-                    depth++;
-                    goto advance;
-                }
+void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
+    if (j) {
+        if ((j->flags & 0x4020) ? 0 : 1) {
+            HSD_DObj *d = HSD_JObjGetDObj(j);
+            while (d) {
+                HSD_DObj *next = HSD_DObjGetNext(d);
+                d->flags = 0;
+                d->mobj = 0;
+                d->pobj = 0;
+                HSD_DObjRemove(d);
+                g_shadowDObjCount--;
+                d = next;
             }
-            if (depth <= 0 || !(next = HSD_JObjGetNext(jobj))) {
-                do {
-                    next = HSD_JObjGetParent(jobj);
-                    depth--;
-                    if (!next) {
-                        break;
-                    }
-                    jobj = next;
-                } while (!(next = HSD_JObjGetNext(jobj)));
-                if (depth <= 0) {
-                    break;
-                }
-            }
-        advance:
-            jobj = next;
+            j->dobj = 0;
+        } else if (j->flags & 0x4000) {
+            j->dobj = 0;
+        } else if (j->flags & 0x20) {
+            j->dobj = 0;
+        }
+        if (!(j->flags & 0x1000)) {
+            ShadowTree_Free(j->child, 0);
+        }
+        j->child = 0;
+        ShadowTree_Free(j->next, 0);
+        j->next = 0;
+        if (!keep) {
+            HSD_JObjUnref(j);
+            g_shadowJObjCount--;
         }
     }
 }
 
-void Caster::FreeProxies() {
-    Proxy *prev = 0;
-    Proxy *p = this->proxies;
+}
 
-    while (p) {
-        while (p->next) {
-            prev = p;
-            p = p->next;
-        }
-        delete p;
-        if (!prev) {
-            break;
-        }
-        prev->next = 0;
-        prev = 0;
-        p = this->proxies;
+Proxy::~Proxy() {
+    if (orig) {
+        ShadowTree_Free(jobj->child, 1);
+        HSD_JObjUnref(jobj->child);
+        g_shadowJObjCount--;
+        jobj->child = orig;
+        jobj->flags = origFlags;
+        orig = 0;
     }
-    this->proxies = 0;
+}
+
+Caster::Caster(HSD_JObj *root, unsigned char proxy) {
+    this->root = 0;
+    proxies = 0;
+    this->Setup(root, proxy);
+}
+
+Caster::~Caster() {
+    this->Clear();
+}
+
+int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
+    this->Clear();
+    if (!root) {
+        return 0;
+    }
+    this->root = root;
+    if (proxy) {
+        this->CollectProxies();
+    }
+    {
+        Vec3f min = {0.0f, 0.0f, 0.0f};
+        Vec3f max = {0.0f, 0.0f, 0.0f};
+
+        if (JObjTree_GetBounds(this->root, &min, &max)) {
+            this->sub.SetBounds(&min, &max);
+        }
+    }
+    this->InsertDObjs();
+    return 1;
+}
+
+void Caster::Clear() {
+    this->sub.Clear();
+    this->FreeProxies();
+    this->root = 0;
 }
 
 void Caster::CollectProxies() {
@@ -211,153 +241,86 @@ void Caster::CollectProxies() {
     }
 }
 
-void Caster::Clear() {
-    this->sub.Clear();
-    this->FreeProxies();
-    this->root = 0;
+void Caster::FreeProxies() {
+    Proxy *prev = 0;
+    Proxy *p = this->proxies;
+
+    while (p) {
+        while (p->next) {
+            prev = p;
+            p = p->next;
+        }
+        delete p;
+        if (!prev) {
+            break;
+        }
+        prev->next = 0;
+        prev = 0;
+        p = this->proxies;
+    }
+    this->proxies = 0;
 }
 
-int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
-    this->Clear();
-    if (!root) {
-        return 0;
-    }
-    this->root = root;
-    if (proxy) {
-        this->CollectProxies();
-    }
-    {
-        Vec3f min = {0.0f, 0.0f, 0.0f};
-        Vec3f max = {0.0f, 0.0f, 0.0f};
+void Caster::InsertDObjs() {
+    if (this->root) {
+        HSD_DObj *dobj;
+        HSD_JObj *jobj = this->root;
+        int depth = 0;
+        HSD_JObj *next;
 
-        if (JObjTree_GetBounds(this->root, &min, &max)) {
-            this->sub.SetBounds(&min, &max);
+        while (jobj) {
+            if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
+                if (HSD_JObjGetDObj(jobj)) {
+                    dobj = HSD_JObjGetDObj(jobj);
+                    while (dobj) {
+                        Vec3f pos;
+                        float r;
+
+                        if (DObj_GetBoundingSphere(jobj, dobj, &pos, &r)) {
+                            this->sub.Insert((FlagObject *)jobj, (FlagObject *)dobj, &pos, r);
+                        }
+                        if (dobj) {
+                            dobj = dobj->next;
+                        } else {
+                            dobj = 0;
+                        }
+                    }
+                }
+                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
+                    depth++;
+                    goto advance;
+                }
+            }
+            if (depth <= 0 || !(next = HSD_JObjGetNext(jobj))) {
+                do {
+                    next = HSD_JObjGetParent(jobj);
+                    depth--;
+                    if (!next) {
+                        break;
+                    }
+                    jobj = next;
+                } while (!(next = HSD_JObjGetNext(jobj)));
+                if (depth <= 0) {
+                    break;
+                }
+            }
+        advance:
+            jobj = next;
         }
     }
-    this->InsertDObjs();
-    return 1;
 }
 
+void Caster::Cull() {
+    this->sub.Visible();
 }
 
-
-Caster::~Caster() {
-    this->Clear();
-}
-
-Caster::Caster(HSD_JObj *root, unsigned char proxy) {
-    this->root = 0;
-    proxies = 0;
-    this->Setup(root, proxy);
-}
-
-Proxy::~Proxy() {
-    if (orig) {
-        ShadowTree_Free(jobj->child, 1);
-        HSD_JObjUnref(jobj->child);
-        g_shadowJObjCount--;
-        jobj->child = orig;
-        jobj->flags = origFlags;
-        orig = 0;
-    }
-}
 extern "C" {
 
-/* ---- ShadowTree.c ---- */
-/* ---- ShadowTreeFree.c ---- */
-static inline void FreeJoint(HSD_JObj *j) {
-    if (j) {
-        int has_dobj;
-        if (j->flags & 0x4020) has_dobj = 0; else has_dobj = 1;
-        if (has_dobj) {
-            HSD_DObj *d = HSD_JObjGetDObj(j);
-            while (d) {
-                HSD_DObj *next = HSD_DObjGetNext(d);
-                d->flags = 0; d->mobj = 0; d->pobj = 0;
-                HSD_DObjRemove(d); g_shadowDObjCount--;
-                d = next;
-            }
-            j->dobj = 0;
-        } else if (j->flags & 0x4000) j->dobj = 0;
-        else if (j->flags & 0x20) j->dobj = 0;
-        if (!(j->flags & 0x1000)) ShadowTree_Free(j->child, 0);
-        j->child = 0;
-        ShadowTree_Free(j->next, 0);
-        j->next = 0;
-        HSD_JObjUnref(j); g_shadowJObjCount--;
-    }
-}
-void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
-    if (j) {
-        int has_dobj;
-        if (j->flags & 0x4020) has_dobj = 0; else has_dobj = 1;
-        if (has_dobj) {
-            HSD_DObj *d = HSD_JObjGetDObj(j);
-            while (d) {
-                HSD_DObj *next = ShadowDObjNext(d);
-                d->flags = 0; d->mobj = 0; d->pobj = 0;
-                HSD_DObjRemove(d); g_shadowDObjCount--;
-                d = next;
-            }
-            j->dobj = 0;
-        } else if (j->flags & 0x4000) j->dobj = 0;
-        else if (j->flags & 0x20) j->dobj = 0;
-        if (!(j->flags & 0x1000)) FreeJoint(j->child);
-        j->child = 0;
-        FreeJoint(j->next);
-        j->next = 0;
-        if (!keep) { HSD_JObjUnref(j); g_shadowJObjCount--; }
-    }
+int ShadowTree_GetJObjCount(void) {
+    return g_shadowJObjCount;
 }
 
-/* ---- ShadowTreeClone.c ---- */
-#include "game/ShadowTree_private.h"
-void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
-    ShadowJointFields *s = (ShadowJointFields *)src;
-    ShadowJointFields *d = (ShadowJointFields *)dst;
-    if (!src || !dst || !parent) return;
-    d->parent = parent;
-    dst->flags = src->flags | 0x40;
-    if (!root) {
-        d->transform[0] = s->transform[0]; d->transform[1] = s->transform[1];
-        d->transform[2] = s->transform[2]; d->transform[3] = s->transform[3];
-        d->transform[4] = s->transform[4]; d->transform[5] = s->transform[5];
-        d->transform[6] = s->transform[6]; d->transform[7] = s->transform[7];
-        d->transform[8] = s->transform[8]; d->transform[9] = s->transform[9];
-    }
-    if (ShadowHasDObj(src)) {
-        HSD_DObj *p = HSD_JObjGetDObj(src);
-        HSD_DObj *prev = 0;
-        while (p) {
-            HSD_DObj *copy = HSD_DObjAlloc();
-            g_shadowDObjCount++;
-            if (!prev) HSD_JObjAddDObj(dst, copy);
-            else HSD_DObjInsertNext(prev, copy);
-            copy->flags = p->flags;
-            copy->mobj = p->mobj;
-            copy->pobj = p->pobj;
-            prev = copy;
-            p = ShadowDObjNext(p);
-        }
-    } else if (src->flags & 0x4000) dst->dobj = src->dobj;
-    else if (src->flags & 0x20) dst->dobj = src->dobj;
-    ShadowSetupMatrix(dst);
-    if (src->flags & 0x1000) dst->child = src->child;
-    else if (src->child) {
-        dst->child = HSD_JObjAlloc();
-        g_shadowJObjCount++;
-        ShadowTree_CloneJoint(src->child, dst->child, dst, 0);
-    } else dst->child = 0;
-    if (!root && src->next) {
-        dst->next = HSD_JObjAlloc();
-        g_shadowJObjCount++;
-        ShadowTree_CloneJoint(src->next, dst->next, parent, 0);
-    } else dst->next = 0;
+int ShadowTree_GetDObjCount(void) {
+    return g_shadowDObjCount;
 }
-
-/* ---- HSD_DObjGetNext.c ---- */
-HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
-    if (dobj != 0) return dobj->next;
-    return 0;
 }
-} /* extern "C" */

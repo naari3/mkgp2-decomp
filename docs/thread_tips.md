@@ -12959,16 +12959,25 @@ And a chain that looked like a helper can be what makes the caller long:
 ISESlot's `remap_item` stands in ItemSpawner_TimedRemapAndSpawn (over 30
 statements), so FrameUpdate calls that one.
 
+Recursion is a fourth sign. A function that calls itself is expanded into
+itself once, and the estimate of that self-call is over 512, so every function
+that calls it (directly or through others) has an estimate over 512 too and
+stays a call:
+
+- ShadowTree.cpp: ShadowTree_Free written twice (once as `FreeJoint`) is the
+  compiler expanding `ShadowTree_Free(j->child, 0)`; that alone keeps ~Proxy,
+  FreeProxies, Clear, Setup and the caster's constructor and destructor calls.
+- BBox.cpp: Clear does `delete next; delete child;` and ~BBox calls Clear;
+  DeleteOuter / DeleteInner were the expansion. Insert calls itself but is not
+  expanded: it has over 30 statements, the entry is written out in both branches.
+
+Both units are `-inline deferred,auto` with their functions in reverse order.
+
 To work on a unit: build it `auto`, list the functions that differ, and use
 `tools/inltrace.py` for the statement count and the estimate of each callee
 that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
 what is known:
 
-- BBox.cpp: Clear and ~BBox are recursive (`delete next; delete child;`), and
-  what looked like DeleteOuter / DeleteInner written out by hand is the compiler
-  expanding the recursion. With that form everything matches except Insert,
-  where FindOctant has to stand in the function (37 statements): same
-  instructions, other registers.
 - clFlowNamcam.cpp: ConfirmTick merged into Confirm (59 statements) stays a call,
   registers differ (r31 for r30).
 - clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
