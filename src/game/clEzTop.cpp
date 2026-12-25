@@ -21,6 +21,7 @@
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/clEzTop.h"
+#include "game/clMnSystem.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clJobRunner.h"
@@ -51,7 +52,6 @@ extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
-clSceneInterface *clMnSystem_Create();
 void JobRunner_GetInstance();
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);

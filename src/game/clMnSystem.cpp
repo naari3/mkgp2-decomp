@@ -73,7 +73,7 @@ clMnSystem::~clMnSystem() {
     g_pInputState = 0;
 }
 
-extern "C" clMnSystem *clMnSystem_Create(void) {
+extern "C" clSceneInterface *clMnSystem_Create(void) {
     return new clMnSystem;
 }
 

@@ -140,11 +140,11 @@ void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
 #include "game/ItemSelectChildSprite.h"
 extern "C"{
+#include "game/clMnSystem.h"
 #include "game/clYokome.h"
 #include "game/CupRoundTable.h"
 #include "game/DisplayBuffer.h"
 int GetTableVariant();
-clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void JobRunner_GetInstance();
 #include "game/AIItemSlot.h"
