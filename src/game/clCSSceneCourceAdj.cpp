@@ -188,7 +188,12 @@ void clCSSceneCourceAdj::Update() {
            entry, the index or its three fields, a table class with operator[],
            byte arithmetic in one expression in either order; the index, the
            table or the entry as a local assigned twice, and the size computed
-           in two steps or by an inline (2750 forms). */
+           in two steps or by an inline (2750 forms).
+           12-25 14:50Z: the table defined behind the function, the entry
+           copied by value, the first field read through the index and the
+           rest through the pointer (what amnet.c needed). The PCode: here the
+           table address is formed in the entry's register and the index is
+           added; the target forms `index * 36` there. */
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;

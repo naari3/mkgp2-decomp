@@ -1282,7 +1282,9 @@ static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float v
      * assigned twice (`vx = vx;`, docs/thread_tips.md), which reads no
      * better. Loading the three velocities ahead of the products gives 14
      * lines in every declaration and load order; helpers per component
-     * (values, references, pointers, 1260 forms) 24; vector helpers 26. */
+     * (values, references, pointers, 1260 forms) 24; vector helpers 26.
+     * 14:47Z: the scale, velocity and position as component structs that the
+     * compiler splits into scalars (864 forms): 18 lines at best. */
     const volatile Vec3f &velocity = ember->vel;
     vx = velocity.x;
     px = position->x;
