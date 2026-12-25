@@ -7041,6 +7041,50 @@ adjacent, is the home.
   units is worth trying as one inline even when no unit has the inline
   yet: here it matched in 53 of 57 places at the first try.
 
+## More written-out runs folded into inlines (12-25 03:00Z, lane 3, after the fable thread)
+
+Found with a plain scan of runs of two to four statements that repeat in
+three or more files, with the leading object variable taken as a
+placeholder. Each site was tried alone, compiled, and kept only when the
+unit's .text bytes stayed the same (objcopy -j .text against the build
+before), then tools/fix_at_keys.py on the users and a full link:
+
+- `DrawEffect_UpdateSlotRotScale(e)` (game/DrawEffectSlotInline.h):
+  VfxSlot_SetRotationZ + VfxSlot_SetScaleUniform on the effect's slot, 25
+  of 33 places. The other 8 (SmokeFx 1, KartFx 1, CoinFx 5, ItemFx 1)
+  give a shorter object through the inline: the pointer expression
+  (`group->children[i]`) is read once instead of per statement.
+- `DrawEffect_FreeAndClear(&p)` (game/DrawEffectFreeInline.h), 25 of 25.
+- `Item_StartActive(item)` (game/ItemStateInline.h): hits off, then
+  Item_SetState(ITEM_STATE_ACTIVE), 39 of 39.
+- `Item_PopUp(item, keep)` (game/ItemMotionInline.h): velocity.y = 2.0f and
+  the ground speed scaled, 26 of 26 outside tornado_fragments/*.inc.
+- `ItemObject_TickTimers(work->timers)` (game/ItemTimer.h), 31 of 31.
+- `Item_PlaceSprite(item)` (game/ItemPlaceSprite.h): rot/pos copies and
+  SpriteSlot_SetTransform, 15 of 28; elsewhere the inline's own locals
+  move the frame. The caller's pos/rot locals can then be deleted. It is
+  not in ItemSpriteInline.h because game/SpriteSlot.h clashes with the
+  by-value SpriteSlot_SetTransform declarations of GabyouItemHeld and
+  others.
+- Not folded: the file-local `VfxSlot_SetPositionFromVec_ByValue` copies
+  in DrawEffectHitFx, SmokeFx, KartFx and ItemFx: game/byvalue's header
+  `#define`s the plain name to the by-value one, and these units also
+  call the pointer form.
+- Also repeated, not tried yet: `GetSpawnPosition(&o->velocity, 0, 0, 0);
+  o->sprite.castShadow = 0;` (61, 36 files), `Item_HitOn(o);
+  o->sprite.castShadow = 1;` (37), `o->rotation.y =
+  Vec3_ToYaw(&o->velocity); ItemTracker_SetTrackPhase(o, 0);` (27), the
+  scene teardown runs (ItemObjectManager_Reset / VfxSlotMgr_Shutdown /
+  ClRomTable_PurgeAll ...), and the card command resets (lane 2's units).
+
+The TripleHolder form (entries named as references at the top of the loop
+body) was tried on the marks of TireSprite::DrawTireVertices (the float
+registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
+(no loop of arrays: named rows change nothing, 48 or 51 words) and
+DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
+= &ec[1]` first in the body leaves the same two swapped instructions). It
+helps only where the difference is the order of several cursors.
+
 ## Cursor registers in a loop over several arrays: name the entries as references first (12-25 02:10Z, fable thread)
 
 A loop that indexes several arrays with one counter (`parts[i]`,
