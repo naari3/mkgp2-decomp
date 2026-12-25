@@ -45,6 +45,9 @@ static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3
 #endif
 #include "game/types/math_fns.h"
 
+/* DrawEffectItemFx.h declares these two, but it gives
+ * DrawEffect_KartImpactRing_AdvanceByVfxDelta the pointer form, against this
+ * unit's by-value view further down. */
 extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
 extern void DrawEffect_Cb_UVScroll_Tick();
 #include "game/BananaTriple.h"
@@ -395,7 +398,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 
 #ifdef __MWERKS__
 struct DrawEffect;
-extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float);
+extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectItemFx.h"
