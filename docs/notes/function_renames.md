@@ -3082,3 +3082,4 @@ callers stay void *.
 2026-12-25 (lane 1): ShellPile_Spawn: 3 declaration(s) now take the definition's form `void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)`; kept as they were (the definition's form changes their code or does not compile there): ItemObject_KuppaShell.c.
 2026-12-25 (lane 1): has_title_changed: 1 declaration(s) now take the definition's form `int has_title_changed(void)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneAccoladeTA_types.h.
 2026-12-25 (lane 1): clStream_IsPlaying: 1 declaration(s) now take the definition's form `unsigned char clStream_IsPlaying(unsigned int id)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneCardBrowse.cpp.
+2026-12-25 (lane 1): clMnTimeSprTask_Create: 2 declaration(s) now take the definition's form `clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id)` (all of them).
