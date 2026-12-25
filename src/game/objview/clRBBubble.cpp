@@ -60,14 +60,24 @@ void __assert(char *, int, char *);
 #include "game/Debug.h"
 }
 
-/* Bubble resources, particle parameters, and shared nearest-position origin. */
-static const char *sBubbleModels[3] = { "bubbles_small.dat", "bubbles_middle.dat", "bubbles_large.dat" };
-static const float scale[3] = {5.0f, 5.0f, 5.0f};
-static const float speed[3] = {1.6f, 1.3f, 1.0f};
-static const float frequency[3] = {20.0f, 14.0f, 10.0f};
-static const float amplitude[3] = {2.0f, 1.5f, 1.0f};
-static const float fadeStart[3] = {60.0f, 90.0f, 120.0f};
-static const float fadeEnd[3] = {90.0f, 120.0f, 150.0f};
+/* Bubble resources, particle parameters, and shared nearest-position origin.
+ * A particle's type is its size (the model and parameter row); a free
+ * particle has type BUBBLE_FREE. */
+enum BubbleSize {
+    BUBBLE_SMALL = 0,
+    BUBBLE_MIDDLE = 1,
+    BUBBLE_LARGE = 2,
+    BUBBLE_SIZES = 3,
+    BUBBLE_FREE = BUBBLE_SIZES
+};
+#define BUBBLE_PARTICLES 60
+static const char *sBubbleModels[BUBBLE_SIZES] = { "bubbles_small.dat", "bubbles_middle.dat", "bubbles_large.dat" };
+static const float scale[BUBBLE_SIZES] = {5.0f, 5.0f, 5.0f};
+static const float speed[BUBBLE_SIZES] = {1.6f, 1.3f, 1.0f};
+static const float frequency[BUBBLE_SIZES] = {20.0f, 14.0f, 10.0f};
+static const float amplitude[BUBBLE_SIZES] = {2.0f, 1.5f, 1.0f};
+static const float fadeStart[BUBBLE_SIZES] = {60.0f, 90.0f, 120.0f};
+static const float fadeEnd[BUBBLE_SIZES] = {90.0f, 120.0f, 150.0f};
 static const char *sJointName = "RB_road_rb_bubble_joint";
 static const Vec3 origin = {0.0f, 0.0f, 0.0f};
 
@@ -105,10 +115,10 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     for (i = 0, j = child(joint); j && i < count; j = next(j), i++) {
         emitters[i].joint = j; emitters[i].delay = 0; emitters[i].burst = 0;
     }
-    models = (clNormal3D **)AllocArray(3 * sizeof(clNormal3D *));
-    for (i = 0; i < 3; i++) models[i] = new clNormal3D(sBubbleModels[i], 1);
-    parts = (BubbleParticle *)AllocArray(60 * sizeof(BubbleParticle));
-    for (i = 0; i < 60; i++) parts[i].type = 3;
+    models = (clNormal3D **)AllocArray(BUBBLE_SIZES * sizeof(clNormal3D *));
+    for (i = 0; i < BUBBLE_SIZES; i++) models[i] = new clNormal3D(sBubbleModels[i], 1);
+    parts = (BubbleParticle *)AllocArray(BUBBLE_PARTICLES * sizeof(BubbleParticle));
+    for (i = 0; i < BUBBLE_PARTICLES; i++) parts[i].type = BUBBLE_FREE;
 }
 
 clRBBubble::~clRBBubble() {
@@ -116,7 +126,7 @@ clRBBubble::~clRBBubble() {
     if (SoundMgr_IsActive(0x38)) SoundMgr_Stop(0x38);
     if (emitters != 0) MemoryManager_Free(emitters);
     if (models != 0) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < BUBBLE_SIZES; i++) {
             if (models[i] != 0) delete models[i];
         }
         MemoryManager_Free(models);
@@ -133,23 +143,23 @@ void clRBBubble::Enable(bool on) {
 
 static inline BubbleParticle *FreeParticle(clRBBubble *o) {
     int i;
-    for(i=0;i<60;i++) if(o->parts[i].type==3) return &o->parts[i];
+    for(i=0;i<BUBBLE_PARTICLES;i++) if(o->parts[i].type==BUBBLE_FREE) return &o->parts[i];
     return 0;
 }
 static inline void UpdateParticles(clRBBubble *o) {
     BubbleParticle *p;
     int i;
-    for(i=0;i<60;i++) {
+    for(i=0;i<BUBBLE_PARTICLES;i++) {
         float start;
         p=&o->parts[i];
-        if(p->type==3) continue;
+        if(p->type==BUBBLE_FREE) continue;
         p->pos.y+=p->speed;
         p->offset=p->amplitude*LUT_Sin12Bit(p->age*p->frequency);
         start=fadeStart[p->type];
         if(p->age<start) p->alpha=1.0f;
         else p->alpha=1.0f-(p->age-start)/(fadeEnd[p->type]-start);
         { float age=(p->age+=1.0f);
-        if(age>=fadeEnd[p->type]) p->type=3; }
+        if(age>=fadeEnd[p->type]) p->type=BUBBLE_FREE; }
     }
 }
 static inline HSD_JObj *GetJoint(BubbleEmitter *e) {
@@ -225,9 +235,9 @@ void clRBBubble::Draw() {
     inv[0][3] = 0.0f;
     inv[1][3] = 0.0f;
     inv[2][3] = 0.0f;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < BUBBLE_SIZES; i++) {
         GXChannel ch(Archive_GetRootJObj(o->models[i]), HSD_JObjGetDObj(Archive_GetRootJObj(o->models[i])), 0x40000000, 1);
-        for (j = 0; j < 60; j++) {
+        for (j = 0; j < BUBBLE_PARTICLES; j++) {
             p = &o->parts[j];
             if (p->type == i && Cull_SphereVisible(&p->pos, 10.0f)) {
                 PSMTXScale(sc, p->scale, p->scale, p->scale);
