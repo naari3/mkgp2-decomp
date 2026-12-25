@@ -236,7 +236,7 @@ void clMnCardT02::Update() {
     switch (state) {
     case STATE_INTRO:
         if (this->mode == 1) {
-            if (!g_playerData.legacyCard) {
+            if (!g_playerData.locTestCard) {
                 this->slot = CREDIT_SLOT_CARD_RENEW;
                 MsgPopup_Open(POPUP_RENEW_NOT_SAVED);
             } else {
@@ -244,7 +244,7 @@ void clMnCardT02::Update() {
                 MsgPopup_Open(POPUP_TEST_NOT_SAVED);
             }
         } else {
-            if (!g_playerData.legacyCard) {
+            if (!g_playerData.locTestCard) {
                 this->slot = CREDIT_SLOT_CARD_RENEW;
                 MsgPopup_Open(POPUP_RENEW_TIME);
             } else {

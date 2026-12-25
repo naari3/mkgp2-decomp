@@ -40,7 +40,7 @@ struct CardPlayerInventory {
     unsigned int unlockIdx;
     unsigned int word190, word194;
     unsigned char playsLeft, update, missGp, title, titleParam;
-    unsigned char camera, live, volumeFlag, legacyCard;
+    unsigned char camera, live, volumeFlag, locTestCard;
     unsigned int country;
     unsigned char allItems;
     unsigned int playCount;

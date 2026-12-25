@@ -199,10 +199,10 @@ void clMnCardRenew::Update() {
     switch(oldState) {
     case STATE_INTRO:
         if(this->mode==1) {
-            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEW_NOT_SAVED); }
+            if((unsigned char)g_playerData.locTestCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEW_NOT_SAVED); }
             else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TEST_NOT_SAVED); }
         } else {
-            if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEW_DUE); }
+            if((unsigned char)g_playerData.locTestCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_RENEW_DUE); }
             else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,FLOWMSG_TEST_NOT_SAVED); }
         }
         ItemDisplay_GetOrCreate()->Start(0x1ad6);

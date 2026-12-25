@@ -575,7 +575,7 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     this->playCount = 0;
     this->allItems = 0;
     this->special = 0;
-    this->legacyCard = 0;
+    this->locTestCard = 0;
     return p;
 }
 

@@ -925,7 +925,7 @@ static inline unsigned char CardSM_WritePoll(void)
 
 static inline void CardSM_SaveWrittenPlayer(BackupData *backup, PlayerData *player)
 {
-    player->legacyCard = 0;
+    player->locTestCard = 0;
     player->update = 0;
     player->playsLeft = 50;
     backup->captured = 1;
@@ -1195,7 +1195,7 @@ struct CardReadArr2 {
 struct CardReadInv {
     CardReadT3 t18C;
     signed char playsLeft; unsigned char update, missGp, title, titleParam;
-    unsigned char camera, live, volumeFlag, legacyCard;
+    unsigned char camera, live, volumeFlag, locTestCard;
     unsigned int country;
     unsigned char allItems;
     unsigned int playCount;

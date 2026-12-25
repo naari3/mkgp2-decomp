@@ -3316,3 +3316,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): parameters named: SpriteHandle_CreateEx(res, type, keep), SpriteHandle_Begin2D(posMode), DList_GetWorldQuad(..., corner0..corner3), SprSlot_SetUV(uv); their prototypes follow.
 2026-12-25 (lane 1): DrawEffect_SetAverageTireStrength(self, left, right), Cup_GetModelResource(course, mode).
 2026-12-25 (lane 1): ItemObject_SpawnWithAlias/CreateSpecial/CreateAliased (id, aliasKind); VoiceQueue_PushSimple and RaceVoice's Push (id, priority).
+2026-12-25 (lane 2): PlayerData::legacyCard is locTestCard: a version 0 card is a location test card (the panel and popup texts shown when it is set say so, and CardCreate_Page shows "THIS CARD IS A SPECIAL CARD"). Card screen ids are enums: FlowPanelMsg (game/FlowPanelMsg.h, clFlowKart_SetupTextLayout), PopupMsg (game/clMnPopup.h, MsgPopup_Open), CardCmdSubStep / CardRwSubState (game/CardRwResult.h).
