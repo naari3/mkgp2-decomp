@@ -1008,7 +1008,7 @@ static inline short SpriteVoice_Select(int character, int id) {
     short *normal = g_characterVoices;
     short *special = g_characterModeVoices;
     short voice = 0x43;
-    if (character > -1 && character < 13) {
+    if (character > -1 && character < CHARA_COUNT) {
         if (g_gameMode == GAMEMODE_VS) {
             if (id >= 0 && id <= 3)
                 voice = special[character + id * 13];
@@ -1203,7 +1203,7 @@ static inline short Goal_SelectFirst(int character, int id) {
     short *normal = g_charGoalVoices;
     short *special = g_charGoalModeVoices;
     short voice = 0x43;
-    if (character > -1 && character < 13) {
+    if (character > -1 && character < CHARA_COUNT) {
         if (g_gameMode == GAMEMODE_VS) {
             if (id >= 0 && id <= 3)
                 voice = special[character + id * 13];
@@ -1498,7 +1498,7 @@ static inline short RaceVoice_Character(RaceVoiceData *data, int character, int 
     short *normal = g_characterVoices;
     short *special = g_characterModeVoices;
     short voice = 0x43;
-    if (character > -1 && character < 13) {
+    if (character > -1 && character < CHARA_COUNT) {
         if (g_gameMode == GAMEMODE_VS) {
             if (id >= 0 && id <= 3)
                 voice = special[character + id * 13];
@@ -2118,7 +2118,7 @@ static inline short TickCharacter(int character, int id) {
     short voice = 0x43;
     short *normal = g_characterVoices;
     short *special = g_characterModeVoices;
-    if (character > -1 && character < 13) {
+    if (character > -1 && character < CHARA_COUNT) {
         if (g_gameMode == GAMEMODE_VS) {
             if (id >= 0 && id <= 3)
                 voice = special[character + id * 13];
@@ -2621,7 +2621,7 @@ extern int g_voiceFinalLapCheckpoint;
 static inline short SelectCharacter(int character) {
     short *table = g_characterVoices;
     short voice = 0x43;
-    if (character > -1 && character < 13) {
+    if (character > -1 && character < CHARA_COUNT) {
         if (g_gameMode == GAMEMODE_VS)
             voice = table[character];
         else
@@ -3163,7 +3163,7 @@ static inline short SelectStartVoice(int character, int id) {
     short *normal = g_charRaceStartVoiceTable;
     short *special = g_charRaceStartModeVoices;
     short voice = 0x43;
-    if (character > -1 && character < 13) {
+    if (character > -1 && character < CHARA_COUNT) {
         if (g_gameMode == GAMEMODE_VS) {
             if (id >= 0 && id <= 3)
                 voice = special[character + id * 13];
