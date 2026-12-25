@@ -2044,7 +2044,18 @@ void clCSSceneCoinMilage::StateNext() {
  * the fable thread); with auto_inline on here Update expands it and its
  * code is unchanged (lane 2, 12-24). This replaces an uncalled stand-in
  * that only held the three values.
- * natural: the same function without the pragma. */
+ * natural: the same function without the pragma.
+ * 12-25 (fable thread): the unit was probably -inline deferred,auto. Built
+ * that way without the pragma, every function matches except the callers
+ * of four small ones, which automatic inlining expands: StateItems (25
+ * statements, 30 is the limit), StateNext (26), clGetCoinLine::Draw (27)
+ * and the clGetCoinLine constructor (25, estimate 431 of 512). Five or six
+ * more locals that leave no code keep the first three out without
+ * changing any code. The constructor has to pass the estimate instead: as
+ * soon as it has over 30 statements StateLines expands the clGetSumLine
+ * constructor that calls it. SetLayer, a SetFont and a SetSpacing member
+ * bring it to 459. Nothing says which wording was there, so the pragma
+ * stays (docs/thread_tips.md, "auto_inline on" helper). */
 #pragma push
 #pragma auto_inline on
 void CoinMilage_FadeIn(FadeTrack *track)
