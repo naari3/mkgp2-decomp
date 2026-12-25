@@ -38,7 +38,7 @@ void *AmBoot_GetRenderMode(int);
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
-void SceneFlow_InitCleanupList(void);
+#include "game/SceneFlow.h"
 #include "game/SceneFlow.h"
 void *OSGetArenaHi();
 void *OSGetArenaLo();
