@@ -651,9 +651,9 @@ static int CheckDecide(clFlowRound *self) {
                 SetCourseParams(g_cupId, p->longRound, p->variant, p->reverse);
             }
             if (IsItemSelectAllowed()) {
-                self->nextScene = 0x21;
+                self->nextScene = FLOW_ITEM;
             } else {
-                self->nextScene = 0x25;
+                self->nextScene = FLOW_GP_PLEASE;
             }
             self->timeLeft = (-1.0f);
             PlayDecideSE();

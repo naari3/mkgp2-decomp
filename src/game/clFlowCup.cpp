@@ -13,6 +13,7 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
+#include "game/GameIds.h"
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
 #include "game/sprite/Sprite.h"
@@ -783,7 +784,7 @@ extern "C" {
  * order under -inline deferred), which is what puts their constants in the
  * target .sdata2 order, then inlined into its caller and stripped. */
 static void StopTimer(clFlowCup *self) {
-    self->nextScene = 0x1B;
+    self->nextScene = FLOW_ROUND;
     self->timeLeft = (-1.0f);
     PlayDecideSE();
 }

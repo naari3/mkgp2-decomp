@@ -37,7 +37,7 @@ struct clFlowRound : clFlowProcess {
     Sprite *sprEC;
     Sprite *sprF0;
     ResCtrl modePanel;      /* mode 1 only (0x15F4); 0x1ECD (nothing) otherwise */
-    unsigned char mode;
+    unsigned char mode;     /* 1: the URA rounds (g_roundIndex 4-7) */
     float cupBannerAlpha;
     float courseAlpha;
     float mirrorLabelAlpha;
