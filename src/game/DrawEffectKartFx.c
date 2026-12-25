@@ -1064,8 +1064,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
     Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &trans, &self->offset);
     self->scale = self->param[0] * self->param[1];
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
@@ -1174,8 +1173,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
     Mtx44_TransformVec3(&b, inv, &c2);
     Vec3_Subtract_DestFirst(&a, &b, &a);
     self->rot.z = atan2(a.x, a.y);
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetRotationZ(2.0f * self->rot.z, &self->slot);
     VfxSlot_SetScaleVec3(&self->slot, self->scale, self->scale, self->scale);
     if (self->flags[0]) {
@@ -1457,8 +1455,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
         self->vel.y *= 0.9f * (1.0f - self->param[5]);
         Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
         Vec3_Add_DestFirst(&self->pos, &trans, &self->offset);
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetRotationZ(self->rot.z, &self->slot);
         VfxSlot_SetScaleVec3(&self->slot, self->scale, self->scale, self->scale);
         if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
@@ -1814,8 +1811,7 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
     } else {
         self->slot.visible = 1;
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
 }
 
@@ -2303,8 +2299,7 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &joint, &self->offset);
     self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[2]);
     self->scale = self->param[0] * self->param[1];
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->timers[i]);
@@ -2379,8 +2374,7 @@ void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
     self->pos.y += 0.5f;
     self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[2]);
     self->scale = 0.4f * self->param[0];
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
@@ -4391,8 +4385,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
     self->rot.z = BuildOrientationFromYaw(self->rot.z + self->param[3]);
     self->scale = 3.0f * (self->param[0] * self->param[1]);
     self->slot.alpha = self->param[2];
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
@@ -4886,8 +4879,7 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
     Vec3_Scale(self->scale * ((-2.5f) * (1.0f / Vec3_Magnitude_Wrapper(&off))), &off, &off);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->timers);
 }
@@ -4949,8 +4941,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
     } else {
         self->slot.visible = 1;
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }
@@ -5024,8 +5015,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     } else {
         self->slot.visible = 1;
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }

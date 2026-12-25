@@ -260,8 +260,7 @@ void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, const Vec *or
             self->param[0] = 1.0f;
         }
         self->slot.alpha = alpha * self->param[0];
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
     }
@@ -332,8 +331,7 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
     offsetIn = self->offset;
     Mtx44_TransformVec3(&self->pos, root, &offsetIn);
     self->scale = self->param[0] * self->param[1];
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     self->slot.alpha = 2.0f * (1.0f - self->param[0]);
     if (1.0f < self->slot.alpha) {
@@ -379,8 +377,7 @@ void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self)
         VfxSlot_BindResource(&self->slot, 0x8D);
         VfxSlot_SetAnimSpeed(&self->slot, 1.0f);
         self->scale = 2.0f;
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->state++;
         break;
@@ -422,8 +419,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
             return;
         }
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     DrawEffect_TickTimers(self->timers);
 }
 
@@ -456,8 +452,7 @@ void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
         }
         self->scale = self->param[0];
         self->slot.alpha = 0.2f * self->param[0];
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
         VfxSlot_SetRotationXYZ(&self->slot, BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
@@ -882,8 +877,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     Mtx44_TransformVec3(&v, g_drawEffectCamera.world, &local);
     Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->origin, &v);
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->timers);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {

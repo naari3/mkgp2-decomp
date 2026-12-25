@@ -450,8 +450,7 @@ void Effect_KartGlow_Update(DrawEffect *self)
         tmp = self->pos;
         Mtx44_TransformVec3(&self->pos, m, &tmp);
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
