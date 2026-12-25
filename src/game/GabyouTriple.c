@@ -426,7 +426,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         pos = self->position;
         ItemObject_GetGroundTypeAt(&pos, &sub->u14.groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -469,7 +469,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.animated = 1;
     }
     if (sub->target == 0) {
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             self->velocity.y += (-0.1f);
         }
         pos2 = self->position;

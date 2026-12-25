@@ -206,9 +206,9 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(item, 0);
         ItemObject_GetGroundTypeAt(item->position, &state->height, 0);
-        if ((int)(unsigned char)item->mode != 5) state->timer = 10;
+        if ((int)(unsigned char)item->mode != ITEM_REACT_TIMEOUT) state->timer = 10;
         else state->timer = 0;
-        if ((int)(unsigned char)item->mode == 5) item->velocity.y = 0.0f;
+        if ((int)(unsigned char)item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
         if (state->driver) {
             Mtx44_GetTranslation_RowMajor(&initialRoot, KartDriver_GetKartRootMtx(state->driver));
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &initialRoot);
@@ -243,7 +243,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
         break;
     }
     if (state->driver == 0) {
-        if ((int)(unsigned char)item->mode != 5) item->velocity.y += (-0.1f);
+        if ((int)(unsigned char)item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += (-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
             item->position.y += height - state->height;
             state->height = height;
