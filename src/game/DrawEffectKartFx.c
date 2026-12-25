@@ -365,8 +365,6 @@ static inline unsigned char DriftFlag(ItemEffectBus *state) {
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
-extern const DispatchFlames g_noDispatchFlames;
-
 extern void KartFx_HornBlastTick(DrawEffect *effect);
 
 extern void KartFx_DriftPuffTick(DrawEffect *effect);
@@ -3184,7 +3182,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     }
     if (payload->landDelay) --payload->landDelay;
     if (enabled) {
-        DispatchFlames flames = g_noDispatchFlames;
+        DispatchFlames flames = {0, 0};
         if ((motion->mask & 0x20ULL) != 0) {
             switch (motion->actionMode) {
             case 0: flames.side[0] = 1; flames.side[1] = 1; break;
