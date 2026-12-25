@@ -12,11 +12,11 @@
  * the BGM file pairs and the stream/sound debug messages. */
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_8037CEC4_Pool {
+typedef struct ClSoundRodataTail {
     ClSoundVec origin;
     char s_00C[44];
     char s_038[40];
-} lbl_8037CEC4_Pool;
+} ClSoundRodataTail;
 
 #include "game/speed_curves.h"
 
@@ -537,7 +537,7 @@ const char *const kBgmDspFilenameTable[42] = {
     "bgm23_stg8L.dsp", "bgm23_stg8R.dsp",
     "bgm23_stg8sL.dsp", "bgm23_stg8sR.dsp"
 };
-const lbl_8037CEC4_Pool ClSound_SetPosXYZ_rodata_8037CEC4 = {
+const ClSoundRodataTail ClSound_SetPosXYZ_rodata_8037CEC4 = {
     { 0.0f, 0.0f, 0.0f },
     "clStream::setSpeed( %d, %d ) is failed.\n",
     "clStream::setPan( %d, %d ) is failed.\n"

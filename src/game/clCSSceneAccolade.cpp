@@ -235,11 +235,13 @@ static const GtVec sPumpTrioRot[3] = {
     {9.5f, 340.5f, 358.0f},
 };
 static const float sPumpTrioScale[3] = {0.65f, 0.83f, 1.13f};
+/* no code reads this or lbl_80363C78; global so they stay in .rodata, names lost */
 extern "C" const float lbl_80363C54[3] = {0.0f, 1.0f, 1.0f};
 static const GtVec sPumpPairPos[2] = {
     {0.0f, -3.0f, 0.0f},
     {0.0f, -3.0f, 0.0f},
 };
+/* unread, see lbl_80363C54 */
 extern "C" const float lbl_80363C78[3] = {0.0f, 0.0f, 0.0f};
 static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 /* The title scene, reached through dynamic_cast from the scene factory. The
