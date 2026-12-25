@@ -124,7 +124,11 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float
      * gives the same two pairs (measured 12-24).
      * 12-25 (fable thread): the same two pairs with every compiler from GC/1.3
      * to 2.7, with the sentinel as this file's own static const, and in 1280
-     * combinations of small inlines for the store and for the cell indices. */
+     * combinations of small inlines for the store and for the cell indices.
+     * Later that day: with the sentinel's local assigned twice (`k = k;`) its
+     * load comes first, as in the target, and one difference is left, the grid
+     * reload before the z load (2 lines); about 10900 forms of the two reads
+     * (double assignments, references, pointers, helpers) keep it. */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;
