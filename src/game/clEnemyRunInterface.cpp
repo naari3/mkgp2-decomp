@@ -332,6 +332,9 @@ static inline void groundedAngle(float &a) {
     while (3.1415927f <= a) a-=6.2831855f;
     while (a < -3.1415927f) a+=6.2831855f;
 }
+/* The same two for values built in place. */
+static inline float groundedSqrtOf(float v) { groundedSqrt(v); return v; }
+static inline float groundedAngleOf(float a) { groundedAngle(a); return a; }
 static inline float groundedTargetSpeed(float angle, float maximum, float minimum) {
     float range=(maximum-minimum)/45.0f;
     return range*(45.0f-angle)+minimum;
@@ -342,12 +345,6 @@ static inline struct clLineManager *courseData() {
 }
 
 extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
-    /* fakematch: keeping these steering and distance locals in the outer scope
-     * gives them distinct registers across the optional rival adjustment.
-     * 12-24: declared at their first use instead, heading costs 65 lines,
-     * distance 52 and savedStep 42; oldTurn is fine in its block. */
-    float heading, distance;
-    float savedStep;
     if (self->cooldown>0) --self->cooldown;
     if (!self->active) return;
 
@@ -569,11 +566,9 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     Vec3 toward = {0.0f, 0.0f, 0.0f};
     set_vector(toward, current.x-self->position.x, current.y-self->position.y, current.z-self->position.z);
     float forward=toward.z;
-    heading=(float)atan2(toward.x,forward)-self->yaw;
-    groundedAngle(heading);
+    float heading=groundedAngleOf((float)atan2(toward.x,forward)-self->yaw);
     float squared = toward.x * toward.x;
-    distance = forward * forward + squared;
-    groundedSqrt(distance);
+    float distance = groundedSqrtOf(forward * forward + squared);
     float side=toward.x*LUT_Sine(heading);
     side=forward*LUT_Cosine(heading)-side;
     Vec3_Copy(&self->targetPosition,&current);
@@ -617,12 +612,11 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     float distanceFactor=100.0f/distance;
     if (1.0f<distanceFactor) distanceFactor=1.0f;
     float turn=0.1f*(speedFactor*(normalized*distanceFactor));
-    savedStep = self->turnStep;
-    if (savedStep) {
+    if (self->turnStep) {
         float oldTurn = self->angularVelocity;
         float retainedTurn=0.017453292f*oldTurn;
         turn -= retainedTurn;
-        turn /= savedStep;
+        turn /= self->turnStep;
         float fraction=turn;
         while (1.0f<=fraction) fraction-=1.0f;
         while (fraction<=-1.0f) fraction+=1.0f;
@@ -633,7 +627,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
          * the target multiplies a second time. */
         oldTurn = self->angularVelocity;
         retainedTurn=0.017453292f*oldTurn;
-        turn *= savedStep;
+        turn *= self->turnStep;
         turn+=retainedTurn;
     }
     self->angularVelocity=57.29578f*turn;
@@ -739,18 +733,10 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     if(candidate.angle>angleHi) return -amount;
     if(angleLo>candidate.angle) return amount;
     PathCursor *path=self->path->GetCursor();
-    /* fakematch: the ray origin is materialized after the path lookup.
-     * natural: pass &candidate.position to both raycasts.
-     * Tried 12-24, all 146 lines: `&candidate.position` in both calls, a
-     * pointer local (plain or const) here or after the waypoint lookup, a
-     * reference, a `Position()` accessor on the candidate, and findRival
-     * storing the three members instead of calling set(). In every one
-     * the compiler forms the address once at the top (`addi r30, r1,
-     * 0x68` beside the candidate's constructor) and keeps it in r30 for
-     * the whole function, so `self` moves to r29; the target forms it
-     * here, in the register `self` has left. */
-    Vec3 *rayStart = reinterpret_cast<Vec3 *>(
-        reinterpret_cast<char *>(&candidate) + offsetof(RivalAvoidanceCandidate, position));
+    /* Through the const pointer the address is formed here; taken from
+     * `candidate` directly it is formed once at the top of the function. */
+    RivalAvoidanceCandidate *const rival = &candidate;
+    Vec3 *rayStart = &rival->position;
     int nearest = Waypoint_FindNearest(path, 0, candidate.position.x, candidate.position.y,
                                       candidate.position.z, 600.0f);
     float yaw;
@@ -927,40 +913,30 @@ static inline void set_scaled(Vec &dest, float ax, float ay, float az, float fac
     dest.z = az * factor;
 }
 
-static inline void apply_push(clEnemyRunInterface *self, Vec &push) {
+static inline void apply_push(clEnemyRunInterface *self, Vec *const push) {
     float dx;
     float dy;
     float dz;
     float scale;
     int timer;
-    /* fakematch: the copy goes through a pointer local, which keeps its
-     * stores (regalloc_patterns 131; this used to be a volatile read), but
-     * the components are still read z, y, x and stored y, x, z by hand (x, y,
-     * z order fails). natural: Vec push = self->push. */
-    Vec *snapshot = &push;
-    float rawZ = self->push.z;
-    float rawY = self->push.y;
-    float rawX = self->push.x;
-    snapshot->y = rawY;
-    snapshot->x = rawX;
-    snapshot->z = rawZ;
+    set_vector(*push, self->push.x, self->push.y, self->push.z);
 
     if (self->spinning == 0) {
         /* Original damping is one ULP below 0.6f. */
         scale = 0.59999996f;
-        dx = rawX * scale;
-        dy = rawY * scale;
-        dz = rawZ * scale;
-        set_vector(push, dx, dy, dz);
+        dx = push->x * scale;
+        dy = push->y * scale;
+        dz = push->z * scale;
+        set_vector(*push, dx, dy, dz);
 
         timer = self->collisionTimer;
         if (timer > 0) {
             scale = (float)(20 - timer) / 20.0f;
-            set_scaled(push, dx, dy, dz, scale);
+            set_scaled(*push, dx, dy, dz, scale);
         }
     }
 
-    subtract_vector(self->position, push);
+    subtract_vector(self->position, *push);
 }
 
 extern "C" void KartPhysics_ApplyCollisionForce(clEnemyRunInterface *self) {
@@ -1025,7 +1001,7 @@ extern "C" void KartPhysics_ApplyCollisionForce(clEnemyRunInterface *self) {
     }
 
     if (self->active != 0) {
-        apply_push(self, push);
+        apply_push(self, &push);
     }
 
     scale = 0.88f;

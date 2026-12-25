@@ -2032,18 +2032,6 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     float mtxPrev[16];          /* sp+0xa0 */
     float mtxC[16];             /* sp+0x60 */
     Vec3 v_scaled;
-    /* fakematch (hand): the two mode snapshots are written and read through
-     * pointer locals, which keeps them in stack slots across the call
-     * (lwz r5 / lwz r0, stw 0x14 / stw 0x10; docs/regalloc_patterns.md
-     * section 131). natural: unknown; plain locals take r29, struct members
-     * go through r0. 12-24 (lane 1): plain locals or enum-typed locals
-     * (the opaque-enum view) both give 420 diff lines; an inline getter
-     * that writes both through out-pointers (const or not) also 420, an
-     * array or a two-member struct local 466. */
-    unsigned int modeA;         /* sp+0x14: mov->mode2c4 snapshot */
-    unsigned int modeB;         /* sp+0x10: mov->mode2c8 snapshot */
-    unsigned int *pmA = &modeA;
-    unsigned int *pmB = &modeB;
     KartDriver *drv;
     ItemSecondaryLane *sl;
     clRankLog *t;
@@ -2081,10 +2069,12 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     if (this->rumbleCooldown > 0) {
         this->rumbleCooldown--;
     }
-    *pmA = this->movement.p->terrainL;
-    *pmB = this->movement.p->terrainR;
+    /* Bound as unsigned to int members, so each is a temporary with its own
+     * stack slot, kept across the call. */
+    const unsigned int &terrainL = this->movement.p->terrainL;
+    const unsigned int &terrainR = this->movement.p->terrainR;
     if (this->movement.p->CalcSpeedWithCoinBonus(0) > 0.0f) {
-        if (fwdSpeed < 0.999f || *pmA == 4 || *pmB == 4) {
+        if (fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) {
             if (this->rumbleCooldown <= 0) {
                 this->rumbleSign *= -1.0f;
                 fwdSpeed = 0.7f * this->rumbleSign;
