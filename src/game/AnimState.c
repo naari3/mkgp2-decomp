@@ -63,19 +63,19 @@ void AnimState_SetEnabledTimers(AnimState *self, float t)
  */
 
 
-static inline void AnimState_InitCounters(AnimCounter *a, AnimCounter *b, AnimCounter *c)
+static inline void AnimState_InitCounters(AnimCounter *posCount, AnimCounter *rotCount, AnimCounter *scaleCount)
 {
     AnimCounter av = {{0}};
     AnimCounter bv = {{0}};
     AnimCounter cv = {{0}};
-    *a = av;
-    *b = bv;
-    *c = cv;
+    *posCount = av;
+    *rotCount = bv;
+    *scaleCount = cv;
 }
 
 static inline void AnimState_Apply(AnimState *s, AnimEntry *e, char type,
-                                   signed char key, float t, signed char *a,
-                                   signed char *b, signed char *c, signed char *j)
+                                   signed char key, float t, signed char *posCount,
+                                   signed char *rotCount, signed char *scaleCount, signed char *valueCount)
 {
     float v;
     if (t == 0.0f) {
@@ -85,34 +85,34 @@ static inline void AnimState_Apply(AnimState *s, AnimEntry *e, char type,
     }
     switch ((signed char)type) {
     case 2:
-        s->pos[a[0]++].x = v;
+        s->pos[posCount[0]++].x = v;
         break;
     case 3:
-        s->pos[a[1]++].y = v;
+        s->pos[posCount[1]++].y = v;
         break;
     case 4:
-        s->pos[a[2]++].z = v;
+        s->pos[posCount[2]++].z = v;
         break;
     case 5:
-        s->rot[b[0]++].x = BuildOrientationFromYaw(v);
+        s->rot[rotCount[0]++].x = BuildOrientationFromYaw(v);
         break;
     case 6:
-        s->rot[b[1]++].y = BuildOrientationFromYaw(v);
+        s->rot[rotCount[1]++].y = BuildOrientationFromYaw(v);
         break;
     case 7:
-        s->rot[b[2]++].z = BuildOrientationFromYaw(v);
+        s->rot[rotCount[2]++].z = BuildOrientationFromYaw(v);
         break;
     case 8:
-        s->scale[c[0]++].x = v;
+        s->scale[scaleCount[0]++].x = v;
         break;
     case 9:
-        s->scale[c[1]++].y = v;
+        s->scale[scaleCount[1]++].y = v;
         break;
     case 10:
-        s->scale[c[2]++].z = v;
+        s->scale[scaleCount[2]++].z = v;
         break;
     case 11:
-        s->d[(*j)++] = v;
+        s->d[(*valueCount)++] = v;
         break;
     }
 }
@@ -120,7 +120,7 @@ static inline void AnimState_Apply(AnimState *s, AnimEntry *e, char type,
 int AnimState_Step(AnimState *s)
 {
     signed char i;
-    signed char j;
+    signed char valueCount;
     signed char key;
     signed char res;
     int k;
@@ -134,14 +134,14 @@ int AnimState_Step(AnimState *s)
         return 0;
     }
     {
-    signed char a[3] = {0};
-    signed char b[3] = {0};
-    signed char c[3] = {0};
+    signed char posCount[3] = {0};
+    signed char rotCount[3] = {0};
+    signed char scaleCount[3] = {0};
 
     e = s->entries;
     k = 0;
     i = 0;
-    j = 0;
+    valueCount = 0;
     res = -1;
     while (e->type != 13) {
         if ((signed char)e->type == 0) {
@@ -194,41 +194,41 @@ int AnimState_Step(AnimState *s)
         if (i == 0) {
             switch ((signed char)e->type) {
             case 2:
-                a[0]++;
+                posCount[0]++;
                 break;
             case 3:
-                a[1]++;
+                posCount[1]++;
                 break;
             case 4:
-                a[2]++;
+                posCount[2]++;
                 break;
             case 5:
-                b[0]++;
+                rotCount[0]++;
                 break;
             case 6:
-                b[1]++;
+                rotCount[1]++;
                 break;
             case 7:
-                b[2]++;
+                rotCount[2]++;
                 break;
             case 8:
-                c[0]++;
+                scaleCount[0]++;
                 break;
             case 9:
-                c[1]++;
+                scaleCount[1]++;
                 break;
             case 10:
-                c[2]++;
+                scaleCount[2]++;
                 break;
             case 11:
-                j++;
+                valueCount++;
                 break;
             }
         } else if ((signed char)e->type != 12) {
             if ((signed char)e->type == 1) {
                 s->current = ((int *)e->data)[key];
             } else {
-                AnimState_Apply(s, e, e->type, key, t, a, b, c, &j);
+                AnimState_Apply(s, e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);
             }
         }
         k++;
@@ -240,59 +240,59 @@ int AnimState_Step(AnimState *s)
 }
 
 static inline void AnimState_InitEntries(AnimState *s, AnimEntry *entries,
-                                         signed char *n, signed char *j)
+                                         signed char *keyedCount, signed char *valueCount)
 {
     AnimEntry *e;
     int k;
-    AnimCounter c, b, a;
+    AnimCounter scaleCount, rotCount, posCount;
 
     k = 0;
-    AnimState_InitCounters(&a, &b, &c);
+    AnimState_InitCounters(&posCount, &rotCount, &scaleCount);
 
     e = entries;
     while (e->type != 13) {
         switch ((signed char)e->type) {
         case 0:
-            for (s->keyCount[*n] = 0;
-                 ((int *)e->data)[s->keyCount[*n]] != -1 && ((int *)e->data)[s->keyCount[*n]] != -2;
-                 s->keyCount[*n]++) {
+            for (s->keyCount[*keyedCount] = 0;
+                 ((int *)e->data)[s->keyCount[*keyedCount]] != -1 && ((int *)e->data)[s->keyCount[*keyedCount]] != -2;
+                 s->keyCount[*keyedCount]++) {
             }
-            s->lastKey[*n] = ((int *)e->data)[s->keyCount[*n]];
-            s->timerOn[*n] = 1;
-            (*n)++;
+            s->lastKey[*keyedCount] = ((int *)e->data)[s->keyCount[*keyedCount]];
+            s->timerOn[*keyedCount] = 1;
+            (*keyedCount)++;
             break;
         case 1:
             s->current = *(int *)e->data;
             break;
         case 2:
-            s->pos[a.v[0]++].x = *(float *)e->data;
+            s->pos[posCount.v[0]++].x = *(float *)e->data;
             break;
         case 3:
-            s->pos[a.v[1]++].y = *(float *)e->data;
+            s->pos[posCount.v[1]++].y = *(float *)e->data;
             break;
         case 4:
-            s->pos[a.v[2]++].z = *(float *)e->data;
+            s->pos[posCount.v[2]++].z = *(float *)e->data;
             break;
         case 5:
-            s->rot[b.v[0]++].x = *(float *)e->data;
+            s->rot[rotCount.v[0]++].x = *(float *)e->data;
             break;
         case 6:
-            s->rot[b.v[1]++].y = *(float *)e->data;
+            s->rot[rotCount.v[1]++].y = *(float *)e->data;
             break;
         case 7:
-            s->rot[b.v[2]++].z = *(float *)e->data;
+            s->rot[rotCount.v[2]++].z = *(float *)e->data;
             break;
         case 8:
-            s->scale[c.v[0]++].x = *(float *)e->data;
+            s->scale[scaleCount.v[0]++].x = *(float *)e->data;
             break;
         case 9:
-            s->scale[c.v[1]++].y = *(float *)e->data;
+            s->scale[scaleCount.v[1]++].y = *(float *)e->data;
             break;
         case 10:
-            s->scale[c.v[2]++].z = *(float *)e->data;
+            s->scale[scaleCount.v[2]++].z = *(float *)e->data;
             break;
         case 11:
-            s->d[(*j)++] = *(float *)e->data;
+            s->d[(*valueCount)++] = *(float *)e->data;
             break;
         case 12:
             s->value4 = (int)e->data;

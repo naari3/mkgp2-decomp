@@ -96,17 +96,17 @@ extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
             DebugPrintf("flow_card_renew - create - ERR_PRINT\n");
             break;
         case CARDRW_CARD_EMPTY:
-            self->SetError(0, 0x9F);
+            self->SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
             break;
         case CARDRW_ERR_EJECT_JAM:
         case CARDRW_ERR_SYSTEM:
-            self->SetError(55, 0x9C);
+            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            self->SetError(53, 0x9A);
+            self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            self->SetError(51, 0x9B);
+            self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_OK:
             DebugPrintf("flow_card_renew - create - ERR_NOTHING\n");
@@ -177,13 +177,13 @@ extern "C" inline void CardBuy_TickEject(CardBuy *self) {
             break;
         case CARDRW_ERR_EJECT_JAM:
         case CARDRW_ERR_SYSTEM:
-            self->SetError(55, 0x9C);
+            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            self->SetError(53, 0x9A);
+            self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            self->SetError(51, 0x9B);
+            self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_OK:
             DebugPrintf("flow_card_renew - eject - ERR_NOTHING\n");

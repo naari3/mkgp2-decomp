@@ -4,6 +4,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PrintErrorCaption.h"
+#include "game/CardRwResult.h"
 
 /* Name-entry keyboard pages, 60 two-byte Shift-JIS cells each: hiragana
  * and katakana, each with a dakuten (voiced) and a handakuten page that
@@ -37,13 +38,13 @@ extern "C" const char g_rttiName_clMnTaskInterface[] = "clMnTaskInterface";
 extern "C" const char g_rttiName_clMnPedalSprTask[] = "clMnPedalSprTask";
 extern "C" const char g_rttiName_clMnHandleTask[] = "clMnHandleTask";
 extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
-    { 55, 156 },
-    { 51, 155 },
-    { 52, 157 },
-    { 0, 0 },
-    { 53, 154 },
-    { 54, 158 },
-    { 55, 156 }
+    { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
+    { CARDERRNO_LINK, CARDERRTEX_LINK },
+    { CARDERRNO_WRITE, CARDERRTEX_WRITE },
+    { CARDERRNO_NONE, 0 },
+    { CARDERRNO_JAM, CARDERRTEX_JAM },
+    { CARDERRNO_PRINTER, CARDERRTEX_PRINTER },
+    { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM }
 };
 extern "C" const char g_rttiName_clMnCardT01[] = "clMnCardT01";
 extern "C" const char g_rttiName_clMnCardT0Interface[] = "clMnCardT0Interface";

@@ -48,18 +48,18 @@ extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, f
  * of HitKart's 11. The split into these three functions is ASSUMED. */
 static void Drop(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
         state->u14.groundY = self->position.y - state->u14.groundY;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         Item_DecayVelocityScalar(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
         {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
         }
@@ -69,37 +69,37 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
 
 static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
         Vec3_Subtract_DestFirst(&state->anchor, &self->position, &self->hitBy->position);
         state->timers[0] = 30;
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
 
 static void Fade(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->rotation.z = 0.785398f;
         state->timers[0] = 10;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         self->velocity.y += (-0.1f);
         Item_DecayVelocityScalar(self, 2.0f);
         if (state->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
         }
@@ -203,7 +203,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -273,7 +273,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (state->target != 0) {
         self->hitState = ITEMHIT_OFF;
         ItemTracker_ReleaseLock(self);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_HIT_KART;
         return;
@@ -286,12 +286,12 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = MAMEBLOCK_KNOCKED;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_STRUCK;
         return;
@@ -300,7 +300,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_HitOff(self);
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_WALL;
         return;
@@ -308,13 +308,13 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
         Item_HitOff(self);
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     }
     if (state->timers[0] == 0) {
         Item_HitOff(self);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = MAMEBLOCK_TIMEOUT;
     }
@@ -339,15 +339,15 @@ void Item_Tick_MameBlock(ItemObject *self) {
     Vec heldPos;
     ItemWorkCommon *state = &self->common;
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x85);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         Item_SetStep(self, 0);
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 Item_ShowFadingIn(self);
@@ -373,7 +373,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
             case 2:
                 state->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -381,12 +381,12 @@ void Item_Tick_MameBlock(ItemObject *self) {
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_MameBlock_Seek(self, state);
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case MAMEBLOCK_HIT_KART:
             Item_MameBlock_HitKart(self, state);
@@ -408,7 +408,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         Item_Dispose(self);
         return;
     }

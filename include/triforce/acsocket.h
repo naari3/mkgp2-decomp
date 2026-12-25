@@ -8,6 +8,17 @@
  * through the board's buffers at byte offsets (`off`), copied in and out
  * with AcSock_WriteTxBuf / AcSock_ReadRxBuf. */
 
+/* Media board command results (the names Backup.cpp's acModifyMyIPaddr
+ * report prints). */
+enum AcMediaCmdResult {
+    AC_MEDIACMD_OK = 0,
+    AC_MEDIACMD_ERR = -1,
+    AC_MEDIACMD_ERR_CANNOT_OPEN = -2,   /* not sent, bad argument or link condition */
+    AC_MEDIACMD_ERR_NOT_SUPPORTED = -3, /* counted as success */
+    AC_MEDIACMD_ERR_ARG = -4,
+    AC_MEDIACMD_ERR_RES_TIMEOUT = -6
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

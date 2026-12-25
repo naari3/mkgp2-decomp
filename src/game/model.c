@@ -26,8 +26,8 @@ extern void HSD_TExpOrder(HSD_TExp *, int, int);
 extern void __assert(const char *file, int line, const char *cond);
 
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
-void *MObj1_TEVStateInit(MObjView *, void *, void **);
-int MObj_InitMember(MObjView *, void *);
+void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list);
+int MObj_InitMember(MObjView *self, void *desc);
 int MJObj_InitMember_RGBA(void *obj);
 void model_jobj_ClassInit(void);
 void MObj_ClassInit(void);
@@ -84,8 +84,8 @@ void MObj1_ClassInit(void) {
     g_mobj1ClassInfo.setupTev = MObj1_TEVStateInit;
 }
 
-void *MObj1_TEVStateInit(MObjView *self, void *arg, void **list) {
-    HSD_TExp *parent = g_modelMObjClassInfo.setupTev(self, arg, list);
+void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list) {
+    HSD_TExp *parent = g_modelMObjClassInfo.setupTev(self, tobjTop, list);
     /* the word at 0x20 is the address of the owning MJObj's rgba */
     HSD_TExp *color = HSD_TExpCnst((unsigned char *)self->ext.owner, 1, 0, (HSD_TExp **)list);
     HSD_TExp *result;
@@ -104,8 +104,8 @@ void MObj_ClassInit(void) {
     g_modelMObjClassInfo.load = MObj_InitMember;
 }
 
-int MObj_InitMember(MObjView *self, void *arg) {
-    int result = hsdMObj.load(self, arg);
+int MObj_InitMember(MObjView *self, void *desc) {
+    int result = hsdMObj.load(self, desc);
     if (result != 0) return result;
     self->ext.owner = (unsigned int)g_mobjLoadOwner;
     return 0;

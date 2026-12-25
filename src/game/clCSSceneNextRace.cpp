@@ -59,7 +59,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         expired = 0;
         multiple = g_backupData.coin;
         confirmed = 0;
-        CreditMgr_SetActiveSlot(1);
+        CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     }
     virtual ~clCSPartsYNWindowNR();
     virtual bool IsReady() {
@@ -185,7 +185,9 @@ struct clCSSceneNextRace : clSceneInterface {
     float timer;
     unsigned char service;
     unsigned char pad1D[3];
-    int a, b, c, d, item;
+    int cup, round;  /* the next race (RoundResult) */
+    int course, variant;  /* from CupRoundTable; -1 without the table */
+    int item;
     clCSSceneNextRace();
 };
 extern "C" {
@@ -206,16 +208,16 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     timer = 0.0f;
     service = 1;
     if (!ServiceEnable_Get() || ServiceValue_Get() == 1) service = 0;
-    a = RoundResult_GetInstance()->nextCup;
-    b = RoundResult_GetInstance()->nextRound;
-    c = -1;
-    d = -1;
+    cup = RoundResult_GetInstance()->nextCup;
+    round = RoundResult_GetInstance()->nextRound;
+    course = -1;
+    variant = -1;
     item = 0;
     p = CupRoundTable_GetInstance();
     if (p != 0) {
-        c = CupRoundTable_GetCourse(p, a, b);
-        d = CupRoundTable_GetVariant(p, a, b);
-        item = CardReward_Pick(a, b);
+        course = CupRoundTable_GetCourse(p, cup, round);
+        variant = CupRoundTable_GetVariant(p, cup, round);
+        item = CardReward_Pick(cup, round);
         if (item <= 0 || item >= 0x115) {
             item = 0;
         } else if (service == 0) {
@@ -223,12 +225,12 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
         }
         CupRoundTable_Destroy();
     }
-    CreditMgr_SetActiveSlot(1);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     InitRumbleController(1);
 }
 void clCSSceneNextRace::Destroy() { delete this; }
 clCSPartsYNWindowNR::~clCSPartsYNWindowNR() {
-    CreditMgr_SetActiveSlot(0);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
 }
 clCSSceneNextRace::~clCSSceneNextRace() {
     SpriteHandle_ResetAll();
@@ -236,8 +238,8 @@ clCSSceneNextRace::~clCSSceneNextRace() {
     DestroyRumbleController();
 }
 static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
-    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->a, s->c, s->d), 0);
-    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->b, -1), Course_GetName(s->a, s->c, -1));
+    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant), 0);
+    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1), Course_GetName(s->cup, s->course, -1));
     if (s->service && s->item != 0) {
         int special = (s->item >= 159) ? 1 : 0;
         int descriptor = Item_GetTier(s->item);

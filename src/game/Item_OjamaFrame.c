@@ -35,12 +35,12 @@ static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
     Vec g;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         g = self->position;
         ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         Item_DecayVelocityScalar(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
@@ -73,11 +73,11 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->rotation.z = 0.785398f;
         sub->timers[0] = 10;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
         Item_DecayVelocityScalar(self, 2.0f);
         if (sub->timers[0] == 0) {
@@ -289,7 +289,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 Item_BeginFadeIn(self);
@@ -314,7 +314,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_OjamaFrame_Homing(self, sub);
             break;
         }

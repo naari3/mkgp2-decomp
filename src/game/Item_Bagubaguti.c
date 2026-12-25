@@ -159,7 +159,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
@@ -180,16 +180,16 @@ void Item_Tick_Bagubaguti(ItemObject *self)
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_Bagubaguti_Dropped(self, sub);
             break;
         }
         break;
     case ITEM_STATE_REACT:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->step++;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_Bagubaguti_Fade(self);
             break;
         }

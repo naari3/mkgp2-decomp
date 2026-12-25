@@ -12,6 +12,7 @@
  * (see there).
  */
 #include "game/FlowScene.h"
+#include "game/clMnPopup.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
@@ -91,7 +92,7 @@ public:
     void UpdateBadge();
 };
 
-/* Popup used for message 0x1C (the coin message). */
+/* Popup used for POPUP_INSERT_N_COINS (the coin message). */
 class clMnPopupCoin : public clMnPopup {
 public:
     clMnPopupCoin(int msg, int layer_, int id) : clMnPopup(msg, layer_, id) {}
@@ -571,7 +572,7 @@ static inline int OpenMsgPopup(int msg) {
     }
     if (open) {
         g_popupState.cur = msg;
-        if (msg == 0x1C) {
+        if (msg == POPUP_INSERT_N_COINS) {
             int layer = g_popupLayer;
             TaskInsert(g_popupTasks, new clMnPopupCoin(msg, layer, 0), 0);
         } else {
@@ -700,7 +701,7 @@ extern "C" int MsgPopup_Open(int msg) {
     }
     if (open) {
         g_popupState.cur = msg;
-        if (msg == 0x1C) {
+        if (msg == POPUP_INSERT_N_COINS) {
             int layer = g_popupLayer;
             TaskInsert(g_popupTasks, new clMnPopupCoin(msg, layer, 0), 0);
         } else {
@@ -907,7 +908,7 @@ void clMnPopup::Update() {
 void clMnPopup::Draw() {
     if (state < STATE_FINISH) {
         int msg = msgId;
-        if (msg != 0 && msg != 1) {
+        if (msg != POPUP_CARD_OUT && msg != POPUP_TAKE_CARD) {
             SpriteHandle_DrawOnce(&ctrls[0], layer);
         }
         if (state < STATE_FADE_OUT) {

@@ -51,13 +51,13 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
             }
             return;
         case CARDRW_ERR_JAM:
-            self->SetError(53, 0x9A);
+            self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             return;
         case CARDRW_ERR_LINK:
-            self->SetError(51, 0x9B);
+            self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             return;
         case CARDRW_ERR_SYSTEM:
-            self->SetError(55, 0x9C);
+            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             return;
         case CARDRW_ERR_PRINTER:
         default:
@@ -180,7 +180,7 @@ extern "C" inline void CardRead_TickPing(CardRead *self) {
     case CARDRW_NO_CARD:
     case CARDRW_ERR_EJECT_JAM:
         if (++self->pingFails >= 3) {
-            self->SetError(55, 0x9C);
+            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         } else {
             Sci2Card_ResetRetryAndStatus();
             card_send_cleaning_cmd_init();
@@ -219,13 +219,13 @@ extern "C" inline void CardRead_TickCleanThenPing(CardRead *self) {
             self->state = CardRead::STATE_PING;
             break;
         case CARDRW_ERR_JAM:
-            self->SetError(53, 0x9A);
+            self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            self->SetError(51, 0x9B);
+            self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_ERR_SYSTEM:
-            self->SetError(55, 0x9C);
+            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_PRINTER:
         default:
@@ -280,10 +280,10 @@ extern "C" inline void CardRead_TickEject(CardRead *self) {
             }
             break;
         case CARDRW_ERR_EJECT_JAM:
-            self->SetError(55, 0x9C);
+            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            self->SetError(53, 0x9A);
+            self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         }
     }

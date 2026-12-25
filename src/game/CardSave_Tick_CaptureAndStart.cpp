@@ -35,10 +35,10 @@ struct CardPlayerStats {
     CardStatsRecords records;
 };
 struct CardUnlockFlags { unsigned char data[0x79]; };
-struct CardBytes121 { unsigned char data[0x69]; };
+struct CardExtraFlags { unsigned char data[0x69]; };
 struct CardPlayerInventory {
-    unsigned int unlockIdx;
-    unsigned int word190, word194;
+    unsigned int selected0; /* PlayerData::selected, ITEMPACK-1 */
+    unsigned int selected1, selected2;
     unsigned char playsLeft, update, missGp, title, titleParam;
     unsigned char camera, live, volumeFlag, locTestCard;
     unsigned int country;
@@ -54,14 +54,14 @@ struct CardPlayerInventory {
 struct CardPlayerSnapshot {
     CardPlayerStats stats;
     CardUnlockFlags unlockFlags;
-    CardBytes121 bytes121;
+    CardExtraFlags extraFlags;
     CardPlayerInventory inventory;
 
     CardPlayerSnapshot &operator=(const CardPlayerSnapshot &other) {
         stats.head = other.stats.head;
         stats.records = other.stats.records;
         unlockFlags = other.unlockFlags;
-        bytes121 = other.bytes121;
+        extraFlags = other.extraFlags;
         inventory = other.inventory;
         return *this;
     }
@@ -137,12 +137,12 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                     *da = *sa;
                     *db = *sb;
                     dst->unlockFlags = g_playerData.unlockFlags;
-                    dst->bytes121 = g_playerData.bytes121;
+                    dst->extraFlags = g_playerData.extraFlags;
                     *di = g_playerData.inventory;
                 }
             }
             card_backup();
-            g_cardSaveStep = 1;
+            g_cardSaveStep = CARDSAVE_CLEANING;
             g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;

@@ -103,9 +103,11 @@ int g_koopaFireballCooldown;
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 void StrPcb_ForceRun_Neutral(void *pcb);
+/* The steering wheel force board, StrPcb (game/StrPcbLifetimePrivate.h);
+ * this unit reads only its gain. */
 struct CoinStrPcb {
     unsigned char pad0[0x48];
-    float speed;  /* coin wheel step speed */
+    float gain;  /* StrPcb::gain: wheel force factor, ramps to 1 after a reset */
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
@@ -890,10 +892,10 @@ clCGameKP::clCGameKP() {
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     hud = new HudManager(0);
-    hud->RegisterOverlay(6, 0);
-    hud->RegisterOverlay(0x11, 0);
-    hud->RegisterOverlay(0x12, 0);
-    hud->RegisterOverlay(0xE, 0);
+    hud->RegisterOverlay(HUD_TIMER, 0);
+    hud->RegisterOverlay(HUD_UNUSED_17, 0);
+    hud->RegisterOverlay(HUD_UNUSED_18, 0);
+    hud->RegisterOverlay(HUD_UNUSED_14, 0);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;

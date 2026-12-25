@@ -28,11 +28,11 @@ static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         Item_DecayVelocityScalar(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
@@ -224,7 +224,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 Item_BeginFadeIn(self);
@@ -252,7 +252,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_TibikkoGusuri_Homing(self, sub);
             break;
         }

@@ -1637,12 +1637,12 @@ clCGameRB::clCGameRB() {
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
     hud = new HudManager(participants);
-    hud->RegisterOverlay(6, 0);
-    hud->RegisterOverlay(0xA, 0);
-    hud->RegisterOverlay(0xC, 0);
-    hud->RegisterOverlay(0x11, 0);
-    hud->RegisterOverlay(0x12, 0);
-    hud->RegisterOverlay(0xE, 0);
+    hud->RegisterOverlay(HUD_TIMER, 0);
+    hud->RegisterOverlay(HUD_COURSE, 0);
+    hud->RegisterOverlay(HUD_RIVALS, 0);
+    hud->RegisterOverlay(HUD_UNUSED_17, 0);
+    hud->RegisterOverlay(HUD_UNUSED_18, 0);
+    hud->RegisterOverlay(HUD_UNUSED_14, 0);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;

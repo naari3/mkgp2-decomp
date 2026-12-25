@@ -176,6 +176,15 @@ static inline ItemEffectBus *TE_GetItemBus(const TornadoEffect *e)
     return e->driver->itemBus;
 }
 
+/* The pointers are const themselves, like C++ references: with plain float *
+ * parameters the three stores are dropped after inlining. */
+static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, float *const y, float *const z)
+{
+    *x = bus->position[0];
+    *y = bus->position[1];
+    *z = bus->position[2];
+}
+
 static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag)
 {
     if (r == 0) {
@@ -599,6 +608,7 @@ void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned cha
 void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
 {
     ItemEffectBus *st;
+    float x, y, z;
     TEMtx a;
     float t1[16];
     TEMtx r;
@@ -632,25 +642,10 @@ void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src,
         }
         out->m[3][1] += e->wheelHeight * (k - 1.0f);
     }
-    /* fakematch (hand): the kart position is read into a z/y/x struct through a
-     * pointer local, so the three floats stay on the stack at 0x10/0xC/0x8.
-     * natural: three floats, x, y, z, filled in one step, or a Vec3 copy.
-     * Tried 12-25: three floats (assigned, filled by a getter taking three
-     * float pointers, defined before or behind this function, one or two
-     * inline levels deep, or passed to an inline by value), a Vec or an array
-     * without the pointer: all drop the stores (stack 16 bytes smaller). A Vec
-     * or a float[3] through a pointer keeps them in the opposite order (4
-     * lines). */
-    {
-        struct TEVec3r { float z, y, x; } p;
-        struct TEVec3r *pp = &p;
-        pp->x = st->position[0];
-        pp->y = st->position[1];
-        pp->z = st->position[2];
-        out->m[3][0] += pp->x;
-        out->m[3][1] += pp->y;
-        out->m[3][2] += pp->z;
-    }
+    TE_GetPosition(st, &x, &y, &z);
+    out->m[3][0] += x;
+    out->m[3][1] += y;
+    out->m[3][2] += z;
 }
 
 /* 0x80057A4C size:0x40 */

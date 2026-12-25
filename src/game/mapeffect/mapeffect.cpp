@@ -384,7 +384,7 @@ inline ZoneVolume *NewKPZone() {
 }
 
 
-inline clMapEffectWCC::clMapEffectWCC(clNormal3D *root, int arg) {
+inline clMapEffectWCC::clMapEffectWCC(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -427,7 +427,7 @@ inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
 }
 
 
-inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int arg) {
+inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -454,7 +454,7 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int arg) {
     SceneFog_SetColor(0xB9, 0xFF, 0xFF);
 }
 
-inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int arg) {
+inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int zones) {
     parts = 0;
     state = 0;
     parts = new PartsList();
@@ -469,12 +469,12 @@ inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int arg) {
     state = new YIState();
 }
 
-inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int arg) {
+inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int zones) {
     parts = 0;
     ctx = 0;
     done = 0;
     parts = new PartsList();
-    ctx = (PartsCtx *)arg;
+    ctx = (PartsCtx *)zones;
     if (parts) {
         parts->Add(1, 1, new clRBShootingStar(root));
         parts->Add(2, 2, new clRBBubble(root));
@@ -488,7 +488,7 @@ inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int arg) {
     }
 }
 
-inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int arg) {
+inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
     parts = 0;
     zone = 0;
     zoneFog = 0.0f;
@@ -574,11 +574,11 @@ inline clMapEffectParts *PartsNode::Find(unsigned int kind) {
     return next ? next->Find(kind) : 0;
 }
 
-inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int arg) {
+inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int zones) {
     parts = 0;
     ctx = 0;
     parts = new PartsList();
-    ctx = (PartsCtx *)arg;
+    ctx = (PartsCtx *)zones;
     done = 0;
     if (parts) {
         parts->Add(4, 2, new clPCGrass());
@@ -591,7 +591,7 @@ inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int arg) {
     }
 }
 
-inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int arg) {
+inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
     parts = new PartsList();
@@ -610,7 +610,7 @@ inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int arg) {
     }
 }
 
-inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int arg) {
+inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
     parts = 0;
     seDelay = 0;
     volumeRand = 0;
@@ -679,7 +679,7 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int arg) {
     }
 }
 
-inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int arg) {
+inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     HSD_JObj *j;
 
     parts = 0;
@@ -1297,41 +1297,42 @@ inline void clMapEffectDKC::Update() {
 
 
 
-extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int arg) {
+/* zones: the course's ZoneVisibility (CourseEnvironment), passed as an int; the RB and PC effects keep it as their PartsCtx. */
+extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
     if (!root) {
         return 0;
     }
     switch (g_cupId) {
     case CUP_MR:
-        return new clMapEffectMR(root, arg);
+        return new clMapEffectMR(root, zones);
     case CUP_DK:
-        return new clMapEffectDK(root, arg);
+        return new clMapEffectDK(root, zones);
     case CUP_WC:
-        return new clMapEffectWC(root, arg);
+        return new clMapEffectWC(root, zones);
     case CUP_PC:
-        return new clMapEffectPC(root, arg);
+        return new clMapEffectPC(root, zones);
     case CUP_KP:
-        return new clMapEffectKP(root, arg);
+        return new clMapEffectKP(root, zones);
     case CUP_RB:
-        return new clMapEffectRB(root, arg);
+        return new clMapEffectRB(root, zones);
     case CUP_YI:
-        return new clMapEffectYI(root, arg);
+        return new clMapEffectYI(root, zones);
     case CUP_DN:
-        return new clMapEffectDN(root, arg);
+        return new clMapEffectDN(root, zones);
     case CUP_DK_CHALLENGE:
         return new clMapEffectDKC();
     case CUP_WC_CHALLENGE:
-        return new clMapEffectWCC(root, arg);
+        return new clMapEffectWCC(root, zones);
     case CUP_PC_CHALLENGE:
         return new clMapEffectPCC();
     case CUP_KP_CHALLENGE:
         return new clMapEffectKPC();
     case CUP_RB_CHALLENGE:
-        return new clMapEffectRB(root, arg);
+        return new clMapEffectRB(root, zones);
     case CUP_YI_CHALLENGE:
-        return new clMapEffectYI(root, arg);
+        return new clMapEffectYI(root, zones);
     case CUP_DN_CHALLENGE:
-        return new clMapEffectDN(root, arg);
+        return new clMapEffectDN(root, zones);
     }
     return 0;
 }

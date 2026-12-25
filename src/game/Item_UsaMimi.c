@@ -261,7 +261,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case 0:
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
@@ -281,7 +281,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
                 break;
             }
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_UsaMimi_Homing(self, sub);
             break;
         }

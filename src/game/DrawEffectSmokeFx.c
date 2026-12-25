@@ -169,7 +169,7 @@ void Effect_DustBurst4_Update(DrawEffect *self) {
     int i;
     DrawEffectLinks *group = (DrawEffectLinks *)&self->target;
     switch (self->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         for (i=0; i<4; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
@@ -186,7 +186,7 @@ void Effect_DustBurst4_Update(DrawEffect *self) {
         ++self->state;
         break;
     }
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     group->clock.time += 0.5f;
     if (11.0f <= group->clock.time) {
@@ -208,7 +208,7 @@ void Effect_SmokeRing3_Update(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     int i;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
@@ -220,7 +220,7 @@ void Effect_SmokeRing3_Update(DrawEffect *effect) {
         group->turn.yaw = 0.0f;
         ++effect->state;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->finished) {
         for (i = 0; i < 3; ++i) {
@@ -248,7 +248,7 @@ void Effect_SmokeRing3_Update(DrawEffect *effect) {
 void Effect_KartWaveGlow_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (effect->driver == 0) {
             DrawEffect_Free(effect);
             return;
@@ -259,7 +259,7 @@ void Effect_KartWaveGlow_Update(DrawEffect *effect) {
         VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
         ++effect->state;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     if ((signed char)effect->slot.animDone == 1) {
@@ -279,7 +279,7 @@ void Effect_KartAuraCompound_Update(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     int i;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 6; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(Effect_KartAuraChild_Update);
             if (group->children[i])
@@ -288,7 +288,7 @@ void Effect_KartAuraCompound_Update(DrawEffect *effect) {
         group->flags[0] = 0;
         group->turn.yaw = 0.0f;
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         switch (effect->finished) {
         case 1:
             for (i = 0; i < 6; ++i) {
@@ -810,7 +810,7 @@ void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; i++) {
             work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
@@ -826,7 +826,7 @@ void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
             }
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->finished) {
             for (i = 0; i < 3; i++) {
                 DrawEffect_FreeAndClear(&work->children[i]);
@@ -942,7 +942,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
 void EffectVfx88_DustHelix_Tick(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x88);
         self->scale = 0.8f;
         if (self->driver == 0) {
@@ -961,7 +961,7 @@ void EffectVfx88_DustHelix_Tick(DrawEffect *self)
         }
         self->tumble.fall = Rand_RangeFloat(0.5f, 1.5f);
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->timers[0] == 0) {
             self->slot.alpha -= 0.05f;
             if (self->slot.alpha <= 0.0f) {

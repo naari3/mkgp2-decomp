@@ -53,14 +53,14 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, un
     g_cardReceiptLine = 0;
     g_receiptHighlightLine = 0;
     Sci2Card_Singleton_Get();
-    if (g_cardReceiptMode == 0 || g_cardReceiptMode == 3) {
+    if (g_cardReceiptMode == RECEIPT_HEADER || g_cardReceiptMode == RECEIPT_FULL) {
         if (header == 1) {
             Receipt_BuildLine(-3);
         } else {
             Receipt_BuildLine(0);
         }
     } else {
-        g_cardReceiptLine = g_cardReceiptMode == 2 ? 9 : 2;
+        g_cardReceiptLine = g_cardReceiptMode == RECEIPT_RECORDS ? 9 : 2;
         if (Receipt_Advance() == 1) {
             return 1;
         }

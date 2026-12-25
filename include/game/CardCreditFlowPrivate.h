@@ -1,6 +1,7 @@
 #ifndef GAME_CARDCREDITFLOW_PRIVATE_H
 #define GAME_CARDCREDITFLOW_PRIVATE_H
 #include "game/ItemDisplay.h"
+#include "game/CreditPlayState.h"
 /* game/CardCreditFlow.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
  * card-renew flow it drives. */
 #include "game/ChoicePanelClass.h"
@@ -32,7 +33,7 @@ int CardErr_CheckEject(int);
 void DebugPrintf(const char*,...);
 }
 static inline bool CreditUnavailable(clMnCardRenew *s) {
- if(CreditMgr_GetPlayState(0)==3) return 1;
+ if(CreditMgr_GetPlayState(0)==PLAYSTATE_FREE_PLAY) return 1;
  if(CreditMgr_GetCreditCount(s->slot)==0) return 1;
  return 0;
 }

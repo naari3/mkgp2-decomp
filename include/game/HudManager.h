@@ -13,13 +13,43 @@ extern "C++" {
 
 #include "game/types/HudPart.h"
 
+/* The part slots (HudManager::parts, RegisterOverlay's kind), named after
+ * the display CreatePart makes for them. The UNUSED slots get no part in
+ * this build, though the race scenes still register some of them. */
+enum HudPartId {
+    HUD_ENEMY_FACE = 0,
+    HUD_UNUSED_1 = 1,
+    HUD_UNUSED_2 = 2,
+    HUD_LAP = 3,
+    HUD_RANK = 4,
+    HUD_RECORD = 5,
+    HUD_TIMER = 6,
+    HUD_UNUSED_7 = 7,
+    HUD_COIN = 8,
+    HUD_TITLE = 9,
+    HUD_COURSE = 10,
+    HUD_FACE_RANK = 11,
+    HUD_RIVALS = 12,
+    HUD_UNUSED_13 = 13,
+    HUD_UNUSED_14 = 14,
+    HUD_UNUSED_15 = 15,
+    HUD_UNUSED_16 = 16,
+    HUD_UNUSED_17 = 17,
+    HUD_UNUSED_18 = 18,
+    HUD_UNUSED_19 = 19,
+    HUD_UNUSED_20 = 20,
+    HUD_NAME = 21,
+    HUD_CARD_NO = 22,
+    HUD_PART_COUNT = 23
+};
+
 struct HudManager {
     std::auto_ptr<clCTaskManager> list;
     int phase;
     int warnSecond;
     struct PathManager *path; /* HUD_Init's argument; the course and mirror
                                * displays are pointed at it */
-    HudPart *parts[23];
+    HudPart *parts[HUD_PART_COUNT];
     int lap;
     float timeLeft;
     float bestLapTime; /* SetBestLapTime; no reader in this build */

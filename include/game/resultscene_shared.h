@@ -443,7 +443,12 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
          * function; it need not be in the panel code at all. In SetRect a
          * local for the first label (pointer or reference) is forwarded
          * and adds none; `panel = new ChoicePanel; s->detail = panel;
-         * panel->SetRect()` changes the code (no reload). */
+         * panel->SetRect()` changes the code (no reload).
+         * Tried 12-25 with SetRect, about 3100 forms, none below the same
+         * 9 words: Update's colour, pressed, v, y and a locals; helpers for
+         * the mode, accept, closed and new-panel steps; twelve forms of the
+         * timer display's accessor and six of the input's; SetRect built
+         * from one helper per sprite and per label. */
         float x = (const volatile float &)d->ax;
         float dx = (const volatile float &)d->offs[0][0];
         float y = (const volatile float &)d->ay;

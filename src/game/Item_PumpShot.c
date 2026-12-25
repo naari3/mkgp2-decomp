@@ -51,12 +51,12 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
     Vec gpos;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         gpos = self->position;
         ItemObject_GetGroundTypeAt(&gpos, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         Item_DecayVelocityScalar(self, 3.0f);
         Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
@@ -618,10 +618,10 @@ void Item_Tick_Pump(ItemObject *self)
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_Pump_Held(self, sub);
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_Pump_MountedAimFire(self, sub);
             break;
         }

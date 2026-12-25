@@ -609,7 +609,7 @@ void *g_savedMObjDefaultClass;
 #include "sysdolphin/baselib/texp.h"
 typedef struct HSD_TExp HSD_TExp;
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list);
+extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 /* The two DObj getters are ordinary functions, the first two of the file:
  * with -inline deferred they are the last two in .text (0x801869C8, 0x801869E0),
  * and the walkers below inline them until the depth runs out. */
@@ -648,7 +648,7 @@ extern "C" void AdjustColorMObj_InitClass(void);
 
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
 
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list);
+extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -791,7 +791,10 @@ static inline void ShiftWindow__DList_WorldQuads(Vec *older, Vec *newer, Vec *he
      * the address is CSE'd with `older` (&pos[1], kept in r25), so the
      * read is `lfs f5,0(r25)` where the target reads 20(r1). The same with
      * a float local, `head[0].x =`, or `Vec *const next = head + 1`;
-     * `older->x` or `newer[-1].x` give 12 lines, `*head = *older` 30. */
+     * `older->x` or `newer[-1].x` give 12 lines, `*head = *older` 30.
+     * 12-25 (fable thread): 1300 forms with a copy helper (its parameters
+     * constant or not, `older` and `newer` as locals of the function, of
+     * the strip branch, constant, or absent): that one word at best. */
 #ifdef __MWERKS__
     head->x = *(float *)(size_t)&head[1];
 #else
@@ -1787,8 +1790,8 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     return 0;
 }
 
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list) {
-    HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, arg, list);
+extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list) {
+    HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, tobjTop, list);
     HSD_TExp *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, (HSD_TExp **)list);
     HSD_TExp *c2 = HSD_TExpCnst(&mobj->ext.color[3], 6, 0, (HSD_TExp **)list);
     HSD_TExp *tev = HSD_TExpTev((HSD_TExp **)list);

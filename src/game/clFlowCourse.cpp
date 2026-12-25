@@ -281,7 +281,7 @@ inline CourseIcon::CourseIcon(int n) {
     ctrl.Show((-3e+02f), (-3e+02f), (1.0f));
     ctrl.SetColor(0xFFFFFF00);
 }
-inline CourseBanner::CourseBanner() : state(3), timer(0) {
+inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.mode = RESCTRL_TEV_COLOR;
     main.width = (640.0f);
     main.height = (4.8e+02f);
@@ -548,7 +548,7 @@ int clFlowCourse::Update() {
             this->pageHintA = 0; this->pageHintB = 0; this->timer = 0;
             if (g_gameMode == GAMEMODE_VS) {
                 CourseBanner *banner = this->banner;
-                if (banner->state == 3) { banner->state = 0; banner->timer = 0; }
+                if (banner->state == CourseBanner::STATE_HIDDEN) { banner->state = CourseBanner::STATE_FADE_IN; banner->timer = 0; }
                 this->advance = 1;
             } else {
                 this->state = clFlowCourse::STATE_DECIDED;
@@ -564,8 +564,8 @@ int clFlowCourse::Update() {
             if (g_playerData.volumeFlag) this->nextFlow = FLOW_ITEM;
             else this->nextFlow = FLOW_ROULETTE;
             CourseBanner *banner = this->banner;
-            if (banner->state == 0 || banner->state == 1) {
-                banner->state = 2; banner->timer = 0;
+            if (banner->state == CourseBanner::STATE_FADE_IN || banner->state == CourseBanner::STATE_SHOWN) {
+                banner->state = CourseBanner::STATE_FADE_OUT; banner->timer = 0;
             }
         }
         if (this->nextFlow != -1) {
@@ -823,7 +823,7 @@ void clFlowCourse::Draw() {
             SpriteHandle_DrawOnce(icons[j], icons[j]->layer);
         }
         b = banner;
-        if (b != 0 && b->state != 3) {
+        if (b != 0 && b->state != CourseBanner::STATE_HIDDEN) {
             SpriteHandle_DrawOnce(&b->main, 6);
             SpriteHandle_DrawOnce(&b->labels[0], 6);
             SpriteHandle_DrawOnce(&b->labels[1], 6);
