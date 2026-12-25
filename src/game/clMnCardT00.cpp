@@ -25,7 +25,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
 void MsgPopup_Close(void);
-void CardRegister_KickoffArm(void);
+#include "game/CardRegister_KickoffArm.h"
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
 clMnSetting *clMnSetting_GetInstance(void);

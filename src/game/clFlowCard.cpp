@@ -397,7 +397,7 @@ extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
 #include "game/clRom.h"
-void CardRegister_KickoffArm(void);
+#include "game/CardRegister_KickoffArm.h"
 #include "game/SpriteGroupCreate.h"
 }
 
