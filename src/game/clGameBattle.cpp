@@ -161,7 +161,7 @@ extern HudManager* g_raceHud;
 extern PathManager* g_vsPathManager;
 
 /* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
-unsigned char* SyncSlot_GetHostSend();
+unsigned char* SyncSlot_GetHostSend(void);
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
@@ -180,7 +180,7 @@ void KartItem_SetRankIcon(struct KartDriver *, int);
 /* kept local: with game/PCBCheck.h in place of the local copies this unit does not build */
 void CommBroadcast_SetKartRankNibble(int, int);
 #include "game/Tachometer.h"
-void HitMessageOverlay_Init();
+void HitMessageOverlay_Init(void);
 
 
 #include "game/CalcSoundDirection.h"
@@ -470,7 +470,7 @@ extern PathManager *g_vsPathManager;
 #include "game/ItemShowcase.h"
 
 #include "game/ClRomTable_PurgeAll.h"
-void HitMessageOverlay_Destroy();
+void HitMessageOverlay_Destroy(void);
 
 }
 clGameBattle::~clGameBattle() {

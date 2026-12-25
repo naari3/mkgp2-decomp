@@ -62,11 +62,11 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 extern "C" {
 #include "game/Metrics.h"
 #include "game/Profiler.h"
-int clRom_GetActiveCount();
-int cLNormal3DWrap_Mgr_GetPeakActiveCount();
+int clRom_GetActiveCount(void);
+int cLNormal3DWrap_Mgr_GetPeakActiveCount(void);
 #include "game/OSAlloc_Game.h"
-void DebugOverlay_DumpPcbState();
-void DebugOverlay_KartPhysicsForLocalPlayer();
+void DebugOverlay_DumpPcbState(void);
+void DebugOverlay_KartPhysicsForLocalPlayer(void);
 }
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 {
@@ -218,8 +218,8 @@ FlowDispatcher::~FlowDispatcher()
 #include "game/CreditHud.h"
 extern "C" {
 #include "game/types/BackupData.h"
-void MetricsTable_ResetAll();
-void Sci2Card_PollAndAdvanceState();
+void MetricsTable_ResetAll(void);
+void Sci2Card_PollAndAdvanceState(void);
 #include "game/BootDispatcher.h"
 #include "game/Scene_Draw.h"
 int Vtable_CallSlot2(FlowObject *); /* defined on a VtableSlot2 view (Vtable_CallSlot2.cpp); this unit passes its FlowObject */
@@ -227,13 +227,13 @@ void GXDrawDone();
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 #include "game/PCBCheck.h"
-unsigned char ServiceButton_Handler();
-void Profiler_ResetWriteIndex();
+unsigned char ServiceButton_Handler(void);
+void Profiler_ResetWriteIndex(void);
 struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
-unsigned char BootConfigFlag_Get();
-void DrawLinkErrorOverlay();
+unsigned char BootConfigFlag_Get(void);
+void DrawLinkErrorOverlay(void);
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 #include "game/SpriteHandle.h"
 }
