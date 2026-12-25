@@ -263,7 +263,8 @@ extern int extraBattleBonus;
 extern int battleBonus;
 extern int positionBonus;
 extern int winBonus;
-extern float g_totalRaceTime; /* no unit defines the race timers yet (docs/open_work.md) */
+/* no unit defines the race timers yet (docs/open_work.md) */
+extern float g_totalRaceTime;
 #include "game/RoundResult.h"
 
 
