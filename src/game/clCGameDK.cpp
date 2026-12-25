@@ -195,7 +195,7 @@ struct InputManager;
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-void __assert(const char *file, int line, const char *expr);
+#include "sysdolphin/baselib/debug.h"
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);

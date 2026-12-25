@@ -39,8 +39,7 @@ inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
 extern const char *Course_GetTexture(int cup, int line, int lang);
-extern int sprintf(char *buf, const char *fmt, ...);
-extern unsigned long strlen(const char *s);
+#include "game/types/str_fns.h"
 
 extern void clMnPedalSprTask_Close(void *self);
 struct InputManager;

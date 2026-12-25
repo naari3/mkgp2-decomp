@@ -72,7 +72,7 @@ extern void GXSetNumChans(unsigned char n);
 #include "game/LakituStart.h"
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
-extern void __assert(const char *file, int line, const char *cond);
+#include "sysdolphin/baselib/debug.h"
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"

@@ -314,7 +314,7 @@ extern "C" {
 #include "game/RenderTargetSingleton.h"
 
 #include "sysdolphin/baselib/lobj.h"
-extern void __assert(char *file, int line, char *expr);
+#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
 #include "game/clGame.h"
@@ -345,7 +345,7 @@ typedef struct KPStrings {
     char hidden[20][0x18];     /* 0x180 */
 } KPStrings;
 
-extern int sprintf(char *buf, const char *fmt, ...);
+#include "game/types/str_fns.h"
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned). The ctor addresses everything
  * from the section start, so the tables it reads are statics. */

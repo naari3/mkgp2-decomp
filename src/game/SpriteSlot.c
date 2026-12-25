@@ -59,7 +59,7 @@ void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float fram
 
 typedef float Mtx[3][4];
 
-extern void __assert(char *, int, char *);
+#include "sysdolphin/baselib/debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 extern void PSMTXCopy(const Mtx src, Mtx dst);

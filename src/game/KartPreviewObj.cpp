@@ -12,7 +12,7 @@ extern "C" {
 extern "C" {
 
 
-extern void __assert(const char *file, int line, const char *expr);
+#include "sysdolphin/baselib/debug.h"
 #include "game/clNormal3D.h"
 
 #include "game/JObjInline.h"
