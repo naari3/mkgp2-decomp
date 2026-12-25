@@ -105,24 +105,24 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
 extern "C" inline void CoinWait_TickCardSave(CoinWait *self) {
     if (CardSave_Tick()) {
         switch (Sci2Card_GetPrintErrorCode()) {
-        case 1:
+        case CARDRW_OK:
             CoinWait_Finish(self);
             CreditMgr_TryConfirmPlay(2);
             break;
-        case 2:
+        case CARDRW_CARD_EMPTY:
             self->SetError(0, 0x9F);
             break;
-        case 0x64:
-        case 0x6A:
-            self->SetError(0x37, 0x9C);
+        case CARDRW_ERR_EJECT_JAM:
+        case CARDRW_ERR_SYSTEM:
+            self->SetError(55, 0x9C);
             break;
-        case 0x68:
-            self->SetError(0x35, 0x9A);
+        case CARDRW_ERR_JAM:
+            self->SetError(53, 0x9A);
             break;
-        case 0x65:
-            self->SetError(0x33, 0x9B);
+        case CARDRW_ERR_LINK:
+            self->SetError(51, 0x9B);
             break;
-        case 0x69:
+        case CARDRW_ERR_PRINTER:
             break;
         }
     }

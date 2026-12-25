@@ -89,26 +89,26 @@ extern "C" inline void CardBuy_TickChoice(CardBuy *self) {
 extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
     if (CardSave_Tick() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
-        case 0x66:
+        case CARDRW_ERR_WRITE:
             DebugPrintf("flow_card_renew - create - ERR_WRITE\n");
             break;
-        case 0x69:
+        case CARDRW_ERR_PRINTER:
             DebugPrintf("flow_card_renew - create - ERR_PRINT\n");
             break;
-        case 2:
+        case CARDRW_CARD_EMPTY:
             self->SetError(0, 0x9F);
             break;
-        case 0x64:
-        case 0x6A:
-            self->SetError(0x37, 0x9C);
+        case CARDRW_ERR_EJECT_JAM:
+        case CARDRW_ERR_SYSTEM:
+            self->SetError(55, 0x9C);
             break;
-        case 0x68:
-            self->SetError(0x35, 0x9A);
+        case CARDRW_ERR_JAM:
+            self->SetError(53, 0x9A);
             break;
-        case 0x65:
-            self->SetError(0x33, 0x9B);
+        case CARDRW_ERR_LINK:
+            self->SetError(51, 0x9B);
             break;
-        case 1:
+        case CARDRW_OK:
             DebugPrintf("flow_card_renew - create - ERR_NOTHING\n");
             CardBuy_Finish(self);
             CreditMgr_TryConfirmPlay(3);
@@ -169,23 +169,23 @@ extern "C" inline void CardBuy_Finish(CardBuy *self) {
 extern "C" inline void CardBuy_TickEject(CardBuy *self) {
     if (card_eject_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
-        case 0x69:
+        case CARDRW_ERR_PRINTER:
             DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
             break;
-        case 2:
+        case CARDRW_CARD_EMPTY:
             DebugPrintf("flow_card_renew - eject - ERR_EMPTY_DISPENSER\n");
             break;
-        case 0x64:
-        case 0x6A:
-            self->SetError(0x37, 0x9C);
+        case CARDRW_ERR_EJECT_JAM:
+        case CARDRW_ERR_SYSTEM:
+            self->SetError(55, 0x9C);
             break;
-        case 0x68:
-            self->SetError(0x35, 0x9A);
+        case CARDRW_ERR_JAM:
+            self->SetError(53, 0x9A);
             break;
-        case 0x65:
-            self->SetError(0x33, 0x9B);
+        case CARDRW_ERR_LINK:
+            self->SetError(51, 0x9B);
             break;
-        case 1:
+        case CARDRW_OK:
             DebugPrintf("flow_card_renew - eject - ERR_NOTHING\n");
             CardBuy_Finish(self);
             self->state = 5;

@@ -274,24 +274,24 @@ extern "C" void CardBuy_Finish(CardBuy *self);
 
 static inline bool CardBuy_RWError(CardBuy *self) {
     switch (Sci2Card_GetPrintErrorCode()) {
-    case 0x66:
-        self->SetError(0x34, 0x9D);
+    case CARDRW_ERR_WRITE:
+        self->SetError(52, 0x9D);
         return true;
-    case 0x68:
-        self->SetError(0x35, 0x9A);
+    case CARDRW_ERR_JAM:
+        self->SetError(53, 0x9A);
         return true;
-    case 0x69:
-        self->SetError(0x36, 0x9E);
+    case CARDRW_ERR_PRINTER:
+        self->SetError(54, 0x9E);
         return true;
-    case 0x64:
-    case 0x6A:
+    case CARDRW_ERR_EJECT_JAM:
+    case CARDRW_ERR_SYSTEM:
     case 0xFF:
-        self->SetError(0x37, 0x9C);
+        self->SetError(55, 0x9C);
         return true;
-    case 0x65:
-        self->SetError(0x33, 0x9B);
+    case CARDRW_ERR_LINK:
+        self->SetError(51, 0x9B);
         return true;
-    case 1:
+    case CARDRW_OK:
         return false;
     }
     return false;
@@ -335,6 +335,23 @@ extern "C" void CoinWait_Finish(CoinWait *self);
 
 /* 0x30: card check / cleaning / read step (main flow +0x0C). */
 struct CardRead {
+    /* Steps: wait for the panel to open, clean the reader until a card goes
+     * in, read it, clean and ping when it is not there, eject an unusable
+     * card, then close. NOTICE shows a message (service mode) first; ERROR
+     * shows an E5x code. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_CLEANING = 1,
+        STATE_READ = 2,
+        STATE_CLEAN_THEN_PING = 3,
+        STATE_PING = 4,
+        STATE_EJECT = 5,
+        STATE_FINISH = 6,
+        STATE_DONE = 7,
+        STATE_RETRY_OUT = 8,
+        STATE_NOTICE = 9,
+        STATE_ERROR = 10
+    };
     unsigned char mode;
     OwnX<ChoicePanel> panel;
     int state;
@@ -352,14 +369,14 @@ struct CardRead {
     int pingFails;
     CardRead(unsigned char mode);
     ~CardRead();
-    bool IsDone() { return state == 7 ? true : false; }
+    bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
         errTex = GetTextureByIdAndLang(tex, -1);
-        state = 10;
+        state = STATE_ERROR;
     }
     void Eject(int text) {
-        state = 5;
+        state = STATE_EJECT;
         if (msg->state == 0) {
             msg.p->Close();
         }

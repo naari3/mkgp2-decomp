@@ -187,24 +187,24 @@ extern "C" inline void CardEntry_Finish(CardEntry *self) {
 
 static inline bool CardEntry_EjectDone(CardEntry *self) {
     switch (Sci2Card_GetPrintErrorCode()) {
-    case 0x69:
+    case CARDRW_ERR_PRINTER:
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
         break;
-    case 2:
+    case CARDRW_CARD_EMPTY:
         self->errTex = GetTextureByIdAndLang(0x9F, -1);
         self->state = 7;
         break;
-    case 0x64:
-    case 0x6A:
-        self->SetError(0x37, 0x9C);
+    case CARDRW_ERR_EJECT_JAM:
+    case CARDRW_ERR_SYSTEM:
+        self->SetError(55, 0x9C);
         break;
-    case 0x68:
-        self->SetError(0x35, 0x9A);
+    case CARDRW_ERR_JAM:
+        self->SetError(53, 0x9A);
         break;
-    case 0x65:
-        self->SetError(0x33, 0x9B);
+    case CARDRW_ERR_LINK:
+        self->SetError(51, 0x9B);
         break;
-    case 1:
+    case CARDRW_OK:
         return false;
     }
     return true;
