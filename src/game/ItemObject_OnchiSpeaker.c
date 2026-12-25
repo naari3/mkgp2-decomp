@@ -456,8 +456,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x40);
         item->sprite.flags = 4;
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         OnchiSpeaker_State1_Held(item, (void *)state);
         break;

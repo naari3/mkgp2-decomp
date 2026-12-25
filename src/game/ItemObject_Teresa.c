@@ -419,8 +419,7 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x2B);
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_GrabAndArc_Sub(self, sub);
         break;

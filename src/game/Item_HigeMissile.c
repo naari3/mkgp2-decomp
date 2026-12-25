@@ -265,8 +265,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x80);
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

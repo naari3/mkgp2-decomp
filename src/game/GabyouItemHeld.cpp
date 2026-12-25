@@ -629,8 +629,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             break;
         }
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         GabyouItem_Tick_HeldAndHoming_2Eto31(item, context);
         break;

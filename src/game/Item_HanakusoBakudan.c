@@ -232,8 +232,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x70);
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_HanakusoBakudan_Dropped(self, sub);
         break;

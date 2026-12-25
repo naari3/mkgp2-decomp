@@ -197,8 +197,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x8F);
         self->sprite.flags = 4;
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

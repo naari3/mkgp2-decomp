@@ -591,8 +591,7 @@ void StarItem_Tick(ItemObject *item)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x54);
         item->hitPriority = 2;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         StarItem_FlightAndLockOnTick(item, work);
         break;

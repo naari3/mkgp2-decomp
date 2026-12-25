@@ -283,8 +283,7 @@ void BombItem_Update(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x4D);
         item->sprite.flags = 4;
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         BombItem_TickActive(item, (BombWork *)work);

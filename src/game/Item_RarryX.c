@@ -71,8 +71,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         SpriteSlot_InitLoop(&self->sprite, 0x61);
         w->active = 1;
         self->hitPriority = 1;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         ItemHitRegistry_AddEntry(self);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

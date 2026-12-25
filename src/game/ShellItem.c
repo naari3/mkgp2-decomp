@@ -439,8 +439,7 @@ void ShellItem_Update(ItemObject *self)
             break;
         }
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         ShellItem_TickActive(self, sub);

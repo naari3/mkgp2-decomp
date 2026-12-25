@@ -300,8 +300,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x44);
         self->sprite.flags = 4;
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Enraku_State1_Held(self, w);
         break;

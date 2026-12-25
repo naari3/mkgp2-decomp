@@ -557,8 +557,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x5D);
         self->sprite.flags = 4;
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;

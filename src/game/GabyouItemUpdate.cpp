@@ -291,8 +291,7 @@ void GabyouItem_Update(ItemObject *item)
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
         }
         item->hitPriority = 4;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouItem_TickActive(item, context);

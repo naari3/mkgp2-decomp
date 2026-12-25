@@ -395,8 +395,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         state->u00.matrixEnabled = 1;
         item->hitPriority = 4;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         TaruItem_Tick_HeldAndHoming_25(item, state);
         break;

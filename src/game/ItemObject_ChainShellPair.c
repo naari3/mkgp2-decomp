@@ -486,8 +486,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         ItemObject_ChainShell_GrabAndArc_Sub(self, sub);
         break;

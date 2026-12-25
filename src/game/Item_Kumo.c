@@ -647,8 +647,7 @@ void Item_Tick_Kumo(ItemObject *self)
         }
         self->sprite.flags = 4;
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
         break;

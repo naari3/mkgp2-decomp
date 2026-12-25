@@ -824,8 +824,7 @@ void Item_Tick_SealMissile(ItemObject *self)
             SpriteSlot_InitNonLoop(&self->sprite, 0x59);
         }
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_SealMissile_Flight(self, w);
         break;
