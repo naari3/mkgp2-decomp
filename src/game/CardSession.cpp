@@ -87,7 +87,7 @@ void CardSession_RequestEject(void) {
 
 void CardSession_Start(unsigned char force) {
     if (Sci2Card_IsCardInReader()) {
-        if (force || (Sci2Card_GetUnpackStatusCode() != 5 && g_playerData.cardState == 2)) {
+        if (force || (Sci2Card_GetUnpackStatusCode() != 5 && g_playerData.cardState == CARDVER_CURRENT)) {
             g_cardSessionActive = 1;
         }
     }
@@ -97,7 +97,7 @@ int CardSession_AbortForService(void) {
     if (g_cardSessionAborted == 1) {
         return 0;
     }
-    if (g_playerData.cardState != 2) {
+    if (g_playerData.cardState != CARDVER_CURRENT) {
         return 1;
     }
     g_cardSessionAborted = 1;

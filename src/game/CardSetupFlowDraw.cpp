@@ -273,7 +273,7 @@ void clRsCard::Result() {
             FlowSceneList *list = this->list.get();
             list->Add((clMnTaskInterface *)new clRsCardT1, 0);
             this->state = 6;
-        } else if ((int)g_playerData.cardState == 2) {
+        } else if ((int)g_playerData.cardState == CARDVER_CURRENT) {
             this->state = 13;
         } else {
             PlayerData *player = &g_playerData;
@@ -343,7 +343,7 @@ void clRsCard::Initial() {
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = 3;
         }
-    } else if ((int)g_playerData.cardState != 2) this->state = 12;
+    } else if ((int)g_playerData.cardState != CARDVER_CURRENT) this->state = 12;
     else if (Sci2Card_GetUnpackStatusCode() == 5) {
         if (Sci2Card_GetReceiptTestFlag()) {
             FlowSceneList *list = this->list.get();

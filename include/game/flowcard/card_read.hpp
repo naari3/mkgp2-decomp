@@ -122,7 +122,7 @@ extern "C" inline void CardRead_TickRead(CardRead *self) {
             case 1:
             case 2:
             case 4:
-                if ((signed char)g_playerData.cardState != 2) {
+                if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
                     self->readOk = 1;
                 }
                 ChoicePanel_Choose(self->panel.p, 0, 0);
@@ -133,7 +133,7 @@ extern "C" inline void CardRead_TickRead(CardRead *self) {
                 self->Eject(0x11);
                 break;
             case 5:
-                if ((signed char)g_playerData.cardState != 2) {
+                if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
                     self->readOk = 1;
                 }
                 CardRead_Finish(self);
