@@ -3347,3 +3347,5 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (fable): PowItem.c passes its vectors by value; PowItem_SpawnTargetFlash is the kart-bound burst (was written out twice in PowItem_TickActive). Item.h leaves out two prototypes under ITEM_VECS_BY_VALUE.
 2026-12-25 (fable): ThinkBoxCreate.cpp: ResetPairRecords() is the one reset of g_aiPairRecords, used by AISystem's constructor and destructor (was ResetRecord and ResetRecordSlot).
 2026-12-25 (fable): PCBCheck.c: PCBCheck_ResetAll takes no argument (it indexes g_pcbLinkSlots itself).
+2026-12-25 (fable): DrawEffectKartFx.c: Chain_UpdateEnds(e) keeps its two end points itself; Chain_UpdateChildren and Chain_RebuildHead are written out in EffectItemChainIndicator_Tick (their only caller).
+2026-12-25 (fable): DListUtil.c: ShiftWindow__DList_WorldQuads(pos) is a loop over the window; clRipple.cpp: MorphNode's constructor indexes its arrays directly.

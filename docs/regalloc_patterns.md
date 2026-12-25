@@ -3178,14 +3178,9 @@ Keeping the increment in an earlier local still changes 19 instructions.
 
 ### MorphNode loop cursor (GC/1.3.2, 99.05% to 100%)
 
-At +0x100 the target sets up the handles and sizes pointers with two
-stack-relative adds, then copies the node pointer. All three instructions
-are independent and have equal height. Pre-allocation scheduling ranks
-MR at 0, ADDI and OR at 2. A direct pointer assignment moves first.
-OR-ing the pointer with its equal value through void* gives both inputs
-the same register. PPC encodes this OR exactly as MR, while its priority
-leaves the two address calculations first. The source marks the pointer
-expression as a fakematch. All 211 instructions match.
+Solved without the OR trick on 12-25: the constructor's last two pairs of
+statements are a loop, and the main loop indexes everything with `i`
+(docs/thread_tips.md, "Statements repeated for [0] and [1] were a loop").
 
 ### acLib coin and service history (GC/2.6, 97.76% to 100%)
 

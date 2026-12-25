@@ -650,9 +650,12 @@ static inline void Chain_BuildMatrix(DrawEffect *e, float m[4][4])
     }
 }
 
-static inline void Chain_UpdateEnds(DrawEffect *e, Vec *ends, Vec *right)
+/* Puts the piece's two edge points, half a width to either side, into columns 2 and 3. */
+static inline void Chain_UpdateEnds(DrawEffect *e)
 {
     Vec v;
+    Vec ends[2];
+    int i;
 
     if (e != 0) {
         v.z = 0.0f;
@@ -660,13 +663,12 @@ static inline void Chain_UpdateEnds(DrawEffect *e, Vec *ends, Vec *right)
         v.x = -e->flags[3];
         PSMTXMultVec(e->slot.mtx, &v, &ends[0]);
         v.x = e->flags[3];
-        PSMTXMultVec(e->slot.mtx, &v, right);
-        e->slot.mtx[0][2] = ends[0].x;
-        e->slot.mtx[1][2] = ends[0].y;
-        e->slot.mtx[2][2] = ends[0].z;
-        e->slot.mtx[0][3] = ends[1].x;
-        e->slot.mtx[1][3] = ends[1].y;
-        e->slot.mtx[2][3] = ends[1].z;
+        PSMTXMultVec(e->slot.mtx, &v, &ends[1]);
+        for (i = 0; i < 2; i++) {
+            e->slot.mtx[0][2 + i] = ends[i].x;
+            e->slot.mtx[1][2 + i] = ends[i].y;
+            e->slot.mtx[2][2 + i] = ends[i].z;
+        }
     }
 }
 
@@ -681,47 +683,6 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
         cur->slot.mtx[2][1] = prev->slot.mtx[2][2];
     }
 }
-
-/* fakematch (permuter): sharing the caller's index keeps it in r29 while
- * the saved output pointer is initialized before the child cursor.
- * natural: a loop-local index with &ends[1] computed in Chain_UpdateEnds.
- * Tried 12-24: the loop written in EffectItemChainIndicator_Tick with that
- * function's own `i` (which every other loop there uses) gives the target
- * except for two swapped instructions in front of the loop: the child cursor
- * (mr r31, r28) comes before the address of ends[1] (addi r30, r1, 0x9c),
- * the target has them the other way round. `&ec[1]`, `ec + 1` and a wrapper
- * computing it make no difference; a `Vec *right` local of the function,
- * wherever it is declared, costs one instruction and renumbers the
- * function; a helper with its own index or one helper call per child
- * renumbers it as well. The ends as two separate Vec locals passed as
- * `&left, &right` (no array) lose the saved register that holds &ends[1]
- * and renumber the function (444 lines, 12-24 20:30Z).
- * 12-25 (fable thread): 1130 more forms (Chain_UpdateEnds with one or two
- * pointers, constant or not, a shared build-and-update helper, the end's
- * address as a local in or ahead of the loop, while and do loops): the same
- * two swapped instructions at best. The same with the ends seen as a struct
- * of two Vecs, the child from a getter, or a dead instruction for a second
- * scheduling pass. The MorphNode constructor in clRipple.cpp has the same open
- * point: a cursor copy that the target makes after the stack addresses. */
-static inline void Chain_UpdateChildren(DrawEffectLinks *c, const Vec *pos, float matrix[4][4],
-                                        Vec ends[2], int *index)
-{
-    Vec *right = &ends[1];
-    for (*index = 0; *index < 5; ++*index) {
-        if (CHILD(c, *index) != 0) {
-            Vec3_Copy(&CHILD(c, *index)->slot.fixedPos, pos);
-        }
-        Chain_BuildMatrix(CHILD(c, *index), matrix);
-        Chain_UpdateEnds(CHILD(c, *index), ends, right);
-    }
-}
-
-static inline void Chain_RebuildHead(DrawEffect *self, float matrix[4][4], Vec ends[2])
-{
-    Chain_BuildMatrix(self, matrix);
-    Chain_UpdateEnds(self, ends, &ends[1]);
-}
-
 
 /* KartFx_DispatchGroupE_StateByte: the kart effect controller (KartFxState)
  * spawns the smoke, chain indicator, boost spark, star and drift effects for
@@ -1824,8 +1785,6 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
     float m[4][4];
     float mc[4][4];
     float ms[4][4];
-    Vec ec[2];
-    Vec es[2];
     Vec pos;
     Vec d;
     int i;
@@ -1922,7 +1881,13 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
                     CHILD(c, 0)->scale = Vec3_Magnitude_Wrapper(&d);
                     CHILD(c, 0)->flags[2] = 1;
                 }
-                Chain_UpdateChildren(c, &pos, mc, ec, &i);
+                for (i = 0; i < 5; i++) {
+                    if (CHILD(c, i) != 0) {
+                        Vec3_Copy(&CHILD(c, i)->slot.fixedPos, &pos);
+                    }
+                    Chain_BuildMatrix(CHILD(c, i), mc);
+                    Chain_UpdateEnds(CHILD(c, i));
+                }
                 for (i = 4; i > 0; i--) {
                     Chain_Link(CHILD(c, i), CHILD(c, i - 1));
                     if (CHILD(c, i) != 0 && CHILD(c, i - 1) != 0) {
@@ -1942,7 +1907,8 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
             self->rot.y = Vec3_ToYaw(&self->vel);
             self->rot.z = Item_ProbeLateralGroundPitch(self->pos, self->rot.y, 2.0f,
                                                          1.0f);
-            Chain_RebuildHead(self, ms, es);
+            Chain_BuildMatrix(self, ms);
+            Chain_UpdateEnds(self);
             Chain_Link(CHILD(c, 0), self);
             Vec3_Copy(&self->slot.fixedPos, &pos);
         }

@@ -785,27 +785,14 @@ static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p,
 static inline DListQuad *QuadAtOffset__DList_WorldQuads(DListQuad *out, int offset) {
     return (DListQuad *)((unsigned char *)out + offset);
 }
-static inline void ShiftWindow__DList_WorldQuads(Vec *older, Vec *newer, Vec *head, unsigned char *p) {
-    /* fakematch: the pointer-sized conversion lets MWCC fold the load into the stack frame.
-     * 12-24 (lane 1): plain `head->x = head[1].x;` differs in one word:
-     * the address is CSE'd with `older` (&pos[1], kept in r25), so the
-     * read is `lfs f5,0(r25)` where the target reads 20(r1). The same with
-     * a float local, `head[0].x =`, or `Vec *const next = head + 1`;
-     * `older->x` or `newer[-1].x` give 12 lines, `*head = *older` 30.
-     * 12-25 (fable thread): 1300 forms with a copy helper (its parameters
-     * constant or not, `older` and `newer` as locals of the function, of
-     * the strip branch, constant, or absent): that one word at best. */
-#ifdef __MWERKS__
-    head->x = *(float *)(size_t)&head[1];
-#else
-    head->x = head[1].x;
-#endif
-    head->y = older->y;
-    head->z = older->z;
-    older->x = newer->x;
-    older->y = newer->y;
-    older->z = newer->z;
-    ReadQuadPosition__DList_WorldQuads(p, head + 2, g_dlistVtxAttrs);
+/* Drops the oldest of the strip's last three corners. */
+static inline void ShiftWindow__DList_WorldQuads(Vec *pos) {
+    int i;
+    for (i = 0; i < 2; ++i) {
+        pos[i].x = pos[i + 1].x;
+        pos[i].y = pos[i + 1].y;
+        pos[i].z = pos[i + 1].z;
+    }
 }
 #include "game/JObjInline.h"
 #include "game/JObjNav.h"
@@ -1154,21 +1141,16 @@ int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int
 }
 
 unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
-    /* Scalarizing the strip index gives it a lifetime distinct from the quad index. */
-    struct { int index; } strip;
+    int i;
     Vec pos[4];
     DListQuad *dest;
-    int quadIndex;
+    int j;
     int n;
     unsigned char *p;
     int count;
     int offset;
     MtxPtr matrix;
-    Vec *newer;
-    Vec *older;
-    Vec *dst;
     unsigned char *end;
-    void *base;
     unsigned int size;
     int primitive;
     int half;
@@ -1177,15 +1159,12 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad
     if (!out) return 0;
     DListGetMatrix(jobj);
     matrix = jobj->mtx;
-    base = pobj->display;
-    p = (unsigned char *)base;
-    end = (unsigned char *)base + pobj->n_display * 32;
+    p = (unsigned char *)pobj->display;
+    end = (unsigned char *)pobj->display + pobj->n_display * 32;
     count = 0;
     offset = 0;
     DList_SetupVtxLayout(pobj->verts);
     if (!g_dlistVtxSize) return 0;
-    newer = &pos[2];
-    older = &pos[1];
     while (p < end) {
         size = DListCmdSize(p);
         if (size) { p += size; continue; }
@@ -1198,14 +1177,14 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad
         }
         half = 0;
         if (primitive == 0x98) {
-            dst = pos;
-            for (strip.index = 0; strip.index < n; ++strip.index) {
-                if (strip.index < 3) {
-                    ReadQuadPosition__DList_WorldQuads(p, dst, g_dlistVtxAttrs);
+            for (i = 0; i < n; ++i) {
+                if (i < 3) {
+                    ReadQuadPosition__DList_WorldQuads(p, &pos[i], g_dlistVtxAttrs);
                 } else {
-                    ShiftWindow__DList_WorldQuads(older, newer, pos, p);
+                    ShiftWindow__DList_WorldQuads(pos);
+                    ReadQuadPosition__DList_WorldQuads(p, &pos[2], g_dlistVtxAttrs);
                 }
-                if (strip.index >= 2) {
+                if (i >= 2) {
                     if (!half) {
                         PSMTXMultVec(matrix, &pos[0], &QuadAtOffset__DList_WorldQuads(out, offset)->vertex[0]);
                         PSMTXMultVec(matrix, &pos[1], &QuadAtOffset__DList_WorldQuads(out, offset)->vertex[1]);
@@ -1220,16 +1199,12 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad
                     }
                 }
                 p += g_dlistVtxSize;
-                /* The stream index keeps advancing after the strip's three initial positions. */
-                dst = (Vec *)((size_t)dst + sizeof(*dst));
             }
         } else {
             dest = QuadAtOffset__DList_WorldQuads(out, offset);
-            /* Reuse the display-list base after its initial range has ended. */
-            base = g_dlistVtxAttrs;
-            for (quadIndex = 0; quadIndex < n; ++quadIndex) {
-                half = quadIndex & 3;
-                ReadQuadPosition__DList_WorldQuads(p, &pos[half], (DListVtxEntry *)base);
+            for (j = 0; j < n; ++j) {
+                half = j & 3;
+                ReadQuadPosition__DList_WorldQuads(p, &pos[half], g_dlistVtxAttrs);
                 if (half == 3) {
                     PSMTXMultVec(matrix, &pos[0], &dest->vertex[0]);
                     PSMTXMultVec(matrix, &pos[1], &dest->vertex[1]);
