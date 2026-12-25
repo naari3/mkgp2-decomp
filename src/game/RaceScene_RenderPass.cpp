@@ -184,7 +184,6 @@ Vec g_raceCamInterest;
 #include "game/ItemShowcase.h"
 int rand(void);
 #include "game/PathManager.h"
-void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
@@ -607,7 +606,7 @@ int clGameSingle::Update()
         if (Live_IsConnectReady()) {
             if (--g_sceneTransitionTimer <= 0) {
                 g_pathManager->RefreshFinishPositions();
-                void *stats = RankLog_Get();
+                clRankLog *stats = RankLog_Get();
                 if (stats != 0) {
                     TitleStats_FinalizeRace_WithRankSnapshot(stats);
                 }

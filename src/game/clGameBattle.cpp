@@ -172,7 +172,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/DrawEffectPoolFns.h"
 #include "game/RaceContext.h"
 #include "game/CoinSystem.h"
-void TitleTracker_OnRaceStart_Stub(clRankLog *);
+#include "game/RankLog.h"
 #include "game/car.h"
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
@@ -606,7 +606,6 @@ void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
 void PCBComm_Process(int receive, int send);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
-void race_result_handler(clRankLog *stats, int pos, int running);
 int CountPeersWithRole(int role);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void AIItemSlot_SetPosition(int slot, void *pos);

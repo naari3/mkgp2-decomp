@@ -615,7 +615,7 @@ struct clRankLog;
 #include "game/singleton/RankLog.h"
 extern "C" void PlayerData_RecordCupClear(PlayerData *, int, int, int);
 extern "C" void PlayStats_OnMissionResult_Stub(void);
-extern "C" void Empty_NokoNokoHook(int, int, int);
+#include "game/RankLog.h"
 
 int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
     SetSyncTarget(0x34);
