@@ -96,7 +96,6 @@ extern "C" {
 
 
 
-extern unsigned char *SyncSlot_GetRecv(void);
 
 
 }

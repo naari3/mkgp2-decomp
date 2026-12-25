@@ -761,7 +761,6 @@ extern "C" {
 #include "game/types/SuspParam.h"
 
 extern const float lbl_806D9740;
-extern double __fabs(double);
 
 void KartMovement_UpdateSuspension(struct KartMovement *car) {
     int i;
