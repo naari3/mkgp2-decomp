@@ -7154,7 +7154,8 @@ before), then tools/fix_at_keys.py on the users and a full link:
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
   sizes stay, but main.dol changes (161 misplaced data keys), even with
-  the inline only defined and not called.
+  the inline only defined and not called. As a template taking
+  &g_drawManager it changes main.dol the same way once called.
 - Left: clDNStartDino's jobj inlines assert with the lbl_806DB574 strings
   of an autodata unit (a literal adds a string); mapeffect's
   JObjSetupMatrix has no assert; Draw2D's PackColor takes unsigned char;
