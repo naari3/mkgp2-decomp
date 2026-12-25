@@ -33,6 +33,7 @@ extern "C" {
 
 void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int ground1, float speed);
 void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind);
+void KartAudioChannel_StopSE8a(KartAudioChannel *self, unsigned char clear);
 void KartAudioChannel_SetMode(KartAudioChannel *self, int state);
 void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId);
 void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId);
