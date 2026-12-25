@@ -207,8 +207,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Item_ApplyHitImpulse(self);
-                Item_PopUp(self, 0.1f);
+                Item_KnockUp(self, 0.1f);
                 se = self->position;
                 SoundMgr_PlaySE_Positional(0xCB, se, 0);
                 Item_React(self, 4);

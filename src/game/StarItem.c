@@ -505,8 +505,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             if (item->hitSource == 1) {
-                Item_ApplyHitImpulse(item);
-                Item_PopUp(item, 0.2f);
+                Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 SoundMgr_PlaySE_Positional(0x84, item->position, 0);
                 Item_React(item, 4);

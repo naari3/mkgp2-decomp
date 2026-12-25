@@ -290,8 +290,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             if (item->hitSource == 1) {
                 Vec pos = item->position;
                 SoundMgr_PlaySE_Positional(0x86, pos, 0);
-                Item_ApplyHitImpulse(item);
-                Item_PopUp(item, 0.1f);
+                Item_KnockUp(item, 0.1f);
                 Item_React(item, 4);
             } else {
                 Item_React(item, 6);

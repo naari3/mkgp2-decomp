@@ -477,8 +477,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
             if ((int)self->hitSource == 1) {
-                Item_ApplyHitImpulse(self);
-                Item_PopUp(self, 0.1f);
+                Item_KnockUp(self, 0.1f);
                 Item_React(self, 4);
                 return;
             }

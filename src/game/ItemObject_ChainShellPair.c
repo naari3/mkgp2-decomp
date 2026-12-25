@@ -318,8 +318,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             sub->smoke = 0;
             if ((int)self->hitSource == 1) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                Item_ApplyHitImpulse(self);
-                Item_PopUp(self, 0.2f);
+                Item_KnockUp(self, 0.2f);
                 Item_React(self, 4);
             } else {
                 Item_React(self, 6);

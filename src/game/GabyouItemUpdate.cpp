@@ -223,8 +223,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            Item_ApplyHitImpulse(item);
-            Item_PopUp(item, 0.2f);
+            Item_KnockUp(item, 0.2f);
             Item_React(item, 4);
             return;
         }

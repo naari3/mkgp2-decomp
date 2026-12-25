@@ -48,6 +48,14 @@ static inline void Item_FaceVelocityOffTrack(ItemObject *item)
     ItemTracker_SetTrackPhase(item, 0);
 }
 
+/* The item was struck: take the hit's push, then throw it up keeping
+ * `keep` of its ground speed. */
+static inline void Item_KnockUp(ItemObject *item, float keep)
+{
+    Item_ApplyHitImpulse(item);
+    Item_PopUp(item, keep);
+}
+
 /* Accelerate the item, with the step and the cap of the current class:
  * 1 and `cap50` in 50cc, 2 and `cap` otherwise. */
 static inline void Item_AccelForClass(ItemObject *item, float cap50, float cap)

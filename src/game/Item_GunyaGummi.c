@@ -318,8 +318,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((int)self->hitSource == 1) {
-            Item_ApplyHitImpulse(self);
-            Item_PopUp(self, 0.05f);
+            Item_KnockUp(self, 0.05f);
             sePos = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
             Item_React(self, 4);

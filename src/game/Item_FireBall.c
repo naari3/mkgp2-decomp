@@ -275,8 +275,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                Item_ApplyHitImpulse(self);
-                Item_PopUp(self, 0.2f);
+                Item_KnockUp(self, 0.2f);
                 Item_React(self, 4);
                 return;
             }

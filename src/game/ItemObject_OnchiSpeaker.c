@@ -375,8 +375,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             Item_HitOff(item);
             if (item->hitSource == 1) {
                 PlayImpactSound(item);
-                Item_ApplyHitImpulse(item);
-                Item_PopUp(item, 0.2f);
+                Item_KnockUp(item, 0.2f);
                 Item_React(item, 4);
             } else {
                 Item_React(item, 6);
