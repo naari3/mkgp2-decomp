@@ -24,7 +24,7 @@ typedef struct SpriteAnimFrame {
 extern double cos(double);
 extern double sin(double);
 extern unsigned char SpriteAnim_SampleTree(SpriteAnim *, SpriteAnimFrame *, short, short, short, short, int, SpriteAnimSample *, float, float, float, float, float, float);
-extern void SpriteAnim_DrawFrames(SpriteAnim *, SpriteAnimFrame *, float *, int, int, int, int, float);
+extern void SpriteAnim_DrawFrames(SpriteAnim *, SpriteAnimFrame *, float *, short, short, short, short, float);
 
 /* Compose two affine 2D transforms, permitting the output to alias either input. */
 static inline void SpriteAnim_Concat(float *out, const float *a, const float *b) {

@@ -7566,6 +7566,13 @@ with r25 and r24 following, so what follows are the function's own locals: the
 whole body as an `inline Speed(self, kart)` was the mistake, and with the body
 in the member function the plain `table[kart]` matches (own locals go in
 declaration order, 2000 forms of the inline had not).
+Extra temporaries from IRO_FindLoops or IRO_CommonSubs that the target cannot
+have (it colours by number, the candidate by cost) can be conversions: a value
+of one integer width passed to a parameter of another inside a loop is hoisted
+as a new value. SpriteAnim_DrawFrames needed `opt_loop_invariants off` only
+because SprSlot_SetColorOffset and the function itself were declared with
+`int` colour offsets; with `short` in both it matches as written. Compare
+`TEMPNEW` lists with and without the pragma and ask what each extra one holds.
 Order of the `addi`s at a loop's end: explicit steps first (in the order
 written), then the offsets the compiler made from `[i]`.
 

@@ -155,7 +155,7 @@ extern SprMgr g_sprSlotState;
 
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
 int SprFile_Relocate(SpriteAnimData *f, short *params);
-void SprSlot_SetColorOffset(int r, int g, int b, int a);
+void SprSlot_SetColorOffset(short r, short g, short b, short a);
 void SprSlot_SetUV(void *uv);
 int SpriteAnimData_Free(SpriteAnimData *d);
 int SpriteAnimData_Preload(SpriteAnimData *d);
@@ -258,8 +258,6 @@ unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
     return 0;
 }
 
-#pragma push
-
 static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw,
     float *composed, short rr, short gg, short bb, short aa,
     float cr, float cg, float cb, float newAlpha) {
@@ -275,36 +273,8 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
     }
 }
 
-/* fakematch (regalloc): keep the four parent color components live before
- * the draw loop so the sorted layer cursor retains its original register.
- * natural: use the default loop-invariant optimization.
- * Colouring trace 12-24 (thread_tips "Reading the colouring trace"): without
- * the pragma the diff is registers only (90 lines). The hoisted address of
- * `ids` (temporary @797, set up once before the first loop in both builds)
- * is coloured first and takes r31, where the target gives it r15, coloured
- * last; layerIndex, count, rr, gg, bb and the arguments then sit one
- * register lower than in the target. Writing the colour without the
- * baseColor struct (plain r + f->redOffset) is 168 lines.
- * tools/helpers/coalesced_degree.py (thread_tips "Saved registers handed
- * out by cost"): without the pragma the function has 122 nodes and the
- * colouring computes spill costs (s 401, rr 168, count 153, @797 43, ...),
- * so the saved registers go by cost; with it, 106 nodes, every cost 0, and
- * they go by number, as in the target. The long-lived values have only
- * 12 + 1 or 2 fixed neighbours in both, so it is not the merged-copy limit:
- * the 16 extra nodes come from the loop-invariant pass itself.
- * 12-25 (lane 2, tools/helpers/formclimb.py, 384 forms without the pragma:
- * ids/sorted order, walk and baseColor as structs or locals or the
- * parameters, unsigned i/j, `id` local or not, const s/frames/matrix, rank
- * cleared outside): none below the plain 104 lines.
- * 12-25 (fable thread, 960 forms): collecting the layers, sorting them and
- * ranking one of them as inline functions, the colour parameters as short:
- * none below 104. With the pragma on the whole file SpriteAnim_SampleTree
- * differs (126 lines), so it is not a setting of the file. */
-#ifdef __MWERKS__
-#pragma opt_loop_invariants off
-#endif
 void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix,
-                   int r, int g, int b, int a, float alpha) {
+                   short r, short g, short b, short a, float alpha) {
     int sorted[120], ids[120];
     struct {
         SpriteAnimFrame *frame;
@@ -313,9 +283,6 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
     int layerIndex;
     int count = 0, i, j, rank;
     short rr, gg, bb, aa;
-    struct {
-        short red, green, blue, opacity;
-    } baseColor;
 
     SpriteAnim_InitLayers(ids, sorted);
     walk.frame = frames;
@@ -339,10 +306,6 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
         }
         sorted[rank] = ids[i];
     }
-    baseColor.red = r;
-    baseColor.green = g;
-    baseColor.blue = b;
-    baseColor.opacity = a;
     for (layerIndex = 0; layerIndex < count; layerIndex++) {
         SpriteAnimFrame *f;
         int desiredLayer;
@@ -364,10 +327,10 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
         f = &frames[last];
         SpriteAnim_Concat(composed, matrix, f->matrix);
         newAlpha = alpha * f->alpha;
-        rr = baseColor.red + f->redOffset;
-        gg = baseColor.green + f->greenOffset;
-        bb = baseColor.blue + f->blueOffset;
-        aa = baseColor.opacity + f->alphaOffset;
+        rr = r + f->redOffset;
+        gg = g + f->greenOffset;
+        bb = b + f->blueOffset;
+        aa = a + f->alphaOffset;
         if (resource != -1) {
             SpriteAnim_DrawResources(s, &frames[resource], composed, rr, gg, bb, aa,
                                      f->red, f->green, f->blue, newAlpha);
@@ -376,7 +339,6 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
         }
     }
 }
-#pragma pop
 
 extern "C++" const char * Sprite::GetName() {
     SpriteAnim *s = this;
@@ -812,7 +774,7 @@ void SprSlot_Commit(void) {
 }
 
 
-void SprSlot_SetColorOffset(int r, int g, int b, int a) {
+void SprSlot_SetColorOffset(short r, short g, short b, short a) {
     short red, green, blue, alpha;
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
         g_sprSlotState.redOffset = r;
