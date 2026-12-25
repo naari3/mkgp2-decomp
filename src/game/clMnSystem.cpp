@@ -1,5 +1,5 @@
 /* The card menu scenes: clMnSystem, clMnSystem01 and its battle and grand
- * prix menus. Built with -inline deferred,noauto, so the definitions are in the
+ * prix menus. Built with -inline deferred,auto, so the definitions are in the
  * reverse of their .text order. The secondary clCardErrCheck base of
  * clMnSystem is private, so its RTTI is absent from the public base list while
  * MWCC still emits its deleting-destructor adjustment. */
@@ -312,70 +312,27 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
     clMnLabel_Add(0);
     switch (g_cardMode) {
     case 1:
-        state = 0xB;
-        SetMode(g_gameMode);
+        KeepMode();
         break;
-    case 2: {
-        state = 0xB;
-        SetMode(g_gameMode);
+    case 2:
+        KeepMode();
         SetCup(g_cupId);
         break;
-    }
     default:
-        if (ServiceEnable_Get() && !ServiceValue_Get()) {
-            state = 1;
-        } else {
-            state = 2;
-        }
+        SelectFirstState();
         break;
     }
     fade->Set(0xFF, 0, 0xF);
     ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     AddInitialTask(list.get());
-    {
-        /* Keep the initial dispatch in this constructor: its locals share
-         * registers with the earlier mode and cup selections. */
-        int id;
-        int mode;
-        int chara;
-        id = state;
-        if (task == 0) {
-            mode = clMnSetting_GetInstance()->mode;
-            chara = clMnSetting_GetInstance()->chara;
-            switch (id) {
-            case 0:
-            case 2:
-            case 3:
-            case 4:
-            case 6:
-            case 12:
-                break;
-            case 1:
-                task = clMnCard_Create();
-                break;
-            case 5:
-                clMnLabel_Select(0xF);
-                task = clCSSceneCardBrowse_Create();
-                break;
-            case 7:
-                if (fade->Value() == 0xFF) {
-                    fade->Set(0, 0, 1);
-                    task = clEzNamCam2_Create(chara, 0);
-                }
-                break;
-            case 11:
-                if (PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
-                    SetCC(true);
-                } else {
-                    SetCC(false);
-                }
-                break;
-            default:
-                task = 0;
-                break;
-            }
-        }
+    int id = state;
+    int mode;
+    int chara;
+    if (task == 0) {
+        mode = clMnSetting_GetInstance()->mode;
+        chara = clMnSetting_GetInstance()->chara;
+        Factory(id, mode, chara);
     }
 }
 
@@ -472,7 +429,14 @@ void clMnSystem01Single::Update() {
             clMnTaskManager_Kill(list.get(), 0);
             done = true;
         } else {
-            Factory();
+            int id = state;
+            int mode;
+            int chara;
+            if (task == 0) {
+                mode = clMnSetting_GetInstance()->mode;
+                chara = clMnSetting_GetInstance()->chara;
+                Factory(id, mode, chara);
+            }
         }
     }
     if (task != 0) {

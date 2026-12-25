@@ -12988,6 +12988,15 @@ Voice_LookupCharacterLine folds away. Before writing an inline copy of a real
 function "because the target has it expanded here", try the call with automatic
 inlining on.
 
+An estimate over 512 leaks to the callers even when nothing recurses: a one-line
+`X *X_Create() { return new X; }` stays a call when X's constructor is a
+candidate (30 statements or fewer) with an estimate over 512. Then Create's own
+estimate becomes 513. If the constructor has over 30 statements, Create counts 15
+and is expanded. clMnSystem.cpp: clMnSystem01Battle_Create was right for that
+reason, clMnSystem01Single_Create was not until the constructor had 30
+statements (the menu switch as `Factory(id, mode, chara)`, the arguments its
+debug line prints in the battle menu, and two small members).
+
 PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
 (GrantMilageItem) is not expanded either; its lines stand in Construct.
 
