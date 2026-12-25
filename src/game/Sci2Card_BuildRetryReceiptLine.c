@@ -95,13 +95,13 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 #include "game/Sci2Card.h"
 extern unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus3Five(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardEmpty(Sci2Card *card);
 extern unsigned char Sci2Card_IsRetryExhausted(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Two(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2One(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Three(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Five(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2A(Sci2Card *card);
+extern unsigned char Sci2Card_IsWriteError(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardUnusable(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardJam(Sci2Card *card);
+extern unsigned char Sci2Card_IsPrinterError(Sci2Card *card);
+extern unsigned char Sci2Card_IsSystemError(Sci2Card *card);
 extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
 #include "game/BootDispatcher.h"
 extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
@@ -126,34 +126,34 @@ static inline void Sci2Card_SetFailCode(void) {
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
-    g_cardPrintErrorCode = 0;
-    if (Sci2Card_IsStatus3Five(card) == 1) {
-        g_cardPrintErrorCode = 2;
+    g_cardPrintErrorCode = CARDRW_PENDING;
+    if (Sci2Card_IsCardEmpty(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_CARD_EMPTY;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {
-        g_cardPrintErrorCode = 101;
+        g_cardPrintErrorCode = CARDRW_ERR_LINK;
     }
-    if (Sci2Card_IsStatus2Two(card) == 1) {
-        g_cardPrintErrorCode = 102;
+    if (Sci2Card_IsWriteError(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_WRITE;
     }
-    if (Sci2Card_IsStatus2One(card) == 1) {
-        g_cardPrintErrorCode = 103;
+    if (Sci2Card_IsCardUnusable(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_UNUSABLE_CARD;
     }
-    if (Sci2Card_IsStatus2Three(card) == 1) {
-        g_cardPrintErrorCode = 104;
+    if (Sci2Card_IsCardJam(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_JAM;
     }
-    if (Sci2Card_IsStatus2Five(card) == 1) {
-        g_cardPrintErrorCode = 105;
+    if (Sci2Card_IsPrinterError(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_PRINTER;
     }
-    if (Sci2Card_IsStatus2A(card) == 1) {
-        g_cardPrintErrorCode = 106;
+    if (Sci2Card_IsSystemError(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_SYSTEM;
     }
-    if (g_cardPrintErrorCode == 0) {
+    if (g_cardPrintErrorCode == CARDRW_PENDING) {
         Sci2Card_GetResponseStatus(card, &status1, &status2, &status3);
         if (status3 == 50) {
-            g_cardPrintErrorCode = 100;
+            g_cardPrintErrorCode = CARDRW_ERR_EJECT_JAM;
         } else {
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
         }
     }
 }
@@ -181,7 +181,7 @@ static inline unsigned char Receipt_Advance(void) {
     int line = g_cardReceiptLine;
     if (Receipt_IsDone(line) == 1) {
         g_cardCmdBusy = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;
         return 1;
     }
@@ -194,11 +194,11 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     g_cardReceiptMode = mode;
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
@@ -225,10 +225,10 @@ static inline unsigned char Receipt_PollState(void) {
     unsigned char status2;
     unsigned char status3;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -241,7 +241,7 @@ static inline unsigned char Receipt_PollState(void) {
         if (Sci2Card_IsStatus3Zero(card) == 1) {
             if (Receipt_Advance() == 1) {
                 g_cardCmdBusy = 0;
-                g_cardPrintErrorCode = 1;
+                g_cardPrintErrorCode = CARDRW_OK;
                 g_cardReceiptRetry = 0;
                 return 1;
             }
@@ -637,34 +637,34 @@ static inline void Sci2Card_SetFailCode_p2(void) {
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
-    g_cardPrintErrorCode = 0;
-    if (Sci2Card_IsStatus3Five(card) == 1) {
-        g_cardPrintErrorCode = 2;
+    g_cardPrintErrorCode = CARDRW_PENDING;
+    if (Sci2Card_IsCardEmpty(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_CARD_EMPTY;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {
-        g_cardPrintErrorCode = 101;
+        g_cardPrintErrorCode = CARDRW_ERR_LINK;
     }
-    if (Sci2Card_IsStatus2Two(card) == 1) {
-        g_cardPrintErrorCode = 102;
+    if (Sci2Card_IsWriteError(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_WRITE;
     }
-    if (Sci2Card_IsStatus2One(card) == 1) {
-        g_cardPrintErrorCode = 103;
+    if (Sci2Card_IsCardUnusable(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_UNUSABLE_CARD;
     }
-    if (Sci2Card_IsStatus2Three(card) == 1) {
-        g_cardPrintErrorCode = 104;
+    if (Sci2Card_IsCardJam(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_JAM;
     }
-    if (Sci2Card_IsStatus2Five(card) == 1) {
-        g_cardPrintErrorCode = 105;
+    if (Sci2Card_IsPrinterError(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_PRINTER;
     }
-    if (Sci2Card_IsStatus2A(card) == 1) {
-        g_cardPrintErrorCode = 106;
+    if (Sci2Card_IsSystemError(card) == 1) {
+        g_cardPrintErrorCode = CARDRW_ERR_SYSTEM;
     }
-    if (g_cardPrintErrorCode == 0) {
+    if (g_cardPrintErrorCode == CARDRW_PENDING) {
         Sci2Card_GetResponseStatus(card, &status1, &status2, &status3);
         if (status3 == 50) {
-            g_cardPrintErrorCode = 100;
+            g_cardPrintErrorCode = CARDRW_ERR_EJECT_JAM;
         } else {
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
         }
     }
 }
@@ -692,7 +692,7 @@ static inline unsigned char Receipt_Advance_p2(void) {
     int line = g_cardReceiptLine;
     if (Receipt_IsDone_p2(line) == 1) {
         g_cardCmdBusy = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;
         return 1;
     }
@@ -713,10 +713,10 @@ extern unsigned char g_cardTrackBuf[];
 unsigned char Sci2Card_WriteTrackData_PollState(void) {
     Sci2Card *card;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -730,19 +730,19 @@ unsigned char Sci2Card_WriteTrackData_PollState(void) {
             return 1;
         }
         g_cardCmdBusy = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;
         return 1;
     }
     return 0;
 }
 unsigned char Sci2Card_WriteTrackData_StartFlow(void) {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     card_pack(&g_playerData, g_cardTrackBuf, 1);
@@ -754,10 +754,10 @@ static inline unsigned char Eject_IsPending(void) {
 }
 unsigned char Sci2Card_EjectAndFinalize_Step(void) {
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     switch (g_cardCmdStep) {
@@ -768,12 +768,12 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
         return 0;
     case 4:
         g_cardCmdSubStep = 2;
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
         if (!ServiceLatch_CheckTriggered()) {
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
         } else {
             g_cardEjected = 0;
             g_cardCmdResult = card_eject(Sci2Card_Singleton_Get());
@@ -786,7 +786,7 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void) {
             g_cardCmdSubStep = 3;
         }
         if (card_eject_state_machine() == 1) {
-            if (g_cardPrintErrorCode != 0 && g_cardPrintErrorCode != 1) {
+            if (g_cardPrintErrorCode != CARDRW_PENDING && g_cardPrintErrorCode != CARDRW_OK) {
                 g_cardCmdStep--;
                 return 0;
             }
@@ -816,11 +816,11 @@ static inline unsigned char CardSM_ReceiptStart(int mode, bool header, unsigned 
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     g_cardReceiptMode = mode;
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
@@ -855,10 +855,10 @@ static inline unsigned char CardSM_ReceiptPoll(void)
     Sci2Card *card;
 
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -871,7 +871,7 @@ static inline unsigned char CardSM_ReceiptPoll(void)
         if (Sci2Card_IsStatus3Zero(card) == 1) {
             if (Receipt_Advance_p2() == 1) {
                 g_cardCmdBusy = 0;
-                g_cardPrintErrorCode = 1;
+                g_cardPrintErrorCode = CARDRW_OK;
                 g_cardReceiptRetry = 0;
                 return 1;
             }
@@ -882,12 +882,12 @@ static inline unsigned char CardSM_ReceiptPoll(void)
 
 static inline void CardSM_WriteStart(void)
 {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return;
     }
     card_pack(&g_playerData, g_cardTrackBuf, 1);
@@ -899,10 +899,10 @@ static inline unsigned char CardSM_WritePoll(void)
     Sci2Card *card;
 
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -916,7 +916,7 @@ static inline unsigned char CardSM_WritePoll(void)
             return 1;
         }
         g_cardCmdBusy = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;
         return 1;
     }
@@ -945,10 +945,10 @@ static inline void CardSM_CountReceipt(BackupData *backup)
 unsigned char card_rw_state_machine_short(void)
 {
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     switch (g_cardCmdStep) {
@@ -961,7 +961,7 @@ unsigned char card_rw_state_machine_short(void)
         if (CardSM_WritePoll() != 1) {
             break;
         }
-        if (g_cardPrintErrorCode != 1) {
+        if (g_cardPrintErrorCode != CARDRW_OK) {
             return 1;
         }
         g_cardCmdSubStep = 1;
@@ -975,7 +975,7 @@ unsigned char card_rw_state_machine_short(void)
         if (CardSM_ReceiptPoll() != 1) {
             break;
         }
-        if (g_cardPrintErrorCode != 1) {
+        if (g_cardPrintErrorCode != CARDRW_OK) {
             return 1;
         }
         {
@@ -999,10 +999,10 @@ unsigned char card_rw_state_machine_short(void)
 unsigned char card_rw_state_machine(void)
 {
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     switch (g_cardCmdStep) {
@@ -1016,7 +1016,7 @@ unsigned char card_rw_state_machine(void)
         if (CardSM_WritePoll() != 1) {
             break;
         }
-        if (g_cardPrintErrorCode != 1) {
+        if (g_cardPrintErrorCode != CARDRW_OK) {
             return 1;
         }
         g_cardCmdSubStep = 1;
@@ -1030,7 +1030,7 @@ unsigned char card_rw_state_machine(void)
         if (CardSM_ReceiptPoll() != 1) {
             break;
         }
-        if (g_cardPrintErrorCode != 1) {
+        if (g_cardPrintErrorCode != CARDRW_OK) {
             return 1;
         }
         {
@@ -1045,12 +1045,12 @@ unsigned char card_rw_state_machine(void)
         g_cardCmdStep++;
         /* fall through */
     case 4:
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
         if (!ServiceLatch_CheckTriggered()) {
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
         } else {
             g_cardEjected = 0;
             g_cardCmdResult = card_eject(Sci2Card_Singleton_Get());
@@ -1064,7 +1064,7 @@ unsigned char card_rw_state_machine(void)
             g_cardCmdSubStep = 3;
         }
         if (card_eject_state_machine() == 1) {
-            if (g_cardPrintErrorCode != 0 && g_cardPrintErrorCode != 1) {
+            if (g_cardPrintErrorCode != CARDRW_PENDING && g_cardPrintErrorCode != CARDRW_OK) {
                 g_cardCmdStep--;
                 return 0;
             }
@@ -1100,12 +1100,12 @@ unsigned char card_rw_kick_state_machine(void) {
         return 0;
     }
     g_cardSaveStartTick.m_start = OSGetTick();
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     g_cardEjected = 0;
@@ -1119,7 +1119,7 @@ unsigned char card_read_tick(void) {
         return 1;
     }
     if (card_read_state_machine() == 1) {
-        if (g_cardPrintErrorCode == 1 && g_cardUnpackStatus != 5) {
+        if (g_cardPrintErrorCode == CARDRW_OK && g_cardUnpackStatus != 5) {
             g_registerReceiptStep = 0;
         }
         return 1;
@@ -1127,12 +1127,12 @@ unsigned char card_read_tick(void) {
     return 0;
 }
 unsigned char card_send_read_cmd_init(void) {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
     } else {
         Sci2Card *card = Sci2Card_Singleton_Get();
         g_cardCmdResult = Sci2Card_SendCmdOptions(card, 1, 0);
@@ -1224,10 +1224,10 @@ unsigned char card_read_state_machine(void)
     Sci2Card *card;
 
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -1261,12 +1261,12 @@ unsigned char card_read_state_machine(void)
                 if (g_playerData_p23.playsLeft > 0 && g_playerData_p23.update == 0) {
                     g_cardUnpackStatus = 2;
                     g_cardCmdBusy = 0;
-                    g_cardPrintErrorCode = 1;
+                    g_cardPrintErrorCode = CARDRW_OK;
                     g_cardReceiptRetry = 0;
                     CardSM_Snapshot();
                 } else {
                     g_cardCmdBusy = 0;
-                    g_cardPrintErrorCode = 3;
+                    g_cardPrintErrorCode = CARDRW_CARD_USED_UP;
                     g_cardReceiptRetry = 0;
                     if (g_playerData_p23.update == 1) {
                         g_playerData_p23.playsLeft = 0;
@@ -1279,7 +1279,7 @@ unsigned char card_read_state_machine(void)
             } else {
                 PlayerData_ResetForFlow();
                 g_cardCmdBusy = 0;
-                g_cardPrintErrorCode = 4;
+                g_cardPrintErrorCode = CARDRW_CARD_UNREADABLE;
                 g_cardReceiptRetry = 0;
             }
             return 1;
@@ -1296,12 +1296,12 @@ extern "C" {
 extern unsigned char Sci2Card_SendCmdOptions(Sci2Card *card, unsigned char read,
 unsigned char option);
 unsigned char card_send_read_cmd_init_dup_unused(void) {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     g_cardCmdResult = Sci2Card_SendCmdOptions(Sci2Card_Singleton_Get(), 1, 0);
@@ -1321,12 +1321,12 @@ unsigned char *status2,
 unsigned char *status3);
 extern unsigned char g_cleaningForceReset;
 static inline unsigned char CardPing_Begin(void) {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     if (g_cardInReader == 1) {
@@ -1345,11 +1345,11 @@ unsigned char card_ping_state_machine(void) {
     unsigned char activeStatus2;
     unsigned char activeStatus1;
     if (!ServiceLatch_CheckTriggered() || g_cardInReader == 1) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardInReader = 0;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -1359,91 +1359,91 @@ unsigned char card_ping_state_machine(void) {
     if (Sci2Card_IsIdleOrExhausted(card) == 1) {
         if (!Sci2Card_IsStatusOkNonTerm(card)) {
             card = Sci2Card_Singleton_Get();
-            g_cardPrintErrorCode = 0;
-            if (Sci2Card_IsStatus3Five(card) == 1) {
-                g_cardPrintErrorCode = 2;
+            g_cardPrintErrorCode = CARDRW_PENDING;
+            if (Sci2Card_IsCardEmpty(card) == 1) {
+                g_cardPrintErrorCode = CARDRW_CARD_EMPTY;
             }
             if (Sci2Card_IsRetryExhausted(card) == 1) {
-                g_cardPrintErrorCode = 101;
+                g_cardPrintErrorCode = CARDRW_ERR_LINK;
             }
-            if (Sci2Card_IsStatus2Two(card) == 1) {
-                g_cardPrintErrorCode = 102;
+            if (Sci2Card_IsWriteError(card) == 1) {
+                g_cardPrintErrorCode = CARDRW_ERR_WRITE;
             }
-            if (Sci2Card_IsStatus2One(card) == 1) {
-                g_cardPrintErrorCode = 103;
+            if (Sci2Card_IsCardUnusable(card) == 1) {
+                g_cardPrintErrorCode = CARDRW_ERR_UNUSABLE_CARD;
             }
-            if (Sci2Card_IsStatus2Three(card) == 1) {
-                g_cardPrintErrorCode = 104;
+            if (Sci2Card_IsCardJam(card) == 1) {
+                g_cardPrintErrorCode = CARDRW_ERR_JAM;
             }
-            if (Sci2Card_IsStatus2Five(card) == 1) {
-                g_cardPrintErrorCode = 105;
+            if (Sci2Card_IsPrinterError(card) == 1) {
+                g_cardPrintErrorCode = CARDRW_ERR_PRINTER;
             }
-            if (Sci2Card_IsStatus2A(card) == 1) {
-                g_cardPrintErrorCode = 106;
+            if (Sci2Card_IsSystemError(card) == 1) {
+                g_cardPrintErrorCode = CARDRW_ERR_SYSTEM;
             }
-            if (g_cardPrintErrorCode == 0) {
+            if (g_cardPrintErrorCode == CARDRW_PENDING) {
                 Sci2Card_GetResponseStatus_p9(card, &completedStatus1,
                     &completedStatus2, &completedStatus3);
                 if (completedStatus3 == 0x32) {
-                    g_cardPrintErrorCode = 100;
+                    g_cardPrintErrorCode = CARDRW_ERR_EJECT_JAM;
                 } else {
-                    g_cardPrintErrorCode = 1;
+                    g_cardPrintErrorCode = CARDRW_OK;
                 }
             }
-            if (g_cardPrintErrorCode == 100) {
+            if (g_cardPrintErrorCode == CARDRW_ERR_EJECT_JAM) {
                 g_cleaningForceReset = 0;
             }
             return 1;
         }
         g_cleaningForceReset = 0;
         g_cardCmdBusy = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;
         return 1;
     }
     if (!Sci2Card_IsStatusOkNonTerm(card)) {
         card = Sci2Card_Singleton_Get();
-        g_cardPrintErrorCode = 0;
-        if (Sci2Card_IsStatus3Five(card) == 1) {
-            g_cardPrintErrorCode = 2;
+        g_cardPrintErrorCode = CARDRW_PENDING;
+        if (Sci2Card_IsCardEmpty(card) == 1) {
+            g_cardPrintErrorCode = CARDRW_CARD_EMPTY;
         }
         if (Sci2Card_IsRetryExhausted(card) == 1) {
-            g_cardPrintErrorCode = 101;
+            g_cardPrintErrorCode = CARDRW_ERR_LINK;
         }
-        if (Sci2Card_IsStatus2Two(card) == 1) {
-            g_cardPrintErrorCode = 102;
+        if (Sci2Card_IsWriteError(card) == 1) {
+            g_cardPrintErrorCode = CARDRW_ERR_WRITE;
         }
-        if (Sci2Card_IsStatus2One(card) == 1) {
-            g_cardPrintErrorCode = 103;
+        if (Sci2Card_IsCardUnusable(card) == 1) {
+            g_cardPrintErrorCode = CARDRW_ERR_UNUSABLE_CARD;
         }
-        if (Sci2Card_IsStatus2Three(card) == 1) {
-            g_cardPrintErrorCode = 104;
+        if (Sci2Card_IsCardJam(card) == 1) {
+            g_cardPrintErrorCode = CARDRW_ERR_JAM;
         }
-        if (Sci2Card_IsStatus2Five(card) == 1) {
-            g_cardPrintErrorCode = 105;
+        if (Sci2Card_IsPrinterError(card) == 1) {
+            g_cardPrintErrorCode = CARDRW_ERR_PRINTER;
         }
-        if (Sci2Card_IsStatus2A(card) == 1) {
-            g_cardPrintErrorCode = 106;
+        if (Sci2Card_IsSystemError(card) == 1) {
+            g_cardPrintErrorCode = CARDRW_ERR_SYSTEM;
         }
-        if (g_cardPrintErrorCode == 0) {
+        if (g_cardPrintErrorCode == CARDRW_PENDING) {
             Sci2Card_GetResponseStatus_p9(card, &activeStatus1,
                 &activeStatus2, &activeStatus3);
             if (activeStatus3 == 0x32) {
-                g_cardPrintErrorCode = 100;
+                g_cardPrintErrorCode = CARDRW_ERR_EJECT_JAM;
             } else {
-                g_cardPrintErrorCode = 1;
+                g_cardPrintErrorCode = CARDRW_OK;
             }
         }
     }
     return 0;
 }
 unsigned char card_send_ping_cmd_init(void) {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     if (g_cardInReader == 1) {
@@ -1467,7 +1467,7 @@ unsigned char option);
 extern unsigned char Sci2Card_ForceFailState(Sci2Card *card);
 extern unsigned char g_cleaningBusy;
 extern unsigned char Sci2Card_IsStatusOk02(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus1OneTwoThree(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardInside(Sci2Card *card);
 static inline unsigned char CardCleaning_Begin(void) {
     Sci2Card *card;
     g_cleaningBusy = 1;
@@ -1477,17 +1477,17 @@ static inline unsigned char CardCleaning_Begin(void) {
         g_cardCmdRetriesLeft = 5;
         g_cardInReader = 0;
         g_cardUnpackStatus = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
     if (g_cleaningForceReset == 0) {
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdResult = Sci2Card_SendCmdOptions(card, 0, 1);
     } else {
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
@@ -1500,11 +1500,11 @@ unsigned char card_cleaning_state_machine(void) {
     if (!ServiceLatch_CheckTriggered()) {
         g_cardInReader = 0;
         g_cardUnpackStatus = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cleaningBusy = 0;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -1515,31 +1515,31 @@ unsigned char card_cleaning_state_machine(void) {
     if (Sci2Card_IsIdleOrExhausted(card) == 1) {
         if (Sci2Card_IsStatusOk02(card) == 1) {
             g_cardCmdBusy = 0;
-            g_cardPrintErrorCode = 6;
+            g_cardPrintErrorCode = CARDRW_NO_CARD;
             g_cardReceiptRetry = 0;
             if (--g_cardCmdRetriesLeft <= 0) {
-                g_cardPrintErrorCode = 104;
+                g_cardPrintErrorCode = CARDRW_ERR_JAM;
             }
             g_cleaningForceReset = 0;
         } else if (!Sci2Card_IsStatusOkNonTerm(card)) {
             g_cardCmdBusy = 0;
-            g_cardPrintErrorCode = 6;
+            g_cardPrintErrorCode = CARDRW_NO_CARD;
             g_cardReceiptRetry = 0;
             g_cleaningForceReset = 0;
             if (--g_cardCmdRetriesLeft <= 0) {
-                g_cardPrintErrorCode = 104;
+                g_cardPrintErrorCode = CARDRW_ERR_JAM;
             }
-        } else if (Sci2Card_IsStatus1OneTwoThree(card) == 1) {
+        } else if (Sci2Card_IsCardInside(card) == 1) {
             g_cardInReader = 1;
             g_cleaningForceReset = 0;
             g_receiptSkipHeader = 0;
             g_cardCmdBusy = 0;
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
             g_cardReceiptRetry = 0;
         } else {
             g_cleaningForceReset = 1;
             g_cardCmdBusy = 0;
-            g_cardPrintErrorCode = 6;
+            g_cardPrintErrorCode = CARDRW_NO_CARD;
             g_cardReceiptRetry = 0;
         }
         g_cleaningBusy = 0;
@@ -1559,17 +1559,17 @@ unsigned char card_send_cleaning_cmd_init(void) {
         g_cardCmdRetriesLeft = 5;
         g_cardInReader = 0;
         g_cardUnpackStatus = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
     if (g_cleaningForceReset == 0) {
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdResult = Sci2Card_SendCmdOptions(card, 0, 1);
     } else {
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
@@ -1581,16 +1581,16 @@ unsigned char card_send_cleaning_cmd_init(void) {
 /* ==== game/CardEjectCommand.c (0x80098a90) ==== */
 extern unsigned int card_eject_p12(Sci2Card *card);
 extern unsigned int Sci2Card_SendCmdSpace(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus1OneTwoThree_p12(Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus1Zero(Sci2Card *card);
+extern unsigned char Sci2Card_IsCardInside_p12(Sci2Card *card);
+extern unsigned char Sci2Card_IsNoCard(Sci2Card *card);
 extern int g_cardEjectRetriesLeft[2];
 static inline unsigned char CardEject_Begin(void) {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     g_cardEjected = 0;
@@ -1601,10 +1601,10 @@ static inline unsigned char CardEject_Begin(void) {
 unsigned char card_eject_state_machine(void) {
     Sci2Card *card;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -1618,10 +1618,10 @@ unsigned char card_eject_state_machine(void) {
                     CardEject_Begin();
                     return 0;
                 }
-                g_cardPrintErrorCode = 100;
+                g_cardPrintErrorCode = CARDRW_ERR_EJECT_JAM;
                 return 1;
             }
-            if (Sci2Card_IsStatus1OneTwoThree_p12(card) == 1) {
+            if (Sci2Card_IsCardInside_p12(card) == 1) {
                 g_cardCmdResult = CardEject_Begin();
             } else {
                 g_cardEjected = 1;
@@ -1635,21 +1635,21 @@ unsigned char card_eject_state_machine(void) {
                 CardEject_Begin();
                 return 0;
             }
-            g_cardPrintErrorCode = 100;
+            g_cardPrintErrorCode = CARDRW_ERR_EJECT_JAM;
             return 1;
         }
-        if (Sci2Card_IsStatus1OneTwoThree_p12(card) == 1) {
+        if (Sci2Card_IsCardInside_p12(card) == 1) {
             g_cardEjected = 0;
             g_cardReceiptRetry = 0;
             CardEject_Begin();
             return 0;
         }
-        if (Sci2Card_IsStatus1Zero(card) == 1) {
+        if (Sci2Card_IsNoCard(card) == 1) {
             g_cardInReader = 0;
             g_cardUnpackStatus = 0;
             g_cardEjectRetriesLeft[0] = 5;
             g_cardCmdBusy = 0;
-            g_cardPrintErrorCode = 1;
+            g_cardPrintErrorCode = CARDRW_OK;
             g_cardReceiptRetry = 0;
             return 1;
         }
@@ -1658,12 +1658,12 @@ unsigned char card_eject_state_machine(void) {
     return 0;
 }
 unsigned char card_eject_init(void) {
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     g_cardEjected = 0;
@@ -1742,7 +1742,7 @@ extern void Sci2Card_ResetRetryCount(Sci2Card *card);
 void Sci2Card_ResetRetryAndStatus(void) {
     if (ServiceLatch_CheckTriggered()) {
         Sci2Card_ResetRetryCount(Sci2Card_Singleton_Get());
-        g_cardPrintErrorCode = 0;
+        g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardUnpackStatus = 0;
     }
 }

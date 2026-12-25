@@ -12,8 +12,8 @@ unsigned char CardSession_PollFsmStatus(void)
     if (!card_rw_state_machine()) {
         return 0;
     }
-    if (g_cardPrintErrorCode == 1) {
-        g_cardPrintErrorCode = 1;
+    if (g_cardPrintErrorCode == CARDRW_OK) {
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     Sci2Card_SetFailCode();

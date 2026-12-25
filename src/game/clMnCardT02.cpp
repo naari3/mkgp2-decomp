@@ -228,9 +228,9 @@ void clMnCardT02::Update() {
         if (input->IsPressed(g_mnProceedButtons)) this->lightTimer = 10;
         if (this->lightTimer > 0) {
             --this->lightTimer;
-            { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 4; }
+            { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 4; }
         } else {
-            { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
+            { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
         }
     }
     switch (state) {
@@ -257,8 +257,8 @@ void clMnCardT02::Update() {
         this->state = 1;
         break;
     case 1:
-        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
-        else { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
+        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
+        else { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
         this->fader->Step();
         if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
             if (Sci2Card_GetReceiptTestFlag()) {
@@ -273,8 +273,8 @@ void clMnCardT02::Update() {
         }
         break;
     case 2:
-        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
-        else { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
+        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
+        else { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
         this->fader->Step();
         if (this->waitTimer != 0) --this->waitTimer;
         else if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
@@ -332,7 +332,7 @@ void clMnCardT02::Update() {
         }
         break;
     case 8:
-        { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
+        { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
         Eject();
         break;
     case 9:

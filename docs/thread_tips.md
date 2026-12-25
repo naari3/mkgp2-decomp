@@ -7165,6 +7165,20 @@ before), then tools/fix_at_keys.py on the users and a full link:
   copies (game/JObjMtxDirty.h). What is left from the pair count is mostly
   runs whose operands differ per item (ground probes through differently
   named copies, RaceVoice result calls followed by different fields).
+- 08:00Z, globals at 0x801D0000 and up: the local extern lines that a
+  header already declares mostly go (clGame.h, ThinkBoxCreate.h,
+  RoundResult.h, clFlow.h, RankLog.h, ...). Kept on purpose: clFlowItem's
+  `long g_characterId` (int changes ItemSelect_FillRemainingSlots' registers;
+  long in clGame.h breaks clGame.c and three users), clEzTop's
+  `volatile int g_raceCounter` (its text grows without it) and
+  KartChoiceFinish's `signed char GetDisplayBufferIndex()` (clGame.c's int
+  changes its code, so it cannot take clGame.h). GlyphLookup, clMnCardT00/T02,
+  BattleContinueScene and clEnemyRunInterface do not compile with the owning
+  header (FlowScene.h, clMnSetting.h, PathCursor.h clash with their own
+  declarations). g_totalLaps, g_raceTimeRemaining, g_currentLap and
+  g_finalRacePosition sit in .sbss 0x806D1328..0x806D1358, which no unit in
+  splits.txt owns, so they have no owner header yet. The `PcbLink` singleton
+  was clButtonLamp's (clButtonLamp_GetInstance / g_buttonLamp now).
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
@@ -7234,6 +7248,22 @@ car.cpp three hand-made copies of "take the running item off the kart"
 
 An unmarked file that writes the same block out several times is worth the
 same try: the two hit handlers lost about 120 lines.
+
+## A copy that is scheduled like an `addi`
+
+When the target copies a pointer with `mr` but issues it where an address
+computation would go, the copy is the start value the compiler makes for a
+strength-reduced index, not a copy in the source. Write the loop body with
+plain indices (`m[i][0] * right[j]`) instead of a cursor that is advanced by
+hand, and call it through a pointer to the matrix. In clEnemyThink.cpp that
+replaced two `ptr | ptr` expressions that only imitated the instruction.
+
+The same change took the body of `TornadoEffect_ComposeRenderMatrix` out of an
+`always_inline` helper with pointer locals and an extra inline level: with the
+three products indexed, the body written in place is right except for two
+register swaps, and those went away with an inline getter for the item bus and
+the rotation matrix set in one inline (`TE_MtxRotationZ`). So: index first,
+then try declaration orders and small getters for what is left.
 
 ## Score every caller of a helper at once
 
@@ -12182,6 +12212,11 @@ declare it `__attribute__((aligned(32)))` and start its unit's split at the
 gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
 later by its storage in the same unit, align the storage (CupRoundTable,
 clYokome). Check with `objdump -h` that the section says `2**5`.
+The same holds for initialised data: dtk's `pad_*` objects in
+`auto_*_data` / `auto_*_rodata` units (`grep auto_ build/GNLJ82/config.json`)
+that are zero and end on a 32-byte boundary went away the same way on
+12-25 (KartItemRender, Terrain_FlagsToTypeId, G2DLoad, hw_dolphin's
+dspSlave; NamCamFlow's array was already aligned, only its split moved).
 
 ## Order of a unit's .rodata under `-inline deferred -rostr` (lane 1, 2026-12-25, DListUtil)
 
@@ -12193,6 +12228,9 @@ so literals come out in .text order; a literal inside a static inline is
 made at the first compiled use. File-scope objects come out where they are
 defined. So a pool "vectors, named strings, literals" is: initialised locals
 in the functions, the named strings defined after the last function, the
-rest as literals. A pointer into the pool passed around by hand (`messages
+rest as literals. An initialised local in a static inline gets its
+constant when the inline's definition is parsed (clCGameDN 12-25: moving
+the inline above a function swapped two .sbss2 initialisers); all-zero
+aggregates go to .sbss2. A pointer into the pool passed around by hand (`messages
 + 0x3c`) was the TU's own base register: functions that touch three or more
 of these objects address them from one register anyway.

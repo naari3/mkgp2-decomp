@@ -19,8 +19,8 @@ static inline int SelectCardMode(RoundResult *cfg) {
 
 clMnSystem::clMnSystem() : task(0), state(0) {
     RoundResult *cfg;
-    PcbLink_GetInstance();
-    clButtonLamp *d = PcbLink_GetInstance();
+    clButtonLamp_GetInstance();
+    clButtonLamp *d = clButtonLamp_GetInstance();
     d->enabled = 1;
     clMnSetting_GetInstance();
     cfg = RoundResult_GetInstance();
@@ -67,7 +67,7 @@ clMnSystem::~clMnSystem() {
         clStream_stop(BGM_SYS_SLT);
     }
     SpriteHandle_ResetAll();
-    PcbLink_Destroy();
+    clButtonLamp_Destroy();
     delete g_pInputState;
     g_pInputState = 0;
 }
@@ -107,7 +107,7 @@ void clMnSystem::Update() {
         state = 5;
     }
     UpdateScenes();
-    StatusOutput_Update(PcbLink_GetInstance());
+    StatusOutput_Update(clButtonLamp_GetInstance());
 }
 
 void clMnSystem::Draw() {

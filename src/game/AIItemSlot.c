@@ -1,7 +1,6 @@
 /* ---- AIItemSlot.c ---- */
-#include "game/types/AIItemSlot.h"
+#include "game/ThinkBoxCreate.h"
 
-extern AIItemSlot g_aiItemSlots[];
 
 int AIItemSlot_GetItemUse(int idx) { return g_aiItemSlots[idx].itemUse; }
 void AIItemSlot_SetItemUse(int idx, int v) { g_aiItemSlots[idx].itemUse = v; }
@@ -14,7 +13,6 @@ AIItemSlot *AIItemSlot_GetEntry(int idx) { return &g_aiItemSlots[idx]; }
 /* ---- AIItemSlot_SetPosition.c ---- */
 #include "game/types/AIItemSlot.h"
 
-extern AIItemSlot g_aiItemSlots[];
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 
 void AIItemSlot_SetPosition(int idx, const void *src) {
@@ -25,7 +23,6 @@ void AIItemSlot_SetPosition(int idx, const void *src) {
 #include "game/types/AIItemSlot.h"
 
 extern int g_tableVariant;
-extern AIItemSlot g_aiItemSlots[8];
 
 void AIItemSlot_UpdateAll(void) {
 }

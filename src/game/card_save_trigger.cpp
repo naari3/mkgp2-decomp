@@ -11,10 +11,7 @@ extern "C" {
 #include "game/BootDispatcher.h"
 
 
-extern unsigned char g_cardCmdBusy, g_cardCmdResult, g_cardSaveMode, g_cardSaveCleaning;
-extern unsigned char g_abortReceiptPending, g_cardEjected, g_receiptSkipHeader;
-extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
-extern int g_cardSaveStep, g_cardCmdSubStep, g_receiptErrorSource;
+extern int g_receiptErrorSource;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"
@@ -37,12 +34,12 @@ unsigned char card_save_trigger(unsigned char mode)
 {
     Sci2Card *card;
 
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -53,12 +50,12 @@ unsigned char card_save_trigger(unsigned char mode)
         g_playerData.update = 1;
         if (g_abortReceiptPending != 1) {
             g_cardSaveStartTick = OSGetTick();
-            g_cardPrintErrorCode = 0;
+            g_cardPrintErrorCode = CARDRW_PENDING;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;
             g_cardCmdRetriesLeft = 5;
             if (!ServiceLatch_CheckTriggered()) {
-                g_cardPrintErrorCode = 1;
+                g_cardPrintErrorCode = CARDRW_OK;
             } else {
                 g_cardEjected = 0;
                 g_cardCmdStep = 0;

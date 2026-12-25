@@ -9,10 +9,10 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
     unsigned char status1;
 
     if (!ServiceLatch_CheckTriggered()) {
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    if (g_cardPrintErrorCode != 0) {
+    if (g_cardPrintErrorCode != CARDRW_PENDING) {
         return 1;
     }
     card = Sci2Card_Singleton_Get();
@@ -25,7 +25,7 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
         if (Sci2Card_IsStatus3Zero(card) == 1) {
             if (Receipt_Advance() == 1) {
                 g_cardCmdBusy = 0;
-                g_cardPrintErrorCode = 1;
+                g_cardPrintErrorCode = CARDRW_OK;
                 g_cardReceiptRetry = 0;
                 return 1;
             }
@@ -42,11 +42,11 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, un
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = 5;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
     g_cardReceiptMode = mode;
-    g_cardPrintErrorCode = 0;
+    g_cardPrintErrorCode = CARDRW_PENDING;
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
     g_cardCmdRetriesLeft = 5;

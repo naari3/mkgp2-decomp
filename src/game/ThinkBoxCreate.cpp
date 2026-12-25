@@ -132,7 +132,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/clEnemyThink.h"
 extern "C"{
-extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
+extern int g_pseudoRandomCounter;
 #include "game/ThinkBoxCreate.h"
 extern void *g_aiCollisionMgr;
 struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
@@ -286,7 +286,7 @@ AISystem::~AISystem()
 
 /* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
 extern "C"{
-extern int g_cupId, g_roundIndex, g_totalLaps;
+extern int g_totalLaps;
 extern float GetBaseSpeedMin(clEnemyParam *, int, int);
 extern float GetBaseSpeedMax(clEnemyParam *, int, int);
 extern float *EnemyParam_GetKartSpeedScales(void);

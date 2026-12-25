@@ -1,4 +1,4 @@
-extern int g_cardRwSubState;
+#include "game/Sci2CardRW.h"
 
 int CardRW_GetSubState(void)
 {

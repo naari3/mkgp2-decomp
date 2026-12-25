@@ -188,7 +188,7 @@ extern "C" inline void CardRead_TickPing(CardRead *self) {
         }
         break;
     case 1:
-        if (Sci2Card_IsCardInReader() == 1 || Sci2Card_IsStatus1OneTwoThree(Sci2Card_Singleton_Get()) == 1) {
+        if (Sci2Card_IsCardInReader() == 1 || Sci2Card_IsCardInside(Sci2Card_Singleton_Get()) == 1) {
             ChoicePanel_Choose(self->panel.p, 0, 0);
             self->state = 2;
             Sci2Card_ResetRetryAndStatus();

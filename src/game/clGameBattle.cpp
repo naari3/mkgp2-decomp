@@ -578,7 +578,7 @@ extern unsigned char g_vsWaitingForReady;
 extern int g_finalRacePosition;
 extern float g_raceTimeRemaining;
 extern int g_vsSyncPhase;
-extern AIItemSlot g_aiItemSlots[];
+#include "game/ThinkBoxCreate.h"
 extern unsigned char g_vsFirstFrameDone;
 extern int g_currentLap;
 extern int g_totalLaps;

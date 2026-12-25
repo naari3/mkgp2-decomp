@@ -11,7 +11,6 @@ extern "C" {
 #include "game/clFloatCntScheduler.h"
 #include "game/ItemTables.h"
 int ReleaseResource(int id);
-extern int g_gameMode, g_cupId;
 }
 
 /* Original shared animation curves and child layout pool at 0x803E5878. */

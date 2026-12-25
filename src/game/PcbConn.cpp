@@ -21,8 +21,6 @@ const char *PcbConn_GetStateName(TCPConn *self)
 /* Observed receive fields only; no complete TCPConn layout is claimed. */
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
-extern unsigned int lbl_806DCF10;
-extern unsigned int lbl_806DCF14;
 extern int TCPConn_LogError(int result, int socket, const char *operation);
 extern void *memcpy(void *destination, const void *source, unsigned long length);
 extern void *memset(void *destination, int fill, unsigned long length);
@@ -66,30 +64,30 @@ static inline void TCPConn_FdSet(unsigned int *set, int socket)
     set[index] |= mask;
 }
 
-static inline unsigned char TCPConn_Readable(int socket)
+/* select() on one socket with a zero timeout; the receive and send paths
+ * share it (one zero initialiser in .sbss2). */
+static inline unsigned char TCPConn_SelectReady(int socket, int write)
 {
     unsigned int set[8];
-    RecvTimeout timeout;
+    RecvTimeout timeout = {0, 0};
     int result;
     unsigned char ready = 0;
-    timeout.seconds = lbl_806DCF10;
-    timeout.micros = lbl_806DCF14;
     if (socket < 0) return ready;
-    {
-        memset(set, 0, sizeof(set));
-        TCPConn_FdSet(set, socket);
-        result = acSelect(socket + 1, set, 0, 0, &timeout);
-        if (result < 0) {
-            TCPConn_LogError(result, socket, "select");
-            ready = 0;
-        } else if ((set[(unsigned int)socket >> 5] & TCPConn_SelectMask(1U << (socket & 31))) == 0) {
-            ready = 0;
-        } else {
-            ready = 1;
-        }
+    memset(set, 0, sizeof(set));
+    TCPConn_FdSet(set, socket);
+    result = write ? acSelect(socket + 1, 0, set, 0, &timeout) : acSelect(socket + 1, set, 0, 0, &timeout);
+    if (result < 0) {
+        TCPConn_LogError(result, socket, "select");
+        ready = 0;
+    } else if ((set[(unsigned int)socket >> 5] & TCPConn_SelectMask(1U << (socket & 31))) == 0) {
+        ready = 0;
+    } else {
+        ready = 1;
     }
     return ready;
 }
+
+static inline unsigned char TCPConn_Readable(int socket) { return TCPConn_SelectReady(socket, 0); }
 
 int TCPConn_PollRecv(TCPConn *self)
 {
@@ -233,28 +231,7 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 /* Only fields observed by the send path are modeled. */
 
 
-static inline unsigned char TCPConn_Writable(int socket)
-{
-    unsigned int set[8];
-    RecvTimeout timeout;
-    int result;
-    unsigned char ready = 0;
-    timeout.seconds = lbl_806DCF10;
-    timeout.micros = lbl_806DCF14;
-    if (socket < 0) return ready;
-    memset(set, 0, sizeof(set));
-    TCPConn_FdSet(set, socket);
-    result = acSelect(socket + 1, 0, set, 0, &timeout);
-    if (result < 0) {
-        TCPConn_LogError(result, socket, "select");
-        ready = 0;
-    } else if ((set[(unsigned int)socket >> 5] & TCPConn_SelectMask(1U << (socket & 31))) == 0) {
-        ready = 0;
-    } else {
-        ready = 1;
-    }
-    return ready;
-}
+static inline unsigned char TCPConn_Writable(int socket) { return TCPConn_SelectReady(socket, 1); }
 
 int TCPConn_PollSend(TCPConn *self)
 {

@@ -20,7 +20,7 @@ unsigned char Sci2Card_WaitResetComplete(void)
         g_cardUnpackStatus = 0;
         g_cardInReader = 1;
         g_cardCmdBusy = 0;
-        g_cardPrintErrorCode = 1;
+        g_cardPrintErrorCode = CARDRW_OK;
         g_cardReceiptRetry = 0;
         g_cardReceiptTestFlag = 0;
         g_backupData.receiptTest = 0;

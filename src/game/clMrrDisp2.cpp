@@ -254,7 +254,7 @@ draw:
 #include "game/types/clMrrFace.h"
 
 extern "C" {
-extern int g_gameMode, g_cupId, g_roundIndex;
+#include "game/clGame.h"
 
 }
 

@@ -110,6 +110,15 @@ SpecialFaceMesh_AddFace	clPlaneHitManager_AddFace
 ItemClass_GetFlagByte0	ItemClass_IsSelectable
 SetCardVolumeFlagByte	SetCardUse
 DrawEffect_SetFlagsByte	DrawEffect_SetVariant
+Sci2Card_IsStatus2Two	Sci2Card_IsWriteError
+Sci2Card_IsStatus2Three	Sci2Card_IsCardJam
+Sci2Card_IsStatus2Five	Sci2Card_IsPrinterError
+Sci2Card_IsStatus2A	Sci2Card_IsSystemError
+Sci2Card_IsStatus3Five	Sci2Card_IsCardEmpty
+Sci2Card_IsStatus2One	Sci2Card_IsCardUnusable
+Sci2Card_IsStatus1Zero	Sci2Card_IsNoCard
+Sci2Card_IsStatus1OneTwoThree	Sci2Card_IsCardInside
+Sci2Card_IsStatus1OneTwoThree_p12	Sci2Card_IsCardInside_p12
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -3267,6 +3276,10 @@ lbl_806D03A0	clJobRunner_RTTI_806D03A0
 lbl_806D09A8	clYTaskInterface_RTTI_806D09A8
 lbl_806D09B0	clMnTaskInterface_RTTI_806D09B0
 mapeffect_data_806CFAD0	clMapEffect_RTTI_806CFAD0
+PcbLink_GetInstance	clButtonLamp_GetInstance
+PcbLink_Destroy	clButtonLamp_Destroy
 ```
 2026-12-25 (lane 2): vtable renames (symbols.txt): clMenuInput_data_803FDF28 -> teSingleton_clMenuInput_vtable_803FDF28, CarObjectManager_vtable_803F7690 -> teSingleton_clCollPlayer_vtable_803F7690, lbl_804EE898 -> clCounterInterface_vtable_804EE898 (the classes their __vt__ keys in tools/extab_user_renames.json name).
 2026-12-25 (lane 1): DListUtil.c .rodata: the 0x3C-byte block DListUtil_rodata_80376F60 is five zero vectors again (a function-local static in DObj_ExtendBounds, four initialised locals in DObj_GetBoundingSphere; symbols lbl_80376F60..lbl_80376F90), DList_SetupVtxLayout's three messages are literals, and AdjustColorMObj_InitClass_rodata_80376FD8 is lbl_80376FD8 ("adjustment color mobj", 0x16 bytes) plus those literals. The four named strings are defined at the end of the file. CmdSize__Bounds no longer takes a base pointer. Three fakematch marks removed.
+2026-12-25 (lane 1): 32-byte aligned first objects own the zero padding before them, which was dtk pad objects: KartItemRender g_kartItemFlashImageDesc (.data from 0x803F776C), Terrain_FlagsToTypeId g_terrainTypeTable (0x8040F0E8), NamCamFlow g_namCamTexCoords (0x804E52B4, already aligned), G2DLoad kG2DPosColorVtxDesc (.rodata from 0x803BEDB0), hw_dolphin dspSlave (0x804F9150).
+2026-12-25 (lane 1): .sbss2 zero initialisers are locals again: NamCam.c's two timeouts (`NamCamTimeout tv = {0, 0};`, were g_namCamSendTimeout / g_namCamRecvTimeout), PcbConn.cpp's select timeout (TCPConn_Readable and TCPConn_Writable now share one inline TCPConn_SelectReady, so there is one initialiser, was lbl_806DCF10/14), clCGameDN.cpp's two XZ points (InStartZone moved above HandlePhysics, were lbl_806DCF60/68), clCSSceneAttract's GXColorB (was lbl_806DCF38). Their .sbss2 ranges are in splits.txt. extab_user_renames.json: the clRBSatellite global renames (clMapEffectParts RTTI, MemoryManager_TimedFree, lbl_80378078/88/9C, data_80491988_data_80495E80) dropped by the 07:35 extab fix are back.

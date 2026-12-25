@@ -178,7 +178,8 @@ void clCSSceneCourceAdj::Update() {
            12-25, still different: the index cast to unsigned, long or short,
            `g_adjCourse[g_adjCourseModels]`, one inline accessor (by value,
            by const reference, returning a pointer or a reference, taking
-           the table), a non-const entry or table, one-element rows. */
+           the table), a non-const entry or table, one-element rows.
+           12-25 (lane 1): g_adjCourse declared long, unsigned int or short. */
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;

@@ -2,7 +2,6 @@
 #include "game/types/PlayerData.h"
 
 #include "game/Sci2CardRW.h"
-extern unsigned char g_receiptSkipHeader;
 extern unsigned char g_cardRegisterWaitRw;
 
 /* 0x80092460: print the registration receipt after a card session.
@@ -32,7 +31,7 @@ void CardRegister_Session_Tick(void)
         g_cardRegisterWaitRw = 0;
     } else if (g_registerReceiptStep > 5) {
         if (Receipt_PollState() == 1) {
-            if (g_cardPrintErrorCode == 1) {
+            if (g_cardPrintErrorCode == CARDRW_OK) {
                 g_receiptErrorSource = 1;
             }
             g_registerReceiptStep = 0;

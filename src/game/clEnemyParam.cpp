@@ -321,7 +321,6 @@ typedef struct AILapRule {
     float bonus;
 } AILapRule;
 #include "game/AI_CalcLapSpeedBonus_pool.h"
-extern int g_roundIndex, g_cupId, g_gameMode, g_ccClass;
 /* `table` is a const pointer: the array passed for the common rules is then
  * converted at the call, which makes that copy read the bonus through an
  * index with the member offset added (`addi; lfsx`), as the target does. */

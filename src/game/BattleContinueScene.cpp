@@ -77,7 +77,7 @@ static inline clTimerDisp *ItemMsg_Get() {
 
 
 static inline void SetPcbMode(int mode) {
-    clButtonLamp *m = PcbLink_GetInstance();
+    clButtonLamp *m = clButtonLamp_GetInstance();
     m->mode[0] = mode;
 }
 

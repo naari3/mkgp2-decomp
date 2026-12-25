@@ -7,6 +7,7 @@
 extern "C" {
 #endif
 extern int g_cc150RaceCount;
+extern int g_pendingEnding;
 #ifdef __cplusplus
 }
 #endif

@@ -329,7 +329,9 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
      * reference, with a copy of its parameter), inline wrappers around
      * GetInputManager or InputMgr_GetPlayer (the result goes straight on),
      * a local for the manager, a second task local, the new object kept in
-     * a local before Add. */
+     * a local before Add. 12-25 (lane 1): int/long flips of the 10 names
+     * the function reaches, headers included (typeclimb.py, 1024 sets): no
+     * change. */
     int timer = (const volatile int &)self->timer;
     UiSE_TimeVoice(timer);
     bool finish = false;
@@ -420,7 +422,7 @@ void clEzNamCam2::Update() {
     clButtonLamp *sync;
     switch (self->state) {
     case 0:
-        sync = PcbLink_GetInstance();
+        sync = clButtonLamp_GetInstance();
         sync->mode[0] = 1;
         self->fade->Step();
         if (self->fade->Done()) self->state = 1;
@@ -429,7 +431,7 @@ void clEzNamCam2::Update() {
         NamCam_TickCountdown(self);
         break;
     case 2:
-        sync = PcbLink_GetInstance();
+        sync = clButtonLamp_GetInstance();
         sync->mode[0] = 4;
         self->fade->Step();
         if (self->fade->Done()) {
@@ -439,7 +441,7 @@ void clEzNamCam2::Update() {
         }
         break;
     case 3:
-        sync = PcbLink_GetInstance();
+        sync = clButtonLamp_GetInstance();
         sync->mode[0] = 0;
         if (self->timer > 0) --self->timer;
         if (input->IsPressed(0x2500) || self->timer <= 0) {

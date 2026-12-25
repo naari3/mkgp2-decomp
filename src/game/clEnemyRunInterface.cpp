@@ -211,7 +211,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* Native reconstruction. */
 
 extern "C" {
-extern int g_roundIndex, g_cupId;
 }
 /* The world matrix reset: zero and one are loaded once and stored. */
 static inline void smoothingReset(EnemyRunMatrix &matrix) {
@@ -296,7 +295,7 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
 /* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
 
 extern "C" {
-extern AIPairRecord g_aiPairRecords[8];
+#include "game/ThinkBoxCreate.h"
 extern struct clLineManager *g_courseData;
 extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
 float PseudoRandom_Next();
@@ -665,7 +664,6 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
 /* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
 extern "C" {
 #include "game/ThinkBoxCreate.h"
-extern AIPairRecord g_aiPairRecords[8];
 extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
 #include "game/PathManager.h"
 int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z, float maxDist);

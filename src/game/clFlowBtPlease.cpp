@@ -29,8 +29,6 @@ int Sprite_SetAnimParam(Sprite *, short key, const short value);
 #include "game/types/size_t.h"
 
 extern "C" {
-extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_characterId;
-extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 class clRankLog;
 
 #include "game/clGame.h"

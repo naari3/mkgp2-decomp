@@ -136,6 +136,27 @@ struct KCMatrix {
         for(int i=0;i<16;++i) (&m[0][0])[i]=out[i];
         return *this;
     }
+    /* The product by plain indexing. The cursor form above is for the first
+     * and the last product of KartController_Update, which take the first
+     * row from the caller's pointer. */
+    KCMatrix &operator*=(const KCMatrix &b) {
+        float out[16];
+        float *output=out;
+        const float *right=&b.m[0][0];
+        int n=0;
+        for (int i=0; i<4; ++i) {
+            for (int j=0; j<4; ++j) {
+                float v=m[i][0]*right[j];
+                v+=m[i][1]*right[4+j];
+                v+=m[i][2]*right[8+j];
+                v+=m[i][3]*right[12+j];
+                output[n+j]=v;
+            }
+            n+=4;
+        }
+        for (int i=0; i<16; ++i) (&m[0][0])[i]=out[i];
+        return *this;
+    }
 };
 extern "C" {
 extern class clShadowManager *g_shadowAreaMgr;
@@ -277,7 +298,14 @@ static inline void TransformRearPoint(const Vec &point, const KCMatrix &matrix,
 #ifdef __MWERKS__
     /* fakematch: expand one complete contact before the next. Each expansion
      * retains its own row cursor until the backend merges coefficient loads.
-     * Natural: transform the point with the four rows of this affine matrix. */
+     * Natural: transform the point with the four rows of this affine matrix.
+     * 12-25: about 800 forms of this and of the two ground queries below
+     * together (point by reference, pointer, value or component; matrix by
+     * row, pointer or flat; six ways to store the result; the two points as
+     * an array or not; the query in a helper with or without its own ground
+     * and color): 90 lines without this loop, 46 without the one below, 96
+     * at best without both. A helper with its own ground and color takes 8
+     * more bytes of stack for the second call. */
     for (int offset = 0; offset < 1; ++offset) {
 #else
     {
@@ -342,55 +370,19 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     ItemEffectBus_SnapshotAndFullReset(bus);
     self->Collide((KartDriver *)self->run.p->GetCollisionKartIdx());
     KCMatrix mat;
-    const float *baseRow=&mat.m[0][0];
+    KCMatrix *world = &mat;
+    const float *baseRow = world->m[0];
     {
-        KCMatrix *rhs = (KCMatrix *)self->steering.p->GetRotMatrix();
-        const float *row = baseRow;
-        mat.multiply<const float *&>(*rhs, row);
+        KCMatrix *rhs = (KCMatrix *)self->steering->GetRotMatrix();
+        const float *row = world->m[0];
+        world->multiply<const float *&>(*rhs, row);
     }
-    {
-        KCMatrix *rhs = (KCMatrix *)self->aux.p->GetMatrix();
-#ifdef __MWERKS__
-        /* fakematch: OR has the scheduling rank of ADDI and encodes as MR here.
-         * Natural: copy the retained first row after the matrix getter.
-         * 12-24: the target issues `li r6; li r0; mr r5, r6; mr r8, r29;
-         * addi r7` in all three blocks. In the first block the plain copy
-         * gives that because the compiler has propagated `&mat.m[0][0]`
-         * into it: before allocation it is `ADDI row, r1, mat`, and the
-         * block's value numbering then turns it into a copy of baseRow
-         * (whose ADDI is in the same block), in the ADDI's place. Here and
-         * in the third block baseRow's ADDI is in another block: a plain
-         * copy is a real MR and is issued first (`mr r8, r29; addi r7;
-         * mr r5, r6`, 3 lines each), and `&mat.m[0][0]`, `mat.m[0]` or
-         * `(const float *)&mat` stay `addi r8, r1, 0x230` (1 line each,
-         * in the right place). Also tried: `baseRow + 0`, `&baseRow[0]`, a
-         * reference to baseRow (3 lines each); the last multiply by value
-         * or through a copy as well (one instruction longer); multiply as
-         * a plain member that reads its own rows, called on `mat` (every
-         * block recomputes the address, 572 lines of registers) or
-         * through a `KCMatrix *` local (the first block matches, then the
-         * same 3 lines per block). */
-        const float *row = (const float *)((size_t)baseRow | (size_t)(const void *)baseRow);
-#else
-        const float *row = baseRow;
-#endif
-        mat.multiply<const float *&>(*rhs, row);
-    }
-    {
-        KCMatrix *rhs = PhysicsState_GetOrientMatrixPtr(self->run.p);
-#ifdef __MWERKS__
-        /* fakematch: OR has the scheduling rank of ADDI and encodes as MR here.
-         * Natural: copy the retained first row after the matrix getter. */
-        const float *row = (const float *)((size_t)(const char *)baseRow | (size_t)baseRow);
-#else
-        const float *row = baseRow;
-#endif
-        mat.multiply<const float *&>(*rhs, row);
-    }
+    *world *= *(KCMatrix *)self->aux->GetMatrix();
+    *world *= *PhysicsState_GetOrientMatrixPtr(self->run.get());
     AIPosition *pos=PhysicsState_GetPositionPtr(self->run.p);
     self->position.x=pos->x; self->position.y=pos->y; self->position.z=pos->z;
     mat.setTranslation(self->position);
-    mat.multiply<const float *&>(*(KCMatrix *)self->steering.p->GetTransMatrix(),baseRow);
+    world->multiply<const float *&>(*(KCMatrix *)self->steering->GetTransMatrix(),baseRow);
     KCMatrix scaled;
     for (int i = 0; i < 3; ++i) {
         scaled.m[i][i] = 1.2f;

@@ -12,7 +12,7 @@
 #include "musyx/aramdma.h"
 #include "musyx/sal.h"
 /* this TU owns .data 0x804F9160..0x804FB020: the DSP slave image */
-char dspSlave[0x1EC0] = {
+char dspSlave[0x1EC0] __attribute__((aligned(32))) = {
     0x00, 0x00, 0x00, 0x00, 0x02, 0x9F, 0x0E, 0x71, 0x02, 0x9F, 0x0E, 0x80, 0x02, 0x9F, 0x0E, 0x9C,
     0x02, 0x9F, 0x0E, 0xBC, 0x02, 0x9F, 0x0E, 0xC2, 0x02, 0x9F, 0x0E, 0xF4, 0x02, 0x9F, 0x0E, 0xFA,
     0x13, 0x02, 0x13, 0x03, 0x12, 0x04, 0x13, 0x05, 0x13, 0x06, 0x8E, 0x00, 0x8C, 0x00, 0x8B, 0x00,
@@ -512,8 +512,6 @@ static DSPTaskInfo dsp_task ATTRIBUTE_ALIGN(32);
 static u16 dram_image[4096] ATTRIBUTE_ALIGN(32);
 
 #if MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 0) || MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 2)
-extern u8 *aramBase;
-extern u32 aramSize;
 /* Tentative definitions: a C unit emits them last, in reverse order. */
 static SND_SOME_CALLBACK userCallback;
 static u8 salAIBufferIndex;
@@ -723,7 +721,5 @@ void hwIRQEnterCritical() { OSDisableInterrupts(); }
 void hwIRQLeaveCritical() { OSEnableInterrupts(); }
 
 #if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 0) && MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 2)
-extern u32 aramSize;
-extern u8 *aramBase;
 #endif
 #endif
