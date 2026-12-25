@@ -266,6 +266,29 @@ include moved the unit's @N: when extab_renumber says stale with 0 RISKY,
   ServiceButtonPrivate.h, StrPcbLifetimePrivate.h, acLib_private.h) make
   mem_fns.h ambiguous on the host in C++ units that include both.
 
+Lane 2, 12-25 16:50Z, 0x800D0000..0x80140000: no hand-written prototype or
+data extern without a reason is left there (461 at 15:40Z). How:
+- Caller-view switches in the owner headers: Item.h `ITEM_PROBE_BY_VALUE`,
+  `ITEM_BEND_BY_VALUE`, `ITEM_RENDER_BY_VALUE`, `ITEM_LOCALY0_BY_VALUE`,
+  `ITEM_NEAREST_BY_VALUE`; SpriteSlot.h `SPRITESLOT_TRANSFORM_BY_VALUE`;
+  SoundMgr_SE.h `SOUNDMGR_PLAYSE_POS_PTR`. A unit that wraps such a call for
+  the host (`Foo_ByValue`, port_abi.md) defines the switch under
+  `__MWERKS__` only, and includes the header ahead of any game/byvalue/*.h
+  (their macros rename the header's names).
+- New shared headers: baselib/state.h, baselib/debug.h (`__assert`),
+  game/types/str_fns.h (sprintf, strlen); cobj.h and fobj.h gained the
+  functions game units called.
+- Calls that passed `&v.x` or `(float *)&v` where Item.h takes `Vec *` now
+  pass `&v` (same image).
+- Removing a local prototype from a C unit without the header in place
+  still builds (implicit declaration) and can even keep the image when the
+  function returns int: check that the header is included above the first
+  call, not only the SHA.
+- What stays has a comment saying why: by-value MWCC views of pointer
+  definitions, scalar-type views whose definition types change the code
+  (SpriteHandle's ResourceTable_* tried), owner headers that do not build
+  the same (each pair tried with owner_header.py use --any/--loose/strict).
+
 ## mkgp2-pc patches made unnecessary from here (lane 3, 12-24)
 
 Checked against mkgp2-pc main 231c321c0 (44 files in `port/patches/`). The
