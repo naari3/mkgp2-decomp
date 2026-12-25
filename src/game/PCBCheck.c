@@ -1321,7 +1321,7 @@ PcbLinkSlot *PcbSlot_GetByIndex(int index)
     return &g_pcbLinkSlots[index];
 }
 
-unsigned int PcbSlot_GetSceneByIndex(int index)
+int PcbSlot_GetSceneByIndex(int index)
 {
     if (index < 0 || index >= 4) return 0;
     return PCB_HDR_SCENE(g_pcbLinkSlots[index].hdr.word);

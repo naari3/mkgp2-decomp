@@ -33,7 +33,7 @@ int ResetIOPorts(void);
  * PcbLinkSlot * (types/PcbLinkSlot.h) and defines PCBCHECK_OWNER. */
 unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 #endif
-unsigned int PcbSlot_GetSceneByIndex(int pcbIdx);
+int PcbSlot_GetSceneByIndex(int pcbIdx);
 #ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */
 unsigned char PcbSlot_IsReadyByIndex(int);
 #endif

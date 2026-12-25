@@ -15,12 +15,7 @@
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 
-extern "C" {
-/* PCBCheck.c functions; PCBCheck.h declares PcbSlot_GetSceneByIndex unsigned, see below */
-unsigned char *PcbSyncTable_Ptr(void);
-int PcbSlot_GetSceneByIndex(int slot); /* not PCBCheck.h's unsigned int: the compares below are signed (cmpwi) in the target */
-
-}
+#include "game/PCBCheck.h"
 
 /* Value of sprite key 0x157A per icon state. */
 extern "C" const int g_contPlayerIconKeyByState[4] = {
