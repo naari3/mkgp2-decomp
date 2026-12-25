@@ -7533,6 +7533,10 @@ forms:
   cursor as the return value of the copy function, the lane as
   `secondary.p->Clear()` because `secondary->Clear()` would create it in
   step 2 as well.
+- Same day, RRPathFollower::CalcDistance (RivalRun): 5000 forms had stopped at
+  18 lines. The trace showed that the running minimum of the first search has
+  to be created after the position of the second one, that is one inline
+  level deeper: `bestDist = RR_KeepNearer(i, dist, best, bestDist)`, 0 lines.
 - The pragma itself was a sign of this: with everything in one big inline
   all values are locals of one function and their declaration order can be
   chosen freely.

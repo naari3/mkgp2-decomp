@@ -3355,3 +3355,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (fable): VolumeCalibration.cpp: clCab::steerMin/steerMax/accelMin/accelMax/brakeMin/brakeMax -> steerRange and pedalRange[2] (CalibrationRange {min, max, Track()}); Update no longer needs #pragma scheduling 603.
 2026-12-25 (fable): clCSResultChallenge.cpp: HudResSet::Update/AnimResult/AnimExtra are inline (still functions of their own); new members HudResSet::SetScale(first, end, scale) and SetColor(first, end, color); HudRes_SetColor and the unused HudTexts_SetColor are gone.
 2026-12-25 (fable): car.cpp: CmuStateBody, CmuUpright and CmuRotateByAxis are gone; their code is in ItemStateBlock::GetCurItemId/CancelCurItem/UpdateCurItem, Car_StartItemHit, Car_ApplyWaitingItem, CmuMtxCopyPrevious and MainUpdate itself (no inline_max_size pragma).
+2026-12-25 (fable): RivalRun.cpp: RR_FindNearestFrom is RR_FindNearestTo (no start distance parameter), its comparison step is RR_KeepNearer.
