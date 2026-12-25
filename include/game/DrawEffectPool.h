@@ -9,11 +9,7 @@ extern DrawEffect g_drawEffectSlots[0x200];
  * draw with. */
 #include "game/types/CameraView.h"
 extern CameraView g_drawEffectCamera;
-#ifdef __MWERKS__
-extern void *memset(void *, int, unsigned long);
-#else
-extern void *memset(void *, int, __SIZE_TYPE__);
-#endif
+#include "game/types/mem_fns.h"
 
 static inline int DrawEffect_AllocSlot(void)
 {
