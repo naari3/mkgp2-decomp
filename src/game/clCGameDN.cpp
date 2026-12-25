@@ -831,6 +831,9 @@ static inline clDrawManager *GetDrawMan() {
     return SINGLETON_INSTANCE(g_drawManager);
 }
 
+static inline clScreenEffect *GetTransition() {
+    return SINGLETON_INSTANCE(g_screenEffect);
+}
 
 static inline clItemBoxManager *GetItemBoxMan() {
     return SINGLETON_INSTANCE(g_itemBoxManager);
@@ -871,8 +874,8 @@ void clCGameDN::Draw() {
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
             env->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(getTransition(), 2);
-            TransitionEffect_RenderPass(getTransition(), 4);
+            TransitionEffect_RenderPass(GetTransition(), 2);
+            TransitionEffect_RenderPass(GetTransition(), 4);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
@@ -890,7 +893,7 @@ void clCGameDN::Draw() {
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(getTransition(), 1);
+        TransitionEffect_RenderPass(GetTransition(), 1);
         HSD_StateInvalidate(0x7F);
     }
 }

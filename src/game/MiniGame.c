@@ -302,12 +302,12 @@ const float g_mgCourseDN[6] = {
 
 /* .data 0x8048DAA8..0x8048E138 */
 const float *g_miniGameCardCourseData[8][3][2] = {
-    g_mgCardMR_cc0h0,
-    g_mgCardMR_cc0h1,
-    g_mgCardMR_cc1h0,
-    g_mgCardMR_cc1h1,
-    g_mgCardMR_cc2h0,
-    g_mgCardMR_cc2h1,
+    (const float *)&g_mgCardMR_cc0h0,
+    (const float *)&g_mgCardMR_cc0h1,
+    (const float *)&g_mgCardMR_cc1h0,
+    (const float *)&g_mgCardMR_cc1h1,
+    (const float *)&g_mgCardMR_cc2h0,
+    (const float *)&g_mgCardMR_cc2h1,
     (const float *)&g_mgCardDK[0],
     (const float *)&g_mgCardDK[1],
     (const float *)&g_mgCardDK[2],
