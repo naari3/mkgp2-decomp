@@ -244,7 +244,7 @@ void clWater::Update() {
     WaterGroup *g;
     WaterItem *e;
 
-    if (type == 8) {
+    if (type == CUP_DN) {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
             m = KartDriver_GetKartRootMtx(kart);
             inside = 1;
@@ -271,7 +271,7 @@ void clWater::Update() {
 void clWater::Draw() {
     WaterGroup *g;
     WaterItem *it;
-    if (type == 8) {
+    if (type == CUP_DN) {
         if (inside == 1) {
             return;
         }
