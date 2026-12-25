@@ -513,7 +513,7 @@ int clFlowBtPlease::Update() {
  * file from the bottom up, automatic inlining expands it twice and the
  * linker drops its own copy. The name is ours. */
 static int WaitSync(clFlowBtPlease *self) {
-    SetSyncTarget(0x28);
+    SetSyncTarget(FLOW_BT_PLEASE + 1); /* the wait after this step's own one */
     ++self->timer;
     if (IsSyncReached() && self->phase == 0) {
         self->phase = 1;
