@@ -171,8 +171,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x49);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.flag = 1;
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouTripleChild_TickActive(self, sub);
@@ -305,8 +304,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             posCopy4 = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             &posCopy4, &velCopy);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[2] = 5;
+            Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         }
         if (hit == 1) {
@@ -384,7 +382,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         pitch = Item_ProbeForwardGroundPitch(&posCopy, self->rotation.y, 5.0f, rise);
         self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
         if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             sub->fx = DrawEffect_SpawnDirect(EffectVfx7F_PulseFan_Tick);
             self->subStep = self->subStep + 1;
         }
@@ -438,7 +436,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
             Vec3_Copy(&sub->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
         }
         self->step = self->step + 1;
         break;

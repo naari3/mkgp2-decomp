@@ -231,10 +231,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     Vec3_Scale(0.9f, &self->velocity, &self->velocity);
     if (sub->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-        }
+        Item_FadeOut(self, 0.05f);
     }
 }
 
@@ -276,8 +273,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
                 Item_NextStep(self);
                 break;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 12));
@@ -326,8 +322,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
@@ -342,7 +337,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             if ((int)self->hitSource == 1) {
                 Item_React(self, 4);
             } else {
@@ -352,7 +347,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 7);
             return;
         }
@@ -392,8 +387,7 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x2B);
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_GrabAndArc_Sub(self, sub);
         break;

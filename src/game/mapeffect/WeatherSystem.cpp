@@ -30,7 +30,7 @@ extern int clStream_setVolume(unsigned int id, unsigned char vol);
 extern unsigned char ClSound_PlayBgmStream(int, int);
 extern void clStream_fade(int, int);
 
-extern unsigned int g_cupId;
+#include "game/clGame.h"
 unsigned char g_weatherSystemInitialized = 1;
 WeatherSystem *g_weatherSystem;
 /* the two BGM streams of each cup */

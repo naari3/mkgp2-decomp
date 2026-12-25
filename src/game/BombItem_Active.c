@@ -75,8 +75,7 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &work->anchor);
-        work->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &work->anchor, &work->timers[0], 30);
         item->step++;
         /* fall through */
     case ITEM_STEP_RUN:
@@ -150,14 +149,10 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                Item_DetachAndLaunch(self, 1.0f, 0.0f, 0);
-                Item_NextStep(self);
+                Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;
@@ -196,8 +191,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (hit == 3 && self->subStep == 1) {
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                Item_FaceVelocityOffTrack(self);
-                w->timers[1] = 5;
+                Item_FlyFreeFor(self, &w->timers[1], 5);
                 break;
             }
             if (hit == 1) {
@@ -233,7 +227,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &bounced)) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
-                    GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                    Item_Stop(self);
                     SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
                     if (self->subStep == 1) {
                         self->subStep = 2;
@@ -269,8 +263,7 @@ void BombItem_Update(ItemObject *item)
         work->active = 1;
         SpriteSlot_InitNonLoop(&item->sprite, 0x4D);
         item->sprite.flags = 4;
-        item->hitPriority = 3;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 3);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         BombItem_TickActive(item, (BombWork *)work);

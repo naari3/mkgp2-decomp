@@ -992,7 +992,14 @@ static inline void RestoreAnimationState(clNormal3D *self) {
  * new range (TEMPNEW @1385 from SplitOffRange), one more value that takes a
  * saved register (r26) and shifts the rest. No spill costs either way, so
  * not the merged-copy case of thread_tips. A natural form would have to
- * keep one live range across both loops. */
+ * keep one live range across both loops.
+ * 12-25: with plain helpers (request, animate, clear, restore with the index
+ * passed by reference, convert; no JointAnimationPass, no byte offsets)
+ * every instruction is right without the pragma and 32 lines of register
+ * numbers are left: restore index and offset r28/r30 for r30/r28, the second
+ * request one register lower, the convert index r27 for r29 (about 6000
+ * forms, tools/helpers/formclimb.py). As a file setting only
+ * ObjectTree_BlendOrCopy, plain code, objects. */
 #pragma push
 #pragma opt_lifetimes off
 extern "C" int clNormal3D_Exec(clNormal3D *self)

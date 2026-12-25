@@ -313,7 +313,7 @@ extern unsigned char g_lakituDropStarted;
 #include "game/clObjCollChecker.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/clGameMain.h"
-extern unsigned int g_ezTopUseMenuSystem;
+#include "game/clEzTop.h"
 extern class clShadowManager *g_shadowAreaMgr;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E8;
@@ -2883,7 +2883,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
       engineVolume(0.78f), postFxU(lbl_806D26EC), postFxV(lbl_806D26EC)
 {
     if (isPlayer == 1 && keepWheelState == 0) {
-        if (*(unsigned char *)&g_ezTopUseMenuSystem == 0) {
+        if (g_ezTopUseMenuSystem == 0) {
             StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
             StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         }

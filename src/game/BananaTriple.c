@@ -114,7 +114,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
             item->subStep = 0;
         } else {
             Vec3_Copy(&state->delta, &item->velocity);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &root);
             item->step = 2;
             item->subStep = 0;
@@ -367,8 +367,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 Item_NextStep(self);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;
@@ -443,8 +442,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 w->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
-                Item_FaceVelocityOffTrack(self);
-                w->timers[2] = 5;
+                Item_FlyFreeFor(self, &w->timers[2], 5);
                 break;
             }
             Item_HitOffKeepTarget(self, &w->target);
@@ -520,7 +518,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                     ItemHitRegistry_AddEntry(self);
                 }
                 BananaTriple_SetIdleAnim(self);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
             }
             pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
             self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, pitch, 0.087266445f);

@@ -32,7 +32,6 @@ struct InputManager;
 void SetSyncTarget(int);
 unsigned char PCBComm_ConfirmHostLobby();
 int SetTimerModeEnabled(int);
-extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"

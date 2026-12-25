@@ -1734,13 +1734,8 @@ extern unsigned char g_testModeActive;
 }
 #include "game/types/DisplayContext.h"
 #include "game/types/Sprite.h"
-struct InputState {
-    virtual void vShutdown(int mode);
-};
 #include "game/types/clTestMode.h"
-extern "C"{
-extern InputState *g_pInputState;
-}
+#include "game/MenuInput.h"
 
 
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner". */
@@ -1789,9 +1784,7 @@ clTestMode::clTestMode(int pageId_)
         this->openedByExtra = 1;
         UI_PageDispatcher((TestPage *)this, 0);
         Backup_PublishShadowCopy_Inline();
-        if (g_pInputState) {
-            g_pInputState->vShutdown(1);
-        }
+        delete g_pInputState;
         g_pInputState = 0;
         StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
     }

@@ -27,8 +27,7 @@ static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 30;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -61,7 +60,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
             if (self->position.y < groundY) {
                 self->rotation.x = 1.570796f;
                 self->position.y = 1.0f + groundY;
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 self->step++;
             }
         } else {
@@ -225,8 +224,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         w->approach = 0;
         Item_ComputeYawRelativeApproach_ByValue(&self->velocity, ItemTracker_GetTargetKart(self),
                                         self->position, self->velocity);
-        Item_FaceVelocityOffTrack(self);
-        w->timers[1] = 5;
+        Item_FlyFreeFor(self, &w->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -305,8 +303,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                         &localPos, &localVel);
-        Item_FaceVelocityOffTrack(self);
-        sub->timers[1] = 5;
+        Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -442,8 +439,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x92);
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {

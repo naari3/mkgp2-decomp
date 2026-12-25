@@ -213,7 +213,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
             Mtx44_GetTranslation_RowMajor(&initialRoot, KartDriver_GetKartRootMtx(state->driver));
             Vec3_Subtract_DestFirst(&state->offset, &item->position, &initialRoot);
             Vec3_Copy(&state->delta, &item->velocity);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
         }
         item->step++;
         break;
@@ -278,8 +278,7 @@ static inline void DeflectSpeaker(ItemObject *item, ItemWorkCommon *state)
     vel = item->velocity;
     pos = item->position;
     Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &pos, &vel);
-    Item_FaceVelocityOffTrack(item);
-    state->timers[1] = 5;
+    Item_FlyFreeFor(item, &state->timers[1], 5);
 }
 
 static inline void PlayImpactSound(ItemObject *item)
@@ -311,14 +310,10 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             else item->sprite.animated = 1;
             switch (state->launch) {
             case 1:
-                item->sprite.animated = 1;
-                state->launch = 0;
-                Item_DetachAndLaunch(item, 5.0f, 0.0f, &state->anchor);
-                Item_NextStep(item);
+                Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
             case 2:
-                state->launch = 0;
-                Item_Finish(item);
+                Item_Discard(item, &state->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
@@ -425,8 +420,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x40);
         item->sprite.flags = 4;
-        item->hitPriority = 3;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         OnchiSpeaker_State1_Held(item, (void *)state);
         break;

@@ -342,8 +342,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             localPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                             (float *)&localPos, (float *)&localVel);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
@@ -405,8 +404,7 @@ void ShellItem_Update(ItemObject *self)
             SpriteSlot_InitNonLoop(&self->sprite, 0x17);
             break;
         }
-        self->hitPriority = 2;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 2);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         ShellItem_TickActive(self, sub);

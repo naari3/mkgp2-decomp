@@ -14,7 +14,6 @@
 
 extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
-extern InputState *g_pInputState;
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/clGame.h"
@@ -28,7 +27,6 @@ static inline float interpolate(float start, float end, int frame, float duratio
 static inline int selection(const clFlowClass *self) { return self->selection; }
 #include "game/SpritePosInline.h"
 extern "C" {
-extern InputState *g_pInputState;
 #include "game/SpriteHandle.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"

@@ -160,8 +160,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &context->anchor);
-        context->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
         ++item->step;
         break;
     case ITEM_STEP_RUN: break;
@@ -209,7 +208,7 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
             context->anchor.y = 0.0f;
         float reciprocal = 1.0f / Vec3_Magnitude_Wrapper(&context->anchor);
         Vec3_Scale(5.0f * reciprocal, &context->anchor, &context->anchor);
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(item);
         context->timers[0] = 30;
         item->sprite.castShadow = 0;
         ++item->step;
@@ -261,7 +260,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
             Mtx44_GetTranslation_RowMajor(&initialKartPosition, KartDriver_GetKartRootMtx(context->target));
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialKartPosition);
             Vec3_Copy(&context->vel, &item->velocity);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
         }
         ++item->step;
         break;
@@ -529,8 +528,7 @@ void GabyouItem_Tick(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x51);
-        item->hitPriority = 2;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
         GabyouItem_FlightAndLockOnTick(item, context);
         break;

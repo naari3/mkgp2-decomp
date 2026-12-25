@@ -10,7 +10,7 @@
 extern "C" {
 extern const char lbl_80369C94[], lbl_80369CCC[];
 extern struct clScreenEffect *g_screenEffect;
-extern clLineManager *g_courseData[2];
+#include "game/PathCursor.h"
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
 void SceneFlow_SetPlayDemoActive(unsigned char);

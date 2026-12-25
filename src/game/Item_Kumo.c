@@ -124,7 +124,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern void Effect_Res5F_Init(struct DrawEffect *);
 extern void Effect_Res7Eor62_Variant_Init(struct DrawEffect *);
 
-extern CameraView g_drawEffectCamera;
 
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits)
@@ -488,14 +487,10 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->offset);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->offset);
                 break;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->offset, KartDriver_GetJointByIdx(sub->driver, 0xC));
@@ -556,8 +551,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->approach = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[1] = 5;
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case 5:
             ItemTracker_SetTrackPhase(self, 1);
@@ -569,7 +563,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         if ((signed char)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(self);
                 Item_React(self, 4);
                 return;
             }
@@ -578,7 +572,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         }
         if (Item_CheckWallCollision(self, 0, 0)) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Item_React(self, 7);
             return;
         }
@@ -626,8 +620,7 @@ void Item_Tick_Kumo(ItemObject *self)
             break;
         }
         self->sprite.flags = 4;
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
         break;

@@ -5,6 +5,10 @@
 #include "game/types/DrawEffect.h"
 
 extern DrawEffect g_drawEffectSlots[0x200];
+/* The camera the pool builds each frame (DrawEffectPool.cpp) and the effects
+ * draw with. */
+#include "game/types/CameraView.h"
+extern CameraView g_drawEffectCamera;
 #ifdef __MWERKS__
 extern void *memset(void *, int, unsigned long);
 #else

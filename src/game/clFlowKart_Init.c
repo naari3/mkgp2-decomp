@@ -59,7 +59,6 @@ static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 
 extern "C" {
 #include "game/clGame.h"
-extern InputState* g_pInputState;
 extern PlayerData g_playerData;
 #include "game/SpriteHandle.h"
 void PSMTXScale(float*, float, float, float);

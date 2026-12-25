@@ -229,8 +229,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 self->subStep = 0;
                 return;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,
@@ -283,8 +282,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
-            Item_FaceVelocityOffTrack(self);
-            sub->timers[2] = 5;
+            Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
@@ -382,8 +380,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, JOBJ_HIDDEN, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         state->u00.matrixEnabled = 1;
-        item->hitPriority = 4;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:
         TaruItem_Tick_HeldAndHoming_25(item, state);
         break;

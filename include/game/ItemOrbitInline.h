@@ -24,6 +24,14 @@ static inline void Item_BeginOrbitHitter(ItemObject *item, Vec *anchor)
     Vec3_Subtract_DestFirst(anchor, &item->position, &item->hitBy->position);
 }
 
+/* Begin circling back round the hitter for `frames` frames, counted down
+ * in `*timer`. */
+static inline void Item_BeginOrbitHitterFor(ItemObject *item, Vec *anchor, unsigned int *timer, unsigned int frames)
+{
+    Item_BeginOrbitHitter(item, anchor);
+    *timer = frames;
+}
+
 /* Stop the item, hide its shadow and start its way back to the owner's
  * hand: no progress yet, at the item's present scale. */
 static inline void Item_BeginReturnToOwner(ItemObject *item, float *tether, float *tetherScale)

@@ -43,10 +43,8 @@ typedef clCSPartsTARanking RankPanel;
 extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"
-extern int g_reverseRoundFlag;
+#include "game/clGame.h"
 extern const float kTaRankingSlideX[2][3];
-extern int g_cupId;
-extern int g_longRoundFlag;
 class clRankLog;
 extern const short kTaRankingCourseAnims[][2];
 

@@ -156,8 +156,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 item->subStep = 0;
                 break;
             case 2:
-                context->launch = 0;
-                Item_Finish(item);
+                Item_Discard(item, &context->launch);
                 break;
             }
             break;
@@ -201,8 +200,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
                     ItemTracker_GetTargetKart(item), item->position, item->velocity);
-                Item_FaceVelocityOffTrack(item);
-                context->timers[1] = 5;
+                Item_FlyFreeFor(item, &context->timers[1], 5);
                 break;
             } else {
                 if (collision == 1)
@@ -236,7 +234,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                     SoundMgr_PlaySE_Positional(0xAA, item->position, 0);
                     item->subStep = 2;
                 }
-                GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(item);
                 groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
                 item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, 0.087266445f);
                 lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
@@ -280,8 +278,7 @@ void GabyouItem_Update(ItemObject *item)
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_m_block_joint", JOBJ_HIDDEN, 0);
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
         }
-        item->hitPriority = 4;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 4);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouItem_TickActive(item, context);

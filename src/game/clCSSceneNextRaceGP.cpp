@@ -18,7 +18,6 @@ void operator delete(void *p) throw();
 class clRankLog;
 
 extern "C" {
-extern InputState *g_pInputState;
 #include "game/RoundResult.h"
 #include "game/FlowPanel.h"
 #include "game/PlayStats.h"

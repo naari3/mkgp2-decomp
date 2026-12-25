@@ -541,8 +541,8 @@ clGameBattle::~clGameBattle() {
         CourseBgm_Free();
         SceneDrawList_Reset();
         ProcessSystemTick("effect autorun light free!");
-        delete g_courseData[0];
-        g_courseData[0] = 0;
+        delete g_courseData;
+        g_courseData = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         SetCourseScene3D(0);

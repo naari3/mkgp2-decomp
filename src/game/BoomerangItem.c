@@ -259,8 +259,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 Item_NextStep(self);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;
@@ -308,7 +307,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 if (landed != 0) {
                     SoundMgr_PlaySE_Positional(0xAA, self->position, 0);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 1);
-                    GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                    Item_Stop(self);
                     Item_NextStep(self);
                 }
             } else {

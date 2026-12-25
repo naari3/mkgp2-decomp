@@ -91,7 +91,6 @@ extern PlayerData g_playerData;
  * RefillItem a fresh read that keeps the selection stores in order. */
 extern long g_characterId;
 extern unsigned char g_roundItemChoices[3];
-extern InputState *g_pInputState;
 clTimerDisp *g_flowCardFader;
 #include "game/ItemTables.h"
 unsigned char ItemUnlock_Contains(int);

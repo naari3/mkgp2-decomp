@@ -31,7 +31,6 @@ extern "C" {
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };
 extern "C" {
-extern CameraView g_drawEffectCamera;
 #include "game/ItemAlias.h"
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
@@ -69,8 +68,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(item, &context->anchor);
-        context->timers[0] = 30;
+        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
         ++item->step;
         break;
     case ITEM_STEP_RUN: break;
@@ -199,7 +197,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         else context->timers[1] = 0;
         if ((int)item->mode == 5) item->velocity.y = 0.0f;
         if (context->target) {
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             Mtx44_GetTranslation_RowMajor(&initialTranslation, KartDriver_GetKartRootMtx(context->target));
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialTranslation);
             GetSpawnPosition(&context->vel, 0.0f, 2.0f, 0.0f);
@@ -376,8 +374,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             RaceVoice_OnItemResult3(context->driver, ItemTracker_GetTargetKart(item));
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
-            Item_FaceVelocityOffTrack(item);
-            context->timers[2] = 5;
+            Item_FlyFreeFor(item, &context->timers[2], 5);
             break;
         }
         case 5: ItemTracker_SetTrackPhase(item, 1); break;
@@ -386,7 +383,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             if ((int)item->hitSource == 1) {
-                GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+                Item_Stop(item);
                 Recover(item, 4);
                 return;
             }
@@ -395,7 +392,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         }
         if (Item_CheckWallCollision(item, 0, 0)) {
             Item_HitOff(item);
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             Recover(item, 7);
             return;
         }
@@ -427,7 +424,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
         };
         switch (item->subStep) {
         case 0: {
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             context->u14.t = 0.0f;
@@ -625,8 +622,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             if (context->effect) Effect_TwoChild_Res3C_3D_Init(context->effect);
             break;
         }
-        item->hitPriority = 3;
-        Item_StartActive(item);
+        Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         GabyouItem_Tick_HeldAndHoming_2Eto31(item, context);
         break;

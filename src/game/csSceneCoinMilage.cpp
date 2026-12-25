@@ -85,7 +85,7 @@ struct Int5 {
 #include "game/ItemDisplay.h"
 
 extern "C" {
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 extern PlayerData g_playerData;
 #include "game/types/FlashFx.h"
 int rand(void);

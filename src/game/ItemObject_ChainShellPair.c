@@ -77,7 +77,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
             self->subStep = 0;
         } else {
             Vec3_Copy(&w->u34.vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Item_Stop(self);
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             self->step = 2;
             self->subStep = 0;
@@ -174,14 +174,10 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->u34.anchor);
-                Item_NextStep(self);
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->u34.anchor);
                 break;
             case 2:
-                sub->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &sub->launch);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->u34.anchor, KartDriver_GetJointByIdx(sub->driver, 12));
@@ -273,8 +269,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             if ((sub->phase == 0 || sub->phase == 1) && res == 3) {
                 sub->approach = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-                Item_FaceVelocityOffTrack(self);
-                sub->timers[1] = 5;
+                Item_FlyFreeFor(self, &sub->timers[1], 5);
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);
@@ -345,7 +340,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                     self->velocity.y *= -0.3f;
                     self->velocity.z *= 0.8f;
                     if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
-                        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                        Item_Stop(self);
                         self->subStep = 3;
                         self->mode = 0;
                         return;
@@ -467,8 +462,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
                 sub->children[i]->sprite.animated = 0;
             }
         }
-        self->hitPriority = 3;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         ItemObject_ChainShell_GrabAndArc_Sub(self, sub);
         break;

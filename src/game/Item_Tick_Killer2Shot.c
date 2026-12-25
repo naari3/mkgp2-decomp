@@ -117,8 +117,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
-        Item_FaceVelocityOffTrack(self);
-        sub->timers[0] = 5;
+        Item_FlyFreeFor(self, &sub->timers[0], 5);
         break;
     case 5:
         ItemTracker_SetTrackPhase(self, 1);
@@ -132,13 +131,13 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     }
     if ((int)self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 4);
         return;
     }
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         Item_HitOff(self);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         Item_React(self, 7);
         return;
     }
@@ -169,8 +168,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         self->kind = 0x70;
         SpriteSlot_InitNonLoop(&self->sprite, 0x6B);
         self->sprite.flags = 4;
-        self->hitPriority = 4;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         Item_Killer2Shot_Fly(self, sub);
         break;

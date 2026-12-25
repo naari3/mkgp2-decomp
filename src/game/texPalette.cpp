@@ -14,15 +14,13 @@
 extern "C" {
 extern int g_texPaletteHeap;
 unsigned int g_texPaletteTotalLoadedSize;
-extern int __OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 /* 1: palette files are compressed */
 extern const unsigned char g_texPaletteCompressed;
 
 int sprintf(char *dst, const char *fmt, ...);
 int DVDOpen(const char *, DVDFileInfo *);
 void DVDClose(DVDFileInfo *);
-void *OSAllocFromHeap(int, unsigned int);
-void OSFreeToHeap(int, void *);
 #include "game/DVDLoad.h"
 unsigned char DVDLoad_ReadChunkHandle(DVDFileInfo *, void *, unsigned int, unsigned int, int);
 void ZlibInflate_BufferToBuffer(void *, void *, unsigned int);

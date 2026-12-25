@@ -152,8 +152,8 @@ DemoRace::~DemoRace() {
     SceneDrawList_Reset();
     delete g_screenEffect;
     g_screenEffect = 0;
-    delete g_courseData[0];
-    g_courseData[0] = 0;
+    delete g_courseData;
+    g_courseData = 0;
     ProcessSystemTick(0);
     SetResourceLoadingFlag(0);
     HSD_FObjForceLinearInterp(0);

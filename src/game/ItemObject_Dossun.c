@@ -238,8 +238,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 Item_NextStep(self);
                 break;
             case 2:
-                w->launch = 0;
-                Item_Finish(self);
+                Item_Discard(self, &w->launch);
                 break;
             }
             break;
@@ -454,8 +453,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x3F);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->buildMtx = 1;
-        self->hitPriority = 4;
-        Item_StartActive(self);
+        Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         Dossun_State1And2_HeldOrFly(self, w);
         break;

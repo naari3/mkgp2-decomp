@@ -4395,11 +4395,7 @@ C_REGION_END
  * the static initializer follows it (types/StrippedHeaderFunction.h). */
 #define STRIPPED_HEADER_FUNCTION clGame_StrippedHeaderFunction
 #include "game/types/StrippedHeaderFunction.h"
-class clGame : public teSingleton<clGame> {
-public:
-    clGame();
-    virtual ~clGame();
-};
+#include "game/types/clGame.h"
 static inline void SetDefaultCourseParams(void);
 C_REGION_BEGIN
 /* ==== RaceContext_EnsureSingleton.c ==== */
@@ -4440,7 +4436,6 @@ extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
 extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
-extern signed char g_isPcbHost;
 extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
 extern unsigned char g_playConfirmed, g_attractKind13Seen, g_gameOverReturned;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];

@@ -1,5 +1,6 @@
 /* Homing child, flight and held tornado states. */
 #include "src/game/tornado_fragments/ti_shared.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -45,7 +46,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
 {
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Item_Stop(self);
         sub->common.u14.tether = 0.0f;
         sub->scaleStep = self->scale;
         self->step = self->step + 1;
