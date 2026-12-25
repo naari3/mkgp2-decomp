@@ -144,8 +144,8 @@ static inline void PanelItem_Tick(PanelItem *p)
 
 #include "game/GlyphLookup.h"
 extern "C" {
-int TaRecord_GetLastInsertedRank(void);
 #include "game/Backup.h"
+/* Backup.cpp defines it returning void *; the ranking reads the entry as a TaEntry */
 TaEntry *TaRecord_GetEntry_Current(int row);
 #include "game/CourseTables.h"
 #include "game/RankLog.h"

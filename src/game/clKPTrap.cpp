@@ -40,8 +40,8 @@ static inline Vec3f *GetPosition(HSD_JObj *j) {
 }
 
 extern "C" {
+/* a .sbss word no source file defines yet (symbols.txt only); its users declare it */
 extern int g_totalLaps;
-extern class clPlaneHitManager *g_specialFaceMesh;
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include "game/clPlaneHitManager.h"
