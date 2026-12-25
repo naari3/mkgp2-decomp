@@ -12676,3 +12676,15 @@ clPlaneHitManager::Raycast: two loads through a pointer that moves between them
 stay in variables of their own, where a `(double)` cast was needed before.
 `tools/helpers/rekey.py` compiles HEAD's version with HEAD's headers since then,
 so it also carries the keys over a header change.
+
+## `-inline deferred,noauto` plus one `auto_inline on` helper: the unit was probably automatic
+
+CardCreate_Page.cpp was built `noauto` with a pragma around the one helper
+that its pages expand. Built `deferred,auto` without the pragma, everything
+came out right except SystemInfo_UI, which was expanded into its caller: it
+has 22 statements, and a function with more than 30 stays a call. With the
+date's fields and the input object read into locals first (31 statements, same
+code) the whole unit matches under `deferred,auto`. So for such a unit: build
+it `auto` without the pragma, list the functions that differ, and look for the
+wording that puts those few over 30 statements or over an estimate of 512
+(assignments that leave no code count).
