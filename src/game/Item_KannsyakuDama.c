@@ -308,9 +308,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         return;
     }
     Item_Move(self);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSpriteVia(self, &pos, &rot);
     ItemObject_TickTimers(sub->timers);
 }
 
