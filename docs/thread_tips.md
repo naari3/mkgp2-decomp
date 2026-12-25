@@ -12339,3 +12339,6 @@ of these objects address them from one register anyway.
   (CardTaskManager::Tick `linger <= 0 ? BOOTRUN_DONE : BOOTRUN_RUNNING`
   broke the unit's data match). Cast both arms to int, or keep the
   literals. Plain `return ENUM;` and compares are unaffected.
+- When naming a loop bound, keep the comparison operator: `cup < 9` and
+  `cup <= CUP_DN` (8) compile differently (PlayerData::Construct); write
+  `cup < CUP_DN + 1`.
