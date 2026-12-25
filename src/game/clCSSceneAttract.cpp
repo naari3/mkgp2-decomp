@@ -229,7 +229,6 @@ extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, unsigned char 
 extern void GXSetVtxDesc(int attr, int type);
 extern void GXSetZCompLoc(unsigned char before);
 extern void GXSetZMode(unsigned char enable, int func, unsigned char update);
-extern const GXColorB lbl_806DCF38;
 struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int Chara_GetIconId(int chr);
@@ -2470,7 +2469,7 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     GXSetTevOp(0, 4);
     GXSetTevOrder(0, 0xFF, 0xFF, 4);
     GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-    GXColorB color = lbl_806DCF38;
+    GXColorB color = {0, 0, 0, 0};
     color.r = r;
     color.g = g;
     color.b = b;

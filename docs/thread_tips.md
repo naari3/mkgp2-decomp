@@ -12198,6 +12198,9 @@ so literals come out in .text order; a literal inside a static inline is
 made at the first compiled use. File-scope objects come out where they are
 defined. So a pool "vectors, named strings, literals" is: initialised locals
 in the functions, the named strings defined after the last function, the
-rest as literals. A pointer into the pool passed around by hand (`messages
+rest as literals. An initialised local in a static inline gets its
+constant when the inline's definition is parsed (clCGameDN 12-25: moving
+the inline above a function swapped two .sbss2 initialisers); all-zero
+aggregates go to .sbss2. A pointer into the pool passed around by hand (`messages
 + 0x3c`) was the TU's own base register: functions that touch three or more
 of these objects address them from one register anyway.

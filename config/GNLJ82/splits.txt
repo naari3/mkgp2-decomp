@@ -307,6 +307,7 @@ game/NamCam.c:
 	.data       start:0x803F74A8 end:0x803F75D0
 	.sbss       start:0x806D1070 end:0x806D1080
 	.sdata2     start:0x806D26B8 end:0x806D26C8
+	.sbss2      start:0x806DCF00 end:0x806DCF10
 
 game/ISESlot.cpp:
 	extab       start:0x80006888 end:0x800068D0
@@ -640,6 +641,7 @@ game/PcbConn.cpp:
 	.text       start:0x80086A0C end:0x80087894
 	.data       start:0x803FE3D0 end:0x803FE3FC
 	.sdata2     start:0x806D31A8 end:0x806D31D0
+	.sbss2      start:0x806DCF10 end:0x806DCF18
 
 game/TCPConn.c:
 	extab       start:0x80008E94 end:0x80008EB4
@@ -2187,6 +2189,7 @@ game/clCSSceneAttract.cpp:
 	.sdata      start:0x806CF828 end:0x806CF8B8
 	.sbss       start:0x806D1580 end:0x806D1588
 	.sdata2     start:0x806D7F00 end:0x806D8390
+	.sbss2      start:0x806DCF38 end:0x806DCF40
 
 game/clCSSceneCardBrowse.cpp:
 	extab       start:0x8000F158 end:0x8000F284
@@ -3539,6 +3542,7 @@ game/clCGameDN.cpp:
 	.data       start:0x804ECBE8 end:0x804ECC20
 	.sdata      start:0x806D03E0 end:0x806D03F8
 	.sdata2     start:0x806DAD68 end:0x806DAE18
+	.sbss2      start:0x806DCF60 end:0x806DCF70
 
 game/CoinChallenge.cpp:
 	extab       start:0x8001A194 end:0x8001A318
