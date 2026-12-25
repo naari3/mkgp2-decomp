@@ -65,7 +65,7 @@ public:
 
     Mtx44f rot;
     Mtx44f trans;
-    int arg;
+    int item;   /* the item id Start was given */
     int timer;
     float scale;
 
@@ -264,7 +264,7 @@ void clEnemyHitFuttobi::Update() {
 clEnemyHitGaraga::~clEnemyHitGaraga() {}
 
 int clEnemyHitGaraga::Start(int item) {
-    this->arg = item;
+    this->item = item;
     this->timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), item);
     return this->timer;
 }
@@ -275,7 +275,7 @@ unsigned char clEnemyHitGaraga::IsDone() { return 0; }
 
 void clEnemyHitGaraga::Update() {
     float k = g_enemyHitGaragaScale;
-    int d = EnemyItemTable_GetDuration(EnemyItemTable_Get(), this->arg);
+    int d = EnemyItemTable_GetDuration(EnemyItemTable_Get(), this->item);
     int e = d - this->timer;
     float scale = 1.0f;
     float h;

@@ -9,7 +9,7 @@
  * uses. */
 struct ModelPair {
     int id;
-    clNormal3D *obj[2];
+    clNormal3D *models[2]; /* demo, select */
     inline ModelPair(int n);
     inline ~ModelPair();
 };

@@ -1155,8 +1155,8 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     float tm[4][4];
     Vec s;
     Vec v;
-    Vec v2;
-    Vec v3;
+    Vec itemCenter;
+    Vec f01Center;
     Vec d;
     PulseKey *k;
     float *out;
@@ -1295,21 +1295,21 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         break;
     case ITEM_GENKI_KINOKO:
         if (w->fx != 0) {
-            JointByName_GetWorldPosition(&v2, &self->sprite, "item_center_joint");
+            JointByName_GetWorldPosition(&itemCenter, &self->sprite, "item_center_joint");
             if (self->sprite.animated) {
-                Effect_BuildYawPitchScaleMtx_48(w->fx, v2, 2.5f * self->scale, self->sprite.alpha);
+                Effect_BuildYawPitchScaleMtx_48(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BuildYawPitchScaleMtx_48(w->fx, v2, 2.5f * self->scale, 0.0f);
+                Effect_BuildYawPitchScaleMtx_48(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
             }
         }
         break;
     case ITEM_KYUUSYUU_KINOKO:
         if (w->fx != 0) {
-            JointByName_GetWorldPosition(&v3, &self->sprite, "it_f_01_center_joint");
+            JointByName_GetWorldPosition(&f01Center, &self->sprite, "it_f_01_center_joint");
             if (self->sprite.animated) {
-                CoinJumpFx_UpdateParticleGrid(w->fx, v3, 0.7f * self->scale, self->sprite.alpha);
+                CoinJumpFx_UpdateParticleGrid(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
             } else {
-                CoinJumpFx_UpdateParticleGrid(w->fx, v3, 0.7f * self->scale, 0.0f);
+                CoinJumpFx_UpdateParticleGrid(w->fx, f01Center, 0.7f * self->scale, 0.0f);
             }
         }
         break;

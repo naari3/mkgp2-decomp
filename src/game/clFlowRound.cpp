@@ -223,7 +223,7 @@ clFlowRound::clFlowRound() {
     first = 1;
     self->mode = g_roundIndex >= 4;
     self->unlocked = 0;
-    base = self->mode == 1 ? 4 : 0;
+    base = self->mode == clFlowRound::ROUNDS_URA ? 4 : 0;
     for (i = 0; i < 4; i++) {
         self->slots[i].state = TILE_NONE;
         self->slots[i].step = 0;
@@ -264,10 +264,10 @@ clFlowRound::clFlowRound() {
         }
     }
     level = 0;
-    if (RoundIsUnlocked(&g_playerData, self->mode == 1 ? 7 : 3) == 1) {
+    if (RoundIsUnlocked(&g_playerData, self->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         level = 1;
     }
-    if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, self->mode == 1 ? 1 : 0)) {
+    if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, self->mode == clFlowRound::ROUNDS_URA ? 1 : 0)) {
         level = 2;
     }
     self->cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
@@ -276,12 +276,12 @@ clFlowRound::clFlowRound() {
     self->cupPanel.y = 187.0f;
     self->cupPanel.z = 1.0f;
     self->cupPanel.SetColor(-1);
-    if (RoundIsUnlocked(&g_playerData, self->mode == 1 ? 7 : 3) == 1) {
+    if (RoundIsUnlocked(&g_playerData, self->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         self->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     self->sprF0 = new Sprite(0x1DD, 0, (-666.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
-    if (self->mode == 1) {
+    if (self->mode == clFlowRound::ROUNDS_URA) {
         PreloadResource(0x15F4);
         PreloadResource(0x15FE);
         spr = self->sprF0;
@@ -299,7 +299,7 @@ clFlowRound::clFlowRound() {
     self->arrowRight = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
     self->showArrowLeft = 0;
     self->showArrowRight = 0;
-    if (self->mode == 1) {
+    if (self->mode == clFlowRound::ROUNDS_URA) {
         self->modeFlag = new SprFlag;
     }
     if (MenuInput_Get() != 0) {
@@ -399,7 +399,7 @@ int clFlowRound::Update() {
             this->timerOn = 1;
             this->nextPhase = 1;
             SetRumbleOutput(0, 1);
-            if (this->mode == 1 && this->round <= 1) {
+            if (this->mode == clFlowRound::ROUNDS_URA && this->round <= 1) {
                 flag = this->modeFlag;
                 if (flag != 0) {
                     ShowFlag(flag);
@@ -426,7 +426,7 @@ int clFlowRound::Update() {
             PlaySelectChangeSE();
             flag = this->modeFlag;
             if (flag != 0) {
-                if (this->mode == 1 && this->round <= 1) {
+                if (this->mode == clFlowRound::ROUNDS_URA && this->round <= 1) {
                     if (flag->visible == 0) {
                         ShowFlag(flag);
                     }
@@ -640,7 +640,7 @@ static int CheckDecide(clFlowRound *self) {
                 int base = 0;
                 CupCourseEntry *p;
 
-                if (self->mode == 1) {
+                if (self->mode == clFlowRound::ROUNDS_URA) {
                     base = 4;
                 }
                 round = r + base;

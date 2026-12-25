@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-int ShadowTree_GetDObjCount(void);
-int ShadowTree_GetJObjCount(void);
+int ShadowTree_GetDObjCount(void *renderer);
+int ShadowTree_GetJObjCount(void *renderer);
 
 #ifdef __cplusplus
 }

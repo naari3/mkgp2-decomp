@@ -12946,7 +12946,8 @@ A small function that the target keeps as a call therefore fails one of two test
 - More than 30 statements as written. Assignments to locals that leave no code
   count. csSceneCoinMilage, clFlowRoulette (`n` computed ahead of SetKey),
   clCSSceneCourceAdj (the eye position set in a local, then copied), Tachometer
-  (UpdateDisplaySpeed), CardCreate_Page.
+  (UpdateDisplaySpeed), CardCreate_Page, RankLog (DateTitle_GetMonthSeasonIndex:
+  the time and the hour in locals, 31 statements).
 - An estimate above 512 with 30 statements or fewer: the body sits in inline
   members it calls, and the estimate counts them expanded. RacePopups
   (`clStartNum::SetVisible`), csSceneCoinMilage (`NextWnd::SetDigits`,
@@ -12959,18 +12960,59 @@ And a chain that looked like a helper can be what makes the caller long:
 ISESlot's `remap_item` stands in ItemSpawner_TimedRemapAndSpawn (over 30
 statements), so FrameUpdate calls that one.
 
+Recursion is a fourth sign. A function that calls itself is expanded into
+itself once, and the estimate of that self-call is over 512, so every function
+that calls it (directly or through others) has an estimate over 512 too and
+stays a call:
+
+- ShadowTree.cpp: ShadowTree_Free written twice (once as `FreeJoint`) is the
+  compiler expanding `ShadowTree_Free(j->child, 0)`; that alone keeps ~Proxy,
+  FreeProxies, Clear, Setup and the caster's constructor and destructor calls.
+- BBox.cpp: Clear does `delete next; delete child;` and ~BBox calls Clear;
+  DeleteOuter / DeleteInner were the expansion. Insert calls itself but is not
+  expanded: it has over 30 statements, the entry is written out in both branches.
+
+Both units are `-inline deferred,auto` with their functions in reverse order.
+
+A mixture is the fifth: the same small function expanded in some callers and
+called in others. While a caller's expanded size is above 7000
+(inline_max_total_size) the limit is halved, so in a big function a callee with
+an estimate of 276 is over the limit of 256 and stays a call. RaceVoice.cpp had
+over 15 hand-written copies of VoiceQueue_Push, VoiceQueue_PushSimple,
+Voice_LookupCharacterLine, VoiceQueue_GetRemainingSeconds,
+RaceVoice_FindEntryByPlayer, RaceVoice_RemapVoiceId, VoiceStream_Play and
+VoiceStream_Poll next to calls of them. With the real functions called everywhere,
+`-inline deferred,auto` and the file in reverse order, the compiler makes the
+same choice in every place, and the constant argument (`variant`) of
+Voice_LookupCharacterLine folds away. Before writing an inline copy of a real
+function "because the target has it expanded here", try the call with automatic
+inlining on.
+
+An estimate over 512 leaks to the callers even when nothing recurses: a one-line
+`X *X_Create() { return new X; }` stays a call when X's constructor is a
+candidate (30 statements or fewer) with an estimate over 512. Then Create's own
+estimate becomes 513. If the constructor has over 30 statements, Create counts 15
+and is expanded. clMnSystem.cpp: clMnSystem01Battle_Create was right for that
+reason, clMnSystem01Single_Create was not until the constructor had 30
+statements (the menu switch as `Factory(id, mode, chara)`, the arguments its
+debug line prints in the battle menu, and two small members).
+
+clFlowNamcam.cpp: Confirm's helper was there to swap r31 and r30. Written in one
+piece (55 statements, a call) the same swap comes from declaring cfgY before
+cfgX: the one with 29 neighbours has to be numbered first, then it waits for the
+second simplify pass like `this` and is coloured before it
+(`tools/mwtrace_passes.py` shows the passes).
+
+PlayerData.cpp: GrantItem has an estimate over 512, so an inline that calls it
+(GrantMilageItem) is not expanded either; its lines stand in Construct.
+
 To work on a unit: build it `auto`, list the functions that differ, and use
 `tools/inltrace.py` for the statement count and the estimate of each callee
 that got expanded. Units still built `noauto` (`grep noauto configure.py`), with
 what is known:
 
-- BBox.cpp: Clear and ~BBox are recursive (`delete next; delete child;`), and
-  what looked like DeleteOuter / DeleteInner written out by hand is the compiler
-  expanding the recursion. With that form everything matches except Insert,
-  where FindOctant has to stand in the function (37 statements): same
-  instructions, other registers.
-- clFlowNamcam.cpp: ConfirmTick merged into Confirm (59 statements) stays a call,
-  registers differ (r31 for r30).
+- cLNormal3DWrap.cpp: in address order without deferred every function matches
+  (also without the auto_inline pragma), but the two class name strings swap.
 - clMnPopup.cpp, clCTaskManager.cpp: Sort has an estimate of 455, five wordings
   reach 507 at most.
 - AnimState.c: AnimState_New is the constructor `AnimState::AnimState(void *)`

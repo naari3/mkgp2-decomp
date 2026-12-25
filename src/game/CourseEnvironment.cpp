@@ -340,9 +340,7 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
 #include "game/Cull_SphereInFrustum.h"
 #include "game/os_time.h"
 #include "game/Debug.h"
-/* kept local: with game/ShadowTree.h in place of the local copies this unit does not build */
-int ShadowTree_GetJObjCount(void *);
-int ShadowTree_GetDObjCount(void *);
+#include "game/ShadowTree.h"
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
 #include "game/ShadowAreaMgr.h"
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */

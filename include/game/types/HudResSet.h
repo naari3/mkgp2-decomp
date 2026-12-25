@@ -13,11 +13,15 @@
 #include "game/types/TextManager.h"
 
 struct HudResState {
+    /* state: the tail opens, the texts fade in, the extra line (AnimExtra;
+     * skipped when skipCheck is 0) and the result line (AnimResult) play,
+     * then FINISH reads the pad once and DONE stops. */
+    enum State { HUD_OPEN, HUD_TEXT_IN, HUD_EXTRA, HUD_RESULT, HUD_FINISH, HUD_DONE };
     int state;
     int layer;
     int timer;
     unsigned char skipCheck;
-    HudResState(int ly) : state(0), layer(ly), timer(0), skipCheck(0) {}
+    HudResState(int ly) : state(HUD_OPEN), layer(ly), timer(0), skipCheck(0) {}
 };
 
 struct HudResSet : HudResState {
