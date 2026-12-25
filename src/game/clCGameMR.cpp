@@ -5,6 +5,8 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/MtxTranslationInline.h"
+#include "game/DrawManagerFrame.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
@@ -611,9 +613,7 @@ int clCGameMR::Update()
     this->environment->UpdateAndCullZones_Timed();
 
     mtx = (float (*)[4])KartDriver_GetKartRootMtx(this->car->GetDriver());
-    pos.x = mtx[0][3];
-    pos.y = mtx[1][3];
-    pos.z = mtx[2][3];
+    Mtx_GetTranslation(&pos, mtx);
     Vec3_Subtract(&pos, &this->prevPos, &delta);
     this->prevPos.x = pos.x;
     this->prevPos.y = pos.y;
@@ -760,8 +760,7 @@ void clCGameMR::Draw()
             DrawCardWalls();
         }
         this->coinBurst->Draw();
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_FlushFrame();
         this->environment->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
         TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
