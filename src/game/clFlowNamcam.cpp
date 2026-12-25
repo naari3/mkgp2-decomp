@@ -152,8 +152,8 @@ clFlowNamcam::clFlowNamcam() {
     unsigned char allow=1;
     if(g_gameMode != GAMEMODE_VS && !g_playerData.camera) allow=0;
     if(!allow || !GetVBlankFlag() || VBlankValue_Get() == 1) {
-        if(g_gameMode == GAMEMODE_GP) next=0x15;
-        else if(g_gameMode == GAMEMODE_TA) next=0x17;
+        if(g_gameMode == GAMEMODE_GP) next=FLOW_CUP;
+        else if(g_gameMode == GAMEMODE_TA) next=FLOW_COURSE;
         skip=1; prompt=0; ticks=0xd2;
     } else {
         skip=0;
@@ -436,9 +436,9 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         }
         g_consecutiveWinsTier = self->selection;
         if (g_gameMode == GAMEMODE_GP) {
-            self->next = 0x15;
+            self->next = FLOW_CUP;
         } else if (g_gameMode == GAMEMODE_TA) {
-            self->next = 0x17;
+            self->next = FLOW_COURSE;
         }
         self->ticks = 0x50;
         return -1;

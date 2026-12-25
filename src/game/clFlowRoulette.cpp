@@ -423,8 +423,8 @@ int clFlowRoulette::Decide() {
             SpriteHandle_SetCornerAlpha(this->sprite[0],0);
         } else if(this->countdown==0) {
             SetRumbleOutput(0,0);
-            if(g_gameMode==GAMEMODE_GP) this->result=37;
-            else this->result=39;
+            if(g_gameMode==GAMEMODE_GP) this->result=FLOW_GP_PLEASE;
+            else this->result=FLOW_BT_PLEASE;
         }
         if(this->countdown<=170 && this->countdown>=160) {
             unsigned char alpha=(int)(255.0f*(1.0f-(float)(this->countdown-160)/10.0f));

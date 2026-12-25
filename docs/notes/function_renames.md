@@ -3289,3 +3289,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): Scene3DDesc/Scene3DCamera/Scene3DCameraAnim are typedefs of BuiltinSceneDesc/BuiltinSceneCamera/BuiltinSceneCameraAnim (hsd_desc.h); BuiltinSceneDesc gains camera at 0x04.
 2026-12-25 (lane 1): per-character tables and loops sized 13 use CHARA_COUNT (KartAudioChannel, KartItem, KartTireFX, PCBCheck, MiniGame, CourseTables, KartPreview, BananaField, clFlowNamcam, PodiumPose, DrawEffectSpriteFx, Item_PumpShot, clGame VSMode_SeedRandomItemSequence, RaceVoice, clFlowChara); CHARA_BLINKY in KartAudioChannel and clCSSceneAttract.
 2026-12-25 (lane 1): flow steps named (FLOW_CARD/ENTRY/FIGURE/FIGURE_BT/FINISHED) in clFlowTitle_PollEntry, clFlowEntry, clFlowGpPlease.
+2026-12-25 (lane 1): flow steps named in clFlowChara, clFlowNamcam, clFlowRoulette.
