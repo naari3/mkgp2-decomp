@@ -22,4 +22,26 @@ void SoundObj_PlaySE(struct KartAudioChannel *self, int ofs);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/KartAudioChannel.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int ground1, float speed);
+void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind);
+void KartAudioChannel_SetMode(KartAudioChannel *self, int state);
+void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId);
+void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId);
+void KartItemAudio_StopSEByItemId(KartAudioChannel *self, int itemId);
+void MediaBoard_PollCompletion(KartAudioChannel *self, float value);
+void SoundCtrl_SetVolume(KartAudioChannel *self, float volume);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_KARTAUDIOCHANNEL_H */

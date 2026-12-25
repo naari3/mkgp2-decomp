@@ -125,18 +125,11 @@ extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 #include "game/ItemSelect.h"
 struct Matrix44;
 extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose);
-extern void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *snd, int a, int b, float spd);
-extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);
-extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
 extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
-extern void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *, int);
-extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
-extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
 #include "game/KartItemRender.h"
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active);
 extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw);
-extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
 extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
@@ -149,7 +142,6 @@ extern void ShadowBillboard_SetFixedPosition(clPlayCamera *bb, Vec3c *vec);
 extern void ShadowBillboard_StepSimple(clPlayCamera *, void *, int);
 extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
 extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
-extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
 #include "game/Tachometer.h"
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
 #ifdef __MWERKS__
