@@ -245,7 +245,7 @@ clFlowRound::clFlowRound() {
     }
     self->round = 0;
     self->nextScene = -1;
-    self->phase = 0;
+    self->phase = clFlowRound::PHASE_OPEN;
     self->nextPhase = 0;
     self->phaseTimer = 0;
     self->spr28 = 0;
@@ -366,7 +366,7 @@ int clFlowRound::Update() {
     }
     this->phaseTimer++;
     switch (this->phase) {
-    case 0:
+    case PHASE_OPEN:
         if (this->phaseTimer <= 12) {
             t = (640.0f * (float)this->phaseTimer) / 12.0f;
             this->cupPanel.Show(1212.0f - t, 187.0f, 1.0f);
@@ -409,7 +409,7 @@ int clFlowRound::Update() {
             }
         }
         break;
-    case 1:
+    case PHASE_SELECT:
         prev = this->round;
         if (MenuInput_Get() != 0) {
             { InputState *st = MenuInput_Get(); this->round += st->dir; }
@@ -455,7 +455,7 @@ int clFlowRound::Update() {
             this->nextPhase = 1;
         }
         break;
-    case 2:
+    case PHASE_DECIDED:
         if (this->phaseTimer <= 5) {
             t = 1.0f - (float)this->phaseTimer / 5.0f;
             if (this->sprEC != 0) {
@@ -500,7 +500,7 @@ int clFlowRound::Update() {
             SetRumbleOutput(0, 0);
         }
         break;
-    case 3:
+    case PHASE_CLOSE:
         if (this->phaseTimer <= 5) {
             this->courseAlpha = 1.0f - (float)this->phaseTimer / 5.0f;
         }

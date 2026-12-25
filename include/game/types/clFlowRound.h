@@ -20,6 +20,13 @@ struct RoundSlot {
 };
 
 struct clFlowRound : clFlowProcess {
+    /* phase: Update's steps; nextPhase moves to the next one. */
+    enum Phase {
+        PHASE_OPEN = 0,
+        PHASE_SELECT = 1,
+        PHASE_DECIDED = 2,
+        PHASE_CLOSE = 3
+    };
     int round;
     int unlocked;
     char padC[0x1C - 0xC];

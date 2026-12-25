@@ -276,7 +276,7 @@ clFlowCup::clFlowCup() {
     }
     round = 0;
     nextScene = -1;
-    state = 0;
+    state = STATE_OPEN;
     advance = 0;
     timer = 0;
     pageBack = 0;
@@ -406,7 +406,7 @@ int clFlowCup::Update() {
     }
     self->timer++;
     switch (self->state) {
-    case 0:
+    case clFlowCup::STATE_OPEN:
         if (self->timer == 1) {
             self->SetTileState(0, TILE_APPEAR);
         }
@@ -466,7 +466,7 @@ int clFlowCup::Update() {
             SetPairAlpha(self, ((float)self->timer - 18.0f) / 12.0f);
         }
         break;
-    case 1: {
+    case clFlowCup::STATE_SELECT: {
         int prev = self->round;
         int st;
 
@@ -488,7 +488,7 @@ int clFlowCup::Update() {
                     self->switchCaption->SetupAnim(0x1C7, 1, 0);
                     self->mode = 1;
                     self->round = 0;
-                    self->state = 4;
+                    self->state = clFlowCup::STATE_PAGE_TURN;
                     self->timer = 0;
                 }
             }
@@ -501,7 +501,7 @@ int clFlowCup::Update() {
                     Sprite_SetAnimParam(self->switchCaption, 0x1AD4, 0x1AE3);
                     self->mode = 0;
                     self->round = 7;
-                    self->state = 4;
+                    self->state = clFlowCup::STATE_PAGE_TURN;
                     self->timer = 0;
                 }
             }
@@ -574,7 +574,7 @@ int clFlowCup::Update() {
         }
         break;
     }
-    case 2:
+    case clFlowCup::STATE_DECIDED:
         if (self->timer == 60) {
             self->SetTileState(self->round, TILE_LEAVE);
             FlowGuide_Close();
@@ -590,7 +590,7 @@ int clFlowCup::Update() {
             SetRumbleOutput(0, 0);
         }
         break;
-    case 3:
+    case clFlowCup::STATE_CLOSE:
         if (self->timer <= 10) {
             SetPairAlpha(self, 1.0f - (float)self->timer / 10.0f);
             self->frameSlideX = (-640.0f) * ((float)self->timer / 10.0f);
@@ -599,7 +599,7 @@ int clFlowCup::Update() {
             return self->nextScene;
         }
         break;
-    case 4: {
+    case clFlowCup::STATE_PAGE_TURN: {
         float base;
         const CupIcon *mark;
 
@@ -614,7 +614,7 @@ int clFlowCup::Update() {
         if (self->timer >= 20) {
             self->cupSlideX = 0.0f;
             self->frameSlideX = 0.0f;
-            self->state = 1;
+            self->state = clFlowCup::STATE_SELECT;
             self->timer = 0;
             if (self->mode == 0) {
                 self->round = 7;
@@ -719,7 +719,7 @@ void clFlowCup::Draw() {
             DrawSprite(self->slots[i].sprite);
         }
     }
-    if (self->state != 4 && self->round % 2 == 1) {
+    if (self->state != clFlowCup::STATE_PAGE_TURN && self->round % 2 == 1) {
         DrawSide(self);
     }
     if (self->slots[self->round].sprite != 0) {
@@ -735,7 +735,7 @@ void clFlowCup::Draw() {
             SprSlot_Commit();
         }
     }
-    if (self->state != 4 && self->round % 2 == 0) {
+    if (self->state != clFlowCup::STATE_PAGE_TURN && self->round % 2 == 0) {
         DrawSide(self);
     }
     SprSlot_Create(g_cupNames[self->round].id0, 4, 0, 0, 0);
@@ -762,7 +762,7 @@ void clFlowCup::Draw() {
     if (self->message != 0) {
         self->message->Draw();
     }
-    if (self->state == 4) {
+    if (self->state == clFlowCup::STATE_PAGE_TURN) {
         self->switchTitle->Draw();
         self->switchBack->Draw();
         self->switchCaption->Draw();
