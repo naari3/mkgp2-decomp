@@ -33,17 +33,17 @@ struct Matrix4 { float m[4][4]; };
 extern "C" {
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCoinFx.h"
-void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex); /* with SpriteSlot.h in place of these copies the unit's code changes */
 #ifdef __MWERKS__
 struct SpriteSlot;
-void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
+void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float); /* with SpriteSlot.h in place of these copies the unit's code changes */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-void SpriteSlot_TickAnim(struct SpriteSlot *slot);
+void SpriteSlot_TickAnim(struct SpriteSlot *slot); /* with SpriteSlot.h in place of these copies the unit's code changes */
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #ifdef __MWERKS__
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
@@ -252,9 +252,9 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
 #include "game/ItemEffectBus.h"
 #include "game/clGame.h"
 extern "C" {
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame);
-void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled); /* with SpriteSlot.h in place of these copies the unit's code changes */
+void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame); /* with SpriteSlot.h in place of these copies the unit's code changes */
+void SpriteSlot_SetScale(struct SpriteSlot *slot, float s); /* with SpriteSlot.h in place of these copies the unit's code changes */
 #ifdef __MWERKS__
 #else
 #endif
