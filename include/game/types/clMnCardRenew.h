@@ -14,8 +14,8 @@ struct clMnCardRenew : clMnCardT0Interface {
         STATE_OPEN_CHOICE,
         STATE_START,          /* SCN_START */
         STATE_MAIN,           /* SCN_MAIN: the yes / no choice */
-        STATE_NO,
-        STATE_YES,
+        STATE_CHOOSE_YES,     /* move the choice to yes (cursor 0), then resumeState */
+        STATE_CHOOSE_NO,      /* move it to no (cursor 1); a time-out goes this way */
         STATE_WAIT_PROMPT,
         STATE_EJECT,          /* SCN_EJECT */
         STATE_CREATE,         /* SCN_CREATE */
@@ -33,8 +33,8 @@ struct clMnCardRenew : clMnCardT0Interface {
     virtual void Draw();
     void Create();
     void Eject();
-    void SelectYes();
-    void SelectNo();
+    void ChooseNo();
+    void ChooseYes();
     void Select();
 };
 #endif

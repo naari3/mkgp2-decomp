@@ -122,6 +122,8 @@ Sci2Card_IsStatus1OneTwoThree_p12	Sci2Card_IsCardInside_p12
 Sci2Card_IsStatus3Zero	Sci2Card_IsCommandDone
 Sci2Card_IsStatusOk02	Sci2Card_IsReplyNoCard
 Sci2Card_IsStatusOkNonTerm	Sci2Card_IsReplyOk
+SelectYes__13clMnCardRenewFv	ChooseNo__13clMnCardRenewFv
+SelectNo__13clMnCardRenewFv	ChooseYes__13clMnCardRenewFv
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only

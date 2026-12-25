@@ -64,7 +64,7 @@ void clMnCardRenew::Select() {
     if(noCredit && this->unavailable!=noCredit && this->changing==0 && this->cursor>0) {
         this->fader->Set(0,15,15);
         this->changing=1;
-        this->state=STATE_NO;
+        this->state=STATE_CHOOSE_YES;
         this->resumeState=STATE_MAIN;
     }
     if(in->held==1) {
@@ -84,7 +84,7 @@ void clMnCardRenew::Select() {
             UiSE_Decide2();
             clMnSetting_Destroy();
             g_cardRenewSaving=0;
-            if((int)g_playerData.cardState==CARDVER_CURRENT) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
+            if((int)g_playerData.cardState==CARDVER_CURRENT) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? STATE_EJECT : STATE_FINISH; }
             else this->state=STATE_FINISH;
             this->subState=0;
             this->timer=-1;
@@ -99,10 +99,10 @@ void clMnCardRenew::Select() {
     if(this->timer<=0 && this->state==STATE_MAIN) {
         PlayerData_ResetForFlow();
         clMnSetting_Destroy();
-        if(this->cursor==0) { this->fader->Set(0,15,15); this->state=STATE_YES; this->subState=0; }
+        if(this->cursor==0) { this->fader->Set(0,15,15); this->state=STATE_CHOOSE_NO; this->subState=0; }
         else {
             UiSE_Decide2();
-            if((int)g_playerData.cardState==CARDVER_CURRENT) { this->state=this->mode==1 ? 9 : 11; this->subState=0; }
+            if((int)g_playerData.cardState==CARDVER_CURRENT) { this->state=this->mode==1 ? STATE_EJECT : STATE_FINISH; this->subState=0; }
             else this->state=STATE_FINISH;
         }
         g_cardRenewSaving=0;
@@ -113,13 +113,13 @@ void clMnCardRenew::Select() {
     this->unavailable=noCredit;
 }
 
-void clMnCardRenew::SelectNo() {
+void clMnCardRenew::ChooseYes() {
     ChoicePanel_Choose(this->choice,0,0);
     this->fader->Step();
     if(this->fader->Done()) { this->cursor=0; UiSE_Decide2(); this->state=this->resumeState; }
 }
 
-void clMnCardRenew::SelectYes() {
+void clMnCardRenew::ChooseNo() {
     ChoicePanel_Choose(this->choice,1,0);
     this->fader->Step();
     if(this->fader->Done()) { this->cursor=1; UiSE_Decide2(); this->state=this->resumeState; }
@@ -259,8 +259,8 @@ void clMnCardRenew::Update() {
         }
         DebugPrintf("%s SCN_START\n","MnCardRenew.cpp"); break;
     case STATE_MAIN: DebugPrintf("%s SCN_MAIN\n","MnCardRenew.cpp"); Select(); break;
-    case STATE_NO: SelectNo(); break;
-    case STATE_YES: SelectYes(); break;
+    case STATE_CHOOSE_YES: ChooseYes(); break;
+    case STATE_CHOOSE_NO: ChooseNo(); break;
     case STATE_WAIT_PROMPT: if(this->prompt->done==1) this->state=STATE_MAIN; break;
     case STATE_EJECT: DebugPrintf("%s SCN_EJECT\n","MnCardRenew.cpp"); clButtonLamp_GetInstance()->SetLamp0(0); Eject(); break;
     case STATE_CREATE: DebugPrintf("%s SCN_CREATE\n","MnCardRenew.cpp"); Create(); break;
