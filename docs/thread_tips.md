@@ -7249,6 +7249,15 @@ car.cpp three hand-made copies of "take the running item off the kart"
 An unmarked file that writes the same block out several times is worth the
 same try: the two hit handlers lost about 120 lines.
 
+## A copy that is scheduled like an `addi`
+
+When the target copies a pointer with `mr` but issues it where an address
+computation would go, the copy is the start value the compiler makes for a
+strength-reduced index, not a copy in the source. Write the loop body with
+plain indices (`m[i][0] * right[j]`) instead of a cursor that is advanced by
+hand, and call it through a pointer to the matrix. In clEnemyThink.cpp that
+replaced two `ptr | ptr` expressions that only imitated the instruction.
+
 ## Score every caller of a helper at once
 
 `SoundMgr_Play` had a mark for a cursor passed into two helpers, and
