@@ -24,7 +24,6 @@ void Sprite_SetAnimParam(Sprite *, int, int);
 void Sprite_Destroy(void *, int);
 int Round_GetLabelAnimId(int);
 short Cup_GetPanelSpriteId(int);
-void CardReward_RollRandomItem();
 #include "game/CardReward.h"
 
 

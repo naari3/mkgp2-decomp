@@ -12,8 +12,8 @@ extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/clGame.h"
 #include "game/ItemTables.h"
 
-float TaRecord_GetTime_Current(int);
-float Course_GetRecordCursorX(int,int);
+#include "game/Backup.h"
+#include "game/CourseUiTables.h"
 }
 inline C8ParamSprite::C8ParamSprite(int resource,int mode) {
     float pos=394.0f;

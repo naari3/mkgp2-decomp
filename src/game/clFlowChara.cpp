@@ -30,7 +30,7 @@ extern signed char g_charaStatTable[3][13][3];
 struct HSD_JObj;
 
 
-const char *GetTextureByIdAndLang(unsigned int id, int lang);
+#include "game/GetTextureByIdAndLang.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/BootDispatcher.h"
 }

@@ -54,7 +54,7 @@ extern ItemColor *ItemClass_GetColor(int);
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
 class clRankLog;
-const char *get_title_name_global(clRankLog *log);
+#include "game/RankLog.h"
 
 }
 
