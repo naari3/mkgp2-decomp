@@ -713,6 +713,8 @@ int clCGameMR::Update()
     return -2;
 }
 
+#include "game/SceneDrawInline.h"
+
 void clCGameMR::Draw()
 {
     if (this->active == 0) {
@@ -720,9 +722,7 @@ void clCGameMR::Draw()
     }
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
         Object_RenderJObjIfWithinRange(this->lakitu);
         this->environment->RenderObjects_Timed();

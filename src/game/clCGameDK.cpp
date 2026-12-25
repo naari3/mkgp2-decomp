@@ -650,6 +650,8 @@ int clCGameDK::Update()
     return -2;
 }
 
+#include "game/SceneDrawInline.h"
+
 void clCGameDK::Draw()
 {
     if (x34 == 0) {
@@ -658,9 +660,7 @@ void clCGameDK::Draw()
     if (scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
         clDrawMan_SetMaxClipZ(DrawManager_Get(), 2000.0f);
-        TransparentDraw_SortAndDispatch();
-        scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&scene);
         car->Render(0);
         Object_RenderJObjIfWithinRange(lakitu);
         input->RenderObjects_Timed();

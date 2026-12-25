@@ -477,14 +477,14 @@ int clCGameWC::Update()
     return -2;
 }
 
+#include "game/SceneDrawInline.h"
+
 void clCGameWC::Draw()
 {
     if (started) {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawManager_Get());
-            TransparentDraw_SortAndDispatch();
-            scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             environment->RenderObjects_Timed();

@@ -69,6 +69,8 @@ static inline struct clScreenEffect *Transition(void)
     return g_screenEffect;
 }
 
+#include "game/SceneDrawInline.h"
+
 extern "C" void RaceScene_RenderFrame(clGameBattle *self)
 {
     int i;
@@ -77,9 +79,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
     if (g_currentSceneState >= 0x2C && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (self->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
-            TransparentDraw_SortAndDispatch();
-            self->scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&self->scene);
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }

@@ -680,13 +680,13 @@ extern void HSD_StateInvalidate(int);
 
 #pragma exceptions on
 
+#include "game/SceneDrawInline.h"
+
 void clCGameRB::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
-            TransparentDraw_SortAndDispatch();
-            scene->DebugFlush();
-            SceneFog_Apply();
+            Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             environment->RenderObjects_Timed();

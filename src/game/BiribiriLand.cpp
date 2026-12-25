@@ -298,6 +298,8 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
  * of Draw's 0x806D7320. */
 static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_cast<clCGamePC *>(p); }
 #pragma exceptions on
+#include "game/SceneDrawInline.h"
+
 void clCGamePC::Draw()
 {
 
@@ -306,9 +308,7 @@ void clCGamePC::Draw()
     }
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawManager_Get());
-        TransparentDraw_SortAndDispatch();
-        this->scene->DebugFlush();
-        SceneFog_Apply();
+        Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
         Object_RenderJObjIfWithinRange(this->lakitu);
         this->environment->RenderObjects_Timed();
