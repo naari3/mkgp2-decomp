@@ -365,8 +365,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         break;
     }
     }
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
 }
@@ -453,8 +452,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];
     if (effect->timers[3]) --effect->timers[3];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
 void Effect_HitFlash_Update(DrawEffect *effect) {
@@ -533,6 +531,5 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];
     if (effect->timers[3]) --effect->timers[3];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }

@@ -1464,8 +1464,7 @@ void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];
     if (effect->timers[3]) --effect->timers[3];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
 void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
@@ -1500,8 +1499,7 @@ void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationXYZFromVec_ByValue(&effect->slot, effect->rot);
     VfxSlot_SetScaleVec3(&effect->slot, effect->scale, effect->scale * effect->param[0], effect->scale);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];

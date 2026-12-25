@@ -2779,8 +2779,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     }
     colors = &g_boostRayColors[effect->flags[0]];
     Vec3_Lerp(&effect->slot.color, colors->entries[1], colors->entries[0], effect->param[1]);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     if (effect->variant == 0) effect->param[1] += 0.2f;
     else effect->param[1] += 0.2f;
     if (1.0f < effect->param[1]) { DrawEffect_Free(effect); return; }
@@ -3075,8 +3074,7 @@ void KartFx_BoostChargeIconTick(DrawEffect *effect) {
         break;
     case 1: break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     if ((int)effect->slot.animDone == 1) {
         DrawEffect_Free(effect);
         return;
@@ -3354,8 +3352,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
     DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, base);
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
     if (effect->flags[0] >= 0) SoundMgr_PlaySE_WithChannel(0x61, effect->pos, effect->flags[0]);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     DrawEffect_TickTimers(effect->timers);
 }
 
@@ -3388,8 +3385,7 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
         if (DriftFlag(kartState) != 0 || (kartState->mask & 0x4000000000000000ULL) != 0) effect->flags[0] = 1;
     }
     if (effect->flags[0]) {
-        if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-        else effect->slot.visible = 1;
+        DrawEffect_HideDuringCoinJump(effect, effect->driver);
     } else effect->slot.visible = 0;
     Mtx_TransposeToMtx44(base, KartDriver_GetKartRootMtx(effect->driver));
     Matrix4_Identity(transform);
@@ -3446,8 +3442,7 @@ void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetKartRootMtx(effect->driver));
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->offset);
     effect->scale = effect->param[0] * effect->param[1];
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->timers);
@@ -3496,8 +3491,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
     Vec3_Subtract_DestFirst(&displacement, &displacement, camera);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &displacement);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
 void KartFx_JumpLandPuffTick(DrawEffect *effect) {
@@ -3573,8 +3567,7 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->timers);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
 void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
@@ -3607,8 +3600,7 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
     if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
 void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
@@ -3645,8 +3637,7 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
         if (effect->slot.alpha < 0.0f) effect->slot.alpha = 0.0f;
     }
     if (effect->slot.alpha) {
-        if (FinalLapCoinJump_CheckActiveForObject(payload->driver)) effect->slot.visible = 0;
-        else effect->slot.visible = 1;
+        DrawEffect_HideDuringCoinJump(effect, payload->driver);
     } else effect->slot.visible = 0;
     effect->scale = KartCharacterParam_GetBoostFxSizeFactor(payload->driver);
     effect->rot.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(payload->driver));
@@ -3733,8 +3724,7 @@ void KartFx_Slot50_RingExplodeTick(DrawEffect *effect) {
     effect->scale = 4.0f * effect->param[0];
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     DrawEffect_TickTimers(effect->timers);
 }
 
@@ -3775,8 +3765,7 @@ void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->offset);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     DrawEffect_TickTimers(effect->timers);
 }
 
@@ -3808,8 +3797,7 @@ void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     effect->scale = 3.0f * effect->param[0];
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     DrawEffect_TickTimers(effect->timers);
 }
 
@@ -4189,8 +4177,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&currentRoot, KartDriver_GetKartRootMtx(effect->driver));
     Vec3_Add_DestFirst(&effect->pos, &currentRoot, &effect->offset);
     effect->scale = 1.5f * (effect->param[0] * effect->param[1]);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->timers);

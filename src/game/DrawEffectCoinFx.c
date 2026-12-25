@@ -693,8 +693,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->driver));
         Vec3_Add_DestFirst(&effect->pos, &root, &effect->offset);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
-    else effect->slot.visible = 1;
+    DrawEffect_HideDuringCoinJump(effect, effect->driver);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     if (effect->timers[0]) --effect->timers[0];
