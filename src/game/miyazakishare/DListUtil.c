@@ -563,10 +563,13 @@ float g_randTable48[49] = {
     0.94f, 0.62f, 0.02f, 0.64f, 0.74f, 0.46f, 0.58f, 0.76f,
     0.0f
 };
+/* defined at the end of the file; the class record below points at it */
 void AdjustColorMObj_InitClass(void);
 MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
+/* GX and math prototypes with int enums: the dolphin GX headers clash with
+ * this file's own u32 typedef, so the file keeps the view its calls need. */
 extern double tan(double);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int attr, int type);
@@ -592,6 +595,7 @@ static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = y;
     GXFIFO.f32 = z;
 }
+/* on Vec3f, as above */
 extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
 extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
 
@@ -608,6 +612,7 @@ void *g_savedMObjDefaultClass;
 #include "sysdolphin/baselib/mobj.h"
 #include "sysdolphin/baselib/texp.h"
 typedef struct HSD_TExp HSD_TExp;
+/* this file's own class methods, defined further down */
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 /* The two DObj getters are ordinary functions, the first two of the file:
@@ -627,11 +632,8 @@ typedef struct FlagObj {
 C_REGION_BEGIN
 
 
-void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 
-void DebugDraw_Line(Vec3f *p0, Vec3f *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 
-void DebugDraw_Point(Vec3f *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 
 
 
@@ -644,9 +646,7 @@ extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
 
 
-extern "C" void AdjustColorMObj_InitClass(void);
 
-extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
 
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 #pragma cplusplus reset
@@ -1614,6 +1614,8 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
  * such statements anywhere in the chain give the target; which conditions were
  * asserted is not recoverable. */
 #define MOBJBUF_ASSERT(cond) ((void)0)
+/* baselib/class.h does not declare hsdAllocMemPiece (class.c defines it);
+ * memcpy is declared here rather than pulling MSL string.h into game code. */
 extern "C" {
 void *hsdAllocMemPiece(unsigned int size);
 void *memcpy(void *dst, const void *src, unsigned long n);
