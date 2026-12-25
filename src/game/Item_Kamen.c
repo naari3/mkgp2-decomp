@@ -280,7 +280,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 
 void Item_Tick_Kamen(ItemObject *self)
 {

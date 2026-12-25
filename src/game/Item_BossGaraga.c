@@ -29,7 +29,7 @@ typedef float Mtx44[4][4];
 extern void Effect_SeC2_PositionalUpdate(struct DrawEffect *);
 extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *e, Mtx44 m, float speed);
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 
 #define KART_FLAGS(k) (((KartDriver *)(k))->itemBus->mask)
 

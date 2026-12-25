@@ -267,7 +267,7 @@ extern void KartShellRibbon_Update(struct DrawEffect *);
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 
 void Item_Tick_OjamaFrame(ItemObject *self)
 {

@@ -31,7 +31,6 @@ extern "C" {
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };
 extern "C" {
-extern CameraView g_drawEffectCamera;
 #include "game/ItemAlias.h"
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);

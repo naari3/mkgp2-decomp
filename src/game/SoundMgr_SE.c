@@ -52,7 +52,7 @@ typedef unsigned int u32;
 
 #include "game/types/CameraView.h"
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 
 extern void SoundMgr_PlaySE(u32 se);
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3(out, m, &in); }

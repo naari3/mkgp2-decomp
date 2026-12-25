@@ -4,7 +4,7 @@
 #include "game/types/CameraView.h"
 #include "game/ItemObjectManager.h"
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 
 
 struct ItemObject;

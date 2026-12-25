@@ -167,14 +167,12 @@ struct MgrVec {
     float x,y,z;
 };
 struct EulerAngles { float x,y,z; };
-struct Camera { Matrix view,inverse; MgrVec position,target; };
 extern "C" {
 void Vec3_ToYawPitch(const MgrVec*,float*,float*);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec*,EulerAngles*);
 static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles e) { Mtx44_FromEulerXYZTrans(m,&v,&e); }
 #define Mtx44_FromEulerXYZTrans Mtx44_FromEulerXYZTrans_ByValue
-extern Camera g_drawEffectCamera;
 DrawEffect g_drawEffectSlots[0x200];
 }
 static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
@@ -183,10 +181,10 @@ static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
     Vec3_Subtract_DestFirst((Vec *)&direction,(const Vec *)&target,(const Vec *)&origin);
     Vec3_ToYawPitch(&direction,&rotation.x,&rotation.y);
     rotation.z=0.0f;
-    Mtx44_FromEulerXYZTrans(&g_drawEffectCamera.view,origin,rotation);
-    Mtx44_Inverse_GaussJordan((float (*)[4])g_drawEffectCamera.inverse.v,(float (*)[4])g_drawEffectCamera.view.v);
-    Vec3_Copy((Vec *)&g_drawEffectCamera.position,(const Vec *)&origin);
-    Vec3_Copy((Vec *)&g_drawEffectCamera.target,(const Vec *)&target);
+    Mtx44_FromEulerXYZTrans((Matrix *)g_drawEffectCamera.world,origin,rotation);
+    Mtx44_Inverse_GaussJordan(g_drawEffectCamera.view,g_drawEffectCamera.world);
+    Vec3_Copy(&g_drawEffectCamera.eye,(const Vec *)&origin);
+    Vec3_Copy(&g_drawEffectCamera.target,(const Vec *)&target);
 }
 static inline void UpdateSlots(DrawEffect *slot) {
     int i=0;

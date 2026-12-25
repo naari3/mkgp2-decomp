@@ -124,7 +124,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern void Effect_Res5F_Init(struct DrawEffect *);
 extern void Effect_Res7Eor62_Variant_Init(struct DrawEffect *);
 
-extern CameraView g_drawEffectCamera;
 
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits)

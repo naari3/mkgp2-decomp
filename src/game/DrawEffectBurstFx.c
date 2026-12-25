@@ -4,7 +4,7 @@
 #include "game/types/CameraView.h"
 #include "game/VfxSlot.h"
 
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 
 
 #include "game/DrawEffectPool.h"

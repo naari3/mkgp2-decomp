@@ -1980,7 +1980,6 @@ C_REGION_END
 
 extern "C" {
 extern ItemClassRow g_itemClassTable[];
-extern CameraView g_drawEffectCamera;
 extern unsigned char g_finalLapCoinJumpEnabled;
 
 extern int ItemAlias_SourceToDest(unsigned char id);

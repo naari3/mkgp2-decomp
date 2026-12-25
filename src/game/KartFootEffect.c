@@ -18,7 +18,7 @@ static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.
 #include "game/types/CameraView.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 #include "game/VfxSlot.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
