@@ -1094,7 +1094,7 @@ extern "C"{
 #include "game/WrapInRange.h"
 
 #include "game/card_save_trigger.h"
-unsigned char CardSave_Tick(void);
+#include "game/CardSave_Tick.h"
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 }
 
