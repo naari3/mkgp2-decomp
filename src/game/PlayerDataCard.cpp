@@ -205,14 +205,14 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
             variant = 0;
         }
         SetKartVariant(variant);
-        if (AllCupsCleared(self, 0) == 1) {
-            g_allCupsComplete[0] = 1;
+        if (AllCupsCleared(self, CCCLASS_50) == 1) {
+            g_allCupsComplete[CCCLASS_50] = 1;
         }
-        if (AllCupsCleared(self, 1) == 1) {
-            g_allCupsComplete[1] = 1;
+        if (AllCupsCleared(self, CCCLASS_100) == 1) {
+            g_allCupsComplete[CCCLASS_100] = 1;
         }
-        if (AllCupsCleared(self, 2) == 1) {
-            g_allCupsComplete[2] = 1;
+        if (AllCupsCleared(self, CCCLASS_150) == 1) {
+            g_allCupsComplete[CCCLASS_150] = 1;
         }
     }
     return 1;
@@ -505,10 +505,10 @@ int PlayerData::GetCupRank(int cc, int cup) {
 }
 
 
-unsigned char PlayerData::IsCupCleared150(int cup, int flag) {
+unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     int round = 7;
     int need;
-    if (flag == 0) {
+    if (ura == 0) {
         round = 3;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
@@ -523,7 +523,7 @@ unsigned char PlayerData::IsCupCleared150(int cup, int flag) {
     if (round >= 4) {
         need++;
     }
-    if (this->cupRank[2][cup] >= need) {
+    if (this->cupRank[CCCLASS_150][cup] >= need) {
         return 1;
     }
     return 0;
