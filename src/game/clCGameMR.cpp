@@ -400,6 +400,8 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, fl
     }
 }
 
+#include "game/RaceGameSetup.h"
+
 clCGameMR::clCGameMR() {
     Vec3 pos;
     float camA, camB;
@@ -417,10 +419,7 @@ clCGameMR::clCGameMR() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);

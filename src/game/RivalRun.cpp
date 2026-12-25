@@ -1593,6 +1593,8 @@ static inline int RIGetChara() { return (int)g_characterId; }
 #include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 
+#include "game/RaceGameSetup.h"
+
 clCGameRB::clCGameRB() {
     Vec pos;
     float camA, camB;
@@ -1630,10 +1632,7 @@ clCGameRB::clCGameRB() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);

@@ -447,6 +447,8 @@ static inline clItemBoxManager *PresentOrNull(clItemBoxManager *p) {
     return p;
 }
 
+#include "game/RaceGameSetup.h"
+
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     DrawManager_GetOrCreate(); SetResourceLoadingFlag(0); DMAChannelManager_Init();
@@ -455,8 +457,7 @@ clCGameYI::clCGameYI() {
     env=new CourseEnvironment;
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
-    SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; clItemBoxManager_GetOrCreate(0);
+    SetActiveCamera(0,shadow); g_raceCamera=shadow; RaceGame_StartRace();
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabled=0;
     {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}

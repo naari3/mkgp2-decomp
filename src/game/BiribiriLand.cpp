@@ -599,6 +599,8 @@ struct BLObstacles {
     }
 };
 
+#include "game/RaceGameSetup.h"
+
 clCGamePC::clCGamePC() {
     Vec pos;
     float camA, camB;
@@ -633,10 +635,7 @@ clCGamePC::clCGamePC() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = (clCarObject *)new BLPlayerCar(&pos, g_characterId);
     car->SetPosition(&pos);

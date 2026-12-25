@@ -255,6 +255,8 @@ inline TimerDisplay::TimerDisplay(int input) {
     digits[6] = SpriteHandle_CreateDefault(&desc, 4);
 }
 
+#include "game/RaceGameSetup.h"
+
 clCGameDN::clCGameDN() {
     Vec pos;
     float camA, camB;
@@ -301,10 +303,7 @@ clCGameDN::clCGameDN() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCC(), 0, 1, 7, 0, 0);

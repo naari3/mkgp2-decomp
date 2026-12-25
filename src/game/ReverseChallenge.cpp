@@ -245,6 +245,8 @@ struct RCQuadEdges {
 #include "game/singleton/ScreenEffect.h"
 #include "game/singleton/DrawManager.h"
 
+#include "game/RaceGameSetup.h"
+
 clCGameWC::clCGameWC() {
     Vec3 pos;
     float camA, camB;
@@ -261,10 +263,7 @@ clCGameWC::clCGameWC() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
-    ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
-    g_pcbSlotMode = 0;
-    clItemBoxManager_GetOrCreate(0);
+    RaceGame_StartRace();
     GetSpawnPosition(&pos, 0.0f, 0.0f, 0.0f);
     car = (clCarObject *)new RCPlayerCar(&pos, g_characterId);
     car->SetPosition(&pos);
