@@ -14,7 +14,7 @@ extern "C" {
 #include "game/clMnSetting.h"
 
 unsigned char CardSave_Tick();
-int Sci2Card_GetPrintErrorCode();
+#include "game/Sci2CardRW.h"
 int CardErr_CheckSaveAlt(int);
 #include "game/CreditMgr.h"
 int MsgPopup_GetCurrent();

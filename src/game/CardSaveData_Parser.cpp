@@ -15,6 +15,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 #include "game/types/Bitpack.h"
+#include "game/CardSaveData_Parser.h"
 extern "C" {
 #include "game/CardSaveParserPrivate.h"
 #include "game/CardChecksumPoolPrivate.h"

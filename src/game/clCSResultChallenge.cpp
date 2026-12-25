@@ -103,6 +103,7 @@ static const short sRecordDigitTex[10] = {
  * function generated. */
 #include "src/game/clCSResultChallenge_holders.inc"
 #include "game/BootDispatcher.h"
+#include "game/clCSResultChallenge.h"
 
 /* The unit defers code generation (-inline deferred, -sym on): the functions
  * are written highest address first. clCSResultChallenge's table, record and

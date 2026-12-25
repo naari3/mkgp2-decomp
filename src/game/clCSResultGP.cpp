@@ -18,6 +18,7 @@
 
 #include "game/types/clCSResultGP.h"
 #include "game/clCSResultGP_Finish.h"
+#include "game/clCSResultGP.h"
 
 extern const float g_resultGPSlotX[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
 void clCSResultGP::DrawModels() {

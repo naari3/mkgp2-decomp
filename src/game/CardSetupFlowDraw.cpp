@@ -164,7 +164,6 @@ void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
 #include "game/CardSession.h"
 void CardSession_RequestEject();
-void card_force_backup_now();
 #include "game/SpriteHandle.h"
 }
 extern "C" {

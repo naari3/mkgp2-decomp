@@ -17,9 +17,7 @@ unsigned char g_cardSessionFinished;
 int g_cardSessionRwError;
 int g_cardSessionEjectError;
 #include "game/Sci2CardRW.h"
-unsigned char Sci2Card_EjectAndFinalize_Step(void);
 void CardSession_OnServiceTriggerAbort(void);
-void card_ping_clear_pending_flag(void);
 
 void CardSession_Reset(void) {
     g_cardSessionAborted = 0;
