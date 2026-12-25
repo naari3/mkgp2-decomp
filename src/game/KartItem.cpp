@@ -184,6 +184,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->homingMarker->Stop();
 }
 
+/* dolphin/mtx.h clashes with this unit's own Vec */
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
@@ -341,6 +342,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 #include "game/types/KartHelper.h"
 
 
+/* kept local: with game/clGame.h in place of the local copies this unit does not build */
 unsigned char Input_IsItemButtonPressed(void *input);
 unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 
@@ -640,6 +642,7 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 
 #include "game/types/KartDriver.h"
 
+/* kept local: with game/clGame.h in place of the local copies this unit does not build */
 extern struct clCarObject *GetPlayerCarObject(void);
 #include "game/car.h"
 
@@ -1327,6 +1330,7 @@ int KartMovement_GetCurrentItemId(KartDriver *km) {
 }
 
 #include "game/types/CharacterData.h"
+/* kept local: with game/clGame.h in place of the local copies this unit does not build */
 CharacterData *GetCharacterDataEntry(int id);
 
 void KartMovement_ResetOnTimeout(KartDriver *kart) {
@@ -1503,6 +1507,7 @@ void KartDriver_GetJointPosition(KartDriver *self, int idx, float *out) {
 }
 
 extern float (*KartDriver_GetJointByIdx_p7(KartDriver *self, int idx))[4];
+/* dolphin/mtx.h clashes with this unit's own Vec */
 extern void PSMTX44Identity(float m[4][4]);
 void KartDriver_GetJointMatrix4x3(KartDriver *self, int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx_p7(self, idx);
@@ -1835,9 +1840,12 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
+/* kept local: with game/clGame.h in place of the local copies this unit does not build */
 extern struct clCamera *GetCourseScene3D(void);
+/* dolphin/mtx.h clashes with this unit's own Vec */
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
+/* kept local: with game/clGame.h in place of the local copies this unit does not build */
 extern unsigned char IsRaceStarted(void);
 inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
@@ -1926,6 +1934,7 @@ extern "C" void KartDriver_RenderTimed(KartDriver *driver, int mode, int context
 
 #include "game/types/Vec3f.h"
 extern "C"{
+/* dolphin/mtx.h clashes with this unit's own Vec */
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
@@ -2341,9 +2350,11 @@ extern "C" {
 extern int g_cupId,g_roundIndex; 
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
+/* kept local: with game/clGame.h in place of the local copies this unit does not build */
 KartModelFiles *GetKartModelNameEntry(int,int);
 struct RaceContextSlot *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
+/* kept local: with game/clGame.h in place of the local copies this unit does not build */
 int RaceSlot_SetDriverPtr(int,KartDriver*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 #include "game/shadow.h"

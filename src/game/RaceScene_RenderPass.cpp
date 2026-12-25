@@ -172,7 +172,7 @@ extern HudManager *g_raceHud;
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
 long long OSGetTime(void);
-int TEXPalette_GetTotalLoadedSize(void);
+#include "game/OSAlloc_Game.h"
 #include "game/CardReward.h"
 
 class clRankLog;

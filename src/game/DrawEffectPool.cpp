@@ -10,8 +10,8 @@ extern "C" {
 /* The update callback of each DrawEffect type, read by the spawn functions. */
 #include "game/DrawEffectSpriteFx.h"
 #include "game/DrawEffectBurstFx.h"
-void KartFootEffect_Spawn(struct DrawEffect *);
-void KartFx_MasterTick(struct DrawEffect *);
+#include "game/KartFootEffect.h"
+#include "game/DrawEffectKartFx.h"
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
     KartFx_MasterTick,

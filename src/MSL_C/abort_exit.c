@@ -2,6 +2,7 @@
 #include "critical_regions.h"
 #include <cstddef>
 
+/* the destructor table that the linker makes */
 extern void (*_dtors[])(void);
 
 static void (*__atexit_funcs[64])(void);

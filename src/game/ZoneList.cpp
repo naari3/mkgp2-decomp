@@ -15,9 +15,9 @@
 #include "game/types/ZoneVolume.h"
 
 extern "C" {
-extern float Vec3_Magnitude(const Vec3 *v);
-extern void Vec3_Normalize(const Vec3 *in, Vec3 *out);
-extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
+extern float Vec3_Magnitude(const Vec3 *v); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void Vec3_Normalize(const Vec3 *in, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
+extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 extern float Vec3_Dot(const Vec3 *a, const Vec3 *b);
 extern void *clCSSceneAttract_Create(void);
 }

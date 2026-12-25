@@ -5,6 +5,7 @@
 #include "game/LakituStartPrivate.h"
 #include "game/clGame.h"
 extern "C" {
+/* game/PathCursor.h would declare this too; including it renumbers the unit's @N so that an extab key lands on a literal (extab_renumber RISKY) */
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 #include "game/PCBCheck.h"

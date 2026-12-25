@@ -5,12 +5,15 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
+struct clRom;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void DMAChannelManager_Init(void);
-void SceneDrawList_Reset();
+int SceneDrawList_RegisterArchive(struct clRom *archive, int mode);
+void SceneDrawList_Reset(void);
 
 #ifdef __cplusplus
 }

@@ -33,15 +33,15 @@ float *g_cullFrustum;
 Occluder *g_occluders;
 Occluder *g_activeOccluders;
 Vec3f g_cullViewCenter;
-void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst);
-void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
+void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst); /* SDK; dolphin headers need MSL C */
+void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb); /* SDK; dolphin headers need MSL C */
 #include "game/PathCursor.h"
 #include "game/MemoryManager_Alloc.h"
 
 #include "sysdolphin/baselib/jobj.h"
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *corner0, Vec3f *corner1, Vec3f *corner2, Vec3f *corner3);
 #include "game/types/math_fns.h"
-void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
+void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out); /* SDK PSVEC* (dolphin/mtx/vec.c); dolphin headers need MSL C */
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);
 void Occluder_CollectFromJObj(HSD_JObj *jobj);

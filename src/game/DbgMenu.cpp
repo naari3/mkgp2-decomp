@@ -131,12 +131,14 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Profiler.h"
 #include "game/BootDispatcher.h"
+/* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
 extern void DrawManager_GetOrCreate(void);
 #include "game/SceneDrawList.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 #include "game/CardReward.h"
+/* kept local: with game/CourseTables.h in place of the local copies this unit does not build */
 extern ScaleVec *Item_GetDisplayXform(int item);
 #include "game/ItemShowcase.h"
 
@@ -194,20 +196,7 @@ ScrollEntry g_scrollListEntries[6] = {
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
-extern void *__vt__8clHidaka[];
 extern void *__vt__13clHidaka_base[];
-extern void *clHidaka_test13_vtable_8041C9F4[];
-extern void *__vt__15clHidaka_test12[];
-extern void *__vt__15clHidaka_test11[];
-extern void *__vt__15clHidaka_test10[];
-extern void *__vt__15clHidaka_test09[];
-extern void *__vt__15clHidaka_test08[];
-extern void *__vt__15clHidaka_test07[];
-extern void *__vt__15clHidaka_test06[];
-extern void *__vt__15clHidaka_test05[];
-extern void *__vt__15clHidaka_test03[];
-extern void *__vt__15clHidaka_test02[];
-extern void *__vt__15clHidaka_test01[];
 int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
@@ -231,13 +220,14 @@ typedef struct SceneJoint {
 extern "C" {
 extern void ModelView_Draw(DbgModel *p);
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
-extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
 extern void GXSetCullMode(int a);
 #include "dolphin/gx/GXTransform.h"
+/* dolphin/mtx.h clashes with this unit's own Vec */
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXSetScissor(int x, int y, int w, int h);
+/* dolphin/mtx.h clashes with this unit's own Vec */
 extern void C_MTXLookAt(float m[3][4], Vec3 *eye, Vec3 *up, Vec3 *at);
 extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
 extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
@@ -245,7 +235,6 @@ extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];
-extern void *__vt__15clHidaka_test04[];
 }
 
 #include "game/types/WGPipe.h"
@@ -270,6 +259,7 @@ extern void GXSetTevAlphaOp(int a, int b, int c, int d, int e, int f);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int a, int b);
 extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e);
+/* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXLoadTlut(void *obj, int id);
 extern void GXBegin(int prim, int fmt, int n);
@@ -313,9 +303,11 @@ static const char *s_testCourseJointNames[10] = {
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
 #include "game/ClRomTable_PurgeAll.h"
+/* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
 extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
+/* kept local: with game/clItemBoxManager.h in place of the local copies this unit does not build */
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
 extern void clItemBoxManager_GetOrCreate(void *table);

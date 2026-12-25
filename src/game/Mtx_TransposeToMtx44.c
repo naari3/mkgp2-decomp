@@ -1,4 +1,4 @@
-extern void PSMTX44Identity(float dst[4][4]);
+extern void PSMTX44Identity(float dst[4][4]); /* SDK; dolphin headers need MSL C */
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4])
 {

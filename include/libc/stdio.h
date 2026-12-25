@@ -3,6 +3,9 @@
 
 #include <stdarg.h>
 
+/* MSL's FILE as the SDK headers carry it. No unit in this tree reads its
+ * fields, so they keep placeholder names; making the type incomplete changes
+ * the image, though (checked 12-25), so the layout stays. */
 typedef struct
 {
     int unk0;
@@ -25,10 +28,16 @@ typedef struct
     int unk44;
 } FILE;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 int puts(const char *s);
 int printf(const char *, ...);
 int sprintf(char *s, const char *format, ...);
 int vprintf(const char *format, va_list arg);
 int vsprintf(char *s, const char *format, va_list arg);
+#ifdef __cplusplus
+}
+#endif
 
 #endif

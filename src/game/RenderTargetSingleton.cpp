@@ -41,7 +41,7 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
 #include "sysdolphin/baselib/lobj.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/OrthoCam.h"
-extern void __assert(char *file, int line, char *expr);
+#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clGame.h"
 

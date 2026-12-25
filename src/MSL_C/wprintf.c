@@ -12,6 +12,7 @@
 #include <cstddef>
 #include <va_list>
 
+/* MSL's own declaration; no unit in this tree defines it */
 extern unsigned short __wctype_map[256];
 #define iswupper(c) ((c < 0x100) ? (int)(__wctype_map[c] & 0x80) : 0)
 #define iswdigit(c) ((c < 0x100) ? (int)(__wctype_map[c] & 0x10) : 0)
@@ -55,6 +56,7 @@ typedef struct {
     int precision;
 } print_format;
 
+/* as above */
 extern void __msl_runtime_constraint_violation_s(const char* msg, void* ptr, int error);
 
 static const wchar_t* parse_format(const wchar_t* format_string, va_list* arg, print_format* format) {

@@ -72,8 +72,8 @@ RaceLimits163 DEMO[8][6] = {
     },
 };
 
-extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(void *desc) {
-    return new clCSPartsPlayDemo(desc);
+extern "C" clCSPartsPlayDemo *clCSPartsPlayDemo_Create(int demo) {
+    return new clCSPartsPlayDemo(demo);
 }
 void clCSPartsPlayDemo::Release() { delete this; }
 unsigned char clCSPartsPlayDemo::IsDone() { return done; }

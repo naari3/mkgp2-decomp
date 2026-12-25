@@ -14,11 +14,14 @@
 
 #include "musyx/assert.h"
 
+/* reverb.c's functions: musyx.h only has the sndAuxCallback layer, and no musyx header declares these */
 extern bool ReverbHICreate(_SND_REVHI_WORK *rev, f32 coloration, f32 time, f32 mix, f32 damping,
                            f32 preDelay, f32 crosstalk);
+/* reverb.c's functions: musyx.h only has the sndAuxCallback layer, and no musyx header declares these. */
 extern void ReverbHIFree(_SND_REVHI_WORK *rev);
 extern void ReverbHIModify(_SND_REVHI_WORK *rev, f32 coloration, f32 time, f32 mix, f32 damping,
                            f32 preDelay, f32 crosstalk);
+/* as above */
 extern void ReverbHICallback(s32 *left, s32 *right, s32 *surround, SND_AUX_REVERBHI *rev);
 
 void sndAuxCallbackReverbHI(u8 reason, SND_AUX_INFO *info, void *user) {

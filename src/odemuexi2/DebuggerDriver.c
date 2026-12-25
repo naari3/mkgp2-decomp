@@ -90,6 +90,7 @@ static BOOL DBGWriteMailbox(u32 mail) {
     return IS_FALSE(total);
 }
 
+/* needed: the image calls DBGReadMailbox, it does not inline it (checked 12-25) */
 #pragma dont_inline on
 static BOOL DBGReadMailbox(u32* mail) {
     BOOL total = FALSE;
@@ -183,6 +184,7 @@ inline static BOOL _DBGReadStatus(u32* status) {
 
     return IS_FALSE(total);
 }
+/* needed: the image calls DBGReadStatus (checked 12-25) */
 #pragma dont_inline on
 static BOOL DBGReadStatus(u32* status) {
     return _DBGReadStatus(status);

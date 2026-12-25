@@ -46,8 +46,7 @@ PhysicsCollisionCar *GetPlayerCarBySlot(int);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);
 #include "game/clObjCollChecker.h"
-void Vec3_Subtract(const void *, const void *, void *);
-void Vec3_Normalize(const void *, void *);
+#include "game/types/mtx_fns.h"
 float Vec3_Distance(const void *, const void *);
 void TornadoEffect_SpawnHitEffect(void *, float, float, float, float, float, float, float);
 double atan2(double, double);

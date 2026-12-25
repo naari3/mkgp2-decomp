@@ -18,7 +18,10 @@
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
 #include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/KartItem.h"
@@ -126,18 +129,15 @@ const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
     { 0.0f, 25.0f, 40.0f, 60.0f },
     { 1.0f, 0.8f, 1.2f, 1.0f }
 };
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define ITEM_PROBE_BY_VALUE
+#endif
+#include "game/Item.h"
 struct KartDriver;
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 struct Vec;
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #include "game/ItemHitRegistry.h"
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
-extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemFinish.h"
@@ -150,25 +150,16 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 extern void Boomerang_ReturnAndAcquireTargetTick(ItemObject *self, BoomerangWork *w);
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern int ItemCollision_Check(ItemObject *self);
-extern void KartDriver_CancelItem(struct KartDriver *kart);
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
 {
@@ -459,22 +450,13 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
  * or tethers it back to the kart. Each frame the partner follows the
  * item's top joint, scaled by the spin pace. */
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #include "game/ItemAlias.h"
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/ItemDispose.h"
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

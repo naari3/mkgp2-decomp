@@ -587,7 +587,6 @@ entry __OSEVEnd
 }
 #endif
 
-void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar);
 
 #ifdef __GEKKO__
 asm void OSDefaultExceptionHandler(register __OSException exception, register OSContext* context) {

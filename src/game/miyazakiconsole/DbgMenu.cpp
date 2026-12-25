@@ -1,5 +1,5 @@
-#define MENU_DTOR_OUTLINE
 #include "game/miyazakiconsole/miyazakiconsole.h"
+#include "game/miyazakiconsole/DbgMenu.h"
 #include "game/miyazakiconsole/console_draw_private.h"
 
 /* Debug menu stack (Miyazaki's console): a chain of menus from the root to

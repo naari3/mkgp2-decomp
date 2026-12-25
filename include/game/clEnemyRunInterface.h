@@ -16,6 +16,7 @@ unsigned int EnemyRun_GetWaypointIndex(clEnemyRunInterface *ctx);
 struct KCMatrix *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *);
 struct AIPosition *PhysicsState_GetPositionPtr(clEnemyRunInterface *);
 void PhysicsState_RenewLine(clEnemyRunInterface *);
+void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self);
 
 #ifdef __cplusplus
 }

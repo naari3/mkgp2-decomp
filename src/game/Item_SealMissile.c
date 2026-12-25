@@ -31,16 +31,15 @@ static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-#ifdef __MWERKS__
-#else
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #include "game/ItemObjectManager.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -49,13 +48,10 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #include "game/SoundMgr_SE.h"
-extern float KartFxParam_GetConst1p5(void *kart);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+#define ITEM_RENDER_BY_VALUE
+#include "game/Item.h"
 
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 {
@@ -590,25 +586,17 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
     }
 }
 
-extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
 struct Vec;
-extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 struct KartDriver;
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 
 
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
@@ -744,19 +732,12 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
-extern int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-#ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

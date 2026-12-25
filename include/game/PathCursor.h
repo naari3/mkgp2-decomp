@@ -8,9 +8,7 @@
 
 #include "game/Terrain.h"
 #include "game/MathInline.h"
-extern float Vec3_Magnitude(Vec3 *v);
-extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
-extern float Vec3_Dot(Vec3 *a, Vec3 *b);
+#include "game/types/mtx_fns.h"
 
 static inline int PathCursor_Wrap(PathCursor *path, int delta)
 {

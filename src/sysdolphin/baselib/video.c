@@ -115,6 +115,7 @@ static void HSD_VIGXDrawDoneCB(void)
     }
 }
 
+/* needed: the image calls HSD_VIGetDrawDoneWaitingFlag rather than inlining it (checked 12-25) */
 #ifdef MUST_MATCH
 #pragma push
 #pragma dont_inline on

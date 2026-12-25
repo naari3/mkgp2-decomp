@@ -66,14 +66,12 @@ OperationClockState g_operationClock;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
+/* kept local: with triforce/amcoin.h in place of the local copies this unit does not build */
 extern void AmCoin_GetStats(CoinCounters *out);
 #include "game/types/mem_fns.h"
 extern unsigned int wcslen(const wchar *s);
 #include "game/PlayStats.h"
-extern void OperationClockState_CommitDelta(OperationClockState *state);
-extern void OperationClockState_RefreshCurrent(OperationClockState *state);
-extern void OperationClockState_Reset(OperationClockState *state);
-extern void OperationClockState_StartTick(OperationClockState *state);
+#include "game/OperationClockState.h"
 extern unsigned char PcbSync_AlwaysZero_Stub(void);
 
 /* Applies the IP address of PCB `id` (0: this cabinet) to the network
@@ -276,14 +274,14 @@ void card_backup(void)
     }
 }
 
-void *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
+struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
     if (cc == CCCLASS_50) return 0;
     if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0;
     if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0;
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
-    return &g_backupData.d.names[cc - 1][cup][longRound][reverse][index];
+    return (struct TaEntry *)&g_backupData.d.names[cc - 1][cup][longRound][reverse][index];
 }
 
 void *TaRecord_GetEntry_Current(int index) {
@@ -678,7 +676,9 @@ typedef char BootBackupSizeCheck[sizeof(BootBackup) == 0x6a20 ? 1 : -1];
 struct BootDescriptor { unsigned int words[2]; int size, type; };
 extern "C" {
 BootDescriptor g_backupReadDesc;
+/* kept local: with game/CreditMgr.h in place of the local copies this unit does not build */
 void CreditMgr_ResetState(int);
+/* kept local: with triforce/ambackup.h in place of the local copies this unit does not build */
 int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
 }
 #define g_backupData (*(BootBackup *)&g_backupData)

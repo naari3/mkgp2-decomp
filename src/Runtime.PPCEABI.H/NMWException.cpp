@@ -4,6 +4,7 @@
 #define ARRAY_HEADER_SIZE 16
 
 extern "C" {
+/* MSL's; no header this unit includes declares it */
 extern void abort();
 }
 
@@ -256,6 +257,7 @@ extern void __destroy_new_array(void* block, ConstructorDestructor dtor)
 			size_t i, objects, objectsize;
 			char* p;
 
+/* the array cookie the runtime stores in front of a new[] block */
 			objectsize = *(size_t*)((char*)block - ARRAY_HEADER_SIZE);
 			objects    = ((size_t*)((char*)block - ARRAY_HEADER_SIZE))[1];
 			p          = (char*)block + (objectsize * objects);

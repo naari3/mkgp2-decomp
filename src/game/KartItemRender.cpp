@@ -570,6 +570,7 @@ extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int 
 extern void HSD_MObjSetOverride(void *sound);
 
 
+/* dolphin/gx/GXTev.h clashes with this unit's own GXColor */
 extern void GXSetTevOrder(int stage, int coord, int map, int color);
 extern void GXSetTevColor(int reg, GXColor color);
 extern void GXSetTevColorIn(int stage, int a, int b, int c, int d);
@@ -578,7 +579,7 @@ extern void GXSetTevSwapModeTable(int id, int r, int g, int b, int a);
 extern void GXSetTevSwapMode(int stage, int sel, int swap);
 #include "sysdolphin/baselib/mobj.h"
 struct DrawEffect;
-extern void DrawEffect_ReleaseCallbackResources(struct DrawEffect *drawEffect);
+#include "game/DrawEffectKartFx.h"
 extern void HSD_MObjClearOverride(void);
 }
 

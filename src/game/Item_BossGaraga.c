@@ -286,8 +286,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 
-extern const Vec g_bossGaragaHeldOffset;
-extern const Vec g_bossGaragaHeldRotation;
+#include "game/Item_WaraiBukuro.h"
 
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {

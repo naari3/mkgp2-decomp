@@ -14,10 +14,13 @@ extern HSD_JObjInfo hsdJObj;
 extern MObjClassView hsdMObj;
 char *g_mobjLoadOwner;
 
+/* kept local: with sysdolphin/baselib/class.h in place of the local copies this unit does not build */
 extern int hsdObjIsDescendantOf(void *obj, void *info);
 extern char *hsdNew(void *);
+/* kept local: with sysdolphin/baselib/class.h in place of the local copies this unit does not build */
 extern void hsdInitClassInfo(void *, void *, const char *, const char *, unsigned int, unsigned int);
 #include "sysdolphin/baselib/mobj.h"
+/* kept local: with sysdolphin/baselib/jobj.h in place of the local copies this unit does not build */
 extern void *HSD_JObjLoadJoint(void *);
 extern void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shapeAnim);
 extern void HSD_JObjAddChild(void *, void *);

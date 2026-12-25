@@ -21,6 +21,7 @@
 #define TARGET_FLOAT_MANT_BITS (TARGET_FLOAT_MANT_DIG - TARGET_FLOAT_IMPLICIT_J_BIT)
 #define TARGET_FLOAT_EXP_BITS (TARGET_FLOAT_BITS - TARGET_FLOAT_MANT_BITS - 1)
 
+/* MSL's own declaration; no unit in this tree defines it */
 extern void __msl_runtime_constraint_violation_s(const char* msg, void* ptr, int error);
 
 enum justification_options { left_justification, right_justification, zero_fill };

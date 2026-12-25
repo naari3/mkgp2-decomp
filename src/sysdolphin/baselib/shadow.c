@@ -412,7 +412,9 @@ static void makeMatrix(HSD_Shadow* shadow)
 #define HSD_ASSERT2(line, text, cond)                                         \
     ((cond) ? ((void) 0) : __assert(__FILE__, line, text))
 
+/* MSL's float.h declares these int[]; this unit reads them as float */
 extern f32 __float_min[];
+/* C library function: no header this unit includes declares it, and an implicit declaration changes the image (checked 12-25) */
 double atan2(double, double);
 
 void HSD_ShadowSetViewingRect(HSD_Shadow* shadow, float top, float bottom,

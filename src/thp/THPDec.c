@@ -89,6 +89,7 @@ typedef struct THPDecDesc {
 } THPDecDesc;
 
 #define NULL ((void*)0)
+/* SDK functions as this unit calls them: the SDK headers pull libc/stdio.h, which needs MSL's <stdarg.h>, not on this unit's path (checked 12-25). */
 void* memset(void* dst, int c, unsigned long n);
 
 #define OSRoundUp32B(x) (((u32) (x) + 32 - 1) & ~(32 - 1))
@@ -108,6 +109,7 @@ static const f64 __THPAANScaleFactor[8] = {
 };
 
 
+/* as above */
 void PPCMtmmcr0(u32 val);
 void PPCMtmmcr1(u32 val);
 u32 PPCMfpmc1(void);
@@ -1948,7 +1950,7 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling off
-#pragma opt_propagation off
+#pragma opt_propagation off /* the third of the settings above */
 /* Unscheduled: GC/1.2.5's scheduler always orders two stores through a pointer
  * (no offset check, docs/mwcc_internals.md "GC/1.x backend"), so the target's
  * addi-before-stw tails are code-generation order. The separate q/n pointers keep
@@ -1999,7 +2001,7 @@ static s32 __THPGetBit(THPFileInfo* info)
 done:
     return b;
 }
-#pragma pop
+#pragma pop /* end of the __THPGetBit settings */
 
 /* The handlers above use the external declaration when forming addresses. */
 THPPerfRec THPDec_bss_806A4A40[10];

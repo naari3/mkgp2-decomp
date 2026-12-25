@@ -180,6 +180,7 @@ void C_MTXConcatArray(const Mtx a, const Mtx* srcBase, Mtx* dstBase, u32 count) 
     }
 }
 
+/* debug builds only; the matching build does not see it */
 #if DEBUG
 #pragma push
 #pragma optimization_level 1

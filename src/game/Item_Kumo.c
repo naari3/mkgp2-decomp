@@ -29,7 +29,8 @@
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int ch);
+#define SOUNDMGR_PLAYSE_POS_PTR
+#include "game/SoundMgr_SE.h"
 static inline void SoundMgr_PlaySE_Positional_ByValue(int id, Vec pos, int ch) { SoundMgr_PlaySE_Positional(id, &pos, ch); }
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 typedef struct ScalarCurve4 {
@@ -113,11 +114,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/ItemFinish.h"
-extern int SoundMgr_CountActiveSEInstances(int se);
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
-extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
-#ifdef __MWERKS__
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue

@@ -149,6 +149,7 @@ void GXInitFifoLimits(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark) {
     realFifo->loWatermark = loWatermark;
 }
 
+/* Hardware register access: the offset is the register's index in its block, not a struct member. */
 #define GX_SET_PI_REG(offset, val) (*(volatile u32*)((volatile u32*)(__piReg) + (offset)) = val)
 
 // NONMATCHING DEBUG

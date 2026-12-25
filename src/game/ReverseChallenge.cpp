@@ -42,7 +42,6 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int __vt__9clCGameWC[];
 
 /* --- function index (1 fns, .text 0x800ACD60..0x800ACFC0) ---
  * [  0] 0x800ACD60 size:0x260   global __dt__9clCGameWCFv
@@ -113,7 +112,7 @@ struct InputManager;
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
-extern void Vec3_Subtract(void *a, void *b, void *out);
+#include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }

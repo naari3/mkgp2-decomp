@@ -32,5 +32,6 @@ typedef struct HSD_FObj {
 } HSD_FObj;
 
 void HSD_FObjReqAnimAll(HSD_FObj* fobj, float startframe);
+void HSD_FObjForceLinearInterp(int on);
 
 #endif

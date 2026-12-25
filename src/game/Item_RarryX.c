@@ -13,7 +13,10 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 
-extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
+#ifdef __MWERKS__ /* the host calls wrap the pointer form */
+#define SPRITESLOT_TRANSFORM_BY_VALUE
+#endif
+#include "game/SpriteSlot.h"
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
@@ -27,10 +30,8 @@ extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 #include "game/DrawEffectItemFx.h"
 #ifdef __MWERKS__
 struct SpriteSlot;
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
@@ -178,12 +179,9 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
-extern Vec g_rarryXHeldOffset;
-extern Vec g_rarryXHeldRotation;
+#include "game/Item_WaraiBukuro.h"
 
 static inline void RenderHeld(ItemObject *self)
 {

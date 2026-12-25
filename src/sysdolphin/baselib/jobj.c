@@ -88,6 +88,7 @@ void HSD_JObjCheckDependAll(HSD_JObj* jobj)
     }
 }
 
+/* C library function: no header this unit includes declares it, and an implicit declaration changes the image (checked 12-25) */
 double acos(double);
 
 void JObjInfoInit(void);

@@ -5,6 +5,7 @@
 #include "game/MemoryManager_Alloc.h"
 
 extern "C" {
+/* kept local: with game/ShadowBillboard.h in place of the local copies this unit does not build */
 void ShadowBillboard_SetHeightOffset(clPlayCamera *camera, float offset);
 void ShadowBillboard_BeginFadeCleanup(clPlayCamera *camera);
 void ShadowBillboard_BeginBoostScale(clPlayCamera *camera);

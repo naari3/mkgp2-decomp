@@ -39,15 +39,14 @@ inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
 extern const char *Course_GetTexture(int cup, int line, int lang);
-extern int sprintf(char *buf, const char *fmt, ...);
-extern unsigned long strlen(const char *s);
+#include "game/types/str_fns.h"
 
 extern void clMnPedalSprTask_Close(void *self);
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/types/BackupData.h"
-extern const float g_pedalPromptX, g_pedalPromptY;
 }
+#include "game/clMnSetting.h"
 
 /* Sprite group ids of the trophy and its two halves (ResultFxScene.cpp reads
  * them too). */

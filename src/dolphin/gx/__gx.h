@@ -319,8 +319,10 @@ extern void* __piReg;
 extern GXBool __GXinBegin;
 #endif
 
+/* Hardware register access: the offset is the register's index in its block, not a struct member. */
 #define GX_GET_MEM_REG(offset) (*(volatile u16*)((volatile u16*)(__memReg) + (offset)))
 #define GX_GET_CP_REG(offset)  (*(volatile u16*)((volatile u16*)(__cpReg) + (offset)))
+/* as above */
 #define GX_GET_PE_REG(offset)  (*(volatile u16*)((volatile u16*)(__peReg) + (offset)))
 #define GX_GET_PI_REG(offset)  (*(volatile u32*)((volatile u32*)(__piReg) + (offset)))
 

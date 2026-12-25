@@ -1,8 +1,6 @@
 #include "types.h"
 #include "PowerPC_EABI_Support/MetroTRK/trk.h"
 
-extern TRKEventQueue gTRKEventQueue;
-extern TRKState gTRKState;
 
 /**
  * @note Address: N/A

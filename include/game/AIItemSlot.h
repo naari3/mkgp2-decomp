@@ -26,6 +26,8 @@ int AIItemSlot_GetItemUse(int idx);
 void AIItemSlot_SetGrantedItem(int idx, int v);
 void AIItemSlot_SetItemTarget(int idx, int v);
 void AIItemSlot_SetItemUse(int idx, int v);
+void AIItemSlot_ResetAll(void);
+void AIItemSlot_UpdateAll(void);
 
 #ifdef __cplusplus
 }

@@ -1,3 +1,4 @@
+/* SDK functions as this unit calls them: <dolphin/os.h> pulls libc/stdio.h, which needs MSL's <stdarg.h>, not on this unit's path (checked 12-25). */
 extern void __OSPSInit(void);
 extern void __OSFPRInit(void);
 extern void __OSCacheInit(void);
@@ -33,10 +34,10 @@ loop:
     blr
 }
 
-#pragma peephole off
 
 typedef void (*voidfunctionptr)(void);
 
+/* the constructor table that the linker makes; PPCHalt as above (SDK) */
 extern voidfunctionptr _ctors[];
 extern void PPCHalt(void);
 

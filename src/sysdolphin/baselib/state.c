@@ -23,6 +23,7 @@ struct matstate_t {
 };
 struct matstate_t matstate;
 
+/* tev.c's; tev.h does not declare it */
 void HSD_DisableChannel(GXChannelID chan);
 
 /* The six channel descriptors are separate objects (the target addresses

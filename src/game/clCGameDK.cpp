@@ -80,7 +80,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "sysdolphin/baselib/jobj.h"
 
 #include "game/CourseEnvironment.h"
-void HSD_StateInvalidate(int mask);
+#include "sysdolphin/baselib/state.h"
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
@@ -195,8 +195,8 @@ struct InputManager;
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
-void __assert(const char *file, int line, const char *expr);
-void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
+#include "sysdolphin/baselib/debug.h"
+#include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSlotMgr_Update(&position, &target); }

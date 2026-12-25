@@ -292,17 +292,15 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
 
 extern "C" {
 #include "game/ThinkBoxCreate.h"
-extern struct clLineManager *g_courseData;
-extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
 #include "game/clLineManager.h"
-int PathIndex_AdvanceCircular(PathCursor *path, int delta);
+#include "game/PathCursor.h"
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(Vec3 *out, Vec3 a, Vec3 b, float t) { Vec3_Lerp(out, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-float EnemyParam_GetSlipScalePercent();
+#include "game/EnemyParamAux.h"
 }
 
 
@@ -653,11 +651,8 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
 /* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
 extern "C" {
 #include "game/ThinkBoxCreate.h"
-extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
 #include "game/PathManager.h"
-int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
-int Path_GetTotalCount(PathCursor *path);
-float PSVECSquareDistance(const void *,const void *);
+#include "game/types/mtx_fns.h"
 }
 static inline float rivalSegmentYaw(const RivalWaypoint *a, const RivalWaypoint *b) {
     float angle=(float)atan2(b->x-a->x,b->z-a->z);
@@ -865,9 +860,6 @@ extern "C" void KartPhysics_ApplyMovementForce(clEnemyRunInterface *self)
 
 
 extern "C" {
-void PSVECScale(const Vec *src, Vec *dst, float scale);
-extern float g_enemyImpactLimit;
-extern float g_enemyPushLimit;
 }
 
 static inline float vector_length(const Vec3c &v) {

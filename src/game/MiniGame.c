@@ -23,7 +23,7 @@ extern "C" {
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
 #include "game/SpriteGroupCreate.h"
-void HSD_FObjForceLinearInterp(int);
+#include "sysdolphin/baselib/fobj.h"
 void clEnemyParam_Release();
 #include "game/types/CoinTable.h"
 

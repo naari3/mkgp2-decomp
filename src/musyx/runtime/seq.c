@@ -9,7 +9,6 @@
 #include "musyx/synth.h"
 
 #include <stdint.h>
-double fmod(double x, double y);
 
 static NOTE seqNote[256];
 SEQ_INSTANCE seqInstance[8];
