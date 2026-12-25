@@ -156,10 +156,9 @@ extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/PathManager.h"
-int GetStartPosition(int, float *, float *, float *);
+#include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/clEnemyParam.h"
-int IsTimerModeEnabled();
 }
 extern "C" {
 void KartController_Update(clEnemyThink *self);

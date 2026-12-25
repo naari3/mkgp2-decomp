@@ -121,7 +121,7 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -275,7 +275,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);
@@ -401,7 +401,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * the kart, faces it, and fades out once the driver's trio flag drops or
  * its 600-frame life ends. */
 
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
@@ -1000,10 +1000,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         }
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds
@@ -1382,10 +1379,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers((unsigned int *)w->timers);
 }
 
 /* ItemObject_Tick_DispatchcTo15 (0x800E2CF0): handheld item kinds

@@ -7,6 +7,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/ItemTracker.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
@@ -364,9 +365,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
             sub->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.5f;
-            self->velocity.z *= 0.5f;
+            Item_PopUp(self, 0.5f);
             posB = self->position;
             SoundMgr_PlaySE_Positional(0x8e, &posB, 0);
             owner = sub->target;
@@ -442,9 +441,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->child = (ItemObject *)(long)(j = 0);
             if (self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->hitImpulse.x);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_PopUp(self, 0.2f);
                 posD = self->position;
                 SoundMgr_PlaySE_Positional(0x8e, &posD, 0);
                 posE = self->position;
@@ -599,8 +596,7 @@ void PowItem_Update(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.matrixEnabled = 1;
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         PowItem_TickActive(self, sub);

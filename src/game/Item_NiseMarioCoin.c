@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemOrbitInline.h"
 #include "game/Item.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -30,6 +31,7 @@ extern "C" {
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 extern double sin(double);
 
 }
@@ -71,9 +73,7 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:
@@ -243,16 +243,13 @@ extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
 void Item_Tick_NiseMarioCoin(ItemObject *self)
 {
     BobItemWork *sub = (BobItemWork *)self->work;
-    Vec pos;
-    Vec rot;
     ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x82);
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -297,11 +294,6 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    Item_PlaceSprite(self);
+    ItemObject_TickTimers(sub->timers);
 }

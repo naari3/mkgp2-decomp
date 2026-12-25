@@ -27,20 +27,13 @@ struct Obj987Position { Vec3f pos; float yaw; };
 typedef clWCYukinko Owner;
 extern "C" {
 #include "game/clGame.h"
-HSD_JObj *Archive_GetRootJObj(clNormal3D *);
+#include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(const Mtx, const Mtx, Mtx);
-void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-int clNormal3D_Exec(struct clNormal3D *self);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
-void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
 extern void __assert(char *, int, char *);
@@ -59,8 +52,6 @@ static const Obj987Position sLongPositions[4] = {
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 
 extern "C" {
-void Object_SetJObjPositionVec(clNormal3D *, const Vec3f *);
-void Object_SetJObjRotationY(clNormal3D *, float);
 }
 
 clWCYukinko::clWCYukinko() {

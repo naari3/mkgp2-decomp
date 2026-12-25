@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
@@ -40,9 +41,7 @@ static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:
@@ -247,6 +246,7 @@ extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 extern void Effect_KartAttach_Res59_Update(struct DrawEffect *);
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
@@ -265,8 +265,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, g_kannsyakuDamaSpriteAnims[self->variant]);
         sub->active = 1;
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_KannsyakuDama_PieceFlight(self, sub);
         break;
@@ -321,10 +320,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
@@ -333,8 +329,6 @@ extern char g_kansakuPurpleJointName[];
 void Item_Tick_KannsyakuDama(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
     int i;
     ItemObject *o;
 
@@ -385,9 +379,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         }
         break;
     }
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSprite(self);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
     }

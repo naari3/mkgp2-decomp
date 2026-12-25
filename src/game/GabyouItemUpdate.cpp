@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
@@ -230,9 +231,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-            item->velocity.y = 2.0f;
-            item->velocity.x *= 0.2f;
-            item->velocity.z *= 0.2f;
+            Item_PopUp(item, 0.2f);
             Item_React(item, 4);
             return;
         }
@@ -268,7 +267,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 /* ---- GabyouItemUpdate.cpp ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 extern "C" {
-void ShellPile_Spawn(ItemObject *, ItemWorkCommon *);
+void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
 
 void GabyouItem_Update(ItemObject *item)
 {
@@ -291,8 +290,7 @@ void GabyouItem_Update(ItemObject *item)
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
         }
         item->hitPriority = 4;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouItem_TickActive(item, context);

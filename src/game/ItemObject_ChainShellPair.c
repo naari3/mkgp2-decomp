@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -22,7 +23,7 @@
 
 
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
@@ -133,8 +134,8 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemHitRegistry.h"
 extern void Effect_SmokeRing3_Update(struct DrawEffect *);
@@ -333,9 +334,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             if ((int)self->hitSource == 1) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_PopUp(self, 0.2f);
                 Item_React(self, 4);
             } else {
                 Item_React(self, 6);
@@ -403,7 +402,7 @@ ChainScaleKey g_chainShellScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
@@ -486,8 +485,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         ItemObject_ChainShell_GrabAndArc_Sub(self, sub);
         break;
@@ -566,9 +564,6 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }
 

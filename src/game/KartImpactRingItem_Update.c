@@ -2,6 +2,7 @@
  * the kart's joint 16. It grows over 20 frames, drives a bound ring effect
  * and pushes hits to drivers within its radius until its timer expires. */
 #include "game/types/ItemObject.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
@@ -54,8 +55,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         break;
     }
     case ITEM_STATE_DONE:
-        DrawEffect_Free(w->fx);
-        w->fx = 0;
+        DrawEffect_FreeAndClear(&w->fx);
         SpriteSlot_Container_Free(self);
         return;
     }

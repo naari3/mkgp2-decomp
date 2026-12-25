@@ -97,34 +97,14 @@ CamView *OrthoCam_GetView(void) {
     return g_orthoCamView;
 }
 
-static inline int HSDObj_RefDec(HsdRefObj *o) {
-    unsigned char ret = o->ref == (unsigned short)-1;
-    if (ret) {
-        return ret;
-    }
-    return (unsigned char)(o->ref-- == 0);
-}
+#include "game/HsdRefInline.h"
 
-static inline void HSDObj_Release(HsdRefObj *o) {
-    if (o) {
-        o->klass->release(o);
-        o->klass->destroy(o);
-    }
-}
 
-static inline void HSDObj_Unref(HsdRefObj *o) {
-    if (o == 0) {
-        return;
-    }
-    if (HSDObj_RefDec(o)) {
-        HSDObj_Release(o);
-    }
-}
 
 inline void CamHolder::Free() {
     if (this) {
         if (this->obj) {
-            HSDObj_Unref(this->obj);
+            HsdRef_Unref(this->obj);
         }
         MemoryManager_TimedFree(this);
     }

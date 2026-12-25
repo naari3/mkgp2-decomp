@@ -33,10 +33,7 @@ typedef struct DKBirdMarker {
 
 extern "C" {
 #include "game/Cull_SphereInFrustum.h"
-extern int clNormal3D_Exec(struct clNormal3D *self);
-extern void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-extern void Object_SetJObjRotationY(clNormal3D *, float);
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+#include "game/clNormal3D.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
 extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
@@ -44,7 +41,6 @@ extern float PSVECSquareMag(Vec3f *);
 extern double atan2(double, double);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
-extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 
 #include "game/types/size_t.h"

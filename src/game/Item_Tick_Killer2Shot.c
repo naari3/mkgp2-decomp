@@ -2,6 +2,7 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
@@ -173,8 +174,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x6B);
         self->sprite.flags = 4;
         self->hitPriority = 4;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_Killer2Shot_Fly(self, sub);
         break;
@@ -234,8 +234,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         SpriteSlot_Container_Free(self);
         return;
     }
@@ -246,8 +245,5 @@ void Item_Tick_Killer2Shot(ItemObject *self)
     SpriteSlot_TickAnim(&self->sprite);
     JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
     VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    ItemObject_TickTimers(sub->timers);
 }

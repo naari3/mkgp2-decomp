@@ -1,4 +1,5 @@
 #include "game/types/DrawEffect.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/types/Vec.h"
 
 /* Actor is opaque in Ghidra; named accessors document the observed layout. */
@@ -71,8 +72,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     if(100.0f<phase) self->scale*=0.002f*(phase-100.0f)+1.0f;
     pos=self->pos;
     VfxSlot_SetPositionFromVec(&self->slot,&pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     if((unsigned char)self->slot.resource==0x22) {
         Vec3_Subtract_DestFirst(&delta,&self->pos,camera);
         {float inv=1.0f/Vec3_Magnitude_Wrapper(&delta);

@@ -36,7 +36,6 @@ extern "C" {
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern unsigned int g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -49,34 +48,14 @@ extern unsigned int __vt__9clCGameWC[];
 
 }
 /* --- native C++ island (deleting-destructor shape, see RivalRun.cpp) --- */
-struct RCVirtual {
-    virtual ~RCVirtual();
-};
+#include "game/types/clItemBoxManager.h"
 struct RCCarVirtual {
     virtual void key();
     virtual ~RCCarVirtual();
 };
 #include "game/types/HSD_LObj.h"
 
-static inline int RCLightRefDec(HsdRefObj *obj)
-{
-    unsigned char unreferenced;
-    if ((unreferenced = (obj->ref == (unsigned short)0xFFFF)))
-        return unreferenced;
-    return obj->ref-- == 0;
-}
-static inline void RCLightDelete(HsdRefObj *obj)
-{
-    if (obj) {
-        obj->klass->release(obj);
-        obj->klass->destroy(obj);
-    }
-}
-static inline void RCLightUnref(HsdRefObj *obj)
-{
-    if (obj && RCLightRefDec(obj))
-        RCLightDelete(obj);
-}
+#include "game/HsdRefInline.h"
 static inline void RCCameraRelease(clShadow *camera)
 {
     if (camera)
@@ -548,7 +527,7 @@ clCGameWC::~clCGameWC()
         g_raceCamera = 0;
         RCCameraRelease(shadow);
         if (lights)
-            RCLightUnref(lights);
+            HsdRef_Unref(lights);
         delete environment;
         delete hud;
         if (dirLine)
@@ -557,7 +536,7 @@ clCGameWC::~clCGameWC()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (RCVirtual *)g_itemBoxManager;
+        delete g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
         delete g_screenEffect;

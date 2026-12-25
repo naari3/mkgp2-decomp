@@ -12,4 +12,13 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
+/* Tick the four timers of a work struct (its `timers[4]`). */
+static inline void ItemObject_TickTimers(unsigned int *timers)
+{
+    ItemObject_TickTimer(&timers[0]);
+    ItemObject_TickTimer(&timers[1]);
+    ItemObject_TickTimer(&timers[2]);
+    ItemObject_TickTimer(&timers[3]);
+}
+
 #endif /* GAME_ITEMTIMER_H */

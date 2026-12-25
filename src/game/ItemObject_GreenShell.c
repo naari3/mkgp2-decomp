@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -36,7 +37,6 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, V
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern struct ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
@@ -73,7 +73,6 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 extern void Effect_SpinBurst_Update(struct DrawEffect *);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
@@ -100,10 +99,9 @@ static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *e, Vec
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
+#include "game/SpriteSlot.h"
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
@@ -408,9 +406,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.1f;
-                self->velocity.z *= 0.1f;
+                Item_PopUp(self, 0.1f);
                 GreenShell_StopRollSE(w);
                 Item_React(self, 4);
                 return;

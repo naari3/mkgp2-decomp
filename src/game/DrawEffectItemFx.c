@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
@@ -516,8 +517,7 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }
 
@@ -795,8 +795,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         self->slot.alpha = self->param[0];
     }
     VfxSlot_SetPositionFromVec_ByValue(&self->slot, self->pos);
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }
 
@@ -1430,8 +1429,7 @@ void Effect_Burst_Res8F_Update(DrawEffect *effect) {
     effect->rot.z = 0.017453289f * Rand_RangeFloatMax(360.0f);
     effect->scale = Rand_RangeFloat(0.2f, 0.5f);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];

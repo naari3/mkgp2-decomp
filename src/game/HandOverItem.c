@@ -44,6 +44,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int item, unsigned char force);
@@ -277,8 +278,6 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 void HandOverItem_Tick(ItemObject *self)
 {
     HandOverWork *sub = (HandOverWork *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -294,11 +293,6 @@ void HandOverItem_Tick(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    Item_PlaceSprite(self);
+    ItemObject_TickTimers(sub->timers);
 }

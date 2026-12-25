@@ -461,8 +461,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->buildMtx = 1;
         self->hitPriority = 4;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Dossun_State1And2_HeldOrFly(self, w);
         break;

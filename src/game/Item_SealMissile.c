@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
@@ -26,7 +27,7 @@ extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
 extern void Vec3_Lerp(void *dst, Vec a, Vec b, float t);
@@ -39,8 +40,8 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern float Vec3_HorizontalYawTo(struct Vec *a, struct Vec *b);
 extern float Vec3_PitchTo(struct Vec *a, struct Vec *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern float Vec3_DistanceSqrt(struct Vec *a, struct Vec *b);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float FAbs_FloatAsDouble(float x);
@@ -719,18 +720,14 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemHit_Dispatch(self, 0, 0, 0);
             Item_HitOff(self);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_PopUp(self, 0.2f);
             Item_React(self, 0);
             return;
         case 2:
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
             w->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_PopUp(self, 0.2f);
             self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
             Item_React(self, 1);
             return;
@@ -760,9 +757,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             Item_HitOff(self);
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-                self->velocity.y = 2.0f;
-                self->velocity.x *= 0.2f;
-                self->velocity.z *= 0.2f;
+                Item_PopUp(self, 0.2f);
                 self->rotation.y = 3.141592f + Vec3_ToYaw(&self->velocity);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_React(self, 4);
@@ -795,7 +790,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
 extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
@@ -824,8 +819,7 @@ void Item_Tick_SealMissile(ItemObject *self)
             SpriteSlot_InitNonLoop(&self->sprite, 0x59);
         }
         self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
     case ITEM_STATE_ACTIVE:
         Item_SealMissile_Flight(self, w);
         break;
@@ -867,9 +861,6 @@ void Item_Tick_SealMissile(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    ItemObject_TickTimers(w->timers);
 }
 

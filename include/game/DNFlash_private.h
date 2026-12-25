@@ -117,18 +117,6 @@ static inline void GetTranslation(HSD_JObj *jobj, Vec3f *out) {
     *out = jobj->translate;
 }
 
-static inline HSD_JObj *JObjNext(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->next;
-}
-
-static inline HSD_JObj *JObjChild(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return 0;
-    }
-    return jobj->child;
-}
+#include "game/JObjTree.h"
 
 #endif

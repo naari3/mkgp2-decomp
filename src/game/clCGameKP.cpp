@@ -29,6 +29,7 @@
 
 #include "game/singleton.h"
 
+#include "game/types/clItemBoxManager.h"
 struct CoinVObj {
     virtual ~CoinVObj();
     virtual unsigned char Begin();
@@ -100,7 +101,6 @@ int g_koopaFireballCooldown;
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
-extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 #include "game/PreloadEffectResources.h"

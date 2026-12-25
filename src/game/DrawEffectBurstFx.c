@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/VfxSlot.h"
@@ -399,7 +400,6 @@ void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
-    VfxSlot_SetRotationZ(self->rot.z, &self->slot);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->timers);
 }

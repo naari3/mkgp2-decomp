@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemPlaceSprite.h"
 #include "game/MathLib.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
@@ -26,11 +27,7 @@ extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 
 static inline void ApplyTransform(ItemObject *self)
 {
-    Vec rot;
-    Vec pos;
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSprite(self);
 }
 
 void Item_Tick_UniboAttached(ItemObject *self)

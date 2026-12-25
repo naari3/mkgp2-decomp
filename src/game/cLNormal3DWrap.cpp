@@ -29,7 +29,7 @@ int g_normal3DWrapPeakCount; /* peak active slot count */
 
 HSD_JObj *ResolveJointByName(struct clNormal3D *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);
-void Object_BindMatrixSource(void *obj, void *src, int arg);
+int Object_BindMatrixSource(struct clNormal3D *self, float (*mtx)[4], struct HSD_JObj *jobj);
 void Object_DriveAnimMatrix(struct clNormal3D *obj);
 void Object_ClearAnimBinding(struct clNormal3D *obj);
 void Object_SetJObjPositionVec(struct clNormal3D *obj, float *v);
@@ -132,7 +132,7 @@ public:
         modelIndex = index;
     }
 
-    void *matrixSource;
+    float (*matrixSource)[4];
     ModelHandle *model;
     float pos[3];
     float rot[3];
@@ -295,7 +295,7 @@ extern "C" void cLNormal3DWrap_Slot_SetRotationQuat(cLNormal3DWrap_Slot *slot, f
 
 extern "C" void cLNormal3DWrap_Slot_SetMatrixSource(cLNormal3DWrap_Slot *slot, void *src)
 {
-    slot->matrixSource = src;
+    slot->matrixSource = (float (*)[4])src;
 }
 
 extern "C" void cLNormal3DWrap_Slot_ClearMatrixSource(cLNormal3DWrap_Slot *slot)

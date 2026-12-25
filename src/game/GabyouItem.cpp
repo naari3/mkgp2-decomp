@@ -5,6 +5,7 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
@@ -49,7 +50,7 @@ static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec worl
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 struct SpriteSlot;
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 ItemObject *ItemObject_AllocGabyou();
 void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
@@ -112,7 +113,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
-void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
@@ -121,7 +122,7 @@ void ItemObject_DecrementCategoryBudget(ItemObject *);
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
+#include "game/SpriteSlot.h"
 static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
@@ -158,9 +159,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&context->anchor, &item->position, &item->hitBy->position);
+        Item_BeginOrbitHitter(item, &context->anchor);
         context->timers[0] = 30;
         ++item->step;
         break;
@@ -531,8 +530,7 @@ void GabyouItem_Tick(ItemObject *item) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x51);
         item->hitPriority = 2;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         GabyouItem_FlightAndLockOnTick(item, context);
         break;

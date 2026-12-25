@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
@@ -31,7 +33,7 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Vec2_RotateY(Vec *, Vec *, float);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
@@ -141,8 +143,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
             item->sprite.alpha -= 0.05f;
             if (item->sprite.alpha < 0.0f) {
                 item->sprite.animated = 0;
-                DrawEffect_Free(state->effect);
-                state->effect = 0;
+                DrawEffect_FreeAndClear(&state->effect);
                 Item_SetState(item, ITEM_STATE_DONE);
                 break;
             }
@@ -175,8 +176,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
                 state->timers[0] = 0;
             }
             if (input->mask & 0x00010000ULL) {
-                DrawEffect_Free(state->effect);
-                state->effect = 0;
+                DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }
         }
@@ -272,7 +272,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 extern int ItemAlias_HitRemapLookup(int srcId);
 extern float Vec3_ToYaw(Vec *);
 #include "game/byvalue/Item_BounceOffWall.h"
@@ -378,9 +378,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
             state->target = ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
-            item->velocity.y = 2.0f;
-            item->velocity.x *= 0.1f;
-            item->velocity.z *= 0.1f;
+            Item_PopUp(item, 0.1f);
             Item_React(item, 1);
             return;
         case 3:
@@ -402,9 +400,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             if (item->hitSource == 1) {
                 PlayImpactSound(item);
                 Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->hitImpulse);
-                item->velocity.y = 2.0f;
-                item->velocity.x *= 0.2f;
-                item->velocity.z *= 0.2f;
+                Item_PopUp(item, 0.2f);
                 Item_React(item, 4);
             } else {
                 Item_React(item, 6);
@@ -439,7 +435,7 @@ extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec
 static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(struct DrawEffect *a0, Vec a1, float a2, float a3) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(a0, &a1, a2, a3); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
 #else
@@ -457,8 +453,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x40);
         item->sprite.flags = 4;
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         OnchiSpeaker_State1_Held(item, (void *)state);
         break;

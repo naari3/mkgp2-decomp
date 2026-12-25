@@ -20,7 +20,7 @@ void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 #ifdef __cplusplus
 void SetRumbleOutput(unsigned int ch, bool on);
 #else
-void SetRumbleOutput(unsigned int ch, unsigned char on);
+void SetRumbleOutput(unsigned int ch, bool on);
 #endif
 
 #ifdef __cplusplus

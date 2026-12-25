@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/GameIds.h"
@@ -211,8 +213,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.flag = 1;
         self->hitPriority = 2;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouTripleChild_TickActive(self, sub);
@@ -240,8 +241,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
@@ -359,15 +359,13 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         sub->target = ItemTracker_GetTargetKart(self);
         Item_HitOff(self);
         self->velocity.y = 2.0f;
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 0);
         return;
     case 4:
         sub->target = ItemTracker_GetTargetKart(self);
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 3);
         return;
     case 5:
@@ -379,13 +377,10 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
     if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         if (self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
-            self->velocity.y = 2.0f;
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
+            Item_PopUp(self, 0.2f);
             Item_React(self, 4);
             return;
         }
@@ -453,17 +448,14 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
     } else {
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
         Item_React(self, 9);
         return;
     }
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
         Item_HitOff(self);
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
+        DrawEffect_FreeAndClear(&sub->fx);
+        DrawEffect_FreeAndClear(&sub->fx);
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }

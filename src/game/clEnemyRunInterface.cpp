@@ -1106,12 +1106,6 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
     original = rotation;
 }
 
-static inline void ScaleGroundCorner(Vec3c &corner, float scale)
-{
-    corner.x *= scale;
-    corner.y *= scale;
-    corner.z *= scale;
-}
 
 extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *position,
                            PhysicsGroundMatrix *orientation, float yaw)
@@ -1137,7 +1131,7 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
         const Vec3 *src = &g_enemyRunGroundCorners[corner];
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
-        ScaleGroundCorner(scaled, self->scale);
+        ScaleTransit(scaled, self->scale);
         self->corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         self->corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         self->corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
@@ -1351,11 +1345,6 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
 
 /* 0x801ECB88..0x801ED0E8 (was PhysicsState_KartCollisionCheck.cpp) */
 
-static inline void WrapHitRadians(float &yaw)
-{
-    while (3.1415927f <= yaw) yaw -= 6.2831855f;
-    while (yaw < -3.1415927f) yaw += 6.2831855f;
-}
 
 static inline void WrapHitDegrees(float &yaw)
 {
@@ -1366,7 +1355,7 @@ static inline void WrapHitDegrees(float &yaw)
 static inline float RelativeHitYaw(float yaw, float heading)
 {
     yaw -= heading;
-    WrapHitRadians(yaw);
+    groundedAngle(yaw);
     yaw = 57.29578f * yaw;
     WrapHitDegrees(yaw);
     return yaw;

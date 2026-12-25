@@ -243,10 +243,6 @@ static inline int GetRound(clFlowCup *self) {
 
 }
 
-static inline void SetXY(Sprite *s, float x, float y) {
-    s->x = x;
-    s->y = y;
-}
 
 
 clFlowCup::clFlowCup() {
@@ -341,7 +337,7 @@ clFlowCup::clFlowCup() {
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
         Sprite_SetAnimParam(icons[k], 0x1777, g_cupIconIds[k].label);
-        SetXY(icons[k], 640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
+        SetPos(icons[k], 640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
         icons[k]->SetScale(0.7f);
     }
     switchBack = new Sprite(0x18F, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -960,7 +956,7 @@ static void CreateMusic(clFlowCup *self) {
         self->music = new Sprite(0x36, 0, 0);
         Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[0]);
         self->music->Preload();
-        SetXY(self->music, 320.0f, 370.0f);
+        SetPos(self->music, 320.0f, 370.0f);
     }
 }
 

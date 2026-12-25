@@ -1661,6 +1661,58 @@ HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
 Port patches: GabyouItem.cpp and MukadeItem.c still apply,
 GabyouItemHeld.cpp fails on the same three hunks as before.
 
+## CourseEnvironment.cpp accessors (12-25 03:15Z, fable thread)
+
+`JObj_EvalIfDirtyAndGetMtxPtr` (now returns `float (*)[4]`),
+`JObj_EvalIfDirty` and `JObj_NeedsEval` are `inline` in
+`game/JObjEvalInline.h`, included at the top of CourseEnvironment.cpp; their
+externs are gone from ObjectChainRenderPrivate.h. Names and addresses of the
+out-of-line copies are unchanged. ObjectChain_RenderInZRange is one
+recursive body.
+
+## game/JObjTree.h (12-25 03:10Z, fable thread)
+
+New header with the inlines `JObjNext` and `JObjChild` (moved out of
+DNFlash_private.h). File-local copies gone: clKPThunder.cpp `Next`/`Child`,
+clKPTrap.cpp `HSD_JObjGetNext`/`HSD_JObjGetChild`, clNormal3D.cpp
+`jobj_next`/`jobj_child`, objview/clPCFruit.cpp `JObjGetNext`/`JObjGetChild`.
+No linked function renamed or moved.
+
+## game/HsdRefInline.h (12-25 02:45Z, fable thread)
+
+New header with the inlines `HsdRef_Dec(HsdRefObj *)` and
+`HsdRef_Unref(HsdRefObj *)`. The file-local copies are gone from
+RaceScene_RenderPass.cpp, TaMode_FrameUpdate.cpp, clCGameMR.cpp
+(`HsdRef_Dec`, `HsdObj_Destroy`, `HsdRef_Unref`), OrthoCam.cpp
+(`HSDObj_RefDec`, `HSDObj_Release`, `HSDObj_Unref` -> `HsdRef_Unref`) and
+ReverseChallenge.cpp (`RCLightRefDec`, `RCLightDelete`, `RCLightUnref` ->
+`HsdRef_Unref`). No linked function renamed or moved. clCSSceneAttract.cpp:
+file-local `RaceRefDec`/`RaceObjUnref` removed, `ObjUnref` of
+game/types/HsdObj.h is called (not patched by the port).
+
+## Equal file-local inlines folded (12-25 02:40Z, fable thread)
+
+File-local inlines only, no linked function renamed. RaceVoice.cpp:
+`Countdown_Push` and `RaceEvent_Push` -> `VoiceQueue_PushInline`;
+`ClipPlayed(table, id)` -> `RaceVoice_ClipPlayed(0, id)`;
+`FindNearestVoiceKart801B` -> `FindNearestVoiceKart`, `ItemVoiceLength801B`
+-> `ItemVoiceLength`. clEnemyRunInterface.cpp: `WrapHitRadians` ->
+`groundedAngle`, `ScaleGroundCorner` -> `ScaleTransit`. clFlowCup.cpp:
+`SetXY` -> `SetPos`. clMnYesNoWindow.cpp: `LocalX`/`LocalY` ->
+`SpriteX`/`SpriteY`. Of these only RaceVoice.cpp is patched by the port
+(failing hunks 5 -> 5).
+
+## RaceVoice.cpp item voice lookups (12-25 02:30Z, fable thread)
+
+File-local inlines only, no linked function renamed: `EventItemVoice`,
+`EventItemVoiceIdx`, `ItemVoiceAttack801B` and the old three-argument
+`ItemVoice(data, item, response)` are now one `ItemVoice(item, response)`;
+`EventItemVoiceWalk` and `ItemVoiceAttackRef801B` are `ItemVoiceWalk(map,
+item, response)` (reference parameter); `ItemMaps`, `AdvanceItemMap` and
+`AdvanceItemVoiceMap801B` are gone. clLineManager.cpp:
+CourseData_ResolveByKey's loop is indexed. Both files are patched by the
+port; the failing hunk counts of its patches are unchanged (5 and 0).
+
 ## Item_SetStep (12-25 02:05Z, fable thread)
 
 New inline `Item_SetStep(ItemObject *item, int step)` (`step = n; subStep =
@@ -3076,3 +3128,13 @@ callers stay void *.
 2026-12-25 (lane 1): Object_BindMatrixSource: 1 declaration(s) now take the definition's form `int Object_BindMatrixSource(clNormal3D *self, float (*mtx)[4], HSD_JObj *jobj)`; kept as they were (the definition's form changes their code or does not compile there): ObjectChainRenderPrivate.h, SpriteSlot.c, cLNormal3DWrap.cpp, clNormal3D.h.
 2026-12-25 (lane 1): clStream_setVolume: 1 declaration(s) now take the definition's form `int clStream_setVolume(unsigned int id, unsigned char vol)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneCardBrowse.cpp.
 2026-12-25 (lane 1): SoundMgr_SetSurround: 1 declaration(s) now take the definition's form `int SoundMgr_SetSurround(unsigned int id, unsigned char surround)`; kept as they were (the definition's form changes their code or does not compile there): SoundMgr_SE.c.
+2026-12-25 (lane 1): SpriteGroup_CreateOrInit: 2 declaration(s) now take the definition's form `void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y)`; kept as they were (the definition's form changes their code or does not compile there): SpriteGroupCreate.h, clFlowItem.cpp.
+2026-12-25 (lane 1): SetRumbleOutput: 1 declaration(s) now take the definition's form `void SetRumbleOutput(unsigned int ch, bool on)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneAttract.cpp.
+2026-12-25 (lane 1): clMnTimeSprTask_SetTimer: 3 declaration(s) now take the definition's form `void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer)`; kept as they were (the definition's form changes their code or does not compile there): CardSetupFlowDraw.cpp.
+2026-12-25 (lane 1): ShellPile_Spawn: 3 declaration(s) now take the definition's form `void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)`; kept as they were (the definition's form changes their code or does not compile there): ItemObject_KuppaShell.c.
+2026-12-25 (lane 1): has_title_changed: 1 declaration(s) now take the definition's form `int has_title_changed(void)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneAccoladeTA_types.h.
+2026-12-25 (lane 1): clStream_IsPlaying: 1 declaration(s) now take the definition's form `unsigned char clStream_IsPlaying(unsigned int id)`; kept as they were (the definition's form changes their code or does not compile there): clCSSceneCardBrowse.cpp.
+2026-12-25 (lane 1): clMnTimeSprTask_Create: 2 declaration(s) now take the definition's form `clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id)` (all of them).
+2026-12-25 (lane 1): clMnLabel_Add: 1 declaration(s) now take the definition's form `int clMnLabel_Add(int cur)` (all of them).
+2026-12-25 (lane 1): YesNo_Finish: 2 declaration(s) now take the definition's form `int YesNo_Finish(void)` (all of them).
+2026-12-25 (lane 1): YesNo_Close: 2 declaration(s) now take the definition's form `int YesNo_Close(void)` (all of them).

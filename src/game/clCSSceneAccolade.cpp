@@ -73,7 +73,7 @@ unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
 void SetTableVariant(int mode);
 #include "game/CardReward.h"
 unsigned char VsBonus_IsEnabled(void);
-unsigned char has_title_changed(void);
+int has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it
  * straight into its callee-saved register. */
 extern long g_ccClass;

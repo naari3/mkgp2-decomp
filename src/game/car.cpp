@@ -1722,7 +1722,10 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi
  * Measured 12-24: the loop written in Tick with `SpeedTable *e` in the block and `int i`
  * among Tick's own locals gives 12 lines at every one of the 29 positions (only the
  * index start differs: the target forms the `i * 8` offset with `li` and copies it into
- * `i` with `mr`); `int i` in the block next to `e` gives 46 or 54, `for (int i ...)` 54. */
+ * `i` with `mr`); `int i` in the block next to `e` gives 46 or 54, `for (int i ...)` 54.
+ * 12-25: the inline owning both (returning the speed, or writing it through a pointer
+ * or a reference), with the table as a pointer local assigned in the condition, as a
+ * reference named at the top of the loop body, or spelled out each time: all differ. */
 static inline void TickFindSpeed(KartMovement *mv5, float *best, SpeedTable **pe) {
     int i2;
     *best = 0.0f;
@@ -3666,12 +3669,6 @@ int ItemEffectTable::Apply(int itemId, void *itemObj, int duration) { /* 0x80050
  * `while (p--, n-- > 0)` over a 1-entry table, and the owner message send
  * is a real virtual call (slot 0x34) so the vtable temp is r12/r12. */
 C_REGION_END
-struct ItemMsgTarget {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30();
-    virtual int Dispatch(void *msg, int mode);
-};
 static inline int RemapPick(const ItemRemapEntry *e, int itemId, void *itemObj) {
     if (itemId != e->itemId) return -1;
     switch (e->type) {
@@ -3710,14 +3707,14 @@ int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int duration) 
     int sel = RemapItem(itemId, itemObj);
     int id = FindIgnored(sel);
     if (id != -1) {
-        struct { char pad0[8]; int id; char pad_c[0x94]; Vec3 pos; char rest[0x1f0 - 0xac]; } msg;
+        ItemObject msg;
         clCarObject *o = this->owner;
         float *pos = o->movement->orientation[3];
-        msg.id = id;
-        msg.pos.x = pos[0];
-        msg.pos.y = pos[1];
-        msg.pos.z = pos[2];
-        ((ItemMsgTarget *)o)->Dispatch(&msg, -1);
+        msg.kind = id;
+        msg.position.x = pos[0];
+        msg.position.y = pos[1];
+        msg.position.z = pos[2];
+        o->ApplyIncomingItem(&msg, -1);
         return 1;
     }
     return GenericHandler(sel, itemObj, duration);

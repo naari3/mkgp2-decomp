@@ -5,10 +5,7 @@ typedef float ChainMtx[3][4];
 #include "game/types/Vec.h"
 typedef struct ChainCamera { char pad[0x74]; ChainMtx view; Vec eye; } ChainCamera;
 extern void __assert(const char *, int, const char *);
-extern int JObj_NeedsEval(HSD_JObj *);
-extern void JObj_EvalIfDirty(HSD_JObj *);
-extern void *JObj_EvalIfDirtyAndGetMtxPtr(HSD_JObj *);
 extern void PSMTXMultVec(ChainMtx, Vec *, Vec *);
-extern void Object_BindMatrixSource(void *, ChainMtx, int);
+extern int Object_BindMatrixSource(struct clNormal3D *self, float (*mtx)[4], struct HSD_JObj *jobj);
 #include "game/clNormal3D.h"
 #endif

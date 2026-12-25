@@ -47,7 +47,7 @@ int ClSound_GetBgmVolume(void);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void UiSE_SelectChange(void);
-void clMnTimeSprTask_SetTimer(clMnTimeSprTask *obj, int t);
+void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
 void UiSE_CursorMove(void);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 #include "game/ItemTables.h"

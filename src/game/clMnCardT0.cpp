@@ -11,7 +11,7 @@
 
 extern "C" {
 int g_cardMenuStep;
-void SetSyncTarget(int);
+#include "game/clGame.h"
 void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int);
 void clMnPopupManager_Load(int);
@@ -53,13 +53,13 @@ struct InputManager;
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 
-void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int);
+void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
 void clMnLabel_Select(int);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
 void *clMnCardT01_Create(int);
-unsigned char ServiceValue_Get();
-void *clMnTimeSprTask_Create(int,int);
+#include "game/BootDispatcher.h"
+clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 void *clMnCardT00_Create(int);
 }
 

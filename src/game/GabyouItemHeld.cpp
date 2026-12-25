@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
@@ -31,7 +32,7 @@ extern "C" {
 extern CameraView g_drawEffectCamera;
 #include "game/ItemAlias.h"
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
-void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
+void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 #ifdef __MWERKS__
 struct SpriteSlot;
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float);
@@ -66,9 +67,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&context->anchor, &item->position, &item->hitBy->position);
+        Item_BeginOrbitHitter(item, &context->anchor);
         context->timers[0] = 30;
         ++item->step;
         break;
@@ -256,8 +255,8 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
 #include "game/ItemEffectBus.h"
 #include "game/clGame.h"
 extern "C" {
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, signed char, float);
+void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
+void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame);
 void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #ifdef __MWERKS__
 #else
@@ -629,8 +628,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             break;
         }
         item->hitPriority = 3;
-        item->hitState = ITEMHIT_OFF;
-        Item_SetState(item, ITEM_STATE_ACTIVE);
+        Item_StartActive(item);
     case ITEM_STATE_ACTIVE:
         GabyouItem_Tick_HeldAndHoming_2Eto31(item, context);
         break;

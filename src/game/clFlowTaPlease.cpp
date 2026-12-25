@@ -33,8 +33,7 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
-void PcbSlot_ResetScratchAreas();
-void CommBroadcast_ClearTable();
+#include "game/PCBCheck.h"
 }
 
 // Shared scale, graph-coordinate, and animation-id tables.

@@ -4,10 +4,8 @@ typedef clInputInterface InputPlayer;
 
 struct InputManager;
 #include "game/InputMgr.h"
-extern "C" float PcbSyncTable_GetMyValue(void);
+#include "game/PCBCheck.h"
 extern "C" unsigned char PcbSync_AnyJoinedPcbHasReadyFlagBit1(void);
-extern "C" int PcbSync_AnyPeerAtState5(void);
-extern "C" int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 

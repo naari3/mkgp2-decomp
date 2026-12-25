@@ -1,4 +1,6 @@
 #include "game/DrawEffectAccess.h"
+#include "game/DrawEffectFreeInline.h"
+#include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
 
 typedef struct { const char *joints[3]; } StarJoints;
@@ -45,8 +47,7 @@ extern void Effect_SparkPlain_Update(DrawEffect *self);
 static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectLinks *group) {
     int index;
     for (index = 0; index < 8; ++index) {
-        DrawEffect_Free(group->children[index]);
-        group->children[index] = 0;
+        DrawEffect_FreeAndClear(&group->children[index]);
     }
     DrawEffect_Free(effect);
 }
@@ -189,8 +190,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     }
     { int i; for (i = 0; i < 8; ++i) {
         if (group->children[i] && group->children[i]->finished) {
-            DrawEffect_Free(group->children[i]);
-            group->children[i] = 0;
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
     } }
     if (group->timers[0] == 0) {
@@ -238,8 +238,7 @@ void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, fl
                 Vec3_Add_DestFirst(&child->pos, position, &offset);
                 child->pos.y += child->param[2];
                 VfxSlot_SetPositionFromVec_ByValue(&child->slot, child->pos);
-                VfxSlot_SetRotationZ(child->rot.z, &child->slot);
-                VfxSlot_SetScaleUniform(child->scale, &child->slot);
+                DrawEffect_UpdateSlotRotScale(child);
                 child->slot.alpha = alpha;
                 if (!group->children[i]->finished) child->slot.visible = 1;
             }
@@ -449,8 +448,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     case 2: effect->slot.alpha = 0.2f * effect->param[2]; break;
     }
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
-    VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
-    VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
+    DrawEffect_UpdateSlotRotScale(effect);
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
     if (effect->timers[2]) --effect->timers[2];

@@ -12,15 +12,10 @@
 extern "C" {
 void __assert(char *, int, char *);
 #include "game/Cull_SphereInFrustum.h"
-void Object_SetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-int clNormal3D_Exec(struct clNormal3D *self);
+#include "game/clNormal3D.h"
 #include "game/Debug.h"
-HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, int);
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 }
 
 #include "game/JObjInline.h"

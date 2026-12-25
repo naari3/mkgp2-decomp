@@ -67,7 +67,7 @@ void PSMTXTrans(float*, float, float, float);
 void PSMTXIdentity(float*);
 void PSMTXConcat(const float*, const float*, float*);
 void PSMTXRotRad(float*, int, float);
-unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
+#include "game/KartItem.h"
 #include "game/GetTextureByIdAndLang.h"
 #include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
@@ -80,14 +80,11 @@ struct InputManager;
 
 void SpriteHandle_DrawAllLayersThunk2();
 #include "game/LObjList.h"
-void KartDriver_RenderTimed(KartDriver*,int,int);
 
 
 
-void KartMovement_ResetOnGoal(KartDriver*);
-void* KartDriver_Dtor(KartDriver*,short);
 
-void MemoryManager_TimedFree(void*);
+#include "game/MemoryManager_Alloc.h"
 int ReleaseResource(int);
 }
 static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }

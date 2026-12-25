@@ -38,7 +38,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 struct ItemWorkCommon;
-extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
+extern void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
@@ -370,8 +370,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggJointName, JOBJ_HIDDEN, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggShardJointName, JOBJ_HIDDEN, 1);
         self->hitPriority = 4;
-        self->hitState = ITEMHIT_OFF;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
+        Item_StartActive(self);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         EggItem_Tick_HeldAndHoming_3B3C(self, sub);

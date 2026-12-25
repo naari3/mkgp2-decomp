@@ -31,7 +31,7 @@ void SpriteSlot_SetScale(SpriteSlot *slot, float scale)
  * the resulting frame to the model. The same body is inlined into
  * SpriteSlot_TickAnim (see SpriteSlot_TickAnim.c). */
 
-void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, signed char anim, float frame)
+void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float frame)
 {
     SpriteSlot_SetAnimFrame(slot, anim, frame);
 }
@@ -162,7 +162,7 @@ void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, struct KartDriver
 /* ---- SpriteSlot_SetMatrixSourceEnabled_WithReseed.c ---- */
 /* Reseed through the same animation setter used by SpriteSlot_TickAnim. */
 
-extern void Object_BindMatrixSource(void *, void *, int);
+extern int Object_BindMatrixSource(struct clNormal3D *self, float (*mtx)[4], struct HSD_JObj *jobj);
 extern void Object_ClearAnimBinding(struct clNormal3D *);
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(SpriteSlot *slot, signed char enabled)
 {
