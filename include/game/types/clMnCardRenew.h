@@ -20,7 +20,8 @@ struct clMnCardRenew : clMnCardT0Interface {
         STATE_EJECT,          /* SCN_EJECT */
         STATE_CREATE,         /* SCN_CREATE */
         STATE_FINISH,         /* SCN_FINISH */
-        STATE_CLOSE
+        STATE_CLOSE,
+        STATE_DONE = -1
     };
     int resumeState,mode,delay,coins;
     unsigned char first; char pad39[3]; int slot;
