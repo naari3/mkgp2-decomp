@@ -10,6 +10,8 @@ or whether a function has a name. This counts those, from tracked files only
     python3 tools/restoration.py                 # table
     python3 tools/restoration.py --json          # everything, with the per-class list
     python3 tools/restoration.py --summary       # the flat numbers one history row holds
+    python3 tools/restoration.py left            # what is left, by kind, file and address range
+    python3 tools/restoration.py left --area game_hi   # the files of one range, most without a reason first
 
     # history (CI, progress-data branch): one JSON line per commit
     python3 tools/restoration.py append   --history F --sha SHA --ts ISO
@@ -540,6 +542,238 @@ def cmd_backfill(a):
     return 0
 
 
+# ---------------------------------------------------------------- what is left, by kind
+
+ADDR_IDENT = re.compile(r'\b(?:fn|lbl|FUN|DAT|func|sub)_8[0-9A-Fa-f]{7}\w*')
+LEFT_PRAGMA = re.compile(r'^[ \t]*#[ \t]*pragma[ \t]+(opt_\w+|scheduling|peephole|optimization_level|optimize_for_size|'
+                         r'ppc_unroll_\w+|dont_inline|always_inline|inline_depth|auto_inline|inline_max_size|'
+                         r'defer_codegen|use_lmw_stmw)\b(?![ \t]+reset)(?![ \t]*\([ \t]*reset)', re.M)
+# A file-scope declaration in a .c/.cpp: column 0, ends in `);` (prototype) or starts with `extern`.
+FILE_SCOPE_DECL = re.compile(r'^(?!static\b|typedef\b|#|//|/\*| |\t|return\b|\}|DECL\b)'
+                             r'((?:extern\s+(?!"C"\s*\{)[^;{}()]*;)|(?:[A-Za-z_][\w \t\*&:<>,]*?\b(~?\w+)\s*\([^;{}]*\)\s*;))'
+                             r'[ \t]*(?://.*)?$', re.M)
+LEFT_KINDS = [
+    ('addr_fn', 'fn_ address names of functions (in code)'),
+    ('addr_data', 'lbl_ address names of data that needs a name (in code)'),
+    ('addr_made', 'lbl_ names of compiler-made data (strings, float pool, jump tables; no name in the original)'),
+    ('unk_members', 'unk / field_ members'),
+    ('offsets', 'reads and writes by byte offset'),
+    ('hand_protos', 'hand-written function prototypes in a source file'),
+    ('hand_data', 'hand-written extern data declarations in a source file'),
+    ('dup_types', 'type defined again in another file'),
+    ('pragmas', 'code-generation and inlining pragmas'),
+    ('order', 'order tables (text / data / extab entries)'),
+    ('marks', 'fakematch marks (comments)'),
+]
+AREAS = [('game_lo', 'src/game below 0x80140000'), ('game_mid', 'src/game 0x80140000-0x801D0000'),
+         ('game_hi', 'src/game 0x801D0000 and up'), ('game_shared', 'include/game and game files without .text'),
+         ('libs', 'outside src/game (sysdolphin, triforce, SDK, ...)')]
+
+
+def _unit_text_starts(root):
+    starts = {}
+    unit = None
+    try:
+        lines = open(os.path.join(root, 'config', 'GNLJ82', 'splits.txt'), encoding='utf-8').read().split('\n')
+    except OSError:
+        return starts
+    for line in lines:
+        if line and not line[0].isspace() and line.endswith(':'):
+            unit = line[:-1]
+            continue
+        m = re.match(r'^\s+\.text\s+start:0x([0-9A-Fa-f]+)', line)
+        if m and unit and unit not in starts:
+            starts[unit] = int(m.group(1), 16)
+    return starts
+
+
+def _area(f, starts, stems):
+    if not f.startswith(('src/game/', 'include/game/')):
+        return 'libs'
+    rel = f[len('src/'):] if f.startswith('src/') else None
+    addr = starts.get(rel) if rel else None
+    if addr is None:
+        # a header or .inc belongs to the unit of the same name when there is one
+        addr = stems.get(os.path.splitext(os.path.basename(f))[0])
+    if addr is None:
+        return 'game_shared'
+    if addr < 0x80140000:
+        return 'game_lo'
+    if addr < 0x801D0000:
+        return 'game_mid'
+    return 'game_hi'
+
+
+def _has_reason(lines, i, before=3, block=False):
+    """A comment on the line itself or in the few lines above it; with
+    block, above the run of declarations the line belongs to."""
+    if block:
+        while i > 0 and lines[i - 1].rstrip().endswith(';') and not lines[i - 1].startswith((' ', '\t')):
+            i -= 1
+    for j in range(max(0, i - before), min(len(lines), i + 1)):
+        t = lines[j]
+        if '//' in t or '/*' in t or t.lstrip().startswith('*'):
+            return True
+    return False
+
+
+def left_numbers(root=ROOT):
+    """Everything still short of the original source form, over all tracked
+    sources (libraries too), by kind: count, files with the most, how many
+    hits have a comment that gives the reason (on the line or just above),
+    and the split by address range (the lanes' ranges)."""
+    names = subprocess.run(['git', 'ls-files', '--', 'src', 'include'], cwd=root,
+                           capture_output=True, text=True).stdout.split('\n')
+    src = {}
+    for f in names:
+        if f.endswith(SRC_EXT) and '/autodata/' not in f and not f.startswith('include/MSL'):
+            try:
+                src[f] = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+            except OSError:
+                pass
+    starts = _unit_text_starts(root)
+    stems = {}
+    for u, a in starts.items():
+        stems.setdefault(os.path.splitext(os.path.basename(u))[0], a)
+    hits = {k: collections.defaultdict(lambda: [0, 0]) for k, _ in LEFT_KINDS}   # kind -> file -> [n, with reason]
+
+    def add(kind, f, n=1, why=0):
+        h = hits[kind][f]
+        h[0] += n; h[1] += why
+
+    tags = {}
+    try:
+        for line in open(os.path.join(root, 'config', 'GNLJ82', 'symbols.txt'), encoding='utf-8'):
+            m = re.match(r'(\S+) = (\.?\w+):[^;]*;(.*)', line)
+            if m:
+                tags[m.group(1)] = (m.group(2), m.group(3))
+    except OSError:
+        pass
+
+    def made(name):
+        sec, attrs = tags.get(name, ('', ''))
+        return (name.startswith('jumptable_') or sec in ('.sdata2', '.sbss2', 'extab', 'extabindex')
+                or re.search(r'data:(string|float|double|wstring)', attrs) is not None)
+    blank = lambda m: re.sub(r'[^\n]', ' ', m.group(0))
+    typedefs = collections.defaultdict(list)
+    for f, t in src.items():
+        code = COMMENT.sub(blank, t)
+        lines = t.split('\n')
+        starts_at = [0]
+        for ln in lines:
+            starts_at.append(starts_at[-1] + len(ln) + 1)
+        import bisect
+        lineof = lambda pos: bisect.bisect_right(starts_at, pos) - 1
+        for m in ADDR_IDENT.finditer(code):
+            w = m.group(0)
+            if w.startswith(('fn_', 'FUN_', 'func_', 'sub_')):
+                add('addr_fn', f, 1, _has_reason(lines, lineof(m.start()), 1))
+            elif made(re.match(r'\w+?_8[0-9A-Fa-f]{7}', w).group(0)):
+                add('addr_made', f, 1, 1)
+            else:
+                add('addr_data', f, 1, _has_reason(lines, lineof(m.start()), 1))
+        for m in UNK_MEMBER.finditer(t):
+            add('unk_members', f, 1, _has_reason(lines, lineof(m.start()), 1))
+        for m in OFFSET_CAST.finditer(t):
+            add('offsets', f, 1, _has_reason(lines, lineof(m.start()), 2))
+        for m in OFFSET_MACRO.finditer(t):
+            uses = len(re.findall(r'\b' + re.escape(m.group(1)) + r'\s*\(', t)) - 1
+            if uses > 0:
+                add('offsets', f, uses, uses if _has_reason(lines, lineof(m.start()), 2) else 0)
+        for m in LEFT_PRAGMA.finditer(t):
+            add('pragmas', f, 1, _has_reason(lines, lineof(m.start()), 3))
+        if f.endswith(('.c', '.cpp', '.cp')):
+            for m in FILE_SCOPE_DECL.finditer(code):
+                fn = m.group(2)
+                if fn and re.search(r'\b' + re.escape(fn) + r'\s*\([^;{}]*\)\s*(?:const\s*)?\{', t):
+                    continue        # a forward declaration of this file's own function
+                if not fn:
+                    if '=' in m.group(1):
+                        continue    # a definition
+                    v = re.search(r'(\w+)\s*(?:\[[^\]]*\]\s*)*;', m.group(1))
+                    if v and re.search(r'^[^;\n]*\b' + re.escape(v.group(1)) + r'\s*(?:\[[^\]]*\]\s*)*=', t, re.M):
+                        continue    # data this file defines further down
+                add('hand_protos' if fn else 'hand_data', f, 1, _has_reason(lines, lineof(m.start()), 2, block=True))
+        if not f.startswith(('include/game/types/',)):
+            for m in TYPEDEF.finditer(t):
+                typedefs[m.group(2)].append((f, _has_reason(lines, lineof(m.start()), 3)))
+        n = 0
+        for m in COMMENT.finditer(t):
+            c = m.group(0)
+            if FAKEMATCH.search(c) and not (NOT_FAKEMATCH.search(c) and len(FAKEMATCH.findall(c)) == 1):
+                n += 1
+        if n:
+            add('marks', f, n, n)
+    for name, defs in typedefs.items():
+        files = sorted(set(d[0] for d in defs))
+        if len(files) < 2:
+            continue
+        for f in files[1:] if files[0].startswith('include/') else files:
+            if f.startswith('include/') and f == files[0]:
+                continue
+            add('dup_types', f, 1, int(any(w for g, w in defs if g == f)))
+    try:
+        open_work = open(os.path.join(root, 'docs', 'open_work.md'), encoding='utf-8').read()
+    except OSError:
+        open_work = ''
+    for key, rel in ORDER_TABLES.items():
+        try:
+            d = json.load(open(os.path.join(root, rel), encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        for k, v in d.items():
+            if k.startswith(('#', '_')):
+                continue
+            # the reason for an order table entry is written in docs/open_work.md
+            why = os.path.basename(k) in open_work
+            add('order', k, _entries(v) or 1, (_entries(v) or 1) if why else 0)
+    out = {}
+    for kind, label in LEFT_KINDS:
+        per = hits[kind]
+        areas = collections.Counter()
+        areas_nowhy = collections.Counter()
+        for f, (n, w) in per.items():
+            a = _area(f, starts, stems)
+            areas[a] += n; areas_nowhy[a] += n - w
+        out[kind] = {'label': label, 'count': sum(v[0] for v in per.values()),
+                     'with_reason': sum(v[1] for v in per.values()), 'files': len(per),
+                     'areas': dict(areas), 'areas_without_reason': dict(areas_nowhy),
+                     'top_files': sorted(((f, v[0], v[1]) for f, v in per.items()), key=lambda x: (-x[1], x[0]))[:15],
+                     'all_files': {f: [v[0], v[1], _area(f, starts, stems)] for f, v in per.items()}}
+    return out
+
+
+def left_table(d, top=5):
+    rows = ['| Kind | Count | With a reason | Without | Files | Below 0x80140000 | 0x80140000-0x801D0000 | 0x801D0000 and up | Shared game headers | Outside src/game | Most in |',
+            '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |']
+    for kind, label in LEFT_KINDS:
+        k = d[kind]
+        ar = k['areas']
+        rows.append('| %s | %d | %d | %d | %d | %s | %s | %s | %s | %s | %s |' % (
+            label, k['count'], k['with_reason'], k['count'] - k['with_reason'], k['files'],
+            *[str(ar.get(a, 0)) for a, _ in AREAS],
+            ', '.join('%s %d' % (os.path.basename(f), n) for f, n, w in k['top_files'][:top])))
+    return '\n'.join(rows)
+
+
+def cmd_left(a):
+    d = left_numbers(os.path.abspath(a.root))
+    if a.json:
+        print(json.dumps(d, indent=1))
+    elif a.area:
+        for kind, label in LEFT_KINDS:
+            fs = sorted(((f, v) for f, v in d[kind]['all_files'].items() if v[2] == a.area),
+                        key=lambda x: (-(x[1][0] - x[1][1]), x[0]))
+            if not fs:
+                continue
+            print('## %s (%d)' % (label, sum(v[0] for f, v in fs)))
+            for f, (n, w, _) in fs:
+                print('  %-60s %4d  (%d without a reason)' % (f, n, n - w))
+    else:
+        print(left_table(d))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--json', action='store_true'); ap.add_argument('--summary', action='store_true')
@@ -550,7 +784,11 @@ def main():
     p.add_argument('--sha', required=True); p.add_argument('--ts', required=True)
     p = sub.add_parser('backfill'); p.add_argument('--history', required=True)
     p.add_argument('--ref', default='HEAD'); p.add_argument('--limit', type=int, default=0)
+    p = sub.add_parser('left', help='what is left, by kind, file and address range')
+    p.add_argument('--area', choices=[x for x, _ in AREAS], help='list the files of one range')
     a = ap.parse_args()
+    if a.cmd == 'left':
+        return cmd_left(a)
     if a.cmd == 'append':
         return cmd_append(a)
     if a.cmd == 'backfill':

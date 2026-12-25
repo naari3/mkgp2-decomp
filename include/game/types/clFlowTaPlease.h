@@ -12,6 +12,8 @@ struct C8ParamSprite {
     C8ParamSprite(int,int); ~C8ParamSprite();
 };
 struct C8SpriteBox {
+    /* mode: the badge fades in, or fades out and turns off. */
+    enum Fade { FADE_IN = 0, FADE_OUT = 1 };
     C8ParamSprite *sprite;
     unsigned char enabled,mode; int timer;
     C8SpriteBox();

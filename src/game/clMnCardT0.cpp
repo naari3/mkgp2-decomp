@@ -10,12 +10,11 @@
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 
+#include "game/clMnYesNoWindow.h"
 extern "C" {
 int g_cardMenuStep;
 #include "game/clGame.h"
 #include "game/TextRenderer_Draw.h"
-void clMnYesNoManager_Load(int);
-void clMnPopupManager_Load(int);
 #include "game/SpriteHandle.h"
 void clMnPopupManager_Free();
 void clMnYesNoManager_Free();
@@ -70,6 +69,7 @@ struct clMnCardT0 : clMnTaskInterface {
 };
 
 #include "game/types/clInputInterface.h"
+#include "game/clMnLabel.h"
 extern "C" {
 #include "game/clMnSetting.h"
 struct InputManager;
@@ -77,7 +77,6 @@ struct InputManager;
 void MsgPopup_Close();
 
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
-void clMnLabel_Select(int);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
 void *clMnCardT01_Create(int);

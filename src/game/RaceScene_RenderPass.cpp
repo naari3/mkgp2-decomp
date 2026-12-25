@@ -188,7 +188,7 @@ int rand(void);
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 struct InputManager;
 #include "game/InputMgr.h"
-int GetCoinMilage(PlayerData *playerData);
+#include "game/PlayerData.h"
 #include "game/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"

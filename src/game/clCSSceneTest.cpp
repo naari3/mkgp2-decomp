@@ -24,7 +24,6 @@
 void operator delete(void *) throw();
 
 extern "C" {
-void clTitleDisp2_Unload(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
 extern int g_characterId, g_ccClass, g_cupId;
@@ -50,8 +49,6 @@ char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
 }
 struct clCSModel;
-extern "C" {
-}
 
 #include "game/speed_curves.h"
 

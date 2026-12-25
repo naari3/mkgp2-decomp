@@ -13,13 +13,11 @@ C_REGION_END
 
 /* TOP-END */
 
+#include "game/clMnBackTask.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/UISeHelpers.h"
-extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
-extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *self, float x, float y);
-extern clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 /* The yes and no buttons: where they rest, their colours when picked and
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's

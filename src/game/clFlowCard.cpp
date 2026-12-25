@@ -119,7 +119,7 @@ void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
 #include "game/clGame.h"
-void PlayStats_IncCardRewrite(void);
+#include "game/PlayStats.h"
 
 #include "game/Sci2CardRW.h"
 }
@@ -241,8 +241,6 @@ struct CardEntry {
     }
 };
 
-extern "C" {
-}
 
 
 
@@ -751,9 +749,9 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
     return -1;
 }
 
+#include "game/GlyphLookup.h"
 extern "C" {
 extern const float lbl_806D9A4C;
-int Glyph_GetAltResource(unsigned short ch);
 double sin(double x);
 }
 
@@ -795,6 +793,7 @@ static inline void DrawKeyGroups(KeyBoard &board) {
     }
 }
 
+#include "game/UISeHelpers.h"
 extern "C" {
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
@@ -816,11 +815,9 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #undef CARD_SYMBOL_TEXT
 #undef CARD_SYMBOL_TEXT_
 #endif
-void UiSE_NameRejected(void);
 }
 
 #include "game/ChoicePanelInline.h"
-extern "C" void UiSE_Backspace(void);
 
 /* The keyboard tables. Their initializers read pointer objects of other
  * units, so the compiler initializes them at start-up: the unit's static

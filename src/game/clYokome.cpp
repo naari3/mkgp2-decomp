@@ -41,9 +41,9 @@ JobRunner g_jobRunnerStorage __attribute__((aligned(32)));
 #include "game/types/clResultType00.h"
 
 /* The scenes the mode select menu starts. */
+#include "game/ItemViewer.h"
 extern "C" {
 clSceneInterface *clMnSystem_Create(void);
-clSceneInterface *clItemViewer_Create(void);
 }
 
 #include "game/types/JobEntry.h"

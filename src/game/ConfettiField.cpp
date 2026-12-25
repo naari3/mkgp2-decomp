@@ -32,7 +32,7 @@ extern void PSMTXIdentity(Mtx m);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern float Vec3_Dot(const Vec3f *a, const Vec3f *b);
-extern double tan(double x);
+#include "game/objview/part_render_private.h"
 #include "game/MemoryManager_Alloc.h"
 }
 

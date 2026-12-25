@@ -39,6 +39,7 @@ inline FlowChildOwner::FlowChildOwner() : payload(new SpritePairOwner(0x74, -1, 
 inline FlowChildOwner::~FlowChildOwner() throw() { delete payload; }
 struct WeightedEntry { int id, weight; };
 
+#include "game/UISeHelpers.h"
 extern "C" {
 #include "game/clGame.h"
 #include "game/MenuInputEnable.h"
@@ -60,9 +61,7 @@ const char *Item_GetLocalizedAsset(int, int);
 unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
 int Item_GetOverlayIcon(int);
 int Item_GetTier(int);
-void UI_PlaySeDecide(void);
 void UI_PlaySeClSound4D();
-void UI_PlaySeToggle(int);
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */

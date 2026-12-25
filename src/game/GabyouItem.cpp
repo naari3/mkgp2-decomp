@@ -417,7 +417,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             Gabyou_React(item, ITEM_REACT_BLOCKED);
             return;
         case 3:
-            RaceVoice_OnItemResult3(context->driver,ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemDeflected(context->driver,ItemTracker_GetTargetKart(item));
             context->homing=0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
             item->rotation.y=Vec3_ToYaw(&item->velocity);
@@ -425,7 +425,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             context->timers[2]=5;
             break;
         case 4:
-            RaceVoice_OnItemResult4(context->driver,ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemHeld(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             Gabyou_React(item, ITEM_REACT_TETHER);

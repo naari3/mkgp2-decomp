@@ -3575,7 +3575,7 @@ int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b) {
 }
 
 /* ==== game/fn_801B14B8.c (0x801b14b8) ==== */
-int RaceVoice_OnItemResult4(KartDriver *kart, KartDriver *target) {
+int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target) {
     clCarObject *item;
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -3597,7 +3597,7 @@ int RaceVoice_OnItemResult4(KartDriver *kart, KartDriver *target) {
 }
 
 /* ==== game/fn_801B158C.c (0x801b158c) ==== */
-int RaceVoice_OnItemResult3(KartDriver *kart, KartDriver *target) {
+int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target) {
     clCarObject *item;
     if (!g_voiceSystemInitDone) {
         return 0;

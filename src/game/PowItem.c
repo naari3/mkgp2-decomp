@@ -6,6 +6,7 @@
  * The POW-specific work area starts at +0xEC.
  */
 
+#define ITEM_VECS_BY_VALUE
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -32,13 +33,7 @@ struct DrawEffect;
 #include "game/ItemAlias.h"
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
-struct Vec;
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int flag);
-
-/* --- extern decls: sdata2 float tuning bank --- */
+#include "game/SoundMgr_SE.h"
 
 /* --- extern decls: large-data refs (@ha/@l pairs, asm_fn body only) --- */
 extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
@@ -48,6 +43,20 @@ extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/byvalue/Item_BounceOffWall.h"
+#include "game/byvalue/Mtx44_Translate.h"
+#ifdef __MWERKS__
+/* By value without the inline copy helper: with it PowItem_TickActive gets
+ * other registers. */
+extern void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, Vec position, Vec direction);
+extern float Item_ProbeForwardGroundPitch(Vec origin, float yaw, float distance, float heightAdjustment);
+#else
+/* The definitions take the vectors by address; see docs/notes/port_abi.md. */
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/byvalue/Item_ProbeForwardGroundPitch.h"
+#endif
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
@@ -57,7 +66,7 @@ static inline void PowItem_Fall(float *v, float g)
     *v = *v + g;
 }
 
-static void PowItem_SpawnHitFlash(Vec *pos, void *owner)
+static void PowItem_SpawnHitFlash(Vec pos, void *driver)
 {
     int i;
     DrawEffect *fx;
@@ -65,13 +74,36 @@ static void PowItem_SpawnHitFlash(Vec *pos, void *owner)
     for (i = 0; i < 8; i++) {
         fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
         if (fx != 0) {
-            Vec3_Copy(&fx->pos, pos);
+            Vec3_Copy(&fx->pos, &pos);
             GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
             Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
             Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
             fx->variant = 0;
-            fx->driver = owner;
+            fx->driver = driver;
             fx->target = 0;
+        }
+    }
+}
+
+/* The same burst, bound to a kart when there is one; only a burst without a
+ * kart flies apart. */
+static void PowItem_SpawnTargetFlash(Vec pos, void *target)
+{
+    int i;
+    DrawEffect *fx;
+
+    for (i = 0; i < 8; i++) {
+        fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        if (fx != 0) {
+            Vec3_Copy(&fx->pos, &pos);
+            if (target == 0) {
+                GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+                Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+            }
+            fx->variant = 0;
+            fx->driver = 0;
+            fx->target = target;
         }
     }
 }
@@ -123,13 +155,10 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     float groundY;
     Vec kartTrans;
     Vec anchorTrans;
-    Vec posCopy;
-    Vec probePos;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         if ((int)(unsigned char)self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -172,8 +201,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         if ((int)(unsigned char)self->mode != 5) {
             PowItem_Fall(&self->velocity.y, -0.1f);
         }
-        probePos = self->position;
-        if (ItemObject_GetGroundTypeAt(&probePos, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
             self->position.y = self->position.y + (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }
@@ -203,31 +231,12 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     int hit;
     int hit2;
     DrawEffect *fx;
-    void *owner;
-    int i;
     ItemObject *child;
-    int j;
     float groundY;
     float pitch;
     float excess;
     Vec wallNormal;
     Vec sum;
-    Vec posA;
-    Vec velA;
-    Vec posB;
-    Vec posC;
-    Vec posD;
-    Vec posE;
-    Vec posF;
-    Vec bounce;
-    Vec probe;
-    Vec posG;
-    Vec fxPos;
-    Vec fxVel;
-    Vec posH;
-    Vec fxPos2;
-    Vec fxVel2;
-    Vec posI;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -288,13 +297,11 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             /* fall through */
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if (self->subStep != 4 && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
-                velA = self->velocity;
-                posA = self->position;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &posA, &velA);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
@@ -303,11 +310,8 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.5f);
-            posB = self->position;
-            SoundMgr_PlaySE_Positional(0x8e, &posB, 0);
-            owner = sub->target;
-            posC = self->position;
-            PowItem_SpawnHitFlash(&posC, owner);
+            SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
+            PowItem_SpawnHitFlash(self->position, sub->target);
             PowItem_DropChildren(sub);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
@@ -336,12 +340,12 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 /* fall through */
             case ITEMCOLL_DEFLECTED:
                 if (hit2 == ITEMCOLL_DEFLECTED) {
-                    RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+                    RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
             case ITEMCOLL_HELD:
                 if (hit2 == ITEMCOLL_HELD) {
-                    RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+                    RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
             case ITEMCOLL_NO_HIT:
@@ -365,75 +369,28 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->effect = 0;
             ItemTracker_ReleaseLock(sub->child);
             SpriteSlot_Container_Free(sub->child);
-            /* fakematch: natural code is `sub->child = 0;` with
-             * `for (j = 0; ...)` below; the chained store makes the zero
-             * share j's register, as in the target. Retried 2026-12-04 under
-             * GC/2.6: the natural form still loads the zero into r0.
-             * Measured 12-24: `sub->child = 0;` with `j = 0;` right before or
-             * after it costs only that extra `li r0,0` (the store then uses
-             * r0, not j's r26); with `for (j = 0; ...)` below and `int j` at
-             * each of the 28 declaration positions it is 61 lines or more.
-             * 12-25 (6000 forms): `sub->child = 0;` does share the counter's
-             * register when the second burst is an inline with a counter of
-             * its own. Closest then (8 lines, the counter in r28 for r26,
-             * all else exact): the inline takes (self, &posF) and starts
-             * with `owner = self->hitBy; *pos = self->position;`. The first
-             * burst through the same inline with a null owner, the counter
-             * as a parameter or behind a pointer, and the declaration order
-             * of PowItem_TickActive do not close it. */
-            sub->child = (ItemObject *)(long)(j = 0);
+            sub->child = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
-                posD = self->position;
-                SoundMgr_PlaySE_Positional(0x8e, &posD, 0);
-                posE = self->position;
-                for (i = 0; i < 8; i++) {
-                    fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
-                    if (fx != 0) {
-                        Vec3_Copy(&fx->pos, &posE);
-                        GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-                        Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                        Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-                        fx->variant = 0;
-                        fx->driver = 0;
-                        fx->target = 0;
-                    }
-                }
+                SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
+                PowItem_SpawnTargetFlash(self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            owner = self->hitBy;
-            posF = self->position;
-            for (; j < 8; j++) {
-                fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
-                if (fx != 0) {
-                    Vec3_Copy(&fx->pos, &posF);
-                    if (owner == 0) {
-                        GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-                        Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                        Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-                    }
-                    fx->variant = 0;
-                    fx->driver = 0;
-                    fx->target = owner;
-                }
-            }
+            PowItem_SpawnTargetFlash(self->position, self->hitBy);
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
         if (self->subStep != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
-            bounce = wallNormal;
-            Item_BounceOffWall(0.2f, 0.0f, self, &bounce, 0x8e, 2);
+            Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0x8e, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
-        probe = sum;
-        if (ItemObject_GetGroundTypeAt(&probe, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
         switch (self->subStep) {
         case 1:
             if (sum.y < 1.2f * self->scale + groundY) {
-                posG = self->position;
-                SoundMgr_PlaySE_Positional(0x8e, &posG, 0);
+                SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
                 self->position.y = 1.2f * self->scale + groundY;
                 Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                 self->velocity.y = 0.0f;
@@ -457,17 +414,14 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 2:
             if (sub->timers[1] == 0) {
-                fxVel = self->velocity;
-                fxPos = self->position;
-                DrawEffect_ItemHitOriented_Spawn(&fxPos, &fxVel, 2);
+                DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
                 sub->timers[1] = 3;
             }
             self->position.y = 1.2f * self->scale + groundY;
             if (sub->effect != 0) {
                 Vec3_Copy(&sub->effect->pos, &self->position);
             }
-            posH = self->position;
-            pitch = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posH, self->rotation.y, 2.0f, 1.2f * self->scale));
+            pitch = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
             self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
             if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
                 self->subStep = 3;
@@ -475,14 +429,11 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 3:
             if (sub->timers[1] == 0) {
-                fxVel2 = self->velocity;
-                fxPos2 = self->position;
-                DrawEffect_ItemHitOriented_Spawn(&fxPos2, &fxVel2, 2);
+                DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
                 sub->timers[1] = 3;
             }
             self->position.y = 1.2f * self->scale + groundY;
-            posI = self->position;
-            self->rotation.x = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posI, self->rotation.y, 2.0f, 1.2f * self->scale));
+            self->rotation.x = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
             if (sub->effect != 0) {
                 Vec3_Copy(&sub->effect->pos, &self->position);
             }
@@ -526,7 +477,6 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
 
 void PowItem_Update(ItemObject *self)
 {
-    Vec posCopy;
     float mtx[4][4];
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
@@ -574,8 +524,7 @@ void PowItem_Update(ItemObject *self)
         Matrix4_PreMultiplyRotZ(self->rotation.z, mtx, mtx);
         Matrix4_PreMultiplyRotX(self->rotation.x, mtx, mtx);
         Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
-        posCopy = self->position;
-        Mtx44_Translate(mtx, mtx, &posCopy);
+        Mtx44_Translate(mtx, mtx, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mtx);
     }
     if (sub->timers[0] != 0) {

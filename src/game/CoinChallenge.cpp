@@ -332,7 +332,7 @@ void CourseObjectManager_Init();
 void* GetCourseDataPtr();
 #include "sysdolphin/baselib/lobj.h"
 struct CICar;
-void PreloadEffectResources(int);
+#include "game/PreloadEffectResources.h"
 
 void CourseObjects_Activate();
 }

@@ -685,7 +685,6 @@ unsigned char g_spriteSystemActive;
 int g_liveSpriteCount;            /* .sbss live-sprite counter */
 int g_sprSlotCount;
 int g_spriteAnimDataRefCount;
-extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
 /* Linked as Sprite_Destroy. */
 extern "C++" Sprite::~Sprite() {

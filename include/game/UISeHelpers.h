@@ -29,4 +29,22 @@ extern const int g_cardMenuRetryTimeouts[];
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void UI_PlaySeDecide(void);
+void UI_PlaySeToggle(int);
+void UiSE_Backspace(void);
+void UiSE_NameRejected(void);
+void UiSE_PanelClose(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_UISEHELPERS_H */

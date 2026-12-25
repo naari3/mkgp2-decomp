@@ -297,7 +297,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->approach = 0;
         localVel = self->velocity;
         localPos = self->position;

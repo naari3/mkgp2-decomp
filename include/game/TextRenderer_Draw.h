@@ -27,4 +27,20 @@ void *TextRenderer_GetInstance(void);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned short CardChar_ToGlyphCode(unsigned short c);
+unsigned short CardChar_ToSjis(unsigned short);
+unsigned short wchar_to_card_char(const unsigned short *);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_TEXTRENDERER_DRAW_H */

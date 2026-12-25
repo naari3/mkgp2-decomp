@@ -1004,11 +1004,10 @@ void *TextRenderer_GetInstance(void) {
 #include "libc/stdarg.h"
 
 extern "C" {
-int OSDisableInterrupts(void);
-void OSRestoreInterrupts(int);
+#include "dolphin/os.h"
+#include "libc/stdio.h"
+#include "libc/string.h"
 unsigned short *wcscpy(unsigned short *, const unsigned short *);
-int vsprintf(char *, const char *, va_list);
-void *memset(void *dst, int c, unsigned int n);
 }
 
 /* Lays the glyphs out for the alignment: cursorX from the line width. */

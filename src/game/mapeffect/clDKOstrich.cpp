@@ -22,15 +22,12 @@
 #include "game/types/ZoneVolume.h"
 
 extern "C" {
-void __assert(char *file, int line, char *expr);
-void HSD_JObjReqAnimAll(HSD_JObj *, float);
-void HSD_JObjAnimAll(HSD_JObj *);
+#include "game/mapobject/mapobject.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
 float Vec3_Dot(const Vec3f *, const Vec3f *);
-void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"

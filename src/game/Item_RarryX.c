@@ -99,7 +99,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                RaceVoice_OnItemResult3(w->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);

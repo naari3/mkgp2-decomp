@@ -60,19 +60,18 @@ static inline clCrsDisp *AsCrsDisp(void *p) { return dynamic_cast<clCrsDisp *>((
 
 /* ---- was src/game/HudManager.cpp ---- */
 
+#include "game/clEnemyFace.h"
+#include "game/LapDispControls.h"
+#include "game/clRnkDisp.h"
+#include "game/clRecDisp.h"
+#include "game/SpeedHud.h"
+#include "game/clCoinDisp.h"
+#include "game/clCrsDisp.h"
+#include "game/KartChoice.h"
+#include "game/clMrrDisp2.h"
+#include "game/clNameDisp.h"
 extern "C" {
-HudPart *EnemyFace_Create(PathManager *path, int layer);
-HudPart *clLapDisp_Create(int mode, int layer);
-HudPart *clRnkDisp_Create(int layer);
-HudPart *clRecDisp_Create(int mode, int layer);
-HudPart *clTimDisp_Create(int layer);
-HudPart *clCoinDisp_Create(int layer);
 #include "game/TitleNameHudUpdate.h"
-HudPart *clCrsDisp_Create(int mode, int layer);
-HudPart *clFRnkDisp_Create(int layer);
-HudPart *clMrrDisp2_Create(int layer);
-HudPart *clNameDisp_Create(int layer);
-HudPart *clNoDisp_Create(int layer);
 #include "game/Sci2CardRW.h"
 void SpriteHandle_DrawLayerMask(unsigned int mask);
 }
@@ -203,11 +202,10 @@ void HudManager::DrawAll() {
  */
 
 
+#include "game/RacePopups.h"
+#include "game/clRaceCountNum.h"
 extern "C" {
 
-clCTaskInterface *clStartGo_Create(int layer, int id);
-clCTaskInterface *clStartNum_Create(int kind, int layer, int id);
-clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id);
 }
 
 void HudManager::FrameUpdate()
@@ -322,11 +320,6 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag)
  * task with that id is already there, then starts hiding the race parts.
  */
 
-extern "C" {
-void clStartNum_Unload(void);
-void clStartGo_Unload(void);
-void clRaceCountNum_Unload(void);
-}
 
 void HudManager::ShowTimeUp() {
     if (!this->list->Contains(0x13)) {
@@ -495,19 +488,12 @@ HudManager::~HudManager() {
 }
 
 /* ---- was src/game/HUD_Init.c ---- */
+#include "game/clCpop.h"
 extern "C" {
 #include "game/clItemBoxManager.h"
-void *memset(void *destination, int value, unsigned long size);
+#include "libc/string.h"
 void clCSResultChallenge_Load(void);
 void clCSResultGP_Load(void);
-void clRaceCountNum_Load(void);
-void clCoinDisp_Load(void);
-void clCpopSuccess_Preload(void);
-void clCpopFail_Preload(void);
-void EnemyFace_Preload(void);
-void clMrrDisp2_Load(void);
-void clStartNum_Load(void);
-void clStartGo_Load(void);
 }
 
 HudManager::HudManager(PathManager *path_) : list(new clCTaskManager)

@@ -59,8 +59,6 @@ extern "C" {
 
 }
 #include "game/ItemEffectBusPrivate.h"
-extern "C" {
-}
 static inline unsigned char HasFlag(unsigned long long flags, unsigned long long mask) {
     if ((flags & mask) == 0) return 0;
     return 1;
@@ -79,8 +77,6 @@ static inline float Length(float value) {
 }
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
-extern "C" {
-}
 struct ItemVariants { int items[3]; };
 static inline void ItemVectorLength(float &value) {
     volatile float result;
@@ -95,9 +91,8 @@ static inline void ItemVectorLength(float &value) {
 }
 extern "C" const int kEnemyItemVariants[3];
 
+#include "game/clEnemyRunInterface.h"
 extern "C" {
-extern int EnemyParam_RollRandRange(clEnemyThink *self);
-extern unsigned int EnemyRun_GetWaypointIndex(clEnemyRunInterface *ctx);
 #include "game/KartItemRender.h"
 
 }
@@ -163,14 +158,10 @@ extern class clShadowManager *g_shadowAreaMgr;
 struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char);
 int WarpZone_FindContaining(struct WarpDashMgr *,float,float,float);
 void WarpZone_CalcExitPosition(struct WarpDashMgr *, int, float *, float *, float *, float *, float, float, float);
-void PhysicsState_RenewLine(clEnemyRunInterface *);
 void RenderObj_ToggleLapSegment(KartDriver *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
-KCMatrix *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *);
-AIPosition *PhysicsState_GetPositionPtr(clEnemyRunInterface *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
 void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *,float,float,float),TornadoEffect_SetModelMatrix(TornadoEffect *,const KCMatrix *);
 #include "game/ShadowAreaMgr.h"
-unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #include "game/Profiler.h"
 }
 extern "C" {

@@ -359,6 +359,7 @@ struct clRsContinue00 : clSceneInterface {
 
 struct ItemDisplay;
 class clRankLog;
+#include "game/BattleContinueScene.h"
 extern "C" {
 #include "game/clFlow.h"
 
@@ -371,7 +372,6 @@ void CardSession_AbortForService();
 #include "game/MenuInputEnable.h"
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
-clMnTaskInterface *clRsContinueTaskBT_Create(int);
 }
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)

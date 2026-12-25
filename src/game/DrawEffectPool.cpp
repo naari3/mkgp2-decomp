@@ -41,8 +41,7 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     VfxSpritePopup_TickType0,
     0
 };
-void VfxSlot_Release(VfxSlot *slot);
-void VfxSlot_TickAnim(VfxSlot *slot, int visible);
+#include "game/VfxSlot.h"
 #include "game/Mtx_TransposeToMtx44.h"
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw);
 signed char Cull_SphereVisibleEx(Vec *sphere, float *viewPos, float radius);
@@ -146,8 +145,8 @@ void DrawEffect_TickAndCull(void)
 }
 
 /* Pool shutdown: release every slot, then the model manager. */
+#include "game/TireSprite.h"
 extern "C" { void TireSprite_Release();
-void TireSprite_Load(void);
 clNormal3DNodeManager *g_normal3DWrapMgr; }
 extern "C" void VfxSlotMgr_Shutdown() {
     for(int i=0;i<512;++i) {

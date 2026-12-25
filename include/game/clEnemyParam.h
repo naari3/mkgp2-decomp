@@ -26,4 +26,55 @@ void clEnemyParam_FillItemListIds(clEnemyParam *param, int mode, int cup, int ro
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/Vec3.h"
+#ifdef __cplusplus
+class clEnemyThink;
+#else
+typedef struct clEnemyThink clEnemyThink;
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+float AI_CalcDistanceSpeedBonus(int, int, int);
+float AI_CalcLapSpeedBonus(int, int, int, int);
+unsigned char AI_CheckItemSuppression(int, int, int);
+unsigned char AI_CheckTargetInRange(int, Vec3 *, Vec3 *, float);
+int AI_GetHitCooldown(int kart);
+unsigned char AI_RollItemUseProbability(int);
+unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
+int EnemyParam_RollRandRange(clEnemyThink *self);
+int EnemyRunChance_GetFrames(int);
+float EnemyRunChance_GetRate(int);
+int EnemyRunChance_Pick(int);
+int GroupBonusRule_Find(void);
+float GroupBonusRule_GetBonus(int);
+int GroupBonusRule_GetMinCount(int);
+float GroupBonusRule_GetRadius(int);
+float LateralOffset_GetMagnitude(int kart);
+int PathRule_FindNext(int, int);
+int PathRule_GetKind(int);
+int PathRule_GetPath(int);
+int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
+int RivalPattern_GetAvoidMode(int);
+int RivalPattern_GetAvoidTimer(int);
+float RivalPattern_GetMagnitude(int);
+struct clEnemyParam4Player *clEnemyParam4Player_Get(void);
+float clEnemyParam4Player_GetBonkPenalty(struct clEnemyParam4Player *);
+int clEnemyParam4Player_GetBonkPenaltyFrames(struct clEnemyParam4Player *);
+float clEnemyParam4Player_GetBoostBonus(struct clEnemyParam4Player *);
+float clEnemyParam4Player_GetBrakePenalty(struct clEnemyParam4Player *);
+float clEnemyParam4Player_GetHitPenalty(struct clEnemyParam4Player *);
+int clEnemyParam4Player_GetHitPenaltyFrames(struct clEnemyParam4Player *);
+float clEnemyParam4Player_GetLeadGap(struct clEnemyParam4Player *);
+float clEnemyParam4Player_GetTrailGap(struct clEnemyParam4Player *);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLENEMYPARAM_H */

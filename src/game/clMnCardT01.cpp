@@ -42,7 +42,7 @@ extern "C" {
 void CoinCounter_Show(void *);
 
 #include "game/card_save_trigger.h"
-void clFlowKart_SetupTextLayout(FlowPanel *, int);
+#include "game/FlowPanel.h"
 }
 static inline unsigned char IsCreditOnly() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) return 1;

@@ -1,8 +1,7 @@
 #include "types.h"
 
 extern "C" {
-bool OSRestoreInterrupts(uint);
-uint OSDisableInterrupts();
+#include "dolphin/os.h"
 
 /**
  * @note Address: 0x800C15EC

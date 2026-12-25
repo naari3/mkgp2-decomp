@@ -27,7 +27,7 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
-extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
@@ -101,7 +101,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         }
     case ITEMCOLL_HELD:
         if (collision == ITEMCOLL_HELD) {
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
         }
         Item_HitOffKeepTarget(self, &sub->target);
         if (collision == ITEMCOLL_HIT) {
@@ -116,7 +116,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         Item_React(self, ITEM_REACT_TETHER);
         return;
     case ITEMCOLL_DEFLECTED:
-        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[0], 5);
         break;
@@ -149,7 +149,6 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
-extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, void *m);
 extern char g_itemCenterJointName[];
 
 void Item_Tick_Killer2Shot(ItemObject *self)

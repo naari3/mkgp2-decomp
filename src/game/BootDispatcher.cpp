@@ -13,6 +13,8 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include <dolphin/gx/GXEnum.h>
+/* Needed: without it the unit's code comes out a different size and every
+ * address after it moves (tried 12-25, lane 1). */
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
@@ -26,16 +28,15 @@ extern "C" {
 #include "game/Profiler.h"
 #include "game/types/CardTaskManager.h"
 void BootStateStruct_RefreshIfDue();
-unsigned int PPCMfhid0();
-void PPCMthid0(unsigned int);
+#include "dolphin/base/PPCArch.h"
 void AmBoot_GetSavedRegion(void *);
 int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 void *AmBoot_GetRenderMode(int);
-void AmCoin_SetCreditMax(int);
+#include "triforce/amcoin.h"
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
-void AcLib_Update();
+#include "game/acLib.h"
 void SceneFlow_InitCleanupList();
 void SceneFlow_SetCleanupTag(int);
 void *OSGetArenaHi();
@@ -64,7 +65,7 @@ void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);
 void GXCopyTex(void *, int);
 void GXDrawDone();
-void ZProbe_SampleAll();
+#include "game/types/ZProbe.h"
 void HSD_VICopyXFBAsync(int);
 void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
@@ -87,7 +88,7 @@ void Backup_Shutdown();
 void AcLib_Shutdown();
 void AmBoot_Reboot(int,void *);
 void *DVDGetFSTLocation();
-void AcSock_CloseAll();
+#include "triforce/acsocket.h"
 void AmSrv_LinkARequest106();
 void BootPCBCheck_Init();
 void BootPCBCheck_Display();

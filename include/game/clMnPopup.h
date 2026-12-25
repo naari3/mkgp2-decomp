@@ -54,4 +54,22 @@ void clMnTaskManager_Kill(FlowSceneList *, int);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int YesNo_GetButtonRes(int msg);
+int YesNo_GetButtonResAlt(int msg);
+const char *YesNo_GetText(int msg, int line);
+const char *YesNo_GetTextAlt(int msg, int line);
+void clMnPopupManager_Load(int);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLMNPOPUP_H */

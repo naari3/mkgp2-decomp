@@ -94,9 +94,9 @@ clTimerDisp *g_flowCardFader;
 #include "game/ItemTables.h"
 unsigned char ItemUnlock_Contains(int);
 int ItemUnlock_FindColumn(int);
-int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
+#include "game/PlayerData.h"
 
-void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
+#include "game/SpriteGroupCreate.h"
 unsigned char PreloadResource(int id);
 void ResCtrl_Clear(ResCtrl *);
 unsigned int SpriteHandle_CreateDefault(ResCtrl *, int);

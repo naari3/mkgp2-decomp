@@ -22,7 +22,7 @@ inline C8ParamSprite::C8ParamSprite(int resource,int mode) {
     Sprite_CreateWithParams((Sprite *)this,resource,mode,pos,pos,scale,scale,alpha,alpha);
 }
 inline C8SpriteBox::C8SpriteBox() {
-    enabled=0; mode=0; timer=0;
+    enabled=0; mode=FADE_IN; timer=0;
     sprite=new C8ParamSprite(0x9E,1);
 }
 #include "game/types/PlayerData.h"
@@ -309,7 +309,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
         box->sprite->x=x;
         box->sprite->y=45.0f;
         C8SpriteBox *p=box.get();
-        if(p->enabled!=1 || p->mode!=0) { p->enabled=1;p->mode=0;p->timer=0; }
+        if(p->enabled!=1 || p->mode!=C8SpriteBox::FADE_IN) { p->enabled=1;p->mode=C8SpriteBox::FADE_IN;p->timer=0; }
     }
     InitRumbleController(1);
 }
@@ -374,12 +374,12 @@ int clFlowTaPlease::Update() {
     if (badge->enabled) {
         if (badge->timer <= 8) {
             float scale;
-            if (badge->mode == 0) scale = badge->timer / 8.0f;
+            if (badge->mode == C8SpriteBox::FADE_IN) scale = badge->timer / 8.0f;
             else scale = 1.0f - badge->timer / 8.0f;
             badge->sprite->alpha = scale;
             if (badge->timer++ == 8 && badge->mode) {
                 badge->enabled = 0;
-                badge->mode = 0;
+                badge->mode = C8SpriteBox::FADE_IN;
             }
         }
         ((Sprite *)badge->sprite)->AdvanceAnim(0.0165f);

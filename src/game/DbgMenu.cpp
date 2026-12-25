@@ -136,8 +136,7 @@ extern void DrawManager_GetOrCreate(void);
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
-extern int CardReward_Pick(int cup, int round);
-extern int CardReward_GetItem(void);
+#include "game/CardReward.h"
 extern ScaleVec *Item_GetDisplayXform(int item);
 #include "game/ItemShowcase.h"
 

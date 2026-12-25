@@ -36,7 +36,6 @@ extern void Item_BendVelocityByGroundProbe(struct Vec *, Vec *, float, float, fl
 static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
-extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 
 #define ITEM(sub, i) ((sub)->items[i])
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
@@ -113,7 +112,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             self->state = ITEM_STATE_DONE;
             return;
         case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             ItemTracker_SetTrackPhase(ITEM(sub, i), 0);
             WORK(ITEM(sub, i))->timers[0] = 5;
             break;

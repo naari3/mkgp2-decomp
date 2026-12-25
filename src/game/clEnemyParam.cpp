@@ -602,7 +602,7 @@ extern "C" {
 
 extern int g_enemyItemListCount;
 extern EnemyItemListEntry g_enemyItemListTable[];
-extern int PseudoRandom_NextIndex(void);
+#include "game/ThinkBoxCreate.h"
 
 static inline int EnemyItemList_Pick(int kart) {
     int i;
