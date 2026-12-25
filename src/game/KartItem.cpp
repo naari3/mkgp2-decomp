@@ -794,7 +794,7 @@ void KartItem_TriggerStateAction(KartDriver *item) {
 
 /* The kart's movement side is the KartDriver itself. */
 
-unsigned int KartMovement_CanReceiveItem(KartDriver *km, unsigned char checkNoItems) {
+unsigned char KartMovement_CanReceiveItem(KartDriver *km, unsigned char checkNoItems) {
     int state = km->currentState;
     if (state == -1) return 0;
     if (state == -1) return 0;
@@ -1220,7 +1220,7 @@ static inline int GetItemKind(int id) {
     return ItemClass_LookupBounded(id)->category;
 }
 
-int KartMovement_EquipItem(KartDriver *kart, int item) {
+unsigned char KartMovement_EquipItem(KartDriver *kart, int item) {
     ItemUseStats *state;
     int slot;
     unsigned char effect;
