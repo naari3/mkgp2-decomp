@@ -72,6 +72,7 @@ double sin(double);
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
+#include "game/ItemFinish.h"
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else
@@ -121,11 +122,6 @@ static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec 
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-static inline void MarkFinished(ItemObject *item) {
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
-}
 static inline bool TickDecayLifetime(ItemObject *item, float decay) {
     item->sprite.alpha -= decay;
     if (item->sprite.alpha < 0.0f) return true;
@@ -144,7 +140,7 @@ static void GabyouItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     }
     if (context->timers[0] == 0) {
         if (TickDecayLifetime(item, 0.05f)) {
-            MarkFinished(item);
+            Item_Finish(item);
             return;
         }
     }
@@ -168,7 +164,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
     }
     Item_DecayVelocityScalar(item, 2.0f);
     if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f))
-        MarkFinished(item);
+        Item_Finish(item);
 }
 
 static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
@@ -184,7 +180,7 @@ static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
-        MarkFinished(item);
+        Item_Finish(item);
 }
 
 void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
@@ -224,7 +220,7 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     if (context->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            MarkFinished(item);
+            Item_Finish(item);
             return;
         }
     }
@@ -272,7 +268,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     }
     if (context->timers[0] == 0) {
         if (TickDecayLifetime(item, 0.05f)) {
-            MarkFinished(item);
+            Item_Finish(item);
             return;
         }
     }
@@ -363,9 +359,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 context->launch=0;
                 SpriteSlot_Container_Free(context->child);
                 context->child=0;
-                item->sprite.animated=0;
-                item->state=ITEM_STATE_DONE;
-                item->step=ITEM_STEP_SETUP;
+                Item_Finish(item);
                 break;
             }
         }

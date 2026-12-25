@@ -99,6 +99,7 @@ extern double atan2(double y, double x);
 #include "game/byvalue/Mtx44_Translate.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/ItemFinish.h"
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -421,9 +422,7 @@ void BombItem_Tick(ItemObject *self)
                 break;
             case 2:
                 self->common.launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 break;
             }
             break;
@@ -467,9 +466,7 @@ void BombItem_Tick(ItemObject *self)
             case 3:
                 self->sprite.alpha -= 0.1f;
                 if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = ITEM_STEP_SETUP;
+                    Item_Finish(self);
                 }
                 break;
             }

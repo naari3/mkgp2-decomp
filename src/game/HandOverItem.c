@@ -42,6 +42,7 @@ extern int KartDriver_CancelItem(struct KartDriver *kart);
 struct Vec;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int item, unsigned char force);
@@ -98,9 +99,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 break;
             }
             break;
@@ -144,9 +143,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         case 2:
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 return;
             }
             break;
@@ -249,9 +246,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             Vec3_Copy(&self->position, &pb);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 return;
             }
             break;

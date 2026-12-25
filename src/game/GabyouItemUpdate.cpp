@@ -33,6 +33,7 @@ void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struc
 int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_BounceOffWall.h"
+#include "game/ItemFinish.h"
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, signed char);
@@ -60,12 +61,6 @@ void ItemObject_DecrementCategoryBudget(struct ItemObject *);
 /* Observed Gabyou item fields; no unobserved layout is asserted. */
 extern "C" {
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-static inline void Retire(ItemObject *item)
-{
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
-}
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {
     item->sprite.alpha -= decay;
@@ -94,7 +89,7 @@ static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.tether) != 0)
-        Retire(item);
+        Item_Finish(item);
 }
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
 {
@@ -111,7 +106,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
     }
     if (context->timers[0] == 0) {
         if (DecayLifetime(item, 0.05f)) {
-            Retire(item);
+            Item_Finish(item);
             return;
         }
     }
@@ -160,7 +155,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 break;
             case 2:
                 context->launch = 0;
-                Retire(item);
+                Item_Finish(item);
                 break;
             }
             break;
@@ -321,7 +316,7 @@ void GabyouItem_Update(ItemObject *item)
         case 0:
             ShellPile_Spawn(item, context);
             SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
-            Retire(item);
+            Item_Finish(item);
             break;
         case 3:
             TetherToKart(item, context);
@@ -329,7 +324,7 @@ void GabyouItem_Update(ItemObject *item)
         case 4:
             ShellPile_Spawn(item, context);
             SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
-            Retire(item);
+            Item_Finish(item);
             break;
         case 9:
             TickExpiry(item, context, (signed char)item->mode);

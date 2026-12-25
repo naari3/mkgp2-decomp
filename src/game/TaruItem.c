@@ -164,6 +164,7 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, ItemWorkCommon *sub)
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Mtx44_Translate.h"
+#include "game/ItemFinish.h"
 extern int ItemCollision_Check(ItemObject *self);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *, Vec *);
@@ -231,9 +232,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 return;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,

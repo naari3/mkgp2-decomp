@@ -23,6 +23,7 @@ ItemObject *ItemObject_SpawnWithAlias(int, int);
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
+#include "game/ItemFinish.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };
@@ -61,11 +62,6 @@ static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *effect
 #define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
 #endif
 
-static inline void Finish(ItemObject *item) {
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
-}
 
 
 static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
@@ -82,7 +78,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
     }
     Item_DecayVelocityScalar(item, 1.0f);
     if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f)) {
-        Finish(item);
+        Item_Finish(item);
         return;
     }
     switch (item->kind) {
@@ -106,7 +102,7 @@ static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
-        Finish(item);
+        Item_Finish(item);
 }
 
 void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
@@ -169,7 +165,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
         }
         break;
     }
-    Finish(item);
+    Item_Finish(item);
 }
 }
 
@@ -223,7 +219,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         decrement = 0.05f;
         item->sprite.alpha = lifetime - decrement;
         if (item->sprite.alpha < 0.0f) {
-            Finish(item);
+            Item_Finish(item);
             return;
         }
     }

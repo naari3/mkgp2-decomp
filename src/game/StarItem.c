@@ -89,6 +89,7 @@ static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
 
 /* --- forward decls --- */
 #include "game/ItemObjectManager.h"
+#include "game/ItemFinish.h"
 
 static inline float StarItem_Blend(float a, float b, float t)
 {
@@ -118,9 +119,7 @@ static void StarItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         if (work->timers[0] == 0) {
             item->sprite.alpha -= 0.1f;
             if (item->sprite.alpha < 0.0f) {
-                item->sprite.animated = 0;
-                item->state = ITEM_STATE_DONE;
-                item->step = ITEM_STEP_SETUP;
+                Item_Finish(item);
                 return;
             }
         }
@@ -148,9 +147,7 @@ static void StarItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     }
     Item_DecayVelocityScalar(item, 1.0f);
     if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.5235987f, 0.26179934f)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        Item_Finish(item);
     }
 }
 
@@ -167,9 +164,7 @@ static void StarItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
         break;
     }
     if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item, &work->u14.tether)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        Item_Finish(item);
     }
 }
 
@@ -248,9 +243,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             if (work->timers[0] == 0) {
                 item->sprite.alpha -= 0.05f;
                 if (item->sprite.alpha < 0.0f) {
-                    item->sprite.animated = 0;
-                    item->state = ITEM_STATE_DONE;
-                    item->step = ITEM_STEP_SETUP;
+                    Item_Finish(item);
                     return;
                 }
             }
@@ -286,9 +279,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
     case 2:
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Item_Finish(item);
             return;
         }
         work->vel.y += (-0.1f);
@@ -344,9 +335,7 @@ void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     if (work->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Item_Finish(item);
             return;
         }
     }
@@ -442,9 +431,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 return;
             case 2:
                 work->launch = 0;
-                item->sprite.animated = 0;
-                item->state = ITEM_STATE_DONE;
-                item->step = ITEM_STEP_SETUP;
+                Item_Finish(item);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));

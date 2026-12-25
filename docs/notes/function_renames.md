@@ -1650,6 +1650,17 @@ fail on the same number of hunks as before (2, 3, 2, 3, 3, 2);
 clCSScenePlayDemo.cpp, clFlowItem.cpp and clFlowTitle.cpp still apply.
 No patch names one of the old accessors.
 
+## Item_Finish (12-25 00:40Z, fable thread)
+
+Inline functions only. `MarkFinished` (GabyouItem.cpp), `Finish`
+(GabyouItemHeld.cpp) and `Retire` (GabyouItemUpdate.cpp) are
+`Item_Finish` in game/ItemFinish.h; thirteen more item units call it
+where they wrote the three statements out (BananaTriple, BombItem,
+BombItem_Active, BoomerangItem, EggItem, GabyouTriple, HandOverItem,
+HeartCompoundItem, MukadeItem, PowItem, ShellItem, StarItem, TaruItem).
+Port patches: GabyouItem.cpp and MukadeItem.c still apply,
+GabyouItemHeld.cpp fails on the same three hunks as before.
+
 ## DrawMan_Get copies folded (12-25 00:42Z, fable thread)
 
 Inline functions only. `DrawMan_Get` (DrawEffectSpriteFx.c, VfxSlot.c)

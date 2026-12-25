@@ -7023,6 +7023,20 @@ adjacent, is the home.
   on the same section hashes; the same for written-out reads, one
   singleton at a time per unit.
 
+## Item_Finish (12-25 00:40Z, fable thread)
+
+- Sixteen item units ended an object with the same three statements
+  (`x->sprite.animated = 0; x->state = ITEM_STATE_DONE; x->step =
+  ITEM_STEP_SETUP;`), 57 times; the three Gabyou units had an inline for
+  it under three names (`MarkFinished`, `Finish`, `Retire`). One inline,
+  `Item_Finish` in game/ItemFinish.h, replaces 53 written-out places and
+  the three copies with the same objects.
+- TaruItem.c: one place takes it, four differ and stay written out (the
+  unit was tried place by place; do not retry the four as they are).
+- A written-out run of member stores that repeats across a family of
+  units is worth trying as one inline even when no unit has the inline
+  yet: here it matched in 53 of 57 places at the first try.
+
 ## A third spelling of the singleton read (12-25 00:42Z, fable thread)
 
 - `void *man = g_drawManager; if (man == 0) { man = 0; } return man;`
