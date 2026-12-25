@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void CardSession_Start(int);
+void CardSession_Start(int force); /* 1: even for a card with no plays left or an old format */
 
 #ifdef __cplusplus
 }
