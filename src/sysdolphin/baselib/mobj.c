@@ -632,7 +632,7 @@ HSD_TObjDesc tobj_toon_desc = { NULL,
  * has no caller. It cannot be compiled for them: this unit is linked without
  * .comment (postprocess_data_alignment.py), so the linker would keep it. */
 char lbl_804FC2DC[] = "cannot allocate tobj for toon.";
-char lbl_804FC2FC[] = "tobj_toon";
+char lbl_804FC2FC[] = "tobj_toon"; /* the assert's condition text */
 
 #ifndef MUST_MATCH
 void HSD_MObjSetToonTextureImage(HSD_ImageDesc* imagedesc)
