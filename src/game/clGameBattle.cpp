@@ -174,8 +174,8 @@ extern PathManager* g_vsPathManager;
 #include "game/RankLog.h"
 #include "game/car.h"
 /* kept local: with game/KartItem.h in place of the local copies this unit does not build */
-void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
-void KartItem_SetRankIcon(struct KartDriver *, int);
+void KartItem_SetPlayerName(struct KartDriver *, unsigned short*); /* game/KartItem.h declares it with other types than this unit uses */
+void KartItem_SetRankIcon(struct KartDriver *, int); /* game/KartItem.h declares it with other types than this unit uses */
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 

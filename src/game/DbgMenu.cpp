@@ -132,14 +132,14 @@ struct InputManager;
 #include "game/Profiler.h"
 #include "game/BootDispatcher.h"
 /* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
-extern void DrawManager_GetOrCreate(void);
+extern void DrawManager_GetOrCreate(void); /* game/clDrawManager.h declares it with other types than this unit uses */
 #include "game/SceneDrawList.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 #include "game/CardReward.h"
 /* kept local: with game/CourseTables.h in place of the local copies this unit does not build */
-extern ScaleVec *Item_GetDisplayXform(int item);
+extern ScaleVec *Item_GetDisplayXform(int item); /* game/CourseTables.h declares it with other types than this unit uses */
 #include "game/ItemShowcase.h"
 
 #include "game/types/AnimEntry.h"
@@ -260,8 +260,8 @@ extern void GXClearVtxDesc(void); /* dolphin/gx/GXGeometry.h declares it with ot
 extern void GXSetVtxDesc(int a, int b); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
 extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
 /* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
-extern void GXLoadTexObj(void *obj, int id);
-extern void GXLoadTlut(void *obj, int id);
+extern void GXLoadTexObj(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
+extern void GXLoadTlut(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
 extern void GXBegin(int prim, int fmt, int n);
 }
 
@@ -304,13 +304,13 @@ extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
 #include "game/ClRomTable_PurgeAll.h"
 /* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
-extern void clDrawMan_Buckets_Reset(DbgModel *m);
-extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
-extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
+extern void clDrawMan_Buckets_Reset(DbgModel *m); /* game/clDrawManager.h declares it with other types than this unit uses */
+extern void clDrawMan_EndFrame_NoOp(DbgModel *m); /* game/clDrawManager.h declares it with other types than this unit uses */
+extern void clDrawMan_Buckets_Dispatch(DbgModel *m); /* game/clDrawManager.h declares it with other types than this unit uses */
 /* kept local: with game/clItemBoxManager.h in place of the local copies this unit does not build */
-extern void clItemBoxManager_Draw(DbgModel *m);
-extern void clItemBoxManager_Update(DbgModel *m);
-extern void clItemBoxManager_GetOrCreate(void *table);
+extern void clItemBoxManager_Draw(DbgModel *m); /* game/clItemBoxManager.h declares it with other types than this unit uses */
+extern void clItemBoxManager_Update(DbgModel *m); /* game/clItemBoxManager.h declares it with other types than this unit uses */
+extern void clItemBoxManager_GetOrCreate(void *table); /* game/clItemBoxManager.h declares it with other types than this unit uses */
 }
 
 
