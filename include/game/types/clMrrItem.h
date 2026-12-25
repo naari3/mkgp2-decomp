@@ -15,6 +15,16 @@ int ItemUseStats_GetCountShell(ItemUseStats *);
 }
 struct clMrrItemEffect;
 struct clMrrItem {
+    /* state: APPEAR grows the marker in, POP and PULSE follow an item use
+     * (Trigger), GONE tells clMrrDisp2 to delete it. 4 is never set. */
+    enum State {
+        STATE_APPEAR = 0,
+        STATE_IDLE = 1,
+        STATE_POP = 2,
+        STATE_PULSE = 3,
+        STATE_UNUSED4 = 4,
+        STATE_GONE = 5
+    };
     virtual ~clMrrItem();
     KartDriver *owner;
     void *context;
