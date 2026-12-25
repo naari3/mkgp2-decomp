@@ -157,6 +157,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -262,8 +263,6 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 void Item_Tick_UsaMimi(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -335,9 +334,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }
 

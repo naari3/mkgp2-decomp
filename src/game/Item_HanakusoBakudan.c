@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemPlaceSprite.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
@@ -225,8 +226,6 @@ extern void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *
 void Item_Tick_HanakusoBakudan(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -266,9 +265,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }
 

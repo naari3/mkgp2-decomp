@@ -1,4 +1,5 @@
 #include <dolphin/gx/GXEnum.h>
+#include "game/ItemPlaceSprite.h"
 #include "game/AnimState.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/c_region.h"
@@ -1792,8 +1793,6 @@ void KartAttachedSpin_Update(ItemObject *self)
 void CourseInteractMover_Update(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case 0:
@@ -1809,9 +1808,7 @@ void CourseInteractMover_Update(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst((Vec *)&self->position.x, (const Vec *)&self->position.x, (const Vec *)&self->velocity.x);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSprite(self);
     ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
     ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
     ItemObject_TickTimer((unsigned int *)(&w->timers[2]));

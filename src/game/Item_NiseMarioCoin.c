@@ -30,6 +30,7 @@ extern "C" {
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 extern double sin(double);
 
 }
@@ -243,8 +244,6 @@ extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
 void Item_Tick_NiseMarioCoin(ItemObject *self)
 {
     BobItemWork *sub = (BobItemWork *)self->work;
-    Vec pos;
-    Vec rot;
     ItemObject *o;
 
     switch (self->state) {
@@ -296,8 +295,6 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSprite(self);
     ItemObject_TickTimers(sub->timers);
 }

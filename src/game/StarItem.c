@@ -381,6 +381,7 @@ int ItemAlias_HitRemapLookup(int srcId);
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemPlaceSprite.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -628,9 +629,7 @@ void StarItem_Tick(ItemObject *item)
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
     {
         Vec pos, rot;
-        rot = item->rotation;
-        pos = item->position;
-        SpriteSlot_SetTransform(&item->sprite, &pos, &rot, item->scale);
+        Item_PlaceSprite(item);
     }
     if (work->timers[0] != 0) {
         work->timers[0]--;
