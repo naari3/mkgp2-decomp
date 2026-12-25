@@ -652,7 +652,6 @@ typedef ResourceSlot ResEntry;
 
 #include "game/types/SpriteHandle.h"
 
-#include "game/DisplayBuffer.h"
 extern "C" {
 void SpriteHandle_DrawLayer(int type);
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
