@@ -34,7 +34,7 @@ struct clMnCardInfo {
 };
 struct clMnSetting : clMnCardInfo {
     int role;
-    int mode;
+    int mode; /* enum GameMode; VS when the PCBs are linked */
     int roundIndex;
     int cup;
     int longRound;

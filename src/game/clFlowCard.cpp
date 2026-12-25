@@ -1025,17 +1025,17 @@ void clFlowCard::Draw() {
         (pair->b.get())->Draw();
         ShowLabels(g_flowCardPromptLabels, 2, 5);
     }
-    if (state == 0) {
+    if (state == STATE_READ) {
         CardRead_Draw(read);
-    } else if (state == 1) {
+    } else if (state == STATE_COIN) {
         CoinWait_Draw(coin);
-    } else if (state == 2) {
+    } else if (state == STATE_NAME) {
         name->Draw();
-    } else if (state == 3) {
+    } else if (state == STATE_CHECK) {
         print->Draw();
-    } else if (state == 4) {
+    } else if (state == STATE_BUY) {
         CardBuy_Draw(buy);
-    } else if (state == 5) {
+    } else if (state == STATE_ENTRY) {
         CardEntry_Draw(entry);
     }
 }
