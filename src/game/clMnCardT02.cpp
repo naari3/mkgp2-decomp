@@ -43,7 +43,7 @@ clMnCardT02::clMnCardT02(int arg, int base) : clMnCardT0Interface(base) {
     waitTimer = 0;
     coins = CreditMgr_GetCoinCount(0, -1);
     firstTry = 1;
-    slot = 3;
+    slot = CREDIT_SLOT_CARD_RENEW;
     unavailableShown = 0;
     creditUnavailable = 0;
     lightTimer = 0;
@@ -54,7 +54,7 @@ clMnCardT02::clMnCardT02(int arg, int base) : clMnCardT0Interface(base) {
 }
 
 clMnCardT02::~clMnCardT02() {
-    CreditMgr_SetActiveSlot(0);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
 }
 
 void clMnCardT02::Select() {
@@ -237,18 +237,18 @@ void clMnCardT02::Update() {
     case 0:
         if (this->arg2C == 1) {
             if (!g_playerData.legacyCard) {
-                this->slot = 3;
+                this->slot = CREDIT_SLOT_CARD_RENEW;
                 MsgPopup_Open(6);
             } else {
-                this->slot = 4;
+                this->slot = CREDIT_SLOT_CARD_REWRITE;
                 MsgPopup_Open(27);
             }
         } else {
             if (!g_playerData.legacyCard) {
-                this->slot = 3;
+                this->slot = CREDIT_SLOT_CARD_RENEW;
                 MsgPopup_Open(7);
             } else {
-                this->slot = 4;
+                this->slot = CREDIT_SLOT_CARD_REWRITE;
                 MsgPopup_Open(26);
             }
         }
