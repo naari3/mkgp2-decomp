@@ -7568,8 +7568,24 @@ as a loop, one run at a time and in combinations (`int` counter, own
 variable), before looking at the marked statement itself. Did not help:
 clNormal3D (1500 forms of its helpers), clEnemyThink's two rear contacts
 (1008), clDNStartDino's ember position (72, component loops), clGame's
-constructor (another 750, 56 lines at best with an `unsigned int` counter in
-the slot loop: what is left is which copy of the pool address each field uses).
+constructor (750 forms; solved by setter calls, see the next section).
+
+## A row of stores was a row of setter calls (12-25 12:50Z, fable thread)
+
+clGame's constructor fills the eight kart slots. No loop and no order of
+plain stores gave the target's mix of base registers (several notes above:
+"slot 0 written out", "4 words off", "72 words off"). The unit already has
+the setter: eight calls `RaceSlot_InitSlot(0, 6, CHARA_LUIGI, 1, 0);` ...
+match at once, and the mark is gone. `-inline auto` puts the body in line,
+the range checks fold away because the arguments are constants, and each
+call reads the global again, which is what spread the stores over two bases.
+RaceSlot_SetItemSlotByte and RaceSlot_ResetAll fit the same way (the plain
+stores and the written-out loop give the same code there).
+
+So: before trying forms for a run of stores into one global table, look in
+the same unit for a function that stores the same fields, also one defined
+further down (`-inline deferred`), and call it with constants. The calls in
+a loop did not match; written out one by one they did.
 
 ## A struct copy in pieces: use the real type, and look for a struct in the struct (12-25 12:40Z, fable thread)
 
