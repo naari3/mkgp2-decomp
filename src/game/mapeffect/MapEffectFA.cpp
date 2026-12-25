@@ -18,47 +18,54 @@ extern "C" const char *g_magicEffectFiles[3] = { "magic_stick.dat", "magic_pink.
 extern "C" clNormal3D *g_mapEffectFAModels[3] = { 0, 0, 0 };
 /* Animation keys of the magic effects: type 0 waits, 1 tweens to (x, scale, y)
  * over duration frames, 2 ends. */
+/* EffectKey::type: hidden for the key's duration, moving towards the next
+ * key, or the end of the animation. */
+enum EffectKeyType {
+    EFFKEY_HIDE = 0,
+    EFFKEY_LERP = 1,
+    EFFKEY_END = 2
+};
 struct EffectKey {
-    int type;
+    int type; /* EffectKeyType */
     float duration, x, scale, y;
 };
 extern "C" {
 const EffectKey g_magicStickKeys[3] = {
-    { 1, 46.0f, 1.0f, 0.5f, 0.0f },
-    { 1, 14.0f, 1.0f, 0.5f, 0.0f },
-    { 2, 0.0f, 1.0f, 1.5f, 0.0f }
+    { EFFKEY_LERP, 46.0f, 1.0f, 0.5f, 0.0f },
+    { EFFKEY_LERP, 14.0f, 1.0f, 0.5f, 0.0f },
+    { EFFKEY_END, 0.0f, 1.0f, 1.5f, 0.0f }
 };
 const EffectKey g_magicPinkInazumaKeys[5] = {
-    { 0, 50.0f, 0.0f, 0.0f, 0.0f },
-    { 1, 4.0f, 1.0f, 0.3f, 0.0f },
-    { 1, 10.0f, 1.0f, 1.5f, 0.18430677f },
-    { 1, 3.0f, 1.0f, 2.8f, 0.6447246f },
-    { 2, 0.0f, 0.0f, 3.0f, 0.7853982f }
+    { EFFKEY_HIDE, 50.0f, 0.0f, 0.0f, 0.0f },
+    { EFFKEY_LERP, 4.0f, 1.0f, 0.3f, 0.0f },
+    { EFFKEY_LERP, 10.0f, 1.0f, 1.5f, 0.18430677f },
+    { EFFKEY_LERP, 3.0f, 1.0f, 2.8f, 0.6447246f },
+    { EFFKEY_END, 0.0f, 0.0f, 3.0f, 0.7853982f }
 };
 const EffectKey g_magicPinkObiKeys[5] = {
-    { 0, 46.0f, 0.0f, 0.0f, 0.0f },
-    { 1, 4.0f, 1.0f, 0.3f, 0.0f },
-    { 1, 13.0f, 1.0f, 1.5f, 0.0f },
-    { 1, 3.0f, 1.0f, 0.3f, 0.0f },
-    { 2, 0.0f, 0.0f, 3.0f, 0.0f }
+    { EFFKEY_HIDE, 46.0f, 0.0f, 0.0f, 0.0f },
+    { EFFKEY_LERP, 4.0f, 1.0f, 0.3f, 0.0f },
+    { EFFKEY_LERP, 13.0f, 1.0f, 1.5f, 0.0f },
+    { EFFKEY_LERP, 3.0f, 1.0f, 0.3f, 0.0f },
+    { EFFKEY_END, 0.0f, 0.0f, 3.0f, 0.0f }
 };
 const EffectKey g_magicGreenKeys[4] = {
-    { 0, 49.0f, 0.0f, 0.0f, 0.0f },
-    { 1, 11.0f, 1.0f, 0.2f, 0.0f },
-    { 1, 3.0f, 1.0f, 2.8f, 0.0f },
-    { 2, 0.0f, 0.0f, 3.0f, 0.0f }
+    { EFFKEY_HIDE, 49.0f, 0.0f, 0.0f, 0.0f },
+    { EFFKEY_LERP, 11.0f, 1.0f, 0.2f, 0.0f },
+    { EFFKEY_LERP, 3.0f, 1.0f, 2.8f, 0.0f },
+    { EFFKEY_END, 0.0f, 0.0f, 3.0f, 0.0f }
 };
 const EffectKey g_magicWhiteKeys[4] = {
-    { 0, 47.0f, 0.0f, 0.0f, 0.0f },
-    { 1, 11.0f, 1.0f, 0.2f, 0.0f },
-    { 1, 3.0f, 1.0f, 2.8f, 0.0f },
-    { 2, 0.0f, 1.0f, 1.5f, 0.0f }
+    { EFFKEY_HIDE, 47.0f, 0.0f, 0.0f, 0.0f },
+    { EFFKEY_LERP, 11.0f, 1.0f, 0.2f, 0.0f },
+    { EFFKEY_LERP, 3.0f, 1.0f, 2.8f, 0.0f },
+    { EFFKEY_END, 0.0f, 1.0f, 1.5f, 0.0f }
 };
 const EffectKey g_magicWhiteFadeKeys[4] = {
-    { 0, 50.0f, 0.0f, 0.0f, 0.0f },
-    { 1, 11.0f, 1.0f, 0.2f, 0.0f },
-    { 1, 3.0f, 1.0f, 2.8f, 0.0f },
-    { 2, 0.0f, 1.0f, 1.5f, 0.0f }
+    { EFFKEY_HIDE, 50.0f, 0.0f, 0.0f, 0.0f },
+    { EFFKEY_LERP, 11.0f, 1.0f, 0.2f, 0.0f },
+    { EFFKEY_LERP, 3.0f, 1.0f, 2.8f, 0.0f },
+    { EFFKEY_END, 0.0f, 1.0f, 1.5f, 0.0f }
 };
 const MapEffectDef g_magicEffectDefs[6] = {
     { 0, "ef_magic_magic_stick_joint", (void *)g_magicStickKeys },
@@ -205,7 +212,7 @@ void MapEffectFA::Update() {
         if (p->frame >= 0) {
             for (;;) {
                 EffectKey *k = (EffectKey *)g_magicEffectDefs[i].animation + p->frame;
-                if (k->type == 2) {
+                if (k->type == EFFKEY_END) {
                     p->frame = -1;
                     p->time = 0.0f;
                     break;
@@ -216,7 +223,7 @@ void MapEffectFA::Update() {
                     p->time = 0.0f;
                     continue;
                 }
-                if (k->type == 1) {
+                if (k->type == EFFKEY_LERP) {
                     float t = p->time / k->duration;
                     EffectKey *next = (EffectKey *)g_magicEffectDefs[i].animation + (p->frame + 1);
                     p->x = t * (next->x - k->x) + k->x;
