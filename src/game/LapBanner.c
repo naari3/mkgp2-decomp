@@ -40,7 +40,7 @@ extern void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 struct clNormal3D;
 #include "game/clNormal3D.h"
-extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
+#include "game/JyugemuReverseFlag.h"
 struct HSD_JObj;
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
