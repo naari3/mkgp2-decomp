@@ -2469,20 +2469,15 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int arg)
     }
     return 1;
 }
-/* fakematch (permuter): propagation off and the accelerator reading kept in
- * `phase`. natural: a separate local with propagation on; that reorders the
- * register use of the three pedal readings. */
-#pragma push
-#pragma opt_propagation off
-/* docs/thread_tips.md, "Register-allocation marks": forms tried. */
-
+/* The three readings are s32 (long): as int the compiler copies the
+ * undivided accelerator value forward and the pedals trade registers. */
 extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 {
     InputPlayer *pl;
     unsigned short coin = g_jvsOperatorBits[12];
-    int steer;
-    int brake;
-    int ac;
+    s32 steer;
+    s32 accel;
+    s32 brake;
     if (phase == 0) {
         self->steer = self->data->steerCalib;
         self->accel = self->data->accelCalib;
@@ -2509,16 +2504,16 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
     if (phase == 2) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         steer = g_jvsOperatorBits[4] - self->steer;
-        phase = g_jvsOperatorBits[5] - self->accel;
+        accel = g_jvsOperatorBits[5] - self->accel;
         brake = g_jvsOperatorBits[6] - self->brake;
-        if (phase < 0) {
-            phase = 0;
+        if (accel < 0) {
+            accel = 0;
         }
         if (brake < 0) {
             brake = 0;
         }
         steer = steer / 64;
-        ac = phase / 64;
+        accel = accel / 64;
         brake = brake / 64;
         if (self->text != 0) {
             DrawText(self->text, 0x134, 0x48, 4, 1.0f, "RED");
@@ -2544,8 +2539,8 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
             if (steer <= -0x180) {
                 DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, "LEFT OK");
             }
-            DrawText(self->text, 0x15E, 0xD8, 7, 1.0f, "%d", ac);
-            if (ac >= 0x140) {
+            DrawText(self->text, 0x15E, 0xD8, 7, 1.0f, "%d", accel);
+            if (accel >= 0x140) {
                 DrawText(self->text, 0x1B2, 0xD8, 2, 1.0f, "OK");
             }
             DrawText(self->text, 0x15E, 0xF0, 7, 1.0f, "%d", brake);
@@ -2567,8 +2562,6 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
     }
     return 1;
 }
-#pragma pop
-
 
 extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int arg)
 {

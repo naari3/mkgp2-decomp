@@ -41,7 +41,7 @@ def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formc
         q = d + '/v.' + ext
         open(q, 'w', errors='surrogateescape').write(text)
         c = re.sub(r' -o build/GNLJ82/src/\S*', ' -o ' + d, cmd)
-        c = re.sub(r' -c src/\S+', ' -c ' + q, c).replace(' -MMD', '')
+        c = re.sub(r' -c src/\S+', ' -i ' + os.path.dirname(src) + ' -c ' + q, c).replace(' -MMD', '')
         p = subprocess.run(['bash', '-c', c], capture_output=True, text=True, cwd=ROOT)
         o = glob.glob(d + '/*.o')
         return dis(o[0], rawfn or fn) if o else (p.stdout + p.stderr)[80:330]
@@ -101,3 +101,53 @@ def climb(src, gen, dim, fn, starts, secs=70, seed=1, workers=3, tmp='/tmp/formc
     print(len(cache), 'forms built')
     print(score(best[1])[1][:2600])
     return best
+
+
+def scorer(src, fn, workers=3, tmp='/tmp/formclimb'):
+    """(score(text), diff(text)) for whole source texts, safe to call from `workers` threads"""
+    unit, ext = src[4:].rsplit('.', 1)
+    cmd = subprocess.run(['ninja', '-t', 'commands', 'build/GNLJ82/src/%s.o' % unit], cwd=ROOT,
+                         capture_output=True, text=True).stdout.strip().split('\n')[-1].split(' && ')[0]
+    ids, lock = list(range(workers + 1)), threading.Lock()
+
+    def dis(obj):
+        t = subprocess.run([ROOT + '/build/binutils/powerpc-eabi-objdump', '-d', '--no-show-raw-insn',
+                            '--disassemble=' + fn, obj], capture_output=True, text=True).stdout
+        m = (re.match(r'\s*[0-9a-f]+:\s+(.*)', l) for l in t.split('\n'))
+        return [re.sub(r'\b[0-9a-f]+ <[^>]*>', 'L', x[1].strip()) for x in m if x]
+
+    target = dis('%s/build/GNLJ82/src/%s.o' % (ROOT, unit))
+    if not target:
+        raise SystemExit('%s is not in the build object' % fn)
+
+    def diff(text):
+        with lock:
+            i = ids.pop()
+        try:
+            d = '%s/%s_s%d' % (tmp, unit.replace('/', '_'), i)
+            os.makedirs(d, exist_ok=True)
+            for o in glob.glob(d + '/*.o'):
+                os.remove(o)
+            q = d + '/v.' + ext
+            open(q, 'w', errors='surrogateescape').write(text)
+            c = re.sub(r' -o build/GNLJ82/src/\S*', ' -o ' + d, cmd)
+            c = re.sub(r' -c src/\S+', ' -i ' + os.path.dirname(src) + ' -c ' + q, c).replace(' -MMD', '')
+            p = subprocess.run(['bash', '-c', c], capture_output=True, text=True, cwd=ROOT)
+            o = glob.glob(d + '/*.o')
+            r = dis(o[0]) if o else None
+        finally:
+            with lock:
+                ids.append(i)
+        if not r:
+            return None, (p.stdout + p.stderr)[80:400]
+        return [x for x in difflib.unified_diff(target, r, lineterm='', n=0)
+                if x[0] in '+-' and x[:3] not in ('+++', '---')], ''
+
+    def score(text):
+        d, e = diff(text)
+        return 9999 if d is None else len(d)
+
+    def show(text):
+        d, e = diff(text)
+        return e if d is None else '\n'.join(d)
+    return score, show
