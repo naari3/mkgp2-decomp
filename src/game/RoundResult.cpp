@@ -14,7 +14,7 @@ unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one
 extern int g_finalRacePosition;
 #include "game/types/PlayerData.h"
 #include "game/Debug.h"
-void *memset(void *dst, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 #include "game/PlayerData_AllCupsCleared3rd.h"
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 }

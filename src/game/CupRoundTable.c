@@ -8,8 +8,7 @@ typedef struct CupRoundTable {
     unsigned char unused;
 } CupRoundTable;
 
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-extern void *memset(void *dst, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 /* C lays tentative definitions out in reverse: the pointer comes first, the
  * 32-byte aligned storage 0x1C bytes after it. */
 CupRoundTable g_cupRoundTableStorage __attribute__((aligned(32)));

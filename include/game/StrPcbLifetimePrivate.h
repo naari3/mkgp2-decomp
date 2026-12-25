@@ -7,7 +7,7 @@ typedef unsigned char u8;
 
 extern "C" {
 unsigned int OSGetTick(void);
-void *memset(void *dst, int c, unsigned long n);
+#include "game/types/mem_fns.h"
 int Clamp_Int(int value, int min, int max);
 #include "game/BootDispatcher.h"
 void AmUart_Open0(u8 *tx, int txSize, u8 *rx, int rxSize, void *owner);
