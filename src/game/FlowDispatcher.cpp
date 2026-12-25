@@ -218,7 +218,6 @@ FlowDispatcher::~FlowDispatcher()
 #include "game/CreditHud.h"
 extern "C" {
 #include "game/types/BackupData.h"
-void MetricsTable_ResetAll(void);
 void Sci2Card_PollAndAdvanceState(void);
 #include "game/BootDispatcher.h"
 #include "game/Scene_Draw.h"
