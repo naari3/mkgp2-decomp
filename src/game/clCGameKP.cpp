@@ -892,10 +892,10 @@ clCGameKP::clCGameKP() {
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     hud = new HudManager(0);
-    hud->RegisterOverlay(6, 0);
-    hud->RegisterOverlay(0x11, 0);
-    hud->RegisterOverlay(0x12, 0);
-    hud->RegisterOverlay(0xE, 0);
+    hud->RegisterOverlay(HUD_TIMER, 0);
+    hud->RegisterOverlay(HUD_UNUSED_17, 0);
+    hud->RegisterOverlay(HUD_UNUSED_18, 0);
+    hud->RegisterOverlay(HUD_UNUSED_14, 0);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;

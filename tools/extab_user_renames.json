@@ -2170,11 +2170,6 @@
     "Draw__12clGameBattleFv": "RaceScene_RenderFrame",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
-    "@1855": "lbl_80321104",
-    "@1856": "jumptable_8040E748",
-    "@1861": "lbl_80321114",
-    "@1862": "lbl_8032112C",
-    "@1863": "lbl_80321140",
     "@1567": "@etb_8000962C",
     "@1568": "@eti_80022238",
     "@1643": "@etb_80009634",
@@ -2184,7 +2179,12 @@
     "@1864": "@etb_80009744",
     "@1865": "@eti_8002225C",
     "@1868": "@etb_80009760",
-    "@1869": "@eti_80022268"
+    "@1869": "@eti_80022268",
+    "@1855": "lbl_80321104",
+    "@1856": "jumptable_8040E748",
+    "@1861": "lbl_80321114",
+    "@1862": "lbl_8032112C",
+    "@1863": "lbl_80321140"
   },
   "src/game/clFlowKart_Init.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
