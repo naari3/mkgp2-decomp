@@ -58,28 +58,28 @@ clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {
 static inline int MapCommonCardError(int code) {
     int handled;
     switch (code) {
-    case 101:
+    case CARDRW_ERR_LINK:
         g_cardErrorCode = 0x33;
         handled = 1;
         g_cardErrorAction = 6;
         break;
-    case 102:
+    case CARDRW_ERR_WRITE:
         g_cardErrorCode = 0x34;
         handled = 1;
         g_cardErrorAction = 7;
         break;
-    case 100:
-    case 104:
+    case CARDRW_ERR_EJECT_JAM:
+    case CARDRW_ERR_JAM:
         g_cardErrorCode = 0x35;
         handled = 1;
         g_cardErrorAction = 6;
         break;
-    case 105:
+    case CARDRW_ERR_PRINTER:
         g_cardErrorCode = 0x36;
         handled = 1;
         g_cardErrorAction = 7;
         break;
-    case 106:
+    case CARDRW_ERR_SYSTEM:
         g_cardErrorCode = 0x37;
         handled = 1;
         g_cardErrorAction = 7;
@@ -98,9 +98,9 @@ extern "C" int CardErr_CheckSave(int code) {
         return g_cardErrorAction;
     }
     switch (code) {
-    case 1:
+    case CARDRW_OK:
         break;
-    case 2:
+    case CARDRW_CARD_EMPTY:
         g_cardErrorCode = 1;
         g_cardErrorAction = 5;
         break;
@@ -119,9 +119,9 @@ extern "C" int CardErr_CheckSaveAlt(int code) {
         return g_cardErrorAction;
     }
     switch (code) {
-    case 1:
+    case CARDRW_OK:
         break;
-    case 2:
+    case CARDRW_CARD_EMPTY:
         g_cardErrorCode = 1;
         g_cardErrorAction = 5;
         break;
@@ -140,9 +140,9 @@ extern "C" int CardErr_CheckEject(int code) {
         return g_cardErrorAction;
     }
     switch (code) {
-    case 1:
+    case CARDRW_OK:
         break;
-    case 7:
+    case CARDRW_CARD_INSIDE:
     default:
         card_eject_init();
         g_cardErrorAction = 9;
@@ -158,22 +158,22 @@ extern "C" int CardErr_CheckRead(int code) {
         return g_cardErrorAction;
     }
     switch (code) {
-    case 1:
+    case CARDRW_OK:
         break;
-    case 4:
+    case CARDRW_CARD_UNREADABLE:
         g_cardErrorAction = 1;
         break;
-    case 3:
+    case CARDRW_CARD_USED_UP:
         if (Sci2Card_GetUnpackStatusCode() == 6) g_cardErrorAction = 2;
         break;
-    case 103:
+    case CARDRW_ERR_UNUSABLE_CARD:
         g_cardErrorAction = 3;
         break;
-    case 5:
+    case CARDRW_CARD_UNUSABLE:
         g_cardErrorAction = 4;
         break;
-    case 2:
-    case 6:
+    case CARDRW_CARD_EMPTY:
+    case CARDRW_NO_CARD:
     default:
         DebugPrintf("%s %d\n", "MnCardSys.cpp", 0xD7);
         card_send_read_cmd_init();
@@ -187,7 +187,7 @@ extern "C" int CardErr_CheckPing(void) {
     int code = Sci2Card_GetPrintErrorCode();
     g_cardErrorCode = 0;
     g_cardErrorAction = 0;
-    if (code == 100) {
+    if (code == CARDRW_ERR_EJECT_JAM) {
         g_cardErrorCode = 0;
         g_cardErrorAction = 9;
         return 9;
@@ -195,7 +195,7 @@ extern "C" int CardErr_CheckPing(void) {
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
-    if (code != 1) {
+    if (code != CARDRW_OK) {
         card_send_ping_cmd_init();
         g_cardErrorAction = 9;
     }
@@ -209,9 +209,9 @@ extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
         return g_cardErrorAction;
     }
     switch (code) {
-    case 1:
+    case CARDRW_OK:
         break;
-    case 6:
+    case CARDRW_NO_CARD:
     default:
         if (clean == 1) {
             DebugPrintf("%s %d\n", "MnCardSys.cpp", 0x6D);

@@ -14,6 +14,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 #include "game/types/PcbLinkSlot.h"
+#include "game/CardRwResult.h"
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -1118,20 +1119,20 @@ unsigned char Sci2Card_IsCardInReader();
 }
 static inline int Renew_CheckError()
 {
-    int error = 1;
+    int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = 101;
+        error = CARDRW_ERR_LINK;
     else if (Sci2Card_IsWriteError(card) == 1)
-        error = 102;
+        error = CARDRW_ERR_WRITE;
     else if (Sci2Card_IsCardJam(card) == 1)
-        error = 104;
+        error = CARDRW_ERR_JAM;
     else if (Sci2Card_IsPrinterError(card) == 1)
-        error = 105;
+        error = CARDRW_ERR_PRINTER;
     else if (Sci2Card_IsSystemError(card) == 1)
-        error = 106;
+        error = CARDRW_ERR_SYSTEM;
     else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = 2;
+        error = CARDRW_CARD_EMPTY;
     return error;
 }
 static inline void Renew_DrawItems(TestPage *self, MenuItem *it, int sel)
@@ -1147,17 +1148,17 @@ static inline void Renew_DrawItems(TestPage *self, MenuItem *it, int sel)
 static inline unsigned char Renew_HasFatalError(TestPage *self)
 {
     int error = self->error;
-    if (error == 1) return 0;
+    if (error == CARDRW_OK) return 0;
     if (self->text == 0) return 0;
-    if (error == 101) return 1;
-    if (error == 102) return 1;
-    if (error == 104) return 1;
-    if (error == 100) return 1;
-    if (error == 105) return 1;
-    if (error == 106) return 1;
-    if (error == 2) return 1;
-    if (error == 6) return 1;
-    if (error == 7) return 1;
+    if (error == CARDRW_ERR_LINK) return 1;
+    if (error == CARDRW_ERR_WRITE) return 1;
+    if (error == CARDRW_ERR_JAM) return 1;
+    if (error == CARDRW_ERR_EJECT_JAM) return 1;
+    if (error == CARDRW_ERR_PRINTER) return 1;
+    if (error == CARDRW_ERR_SYSTEM) return 1;
+    if (error == CARDRW_CARD_EMPTY) return 1;
+    if (error == CARDRW_NO_CARD) return 1;
+    if (error == CARDRW_CARD_INSIDE) return 1;
     if (error == 255) return 1;
     return 0;
 }
@@ -1188,20 +1189,20 @@ static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
 
 static inline int Reprint_CheckError()
 {
-    int error = 1;
+    int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = 101;
+        error = CARDRW_ERR_LINK;
     else if (Sci2Card_IsWriteError(card) == 1)
-        error = 102;
+        error = CARDRW_ERR_WRITE;
     else if (Sci2Card_IsCardJam(card) == 1)
-        error = 104;
+        error = CARDRW_ERR_JAM;
     else if (Sci2Card_IsPrinterError(card) == 1)
-        error = 105;
+        error = CARDRW_ERR_PRINTER;
     else if (Sci2Card_IsSystemError(card) == 1)
-        error = 106;
+        error = CARDRW_ERR_SYSTEM;
     else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = 2;
+        error = CARDRW_CARD_EMPTY;
     return error;
 }
 static inline void Reprint_DrawItems(TestPage *self, MenuItem *it, int sel)
@@ -1217,17 +1218,17 @@ static inline void Reprint_DrawItems(TestPage *self, MenuItem *it, int sel)
 static inline unsigned char Reprint_HasFatalError(TestPage *self)
 {
     int error = self->error;
-    if (error == 1) return 0;
+    if (error == CARDRW_OK) return 0;
     if (self->text == 0) return 0;
-    if (error == 101) return 1;
-    if (error == 102) return 1;
-    if (error == 104) return 1;
-    if (error == 100) return 1;
-    if (error == 105) return 1;
-    if (error == 106) return 1;
-    if (error == 2) return 1;
-    if (error == 6) return 1;
-    if (error == 7) return 1;
+    if (error == CARDRW_ERR_LINK) return 1;
+    if (error == CARDRW_ERR_WRITE) return 1;
+    if (error == CARDRW_ERR_JAM) return 1;
+    if (error == CARDRW_ERR_EJECT_JAM) return 1;
+    if (error == CARDRW_ERR_PRINTER) return 1;
+    if (error == CARDRW_ERR_SYSTEM) return 1;
+    if (error == CARDRW_CARD_EMPTY) return 1;
+    if (error == CARDRW_NO_CARD) return 1;
+    if (error == CARDRW_CARD_INSIDE) return 1;
     if (error == 255) return 1;
     return 0;
 }
@@ -1405,20 +1406,20 @@ struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; };
 
 static inline int Print_CheckError()
 {
-    int error = 1;
+    int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = 101;
+        error = CARDRW_ERR_LINK;
     else if (Sci2Card_IsWriteError(card) == 1)
-        error = 102;
+        error = CARDRW_ERR_WRITE;
     else if (Sci2Card_IsCardJam(card) == 1)
-        error = 104;
+        error = CARDRW_ERR_JAM;
     else if (Sci2Card_IsPrinterError(card) == 1)
-        error = 105;
+        error = CARDRW_ERR_PRINTER;
     else if (Sci2Card_IsSystemError(card) == 1)
-        error = 106;
+        error = CARDRW_ERR_SYSTEM;
     else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = 2;
+        error = CARDRW_CARD_EMPTY;
     return error;
 }
 static inline void Print_DrawItems(TestPage *self, MenuItem *it, int sel)
@@ -1438,20 +1439,20 @@ static inline void Print_DrawItems(TestPage *self, MenuItem *it, int sel)
 
 static inline int Dispense_CheckError()
 {
-    int error = 1;
+    int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = 101;
+        error = CARDRW_ERR_LINK;
     else if (Sci2Card_IsWriteError(card) == 1)
-        error = 102;
+        error = CARDRW_ERR_WRITE;
     else if (Sci2Card_IsCardJam(card) == 1)
-        error = 104;
+        error = CARDRW_ERR_JAM;
     else if (Sci2Card_IsPrinterError(card) == 1)
-        error = 105;
+        error = CARDRW_ERR_PRINTER;
     else if (Sci2Card_IsSystemError(card) == 1)
-        error = 106;
+        error = CARDRW_ERR_SYSTEM;
     else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = 2;
+        error = CARDRW_CARD_EMPTY;
     return error;
 }
 static inline void Dispense_DrawItems(TestPage *self, MenuItem *it, int sel)
@@ -1471,20 +1472,20 @@ static inline void Dispense_DrawItems(TestPage *self, MenuItem *it, int sel)
 
 static inline int ReadWrite_CheckError()
 {
-    int error = 1;
+    int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = 101;
+        error = CARDRW_ERR_LINK;
     else if (Sci2Card_IsWriteError(card) == 1)
-        error = 102;
+        error = CARDRW_ERR_WRITE;
     else if (Sci2Card_IsCardJam(card) == 1)
-        error = 104;
+        error = CARDRW_ERR_JAM;
     else if (Sci2Card_IsPrinterError(card) == 1)
-        error = 105;
+        error = CARDRW_ERR_PRINTER;
     else if (Sci2Card_IsSystemError(card) == 1)
-        error = 106;
+        error = CARDRW_ERR_SYSTEM;
     else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = 2;
+        error = CARDRW_CARD_EMPTY;
     return error;
 }
 static inline void ReadWrite_DrawItems(TestPage *self, MenuItem *it, int sel)
@@ -3081,7 +3082,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
 {
     if (phase == 0) {
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
         if (arg == -1)
             self->cursor = 9;
         else
@@ -3090,14 +3091,14 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
     }
     if (phase == 1) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-        if (self->error != 1) {
+        if (self->error != CARDRW_OK) {
             if (input->IsPressed(0x1000)) self->next = 0;
             return 1;
         }
         if (g_printFontSent == 0) {
             if (!CardPrintJob_TickFontTransfer()) return 1;
             self->error = Sci2Card_GetPrintErrorCode();
-            if (self->error != 1)
+            if (self->error != CARDRW_OK)
                 self->state = -2;
             else if (self->state == -2) {
                 if (!Sci2Card_BeginSpace())
@@ -3105,9 +3106,9 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
                 else
                     self->state = 0;
             }
-            if (self->error != 101) {
+            if (self->error != CARDRW_ERR_LINK) {
                 g_printFontSent = 1;
-                self->error = 1;
+                self->error = CARDRW_OK;
             }
             return 1;
         }
@@ -3117,7 +3118,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
         }
         if (self->state == 0) {
             if (!Sci2Card_WaitPingStatus()) return 1;
-            if (Sci2Card_GetPrintErrorCode() != 1) {
+            if (Sci2Card_GetPrintErrorCode() != CARDRW_OK) {
                 self->state = -2;
                 return 1;
             }
@@ -3153,7 +3154,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
         }
     }
     if (phase == 2) {
-        if (self->error != 1) {
+        if (self->error != CARDRW_OK) {
             int blink = self->blink;
             self->blink = 31;
             CardRW_ErrorDisplay(self, 1, 1, 0);
@@ -3177,12 +3178,12 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
     }
     if (phase == 1) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-            if (self->error == 1 && input->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
                 self->blink = 31;
                 if (++self->sub > 1) self->sub = 0;
             }
@@ -3192,7 +3193,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
                     self->step = 1;
                     self->blink = 0;
                     self->tick = g_cleaningTestSteps[self->step].tick;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                 } else {
                     self->next = 5;
                     CardRW_TestTopMenu_Page(self, 0, 0);
@@ -3202,11 +3203,11 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
             if (self->tick() == 1) {
                 if (g_cleaningTestSteps[self->step].checkError)
                     self->error = Sci2Card_GetPrintErrorCode();
-                if (self->step == 2 && self->error == 6) {
+                if (self->step == 2 && self->error == CARDRW_NO_CARD) {
                     self->step = 0;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                 }
-                if (self->error != 1)
+                if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
                     ++self->step;
@@ -3260,7 +3261,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
         BackupData *backup = self->data;
         self->keptCaptured = backup->captured;
         *(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
@@ -3271,7 +3272,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
     if (phase == 1) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-            if (self->error == 1 && input->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
                 self->blink = 31;
                 if (++self->sub > 1) self->sub = 0;
             }
@@ -3281,9 +3282,9 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
                     self->step = 1;
                     self->blink = 0;
                     self->tick = g_readWriteTestSteps[self->step].tick;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                     self->error = ReadWrite_CheckError();
-                    if (self->error != 1) {
+                    if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
                         self->step = 0;
@@ -3297,7 +3298,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
             if (self->tick() == 1) {
                 if (g_readWriteTestSteps[self->step].checkError)
                     self->error = Sci2Card_GetPrintErrorCode();
-                if (self->error != 1)
+                if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
                     ++self->step;
@@ -3358,12 +3359,12 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
     }
     if (phase == 1) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-            if (self->error == 1 && input->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
                 self->blink = 31;
                 if (++self->sub > 1) self->sub = 0;
             }
@@ -3373,9 +3374,9 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
                     self->step = 1;
                     self->blink = 0;
                     self->tick = g_dispenseTestSteps[self->step].tick;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                     self->error = Dispense_CheckError();
-                    if (self->error != 1) {
+                    if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
                         self->step = 0;
@@ -3389,7 +3390,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
             if (self->tick() == 1) {
                 if (g_dispenseTestSteps[self->step].checkError)
                     self->error = Sci2Card_GetPrintErrorCode();
-                if (self->error != 1)
+                if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
                     ++self->step;
@@ -3435,12 +3436,12 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
     }
     if (phase == 1) {
         if (self->step == 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-            if (self->error == 1 && input->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
                 self->blink = 31;
                 if (++self->sub > 1) self->sub = 0;
             }
@@ -3450,9 +3451,9 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
                     self->step = 1;
                     self->blink = 0;
                     self->tick = g_printTestSteps[self->step].tick;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                     self->error = Print_CheckError();
-                    if (self->error != 1) {
+                    if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
                         self->step = 0;
@@ -3466,7 +3467,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
             if (self->tick() == 1) {
                 if (g_printTestSteps[self->step].checkError)
                     self->error = Sci2Card_GetPrintErrorCode();
-                if (self->error != 1)
+                if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
                     ++self->step;
@@ -3520,7 +3521,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
         BackupData *backup = self->data;
         self->keptCaptured = backup->captured;
         *(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
@@ -3531,7 +3532,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
     if (phase == 1) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
-            if (self->error == 1 && pl->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && pl->IsPressed(0x800)) {
                 self->blink = 0x1F;
                 if (++self->sub > 1) {
                     self->sub = 0;
@@ -3545,7 +3546,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
                     self->step = 1;
                     self->blink = 0;
                     self->tick = g_cardCheckSteps[self->step].tick;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                     g_playerData.Reset(1);
                     st = 1;
                     card = Sci2Card_Singleton_Get();
@@ -3563,7 +3564,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
                         st = 2;
                     }
                     self->error = st;
-                    if (self->error != 1) {
+                    if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 0x1F;
                         self->step = 0;
@@ -3654,14 +3655,14 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
         self->failed = 0;
         PlayerData_ResetForFlow();
     }
     if (phase == 1) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
-            if (self->error == 1 && pl->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && pl->IsPressed(0x800)) {
                 self->blink = 0x1F;
                 if (++self->sub > 1) {
                     self->sub = 0;
@@ -3672,7 +3673,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
                     int st;
                     st = CardDataTransfer_Begin(self, 1);
                     self->error = st;
-                    if (self->error != 1) {
+                    if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 0x1F;
                         self->step = 0;
@@ -3698,7 +3699,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
                 if (self->step == 4) {
                     if (g_playerData.update != 0) {
                         self->step = 0x10;
-                        self->error = 5;
+                        self->error = CARDRW_CARD_UNUSABLE;
                         self->failed = 1;
                     } else {
                         g_playerData.update = 1;
@@ -3776,7 +3777,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
                 break;
             case 17:
             case 18:
-                if (self->error == 1) {
+                if (self->error == CARDRW_OK) {
                     DrawText(self->text, 0x54, 0x108, 7, 1.0f, "DATA TRANSFER COMPLETED");
                 }
                 if (self->blink <= 0x1E) {
@@ -3795,13 +3796,13 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
         self->failed = 0;
     }
     if (phase == 1) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
-            if (self->error == 1 && input->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
                 self->blink = 31;
                 if (++self->sub > 1) self->sub = 0;
             }
@@ -3812,11 +3813,11 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
                         self->step = 1;
                         self->blink = 0;
                         self->tick = g_dataRepairSteps[self->step].tick;
-                        self->error = 1;
+                        self->error = CARDRW_OK;
                         self->failed = 0;
                         g_playerData = Repair_GetBackup(self)->player;
                         self->error = Reprint_CheckError();
-                        if (self->error != 1) {
+                        if (self->error != CARDRW_OK) {
                             self->failed = 1;
                             self->step = 6;
                             self->blink = 31;
@@ -3902,7 +3903,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
                         break;
                     case 7:
                     case 8:
-                        if (self->error == 1)
+                        if (self->error == CARDRW_OK)
                             DrawText(self->text, 84, 192, 7, 1.0f, "CARD DATA REPAIR COMPLETED");
                         if (self->blink <= 30)
                             DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE TAKE CARD");
@@ -3921,13 +3922,13 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
         self->failed = 0;
     }
     if (phase == 1) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
-            if (self->error == 1 && input->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
                 self->blink = 31;
                 if (++self->sub > 1) self->sub = 0;
             }
@@ -3937,10 +3938,10 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
                     self->step = 1;
                     self->blink = 0;
                     self->tick = g_reprintSteps[self->step].tick;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                     self->failed = 0;
                     self->error = Reprint_CheckError();
-                    if (self->error != 1) {
+                    if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
                         self->step = 0;
@@ -4125,13 +4126,13 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
         self->sub = 1;
         self->step = 0;
         self->tick = 0;
-        self->error = 1;
+        self->error = CARDRW_OK;
         self->failed = 0;
     }
     if (phase == 1) {
         InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
         if (self->step == 0) {
-            if (self->error == 1 && input->IsPressed(0x800)) {
+            if (self->error == CARDRW_OK && input->IsPressed(0x800)) {
                 self->blink = 31;
                 if (++self->sub > 1) self->sub = 0;
             }
@@ -4141,10 +4142,10 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
                     self->step = 1;
                     self->blink = 0;
                     self->tick = g_renewSteps[self->step].tick;
-                    self->error = 1;
+                    self->error = CARDRW_OK;
                     self->failed = 0;
                     self->error = Renew_CheckError();
-                    if (self->error != 1) {
+                    if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
                         self->step = 0;
@@ -4226,7 +4227,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
                 break;
             case 13:
             case 14:
-                if (self->error == 1)
+                if (self->error == CARDRW_OK)
                     DrawText(self->text, 84, 264, 7, 1.0f, "CARD RENEW COMPLETED");
                 if (self->blink <= 30)
                     DrawText(self->text, 84, 288, 7, 1.0f, "PLEASE TAKE CARD");
@@ -5325,9 +5326,9 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
                                   unsigned char retry, unsigned char recover)
 {
     int error = self->error;
-    if (error == 1) return 0;
+    if (error == CARDRW_OK) return 0;
     if (self->text == 0) return 1;
-    if (error == 101) {
+    if (error == CARDRW_ERR_LINK) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, "E51");
             DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W LINK ERROR");
@@ -5337,7 +5338,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 102) {
+    if (error == CARDRW_ERR_WRITE) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, "E52");
             DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W DATA WRITE ERROR");
@@ -5347,7 +5348,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 104 || error == 100) {
+    if (error == CARDRW_ERR_JAM || error == CARDRW_ERR_EJECT_JAM) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, "E53");
             DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W CARD JAM ERROR");
@@ -5357,7 +5358,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 105) {
+    if (error == CARDRW_ERR_PRINTER) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, "E54");
             DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W PRINTER ERROR");
@@ -5367,7 +5368,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 106) {
+    if (error == CARDRW_ERR_SYSTEM) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, "E55");
             DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W SYSTEM ERROR");
@@ -5377,7 +5378,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 2) {
+    if (error == CARDRW_CARD_EMPTY) {
         if (draw) {
             DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W CARD EMPTY");
             if (self->blink <= 30) {
@@ -5386,7 +5387,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 6) {
+    if (error == CARDRW_NO_CARD) {
         if (draw) {
             DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : NO CARD");
             if (self->blink <= 30) {
@@ -5395,7 +5396,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 7) {
+    if (error == CARDRW_CARD_INSIDE) {
         if (draw) {
             DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : IN CARD");
             if (self->blink <= 30) {
@@ -5404,7 +5405,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (retry && error == 103) {
+    if (retry && error == CARDRW_ERR_UNUSABLE_CARD) {
         if (draw) {
             DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : THIS CARD CAN NOT BE USED");
             if (self->blink <= 30) {
@@ -5413,7 +5414,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (retry && error == 5) {
+    if (retry && error == CARDRW_CARD_UNUSABLE) {
         if (draw) {
             DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : THIS CARD CAN NOT BE USED");
             if (self->blink <= 30) {
@@ -5422,7 +5423,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (retry && recover && error == 4) {
+    if (retry && recover && error == CARDRW_CARD_UNREADABLE) {
         if (draw) {
             DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : THIS CARD CAN NOT BE USED");
             if (self->blink <= 30) {
