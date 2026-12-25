@@ -102,16 +102,14 @@ static inline clRankLog *rank_log(void) {
 #include "game/TransitionEffect.h"
 #include "game/CoinSystem.h"
 #include "game/Debug.h"
-extern bool EffectSpeed_ApplySpeedScale(struct SpeedInitOwner *o, float sec, float value);
+#include "game/ef_speed.h"
 #include "game/EffectSteering.h"
-extern void EffectSpeed_TickTimer(SpeedInitOwner *);
 extern unsigned char EffectState_HasContent(EffectSteering *effectState);
 #include "game/clGame.h"
 struct InputManager;
 extern void GetKartParamBlock();
 #include "game/cmd.h"
 #include "game/InputMgr.h"
-extern void InterpolationStep(SpeedInitOwner *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 #include "game/ItemEffectBus.h"
 extern void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags);
@@ -130,7 +128,6 @@ extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active);
 extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw);
-extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
