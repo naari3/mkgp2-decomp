@@ -231,7 +231,7 @@ confirmed:
             cup = g_cupId;
             clear = 0;
             DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
-            if (!res->done && cup >= 1 && cup <= 8) {
+            if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
                 unsigned char all = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
                 int m = 3;
                 if (all == 1) {

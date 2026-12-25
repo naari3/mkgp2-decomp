@@ -437,7 +437,7 @@ static inline int CurrentNameScore(void)
         int cup;
         int variant;
 
-        for (cup = 1; cup < 9; cup++) {
+        for (cup = CUP_MR; cup < CUP_MR_CHALLENGE; cup++) {
             for (variant = 0; variant < 2; variant++) {
                 if (g_playerData.IsCupCleared150(cup, variant) == 1) {
                     score += 4;

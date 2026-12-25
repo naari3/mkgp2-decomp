@@ -193,7 +193,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     timer = 0;
     x54 = 0.0f;
     hidden = 0;
-    x68 = 0;
+    breathFrame = 0;
     freeSlot = 0;
     DebugPrintf(" CreateMapEffect : clDNBress\n");
     model = 0;
@@ -294,7 +294,7 @@ void clDNBress::Breathe() {
             sePlaying = 0;
         }
     }
-    if (x68 < 0) {
+    if (breathFrame < 0) {
         SoundMgr_Stop(0x44);
         sePlaying = 0;
     }
@@ -318,13 +318,13 @@ void clDNBress::Breathe() {
     if (cooldown != 0) {
         cooldown--;
     }
-    if (++x68 >= g_dnBressPhaseFrames[1][type]) {
+    if (++breathFrame >= g_dnBressPhaseFrames[1][type]) {
         anim->SeekMapAnims(0, g_dnBressPhaseFrames[0][type]);
-        x68 = 0;
+        breathFrame = 0;
     }
     if (++timer >= g_dnBressPhaseFrames[1][type] * 4) {
         x20 = 0.0f;
-        x68 = 0;
+        breathFrame = 0;
         timer = 0;
         sePlaying = 0;
         state = 3;

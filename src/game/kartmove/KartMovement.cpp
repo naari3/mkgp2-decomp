@@ -886,15 +886,15 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
     if (up.y < lbl_806D96D0) inverted = 1;
     else inverted = 0;
     if (Terrain_GetGroundHeightWithPenetration(&k->pos, &height, &normal, &terrain, lbl_806D973C) == 1) {
-        k->flagsL = terrain;
-        k->flagsR = terrain;
+        k->terrainL = terrain;
+        k->terrainR = terrain;
         if (k->airborne == 0) {
-            float traction = Terrain_GetTractionFactor(k->flagsR);
-            float tractionB = Terrain_GetTractionFactor(k->flagsL);
+            float traction = Terrain_GetTractionFactor(k->terrainR);
+            float tractionB = Terrain_GetTractionFactor(k->terrainL);
             tractionB = tractionB + traction;
             traction = lbl_806D9704 * tractionB;
-            float slip = Terrain_GetSlipFactor(k->flagsR);
-            float slipB = Terrain_GetSlipFactor(k->flagsL);
+            float slip = Terrain_GetSlipFactor(k->terrainR);
+            float slipB = Terrain_GetSlipFactor(k->terrainL);
             slipB = slipB + slip;
             k->mueScale = lbl_806D9704 * slipB;
             if (k->spdScale > traction) {
@@ -1333,7 +1333,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         float desiredSpeed = Car_Vec3Length(&k->desiredVelocity);
         k->atTargetSpeed = 1;
         if (current < desiredSpeed) k->atTargetSpeed = 0;
-        if (k->field2fc == 1 && current < k->boostSpeed + (desiredSpeed+k->config->boostExtraSpeed)) {
+        if (k->jumpBoost == 1 && current < k->boostSpeed + (desiredSpeed+k->config->boostExtraSpeed)) {
             Vec3c velocity(k->velocity.x, k->velocity.y, k->velocity.z);
             Vec3c desired(k->desiredVelocity.x, k->desiredVelocity.y, k->desiredVelocity.z);
             {
@@ -1350,7 +1350,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         }
     }
     brake = Saturate_Double(k->spdScale * LUT_Cosine(lbl_806D974C*(k->currentSpeed/lbl_806D9770)+lbl_806D976C)+lbl_806D96D4, lbl_806D9768, lbl_806D96D4);
-    if (k->field2fc == 1 || k->field2fd == 1) brake *= lbl_806D9774*k->config->drag;
+    if (k->jumpBoost == 1 || k->field2fd == 1) brake *= lbl_806D9774*k->config->drag;
     else {
         Saturate_Double(lbl_806D9768+k->response, lbl_806D96D0, lbl_806D96D4);
         float response = k->response;
@@ -1412,7 +1412,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         float yawCorrection = angle;
         if (Abs(angle) > k->config->yawThreshold) {
             k->yawThresholdExceeded = 1;
-            if (k->field2fc == 1 || k->field2fd == 1) {
+            if (k->jumpBoost == 1 || k->field2fd == 1) {
                 float basis = angle;
                 basis *= k->config->yawBoostBasis;
                 yawCorrection -= lbl_806D9704 * angle;
@@ -1606,10 +1606,10 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     supportPoint.Set(0.0f, 0.0f, 0.0f);
     liftVelocity.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;
-    field2c0 = 1; flagsL = 1; flagsR = 1;
+    field2c0 = 1; terrainL = 1; terrainR = 1;
     maxFallSpeed = 35.0f; speedScale = 1.0f; yawThresholdExceeded = 0;
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
-    field2fc = 0; field2fd = 0; atTargetSpeed = 0;
+    jumpBoost = 0; field2fd = 0; atTargetSpeed = 0;
     boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
     gripScale = 1.0f; scale = 1.0f;
     positionOffset.Set(0.0f, 0.0f, 0.0f);

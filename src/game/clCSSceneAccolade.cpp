@@ -592,7 +592,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         switch (g_gameMode) {
         case GAMEMODE_GP:
             if (playerActive) {
-                if (cup >= 1 && cup <= 8 && round >= 0 && round <= 7) {
+                if (cup >= CUP_MR && cup <= CUP_DN && round >= 0 && round <= 7) {
                     item = CardReward_GetItem();
                     if (item <= 0 || item >= 0x115) {
                         item = 0;
