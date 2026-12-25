@@ -859,7 +859,7 @@ void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
 void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);
 void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value);
 void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right);
-void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b);
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right);
 DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
@@ -5243,11 +5243,11 @@ DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value)
     return self;
 }
 
-void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b)
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right)
 {
     if (self != 0) {
-        a += b;
-        ((KartFxState *)&self->target)->charge = a / 2.0f;
+        left += right;
+        ((KartFxState *)&self->target)->charge = left / 2.0f;
     }
 }
 

@@ -578,12 +578,12 @@ int Cup_GetSpriteResource(int course, int a, int b) {
     return g_cupSpriteResources[idx][a][b];
 }
 
-int Cup_GetModelResource(int course, int a) {
+int Cup_GetModelResource(int course, int mode) {
     int idx;
     if (course <= 0 || course >= CUP_COUNT) {
         return -1;
     }
-    if (a < 0 || a >= 2) {
+    if (mode < 0 || mode >= 2) {
         return -1;
     }
     if (course >= CUP_MR_CHALLENGE) {
@@ -591,7 +591,7 @@ int Cup_GetModelResource(int course, int a) {
     } else {
         idx = course - CUP_MR;
     }
-    return g_cupModelResources[idx][a];
+    return g_cupModelResources[idx][mode];
 }
 
 int Chara_GetIconId(int id) {
