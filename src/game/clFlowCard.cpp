@@ -752,6 +752,9 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
 #include "game/GlyphLookup.h"
 extern "C" {
 extern const float lbl_806D9A4C;
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 double sin(double x);
 }
 
@@ -801,7 +804,6 @@ extern "C" {
 #define CopyCardWide wcsncpy
 unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n);
 #elif defined(_MSC_VER) && !defined(__clang__)
-unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n);
 #if defined(_M_IX86)
 #pragma comment(linker, "/alternatename:_CopyCardWide=_wcsncpy")
 #else

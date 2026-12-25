@@ -108,9 +108,7 @@ FlowPanel::~FlowPanel() {
     }
 }
 
-extern "C" {
-void UiSE_PanelClose();
-}
+#include "game/UISeHelpers.h"
 static inline void ClosePanel(FlowPanel *self) {
     if (self->state != FlowPanel::STATE_CLOSED && self->state != FlowPanel::STATE_CLOSING) {
         self->state = FlowPanel::STATE_CLOSING;
@@ -419,7 +417,6 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
 void operator delete(void *p) throw();
 
 
-#include "game/UISeHelpers.h"
 
 void FlowPanel::Close() {
     int i;

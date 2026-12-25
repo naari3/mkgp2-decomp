@@ -30,7 +30,6 @@
 #include "game/clGame.h"
 
 extern "C" {
-void CardName_ReleaseTexture();
 #include "game/TextRenderer_Draw.h"
 }
 

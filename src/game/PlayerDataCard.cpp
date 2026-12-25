@@ -24,6 +24,9 @@ typedef struct ItemUnlockEntry {
 #include "game/TextRenderer_Draw.h"
 extern "C" {
 #include "game/Debug.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 #include "game/BootDispatcher.h"
@@ -279,6 +282,7 @@ u8 card_unpack(PlayerData *, void *, u8);
 #include "game/MemoryManager_Alloc.h"
 extern BitpackEntry g_cardFieldLayout[];
 }
+/* SDK and C library prototypes; see the note above */
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {

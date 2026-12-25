@@ -50,7 +50,7 @@ extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsign
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
-extern void Effect_KartTrailRes3A_Update(DrawEffect *self);
+#include "game/DrawEffectCoinFx.h"
 
 static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out)
 {

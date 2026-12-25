@@ -2,6 +2,7 @@
 #include "game/types/clRsCardT1.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clRsContinue.h"
+#include "game/SceneRoleTransitions.h"
 #include "game/SpriteHandle.h"
 extern "C" {
 #include "game/types/FlashFx.h"
@@ -143,7 +144,7 @@ void clRsContinueGP::Finish(int route) {
 
 clRsContinueTA::~clRsContinueTA() {}
 
-extern "C" clRsContinueTA *clRsContinueTA_Create() { return new clRsContinueTA; }
+extern "C" clSceneInterface *clRsContinueTA_Create() { return new clRsContinueTA; }
 
 void clRsContinueTA::Destroy() { delete this; }
 
@@ -187,7 +188,7 @@ void clRsContinueTA::Finish(int route) {
 
 clRsContinueBT::~clRsContinueBT() {}
 
-extern "C" clRsContinueBT *clRsContinueBT_Create() { return new clRsContinueBT; }
+extern "C" clSceneInterface *clRsContinueBT_Create() { return new clRsContinueBT; }
 
 void clRsContinueBT::Destroy() { delete this; }
 

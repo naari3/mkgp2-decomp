@@ -566,7 +566,7 @@ typedef void (*KartItemRenderCb)();
 
 
 extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int arg);
-extern void DVDLoad_AsyncStop(void);
+#include "game/DVDLoad.h"
 extern void HSD_MObjSetOverride(void *sound);
 
 

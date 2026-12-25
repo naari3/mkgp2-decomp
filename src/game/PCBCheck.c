@@ -1633,8 +1633,7 @@ int SyncSlot_ApplyCourseChoice(void) {
 #include "game/Profiler.h"
 extern const char *PcbListener_GetStateName(TCPListenState *listener);
 extern const char *PcbConn_GetStateName(TCPConn *conn);
-extern float DVDLoad_GetLastReadSec(void);
-extern float DVDLoad_GetMaxReadSec(void);
+#include "game/DVDLoad.h"
 
 #define PCB_SLOT_SCENE(s) PCB_HDR_SCENE((s)->hdr.word)
 

@@ -36,7 +36,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 #include "game/SoundMgr_SE.h"
 
 /* --- extern decls: large-data refs (@ha/@l pairs, asm_fn body only) --- */
-extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
+#include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

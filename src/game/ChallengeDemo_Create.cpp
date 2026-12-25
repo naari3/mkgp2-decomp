@@ -19,7 +19,7 @@ void *operator new(size_t size);
 #include "game/clGame.h"
 
 extern "C" {
-void PlayStats_OnMissionSceneInit_Stub(void);
+#include "game/PlayStats.h"
 }
 
 extern "C" clCGameDemo *ChallengeDemo_Create(void)

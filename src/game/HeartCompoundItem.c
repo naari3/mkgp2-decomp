@@ -24,7 +24,7 @@ typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
 #include "game/DrawEffectSpawn.h"
-extern void Effect_CompoundRing_PlaceChildren(DrawEffect *ring, Mtx34 *m, float yaw, float scale, float alpha);
+#include "game/DrawEffectSmokeFx.h"
 extern double sin(double x);
 #include "game/clGame.h"
 #include "game/byvalue/Item_RenderHandheldByCharacter.h"
@@ -44,8 +44,6 @@ extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, f
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void Effect_KartAuraCompound_Update(struct DrawEffect *);
-extern void Effect_KartGlow_Update(DrawEffect *self);
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };

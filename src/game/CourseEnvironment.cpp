@@ -338,14 +338,14 @@ struct FaceSourceGroup;
 void clPlaneHitManager_Create(struct FaceSourceGroup *, int);
 void Collision_RegisterSpecialFaces();
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
-void Occluder_CollectFromJObj(HSD_JObj *);
+#include "game/Cull_SphereInFrustum.h"
 unsigned long long OSGetTime();
 #include "game/Debug.h"
 int ShadowTree_GetJObjCount(void *);
 int ShadowTree_GetDObjCount(void *);
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
 void *CourseVariantTableLookup();
-void ShadowAreaMgr_GetOrCreate(void *);
+#include "game/ShadowAreaMgr.h"
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }

@@ -29,4 +29,21 @@ int DVDLoad_WaitIfSamePage(unsigned int offset);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/DVDFileInfo.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void DVDLoad_AsyncStop(void);
+float DVDLoad_GetLastReadSec(void);
+float DVDLoad_GetMaxReadSec(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_DVDLOAD_H */

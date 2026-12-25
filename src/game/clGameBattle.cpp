@@ -172,7 +172,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/DrawEffectPoolFns.h"
 #include "game/RaceContext.h"
 #include "game/CoinSystem.h"
-void TitleTracker_OnRaceStart_Stub(clRankLog *);
+#include "game/RankLog.h"
 #include "game/car.h"
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
@@ -595,8 +595,7 @@ void VSMode_Init(void *self);
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
 void PcbSlot_ResetScratchAreas(void);
 void CommBroadcast_ClearTable(void);
-void PlayStats_IncVsPlay(void);
-void PlayStats_IncVsPeerCount(void);
+#include "game/PlayStats.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
@@ -606,7 +605,6 @@ void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
 void PCBComm_Process(int receive, int send);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
-void race_result_handler(clRankLog *stats, int pos, int running);
 int CountPeersWithRole(int role);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void AIItemSlot_SetPosition(int slot, void *pos);

@@ -16,4 +16,20 @@ void OverlayText(int, int, int, const char *, ...);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void DeadCounter_SetIfPositive(int v);
+void DeadCounters_PostBootReset(void);
+void DebugTextOutput(int channel, const char *fmt, ...);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_PROFILER_H */

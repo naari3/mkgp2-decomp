@@ -73,7 +73,7 @@ clMnSystem::~clMnSystem() {
     g_pInputState = 0;
 }
 
-extern "C" clMnSystem *clMnSystem_Create(void) {
+extern "C" clSceneInterface *clMnSystem_Create(void) {
     return new clMnSystem;
 }
 
@@ -232,12 +232,9 @@ void clMnSystem::OnTaskDone(int st) {
 
 #include "game/types/clMnSetting.h"
 
+#include "game/clMnLabel.h"
+#include "game/ModelBank.h"
 extern "C" {
-void clMnLabelManager_Draw(void);
-void ModelBank_Destroy(void);
-void ModelBank_GetInstance(void);
-void ItemModelSet_Destroy(void);
-void ItemModelSet_GetInstance(void);
 unsigned char PcbSyncTable_MyFlagIsSet(void);
 clSceneInterface *clMnSystem01Battle_Create(void);
 clSceneInterface *clMnSystem01Single_Create(void);

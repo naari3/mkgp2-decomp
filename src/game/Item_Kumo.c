@@ -122,8 +122,7 @@ extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void Effect_Res5F_Init(struct DrawEffect *);
-extern void Effect_Res7Eor62_Variant_Init(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 
 
 
@@ -590,8 +589,6 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
-extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(struct DrawEffect *self, Vec *pos, float scale, float alpha);
-extern void VfxEffect_UpdateChildVisScale_Helper(struct DrawEffect *self, Vec *pos, float scale, float alpha);
 
 void Item_Tick_Kumo(ItemObject *self)
 {

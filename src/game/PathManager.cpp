@@ -196,7 +196,7 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
  * (same pattern as AI_GetYaw.c, GetCourseSectionType.c).
  */
 
-extern int KartItem_GetOrAssignId(struct KartDriver *kart);
+#include "game/KartItem.h"
 
 extern "C++" void PathManager::RefreshFinishPositions()
 {

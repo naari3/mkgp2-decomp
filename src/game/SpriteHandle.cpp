@@ -31,7 +31,6 @@ extern unsigned char IsValidResourceId(int id);
 extern int ResourceTable_GetSlotIndex(int id);
 #include "game/ResourceTable_GetFlagsByte.h"
 extern int ResourceTable_GetGroupKey(int id);
-extern void ResourceTable_GetOffsetXY(int id, float *x, float *y);
 extern int ResourceTable_GetChainNextId(int id);
 #include "game/texPalette.h"
 extern void GXLoadTlut(GXTlutObj *obj, unsigned int name);
@@ -665,7 +664,6 @@ extern ResEntry g_spriteResSlots[600];
 extern int g_spriteResRefCounts[600];
 #include "game/LUT_Trig.h"
 signed char ResourceTable_GetFlagsByte(int id);
-void ResourceTable_GetScaleXY(int id, float *x, float *y);
 /* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 }
 struct SpriteListHolder {

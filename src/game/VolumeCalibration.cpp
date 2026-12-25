@@ -29,16 +29,26 @@ static const char *const s_jobRunnerName = "clJobRunner";
 #include "game/types/clJobRunner.h"
 #include "game/StrPcbDevice.h"
 
+/* The lowest and highest raw value seen on one analog channel. */
+struct CalibrationRange {
+    int min;
+    int max;
+
+    void Track(int value) {
+        if (min > value) {
+            min = value;
+        } else if (max < value) {
+            max = value;
+        }
+    }
+};
+
 struct clCab : clJobRunner {
     int steer;     /* 0x04 */
     int posData;   /* 0x08 */
     int unused0C;  /* 0x0C */
-    int steerMin;  /* 0x10 */
-    int steerMax;  /* 0x14 */
-    int accelMin;  /* 0x18 */
-    int accelMax;  /* 0x1C */
-    int brakeMin;  /* 0x20 */
-    int brakeMax;  /* 0x24 */
+    CalibrationRange steerRange;     /* 0x10 */
+    CalibrationRange pedalRange[2];  /* 0x18: accel, brake */
 
     clCab() {
         int accel;
@@ -46,15 +56,15 @@ struct clCab : clJobRunner {
 
         steer = 0x7A40;
         posData = 0x1FF;
-        steerMin = 0x7A3F;
-        steerMax = 0x7A41;
+        steerRange.min = 0x7A3F;
+        steerRange.max = 0x7A41;
         unused0C = 1;
         brake = g_jvsOperatorBits[6];
         accel = g_jvsOperatorBits[5];
-        accelMin = accel;
-        accelMax = accel;
-        brakeMin = brake;
-        brakeMax = brake;
+        pedalRange[0].min = accel;
+        pedalRange[0].max = accel;
+        pedalRange[1].min = brake;
+        pedalRange[1].max = brake;
     }
     virtual int Update();
     virtual void Draw();
@@ -63,7 +73,6 @@ struct clCab : clJobRunner {
 
 void clCab::Draw()
 {
-    clCab *cur;
     const char *const *name;
     int row;
     int i;
@@ -71,64 +80,25 @@ void clCab::Draw()
     OverlayText(2, 1, 0, "Volume caribration");
     OverlayText(2, 1, 10, "===== Now Setting Parameter");
     OverlayText(2, 1, 11, "HANDLE NOW    %d", steer / 64);
-    cur = this;
     i = 0;
     name = s_pedalNames;
     row = 15;
-    for (; i < 2; i++) {
-
-        OverlayText(2, 1, row + 1, "%s NOW %08x", *name, cur->accelMax);
-        cur = (clCab *)((char *)cur + 8);
-        name++;
-        row += 3;
-
+    for (; i < 2; i++, name++, row += 3) {
+        OverlayText(2, 1, row + 1, "%s NOW %08x", *name, pedalRange[i].max);
     }
 }
 
-/* fakematch (hand): `#pragma scheduling 603` for this one function. With the
- * default 750 model the pre-colouring scheduler issues the entry move
- * `mr r30,r3` in the same cycle as the `lis`, the jvs address `addi` then
- * does not overlap r3 and takes it (base r3, `this` through r30 everywhere).
- * The 603 model issues one integer instruction per cycle, the `addi` comes
- * before the move, interferes with r3 and takes r5; the first block then
- * keeps using `this` in r3 (target). Putting the pragma on the whole file
- * breaks the other three functions. Natural: unknown, the same body without
- * the pragma.
- * The two pedals are a loop over a local array (the compiler unrolls it and
- * turns the array into registers): that gives accel r4 / brake r0 / steer r5
- * and r3 for the compare temporaries. Three named locals and three written
- * out blocks give accel r4 / brake r5 / steer r3 / temp r0.
- * Without the pragma, 9 words off in every form tried: member function, free
- * function with a `self` parameter, the volume half or the pad half (or
- * both) in an inline helper, a block-local copy of `this` (12-23).
- * 12-25: matches without the pragma when the function begins with (or has
- * after the four loads) an unused intrinsic result, `float d =
- * __fabs(0.0f);`: the dead instruction gives a second scheduling pass, as
- * in clWarpAutoRun's constructor. 90 other statements without code (unused
- * locals, casts, empty loops and branches, temporaries) do not. */
-#pragma scheduling 603
 int clCab::Update()
 {
     InputPlayer *pad;
-    int v[2];
+    int pedals[2] = { g_jvsOperatorBits[5], g_jvsOperatorBits[6] };
+    int wheel = g_jvsOperatorBits[4];
     int i;
-    int s;
 
-    v[0] = g_jvsOperatorBits[5];
-    v[1] = g_jvsOperatorBits[6];
-    s = g_jvsOperatorBits[4];
-    steer = s;
-    if (steerMin > s) {
-        steerMin = s;
-    } else if (steerMax < s) {
-        steerMax = s;
-    }
+    steer = wheel;
+    steerRange.Track(wheel);
     for (i = 0; i < 2; i++) {
-        if ((&accelMin)[i * 2] > v[i]) {
-            (&accelMin)[i * 2] = v[i];
-        } else if ((&accelMax)[i * 2] < v[i]) {
-            (&accelMax)[i * 2] = v[i];
-        }
+        pedalRange[i].Track(pedals[i]);
     }
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (pad->IsPressed(0x401) == 1) {
@@ -140,18 +110,17 @@ int clCab::Update()
     }
     return -2;
 }
-#pragma scheduling reset
 
 clCab::~clCab()
 {
     clInputJAMMA::SetSteeringCalibration(steer);
-    clInputJAMMA::SetAccelCalibration(accelMin);
-    clInputJAMMA::SetBrakeCalibration(brakeMin);
+    clInputJAMMA::SetAccelCalibration(pedalRange[0].min);
+    clInputJAMMA::SetBrakeCalibration(pedalRange[1].min);
     StrPcb_SetPositionTarget(StrPcb_GetInstance(), (short)posData);
     g_backupData.steerCalib = steer;
     g_backupData.posCalib = posData;
-    g_backupData.accelCalib = accelMin;
-    g_backupData.brakeCalib = brakeMin;
+    g_backupData.accelCalib = pedalRange[0].min;
+    g_backupData.brakeCalib = pedalRange[1].min;
     Backup_PublishShadowCopy_Inline();
 }
 

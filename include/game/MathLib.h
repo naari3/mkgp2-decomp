@@ -92,4 +92,23 @@ void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/Matrix.h"
+#include "game/types/Vec.h"
+#include "game/types/Vec3f.h"
+struct EulerAngles;
+struct MgrVec;
+struct Mtx34;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_MATHLIB_H */

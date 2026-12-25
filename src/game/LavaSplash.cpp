@@ -24,17 +24,22 @@ typedef float Mtx[3][4];
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 extern "C" {
 #include "game/miyazakishare/DListUtil.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double sin(double);
 double cos(double);
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
+/* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
 void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/Cull_SphereInFrustum.h"
+/* SDK and C library prototypes; see the note above */
 void PSMTXScale(Mtx, float, float, float);
 }
 

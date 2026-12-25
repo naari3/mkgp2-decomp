@@ -477,7 +477,7 @@ return 0;
 }
 
 /* ==== game/ItemMotion.c (0x800d957c) ==== */
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
+#include "game/ItemObjectManager.h"
 int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
 float gravity)
@@ -713,7 +713,7 @@ item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
 #include "game/types/Float3.h"
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
+#include "game/RaceContext.h"
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {
 Vec targetPosition;
@@ -1197,7 +1197,6 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 
 /* ==== game/ItemObject_DecrementCategoryBudget.c (0x800dae88) ==== */
 struct ItemUseStats;
-extern void ItemCategoryBudget_Decrement(struct ItemUseStats *budget, int category);
 void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 if (item != 0) {
 ItemCategoryBudget_Decrement(item->common.driver->itemStats, item->kind);
@@ -1350,7 +1349,7 @@ item->common.launch = 1;
 
 /* ==== game/ItemGroundExplosion.c (0x800db3c0) ==== */
 #include "game/DrawEffectHitFx.h"
-extern void Effect_KartJoint12_3Stage_Update(struct DrawEffect *);
+#include "game/DrawEffectItemFx.h"
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)
@@ -2245,10 +2244,9 @@ static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
 }
 
 extern "C" {
-void ItemHit_CommonKnockdown(void *owner, int slot);
 signed char ItemClass_GetCategory(int kind);
 struct clRankLog;
-void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
+#include "game/RankLog.h"
 extern struct clRankLog *g_rankLog;
 }
 
@@ -2327,7 +2325,6 @@ extern struct clRankLog *g_rankLog;
 
 #include "game/RaceContext.h"
 extern signed char ItemClass_GetCategory(int idx);
-extern void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
 }
 
 static inline int ItemCollision_IsContactActive(ItemObject *self)

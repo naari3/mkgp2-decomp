@@ -394,7 +394,6 @@ int PcbConn_RecycleIfOver(TCPConn *conn)
  */
 
 
-extern unsigned int IsGlobalTimerExpired(void);
 
 int TCPConn_Reset(TCPConn *conn) {
     int ret;
@@ -446,7 +445,6 @@ unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
 
 /* Observed TCP connection fields, not a complete runtime class declaration. */
 
-extern int TCPConn_FreeTxBuffer(void* buffer);
 extern void* TCPConn_AllocTxBuffer(int* size);
 extern void *TCPConn_GetChannelDest(int channel, int mode);
 

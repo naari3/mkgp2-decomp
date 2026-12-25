@@ -9,9 +9,8 @@
 #include "game/types/AIPairRecord.h"
 
 extern "C" {
-int Path_GetTotalCount(PathCursor *path);
+#include "game/PathCursor.h"
 Waypoint *Path_GetWaypointPtr(PathCursor *path, int idx);
-int Path_GetCurrentIndex(PathCursor *path);
 }
 
 void PathFollower::RequestPath(int value) {

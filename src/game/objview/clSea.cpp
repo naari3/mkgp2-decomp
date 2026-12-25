@@ -27,8 +27,12 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void *memcpy(void *dst, const void *src, unsigned int n);
 #include "sysdolphin/baselib/mobj.h"
+/* SDK and C library prototypes; see the note above */
 void DCFlushRange(void *p, unsigned int n);
 #include "game/clNormal3D.h"
 #include "game/Debug.h"

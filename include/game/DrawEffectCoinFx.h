@@ -36,4 +36,29 @@ void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 }
 #endif
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+#include "game/types/DrawEffect.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void Effect_ApplyParentToChildPair_DcDe(struct DrawEffect *effect, float matrix[4][4], float alpha);
+void Effect_ApplyUvScrollAlong_E4(struct DrawEffect *effect, const struct Vec *position, float scale, float alpha);
+void Effect_BindRes31or34_Init(struct DrawEffect *effect);
+void Effect_BindRes5Aor5B_AnimSpeed(struct DrawEffect *effect, float matrix[4][4], float phase);
+void Effect_FourSpark_Res65_68_Update(struct DrawEffect *effect);
+void Effect_KartTrailRes3A_Update(struct DrawEffect *effect);
+void Effect_SeC2_PositionalUpdate(struct DrawEffect *effect);
+void Effect_SparkSprayCompound_Init(struct DrawEffect *effect);
+void Effect_SpinBurst_Update(struct DrawEffect *effect);
+void Effect_TwoChildPlace_AndForward_E4(struct DrawEffect *effect, const struct Vec *position, float scale, float alpha);
+void Effect_TwoChild_Res35_36_Init(struct DrawEffect *effect);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_DRAWEFFECTCOINFX_H */

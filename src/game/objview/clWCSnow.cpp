@@ -4,11 +4,15 @@
 #include "game/objview/part_render_private.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/size_t.h"
+/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
+ * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
+ * include path), and no shared game header declares these. */
 void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/ZoneVolume.h"
 #include "game/types/clWCSnow.h"
 extern "C" {
+/* SDK and C library prototypes; see the note above */
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 #include "game/clNormal3D.h"

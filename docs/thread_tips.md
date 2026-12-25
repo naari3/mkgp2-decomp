@@ -7476,6 +7476,23 @@ has no effect.
   cleared by nested loops, see the next section. Two of the four functions
   with this sign (PlayerData::Reset, CardData_InitDefaults) were that.
 
+## `int v[2] = { a, b };` leaves a dead instruction too (12-25 13:50Z, fable thread)
+
+clCab::Update (VolumeCalibration.cpp) is the third of the four functions of
+the section above to be solved. The two pedals are
+`int pedals[2] = { g_jvsOperatorBits[5], g_jvsOperatorBits[6] };`. With
+`pedals[0] = ...; pedals[1] = ...;` the first block has `this` in the wrong
+register (9 words), with the brace list it matches under the default model.
+The compiler makes an all-zero image for the array (an unreferenced .sbss2
+object that the linker strips), writes the values over it and turns the array
+into registers; what is left of the copy is the dead instruction.
+
+- Try it wherever a local `int` array is filled right after its declaration,
+  or where a loop runs over two or three locals.
+- A `float` array or a Vec with such a list went to the stack in
+  KartMovement_CollisionUpdate, so it is not the answer there. It does not
+  help clWarpAutoRun's constructor (730 forms).
+
 ## An unrolled run of clears before a wrong epilogue order: nested loops (12-25 11:45Z, fable thread)
 
 PlayerData::Reset and CardData_InitDefaults had every instruction right and
@@ -7586,6 +7603,20 @@ So: before trying forms for a run of stores into one global table, look in
 the same unit for a function that stores the same fields, also one defined
 further down (`-inline deferred`), and call it with constants. The calls in
 a loop did not match; written out one by one they did.
+
+## A byte test on an inlined yes/no helper (12-25 13:20Z, fable thread)
+
+`if (HasFlag(bus, mask)) return X;` compiles in two ways. Usually MWCC folds
+the helper's branch into the caller's. It keeps `li r,0 / li r,1 / clrlwi.`
+when the same member (`bus->mask`) is read again further on, so that a shared
+temporary spans the test. Seeing the byte test therefore says that the next
+test reads the member again too, most likely through the same helper; a local
+holding the mask is wrong. PhysicsState_KartCollisionCheck (mark still there,
+one register pair left) and RaceVoice_KartDistanceAhead show it.
+
+Which of two temporaries takes the lower register can be tried in a file of
+twenty lines with the same statements: hundreds of forms compile in one
+second, and the numbering agreed with the real function each time.
 
 ## A struct copy in pieces: use the real type, and look for a struct in the struct (12-25 12:40Z, fable thread)
 
