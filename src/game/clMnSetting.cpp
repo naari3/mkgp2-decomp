@@ -12,6 +12,7 @@ void wcsncpy(void *, const void *, int);
 #include "game/MenuInput.h"
 }
 #include "game/types/clMnSetting.h"
+#include "game/clMnSetting.h"
 #include "game/BootDispatcher.h"
 
 extern "C" { clMnSetting *g_mnSetting; }
@@ -39,7 +40,8 @@ extern const float g_handlePromptX = 89.0f;
 extern const float g_handlePromptY = 458.0f;
 extern const float g_pedalPromptX = 315.0f;
 extern const float g_pedalPromptY = 457.0f;
-extern "C" int MenuInput_GetDir(void) {
+/* The input is not read: the direction comes from the shared input state. */
+extern "C" int MenuInput_GetDir(clInputInterface *input) {
     InputState *p;
     p = SINGLETON_INSTANCE(g_pInputState);
     return p->dir;

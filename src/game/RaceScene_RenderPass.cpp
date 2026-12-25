@@ -151,7 +151,6 @@ extern unsigned char g_lapChangePending;
 extern int g_totalLaps;
 extern float g_raceTimeRemaining;
 extern float g_lapBonusTimeDelta;
-extern int g_raceFrameCounterLo2digits;
 extern HudManager *g_raceHud;
 
 #include "game/clGame.h"

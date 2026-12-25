@@ -4015,6 +4015,8 @@ Also needed for this function: the four `lbl_806D34F8..3504` as `extern const un
 
 ## 126. A pointer `base + 0x90` that keeps its own register, and where a long member copy is cut into groups (CardSave_Tick_CaptureAndStart, asm -> C++ 100 %, 6debb75, fakematch)
 
+**Solved without the hand form on 12-25**: the record is `g_backupData.card.player`, a member of a member (CardBackup, include/game/types/BackupData.h). `PlayerData *dst = &card->player; card->captured = 1; *dst = *player;` with `card = &g_backupData.card` is the address derived in two steps, and with the real PlayerData (completed / visited as `unsigned char [2][8][4]`) the groups are cut where the target cuts them. The analysis below still explains why.
+
 Target: `addi r28, r3, lbl@l; addi r31, r28, 0x90`, the first 30 members stored as `0x90+k(r28)`, everything after through `k(r31)`; all 30 loads before the 30 stores, then the 16 record words as a second group. Drafts folded the pointer (`0xF8(r31)`) and pulled two or three record words into the first group.
 
 **Why `dst = (T *)((char *)bk + 0x90)` is folded and how it survives** (AddPropagation.c + Alias.c, confirmed on GC/1.3.2):
@@ -4083,6 +4085,8 @@ registers higher than in the draft. Compare the draft under
 `#pragma scheduling 603` first; it is one compile.
 
 ## 128. Two register pairs swapped in a memberwise copy, and words 4/8 of a snapshot read through a fresh base: the first 12 bytes are a STRUCT (card_read_state_machine, asm -> C++ 100 %, fakematch for the block cut)
+
+**Solved without the hand form on 12-25**: `g_playerDataBackup = g_playerData;` with the real type PlayerData matches. Words 0/4/8 are `unsigned short name[6]`, 0x18C is `int selected[3]`, and 0x28..0xA8 are the two `[2][8][4]` byte tables, which cost what the "missing 3 pcodes" asked for. A private view of a struct with a scalar per word gives other statement costs than the real members.
 
 Section 122 left this function at 92.83 % with the right instruction count. Three things were wrong, and one fact explains all of them.
 

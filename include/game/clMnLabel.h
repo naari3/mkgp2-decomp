@@ -10,7 +10,8 @@ extern "C" {
 #endif
 
 void clMnLabelManager_Draw(void);
-void clMnLabel_Select(int);
+int clMnLabel_Select(int sel);
+void clMnLabelManager_Update(void);
 
 #ifdef __cplusplus
 }

@@ -49,6 +49,8 @@ extern "C" {
 float g_dnStartDinoFireDirX = -1.0f;
 float g_dnStartDinoFireDirY = 0.0f;
 float g_dnStartDinoFireDirZ = 0.0f;
+/* This unit's .sdata2 float pool is still in autodata/sdata2_806DB500.c: moved
+ * here (tools/own_pool.py) Hinoko::Spawn changes registers, docs/open_work.md. */
 extern const float lbl_806DB508;
 extern const float lbl_806DB50C;
 extern const float lbl_806DB510;

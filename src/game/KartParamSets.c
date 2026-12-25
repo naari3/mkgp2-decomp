@@ -8,7 +8,7 @@
  * GetKartParamBlock's tables (cc class 0..2 = 50/100/150cc and kart
  * 0..2 = normal or gold / original / original enhanced, as in the debug
  * menu), the curve names from the first set that uses them. */
-#include "game/types/KartParamSet.h"
+#include "game/KartParamSets.h"
 
 const float kKartParams_CcVariant1_100cc_Curve1[14] = {
     0.0f, 0.0f,

@@ -47,12 +47,12 @@ extern "C" {
 
 
 #include "game/SpriteHandle.h"
-void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
+#include "game/SpriteGroupCreate.h"
 
 
 
 int ItemUnlock_Get(int, int);
-int PlayerData_ResolveUnlockedIdByIndex(void *, int);
+#include "game/PlayerData.h"
 void SpritePairOwner_Tick(SpritePairOwner *);
 unsigned int OSGetTick();
 #include "game/Rand.h"

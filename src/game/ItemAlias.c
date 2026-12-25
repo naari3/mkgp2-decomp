@@ -83,7 +83,7 @@ int ItemAlias_HitRemapLookup(int srcId) {
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
-extern ItemClassRow g_itemClassTable[278];
+#include "game/ItemClassTable.h"
 
 int ItemAliasTable_LookupSlotIndex(int id)
 {

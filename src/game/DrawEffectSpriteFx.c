@@ -204,9 +204,8 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(const float
 extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
                                             float x, float y, float z, float bias);
 extern void DrawEffect_NoopUpdate(struct DrawEffect *self);
-extern struct clCamera *g_courseScene3D;
 extern struct clDrawManager *g_drawManager;
-extern CameraView g_drawEffectCamera;
+#include "game/DrawEffectPool.h"
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);

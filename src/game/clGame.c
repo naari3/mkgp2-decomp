@@ -4438,7 +4438,6 @@ extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 
 
 clGame::clGame() {
-    int slot;
     bool noCredit;
 
     ItemTable_PopulateAliasedSlots();
@@ -4455,56 +4454,17 @@ clGame::clGame() {
     SetDefaultCourseParams();
 
     g_ccClass = CCCLASS_50;
-    slot = 0;
-
-    /* fakematch (permuter): CW stores the first driver through the pool anchor.
-     * natural: initialize the seven CPU slots together.
-     * 12-24: the loop is unrolled completely either way. The target
-     * stores slot 0's driverId through the pool anchor (`stw r23, 0(r30)`)
-     * and everything else through two copies of it (r6, and r25 for
-     * unused0C), so the anchor lives one store longer and the constants
-     * start at r22. The plain `for (slot = 0; slot < 7; ++slot)` stores
-     * that driverId through r6 as well, the anchor's register is reused
-     * for a constant and one saved register fewer is used (73 lines, all
-     * register numbers). SetDefaultCourseParams' eight-slot loop, which
-     * does not read its index, does get `stw r7, 0(r30)` from the plain
-     * form. Also tried: slot 0 written entirely with `[0]` before the loop
-     * from 1 (5 lines: its other fields go through r25); `[0].driverId`
-     * or `->driverId` before the loop from 0 (one store too many); the
-     * character id as a second counter or as the index with `[id - 1]`
-     * (73 lines or longer); a walking pointer (three instructions
-     * longer). 12-25: the five stores as an inline taking the index or
-     * the slot pointer, called from the plain loop (and for slot 7), and
-     * a do-while from 0 all differ the same way. int/long flips of the 18
-     * names the constructor reaches (typeclimb.py, 12348 sets): no change.
-     * 12-25: another 550 forms (field order, slot by reference or pointer,
-     * counter types) do not improve on the plain loop's shape.
-     * 12-25 12:15Z: with `for (unsigned int i = 0; i < 7; ++i)` the first
-     * store and all registers are right; 56 lines are left, all of them
-     * which copy of the pool address is used (the target takes r6, left
-     * from SetDefaultCourseParams' loop, for every field that loop writes
-     * and r25 for unused0C; here everything goes through r25). 4000 forms
-     * of the two loops and of the others here: 56 at best. */
-    g_raceKartSlots[0].driverId = 6;
-    g_raceKartSlots[slot].charId = 1;
-    g_raceKartSlots[slot].unused08 = 1;
-    g_raceKartSlots[slot].unused0C = 0;
-    g_raceKartSlots[slot].driver = 0;
-    for (slot = 1; slot < 7; ++slot) {
-        g_raceKartSlots[slot].driverId = 6;
-        g_raceKartSlots[slot].charId = slot + 1;
-        g_raceKartSlots[slot].unused08 = 1;
-        g_raceKartSlots[slot].unused0C = 0;
-        g_raceKartSlots[slot].driver = 0;
-    }
-    g_raceKartSlots[7].driverId = 0;
-    g_raceKartSlots[7].charId = 0;
-    g_raceKartSlots[7].unused08 = 1;
-    g_raceKartSlots[7].unused0C = 0;
-    g_raceKartSlots[7].driver = 0;
-    g_raceKartSlots[7].items[0] = ITEM_TERESA;
-    g_raceKartSlots[7].items[1] = ITEM_HARISENBON;
-    g_raceKartSlots[7].items[2] = ITEM_BANANA;
+    RaceSlot_InitSlot(0, 6, CHARA_LUIGI, 1, 0);
+    RaceSlot_InitSlot(1, 6, CHARA_WARIO, 1, 0);
+    RaceSlot_InitSlot(2, 6, CHARA_PEACH, 1, 0);
+    RaceSlot_InitSlot(3, 6, CHARA_BOWSER, 1, 0);
+    RaceSlot_InitSlot(4, 6, CHARA_TOAD, 1, 0);
+    RaceSlot_InitSlot(5, 6, CHARA_DK, 1, 0);
+    RaceSlot_InitSlot(6, 6, CHARA_YOSHI, 1, 0);
+    RaceSlot_InitSlot(7, 0, CHARA_MARIO, 1, 0);
+    RaceSlot_SetItemSlotByte(7, 0, ITEM_TERESA);
+    RaceSlot_SetItemSlotByte(7, 1, ITEM_HARISENBON);
+    RaceSlot_SetItemSlotByte(7, 2, ITEM_BANANA);
     g_roundItemChoices[0] = ITEM_TERESA;
     g_roundItemChoices[1] = ITEM_HARISENBON;
     g_roundItemChoices[2] = ITEM_BANANA;
@@ -4585,7 +4545,7 @@ void ProcessSystemTick(const char *msg) {
  * first call also resets the ranking table. */
 
 
-extern unsigned char g_cardUse;
+#include "game/ItemSelectAllowedPrivate.h"
 extern unsigned char clGame_bss_806D12AE;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
@@ -4731,29 +4691,7 @@ static inline void SetDefaultCourseParams(void)
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
     g_reverseRoundFlag = 0;
-    for (i = 0; i < 8; ++i) {
-        g_raceKartSlots[i].driverId = -1;
-        g_raceKartSlots[i].charId = -1;
-        g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = ITEM_STAR;
-        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
-        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].driver = 0;
-#ifdef __MWERKS__
-        g_raceSlotCounters[i] = 0;
-#else
-        {
-            /* Only four counters exist: this eight-word clear runs on into
-             * the first four words of the rank table that follows them. */
-            unsigned char *counter = i < 4
-                ? (unsigned char *)g_raceSlotCounters + 4 * i
-                : (unsigned char *)g_rankSlots + 4 * (i - 4);
-            for (int byte = 0; byte < 4; ++byte) {
-                counter[byte] = 0;
-            }
-        }
-#endif
-    }
+    RaceSlot_ResetAll();
     if (g_cupId >= 0 && g_longRoundFlag >= 0) {
         g_raceStarted = 0;
     }
@@ -4800,29 +4738,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     g_longRoundFlag = longRound;
     g_courseVariantIdx = variant;
     g_reverseRoundFlag = reverse;
-    for (i = 0; i < 8; ++i) {
-        g_raceKartSlots[i].driverId = -1;
-        g_raceKartSlots[i].charId = -1;
-        g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = ITEM_STAR;
-        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
-        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
-        g_raceKartSlots[i].driver = 0;
-#ifdef __MWERKS__
-        g_raceSlotCounters[i] = 0;
-#else
-        {
-            /* Only four counters exist: this eight-word clear runs on into
-             * the first four words of the rank table that follows them. */
-            unsigned char *counter = i < 4
-                ? (unsigned char *)g_raceSlotCounters + 4 * i
-                : (unsigned char *)g_rankSlots + 4 * (i - 4);
-            for (int byte = 0; byte < 4; ++byte) {
-                counter[byte] = 0;
-            }
-        }
-#endif
-    }
+    RaceSlot_ResetAll();
     if (g_cupId >= 0 && g_longRoundFlag >= 0) {
         g_raceStarted = 0;
     }
@@ -6171,7 +6087,20 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].driver = 0;
+#ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
+#else
+        {
+            /* Only four counters exist: this eight-word clear runs on into
+             * the first four words of the rank table that follows them. */
+            unsigned char *counter = i < 4
+                ? (unsigned char *)g_raceSlotCounters + 4 * i
+                : (unsigned char *)g_rankSlots + 4 * (i - 4);
+            for (int byte = 0; byte < 4; ++byte) {
+                counter[byte] = 0;
+            }
+        }
+#endif
     }
 }
 

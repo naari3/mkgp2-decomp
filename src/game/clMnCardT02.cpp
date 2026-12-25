@@ -3,11 +3,11 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clInputInterface.h"
 extern "C" {
-extern const int g_mnProceedButtons;
 struct InputManager;
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 }
+#include "game/clMnSetting.h"
 extern "C" {
 unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;
@@ -20,7 +20,6 @@ int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);
 void MsgPopup_Finish();
 #include "game/CardRW_GetSubState.h"
-int MenuInput_GetDir(clInputInterface *);
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
@@ -74,7 +73,7 @@ void clMnCardT02::Select() {
         this->state = STATE_CHOOSE_YES;
         this->resumeState = STATE_MAIN;
     }
-    if (input->IsPressed(g_mnProceedButtons)) {
+    if (input->IsPressed(g_mnProceedButtons[0])) {
         if (this->cursor == 0) {
             UiSE_Decide2();
             if (CreditMgr_TryConfirmPlay(this->slot)) {
@@ -149,7 +148,7 @@ void clMnCardT02::Eject() {
         break;
     case STEP_EJECTED:
         this->fader->Step();
-        if (input->IsPressed(g_mnProceedButtons) || this->fader->frame >= this->fader->duration) {
+        if (input->IsPressed(g_mnProceedButtons[0]) || this->fader->frame >= this->fader->duration) {
             MsgPopup_Close();
             this->subState = STEP_EJECT_POPUP;
         }
@@ -205,7 +204,7 @@ void clMnCardT02::Save() {
         break;
     case STEP_SAVED:
         this->fader->Step();
-        if (input->IsPressed(g_mnProceedButtons) || this->fader->frame >= this->fader->duration) {
+        if (input->IsPressed(g_mnProceedButtons[0]) || this->fader->frame >= this->fader->duration) {
             MsgPopup_Close();
             this->subState = STEP_END;
         }
@@ -223,7 +222,7 @@ void clMnCardT02::Update() {
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->state;
     if (state != 1 && state != 8) {
-        if (input->IsPressed(g_mnProceedButtons)) this->lightTimer = 10;
+        if (input->IsPressed(g_mnProceedButtons[0])) this->lightTimer = 10;
         if (this->lightTimer > 0) {
             --this->lightTimer;
             { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 4; }
@@ -255,10 +254,10 @@ void clMnCardT02::Update() {
         this->state = STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
-        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
+        if (input->IsPressed(g_mnProceedButtons[0])) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
         else { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
         this->fader->Step();
-        if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
+        if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             if (Sci2Card_GetReceiptTestFlag()) {
                 MsgPopup_Open(POPUP_NO_NEW_CARDS);
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
@@ -271,11 +270,11 @@ void clMnCardT02::Update() {
         }
         break;
     case STATE_RECEIPT_NOTICE:
-        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
+        if (input->IsPressed(g_mnProceedButtons[0])) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
         else { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
         this->fader->Step();
         if (this->waitTimer != 0) --this->waitTimer;
-        else if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
+        else if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             MsgPopup_Close();
             PlayerData_ResetForFlow();
             clMnSetting_Destroy();

@@ -7,6 +7,7 @@ void operator delete(void *) throw();
 #include "game/FlowScene.h"
 #include "game/types/clMnSetting.h"
 #include "game/types/clMnCardT00.h"
+#include "game/clMnSetting.h"
 extern "C" {
 extern unsigned char g_yesNoHideButtonText;
 #include "game/clMnYesNoWindow.h"
@@ -15,7 +16,6 @@ void MsgPopup_Finish();
 int CardErr_CheckPing();
 unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
-extern const int g_mnProceedButtons;
 #include "game/UISeHelpers.h"
 struct InputManager;
 #include "game/InputMgr.h"
@@ -24,10 +24,8 @@ void MsgPopup_Close(void);
 #include "game/CardRegister_KickoffArm.h"
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
-clMnSetting *clMnSetting_GetInstance(void);
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
-int MenuInput_GetDir(InputPlayer *input);
 }
 
 clMnCardT00::~clMnCardT00() {}
@@ -53,7 +51,7 @@ void clMnCardT00::CleanCard() {
     }
     YesNo_SetChoice(this->cursor);
     done = card_cleaning_state_machine();
-    if (input->IsPressed(g_mnProceedButtons)) {
+    if (input->IsPressed(g_mnProceedButtons[0])) {
         if (this->cursor == 1) {
             this->state = STATE_FINISH_CLEANING;
             done = 0;
@@ -174,7 +172,7 @@ void clMnCardT00::ReadCard() {
         break;
     case READ_SHOW_ERROR:
         this->fader->Step();
-        if (input->IsPressed(g_mnProceedButtons) || this->fader->Done()) {
+        if (input->IsPressed(g_mnProceedButtons[0]) || this->fader->Done()) {
             card_eject_init();
             g_playerData.Reset(1);
             MsgPopup_Open(POPUP_TAKE_CARD);
@@ -205,7 +203,7 @@ void clMnCardT00::ReadCard() {
         break;
     case READ_TAKE_CARD:
         this->fader->Step();
-        if (input->IsPressed(g_mnProceedButtons) || this->fader->Done()) {
+        if (input->IsPressed(g_mnProceedButtons[0]) || this->fader->Done()) {
             MsgPopup_Close();
             Sci2Card_ResetRetryAndStatus();
             if (clMnSetting_GetInstance()->checkCount < 3 && this->timer > 1) {
@@ -239,7 +237,7 @@ void clMnCardT00::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->state;
     if (state != STATE_START_READ && state != STATE_READ) {
-        if (input->IsPressed(g_mnProceedButtons)) this->flash = 10;
+        if (input->IsPressed(g_mnProceedButtons[0])) this->flash = 10;
         if (this->flash > 0) {
             this->flash--;
             clButtonLamp *m = clButtonLamp_GetInstance();

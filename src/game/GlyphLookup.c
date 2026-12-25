@@ -1,6 +1,4 @@
-#include "game/types/CharEntry.h"
-
-extern CharEntry g_glyphTable[];
+#include "game/TextRenderer_Draw.h"
 
 int Glyph_GetNormalResource(unsigned short c) {
     int i;

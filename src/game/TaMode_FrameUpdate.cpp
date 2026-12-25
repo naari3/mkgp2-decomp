@@ -163,7 +163,7 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 extern "C" {
 extern char __vt__11clGameWorld[];
 extern struct WeatherSystem *g_weatherSystem;
-extern clCarObject *g_carObjects[];
+#include "game/clGameMain.h"
 /* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
 TaGhostFrame *g_taGhostCursor;
 unsigned long g_taGhostFrameCount;

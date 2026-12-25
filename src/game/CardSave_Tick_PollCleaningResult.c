@@ -9,7 +9,7 @@
 static inline void Cleaning_MarkFailed(void)
 {
     g_cardReceiptTestFlag = 1;
-    g_backupData.receiptTest = 1;
+    g_backupData.card.receiptTest = 1;
     Backup_PublishShadowCopy_Inline();
 }
 

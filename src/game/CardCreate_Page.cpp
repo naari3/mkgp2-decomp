@@ -1393,14 +1393,6 @@ static inline void CardDataCheck_DrawItems(TestPage *self)
     }
 }
 
-
-/* Word images of the two records the card check pages keep. Assigning
- * these copies each record as one block of words; assigning the typed
- * records would copy member by member, which is not what these pages do. */
-struct CalendarImage { unsigned int words[sizeof(OSCalendarTime) / 4]; };
-struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; };
-
-
 /* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
 
 
@@ -3265,11 +3257,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
         self->tick = 0;
         self->error = CARDRW_OK;
         BackupData *backup = self->data;
-        self->keptCaptured = backup->captured;
-        *(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
-        *(PlayerDataImage *)&self->keptPlayer = *(PlayerDataImage *)&backup->player;
-        self->keptPrintCount = backup->printCount;
-        self->keptReceiptTest = backup->receiptTest;
+        self->keptCard = backup->card;
     }
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
@@ -3307,11 +3295,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
                     self->tick = g_readWriteTestSteps[self->step].tick;
                     if (self->tick == 0) {
                         BackupData *backup = self->data;
-                        backup->captured = self->keptCaptured;
-                        *(CalendarImage *)&backup->savedAt = *(CalendarImage *)&self->keptSavedAt;
-                        *(PlayerDataImage *)&backup->player = *(PlayerDataImage *)&self->keptPlayer;
-                        backup->printCount = self->keptPrintCount;
-                        backup->receiptTest = self->keptReceiptTest;
+                        backup->card = self->keptCard;
                         Backup_PublishShadowCopy_Inline();
                         self->next = TESTPAGE_CARD_TEST;
                         CardRW_TestTopMenu_Page(self, 0, 1);
@@ -3525,11 +3509,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
         self->tick = 0;
         self->error = CARDRW_OK;
         BackupData *backup = self->data;
-        self->keptCaptured = backup->captured;
-        *(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
-        *(PlayerDataImage *)&self->keptPlayer = *(PlayerDataImage *)&backup->player;
-        self->keptPrintCount = backup->printCount;
-        self->keptReceiptTest = backup->receiptTest;
+        self->keptCard = backup->card;
     }
     if (phase == TESTPHASE_INPUT) {
         pl = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -3594,11 +3574,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
             }
             if (!CardDataCheck_IsError(self) || done) {
                 BackupData *backup = self->data;
-                backup->captured = self->keptCaptured;
-                *(CalendarImage *)&backup->savedAt = *(CalendarImage *)&self->keptSavedAt;
-                *(PlayerDataImage *)&backup->player = *(PlayerDataImage *)&self->keptPlayer;
-                backup->printCount = self->keptPrintCount;
-                backup->receiptTest = self->keptReceiptTest;
+                backup->card = self->keptCard;
                 Backup_PublishShadowCopy_Inline();
                 self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 4);
@@ -3810,14 +3786,14 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
             }
             if (input->IsPressed(0x1000)) {
                 if (self->sub == 0) {
-                    if (Repair_GetBackup(self)->captured == 1) {
+                    if (Repair_GetBackup(self)->card.captured == 1) {
                         self->sub = 100;
                         self->step = 1;
                         self->blink = 0;
                         self->tick = g_dataRepairSteps[self->step].tick;
                         self->error = CARDRW_OK;
                         self->failed = 0;
-                        g_playerData = Repair_GetBackup(self)->player;
+                        g_playerData = Repair_GetBackup(self)->card.player;
                         self->error = Reprint_CheckError();
                         if (self->error != CARDRW_OK) {
                             self->failed = 1;
@@ -3875,9 +3851,9 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
         }
         if (self->text != 0) {
             BackupData *backup = Repair_GetBackup(self);
-            if (backup->captured == 1) {
-                DrawText(self->text, 252, 96, 7, 1.0f, "%04d/%02d/%02d %02d:%02d", backup->savedAt.year,
-                    backup->savedAt.mon + 1, backup->savedAt.mday, backup->savedAt.hour, backup->savedAt.min);
+            if (backup->card.captured == 1) {
+                DrawText(self->text, 252, 96, 7, 1.0f, "%04d/%02d/%02d %02d:%02d", backup->card.savedAt.year,
+                    backup->card.savedAt.mon + 1, backup->card.savedAt.mday, backup->card.savedAt.hour, backup->card.savedAt.min);
             } else if (self->blink <= 30) {
                 DrawText(self->text, 252, 96, 7, 1.0f, "NO DATA");
             }

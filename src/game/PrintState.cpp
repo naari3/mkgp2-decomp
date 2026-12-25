@@ -121,7 +121,7 @@ bool PrintState::StateCleaningWait()
         this->state = PMF_OF(&PrintState::StateCardEjectWait);
         card_eject_init();
         this->stage = 4;
-        g_backupData.printCount = 0;
+        g_backupData.card.printCount = 0;
         Backup_PublishShadowCopy_Inline();
         return false;
     }

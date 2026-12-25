@@ -24,7 +24,7 @@ extern int g_gameMode, g_localPcbRole;
 int CountPeersWithRole(int);
 
 float PcbSyncTable_GetMyValue();
-void FlowTimer_Set(float);
+#include "game/clFlow.h"
 
 struct InputManager;
 #include "game/InputMgr.h"
@@ -37,7 +37,6 @@ int SetTimerModeEnabled(int);
 #include "game/MenuInputEnable.h"
 #include "game/BootDispatcher.h"
 void SetLocalPcbRole(int);
-int SetupBgSprites(unsigned char);
 }
 
 clFlowEntry::clFlowEntry() {

@@ -7,7 +7,7 @@
 extern "C" {
 #include "game/types/PlayerData.h"
 
-#include "game/types/BackupData.h"
+#include "game/CardBackupCapture.h"
 #include "game/BootDispatcher.h"
 
 
@@ -22,9 +22,7 @@ int rand(void);
 
 static inline void CaptureSnapshot(void)
 {
-    PlayerData *dst = &g_backupData.player;
-    g_backupData.captured = 1;
-    *dst = g_playerData;
+    CardBackup_Capture(&g_backupData.card, &g_playerData);
     card_backup();
 }
 

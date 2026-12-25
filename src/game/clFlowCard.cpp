@@ -104,8 +104,8 @@ extern const char lbl_806D9A44[4];
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
-const char *GetTextureByIdAndLang(unsigned int id, int lang);
-void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
+#include "game/GetTextureByIdAndLang.h"
+#include "game/FlowPanel.h"
 
 
 
@@ -117,7 +117,7 @@ void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
 
 
-unsigned char PlayerData_HasItem(void *pd, int id, int a);
+#include "game/PlayerData.h"
 #include "game/clGame.h"
 #include "game/PlayStats.h"
 

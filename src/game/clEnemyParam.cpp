@@ -29,6 +29,7 @@ extern "C" { clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
 int g_tableVariant; }
 
+#include "game/ThinkBoxCreate.h"
 extern "C" {
 #include "game/types/GroupBonusRule.h"
 #include "game/types/KartCond.h"
@@ -134,7 +135,6 @@ int PathRule_FindNext(int kart, int prev) {
 
 extern int g_PathVariantTableCount;
 extern PathVariantEntry g_PathVariantTable[];
-extern float PseudoRandom_Next(void);
 
 
 int PathVariant_Select(int kart) {
@@ -222,7 +222,6 @@ float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
 
 extern int g_itemUseProbCount;
 extern ItemUseProbEntry g_itemUseProbTable[];
-extern float PseudoRandom_Next(void);
 
 int AI_RollItemUseProbability(int kart) {
     int i;
@@ -602,7 +601,6 @@ extern "C" {
 
 extern int g_enemyItemListCount;
 extern EnemyItemListEntry g_enemyItemListTable[];
-#include "game/ThinkBoxCreate.h"
 
 static inline int EnemyItemList_Pick(int kart) {
     int i;

@@ -926,10 +926,10 @@ typedef Vec3 FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/types/at_address.h"
+#include "game/ResourceTable_GetFlagsByte.h"
 volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000);
 #define FIFO GXWGFifo
 extern "C" {
-extern const float g_faceIconScaleX, g_faceIconScaleY;
 void GXSetCullMode(int);
 void GXClearVtxDesc();
 void GXSetVtxDesc(int,int);

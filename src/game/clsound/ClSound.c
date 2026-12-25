@@ -1570,8 +1570,7 @@ extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
 extern unsigned int ARInit(unsigned int *, unsigned int);
 extern void ARQInit(void);
 extern void AIInit(void *);
-extern int DVDLoad_WaitIfSamePage(unsigned int);
-extern void DVDLoad_RecordOpStart(unsigned int);
+#include "game/DVDLoad.h"
 extern void *memset(void *, int, unsigned long);
 
 static inline void LoadSoundFile(const char *name, void **output) {

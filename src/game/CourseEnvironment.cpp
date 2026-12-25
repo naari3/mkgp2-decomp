@@ -312,7 +312,7 @@ extern "C" {
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_courseObjectLap;
+#include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
 void PSMTXCopy(void *, void *);
 void Occluder_FreeAll();

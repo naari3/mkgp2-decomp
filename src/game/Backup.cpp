@@ -226,9 +226,9 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.schedule[5].minute = 0;
     g_backupData.d.schedule[6].hour = 0;
     g_backupData.d.schedule[6].minute = 0;
-    g_backupData.d.captured = 0;
-    g_backupData.d.printCount = 0;
-    g_backupData.d.receiptTest = 0;
+    g_backupData.d.card.captured = 0;
+    g_backupData.d.card.printCount = 0;
+    g_backupData.d.card.receiptTest = 0;
 
     AmCoin_GetStats(&coins);
     g_backupData.d.coinsSeen = coins.totalCoins;
@@ -271,7 +271,7 @@ void card_backup(void)
 {
     OSCalendarTime calendar;
     OSTicksToCalendarTime(OSGetTime(), &calendar);
-    g_backupData.d.savedAt = calendar;
+    g_backupData.d.card.savedAt = calendar;
     if (g_backupAvailable != 0 && g_backupBusy == 0) {
         BackupWriteSlot1(0, &g_backupData);
         Backup_CopyToPublished();

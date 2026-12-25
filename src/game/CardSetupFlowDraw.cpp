@@ -150,11 +150,9 @@ struct clRsCard : clSceneInterface {
 };
 struct SetupReceipt { int phase; char pad[0x1C]; unsigned char accepted; char tail[15]; SetupReceipt(int); unsigned char Done() { return phase == 5 ? true : false; } };
 #include "game/types/clMnCardRenew.h"
+#include "game/clMnBackTask.h"
 extern "C" {
 void *__dynamic_cast(void *, int, const void *, const void *, int);
-void clMnTimeSprTask_SetTimer(void *, int);
-void clMnHandleTask_Close(void *);
-void clMnPedalSprTask_Close(void *);
 #include "game/clMnPopup.h"
 #include "game/PlayStats.h"
 #include "game/FlowPanel.h"
@@ -231,9 +229,9 @@ void clRsCard::Update() {
         case STATE_RECEIPT: Receipt(); break;
         case STATE_CLOSE: {
             clMnTaskInterface *task = this->list->Find(TASK_HANDLE);
-            if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
+            if (task) clMnHandleTask_Close((clMnHandleTask *)__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
             task = this->list->Find(TASK_PEDAL);
-            if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
+            if (task) clMnPedalSprTask_Close((clMnPedalSprTask *)__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
             clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
             this->state = STATE_CLOSING;
             ItemDisplay_GetOrCreate()->Hide();
@@ -288,13 +286,13 @@ void clRsCard::Result() {
         this->selection = ((clMnCardRenew *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->cursor;
         int result = ((clMnCardRenew *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->timer;
         task = this->list->Find(TASK_TIMER);
-        if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
+        if (task) clMnTimeSprTask_SetTimer((clMnTimeSprTask *)__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
     } else {
         task = this->list->Find(TASK_HANDLE);
-        if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
+        if (task) clMnHandleTask_Close((clMnHandleTask *)__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
         clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
-        if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
+        if (task) clMnPedalSprTask_Close((clMnPedalSprTask *)__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
         if (this->selection == 0) {
             FlowSceneList *list = this->list.get();
             list->Add((clMnTaskInterface *)new clRsCardT1, 0);
@@ -329,13 +327,13 @@ void clRsCard::Select() {
         this->selection = ((clMnCardT0Interface *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->cursor;
         int result = ((clMnCardT0Interface *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->timer;
         task = this->list->Find(TASK_TIMER);
-        if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
+        if (task) clMnTimeSprTask_SetTimer((clMnTimeSprTask *)__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
     } else {
         task = this->list->Find(TASK_HANDLE);
-        if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
+        if (task) clMnHandleTask_Close((clMnHandleTask *)__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
         clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
-        if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
+        if (task) clMnPedalSprTask_Close((clMnPedalSprTask *)__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
         clMnTaskManager_Kill(this->list.get(), TASK_SELECT);
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {

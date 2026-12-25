@@ -806,7 +806,7 @@ extern const float lbl_806D9748, lbl_806D974C, lbl_806D9728;
 extern "C" {
 float Terrain_GetTractionFactor(int);
 float Terrain_GetSlipFactor(int);
-float LUT_Cosine(float);
+#include "game/LUT_Trig.h"
 #include "game/Debug.h"
 }
 
@@ -937,8 +937,6 @@ static inline double QuatW(const MovementQuat *q) { return q->w; }
 
 
 static inline void QSet(MovementQuat *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
-extern "C" float LUT_Sine(float);
-extern "C" float LUT_Cosine(float);
 extern "C" void Mtx34_Orthonormalize(float *);
 
 /* The angle test, the quaternion and the matrix build are ONE inline in the
@@ -1055,7 +1053,6 @@ float Car_Vec3Length(const Vec3 *);
 float Car_Vec3CrossInPlace(Vec3 *, const Vec3 *);
 void Car_Mtx44PreRotateY(Matrix44 *, float);
 void Car_Mtx44TransformPoint(const Matrix44 *, Vec3 *, const Vec3 *);
-float LUT_Cosine(float);
 double asin(double);
 void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);
 void KartMovement_ApplyYaw(MovementInit *);

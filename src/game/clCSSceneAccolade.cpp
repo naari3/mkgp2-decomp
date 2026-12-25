@@ -37,7 +37,7 @@
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
 extern "C" {
-const char *GetTextureByIdAndLang(unsigned int id, int lang);
+#include "game/GetTextureByIdAndLang.h"
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
@@ -70,7 +70,7 @@ struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
 
 int PlayerData_AllCupsCleared3rd(PlayerData *p, int cc);
-unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
+#include "game/PlayerData.h"
 #include "game/CardReward.h"
 int has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it
