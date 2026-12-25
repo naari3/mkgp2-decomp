@@ -216,11 +216,8 @@ void clMiyazaki::Draw() {
 }
 namespace view8 {
 extern "C++" {
+/* its table stands below, with the strings it names */
 extern "C" const char *g_miyazakiSoundBankNames[9];
-extern "C" unsigned char g_miyazakiSoundVolume, g_miyazakiViewerMenuShown;
-extern "C" bool g_miyazakiViewerDrawNormals;
-extern "C" unsigned short g_miyazakiSoundPitch;
-extern int g_characterId;
 char *strstr(const char *,const char *);
 void MiyazakiConsole_OnNumberMenu();
 void MiyazakiConsole_FxPlayerMenu();
@@ -394,11 +391,6 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
 
 namespace view7 {
 extern "C++" int MiyazakiConsole_VoicePlayerMenu(int, void *, int, int, unsigned int);
-extern "C++" {
-extern "C" unsigned int g_miyazakiFxHandle;
-extern "C" unsigned char g_miyazakiSoundVolume;
-extern "C" unsigned short g_miyazakiSoundPitch;
-}
 extern "C" const char *g_miyazakiVoiceMenuItems[21] = {
     "SELECT",
     "JUMP",
@@ -497,9 +489,6 @@ static inline void SoundMenuDraw() {
 }
 
 /* ---- MiyazakiConsole_OpenVoicePlayer: voice player menu (was miyazakiconsole/fn_8017EFFC.cpp) ---- */
-extern "C++" {
-extern "C" const char *g_miyazakiVoiceMenuItems[21];
-}
 
 /* ---- MiyazakiConsole_FxPlayerMenu: FX player menu (was miyazakiconsole/fn_8017F1E8.cpp) ---- */
 }
@@ -692,8 +681,6 @@ static void CreateNumberMenu() {
 }
 namespace view6 {
 extern "C++" {
-extern "C" unsigned int g_miyazakiStreamHandle;
-extern "C" unsigned char g_miyazakiSoundVolume;
 
 int MiyazakiConsole_OnNumberMenu(int msg, int, int arg, int, int sub) {
     int ofs;
@@ -754,9 +741,6 @@ namespace view5 {
 
 extern "C++" {
 extern clCamera *g_miyazakiViewerCamera;
-extern "C" int g_miyazakiViewerDrawId;
-extern "C" float g_miyazakiViewerFrameRate;
-extern "C" bool g_miyazakiViewerDrawNormals;
 #include "sysdolphin/baselib/cobj.h"
 }
 
@@ -870,8 +854,6 @@ void clPathNode::Append(clPathNode *n) {
 
 namespace view3 {
 
-extern "C++" {
-}
 
 extern "C++" int MiyazakiConsole_AddPathNode(void) {
     clPathNode *n = new clPathNode;
@@ -1022,8 +1004,7 @@ int strcmp(const char *, const char *);
 
 extern "C++" {
 char *strstr(const char *, const char *);
-extern "C" const char *g_miyazakiFileFilters[37];
-extern "C" int g_miyazakiViewerDrawId;
+extern "C" const char *g_miyazakiFileFilters[37]; /* defined above, in view7 */
 #include "sysdolphin/baselib/jobj.h"
 void MiyazakiConsole_LoadCamera(const char *);
 void MapDebug_UpdateEdit();
@@ -1244,10 +1225,6 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
 
 namespace view0 {
 
-extern "C++" {
-extern int g_characterId;
-extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
-}
 
 static inline void ClearScene() {
     if (g_miyazakiScene) {
