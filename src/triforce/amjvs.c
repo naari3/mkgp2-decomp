@@ -2,7 +2,6 @@
 /* A file setting: the unit is built with an unroll budget of 16 instructions. */
 #pragma opt_unroll_instr_count 16
 #include "triforce/amjvs.h"
-#include "triforce/jvs_protocol.h"
 
 JvsMgr g_amJvs;
 /* MWCC emits small data in reverse order of definition. */
@@ -34,15 +33,15 @@ s32 AmJvs_SetGpOutNoLock(s32 node, u8 n, u8* data) {
         return 1;
     }
     m = &Mgr.node[node];
-    if ((m->flags & 0x40000) || m->used + n > 0x100) {
+    if ((m->flags & AMJVS_BIT(JVS_CMD_OUTPUT1)) || m->used + n > 0x100) {
         return 4;
     }
-    m->flags |= 0x40000;
+    m->flags |= AMJVS_BIT(JVS_CMD_OUTPUT1);
     used = m->used;
     m->used = used + ((n + 1) & ~1);
     p = &m->buf[used];
-    m->arg[18] = n;
-    m->data[18] = p;
+    m->arg[AMJVS_SLOT(JVS_CMD_OUTPUT1)] = n;
+    m->data[AMJVS_SLOT(JVS_CMD_OUTPUT1)] = p;
     memcpy(p, data, n);
     return 0;
 }
@@ -119,15 +118,15 @@ s32 AmJvs_DecCoinNoLock(s32 node, u8 idx, s16 v) {
         return 1;
     }
     m = &Mgr.node[node];
-    if ((m->flags & 0x10000) || m->used + 2 > 0x100) {
+    if ((m->flags & AMJVS_BIT(JVS_CMD_COIN_DECREASE)) || m->used + 2 > 0x100) {
         return 4;
     }
-    m->flags |= 0x10000;
+    m->flags |= AMJVS_BIT(JVS_CMD_COIN_DECREASE);
     used = m->used;
     m->used = used + 2;
     p = (s16*)&m->buf[used];
-    m->arg[16] = idx;
-    m->data[16] = p;
+    m->arg[AMJVS_SLOT(JVS_CMD_COIN_DECREASE)] = idx;
+    m->data[AMJVS_SLOT(JVS_CMD_COIN_DECREASE)] = p;
     *p = v;
     return 0;
 }
@@ -431,89 +430,89 @@ s32 AmJvs_QueueNodeRequests(s32 node) {
     OSWaitSemaphore(sem);
     JvsReq_Begin(node);
     m = &Mgr.node[node];
-    if (m->flags & 1) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_SWITCH_INPUT)) {
         ok = ok && JvsReq_SwitchInput(nodes[node].players, (nodes[node].swBits + 7) >> 3);
     }
-    if (m->flags & 2) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_COIN_INPUT)) {
         ok = ok && JvsReq_CoinInput(nodes[node].coinSlots + nodes[node].cardSlots);
     }
-    if (m->flags & 4) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_ANALOG_INPUT)) {
         ok = ok && JvsReq_AnalogInput(nodes[node].analogCh);
     }
-    if (m->flags & 8) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_ROTARY_INPUT)) {
         ok = ok && JvsReq_RotaryInput(nodes[node].rotaryCh);
     }
-    if (m->flags & 0x10) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_KEYCODE_INPUT)) {
         ok = ok && JvsReq_KeycodeInput();
     }
-    if (m->flags & 0x20) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_SCREEN_POS_INPUT)) {
         ok = ok && JvsReq_ScreenPosInput(nodes[node].screenPos);
     }
-    if (m->flags & 0x40) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_MISC_SWITCH_INPUT)) {
         ok = ok && JvsReq_MiscSwitchInput(((nodes[node].miscSw + 7) & ~7) / 8);
     }
-    if (m->flags & 0x4000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_REMAINING_PAYOUT)) {
         ok = ok && JvsReq_RemainingPayout(nodes[node].hopperCh);
     }
-    if (m->flags & 0x10000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_COIN_DECREASE)) {
         r = FALSE;
-        if (ok && JvsReq_CoinDecrease(m->arg[16], *(u16*)m->data[16])) {
+        if (ok && JvsReq_CoinDecrease(m->arg[AMJVS_SLOT(JVS_CMD_COIN_DECREASE)], *(u16*)m->data[AMJVS_SLOT(JVS_CMD_COIN_DECREASE)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x20000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_PAYOUT_INCREASE)) {
         r = FALSE;
-        if (ok && JvsReq_PayoutIncrease(m->arg[17], *(u16*)m->data[17])) {
+        if (ok && JvsReq_PayoutIncrease(m->arg[AMJVS_SLOT(JVS_CMD_PAYOUT_INCREASE)], *(u16*)m->data[AMJVS_SLOT(JVS_CMD_PAYOUT_INCREASE)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x40000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_OUTPUT1)) {
         r = FALSE;
-        if (ok && JvsReq_Output1(m->arg[18], m->data[18])) {
+        if (ok && JvsReq_Output1(m->arg[AMJVS_SLOT(JVS_CMD_OUTPUT1)], m->data[AMJVS_SLOT(JVS_CMD_OUTPUT1)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x80000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_ANALOG_OUTPUT)) {
         r = FALSE;
-        if (ok && JvsReq_AnalogOutput(m->arg[19], m->data[19])) {
+        if (ok && JvsReq_AnalogOutput(m->arg[AMJVS_SLOT(JVS_CMD_ANALOG_OUTPUT)], m->data[AMJVS_SLOT(JVS_CMD_ANALOG_OUTPUT)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x100000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_CHAR_OUTPUT)) {
         r = FALSE;
-        if (ok && JvsReq_CharOutput(m->arg[20], m->data[20])) {
+        if (ok && JvsReq_CharOutput(m->arg[AMJVS_SLOT(JVS_CMD_CHAR_OUTPUT)], m->data[AMJVS_SLOT(JVS_CMD_CHAR_OUTPUT)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x200000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_COIN_INCREASE)) {
         r = FALSE;
-        if (ok && JvsReq_CoinIncrease(m->arg[21], *(u16*)m->data[21])) {
+        if (ok && JvsReq_CoinIncrease(m->arg[AMJVS_SLOT(JVS_CMD_COIN_INCREASE)], *(u16*)m->data[AMJVS_SLOT(JVS_CMD_COIN_INCREASE)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x400000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_PAYOUT_DECREASE)) {
         r = FALSE;
-        if (ok && JvsReq_PayoutDecrease(m->arg[22], *(u16*)m->data[22])) {
+        if (ok && JvsReq_PayoutDecrease(m->arg[AMJVS_SLOT(JVS_CMD_PAYOUT_DECREASE)], *(u16*)m->data[AMJVS_SLOT(JVS_CMD_PAYOUT_DECREASE)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x800000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_OUTPUT2)) {
         r = FALSE;
-        if (ok && JvsReq_Output2(m->arg[23], *(u8*)m->data[23])) {
+        if (ok && JvsReq_Output2(m->arg[AMJVS_SLOT(JVS_CMD_OUTPUT2)], *(u8*)m->data[AMJVS_SLOT(JVS_CMD_OUTPUT2)])) {
             r = TRUE;
         }
         ok = r;
     }
-    if (m->flags & 0x1000000) {
+    if (m->flags & AMJVS_BIT(JVS_CMD_OUTPUT3)) {
         r = FALSE;
-        if (ok && JvsReq_Output3(m->arg[24], *(u8*)m->data[24])) {
+        if (ok && JvsReq_Output3(m->arg[AMJVS_SLOT(JVS_CMD_OUTPUT3)], *(u8*)m->data[AMJVS_SLOT(JVS_CMD_OUTPUT3)])) {
             r = TRUE;
         }
         ok = r;
@@ -524,7 +523,7 @@ s32 AmJvs_QueueNodeRequests(s32 node) {
         }
     }
     JvsReq_End();
-    m->flags &= 0xFFFF;
+    m->flags &= AMJVS_POLLED_BITS;
     m->rawMask = 0;
     memset(m->arg, 0, sizeof(m->arg));
     memset(m->data, 0, sizeof(m->data));
@@ -572,6 +571,24 @@ s32 AmJvs_Update(void) {
     return ret == 0 ? 0 : ret;
 }
 
+/* AmJvs_InitStep's states: reset the bus, give each node an address while
+ * the baseboard reports the sense line (status byte 0x17 bit 0), then ask
+ * every node for its identity, versions and features. */
+enum AmJvsInitState {
+    AMJVS_INIT_START,
+    AMJVS_INIT_RESET,
+    AMJVS_INIT_WAIT_RESET,
+    AMJVS_INIT_WAIT_SENSE,
+    AMJVS_INIT_SET_ADDRESS,
+    AMJVS_INIT_WAIT_ADDRESS,
+    AMJVS_INIT_IDENT,
+    AMJVS_INIT_QUERY,
+    AMJVS_INIT_BOARD_ID,
+    AMJVS_INIT_FEATURES,
+    AMJVS_INIT_FINISH,
+    AMJVS_INIT_DONE
+};
+
 #define NEXT_STATE()  \
     Mgr.state++;      \
     InitTimer = 0;    \
@@ -592,11 +609,11 @@ s32 AmJvs_InitStep(void) {
     sem = &Mgr.sem;
     OSWaitSemaphore(sem);
     switch (Mgr.state) {
-    case 0:
+    case AMJVS_INIT_START:
         JvsCmd_Init(AmJvs_DispatchVendorReply);
         NEXT_STATE();
         break;
-    case 1:
+    case AMJVS_INIT_RESET:
         InitTimer++;
         JvsTx_Begin();
         BaseReq_GetStatus();
@@ -609,7 +626,7 @@ s32 AmJvs_InitStep(void) {
             NEXT_STATE();
         }
         break;
-    case 2:
+    case AMJVS_INIT_WAIT_RESET:
         InitTimer++;
         JvsTx_Begin();
         BaseReq_GetStatus();
@@ -619,7 +636,7 @@ s32 AmJvs_InitStep(void) {
             NEXT_STATE();
         }
         break;
-    case 3:
+    case AMJVS_INIT_WAIT_SENSE:
         InitTimer++;
         if (!(res[0x17] & 1)) {
             JvsTx_Begin();
@@ -631,7 +648,7 @@ s32 AmJvs_InitStep(void) {
         Mgr.state++;
         InitTimer = 0;
         InitNode = 0;
-    case 4:
+    case AMJVS_INIT_SET_ADDRESS:
         if (InitTimer++ == 0 && InitNode == 0) {
             InitNode = 1;
         }
@@ -646,23 +663,23 @@ s32 AmJvs_InitStep(void) {
             Mgr.state++;
             break;
         }
-        Mgr.state = 6;
+        Mgr.state = AMJVS_INIT_IDENT;
         InitTimer = 0;
         InitNode = 0;
         break;
-    case 5:
+    case AMJVS_INIT_WAIT_ADDRESS:
         InitTimer++;
         JvsTx_Begin();
         BaseReq_GetStatus();
         JvsTx_Finish();
         JvsTx_Send();
         if (InitTimer >= 3) {
-            Mgr.state = 4;
+            Mgr.state = AMJVS_INIT_SET_ADDRESS;
             InitTimer = 0;
             InitNode++;
         }
         break;
-    case 6:
+    case AMJVS_INIT_IDENT:
         if (InitTimer++ == 0 && InitNode == 0) {
             InitNode = 1;
         }
@@ -677,11 +694,11 @@ s32 AmJvs_InitStep(void) {
             Mgr.state++;
             break;
         }
-        Mgr.state = 10;
+        Mgr.state = AMJVS_INIT_FINISH;
         InitTimer = 0;
         InitNode = 0;
         break;
-    case 7:
+    case AMJVS_INIT_QUERY:
         JvsTx_Begin();
         JvsReq_Begin(InitNode);
         JvsReq_CmdRevision();
@@ -694,7 +711,7 @@ s32 AmJvs_InitStep(void) {
         InitTimer = 0;
         Mgr.state++;
         break;
-    case 8:
+    case AMJVS_INIT_BOARD_ID:
         JvsTx_Begin();
         JvsReq_Begin(InitNode);
         JvsReq_MainBoardId("namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE");
@@ -704,39 +721,39 @@ s32 AmJvs_InitStep(void) {
         InitTimer = 0;
         Mgr.state++;
         break;
-    case 9:
+    case AMJVS_INIT_FEATURES:
         bits = 0;
         n = (JvsFeatures*)&nodes[InitNode].players;
         if (n->players != 0) {
-            bits |= 1;
+            bits |= AMJVS_BIT(JVS_CMD_SWITCH_INPUT);
         }
         if (n->coinSlots != 0) {
-            bits |= 2;
+            bits |= AMJVS_BIT(JVS_CMD_COIN_INPUT);
         }
         if (n->analogCh != 0) {
-            bits |= 4;
+            bits |= AMJVS_BIT(JVS_CMD_ANALOG_INPUT);
         }
         if (n->rotary != 0) {
-            bits |= 8;
+            bits |= AMJVS_BIT(JVS_CMD_ROTARY_INPUT);
         }
         if (n->keycode != 0) {
-            bits |= 0x10;
+            bits |= AMJVS_BIT(JVS_CMD_KEYCODE_INPUT);
         }
         if (n->screenPos != 0) {
-            bits |= 0x20;
+            bits |= AMJVS_BIT(JVS_CMD_SCREEN_POS_INPUT);
         }
         if (n->miscSw != 0) {
-            bits |= 0x40;
+            bits |= AMJVS_BIT(JVS_CMD_MISC_SWITCH_INPUT);
         }
         if (n->hopperCh != 0) {
-            bits |= 0x4000;
+            bits |= AMJVS_BIT(JVS_CMD_REMAINING_PAYOUT);
         }
         Mgr.node[InitNode].flags = bits;
         InitTimer = 0;
-        Mgr.state = 6;
+        Mgr.state = AMJVS_INIT_IDENT;
         InitNode++;
         break;
-    case 10:
+    case AMJVS_INIT_FINISH:
         InitTimer++;
         JvsTx_Begin();
         BaseReq_GetStatus();

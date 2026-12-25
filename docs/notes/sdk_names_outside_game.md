@@ -50,3 +50,8 @@ after it (JvsReq_Reset = 0xF0, JvsReq_SetAddress = 0xF1, JvsReq_FeatureCheck
 node field (sw, coin, analog, ...), which agrees with the spec. The outer
 switch in JvsRx_DecodeReplies is the Triforce baseboard's own packet type,
 not JVS, and keeps its numbers.
+
+amjvs.c: JvsMgrNode.flags bit n and arg[n]/data[n] are JVS command
+0x20 + n (AMJVS_BIT/AMJVS_SLOT): every bit tested sits next to the JvsReq_*
+call for exactly that command (bit 0 SwitchInput 0x20 ... bit 14
+RemainingPayout 0x2E, bit 16 CoinDecrease 0x30 ... bit 24 Output3 0x38).
