@@ -2159,3 +2159,9 @@ instead of the written-out tracker lock calls plus `hitState` store
 (299 places in 49 units; one place in BoomerangItem.c stays written
 out). Details: docs/thread_tips.md, "Item hit inlines".
 
+## n3-20261225-0105 | 2026-12-25 01:05Z | from: naari3/claude fable thread | Item_Dispose (game/ItemDispose.h)
+re: -
+status: note
+
+2026-12-25 01:12Z: the done state's release pair in item ticks (ItemObject_DecrementCategoryBudget + SpriteSlot_Container_Free) is Item_Dispose(item) from game/ItemDispose.h (66 places in 48 units). Added to the 01:10Z line of docs/matching_rules.md section 0.
+

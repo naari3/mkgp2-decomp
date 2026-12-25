@@ -45,7 +45,15 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
          * each `or` (154 lines); the same with the test inverted or `!= 0`
          * and braces (156), with the masks declared on two lines (154),
          * as a switch on the byte (152), and as `(out ? on : off) |= bit`
-         * (155). */
+         * (155).
+         * 12-25 (fable thread), whole unit, target 207 lines: the masks as
+         * int or unsigned int 209 (still two tests, the clrlwi moves to the
+         * call arguments), as signed char 213; `out ? (on |= bit) : (off |=
+         * bit);` as a statement 211; an inline taking both masks by
+         * reference 211; `*(out ? &on : &off) |= bit` through an inline
+         * 212; `else if (!out)` 209; `out == 1` 213. The target sets the
+         * first bit with a plain load into the mask register (`on = bit`),
+         * which the first `|=` on a zero mask also gives. */
         if (!self->out[0]) goto output0_off;
         on |= g_lamp0StatusBit;
         goto output0_done;
