@@ -441,8 +441,6 @@ extern "C" KeyTable g_kanaMarkTables[4];
 
 /* 0x154: card name entry keyboard (main flow +0x14). */
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
-extern "C" {
-}
 
 /* 8-aligned in the original: probably the first object of a TU */
 /* element type read off the values (all small integers), not from code */
@@ -649,10 +647,6 @@ struct SpritePairOwner;
 
 static inline int IsAsciiKeyboard() {
     return isJapanese() == 0 ? 1 : 0;
-}
-
-
-extern "C" {
 }
 
 
