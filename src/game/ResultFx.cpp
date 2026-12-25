@@ -46,7 +46,6 @@ extern void clMnPedalSprTask_Close(void *h);
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 extern const float g_pedalPromptX, g_pedalPromptY;
 }
 

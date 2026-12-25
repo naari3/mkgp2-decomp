@@ -1,5 +1,6 @@
 /* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
@@ -287,9 +288,7 @@ void Item_Tick_PumpShot(ItemObject *self)
         return;
     }
     Item_Move(self);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSpriteVia(self, &pos, &rot);
     ItemObject_TickTimers(sub->timers);
 }
 

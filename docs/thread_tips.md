@@ -7150,11 +7150,20 @@ before), then tools/fix_at_keys.py on the users and a full link:
   address for all of them. clCGameKP's three copies stay: folded, its Draw
   changes in main.dol (3 words) while the object's .text compares equal,
   so check the linked dol, not only the object.
+- 06:50Z: `RaceGame_StartWithCamera(&shadow)` (template, 7 units),
+  `Item_PlaceSpriteVia(item, &pos, &rot)` (the 13 placements
+  Item_PlaceSprite could not take: the inline writes through the caller's
+  own locals, so the frame layout stays) and `DemoScene_SeekCamera(scene,
+  time)` (7 demo units). Two tricks cover most of the "text differs"
+  failures: a member the caller reads after a call goes in by address,
+  and a local the caller keeps goes in by address instead of living in
+  the inline.
 - Not foldable: the teardown's tail `SetResourceLoadingFlag(0);
   clRom_PurgeAll(); delete g_drawManager; g_drawManager = 0;` as a
   second inline in game/RaceGameTeardown.h. Each unit's .text and section
   sizes stay, but main.dol changes (161 misplaced data keys), even with
-  the inline only defined and not called.
+  the inline only defined and not called. As a template taking
+  &g_drawManager it changes main.dol the same way once called.
 - Left: clDNStartDino's jobj inlines assert with the lbl_806DB574 strings
   of an autodata unit (a literal adds a string); mapeffect's
   JObjSetupMatrix has no assert; Draw2D's PackColor takes unsigned char;
@@ -7199,6 +7208,22 @@ registers stay as they were, 10 lines), clEnemyThink's TransformRearPoint
 DrawEffectKartFx's Chain_UpdateChildren (C, so pointer locals: `Vec *right
 = &ec[1]` first in the body leaves the same two swapped instructions). It
 helps only where the difference is the order of several cursors.
+## Score every caller of a helper at once
+
+`SoundMgr_Play` had a mark for a cursor passed into two helpers, and
+ClSound.c had three copies of the same queue removal, each fitted to its own
+callers. Searching the helper's form with the sum over all six callers as the
+score (12-25) gave one removal helper for five of them in a minute, and
+showed that the rest of the mark was in `SoundMgr_Play` itself:
+
+- a scan whose counter had to be a member of a struct passed by address is a
+  loop written straight into the function, with the function's own `i`;
+- a helper that needs its cursor from the caller may only need the plain
+  indexed loop (`for (i = 0; ...) if (g_soundQueue[i].id == ...)`).
+
+So when a helper takes a pointer to a counter or a cursor, first write its
+body into the caller and let the loops share one index.
+
 ## `!f(x)` against `f(x) == 0`, and `int` against `long`
 
 Two spellings with the same meaning that replaced a function pragma
@@ -7220,6 +7245,8 @@ Two spellings with the same meaning that replaced a function pragma
 So before keeping a pragma or a register mark, try both `int` and `s32` for
 each local, and both forms of each zero test. `tools/helpers/spell.py` does
 that and a dozen similar rewrites over a function and its helpers.
+`tools/helpers/typeclimb.py` flips the types of every name the function uses,
+members in headers included (the compile gets changed copies of the headers).
 Swept 12-25 with no change: clWarpAutoRun, clCab::Update, AmCoin_ApplyConfigBytes,
 clCSSceneCourceAdj::Update, both PCBCheck marks, KartController_Update,
 clRipple's MorphNode, clEzNamCam2, PowItem_TickActive, Terrain's height
@@ -12128,3 +12155,17 @@ declare it `__attribute__((aligned(32)))` and start its unit's split at the
 gap (RoundResult, jvsio, amsrv). For a singleton pointer followed 0x20
 later by its storage in the same unit, align the storage (CupRoundTable,
 clYokome). Check with `objdump -h` that the section says `2**5`.
+
+## Order of a unit's .rodata under `-inline deferred -rostr` (lane 1, 2026-12-25, DListUtil)
+
+Measured on DListUtil.c (GC/2.6): constants for initialised locals and
+function-local statics are made while the function is parsed (source
+order); string literals are made when the function is compiled, and with
+`-inline deferred` the file is compiled from the bottom up (the .text order),
+so literals come out in .text order; a literal inside a static inline is
+made at the first compiled use. File-scope objects come out where they are
+defined. So a pool "vectors, named strings, literals" is: initialised locals
+in the functions, the named strings defined after the last function, the
+rest as literals. A pointer into the pool passed around by hand (`messages
++ 0x3c`) was the TU's own base register: functions that touch three or more
+of these objects address them from one register anyway.

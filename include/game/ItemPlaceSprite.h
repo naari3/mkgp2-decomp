@@ -23,4 +23,13 @@ static inline void Item_PlaceSprite(ItemObject *item)
     SpriteSlot_SetTransform(&item->sprite, &pos, &rot, item->scale);
 }
 
+/* The same, through the caller's `pos` and `rot` (the ticks whose
+ * frame keeps the copies in their own locals). */
+static inline void Item_PlaceSpriteVia(ItemObject *item, Vec *pos, Vec *rot)
+{
+    *rot = item->rotation;
+    *pos = item->position;
+    SpriteSlot_SetTransform(&item->sprite, pos, rot, item->scale);
+}
+
 #endif /* GAME_ITEMPLACESPRITE_H */

@@ -66,7 +66,6 @@ float Profiler_DrawBar(int, int, int);
 int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 #include "game/OSAlloc_Game.h"
-extern PlayerData g_playerData;
 void DebugOverlay_DumpPcbState();
 void DebugOverlay_KartPhysicsForLocalPlayer();
 }
@@ -220,7 +219,6 @@ FlowDispatcher::~FlowDispatcher()
 #include "game/CreditHud.h"
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 void MetricsTable_ResetAll();
 void Sci2Card_PollAndAdvanceState();
 #include "game/BootDispatcher.h"

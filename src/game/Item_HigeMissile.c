@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemPlaceSprite.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -306,9 +307,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
         return;
     }
     Item_Move(self);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSpriteVia(self, &pos, &rot);
     if (sub->fx != 0) {
         Matrix4_Identity(m.m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m.m, m.m);

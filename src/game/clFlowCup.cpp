@@ -109,7 +109,7 @@ CupName g_cupNames[9] = {
 #include "game/SpriteGroupCreate.h"
 #include "game/PCBCheck.h"
 #include "game/clGame.h"
-extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int idx, int n);
+#include "game/PlayerDataCard.h"
 
 
 /* === clFlowCup::Update === */
@@ -119,7 +119,6 @@ struct InputManager;
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
 
-extern PlayerData g_playerData;
 const CupSide g_cupArrowPositions[8] = {
     { 52.0f, 192.0f, -130.0f, 132.0f, 192.0f, -50.0f },
     { 114.0f, 195.0f, 130.0f, 210.0f, 195.0f, 50.0f },
@@ -901,8 +900,6 @@ unsigned char clFlowCup::TickSlot(int index) {
 /* Figure flow round availability, 801C64DC: which rounds of the cup page are
  * open. Under -inline deferred it is generated last, so it comes first in
  * .text. */
-extern PlayerData g_playerData;
-#include "game/PlayerDataCard.h"
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
 typedef enum {
     FIGURE_LABEL_CUP_FIRST = 0x1EA2,

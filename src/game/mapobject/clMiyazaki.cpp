@@ -228,7 +228,6 @@ extern "C" unsigned char g_miyazakiSoundVolume, g_miyazakiViewerMenuShown;
 extern "C" bool g_miyazakiViewerDrawNormals;
 extern "C" unsigned short g_miyazakiSoundPitch;
 extern int g_characterId;
-extern PlayerData g_playerData;
 int sprintf(char *, const char *, ...);
 char *strstr(const char *,const char *);
 Menu *DbgMenu_OpenPopup(const char *,unsigned char);
@@ -1311,7 +1310,6 @@ namespace view0 {
 extern "C++" {
 extern unsigned char g_dbgMenuActive;
 extern int g_characterId;
-extern PlayerData g_playerData;
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
 void ItemUse_ResetAllKartUseSlots();
 int RankSlot_AppendOrUpdate(unsigned char,int,int,void *,unsigned char,unsigned char,int,unsigned char,float,float,int);

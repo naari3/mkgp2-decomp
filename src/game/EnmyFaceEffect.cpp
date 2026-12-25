@@ -133,33 +133,14 @@ static PalSlot sPalSlots[10];
 static unsigned char sLoaded;
 
 /* The rotation part of a face matrix from three angles. */
-static inline void RotMtx(Mtx rot, float rx, float ry, float rz) {
-    float sx = Sinf_LUT_Wrap(rx);
-    float cx = Cosf_LUT_Wrap(rx);
-    float sy = Sinf_LUT_Wrap(ry);
-    float cy = Cosf_LUT_Wrap(ry);
-    float sz = Sinf_LUT_Wrap(rz);
-    float cz = Cosf_LUT_Wrap(rz);
-    rot[1][1] = sx;
-    rot[2][2] = sx;
-    rot[2][1] = -cx;
-    rot[1][2] = cx;
-    rot[0][0] = sy;
-    rot[2][2] *= sy;
-    rot[2][0] = cy;
-    rot[0][2] = -cy;
-    rot[0][0] *= sz;
-    rot[1][1] *= sz;
-    rot[1][0] = -cz;
-    rot[0][1] = cz;
-}
+#include "game/FaceRotMtx.h"
 
 static inline void MakeMtx(Mtx out, float s, const Vec3 &p, const Vec3 &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
     PSMTXTrans(tr, p.x, p.y, p.z);
-    RotMtx(rot, r.x, r.y, r.z);
+    FaceEffect_RotMtx(rot, r.x, r.y, r.z);
     PSMTXConcat(rot, sc, out);
     PSMTXConcat(tr, out, out);
 }
@@ -169,7 +150,7 @@ static inline void MakeMtxVec(Mtx out, float s, const Vec3c &p, Vec3c &r) {
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
     PSMTXTrans(tr, p.x, p.y, p.z);
-    RotMtx(rot, r.x, r.y, r.z);
+    FaceEffect_RotMtx(rot, r.x, r.y, r.z);
     PSMTXConcat(rot, sc, out);
     PSMTXConcat(tr, out, out);
 }
@@ -178,7 +159,7 @@ static inline void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec3 &p, cons
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
-    RotMtx(rot, r.x, r.y, r.z);
+    FaceEffect_RotMtx(rot, r.x, r.y, r.z);
     PSMTXTrans(tr, p.x, p.y, p.z);
     PSMTXConcat(pivot, sc, sc);
     PSMTXConcat(rot, sc, out);

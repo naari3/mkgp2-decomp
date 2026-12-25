@@ -72,4 +72,16 @@ typedef struct BackupData {
 
 typedef char BackupData_size_check[sizeof(BackupData) == 0x6A20 ? 1 : -1];
 
+/* Backup.cpp, the owner, sees the record through the views in
+ * game/BackupShadowCopy.h (BackupRecord). */
+#ifndef GAME_BACKUP_SHADOW_COPY_H
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern BackupData g_backupData;
+#ifdef __cplusplus
+}
+#endif
+#endif
+
 #endif /* GAME_TYPES_BACKUPDATA_H */

@@ -10,10 +10,8 @@
 
 extern "C" {
 extern int g_sceneTransitionTimer;
-extern clRankLog *g_rankLog;
 extern struct clScreenEffect *g_screenEffect;
 extern clCarObject *g_carObjects[];
-extern PlayerData g_playerData;
 extern float g_raceTimeRemaining;
 extern int g_currentLap;
 extern int g_totalLaps;

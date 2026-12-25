@@ -340,10 +340,8 @@ extern int g_pendingEnding;
 #include "game/types/text_word.h"
 
 #include "game/PlayerDataProgressPrivate.h"
-extern PlayerData g_playerData;
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 extern void PlayStats_IncAllCupsCleared3rdMilestone(void);
 extern void PlayStats_IncAllCupsClearedFinalMilestone(void);
 

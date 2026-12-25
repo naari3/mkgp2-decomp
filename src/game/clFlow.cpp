@@ -139,7 +139,6 @@ C_REGION_END
 void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
 extern "C"{
-extern PlayerData g_playerData;
 void __dt__21ItemSelectChildSpriteFv(MenuWidget *, int);
 void JobRunner_Destroy();
 void CupRoundTable_Destroy();

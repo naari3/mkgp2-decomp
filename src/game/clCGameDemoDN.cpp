@@ -88,14 +88,7 @@ int clCGameDemoDN::Update() {
     }
     normal->SetAnimFrame(time);
     clNormal3D_Exec(normal);
-    {
-        clACamera *s = scene;
-        float t = time;
-        if (!(s->frame < 0.0f) && !(t < 0.0f)) {
-            s->restart = 1;
-            s->frame = t;
-        }
-    }
+    DemoScene_SeekCamera(scene, time);
     scene->Tick(-1.0f);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);

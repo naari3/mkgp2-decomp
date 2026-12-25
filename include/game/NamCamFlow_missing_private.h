@@ -34,7 +34,6 @@ static inline void NamCamTexCoord(unsigned char index) {
 
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 unsigned char IsSyncReached();
 void GX_BeginDraw();
 #include "game/G2DLoad.h"

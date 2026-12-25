@@ -10,7 +10,6 @@
 extern "C" {
 #include "game/CreditMgr.h"
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 }
 struct ItemTransform162 { float x, y, z, scale; };
 extern "C" {

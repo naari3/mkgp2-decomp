@@ -23,7 +23,6 @@
 #include "game/types/InputState.h"
 
 extern "C" {
-extern PlayerData g_playerData;
 extern void *teSingleton_clMenuInput_vtable_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 #include "game/MemoryManager_Alloc.h"

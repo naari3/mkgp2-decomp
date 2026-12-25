@@ -27,7 +27,6 @@ int AmUart_Update(void);
 unsigned short g_jvsOperatorBits[16];
 volatile unsigned short g_jvsPlayerButtons[16];
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 int g_steeringMaxRange;
 int g_steeringCenterRaw;
 int g_accelCenterRaw;

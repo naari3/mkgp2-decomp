@@ -1092,7 +1092,6 @@ struct CardCreateState {
 };
 extern "C"{
 
-extern PlayerData g_playerData;
 #include "game/MemoryManager_Alloc.h"
 #include "game/WrapInRange.h"
 
@@ -1729,7 +1728,6 @@ extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 
-extern BackupData g_backupData;
 extern unsigned char g_testModeActive;
 }
 #include "game/types/DisplayContext.h"

@@ -23,7 +23,6 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 int g_entryBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };

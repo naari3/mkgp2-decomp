@@ -56,7 +56,6 @@ const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
 class clRankLog;
 const char *get_title_name_global(clRankLog *log);
-extern clRankLog *g_rankLog;
 
 }
 
@@ -174,7 +173,6 @@ extern void PreviewModel_FreeLists(void);
 /* ---- formerly game/Scene_8015AFCC.cpp ---- */
 
 extern "C" {
-extern PlayerData g_playerData;
 void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 

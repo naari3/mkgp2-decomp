@@ -54,21 +54,9 @@ static inline struct clDrawManager *DrawMan(void)
     return g_drawManager;
 }
 
-static inline clItemBoxManager *ItemBoxMgr(void)
-{
-    if (g_itemBoxManager == 0) {
-        return 0;
-    }
-    return g_itemBoxManager;
-}
+#include "game/singleton/ItemBoxManager.h"
 
-static inline struct clScreenEffect *Transition(void)
-{
-    if (g_screenEffect == 0) {
-        return 0;
-    }
-    return g_screenEffect;
-}
+#include "game/singleton/ScreenEffect.h"
 
 #include "game/SceneDrawInline.h"
 
@@ -105,11 +93,11 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(ItemBoxMgr());
+            clItemBoxManager_Draw(ItemBoxManager_Get());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());
             self->environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(Transition(), 5);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
             self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {
                 g_taSound->Draw();
@@ -123,9 +111,9 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
                     KartItem_IsAtStartSlot(kart);
                 }
             }
-            TransitionEffect_RenderPass(Transition(), 2);
-            TransitionEffect_RenderPass(Transition(), 4);
-            TransitionEffect_RenderPass(Transition(), 6);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), 6);
             self->scene->Render();
         }
         ((HudManager *)self->hud)->DrawAll();

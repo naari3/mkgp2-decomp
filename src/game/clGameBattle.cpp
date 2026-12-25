@@ -146,7 +146,6 @@ static VSRaceRow VS_MODE[8][3][2] = {
 extern "C" {
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 extern class clCarObject *g_carObjects[4];
 extern int g_carPathIds[];
 extern int g_battleLoadDone;
@@ -173,7 +172,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "sysdolphin/baselib/lobj.h"
 #include "game/BootDispatcher.h"
 #include "sound/SoundChannels.h"
-void CourseObjectManager_Init();
+#include "game/DrawEffectPoolFns.h"
 #include "game/RaceContext.h"
 #include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(clRankLog *);
@@ -470,9 +469,8 @@ extern "C" {
 extern int g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 
-void ItemShowcase_dtor(void *, int);
+#include "game/ItemShowcase.h"
 
-#include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
 void HitMessageOverlay_Destroy();
 
@@ -574,7 +572,6 @@ extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
-extern PlayerData g_playerData;
 extern unsigned char g_pcbLinkError;
 extern unsigned char g_vsReadySent;
 extern unsigned char g_vsWaitingForReady;
@@ -613,7 +610,6 @@ void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
-#include "game/ItemShowcase.h"
 void race_result_handler(clRankLog *stats, int pos, int running);
 int CountPeersWithRole(int role);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);

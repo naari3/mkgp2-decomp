@@ -603,7 +603,6 @@ int Chara_GetIconId(int id) {
 
 #include "game/types/BackupData.h"
 #include "game/BootDispatcher.h"
-extern BackupData g_backupData;
 #include "game/SpriteGroupCreate.h"
 
 void *Course_GetTexture(int course, int kind, int lang)

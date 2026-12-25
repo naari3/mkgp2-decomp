@@ -37,7 +37,6 @@ static inline void UpdateKart(FlowPanel *kart) {
 extern "C" {
 #include "game/UISeHelpers.h"
 
-extern PlayerData g_playerData;
 void CoinCounter_Show(void *);
 
 #include "game/card_save_trigger.h"

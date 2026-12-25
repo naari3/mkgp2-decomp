@@ -1,4 +1,5 @@
 #include "game/SoundMgr_SE.h"
+#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
@@ -281,9 +282,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
         return;
     }
     Item_Move(self);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    Item_PlaceSpriteVia(self, &pos, &rot);
     ItemObject_TickTimers(sub->timers);
 }
 

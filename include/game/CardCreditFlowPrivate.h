@@ -14,7 +14,6 @@
 #include "game/types/clTimerDisp.h"
 #include "game/types/clMnCardRenew.h"
 extern "C" {
-extern PlayerData g_playerData;
 extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int g_cardRenewFadeLength;
 #include "game/clFlowItem.h"

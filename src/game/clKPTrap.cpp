@@ -44,22 +44,7 @@ unsigned char clPlaneHitManager_AddFace(class clPlaneHitManager *, const Special
 #include "game/JObjTree.h"
 
 
-static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char clean;
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    flags = jobj->flags;
-    clean = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        clean = 1;
-    }
-    if (!clean) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
+#include "game/JObjMtxDirty.h"
 
 static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
@@ -67,7 +52,7 @@ static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y) {
     }
     jobj->scale.y = y;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
-        HSD_JObjSetMtxDirty(jobj);
+        JObj_SetMtxDirtyAsserted(jobj);
     }
 }
 

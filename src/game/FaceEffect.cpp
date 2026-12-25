@@ -30,7 +30,6 @@ void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
 }
 
 #include "game/types/PlayerData.h"
-extern "C" PlayerData g_playerData;
 
 #include "game/types/ResCtrl.h"
 
@@ -152,26 +151,7 @@ static inline unsigned char TestBits(ItemEffectBus *st, unsigned long long mask)
     return hit;
 }
 
-static inline void RotMtx(Mtx rot, float rx, float ry, float rz) {
-    float sx = Sinf_LUT_Wrap(rx);
-    float cx = Cosf_LUT_Wrap(rx);
-    float sy = Sinf_LUT_Wrap(ry);
-    float cy = Cosf_LUT_Wrap(ry);
-    float sz = Sinf_LUT_Wrap(rz);
-    float cz = Cosf_LUT_Wrap(rz);
-    rot[1][1] = sx;
-    rot[2][2] = sx;
-    rot[2][1] = -cx;
-    rot[1][2] = cx;
-    rot[0][0] = sy;
-    rot[2][2] *= sy;
-    rot[2][0] = cy;
-    rot[0][2] = -cy;
-    rot[0][0] *= sz;
-    rot[1][1] *= sz;
-    rot[1][0] = -cz;
-    rot[0][1] = cz;
-}
+#include "game/FaceRotMtx.h"
 
 static inline unsigned char IsSlotActive(int slot) {
     unsigned char r;
@@ -619,7 +599,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             Mtx m, s;
             PSMTXIdentity(m);
             PSMTXIdentity(s);
-            RotMtx(m, 0.0f, 0.0f, penRot);
+            FaceEffect_RotMtx(m, 0.0f, 0.0f, penRot);
             Vec3 v = {0.0f, 0.0f, -3.0f};
             v.x = penX;
             v.y = penY;

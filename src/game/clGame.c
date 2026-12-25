@@ -4440,7 +4440,6 @@ extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAcceler
 extern unsigned char g_playConfirmed, g_attractKind13Seen, g_gameOverReturned;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 }
 
 

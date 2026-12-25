@@ -14,7 +14,6 @@ C_REGION_BEGIN
 #include "triforce/coin_config.h"
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 int g_creditQueriedSlot; /* last queried slot */
 int g_creditActiveSlot; /* active slot */
 unsigned char g_testModeActive; /* polling disabled */

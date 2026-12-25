@@ -49,7 +49,6 @@ extern CardTextLine g_steerCheckerLines[][2];
 extern CardTextLine g_buttonCheckerLines[][2];
 extern const CardTextLine g_cameraCheckerTexts[8];
 extern const char *const g_printerCheckerTexts[26];
-extern BackupData g_backupData;
 extern const char kMsgChecking[];
 extern const char  g_cameraCheckTimeoutMsg[], g_cameraCheckRetryMsg[], g_printerFontTransferMsg[], g_printerJobMsgs[];
 extern const char g_printerCheckerMsgs[], g_printerCleaningMsg[], g_printerCleaningErrorMsg[], g_printerExecModeErrorMsg[], lbl_80312F5C[];

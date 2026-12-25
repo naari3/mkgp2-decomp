@@ -22,7 +22,6 @@
 #include "game/types/InputState.h"
 
 extern "C" {
-extern PlayerData g_playerData;
 #include "game/clGame.h"
 extern int g_cardMode;
 void card_force_backup_now(void);

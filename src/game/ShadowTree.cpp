@@ -39,8 +39,7 @@ extern "C" {
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec3f *, float *);
-HSD_JObj *HSD_JObjAlloc(void);
-void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
+#include "game/ShadowTree_private.h"
 }
 
 struct Proxy {
@@ -94,7 +93,6 @@ static inline HSD_DObj *DObjNext(HSD_DObj *d) {
 
 extern "C" {
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
-void ShadowTree_Free(HSD_JObj *, unsigned char);
 }
 
 
@@ -266,7 +264,6 @@ extern "C" {
 
 /* ---- ShadowTree.c ---- */
 /* ---- ShadowTreeFree.c ---- */
-#include "game/ShadowTree_private.h"
 static inline void FreeJoint(HSD_JObj *j) {
     if (j) {
         int has_dobj;

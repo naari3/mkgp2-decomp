@@ -54,9 +54,7 @@ int rand(void);
 #include "game/SpriteGroupCreate.h"
 #include "game/MemoryManager_Alloc.h"
 
-extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 #include "game/clGame.h"
 extern u8 g_confirmFlag;
 

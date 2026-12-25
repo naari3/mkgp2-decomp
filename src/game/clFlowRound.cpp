@@ -37,7 +37,6 @@ extern "C" {
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
 #include "game/clGame.h"
-extern PlayerData g_playerData;
 #include "game/CourseUiTables.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/MenuInputEnable.h"

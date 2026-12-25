@@ -19,7 +19,6 @@ struct InputManager;
 #include "game/Backup.h"
 
 #include "game/types/BackupData.h"
-extern BackupData g_backupData;
 /* g_jvsOperatorBits: the operator inputs; 4 = steering, 5 = accel, 6 = brake. */
 #include "game/clInputJAMMA.h"
 }

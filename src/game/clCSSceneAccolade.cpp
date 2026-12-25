@@ -78,7 +78,6 @@ int has_title_changed(void);
 extern long g_ccClass;
 extern int g_roundIndex;
 #include "game/clFlow.h"
-extern PlayerData g_playerData;
 
 }
 
