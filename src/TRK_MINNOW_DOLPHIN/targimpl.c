@@ -67,7 +67,7 @@ u128 TRKvalue128_temp;
 
 void __TRK_set_MSR(register u32 msr);
 u32 __TRK_get_MSR();
-void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 param_4, register u32 param_5);
+void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 destMsr, register u32 srcMsr);
 
 /**
  * @note Address: 0x800BF790
@@ -157,9 +157,9 @@ DSError TRKValidMemory32(const void* addr, size_t length, ValidMemoryOptions rea
 DSError TRKTargetAccessMemory(void* data, u32 start, size_t* length, MemoryAccessOptions accessOptions, BOOL read)
 {
 	DSError error;
-	u32 uVar5;
+	u32 hostMsr;
 	void* addr;
-	u32 param4;
+	u32 targetMsr;
 	TRKExceptionStatus tempExceptionStatus = gTRKExceptionStatus;
 	gTRKExceptionStatus.exceptionDetected  = FALSE;
 
@@ -169,13 +169,13 @@ DSError TRKTargetAccessMemory(void* data, u32 start, size_t* length, MemoryAcces
 	if (error != DS_NoError) {
 		*length = 0;
 	} else {
-		uVar5  = __TRK_get_MSR();
-		param4 = uVar5 | gTRKCPUState.Extended1.MSR & 0x10;
+		hostMsr  = __TRK_get_MSR();
+		targetMsr = hostMsr | gTRKCPUState.Extended1.MSR & 0x10;
 
 		if (read) {
-			TRK_ppc_memcpy(data, addr, *length, uVar5, param4);
+			TRK_ppc_memcpy(data, addr, *length, hostMsr, targetMsr);
 		} else {
-			TRK_ppc_memcpy(addr, data, *length, param4, uVar5);
+			TRK_ppc_memcpy(addr, data, *length, targetMsr, hostMsr);
 			TRK_flush_cache((u32)addr, *length);
 			if ((void*)start != addr) {
 				TRK_flush_cache(start, *length);
