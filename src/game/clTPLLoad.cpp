@@ -32,13 +32,13 @@ clTPLexp::~clTPLexp() {
 /* Deferred code generation: the functions are in reverse address order. */
 static float InvSize(unsigned short n);
 clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
-    data=0;
+    textures=0;
     int i;
     TEXPalette *pal=palette;
     int num=count;
     TPLTexture *out;
-    data=(TPLTexture *)AllocArray(num*sizeof(TPLTexture));
-    out=data;
+    textures=(TPLTexture *)AllocArray(num*sizeof(TPLTexture));
+    out=textures;
     for(i=0;i<num;i++,out++) {
         TEXDescriptor *entry=TEXGetPaletteEntry(pal,i);
         if(entry->clut) TEXBindPaletteEntry_CI(pal,&out->texObj,&out->tlutObj,0,i);
@@ -68,9 +68,9 @@ static float InvSize(unsigned short n) {
 }
 
 clTPLLoad::~clTPLLoad() {
-    if (data != 0) {
-        delete[] data;
-        data = 0;
+    if (textures != 0) {
+        delete[] textures;
+        textures = 0;
     }
 }
 
