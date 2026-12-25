@@ -232,16 +232,16 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
     }
     Item_DecayVelocityScalar(item, 3.0f);
     switch (item->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
         break;
     }

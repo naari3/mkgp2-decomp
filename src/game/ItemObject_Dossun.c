@@ -46,7 +46,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->mode != 9) {
+        if (self->mode != ITEM_REACT_FELL) {
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
         } else {
             w->groundY = self->position.y - 60.0f;
@@ -54,18 +54,18 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
         self->step++;
     case ITEM_STEP_RUN:
         switch (self->mode) {
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             self->step++;
             self->subStep = 0;
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             if (self->position.y < w->groundY) {
                 self->step++;
                 self->subStep = 0;
             }
             break;
-        case 0:
-        case 5:
+        case ITEM_REACT_HIT_KART:
+        case ITEM_REACT_TIMEOUT:
             if (60.0f + w->groundY < self->position.y) {
                 self->step++;
                 self->subStep = 0;
@@ -76,7 +76,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
     case 2:
         switch (self->subStep) {
         case 0:
-            if (self->mode == 4) {
+            if (self->mode == ITEM_REACT_ITEM_HIT) {
                 if (1.570796f < FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_ToYaw(&self->velocity) - self->rotation.y))) {
                     w->u18.spinDir = -1.0f;
                 } else {
@@ -84,16 +84,16 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
                 }
             }
             switch (self->mode) {
-            case 4:
+            case ITEM_REACT_ITEM_HIT:
                 w->timers[0] = 10;
                 break;
-            case 9:
+            case ITEM_REACT_FELL:
                 w->timers[0] = 0;
                 break;
-            case 0:
+            case ITEM_REACT_HIT_KART:
                 w->timers[0] = 0;
                 break;
-            case 5:
+            case ITEM_REACT_TIMEOUT:
                 w->timers[0] = 0;
                 break;
             }
@@ -113,30 +113,30 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
     }
     Item_DecayVelocityScalar(self, 5.0f);
     switch (self->mode) {
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->velocity.y += -0.1f;
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->velocity.y += -0.5f;
         break;
-    case 0:
+    case ITEM_REACT_HIT_KART:
         self->velocity.y += 0.1f;
         break;
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         self->velocity.y += 0.1f;
         break;
     }
     switch (self->mode) {
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(0.034906577f * w->u18.spinDir + self->rotation.x);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
         break;
-    case 0:
+    case ITEM_REACT_HIT_KART:
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
         break;
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
         break;
     }
@@ -447,19 +447,19 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             Dossun_State2_Drop(self, w);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             Dossun_State2_Drop(self, w);
             break;
-        case 0:
+        case ITEM_REACT_HIT_KART:
             Dossun_State2_Drop(self, w);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             Dossun_State2_Drop(self, w);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             Dossun_TetherToKart(self, w);
             break;
         }

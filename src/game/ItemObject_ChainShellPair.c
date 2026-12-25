@@ -462,22 +462,22 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 0:
+        case ITEM_REACT_HIT_KART:
             ItemObject_ChainShell_BoundOrbit_Sub(self, sub);
             break;
-        case 3:
+        case ITEM_REACT_TETHER:
             ChainShell_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             ChainShell_FallAndFade(self, sub);
             break;
-        case 6:
+        case ITEM_REACT_PUSHED:
             ChainShell_OrbitBack(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             ChainShell_FallAndFade(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             ChainShell_FallAndFade(self, sub);
             break;
         }
