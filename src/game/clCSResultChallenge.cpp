@@ -457,7 +457,7 @@ inline void HudResSet::AnimExtra() {
             unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
             SetColor(8, 11, color);
         } else if (timer >= 90) {
-            state = 3;
+            state = HUD_RESULT;
             timer = 0;
         }
     }
@@ -488,7 +488,7 @@ inline void HudResSet::AnimResult() {
             unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
             SetColor(3, 5, color);
         } else if (timer >= 90) {
-            state = 4;
+            state = HUD_FINISH;
             timer = 0;
         }
     }
@@ -496,15 +496,15 @@ inline void HudResSet::AnimResult() {
 
 inline void HudResSet::Update() {
     switch (state) {
-    case 0:
+    case HUD_OPEN:
         if (timer <= 15) {
             HudTail_SetScale(this, 1.0f, timer / 15.0f);
         } else if (timer >= 45) {
-            state = 1;
+            state = HUD_TEXT_IN;
             timer = 0;
         }
         break;
-    case 1:
+    case HUD_TEXT_IN:
         if (timer <= 20) {
             int a = (int)(255.0f * (timer / 20.0f));
             unsigned int color = HudColor_SetAlpha(0xFFFFFF00u, a);
@@ -513,29 +513,29 @@ inline void HudResSet::Update() {
             }
             res[0].SetColor(color);
         } else if (timer >= 80) {
-            state = 2;
+            state = HUD_EXTRA;
             timer = 0;
             if (skipCheck == 0) {
-                state = 3;
+                state = HUD_RESULT;
             }
         }
         break;
-    case 2:
+    case HUD_EXTRA:
         AnimExtra();
         break;
-    case 3:
+    case HUD_RESULT:
         AnimResult();
         break;
-    case 4: {
+    case HUD_FINISH: {
         clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
         if (!(in->GetAccelerator() >= 0.7f)) {
             in->IsPressed(0x2000);
         }
-        state = 5;
+        state = HUD_DONE;
         timer = 0;
         break;
     }
-    case 5:
+    case HUD_DONE:
         return;
     }
     timer++;
@@ -543,7 +543,7 @@ inline void HudResSet::Update() {
 
 void clCSResultChallenge::TickHud() {
     this->step.p->Update();
-    if (this->step.p->state == 5) {
+    if (this->step.p->state == HudResState::HUD_DONE) {
         this->t = 0.0f;
         this->state = STATE_EXIT_WAIT;
     }
