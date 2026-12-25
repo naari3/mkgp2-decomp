@@ -309,8 +309,7 @@ extern void __ct__15CollisionObjectFii(void *, int, int);
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
 extern double sin(double x);
-extern void HSD_TObjSetReflectionOffset(float x, float y);
-extern void HSD_TObjClearReflectionOffset();
+#include "sysdolphin/baselib/tobj.h"
 extern void HSD_FObjForceLinearInterp(int);
 extern void HSD_MtxGetRotation(void *, void *);
 extern float HSD_Randf(void);

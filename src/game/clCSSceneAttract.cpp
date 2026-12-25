@@ -180,8 +180,7 @@ void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
 void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
-void HSD_TObjSetReflectionOffset(float u, float v);
-void HSD_TObjClearReflectionOffset(void);
+#include "sysdolphin/baselib/tobj.h"
 int CObj_GetInterest(clCamera *cam, void *out);
 int CObj_GetEyePosition(clCamera *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
