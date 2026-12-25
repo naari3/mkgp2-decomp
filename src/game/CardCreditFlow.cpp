@@ -191,8 +191,8 @@ void clMnCardRenew::Update() {
     int oldState=this->state;
     if(oldState!=1 && oldState!=9) {
         if(pressed) this->inputDelay=10;
-        if(this->inputDelay>0) { --this->inputDelay; PcbLink_GetInstance()->SetLamp0(4); }
-        else PcbLink_GetInstance()->SetLamp0(1);
+        if(this->inputDelay>0) { --this->inputDelay; clButtonLamp_GetInstance()->SetLamp0(4); }
+        else clButtonLamp_GetInstance()->SetLamp0(1);
     }
     switch(oldState) {
     case 0:
@@ -210,7 +210,7 @@ void clMnCardRenew::Update() {
         break;
     case 1:
         if(this->text->state==0) {
-            if(pressed) PcbLink_GetInstance()->SetLamp0(0); else PcbLink_GetInstance()->SetLamp0(1);
+            if(pressed) clButtonLamp_GetInstance()->SetLamp0(0); else clButtonLamp_GetInstance()->SetLamp0(1);
             this->fader->Step();
             if(this->fader->Done() || pressed) {
                 if(Sci2Card_GetReceiptTestFlag()) {
@@ -224,7 +224,7 @@ void clMnCardRenew::Update() {
         } break;
     case 2:
         if(this->text->state==0) {
-            if(pressed) PcbLink_GetInstance()->SetLamp0(0); else PcbLink_GetInstance()->SetLamp0(1);
+            if(pressed) clButtonLamp_GetInstance()->SetLamp0(0); else clButtonLamp_GetInstance()->SetLamp0(1);
             this->fader->Step();
             if(this->delay!=0) --this->delay;
             else if(this->fader->Done() || pressed) {
@@ -261,7 +261,7 @@ void clMnCardRenew::Update() {
     case 6: SelectNo(); break;
     case 7: SelectYes(); break;
     case 8: if(this->prompt->done==1) this->state=5; break;
-    case 9: DebugPrintf("%s SCN_EJECT\n","MnCardRenew.cpp"); PcbLink_GetInstance()->SetLamp0(0); Eject(); break;
+    case 9: DebugPrintf("%s SCN_EJECT\n","MnCardRenew.cpp"); clButtonLamp_GetInstance()->SetLamp0(0); Eject(); break;
     case 10: DebugPrintf("%s SCN_CREATE\n","MnCardRenew.cpp"); Create(); break;
     case 11:
         DebugPrintf("%s SCN_FINISH\n","MnCardRenew.cpp");

@@ -82,12 +82,12 @@ void SpriteHandle_RecomputeCull(int sprite);
 #include "game/singleton/RankLog.h"
 
 static inline void SetPcbMode(int mode) {
-    clButtonLamp *m = PcbLink_GetInstance();
+    clButtonLamp *m = clButtonLamp_GetInstance();
     m->mode[0] = mode;
 }
 
 static inline void SetPcbSub(int sub) {
-    clButtonLamp *m = PcbLink_GetInstance();
+    clButtonLamp *m = clButtonLamp_GetInstance();
     m->mode[1] = sub;
 }
 

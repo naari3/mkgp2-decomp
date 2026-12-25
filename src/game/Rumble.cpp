@@ -55,9 +55,9 @@ extern "C" {
 }
 static inline void RumbleApply(RumbleState *r) {
     if (r->useJvs) {
-        PcbLink_GetInstance()->SetLamp0(r->out[0]);
-        PcbLink_GetInstance()->SetLamp1(r->out[1]);
-        StatusOutput_Update(PcbLink_GetInstance());
+        clButtonLamp_GetInstance()->SetLamp0(r->out[0]);
+        clButtonLamp_GetInstance()->SetLamp1(r->out[1]);
+        StatusOutput_Update(clButtonLamp_GetInstance());
     } else {
         unsigned char on = 0, off = 0;
         if (r->out[0]) on |= 4;

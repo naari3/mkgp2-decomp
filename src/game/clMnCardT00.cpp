@@ -109,10 +109,10 @@ void clMnCardT00::PrintCard() {
     int sel;
 
     if (state != 0 && state != 1) {
-        clButtonLamp *m = PcbLink_GetInstance();
+        clButtonLamp *m = clButtonLamp_GetInstance();
         m->mode[0] = 0;
     } else {
-        clButtonLamp *m = PcbLink_GetInstance();
+        clButtonLamp *m = clButtonLamp_GetInstance();
         m->mode[0] = 4;
     }
 
@@ -243,9 +243,9 @@ void clMnCardT00::Update() {
         if (input->IsPressed(g_mnProceedButtons)) this->flash = 10;
         if (this->flash > 0) {
             this->flash--;
-            clButtonLamp *m = PcbLink_GetInstance();
+            clButtonLamp *m = clButtonLamp_GetInstance();
             m->mode[0] = 4;
-        } else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
+        } else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 1; }
     }
     switch (state) {
     case -1: break;
@@ -337,8 +337,8 @@ void clMnCardT00::Update() {
         }
         break;
     case 7:
-        if (MsgPopup_GetCurrent() == -1) { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 4; }
-        else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 0; }
+        if (MsgPopup_GetCurrent() == -1) { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 4; }
+        else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 0; }
         this->reading = 1;
         card_send_read_cmd_init();
         this->state = 8;

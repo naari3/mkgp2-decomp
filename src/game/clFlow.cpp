@@ -277,7 +277,7 @@ clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
     delete g_pInputState;
     g_pInputState = 0;
-    PcbLink_Destroy();
+    clButtonLamp_Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     ProcessSystemTick(0);
@@ -363,8 +363,8 @@ clFlow::clFlow() {
     g_continueAsBattleGuest = 0;
     g_continueAfterGpClear = 0;
     FlowCoinDisplay_Show(0);
-    PcbLink_GetInstance()->SetEnabled(1);
-    PcbLink_GetInstance()->SetStatus(1);
+    clButtonLamp_GetInstance()->SetEnabled(1);
+    clButtonLamp_GetInstance()->SetStatus(1);
 }
 
 /* ==== game/fn_801B9740.cpp (0x801b9740) ==== */
@@ -430,7 +430,7 @@ clFlow::~clFlow() {
     }
     delete g_pInputState;
     g_pInputState = 0;
-    PcbLink_Destroy();
+    clButtonLamp_Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
@@ -472,7 +472,7 @@ int clFlow::Update() {
     if (MenuInput_Get()) CGameCoin_ProcessInput(MenuInput_Get());
     SprSlot_ClearAll();
     CardSession_Step();
-    StatusOutput_Update(PcbLink_GetInstance());
+    StatusOutput_Update(clButtonLamp_GetInstance());
     int next = -1;
     if (child) next = child->Update();
     if (next != -1) {

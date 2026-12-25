@@ -102,7 +102,7 @@ clMnCardT01::~clMnCardT01() {
     CreditMgr_SetActiveSlot(0);
     CreditHud_SetActiveSlot(0);
     {
-        clButtonLamp *mgr = PcbLink_GetInstance();
+        clButtonLamp *mgr = clButtonLamp_GetInstance();
         mgr->mode[0] = 0;
     }
 }
@@ -197,9 +197,9 @@ void clMnCardT01::Update() {
     if (input->held == 1) this->lightTimer = 10;
     if (this->lightTimer > 0) {
         this->lightTimer--;
-        clButtonLamp *m = PcbLink_GetInstance();
+        clButtonLamp *m = clButtonLamp_GetInstance();
         m->mode[0] = 4;
-    } else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
+    } else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 1; }
     switch (this->state) {
     case -1: break;
     case 0:

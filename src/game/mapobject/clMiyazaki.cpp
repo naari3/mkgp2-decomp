@@ -93,7 +93,7 @@ Menu *DbgMenu_Push(const char *);
 void DbgMenu_SetCallback(Menu *, void *);
 void DbgMenu_AddItem(Menu *, const char *);
 void clMiyazaki_MenuCallback();
-ConsoleDisplay *PcbLink_GetInstance();
+ConsoleDisplay *clButtonLamp_GetInstance();
 }
 
 }
@@ -120,12 +120,12 @@ clMiyazaki::clMiyazaki() {
         if (MenuInput_Get()!=0) {
             MenuInput_SetEnabled(1);
         }
-        create_view::PcbLink_GetInstance()->Enable();
+        create_view::clButtonLamp_GetInstance()->Enable();
     }
 
 namespace view11 {
 extern "C++" {
-void PcbLink_Destroy(void);
+void clButtonLamp_Destroy(void);
 void DbgMenu_CloseAll(void);
 void DbgConsole_Free(void);
 
@@ -135,7 +135,7 @@ void MemoryManager_TimedFree(void *p);
 }
 clMiyazaki::~clMiyazaki() {
     using namespace view11;
-    view11::PcbLink_Destroy();
+    view11::clButtonLamp_Destroy();
     if (g_miyazakiScene != 0) {
         g_miyazakiScene->Destroy();
         g_miyazakiScene = 0;
@@ -156,7 +156,7 @@ clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 extern unsigned char g_dbgMenuActive;
 void clMnLabelManager_Free();
 void clMnLabelManager_Update();
-void *PcbLink_GetInstance();
+void *clButtonLamp_GetInstance();
 void StatusOutput_Update(void *);
 void clCSSceneAttract_DebugPrint();
 void DbgMenu_Update();
@@ -183,7 +183,7 @@ int clMiyazaki::Update() {
         } else {
             view10::clMnLabelManager_Update();
             g_miyazakiScene->Update();
-            view10::StatusOutput_Update(view10::PcbLink_GetInstance());
+            view10::StatusOutput_Update(view10::clButtonLamp_GetInstance());
         }
         view10::clCSSceneAttract_DebugPrint();
     } else {
