@@ -20,7 +20,7 @@ extern void DEMOPuts(int x, int y, int color, const char *text);
 extern clSceneInterface *clCSSceneEnding_Create(int arg);
 #include "game/SpriteHandle.h"
 #include "game/clMenuInput.h"
-extern InputState *g_pInputState;
+#include "game/MenuInput.h"
 #include "game/clGame.h"
 }
 

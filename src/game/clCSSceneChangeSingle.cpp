@@ -16,7 +16,6 @@ void operator delete(void *p) throw();
 extern "C" {
 #include "game/FlowPanel.h"
 #include "game/clGame.h"
-extern InputState *g_pInputState;
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
 }

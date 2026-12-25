@@ -17,7 +17,6 @@ extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 #include "game/types/clFlowFigure.h"
 
 extern "C" {
-extern InputState *g_pInputState;
 extern int g_figurePeerAnimIds[];
 #include "game/PCBCheck.h"
 #include "game/CreditMgr.h"

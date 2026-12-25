@@ -2,12 +2,11 @@
 #include "game/StrPcbDevice.h"
 #include "game/singleton.h"
 
-#include "game/types/InputState.h"
+#include "game/MenuInput.h"
 
 #include "game/types/clJobRunner.h"
 
 extern "C" {
-extern InputState *g_pInputState;
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 extern unsigned char g_flowTitleActive;
@@ -46,7 +45,6 @@ clJobRunner *clAttract_Create(void);
 
 #include "game/types/clFlowTitle.h"
 #include "game/SpriteHandle.h"
-#include "game/MenuInput.h"
 
 clFlowTitle::clFlowTitle() {
     g_flowTitleActive = 1;
