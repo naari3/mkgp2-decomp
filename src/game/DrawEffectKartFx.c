@@ -209,7 +209,7 @@ static inline void CoinJumpFx_UpdateParticleGrid_ByValue(void *fx, Vec pos, floa
 
 
 
-extern CameraView g_drawEffectCamera;
+extern CameraView g_drawEffectCamera; /* game/DrawEffectPool.h declares it too, but with that header this unit builds a different image */
 
 
 
@@ -323,7 +323,7 @@ extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 
 
-extern void DrawEffect_NoopUpdate(DrawEffect *self);
+extern void DrawEffect_NoopUpdate(DrawEffect *self); /* game/DrawEffectPool.h: see g_drawEffectCamera */
 
 
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
@@ -409,7 +409,6 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
 
 typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } BurnChildCursor;
 
-extern int g_gameMode, g_kartVariant, g_cupId;
 
 
 
