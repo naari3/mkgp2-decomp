@@ -3174,3 +3174,4 @@ callers stay void *.
 2026-12-25 (lane 1): src/game/clCSOrgKartModel.cpp: 2 file(s) include game/clCSOrgKartModel.h instead of their own copies of its functions' declarations (clFlowChara.cpp, csSceneCoinMilage.cpp).
 2026-12-25 (lane 1): src/sysdolphin/baselib/random.c: 2 file(s) include sysdolphin/baselib/random.h instead of their own copies of its functions' declarations (car.cpp, clItemBox.cpp).
 2026-12-25 (lane 1): src/sysdolphin/baselib/mobj.c: 1 file(s) include sysdolphin/baselib/mobj.h instead of their own copies of its functions' declarations (clSea.cpp).
+2026-12-25 (lane 1): src/game/ShellPile.c: 2 file(s) include game/ShellPile.h instead of their own copies of its functions' declarations (EggItem.c, GabyouItemUpdate.cpp).

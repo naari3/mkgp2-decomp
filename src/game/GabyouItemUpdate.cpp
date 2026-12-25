@@ -260,7 +260,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 /* ---- GabyouItemUpdate.cpp ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 extern "C" {
-void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
+#include "game/ShellPile.h"
 
 void GabyouItem_Update(ItemObject *item)
 {

@@ -38,7 +38,7 @@ extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 struct ItemWorkCommon;
-extern void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
+#include "game/ShellPile.h"
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
