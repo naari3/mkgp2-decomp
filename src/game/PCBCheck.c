@@ -262,7 +262,11 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
  * the addi. All 120 declaration orders of slot, base, candidate, i and
  * recover give that; base initialised at its declaration hoists the load
  * above the check, base in a block after the check is 97 lines, the loop
- * stepping slot from base 89, no base at all 183. */
+ * stepping slot from base 89, no base at all 183.
+ * 12-25 (fable thread), 850 more forms, the same pair at best: base from a
+ * getter, in the for initialiser, as a pointer to the array or a void *, the
+ * slot through an inline taking base or the index. PCBCheck_ResetLinks(-1)
+ * in place of PCBCheck_ResetAll is 257, or 159 with ResetAll on the global. */
 #pragma push
 #pragma opt_dead_assignments off
 int PCBCheck_ProcessLinks(void)
@@ -698,7 +702,7 @@ int PCBComm_ComputeSyncState(void)
     }
     if ((int)out->scene == 26 && out->commonItem == -1) {
         CardPointers cards = { 0, 0, 0, 0 };
-        u8 usedCharacters[13];
+        u8 usedCharacters[CHARA_COUNT];
         CardRow* card = (CardRow *)g_pcbCardSnapshots;
         firstPeer = g_pcbLinkSlots;
         peer = firstPeer;
@@ -720,10 +724,10 @@ int PCBComm_ComputeSyncState(void)
             }
         }
         characterCount = 0;
-        for (i = 0; i < 13; ++i) usedCharacters[i] = 0;
+        for (i = 0; i < CHARA_COUNT; ++i) usedCharacters[i] = 0;
         MarkUsedCharacters(firstPeer, usedCharacters, g_localPcbRole);
         do {
-            int character = rand() % 13;
+            int character = rand() % CHARA_COUNT;
             if (usedCharacters[character] == 0) {
                 usedCharacters[character] = 1;
                 out->randomCharacter[characterCount++] = character;

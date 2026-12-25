@@ -21,38 +21,6 @@ extern "C" {
 
 #include "game/types/TDrawEntry.h"
 
-/* descriptor passed to InitEntry */
-typedef struct TDrawDesc {
-    unsigned char pad0[8];
-    unsigned short mode;  /* 0x08 */
-    unsigned short p0A;   /* 0x0A */
-    unsigned char r;      /* 0x0C */
-    unsigned char g;      /* 0x0D */
-    unsigned char b;      /* 0x0E */
-    unsigned char a;      /* 0x0F */
-    TDrawVecBlk *vecA;    /* 0x10 */
-    TDrawVecBlk *vecB;    /* 0x14 */
-    void *variant;        /* 0x18 */
-} TDrawDesc;
-
-typedef struct TDrawCase1 {
-    float f0;             /* 0x0 */
-} TDrawCase1;
-
-typedef struct TDrawCase2 {
-    float f0;             /* 0x0 */
-    float f1;             /* 0x4 */
-    unsigned int u2;      /* 0x8 */
-} TDrawCase2;
-
-typedef struct TDrawCase3 {
-    float f0;             /* 0x00 */
-    unsigned int u1;      /* 0x04 */
-    float f2;             /* 0x08 */
-    float f3;             /* 0x0C */
-    unsigned int u4;      /* 0x10 */
-} TDrawCase3;
-
 /* slot table row (0x14 bytes) */
 #include "game/types/TDrawSlot.h"
 
@@ -69,67 +37,70 @@ extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(TDrawObj *);
 
 
-int TransparentDraw_InitEntry(TDrawEntry *self, TDrawDesc *desc) {
+/* Light types (HSD LOBJ_TYPE_MASK). */
+enum { TDRAW_LIGHT_INFINITE = 1, TDRAW_LIGHT_POINT = 2, TDRAW_LIGHT_SPOT = 3 };
+
+int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
     if (self->handle != 0) {
         return 0;
     }
 
-    self->p04 = 0;
-    self->p08 = 0;
-    self->mode = desc->mode;
-    self->p0E = desc->p0A;
-    self->r = desc->r;
-    self->g = desc->g;
-    self->b = desc->b;
-    self->a = desc->a;
+    self->desc.class_name = 0;
+    self->desc.next = 0;
+    self->desc.flags = desc->flags;
+    self->desc.attnflags = desc->attnflags;
+    self->desc.color[0] = desc->color[0];
+    self->desc.color[1] = desc->color[1];
+    self->desc.color[2] = desc->color[2];
+    self->desc.color[3] = desc->color[3];
 
-    if (desc->vecA != 0) {
-        self->vecA = &self->blkA;
-        self->blkA.head = 0;
-        self->blkA.x = desc->vecA->x;
-        self->blkA.y = desc->vecA->y;
-        self->blkA.z = desc->vecA->z;
-        self->blkA.tail = 0;
+    if (desc->position != 0) {
+        self->desc.position = &self->position;
+        self->position.class_name = 0;
+        self->position.pos[0] = desc->position->pos[0];
+        self->position.pos[1] = desc->position->pos[1];
+        self->position.pos[2] = desc->position->pos[2];
+        self->position.robjdesc = 0;
     } else {
-        self->vecA = 0;
+        self->desc.position = 0;
     }
 
-    if (desc->vecB != 0) {
-        self->vecB = &self->blkB;
-        self->blkB.head = 0;
-        self->blkB.x = desc->vecB->x;
-        self->blkB.y = desc->vecB->y;
-        self->blkB.z = desc->vecB->z;
-        self->blkB.tail = 0;
+    if (desc->interest != 0) {
+        self->desc.interest = &self->interest;
+        self->interest.class_name = 0;
+        self->interest.pos[0] = desc->interest->pos[0];
+        self->interest.pos[1] = desc->interest->pos[1];
+        self->interest.pos[2] = desc->interest->pos[2];
+        self->interest.robjdesc = 0;
     } else {
-        self->vecB = 0;
+        self->desc.interest = 0;
     }
 
-    switch (self->mode & 3) {
-    case 1:
-        self->variant = &self->c1_value;
-        self->c1_value = ((TDrawCase1 *)desc->variant)->f0;
+    switch (self->desc.flags & 3) {
+    case TDRAW_LIGHT_INFINITE:
+        self->desc.u = &self->shininess;
+        self->shininess = *(float *)desc->u;
         break;
-    case 2:
-        self->variant = &self->c2_f0;
-        self->c2_f0 = ((TDrawCase2 *)desc->variant)->f0;
-        self->c2_f1 = ((TDrawCase2 *)desc->variant)->f1;
-        self->c2_u2 = ((TDrawCase2 *)desc->variant)->u2;
+    case TDRAW_LIGHT_POINT:
+        self->desc.u = &self->point;
+        self->point.ref_br = ((BuiltinLightPointDesc *)desc->u)->ref_br;
+        self->point.ref_dist = ((BuiltinLightPointDesc *)desc->u)->ref_dist;
+        self->point.dist_func = ((BuiltinLightPointDesc *)desc->u)->dist_func;
         break;
-    case 3:
-        self->variant = &self->c3_f0;
-        self->c3_f0 = ((TDrawCase3 *)desc->variant)->f0;
-        self->c3_u1 = ((TDrawCase3 *)desc->variant)->u1;
-        self->c3_f2 = ((TDrawCase3 *)desc->variant)->f2;
-        self->c3_f3 = ((TDrawCase3 *)desc->variant)->f3;
-        self->c3_u4 = ((TDrawCase3 *)desc->variant)->u4;
+    case TDRAW_LIGHT_SPOT:
+        self->desc.u = &self->spot;
+        self->spot.cutoff = ((BuiltinLightSpotDesc *)desc->u)->cutoff;
+        self->spot.spot_func = ((BuiltinLightSpotDesc *)desc->u)->spot_func;
+        self->spot.ref_br = ((BuiltinLightSpotDesc *)desc->u)->ref_br;
+        self->spot.ref_dist = ((BuiltinLightSpotDesc *)desc->u)->ref_dist;
+        self->spot.dist_func = ((BuiltinLightSpotDesc *)desc->u)->dist_func;
         break;
     default:
-        self->variant = 0;
+        self->desc.u = 0;
         break;
     }
 
-    self->handle = HSD_LObjLoadDesc(&self->p04);
+    self->handle = HSD_LObjLoadDesc(&self->desc);
     return 1;
 }
 
@@ -179,17 +150,17 @@ extern "C" {
 
 extern "C++" TDrawEntry::TDrawEntry() {
     handle = 0;
-    p04 = 0;
-    p08 = 0;
-    mode = 0xD;
-    p0E = 0;
-    r = 0x7F;
-    g = 0x7F;
-    b = 0x7F;
-    a = 0;
-    vecA = 0;
-    vecB = 0;
-    variant = 0;
+    desc.class_name = 0;
+    desc.next = 0;
+    desc.flags = 0xD;
+    desc.attnflags = 0;
+    desc.color[0] = 0x7F;
+    desc.color[1] = 0x7F;
+    desc.color[2] = 0x7F;
+    desc.color[3] = 0;
+    desc.position = 0;
+    desc.interest = 0;
+    desc.u = 0;
 }
 
 int TransparentDraw_SortAndDispatch(void) {

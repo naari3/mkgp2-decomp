@@ -38,23 +38,23 @@ static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
 }
 
 clMnCardT02::clMnCardT02(int arg, int base) : clMnCardT0Interface(base) {
-    kind = 5;
+    resumeState = STATE_MAIN;
     arg2C = arg;
     waitTimer = 0;
     coins = CreditMgr_GetCoinCount(0, -1);
     firstTry = 1;
-    slot = 3;
+    slot = CREDIT_SLOT_CARD_RENEW;
     unavailableShown = 0;
     creditUnavailable = 0;
     lightTimer = 0;
-    state = 0;
+    state = STATE_INTRO;
     subState = 0;
     timer = 0x4B1;
     CreditMgr_SetActiveSlot(slot);
 }
 
 clMnCardT02::~clMnCardT02() {
-    CreditMgr_SetActiveSlot(0);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
 }
 
 void clMnCardT02::Select() {
@@ -73,14 +73,14 @@ void clMnCardT02::Select() {
     if (unavailable && this->creditUnavailable != unavailable && !this->unavailableShown && this->cursor > 0) {
         this->fader->Set(0, 15, 15);
         this->unavailableShown = 1;
-        this->state = 6;
-        this->kind = 5;
+        this->state = STATE_CHOOSE_YES;
+        this->resumeState = STATE_MAIN;
     }
     if (input->IsPressed(g_mnProceedButtons)) {
         if (this->cursor == 0) {
             UiSE_Decide2();
             if (CreditMgr_TryConfirmPlay(this->slot)) {
-                this->state = 9;
+                this->state = STATE_SAVE;
                 this->subState = 4;
             } else {
                 if (this->firstTry) {
@@ -95,7 +95,7 @@ void clMnCardT02::Select() {
             clMnSetting_Destroy();
             clMnSetting_GetInstance();
             g_cardT02PopupAlt = 0;
-            this->state = 8;
+            this->state = STATE_EJECT;
             this->subState = 0;
         }
     }
@@ -108,12 +108,12 @@ void clMnCardT02::Select() {
         clMnSetting_GetInstance();
         if (this->cursor == 0) {
             this->fader->Set(0, 15, 15);
-            this->state = 7;
-            this->kind = 8;
+            this->state = STATE_CHOOSE_NO;
+            this->resumeState = STATE_EJECT;
             this->subState = 0;
         } else {
             UiSE_Decide2();
-            this->state = 8;
+            this->state = STATE_EJECT;
             this->subState = 0;
         }
         g_cardT02PopupAlt = 0;
@@ -137,11 +137,11 @@ void clMnCardT02::Eject() {
     case 1:
         if (card_eject_state_machine()) {
             switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
-            case 0:
+            case CARDACT_NONE:
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->subState = 2;
                 break;
-            case 6: case 7:
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE:
                 MsgPopup_Finish();
                 YesNo_Finish();
                 this->state = -1;
@@ -160,7 +160,7 @@ void clMnCardT02::Eject() {
         if (MsgPopup_GetCurrent() == -1) this->subState = 7;
         break;
     case 7:
-        this->state = 10;
+        this->state = STATE_FINISH;
         this->subState = 8;
         break;
     }
@@ -181,11 +181,11 @@ void clMnCardT02::Save() {
     case 5:
         if (CardSave_Tick()) {
             switch (CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
-            case 0:
+            case CARDACT_NONE:
                 this->subState = 6;
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 break;
-            case 6: case 7:
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE:
                 MsgPopup_Finish();
                 YesNo_Finish();
                 this->state = -1;
@@ -214,7 +214,7 @@ void clMnCardT02::Save() {
         break;
     case 7:
         if (MsgPopup_GetCurrent() == -1) {
-            this->state = 10;
+            this->state = STATE_FINISH;
             this->subState = 8;
         }
         break;
@@ -234,29 +234,29 @@ void clMnCardT02::Update() {
         }
     }
     switch (state) {
-    case 0:
+    case STATE_INTRO:
         if (this->arg2C == 1) {
             if (!g_playerData.legacyCard) {
-                this->slot = 3;
+                this->slot = CREDIT_SLOT_CARD_RENEW;
                 MsgPopup_Open(6);
             } else {
-                this->slot = 4;
+                this->slot = CREDIT_SLOT_CARD_REWRITE;
                 MsgPopup_Open(27);
             }
         } else {
             if (!g_playerData.legacyCard) {
-                this->slot = 3;
+                this->slot = CREDIT_SLOT_CARD_RENEW;
                 MsgPopup_Open(7);
             } else {
-                this->slot = 4;
+                this->slot = CREDIT_SLOT_CARD_REWRITE;
                 MsgPopup_Open(26);
             }
         }
         CreditMgr_SetActiveSlot(this->slot);
         this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
-        this->state = 1;
+        this->state = STATE_INTRO_WAIT;
         break;
-    case 1:
+    case STATE_INTRO_WAIT:
         if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
         else { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
         this->fader->Step();
@@ -265,14 +265,14 @@ void clMnCardT02::Update() {
                 MsgPopup_Open(10);
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->waitTimer = 180;
-                this->state = 2;
+                this->state = STATE_RECEIPT_NOTICE;
             } else {
                 MsgPopup_Close();
-                this->state = 3;
+                this->state = STATE_OPEN_CHOICE;
             }
         }
         break;
-    case 2:
+    case STATE_RECEIPT_NOTICE:
         if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
         else { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 1; }
         this->fader->Step();
@@ -283,11 +283,11 @@ void clMnCardT02::Update() {
             clMnSetting_Destroy();
             clMnSetting_GetInstance();
             g_cardT02PopupAlt = 0;
-            this->state = 8;
+            this->state = STATE_EJECT;
             this->subState = 0;
         }
         break;
-    case 3:
+    case STATE_OPEN_CHOICE:
         if (MsgPopup_GetCurrent() == -1) {
             if (g_currentSceneState < 44) {
                 if (this->slot == 3) YesNo_Open(10, 1);
@@ -297,52 +297,52 @@ void clMnCardT02::Update() {
                 else YesNo_Open(11, 1);
             }
             this->fader->Set(0, 30, 30);
-            this->state = 4;
+            this->state = STATE_START;
         }
         break;
-    case 4:
+    case STATE_START:
         this->fader->Step();
         if (this->fader->frame >= this->fader->duration) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) this->timer = 1201;
             this->coins = coins;
             this->creditUnavailable = CardCreditUnavailable(this);
-            this->state = 5;
+            this->state = STATE_MAIN;
         }
         break;
-    case 5:
+    case STATE_MAIN:
         Select();
         break;
-    case 6:
+    case STATE_CHOOSE_YES:
         YesNo_SetChoice(0);
         this->fader->Step();
         if (this->fader->frame >= this->fader->duration) {
             this->cursor = 0;
             UiSE_Decide2();
-            this->state = this->kind;
+            this->state = this->resumeState;
         }
         break;
-    case 7:
+    case STATE_CHOOSE_NO:
         YesNo_SetChoice(1);
         this->fader->Step();
         if (this->fader->frame >= this->fader->duration) {
             this->cursor = 1;
             UiSE_Decide2();
-            this->state = this->kind;
+            this->state = this->resumeState;
         }
         break;
-    case 8:
+    case STATE_EJECT:
         { clButtonLamp *mode = clButtonLamp_GetInstance(); mode->mode[0] = 0; }
         Eject();
         break;
-    case 9:
+    case STATE_SAVE:
         Save();
         break;
-    case 10:
+    case STATE_FINISH:
         YesNo_Close();
-        this->state = 11;
+        this->state = STATE_CLOSE;
         break;
-    case 11:
+    case STATE_CLOSE:
         if (list->Count() <= 0 && !YesNo_IsOpen()) {
             this->finishState = 1;
             this->state = -1;

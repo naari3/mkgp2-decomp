@@ -632,10 +632,10 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
     if (item != 0 && playerActive == 1) {
         pose = Item_GetDisplayXform(item);
-        if (item == 0x9B) {
+        if (item == ITEM_BANANA_TRAIN) {
             itemTrio = new ObjTrio;
             itemTrio->SetColor(0.0f);
-        } else if (item == 0x9D) {
+        } else if (item == ITEM_PUMP) {
             pumpPair = new ObjPair;
             pumpPair->SetAlpha(0.0f);
         } else {
@@ -648,7 +648,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                 float s = 0.02f * pose->scale;
                 itemModel->SetScale(s, s, s);
             }
-            if (item == 0x81) {
+            if (item == ITEM_TRIPLE_TERESA) {
                 itemModel->SetColor(1.3f, 1.3f, 1.3f, 0.0f);
             }
         }

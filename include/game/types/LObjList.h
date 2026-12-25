@@ -1,14 +1,14 @@
 #ifndef GAME_TYPES_LOBJLIST_H
 #define GAME_TYPES_LOBJLIST_H
 
-struct LObjScene;
+struct BuiltinSceneDesc;
 
 /* A scene archive with its lights (0x28 bytes); the constructor takes the
  * path and whether to chain the lights. */
 typedef struct LObjList LObjList;
 struct LObjList {
     /* 0x000 */ struct clRom *archive;
-    /* 0x004 */ struct LObjScene *scene;
+    /* 0x004 */ struct BuiltinSceneDesc *scene;
     /* 0x008 */ struct HSD_LObj *lights[8];
 #ifdef __cplusplus
     LObjList(const char *path, unsigned char chainLights);

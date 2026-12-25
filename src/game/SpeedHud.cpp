@@ -111,7 +111,7 @@ struct GaugeMark {
 #include "game/types/clTimDisp.h"
 
 clTimDisp::clTimDisp(int layer_)
-    : layer(layer_), state(-1), slide(new clFloatCounter(0.0f)),
+    : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter(0.0f)),
       digitScale(new clFloatCounter(0.0f)), iconScale(new clFloatCounter(0.0f)),
       value(0.0f), mark(0) {
     int i;
@@ -160,46 +160,46 @@ void clTimDisp::Update() {
     int j;
     int i;
     switch (state) {
-    case -1:
+    case STATE_WAIT:
         if (g_countdownPhase < 4) {
-            state = 0;
+            state = STATE_SLIDE_IN;
         }
         return;
-    case 0:
+    case STATE_SLIDE_IN:
         slide->Step();
         if (slide->Done()) {
-            state = 1;
+            state = STATE_READY;
         }
         break;
-    case 1:
+    case STATE_READY:
         if (g_countdownPhase <= 2) {
-            state = 2;
+            state = STATE_POP_GROW;
             Tween_Set(digitScale.get(), 4, 0.9f, 1.08f);
             Tween_Set(iconScale.get(), 4, 1.0f, 1.2f);
         }
         break;
-    case 2:
+    case STATE_POP_GROW:
         digitScale->Step();
         iconScale->Step();
         if (digitScale->Done()) {
-            state = 3;
+            state = STATE_POP_SHRINK;
             Tween_Set(digitScale.get(), 4, 1.08f, 0.9f);
             Tween_Set(iconScale.get(), 4, 1.2f, 1.0f);
         }
         break;
-    case 3:
+    case STATE_POP_SHRINK:
         digitScale->Step();
         iconScale->Step();
         if (digitScale->Done()) {
-            state = 4;
+            state = STATE_SHOWN;
         }
         break;
-    case 4:
+    case STATE_SHOWN:
         break;
-    case 5:
+    case STATE_SLIDE_OUT:
         slide->Step();
         if (slide->Done()) {
-            state = 6;
+            state = STATE_HIDDEN;
             for (j = 0; j < 4; j++) {
                 SpriteHandle_SetActiveFlag(sprites[j], 0);
                 SpriteHandle_RecomputeCull(sprites[j]);
@@ -207,7 +207,7 @@ void clTimDisp::Update() {
             return;
         }
         break;
-    case 6:
+    case STATE_HIDDEN:
         return;
     default:
         return;
@@ -216,7 +216,7 @@ void clTimDisp::Update() {
         id--;
         if (id <= 0) {
             id = 0;
-            state = 5;
+            state = STATE_SLIDE_OUT;
             Tween_Set(slide.get(), 7, 0.0f, 220.0f);
         }
     }
@@ -303,7 +303,7 @@ void clTimDisp::Draw() {
 }
 
 void clTimDisp::SetDelay(int n) {
-    if (state < 5) {
+    if (state < STATE_SLIDE_OUT) {
         id = n + 1;
     }
 }

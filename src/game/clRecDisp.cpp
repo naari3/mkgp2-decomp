@@ -89,7 +89,7 @@ const DigitPosition g_raceDigitPositions[2][4] = {
 };
 }
 
-DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
+DigitPanel::DigitPanel(int layer_) : layer(layer_),state(STATE_WAIT),variant(0),
     slide(new clFloatCounter(0.0f)),reveal(new clIntCounter) {
     offset=220.0f; scale=1.0f;
     number=0.0f; position.x=0.0f; position.y=0.0f;
@@ -100,7 +100,7 @@ DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
         for(int i=0;i<10;i++) tweens[i].Set(220.0f,1.0f,7);
         reveal->Set(0,10,20);
     } else {
-        state=4; offset=0.0f;
+        state=STATE_SHOWN; offset=0.0f;
         slide->Set(0.0f,0.0f,1);
         for(int i=0;i<10;i++) tweens[i].Set(0.0f,0.0f,1);
         reveal->Set(0,10,20);
@@ -119,35 +119,35 @@ DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
 
 void DigitPanel::Update() {
     switch(state) {
-    case -1:
-        if(g_countdownPhase<4) state=0;
+    case STATE_WAIT:
+        if(g_countdownPhase<4) state=STATE_SLIDE_IN;
         return;
-    case 0:
+    case STATE_SLIDE_IN:
         offset=slide->Value(); slide->Step(); reveal->Step();
         for(int i=0;i<reveal->Value();i++) tweens[i].Step();
-        if(tweens[9].Done()) { state=1; offset=0.0f; }
+        if(tweens[9].Done()) { state=STATE_READY; offset=0.0f; }
         break;
-    case 1:
+    case STATE_READY:
         if(g_countdownPhase<=2) {
-            state=2; slide->Set(1.0f,1.2f,4);
+            state=STATE_POP_GROW; slide->Set(1.0f,1.2f,4);
         }
         break;
-    case 2:
+    case STATE_POP_GROW:
         scale=slide->Value(); slide->Step();
         if(slide->Done()) {
-            state=3; slide->Set(1.2f,1.0f,4); scale=1.2f;
+            state=STATE_POP_SHRINK; slide->Set(1.2f,1.0f,4); scale=1.2f;
         }
         break;
-    case 3:
+    case STATE_POP_SHRINK:
         scale=slide->Value(); slide->Step();
-        if(slide->Done()) { state=4; scale=1.0f; }
+        if(slide->Done()) { state=STATE_SHOWN; scale=1.0f; }
         break;
-    case 4: break;
-    case 5:
+    case STATE_SHOWN: break;
+    case STATE_SLIDE_OUT:
         offset=slide->Value(); slide->Step(); reveal->Step();
         for(int i=9;i>=reveal->Value();i--) tweens[i].Step();
         if(tweens[0].Done()) {
-            state=6; offset=220.0f;
+            state=STATE_HIDDEN; offset=220.0f;
             for(int i=0;i<4;i++) {
                 SpriteHandle_SetActiveFlag(sprites[i],0);
                 SpriteHandle_RecomputeCull(sprites[i]);
@@ -183,7 +183,7 @@ void DigitPanel::Update() {
     }
 }
 
-clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),
+clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(STATE_WAIT),mode(mode_),
     offset(220.0f),scale(1.0f),slide(new clFloatCounter(0.0f)),lastLap(0),list(5),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
     if(g_gameMode==GAMEMODE_TA) { PreloadResource(0xBE5); PreloadResource(0xBF1); }
@@ -256,8 +256,8 @@ void clRecDisp::SetLapTime(int lap,float input) {
 }
 
 static inline void BeginHidePanel(DigitPanel &panel) {
-    if(panel.state<5) {
-        panel.state=5;
+    if(panel.state<DigitPanel::STATE_SLIDE_OUT) {
+        panel.state=DigitPanel::STATE_SLIDE_OUT;
         panel.slide->Set(0.0f,220.0f,7);
         for(int i=0;i<10;i++) panel.tweens[i].Set(0.0f,220.0f,7);
         panel.reveal->Set(10,0,20);
@@ -277,39 +277,39 @@ static inline void ShowHudSprites(clRecDisp &hud, int variant) {
 void clRecDisp::Update() {
     int cullIndex;
     switch(state) {
-    case -1: if(g_countdownPhase<4) state=0; return;
-    case 0:
+    case STATE_WAIT: if(g_countdownPhase<4) state=STATE_SLIDE_IN; return;
+    case STATE_SLIDE_IN:
         offset=slide->Value(); slide->Step();
-        if(slide->Done()) { state=1; offset=0.0f; }
+        if(slide->Done()) { state=STATE_READY; offset=0.0f; }
         break;
-    case 1:
-        if(g_countdownPhase<=2) { state=2; slide->Set(1.0f,1.2f,4); }
+    case STATE_READY:
+        if(g_countdownPhase<=2) { state=STATE_POP_GROW; slide->Set(1.0f,1.2f,4); }
         break;
-    case 2:
+    case STATE_POP_GROW:
         scale=slide->Value(); slide->Step();
         if(slide->Done()) {
-            state=3; slide->Set(1.2f,1.0f,4); scale=1.2f;
+            state=STATE_POP_SHRINK; slide->Set(1.2f,1.0f,4); scale=1.2f;
         }
         break;
-    case 3:
+    case STATE_POP_SHRINK:
         scale=slide->Value(); slide->Step();
-        if(slide->Done()) { state=4; scale=1.0f; }
+        if(slide->Done()) { state=STATE_SHOWN; scale=1.0f; }
         break;
-    case 4: break;
-    case 5:
+    case STATE_SHOWN: break;
+    case STATE_SLIDE_OUT:
         offset=slide->Value(); slide->Step();
         if(slide->Done()) {
-            state=6; offset=220.0f;
+            state=STATE_HIDDEN; offset=220.0f;
             for(int i=0;i<4;i++) { SpriteHandle_SetActiveFlag(sprites[i],0); SpriteHandle_RecomputeCull(sprites[i]); }
         }
         break;
-    case 6: break;
+    case STATE_HIDDEN: break;
     default: return;
     }
     if(id>0) {
         id--;
         if(id<=0) {
-            id=0; state=5;
+            id=0; state=STATE_SLIDE_OUT;
             slide->Set(0.0f,220.0f,7);
             if(main.get()) BeginHidePanel(*main.get());
             for(int i=0;i<5;i++) if(others[i].get()) BeginHidePanel(*others[i].get());
@@ -317,7 +317,7 @@ void clRecDisp::Update() {
     }
     int variant=0;
     if(g_gameMode==GAMEMODE_TA) variant=1;
-    if(state!=4) ShowHudSprites(*this,variant);
+    if(state!=STATE_SHOWN) ShowHudSprites(*this,variant);
     for(cullIndex=0;cullIndex<4;cullIndex++) SpriteHandle_RecomputeCull(sprites[cullIndex]);
     std::list<float>::iterator end=list.end();
     std::list<float>::iterator node=list.begin();
@@ -341,8 +341,8 @@ void clRecDisp::Update() {
     }
 }
 
-void clRecDisp::Draw() { if (state == 6) return; }
-void clRecDisp::Start(int delay) { if (state < 5) id = delay + 1; }
+void clRecDisp::Draw() { if (state == STATE_HIDDEN) return; }
+void clRecDisp::Start(int delay) { if (state < STATE_SLIDE_OUT) id = delay + 1; }
 
 /* The unit setting ends here: the std::list<float> members, instantiated at
  * the end of the file, are compiled at the default level (init() shows it). */

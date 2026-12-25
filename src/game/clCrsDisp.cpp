@@ -3,7 +3,7 @@
 #include "game/types/PathManager.h"
 
 clCrsDisp::clCrsDisp(int unused, int layer_)
-    : state(-1), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f),
+    : state(STATE_WAIT), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f),
       y(0.0f), scale(0.0f), blink(new clIntCounter), slide(new clFloatCounter(0.0f)),
       zoom(new clFloatCounter(0.0f)) {
     zoom->Set(1.0f, 1.0f, 1);
@@ -265,45 +265,45 @@ void clCrsDisp::UpdateMarkers() {
 void clCrsDisp::Update() {
     int res;
     switch (state) {
-    case -1:
+    case STATE_WAIT:
         if (g_countdownPhase < 4) {
-            state = 0;
+            state = STATE_SLIDE_IN;
             slide->Set((-220.0f), 0.0f, 7);
         }
         break;
-    case 0:
+    case STATE_SLIDE_IN:
         slideX = slide->Value();
         slide->Step();
         if (slide->Done()) {
-            state = 1;
+            state = STATE_READY;
             slideX = 0.0f;
         }
         break;
-    case 1:
+    case STATE_READY:
         if (g_countdownPhase <= 2) {
             zoom->Set(1.0f, 1.2f, 4);
-            state = 2;
+            state = STATE_POP;
         }
         break;
-    case 2:
+    case STATE_POP:
         if (zoom->Done() && 1.0f == zoom->Value()) {
-            state = 3;
+            state = STATE_SHOWN;
         }
         break;
-    case 3:
+    case STATE_SHOWN:
         break;
-    case 4:
+    case STATE_SLIDE_OUT:
         slideX = slide->Value();
         slide->Step();
         if (slide->Done()) {
-            state = 5;
+            state = STATE_HIDDEN;
             for (int i = 0; i < 11; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
                 SpriteHandle_RecomputeCull(sprites[i]);
             }
         }
         break;
-    case 5:
+    case STATE_HIDDEN:
         ReleaseResource(resId);
         switch (CupIndex()) {
         case CUP_PC:
@@ -321,7 +321,7 @@ void clCrsDisp::Update() {
         id--;
         if (id <= 0) {
             id = 0;
-            state = 4;
+            state = STATE_SLIDE_OUT;
             slide->Set(0.0f, (-220.0f), 7);
         }
     }
@@ -406,7 +406,7 @@ void clCrsDisp::Draw() {
 }
 
 void clCrsDisp::Start(int n) {
-    if (state < 4) {
+    if (state < STATE_SLIDE_OUT) {
         id = n + 1;
     }
 }

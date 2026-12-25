@@ -106,7 +106,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     if (mode == 2) {
         FlowSceneList *const seq = self->seq.get();
         seq->Add((clMnTaskInterface *)clMnCardT00_Create(2), 0x28);
-    } else if (Sci2Card_GetUnpackStatusCode() == 5) {
+    } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         FlowSceneList *list = self->seq.get();
         list->Add(new clMnCardT02(0, 4), 0x28);
     } else {
@@ -139,7 +139,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
     if (!p) {
         mode = clMnSetting_GetInstance()->mode;
         if (self->result == 0) {
-            if (Sci2Card_GetUnpackStatusCode() == 5) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 if (mode == 2) self->state = 8;
                 else {
                     FlowSceneList *list = self->seq.get();

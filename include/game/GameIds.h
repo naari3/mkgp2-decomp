@@ -68,7 +68,10 @@ enum CharacterId {
 
 /* Steps of the kart2 flow (clFlow): the value a step's Update returns picks
  * the next step, and clFlow::Update creates the class named here for it.
- * 25 also creates a clFlowCourse and has no name of its own yet. */
+ * 25 also creates a clFlowCourse and has no name of its own yet. A flow
+ * class also hands its own step to SetSyncTarget, the step the linked
+ * cabinets wait for each other at (other targets, 0x14 and 0x2A..0x35, come
+ * from clFlowNamcam's second wait and from scenes outside the flow). */
 enum FlowStep {
     FLOW_TITLE = 2,
     FLOW_FIGURE = 6,

@@ -47,6 +47,17 @@ static inline int CupIndex() {
 }
 
 struct clCrsDisp : clCDispInterface {
+    /* state: the race HUD panel's steps; unlike clRecDisp the pop grows
+     * and shrinks in one step */
+    enum State {
+        STATE_WAIT = -1,       /* until the countdown reaches 3 */
+        STATE_SLIDE_IN = 0,
+        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_POP = 2,
+        STATE_SHOWN = 3,
+        STATE_SLIDE_OUT = 4,
+        STATE_HIDDEN = 5       /* releases its course resources */
+    };
     int state;
     int layer;
     int sprites[11];

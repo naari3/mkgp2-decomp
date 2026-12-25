@@ -31,12 +31,12 @@ static inline bool IsSceneActive(FlowController *self) {
 extern "C" void FlowSceneHost_UpdateScenes(FlowController *self) {
     bool active = IsSceneActive(self);
     if (!active) {
-        if (g_cardErrorAction == 7) {
+        if (g_cardErrorAction == CARDACT_ERROR_DEVICE) {
             card_eject_init();
             g_playerData.Reset(1);
             FlowSceneList *owner = self->owner;
             owner->Add(new clMnCardErr(100), 0);
-        } else if (g_cardErrorAction == 6 || g_cardErrorAction == 5) {
+        } else if (g_cardErrorAction == CARDACT_ERROR_LINK || g_cardErrorAction == CARDACT_CARD_EMPTY) {
             FlowSceneList *owner = self->owner;
             owner->Add(new clMnCardErr(100), 0);
         }
@@ -61,28 +61,28 @@ static inline int MapCommonCardError(int code) {
     case CARDRW_ERR_LINK:
         g_cardErrorCode = 51; /* shown as E51 */
         handled = 1;
-        g_cardErrorAction = 6;
+        g_cardErrorAction = CARDACT_ERROR_LINK;
         break;
     case CARDRW_ERR_WRITE:
         g_cardErrorCode = 52;
         handled = 1;
-        g_cardErrorAction = 7;
+        g_cardErrorAction = CARDACT_ERROR_DEVICE;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_JAM:
         g_cardErrorCode = 53;
         handled = 1;
-        g_cardErrorAction = 6;
+        g_cardErrorAction = CARDACT_ERROR_LINK;
         break;
     case CARDRW_ERR_PRINTER:
         g_cardErrorCode = 54;
         handled = 1;
-        g_cardErrorAction = 7;
+        g_cardErrorAction = CARDACT_ERROR_DEVICE;
         break;
     case CARDRW_ERR_SYSTEM:
         g_cardErrorCode = 55;
         handled = 1;
-        g_cardErrorAction = 7;
+        g_cardErrorAction = CARDACT_ERROR_DEVICE;
         break;
     default:
         handled = 0;
@@ -93,7 +93,7 @@ static inline int MapCommonCardError(int code) {
 
 extern "C" int CardErr_CheckSave(int code) {
     g_cardErrorCode = 0;
-    g_cardErrorAction = 0;
+    g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -102,11 +102,11 @@ extern "C" int CardErr_CheckSave(int code) {
         break;
     case CARDRW_CARD_EMPTY:
         g_cardErrorCode = 1;
-        g_cardErrorAction = 5;
+        g_cardErrorAction = CARDACT_CARD_EMPTY;
         break;
     default:
         card_save_trigger(1);
-        g_cardErrorAction = 9;
+        g_cardErrorAction = CARDACT_RETRY;
         break;
     }
     return g_cardErrorAction;
@@ -114,7 +114,7 @@ extern "C" int CardErr_CheckSave(int code) {
 
 extern "C" int CardErr_CheckSaveAlt(int code) {
     g_cardErrorCode = 0;
-    g_cardErrorAction = 0;
+    g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -123,11 +123,11 @@ extern "C" int CardErr_CheckSaveAlt(int code) {
         break;
     case CARDRW_CARD_EMPTY:
         g_cardErrorCode = 1;
-        g_cardErrorAction = 5;
+        g_cardErrorAction = CARDACT_CARD_EMPTY;
         break;
     default:
         card_save_trigger(0);
-        g_cardErrorAction = 9;
+        g_cardErrorAction = CARDACT_RETRY;
         break;
     }
     return g_cardErrorAction;
@@ -135,7 +135,7 @@ extern "C" int CardErr_CheckSaveAlt(int code) {
 
 extern "C" int CardErr_CheckEject(int code) {
     g_cardErrorCode = 0;
-    g_cardErrorAction = 0;
+    g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -145,7 +145,7 @@ extern "C" int CardErr_CheckEject(int code) {
     case CARDRW_CARD_INSIDE:
     default:
         card_eject_init();
-        g_cardErrorAction = 9;
+        g_cardErrorAction = CARDACT_RETRY;
         break;
     }
     return g_cardErrorAction;
@@ -153,7 +153,7 @@ extern "C" int CardErr_CheckEject(int code) {
 
 extern "C" int CardErr_CheckRead(int code) {
     g_cardErrorCode = 0;
-    g_cardErrorAction = 0;
+    g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -161,23 +161,23 @@ extern "C" int CardErr_CheckRead(int code) {
     case CARDRW_OK:
         break;
     case CARDRW_CARD_UNREADABLE:
-        g_cardErrorAction = 1;
+        g_cardErrorAction = CARDACT_UNREADABLE;
         break;
     case CARDRW_CARD_USED_UP:
-        if (Sci2Card_GetUnpackStatusCode() == 6) g_cardErrorAction = 2;
+        if (Sci2Card_GetUnpackStatusCode() == CARDREAD_UPDATE_PENDING) g_cardErrorAction = CARDACT_UPDATE_PENDING;
         break;
     case CARDRW_ERR_UNUSABLE_CARD:
-        g_cardErrorAction = 3;
+        g_cardErrorAction = CARDACT_UNUSABLE_STATUS;
         break;
     case CARDRW_CARD_UNUSABLE:
-        g_cardErrorAction = 4;
+        g_cardErrorAction = CARDACT_UNUSABLE;
         break;
     case CARDRW_CARD_EMPTY:
     case CARDRW_NO_CARD:
     default:
         DebugPrintf("%s %d\n", "MnCardSys.cpp", 0xD7);
         card_send_read_cmd_init();
-        g_cardErrorAction = 9;
+        g_cardErrorAction = CARDACT_RETRY;
         break;
     }
     return g_cardErrorAction;
@@ -186,25 +186,25 @@ extern "C" int CardErr_CheckRead(int code) {
 extern "C" int CardErr_CheckPing(void) {
     int code = Sci2Card_GetPrintErrorCode();
     g_cardErrorCode = 0;
-    g_cardErrorAction = 0;
+    g_cardErrorAction = CARDACT_NONE;
     if (code == CARDRW_ERR_EJECT_JAM) {
         g_cardErrorCode = 0;
-        g_cardErrorAction = 9;
-        return 9;
+        g_cardErrorAction = CARDACT_RETRY;
+        return CARDACT_RETRY;
     }
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
     if (code != CARDRW_OK) {
         card_send_ping_cmd_init();
-        g_cardErrorAction = 9;
+        g_cardErrorAction = CARDACT_RETRY;
     }
     return g_cardErrorAction;
 }
 
 extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
     g_cardErrorCode = 0;
-    g_cardErrorAction = 0;
+    g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
         return g_cardErrorAction;
     }
@@ -217,7 +217,7 @@ extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
             DebugPrintf("%s %d\n", "MnCardSys.cpp", 0x6D);
             card_send_cleaning_cmd_init();
         }
-        g_cardErrorAction = 9;
+        g_cardErrorAction = CARDACT_RETRY;
         break;
     }
     return g_cardErrorAction;

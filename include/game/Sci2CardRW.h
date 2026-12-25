@@ -65,7 +65,7 @@ extern unsigned char g_cardEjected;
 extern unsigned char g_abortReceiptPending;
 extern int g_cardSaveStep;
 extern int g_cardCmdSubStep;
-extern unsigned char g_cardSaveMode;
+extern unsigned char g_cardSaveRewrite;
 extern unsigned char g_cardSaveCleaning;
 extern unsigned char g_receiptSkipHeader;
 #ifdef __cplusplus

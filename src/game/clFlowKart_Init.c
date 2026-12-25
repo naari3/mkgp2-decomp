@@ -147,7 +147,7 @@ clFlowKart::clFlowKart() {
     Vec vector;
     float z, initialScale;
     int character;
-    SetSyncTarget(15);
+    SetSyncTarget(FLOW_KART);
     PreloadResource(0x167f);
     selection = 1;
     result = -1;

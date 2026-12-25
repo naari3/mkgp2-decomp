@@ -311,7 +311,7 @@ void clCSSceneAccoladeTA::Update() {
         return;
     }
     unsigned char pressed = 0;
-    if (state == 23) {
+    if (state == STATE_DONE) {
         done = 1;
         return;
     }
@@ -320,73 +320,73 @@ void clCSSceneAccoladeTA::Update() {
         pressed = 1;
     }
     switch (state) {
-    case 0:
+    case STATE_FADE_IN:
         fade = lbl_806DB07C - timer / lbl_806DB0D0;
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
-            state = 1;
+            state = STATE_RESULT_IN;
             SetRumbleOutput(0, 1);
             if (g_reverseRoundFlag == 1) {
                 blink.p->Open();
             }
         }
         break;
-    case 1:
+    case STATE_RESULT_IN:
         DrawResult(timer / lbl_806DB0D0);
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
-            state = 2;
+            state = STATE_RESULT;
             prompt.p->FadeIn();
         }
         break;
-    case 2:
+    case STATE_RESULT:
         DrawResult(lbl_806DB07C);
         if (timer >= lbl_806DB0D4 || pressed) {
             prompt.p->FadeOut();
             timer = lbl_806DB074;
             if (showBanner == 1) {
-                state = 4;
+                state = STATE_BANNER_IN;
             } else {
-                state = 3;
+                state = STATE_RESULT_OUT;
             }
             if (g_reverseRoundFlag == 1) {
                 blink.p->Close();
             }
         }
         break;
-    case 3:
+    case STATE_RESULT_OUT:
         DrawResult(lbl_806DB07C - timer / lbl_806DB0D0);
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
             if (rank >= 0 && rank < 10) {
                 if (noRecord == 1) {
-                    state = 10;
+                    state = STATE_RECORD_IN;
                 } else {
-                    state = 7;
+                    state = STATE_NAME_ENTRY_START;
                 }
             } else {
-                state = 13;
+                state = STATE_FADE_OUT;
             }
         }
         break;
-    case 4:
+    case STATE_BANNER_IN:
         if (banner == 0) {
             banner = new RecordBanner;
         }
         DrawResult(lbl_806DB07C);
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
-            state = 5;
+            state = STATE_BANNER;
         }
         break;
-    case 5:
+    case STATE_BANNER:
         DrawResult(lbl_806DB07C);
         if (banner->done) {
             timer = lbl_806DB074;
-            state = 6;
+            state = STATE_BANNER_OUT;
         }
         break;
-    case 6:
+    case STATE_BANNER_OUT:
         DrawResult(lbl_806DB07C);
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
@@ -396,21 +396,21 @@ void clCSSceneAccoladeTA::Update() {
             }
             if (rank >= 0 && rank < 10) {
                 if (noRecord == 0) {
-                    state = 7;
+                    state = STATE_NAME_ENTRY_START;
                 } else {
-                    state = 10;
+                    state = STATE_RECORD_IN;
                 }
             } else {
-                state = 13;
+                state = STATE_FADE_OUT;
             }
         }
         break;
-    case 7:
+    case STATE_NAME_ENTRY_START:
         entry = new NameEntry(IsAsciiKeyboard());
         ItemDisplay_GetOrCreate()->Start(0x1AD8);
-        state = 8;
+        state = STATE_NAME_ENTRY;
         break;
-    case 8:
+    case STATE_NAME_ENTRY:
         entry->Update();
         if (entry->IsDone() == 1) {
             unsigned short buf[5];
@@ -433,99 +433,99 @@ void clCSSceneAccoladeTA::Update() {
             rec->c[4] = name.c[4];
             rec->c[5] = name.c[5];
             SetInput(1);
-            state = 9;
+            state = STATE_NAME_ENTERED;
             timer = lbl_806DB074;
         }
         break;
-    case 9:
+    case STATE_NAME_ENTERED:
         timer = lbl_806DB074;
-        state = 10;
+        state = STATE_RECORD_IN;
         break;
-    case 10:
+    case STATE_RECORD_IN:
         record->Show();
         timer = lbl_806DB074;
-        state = 11;
+        state = STATE_RECORD;
         break;
-    case 11:
+    case STATE_RECORD:
         record->Update();
         if (timer >= lbl_806DB0D8 || (timer >= lbl_806DB0DC && pressed)) {
             record->Close();
             timer = lbl_806DB074;
-            state = 12;
+            state = STATE_RECORD_OUT;
         }
         break;
-    case 12:
+    case STATE_RECORD_OUT:
         record->Update();
         if (record->done == 1) {
-            state = 13;
+            state = STATE_FADE_OUT;
             timer = lbl_806DB074;
         }
         break;
-    case 13:
+    case STATE_FADE_OUT:
         fade = timer / lbl_806DB0E0;
         if (timer >= lbl_806DB0E0) {
             timer = lbl_806DB074;
             fade = lbl_806DB07C;
-            state = 14;
+            state = STATE_COURSE_RESET;
         }
         break;
-    case 14:
+    case STATE_COURSE_RESET:
         course.p->alpha = lbl_806DB074;
         timer = lbl_806DB074;
-        state = 15;
+        state = STATE_REVEAL;
         if (has_title_changed() == 1 || noRecord != 0) {
-            state = 15;
+            state = STATE_REVEAL;
         } else {
-            state = 22;
+            state = STATE_FINISH;
         }
         g_flashFx->Show();
         break;
-    case 15:
+    case STATE_REVEAL:
         fade = lbl_806DB07C - timer / lbl_806DB0D0;
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
             fade = lbl_806DB074;
             if (has_title_changed() == 1) {
-                state = 16;
+                state = STATE_TITLE_IN;
             } else if (noRecord != 0) {
-                state = 19;
+                state = STATE_COIN_IN;
             } else {
-                state = 22;
+                state = STATE_FINISH;
             }
         }
         break;
-    case 16:
+    case STATE_TITLE_IN:
         if (timer <= lbl_806DB07C) {
             SetRumbleOutput(0, 0);
         }
         title->Update();
         if (timer >= lbl_806DB0E0) {
-            state = 17;
+            state = STATE_TITLE;
             timer = lbl_806DB074;
         }
         break;
-    case 17:
+    case STATE_TITLE:
         title->Update();
         if (title->done == 1) {
-            state = 18;
+            state = STATE_TITLE_OUT;
             timer = lbl_806DB074;
             SetRumbleOutput(0, 1);
         }
         break;
-    case 18:
+    case STATE_TITLE_OUT:
         title->Update();
         if (timer >= lbl_806DB0E0) {
             if (noRecord != 0) {
-                state = 19;
+                state = STATE_COIN_IN;
             } else {
-                state = 22;
+                state = STATE_FINISH;
             }
             timer = lbl_806DB074;
             fade = lbl_806DB07C;
             g_flashFx->Show();
         }
         break;
-    case 19:
+    case STATE_COIN_IN:
         if (coin == 0) {
             TaPassword_Clear();
             /* inline getters: these six are coloured before the loop temps
@@ -546,28 +546,28 @@ void clCSSceneAccoladeTA::Update() {
         }
         coin->Update();
         if (timer >= lbl_806DB0E0) {
-            state = 20;
+            state = STATE_COIN;
             timer = lbl_806DB074;
         }
         break;
-    case 20:
+    case STATE_COIN:
         coin->Update();
         if (coin->state == 3) {
-            state = 21;
+            state = STATE_COIN_OUT;
             timer = lbl_806DB074;
         }
         break;
-    case 21:
+    case STATE_COIN_OUT:
         fade = timer / lbl_806DB0E0;
         if (timer >= lbl_806DB0E0) {
-            state = 22;
+            state = STATE_FINISH;
             timer = lbl_806DB074;
         }
         break;
-    case 22:
+    case STATE_FINISH:
         SetRumbleOutput(0, 0);
         g_flashFx->Hide();
-        state = 23;
+        state = STATE_DONE;
         break;
     }
     if (banner != 0) {
@@ -616,16 +616,16 @@ void clCSSceneAccoladeTA::Draw() {
         if (banner != 0) {
             banner->Draw();
         }
-        if (state >= 16 && state <= 18) {
+        if (state >= STATE_TITLE_IN && state <= STATE_TITLE_OUT) {
             title->Draw();
         }
-        if (state >= 19 && state <= 21 && coin != 0) {
+        if (state >= STATE_COIN_IN && state <= STATE_COIN_OUT && coin != 0) {
             coin->Draw();
         }
         if (entry != 0) {
             entry->Draw();
         }
-        if (state >= 10 && state <= 12) {
+        if (state >= STATE_RECORD_IN && state <= STATE_RECORD_OUT) {
             record->Draw();
         }
         Blink *b = blink.p;
@@ -636,7 +636,7 @@ void clCSSceneAccoladeTA::Draw() {
     }
 }
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
-    : state(0), timer(lbl_806DB074), x18(0), noRecord(0), rank(-1), showBanner(0), time(lbl_806DB074), best(lbl_806DB078), fade(lbl_806DB07C),
+    : state(STATE_FADE_IN), timer(lbl_806DB074), x18(0), noRecord(0), rank(-1), showBanner(0), time(lbl_806DB074), best(lbl_806DB078), fade(lbl_806DB07C),
       credit(0), record(0), banner(0), title(0), coin(0), entry(0), prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)),
       course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();

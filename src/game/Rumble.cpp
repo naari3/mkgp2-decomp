@@ -83,6 +83,8 @@ extern "C" void RumbleUpdate(void) {
     RumbleState *cursor;
     RumbleState *r = g_rumble;
     if (!r) return;
+    /* r->mode[ch], r->timer[ch], r->duration[ch] compile differently (tried
+     * 2026-12-25): the cursor is the original's. */
     for (ch = 0, cursor = r; ch < 2; cursor = (RumbleState *)((char *)cursor + 4), ++ch) {
         switch (cursor->mode[0]) {
         case 1: r->out[ch] = !r->out[ch]; cursor->mode[0] = 0; break;

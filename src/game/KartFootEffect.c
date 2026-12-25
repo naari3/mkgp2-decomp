@@ -85,7 +85,6 @@ void KartFootEffect_Tick(DrawEffect *self) {
 #include "game/DrawEffectSpawn.h"
 
 void KartFootEffect_Spawn(DrawEffect *self) {
-    unsigned char *cursor, *row;
     int bank, role, slot;
     DrawEffect *child;
     switch (self->type) {
@@ -93,11 +92,9 @@ void KartFootEffect_Spawn(DrawEffect *self) {
     case 3: bank = 1; break;
     case 4: bank = 2; break;
     }
-    row = (unsigned char *)g_kartFootResources + bank * 9;
-    for (role = 0; role < 3; role++, row += 3) {
-        cursor = row;
-        for (slot = 0; slot < 3; slot++, cursor++) {
-            if (*cursor) {
+    for (role = 0; role < 3; role++) {
+        for (slot = 0; slot < 3; slot++) {
+            if (g_kartFootResources[bank][role][slot]) {
                 child = DrawEffect_SpawnDirect(KartFootEffect_Tick);
                 if (child) {
                     Vec3_Copy(&child->pos, &self->pos);

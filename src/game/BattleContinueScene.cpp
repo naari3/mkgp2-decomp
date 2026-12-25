@@ -123,6 +123,20 @@ static inline void SetXY(Sprite *s, float x, float y) {
 #include "game/singleton/RankLog.h"
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
+    /* state: Update's steps of the battle continue prompt */
+    enum State {
+        STATE_INIT = 0,
+        STATE_FADE_IN = 1,
+        STATE_SELECT = 2,        /* Select: continue or quit */
+        STATE_WAIT_OTHERS = 3,   /* continued: until the host confirms the battle */
+        STATE_CANCEL = 4,        /* Cancel */
+        STATE_CONFIRM = 5,       /* Confirm */
+        STATE_COIN_COUNT = 6,    /* the coin counter after a coin went in */
+        STATE_UNUSED7 = 7,
+        STATE_DECIDED = 8,
+        STATE_CLOSE = 9,
+        STATE_FINISH = 10        /* until the list and the panel are closed */
+    };
     float timeLeft;
     int unused2C;
     int coins;
@@ -156,13 +170,13 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
       prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new CourseBanner) {
     SetLocalPcbRole(5);
     cursor = 0;
-    state = 0;
+    state = STATE_INIT;
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     autoQuit = 1;
     detail = new ChoicePanel(0, 0, 8);
     detail->SetRect(213.0f, 217.0f, 426.0f, 217.0f);
     fader->Set(0, 0x1E, 0x1E);
-    state = 1;
+    state = STATE_FADE_IN;
     CreditMgr_SetActiveSlot(1);
     waiter = new clCSPartsContPlayerBT;
     counter = new CoinCounter(1);
@@ -239,7 +253,7 @@ void clRsContinueTaskBT::Select() {
     if (timeLeft > 0.5f && noCred && noCredit != noCred && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
-        state = 4;
+        state = STATE_CANCEL;
     }
     if (in->held == 1) {
         if (cursor == 0) {
@@ -252,7 +266,7 @@ void clRsContinueTaskBT::Select() {
             } else if (!noCred) {
                 g_continueChosen = 0;
                 CoinCounter_Show(counter);
-                state = 6;
+                state = STATE_COIN_COUNT;
                 if (!active) {
                     ChoicePanel_Choose(detail, 0, 0);
                 }
@@ -261,7 +275,7 @@ void clRsContinueTaskBT::Select() {
             g_continueChosen = 0;
             SetLocalPcbRole(0);
             SetSyncTarget(0x34);
-            state = 9;
+            state = STATE_CLOSE;
             cursor = 1;
             {
                 clRankLog *log = RankLog_Get();
@@ -279,7 +293,7 @@ void clRsContinueTaskBT::Select() {
         ChoicePanel_Choose(detail, 1, 0);
         ChoicePanel_Update(detail, 0, 0);
         ChoicePanel_Close(detail);
-        state = 9;
+        state = STATE_CLOSE;
         {
             clRankLog *log = RankLog_Get();
             if (log) {
@@ -302,7 +316,7 @@ confirmed_:
         }
     }
     confirmed = 1;
-    state = 3;
+    state = STATE_WAIT_OTHERS;
     SetSyncTarget(0x32);
 }
 
@@ -311,7 +325,7 @@ void clRsContinueTaskBT::Cancel() {
     fader->Step();
     if (fader->Done()) {
         cursor = 0;
-        state = 2;
+        state = STATE_SELECT;
     }
 }
 
@@ -322,7 +336,7 @@ void clRsContinueTaskBT::Confirm() {
     fader->Step();
     if (fader->Done()) {
         cursor = 1;
-        state = 9;
+        state = STATE_CLOSE;
     }
 }
 
@@ -334,19 +348,19 @@ void clRsContinueTaskBT::Update() {
         SetPcbMode(1);
     }
     switch (state) {
-    case 1:
+    case STATE_FADE_IN:
         fader->Step();
         if (fader->Done()) {
             coins = CreditMgr_GetCoinCount(0, -1);
             noCredit = IsNoCredit();
-            state = 2;
+            state = STATE_SELECT;
             prompt.p->FadeIn();
         }
         break;
-    case 2:
+    case STATE_SELECT:
         Select();
         break;
-    case 3:
+    case STATE_WAIT_OTHERS:
         if (InputMgr_GetPlayer(GetInputManager(), 0)->GetPressed(0x2000)) {
             PCBComm_SetEntryPressed();
         }
@@ -370,7 +384,7 @@ void clRsContinueTaskBT::Update() {
                     g_continueChosen = 1;
                     UiSE_Decide2();
                     g_continueAsBattleGuest = g_localPcbRole != 0;
-                    state = 8;
+                    state = STATE_DECIDED;
                     waitStart = OSGetTime();
                     {
                         clRankLog *log = RankLog_Get();
@@ -383,36 +397,36 @@ void clRsContinueTaskBT::Update() {
             }
         }
         break;
-    case 4:
+    case STATE_CANCEL:
         Cancel();
         break;
-    case 5:
+    case STATE_CONFIRM:
         Confirm();
         break;
-    case 6:
+    case STATE_COIN_COUNT:
         CoinCounter_Draw(counter);
         if (counter->done == 1) {
-            state = 2;
+            state = STATE_SELECT;
         }
         break;
-    case 8:
+    case STATE_DECIDED:
         if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / 1000.0f >= 0.6f) {
             waiter->BeginClose();
-            state = 9;
+            state = STATE_CLOSE;
         }
         break;
-    case 9:
+    case STATE_CLOSE:
         ChoicePanel_Close(detail);
         prompt.p->FadeOut();
         ItemMsg_Get()->Reset();
         ItemDisplay_GetOrCreate()->Hide();
-        state = 10;
+        state = STATE_FINISH;
         break;
     case -1:
-    case 0:
-    case 7:
+    case STATE_INIT:
+    case STATE_UNUSED7:
         break;
-    case 10:
+    case STATE_FINISH:
         if (list->Count() <= 0 && detail->Closed() == 1) {
             finishState = 1;
             state = -1;
@@ -423,7 +437,7 @@ void clRsContinueTaskBT::Update() {
     list->Update();
     SpritePairOwner_Tick(prompt.p);
     if (detail) {
-        if (state == 6) {
+        if (state == STATE_COIN_COUNT) {
             ChoicePanel_Update(detail, 0, 0);
         } else {
             ChoicePanel_Update(detail, in->dir, 0);

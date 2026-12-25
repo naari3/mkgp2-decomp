@@ -39,7 +39,7 @@ static const CountPos countPos[2][6] = {
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
-    : layer(layer_), state(-1), value(0), slide(new clFloatCounter(0.0f)),
+    : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter(0.0f)),
       zoom(new clFloatCounter(0.0f)) {
     PreloadResource(0xB74);
     PreloadResource(0xB73);
@@ -111,34 +111,34 @@ void clCoinDisp::SetValue(int v) {
 
 void clCoinDisp::Update() {
     switch (state) {
-    case -1:
+    case STATE_WAIT:
         if (g_countdownPhase <= 3) {
-            state = 0;
+            state = STATE_SLIDE_IN;
         }
         return;
-    case 0:
+    case STATE_SLIDE_IN:
         slide->Step();
         if (slide->Done()) {
-            state = 1;
+            state = STATE_READY;
         }
         break;
-    case 1:
+    case STATE_READY:
         if (g_countdownPhase <= 2) {
             zoom->Set(1.0f, 1.2f, 4);
-            state = 2;
+            state = STATE_POP;
         }
         break;
-    case 2:
+    case STATE_POP:
         if (zoom->Done() && 1.0f == zoom->Value()) {
-            state = 3;
+            state = STATE_SHOWN;
         }
         break;
-    case 3:
+    case STATE_SHOWN:
         break;
-    case 4:
+    case STATE_SLIDE_OUT:
         slide->Step();
         if (slide->Done()) {
-            state = 5;
+            state = STATE_HIDDEN;
             ReleaseResource(0xB74);
             ReleaseResource(0xB73);
             ReleaseResource(0xBD4);
@@ -149,18 +149,18 @@ void clCoinDisp::Update() {
             return;
         }
         break;
-    case 5:
+    case STATE_HIDDEN:
         return;
     }
     if (id > 0) {
         id--;
         if (id <= 0) {
             id = 0;
-            state = 4;
+            state = STATE_SLIDE_OUT;
             slide->Set(0.0f, (-220.0f), 7);
         }
     }
-    if (state >= 5) {
+    if (state >= STATE_HIDDEN) {
         return;
     }
     float off = slide->Value();
@@ -196,7 +196,7 @@ void clCoinDisp::Draw() {
 }
 
 void clCoinDisp::Start(int n) {
-    if (state < 4) {
+    if (state < STATE_SLIDE_OUT) {
         id = n + 1;
     }
 }

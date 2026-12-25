@@ -5,6 +5,25 @@
 
 /* Face-rank display: the player's face icon with its rank / reaction mark. */
 struct clFRnkDisp : clCDispInterface {
+    /* phase: the race HUD panel's steps, as in clCrsDisp */
+    enum Phase {
+        PHASE_WAIT = -1,       /* until the countdown reaches 3 */
+        PHASE_SLIDE_IN = 0,
+        PHASE_READY = 1,       /* until the countdown reaches 1 */
+        PHASE_POP = 2,
+        PHASE_SHOWN = 3,
+        PHASE_SLIDE_OUT = 4,
+        PHASE_HIDDEN = 5
+    };
+    /* state: KartChoiceOwner_UpdateChoice moves the face to the centre
+     * while the hit icon (other, a clFaceEffect) plays, then back */
+    enum State {
+        STATE_IDLE = 0,
+        STATE_MOVE_IN = 1,
+        STATE_SHOW = 2,
+        STATE_MOVE_BACK = 3,
+        STATE_RESET = 4
+    };
     virtual ~clFRnkDisp();
     virtual void Update();
     virtual void Draw();

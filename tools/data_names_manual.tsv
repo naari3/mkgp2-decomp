@@ -156,3 +156,4 @@ lbl_806D03A0	clJobRunner_RTTI_806D03A0	type_info record (tools/extab_user_rename
 lbl_806D09A8	clYTaskInterface_RTTI_806D09A8	type_info record (tools/extab_user_renames.json __RTTI__ key)
 lbl_806D09B0	clMnTaskInterface_RTTI_806D09B0	type_info record (tools/extab_user_renames.json __RTTI__ key)
 mapeffect_data_806CFAD0	clMapEffect_RTTI_806CFAD0	type_info record (tools/extab_user_renames.json __RTTI__ key)
+g_cardSaveMode	g_cardSaveRewrite	card_save_trigger(1) rewrites the card in the reader, (0) writes a new one

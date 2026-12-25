@@ -30,7 +30,9 @@ static inline void CaptureSnapshot(void)
 
 static inline int OneIn(int n) { return (rand() % n == 0) ? 1 : 0; }
 
-unsigned char card_save_trigger(unsigned char mode)
+/* rewrite: 1 writes over the card in the reader (snapshot first, the card
+ * marked as updating), 0 writes a new card. */
+unsigned char card_save_trigger(unsigned char rewrite)
 {
     Sci2Card *card;
 
@@ -43,9 +45,9 @@ unsigned char card_save_trigger(unsigned char mode)
         return 1;
     }
     card = Sci2Card_Singleton_Get();
-    g_cardSaveMode = mode;
+    g_cardSaveRewrite = rewrite;
     g_cardSaveCleaning = 0;
-    if (mode == 1) {
+    if (rewrite == 1) {
         CaptureSnapshot();
         g_playerData.update = 1;
         if (g_abortReceiptPending != 1) {

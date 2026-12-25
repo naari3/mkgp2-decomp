@@ -13,6 +13,7 @@
  * the zero word at 0x803DA70C after EnemyFace.cpp's names.
  */
 
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/Scene3D.h"
 #include "libc/stddef.h"
@@ -205,38 +206,38 @@ clEFacePolyEffect::~clEFacePolyEffect() {}
 void clEFacePolyEffect::Start(int item) {
     Clear();
     switch (EnemyItemTable_GetPosture(EnemyItemTable_Get(), item)) {
-    case 0:
-        type = 0;
+    case POSTURE_NORMAL:
+        type = TYPE_NONE;
         break;
-    case 1:
-        type = 1;
+    case POSTURE_SMALL:
+        type = TYPE_DROP_SMALL;
         break;
-    case 2:
-        type = 2;
+    case POSTURE_MEDIUM:
+        type = TYPE_DROP_MEDIUM;
         break;
-    case 3:
-        type = 3;
+    case POSTURE_LARGE:
+        type = TYPE_BOUNCE;
         break;
-    case 8:
-        type = 4;
+    case POSTURE_SLIP:
+        type = TYPE_SPIN;
         break;
-    case 4:
-        type = 6;
+    case POSTURE_FUTTOBI:
+        type = TYPE_STAR;
         break;
-    case 6:
-        type = 7;
+    case POSTURE_PRESS:
+        type = TYPE_BANANA;
         break;
-    case 9:
-        type = 8;
+    case POSTURE_TORNADO:
+        type = TYPE_WOBBLE;
         break;
-    case 10:
-        type = 8;
+    case POSTURE_JUMP:
+        type = TYPE_WOBBLE;
         break;
-    case 5:
-        type = 8;
+    case POSTURE_GARAGA:
+        type = TYPE_WOBBLE;
         break;
-    case 7:
-        type = 8;
+    case POSTURE_AIR:
+        type = TYPE_WOBBLE;
         break;
     }
     unsigned char hit;
@@ -250,27 +251,27 @@ void clEFacePolyEffect::Start(int item) {
         UpdSquash();
     }
     switch (item) {
-    case 0x50:
-        type = 9;
+    case ITEM_PIE:
+        type = TYPE_PIE;
         break;
-    case 0x9D:
-    case 0x9E:
-        type = 10;
+    case ITEM_PUMP:
+    case 0x9E: /* no name in g_itemClassTable */
+        type = TYPE_PUMP;
         break;
-    case 0x55:
-        type = 11;
+    case ITEM_RAKUGAKI_PEN:
+        type = TYPE_RAKUGAKI_PEN;
         break;
-    case 0x8F:
-        type = 12;
+    case ITEM_DODEKA_ENPITU:
+        type = TYPE_DODEKA_ENPITU;
         break;
-    case 0x88:
-        type = 14;
+    case ITEM_HIGE_MISSILE:
+        type = TYPE_HIGE_MISSILE;
         break;
-    case 0x75:
-        type = 15;
+    case ITEM_HANAKUSO_BAKUDAN:
+        type = TYPE_HANAKUSO_BAKUDAN;
         break;
-    case 0x93: {
-        type = 13;
+    case ITEM_KAMEN: {
+        type = TYPE_KAMEN;
         int n = KartSlot_GetHitFaceVariant(owner);
         if (n < 0) {
             anim = 4;
@@ -290,29 +291,29 @@ static void RiseStart(Vec3c &v);
 
 void clEFacePolyEffect::Update() {
     switch (type) {
-    case 1:
-    case 2:
+    case TYPE_DROP_SMALL:
+    case TYPE_DROP_MEDIUM:
         UpdDrop();
         break;
-    case 3:
+    case TYPE_BOUNCE:
         UpdBounce();
         break;
-    case 4:
+    case TYPE_SPIN:
         UpdSpin();
         break;
-    case 5:
+    case TYPE_SQUASH:
         UpdSquash();
         break;
-    case 6:
+    case TYPE_STAR:
         UpdStar();
         break;
-    case 7:
+    case TYPE_BANANA:
         UpdBanana();
         break;
-    case 8:
+    case TYPE_WOBBLE:
         UpdWobble();
         break;
-    case 9:
+    case TYPE_PIE:
         switch (state) {
         case 0:
             anim = 0;
@@ -341,7 +342,7 @@ void clEFacePolyEffect::Update() {
             break;
         }
         break;
-    case 10:
+    case TYPE_PUMP:
         switch (state) {
         case 0:
             anim = 1;
@@ -370,11 +371,11 @@ void clEFacePolyEffect::Update() {
             break;
         }
         break;
-    case 11:
-    case 12:
+    case TYPE_RAKUGAKI_PEN:
+    case TYPE_DODEKA_ENPITU:
         UpdSlide();
         break;
-    case 13:
+    case TYPE_KAMEN:
         switch (state) {
         case 0:
             RiseStart(vF0);
@@ -399,12 +400,12 @@ void clEFacePolyEffect::Update() {
             break;
         }
         break;
-    case 14:
+    case TYPE_HIGE_MISSILE:
         if (state < 10) {
             UpdDrop();
-            if (type == 0) {
+            if (type == TYPE_NONE) {
                 state = 10;
-                type = 14;
+                type = TYPE_HIGE_MISSILE;
             }
             break;
         }
@@ -437,7 +438,7 @@ void clEFacePolyEffect::Update() {
             break;
         }
         break;
-    case 15:
+    case TYPE_HANAKUSO_BAKUDAN:
         switch (state) {
         case 0:
             anim = 8;
@@ -473,7 +474,7 @@ void clEFacePolyEffect::UpdDrop() {
         if (rot.x >= 60.0f) {
             int n = 40;
             state = 1;
-            if (type == 2) {
+            if (type == TYPE_DROP_MEDIUM) {
                 n = 60;
             }
             sub = n;
@@ -587,7 +588,7 @@ void clEFacePolyEffect::UpdSpin() {
         if (rot.y >= 360.0f) {
             rot.y = 0.0f;
             state = 0;
-            type = 0;
+            type = TYPE_NONE;
         }
         break;
     }
@@ -608,7 +609,7 @@ void clEFacePolyEffect::UpdSquash() {
         return;
     }
     UpdDrop();
-    if (type == 0) {
+    if (type == TYPE_NONE) {
         state = 10;
     }
 }
@@ -781,7 +782,7 @@ void clEFacePolyEffect::UpdSlide() {
         switch (sub) {
         case 0:
             timer = 0;
-            if (type == 11) {
+            if (type == TYPE_RAKUGAKI_PEN) {
                 mode = 0;
                 pos2.x = sPosA.x;
                 pos2.y = sPosA.y;
@@ -833,7 +834,7 @@ void clEFacePolyEffect::UpdSlide() {
     }
     if (mode != -1) {
         Mtx sc, rot;
-        PSMTXRotRad(rot, 'X', type == 11 ? 210.0f : 150.0f);
+        PSMTXRotRad(rot, 'X', type == TYPE_RAKUGAKI_PEN ? 210.0f : 150.0f);
         PSMTXScale(sc, scale2, scale2, scale2);
         PSMTXTrans(mtxC, pos2.x, pos2.y, pos2.z);
         PSMTXConcat(rot, sc, sc);

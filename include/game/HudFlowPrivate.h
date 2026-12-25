@@ -13,8 +13,8 @@ struct HudRoot {
 #include "game/types/RoundResult.h"
 #include "game/types/clGameOver.h"
 extern "C" {
-extern int g_cupId, g_roundIndex;
-extern unsigned char g_raceEnded, g_continueChosen;
+#include "game/clGame.h"
+extern unsigned char g_continueChosen;
 #include "game/types/FlashFx.h"
 
 clSceneInterface *clCSSceneAccolade_Create(); clSceneInterface *clCSSceneGetTitle_Create(); clSceneInterface *clCSSceneCoinMilage_Create(); clSceneInterface *clCSSceneGetRace_Create(); clSceneInterface *clRsContinueGP_Create(); clSceneInterface *clCSSceneEnding_Create(int);

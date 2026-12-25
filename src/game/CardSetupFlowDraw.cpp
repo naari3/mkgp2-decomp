@@ -235,7 +235,7 @@ void clRsCard::Receipt() {
     CardEntry_Update(this->receipt);
     if (this->receipt->Done() == 1) {
         if (this->receipt->accepted == 1) {
-            if (Sci2Card_GetUnpackStatusCode() == 5) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 FlowSceneList *list = this->list.get();
                 list->Add(new clMnCardRenew(1, 2), 40);
                 if (Sci2Card_GetReceiptTestFlag()) {
@@ -343,7 +343,7 @@ void clRsCard::Initial() {
             this->state = 3;
         }
     } else if ((int)g_playerData.cardState != CARDVER_CURRENT) this->state = 12;
-    else if (Sci2Card_GetUnpackStatusCode() == 5) {
+    else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         if (Sci2Card_GetReceiptTestFlag()) {
             FlowSceneList *list = this->list.get();
             list->Add(new clMnCardRenew(1, 2), 40);

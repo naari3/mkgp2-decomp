@@ -681,7 +681,7 @@ int clFlowChara::HandleConfirm() {
         g_characterId = GetFrameIdxFromVisualIdx(this->selection);
         if (this->variants[this->cursor] >= 1) {
             SetKartVariant(2);
-            this->result = 0xF;
+            this->result = FLOW_KART;
         } else {
             SetKartVariant(0);
             flag = 0;
@@ -697,12 +697,12 @@ int clFlowChara::HandleConfirm() {
             }
             if (!flag) {
                 if (g_gameMode == GAMEMODE_GP) {
-                    this->result = 0x15;
+                    this->result = FLOW_CUP;
                 } else {
-                    this->result = 0x17;
+                    this->result = FLOW_COURSE;
                 }
             } else {
-                this->result = 0x13;
+                this->result = FLOW_NAMCAM;
             }
         }
         this->timeLeft = -1.0f;
@@ -787,7 +787,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     const int *anims;
     int i;
     int k;
-    if (character <= -1 || character >= 13) this->cursor = 0;
+    if (character <= -1 || character >= CHARA_COUNT) this->cursor = 0;
     else this->cursor = character;
     const float *scale = displayScale;
     clNormal3D_SetAnimLoop(this->normals[this->selection], scale[0], 0, 1.0f, scale[0], scale[1]);

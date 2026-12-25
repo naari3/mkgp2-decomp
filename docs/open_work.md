@@ -297,6 +297,14 @@ g_roundResultBuffer (0x80679DE8), jvsio's command buffer (0x8067E288) and
 amsrv's LinkA (0x80699218) are declared `__attribute__((aligned(32)))` and
 their .bss split starts at the gap. The same for the .sbss singletons of
 CupRoundTable and clYokome.
+Later on 12-25: dtk's zero `pad_*` objects before five more 32-byte aligned
+first objects (.data / .rodata: KartItemRender, Terrain_FlagsToTypeId,
+NamCamFlow, G2DLoad, hw_dolphin) and every .sbss2 object (zero initialisers
+of local aggregates in NamCam, PcbConn, clCGameDN, clCSSceneAttract and
+DrawEffectKartFx) are owned now; 16 `auto_*` objects are left (24 before):
+the zero ranges above, MemoryManager_Alloc's dropped error strings
+(0x802E9E08) and 0x18 zero bytes between clDNBress and clDNFlash (.data
+0x804EDFF0).
 Done 12-22 (lane 1): car.cpp (.sbss 0x806D1080..0x806D10A0),
 Terrain_FlagsToTypeId (.bss g_terrainDebugString), clMnSystem (g_cardMode),
 ThinkBoxCreate (.bss g_aiItemSlots..Read_U32 and .sbss 0x806D1920..),

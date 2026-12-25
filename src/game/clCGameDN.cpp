@@ -279,7 +279,7 @@ clCGameDN::clCGameDN() {
     reached = 0;
     endDelay = 0;
     resultFrames = 0;
-    state = 0;
+    state = STATE_DRIVE;
     target = 100.0f;
     distance = 0.0f;
     speed = 0.0f;
@@ -725,7 +725,7 @@ int clCGameDN::Update() {
     CObj_GetInterest(scene, &scissor);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(projection, scissor);
-    if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < 2 && g_raceTimeRemaining >= 0.0f) {
+    if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
         if (gauge->running == 0) {
             g_raceTimeRemaining = g_raceTimeRemaining - 0.016666668f;
         } else {
@@ -924,7 +924,7 @@ void clCGameDN::HandlePhysics() {
     float *mtx;
 
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (g_raceEnded != 1 && this->state < 1) {
+    if (g_raceEnded != 1 && this->state < STATE_HOP) {
         steer = pad->GetSteering();
         brake = pad->GetBrake();
         if (g_autoAccelerate == 0) {
@@ -952,11 +952,11 @@ void clCGameDN::HandlePhysics() {
         }
         this->car->FrameUpdate(buttons);
         this->car->UpdateCamera(this->scene, 0);
-    } else if (this->state == 1 || this->state == 2) {
+    } else if (this->state == STATE_HOP || this->state == STATE_FLIGHT) {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->FrameUpdate(0);
         this->car->UpdateCamera(this->scene, 0);
-    } else if (this->state == 3) {
+    } else if (this->state == STATE_LANDED) {
         float heading;
 
         if (KartMovement_GetVelocityMagnitude(this->car->GetDriver()) > this->speed) {
@@ -984,7 +984,7 @@ void clCGameDN::HandlePhysics() {
         if (this->speed < 0.8f) {
             this->speed += 0.02f;
         }
-    } else if (this->state == 4) {
+    } else if (this->state == STATE_STOPPING) {
         KartDriver *ro;
 
         goalSteer = 0.0f;
@@ -1046,7 +1046,7 @@ static inline void CheckTakeoff(clCGameDN *self) {
                 self->speed = KartMovement_GetVelocityMagnitude(self->car->GetDriver());
                 self->PredictLanding();
                 self->introCam->state = 2;
-                self->state = 2;
+                self->state = clCGameDN::STATE_FLIGHT;
             }
         }
     }
@@ -1056,7 +1056,7 @@ static unsigned char AddDistance(clCGameDN *self);
 
 void clCGameDN::UpdateGameplay() {
     switch (this->state) {
-    case 0:
+    case STATE_DRIVE:
         if (this->car->IsAirborne() == 1) {
             if (IsLeaving(this) != 1) {
                 float *mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
@@ -1080,7 +1080,7 @@ void clCGameDN::UpdateGameplay() {
                     landing->start = 1;
                     landing->count = landing->div;
                     this->introCam->state = 1;
-                    this->state = 1;
+                    this->state = STATE_HOP;
                     this->launchTimer = 0.016666668f;
                 }
             }
@@ -1097,20 +1097,20 @@ void clCGameDN::UpdateGameplay() {
                         this->speed = KartMovement_GetVelocityMagnitude(this->car->GetDriver());
                         PredictLanding();
                         this->introCam->state = 2;
-                        this->state = 2;
+                        this->state = STATE_FLIGHT;
                     }
                 }
             }
                 }
         }
         break;
-    case 1:
+    case STATE_HOP:
         AddDistance(this);
         this->launchTimer += 0.016666668f;
         if (this->gauge->running == 0) {
             this->introCam->state = 0;
             this->launchTimer = 0.0f;
-            this->state = 0;
+            this->state = STATE_DRIVE;
         }
         {
     KartDriver *ro;
@@ -1124,30 +1124,30 @@ void clCGameDN::UpdateGameplay() {
                 this->speed = KartMovement_GetVelocityMagnitude(this->car->GetDriver());
                 PredictLanding();
                 this->introCam->state = 2;
-                this->state = 2;
+                this->state = STATE_FLIGHT;
             }
         }
     }
         }
         break;
-    case 2:
+    case STATE_FLIGHT:
         if (this->car->IsAirborne() == 0) {
-            this->state = 3;
+            this->state = STATE_LANDED;
             this->introCam->state = 4;
             break;
         }
         AddDistance(this);
         break;
-    case 3: {
+    case STATE_LANDED: {
         KartDriver *ro = this->car->GetDriver();
         GoalLine *goal = this->lines[1];
 
         if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
-            this->state = 4;
+            this->state = STATE_STOPPING;
         }
         break;
     }
-    case 4:
+    case STATE_STOPPING:
         if (0.0f == KartMovement_GetVelocityMagnitude(this->car->GetDriver())) {
             this->introCam->state = 0;
             g_raceEnded = 1;
@@ -1156,10 +1156,10 @@ void clCGameDN::UpdateGameplay() {
                 this->reached = this->target < this->distance;
             }
             this->endDelay = 30;
-            this->state = 5;
+            this->state = STATE_FINISHED;
         }
         break;
-    case 5:
+    case STATE_FINISHED:
         break;
     }
 }

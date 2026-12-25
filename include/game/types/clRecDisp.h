@@ -6,6 +6,18 @@
 #include "game/types/clCDispInterface.h"
 class clRecDisp : public clCDispInterface {
 public:
+    /* state: the race HUD panel's steps (the same in clRecDisp, DigitPanel,
+     * clTimDisp and clLapDisp) */
+    enum State {
+        STATE_WAIT = -1,       /* until the countdown reaches 3 */
+        STATE_SLIDE_IN = 0,
+        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_POP_GROW = 2,    /* scales to 1.2 */
+        STATE_POP_SHRINK = 3,  /* and back to 1.0 */
+        STATE_SHOWN = 4,
+        STATE_SLIDE_OUT = 5,   /* Start's delay ran out */
+        STATE_HIDDEN = 6
+    };
     int layer;
     int sprites[4];
     int state, mode;

@@ -22,7 +22,7 @@ extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_Lerp(a0, &a1, &a2, a3); }
+static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 extern int KartItem_QueryEffectStateFromIse(struct KartDriver *);
@@ -240,7 +240,7 @@ extern void *FindNearestDriverWithinConeAndRadius(Vec, void *, int, float, float
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, float, float);
-static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec a0, void *a1, int a2, float a3, float a4, float a5) { return FindNearestDriverWithinConeAndRadius(&a0, a1, a2, a3, a4, a5); }
+static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);

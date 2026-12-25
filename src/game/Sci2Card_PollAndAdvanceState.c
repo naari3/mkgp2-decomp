@@ -16,7 +16,7 @@ void Sci2Card_PollAndAdvanceState(void)
                 }
                 g_abortReceiptStep = -1;
                 g_abortReceiptPending = 0;
-                if (g_cardUnpackStatus != 5 && g_playerData.cardState == CARDVER_CURRENT) {
+                if (g_cardUnpackStatus != CARDREAD_NO_PLAYS && g_playerData.cardState == CARDVER_CURRENT) {
                     g_registerReceiptStep = 0;
                     g_registerReceiptPending = 1;
                 }

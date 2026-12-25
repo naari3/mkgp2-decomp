@@ -10,6 +10,24 @@
  * g_enemyItemTable by item id. */
 typedef struct EnemyItemTable EnemyItemTable;
 
+/* EnemyItemTable_GetPosture: the hit posture an item puts a computer kart
+ * in, the index of SteerMgr::actions (clEnemyHitPosture.cpp creates
+ * clEnemyHitNormal .. clEnemyHitJump in this order). */
+enum EnemyPosture {
+    POSTURE_NORMAL = 0,
+    POSTURE_SMALL = 1,
+    POSTURE_MEDIUM = 2,
+    POSTURE_LARGE = 3,
+    POSTURE_FUTTOBI = 4,
+    POSTURE_GARAGA = 5,
+    POSTURE_PRESS = 6,
+    POSTURE_AIR = 7,
+    POSTURE_SLIP = 8,
+    POSTURE_TORNADO = 9,
+    POSTURE_JUMP = 10,
+    POSTURE_COUNT = 11
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

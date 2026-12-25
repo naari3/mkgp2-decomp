@@ -23,6 +23,18 @@ struct ItemSelectChildOverlay {
     ~ItemSelectChildOverlay();
 };
 struct ItemSelectChildSprite {
+    /* state: the race HUD panel's steps, as in clRecDisp; this one slides
+     * out when the race ends */
+    enum State {
+        STATE_WAIT = -1,       /* until the countdown reaches 3 */
+        STATE_SLIDE_IN = 0,
+        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_POP_GROW = 2,
+        STATE_POP_SHRINK = 3,
+        STATE_SHOWN = 4,
+        STATE_SLIDE_OUT = 5,
+        STATE_HIDDEN = 6
+    };
     ItemAliasSprite *item;
     ItemSelectChildEffect *effect;
     ItemSelectChildOverlay *overlay;
