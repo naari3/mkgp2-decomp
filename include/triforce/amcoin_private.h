@@ -74,6 +74,11 @@ extern const CoinConfig DefaultConfig;
 extern const CoinTableEntry CoinTable[11];
 
 char* AmCoin_GetCreditString(u32 slot);
+/* Coin.chuteMode: the high nibble says how a chute's coin inputs map to
+ * credit slots (AmCoin_ChuteToSlot), the low nibble is the slot number. */
+#define AMCOIN_CHUTE_ONE_SLOT 0x10   /* every input to the slot */
+#define AMCOIN_CHUTE_PER_INPUT 0x20  /* input i to slot + i */
+
 BOOL AmCoin_PushEvent(u32 type, u32 chute, u32 index, u32 value);
 CoinEvent* AmCoin_PopEvent(void);
 BOOL AmCoin_StartGame(u32 slot, u32 game);
