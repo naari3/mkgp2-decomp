@@ -4,7 +4,7 @@
 extern u8 _db_stack_addr[];
 #define EXCEPTIONMASK_ADDR 0x80000044
 
-extern void OSResetSystem(BOOL reset, u32 resetCode, BOOL forceMenu);
+#include "dolphin/os/OSReset.h"
 
 static u32 lc_base;
 

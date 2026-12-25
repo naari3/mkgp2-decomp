@@ -155,8 +155,9 @@ void *__dynamic_cast(void *, int, const void *, const void *, int);
 void clMnTimeSprTask_SetTimer(void *, int);
 void clMnHandleTask_Close(void *);
 void clMnPedalSprTask_Close(void *);
-void clMnTaskManager_Kill(FlowSceneList *, int);
-void PlayStats_AccumulatePlayTime(int);
+#include "game/clMnPopup.h"
+#include "game/PlayStats.h"
+#include "game/FlowPanel.h"
 
 
 
@@ -170,7 +171,6 @@ void card_force_backup_now();
 }
 extern "C" {
 
-void clFlowKart_SetupTextLayout(FlowPanel *, int);
 
 unsigned char CardSession_IsRwDone();
 unsigned char CardSession_IsRwStarted();
