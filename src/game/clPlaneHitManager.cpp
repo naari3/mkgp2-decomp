@@ -41,6 +41,8 @@ void operator delete(void *) throw();
 
 
 #include "game/types/clPlaneHitManager.h"
+/* The instance pointer (g_specialFaceMesh) is in this unit's .sbss. */
+template <> clPlaneHitManager *teSingleton<clPlaneHitManager>::ms_instance;
 
 struct FaceRaySegment {
     Vec3c endpoints[2];
