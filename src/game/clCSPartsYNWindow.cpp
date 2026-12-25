@@ -18,7 +18,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
-extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *c, int timer);
+extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
 extern void UiSE_Decide2(void);
 extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *c, float x, float y);
 extern clMnTimeSprTask *clMnTimeSprTask_Create(int a, int b);

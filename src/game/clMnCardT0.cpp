@@ -53,7 +53,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 void MsgPopup_Close();
 
-void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int);
+void clMnTimeSprTask_SetTimer(clMnTimeSprTask *self, int timer);
 void clMnLabel_Select(int);
 #include "game/Sci2CardRW.h"
 #include "game/clMnPopup.h"
