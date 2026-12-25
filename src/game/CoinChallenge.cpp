@@ -330,7 +330,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 void SoundChannels_ClearAll();
 #include "game/ItemObjectManager.h"
 void CourseObjectManager_Init();
-void* GetCourseDataPtr();
+#include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 struct CICar;
 #include "game/PreloadEffectResources.h"

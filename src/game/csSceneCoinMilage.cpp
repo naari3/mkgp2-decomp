@@ -107,7 +107,6 @@ void TexMgr_Apply(void *mgr);
 #include "game/CardSession.h"
 void CardSession_AbortForService(void);
 #include "game/CardReward.h"
-int CoinMilestone_FindIndex(int coins);
 #include "game/clCSOrgKartModel.h"
 int ItemUnlockGrid_FindRow(int id);
 #include "game/ItemTables.h"
