@@ -7079,8 +7079,7 @@ before), then tools/fix_at_keys.py on the users and a full link:
   VfxSlot_SetPositionFromVec(&e->slot, &pos);` pairs now call the unit's
   own VfxSlot_SetPositionFromVec_ByValue.
 - Also 03:30Z: `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h),
-  18 places in the demo and map effect units (clCGameMR and
-  ReverseChallenge have two more); `Item_AccelForClass(item, cap50, cap)`
+  20 places in the demo, cup game and map effect units; `Item_AccelForClass(item, cap50, cap)`
   (game/ItemMotionInline.h), 15 of 15; the effects' four written-out
   `if (t[n]) --t[n];` are ItemObject_TickTimers (13 of 13). Tried and
   not taken: the 15 leftover `step++; subStep = 0;` (Item_NextStep) and
@@ -7095,8 +7094,10 @@ before), then tools/fix_at_keys.py on the users and a full link:
   unit to unit after its first four statements (only DK, KP and
   CoinChallenge share fifteen lines), so it is left written out.
 - `DrawManager_FlushFrame()` (game/DrawManagerFrame.h): EndFrame_NoOp and
-  Buckets_Dispatch on the draw manager, 15 places in 12 units (five more
-  units have it and were open in other threads).
+  Buckets_Dispatch on the draw manager, 22 places in 17 units.
+- game/JObjTree.h's JObjChild / JObjNext replace the file-local copies
+  in clRBShootingStar, clPCGrass and clRBSatellite; clRBBubble's copies
+  stay (its text changes with the header).
 - Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
   (53 places in 16 HUD units). As an inline taking the handle, every
   place changes: the handle (`sprites[i]`) is read once instead of twice.
