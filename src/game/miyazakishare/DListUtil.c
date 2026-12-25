@@ -608,9 +608,8 @@ void *g_savedMObjDefaultClass;
 }
 extern "C" const char lbl_80376FC4[];
 extern "C" const char AdjustColorMObj_InitClass_rodata_80376FD8[];
-extern "C" int hsdObjIsDescendantOf(void *obj, void *info);
+#include "sysdolphin/baselib/class.h"
 #include "sysdolphin/baselib/mobj.h"
-extern "C" void hsdInitClassInfo(MObjClassView *, MObjClassView *, const char *, const char *, unsigned int, unsigned int);
 extern "C" void *HSD_TExpCnst(void *val, int comp, int ctype, void **list);
 extern "C" void *HSD_TExpTev(void **list);
 extern "C" void HSD_TExpColorOp(void *tev, int a, int b, int c, int d);
