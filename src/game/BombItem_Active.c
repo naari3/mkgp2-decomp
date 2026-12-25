@@ -18,8 +18,8 @@ static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 #include "game/DrawEffectItemFx.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/Item.h"
@@ -55,9 +55,9 @@ extern void JointByName_GetWorldPosition(Vec *, struct SpriteSlot *, const char 
 static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char *name) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, holder, name); return port_ret; }
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their
  * constants open the unit's pool. */
