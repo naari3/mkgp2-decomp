@@ -533,13 +533,13 @@ extern "C" void DebrisArray_Update(DrawEffect *self);
 extern "C" void DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->responder = new DebrisResponder(self->pos, self->vel);
         self->slot.draw = reinterpret_cast<void (*)(VfxSlot *)>(DebrisArray_DrawCb);
         self->slot.drawArg = self;
         ++self->state;
         /* fall through */
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (clItemBoxResponder_TickDebris(self->responder) == 1) {
             delete self->responder;
             DrawEffect_Free(self);
@@ -581,7 +581,7 @@ void RisingTextSprite_Update(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitLoop(&self->sprite, 0x91);
         self->sprite.flags = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
@@ -590,7 +590,7 @@ void RisingTextSprite_Update(ItemObject *self)
         self->scale = 0.0f;
         (w->timers[0]) = g_risingTextDuration;
         self->state = 1;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         if ((w->timers[0]) != 0) {
             self->velocity.y += g_risingTextBoostAccel;
         } else {
@@ -636,7 +636,7 @@ void ParticleBurst_Update(DrawEffect *self)
 
     allDead = 1;
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.active = 1;
         self->target = (unsigned char *)AllocArray(36 * sizeof(BurstParticle));
         for (i = 0; i < 36; i++) {
@@ -671,7 +671,7 @@ void ParticleBurst_Update(DrawEffect *self)
         self->slot.draw = (void (*)(VfxSlot *))ParticleBurst_DrawCb;
         self->slot.drawArg = self;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         edge = 50.0f;
         for (i = 0; i < 36; i++) {
             if (PARTICLES(self)[i].dead == 0) {
@@ -1161,7 +1161,7 @@ void KartPair3ArmUpdate(ItemObject *self)
     int i;
 
     switch (self->state) {
-    case 0: {
+    case ITEM_STATE_SPAWN: {
         SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
         self->sprite.flags = 1;
         self->draw = (void (*)(void *))CarrotItemEffect_AddDraw;
@@ -1180,7 +1180,7 @@ void KartPair3ArmUpdate(ItemObject *self)
         c->se = -1;
         self->state++;
     }
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1412,7 +1412,7 @@ void CarrotItemEffect_Update(ItemObject *self)
     float m[4][4];
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x8E);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_carrot_1_joint", JOBJ_HIDDEN, 1);
@@ -1421,7 +1421,7 @@ void CarrotItemEffect_Update(ItemObject *self)
         self->common.timers[1] = 3;
         self->common.timers[2] = 60;
         self->state++;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1513,7 +1513,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
 void KartBurstShard_Update(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x81, 0);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
         self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
@@ -1524,7 +1524,7 @@ void KartBurstShard_Update(DrawEffect *self)
             Mtx44_GetTranslation_RowMajor(&self->offset, KartDriver_GetKartRootMtx(self->driver));
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -1560,14 +1560,14 @@ void KartFadeInEffect_Update(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x92, 0);
         self->ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->offset, KartDriver_GetKartRootMtx(self->driver));
         Vec3_Subtract_DestFirst(&self->offset, &self->pos, &self->offset);
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     self->ramp.t += 0.14285715f;
@@ -1590,7 +1590,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
     int doneB;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.active = 1;
         self->children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
@@ -1606,7 +1606,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         self->timers[0] = 3;
         self->timers[1] = 60;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -1746,7 +1746,7 @@ void KartAttachedSpin_Update(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x96);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
         Vec2_RotateX(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-45.0f)));
@@ -1756,7 +1756,7 @@ void KartAttachedSpin_Update(ItemObject *self)
         }
         (w->timers[0]) = 10;
         self->state++;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1791,12 +1791,12 @@ void CourseInteractMover_Update(ItemObject *self)
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x96);
         Vec3_Subtract_DestFirst((Vec *)&w->anchor.x, (const Vec *)&self->position.x, (const Vec *)(float *)(&self->hitBy->position));
         self->state++;
         break;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
@@ -1838,7 +1838,7 @@ void CharaPop12_Update(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
-    case 0: {
+    case ITEM_STATE_SPAWN: {
         int i;
 
         SpriteSlot_InitNonLoop(&self->sprite, 0x9A);
@@ -1865,7 +1865,7 @@ void CharaPop12_Update(ItemObject *self)
         (w->timers[0]) = 55;
         self->state++;
     }
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1985,7 +1985,7 @@ C_REGION_END
 extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
 {
     switch (self->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         {
         ResCtrl banner;
 
@@ -2022,7 +2022,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         self->timers[0] = 0;
         self->state++;
     }
-    case 1: {
+    case DRAWEFFECT_STATE_RUN: {
         int frame;
         int ahead;
         int behind;
@@ -2065,7 +2065,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
 
 extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  switch(p->state) {
- case 0: {
+ case DRAWEFFECT_STATE_SETUP: {
     ResCtrl r;
     ResCtrl_Clear(&r);
     r.mode=2; r.flag=1;
@@ -2076,7 +2076,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
     p->fade.level=0.0f; p->timers[0]=22; ++p->state;
     break;
  }
- case 1: break;
+ case DRAWEFFECT_STATE_RUN: break;
  }
  if(p->timers[0]) --p->timers[0];
  if(p->timers[0]==0) { SpriteHandle_Destroy(p->handle[0].ptr); DrawEffect_Free(p); }
@@ -2092,7 +2092,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
 
 extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
  switch(p->state) {
- case 0: {
+ case DRAWEFFECT_STATE_SETUP: {
     ResCtrl r;
     ResCtrl_Clear(&r);
     r.mode=2; r.flag=1;
@@ -2103,7 +2103,7 @@ extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
     p->fade.level=0.0f; p->timers[0]=22; ++p->state;
     break;
  }
- case 1: break;
+ case DRAWEFFECT_STATE_RUN: break;
  }
  if(p->timers[0]) --p->timers[0];
  if(p->timers[0]==0) { SpriteHandle_Destroy(p->handle[0].ptr); DrawEffect_Free(p); }

@@ -3331,4 +3331,5 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (lane 1): clCSSceneNextRace a/b/c/d -> cup, round, course, variant; its credit slot calls use CREDIT_SLOT_NEXT_RACE / CREDIT_SLOT_GAME. Cup_GetSpriteResource(course, kind, variant) (was course, a, b).
 2026-12-25 (lane 1): ClStream_PlayStereo(left, right, rate), ClStream_PlayMono(path, rate, bus) (were a / b); clCSResultTA_DrawRank(self, alpha).
 2026-12-25 (lane 1): clMapEffect_CreateForCup and the clMapEffect* constructors take (root, zones): the course's ZoneVisibility passed as an int (was arg).
+2026-12-25 (lane 1): DrawEffect callbacks: their two-case state / step switches (setup, then run) use DRAWEFFECT_STATE_SETUP / _RUN (DrawEffect) or ITEM_STATE_SPAWN / _ACTIVE (the ItemObject ticks in DrawEffectSpriteFx).
 2026-12-25 (lane 1): item ticks: the remaining two-case step switches (setup, then run) use ITEM_STEP_SETUP / ITEM_STEP_RUN (28 switches in 16 files).; Item_MameBlock and Item.c (homing target match, Item_AdvanceTrackedHomingState) use ITEM_STATE_* for item states.
