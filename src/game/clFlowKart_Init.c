@@ -84,7 +84,7 @@ void SpriteHandle_DrawAllLayersThunk2();
 
 
 
-void MemoryManager_TimedFree(void*);
+#include "game/MemoryManager_Alloc.h"
 int ReleaseResource(int);
 }
 static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
