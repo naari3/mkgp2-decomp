@@ -92,7 +92,7 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 };
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
-extern Sci2Card *Sci2Card_Singleton_Get(void);
+#include "game/Sci2Card.h"
 extern unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus3Five(Sci2Card *card);

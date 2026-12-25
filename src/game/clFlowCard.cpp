@@ -380,7 +380,7 @@ extern "C" {
 extern unsigned char g_cardUse;
 unsigned char Sci2Card_WaitPingStatus(void);
 unsigned char Sci2Card_BeginSpace(void);
-struct Sci2Card *Sci2Card_Singleton_Get(void);
+#include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }
 

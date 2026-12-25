@@ -1115,7 +1115,7 @@ extern "C"{
 
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
-struct Sci2Card *Sci2Card_Singleton_Get();
+#include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }
 static inline int Renew_CheckError()

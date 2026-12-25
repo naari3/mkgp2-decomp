@@ -21,8 +21,7 @@ unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"
 typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
-Sci2Card *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_SendCmdCleaning(Sci2Card *card);
+#include "game/Sci2Card.h"
 int rand(void);
 
 

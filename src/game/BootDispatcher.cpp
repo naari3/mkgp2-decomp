@@ -69,7 +69,7 @@ void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int);
 void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
-struct Sci2Card *Sci2Card_Singleton_Get();
+#include "game/Sci2Card.h"
 void Sci2Card_Tick(struct Sci2Card *);
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(unsigned char silent);
