@@ -489,20 +489,20 @@ int NamCam_LoadImage(void *imageData, int imageId, void *pParams) {
 void AcError_LogIfError(int sock, int result)
 {
     switch (result) {
-    case -1:
+    case AC_MEDIACMD_ERR:
         DebugPrintf("失敗(ｴﾗｰ終了) \n");
         break;
-    case -2:
+    case AC_MEDIACMD_ERR_CANNOT_OPEN:
         DebugPrintf("失敗(送信できなかったor引数異常or通信条件違反) \n");
         break;
-    case -3:
+    case AC_MEDIACMD_ERR_NOT_SUPPORTED:
         DebugPrintf("成功(未対応ｺﾏﾝﾄﾞ) \n");
         break;
-    case -4:
+    case AC_MEDIACMD_ERR_ARG:
         DebugPrintf("失敗(引数異常) \n");
         break;
     }
-    if (result == -1) {
+    if (result == AC_MEDIACMD_ERR) {
         switch (acGetLastError(sock)) {
         case -1:
             DebugPrintf("失敗(ｴﾗｰ終了) \n");
