@@ -2,6 +2,7 @@
 /* Observed slot view; the complete runtime class is not yet established. */
 extern "C" {
 #include "game/RaceContext.h"
+#include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
 
 static inline unsigned char Slot_IsAlive(RaceContextSlot* slot)
@@ -134,7 +135,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
                     continue;
                 }
                 if (j == slot->ownerIndex) {
-                    if (slot->item != 0 && ItemClass_GetCategory(slot->item->kind) == 1) {
+                    if (slot->item != 0 && ItemClass_GetCategory(slot->item->kind) == ITEMCAT_HAMMER) {
                         continue;
                     }
                     slot->ownerLock--;

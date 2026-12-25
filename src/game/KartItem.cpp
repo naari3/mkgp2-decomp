@@ -1014,7 +1014,7 @@ void SetAnimState(void *self, int state, int param, unsigned char loop,
     float speed, float blendIn, float blendOut, float weight);
 
 unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack) {
-    ItemClassRow *data;
+    ItemClassRow *itemClass;
     ItemUseStats *stats;
     if (!force) {
         if (kart->currentState == KARTANIM_JUMP) {
@@ -1036,7 +1036,7 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
             return 0;
         }
     }
-    data = ItemClass_LookupBounded(kart->currentItemId);
+    itemClass = ItemClass_LookupBounded(kart->currentItemId);
     stats = kart->itemStats;
     stats->used = 1;
     switch (ItemClass_LookupBounded(stats->itemId)->category) {
@@ -1060,7 +1060,7 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
         stats->cat7_9++;
         break;
     }
-    if (throwBack == 1 && data->canThrowBackward == 0) {
+    if (throwBack == 1 && itemClass->canThrowBackward == 0) {
         throwBack = 0;
     }
     if (throwBack == 1) {
@@ -1072,50 +1072,50 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
     } else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
         kart->itemKind = 6;
     } else {
-        kart->itemKind = data->equipEffect;
+        kart->itemKind = itemClass->equipEffect;
     }
     if (kart->currentItemId == ITEM_BIYOYON_PUNCH) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)data, 0, 1.0f, 0.1f, 0.1f, 95.0f);
+        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
     } else if (kart->currentItemId == ITEM_NINNIKU) {
-        SetAnimState(kart, KARTANIM_ITEM_EAT, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        SetAnimState(kart, KARTANIM_ITEM_EAT, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (kart->currentItemId == ITEM_ONARA) {
-        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (kart->currentItemId == ITEM_PRINCESS_DRINK) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (kart->currentItemId == ITEM_NIKU) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (kart->currentItemId == ITEM_KILLER_2) {
-        SetAnimState(kart, KARTANIM_ITEM_EAT, (int)data, 0, 1.0f, 0.1f, 0.1f, 50.0f);
+        SetAnimState(kart, KARTANIM_ITEM_EAT, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 50.0f);
     } else if (kart->currentItemId == ITEM_HONOO_NO_MOTO) {
-        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)data, 0, 1.0f, 0.1f, 0.1f, 85.0f);
+        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 85.0f);
     } else if (kart->currentItemId == ITEM_OISII_BANANA) {
-        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (kart->currentItemId == ITEM_CONGA) {
-        SetAnimState(kart, 0x30, (int)data, 0, 1.0f, 0.1f, 0.1f, 215.0f);
+        SetAnimState(kart, 0x30, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 215.0f);
     } else if (kart->currentItemId == ITEM_MONSTER_ESA) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (kart->currentItemId == ITEM_BERO) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)data, 0, 1.0f, 0.1f, 0.1f, 95.0f);
+        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
     } else if (throwBack == 1) {
-        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     } else if (kart->currentItemId == ITEM_TARU) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-    } else if (data->category == 5) {
-        SetAnimState(kart, KARTANIM_ITEM_ATTACK, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
-    } else if (data->category == 6) {
-        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
-    } else if (data->category == 7) {
-        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
-    } else if (data->category == 0xB) {
-        SetAnimState(kart, KARTANIM_TURBO_LV1, (int)data, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboWeight);
-    } else if (data->category == 1) {
-        SetAnimState(kart, KARTANIM_HAMMER, (int)data, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerWeight);
-    } else if (data->category == 3) {
-        SetAnimState(kart, KARTANIM_ABSORPTION, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
-    } else if (data->category == 9) {
-        SetAnimState(kart, KARTANIM_BAZOOKA, (int)data, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaWeight);
+        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+    } else if (itemClass->category == ITEMCAT_THROW) {
+        SetAnimState(kart, KARTANIM_ITEM_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+    } else if (itemClass->category == ITEMCAT_PIE) {
+        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+    } else if (itemClass->category == ITEMCAT_DROP) {
+        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+    } else if (itemClass->category == ITEMCAT_DASH) {
+        SetAnimState(kart, KARTANIM_TURBO_LV1, (int)itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboWeight);
+    } else if (itemClass->category == ITEMCAT_HAMMER) {
+        SetAnimState(kart, KARTANIM_HAMMER, (int)itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerWeight);
+    } else if (itemClass->category == ITEMCAT_FOOD) {
+        SetAnimState(kart, KARTANIM_ABSORPTION, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+    } else if (itemClass->category == ITEMCAT_CANNON) {
+        SetAnimState(kart, KARTANIM_BAZOOKA, (int)itemClass, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaWeight);
     } else {
-        SetAnimState(kart, KARTANIM_ITEM_ATTACK, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(kart, KARTANIM_ITEM_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     }
     if (kart->currentItemId == ITEM_KLAXON) {
         if (kart->starLocked == 1) {
@@ -1168,10 +1168,10 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
     if (kart->currentItemId == ITEM_DENGEKI_STICK) {
         kart->seSlots[kart->currentISESlot]->StopEffect(1, 1);
     }
-    if (data->category == 9) {
+    if (itemClass->category == ITEMCAT_CANNON) {
         kart->equipTimer = 0x2C;
     }
-    if (data->category == 5) {
+    if (itemClass->category == ITEMCAT_THROW) {
         kart->chargeIconPending = 1;
     }
     if (throwBack == 1) {
