@@ -284,7 +284,7 @@ PoseChar::PoseChar(int kind, int place, const Vec3 *pos, const Vec3 *rot, float 
     propJointB = 0;
     propJointA = 0;
     frame = 0.0f;
-    if (this->kind < 0 || this->kind >= 13) {
+    if (this->kind < 0 || this->kind >= CHARA_COUNT) {
         return;
     }
     s = *scale * sPoseScale[this->kind];
@@ -330,17 +330,17 @@ void PoseChar::Draw() {
     Mtx m;
     Mtx s;
 
-    if (kind < 0 || kind >= 13) {
+    if (kind < 0 || kind >= CHARA_COUNT) {
         return;
     }
-    if (kind == 12) {
+    if (kind == CHARA_MAMETCH) {
         DrawScaled();
         return;
     }
     Object_RenderJObjTree(model, 7);
     if (place == 0 && g_podiumPropJointA && propJointA) {
         PSMTXCopy(HSD_JObjGetMtxPtr(propJointA), m);
-        if (kind == 5) {
+        if (kind == CHARA_TOAD) {
             PSMTXIdentity(s);
             PSMTXScale(s, 0.7f, 0.7f, 0.7f);
             PSMTXConcat(m, s, m);
