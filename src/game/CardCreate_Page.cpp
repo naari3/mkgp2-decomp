@@ -23,7 +23,7 @@ void PostRace_StartScoreEntryFlow();
 void PostRace_StartScoreEntryFlow_WithCardSave();
 unsigned char Sci2Card_BeginCleaning();
 unsigned char Sci2Card_BeginReset(void);
-unsigned char Sci2Card_PrintReceipt_PollState();
+#include "game/Sci2Card_PrintReceipt.h"
 unsigned char Sci2Card_WaitCleaningComplete();
 unsigned char Sci2Card_WaitResetComplete();
 unsigned char Sci2Card_WriteTrackData_PollState();

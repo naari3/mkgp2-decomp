@@ -107,8 +107,7 @@ extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a
 extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
 extern int Sci2Card_BuildRetryReceiptLine(int line);
-unsigned char Sci2Card_PrintReceipt_PollState(void);
-unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
+#include "game/Sci2Card_PrintReceipt.h"
 extern int g_cardPrintErrorCode;
 extern int g_registerReceiptStep;
 extern int g_cardCmdRetriesLeft;
