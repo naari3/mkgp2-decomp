@@ -5,6 +5,7 @@
  */
 
 #include "game/types/clMnCardClasses.h"
+#include "game/CardRwResult.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/PlayerData.h"
 
@@ -31,7 +32,7 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     }
     texts[0].SetPos(x, 200.0f);
     texts[1].font = 1;
-    if (g_cardErrorAction == 5) {
+    if (g_cardErrorAction == CARDACT_CARD_EMPTY) {
         if (isJapanese() == 0) {
             x = 212.0f;
             texts[1].SetTexture("カードがありません");

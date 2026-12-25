@@ -32,4 +32,18 @@ enum CardReadStatus {
     CARDREAD_UPDATE_PENDING = 6  /* read, but its last update did not finish */
 };
 
+/* g_cardErrorAction, what the CardErr_Check* functions (clCardErrCheck.cpp)
+ * tell the card screens to do after a command. */
+enum CardErrAction {
+    CARDACT_NONE = 0,             /* the command succeeded */
+    CARDACT_UNREADABLE = 1,       /* CARDRW_CARD_UNREADABLE */
+    CARDACT_UPDATE_PENDING = 2,   /* the card's last update did not finish */
+    CARDACT_UNUSABLE_STATUS = 3,  /* CARDRW_ERR_UNUSABLE_CARD */
+    CARDACT_UNUSABLE = 4,         /* CARDRW_CARD_UNUSABLE */
+    CARDACT_CARD_EMPTY = 5,       /* the reader is out of cards (error code E01) */
+    CARDACT_ERROR_LINK = 6,       /* E51 link error or E53 card jam */
+    CARDACT_ERROR_DEVICE = 7,     /* E52 write, E54 printer or E55 system error */
+    CARDACT_RETRY = 9             /* the command was sent again */
+};
+
 #endif /* GAME_CARDRWRESULT_H */

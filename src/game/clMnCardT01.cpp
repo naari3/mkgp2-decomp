@@ -1,6 +1,7 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/ItemDisplay.h"
+#include "game/CardRwResult.h"
 #include "game/ChoicePanelClass.h"
 #include "game/types/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
@@ -233,12 +234,12 @@ void clMnCardT01::Update() {
         case 1:
             if (CardSave_Tick()) {
                 switch (CardErr_CheckSaveAlt(Sci2Card_GetPrintErrorCode())) {
-                case 0:
+                case CARDACT_NONE:
                     this->subState = 2;
                     this->fader->Set(0, g_mnFadeFrames, (short)g_mnFadeFrames);
                     CreditMgr_TryConfirmPlay(2);
                     break;
-                case 6: case 7: this->window->Close(); this->state = -1; break;
+                case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE: this->window->Close(); this->state = -1; break;
                 }
             }
             break;

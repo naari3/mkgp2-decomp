@@ -75,21 +75,21 @@ void clMnCardT00::CleanCard() {
             retry = 0;
         }
         switch (CardErr_CheckCleaning(Sci2Card_GetPrintErrorCode(), retry)) {
-        case 0:
+        case CARDACT_NONE:
             MsgPopup_Close();
             YesNo_SetChoice(0);
             this->cursor = 0;
             UiSE_Decide2();
             this->state = 7;
             break;
-        case 6:
-        case 7:
+        case CARDACT_ERROR_LINK:
+        case CARDACT_ERROR_DEVICE:
             this->list->KillAll();
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
             break;
-        case 9:
+        case CARDACT_RETRY:
             break;
         }
     }
@@ -130,32 +130,32 @@ void clMnCardT00::PrintCard() {
         }
         sel = -1;
         switch (CardErr_CheckRead(Sci2Card_GetPrintErrorCode())) {
-        case 0:
+        case CARDACT_NONE:
             (clMnSetting_GetInstance())->IncCardCheckCount();
             (clMnSetting_GetInstance())->Reset();
             this->subState = 6;
             DebugPrintf("card read ok *************\n");
             break;
-        case 1:
+        case CARDACT_UNREADABLE:
             sel = 0;
             break;
-        case 2:
+        case CARDACT_UPDATE_PENDING:
             sel = 1;
             break;
-        case 3:
+        case CARDACT_UNUSABLE_STATUS:
             sel = 2;
             break;
-        case 4:
+        case CARDACT_UNUSABLE:
             sel = 3;
             break;
-        case 6:
-        case 7:
+        case CARDACT_ERROR_LINK:
+        case CARDACT_ERROR_DEVICE:
             this->list->KillAll();
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
             break;
-        case 9:
+        case CARDACT_RETRY:
             this->subState = 0;
             break;
         }
@@ -187,19 +187,19 @@ void clMnCardT00::PrintCard() {
             break;
         }
         switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
-        case 0:
+        case CARDACT_NONE:
             this->fader->Set(0, 0x78, 0x78);
             this->subState = 4;
             break;
-        case 6:
-        case 7:
+        case CARDACT_ERROR_LINK:
+        case CARDACT_ERROR_DEVICE:
             this->list->KillAll();
             MsgPopup_Finish();
             YesNo_Finish();
             this->state = -1;
             this->subState = 7;
             break;
-        case 9:
+        case CARDACT_RETRY:
             this->subState = 3;
             break;
         }
@@ -264,20 +264,20 @@ void clMnCardT00::Update() {
     case 3:
         if (card_cleaning_state_machine() == 1) {
             switch (CardErr_CheckCleaning(Sci2Card_GetPrintErrorCode(), 0)) {
-            case 0:
+            case CARDACT_NONE:
                 MsgPopup_Close();
                 YesNo_SetChoice(0);
                 this->cursor = 0;
                 UiSE_Decide2();
                 this->state = 7;
                 break;
-            case 6: case 7:
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE:
                 this->list->KillAll();
                 MsgPopup_Finish();
                 YesNo_Finish();
                 this->state = -1;
                 break;
-            case 9:
+            case CARDACT_RETRY:
                 card_send_ping_cmd_init();
                 this->state = 4;
                 break;
@@ -296,7 +296,7 @@ void clMnCardT00::Update() {
                 this->state = 8;
                 this->subState = 0;
                 break;
-            case 0:
+            case CARDACT_NONE:
                 if (!Sci2Card_IsCardInReader()) {
                     if (this->cursor == 0) { YesNo_SetChoice(1); this->cursor = 1; }
                     UiSE_Decide2();
@@ -309,7 +309,7 @@ void clMnCardT00::Update() {
                     this->state = 7;
                 }
                 break;
-            case 6: case 7:
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE:
                 this->list->KillAll();
                 MsgPopup_Finish();
                 YesNo_Finish();

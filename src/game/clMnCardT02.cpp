@@ -137,11 +137,11 @@ void clMnCardT02::Eject() {
     case 1:
         if (card_eject_state_machine()) {
             switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
-            case 0:
+            case CARDACT_NONE:
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->subState = 2;
                 break;
-            case 6: case 7:
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE:
                 MsgPopup_Finish();
                 YesNo_Finish();
                 this->state = -1;
@@ -181,11 +181,11 @@ void clMnCardT02::Save() {
     case 5:
         if (CardSave_Tick()) {
             switch (CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
-            case 0:
+            case CARDACT_NONE:
                 this->subState = 6;
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 break;
-            case 6: case 7:
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE:
                 MsgPopup_Finish();
                 YesNo_Finish();
                 this->state = -1;

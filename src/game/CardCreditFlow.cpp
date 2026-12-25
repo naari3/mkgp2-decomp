@@ -1,4 +1,5 @@
 #include "game/ItemDisplay.h"
+#include "game/CardRwResult.h"
 #include "game/CardCreditFlowPrivate.h"
 #include "game/ChoicePanelInline.h"
 #include "game/shared_param_table.h"
@@ -139,8 +140,8 @@ void clMnCardRenew::Eject() {
     case 1:
         if(card_eject_state_machine()) {
             switch(CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
-            case 0: this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); this->subState=2; this->text->Close(); break;
-            case 6: case 7: this->text->Close(); ChoicePanel_Close(this->choice); this->state=-1; break;
+            case CARDACT_NONE: this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); this->subState=2; this->text->Close(); break;
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE: this->text->Close(); ChoicePanel_Close(this->choice); this->state=-1; break;
             }
         } break;
     case 2: this->fader->Step(); if(in->held==1 || this->fader->Done()) this->subState=3; break;
@@ -165,8 +166,8 @@ void clMnCardRenew::Create() {
     case 5:
         if(CardSave_Tick()) {
             switch(CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
-            case 0: { this->subState=6; this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); CreditMgr_TryConfirmPlay(this->slot); break; }
-            case 6: case 7: this->text->Close(); if(this->choice) ChoicePanel_Close(this->choice); this->state=-1; break;
+            case CARDACT_NONE: { this->subState=6; this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); CreditMgr_TryConfirmPlay(this->slot); break; }
+            case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE: this->text->Close(); if(this->choice) ChoicePanel_Close(this->choice); this->state=-1; break;
             }
         } else if(card_rw_get_substate()==2 && this->mode==1) {
             if((unsigned char)(this->text->state==0)==1) clFlowKart_SetupTextLayout(this->text,3);
