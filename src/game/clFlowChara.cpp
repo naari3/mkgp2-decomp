@@ -386,7 +386,7 @@ clFlowChara::~clFlowChara() {
     if (texMgr != 0) {
         MemoryManager_TimedFree(texMgr);
     }
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < CHARA_COUNT; i++) {
         Object_DtorWithGXSync(normals[i], 1);
         Object_DtorWithGXSync(alternateNormals[i], 1);
         delete models[i];
@@ -405,7 +405,7 @@ clFlowChara::~clFlowChara() {
     ReleaseResource(0x16AF);
     ReleaseResource(0x16A8);
     {
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < CHARA_COUNT; i++) {
             Sprite_Destroy(sprites[i], 1);
         }
     }
@@ -432,13 +432,13 @@ int clFlowChara::Update()
             else FileLoader_Open(demoModels[visual]);
         }
         if (self->frame == 28) {
-            for (int i = 0; i < 13; ++i) {
+            for (int i = 0; i < CHARA_COUNT; ++i) {
                 self->normals[i] = new clNormal3D(selectModels[i], 0);
                 self->normals[i]->SetAnimBinding(self->matrix, 0);
             }
         }
         if (self->frame == 29) {
-            for (int i = 0; i < 13; ++i) {
+            for (int i = 0; i < CHARA_COUNT; ++i) {
                 if (self->variants[self->GetFrameIdxFromVisualIdx(i)] >= 1) {
                     self->models[i] = new clCSOrgKartModel(self->GetFrameIdxFromVisualIdx(i), 2, 0, 0);
                     ObjGroup_SetScale(self->models[i], 0.35f, 0.35f, 0.35f);
@@ -482,14 +482,14 @@ int clFlowChara::Update()
             g_flowHintFade = 1; g_flowHintVariant = 0;
         }
         unsigned char done = 1;
-        for (int i = 0; i < 13; ++i) {
+        for (int i = 0; i < CHARA_COUNT; ++i) {
             if (self->sprites[i]) {
                 self->sprites[i]->SetPos(g_charaFrameParams[i].step * (float)g_charaFrameParams[i].index + g_charaFrameParams[i].baseX, g_charaFrameParams[i].y);
                 if (g_charaFrameParams[i].index) { --g_charaFrameParams[i].index; done = 0; }
             }
         }
         if (done && self->frame >= 30) {
-            for (int i = 0; i < 13; ++i) self->SetFrameSprite(i, 0x20, -1, 0.7f);
+            for (int i = 0; i < CHARA_COUNT; ++i) self->SetFrameSprite(i, 0x20, -1, 0.7f);
             FlowGuide_Open(0x1AE1);
             CharaSelect_SetupModelMatrix(self);
             self->SetupCharacterDisplay(self->GetFrameIdxFromVisualIdx(self->selection));
@@ -498,11 +498,11 @@ int clFlowChara::Update()
         break;
     }
     case STATE_OPEN:
-        for (int i = 0; i < 13; ++i)
+        for (int i = 0; i < CHARA_COUNT; ++i)
             if (self->sprites[i] && (unsigned char)self->sprites[i]->AdvanceAnim(0.0165f))
                 self->SetFrameSprite(i, 0x169, 0, 0.7f);
         if (self->frame > 30) {
-            for (int i = 0; i < 13; ++i) {
+            for (int i = 0; i < CHARA_COUNT; ++i) {
                 if (i == self->selection) self->SetFrameSprite(i, 0x1E, 0, 1.0f);
                 else self->SetFrameSprite(i, 0x168, 0, 0.7f);
                 self->sprites[i]->SetFlag(1);
@@ -548,7 +548,7 @@ int clFlowChara::Update()
             self->SetFrameSprite(self->selection, 0x1D, -1, 1.0f);
             FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }
-        for (int i = 0; i < 13; ++i) if (i != self->selection) g_charaFrameParams[i].index = 0;
+        for (int i = 0; i < CHARA_COUNT; ++i) if (i != self->selection) g_charaFrameParams[i].index = 0;
         break;
     case STATE_CLOSE:
         if (self->frame == 14) {
@@ -587,7 +587,7 @@ int clFlowChara::Update()
             if (self->selection != 12) self->SetFrameSprite(12, 0x169, 1, 0.7f);
         }
         if (self->frame == 36 && self->selection != 0) self->SetFrameSprite(0, 0x169, 1, 0.7f);
-        for (int i = 0; i < 13; ++i) {
+        for (int i = 0; i < CHARA_COUNT; ++i) {
             if (self->sprites[i]) {
                 self->sprites[i]->SetPos(g_charaFrameParams[i].baseX - g_charaFrameParams[i].step * (float)g_charaFrameParams[i].index, g_charaFrameParams[i].y);
                 if (g_charaFrameParams[i].index != 0 && g_charaFrameParams[i].index != -16) ++g_charaFrameParams[i].index;
@@ -597,7 +597,7 @@ int clFlowChara::Update()
         break;
     case STATE_DONE: return self->result;
     }
-    for (int i = 0; i < 13; ++i)
+    for (int i = 0; i < CHARA_COUNT; ++i)
         if (self->sprites[i]) self->sprites[i]->AdvanceAnim(0.0165f);
     if (self->header) self->header->AdvanceAnim(0.0165f);
     if (self->display) {
@@ -638,7 +638,7 @@ void clFlowChara::Draw() {
         SprSlot_Create(g_charaFrameParams[selection].icon,5,0,0,0);
         SprSlot_SetPos(207.0f,276.0f); SprSlot_Commit();
     }
-    for (i=0;i<13;i++) if(i != selection && sprites[i]) sprites[i]->Draw();
+    for (i=0;i<CHARA_COUNT;i++) if(i != selection && sprites[i]) sprites[i]->Draw();
     if (sprites[selection]) sprites[selection]->Draw();
     if(header) header->Draw();
     SpriteHandle_DrawAllLayersThunk2(); SprSlot_ClearAll();

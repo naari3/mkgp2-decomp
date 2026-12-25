@@ -449,7 +449,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     if (slot < 0 || slot >= 6) {
         return 0;
     }
-    if (kind < 0 || kind >= 13) {
+    if (kind < 0 || kind >= CHARA_COUNT) {
         return 0;
     }
     if (chars[slot]) {
@@ -496,7 +496,7 @@ void clCSPartsPlatform::Update() {
     clNormal3D_Exec(stage);
     for (i = 0; i < 6; i++) {
         c = chars[i];
-        if (c && c->kind >= 0 && c->kind < 13) {
+        if (c && c->kind >= 0 && c->kind < CHARA_COUNT) {
             c->frame += 1.0f;
             if (c->place == 0) {
                 if (c->frame >= 180.0f) {
