@@ -2815,7 +2815,7 @@ void clCSPartsSales2::Update() {
                     TornadoEffect_SetFullTireStrength(this->effects[i], 0);
                     TornadoEffect_SetTerrainTypes(this->effects[i], col, col);
                     TornadoEffect_Tick(this->effects[i], 0);
-                    if (this->drivers[i]->chara == 10) {
+                    if (this->drivers[i]->chara == CHARA_BLINKY) {
                         this->drivers[i]->SetTirePitchAndPropeller(-Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
                     }
                     this->active[i] = 1;
