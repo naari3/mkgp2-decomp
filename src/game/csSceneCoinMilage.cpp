@@ -571,7 +571,7 @@ void clGetCoinSum::Layout() {
         for (int i = 0; i < 5; i++) {
             glow[i] = digits[i];
             glow[i].mode = 3;
-            glow[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
+            glow[i].SetColor(Color_PackRGBA(0xFF, 0xFF, 0xFF, a));
         }
         if (timer >= 110) {
             timer = 0;
@@ -605,8 +605,8 @@ void clCoinPerfect::Draw() {
     }
 void clCoinPerfect::Update() {
         int a = (int)(255.0f * tracks[0].value);
-        text.color = PackColor(0xE0, 0x20, 0x20, a);
-        unsigned int c = PackColor(0xFF, 0x55, 0x55, a);
+        text.color = Color_PackRGBA(0xE0, 0x20, 0x20, a);
+        unsigned int c = Color_PackRGBA(0xFF, 0x55, 0x55, a);
         r[0].SetColor(c);
         r[1].SetColor(c);
         r[2].SetColor(c);
@@ -1095,7 +1095,7 @@ void ItemWnd::ShowTicket() {
         float f = timer / 15.0f;
         spr[1]->alpha = f;
         spr[2]->alpha = f;
-        SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
+        SetTextAlpha(Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
             spr[1]->alpha = 1.0f;
@@ -1115,7 +1115,7 @@ void ItemWnd::ShowTicket() {
         float f = 1.0f - timer / 10.0f;
         spr[1]->alpha = f;
         spr[2]->alpha = f;
-        SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
+        SetTextAlpha(Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 10) {
             state = 3;
             sub = 0;
@@ -1178,7 +1178,7 @@ void ItemWnd::ShowOther() {
         if (item != 0) {
             ObjGroup_SetAlpha(item, f);
         }
-        SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
+        SetTextAlpha(Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
             timer = 0;
@@ -1198,7 +1198,7 @@ void ItemWnd::ShowOther() {
         if (item != 0) {
             ObjGroup_SetColor(item, s, s, s, 1.0f);
         }
-        label.SetColor(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
+        label.SetColor(Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             label.SetColor(0xFFFFFFFF);
             timer = 0;
@@ -1215,7 +1215,7 @@ void ItemWnd::ShowOther() {
     case 4: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
-        unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
+        unsigned int c = Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
         label.SetColor(c);
         SetTextAlpha(c);
         if (item != 0) {
@@ -1264,7 +1264,7 @@ void ItemWnd::ShowKart() {
     case 1: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
-        unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
+        unsigned int c = Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
         label.SetColor(c);
         SetTextAlpha(c);
         if (timer >= 15) {
@@ -1284,7 +1284,7 @@ void ItemWnd::ShowKart() {
     case 3: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
-        unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
+        unsigned int c = Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
         label.SetColor(c);
         SetTextAlpha(c);
         if (timer >= 10) {
@@ -1365,7 +1365,7 @@ void NextWnd::Count() {
     if (timer <= 10) {
         float f = timer / 10.0f;
         spr[1]->alpha = f;
-        SetDigitColor(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
+        SetDigitColor(Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
     }
     if (timer > 10 && timer < 250 && pressed) {
         timer = 250;
@@ -1373,7 +1373,7 @@ void NextWnd::Count() {
     if (timer >= 250 && timer >= 260) {
         float f = 1.0f - timer / 10.0f;
         spr[1]->alpha = f;
-        SetDigitColor(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
+        SetDigitColor(Color_PackRGBA(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
     }
     if (timer >= 260) {
         state = 4;
@@ -1586,7 +1586,7 @@ void clGetCoinLine::Layout(float y) {
         ResCtrl_Clear(&digits[i]);
         digits[i].scaleX = 0.8f;
         digits[i].scaleY = 0.8f;
-        digits[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
+        digits[i].SetColor(Color_PackRGBA(0xFF, 0xFF, 0xFF, a));
     }
     int h = value / 100 % 10;
     digits[2].resId = h != 0 ? (short)(h + 0x14BA) : 0x1ECD;
@@ -1650,7 +1650,7 @@ void clGetCoinLine::Layout(float y) {
         for (int i = 0; i < 3; i++) {
             glow[i] = digits[i];
             glow[i].mode = 3;
-            glow[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
+            glow[i].SetColor(Color_PackRGBA(0xFF, 0xFF, 0xFF, a));
         }
     }
 }

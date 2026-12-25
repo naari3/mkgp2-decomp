@@ -165,23 +165,7 @@ static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *))
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
-static inline int ItemAlias_FindSource(int id, signed char *found)
-{
-    int i;
-
-    for (i = 0; i < 155; i++) {
-        if (id == g_itemAliasTable[i].flags) {
-            if (found) {
-                *found = 1;
-            }
-            return g_itemAliasTable[i].source;
-        }
-    }
-    if (found) {
-        *found = 0;
-    }
-    return id;
-}
+#include "game/ItemAliasInline.h"
 
 static inline ItemObject *ItemObject_CreateSpecial(int id, int arg)
 {
