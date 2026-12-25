@@ -141,7 +141,6 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #endif
 #include "game/types/mem_fns.h"
 struct KartDriver;
-extern float KartCharacterParam_GetKinopioBoostBonus(struct KartDriver *driver);
 
 void ItemObject_TickHornBlastShockwave(ItemObject *self)
 {

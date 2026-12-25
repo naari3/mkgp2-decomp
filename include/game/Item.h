@@ -54,6 +54,8 @@ void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, const Ve
 #endif
 void Item_DecayVelocityScalar(struct ItemObject *self, float k);
 void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, struct KartDriver *driver);
+void ItemObject_TargetFirstHomingMatch(struct ItemObject *self, void *target);
+float KartCharacterParam_GetKinopioBoostBonus(const struct KartDriver *self);
 void ItemHitRegistry_PruneStale(void);
 void ItemHitRegistry_Reset(void);
 void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int id, unsigned char force);
