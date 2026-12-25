@@ -116,7 +116,7 @@ static const Vec2 kGPTextPos[4] = {{398.0f, 100.0f}, {32.0f, 99.0f}, {230.0f, 99
 static const Vec2 kGPHandlePos[2] = {{320.0f, 250.0f}, {40.0f, 102.0f}};
 static const int kGPRankParams[4][2] = {{0x15D7, 0x2467}, {0x15D8, 0x2469}, {0x15D9, 0x246B}, {0x15DA, 0x246D}};
 static const int kGPCupAnim[8] = {0x15DB, 0x15DD, 0x15DF, 0x15E1, 0x15E3, 0x15E5, 0x15E7, 0x15E9};
-static const int kGPCupIds[8] = {7, 1, 8, 2, 3, 4, 5, 6};
+static const int kGPCupIds[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
 static const Vec2 kBattleGrpPos[3] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {-640.0f, -240.0f}};
 static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f, 380.0f}, {213.0f, 380.0f}, {366.0f, 380.0f}, {512.0f, 380.0f}, {455.0f, 104.0f}};
 
@@ -892,13 +892,15 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     } else {
         SpriteGroup_CreateOrInit(&grp[8], kGPGrp8b, 0, kGPGrpPos[8].x, kGPGrpPos[8].y);
     }
+    /* The stars count rounds: from the start, or past CUPRANK_CLEARED once
+     * every cup is cleared and the page shows the reverse (URA) rounds. */
     int sub = 1;
     if (PlayerData_AllCupsCleared3rd(pd, this->cc) == 1) {
-        sub = 6;
+        sub = CUPRANK_CLEARED + 1;
     }
     int i;
     for (i = 0; i < 8; i++) {
-        if (kGPCupIds[i] != 6 || g_allCupsComplete[this->cc] != 0) {
+        if (kGPCupIds[i] != CUP_RB || g_allCupsComplete[this->cc] != 0) {
             int rank = pd->GetCupRank(this->cc, kGPCupIds[i]) - sub;
             if (rank < -1) {
                 rank = -1;
