@@ -98,7 +98,6 @@ void BootPCBCheck_Init(void);
 void BootPCBCheck_Display(void);
 unsigned char BootPCBCheck_Poll(void);
 #include "game/PCBCheck.h"
-int BootNotice_CheckEnterCondition(void);
 #include "game/DisplayContext.h"
 extern void (*g_dvdLoadCallback)();
 

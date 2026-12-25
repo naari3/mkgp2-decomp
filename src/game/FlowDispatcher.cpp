@@ -65,7 +65,7 @@ extern "C" {
 #include "game/clRom.h"
 int cLNormal3DWrap_Mgr_GetPeakActiveCount(void);
 #include "game/OSAlloc_Game.h"
-void DebugOverlay_DumpPcbState(void);
+#include "game/PCBCheck.h"
 void DebugOverlay_KartPhysicsForLocalPlayer(void);
 }
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
