@@ -262,7 +262,11 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot* slot, int i)
  * the addi. All 120 declaration orders of slot, base, candidate, i and
  * recover give that; base initialised at its declaration hoists the load
  * above the check, base in a block after the check is 97 lines, the loop
- * stepping slot from base 89, no base at all 183. */
+ * stepping slot from base 89, no base at all 183.
+ * 12-25 (fable thread), 850 more forms, the same pair at best: base from a
+ * getter, in the for initialiser, as a pointer to the array or a void *, the
+ * slot through an inline taking base or the index. PCBCheck_ResetLinks(-1)
+ * in place of PCBCheck_ResetAll is 257, or 159 with ResetAll on the global. */
 #pragma push
 #pragma opt_dead_assignments off
 int PCBCheck_ProcessLinks(void)

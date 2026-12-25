@@ -121,7 +121,10 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float
      * size equal). Row before col gives 28. A text permuter seeded with
      * that form (12 minutes, 3 workers) found nothing better that is still
      * correct code. The sentinel as the literal -1e+05f instead of the extern
-     * gives the same two pairs (measured 12-24). */
+     * gives the same two pairs (measured 12-24).
+     * 12-25 (fable thread): the same two pairs with every compiler from GC/1.3
+     * to 2.7, with the sentinel as this file's own static const, and in 1280
+     * combinations of small inlines for the store and for the cell indices. */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;
