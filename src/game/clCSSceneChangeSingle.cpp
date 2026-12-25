@@ -83,7 +83,7 @@ void clCSSceneChangeSingle::Update() {
         state = 1;
         break;
     case 1:
-        if (panel->state == 0) {
+        if (panel->state == FlowPanel::STATE_CLOSED) {
             state = 2;
         }
         break;

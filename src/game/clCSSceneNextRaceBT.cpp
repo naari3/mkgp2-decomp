@@ -130,7 +130,7 @@ void clCSSceneNextRaceBT::Update() {
         }
         break;
     case STATE_DECIDED:
-        if (panel->state == 0 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.6f) {
+        if (panel->state == FlowPanel::STATE_CLOSED && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.6f) {
             g_continueChosen = 1;
             UiSE_Decide2();
             if (joined == 1) {

@@ -71,7 +71,7 @@ void clCSSceneNextRaceGP::Update() {
         }
         break;
     case 1:
-        if (panel->state == 0) {
+        if (panel->state == FlowPanel::STATE_CLOSED) {
             time = 0.0f;
             state = 2;
         }
