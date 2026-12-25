@@ -47,7 +47,7 @@ void OSSetArenaLo(void *);
 void HSD_SetInitParameter(int, ...);
 void HSD_InitComponent(void *);
 void VIWaitForRetrace();
-void GameBoot_Init(void);
+#include "game/Backup.h"
 void PlayStats_LoadOrInitForBoot(void);
 void RaceContext_EnsureSingleton(void);
 void Sci2Card_FlagReceiptTestEnable(void);
@@ -74,7 +74,6 @@ void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
 #include "game/Sci2Card.h"
 void Sci2Card_Tick(struct Sci2Card *);
-void FrameUpdate(void);
 #include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
@@ -88,7 +87,6 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 void Sci2Card_Shutdown(void);
 void InputMgr_Shutdown(void);
 void PlayStats_ShutdownStub(void);
-void Backup_Shutdown(void);
 void AcLib_Shutdown(void);
 void AmBoot_Reboot(int,void *);
 void *DVDGetFSTLocation();
