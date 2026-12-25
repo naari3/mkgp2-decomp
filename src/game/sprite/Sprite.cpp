@@ -947,6 +947,7 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
     return 1;
 }
 
+/* clRom.cpp's (it returns void * and takes char *); the sprite loader's own view */
 extern SpriteAnimData *DVDFile_LoadSync(const char *name);
 
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {

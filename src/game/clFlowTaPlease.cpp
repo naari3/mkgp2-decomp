@@ -333,6 +333,8 @@ clFlowTaPlease::~clFlowTaPlease() {
 }
 
 extern "C" {
+/* SpritePairOwner.h cannot be included here (the unit no longer builds
+ * with it), so its tick is declared locally */
 void SpritePairOwner_Tick(void *);
 static inline void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);

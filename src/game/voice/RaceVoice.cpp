@@ -3528,6 +3528,8 @@ typedef struct Speaker {
     KartDriver *kart;
     unsigned char flag;
 } Speaker;
+/* g_raceCurrentSpeakerId (defined above) through this function's Speaker view;
+ * tools/extab_user_renames.json joins the two names */
 extern Speaker g_raceCurrentSpeakerId_p30;
 int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char flag) {
     if (!g_voiceSystemInitDone) {
@@ -3953,6 +3955,8 @@ typedef struct LapTable {
 } LapTable;
 extern int g_voiceLapTimerScalar;
 extern int g_goalTriggerCheckpoint;
+/* the two checkpoint tables defined above, through the LapTable view;
+ * tools/extab_user_renames.json joins the names */
 extern LapTable kVoiceMidRaceCheckpointByTotalLaps_p37;
 extern LapTable kVoiceFinalLapCheckpointByTotalLaps_p37;
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {

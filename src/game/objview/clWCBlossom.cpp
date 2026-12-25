@@ -6,6 +6,7 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
 extern "C" {
+/* a .rodata table (symbols.txt) no source file defines yet */
 extern struct BlossomEmitter kBlossomEmitters[7];
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"

@@ -22,14 +22,16 @@ extern const ZoneSrc kDKRainZones[6] = {
 
 extern "C" {
 #ifdef __MWERKS__
+/* the call as this unit was compiled: two words, not the definition's float */
 extern void Object_SetColorAlphaOnly(void *, int);
 #else /* the definition's order (src/game/Object_Color.c) */
 struct clNormal3D;
 extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 #endif
+/* clNormal3D.cpp's object helpers as this unit calls them (no header declares them) */
 extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-#include "game/CObjLineBuffer.h"
 extern void Object_DtorWithGXSync(void *, int);
+#include "game/CObjLineBuffer.h"
 #include "game/MemoryManager_Alloc.h"
 
 }

@@ -606,6 +606,7 @@ extern struct clNormal3D *g_nokonokoModels[];
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
+/* ItemBoxSpawn.cpp's; ItemBoxSpawn.h takes an ItemBoxSpawnEntry * */
 unsigned char IsSpawnTableTerminator(const SpawnRow *);
 }
 static inline void DestroyNormals() {
