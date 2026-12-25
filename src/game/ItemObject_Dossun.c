@@ -30,12 +30,12 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
         w->groundY = 0.0f;
-        w->tetherScale = self->scale;
+        w->u18.tetherScale = self->scale;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->groundY) != 0) {
+    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->groundY) != 0) {
         Item_Finish(self);
     }
 }
@@ -76,9 +76,9 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
         case 0:
             if (self->mode == 4) {
                 if (1.570796f < FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_ToYaw(&self->velocity) - self->rotation.y))) {
-                    w->tetherScale = -1.0f;
+                    w->u18.spinDir = -1.0f;
                 } else {
-                    w->tetherScale = 1.0f;
+                    w->u18.spinDir = 1.0f;
                 }
             }
             switch (self->mode) {
@@ -126,7 +126,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
     }
     switch (self->mode) {
     case 4:
-        self->rotation.x = BuildOrientationFromYaw(0.034906577f * w->tetherScale + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(0.034906577f * w->u18.spinDir + self->rotation.x);
         break;
     case 9:
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
@@ -251,7 +251,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             self->sprite.castShadow = 1;
             w->timers[0] = 10;
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
-            w->tetherScale = 0.0f;
+            w->u18.height = 0.0f;
             self->subStep++;
         case 1:
             self->velocity.y += -0.1f;
@@ -289,8 +289,8 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 self->velocity.y = 0.0f;
             }
         }
-        w->tetherScale += self->velocity.y;
-        if (60.0f < w->tetherScale) {
+        w->u18.height += self->velocity.y;
+        if (60.0f < w->u18.height) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             if (ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0)) {
@@ -306,7 +306,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         case 0:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
-            w->tetherScale = Vec3_ToYaw(&w->dir);
+            w->u18.yaw = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             ItemHitRegistry_AddEntry(self);
             self->subStep = 1;
@@ -386,7 +386,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             break;
         }
         Item_DecayVelocityScalar(self, 5.0f);
-        self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->tetherScale, 0.17453289f);
+        self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->u18.yaw, 0.17453289f);
         if (self->subStep == 1 || self->subStep == 2) {
             self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Dossun_ClampPitch(Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 10.0f, self->position.y - w->groundY)), 0.017453289f);
             self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, Dossun_ClampPitch(Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 10.0f, self->position.y - w->groundY)), 0.017453289f);
