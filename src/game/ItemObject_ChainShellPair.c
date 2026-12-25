@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
@@ -32,8 +33,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
     case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 3);
         Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
@@ -52,8 +52,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
     case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 3);
         sub->groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
@@ -167,8 +166,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
@@ -208,14 +206,12 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             switch (self->sprite.anim) {
             case 1:
                 if (self->sprite.state == 1) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                    SpriteSlot_SetScale(&self->sprite, 1.0f);
+                    Item_StartSpriteAnim(self, 2);
                 }
                 break;
             case 2:
                 if (self->sprite.state == 1) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-                    SpriteSlot_SetScale(&self->sprite, 1.0f);
+                    Item_StartSpriteAnim(self, 3);
                     sub->phase = 1;
                 }
                 break;
@@ -255,8 +251,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 self->mode++;
             case 1:
                 if (self->sprite.state == 1) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 5, 0.0f);
-                    SpriteSlot_SetScale(&self->sprite, 1.0f);
+                    Item_StartSpriteAnim(self, 5);
                 }
                 break;
             }

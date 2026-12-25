@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
@@ -28,8 +29,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 1);
         Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 30;
         self->step++;
@@ -46,8 +46,7 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 1);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.tether = 0.0f;
@@ -71,8 +70,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 1);
         if (sub->target) {
             Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
             self->step = 1;
@@ -152,8 +150,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 2);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -184,8 +181,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOnWithShadow(self);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 0);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 0);
             g = self->position;
             ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -196,8 +192,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
         case 1:
             if (self->sprite.state == 1) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 1);
                 self->subStep++;
             }
             break;

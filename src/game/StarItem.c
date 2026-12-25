@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemTracker.h"
@@ -219,22 +220,19 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             if (1.0f < work->u14.t) {
                 Vec3_Copy(&work->anchor, &endpoint);
                 Vec2_RotateY(&work->anchor, &work->anchor, 0.0f);
-                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 4, 0.0f);
-                SpriteSlot_SetScale(&item->sprite, 1.0f);
+                Item_StartSpriteAnim(item, 4);
                 item->subStep++;
             }
             break;
         case 2:
             if (item->sprite.state == 1) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 5, 0.0f);
-                SpriteSlot_SetScale(&item->sprite, 1.0f);
+                Item_StartSpriteAnim(item, 5);
                 item->subStep++;
             }
             break;
         case 3:
             if (item->sprite.state == 1) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 6, 0.0f);
-                SpriteSlot_SetScale(&item->sprite, 1.0f);
+                Item_StartSpriteAnim(item, 6);
                 work->timers[0] = 20;
                 item->subStep++;
             }

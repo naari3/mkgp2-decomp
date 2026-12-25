@@ -1,5 +1,6 @@
 /* ---- Item_BikuuriBall.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -196,8 +197,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x74);
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 3);
         self->hitPriority = 3;
         Item_StartActive(self);
     case ITEM_STATE_ACTIVE:

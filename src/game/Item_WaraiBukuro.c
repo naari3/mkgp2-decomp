@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
@@ -80,8 +81,7 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->offset, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -100,8 +100,7 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w)
         self->sprite.castShadow = 0;
         w->u14.tether = 0.0f;
         w->u18.tetherScale = self->scale;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -153,8 +152,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
     case 1:
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 4);
             GetSpawnPosition(&self->rotation, 0.0f, 0.0f, 0.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&w->offset, inv, self->position);
@@ -324,8 +322,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
             Vec3_Copy(&w->vel, &self->velocity);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -390,8 +387,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
@@ -424,8 +420,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             w->u14.groundY = self->position.y - w->u14.groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 1);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
@@ -476,8 +471,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 Item_PopUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 0);
                 Item_React(self, 4);
                 return;
             }

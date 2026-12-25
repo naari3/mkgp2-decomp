@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -275,8 +276,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     switch (self->subStep) {
     case 0:
         Item_HitOnWithShadow(self);
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 0);
         sub->timers[0] = 0x384;
         sub->timers[1] = 0;
         sub->timers[2] = 0;

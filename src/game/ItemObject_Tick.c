@@ -1,5 +1,6 @@
 /* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
 #include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
@@ -323,8 +324,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     case 1:
         if (self->sprite.state == 1) {
             sub->timers[0] = 180;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 2);
             sub->applyTransform = 1;
             sub->fx = (void *)DrawEffect_SpawnDirect(Effect_TwoChild_Res35_36_Init);
             self->step++;
@@ -578,8 +578,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
 
     switch (self->step) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 1);
         sub->u14.angle = 0.0f;
         sub->timers[0] = 0;
         self->step++;

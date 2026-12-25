@@ -1,6 +1,7 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
@@ -61,8 +62,7 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Item_StartSpriteAnim(self, 2);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
@@ -127,8 +127,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
     case 1:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 2);
             w->u14.pitchVel = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -164,8 +163,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.flags = 4;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 3);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             w->sparkPoint = 0;
             w->shaken = 0;
@@ -310,8 +308,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             self->sprite.flags = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 4);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
@@ -364,8 +361,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
     case 1:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 2);
             w->u14.pitchVel = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -398,8 +394,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 3);
             w->timers[0] = 1200;
             w->timers[1] = 0;
             w->timers[2] = 10;
@@ -497,8 +492,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             self->sprite.animated = 1;
             GetSpawnPosition(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 4);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
@@ -550,8 +544,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         if (self->sprite.anim == 1) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 2);
         }
         self->step++;
     case ITEM_STEP_RUN:
@@ -634,8 +627,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
         case 1:
@@ -670,15 +662,13 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             Item_HitOnWithShadow(self);
             ItemObject_GetGroundTypeAt(self->position, &w->u14.height, 0);
             w->u14.height = self->position.y - w->u14.height;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            Item_StartSpriteAnim(self, 1);
             w->timers[0] = 300;
             w->timers[1] = 0;
             self->subStep++;
         case 1:
             if (self->sprite.state == 1) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
+                Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }
             break;

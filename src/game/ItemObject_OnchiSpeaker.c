@@ -1,6 +1,7 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
@@ -53,8 +54,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *stat
     case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
-        SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&item->sprite, 1.0f);
+        Item_StartSpriteAnim(item, 0);
         Vec3_Subtract_DestFirst(&state->delta, &item->position, &item->hitBy->position);
         state->timer = 30;
         item->step++;
@@ -73,8 +73,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, OnchiSpeakerTickState *s
     case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
-        SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&item->sprite, 1.0f);
+        Item_StartSpriteAnim(item, 0);
         state->height = 0.0f;
         state->lift = item->scale;
         item->step++;
@@ -107,8 +106,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
     case 1:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 2, 0.0f);
-            SpriteSlot_SetScale(&item->sprite, 1.0f);
+            Item_StartSpriteAnim(item, 2);
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
             item->sprite.castShadow = 0;
             state->u14.t = 0.0f;
@@ -177,8 +175,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
         Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(state->target));
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&item->sprite, 1.0f);
+            Item_StartSpriteAnim(item, 0);
             Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
             GetSpawnPosition(&state->vel, 0.0f, 2.0f, 0.0f);
             item->subStep++;
@@ -208,8 +205,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
-        SpriteSlot_SetScale(&item->sprite, 1.0f);
+        Item_StartSpriteAnim(item, 0);
         ItemObject_GetGroundTypeAt(item->position, &state->height, 0);
         if ((int)(unsigned char)item->mode != 5) state->timer = 10;
         else state->timer = 0;
@@ -308,8 +304,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&item->sprite, 1.0f);
+            Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             item->subStep++;
         case 1:
@@ -339,8 +334,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
-            SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&item->sprite, 1.0f);
+            Item_StartSpriteAnim(item, 1);
             SetLaunchGround(item, state);
             state->u14.groundY = item->position.y - state->u14.groundY;
             state->timers[0] = 300;
