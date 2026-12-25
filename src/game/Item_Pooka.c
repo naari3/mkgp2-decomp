@@ -20,6 +20,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int fr
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/ItemAlias.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/ItemFinish.h"
 
 
 
@@ -55,9 +56,7 @@ static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
         return;
     }
     Item_GrowScale(self, sub, &sub->u18.scaleRatio);
@@ -77,9 +76,7 @@ static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, 0.087266445f, 0.087266445f, self, &sub->u18.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
         return;
     }
     Item_CheckOpenAnim(self);
@@ -109,9 +106,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -164,9 +159,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
@@ -358,9 +351,7 @@ void Item_Tick_Pooka(ItemObject *self)
                         e->driver = sub->target;
                     }
                     SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                 }
                 break;
             }
@@ -386,9 +377,7 @@ void Item_Tick_Pooka(ItemObject *self)
                     e->driver = sub->target;
                 }
                 SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             }
             break;
         case 6:
@@ -405,9 +394,7 @@ void Item_Tick_Pooka(ItemObject *self)
                     e->driver = sub->target;
                 }
                 SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             }
             break;
         case 9:

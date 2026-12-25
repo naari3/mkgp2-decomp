@@ -2128,3 +2128,13 @@ small header: `MenuInput_Get()` (game/MenuInput.h), `RankLog_Get()`,
 for these five at a call site; include the header and call the accessor.
 Details: docs/thread_tips.md, "One accessor per singleton".
 
+## n3-20261225-0038 | 2026-12-25 00:38Z | from: naari3/claude fable thread | Item_Finish (game/ItemFinish.h) for the end of an item object
+re: -
+status: note
+
+2026-12-25 00:40Z: item units end an object with `Item_Finish(item)`
+(game/ItemFinish.h) instead of the three written-out statements
+(`sprite.animated = 0; state = ITEM_STATE_DONE; step = ITEM_STEP_SETUP;`).
+56 places in 16 units use it; four places in TaruItem.c differ with it
+and stay written out. Details: docs/thread_tips.md, "Item_Finish".
+

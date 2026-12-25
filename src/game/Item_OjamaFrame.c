@@ -274,6 +274,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 extern void KartShellRibbon_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/Mtx44_Translate.h"
+#include "game/ItemFinish.h"
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -327,9 +328,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 default:
                     Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));

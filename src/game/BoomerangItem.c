@@ -138,6 +138,7 @@ extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHit
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemFinish.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
@@ -184,9 +185,7 @@ static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             return;
         }
     }
@@ -263,9 +262,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 break;
             }
             break;
@@ -561,9 +558,7 @@ void BoomerangItem_Tick(ItemObject *self)
                 break;
             }
             if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
             }
             break;
         case 5:

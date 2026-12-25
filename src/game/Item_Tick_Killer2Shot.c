@@ -20,6 +20,7 @@
 #include "game/ItemAlias.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/ItemFinish.h"
 extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
 
 
@@ -36,9 +37,7 @@ static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -54,9 +53,7 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
         }
     }
 }
@@ -217,9 +214,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                     o->common.owner = sub->owner;
                     o->common.driver = sub->driver;
                 }
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             } else {
                 hitVel = sub->anchor;
                 Vec3_AddNormalizedXZ(self, &sub->vel, &hitVel);
@@ -237,9 +232,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 7:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
@@ -248,9 +241,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 9:
             Item_Killer2Shot_Fade(self, sub);

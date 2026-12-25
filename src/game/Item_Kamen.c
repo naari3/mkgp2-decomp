@@ -23,6 +23,7 @@
 #include "game/SoundMgr_SE.h"
 
 #include "game/MathInline.h"
+#include "game/ItemFinish.h"
 
 static inline void PlaySE(ItemObject *self)
 {
@@ -53,9 +54,7 @@ static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
         }
         break;
     }
@@ -75,9 +74,7 @@ static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -94,9 +91,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             }
         }
         break;
@@ -172,9 +167,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
                 }
             }
             PlaySE(self);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -297,9 +290,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = ITEMHIT_OFF;
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
         return;
     }
     sub->u18.angle = BuildOrientationFromYaw(0.26179934f + sub->u18.angle);
@@ -379,9 +370,7 @@ void Item_Tick_Kamen(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 default:
                     Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));

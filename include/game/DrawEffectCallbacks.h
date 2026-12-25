@@ -14,7 +14,7 @@ extern "C" {
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
 #else
 /* The definition takes the structs by address; see docs/notes/port_abi.md. */
-void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char kind);
+void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
 #endif
 void DrawEffect_ItemHitOriented_Spawn(struct Vec *, struct Vec *, int);
 

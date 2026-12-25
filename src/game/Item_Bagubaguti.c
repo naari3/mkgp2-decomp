@@ -14,6 +14,7 @@ extern double sin(double);
 extern double cos(double);
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
@@ -24,9 +25,7 @@ static void Item_Bagubaguti_Fade(ItemObject *self)
     }
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -186,9 +185,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
                     break;
                 case 2:
                     sub->launch = 0;
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     break;
                 }
                 break;

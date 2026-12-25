@@ -7023,6 +7023,77 @@ adjacent, is the home.
   on the same section hashes; the same for written-out reads, one
   singleton at a time per unit.
 
+## Item_Finish (12-25 00:40Z, fable thread)
+
+- Sixteen item units ended an object with the same three statements
+  (`x->sprite.animated = 0; x->state = ITEM_STATE_DONE; x->step =
+  ITEM_STEP_SETUP;`), 57 times; the three Gabyou units had an inline for
+  it under three names (`MarkFinished`, `Finish`, `Retire`). One inline,
+  `Item_Finish` in game/ItemFinish.h, replaces 53 written-out places and
+  the three copies with the same objects.
+- TaruItem.c: one place takes it, four differ and stay written out (the
+  unit was tried place by place; do not retry the four as they are).
+- A written-out run of member stores that repeats across a family of
+  units is worth trying as one inline even when no unit has the inline
+  yet: here it matched in 53 of 57 places at the first try.
+
+## Item_Finish, second round (12-25 00:45Z, fable thread)
+
+- The same end of an item with the step written `0` instead of
+  `ITEM_STEP_SETUP`: 167 more places in 37 units take `Item_Finish` with
+  the same objects (223 in 53 units in all).
+- Places that differ and stay written out (tried one by one):
+  ItemObject_Tick.c 3, Item_HanakusoBakudan.c 3, Item_OjamaFrame.c 6,
+  Item_UsaMimi.c 4, TaruItem.c 4.
+- Still written out in the item units and candidates for the same
+  treatment (counts from a scan for runs of three member stores on one
+  object): `hitState = 0; state = ITEM_STATE_REACT; step = 0;` about 90
+  times, `state = ITEM_STATE_REACT; step = 0; mode = N;` about 250
+  times, `hitState = 0; state = ITEM_STATE_ACTIVE; step = 0;` about 40.
+  `state = X; step = 0;` looks like one setter of the original.
+
+## A third spelling of the singleton read (12-25 00:42Z, fable thread)
+
+- `void *man = g_drawManager; if (man == 0) { man = 0; } return man;`
+  (DrawEffectSpriteFx.c, SpriteSlot.c, VfxSlot.c, each under a
+  `DrawMan_Get` name) gives the same code as `SINGLETON_INSTANCE`: all
+  three call `DrawManager_Get()` from game/singleton/DrawManager.h now,
+  same objects. When a unit reads a manager through a local with an
+  empty-looking null test, try the accessor first.
+
+## Free inlines that repeat a member function; the shared clock accessor (12-25 00:40Z, fable thread)
+
+- A file-local `static inline void X(Sprite *s, float k) { s->scaleX = k;
+  s->scaleY = k; }` next to `Sprite::SetScale(float)` in the class is
+  the member function written a second time. Calling the member gives
+  the same object everywhere it was tried: clFlowCup.cpp (both
+  `SetScale` overloads), clFlowItem.cpp `PresentationScale`,
+  clFlowRound.cpp `SetScale`, `PopupSprite_SetScale` (ChoicePanelInline.h,
+  resultscene_shared.h), `FKSetSpritePos` with three arguments
+  (`Sprite::SetPos`), `RSDetail_Done` (`ChoicePanel::Closed`). The scan:
+  normalise the free inline's body with the first parameter's `p->`
+  removed and compare it with the one-line member bodies of that
+  parameter's class. It finds no more in the tree now
+  (ItemSelectChildSprite's `SetItemScale` is on another class and
+  differs with Sprite's member).
+- `TimerDisp_GetOrCreate` (game/singleton/TimerDisp.h) is the
+  get-or-create read of g_flowCardFader. Copies that already stood in a
+  header (ContinueScene_private.h, NetJoin_private.h,
+  resultscene_shared.h) and clFlowItem.cpp's `GetTimerDisp` use it.
+  BattleContinueScene.cpp's own `ItemMsg_Get` does not: with the inline
+  coming from the header its three uses get another value in one byte
+  of each extab action (8 instead of 16; .text is the same). So an
+  inline that contains `new` is not always free to move between the
+  unit and a header; compare extab, not only .text. Not tried:
+  clFlowCard.cpp, clMnCardT01.h (other lane), the written-out reads in
+  CardCreditFlow.cpp and RaceHudDraw.cpp, clCSSceneAccoladeTA_types.h.
+- After header changes of this kind tools/fix_at_keys.py can skip a unit
+  ("would lose", "has no @N in the raw object"). Then run
+  `tools/data_key_check.py --write`, rebuild, repeat until `fixable 0`,
+  and `tools/extab_renumber.py --write UNIT` for the units it calls
+  RISKY; main.dol stays the same throughout, the checks are what show
+  it.
+
 ## The two forms of the joint tree accessors (12-25 00:08Z, fable thread)
 
 - game/JObjNav.h has `return jobj == 0 ? 0 : jobj->child;` (next, parent

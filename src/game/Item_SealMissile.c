@@ -55,8 +55,9 @@ extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_Translate.h"
+#include "game/ItemFinish.h"
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
+extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
@@ -86,9 +87,7 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
         Item_DecayVelocityScalar(self, 1.5f);
     }
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -105,9 +104,7 @@ static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -339,9 +336,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             if (w->timers[0] == 0) {
                 self->sprite.alpha -= 0.05f;
                 if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     return;
                 }
             }
@@ -528,9 +523,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             if (w->timers[0] == 0) {
                 self->sprite.alpha -= 0.05f;
                 if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    Item_Finish(self);
                     return;
                 }
             }
@@ -578,9 +571,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -679,9 +670,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));

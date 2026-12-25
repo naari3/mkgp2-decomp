@@ -32,6 +32,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
+#include "game/ItemFinish.h"
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
@@ -59,9 +60,7 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
     code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether);
     if (code != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }
 
@@ -82,9 +81,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
         ShellPile_Spawn(self, sub);
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
@@ -119,9 +116,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             return;
         }
     }
@@ -212,9 +207,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 return;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,
@@ -411,15 +404,11 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
             break;
         case 4:
             ShellPile_Spawn(self, sub);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             break;
         case 7:
             ShellPile_Spawn(self, sub);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             break;
         case 9:
             EggItem_OnGroundDriftTick_3B3C(self, sub);

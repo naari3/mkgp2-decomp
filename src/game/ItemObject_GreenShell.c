@@ -83,6 +83,7 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #define Vec3_Lerp Vec3_Lerp_ByValue
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
+#include "game/ItemFinish.h"
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
@@ -150,9 +151,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
         }
         break;
     }
-    self->sprite.animated = 0;
-    self->state = ITEM_STATE_DONE;
-    self->step = 0;
+    Item_Finish(self);
 }
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *w)
@@ -174,9 +173,7 @@ static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
     }
     Item_DecayVelocityScalar(self, 1.75f);
     if (Item_OrbitAnchorKart(self, &w->launchPos, w->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -193,9 +190,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->spin, 0.087266445f, 0.087266445f, self, &w->groundY)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -245,9 +240,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w)
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -311,9 +304,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 w->launch = 0;
                 SpriteSlot_Container_Free(w->gabyou);
                 w->gabyou = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, 12));

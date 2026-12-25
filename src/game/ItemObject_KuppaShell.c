@@ -40,6 +40,7 @@ extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *lande
 #include "game/SoundMgr_SE.h"
 #endif
 #include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
+#include "game/ItemFinish.h"
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -74,9 +75,7 @@ static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -100,9 +99,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
     }
@@ -162,9 +159,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, 12));
@@ -346,15 +341,11 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
             break;
         case 4:
             ShellPile_Spawn(self, w);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 7:
             ShellPile_Spawn(self, w);
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 9:
             KuppaShell_RollFade(self, w);

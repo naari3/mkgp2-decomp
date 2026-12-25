@@ -60,6 +60,7 @@ struct SpriteSlot;
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 #include "game/BananaTripleDispatchPrivate.h"
+#include "game/ItemFinish.h"
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleSpriteAnims[] = "7897:";
 
@@ -78,9 +79,7 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state)
     if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
     if (Item_OrbitAnchorKart(item, &state->delta, state->timers[0], 0.26179934f, 0.26179934f)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        Item_Finish(item);
     }
 }
 
@@ -97,9 +96,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state)
     case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->u18.lift, 0.087266445f, 0.087266445f, item, &state->height)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        Item_Finish(item);
     }
 }
 
@@ -149,9 +146,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
         if (state->timers[0] == 0) {
             item->sprite.alpha -= 0.05f;
             if (item->sprite.alpha < 0.0f) {
-                item->sprite.animated = 0;
-                item->state = ITEM_STATE_DONE;
-                item->step = ITEM_STEP_SETUP;
+                Item_Finish(item);
                 return;
             }
         }
@@ -193,9 +188,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
     if (state->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Item_Finish(item);
             return;
         }
     }
@@ -381,9 +374,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 break;
             }
             break;

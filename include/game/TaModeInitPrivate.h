@@ -148,7 +148,7 @@ extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go 
 void RaceSlot_ResetAll();
 unsigned char GetVBlankFlag();
 void *DVDFile_LoadSync(const char *);
-void KartMovement_EquipItem(struct KartDriver *, int);
+int KartMovement_EquipItem(struct KartDriver *kart, int item);
 int IsTimerModeEnabled();
 void PlayStats_IncTaPlay();
 }

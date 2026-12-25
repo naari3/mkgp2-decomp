@@ -204,8 +204,8 @@ static inline int NameResOf(int chara, int slot, unsigned char useSlot) {
     if ((slot < 0 || slot > 3) && slot != 6) {
         slot = 0;
     }
-    if (chara <= -1 || chara >= 13) {
-        chara = 0;
+    if (chara <= -1 || chara >= CHARA_COUNT) {
+        chara = CHARA_MARIO;
     }
     if (slot >= 0 && slot <= 3) {
         int res = kNameRes[chara];
@@ -245,8 +245,8 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
     if ((slot < 0 || slot > 3) && slot != 6) {
         slot = 0;
     }
-    if (chara <= -1 || chara >= 13) {
-        chara = 0;
+    if (chara <= -1 || chara >= CHARA_COUNT) {
+        chara = CHARA_MARIO;
     }
     if (slot >= 0 && slot <= 3) {
         res = kNameRes[chara];

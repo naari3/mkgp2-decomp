@@ -62,10 +62,6 @@ static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {
     s->x = x;
     s->y = y;
 }
-static inline void PopupSprite_SetScale(Sprite *s, float k) {
-    s->scaleX = k;
-    s->scaleY = k;
-}
 static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }
@@ -264,15 +260,15 @@ extern "C" inline void ChoicePanel_RefreshLayout(ChoicePanel *o) {
         Sprite_SetAnimParam(o->sprites.at(0), 0x1cfb, 0x1d01);
     }
     if (o->mode == 0) {
-        PopupSprite_SetScale(POPUP_SPR(o, 0), 1.0f);
-        PopupSprite_SetScale(POPUP_SPR(o, 1), 0.8f);
+        POPUP_SPR(o, 0)->SetScale(1.0f);
+        POPUP_SPR(o, 1)->SetScale(0.8f);
         PopupText_SetCol(POPUP_TXT(o, 0), 0xFFFFFFFF);
         PopupText_SetCol(POPUP_TXT(o, 1), 0xFFFFFFFF);
         PopupText_SetCol(POPUP_TXT(o, 2), 0xC3D7F5FF);
         PopupText_SetCol(POPUP_TXT(o, 3), 0xC3D7F5FF);
     } else {
-        PopupSprite_SetScale(POPUP_SPR(o, 0), 0.8f);
-        PopupSprite_SetScale(POPUP_SPR(o, 1), 1.0f);
+        POPUP_SPR(o, 0)->SetScale(0.8f);
+        POPUP_SPR(o, 1)->SetScale(1.0f);
         PopupText_SetCol(POPUP_TXT(o, 0), 0xC3D7F5FF);
         PopupText_SetCol(POPUP_TXT(o, 1), 0xC3D7F5FF);
         PopupText_SetCol(POPUP_TXT(o, 2), 0xFFFFFFFF);

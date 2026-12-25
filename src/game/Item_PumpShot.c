@@ -37,6 +37,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, f
 
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectHitFx.h"
+#include "game/ItemFinish.h"
 extern void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
 
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
@@ -54,9 +55,7 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
         }
         break;
     }
@@ -112,9 +111,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_DecayVelocityScalar(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -457,9 +454,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     case 5:
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;
@@ -571,9 +566,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
             break;
         case 2:
             sub->launch = 0;
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         }
         break;

@@ -15,6 +15,7 @@
  * the drift of the falling item. */
 
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/ItemFinish.h"
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
@@ -34,9 +35,7 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->groundY) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -103,9 +102,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
         if (w->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 return;
             }
         }
@@ -246,9 +243,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
                 break;
             }
             break;

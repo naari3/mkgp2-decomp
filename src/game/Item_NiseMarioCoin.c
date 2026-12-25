@@ -25,6 +25,7 @@ extern "C" {
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
 extern double sin(double);
 
 }
@@ -58,9 +59,7 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
     }
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -78,9 +77,7 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub)
     }
     Item_DecayVelocityScalar(self, 0.8f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -243,9 +240,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
             break;
         case 2:
             sub->launch = 0;
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         }
         break;
@@ -289,9 +284,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 4:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
@@ -300,9 +293,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
                 o->common.owner = sub->owner;
                 o->common.driver = sub->driver;
             }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             break;
         case 6:
             Item_NiseMarioCoin_OrbitBack(self, sub);

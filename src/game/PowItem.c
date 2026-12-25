@@ -89,6 +89,7 @@ extern float Vec3_ToYaw(float *v);
 /* --- extern decls: large-data refs (@ha/@l pairs, asm_fn body only) --- */
 extern void EffectVfx4E_TextSplash_Tick(struct DrawEffect *);
 #include "game/DrawEffectHitFx.h"
+#include "game/ItemFinish.h"
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
@@ -137,9 +138,7 @@ static void PowItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     code = Item_OrbitAnchorKart(0.26179934f, 0.26179934f, self, &sub->anchor.x,
                                 sub->timers[0]);
     if (code != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }
 
@@ -160,9 +159,7 @@ static void PowItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
     code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY);
     if (code != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }
 
@@ -198,9 +195,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+            Item_Finish(self);
             return;
         }
     }
@@ -315,9 +310,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 break;
             case 2:
                 sub->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 break;
             }
             break;

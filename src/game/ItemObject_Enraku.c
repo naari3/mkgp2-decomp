@@ -33,6 +33,7 @@ extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/ItemFinish.h"
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 
@@ -62,9 +63,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -82,9 +81,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -111,9 +108,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
     self->sprite.alpha -= 0.1f;
     if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -133,9 +128,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
         }
     }
 }
@@ -381,9 +374,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             Vec3_Scale(0.5f, &self->velocity, &self->velocity);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                Item_Finish(self);
             }
             break;
         }

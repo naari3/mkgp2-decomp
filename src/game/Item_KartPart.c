@@ -42,6 +42,7 @@ extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Mtx_TransposeToMtx44.h"
+#include "game/ItemFinish.h"
 #ifdef __MWERKS__
 extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec pos, float scale, float alpha);
 #else
@@ -123,9 +124,7 @@ static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -142,9 +141,7 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        Item_Finish(self);
     }
 }
 
@@ -174,9 +171,7 @@ static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
         Vec3_Scale(0.9f, &w->offset, &w->offset);
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            Item_Finish(self);
             return;
         }
         break;

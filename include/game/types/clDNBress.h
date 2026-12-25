@@ -35,7 +35,7 @@ struct clDNBress : clMapEffectParts {
     float x54;
     Vec3f x58;
     unsigned char hidden;
-    int x68;
+    int breathFrame;        /* frames into the current breath loop; reseeks the animation at g_dnBressPhaseFrames[1] */
     BressParticle parts[20];
     BressParticle smoke[4];
     BressParticle *freeSlot;

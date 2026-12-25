@@ -45,6 +45,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #endif
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #include "game/ItemObjectManager.h"
+#include "game/ItemFinish.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -78,9 +79,7 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     }
     Item_DecayVelocityScalar(item, 2.0f);
     if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.26179934f, 0.26179934f)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        Item_Finish(item);
     }
 }
 
@@ -98,9 +97,7 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
         break;
     }
     if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item, &work->u14.tether)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        Item_Finish(item);
     }
 }
 
@@ -118,9 +115,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
     if (work->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Item_Finish(item);
             return;
         }
     }
@@ -168,9 +163,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 break;
             case 2:
                 w->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+                Item_Finish(self);
                 break;
             }
             break;
@@ -325,9 +318,7 @@ void BombItem_Update(ItemObject *item)
                 spawn->common.owner = work->owner;
                 spawn->common.driver = work->driver;
             }
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Item_Finish(item);
             break;
         case 3:
             BombItem_TetherToKart(item, work);
@@ -341,9 +332,7 @@ void BombItem_Update(ItemObject *item)
                 spawn->common.owner = work->owner;
                 spawn->common.driver = work->driver;
             }
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Item_Finish(item);
             break;
         case 6:
             BombItem_OrbitBack(item, work);

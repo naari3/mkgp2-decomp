@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-25 00:40Z: item units end an object with `Item_Finish(item)`
+  (game/ItemFinish.h) instead of the three written-out statements
+  (`sprite.animated = 0; state = ITEM_STATE_DONE; step = ITEM_STEP_SETUP;`,
+  the step also spelled `0`). 223 places in 53 units use it; twenty
+  places in five units differ with it and stay written out. Details:
+  docs/thread_tips.md, "Item_Finish".
 - 2026-12-25 00:05Z: one accessor per manager singleton, each in its own
   small header: `MenuInput_Get()` (game/MenuInput.h), `RankLog_Get()`,
   `ScreenEffect_Get()`, `ItemBoxManager_Get()`, `DrawManager_Get()`

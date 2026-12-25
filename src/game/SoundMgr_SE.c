@@ -2,7 +2,7 @@
 /* ---- SoundMgr_StopSE_OrSpecial.c ---- */
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
-extern void SoundMgr_Stop(unsigned int id);
+extern int SoundMgr_Stop(unsigned int id);
 extern void WeatherSystem_CountDuckLoopBF(int arg);
 
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
@@ -57,7 +57,7 @@ extern CameraView g_drawEffectCamera;
 extern void SoundMgr_PlaySE(u32 se);
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3(out, m, &in); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-extern void SoundMgr_SetVolume(u32 se, int volume);
+extern int SoundMgr_SetVolume(unsigned int id, int volume);
 extern void SoundMgr_SetPan(u32 se, int pan);
 extern void SoundMgr_SetSurround(u32 se, int pan);
 

@@ -9,7 +9,6 @@ static inline FKPosition operator+(const FKPosition &a, const FKPosition &b) {
 #include "game/types/FlowPanel.h"
 #include "game/types/Sprite.h"
 #include "game/types/ResCtrl.h"
-static inline void FKSetSpritePos(Sprite *s, float a, float b) { s->x=a; s->y=b; }
 static inline void FKSetSpritePos(Sprite *s, const FKPosition &p) { s->x=p.x; s->y=p.y; }
 static inline void FKShowIconAt(ResCtrl *icon, const FKPosition &p) { icon->flag=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
 extern "C" {

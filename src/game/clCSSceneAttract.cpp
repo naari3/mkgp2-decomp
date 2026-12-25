@@ -97,7 +97,7 @@ void Frame_PostDrawOverlay(void);
 void Frame_UpdatePerFrameState(void);
 extern void CourseObjectManager_Init();
 extern void DrawManager_GetOrCreate();
-void *AllocArray(unsigned long size);
+void *AllocArray(unsigned long);
 extern void ItemObjectManager_Init();
 extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
 void MemoryManager_Free(void *p);

@@ -12,7 +12,7 @@ extern "C" {
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 int sprintf(char *s, const char *format, ...);
-void KartMovement_EquipItem(KartDriver *driver, int item);
+int KartMovement_EquipItem(struct KartDriver *kart, int item);
 int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
