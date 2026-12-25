@@ -64,10 +64,10 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   own induction variable takes r4, the target has the offset in r8 beside
   `bits` and `i`, a register above the parameters.
 - **Units parked with an unsolved order puzzle**: clCSSceneAttract
-  (since 12-23 real std::lists and every function matches; one extab
-  position left, ~clTaskInterface, and with `-sym on` the text is right
-  except the order of clTaskInterface's five members; thread_tips
-  "clCSSceneAttract with real std::list"), car.cpp (data and extab order: one consistent generation order; MainUpdate
+  (text order of clTaskInterface's five members only; the extab order entry
+  and `noauto` are gone since 12-25; thread_tips "clCSSceneAttract: the
+  exception tables in order"),
+  car.cpp (data and extab order: one consistent generation order; MainUpdate
   has no always_inline any more, but its inline CmuStateBody and an inline
   ItemEffectTable::Apply do not go together, thread_tips "car.cpp generation
   order: one list, no contradiction"; the text order needs no table since
@@ -210,7 +210,7 @@ covers game units only (library units fail it unchanged).
 | `extern` data declared by hand in more than one file | 12 names in 8 owners (933 local lines, 12-25 07:10Z; 45 in 12 on 12-24 12:45Z) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (158 local copies of what an included header already says, in 58 units, 12-25 07:10Z; in lane 1's range the rest need another prototype than the header's). clGame.c (28) is lane 1's. Left on 12-24 by lane 2 because the users disagree on the type: g_drawManager (TornadoEffect.c: clCSSceneAttract says `VObj *` and deletes it, DbgMenu `DbgModel *`), g_screenEffect (car.cpp: TaMode_FrameUpdate `Deletable *`), g_courseData (PathCursor.cpp: `Deletable *` / `void *`; PathCursor.h also clashes with clEnemyRunInterface's Vec3_Normalize), __OSCurrHeap (`volatile` in NamCam and the SDK). Lines that declare several names (`extern float a[], b[];`) are not seen by the tool; clFlowCourse's g_flowHint lines stay because it re-exports them from a namespace. The card command state (once sdata_806CF0D0.c) is Sci2Card_BuildRetryReceiptLine.c's since 12-24. dup_decls in the card units: clFlowCard.cpp keeps 32 of its 33 copies because the headers that make them are included further down, after the first users; Sci2Card.cpp, Sci2Card_SendCmds.c (memset), PlayerData.cpp and Sci2Card_BuildRetryReceiptLine.c do not build or do not match without theirs (not looked into further). Lane 2, 12-24 15:15Z: removed in 15 card, menu and race units and in StrPcbDevice (33) and RivalRun (dup_decls 274 before, 191 after); left: clFlowCard (all 32 are used above the include), clCGameDK (its copies take void * where the headers take HSD_JObj * and other types), BattleContinueScene, JyugemuReverseFlag, Sci2Card.cpp, CarBodyDamage, clNormal3D, GameMode_TitleSelect (no single name builds and matches), LapBanner.c's __assert (the host build needs it). Lane 3, 12-24 20:40Z (data_header survey then 18 names in 10 owners): new include/game/clFlowItem.h (g_flowCardFader) in 11 users, new include/sysdolphin/baselib/random.h (HSD_RandSeedPtr) in 2, ThinkBoxCreate.h (g_pathSystem) in clEnemyThink/clEnemyRunInterface, clMnSetting.h in ContinueScene; clMnCardT00/T02 and BattleContinueScene keep their own g_countdownFrames/g_mnProceedButtons (other types or a clashing local type). |
 | Marked fakematches | 63 comments in 48 files (12-25 11:40Z; 140 in 76 on 12-23) | see "Fakematch marks" below |
 | Units reordered after compiling | text 2 units / 209 functions (car, clCSSceneAttract; STLContainer needs none since it uses the real std::map, 12-23); data 3 units / 19 symbols (auto_ONKARTHIT_block, clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
-| Units with a declared extab order | 2 (car.cpp, clCSSceneAttract) | not counted as fakematch; parked |
+| Units with a declared extab order | 1 (car.cpp) | not counted as fakematch; parked |
 | Code-generation pragmas | 13 in src/game by restoration.py (12-25 11:40Z), 48 in 37 files over all sources with inlining pragmas (`left`); 41 in 32 on 12-23 | the unmarked 13 are file settings (BootDispatcher, clRecDisp, CollisionFile, ItemSelectAllowed, clCSOrgKartModel) or in parked units (Sci2Card, CardCreate_Page) plus Backup, CardSaveData_Parser, VolumeCalibration and two `on` lines in csSceneCoinMilage |
 | Units still NonMatching | 0 | |
 

@@ -6,7 +6,10 @@
  * Sales, Explain (with clCSPartsKart), Namcam, and the keyed Namcam2, Rogo2,
  * Sales2. Real classes: the unit emits their base lists, vtables, RTTI and
  * names. -inline deferred -rostr, so the functions are in reverse address
- * order and the class actions run at the end of the file.
+ * order and the class actions run at the end of the file. clCSPartsExplain,
+ * clCSPartsSales and their Create functions are inline: they are generated
+ * behind clCSSceneAttract(int, void *), last statement first, and that puts
+ * every exception table in the original order.
  *
  * The pages are keyless (their virtuals are defined `inline`, except
  * clCSPartsTitle::Update), so their members are generated in their class
@@ -1208,11 +1211,11 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
 #define COURSE_DRAW(id, flags, x, y, a) \
     this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
 
-extern "C" clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
 extern "C" clNormal3D *SceneCache_AcquireNormal(SprScene *set, int id);
 extern "C" void *SceneCache_AcquireModel(SprScene *set, int id);
 extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
-extern "C" clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a);
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
@@ -3673,7 +3676,7 @@ void clCSSceneAttract::Draw() {
         HSD_StateInvalidate(-1);
     }
 }
-clCSPartsSales::clCSPartsSales(int a)
+inline clCSPartsSales::clCSPartsSales(int a)
 {
     unsigned int j;
     int i;
@@ -3760,7 +3763,7 @@ clCSPartsSales::clCSPartsSales(int a)
     PreloadItemResources(0x39);
     PreloadItemResources(8);
 }
-extern "C" clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a) {
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
@@ -3831,7 +3834,7 @@ extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsig
 extern "C" inline clNormal3D *SceneCache_AcquireNormal(SprScene *set, int id) {
     return (clNormal3D *)SceneCache_Acquire(set, id, 0);
 }
-clCSPartsExplain::clCSPartsExplain()
+inline clCSPartsExplain::clCSPartsExplain()
 {
     int i;
 
@@ -3894,7 +3897,7 @@ clCSPartsExplain::clCSPartsExplain()
         }
     }
 }
-extern "C" clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void)
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void)
 {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();

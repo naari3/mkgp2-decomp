@@ -12742,3 +12742,29 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
   is generated at the end of the unit and never expanded.
 - Still open: `Turn` in KartMovement_ApplyYaw has an estimate of about 690 and
   keeps a local `inline_max_size(1000)`.
+
+## clCSSceneAttract: the exception tables in order, the text order still declared (12-25)
+
+- `noauto` was not needed: `-inline deferred` gives the same 98 functions.
+- ~clTaskInterface came too early (right behind clCSSceneAttract(int, void *))
+  because clCSPartsExplain_Create, clCSPartsSales_Create and the two page
+  constructors were plain functions. As `inline` functions (too large to be
+  expanded) they are generated behind their first user, last statement first
+  and depth first: case 6 (Explain, whose own first statement names the
+  destructor), then case 3 (Namcam), then case 0 (Sales). That is the image's
+  order, so the entry in tools/extab_order.json is gone. Sign to look for: a
+  target table order that is a depth-first walk of one function's calls.
+- A virtual function that is called through a pointer (`scene->Draw()`) and is
+  inline is generated in the order of those calls: users in generation order,
+  inside a user last statement first. The calls decide, not the class body or
+  the order of the definitions; members nobody calls follow in class order.
+- Left, with `-sym on` and no text order entry: Update and IsDone of
+  clTaskInterface are swapped (image Draw, IsDone, Update, destructor,
+  Release), and the header's block (destructor, Release) comes behind the one
+  of <list> instead of in front. Both would follow from a function that calls
+  clTaskInterface::Update, is generated before the lists' constructors and was
+  dropped by the linker; nothing in the image shows it.
+- Ruled out: the pages' members as plain functions. The text order is then
+  right for all pages and clTaskInterface (Update, IsDone, Draw defined first
+  in the file), but the vtables get key functions and come out after
+  clCSPartsNamcam2's, where the image has them before.
