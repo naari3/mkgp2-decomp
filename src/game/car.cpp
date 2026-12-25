@@ -4358,6 +4358,27 @@ static inline float ItemEffect_sqrtf(float x) {
     return x;
 }
 
+/* Returns the length the vector had. */
+static inline float ItemVecNormalize(float *v) {
+    float len = KI_len3(v);
+    if (len <= 0.0f) {
+        v[0] = v[1] = v[2] = 0.0f;
+        return 0.0f;
+    }
+    float inv = 1.0f / len;
+    v[0] *= inv; v[1] *= inv; v[2] *= inv;
+    return len;
+}
+static inline void ItemVec3Set(Vec3 *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static inline void ItemVecFrom(Vec3c *const v, const float *const src) { v->x = src[0]; v->y = src[1]; v->z = src[2]; }
+
+/* The kart's velocity, through a plain copy. */
+static inline void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
+    Vec3 velocity;
+    ItemVec3Set(&velocity, mv->velocity.x, mv->velocity.y, mv->velocity.z);
+    ItemVecFrom(out, &velocity.x);
+}
+
 /* const arg: GC/2.6 then hoists the velocity loads into the prologue. The
  * three vectors have destructors; p is declared where it is filled, so its
  * cleanup range starts there as in the target's table. */
@@ -4456,20 +4477,9 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  Trap__
     {
         KartMovement *mv = this->owner->movement.get();
         Vec3c v;
-        float w[3];
-        float *vel = &mv->velocity.x;
-        { float vx, vy, vz;
-          vz = vel[2]; vx = vel[0]; vy = vel[1];
-          w[0] = vx; w[1] = vy; w[2] = vz; }
-        { float *q = w; v.x = q[0]; v.y = q[1]; v.z = q[2]; }
-        {
-            float *p = &v.x;
-            Proj_scale(&v.x, 1.0f / 60.0f);
-        }
-        {
-            float *p = &v.x;
-            Proj_scale(&v.x, sTrapItems[idx].scaleA);
-        }
+        ItemGetVelocity(&v, mv);
+        Proj_scale(&v.x, 1.0f / 60.0f);
+        Proj_scale(&v.x, sTrapItems[idx].scaleA);
         /* the declared sixth float (k) is not set up by this caller: f3 holds a leftover product */
         ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(this->guard.get(), &v.x, sTrapItems[idx].mode, mv->yaw, scale);
     }
@@ -4477,27 +4487,6 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  Trap__
         this->owner->driver->itemBus->slipYawRate = scale;
         *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sTrapItems[idx].valC;
     }
-}
-
-/* Returns the length the vector had. */
-static inline float ItemVecNormalize(float *v) {
-    float len = KI_len3(v);
-    if (len <= 0.0f) {
-        v[0] = v[1] = v[2] = 0.0f;
-        return 0.0f;
-    }
-    float inv = 1.0f / len;
-    v[0] *= inv; v[1] *= inv; v[2] *= inv;
-    return len;
-}
-static inline void ItemVec3Set(Vec3 *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-static inline void ItemVecFrom(Vec3c *const v, const float *const src) { v->x = src[0]; v->y = src[1]; v->z = src[2]; }
-
-/* The kart's velocity, through a plain copy. */
-static inline void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
-    Vec3 velocity;
-    ItemVec3Set(&velocity, mv->velocity.x, mv->velocity.y, mv->velocity.z);
-    ItemVecFrom(out, &velocity.x);
 }
 
 /* Throws the owner's guard in the item's direction, at the owner's speed. */
