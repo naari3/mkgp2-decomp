@@ -1109,13 +1109,13 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
     } else if (data->category == 7) {
         SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     } else if (data->category == 0xB) {
-        SetAnimState(kart, KARTANIM_TURBO_LV1, (int)data, 0, g_kartAnimUseCat0BSpeed, g_kartAnimUseCat0BBlendIn, g_kartAnimUseCat0BBlendOut, g_kartAnimUseCat0BWeight);
+        SetAnimState(kart, KARTANIM_TURBO_LV1, (int)data, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboWeight);
     } else if (data->category == 1) {
-        SetAnimState(kart, KARTANIM_HAMMER, (int)data, 0, g_kartAnimUseCat01Speed, g_kartAnimUseCat01BlendIn, g_kartAnimUseCat01BlendOut, g_kartAnimUseCat01Weight);
+        SetAnimState(kart, KARTANIM_HAMMER, (int)data, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerWeight);
     } else if (data->category == 3) {
         SetAnimState(kart, KARTANIM_ABSORPTION, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     } else if (data->category == 9) {
-        SetAnimState(kart, KARTANIM_BAZOOKA, (int)data, 0, g_kartAnimUseCat09Speed, g_kartAnimUseCat09BlendIn, g_kartAnimUseCat09BlendOut, g_kartAnimUseCat09Weight);
+        SetAnimState(kart, KARTANIM_BAZOOKA, (int)data, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaWeight);
     } else {
         SetAnimState(kart, KARTANIM_ITEM_ATTACK, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     }
@@ -1371,7 +1371,7 @@ int ItemHit_CommonKnockdown(KartDriver *kart) {
     if (kart->hitDir != 0) {
         return 0;
     }
-    SetAnimState(kart, KARTANIM_JOY, 0, 1, g_kartAnimKnockdownSpeed, g_kartAnimKnockdownBlendIn, g_kartAnimKnockdownBlendOut, g_kartAnimKnockdownWeight);
+    SetAnimState(kart, KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
     return 1;
 }
 int SetAnimWallHitA(KartDriver *kart) {
@@ -1385,13 +1385,13 @@ int SetAnimWallHitA(KartDriver *kart) {
         return 0;
     }
     if (kart->hitDir == 0) {
-        SetAnimState(kart, KARTANIM_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, 30.0f + g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
     } else if (kart->hitDir == 3) {
-        SetAnimState(kart, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else if (kart->hitDir == 4) {
-        SetAnimState(kart, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
-        SetAnimState(kart, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, 30.0f + g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
     }
     kart->animFrame = 30.0f;
     kart->wallHitTimer = 0x3C;
@@ -1408,13 +1408,13 @@ int SetAnimWallHitB(KartDriver *kart) {
         return 0;
     }
     if (kart->hitDir == 0) {
-        SetAnimState(kart, KARTANIM_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else if (kart->hitDir == 3) {
-        SetAnimState(kart, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else if (kart->hitDir == 4) {
-        SetAnimState(kart, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
-        SetAnimState(kart, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, g_kartAnimWallHitWeight);
+        SetAnimState(kart, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     }
     kart->animFrame = 0.0f;
     kart->wallHitTimer = 0x3C;
@@ -1454,7 +1454,7 @@ int KartReaction_Front(KartDriver *self) {
     if (self->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(self, KARTANIM_HIT_R, 0, 1, g_kartAnimHitFrontSpeed, g_kartAnimHitFrontBlendIn, g_kartAnimHitFrontBlendOut, g_kartAnimHitFrontWeight);
+    SetAnimState(self, KARTANIM_HIT_R, 0, 1, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut, g_kartAnimHitRWeight);
     return 1;
 }
 int KartReaction_Side(KartDriver *self) {
@@ -1467,7 +1467,7 @@ int KartReaction_Side(KartDriver *self) {
     if (self->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(self, KARTANIM_HIT_L, 0, 1, g_kartAnimHitSideSpeed, g_kartAnimHitSideBlendIn, g_kartAnimHitSideBlendOut, g_kartAnimHitSideWeight);
+    SetAnimState(self, KARTANIM_HIT_L, 0, 1, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut, g_kartAnimHitLWeight);
     return 1;
 }
 int KartReaction_Rear(KartDriver *self) {
@@ -1477,7 +1477,7 @@ int KartReaction_Rear(KartDriver *self) {
     if (self->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(self, KARTANIM_DAMAGE, 0, 1, g_kartAnimFireballHitSpeed, g_kartAnimFireballHitBlendIn, g_kartAnimFireballHitBlendOut, g_kartAnimFireballHitWeight);
+    SetAnimState(self, KARTANIM_DAMAGE, 0, 1, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight);
     return 1;
 }
 
