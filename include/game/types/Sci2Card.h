@@ -56,8 +56,8 @@ typedef struct Sci2Card {
     unsigned char IsCardUnusable();
     unsigned char IsWriteError();
     unsigned char IsRetryExhausted();
-    unsigned char IsStatusOk02();
-    unsigned char IsStatusOkNonTerm();
+    unsigned char IsReplyNoCard();
+    unsigned char IsReplyOk();
     void ResetRetryCount();
     unsigned char IsIdleOrExhausted();
 

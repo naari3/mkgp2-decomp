@@ -4052,7 +4052,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
         } else if (self->step == 2) {
             struct Sci2Card *card = Sci2Card_Singleton_Get();
             if (Sci2Card_IsIdleOrExhausted(card) == 1) {
-                if (Sci2Card_IsStatusOkNonTerm(card))
+                if (Sci2Card_IsReplyOk(card))
                     ++self->step;
                 else {
                     if (Sci2Card_IsRetryExhausted(card) == 1)

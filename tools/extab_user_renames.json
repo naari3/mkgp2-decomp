@@ -3424,8 +3424,8 @@
     "IsCardUnusable__8Sci2CardFv": "Sci2Card_IsCardUnusable",
     "IsWriteError__8Sci2CardFv": "Sci2Card_IsWriteError",
     "IsRetryExhausted__8Sci2CardFv": "Sci2Card_IsRetryExhausted",
-    "IsStatusOk02__8Sci2CardFv": "Sci2Card_IsStatusOk02",
-    "IsStatusOkNonTerm__8Sci2CardFv": "Sci2Card_IsStatusOkNonTerm",
+    "IsReplyNoCard__8Sci2CardFv": "Sci2Card_IsReplyNoCard",
+    "IsReplyOk__8Sci2CardFv": "Sci2Card_IsReplyOk",
     "ResetRetryCount__8Sci2CardFv": "Sci2Card_ResetRetryCount",
     "IsIdleOrExhausted__8Sci2CardFv": "Sci2Card_IsIdleOrExhausted"
   },

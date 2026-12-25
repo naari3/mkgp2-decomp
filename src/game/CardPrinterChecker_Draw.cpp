@@ -78,7 +78,7 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
 {
     struct Sci2Card *card = Sci2Card_Singleton_Get();
 
-    if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
+    if (Sci2Card_IsReplyOk(card) == 1) {
         return 0;
     }
     if (Sci2Card_IsRetryExhausted(card) == 1) {

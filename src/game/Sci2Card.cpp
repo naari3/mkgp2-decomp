@@ -558,7 +558,8 @@ unsigned char Sci2Card::IsRetryExhausted()
     return m_retry < 0;
 }
 
-unsigned char Sci2Card::IsStatusOk02()
+/* status 2 '0', status 3 '2': the command needs a card and there is none (CARDRW_NO_CARD) */
+unsigned char Sci2Card::IsReplyNoCard()
 {
     if (m_status[1] == 0x30 && m_status[2] == 0x32) {
         return 1;
@@ -566,7 +567,8 @@ unsigned char Sci2Card::IsStatusOk02()
     return 0;
 }
 
-unsigned char Sci2Card::IsStatusOkNonTerm()
+/* status 2 '0' (no error) and status 3 neither '2' (no card) nor '5' (card empty) */
+unsigned char Sci2Card::IsReplyOk()
 {
     if (m_retry < 0) {
         return 0;

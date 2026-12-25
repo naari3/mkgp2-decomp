@@ -36,7 +36,7 @@ int CardSave_Tick_PollCleaningResult(void)
         return 0;
     }
     Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
-    if (!Sci2Card_IsStatusOkNonTerm(card)) {
+    if (!Sci2Card_IsReplyOk(card)) {
         if (g_cardSaveCleaning == 0) {
             Sci2Card_SetFailCode();
             if (g_cardPrintErrorCode == CARDRW_CARD_EMPTY) {

@@ -116,7 +116,7 @@ bool PrintState::StateCleaningWait()
     if (!Sci2Card_IsIdleOrExhausted(card)) {
         return false;
     }
-    if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
+    if (Sci2Card_IsReplyOk(card) == 1) {
         DebugPrintf("cleaning ok\n");
         this->state = PMF_OF(&PrintState::StateCardEjectWait);
         card_eject_init();

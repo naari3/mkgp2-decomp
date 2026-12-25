@@ -122,7 +122,7 @@ static inline unsigned char Receipt_PollState(void)
     card = Sci2Card_Singleton_Get();
     Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
     if (Sci2Card_IsIdleOrExhausted(card) == 1) {
-        if (!Sci2Card_IsStatusOkNonTerm(card)) {
+        if (!Sci2Card_IsReplyOk(card)) {
             Sci2Card_SetFailCode();
             return 1;
         }
