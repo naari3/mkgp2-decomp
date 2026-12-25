@@ -854,34 +854,57 @@ static inline void SetRotation(HSD_JObj *j, Quat *q) {
     j->rotate.w=q->w;
     if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) SetDirty(j);
 }
+}
 
-static inline void RequestAnimationFrame(clNormal3D *self, HSD_JObj **&cursor, int &index, int &count) {
-    cursor = self->table;
-    float frame = self->frame;
-    count = self->count;
-    if (cursor) {
-        for (index = 0; index < count; ++cursor, ++index)
-            HSD_JObjReqAnimByFlags(*cursor, 0x7FF, frame);
+/* The loops over the joint table. Both callers give every value of a loop a
+ * register that depends on how deep the inline that owns it is nested: the index
+ * outermost, the joint one level in, the table cursor or offset three levels in
+ * (docs/thread_tips.md, "The step an inline value is created in"). The levels
+ * without a value of their own only pass the others on. */
+static inline void ClearRotationLoop(clNormal3D *self, int &index, HSD_JObj *&joint) {
+    size_t offset;
+    for (index = 0, offset = 0; index < self->count; offset += sizeof(*self->table), ++index) {
+        joint = *reinterpret_cast<HSD_JObj *const *>(
+                reinterpret_cast<const unsigned char *>(self->table) + offset);
+        if (joint) HSD_JObjClearFlags(joint, JOBJ_USE_QUATERNION);
     }
 }
-
-static inline void RequestCurrentFrame(clNormal3D *self, HSD_JObj **&cursor) {
-    int index;
-    int count;
-    RequestAnimationFrame(self, cursor, index, count);
+static inline void ClearRotationFlags(clNormal3D *self, int &index, HSD_JObj *&joint) {
+    ClearRotationLoop(self, index, joint);
 }
-
-static inline void RequestRestoredFrame(clNormal3D *self, HSD_JObj **&cursor) {
-    int count;
-    int index;
-    RequestAnimationFrame(self, cursor, index, count);
+static inline void ClearRotationFlags(clNormal3D *self, int &index) {
+    HSD_JObj *joint;
+    ClearRotationFlags(self, index, joint);
 }
-static inline void ConvertRotationLoop(clNormal3D *self, size_t &offset) {
-    int index = 0;
-    offset = index;
-    for (; index < self->count; offset += sizeof(*self->table), ++index) {
-        HSD_JObj *joint = *reinterpret_cast<HSD_JObj *const *>(
-            reinterpret_cast<const unsigned char *>(self->table) + offset);
+static inline void ClearRotationFlags(clNormal3D *self) {
+    int index;
+    ClearRotationFlags(self, index);
+}
+static inline void RestoreRotationLoop(clNormal3D *self, int &index, HSD_JObj *&joint) {
+    size_t offset;
+    Quat *rotation = self->savedRotation;
+    for (index = 0, offset = 0; index < self->count;
+         ++rotation, offset += sizeof(*self->table), ++index) {
+        joint = *reinterpret_cast<HSD_JObj *const *>(
+                reinterpret_cast<const unsigned char *>(self->table) + offset);
+        SetRotation(joint, rotation);
+    }
+}
+static inline void RestoreRotations(clNormal3D *self, int &index, HSD_JObj *&joint) {
+    RestoreRotationLoop(self, index, joint);
+}
+static inline void RestoreRotations(clNormal3D *self, int &index) {
+    HSD_JObj *joint;
+    RestoreRotations(self, index, joint);
+}
+static inline void RestoreRotations(clNormal3D *self) {
+    int index;
+    self->quatRotations = 0;
+    RestoreRotations(self, index);
+}
+static inline void ConvertRotations(clNormal3D *self, int &index) {
+    for (index = 0; index < self->count; index++) {
+        HSD_JObj *joint = self->table[index];
         if (joint) {
             Vec3 angles;
             Quat rotation;
@@ -895,101 +918,72 @@ static inline void ConvertRotationLoop(clNormal3D *self, size_t &offset) {
         }
     }
 }
-
-static inline void ConvertRotations(clNormal3D *self, size_t &offset) {
-    ConvertRotationLoop(self, offset);
+static inline void ConvertRotations(clNormal3D *self) {
+    int index;
+    ConvertRotations(self, index);
     self->quatRotations = 1;
 }
-
-static inline int HasDObjExec(HSD_JObj *joint) {
+static inline void RequestJoints(clNormal3D *self, HSD_JObj **&cursor, int &index, int &count,
+                                 float frame) {
+    cursor = self->table;
+    count = self->count;
+    if (cursor != 0) {
+        for (index = 0; index < count; ++cursor, ++index)
+            HSD_JObjReqAnimByFlags(*cursor, 0x7FF, frame);
+    }
+}
+static inline void RequestJointLoop(clNormal3D *self, int &index, int &count, float frame) {
+    HSD_JObj **cursor;
+    RequestJoints(self, cursor, index, count, frame);
+}
+static inline void RequestJoints(clNormal3D *self, int &index, int &count, float frame) {
+    RequestJointLoop(self, index, count, frame);
+}
+static inline void RequestJoints(clNormal3D *self, int &count, float frame) {
+    int index;
+    RequestJoints(self, index, count, frame);
+}
+static inline void RequestJoints(clNormal3D *self, float frame) {
+    int count;
+    RequestJoints(self, count, frame);
+}
+static inline int HasDObjList(HSD_JObj *joint) {
     if (joint->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0;
     return 1;
 }
-
-/* fakematch: separate passes keep the original lifetime of each cursor. MWCC
- * scalarizes these fields in first-use order, including the offset used to
- * revisit the joint table after running animation callbacks. */
-struct JointAnimationPass {
-    HSD_JObj **table;
-    int count;
-    HSD_JObj **requestCursor;
-    HSD_JObj **cursor;
-    HSD_JObj *joint;
-    int index;
-    size_t rotationOffset;
-};
-
-static inline void RunAnimation(clNormal3D *self, JointAnimationPass &pass) {
-    pass.table = self->table;
-    pass.count = self->count;
-    if (pass.table) {
-        HSD_AObjInitEndCallBack();
-        if (pass.table) {
-            pass.cursor = pass.table;
-            for (pass.index = 0; pass.index < pass.count; ++pass.cursor, ++pass.index) {
-                pass.joint = *pass.cursor;
-                if (pass.joint) {
-                    HSD_AObjInterpretAnim(pass.joint->aobj, pass.joint, pass.joint->class_info->animate);
-                    if (HasDObjExec(pass.joint)) HSD_DObjAnimAll(pass.joint->dobj);
-                }
-            }
-            HSD_JObjCheckDepend(*pass.table);
+static inline void AnimateJoints(HSD_JObj **table, int count, int &index, HSD_JObj *&joint) {
+    HSD_JObj **cursor = table;
+    for (index = 0; index < count; ++cursor, ++index) {
+        joint = *cursor;
+        if (joint != 0) {
+            HSD_AObjInterpretAnim(joint->aobj, joint, joint->class_info->animate);
+            if (HasDObjList(joint)) HSD_DObjAnimAll(joint->dobj);
         }
+    }
+}
+static inline void AnimateJoints(HSD_JObj **table, int count, int &index) {
+    HSD_JObj *joint;
+    AnimateJoints(table, count, index, joint);
+}
+static inline void AnimateJoints(HSD_JObj **table, int count) {
+    int index;
+    if (table != 0) {
+        AnimateJoints(table, count, index);
+        HSD_JObjCheckDepend(*table);
+    }
+}
+static inline void AnimateJoints(clNormal3D *self) {
+    int count;
+    HSD_JObj **table;
+    table = self->table;
+    count = self->count;
+    if (table) {
+        HSD_AObjInitEndCallBack();
+        AnimateJoints(table, count);
         HSD_AObjInvokeCallBacks();
     }
 }
-static inline void ClearFlagsAndRestoreRotations(clNormal3D *self, int &index,
-        HSD_JObj *&joint, size_t &rotationOffset) {
-    size_t clearOffset;
-    Quat *rotation;
-    index = 0;
-    clearOffset = index;
-    for (; index < self->count; clearOffset += sizeof(*self->table), ++index) {
-        HSD_JObj *current = *reinterpret_cast<HSD_JObj *const *>(
-            reinterpret_cast<const unsigned char *>(self->table) + clearOffset);
-        if (current) HSD_JObjClearFlags(current, JOBJ_USE_QUATERNION);
-    }
-
-    index = 0;
-    self->quatRotations = index;
-    rotationOffset = index;
-    rotation = self->savedRotation;
-    for (; index < self->count; ++rotation, rotationOffset += sizeof(*self->table), ++index) {
-        joint = *reinterpret_cast<HSD_JObj *const *>(
-            reinterpret_cast<const unsigned char *>(self->table) + rotationOffset);
-        SetRotation(joint, rotation);
-    }
-}
-
-static inline void RestoreJointTable(clNormal3D *self, int &index, HSD_JObj *&joint) {
-    size_t offset;
-    ClearFlagsAndRestoreRotations(self, index, joint, offset);
-}
-
-static inline void RestoreAnimationState(clNormal3D *self) {
-    int index;
-    HSD_JObj *joint;
-    RestoreJointTable(self, index, joint);
-}
-
-/* The clear and restore loops reuse the same index. */
-/* fakematch (pragma): opt_lifetimes off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * 12-24 (lane 1, colouring trace): without the pragma (114 diff lines) the
- * compiler splits the reused index: the restore loop's `index = 0` starts a
- * new range (TEMPNEW @1385 from SplitOffRange), one more value that takes a
- * saved register (r26) and shifts the rest. No spill costs either way, so
- * not the merged-copy case of thread_tips. A natural form would have to
- * keep one live range across both loops.
- * 12-25: with plain helpers (request, animate, clear, restore with the index
- * passed by reference, convert; no JointAnimationPass, no byte offsets)
- * every instruction is right without the pragma and 32 lines of register
- * numbers are left: restore index and offset r28/r30 for r30/r28, the second
- * request one register lower, the convert index r27 for r29 (about 6000
- * forms, tools/helpers/formclimb.py). As a file setting only
- * ObjectTree_BlendOrCopy, plain code, objects. */
-#pragma push
-#pragma opt_lifetimes off
+extern "C" {
 extern "C" int clNormal3D_Exec(clNormal3D *self)
 {
     if (!self->root) return 0;
@@ -1003,26 +997,18 @@ extern "C" int clNormal3D_Exec(clNormal3D *self)
     AnimRow *row=self->row;
     if (!First(row->joint) && !First(row->material) && !First(row->shape)) return 1;
     if (!self->quatRotations) {
-        JointAnimationPass pass;
-        pass.cursor = 0;
-        pass.joint = 0;
-        pass.index = 0;
-        { ScopedTimer timer(11); RequestCurrentFrame(self, pass.requestCursor); }
-        { ScopedTimer timer(7); RunAnimation(self, pass); }
+        { ScopedTimer timer(11); RequestJoints(self, self->frame); }
+        { ScopedTimer timer(7); AnimateJoints(self); }
     } else if (self->savedRotation) {
-        JointAnimationPass pass;
-        pass.joint = 0;
-        pass.index = 0;
-        pass.count = 0;
-        RestoreAnimationState(self);
+        ClearRotationFlags(self);
+        RestoreRotations(self);
         { ScopedTimer timer(8); Attach(self, self->row); }
-        { ScopedTimer timer(11); RequestRestoredFrame(self, pass.requestCursor); }
-        { ScopedTimer timer(7); RunAnimation(self, pass); }
-        ConvertRotations(self, pass.rotationOffset);
+        { ScopedTimer timer(11); RequestJoints(self, self->frame); }
+        { ScopedTimer timer(7); AnimateJoints(self); }
+        ConvertRotations(self);
     }
     return 1;
 }
-#pragma pop
 }
 
 
@@ -1043,88 +1029,13 @@ static inline void SaveRotations(clNormal3D *self) {
     int index;
     SaveRotations(self, index);
 }
-static inline void ClearRotationFlags(clNormal3D *self, HSD_JObj *&joint, int &index) {
-    size_t offset;
-    for (index = 0, offset = 0; index < self->count; offset += sizeof(*self->table), ++index) {
-        joint = *reinterpret_cast<HSD_JObj *const *>(
-                reinterpret_cast<const unsigned char *>(self->table) + offset);
-        if (joint) HSD_JObjClearFlags(joint, JOBJ_USE_QUATERNION);
-    }
-}
-static inline void ClearRotationFlags(clNormal3D *self, int &index) {
-    HSD_JObj *joint;
-    ClearRotationFlags(self, joint, index);
-}
-static inline void ClearRotationFlags(clNormal3D *self) {
+static inline void RequestJoints(clNormal3D *self, HSD_JObj **&cursor, int &count, float frame) {
     int index;
-    ClearRotationFlags(self, index);
+    RequestJoints(self, cursor, index, count, frame);
 }
-static inline void RestoreJointRotations(clNormal3D *self, Quat *&rotation) {
-    for (int i = 0; i < self->count; rotation++, i++) {
-        HSD_JObj *joint = self->table[i];
-        SetRotation(joint, rotation);
-    }
-}
-static inline void RestoreRotations(clNormal3D *self, Quat *&rotation) {
-    self->quatRotations = 0;
-    rotation = self->savedRotation;
-    RestoreJointRotations(self, rotation);
-}
-static inline void ConvertRotations(clNormal3D *self) {
-    int i;
-    for (i=0;i<self->count;i++) {
-        HSD_JObj *j=self->table[i];
-        if (j) {
-            Vec3 v;
-            Quat q;
-            GetRotation(j,&q);
-            v.x=q.x;
-            v.y=q.y;
-            v.z=q.z;
-            EulerToQuat(&v,&q);
-            SetRotation(j,&q);
-            HSD_JObjSetFlags(j,JOBJ_USE_QUATERNION);
-        }
-    }
-}
-static inline int HasDObjDrive(HSD_JObj *node) { if (node->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0; return 1; }
-static inline void AnimateJoints(HSD_JObj **table, int count, int &index) {
-    HSD_JObj **cursor = table;
-    for (index = 0; index < count; ++cursor, ++index) {
-        HSD_JObj *node = *cursor;
-        if (node != 0) {
-            HSD_AObjInterpretAnim(node->aobj, node, node->class_info->animate);
-            if (HasDObjDrive(node)) HSD_DObjAnimAll(node->dobj);
-        }
-    }
-}
-static inline void AnimateDrive(HSD_JObj **table, int count, int &index) {
-    if (table != 0) {
-        AnimateJoints(table, count, index);
-        HSD_JObjCheckDepend(*table);
-    }
-}
-static inline void RequestDrive(HSD_JObj **&cursor, int count, float frame) {
-    if (cursor != 0) {
-        for (int i=0;i<count;++cursor,++i)
-            HSD_JObjReqAnimByFlags(*cursor,0x7FF,frame);
-    }
-}
-static inline void RequestAllDrive(clNormal3D *self, HSD_JObj **&cursor, float frame) {
-    const int count = self->count;
-    RequestDrive(cursor, count, frame);
-}
-static inline void AnimateAllDrive(clNormal3D *self) {
-    int index;
+static inline void RequestJoints(clNormal3D *self, HSD_JObj **&cursor, float frame) {
     int count;
-    HSD_JObj **table;
-    table = self->table;
-    count = self->count;
-    if (table) {
-        HSD_AObjInitEndCallBack();
-        AnimateDrive(table, count, index);
-        HSD_AObjInvokeCallBacks();
-    }
+    RequestJoints(self, cursor, count, frame);
 }
 int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
 {
@@ -1134,9 +1045,8 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
         this->savedRotation = (Quat *)AllocArray(this->jointCount * sizeof(Quat));
         SaveRotations(this);
     } else {
-        Quat *rotation;
         ClearRotationFlags(this);
-        RestoreRotations(this, rotation);
+        RestoreRotations(this);
     }
     this->changed=1;
     this->speed=speed;
@@ -1145,24 +1055,23 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
         { ScopedTimer timer(8); Attach(this,this->row); }
         {
             ScopedTimer timer(11);
-            HSD_JObj **cursor = this->table;
-            RequestAllDrive(this, cursor, this->frame);
+            HSD_JObj **cursor;
+            RequestJoints(this, cursor, this->frame);
         }
     } else {
         if (frame>=0.0f) source->frame=frame;
         { ScopedTimer timer(8); Attach(this,source->row); }
         {
             ScopedTimer timer(11);
-            HSD_JObj **cursor = this->table;
-            RequestAllDrive(this, cursor, source->frame);
+            HSD_JObj **cursor;
+            RequestJoints(this, cursor, source->frame);
         }
     }
     {
         ScopedTimer timer(7);
-        AnimateAllDrive(this);
+        AnimateJoints(this);
     }
     ConvertRotations(this);
-    this->quatRotations=1;
     return 1;
 }
 

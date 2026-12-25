@@ -7541,14 +7541,23 @@ forms:
   all values are locals of one function and their declaration order can be
   chosen freely.
 
-A value that must be coloured after everything else (it gets the register the
-others leave over) is a named local of the function itself: declare it there
-and pass it to the inline by reference. clNormal3D::DriveAnimAndSkin
-(12-25) needed `Quat *rotation` that way; as a parameter or a local of the
-restoring inline it took the register before the later loops got theirs.
-"Most recently introduced" also counts across the function: a loop index in
-one block takes whatever register the inlines before it brought in last, so
-moving one value a level deeper in the first loop changes the others.
+How to read the levels straight off the target (12-25, clNormal3D.cpp: both
+marks of clNormal3D_Exec, one of them `opt_lifetimes off`, and the function
+pointer in DriveAnimAndSkin went in one hour this way after 7500 blind forms):
+1. Get every instruction right first with plain inlines and no pragma; only
+   register numbers are left.
+2. List each block's values with the target's registers. A new saved register
+   is brought in only when all the ones so far are taken, so the first value
+   with r28 has to come after every value that got r29 although r28 was open.
+   That sorts the values into levels: here r30 count, table and index, then
+   r29 index and joint, r28 joint and offset, r27/r26 cursors.
+3. Give each value the inline depth of its level (the outermost inline's own
+   locals are level 0; pass them inwards by reference). Levels go in order over
+   the whole function, statement order inside a level.
+The prediction was right at the first try but for one declaration order
+(`int count; HSD_JObj **table;` gives count another register than the reverse).
+A named local of the function itself, passed by reference, is coloured after
+all of these and takes the register brought in last.
 Order of the `addi`s at a loop's end: explicit steps first (in the order
 written), then the offsets the compiler made from `[i]`.
 
