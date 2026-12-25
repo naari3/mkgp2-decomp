@@ -45,7 +45,7 @@ struct HSD_JObj;
 #include "game/clGame.h"
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
-extern double atan2(double, double);
+#include "game/types/math_fns.h"
 #include "game/MemoryManager_Alloc.h"
 
 /* The functions stand in reverse address order: the file is built with

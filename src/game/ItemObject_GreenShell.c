@@ -46,7 +46,7 @@ extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self
 extern void Effect_Cluster16_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern double sin(double x);
+#include "game/types/math_fns.h"
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"

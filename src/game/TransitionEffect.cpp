@@ -42,8 +42,7 @@ inline clScreenEffect *clScreenEffect::Create()
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 extern "C" {
-double cos(double);
-double sin(double);
+#include "game/types/math_fns.h"
 #include "game/clGame.h"
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/clNormal3D.h"

@@ -23,7 +23,7 @@
 
 
 
-extern double sin(double x);
+#include "game/types/math_fns.h"
 
 #include "game/DrawEffectHitFx.h"
 
@@ -38,7 +38,6 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 
 #include "game/DrawEffectPool.h"
 
-double atan2(double, double);
 
 
 
@@ -48,7 +47,6 @@ double atan2(double, double);
 
 
 
-double sin(double);
 
 
 
@@ -88,7 +86,6 @@ double sin(double);
 
 
 
-extern double atan2(double, double);
 
 
 
@@ -114,7 +111,6 @@ static inline void VfxSlot_SetRotationXYZFromVec_ByValue(void *slot, Vec rot) { 
  * variant 1 appears four frames late. ---- */
 
 
-extern double sin(double);
 
 
 extern void Effect_Res77or78_Variant_Update(DrawEffect *effect);
@@ -167,7 +163,6 @@ static inline void updateChild(float *row, DrawEffectLinks *group, DrawEffect *e
 
 
 
-extern double sin(double angle);
 
 
 typedef struct { const char *name[4]; } JointTable;

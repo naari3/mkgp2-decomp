@@ -337,7 +337,7 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
 #include "game/types/RaceContextSlot.h"
 
 extern void PSMTXMultVec(float mtx[3][4], const Vec3f *in, Vec3f *out);
-extern double atan2(double y, double x);
+#include "game/types/math_fns.h"
 
 int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle,
                                 int selfIndex, int targetIndex, RaceContextSlot *target)

@@ -94,7 +94,7 @@ extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Update(&eye, &at); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-extern double atan2(double y, double x);
+#include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;

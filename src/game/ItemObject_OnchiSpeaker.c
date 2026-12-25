@@ -42,7 +42,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern double sin(double);
+#include "game/types/math_fns.h"
 
 extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
 extern void DrawEffect_Cb_UVScroll_Tick();

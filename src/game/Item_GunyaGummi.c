@@ -168,7 +168,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
     }
 }
 
-extern double sin(double);
+#include "game/types/math_fns.h"
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, int n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 /* by-value call sites; the parameter is laid out like the argument copy */

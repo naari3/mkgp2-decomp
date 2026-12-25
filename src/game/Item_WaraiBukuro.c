@@ -27,8 +27,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
-extern double sin(double);
-extern double cos(double);
+#include "game/types/math_fns.h"
 
 /* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
  * the data of the item units that follow (Item_FireBall.c to

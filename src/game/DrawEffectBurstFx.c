@@ -13,7 +13,7 @@
 
 
 
-extern double cos(double x);
+#include "game/types/math_fns.h"
 
 
 

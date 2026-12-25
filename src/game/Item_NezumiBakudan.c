@@ -37,8 +37,7 @@ extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern double sin(double);
-extern double cos(double);
+#include "game/types/math_fns.h"
 
 }
 
@@ -177,7 +176,6 @@ static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffec
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 extern void Effect_Burst_Res8F_Update(struct DrawEffect *);
-extern double sin(double);
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
 {

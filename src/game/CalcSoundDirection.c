@@ -17,7 +17,7 @@ extern RivalWaypoint *Path_LookupMaxProgressOffset(struct PathManager *path, int
 #include "game/KartItem.h"
 extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
-extern double atan2(double, double);
+#include "game/types/math_fns.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/clGame.h"
 #include "game/clRom.h"

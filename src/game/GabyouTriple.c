@@ -45,8 +45,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 #ifdef __MWERKS__
 #else
 #endif
-extern double atan(double x);
-extern double sin(double x);
+#include "game/types/math_fns.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;

@@ -338,7 +338,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
 
 extern void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
-extern double sin(double);
+#include "game/types/math_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { SpriteSlot_SetPositionFromVec(slot, &pos); }
 #define SpriteSlot_SetPositionFromVec SpriteSlot_SetPositionFromVec_ByValue

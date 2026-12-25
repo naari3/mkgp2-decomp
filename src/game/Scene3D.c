@@ -48,8 +48,7 @@ static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
 typedef struct LinePoint { float x, y, z; } LinePoint;
 
 extern void C_MTXMultVec(const float *, const LinePoint *, LinePoint *);
-extern double sin(double);
-extern double cos(double);
+#include "game/types/math_fns.h"
 #include "game/Profiler.h"
 /* Inlined camera setters mirror CObjViewport.c's defensive wrappers. */
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
