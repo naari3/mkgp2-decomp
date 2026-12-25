@@ -63,27 +63,27 @@ static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
 }
 
 /* Same body as CreditMgr_GetPlayState below. */
-static int BannerPlayState(int alt) {
-    int state = 2;
-    unsigned int s;
+static int BannerPlayState(int slot) {
+    int state = PLAYSTATE_CAN_START;
+    unsigned int canStart;
 
     if (AmCoin_GetCreditString(0) != 0) {
-        int k = 0;
-        if (alt == 1) {
-            k = 1;
+        int game = 0;
+        if (slot == CREDIT_SLOT_NEXT_RACE) {
+            game = 1;
         }
-        s = AmCoin_CanStart(0, k);
-        if (s == 0) {
-            state = 0;
+        canStart = AmCoin_CanStart(0, game);
+        if (canStart == 0) {
+            state = PLAYSTATE_NO_COIN;
         }
-        if (s == 1) {
-            state = 1;
+        if (canStart == 1) {
+            state = PLAYSTATE_PARTIAL;
         }
-        if (s == 2) {
-            state = 2;
+        if (canStart == 2) {
+            state = PLAYSTATE_CAN_START;
         }
     } else {
-        state = 3;
+        state = PLAYSTATE_FREE_PLAY;
     }
     return state;
 }
@@ -119,7 +119,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
     int state;
 
     state = BannerPlayState(slot);
-    if (state < 2) {
+    if (state < PLAYSTATE_CAN_START) {
         if (CreditMgr_GetCreditCount(slot) <= 0) {
             showIdle = 1;
         }
