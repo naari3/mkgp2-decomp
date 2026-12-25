@@ -65,7 +65,7 @@ int clFlowFigureBT::Step() {
         }
     }
     if (sync <= 0.0f || PcbSync_CountPeersAtSyncTargetPair_1_or_2() == 0) {
-        state = 2;
+        state = FLOW_TITLE;
         SetSyncTarget(state);
         SetLocalPcbRole(0);
     } else if (go) {
@@ -83,11 +83,11 @@ int clFlowFigureBT::Step() {
                 SetLocalPcbRole(0);
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
-                state = 9;
+                state = FLOW_CARD;
             } else {
                 g_pcbCreditChanged = 1;
                 SetLocalPcbRole(role);
-                state = 0x31;
+                state = FLOW_ENTRY_BT;
             }
             SetSyncTarget(state);
         } else {
