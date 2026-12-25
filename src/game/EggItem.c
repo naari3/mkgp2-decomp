@@ -38,7 +38,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 struct ItemWorkCommon;
-extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
+extern void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
