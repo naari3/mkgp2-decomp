@@ -11,8 +11,12 @@
 extern "C" {
 #include "game/clMnSetting.h"
 
-unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
-int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
+unsigned char CardSave_Tick();
+int Sci2Card_GetPrintErrorCode();
+int CardErr_CheckSaveAlt(int);
+int CreditMgr_GetPlayState(int);
+int CreditMgr_GetCreditCount(int);
+void CreditMgr_TryConfirmPlay(int);
 int MsgPopup_GetCurrent();
 void CoinCounter_Draw(void *);
 }
@@ -36,11 +40,14 @@ extern "C" {
 #include "game/UISeHelpers.h"
 
 extern PlayerData g_playerData;
-int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
+int CreditMgr_GetCoinCount(int, int);
+int CreditMgr_GetPlayState(int);
 void CoinCounter_Show(void *);
-void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
+void UiSE_CountdownTick(int);
+void UiSE_SelectChange();
+void UiSE_Decide2();
 
-void card_save_trigger(int);
+#include "game/card_save_trigger.h"
 void clFlowKart_SetupTextLayout(FlowPanel *, int);
 }
 static inline unsigned char IsCreditOnly() {

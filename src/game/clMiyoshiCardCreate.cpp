@@ -95,7 +95,7 @@ struct InputManager *GetInputManager(void);
 
 int WrapInRange(int, int, int);
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
-void card_save_trigger(int);
+#include "game/card_save_trigger.h"
 extern PlayerData g_playerData;
 }
 extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }

@@ -1097,7 +1097,7 @@ extern PlayerData g_playerData;
 #include "game/MemoryManager_Alloc.h"
 int WrapInRange(int v, int lo, int hi);
 
-void card_save_trigger(int);
+#include "game/card_save_trigger.h"
 unsigned char CardSave_Tick(void);
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 }

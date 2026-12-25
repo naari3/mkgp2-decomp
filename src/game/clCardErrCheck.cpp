@@ -15,7 +15,7 @@ extern int g_cardErrorCode;
 extern int g_cardErrorAction;
 extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
-void card_save_trigger(int mode);
+#include "game/card_save_trigger.h"
 #include "game/Sci2CardRW.h"
 }
 
