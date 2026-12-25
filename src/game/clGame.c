@@ -33,7 +33,6 @@ C_REGION_BEGIN
 
 extern int g_cupId;
 extern int g_longRoundFlag;
-extern int g_courseVariantIdx;
 
 extern char *Block2[];
 extern const char *mario_handle_dat[];
@@ -4432,12 +4431,7 @@ extern "C" {
 void ItemTable_PopulateAliasedSlots(void);
 void *TitleTracker_GetOrCreateSingleton(void);
 void *memset(void *, int, unsigned long);
-extern int g_ccClass, g_consecutiveWinsTier;
-extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
-extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
-extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
-extern unsigned char g_playConfirmed, g_attractKind13Seen, g_gameOverReturned;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 }
@@ -4587,9 +4581,6 @@ void ProcessSystemTick(const char *msg) {
 
 extern unsigned char g_cardUse;
 extern unsigned char clGame_bss_806D12AE;
-extern unsigned char g_cardHasUra;
-extern unsigned char g_playConfirmed;
-extern int g_raceCounter;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_courseRanksInitialized;
@@ -4598,11 +4589,6 @@ extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
 extern unsigned char g_raceStarted;
-extern unsigned char g_nonFirstFinishFlag;
-extern unsigned char g_finalLapCoinJumpEnabled;
-extern int g_currentSceneState;
-extern int g_localPcbRole;
-extern int g_consecutiveWinsTier;
 extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
@@ -6678,7 +6664,6 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
 
 extern int g_raceFrameCounterLo2digits;
-extern int g_kartVariant;
 
 
 RankSlot *RankSlot_GetByIndex(int i)
