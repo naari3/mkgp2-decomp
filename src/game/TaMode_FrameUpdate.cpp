@@ -629,7 +629,7 @@ int clGameTimeAttack::Update()
                         PlayStats_IncTaBestRecord();
                     }
                 }
-            } else if (g_ccClass == CCCLASS_100 && rank < 3) (&g_playerData)->IncStreak();
+            } else if (g_ccClass == CCCLASS_100 && rank < 3) g_playerData.IncStreak();
             clRankLog *stats = RankLog_Get();
             if (stats) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
