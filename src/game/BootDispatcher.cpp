@@ -13,6 +13,8 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include <dolphin/gx/GXEnum.h>
+/* Needed: without it the unit's code comes out a different size and every
+ * address after it moves (tried 12-25, lane 1). */
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
