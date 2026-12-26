@@ -34,9 +34,9 @@
 
 /* 0x80320960: per-cup / per-class race parameter rows and a few vectors */
 #include "game/speed_curves.h"
-struct VsVec {
-    float x, y, z;
-};
+/* the race code's vectors are the game's 3-float vector */
+#include "game/types/Vec.h"
+typedef struct Vec VsVec;
 
 #include "game/types/clGameBattle.h"
 
@@ -173,9 +173,7 @@ extern PathManager* g_vsPathManager;
 #include "game/CoinSystem.h"
 #include "game/RankLog.h"
 #include "game/car.h"
-/* kept local: with game/KartItem.h in place of the local copies this unit does not build */
-void KartItem_SetPlayerName(struct KartDriver *, unsigned short*); /* game/KartItem.h declares it with other types than this unit uses */
-void KartItem_SetRankIcon(struct KartDriver *, int); /* game/KartItem.h declares it with other types than this unit uses */
+#include "game/KartItem.h"
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 
@@ -603,9 +601,7 @@ void VIWaitForRetrace(void); /* see OSGetTime */
 #include "game/ItemSelect.h"
 
 #include "game/PathManager.h"
-/* kept local: with game/KartItem.h in place of the local copies this unit does not build */
-unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, VsVec *from, VsVec *to);
-void __dt__11LakituStartFv(void *lakitu, int flag);
+void __dt__11LakituStartFv(void *lakitu, int flag); /* the deleting destructor of LakituStart by its link name (the class is not visible here) */
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
