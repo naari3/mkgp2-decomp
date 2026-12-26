@@ -7695,6 +7695,9 @@
     "@480": "global:lbl_803EF91C"
   },
   "src/game/BootDispatcher.cpp": {
+    "@1102": "active:lbl_802E9664",
+    "@1103": "active:lbl_802E967C",
+    "@1104": "active:lbl_802E9694",
     "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
     "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
     "SetBrakeCalibration__12clInputJAMMAFi": "JvsInput_SetBrakeCalibration",
