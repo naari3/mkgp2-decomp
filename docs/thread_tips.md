@@ -13106,3 +13106,21 @@ opt_propagation off`. What did it:
 - 0/1 stored in a byte: `x == 0` and `x ? 0 : 1` narrow with `rlwinm
   ,27,24,31`. `if (x) b = 0; else b = 1;` gives `cntlzw; srwi 5`, and so does
   an `int` argument that goes through `flag ? value : 1`.
+
+### Hand-unrolled code that is a loop (12-26, fable thread)
+
+- Four blocks that differ only by constant offsets, with the same register for
+  the same value in every block, are a `for (k = 0; k < 4; ++k)` loop: the
+  compiler unrolls it after the registers' variables are fixed. Written out by
+  hand every block gets its own live ranges, and the file then seems to need
+  `opt_propagation off` (EnmyFaceEffect's quad writers).
+- Writes to the GX FIFO: `FIFO.f32 = u + uv[i * 2];` straight, through a helper
+  (`TexCoord(u, v)`) and through a local give three different register
+  assignments. Try each attribute separately (TireSprite: position through the
+  helper, texture coordinates straight; EnmyFaceEffect: every value through
+  one local `f`).
+- `opt_lifetimes off` changes about 1 function in 40 (26 files tried), so "the
+  whole file also matches with it" says little about the build options.
+- Tried with these forms and unchanged: ItemAliasSprite::Draw (91 lines),
+  Terrain_GetGroundHeightWithPenetration (one swapped pair), Hinoko's ember
+  position (12), RIRival's constructor (4), CardSaveData_Parser (36).
