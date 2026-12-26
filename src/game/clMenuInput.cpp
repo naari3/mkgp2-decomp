@@ -14,6 +14,9 @@
 #include "game/types/operator_new.h"
 
 extern "C" {
+/* BootDispatcher.cpp's function. BootDispatcher.h does not carry it:
+ * types/nsWakeup.h declares it with int, and CardTaskManager_RenderOverlay
+ * includes both headers. */
 void ServiceButtonExtra_Set(unsigned char value);
 #include "game/clGame.h"
 #include "game/Sci2Card_PrintReceipt.h"
