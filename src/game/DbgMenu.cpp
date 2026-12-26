@@ -131,8 +131,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Profiler.h"
 #include "game/BootDispatcher.h"
-/* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
-extern void DrawManager_GetOrCreate(void); /* game/clDrawManager.h declares it with other types than this unit uses */
+#include "game/clDrawManager.h"
 #include "game/SceneDrawList.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
@@ -305,14 +304,7 @@ static const char *s_testCourseJointNames[10] = {
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
 #include "game/ClRomTable_PurgeAll.h"
-/* kept local: with game/clDrawManager.h in place of the local copies this unit does not build */
-extern void clDrawMan_Buckets_Reset(DbgModel *m); /* game/clDrawManager.h declares it with other types than this unit uses */
-extern void clDrawMan_EndFrame_NoOp(DbgModel *m); /* game/clDrawManager.h declares it with other types than this unit uses */
-extern void clDrawMan_Buckets_Dispatch(DbgModel *m); /* game/clDrawManager.h declares it with other types than this unit uses */
-/* kept local: with game/clItemBoxManager.h in place of the local copies this unit does not build */
-extern void clItemBoxManager_Draw(DbgModel *m); /* game/clItemBoxManager.h declares it with other types than this unit uses */
-extern void clItemBoxManager_Update(DbgModel *m); /* game/clItemBoxManager.h declares it with other types than this unit uses */
-extern void clItemBoxManager_GetOrCreate(void *table); /* game/clItemBoxManager.h declares it with other types than this unit uses */
+#include "game/clItemBoxManager.h"
 }
 
 
@@ -767,16 +759,16 @@ static inline void Vtx(float *p, float *t)
     GXFIFO.f32 = t[1];
 }
 
-static inline DbgModel *DrawMan(void)
+static inline struct clDrawManager *DrawMan(void)
 {
     DbgModel *m = g_drawManager;
-    return m == 0 ? 0 : m;
+    return (struct clDrawManager *)(m == 0 ? 0 : m);
 }
 
-static inline DbgModel *ItemBoxMan(void)
+static inline struct clItemBoxManager *ItemBoxMan(void)
 {
     DbgModel *m = g_itemBoxManager;
-    return m == 0 ? 0 : m;
+    return (struct clItemBoxManager *)(m == 0 ? 0 : m);
 }
 
 static inline void OrbitOffset(Vec3 *v, clHidaka_test02 *self, float d)
