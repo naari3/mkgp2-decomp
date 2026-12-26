@@ -951,7 +951,6 @@ extern int g_voiceStreamVolume;
 #include "game/ItemAlias.h"
 extern float g_itemCallVoiceLength;
 
-extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
 extern unsigned char g_voiceRaceStartLatched, g_voiceSystemInitDone;
 extern unsigned char g_voiceQueueMuted, g_bgmStateId, g_goalFanfareTriggered, g_goalFanfareSubState;
