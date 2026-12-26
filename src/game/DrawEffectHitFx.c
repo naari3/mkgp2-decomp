@@ -53,8 +53,6 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectLinks *gro
 }
 
 
-/* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
-extern const char lbl_8032A890[];
 
 
 void Effect_HitFlash_Update(DrawEffect *effect);

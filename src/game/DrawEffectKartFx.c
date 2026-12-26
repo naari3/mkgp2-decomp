@@ -779,8 +779,6 @@ static inline void RenderIfUnmasked(VfxSlot *self)
 
 
 
-/* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
-extern const char lbl_8032A890[];
 
 
 
